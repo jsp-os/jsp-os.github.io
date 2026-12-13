@@ -4161,3 +4161,16 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Hintergrund: Doppelte Produkte aus Open Food Facts wurden mit den Paketen zusammengeführt (fehlende Nährwerte im
   Paket ergänzt, Pakete 2026.12.13.1) und stehen nicht mehr in der Open-Food-Facts-Liste (Skript 56, Ausnahmeliste).
 - Tests: `vendor.test.mjs` (Strichcodes und Herkunftssatz).
+
+## Version 1.303.2 (13.12.2026): Gesamtpakete „Eat and Drink Expansion Pack“ und „Supplement Expansion Pack“, Overview merkt sich offene Karten
+
+- Import/Export → Pakete zeigt nur noch zwei Gesamtpakete: alle Lebensmittel (9.572 aus 31 Herstellerpaketen) und
+  alle Supplements (5.763 aus 18) – erzeugt von `scripts/tools/hersteller-pakete/gesamtpakete-erzeugen.py`
+  (läuft am Ende von `off-ergaenzen.py`). IDs, Notizen und Strichcodes bleiben wie in den Einzelpaketen; wer
+  Einzelpakete installiert hat, bekommt nichts doppelt. Einzelpakete gehen weiter über „Paketdatei wählen“.
+- Höchstzahl der Einträge je Paket 20.000 statt 5.000 (`vendor.MAX_ITEMS`, wie PC 1.0.364); die Liste zeigt die
+  Dateigröße.
+- Tests: `vendor.test.mjs` (Gesamtpakete mit mehr als 5.000 Einträgen).
+- Overview „Reduziert“: Auf- und zugeklappte Karten bleiben so, wie man sie zuletzt gelassen hat (bisher waren dort
+  nach jedem Neuzeichnen alle wieder zu). Gespeichert je Handy unter `lifespan.overview.reducedOpen` (geöffnete
+  Karten); die normale Overview merkt sich wie bisher die zugeklappten (`lifespan.overview.collapsed`).

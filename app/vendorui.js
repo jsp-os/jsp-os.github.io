@@ -13,6 +13,7 @@ export function initVendor(ctx) {
 
 const esc = (v) => X.esc(v);
 const n = (v) => Number(v ?? 0).toLocaleString("de-DE");
+const mb = (bytes) => `${(bytes / 1e6).toLocaleString("de-DE", { maximumFractionDigits: 1 })} MB`;
 
 /** Liste der mitgelieferten Pakete (pakete/index.json) einmal laden. */
 async function loadIndex() {
@@ -46,7 +47,7 @@ export function viewVendor() {
     ${plan ? previewCard(plan) : ""}
     <section class="card">
       <h3>Paket installieren</h3>
-      <p class="muted small card__note">Lebensmittel und Supplements eines Herstellers – dieselben Pakete wie am PC. Vorhandene Einträge bleiben unverändert, eine neuere Paketversion ergänzt nur Neues.</p>
+      <p class="muted small card__note">Alle Lebensmittel bzw. alle Supplements der Herstellerpakete als Gesamtpaket – dieselben Dateien wie am PC. Vorhandene Einträge bleiben unverändert, eine neuere Paketversion ergänzt nur Neues.</p>
       ${
         S.vendorIndex === undefined
           ? `<p class="muted small">Paketliste wird geladen …</p>`
@@ -56,7 +57,7 @@ export function viewVendor() {
                   const have = byKey.get(p.key);
                   const state = !have ? "" : have.version === p.version ? `installiert (${esc(have.version)})` : `installiert: ${esc(have.version)} · neu: ${esc(p.version)}`;
                   return `<li><span><b>${esc(p.manufacturer)}</b><small class="muted">${esc(p.title)}</small>
-                    <small class="muted">${n(p.foods)} Lebensmittel · ${n(p.supplements)} Supplements · Stand ${esc(p.version)}${state ? ` · ${state}` : ""}</small></span>
+                    <small class="muted">${n(p.foods)} Lebensmittel · ${n(p.supplements)} Supplements${p.bytes ? ` · ${mb(p.bytes)}` : ""} · Stand ${esc(p.version)}${state ? ` · ${state}` : ""}</small></span>
                     <button class="btn sm" data-act="vendor-pick" data-arg="${esc(p.file)}" ${S.vendorBusy ? "disabled" : ""}>${have && have.version === p.version ? "Prüfen" : "Ansehen"}</button></li>`;
                 })
                 .join("")}</ul>`

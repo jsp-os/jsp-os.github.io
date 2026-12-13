@@ -176,3 +176,11 @@ test("Strichcodes aus dem Paket und Herkunftssatz Open Food Facts (1.303.1, wie 
   assert.equal(V.completingNotes("Angaben laut Hersteller.", note), "Angaben laut Hersteller. " + note);
   assert.equal(V.completingNotes("x " + note, note), null);
 });
+
+test("Gesamtpakete mit mehr als 5.000 Einträgen (1.303.2, wie PC 1.0.364)", () => {
+  const food = pkgFile().foods[0];
+  const many = Array.from({ length: 9600 }, (_, i) => ({ ...food, id: `0199bbbb-0000-7000-8000-${String(i).padStart(12, "0")}`, name: `Riegel ${i}` }));
+  assert.equal(V.parsePackage(JSON.stringify(pkgFile({ foods: many }))).foods.length, 9600);
+  // mit den beiden Supplements zu viele
+  assert.throws(() => V.parsePackage(pkgFile({ foods: Array.from({ length: V.MAX_ITEMS }, () => food) })), /mehr als/);
+});

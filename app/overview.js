@@ -45,15 +45,20 @@ const dur = (m) => D.formatDuration(m);
  * Titel. Der Zustand bleibt auf diesem Handy gespeichert, die Overview wird so deutlich kürzer.
  */
 const COLLAPSED_KEY = "lifespan.overview.collapsed";
+/** Overview „Reduziert“ (1.303.2): dort sind Karten zugeklappt, bis man sie öffnet – geöffnete merkt sich diese Liste. */
+const REDUCED_OPEN_KEY = "lifespan.overview.reducedOpen";
 
-function collapsedCards() {
+function storedSet(key) {
   try {
-    const list = JSON.parse(localStorage.getItem(COLLAPSED_KEY) ?? "[]");
+    const list = JSON.parse(localStorage.getItem(key) ?? "[]");
     return new Set(Array.isArray(list) ? list : []);
   } catch {
     return new Set();
   }
 }
+
+const collapsedCards = () => storedSet(COLLAPSED_KEY);
+const reducedOpenCards = () => storedSet(REDUCED_OPEN_KEY);
 
 if (typeof document !== "undefined") {
   // „toggle“ steigt nicht auf – deshalb in der Einfangphase am Dokument
@@ -62,11 +67,13 @@ if (typeof document !== "undefined") {
     (event) => {
       const el = event.target;
       if (!(el instanceof HTMLDetailsElement) || !el.classList.contains("ov-card")) return;
-      const set = collapsedCards();
-      if (el.open) set.delete(el.dataset.card);
-      else set.add(el.dataset.card);
+      // Reduziert: geöffnete Karten merken; sonst zugeklappte (bis 1.303.1 vergaß „Reduziert“ den Zustand)
+      const reduced = el.classList.contains("ov-card--row");
+      const set = reduced ? reducedOpenCards() : collapsedCards();
+      if (el.open === reduced) set.add(el.dataset.card);
+      else set.delete(el.dataset.card);
       try {
-        localStorage.setItem(COLLAPSED_KEY, JSON.stringify([...set]));
+        localStorage.setItem(reduced ? REDUCED_OPEN_KEY : COLLAPSED_KEY, JSON.stringify([...set]));
       } catch {
         // ohne Speicher bleibt der Zustand nur bis zum Neuladen
       }
@@ -85,7 +92,7 @@ export const cardOpen = (id) => !collapsedCards().has(id);
 let reducedFigures = null;
 
 function card(id, title, meta, body, { area = "", wide = false } = {}) {
-  const open = reducedFigures ? false : !collapsedCards().has(id);
+  const open = reducedFigures ? reducedOpenCards().has(id) : !collapsedCards().has(id);
   const tag = reducedFigures ? (reducedFigures[id] ?? "") : meta;
   return `<details class="card ov-card ${area ? `card--${area}` : ""} ${wide ? "ov-card--wide" : ""}${reducedFigures ? " ov-card--row" : ""}" data-card="${esc(id)}"${open ? " open" : ""}>
     <summary class="wo-head ov-card__head"><h3>${esc(title)}</h3>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</summary>
