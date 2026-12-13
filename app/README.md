@@ -4174,3 +4174,8 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Overview „Reduziert“: Auf- und zugeklappte Karten bleiben so, wie man sie zuletzt gelassen hat (bisher waren dort
   nach jedem Neuzeichnen alle wieder zu). Gespeichert je Handy unter `lifespan.overview.reducedOpen` (geöffnete
   Karten); die normale Overview merkt sich wie bisher die zugeklappten (`lifespan.overview.collapsed`).
+
+## Version 1.303.3 (13.12.2026): Gedanke des Tages in den Checklisten (wie PC 1.0.364)
+
+- Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
+  Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.

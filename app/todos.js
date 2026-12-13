@@ -16,6 +16,7 @@ import * as SD from "./superdata.js";
 import * as TR from "./trainingdata.js";
 import { buildDb, today } from "./diary.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
+import { dailyThoughtHtml } from "./bodyparity.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
 
@@ -193,7 +194,8 @@ function todosCard(date) {
     ["monthly", D.REPEAT_LABEL.monthly],
   ];
   // Vorschlag A „Tagesfokus“ (1.248.0): Fortschrittsring, Wann als Knöpfe, Offen / Automatisch / Erledigt getrennt
-  return `<section class="card" id="todos-card"><div class="todo-focus__head">
+  // Gedanke des Tages über „Heute“ (1.303.2, wie PC 1.0.364); die Flamme legt nur die Lebensstil-Notiz an
+  return `<section class="card" id="todos-card">${date === today() ? dailyThoughtHtml() : ""}<div class="todo-focus__head">
       <div><h3>${date === today() ? "Heute" : esc(D.weekdayName(date))}</h3><span class="muted small">${esc(D.formatWeekdayDate(date))}</span></div>
       ${total ? `<span class="todo-ring" style="--pct:${pct}" role="img" aria-label="${doneN} von ${total} erledigt"><span>${pct} %</span></span>` : `<span class="tag">keine</span>`}
     </div>

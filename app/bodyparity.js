@@ -169,7 +169,8 @@ const notes = () => [...(X.S.catalog?.pc?.lifestyle_note ?? [])].sort((a, b) => 
 
 // Gedanke des Tages (1.298.0, wie PC 1.0.357): Auswahl nach Datum in pcdomain.js (`D.dailyThought`),
 // am PC und am Handy am selben Tag derselbe. Die Flamme aus dem Logo legt ihn als Notiz von heute an.
-function dailyThoughtHtml() {
+// Seit 1.303.2 auch in Checklisten über „Heute“ (todos.js); die Flamme speichert auch dort nur die Notiz.
+export function dailyThoughtHtml() {
   const T = D.dailyThought;
   if (!T) return "";
   const date = today();
