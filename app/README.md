@@ -4179,3 +4179,9 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
+
+## Version 1.303.4 (13.12.2026): neue Adresse im Text, Alkohol-Simulation immer unter Widgets (wie PC 1.0.364)
+
+- Start → „Wo sind meine Daten?“: Die App wird von jsp-os.github.io geladen (bisher lifespan-os.github.io).
+- iCoach.me → Widgets: Die Alkohol-Simulation steht jetzt immer da, auch mit „Ich lebe alkoholfrei“ (dann mit Hinweis);
+  Overview, Tagebuch und Sleep bleiben in diesem Fall ohne Alkohol (`alcoholview.alcoholWidgetHtml`).

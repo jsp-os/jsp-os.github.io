@@ -1082,7 +1082,7 @@ function nowLine(t, now, x, y, top, bottom, width) {
  * iCoach.me → Widgets: Koffein-Simulation (1.256.0, wie PC 1.0.319, Wunsch 08.12.2026). Hier wird
  * nichts eingetragen; per Häkchen laufen die echten Werte von heute samt Rest vom Vortag mit.
  */
-/** Widgets: Koffein-Simulation und darunter die Alkohol-Simulation (1.266.0, wie PC 1.0.329; nur ohne „alkoholfrei“) */
+/** Widgets: Koffein-Simulation und darunter die Alkohol-Simulation (1.266.0, wie PC 1.0.329; seit 1.303.4 immer) */
 function widgetsTab() {
   return `${caffeineWidgetHtml()}${alcoholWidgetHtml() ?? ""}`;
 }

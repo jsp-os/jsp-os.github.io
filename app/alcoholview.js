@@ -233,7 +233,8 @@ export function alcoholWidgetHtml() {
   } catch {
     db = null;
   }
-  if (alcoholFree(db)) return null;
+  // Seit 1.303.4 (wie PC 1.0.364) auch mit „Ich lebe alkoholfrei“: reines Simulationstool unter iCoach.me → Widgets
+  const free = alcoholFree(db);
   const S = X.S;
   const f = S.alcSimForm ?? { drinkId: "beer-500", label: "", time: nowClock(), ml: "500", abv: "5", withFood: false };
   S.alcSimForm = f;
@@ -248,6 +249,7 @@ export function alcoholWidgetHtml() {
   return `<section class="card cf-card alc-widget">
     <div class="wo-head"><h3>Alkohol-Simulation</h3><span class="tag">nichts wird gespeichert</span></div>
     <p class="muted small card__note">Nur zum Ausprobieren. Echte Getränke trägst du im Tagebuch oder in der Overview (Karte „Alkohol“) ein.</p>
+    ${free ? `<p class="muted small card__note">Du lebst alkoholfrei – deshalb bleibt Alkohol in Overview, Tagebuch und Sleep ausgeblendet. Diese Simulation steht trotzdem zum Ausprobieren bereit.</p>` : ""}
     <div class="alc-form">
       <div class="field"><label for="alc-sim-drink">Getränk</label><select id="alc-sim-drink" data-alcs="drinkId">${drinkOptions(f.drinkId)}</select></div>
       <div class="alc-form__grid">

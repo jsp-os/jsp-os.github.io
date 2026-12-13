@@ -146,7 +146,7 @@ export function viewPlans() {
 export function viewHelp() {
   return `${header("Hilfe", { back: S.catalog ? "home" : "setup" })}<main class="wrap">
     <section class="card"><h3>Wo sind meine Daten?</h3>
-      <p class="small">Nur auf diesem Gerät, im Speicher des Browsers. Es gibt kein Konto und keinen Server. Die App selbst wird einmal von lifespan-os.github.io geladen und läuft danach auch offline. Erstelle regelmäßig unter Import/Export eine <b>Datensicherung</b> und lege sie z. B. in iCloud Drive ab – die Overview erinnert dich daran.</p></section>
+      <p class="small">Nur auf diesem Gerät, im Speicher des Browsers. Es gibt kein Konto und keinen Server. Die App selbst wird einmal von jsp-os.github.io geladen und läuft danach auch offline. Erstelle regelmäßig unter Import/Export eine <b>Datensicherung</b> und lege sie z. B. in iCloud Drive ab – die Overview erinnert dich daran.</p></section>
     <section class="card"><h3>iPhone: unbedingt zum Home-Bildschirm</h3>
       <p class="small">In Safari auf „Teilen“ → „Zum Home-Bildschirm“ tippen und JSP OS danach immer über das Symbol öffnen. Sonst darf Safari die gespeicherten Daten nach längerer Pause löschen.</p></section>
     <section class="card"><h3>Ablauf</h3>

@@ -45547,7 +45547,7 @@ var SETUP_STEPS = [
   {
     id: "mobile",
     title: "Handy-App einrichten (optional)",
-    text: "lifespan-os.github.io/app am Handy \xF6ffnen und zum Home-Bildschirm hinzuf\xFCgen. Training dort erfassen und \xFCber eine Datei zur\xFCck an den PC bringen.",
+    text: "jsp-os.github.io/app am Handy \xF6ffnen und zum Home-Bildschirm hinzuf\xFCgen. Training dort erfassen und \xFCber eine Datei zur\xFCck an den PC bringen.",
     auto: false
   }
 ];
@@ -47612,7 +47612,7 @@ var APP_FAQ = [
     area: "Handy & PC",
     device: "handy",
     question: "Wie installiere ich die Handy-App?",
-    answer: "\xD6ffne lifespan-os.github.io/app im Browser deines Handys. Auf dem iPhone in Safari \u201ETeilen \u2192 Zum Home-Bildschirm\u201C, auf Android im Chrome-Men\xFC \u201EApp installieren\u201C bzw. \u201EZum Startbildschirm hinzuf\xFCgen\u201C. Danach startet die App wie eine normale App, auch ohne Internet.",
+    answer: "\xD6ffne jsp-os.github.io/app im Browser deines Handys. Auf dem iPhone in Safari \u201ETeilen \u2192 Zum Home-Bildschirm\u201C, auf Android im Chrome-Men\xFC \u201EApp installieren\u201C bzw. \u201EZum Startbildschirm hinzuf\xFCgen\u201C. Danach startet die App wie eine normale App, auch ohne Internet.",
     keywords: [
       "installieren",
       "homebildschirm",
