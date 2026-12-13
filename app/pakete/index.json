@@ -72,6 +72,16 @@
    "bytes": 32075
   },
   {
+   "key": "dm",
+   "manufacturer": "dm",
+   "title": "dm – Ernährung (Lebensmittel, Getränke, Sportnahrung)",
+   "version": "2026.12.13",
+   "file": "dm.json",
+   "foods": 1586,
+   "supplements": 6,
+   "bytes": 1504989
+  },
+  {
    "key": "esn",
    "manufacturer": "ESN",
    "title": "ESN – Lebensmittel und Supplements",
