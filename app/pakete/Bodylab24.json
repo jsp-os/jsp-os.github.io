@@ -5,7 +5,7 @@
   "key": "bodylab24",
   "manufacturer": "Bodylab24",
   "title": "Bodylab24-Shop – Lebensmittel und Supplements (viele Marken)",
-  "version": "2026.11.26",
+  "version": "2026.12.13.2",
   "source": "https://www.bodylab24.de",
   "description": "Produkte laut bodylab24.de, alle Marken des Shops (u. a. BODYLAB, Scitec Nutrition, Optimum Nutrition, Biotech USA). Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -3313,7 +3313,10 @@
    "portionName": "Portion",
    "portionAmount": 35.0,
    "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 35 g. Natrium aus Salz (0,77 g) berechnet. Verzehr: 200-300 ml kaltes Wasser oder Milch mit 3-4 Esslöffeln (ca. 35 g) des Pulvers mischen. Schüttel die Mischung 20 Sekunden lang. Allergene: Enthält Milcherzeugnisse.. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Das Nahrungsergänzungsmittel nicht als Ersatz für eine ausgewogene und abwechslungsreiche Ernährung verwenden. Außerhalb der Reichweite von Kindern aufbewahren. Quelle: https://www.bodylab24.de/products/whey-protein-900g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 35 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260287182707"
+   ]
   },
   {
    "id": "2e6c615b-af68-48ef-a88b-2231c65dc040",
@@ -3907,7 +3910,10 @@
    "portionName": "Portion",
    "portionAmount": 36.0,
    "notes": "Korrektur: Laut Nährwerttabelle des Shops gelten die Werte je Portion für 36 g (nicht wie angegeben 30 g bzw. 24 g). Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 3 Messlöffel (30 g). Natrium aus Salz (0,07 g) berechnet. Verzehr: Für eine Portion 3 Messlöffel Clear Whey Isolate Pulver (entspricht ~ 30 g) mit 250 - 300 ml Wasser in einem Shaker kräftig mischen und direkt verzehren. Allergene: Enthält Milcherzeugnisse. Kann Spuren von Gluten und Ei enthalten.. Hinweis: Eine abwechslungsreiche und ausgewogene Ernährung sowie eine gesunde Lebensweise sind wichtig Quelle: https://www.bodylab24.de/products/clear-whey-isolate-960g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 36 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "01248890"
+   ]
   },
   {
    "id": "01a18a4e-b4df-7368-b139-34d064987578",
@@ -3954,14 +3960,18 @@
    "proteinG": 7.0,
    "carbsG": 78.0,
    "fatG": 2.0,
-   "fiberG": null,
+   "fiberG": 1.6,
    "sugarG": 0.9,
    "saturatedFatG": 0.3,
    "saltG": 0.4,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Werte Pro Portion laut Bodylab24 (Kohlenhydrate, Energie & Gainer). Portionsgröße: 100 g. Natrium aus Salz (0,4 g) berechnet. Verzehr: Für eine Portion 100 g Instant Maize (corn) Pudding mit 300 ml kochendem Wasser mischen und 2 Minuten quellen lassen. Allergene: Kann Spuren von Milch, Gluten und Soja enthalten.. Quelle: https://www.bodylab24.de/products/instant-maize-corn-pudding-1500g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 100 g auf 100 g).",
-   "archived": false
+   "notes": "Werte Pro Portion laut Bodylab24 (Kohlenhydrate, Energie & Gainer). Portionsgröße: 100 g. Natrium aus Salz (0,4 g) berechnet. Verzehr: Für eine Portion 100 g Instant Maize (corn) Pudding mit 300 ml kochendem Wasser mischen und 2 Minuten quellen lassen. Allergene: Kann Spuren von Milch, Gluten und Soja enthalten.. Quelle: https://www.bodylab24.de/products/instant-maize-corn-pudding-1500g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 100 g auf 100 g). Ergänzt aus Open Food Facts (Code 4260640859895: Ballaststoffe 1,6 g, Stärke 15,3 g).",
+   "archived": false,
+   "barcodes": [
+    "4260640859895"
+   ],
+   "starchG": 15.3
   },
   {
    "id": "01a18a04-7a27-7045-9ad4-23de0e2c385a",
@@ -4413,7 +4423,10 @@
     "tryptophan": 1.387,
     "tyrosine": 2.117,
     "valine": 3.942
-   }
+   },
+   "barcodes": [
+    "4260640858249"
+   ]
   },
   {
    "id": "01a18a2f-a68e-7752-ad47-ca62c9e13718",
@@ -5533,7 +5546,10 @@
     "tryptophan": 1.368,
     "tyrosine": 2.088,
     "valine": 3.888
-   }
+   },
+   "barcodes": [
+    "4262410835085"
+   ]
   },
   {
    "id": "01a18a2f-a9a9-72be-b900-429f559f5c0c",
@@ -8595,7 +8611,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Milch. Kann Spuren von Weizen, Gluten, Nüssen, Erdnüssen und Sesam enthalten.. Quelle: https://www.bodylab24.de/products/clean-bar-18x45g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250031354269"
+   ]
   },
   {
    "id": "66307188-22db-4c86-aab6-30baf34a334f",
@@ -8613,7 +8632,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Soja. Kann Spuren von Gluten, Erdnüssen und Schalenfrüchten enthalten.. Quelle: https://www.bodylab24.de/products/core-protein-bar-12x57g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262410833227"
+   ]
   },
   {
    "id": "b0cd7978-7b5b-484f-be9c-a462ca0869d5",
@@ -8829,7 +8851,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Eier, Soja, Milcherzeugnisse. Kann Spuren von Gluten und Erdnüssen enthalten.. Quelle: https://www.bodylab24.de/products/creamy-protein-shake-420g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006643010976"
+   ]
   },
   {
    "id": "2d561b6f-45fd-47e6-8a80-58219486a414",
@@ -8937,7 +8962,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Gerste, Soja, Milcherzeugnisse. Kann Spuren von Schalenfrüchten, Ei und Erdnüssen enthalten.. Quelle: https://www.bodylab24.de/products/crunchy-protein-bar-12x64g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260640855026"
+   ]
   },
   {
    "id": "ab8af0a7-5dc8-4079-8ef0-96276c30fa16",
@@ -9767,7 +9795,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Weizen, Soja. Kann Spuren von Milch, Sesam, Erdnüsse, Nüsse und Senf enthalten.. Quelle: https://www.bodylab24.de/products/huel-complete-nutrition-bar-55g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5060925291285"
+   ]
   },
   {
    "id": "1af98f77-c47d-4d3f-bb2a-c785334d1166",
@@ -9785,7 +9816,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Weizen, Erdnüsse. Kann Spuren von Milch, Sesam, Erdnüsse, Nüsse und Senf enthalten.. Quelle: https://www.bodylab24.de/products/huel-complete-nutrition-bar-55g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5060925292114"
+   ]
   },
   {
    "id": "3191be85-752f-4264-90d6-c357ea03c334",
@@ -9982,13 +10016,13 @@
    "proteinG": 68.0,
    "carbsG": 10.6,
    "fatG": 7.12,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 8.72,
    "saturatedFatG": 5.0,
    "saltG": 0.64,
    "portionName": "Portion",
    "portionAmount": 25.0,
-   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 25g. Natrium aus Salz (0,16 g) berechnet. Verzehr: Pro Portion 25g Pulver mit 300 ml fettarmer Milch (1,5%) verzehren. Allergene: Enthält Milch. Kann Spuren von Gluten, Soja, Hühnereiweiß und Krebstieren enthalten.. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Das Nahrungsergänzungsmittel nicht als Ersatz für eine ausgewogene und abwechslungsreiche Ernährung verwenden. Außerhalb der Reichweite von Kindern aufbewahren. Quelle: https://www.bodylab24.de/products/mammut-whey-protein-1000g (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3520 mg; L-Arginin 2000 mg; L-Asparaginsäure (Aspartat) 7600 mg; L-Cystein 1720 mg; Glutaminsäure (Glutamat) 13000 mg; Glycin 1400 mg; L-Histidin 1320 mg; L-Isoleucin 4200 mg; L-Leucin 7800 mg; L-Lysin 6800 mg; L-Methionin 1320 mg; L-Phenylalanin 2400 mg; L-Prolin 4400 mg; L-Serin 4000 mg; L-Threonin 5400 mg; L-Tryptophan 1000 mg; L-Tyrosin…",
+   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 25g. Natrium aus Salz (0,16 g) berechnet. Verzehr: Pro Portion 25g Pulver mit 300 ml fettarmer Milch (1,5%) verzehren. Allergene: Enthält Milch. Kann Spuren von Gluten, Soja, Hühnereiweiß und Krebstieren enthalten.. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Das Nahrungsergänzungsmittel nicht als Ersatz für eine ausgewogene und abwechslungsreiche Ernährung verwenden. Außerhalb der Reichweite von Kindern aufbewahren. Quelle: https://www.bodylab24.de/products/mammut-whey-protein-1000g (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3520 mg; L-Arginin 2000 mg; L-Asparaginsäure (Aspartat) 7600 mg; L-Cystein 1720 mg; Glutaminsäure (Glutamat) 13000 mg; Glycin 1400 mg; L-Histidin 1320 mg; L-Isoleucin 4200 mg; L-Leucin 7800 mg; L-Lysin 6800 mg; L-Methionin 1320 mg; L-Phenylalanin 2400 mg; L-Prolin 4400 mg;… Ergänzt aus Open Food Facts (Code 4260495466330: Ballaststoffe 0 g).",
    "archived": false,
    "aminos": {
     "alanine": 3.142,
@@ -10009,7 +10043,11 @@
     "tryptophan": 1.618,
     "tyrosine": 1.999,
     "valine": 3.992
-   }
+   },
+   "barcodes": [
+    "4251650812420",
+    "4260495466330"
+   ]
   },
   {
    "id": "01a18a4e-b58d-7161-b043-6506bf100ffe",
@@ -10199,7 +10237,10 @@
     "tryptophan": 1.714,
     "tyrosine": 2.117,
     "valine": 4.226
-   }
+   },
+   "barcodes": [
+    "4251650812406"
+   ]
   },
   {
    "id": "01a18a2f-be44-75a1-83e1-4bec2e4ea6ac",
@@ -12053,7 +12094,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Soja. Kann Spuren von Gluten, Erdnüssen und Schalenfrüchten enthalten.. Quelle: https://www.bodylab24.de/products/protein-bar-55g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7340001807158"
+   ]
   },
   {
    "id": "03a2010e-1910-4ab6-9b5c-121ca3e94447",
@@ -12233,7 +12277,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Soja, Milcherzeugnisse. Kann Spuren von Schalenfrüchten, Erdnüssen, glutenhaltigem Getreide enthalten.. Quelle: https://www.bodylab24.de/products/protein-bar-spread-45g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7340001807653"
+   ]
   },
   {
    "id": "5c46ba92-ab57-44fc-acd6-507484b732f4",
@@ -12251,7 +12298,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Soja, Milcherzeugnisse, Haselnüsse. Kann Spuren von Schalenfrüchten, Erdnüssen, glutenhaltigem Getreide enthalten.. Quelle: https://www.bodylab24.de/products/protein-bar-spread-45g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7340001807646"
+   ]
   },
   {
    "id": "00bc1656-c04a-4d4b-a55a-d6ae1d201a12",
@@ -14131,7 +14181,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Soja, Milcherzeugnisse. Kann Spuren von glutenhaltigem Getreide, Erdnüssen, Schalenfrüchten und Sesamsamen enthalten.. Quelle: https://www.bodylab24.de/products/soft-protein-bar-55g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7340001809329"
+   ]
   },
   {
    "id": "2ca1c5a5-7fdc-495f-914d-6fb516a94237",
@@ -14167,7 +14220,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Erdnüsse, Soja, Milcherzeugnisse. Kann Spuren von Getreide, Schalenfrüchten und Sesam enthalten.. Quelle: https://www.bodylab24.de/products/soft-protein-bar-55g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7340001808117"
+   ]
   },
   {
    "id": "cb291512-a91c-4af1-bade-6bc8d51e59b9",
@@ -14196,14 +14252,18 @@
    "proteinG": 29.0,
    "carbsG": 29.0,
    "fatG": 20.0,
-   "fiberG": null,
+   "fiberG": 11.0,
    "sugarG": 3.8,
    "saturatedFatG": 8.4,
    "saltG": 0.95,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Soja. Kann Spuren von glutenhaltigem Getreide, Eiern, Erdnüssen, Schalenfrüchten und Sesamsamen enthalten.. Quelle: https://www.bodylab24.de/products/soft-protein-bar-55g (Stand 29.10.2026).",
-   "archived": false
+   "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Soja. Kann Spuren von glutenhaltigem Getreide, Eiern, Erdnüssen, Schalenfrüchten und Sesamsamen enthalten.. Quelle: https://www.bodylab24.de/products/soft-protein-bar-55g (Stand 29.10.2026). Ergänzt aus Open Food Facts (Code 7340001804751: Ballaststoffe 11 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "7340001804751"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "1fad3697-3810-49de-9fb6-6fe8547decb6",
@@ -14448,14 +14508,17 @@
    "proteinG": 27.27,
    "carbsG": 40.0,
    "fatG": 15.82,
-   "fiberG": null,
+   "fiberG": 4.8,
    "sugarG": 3.64,
    "saturatedFatG": 6.73,
    "saltG": 1.05,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Weizen, Soja.. Quelle: https://www.bodylab24.de/products/vegan-protein-bar-55g (Stand 29.10.2026).",
-   "archived": false
+   "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Weizen, Soja.. Quelle: https://www.bodylab24.de/products/vegan-protein-bar-55g (Stand 29.10.2026). Ergänzt aus Open Food Facts (Code 7340001806649: Ballaststoffe 4,8 g).",
+   "archived": false,
+   "barcodes": [
+    "7340001806649"
+   ]
   },
   {
    "id": "c10da717-56ec-4045-bee8-c73bd8efd662",

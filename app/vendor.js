@@ -213,7 +213,8 @@ export function completingNotes(current, fromFile) {
   const cur = current ?? "";
   const add = [];
   // seit 1.270.0 auch „Zutaten (typische Zusammensetzung …): …“ der Küchengewürz-Mischungen (wie PC 1.0.334)
-  for (const marker of ["Quelle: http", "Aminosäuren laut Produktseite", "Zutaten (typische Zusammensetzung"]) {
+  // seit 1.303.1 auch „Ergänzt aus Open Food Facts (Code …: …).“ (wie PC 1.0.364)
+  for (const marker of ["Quelle: http", "Aminosäuren laut Produktseite", "Zutaten (typische Zusammensetzung", "Ergänzt aus Open Food Facts"]) {
     const start = fromFile.indexOf(marker);
     if (start < 0) continue;
     const rest = fromFile.slice(start);
@@ -261,6 +262,15 @@ function completeFood(old, fresh, iso) {
   return row;
 }
 
+/** Strichcode mit gültiger Prüfziffer (EAN-8, UPC-A, EAN-13, GTIN-14) – wie PC `food_barcode::valid_code`. */
+function validCode(code) {
+  const c = String(code ?? "");
+  if (!/^(\d{8}|\d{12,14})$/.test(c)) return false;
+  let sum = 0;
+  for (let i = c.length - 2, k = 0; i >= 0; i--, k++) sum += Number(c[i]) * (k % 2 === 0 ? 3 : 1);
+  return (10 - (sum % 10)) % 10 === Number(c[c.length - 1]);
+}
+
 export function planInstall(pkg, ctx) {
   const iso = (ctx.now ?? new Date()).toISOString();
   const skipped = [];
@@ -276,9 +286,21 @@ export function planInstall(pkg, ctx) {
   const newFoods = [];
   const keptFoods = [];
   const completedFoods = [];
+  // Strichcodes aus dem Paket (1.303.1, wie PC 1.0.364): nur gültige, die noch keinem Lebensmittel gehören
+  const knownCodes = new Set(Object.keys(ctx.barcodes ?? {}));
+  const barcodes = [];
+  const takeCodes = (r, foodId) => {
+    for (const code of Array.isArray(r.barcodes) ? r.barcodes : []) {
+      const c = String(code);
+      if (!validCode(c) || knownCodes.has(c)) continue;
+      knownCodes.add(c);
+      barcodes.push({ code: c, foodId });
+    }
+  };
   for (const r of pkg.foods) {
     const ownId = UUID.test(String(r.id ?? "")) ? String(r.id).toLowerCase() : null;
     const existing = (ownId && ctx.foods.has(ownId) ? ownId : null) ?? foodIndex.get(foodKey(r.name, r.brand));
+    if (existing === ownId && ownId) takeCodes(r, ownId);
     if (existing) {
       if (existing === ownId && ctx.complete) {
         keptFoods.push(ownId);
@@ -302,6 +324,7 @@ export function planInstall(pkg, ctx) {
     try {
       const row = foodRow(r, ownId ?? ctx.uuid(), iso);
       newFoods.push(row);
+      takeCodes(r, row.id);
       foodIndex.set(foodKey(row.name, row.brand), row.id);
       foods.added += 1;
     } catch (e) {
@@ -406,6 +429,7 @@ export function planInstall(pkg, ctx) {
     keptSupps,
     completedFoods,
     completedSupps,
+    barcodes,
   };
 }
 
@@ -420,6 +444,9 @@ export function applyInstall(plan, food, supp, { uuid, now = new Date(), pcPacka
   supp.fields ??= {};
   supp.packages ??= {};
   for (const row of plan.newFoods) food.foods[row.id] = { row, sent: false, pkg: key };
+  // Strichcodes des Pakets (1.303.1): nur für die Suche am Handy, der PC merkt sie beim Installieren selbst
+  food.barcodes ??= {};
+  for (const b of plan.barcodes ?? []) food.barcodes[b.code] ??= { foodId: b.foodId, updatedAt: iso, sent: true, pkg: key };
   for (const s of plan.newSupps) supp.supplements[s.row.id] = { row: s.row, values: s.values, sent: false, pkg: key };
   for (const row of plan.newFields) supp.fields[row.key] = { row, sent: false, pkg: key };
   // Ergänzte Einträge (1.165.0): als geänderte Zeilen, gehen mit der Rückgabedatei an den PC

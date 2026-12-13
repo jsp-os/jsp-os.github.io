@@ -5,7 +5,7 @@
   "key": "ruehl24",
   "manufacturer": "Rühl24",
   "title": "Rühl24 – Rühls Bestes, Lebensmittel und Supplements",
-  "version": "2026.11.16",
+  "version": "2026.12.13.2",
   "source": "https://www.ruehl24.de",
   "description": "Produkte von Rühls Bestes laut ruehl24.de. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten."
  },
@@ -664,7 +664,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Werte pro 100g laut Rühl24 (Proteine). Aminosäuren aus dem Profil je 100 g Protein auf 78 g Protein umgerechnet. Natrium aus Salz (0,2 g) berechnet. Allergene: Milch. Quelle: https://www.ruehl24.de/de/protein/whey-protein-konzentrat/bester-mix-whey-protein-konzentrat-isolat.html (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 2496 mg; L-Arginin 2886 mg; L-Asparaginsäure (Aspartat) 5772 mg; L-Cystein 390 mg; Glutaminsäure (Glutamat) 17550 mg; Glycin 1482 mg; L-Histidin 2262 mg; L-Isoleucin 3978 mg; L-Leucin 7566 mg; L-Lysin 6396 mg; L-Methionin 2340 mg; L-Phenylalanin 3978 mg; L-Prolin 7878 mg; L-Serin 4758 mg; L-Threonin 3510 mg; L-Tryptophan 1014 mg; L-Tyrosin 4290 mg; L-Valin 5148 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 100 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255773600896",
+    "4260520000997"
+   ]
   },
   {
    "id": "01a18a02-f7f1-75aa-aa68-73d684903f32",
@@ -808,7 +812,11 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Werte pro 30g laut Rühl24 (Proteine). Aminosäuren aus dem Profil je 100 g Protein auf 26,1 g Protein umgerechnet. Natrium aus Salz (0,2 g) berechnet. Verzehr: 30g Pulver in mindestens 300ml Wasser oder mehr auflösen, idealerweise im Shaker. Für ein optimales Ergebnis den Shake danach 30-60 Sekunden stehen lassen . Allergene: Milch. Hinweis: Wichtig für dieses besondere Clear-Protein: Schütteln, nicht rühren! Quelle: https://www.ruehl24.de/de/protein/whey-protein-isolat/clear-protein-isolat-laktosefrei-protein-limo.html (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 4872 mg; L-Arginin 1914 mg; L-Asparaginsäure (Aspartat) 10005 mg; L-Cystein 2175 mg; Glutaminsäure (Glutamat) 16182 mg; Glycin 1218 mg; L-Histidin 1479 mg; L-Isoleucin 5568 mg; L-Leucin 10005 mg; L-Lysin 8961 mg; L-Methionin 2175 mg; L-Phenylalanin 2784 mg; L-Prolin 4785 mg; L-Serin 4524 mg; L-Threonin 6699 mg; L-Tryptophan 1566 mg; L-Tyrosin 2697 mg; L-Valin 5481 mg. Aus der Supplementdatenbank übernommen (um…",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255773600018",
+    "4255773600056"
+   ]
   },
   {
    "id": "bb4bd80a-0c79-40c9-8610-24093fc87077",
@@ -988,7 +996,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Werte pro 30g laut Rühl24 (Proteine). Aminosäuren aus dem Profil je 100 g Protein auf 24,7 g Protein umgerechnet. Natrium aus Salz (0,02 g) berechnet. Verzehr: 30g Pulver in mindestens 300ml Wasser oder mehr auflösen, idealerweise im Shaker. Für ein optimales Ergebnis den Shake danach 30-60 Sekunden stehen lassen . Allergene: Milch. Hinweis: Wichtig für dieses besondere- Clear-Protein: Schütteln, nicht rühren! Quelle: https://www.ruehl24.de/de/protein/whey-protein-isolat/HyClear-Whey-Protein-Hydrolysat.html (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3540,333 mg; L-Arginin 2470 mg; L-Asparaginsäure (Aspartat) 8398 mg; L-Cystein 1646,667 mg; Glutaminsäure (Glutamat) 13091 mg; Glycin 1482 mg; L-Histidin 1482 mg; L-Isoleucin 4693 mg; L-Leucin 8727,333 mg; L-Lysin 6998,333 mg; L-Methionin 1646,667 mg; L-Phenylalanin 2552,333 mg; L-Prolin 5516,333 mg; L-Serin 4693 mg; L-Threonin 4693 mg; L-Tryptophan 1235 mg; L-Tyrosin 2717 mg; L-Valin 4363,667 mg. Aus der Supplementdatenb…",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255773600452"
+   ]
   },
   {
    "id": "1deb6436-6838-4e33-bbf2-29979e309a73",
@@ -1006,7 +1017,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Rühl24. Quelle: https://www.ruehl24.de/de/gainer/instant-reis-pudding.html (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255773600377"
+   ]
   },
   {
    "id": "9fd1bd35-0ca4-4657-8772-0275b9c1caea",
@@ -1024,7 +1038,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Rühl24. Quelle: https://www.ruehl24.de/de/gainer/ruehls-bestes-reis-pudding.html (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255773600377"
+   ]
   },
   {
    "id": "01a18a50-aead-7509-a1ef-aa86cfaeaf08",
@@ -1035,14 +1052,17 @@
    "proteinG": 87.0,
    "carbsG": 0.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Werte pro 30g laut Rühl24 (Proteine). Natrium aus Salz (0,2 g) berechnet. Weitere Angaben: Protein 26,1 . Verzehr: 30g Pulver in mindestens 200ml Wasser oder mehr auflösen, idealerweise im Shaker. Für ein optimales Ergebnis den Shake danach 30-60 Sekunden stehen lassen. Kristall Whey Protein Isolat ist pH-neutral, mild und angenehm im Geschmack und eignet sich auch hervorragend für eine Überdosierung bei einem noch höheren Verhältnis von Pulver-zu-Wasser. Allergene: Milch. Hinweis: Wichtig für dieses besondere Kristall-Protein: Schütteln, nicht rühren! Quelle: https://www.ruehl24.de/de/protein/whey-protein-isolat/kristall-whey-isolat-protein.html (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: Salz 0,5 g. Aus der Supplementdatenbank übernommen (umgerechnet von 100 g auf 100 g).",
-   "archived": false
+   "notes": "Werte pro 30g laut Rühl24 (Proteine). Natrium aus Salz (0,2 g) berechnet. Weitere Angaben: Protein 26,1 . Verzehr: 30g Pulver in mindestens 200ml Wasser oder mehr auflösen, idealerweise im Shaker. Für ein optimales Ergebnis den Shake danach 30-60 Sekunden stehen lassen. Kristall Whey Protein Isolat ist pH-neutral, mild und angenehm im Geschmack und eignet sich auch hervorragend für eine Überdosierung bei einem noch höheren Verhältnis von Pulver-zu-Wasser. Allergene: Milch. Hinweis: Wichtig für dieses besondere Kristall-Protein: Schütteln, nicht rühren! Quelle: https://www.ruehl24.de/de/protein/whey-protein-isolat/kristall-whey-isolat-protein.html (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: Salz 0,5 g. Aus der Supplementdatenbank übernommen (umgerechnet von 100 g auf 100 g). Ergänzt aus Open Food Facts (Code 2000000147093: Ballaststoffe 0 g).",
+   "archived": false,
+   "barcodes": [
+    "2000000147093"
+   ]
   },
   {
    "id": "17489569-154d-4973-b249-b438b817f95f",
@@ -1078,7 +1098,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Rühl24. Allergene: Milch. Quelle: https://www.ruehl24.de/de/protein/protein-crispies-77-prozent-protein.html (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255773603163"
+   ]
   },
   {
    "id": "d4cad57e-59c4-4e73-963d-4bc478ea85d3",
@@ -1312,7 +1335,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Werte pro 100g laut Rühl24 (Proteine). Natrium aus Salz (0,2 g) berechnet. Weitere Angaben: Eiweiß: >88g. Verzehr: Rühls Bestes Whey-Protein-Isolat ist hervorragend löslich und lässt sich selbst bei hoher Dosierung problemlos in Wasser oder Milch einmischen. Es empfielt sich, 30-40g Pulver in 250 ml Wasser oder Milch zu mixen. Je weniger Flüssigkeit und je mehr Pulver, desto intensiver wird der Geschmack des Proteinshakes. Allergene: Milch. Quelle: https://www.ruehl24.de/de/protein/whey-protein-isolat/whey-isolat-protein.html (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 100 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255773600643"
+   ]
   },
   {
    "id": "01a189ff-85d9-77b1-aeca-a9259234be63",
@@ -1492,7 +1518,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Werte pro 100g laut Rühl24 (Proteine). Aminosäuren aus dem Profil je 100 g Protein auf 78,2 g Protein umgerechnet. Natrium aus Salz (0,2 g) berechnet. Allergene: Milch, Soja. Quelle: https://www.ruehl24.de/de/ruehls-bestes-whey-protein-konzentrat.html (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3753,6 mg; L-Arginin 2111,4 mg; L-Asparaginsäure (Aspartat) 9071,2 mg; L-Cystein 2111,4 mg; Glutaminsäure (Glutamat) 12824,8 mg; Glycin 1485,8 mg; L-Histidin 1173 mg; L-Isoleucin 5239,4 mg; L-Leucin 8211 mg; L-Lysin 6334,2 mg; L-Methionin 1564 mg; L-Phenylalanin 2580,6 mg; L-Prolin 4222,8 mg; L-Serin 2971,6 mg; L-Threonin 4770,2 mg; L-Tryptophan 1485,8 mg; L-Tyrosin 2111,4 mg; L-Valin 5083 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 100 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255773600193"
+   ]
   },
   {
    "id": "01a189ff-8662-75df-bb7a-37c0c747032d",

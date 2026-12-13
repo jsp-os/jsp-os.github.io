@@ -5,7 +5,7 @@
   "key": "ankerkraut",
   "manufacturer": "Ankerkraut",
   "title": "Ankerkraut – Gewürze, Gewürzmischungen, BBQ-Rubs, Salz, Pfeffer, Curry, Tee …",
-  "version": "2026.12.10",
+  "version": "2026.12.13.2",
   "source": "https://www.ankerkraut.de/collections/alle-produkte",
   "description": "Lebensmittel von www.ankerkraut.de (alle Produkte mit Zutaten oder Nährwerten, Stand 10.12.2026) → Lebensmitteldatenbank, je Produkt mit Rubrik und Zutaten. Nährwerte je 100 g laut Produktseite."
  },
@@ -66,7 +66,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/patatas-bravas (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Dip-Mischungen. Gebinde: 90g im Korkenglas; 200g im Beutel. Zutaten: Tomatenchips (Tomate, Maisstärke), Meersalz, Paprika edelsüß, Knoblauch, Chilischrot, Rohrohrzucker, Senfmehl, Sellerie.",
    "category": "Dip-Mischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347890344"
+   ]
   },
   {
    "id": "019a6b32-20e0-7b4a-8962-ba50b2e17cc5",
@@ -172,15 +175,21 @@
    "proteinG": 8.4,
    "carbsG": 25.0,
    "fatG": 3.6,
-   "fiberG": null,
+   "fiberG": 8.42,
    "sugarG": 15.0,
    "saturatedFatG": 0.7,
    "saltG": 45.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ankerkraut.de/products/brathaehnchen-gewuerz (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: BBQ-Rubs. Gebinde: 75g im Korkenglas; 200g im Streuer; 250g im Beutel. Zutaten: Meersalz, Paprika edelsüß, Petersilie, Knoblauch, Majoran, Bockshornkleesaat, Chilischrot, Kümmel, Muskatnuss.",
+   "notes": "Angaben laut https://www.ankerkraut.de/products/brathaehnchen-gewuerz (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: BBQ-Rubs. Gebinde: 75g im Korkenglas; 200g im Streuer; 250g im Beutel. Zutaten: Meersalz, Paprika edelsüß, Petersilie, Knoblauch, Majoran, Bockshornkleesaat, Chilischrot, Kümmel, Muskatnuss. Ergänzt aus Open Food Facts (Code 4260347894960: Ballaststoffe 8,42 g, einfach ungesättigte Fettsäuren 0,39 g, mehrfach ungesättigte Fettsäuren 1,44 g, Stärke 2,24 g).",
    "category": "BBQ-Rubs",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347894960"
+   ],
+   "monoFatG": 0.39,
+   "polyFatG": 1.44,
+   "starchG": 2.24
   },
   {
    "id": "019a3fba-f5fc-73f9-82b5-7abb91c7a283",
@@ -256,7 +265,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/ofengemuese-gewuerz (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 90g im Korkenglas; 180g im Beutel. Zutaten: Meersalz, Zwiebel, Knoblauch, Paprika edelsüß, schwarzer Pfeffer, Thymian, Basilikum, Oregano, Chilischrot, Muskatnuss.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4062988015090"
+   ]
   },
   {
    "id": "019a9ba0-ca97-7810-8da8-f1ef7f2bc576",
@@ -294,7 +306,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/chili-con-carne-mild (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 80g im Korkenglas; 160g im Beutel. Zutaten: Paprika edelsüß, Paprikagranulat grün, Meersalz, schwarzer Pfeffer, Rohrohrzucker, weißer Pfeffer, Oregano, Cumin, Rosmarin, Zwiebel, Knoblauch, geröstete Kaffeebohnen, Lorbeerblätter, Piment, Nelken, Cayennepfeffer.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347890290"
+   ]
   },
   {
    "id": "019a7949-6294-7699-84b6-e278c7dac8ae",
@@ -381,15 +396,19 @@
    "proteinG": 9.0,
    "carbsG": 26.0,
    "fatG": 3.3,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 17.0,
    "saturatedFatG": 0.8,
    "saltG": 40.5,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ankerkraut.de/products/gemuesebruehe (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürze. Gebinde: 90g im Korkenglas; 180g im Beutel; 750g im XXL Beutel. Zutaten: Meersalz, getrocknete Karotte (13,5%), Zwiebel (9%), Sellerie (8%), Senfmehl, Lauch (5%), Petersilie, schwarzer Pfeffer, Knoblauch (4%), Liebstöckel, Muskatnuss, Kurkuma, Fenchelsaat.",
+   "notes": "Angaben laut https://www.ankerkraut.de/products/gemuesebruehe (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürze. Gebinde: 90g im Korkenglas; 180g im Beutel; 750g im XXL Beutel. Zutaten: Meersalz, getrocknete Karotte (13,5%), Zwiebel (9%), Sellerie (8%), Senfmehl, Lauch (5%), Petersilie, schwarzer Pfeffer, Knoblauch (4%), Liebstöckel, Muskatnuss, Kurkuma, Fenchelsaat. Ergänzt aus Open Food Facts (Code 4260347899040: Ballaststoffe 0 g, Stärke 0,56 g).",
    "category": "Gewürze",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347899040"
+   ],
+   "starchG": 0.56
   },
   {
    "id": "019a28a5-386d-7aed-8ccb-98f91c3de7b9",
@@ -446,7 +465,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/pommes-frites-salz (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Salz. Gebinde: 130g im Korkenglas; 270g im Streuer; 350g im Beutel. Zutaten: Meersalz (76%), Paprika edelsüß, Senfmehl, Zwiebel, Petersilie, Rauchsalz (1,9%)(Meersalz, Rauch), Knoblauch, Oregano.",
    "category": "Salz",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347896292"
+   ]
   },
   {
    "id": "019a7956-acee-7f98-86b2-4feac2116757",
@@ -476,15 +498,22 @@
    "proteinG": 6.6,
    "carbsG": 36.0,
    "fatG": 3.2,
-   "fiberG": null,
+   "fiberG": 5.95,
    "sugarG": 25.0,
    "saturatedFatG": 0.5,
    "saltG": 34.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ankerkraut.de/products/ruehrei-gewuerz (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 80g im Korkenglas; 180g im Beutel. Zutaten: Meersalz, Paprikagranulat rot, schwarzer Pfeffer, Zwiebel, Petersilie, Chilischrot, Rosmarin, Kurkuma, Knoblauch.",
+   "notes": "Angaben laut https://www.ankerkraut.de/products/ruehrei-gewuerz (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 80g im Korkenglas; 180g im Beutel. Zutaten: Meersalz, Paprikagranulat rot, schwarzer Pfeffer, Zwiebel, Petersilie, Chilischrot, Rosmarin, Kurkuma, Knoblauch. Ergänzt aus Open Food Facts (Code 4260347896827: Ballaststoffe 5,95 g, einfach ungesättigte Fettsäuren 0,37 g, mehrfach ungesättigte Fettsäuren 0,41 g, Stärke 1,96 g).",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347896827",
+    "4260347896834"
+   ],
+   "monoFatG": 0.37,
+   "polyFatG": 0.41,
+   "starchG": 1.96
   },
   {
    "id": "019ae7b0-3eee-7c3b-81c8-f65a03a43c23",
@@ -541,7 +570,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/aglio-e-olio (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 50g im Korkenglas; 120g im Beutel. Zutaten: Knoblauch (36%), Tomatenchips (Tomate, Maisstärke), Paprikagranulat rot, Petersilie, Zwiebel, Oregano, Basilikum.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347890184"
+   ]
   },
   {
    "id": "019a5e9f-84e8-7c28-8250-beb59fa76e1a",
@@ -1377,7 +1409,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/fuer-gemuese (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürze. Gebinde: 200g im Streuer. Zutaten: Meersalz, Zwiebel, Knoblauch, Paprika edelsüß, getrocknete Karotte, schwarzer Pfeffer, Petersilie, Muskatnuss, Oregano, Liebstöckelblätter, Chilischrot.",
    "category": "Gewürze",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347899064"
+   ]
   },
   {
    "id": "019a13a1-1c08-7dbf-8f35-f653bf78fd1f",
@@ -1415,7 +1450,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/enten-gaense-gewuerz (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 75g im Korkenglas; 160g im Beutel. Zutaten: Meersalz, Majoran, Paprika edelsüß, Kümmel, Rosmarin, schwarzer Pfeffer, Zwiebel, Sellerie, Salbei, Liebstöckelblätter, Knoblauch, Orangenschale.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347893857"
+   ]
   },
   {
    "id": "019a8506-96b6-71ff-8679-160bc3545763",
@@ -1548,7 +1586,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/smoking-zeus (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: BBQ-Rubs. Gebinde: 200g im Streuer; 250g im Beutel; 750g im Beutel. Zutaten: Meersalz, Paprika edelsüß, schwarzer Pfeffer, Zwiebel, Knoblauch, Roh-Rohrzucker, Rosmarin, Thymian, Oregano, Majoran, Cumin, Koriandersaat, Chilischrot, Piment.",
    "category": "BBQ-Rubs",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347892461"
+   ]
   },
   {
    "id": "019a77b1-460d-7460-8e5c-ad116b6a9d31",
@@ -1605,7 +1646,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/bunter-pfeffer (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Pfeffer. Gebinde: 70g im Korkenglas; 150g im Beutel; 450g im Beutel. Zutaten: schwarzer Pfeffer, weißer Pfeffer, grüner Pfeffer, Rosa Beeren.",
    "category": "Pfeffer",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347891716"
+   ]
   },
   {
    "id": "019a0d4e-3993-71f4-8e45-8e2be826f6de",
@@ -1757,7 +1801,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/fuer-gefluegel (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürze. Gebinde: 230g im Streuer. Zutaten: Meersalz, Paprika edelsüß, Roh-Rohrzucker, schwarzer Pfeffer, Zwiebel, Knoblauch, Paprika geräuchert (Paprika, Rauch), Senfmehl, Sellerie, Zitronenschale, Lorbeerblätter, Muskatnuss, Cayennepfeffer.",
    "category": "Gewürze",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347899057"
+   ]
   },
   {
    "id": "019a314a-4351-785e-8985-21a7df77c971",
@@ -1776,7 +1823,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/pull-that-piggy (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: BBQ-Rubs. Gebinde: 220g im Streuer; 250g im Beutel; 750g im Beutel. Zutaten: Paprika edelsüß, Meersalz, Rohrohrzucker, Zwiebel, Knoblauch, schwarzer Pfeffer, Cumin, Sellerie, Oregano, Jalapeño geräuchert (Jalapeño, Rauch), Lorbeerblätter.",
    "category": "BBQ-Rubs",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347894557"
+   ]
   },
   {
    "id": "019a83fe-6615-7cc7-8960-92e216c14bb0",
@@ -2061,7 +2111,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/cafe-de-paris (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 65g im Korkenglas; 150g im Beutel. Zutaten: Rohrohrzucker, Petersilie, Meersalz, Knoblauch, Zwiebel, Schnittlauch, Kurkuma, Paprika edelsüß, Basilikum, Majoran, Oregano, Paprikagranulat rot.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4062988841958"
+   ]
   },
   {
    "id": "019a52aa-241c-7d2a-8197-c487bb96e85c",
@@ -2137,7 +2190,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/bbq-butter (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Dip-Mischungen. Gebinde: 100g im Korkenglas. Zutaten: Paprika edelsüß, Meersalz, Rohrohrzucker, Kirschpulver (Maltodextrin, Kirsche, Antioxidationsmittel: Citronensäure), Paprika geräuchert (Paprika, Rauch), Zwiebel, Knoblauch, Senfmehl, schwarzer Pfeffer, Thymian, Jalapeño geräuchert (Jalapeño, Rauch), Sellerie, Cayennepfeffer.",
    "category": "Dip-Mischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347896773"
+   ]
   },
   {
    "id": "019a4a42-af98-73d9-8fb9-b2f90049ebc6",
@@ -2270,7 +2326,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/steakpfeffer-hamburg (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Pfeffer. Gebinde: 80g im Korkenglas; 170g im Streuer; 160g im Beutel. Zutaten: schwarzer Pfeffer (38%), Meersalz, grüner Pfeffer (8%), weißer Pfeffer (8%), Rosa Beeren, Rohrohrzucker, Zwiebel, Knoblauch, Petersilie, Chilischrot, Piment.",
    "category": "Pfeffer",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347890610"
+   ]
   },
   {
    "id": "019aa2fe-0713-73f8-8973-7b6fce1d157b",
@@ -2365,7 +2424,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/tandoori-chicken (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 85g im Korkenglas. Zutaten: Cumin, Paprika edelsüß, Tomatenchips (Tomate, Maisstärke), Meersalz, Koriandersaat, Kurkuma, Knoblauch, Zwiebel, Rohrzucker, Senfmehl, Chilischrot, schwarzer Pfeffer, Piment, Muskatnuss, Kardamom, Nelken, Rote Beete, Lorbeerblätter.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4062988019739"
+   ]
   },
   {
    "id": "019a93c5-7ca2-77b9-8af5-9da29e686035",
@@ -2422,7 +2484,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/chimichurri (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Dip-Mischungen. Gebinde: 45g im Korkenglas; 110g im Beutel. Zutaten: Tomatenchips (Tomate, Maisstärke), Zwiebel, Petersilie, Knoblauch, Chilischrot, Paprikagranulat grün, schwarzer Pfeffer, Basilikum, Oregano, Thymian.",
    "category": "Dip-Mischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347896841"
+   ]
   },
   {
    "id": "019a40c8-713a-7cf2-87ab-0478d9504b97",
@@ -2593,7 +2658,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/gluehwein-gewuerz (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Getränke-Gewürze. Gebinde: 60g im Korkenglas; 150g im Beutel. Zutaten: Zimt, Orangenschale, Zitronenschale, Nelken, Sternanis.",
    "category": "Getränke-Gewürze",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4062988019838"
+   ]
   },
   {
    "id": "019ad050-4819-77b5-8816-1d384ee3a9a0",
@@ -2878,7 +2946,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/bang-boom-bang (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: BBQ-Rubs. Gebinde: 210g im Streuer; 750g im Beutel. Zutaten: Paprika edelsüß, Meersalz, Roh-Rohrzucker, Knoblauch, Senfmehl, Chilischrot, schwarzer Pfeffer, Zwiebel, Rauchsalz (Meersalz, Rauch), Sellerie, Thymian, Birds Eye Chili.",
    "category": "BBQ-Rubs",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347894526"
+   ]
   },
   {
    "id": "019ac67d-dbea-79df-8918-deb5667b5163",
@@ -3258,7 +3329,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/bratreis (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 95g im Korkenglas. Zutaten: Meersalz, Zwiebel, Knoblauch, Paprikagranulat grün, Paprikagranulat rot, Lauch, Kubebenpfeffer, Limettenpulver (Maltodextrin, Limette), Zitronengras, Shiitake, Koriandersaat, Sternanis.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4062988019814"
+   ]
   },
   {
    "id": "019abbe7-b10f-7cc0-88bd-cdb65aaa8339",
@@ -3486,7 +3560,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/burger-spice (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürze. Gebinde: 230g im Streuer. Zutaten: Meersalz, Zwiebel, Paprika edelsüß, Knoblauch, schwarzer Pfeffer, Chilischrot.",
    "category": "Gewürze",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4062988019821"
+   ]
   },
   {
    "id": "019a72a5-fcb9-7d4c-8349-728021c85f9b",
@@ -4455,7 +4532,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/pasta-bambini (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 80g im Korkenglas. Zutaten: Tomatenchips (Tomate, Maisstärke), Meersalz, Rauchsalz (Meersalz, Rauch), Oregano, Knoblauch, schwarzer Pfeffer, Zitronenschale.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4062988008146"
+   ]
   },
   {
    "id": "019a5f1b-4292-7430-8763-b6edce71d4d9",
@@ -5614,7 +5694,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/taco-burrito (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 190g im Streuer. Zutaten: Meersalz, Zwiebel, Paprikagranulat rot, Knoblauch, Chilischrot, Jalapeño geräuchert (Jalapeño, Rauch), Paprika edelsüß, Oregano, Cumin, schwarzer Pfeffer, Paprika geräuchert (Paprika, Rauch).",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260547990592"
+   ]
   },
   {
    "id": "019a20f7-753a-721f-82fc-ac88324f8cbd",
@@ -6727,15 +6810,18 @@
    "proteinG": 9.7,
    "carbsG": 49.0,
    "fatG": 3.3,
-   "fiberG": null,
+   "fiberG": 21.69,
    "sugarG": 47.0,
    "saturatedFatG": 0.7,
    "saltG": 0.13,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ankerkraut.de/products/bio-pfeffer-symphonie (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürze. Gebinde: 70g im Korkenglas. Zutaten: schwarzer Pfeffer*, grüner Pfeffer*, weißer Pfeffer*, Rosa Beeren*, Piment**aus biologischem Anbau.",
+   "notes": "Angaben laut https://www.ankerkraut.de/products/bio-pfeffer-symphonie (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürze. Gebinde: 70g im Korkenglas. Zutaten: schwarzer Pfeffer*, grüner Pfeffer*, weißer Pfeffer*, Rosa Beeren*, Piment**aus biologischem Anbau. Ergänzt aus Open Food Facts (Code 4260347890634: Ballaststoffe 21,69 g).",
    "category": "Gewürze",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347890634"
+   ]
   },
   {
    "id": "019a03c1-4bb7-78d2-89ee-77d70a915d21",

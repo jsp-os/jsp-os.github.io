@@ -5,7 +5,7 @@
   "key": "gewuerze-der-welt",
   "manufacturer": "Gewürze der Welt",
   "title": "Gewürze der Welt – Gewürze, Kräuter, Mischungen, Pfeffer, Salz, Chili, Curry",
-  "version": "2026.12.12",
+  "version": "2026.12.13.1",
   "source": "https://www.gewuerze-der-welt.net/",
   "description": "Gewürzsortiment von www.gewuerze-der-welt.net (Stand 12.12.2026) → Lebensmitteldatenbank, je Produkt mit Rubrik, Zutaten und Ursprungsland. Nährwerte je 100 g aus den Pflichtangaben, wo die Seite sie nennt."
  },
@@ -465,7 +465,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.gewuerze-der-welt.net/amerika/mole (Stand 12.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 100 g. Ursprungsland: Deutschland. Allergene: Schalenfrüchte, Sesam. Zutaten: Kakaobohnen, geröstete MANDELN, geröstete Pinienkerne, gerösteter SESAM, Tomatenflocken, Chili (Ancho und Jalapeno), Roh-Rohrzucker, Kreuzkümmel, Koriandersaat, Tellicherry-Pfeffer, Cassia-Zimt, Knoblauch, Tonkabohne, Nelke, Anis.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260439899460"
+   ]
   },
   {
    "id": "019b19a7-46a7-7851-8f9f-2a454ed6e0e2",
@@ -5348,7 +5351,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.gewuerze-der-welt.net/orient/zhoug (Stand 12.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 80 g. Ursprungsland: Deutschland. Zutaten: Kreuzkümmel, Kardamom, Koriandersaat, Knoblauch, Korianderblätter, Petersilie, Zitronenschale, Chili Jalapeno grün, ORANGENFRUCHTPULVER (Orangen, Maltodextrin), Tellicherry, Salz.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260439899767"
+   ]
   },
   {
    "id": "019b481d-2df4-7224-84ac-6ca7537162af",

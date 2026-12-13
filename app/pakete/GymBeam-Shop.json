@@ -5,7 +5,7 @@
   "key": "gymbeam-shop",
   "manufacturer": "GymBeam",
   "title": "GymBeam-Shop – Lebensmittel, Protein und Sportnahrung (viele Marken)",
-  "version": "2026.11.26",
+  "version": "2026.12.13.2",
   "source": "https://gymbeam.at",
   "description": "Lebensmittel, Protein und Sportnahrung laut gymbeam.at, alle Marken des Shops (u. a. GymBeam, Olimp, NOW Foods, Optimum Nutrition), je Sorte ein Eintrag. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -2822,7 +2822,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://gymbeam.at/bio-banana-flour-vanavita.html (Stand 05.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "8586022217302"
+   ]
   },
   {
    "id": "019a8bb8-7130-7c0e-8cc9-280efc01945f",
@@ -14645,7 +14648,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://gymbeam.at/nuss-nougat-creme-xucker.html (Stand 05.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260248062000"
+   ]
   },
   {
    "id": "019addd5-9220-7d58-8ae6-ffd3617b400e",
@@ -20750,7 +20756,10 @@
    "portionName": "Portion",
    "portionAmount": 55.0,
    "notes": "Angaben laut https://gymbeam.at/vegan-protein-bar-barebells.html (Stand 05.11.2026), Sorte Chocolate Dough; Werte je 100 g. Portion laut Tabelle: pro 55 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7340001804553"
+   ]
   },
   {
    "id": "019a0a83-57c4-7ca8-8cbc-16a9d76597ca",

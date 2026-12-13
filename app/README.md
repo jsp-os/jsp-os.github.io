@@ -4150,3 +4150,14 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Neuer Name „Jumyō Stark Prinzip“ (kurz „JSP OS“) mit neuem Logo; technische Kennungen (Speicher-Schlüssel,
   Dateiformate, Ordner `lifespan`) bleiben, Rückgabedateien heißen `JSP-OS-Handy-…`, alte `LIFESPAN-Handy-…` werden
   weiter gelesen.
+
+## Version 1.303.1 (13.12.2026): Strichcodes aus Herstellerpaketen, Herkunft Open Food Facts (wie PC 1.0.364)
+
+- Herstellerpakete dürfen je Lebensmittel `barcodes` (EAN/GTIN) mitbringen. `vendor.planInstall` übernimmt gültige
+  Codes, die noch keinem Lebensmittel gehören (PC-Katalog und Handy, `ctx.barcodes`), `applyInstall` legt sie in
+  `local.barcodes` ab (`sent: true`, `pkg`): Scanner und Suche finden das Paketprodukt am Strichcode; der PC merkt
+  sich die Codes beim Installieren des Pakets selbst.
+- Ergänzen einer neuen Paketversion hängt „Ergänzt aus Open Food Facts (Code …: …).“ an die Notiz an, wenn er fehlt.
+- Hintergrund: Doppelte Produkte aus Open Food Facts wurden mit den Paketen zusammengeführt (fehlende Nährwerte im
+  Paket ergänzt, Pakete 2026.12.13.1) und stehen nicht mehr in der Open-Food-Facts-Liste (Skript 56, Ausnahmeliste).
+- Tests: `vendor.test.mjs` (Strichcodes und Herkunftssatz).

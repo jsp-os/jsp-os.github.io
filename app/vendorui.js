@@ -123,6 +123,8 @@ function plan(pkg) {
     complete: true,
     fields: db.nutrientFields,
     installed: local?.row ?? pcRow ?? null,
+    // schon vergebene Strichcodes (PC und Handy) – das Paket überschreibt keine Zuordnung (1.303.1)
+    barcodes: { ...(S.catalog?.nutrition?.barcodes ?? {}), ...Object.fromEntries(Object.entries(S.food.local.barcodes ?? {}).map(([c, b]) => [c, b.foodId])) },
     uuid: X.uuid,
     now: new Date(),
   });

@@ -5,7 +5,7 @@
   "key": "sinob",
   "manufacturer": "#sinob",
   "title": "#sinob – Lebensmittel und Supplements",
-  "version": "2026.11.26",
+  "version": "2026.12.13.1",
   "source": "https://sinob.de",
   "description": "Produkte laut sinob.de, je Sorte ein Eintrag. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -1498,7 +1498,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://sinob.de/products/honest-whey?variant=46753497579801 (Stand 12.11.2026), Sorte Bienenstich; Werte je 100 g. Portion laut Tabelle: Pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260446282828"
+   ]
   },
   {
    "id": "019ad0dc-a0de-7084-84a1-dd2c2b107575",
@@ -1624,7 +1627,11 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://sinob.de/products/honest-whey?variant=55767430922623 (Stand 12.11.2026), Sorte Franzbrötchen; Werte je 100 g. Portion laut Tabelle: Pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260446282040",
+    "4260446282934"
+   ]
   },
   {
    "id": "019ad950-8dd7-78e2-8492-9b0a5515357c",
@@ -1768,7 +1775,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://sinob.de/products/honest-whey?variant=46753496891673 (Stand 12.11.2026), Sorte Schokolade Banane; Werte je 100 g. Portion laut Tabelle: Pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260446282767"
+   ]
   },
   {
    "id": "019a204c-bca9-791b-8499-bb26b8a3db8e",
@@ -1786,7 +1796,11 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://sinob.de/products/honest-whey?variant=46753496793369 (Stand 12.11.2026), Sorte Schokolade Sahne; Werte je 100 g. Portion laut Tabelle: Pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260446282736",
+    "4260446283191"
+   ]
   },
   {
    "id": "019a1d4d-2f92-7dbb-88d1-7e85ef2f706b",
@@ -1822,7 +1836,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://sinob.de/products/honest-whey?variant=46753494204697 (Stand 12.11.2026), Sorte Spekulatius; Werte je 100 g. Portion laut Tabelle: Pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260446283214"
+   ]
   },
   {
    "id": "019aac21-7227-7b18-8d99-a81498fc5682",
@@ -1840,7 +1857,12 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://sinob.de/products/honest-whey?variant=46753497612569 (Stand 12.11.2026), Sorte Triple Chocolate Shock; Werte je 100 g. Portion laut Tabelle: Pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260446280749",
+    "4260446283221",
+    "4260446283504"
+   ]
   },
   {
    "id": "019a1da2-4486-78ef-8afa-ab472ebd67de",

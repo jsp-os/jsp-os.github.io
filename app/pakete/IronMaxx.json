@@ -5,7 +5,7 @@
   "key": "ironmaxx",
   "manufacturer": "IronMaxx",
   "title": "IronMaxx – Lebensmittel und Supplements",
-  "version": "2026.11.26",
+  "version": "2026.12.13.2",
   "source": "https://www.ironmaxx.de",
   "description": "Produkte von IronMaxx laut ironmaxx.de, je Sorte ein Eintrag. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -448,7 +448,10 @@
    "portionName": "Portion",
    "portionAmount": 25.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/100-casein-protein-cookies-cream-2000g (Stand 12.11.2026), Sorte Cookies & Cream; Werte je 100 g. Portion laut Tabelle: Pro 25g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260196294904"
+   ]
   },
   {
    "id": "019ac08e-14a1-700f-8e5a-2c2c4cbd7373",
@@ -697,13 +700,13 @@
    "proteinG": 77.0,
    "carbsG": 1.5,
    "fatG": 8.2,
-   "fiberG": null,
-   "sugarG": null,
+   "fiberG": 0.0,
+   "sugarG": 0.5,
    "saturatedFatG": 2.0,
    "saltG": 2.36,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Angaben laut https://www.ironmaxx.de/products/vegan-protein-zero-buttermilk-lemon (Stand 12.11.2026), Sorte Buttermilk Lemon; Werte je 100 g. Portion laut Tabelle: pro Portion (30g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.ironmaxx.de/products/vegan-protein-zero-buttermilk-lemon (Stand 12.11.2026), Sorte Buttermilk Lemon; Werte je 100 g. Portion laut Tabelle: pro Portion (30g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Ergänzt aus Open Food Facts (Code 4260648133065: Ballaststoffe 0 g, Zucker 0,5 g).",
    "archived": false,
    "aminos": {
     "alanine": 3.324,
@@ -724,7 +727,10 @@
     "tryptophan": 0.773,
     "tyrosine": 2.937,
     "valine": 4.02
-   }
+   },
+   "barcodes": [
+    "4260648133065"
+   ]
   },
   {
    "id": "019af6da-1050-7f4b-86d1-8e6374d1b01f",
@@ -926,12 +932,12 @@
    "carbsG": 5.7,
    "fatG": 8.0,
    "fiberG": null,
-   "sugarG": null,
+   "sugarG": 0.5,
    "saturatedFatG": 2.1,
    "saltG": 2.3,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Angaben laut https://www.ironmaxx.de/products/vegan-protein-zero-dunkle-schokolade (Stand 12.11.2026), Sorte Dark Chocolate; Werte je 100 g. Portion laut Tabelle: pro Portion (30g). Aminosäuren laut Produktseite je 100 g (zusammen rund 100 g, daher als je 100 g Protein gelesen), umgerechnet mit 72 g Protein (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.ironmaxx.de/products/vegan-protein-zero-dunkle-schokolade (Stand 12.11.2026), Sorte Dark Chocolate; Werte je 100 g. Portion laut Tabelle: pro Portion (30g). Aminosäuren laut Produktseite je 100 g (zusammen rund 100 g, daher als je 100 g Protein gelesen), umgerechnet mit 72 g Protein (ergänzt 26.11.2026). Ergänzt aus Open Food Facts (Code 4260648134604: Zucker 0,5 g).",
    "archived": false,
    "aminos": {
     "alanine": 2.416,
@@ -952,7 +958,10 @@
     "tryptophan": 0.688,
     "tyrosine": 2.292,
     "valine": 2.663
-   }
+   },
+   "barcodes": [
+    "4260648134604"
+   ]
   },
   {
    "id": "019ab329-1d37-7992-8168-6183f825d936",
@@ -1028,7 +1037,10 @@
     "tryptophan": 0.701,
     "tyrosine": 2.664,
     "valine": 3.645
-   }
+   },
+   "barcodes": [
+    "4260648135984"
+   ]
   },
   {
    "id": "019aea5b-006f-7f6a-8c54-2c18b93df217",
@@ -1142,7 +1154,10 @@
     "tryptophan": 0.586,
     "tyrosine": 0.352,
     "valine": 6.905
-   }
+   },
+   "barcodes": [
+    "4260648134611"
+   ]
   },
   {
    "id": "019acc76-a85f-7fc0-807b-8fed61157278",
@@ -1522,7 +1537,10 @@
     "tryptophan": 1.425,
     "tyrosine": 2.175,
     "valine": 4.2
-   }
+   },
+   "barcodes": [
+    "4260648134048"
+   ]
   },
   {
    "id": "019ae00e-be85-724a-845f-c3da662a2de3",
@@ -1650,7 +1668,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/100-whey-protein-30g-probe-cookies-cream-im-10er-tray (Stand 12.11.2026), Sorte Cookies & Cream; Werte je 100 g. Portion laut Tabelle: pro 30g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260426831206"
+   ]
   },
   {
    "id": "019ab73f-f388-7cfe-8bb3-a38e5ee2e975",
@@ -1668,7 +1689,10 @@
    "portionName": "Portion",
    "portionAmount": 50.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/100-whey-protein-dose-cookies-cream-2350g (Stand 12.11.2026), Sorte Cookies and Cream; Werte je 100 g. Portion laut Tabelle: Pro 50g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260196292238"
+   ]
   },
   {
    "id": "019af0dc-e440-7b33-8233-70fa7b0958ee",
@@ -1818,7 +1842,10 @@
     "tryptophan": 1.262,
     "tyrosine": 2.243,
     "valine": 3.996
-   }
+   },
+   "barcodes": [
+    "4260648135977"
+   ]
   },
   {
    "id": "019a2e2e-f773-7163-84ac-ea20e0072294",
@@ -1912,7 +1939,10 @@
     "tryptophan": 1.386,
     "tyrosine": 3.311,
     "valine": 4.081
-   }
+   },
+   "barcodes": [
+    "4260196292252"
+   ]
   },
   {
    "id": "019a755d-1963-7e32-8a48-8284f5ecf76d",
@@ -2534,7 +2564,10 @@
     "tryptophan": 1.347,
     "tyrosine": 2.269,
     "valine": 4.041
-   }
+   },
+   "barcodes": [
+    "4260648139630"
+   ]
   },
   {
    "id": "019a62d5-7614-7701-8aad-7071633ed729",
@@ -2684,7 +2717,10 @@
     "tryptophan": 1.315,
     "tyrosine": 2.275,
     "valine": 4.053
-   }
+   },
+   "barcodes": [
+    "4260639152686"
+   ]
   },
   {
    "id": "019a1b92-ef83-7338-8ab4-2abd9c971af8",
@@ -3610,12 +3646,12 @@
    "carbsG": 1.8,
    "fatG": 0.0,
    "fiberG": null,
-   "sugarG": null,
+   "sugarG": 0.5,
    "saturatedFatG": null,
    "saltG": 0.07,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Angaben laut https://www.ironmaxx.de/products/clear-whey-isolate-zero-400g-dose-grapefruit (Stand 12.11.2026), Sorte Grapefruit; Werte je 100 g. Portion laut Tabelle: Pro 30g. Als 0 eingetragen (Seite: „kleiner als“): Fette <0,5 g. Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.ironmaxx.de/products/clear-whey-isolate-zero-400g-dose-grapefruit (Stand 12.11.2026), Sorte Grapefruit; Werte je 100 g. Portion laut Tabelle: Pro 30g. Als 0 eingetragen (Seite: „kleiner als“): Fette <0,5 g. Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Ergänzt aus Open Food Facts (Code 0622356243391: Zucker 0,5 g).",
    "archived": false,
    "aminos": {
     "alanine": 4.272,
@@ -3953,11 +3989,11 @@
    "fatG": 0.2,
    "fiberG": null,
    "sugarG": 0.9,
-   "saturatedFatG": null,
+   "saturatedFatG": 0.1,
    "saltG": 0.07,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Angaben laut https://www.ironmaxx.de/products/clear-whey-isolate-zero-400g-watermelon (Stand 12.11.2026), Sorte Watermelon; Werte je 100 g. Portion laut Tabelle: Pro 30 g. Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.ironmaxx.de/products/clear-whey-isolate-zero-400g-watermelon (Stand 12.11.2026), Sorte Watermelon; Werte je 100 g. Portion laut Tabelle: Pro 30 g. Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Ergänzt aus Open Food Facts (Code 0622356243391: gesättigte Fettsäuren 0,1 g).",
    "archived": false,
    "aminos": {
     "alanine": 4.388,
@@ -4142,7 +4178,10 @@
    "portionName": "Portion",
    "portionAmount": 50.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/fitness-muesli-2000g-cookies-and-cream (Stand 12.11.2026), Sorte Cookies & Cream; Werte je 100 g. Portion laut Tabelle: pro 50 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648132310"
+   ]
   },
   {
    "id": "019afc96-39e3-71fa-850e-16e55fda213a",
@@ -4268,7 +4307,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ironmaxx.de/products/high-protein-kartoffel-chips-60g-salz-essig (Stand 12.11.2026), Sorte Salt & Vinegar; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648136509"
+   ]
   },
   {
    "id": "019a661a-a528-71fe-8a10-217aea177c92",
@@ -4286,7 +4328,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ironmaxx.de/products/high-protein-kartoffel-chips-60g-meersalz (Stand 12.11.2026), Sorte Sea Salt; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648136493"
+   ]
   },
   {
    "id": "019a2fe8-00ab-7126-894c-d348bf8272ab",
@@ -4304,7 +4349,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ironmaxx.de/products/high-protein-potato-chips-50g-sour-cream-onion (Stand 12.11.2026), Sorte Sour Cream & Onion; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648135939"
+   ]
   },
   {
    "id": "019a8b88-9a1a-75b0-80d3-051fedf68e3a",
@@ -4396,7 +4444,10 @@
     "tryptophan": 1.091,
     "tyrosine": 2.387,
     "valine": 3.754
-   }
+   },
+   "barcodes": [
+    "4255900400443"
+   ]
   },
   {
    "id": "019a1010-376e-7544-8c92-68f4f75cc080",
@@ -4434,7 +4485,10 @@
     "tryptophan": 1.091,
     "tyrosine": 2.387,
     "valine": 3.754
-   }
+   },
+   "barcodes": [
+    "4255900400450"
+   ]
   },
   {
    "id": "019a67c5-11d0-7327-8b21-7121e699cbf2",
@@ -4816,7 +4870,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/light-sauce-285ml-burger-sauce (Stand 12.11.2026), Sorte Burger Sauce; Werte je 100 g. Portion laut Tabelle: Pro Portion (15 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255900401419"
+   ]
   },
   {
    "id": "019a5f3d-6180-76a3-84e0-27e22d38c3ba",
@@ -4834,7 +4891,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/light-sauce-285ml-honey-mustard (Stand 12.11.2026), Sorte Honey Mustard; Werte je 100 g. Portion laut Tabelle: Pro Portion (15 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255900401402"
+   ]
   },
   {
    "id": "019a6b3b-84a9-7517-857f-095a1fa24026",
@@ -4852,7 +4912,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/light-sauce-285ml-smoky-bbq (Stand 12.11.2026), Sorte Smoky BBQ; Werte je 100 g. Portion laut Tabelle: Pro Portion (15 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255900401426"
+   ]
   },
   {
    "id": "019a37a2-4b3c-7342-80c0-7be9bc30bed2",
@@ -5304,7 +5367,10 @@
     "tryptophan": 0.809,
     "tyrosine": 2.646,
     "valine": 3.234
-   }
+   },
+   "barcodes": [
+    "4260648138411"
+   ]
   },
   {
    "id": "019a4f80-16b9-7b27-88e8-5ff9caf38b58",
@@ -6258,7 +6324,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ironmaxx.de/products/protein-chips-oriental (Stand 12.11.2026), Sorte Oriental; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648132587"
+   ]
   },
   {
    "id": "019a06e1-1ddf-7420-8a89-ebddbd15f710",
@@ -6361,12 +6430,15 @@
    "fatG": 7.5,
    "fiberG": null,
    "sugarG": 1.6,
-   "saturatedFatG": null,
+   "saturatedFatG": 0.6,
    "saltG": 1.3,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ironmaxx.de/products/protein-cracker-100g-pizza (Stand 12.11.2026), Sorte Pizza; Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ironmaxx.de/products/protein-cracker-100g-pizza (Stand 12.11.2026), Sorte Pizza; Werte je 100 g. Ergänzt aus Open Food Facts (Code 4260648135076: gesättigte Fettsäuren 0,6 g).",
+   "archived": false,
+   "barcodes": [
+    "4260648135076"
+   ]
   },
   {
    "id": "019a944a-f96f-7738-8b77-8b47b9d0b5a0",
@@ -6469,12 +6541,15 @@
    "fatG": 19.0,
    "fiberG": 9.9,
    "sugarG": 5.6,
-   "saturatedFatG": null,
+   "saturatedFatG": 3.2,
    "saltG": 1.1,
    "portionName": "Portion",
    "portionAmount": 50.0,
-   "notes": "Angaben laut https://www.ironmaxx.de/products/protein-muesli-banane-550g (Stand 12.11.2026), Sorte Banane; Werte je 100 g. Portion laut Tabelle: Pro 50g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ironmaxx.de/products/protein-muesli-banane-550g (Stand 12.11.2026), Sorte Banane; Werte je 100 g. Portion laut Tabelle: Pro 50g. Ergänzt aus Open Food Facts (Code 4260426830339: gesättigte Fettsäuren 3,2 g).",
+   "archived": false,
+   "barcodes": [
+    "4260426830339"
+   ]
   },
   {
    "id": "019a5948-8e68-7c9d-8861-73ef5687a4bd",
@@ -6618,7 +6693,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ironmaxx.de/products/protein-tortillas-barbecue-style (Stand 12.11.2026), Sorte Barbecue Style; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648133874"
+   ]
   },
   {
    "id": "019a0d3b-d3d5-70da-8cc9-f85c7ae0b4b3",
@@ -6654,7 +6732,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ironmaxx.de/products/protein-tortillas-vegan-kaese-geschmack (Stand 12.11.2026), Sorte Vegan Cheese Style; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648133881"
+   ]
   },
   {
    "id": "019ae39c-3027-774a-8e11-1dffc794bbdb",
@@ -7342,7 +7423,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ironmaxx.de/products/wafix-24x39g-tray-white-peanut-caramel (Stand 12.11.2026), Sorte White Peanut Caramel; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648139166"
+   ]
   },
   {
    "id": "019af4aa-0eab-76f8-87a3-73dbd8fab39b",

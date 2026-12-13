@@ -5,7 +5,7 @@
   "key": "sweets",
   "manufacturer": "Sweets",
   "title": "Sweets – Fruchtgummi, Schokolade, Waffeln und Pralinen",
-  "version": "2026.11.25",
+  "version": "2026.12.13.2",
   "source": "hitschies.de, ritter-sport.com/de, haribo.com/de-at, lindt.at, milka.com/at, manner.com/de-at, laderach.com/eu-de",
   "description": "Süßwaren mehrerer Hersteller in einem Paket (Stand 25.11.2026): Hitschies, Ritter Sport, HARIBO, MAOAM, Lindt, Milka, Manner und Läderach → Lebensmitteldatenbank (je 100 g bzw. 100 ml). Nur Werte aus den Nährwertangaben der Produktseiten; Hersteller steht als Marke am Lebensmittel."
  },
@@ -225,7 +225,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.hitschies.de/products/saure-drachenzungen-konfetti (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4003840008379"
+   ]
   },
   {
    "id": "019a9f18-2b61-7610-81e6-86a8e5df0657",
@@ -531,7 +534,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.hitschies.de/products/saure-drachenzungen-brizzl-balle (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4003840003800"
+   ]
   },
   {
    "id": "019a7df2-8c7e-7473-82f2-5984a6abaa12",
@@ -621,7 +627,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.hitschies.de/products/hitschies-berry-mix (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4100250006312"
+   ]
   },
   {
    "id": "019a6384-cde2-7800-80e2-515972bf4c0c",
@@ -675,7 +684,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.hitschies.de/products/saure-drachenzungen-brizzl-brause-kirsche-0-25l (Stand 25.11.2026); Werte je 100 ml. Seite schreibt „pro 100 g“; Getränk, als je 100 ml übernommen.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4003840001837"
+   ]
   },
   {
    "id": "019aaf04-ef1a-7f3e-8e17-eb39a5654ae7",
@@ -819,7 +831,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.hitschies.de/products/saure-drachenzungen-wassereis (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4003840003992",
+    "4003840004005"
+   ]
   },
   {
    "id": "019ab5d3-9978-765b-8d33-128283eee361",
@@ -884,14 +900,17 @@
    "proteinG": 2.2,
    "carbsG": 81.0,
    "fatG": 2.1,
-   "fiberG": null,
+   "fiberG": 18.0,
    "sugarG": 63.0,
    "saturatedFatG": 1.2,
    "saltG": 0.07,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.hitschies.de/products/saure-drachenzungen (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.hitschies.de/products/saure-drachenzungen (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4007840008643: Ballaststoffe 18 g).",
+   "archived": false,
+   "barcodes": [
+    "4007840008643"
+   ]
   },
   {
    "id": "019a421c-c67f-7bba-8407-269706571c2f",
@@ -909,7 +928,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.hitschies.de/products/saure-drachenzungen-blau (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4003840008751"
+   ]
   },
   {
    "id": "019adc1b-fa39-7ea6-8fe6-2090a104f45c",
@@ -1154,14 +1176,25 @@
    "proteinG": 6.9,
    "carbsG": 77.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 46.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.07,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/goldbaeren (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; Salz laut Seite „< 0,07 g“; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen).",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/goldbaeren (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; Salz laut Seite „< 0,07 g“; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen). Ergänzt aus Open Food Facts (Code 9002975302838: Ballaststoffe 0 g, Salz 0,07 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686028636",
+    "4001686300404",
+    "4001686300718",
+    "4001686307779",
+    "4001686307885",
+    "4001686322840",
+    "4001686335772",
+    "4001686387207",
+    "9002975302838"
+   ]
   },
   {
    "id": "019a55e6-beb6-7a4f-8d05-4c08c65452dd",
@@ -1215,7 +1248,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/pico-balla-sauer (Stand 25.11.2026); Werte je 100 g. Eiweiß laut Seite „< 0,5 g“, eingetragen als 0.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686013960"
+   ]
   },
   {
    "id": "019aa528-1592-77b4-88af-0049fd6524a8",
@@ -1232,8 +1268,12 @@
    "saltG": 0.15,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/haribo-crazy-crunchies (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/haribo-crazy-crunchies (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“. Ergänzt aus Open Food Facts (Code 4001686023846: Trans-Fettsäuren 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686023846"
+   ],
+   "transFatG": 0.0
   },
   {
    "id": "019afe0e-836a-79cf-8c3f-78beffc2e28c",
@@ -1341,7 +1381,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/super-wummis (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; Eiweiß laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686013908"
+   ]
   },
   {
    "id": "019ad03b-0f17-7ff6-80a3-d70e338d39eb",
@@ -1377,7 +1420,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/balla-balla (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686013892",
+    "4001686102947"
+   ]
   },
   {
    "id": "019a7f26-a7d2-7d14-85d0-bede149bbf91",
@@ -1395,7 +1442,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/pixel (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686030042"
+   ]
   },
   {
    "id": "019ad436-220c-7304-8e6b-994378254617",
@@ -1413,7 +1463,12 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/goldbaeren-die-sauren (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686014851",
+    "4001686327487",
+    "50345793"
+   ]
   },
   {
    "id": "019a8bb3-6087-7759-8e1e-4b6241d1eb9d",
@@ -1431,7 +1486,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/sauer-brenner (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686327753",
+    "9002975002516"
+   ]
   },
   {
    "id": "019a2186-69de-7cf2-839a-22bd7a1d0e0a",
@@ -1449,7 +1508,12 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/pasta-basta (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686023457",
+    "4001686023464",
+    "4001686103012"
+   ]
   },
   {
    "id": "019acc5b-faea-70ce-8560-e7b95aa04bac",
@@ -1496,14 +1560,26 @@
    "proteinG": 4.9,
    "carbsG": 77.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 58.0,
    "saturatedFatG": null,
    "saltG": 0.07,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/tropifrutti (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen).",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/tropifrutti (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen). Ergänzt aus Open Food Facts (Code 4001686368930: Ballaststoffe 0 g, Stärke 0,62 g).",
+   "archived": false,
+   "barcodes": [
+    "0041600335864",
+    "4001686011263",
+    "4001686335864",
+    "4001686367131",
+    "4001686368145",
+    "4001686368473",
+    "4001686368930",
+    "9002975367349",
+    "9002975367677"
+   ],
+   "starchG": 0.62
   },
   {
    "id": "019a2742-d6a3-7b8a-8aac-516c5a26c144",
@@ -1514,14 +1590,23 @@
    "proteinG": 6.3,
    "carbsG": 76.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.1,
    "sugarG": 45.0,
    "saturatedFatG": null,
    "saltG": 0.08,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/happy-cola (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/happy-cola (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“. Ergänzt aus Open Food Facts (Code 4001686323366: Ballaststoffe 0,1 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686016473",
+    "4001686323366",
+    "4001686327517",
+    "4001686396162",
+    "9002975003124",
+    "9002975319515",
+    "9002975323321"
+   ]
   },
   {
    "id": "019aa3d0-c29d-74ee-8365-6f94d6685f11",
@@ -1557,7 +1642,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/herzbeben (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686387788"
+   ]
   },
   {
    "id": "019ad9f0-ffdf-7307-81ae-67df13897805",
@@ -1575,7 +1663,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/fruitmania-joghurt (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686392645"
+   ]
   },
   {
    "id": "019a2550-41ac-7f40-8b2b-6fbf1de91330",
@@ -1586,14 +1677,18 @@
    "proteinG": 4.5,
    "carbsG": 82.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 63.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/pfirsiche (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Eiweiß laut Seite „< 4,5 g“, eingetragen als 4,5 g (Obergrenze); Salz laut Seite „< 0,03 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/pfirsiche (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Eiweiß laut Seite „< 4,5 g“, eingetragen als 4,5 g (Obergrenze); Salz laut Seite „< 0,03 g“. Ergänzt aus Open Food Facts (Code 4001686381984: Ballaststoffe 0 g, Salz 0,03 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686327579",
+    "4001686381984"
+   ]
   },
   {
    "id": "019add3e-dbd9-7d6b-8637-89ec6fc0da1c",
@@ -1604,14 +1699,24 @@
    "proteinG": 6.6,
    "carbsG": 77.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 47.0,
-   "saturatedFatG": null,
-   "saltG": null,
+   "saturatedFatG": 0.0,
+   "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/starmix (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,03 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/starmix (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,03 g“. Ergänzt aus Open Food Facts (Code 4001686357668: Ballaststoffe 0 g, gesättigte Fettsäuren 0 g, Salz 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686012765",
+    "4001686322932",
+    "4001686357668",
+    "4001686723241",
+    "4001686726013",
+    "9002975376266",
+    "9002975376464",
+    "9002975727655"
+   ]
   },
   {
    "id": "019a7f0e-75b3-7f8c-8a21-db014052cf48",
@@ -1622,14 +1727,21 @@
    "proteinG": 6.9,
    "carbsG": 77.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 46.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.07,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/happy-cherries (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; Eiweiß laut Seite „< 6,9 g“, eingetragen als 6,9 g (Obergrenze); Salz laut Seite „< 0,07 g“; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen).",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/happy-cherries (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; Eiweiß laut Seite „< 6,9 g“, eingetragen als 6,9 g (Obergrenze); Salz laut Seite „< 0,07 g“; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen). Ergänzt aus Open Food Facts (Code 4001686310687: Ballaststoffe 0 g, Salz 0,07 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686017579",
+    "4001686310687",
+    "4001686310724",
+    "4001686322871",
+    "5002986310505"
+   ]
   },
   {
    "id": "019af563-e859-72fd-8ad4-621cf70422e6",
@@ -1658,14 +1770,19 @@
    "proteinG": 5.8,
    "carbsG": 80.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 1.0,
    "sugarG": 53.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/quaxi (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,08 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/quaxi (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,08 g“. Ergänzt aus Open Food Facts (Code 4001686005361: Ballaststoffe 1 g, Salz 0,02 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686005361",
+    "4001686472521",
+    "9002975472524"
+   ]
   },
   {
    "id": "019a6049-e7fb-7565-842d-9c6f8da854d5",
@@ -1676,14 +1793,24 @@
    "proteinG": 4.3,
    "carbsG": 79.0,
    "fatG": 2.2,
-   "fiberG": null,
+   "fiberG": 0.42,
    "sugarG": 55.0,
    "saturatedFatG": 1.4,
-   "saltG": null,
+   "saltG": 0.26,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/color-rado (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 2,2 g“, eingetragen als 2,2 g (Obergrenze); Eiweiß laut Seite „< 4,3 g“, eingetragen als 4,3 g (Obergrenze); Salz laut Seite „< 0,26 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/color-rado (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 2,2 g“, eingetragen als 2,2 g (Obergrenze); Eiweiß laut Seite „< 4,3 g“, eingetragen als 4,3 g (Obergrenze); Salz laut Seite „< 0,26 g“. Ergänzt aus Open Food Facts (Code 4001686721407: Ballaststoffe 0,42 g, Salz 0,26 g, Stärke 4,2 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686001301",
+    "4001686011249",
+    "4001686335802",
+    "4001686720783",
+    "4001686721407",
+    "4001686721445",
+    "4001686725504"
+   ],
+   "starchG": 4.2
   },
   {
    "id": "019a7f34-fd07-74a5-8cec-e857cdae987b",
@@ -1712,14 +1839,27 @@
    "proteinG": 1.7,
    "carbsG": 82.0,
    "fatG": 4.9,
-   "fiberG": null,
+   "fiberG": 0.86,
    "sugarG": 61.0,
    "saturatedFatG": 3.4,
-   "saltG": null,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/pico-balla (Stand 25.11.2026); Werte je 100 g. Salz laut Seite „< 0,2 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/pico-balla (Stand 25.11.2026); Werte je 100 g. Salz laut Seite „< 0,2 g“. Ergänzt aus Open Food Facts (Code 8426617106201: Ballaststoffe 0,86 g, Salz 0,01 g, Stärke 12,31 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686008447",
+    "4001686008461",
+    "4001686017913",
+    "4001686115190",
+    "4001686115220",
+    "4001686120132",
+    "4001686335390",
+    "8426617106201",
+    "8426617119584",
+    "8426617119713"
+   ],
+   "starchG": 12.31
   },
   {
    "id": "019a015e-09f8-7c94-84e0-0e7630b264aa",
@@ -1755,7 +1895,13 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/miami-sauer (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686009765",
+    "4001686013946",
+    "4001686120378",
+    "8426617119355"
+   ]
   },
   {
    "id": "019a82e3-06f5-7054-80af-9f077d85f8f2",
@@ -1805,11 +1951,15 @@
    "fiberG": null,
    "sugarG": 46.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/saft-goldbaeren (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,03 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/saft-goldbaeren (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,03 g“. Ergänzt aus Open Food Facts (Code 4001686386613: Salz 0,03 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686386613",
+    "4001686386682"
+   ]
   },
   {
    "id": "019acef9-5f42-76b9-8b06-2ba01f12edf2",
@@ -1823,11 +1973,15 @@
    "fiberG": null,
    "sugarG": 77.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/primavera-erdbeeren (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,03 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/primavera-erdbeeren (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,03 g“. Ergänzt aus Open Food Facts (Code 4001686327999: Salz 0,03 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686327609",
+    "4001686327999"
+   ]
   },
   {
    "id": "019a19f8-d712-7038-8012-0afa7ee9009c",
@@ -1841,11 +1995,20 @@
    "fiberG": null,
    "sugarG": 47.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/phantasia (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,03 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/phantasia (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,03 g“. Ergänzt aus Open Food Facts (Code 4001686011256: Salz 0,03 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686001332",
+    "4001686002490",
+    "4001686011256",
+    "4001686322901",
+    "4001686390085",
+    "4001686391457"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019aa4ec-3981-7770-8b86-4ee03fa340d4",
@@ -1859,11 +2022,15 @@
    "fiberG": null,
    "sugarG": 45.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.08,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/almdudler (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,08 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/almdudler (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,08 g“. Ergänzt aus Open Food Facts (Code 9002975378703: Salz 0,08 g).",
+   "archived": false,
+   "barcodes": [
+    "9002975351669",
+    "9002975378703"
+   ]
   },
   {
    "id": "019a1ce9-34a7-78bb-8627-7a402f23ab74",
@@ -1877,11 +2044,14 @@
    "fiberG": null,
    "sugarG": 63.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.21,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/happy-cola-sauer (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,21 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/happy-cola-sauer (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,21 g“. Ergänzt aus Open Food Facts (Code 9002975378925: Salz 0,21 g).",
+   "archived": false,
+   "barcodes": [
+    "9002975378925"
+   ]
   },
   {
    "id": "019af03f-2989-767c-8c44-443ade0a7bb6",
@@ -1895,11 +2065,14 @@
    "fiberG": null,
    "sugarG": 51.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.16,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/wassermelone (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,15 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/wassermelone (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,15 g“. Ergänzt aus Open Food Facts (Code 4001686414323: Salz 0,16 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686414323"
+   ]
   },
   {
    "id": "019ac405-7c76-757d-8d42-67b9ec759539",
@@ -1917,7 +2090,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/berries (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,01 g“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686378991"
+   ]
   },
   {
    "id": "019aa40f-9164-7338-8cd8-2250e41bbf21",
@@ -1928,14 +2104,18 @@
    "proteinG": 6.6,
    "carbsG": 77.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.38,
    "sugarG": 47.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/milchbaerchen (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,03 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/milchbaerchen (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,03 g“. Ergänzt aus Open Food Facts (Code 4001686356517: Ballaststoffe 0,38 g, Salz 0 g, Stärke 0,01 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686356517"
+   ],
+   "starchG": 0.01
   },
   {
    "id": "019a7cc7-b575-7a8d-8121-69b45546e9ff",
@@ -1967,11 +2147,15 @@
    "fiberG": null,
    "sugarG": 61.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.19,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/ingwer-zitrone (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,08 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/ingwer-zitrone (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“; Salz laut Seite „< 0,08 g“. Ergänzt aus Open Food Facts (Code 9002975378895: Salz 0,19 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686340370",
+    "9002975378895"
+   ]
   },
   {
    "id": "019a4a0f-0c54-7d8b-8c9c-291a578d2732",
@@ -1982,14 +2166,18 @@
    "proteinG": 2.6,
    "carbsG": 81.0,
    "fatG": 3.6,
-   "fiberG": null,
+   "fiberG": 0.82,
    "sugarG": 62.0,
    "saturatedFatG": 2.2,
-   "saltG": null,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/balla-stixx-erdbeere (Stand 25.11.2026); Werte je 100 g. Salz laut Seite „< 0,04 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/balla-stixx-erdbeere (Stand 25.11.2026); Werte je 100 g. Salz laut Seite „< 0,04 g“. Ergänzt aus Open Food Facts (Code 8426617114749: Ballaststoffe 0,82 g, Salz 0,01 g, Stärke 9,5 g).",
+   "archived": false,
+   "barcodes": [
+    "8426617114749"
+   ],
+   "starchG": 9.5
   },
   {
    "id": "019aff5e-6d85-7f5e-830d-fc382639491d",
@@ -2007,7 +2195,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/kinder-schnuller (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686328941"
+   ]
   },
   {
    "id": "019a6f6d-255a-72ca-8471-7166ae4854be",
@@ -2061,7 +2252,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/roulette (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686372548"
+   ]
   },
   {
    "id": "019a22e3-009d-7058-8ef8-8b93a8a40122",
@@ -2097,7 +2291,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/baerchen-paerchen (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686331668"
+   ]
   },
   {
    "id": "019a9571-20c1-7770-8135-d08e3aff8f54",
@@ -2108,14 +2305,18 @@
    "proteinG": 2.8,
    "carbsG": 78.0,
    "fatG": 6.5,
-   "fiberG": null,
+   "fiberG": 0.46,
    "sugarG": 60.0,
    "saturatedFatG": 4.0,
-   "saltG": null,
+   "saltG": 0.52,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/konfekt (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 6,5 g“, eingetragen als 6,5 g (Obergrenze); Eiweiß laut Seite „< 2,8 g“, eingetragen als 2,8 g (Obergrenze); Salz laut Seite „< 0,52 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/konfekt (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 6,5 g“, eingetragen als 6,5 g (Obergrenze); Eiweiß laut Seite „< 2,8 g“, eingetragen als 2,8 g (Obergrenze); Salz laut Seite „< 0,52 g“. Ergänzt aus Open Food Facts (Code 4001686151105: Ballaststoffe 0,46 g, Salz 0,52 g, Stärke 5,07 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686151105"
+   ],
+   "starchG": 5.07
   },
   {
    "id": "019a0835-62d4-7e39-8459-b44c2eaf14a9",
@@ -2133,7 +2334,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/nimm-dir-saures (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686018248",
+    "4001686346020"
+   ]
   },
   {
    "id": "019a2701-c0de-7d8b-8777-b9ea3e659da9",
@@ -2151,7 +2356,12 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/wilde-erdbeeren (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686010914",
+    "4001686025345",
+    "4001686029688"
+   ]
   },
   {
    "id": "019a1965-a4b8-7716-8520-c70f6261f9ac",
@@ -2205,7 +2415,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/wummis (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686378168",
+    "9002975002431"
+   ]
   },
   {
    "id": "019a2689-ba09-7781-8c6a-3af460ec7011",
@@ -2216,14 +2430,17 @@
    "proteinG": 3.4,
    "carbsG": 79.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 49.0,
    "saturatedFatG": null,
    "saltG": 0.05,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/beerentraum (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen).",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/beerentraum (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite 0,1 g (größer als der eingetragene Fettwert, nicht übernommen). Ergänzt aus Open Food Facts (Code 8000675002417: Ballaststoffe 0 g).",
+   "archived": false,
+   "barcodes": [
+    "8000675002417"
+   ]
   },
   {
    "id": "019aa2b8-2406-7715-88e1-0a5cca25ae2e",
@@ -2237,11 +2454,14 @@
    "fiberG": null,
    "sugarG": 58.0,
    "saturatedFatG": 3.6,
-   "saltG": null,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/maoam/happy-fruttis (Stand 25.11.2026); Werte je 100 g. Salz laut Seite „< 0,01 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/maoam/happy-fruttis (Stand 25.11.2026); Werte je 100 g. Salz laut Seite „< 0,01 g“. Ergänzt aus Open Food Facts (Code 4001686535561: Salz 0,01 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686535561"
+   ]
   },
   {
    "id": "019aa30f-4ed1-79ae-8c09-47512894d3fc",
@@ -2259,7 +2479,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/maoam/bloxx (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 6,4 g“, eingetragen als 6,4 g (Obergrenze); Eiweiß laut Seite „< 1 g“, eingetragen als 1 g (Obergrenze).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686501245"
+   ]
   },
   {
    "id": "019a9f5d-86e8-7a4b-837a-b7906e598d92",
@@ -2288,14 +2511,18 @@
    "proteinG": 0.7,
    "carbsG": 90.0,
    "fatG": 5.1,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 70.0,
    "saturatedFatG": 2.5,
    "saltG": 0.05,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/maoam/kracher (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 5,1 g“, eingetragen als 5,1 g (Obergrenze); Eiweiß laut Seite „< 0,7 g“, eingetragen als 0,7 g (Obergrenze).",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/maoam/kracher (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 5,1 g“, eingetragen als 5,1 g (Obergrenze); Eiweiß laut Seite „< 0,7 g“, eingetragen als 0,7 g (Obergrenze). Ergänzt aus Open Food Facts (Code 4001686536025: Ballaststoffe 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686536025",
+    "4001686536261"
+   ]
   },
   {
    "id": "019a2e39-398b-76b4-83cf-31eb6a6a1716",
@@ -2342,14 +2569,18 @@
    "proteinG": 6.2,
    "carbsG": 49.0,
    "fatG": 37.0,
-   "fiberG": null,
+   "fiberG": 0.02,
    "sugarG": 45.0,
    "saturatedFatG": 23.0,
    "saltG": 0.07,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/creation-pistazie-150g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/creation-pistazie-150g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539118708: Ballaststoffe 0,02 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539118708"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a4dbc-8a37-737b-8647-f12788dd0fc8",
@@ -2378,14 +2609,18 @@
    "proteinG": 6.7,
    "carbsG": 42.0,
    "fatG": 38.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 35.0,
    "saturatedFatG": 23.0,
    "saltG": 0.07,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/edelbitter-mousse-chocoladen-trueffel-150g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/edelbitter-mousse-chocoladen-trueffel-150g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539046001: Ballaststoffe 0 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539046001"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a0a76-3977-7fa0-8e06-85d1c982dfb6",
@@ -2396,14 +2631,20 @@
    "proteinG": 5.3,
    "carbsG": 53.0,
    "fatG": 39.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 51.0,
    "saturatedFatG": 23.0,
    "saltG": 0.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/creation-creme-brulee-150g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/creation-creme-brulee-150g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 3046920020619: Ballaststoffe 0 g, einfach ungesättigte Fettsäuren 12,25 g, mehrfach ungesättigte Fettsäuren 1,25 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "3046920020619"
+   ],
+   "monoFatG": 12.25,
+   "polyFatG": 1.25,
+   "starchG": 0.0
   },
   {
    "id": "019a116f-e793-7829-808b-52802efb4567",
@@ -2450,14 +2691,18 @@
    "proteinG": 6.4,
    "carbsG": 49.0,
    "fatG": 33.0,
-   "fiberG": null,
+   "fiberG": 0.09,
    "sugarG": 46.0,
    "saturatedFatG": 21.0,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/edelbitter-mousse-orange-150g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/edelbitter-mousse-orange-150g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539046209: Ballaststoffe 0,09 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539046209"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a163b-3a98-70a7-8a88-8e514fc772b7",
@@ -2504,14 +2749,20 @@
    "proteinG": 13.0,
    "carbsG": 11.0,
    "fatG": 54.0,
-   "fiberG": null,
+   "fiberG": 4.92,
    "sugarG": 0.5,
    "saturatedFatG": 34.0,
    "saltG": 0.05,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/excellence-100-50g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/excellence-100-50g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 3046920020244: Ballaststoffe 4,92 g, Stärke 1,42 g).",
+   "archived": false,
+   "barcodes": [
+    "3046920020244",
+    "3046920020497",
+    "4000539280801"
+   ],
+   "starchG": 1.42
   },
   {
    "id": "019a13f3-e118-737d-8a85-c0911dd1432e",
@@ -2529,7 +2780,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.lindt.at/excellence-70-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000539001505"
+   ]
   },
   {
    "id": "019a9b98-1648-70c1-88c1-4ecd5fae3d04",
@@ -2576,14 +2830,20 @@
    "proteinG": 12.5,
    "carbsG": 22.0,
    "fatG": 46.0,
-   "fiberG": null,
+   "fiberG": 4.92,
    "sugarG": 14.0,
    "saturatedFatG": 27.0,
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/excellence-85-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/excellence-85-100g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 3046920020497: Ballaststoffe 4,92 g, Stärke 1,42 g).",
+   "archived": false,
+   "barcodes": [
+    "3046920020497",
+    "4000539001505",
+    "4000539280801"
+   ],
+   "starchG": 1.42
   },
   {
    "id": "019ab6ba-9a5c-72d0-878f-7ffc76946323",
@@ -2619,7 +2879,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.lindt.at/excellence-78-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000539001505",
+    "4000539280801"
+   ]
   },
   {
    "id": "019a0d54-85af-77fb-84ef-3eb3c6284a0b",
@@ -2673,7 +2937,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.lindt.at/excellence-99-50g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000539001505"
+   ]
   },
   {
    "id": "019ac90b-8175-7887-88d1-9bb9615be638",
@@ -2702,14 +2969,18 @@
    "proteinG": 6.1,
    "carbsG": 50.0,
    "fatG": 33.0,
-   "fiberG": null,
+   "fiberG": 0.02,
    "sugarG": 48.0,
    "saturatedFatG": 20.0,
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/excellence-chilli-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/excellence-chilli-100g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 7610400070751: Ballaststoffe 0,02 g, Stärke 0,03 g).",
+   "archived": false,
+   "barcodes": [
+    "7610400070751"
+   ],
+   "starchG": 0.03
   },
   {
    "id": "019ac8db-9966-7e2c-8125-e7dd298106b6",
@@ -4178,14 +4449,37 @@
    "proteinG": 7.5,
    "carbsG": 54.0,
    "fatG": 31.0,
-   "fiberG": null,
+   "fiberG": 0.48,
    "sugarG": 48.0,
    "saturatedFatG": 14.0,
    "saltG": 0.16,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/mini-pralines-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/mini-pralines-100g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539123702: Ballaststoffe 0,48 g, Stärke 0,03 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539102424",
+    "4000539102448",
+    "4000539103742",
+    "4000539105586",
+    "4000539105623",
+    "4000539105647",
+    "4000539106446",
+    "4000539109683",
+    "4000539110047",
+    "4000539110580",
+    "4000539112065",
+    "4000539118845",
+    "4000539118869",
+    "4000539123702",
+    "4000539141744",
+    "4000539143243",
+    "4000539316500",
+    "4000539705045",
+    "4000539732669",
+    "4000539765346"
+   ],
+   "starchG": 0.03
   },
   {
    "id": "019a9b16-e103-713b-8e37-faa3bc2700fa",
@@ -4196,14 +4490,19 @@
    "proteinG": 6.6,
    "carbsG": 55.0,
    "fatG": 33.0,
-   "fiberG": null,
+   "fiberG": 0.65,
    "sugarG": 53.0,
    "saturatedFatG": 18.0,
    "saltG": 0.22,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/mini-pralines-weiss-90g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/mini-pralines-weiss-90g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539396427: Ballaststoffe 0,65 g, Stärke 0,06 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539114229",
+    "4000539396427"
+   ],
+   "starchG": 0.06
   },
   {
    "id": "019a37ac-4cc8-7737-8775-ad48b4d550c3",
@@ -4214,14 +4513,19 @@
    "proteinG": 6.6,
    "carbsG": 54.0,
    "fatG": 33.0,
-   "fiberG": null,
+   "fiberG": 0.65,
    "sugarG": 52.0,
    "saturatedFatG": 18.0,
    "saltG": 0.22,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/mini-pralines-weiss-163g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/mini-pralines-weiss-163g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539396427: Ballaststoffe 0,65 g, Stärke 0,06 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539114229",
+    "4000539396427"
+   ],
+   "starchG": 0.06
   },
   {
    "id": "019adf16-f913-7adc-8c05-0843ac1af5ab",
@@ -4250,14 +4554,37 @@
    "proteinG": 7.6,
    "carbsG": 53.0,
    "fatG": 32.0,
-   "fiberG": null,
+   "fiberG": 0.48,
    "sugarG": 47.0,
    "saturatedFatG": 15.0,
    "saltG": 0.17,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/mini-pralines-180g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/mini-pralines-180g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539123702: Ballaststoffe 0,48 g, Stärke 0,03 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539102424",
+    "4000539102448",
+    "4000539103742",
+    "4000539105586",
+    "4000539105623",
+    "4000539105647",
+    "4000539106446",
+    "4000539109683",
+    "4000539110047",
+    "4000539110580",
+    "4000539112065",
+    "4000539118845",
+    "4000539118869",
+    "4000539123702",
+    "4000539141744",
+    "4000539143243",
+    "4000539316500",
+    "4000539705045",
+    "4000539732669",
+    "4000539765346"
+   ],
+   "starchG": 0.03
   },
   {
    "id": "019a40b0-f53a-7169-846d-7269391c8a42",
@@ -4275,7 +4602,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.lindt.at/sensation-crispy-140g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "3046920047852"
+   ]
   },
   {
    "id": "019a40ba-0b1c-7473-8666-28df1df74959",
@@ -4653,7 +4983,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.lindt.at/excellence-pistazie-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "3046920024099"
+   ]
   },
   {
    "id": "019aacb8-7f6f-7904-8b5f-6ca3845c09a6",
@@ -4808,14 +5141,20 @@
    "proteinG": 7.2,
    "carbsG": 54.0,
    "fatG": 32.0,
-   "fiberG": null,
+   "fiberG": 0.43,
    "sugarG": 51.0,
    "saturatedFatG": 16.0,
    "saltG": 0.23,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/pralin-233-s-classic-125g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/pralin-233-s-classic-125g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539147784: Ballaststoffe 0,43 g, Stärke 0,01 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539147784",
+    "4000539147821",
+    "4000539152726"
+   ],
+   "starchG": 0.01
   },
   {
    "id": "019ab86b-51a9-7629-8126-345bbaa10884",
@@ -4826,14 +5165,20 @@
    "proteinG": 7.7,
    "carbsG": 52.0,
    "fatG": 34.0,
-   "fiberG": null,
+   "fiberG": 0.43,
    "sugarG": 49.0,
    "saturatedFatG": 16.0,
    "saltG": 0.19,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/pralin-233-s-classic-200g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/pralin-233-s-classic-200g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539147784: Ballaststoffe 0,43 g, Stärke 0,01 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539147784",
+    "4000539147821",
+    "4000539152726"
+   ],
+   "starchG": 0.01
   },
   {
    "id": "019a1f56-6540-76c6-8bb2-516ba00c8e9a",
@@ -5240,14 +5585,20 @@
    "proteinG": 9.2,
    "carbsG": 50.0,
    "fatG": 37.0,
-   "fiberG": null,
+   "fiberG": 2.93,
    "sugarG": 47.0,
    "saturatedFatG": 14.0,
    "saltG": 0.16,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/pralines-nougat-200g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/pralines-nougat-200g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539147982: Ballaststoffe 2,93 g, Stärke 0,1 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539103049",
+    "4000539147968",
+    "4000539147982"
+   ],
+   "starchG": 0.1
   },
   {
    "id": "019a5dec-00f6-7087-88e1-5781297fa1fa",
@@ -5355,7 +5706,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-oreo-sandwich-92g-30376/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622210826251"
+   ]
   },
   {
    "id": "019a3092-38d7-747c-8f56-727e64ac4af3",
@@ -5391,7 +5745,12 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka--oreo-100g-30426/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622210172945",
+    "7622210835543",
+    "7622300617820"
+   ]
   },
   {
    "id": "019a7de3-2874-7804-80a3-50947102d0c0",
@@ -5408,8 +5767,12 @@
    "saltG": 0.18,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.milka.com/at/produkte/milka-joghurt-100g-30434/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "notes": "Angaben laut https://www.milka.com/at/produkte/milka-joghurt-100g-30434/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“. Ergänzt aus Open Food Facts (Code 4025700001450: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4025700001450"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019ac76b-d44f-7290-8410-aa4781ffb3ef",
@@ -5427,7 +5790,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-peanut-caramel-276g-30453/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622210609830"
+   ]
   },
   {
    "id": "019a6956-7b4e-7f8d-8978-0f57090ed499",
@@ -5462,8 +5828,14 @@
    "saltG": 0.38,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.milka.com/at/produkte/milka-schoko--keks-300g-30456/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "notes": "Angaben laut https://www.milka.com/at/produkte/milka-schoko--keks-300g-30456/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“. Ergänzt aus Open Food Facts (Code 7622200009084: einfach ungesättigte Fettsäuren 9,92 g, mehrfach ungesättigte Fettsäuren 2,42 g, Stärke 5,03 g).",
+   "archived": false,
+   "barcodes": [
+    "7622200009084"
+   ],
+   "monoFatG": 9.92,
+   "polyFatG": 2.42,
+   "starchG": 5.03
   },
   {
    "id": "019a2c9e-ab83-7169-8f97-9f0ad24512b6",
@@ -5589,7 +5961,12 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka--oreo-5x37g-30508/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622210172945",
+    "7622210835543",
+    "7622300617820"
+   ]
   },
   {
    "id": "019af143-a880-7597-8cfe-bc8b7d57443c",
@@ -5913,7 +6290,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-haselnusscreme-350g-30903/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "79492720"
+   ]
   },
   {
    "id": "019aa13c-1fd8-750f-8bb6-9d33933718e9",
@@ -6111,7 +6491,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-mmmax-trauben-nuss-270g-36196/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622210690821"
+   ]
   },
   {
    "id": "019aa1ad-e63a-77f1-8db7-f33e5f2885d9",
@@ -6165,7 +6548,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-erdbeer-100g-36369/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622300291785"
+   ]
   },
   {
    "id": "019aa7ac-7dc8-7a77-8cc8-08ea6ac2ee56",
@@ -6183,7 +6569,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-caramel-100g-36370/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622210349675"
+   ]
   },
   {
    "id": "019a10a3-7995-716a-854c-1f9fd8816130",
@@ -6344,8 +6733,14 @@
    "saltG": 0.28,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.milka.com/at/produkte/milka-alpenmilch-90g-39392/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "notes": "Angaben laut https://www.milka.com/at/produkte/milka-alpenmilch-90g-39392/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“. Ergänzt aus Open Food Facts (Code 7622201518660: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "7622201518660",
+    "7622201775421",
+    "7622202320194"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a07b4-21ac-702d-8d18-e2dc8cc817ca",
@@ -6362,8 +6757,13 @@
    "saltG": 0.25,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.milka.com/at/produkte/milka-noisette-90g-39393/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "notes": "Angaben laut https://www.milka.com/at/produkte/milka-noisette-90g-39393/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“. Ergänzt aus Open Food Facts (Code 9012200001245: Stärke 0,02 g).",
+   "archived": false,
+   "barcodes": [
+    "7622201518325",
+    "9012200001245"
+   ],
+   "starchG": 0.02
   },
   {
    "id": "019a6941-4773-77ab-8620-8a07c1aaabd1",
@@ -6452,8 +6852,13 @@
    "saltG": 0.22,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.milka.com/at/produkte/milka-ganze-haselnsse-95g-39401/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "notes": "Angaben laut https://www.milka.com/at/produkte/milka-ganze-haselnsse-95g-39401/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“. Ergänzt aus Open Food Facts (Code 7622200004614: Stärke 0,03 g).",
+   "archived": false,
+   "barcodes": [
+    "7622200004614",
+    "7622300424251"
+   ],
+   "starchG": 0.03
   },
   {
    "id": "019acb44-0a3c-72ca-8685-38e0350027fc",
@@ -6669,7 +7074,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-extra-karamell-salz-mandel-190g-41075/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622202296239"
+   ]
   },
   {
    "id": "019a7ea7-969a-738e-8dab-9609c2675279",
@@ -6777,7 +7185,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-choco-wafer-hazelnut-150g-43710/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622202356391"
+   ]
   },
   {
    "id": "019ac21e-1758-7d67-88e2-df10bde1fa9e",
@@ -6885,7 +7296,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-mmmax-riegel-biscoff-caramel-3x45g--45185/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622202856921"
+   ]
   },
   {
    "id": "019ae1b1-37d9-70a3-87cb-4fbf43d52bec",
@@ -6957,7 +7371,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.manner.com/de-at/sortiment/waffelprodukte/manner-wafer-crunchies-white-mix/ (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9015810001780"
+   ]
   },
   {
    "id": "019aaf0e-3666-78a9-899f-c3a54e7f3037",
@@ -7047,7 +7464,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.manner.com/de-at/sortiment/waffelprodukte/manner-vollkorn-schnitten-75g/ (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9000331624259"
+   ]
   },
   {
    "id": "019a9ab1-7e3b-7bcb-8333-d1ddb68f73b2",
@@ -7292,14 +7712,18 @@
    "proteinG": 4.8,
    "carbsG": 59.0,
    "fatG": 30.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 48.0,
    "saturatedFatG": 22.0,
    "saltG": 0.11,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.manner.com/de-at/sortiment/waffelprodukte/manner-rum-trueffelcreme-herzen-300g/ (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.manner.com/de-at/sortiment/waffelprodukte/manner-rum-trueffelcreme-herzen-300g/ (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 9000331607788: Ballaststoffe 0 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "9000331607788"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019ac13e-4c68-7956-845d-e45160f3370b",
@@ -7461,7 +7885,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.manner.com/de-at/sortiment/waffelprodukte/manner-knuspino-schokolade/ (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9000331693231"
+   ]
   },
   {
    "id": "019ac583-fd4d-7e18-8030-e7346911f0bc",
@@ -7763,11 +8190,14 @@
    "fiberG": null,
    "sugarG": 77.0,
    "saturatedFatG": 4.6,
-   "saltG": null,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.manner.com/de-at/sortiment/kekse-pralinen/manner-schokolade-pfefferminz/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite „3737 g“ offensichtlich falsch, nicht übernommen.",
-   "archived": false
+   "notes": "Angaben laut https://www.manner.com/de-at/sortiment/kekse-pralinen/manner-schokolade-pfefferminz/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite „3737 g“ offensichtlich falsch, nicht übernommen. Ergänzt aus Open Food Facts (Code 9000331605326: Salz 0,01 g).",
+   "archived": false,
+   "barcodes": [
+    "9000331605326"
+   ]
   },
   {
    "id": "019aafe9-07fd-7f31-8144-0d9e2b27d8ad",
@@ -11126,14 +11556,21 @@
    "proteinG": 8.2,
    "carbsG": 54.0,
    "fatG": 32.0,
-   "fiberG": null,
+   "fiberG": 0.06,
    "sugarG": 53.0,
    "saturatedFatG": 20.0,
    "saltG": 0.18,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/alpenmilch (Art.-Nr. A-18; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/alpenmilch (Art.-Nr. A-18; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417601834: Ballaststoffe 0,06 g, einfach ungesättigte Fettsäuren 10 g, mehrfach ungesättigte Fettsäuren 0,92 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417601834",
+    "4000417603005"
+   ],
+   "monoFatG": 10.0,
+   "polyFatG": 0.92,
+   "starchG": 0.0
   },
   {
    "id": "019adb33-3a81-70ce-8602-af9c61bd5ada",
@@ -11162,14 +11599,21 @@
    "proteinG": 8.2,
    "carbsG": 54.0,
    "fatG": 32.0,
-   "fiberG": null,
+   "fiberG": 0.06,
    "sugarG": 53.0,
    "saturatedFatG": 20.0,
    "saltG": 0.18,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/alpenmilch_250 (Art.-Nr. A-603; 250g, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/alpenmilch_250 (Art.-Nr. A-603; 250g, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417601834: Ballaststoffe 0,06 g, einfach ungesättigte Fettsäuren 10 g, mehrfach ungesättigte Fettsäuren 0,92 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417601834",
+    "4000417603005"
+   ],
+   "monoFatG": 10.0,
+   "polyFatG": 0.92,
+   "starchG": 0.0
   },
   {
    "id": "019ad096-2a43-7c99-85b8-298a1f821cb7",
@@ -11180,14 +11624,17 @@
    "proteinG": 6.8,
    "carbsG": 54.0,
    "fatG": 35.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 50.0,
    "saturatedFatG": 18.0,
    "saltG": 0.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/amicelli (Art.-Nr. A-150; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/amicelli (Art.-Nr. A-150; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417601513: Ballaststoffe 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417601513"
+   ]
   },
   {
    "id": "019a672c-d9b4-7714-8960-7bd974c00dd0",
@@ -11288,14 +11735,18 @@
    "proteinG": 9.2,
    "carbsG": 52.0,
    "fatG": 32.0,
-   "fiberG": null,
+   "fiberG": 1.28,
    "sugarG": 47.0,
    "saturatedFatG": 15.0,
    "saltG": 0.49,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/cashew (Art.-Nr. A-707; 100g Nuss-Klasse, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/cashew (Art.-Nr. A-707; 100g Nuss-Klasse, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417670717: Ballaststoffe 1,28 g, Stärke 2,66 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417670717"
+   ],
+   "starchG": 2.66
   },
   {
    "id": "019a4f37-1291-78b5-86c4-e0ee6f264d36",
@@ -11331,7 +11782,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/cookie-duo (Art.-Nr. A-634; DUO, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000417663412"
+   ]
   },
   {
    "id": "019a5c6d-0fcd-7a83-8155-75e1a91e9086",
@@ -11565,7 +12019,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/crunchy-peanut (Art.-Nr. A-10002; 75g Protein, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000417100023"
+   ]
   },
   {
    "id": "019aa83a-037d-7029-8da8-9763a723f269",
@@ -11576,14 +12033,18 @@
    "proteinG": 7.9,
    "carbsG": 25.0,
    "fatG": 52.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 22.0,
    "saturatedFatG": 32.0,
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/die_aromatische_74 (Art.-Nr. A-7510; 75g Edelkakao Klasse, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/die_aromatische_74 (Art.-Nr. A-7510; 75g Edelkakao Klasse, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417675118: Ballaststoffe 0 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417675118"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a1466-4159-7188-8e1e-4409ac8d0a74",
@@ -11619,7 +12080,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/die_vollmundige_55 (Art.-Nr. A-7500; 75g Edelkakao Klasse, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000417675019"
+   ]
   },
   {
    "id": "019a9f09-10e6-7204-8beb-688abbb4532e",
@@ -11655,7 +12119,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/dunkle-himbeer-pistazie (Art.-Nr. A-7540; 75g Edelkakao Klasse, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000417675415"
+   ]
   },
   {
    "id": "019ab30b-e356-7bce-881a-fb3a43d5c985",
@@ -11673,7 +12140,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/dunkle-kaffee-mandel (Art.-Nr. A-7530; 75g Edelkakao Klasse, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000417675316"
+   ]
   },
   {
    "id": "019ae54b-8749-728f-8ca8-689b500fb7c9",
@@ -11720,14 +12190,18 @@
    "proteinG": 7.3,
    "carbsG": 48.0,
    "fatG": 38.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 47.0,
    "saturatedFatG": 23.0,
    "saltG": 0.21,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/edel-vollmilch (Art.-Nr. A-21; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/edel-vollmilch (Art.-Nr. A-21; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417602114: Ballaststoffe 0 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417602114"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a6293-dd99-7ec5-8b7a-4ed874185237",
@@ -11745,7 +12219,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/erdbeer_joghurt (Art.-Nr. A-237; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000417623713"
+   ]
   },
   {
    "id": "019a4b49-b80e-7873-800d-8bca1ee72163",
@@ -11799,7 +12276,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/gebrannte-mandel (Art.-Nr. A-296; 100g Winter, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000417629616"
+   ]
   },
   {
    "id": "019a255d-891c-739b-8fa7-d8210c3b2085",
@@ -11817,7 +12297,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/golschatz_250 (Art.-Nr. A-606; 250g, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000417051004"
+   ]
   },
   {
    "id": "019ac80c-dd3c-70d4-8aba-a5595581a412",
@@ -11864,14 +12347,17 @@
    "proteinG": 9.5,
    "carbsG": 49.0,
    "fatG": 33.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 48.0,
    "saturatedFatG": 14.0,
    "saltG": 0.28,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/honig-salz-mandel (Art.-Nr. A-704; 100g Nuss-Klasse, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/honig-salz-mandel (Art.-Nr. A-704; 100g Nuss-Klasse, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417670410: Ballaststoffe 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417670410"
+   ]
   },
   {
    "id": "019a8c77-b1b4-7c37-83f5-acb4d10ef628",
@@ -11907,7 +12393,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/kakao-mousse (Art.-Nr. A-294; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000413699026"
+   ]
   },
   {
    "id": "019af7ef-5e48-78d2-8245-2ff17275000a",
@@ -11936,14 +12425,17 @@
    "proteinG": 7.1,
    "carbsG": 61.0,
    "fatG": 25.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 51.0,
    "saturatedFatG": 15.0,
    "saltG": 0.45,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/knusperflakes (Art.-Nr. A-11; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/knusperflakes (Art.-Nr. A-11; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417601117: Ballaststoffe 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417601117"
+   ]
   },
   {
    "id": "019a8612-7c0e-7a19-8a78-0de6829a3718",
@@ -11960,8 +12452,13 @@
    "saltG": 0.3,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/knusperkeks (Art.-Nr. A-214; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/knusperkeks (Art.-Nr. A-214; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 42208587: Trans-Fettsäuren 0,24 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417621412",
+    "42208587"
+   ],
+   "transFatG": 0.24
   },
   {
    "id": "019ac07b-1a90-738d-8e45-aa1879b57334",
@@ -11990,14 +12487,18 @@
    "proteinG": 7.0,
    "carbsG": 52.0,
    "fatG": 27.0,
-   "fiberG": null,
+   "fiberG": 1.58,
    "sugarG": 51.0,
    "saturatedFatG": 11.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/marzipan (Art.-Nr. A-25; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/marzipan (Art.-Nr. A-25; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417602510: Ballaststoffe 1,58 g, Stärke 0,16 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417602510"
+   ],
+   "starchG": 0.16
   },
   {
    "id": "019a9ab0-eba8-7c60-889b-b628ce741431",
@@ -12062,14 +12563,21 @@
    "proteinG": 7.7,
    "carbsG": 54.0,
    "fatG": 32.0,
-   "fiberG": null,
+   "fiberG": 2.15,
    "sugarG": 51.0,
    "saturatedFatG": 14.0,
    "saltG": 0.14,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/nugat (Art.-Nr. A-26; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/nugat (Art.-Nr. A-26; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417660114: Ballaststoffe 2,15 g, einfach ungesättigte Fettsäuren 15,25 g, mehrfach ungesättigte Fettsäuren 1,65 g, Stärke 0,03 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417602619",
+    "4000417660114"
+   ],
+   "monoFatG": 15.25,
+   "polyFatG": 1.65,
+   "starchG": 0.03
   },
   {
    "id": "019ab431-e3cb-74f2-83d9-dec06985e212",
@@ -12098,14 +12606,21 @@
    "proteinG": 7.7,
    "carbsG": 54.0,
    "fatG": 32.0,
-   "fiberG": null,
+   "fiberG": 2.15,
    "sugarG": 51.0,
    "saturatedFatG": 14.0,
    "saltG": 0.14,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/nugat_250 (Art.-Nr. A-601; 250g, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/nugat_250 (Art.-Nr. A-601; 250g, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417660114: Ballaststoffe 2,15 g, einfach ungesättigte Fettsäuren 15,25 g, mehrfach ungesättigte Fettsäuren 1,65 g, Stärke 0,03 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417602619",
+    "4000417660114"
+   ],
+   "monoFatG": 15.25,
+   "polyFatG": 1.65,
+   "starchG": 0.03
   },
   {
    "id": "019a27d8-5ec4-7885-85ea-5b03abed4a60",
@@ -12123,7 +12638,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/pfefferminz (Art.-Nr. A-28; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000417602817"
+   ]
   },
   {
    "id": "019ad8ef-9926-71e5-81e7-aac6c9062985",
@@ -12242,14 +12760,20 @@
    "proteinG": 6.6,
    "carbsG": 56.0,
    "fatG": 26.0,
-   "fiberG": null,
+   "fiberG": 1.17,
    "sugarG": 54.0,
    "saturatedFatG": 14.0,
    "saltG": 0.17,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/rum_trauben_nuss (Art.-Nr. A-12; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/rum_trauben_nuss (Art.-Nr. A-12; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417601216: Ballaststoffe 1,17 g, einfach ungesättigte Fettsäuren 10,93 g, mehrfach ungesättigte Fettsäuren 1,14 g, Stärke 0,03 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417601216"
+   ],
+   "monoFatG": 10.93,
+   "polyFatG": 1.14,
+   "starchG": 0.03
   },
   {
    "id": "019a797b-e17c-7e65-8a5f-bd6718ba8267",
@@ -12267,7 +12791,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/salted-caramel (Art.-Nr. A-107; 100g Vegan, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000417107107"
+   ]
   },
   {
    "id": "019a775c-8f7c-7444-8b7e-5ff764e14294",
@@ -12350,14 +12877,18 @@
    "proteinG": 6.9,
    "carbsG": 58.0,
    "fatG": 26.0,
-   "fiberG": null,
+   "fiberG": 0.37,
    "sugarG": 55.0,
    "saturatedFatG": 14.0,
    "saltG": 0.17,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/trauben_nuss (Art.-Nr. A-22; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/trauben_nuss (Art.-Nr. A-22; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417602213: Ballaststoffe 0,37 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417602213"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a9b23-c756-7464-889e-743612b2e3cb",
@@ -12494,14 +13025,17 @@
    "proteinG": 9.7,
    "carbsG": 49.0,
    "fatG": 35.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 49.0,
    "saturatedFatG": 21.0,
    "saltG": 0.19,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/vollmilch_laktosefrei (Art.-Nr. A-1020; Laktosefrei, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/vollmilch_laktosefrei (Art.-Nr. A-1020; Laktosefrei, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417102003: Ballaststoffe 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417102003"
+   ]
   },
   {
    "id": "019a86d6-fae1-7adc-81de-7b6959450314",
@@ -12512,14 +13046,20 @@
    "proteinG": 5.4,
    "carbsG": 62.0,
    "fatG": 29.0,
-   "fiberG": null,
+   "fiberG": 0.31,
    "sugarG": 53.0,
    "saturatedFatG": 18.0,
    "saltG": 0.46,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/weiss_crisp (Art.-Nr. A-292; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/weiss_crisp (Art.-Nr. A-292; 100g Bunte Vielfalt, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417629210: Ballaststoffe 0,31 g, einfach ungesättigte Fettsäuren 9,28 g, mehrfach ungesättigte Fettsäuren 0,92 g, Stärke 6,41 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417629210"
+   ],
+   "monoFatG": 9.28,
+   "polyFatG": 0.92,
+   "starchG": 6.41
   },
   {
    "id": "019adab6-9392-7c1b-84e0-56adb2cf12f5",
@@ -12573,7 +13113,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/whisky (Art.-Nr. A-614A; Knusperstuecke, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000417061409"
+   ]
   },
   {
    "id": "019a46fe-2977-75f7-86f8-1dac36f6edec",

@@ -5,7 +5,7 @@
   "key": "evo",
   "manufacturer": "EVO Sports Fuel",
   "title": "EVO Sports Fuel – Lebensmittel und Supplements",
-  "version": "2026.11.26",
+  "version": "2026.12.13.2",
   "source": "https://evosportsfuel.de",
   "description": "Alle Produkte von evosportsfuel.de mit Nährwerttabelle (Stand 25.11.2026), je Sorte ein Eintrag: Proteinpulver, Riegel und Snacks → Lebensmitteldatenbank; Booster, Kreatin, Vitamine, Mineralstoffe und Kapseln → Supplementdatenbank. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -642,13 +642,13 @@
    "proteinG": 76.0,
    "carbsG": 7.2,
    "fatG": 4.2,
-   "fiberG": null,
+   "fiberG": 0.5,
    "sugarG": 5.0,
    "saturatedFatG": 1.5,
    "saltG": 0.42,
    "portionName": "Portion",
    "portionAmount": 40.0,
-   "notes": "Angaben laut https://evosportsfuel.de/products/evo-whey-protein-matrix?variant=44143437381897 (Stand 25.11.2026), Sorte Cinnamon-Milk; Werte je 100 g. Portion laut Tabelle: pro Protion (40 g) in 300 ml Wasser. Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://evosportsfuel.de/products/evo-whey-protein-matrix?variant=44143437381897 (Stand 25.11.2026), Sorte Cinnamon-Milk; Werte je 100 g. Portion laut Tabelle: pro Protion (40 g) in 300 ml Wasser. Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Ergänzt aus Open Food Facts (Code 4260752810630: Ballaststoffe 0,5 g).",
    "archived": false,
    "aminos": {
     "alanine": 3.8,
@@ -833,7 +833,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://evosportsfuel.de/products/evobar-proteinriegel-ohne-kollagen?variant=57478060376329 (Stand 25.11.2026), Sorte Dark Cookie X White Choc; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260752813488"
+   ]
   },
   {
    "id": "019a386f-f30c-7319-8e96-f96f8e4d2455",
@@ -869,7 +872,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://evosportsfuel.de/products/evobar-vegan?variant=44980685242633 (Stand 25.11.2026), Sorte White Peanut Crunch; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260752810838"
+   ]
   },
   {
    "id": "019a67f8-014f-7ce5-86b4-fb309778c683",
@@ -1059,7 +1065,10 @@
     "tryptophan": 1.44,
     "tyrosine": 2.16,
     "valine": 4.56
-   }
+   },
+   "barcodes": [
+    "4260752812436"
+   ]
   },
   {
    "id": "019a94f7-cae7-7dbe-89e3-d9c729b28384",
@@ -1331,13 +1340,16 @@
    "carbsG": 83.0,
    "fatG": 1.1,
    "fiberG": 1.1,
-   "sugarG": null,
-   "saturatedFatG": null,
-   "saltG": null,
+   "sugarG": 0.5,
+   "saturatedFatG": 0.5,
+   "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://evosportsfuel.de/products/reispudding (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://evosportsfuel.de/products/reispudding (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4260752812405: Zucker 0,5 g, gesättigte Fettsäuren 0,5 g, Salz 0,1 g).",
+   "archived": false,
+   "barcodes": [
+    "4260752812405"
+   ]
   },
   {
    "id": "019a0e2b-7e68-7a51-8a44-40ddb1a5a17d",
@@ -1565,7 +1577,10 @@
     "tryptophan": 1.17,
     "tyrosine": 2.184,
     "valine": 4.368
-   }
+   },
+   "barcodes": [
+    "4260752811989"
+   ]
   },
   {
    "id": "019a2629-cc57-735c-85de-78b8920fdf5f",
@@ -1717,7 +1732,10 @@
     "tryptophan": 1.17,
     "tyrosine": 2.184,
     "valine": 4.368
-   }
+   },
+   "barcodes": [
+    "4260752812764"
+   ]
   },
   {
    "id": "019afa3d-3ec1-7f6a-869d-82e7ffd85d6c",
@@ -1869,7 +1887,10 @@
     "tryptophan": 1.125,
     "tyrosine": 2.1,
     "valine": 4.125
-   }
+   },
+   "barcodes": [
+    "4260752813426"
+   ]
   }
  ],
  "supplements": [

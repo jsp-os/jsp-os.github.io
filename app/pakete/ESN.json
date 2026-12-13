@@ -5,7 +5,7 @@
   "key": "esn",
   "manufacturer": "ESN",
   "title": "ESN – Lebensmittel und Supplements",
-  "version": "2026.11.26",
+  "version": "2026.12.13.2",
   "source": "https://www.esn.com",
   "description": "Produkte von ESN laut esn.com. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -1786,7 +1786,10 @@
    "portionName": "Portion",
    "portionAmount": 45.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Milch, Erdnuss, Gluten (Weizen), Soja. Quelle: https://www.esn.com/products/designer-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519687070"
+   ]
   },
   {
    "id": "6fa8f08b-002e-439f-9d6a-16dafd982660",
@@ -1912,7 +1915,10 @@
    "portionName": "Portion",
    "portionAmount": 45.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Milch, Schalenfrüchte (Pistazie), Soja. Quelle: https://www.esn.com/products/designer-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519684055"
+   ]
   },
   {
    "id": "c38f55a7-2276-4e40-9c33-19cf8d89657c",
@@ -2232,7 +2238,12 @@
     "tryptophan": 1.303,
     "tyrosine": 2.453,
     "valine": 4.6
-   }
+   },
+   "barcodes": [
+    "4250519601564",
+    "4250519647210",
+    "4250519647302"
+   ]
   },
   {
    "id": "01a18a2f-b27a-7573-b673-dcc8184b82eb",
@@ -2308,7 +2319,10 @@
     "tryptophan": 1.247,
     "tyrosine": 2.347,
     "valine": 4.4
-   }
+   },
+   "barcodes": [
+    "4250519687483"
+   ]
   },
   {
    "id": "01a18a2f-b2bb-757e-9326-8fa38e7d5e90",
@@ -2346,7 +2360,11 @@
     "tryptophan": 1.247,
     "tyrosine": 2.347,
     "valine": 4.4
-   }
+   },
+   "barcodes": [
+    "4250519658513",
+    "4250519685175"
+   ]
   },
   {
    "id": "01a18a2f-b313-71c2-8851-76b5a9929789",
@@ -2498,7 +2516,16 @@
     "tryptophan": 1.247,
     "tyrosine": 2.347,
     "valine": 4.4
-   }
+   },
+   "barcodes": [
+    "4250519650715",
+    "4250519651729",
+    "4250519652955",
+    "4250519658681",
+    "4250519660837",
+    "4250519689173",
+    "4250519689289"
+   ]
   },
   {
    "id": "01a18a2f-b3a1-70c5-b5fe-ce6571cbff15",
@@ -2536,7 +2563,10 @@
     "tryptophan": 1.19,
     "tyrosine": 2.24,
     "valine": 4.2
-   }
+   },
+   "barcodes": [
+    "4250519660776"
+   ]
   },
   {
    "id": "01a18a2f-b3bf-779f-a01b-f262f17e701b",
@@ -2612,7 +2642,10 @@
     "tryptophan": 1.303,
     "tyrosine": 2.453,
     "valine": 4.6
-   }
+   },
+   "barcodes": [
+    "4250519662633"
+   ]
   },
   {
    "id": "01a18a2f-b3fe-735e-9a96-a06ece750a98",
@@ -2688,7 +2721,11 @@
     "tryptophan": 1.247,
     "tyrosine": 2.347,
     "valine": 4.4
-   }
+   },
+   "barcodes": [
+    "4250519659459",
+    "4250519661971"
+   ]
   },
   {
    "id": "01a18a2f-b435-7493-b8ba-ac79214ce9cf",
@@ -2802,7 +2839,12 @@
     "tryptophan": 1.303,
     "tyrosine": 2.453,
     "valine": 4.6
-   }
+   },
+   "barcodes": [
+    "4250519647296",
+    "4250519660851",
+    "4250519667522"
+   ]
   },
   {
    "id": "01a18a2f-b48e-7371-84f5-d38117941e3b",
@@ -2840,7 +2882,10 @@
     "tryptophan": 1.303,
     "tyrosine": 2.453,
     "valine": 4.6
-   }
+   },
+   "barcodes": [
+    "4250519679488"
+   ]
   },
   {
    "id": "01a18a2f-b4a7-73d2-98e9-265727c322d9",
@@ -2916,7 +2961,10 @@
     "tryptophan": 1.36,
     "tyrosine": 2.56,
     "valine": 4.8
-   }
+   },
+   "barcodes": [
+    "4250519663593"
+   ]
   },
   {
    "id": "01a18a2f-b4da-77a8-8784-37957641cfa4",
@@ -2954,7 +3002,10 @@
     "tryptophan": 1.36,
     "tyrosine": 2.56,
     "valine": 4.8
-   }
+   },
+   "barcodes": [
+    "4250519699844"
+   ]
   },
   {
    "id": "01a18a2f-b4f8-7183-afdd-942965f4bcc0",
@@ -2992,7 +3043,10 @@
     "tryptophan": 1.36,
     "tyrosine": 2.56,
     "valine": 4.8
-   }
+   },
+   "barcodes": [
+    "4250519699844"
+   ]
   },
   {
    "id": "01a18a2f-b512-7130-a15a-59d65cef8b8e",
@@ -3030,7 +3084,10 @@
     "tryptophan": 1.247,
     "tyrosine": 2.347,
     "valine": 4.4
-   }
+   },
+   "barcodes": [
+    "4250519684239"
+   ]
   },
   {
    "id": "01a18a2f-b52b-7513-83da-cfd134696e46",
@@ -3068,7 +3125,11 @@
     "tryptophan": 1.19,
     "tyrosine": 2.24,
     "valine": 4.2
-   }
+   },
+   "barcodes": [
+    "4250519686516",
+    "4250519689500"
+   ]
   },
   {
    "id": "01a18a2f-b546-7504-ac17-a5a4e06e1904",
@@ -3106,7 +3167,11 @@
     "tryptophan": 1.303,
     "tyrosine": 2.453,
     "valine": 4.6
-   }
+   },
+   "barcodes": [
+    "4250519652894",
+    "4250519665566"
+   ]
   },
   {
    "id": "01a18a2f-b562-75bf-b04e-4ec8b669e61a",
@@ -3182,7 +3247,11 @@
     "tryptophan": 1.303,
     "tyrosine": 2.453,
     "valine": 4.6
-   }
+   },
+   "barcodes": [
+    "4250519647425",
+    "4250519676876"
+   ]
   },
   {
    "id": "01a18a2f-b595-76d2-b00f-1017b32ee57e",
@@ -3296,7 +3365,12 @@
     "tryptophan": 1.303,
     "tyrosine": 2.453,
     "valine": 4.6
-   }
+   },
+   "barcodes": [
+    "4250519602035",
+    "4250519602042",
+    "4250519666648"
+   ]
   },
   {
    "id": "01a18a2f-b619-7422-93e9-ba1fa4ab27b6",
@@ -3372,7 +3446,12 @@
     "tryptophan": 1.247,
     "tyrosine": 2.347,
     "valine": 4.4
-   }
+   },
+   "barcodes": [
+    "4250519665993",
+    "4250519679761",
+    "4250519686394"
+   ]
   },
   {
    "id": "01a18a2f-b64b-770b-abe2-641597029c2c",
@@ -3448,7 +3527,10 @@
     "tryptophan": 1.303,
     "tyrosine": 2.453,
     "valine": 4.6
-   }
+   },
+   "barcodes": [
+    "4250519661919"
+   ]
   },
   {
    "id": "0d03e918-835c-41e0-9fcd-87f5e36873b5",
@@ -4082,7 +4164,10 @@
    "portionName": "Portion",
    "portionAmount": 55.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Gluten (Hafer), Ei, Soja, Schalenfrüchte (Mandel), Schalenfrüchte (Cashew). Quelle: https://www.esn.com/products/goat-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519679853"
+   ]
   },
   {
    "id": "b9a397bb-6e6b-4232-9e01-36c412e599af",
@@ -4154,7 +4239,10 @@
    "portionName": "Portion",
    "portionAmount": 55.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Gluten (Hafer), Schalenfrüchte (Cashew), Ei, Soja, Sulfite. Quelle: https://www.esn.com/products/goat-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519692722"
+   ]
   },
   {
    "id": "11ae1a45-c943-49f2-80be-74acda4321eb",
@@ -4172,7 +4260,10 @@
    "portionName": "Portion",
    "portionAmount": 55.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Gluten (Hafer), Erdnuss, Ei, Soja. Quelle: https://www.esn.com/products/goat-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519692685"
+   ]
   },
   {
    "id": "25472409-1791-4bbd-8ed8-cbe4c1bef18f",
@@ -4190,7 +4281,10 @@
    "portionName": "Portion",
    "portionAmount": 55.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Gluten (Hafer), Schalenfrüchte (Mandel), Ei, Soja. Quelle: https://www.esn.com/products/goat-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519693521"
+   ]
   },
   {
    "id": "7215c443-dcc7-4888-8425-d6950ba3365a",
@@ -4264,7 +4358,10 @@
     "tryptophan": 1.333,
     "tyrosine": 1.833,
     "valine": 4.416
-   }
+   },
+   "barcodes": [
+    "4250519653211"
+   ]
   },
   {
    "id": "01a18a2f-b887-71e0-93bc-ff68f99af4a7",
@@ -4427,13 +4524,13 @@
    "proteinG": 83.33,
    "carbsG": 2.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.1,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Werte je 1 Portion laut Hersteller (Proteinpulver). Aminosäuren aus dem Profil je 100 g Protein auf die Portion umgerechnet. Natrium aus Salz (0,03 g) berechnet. Verzehr: 30 g ISOCLEAR® mit 500 ml kaltem Wasser in einem Shaker mixen und 1-2 Minuten ruhen lassen. Es wird der Verzehr von bis zu drei Portionen à 30 g pro Tag empfohlen; z.B. nach dem Aufstehen, nach dem Training oder sogar währenddessen, als proteinreiches Erfrischungsgetränk. Allergene: Milch, Sulfite. Hinweis: Das Produkt ist kein Ersatz für eine ausgewogene und abwechslungsreiche Ernährung sowie gesunde Lebensweise. Quelle: https://www.esn.com/products/esn-isoclear-whey-isolate (Stand 28.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 4333,333 mg; L-Arginin 1583,333 mg; L-Asparaginsäure (Aspartat) 9166,667 mg; L-Cystein 1416,667 mg; Glutaminsäure (Glutamat) 15000 mg; Glycin 1166,667 mg; L-Histidin 1250 mg; L-Isoleucin 5333,333 mg; L-Leucin 9166,667 mg; L-Lysin 8000 mg; L-Methionin 1750 mg; L-Phenylalanin 2333,333 mg…",
+   "notes": "Werte je 1 Portion laut Hersteller (Proteinpulver). Aminosäuren aus dem Profil je 100 g Protein auf die Portion umgerechnet. Natrium aus Salz (0,03 g) berechnet. Verzehr: 30 g ISOCLEAR® mit 500 ml kaltem Wasser in einem Shaker mixen und 1-2 Minuten ruhen lassen. Es wird der Verzehr von bis zu drei Portionen à 30 g pro Tag empfohlen; z.B. nach dem Aufstehen, nach dem Training oder sogar währenddessen, als proteinreiches Erfrischungsgetränk. Allergene: Milch, Sulfite. Hinweis: Das Produkt ist kein Ersatz für eine ausgewogene und abwechslungsreiche Ernährung sowie gesunde Lebensweise. Quelle: https://www.esn.com/products/esn-isoclear-whey-isolate (Stand 28.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 4333,333 mg; L-Arginin 1583,333 mg; L-Asparaginsäure (Aspartat) 9166,667 mg; L-Cystein 1416,667 mg; Glutaminsäure (Glutamat) 15000 mg; Glycin 1166,667 mg; L-Histidin 1250 mg; L-Isoleucin 5333,333 mg; L-Leucin 9166,667… Ergänzt aus Open Food Facts (Code 4250519694191: Ballaststoffe 0 g).",
    "archived": false,
    "aminos": {
     "alanine": 4.833,
@@ -4606,7 +4703,10 @@
     "tryptophan": 1.5,
     "tyrosine": 2.417,
     "valine": 5.25
-   }
+   },
+   "barcodes": [
+    "4250519684697"
+   ]
   },
   {
    "id": "01a18a2f-b961-744a-b814-e91bdd6dc11a",
@@ -5138,7 +5238,10 @@
     "tryptophan": 1.5,
     "tyrosine": 2.417,
     "valine": 5.25
-   }
+   },
+   "barcodes": [
+    "4250519692623"
+   ]
   },
   {
    "id": "01a18a2f-baeb-7169-9120-a473f0b7f9dc",
@@ -5176,7 +5279,10 @@
     "tryptophan": 1.38,
     "tyrosine": 2.223,
     "valine": 4.83
-   }
+   },
+   "barcodes": [
+    "4250519653747"
+   ]
   },
   {
    "id": "01a18a2f-bb0a-74e6-94a5-f49b00b9dfb7",
@@ -5529,13 +5635,13 @@
    "proteinG": 83.33,
    "carbsG": 1.67,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.1,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Werte je 1 Portion laut Hersteller (Proteinpulver). Aminosäuren aus dem Profil je 100 g Protein auf die Portion umgerechnet. Natrium aus Salz (0,03 g) berechnet. Verzehr: 30 g ISOCLEAR® mit 500 ml kaltem Wasser in einem Shaker mixen und 1-2 Minuten ruhen lassen. Es wird der Verzehr von bis zu drei Portionen à 30 g pro Tag empfohlen; z.B. nach dem Aufstehen, nach dem Training oder sogar währenddessen, als proteinreiches Erfrischungsgetränk. Allergene: Milch. Hinweis: Das Produkt ist kein Ersatz für eine ausgewogene und abwechslungsreiche Ernährung sowie gesunde Lebensweise. Quelle: https://www.esn.com/products/esn-isoclear-whey-isolate (Stand 28.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 4333,333 mg; L-Arginin 1583,333 mg; L-Asparaginsäure (Aspartat) 9166,667 mg; L-Cystein 1416,667 mg; Glutaminsäure (Glutamat) 15000 mg; Glycin 1166,667 mg; L-Histidin 1250 mg; L-Isoleucin 5333,333 mg; L-Leucin 9166,667 mg; L-Lysin 8000 mg; L-Methionin 1750 mg; L-Phenylalanin 2333,333 mg; L-Proli…",
+   "notes": "Werte je 1 Portion laut Hersteller (Proteinpulver). Aminosäuren aus dem Profil je 100 g Protein auf die Portion umgerechnet. Natrium aus Salz (0,03 g) berechnet. Verzehr: 30 g ISOCLEAR® mit 500 ml kaltem Wasser in einem Shaker mixen und 1-2 Minuten ruhen lassen. Es wird der Verzehr von bis zu drei Portionen à 30 g pro Tag empfohlen; z.B. nach dem Aufstehen, nach dem Training oder sogar währenddessen, als proteinreiches Erfrischungsgetränk. Allergene: Milch. Hinweis: Das Produkt ist kein Ersatz für eine ausgewogene und abwechslungsreiche Ernährung sowie gesunde Lebensweise. Quelle: https://www.esn.com/products/esn-isoclear-whey-isolate (Stand 28.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 4333,333 mg; L-Arginin 1583,333 mg; L-Asparaginsäure (Aspartat) 9166,667 mg; L-Cystein 1416,667 mg; Glutaminsäure (Glutamat) 15000 mg; Glycin 1166,667 mg; L-Histidin 1250 mg; L-Isoleucin 5333,333 mg; L-Leucin 9166,667 mg; L-Ly… Ergänzt aus Open Food Facts (Code 4250519694191: Ballaststoffe 0 g).",
    "archived": false,
    "aminos": {
     "alanine": 4.833,
@@ -5556,7 +5662,10 @@
     "tryptophan": 1.5,
     "tyrosine": 2.417,
     "valine": 5.25
-   }
+   },
+   "barcodes": [
+    "4250519686646"
+   ]
   },
   {
    "id": "01a18a2f-bc27-7287-9680-dd46bd4081d9",
@@ -5708,7 +5817,10 @@
     "tryptophan": 1.5,
     "tyrosine": 2.417,
     "valine": 5.25
-   }
+   },
+   "barcodes": [
+    "4250519689463"
+   ]
   },
   {
    "id": "01a18a2f-bc82-7183-8ccd-8a3942fc3996",
@@ -5746,7 +5858,11 @@
     "tryptophan": 1.44,
     "tyrosine": 2.32,
     "valine": 5.04
-   }
+   },
+   "barcodes": [
+    "4250519661711",
+    "4250519667706"
+   ]
   },
   {
    "id": "01a18a2f-bc97-7303-88d3-effade5597e3",
@@ -6270,7 +6386,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Nährwerte je 100 g laut Hersteller.  Quelle: https://www.esn.com/products/rice-crispies (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519677071"
+   ]
   },
   {
    "id": "321a8170-f80a-4f6c-bff4-8ffdcb837a57",

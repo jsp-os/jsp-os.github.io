@@ -5,7 +5,7 @@
   "key": "myprotein",
   "manufacturer": "Myprotein",
   "title": "Myprotein – Protein, Supplemente, Vitamine, Food und Vegan",
-  "version": "2026.11.26",
+  "version": "2026.12.13.2",
   "source": "https://www.myprotein.at",
   "description": "Produkte der Rubriken Protein, Supplemente, Vitamine, Food, Bars & Snacks und Vegan von www.myprotein.at (Stand 25.11.2026), je Geschmacksrichtung ein Eintrag: Protein, Food und Kohlenhydrate → Lebensmitteldatenbank; Supplemente und Vitamine → Supplementdatenbank. Nur Werte aus den Nährwertangaben der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -472,7 +472,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/100-instant-oats/12456376/?variation=12456379 (Stand 25.11.2026), Sorte Vanille; Werte je 100 g. Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Vanille“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5055534302484"
+   ]
   },
   {
    "id": "019a9d9f-4ff2-782b-8d0f-79f7cf469d3a",
@@ -753,13 +756,13 @@
    "proteinG": 84.0,
    "carbsG": 6.4,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.8,
    "saturatedFatG": 0.0,
    "saltG": 0.26,
    "portionName": "Portion",
    "portionAmount": 25.0,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/clear-protein-whey-collagen/17263290/?variation=17263291 (Stand 25.11.2026), Sorte Pfirsichtee; Werte je 100 g. Portion laut Tabelle: Pro Portion (25g). Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Pfirsichtee“.",
+   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/clear-protein-whey-collagen/17263290/?variation=17263291 (Stand 25.11.2026), Sorte Pfirsichtee; Werte je 100 g. Portion laut Tabelle: Pro Portion (25g). Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Pfirsichtee“. Ergänzt aus Open Food Facts (Code 5059883511627: Ballaststoffe 0 g).",
    "archived": false
   },
   {
@@ -771,13 +774,13 @@
    "proteinG": 85.0,
    "carbsG": 3.4,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.25,
    "portionName": "Portion",
    "portionAmount": 25.0,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/clear-protein-whey-collagen/17263290/?variation=17263292 (Stand 25.11.2026), Sorte Himbeerlimonade; Werte je 100 g. Portion laut Tabelle: Pro Portion (25g). Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Himbeer-Limonade“.",
+   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/clear-protein-whey-collagen/17263290/?variation=17263292 (Stand 25.11.2026), Sorte Himbeerlimonade; Werte je 100 g. Portion laut Tabelle: Pro Portion (25g). Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Himbeer-Limonade“. Ergänzt aus Open Food Facts (Code 5059883511627: Ballaststoffe 0 g).",
    "archived": false
   },
   {
@@ -1660,7 +1663,10 @@
    "portionName": "Portion",
    "portionAmount": 28.0,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/clear-whey-splash/16111658/?variation=17113633 (Stand 25.11.2026), Sorte Splash Of - Raspberry & Lemon; Werte je 100 g. Portion laut Tabelle: Pro Portion (28g). Als 0 eingetragen (Seite: „kleiner als“): Fett <0,5g. Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Zitrone-Himbeere“. Laut Seite davon gesättigte Fettsäuren 0,1g; nicht eingetragen, weil Fett nur als „kleiner als“ angegeben ist.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5059883488035"
+   ]
   },
   {
    "id": "019a15ba-e31a-76dd-8838-61dca3e1e19e",
@@ -3478,7 +3484,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-isolate/10530911/?variation=17716524 (Stand 25.11.2026), Sorte Heidelbeere; Werte je 100 g. Portion laut Tabelle: Pro Portion (30g). Für diese Sorte zeigt die Seite keine eigenen Nährwertangaben; übernommen sind die Angaben der Sorte „Cocoa (Grass-Fed, Naturally Sweetened)“. Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Kakao (mit auf natürliche Weise abgeleiteten Süßungsmitteln)“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5059883571331"
+   ]
   },
   {
    "id": "019a48d6-6987-7f6a-8ebb-1126bb9d353d",
@@ -4065,14 +4074,17 @@
    "proteinG": 73.0,
    "carbsG": 6.4,
    "fatG": 6.3,
-   "fiberG": null,
+   "fiberG": 3.67,
    "sugarG": 4.9,
    "saturatedFatG": 3.9,
    "saltG": 0.44,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-protein/10530943/?variation=17545531 (Stand 25.11.2026), Sorte Acai; Werte je 100 g. Portion laut Tabelle: Pro 30 g. Für diese Sorte zeigt die Seite keine eigenen Nährwertangaben; übernommen sind die Angaben der Sorte „Schokolade Minze“.",
-   "archived": false
+   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-protein/10530943/?variation=17545531 (Stand 25.11.2026), Sorte Acai; Werte je 100 g. Portion laut Tabelle: Pro 30 g. Für diese Sorte zeigt die Seite keine eigenen Nährwertangaben; übernommen sind die Angaben der Sorte „Schokolade Minze“. Ergänzt aus Open Food Facts (Code 5059883523989: Ballaststoffe 3,67 g).",
+   "archived": false,
+   "barcodes": [
+    "5059883523989"
+   ]
   },
   {
    "id": "019a3f87-ede1-741d-89ec-836708432f9b",
@@ -4198,7 +4210,10 @@
    "portionName": "Portion",
    "portionAmount": 29.0,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-protein/10530943/?variation=17712148 (Stand 25.11.2026), Sorte Dark Chocolate; Werte je 100 g. Portion laut Tabelle: Pro 29 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5059883569307"
+   ]
   },
   {
    "id": "019a8ad7-1396-7295-8974-219f8c3e923d",
@@ -4216,7 +4231,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-protein/10530943/?variation=17712150 (Stand 25.11.2026), Sorte Cereal Milk; Werte je 100 g. Portion laut Tabelle: Pro 30 g. Für diese Sorte zeigt die Seite keine eigenen Nährwertangaben; übernommen sind die Angaben der Sorte „Schokolade Minze“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5056379680447"
+   ]
   },
   {
    "id": "019aa443-3d64-70f6-8288-1968ea5eb1d7",
@@ -4324,7 +4342,10 @@
    "portionName": "Portion",
    "portionAmount": 27.0,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-protein/10530943/?variation=17712172 (Stand 25.11.2026), Sorte Cookies & Cream; Werte je 100 g. Portion laut Tabelle: Pro 27 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5059883570716"
+   ]
   },
   {
    "id": "019a1d48-7025-7230-8092-33d35f6b7afb",
@@ -4648,7 +4669,11 @@
    "portionName": "Portion",
    "portionAmount": 29.0,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-protein/10530943/?variation=17787080 (Stand 25.11.2026), Sorte White Chocolate Swirl (Milkshake); Werte je 100 g. Portion laut Tabelle: Pro 29 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5059883594996",
+    "5059883595009"
+   ]
   },
   {
    "id": "019aa9ba-479b-75be-875a-4e644d0feca9",
@@ -4846,7 +4871,11 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-protein/10530943/?variation=17958513 (Stand 25.11.2026), Sorte Salted Caramel (+Collagen); Werte je 100 g. Portion laut Tabelle: Pro 30 g. Für diese Sorte zeigt die Seite keine eigenen Nährwertangaben; übernommen sind die Angaben der Sorte „Schokolade Minze“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5055534339992",
+    "5056307394040"
+   ]
   },
   {
    "id": "019a7fde-546d-7b5e-8c05-5f77eabc43f6",
@@ -5169,8 +5198,12 @@
    "saltG": 0.35,
    "portionName": "Portion",
    "portionAmount": 60.0,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/layered-protein-bar/12116519/?variation=13661762 (Stand 25.11.2026), Sorte Cookie Crumble; Werte je 100 g. Portion laut Tabelle: Pro Portion (60g). Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung COOKIE CRUMBLE“.",
-   "archived": false
+   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/layered-protein-bar/12116519/?variation=13661762 (Stand 25.11.2026), Sorte Cookie Crumble; Werte je 100 g. Portion laut Tabelle: Pro Portion (60g). Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung COOKIE CRUMBLE“. Ergänzt aus Open Food Facts (Code 5059883177526: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "5059883177526"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a0e2a-af8b-75a4-8801-a651e92c47e5",

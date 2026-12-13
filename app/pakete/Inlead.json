@@ -5,7 +5,7 @@
   "key": "inlead",
   "manufacturer": "Inlead",
   "title": "Inlead – Saucen, Syrup, Proteine, Food und Vitalstoffe",
-  "version": "2026.11.26",
+  "version": "2026.12.13.2",
   "source": "https://inlead.de",
   "description": "Alle Sorten der Kategorien Saucen, Syrup, Proteine und Food (→ Lebensmitteldatenbank) sowie Vitalstoffe (→ Supplementdatenbank) laut inlead.de (Stand 18.11.2026), je Sorte ein Eintrag. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -630,7 +630,10 @@
     "tryptophan": 1.411,
     "tyrosine": 2.241,
     "valine": 4.731
-   }
+   },
+   "barcodes": [
+    "4262424460075"
+   ]
   },
   {
    "id": "019ab89c-3f12-780c-89e0-d8c5a18d8db0",
@@ -668,7 +671,10 @@
     "tryptophan": 1.377,
     "tyrosine": 2.187,
     "valine": 4.617
-   }
+   },
+   "barcodes": [
+    "4262424460068"
+   ]
   },
   {
    "id": "019a4ca1-c7a0-7cfe-8811-1e1f1aac7180",
@@ -722,7 +728,10 @@
    "portionName": "Portion",
    "portionAmount": 8.0,
    "notes": "Angaben laut https://inlead.de/products/inlead-corn-cakes?variant=54424894931282 (Stand 18.11.2026), Sorte Green Onion Flavor; Werte je 100 g. Portion laut Tabelle: pro Portion (~8 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424462635"
+   ]
   },
   {
    "id": "019a8f7b-1c56-7628-8cdb-01d7a3479ec7",
@@ -740,7 +749,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://inlead.de/products/inlead-egg-whites?variant=54424830378322 (Stand 18.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424460976"
+   ]
   },
   {
    "id": "019a82cc-40f1-7191-8624-82252bd78d18",
@@ -1298,7 +1310,10 @@
    "portionName": "Portion",
    "portionAmount": 40.0,
    "notes": "Angaben laut https://inlead.de/products/inlead-nut-bar?variant=54816748110162 (Stand 18.11.2026), Sorte Salted Caramel; Werte je 100 g. Portion laut Tabelle: pro Portion (40 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424465773"
+   ]
   },
   {
    "id": "019a70ae-162f-731b-8632-6f152d19f272",
@@ -1352,7 +1367,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://inlead.de/products/inlead-oat-bar?variant=54424846565714 (Stand 18.11.2026), Sorte Apple Strudel Flavor; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424462765"
+   ]
   },
   {
    "id": "019aac64-1a23-718c-8bd0-95cdcb5b4197",
@@ -1370,7 +1388,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://inlead.de/products/inlead-oat-bar?variant=54424903352658 (Stand 18.11.2026), Sorte Choc Chip Flavor; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424462772"
+   ]
   },
   {
    "id": "019a305c-a6b6-7d87-8ee0-27bd7f3bf938",
@@ -1406,7 +1427,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://inlead.de/products/inlead-oat-bar?variant=54424903909714 (Stand 18.11.2026), Sorte Marzipan Flavor; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424462741"
+   ]
   },
   {
    "id": "019a31c5-7f8d-79dd-8909-c0cf69481864",
@@ -1424,7 +1448,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://inlead.de/products/inlead-peanut-butter?variant=54424895390034 (Stand 18.11.2026), Sorte Smooth; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424462413"
+   ]
   },
   {
    "id": "019a1aac-ff6b-7287-8605-c68b8fcb798a",
@@ -1496,7 +1523,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://inlead.de/products/inlead-peanut-squeeze?variant=54424907579730 (Stand 18.11.2026), Sorte Toffee Flavor; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9869413464264"
+   ]
   },
   {
    "id": "019a7b6f-2ec3-7498-8791-ac318e439772",
@@ -1550,7 +1580,11 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Angaben laut https://inlead.de/products/inlead-premium-sauce?variant=54424880742738 (Stand 18.11.2026), Sorte Holland Mayo Style; Werte je 100 g. Portion laut Tabelle: pro Portion (15 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "0202400462000",
+    "4262424462000"
+   ]
   },
   {
    "id": "019ac0e2-4135-78b8-8a9a-8ed970962ca8",
@@ -1568,7 +1602,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Angaben laut https://inlead.de/products/inlead-premium-sauce?variant=54424880775506 (Stand 18.11.2026), Sorte Moulade Style; Werte je 100 g. Portion laut Tabelle: pro Portion (15 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424462048"
+   ]
   },
   {
    "id": "019a353b-a88a-7dbc-809e-0298c60962c4",
@@ -1622,7 +1659,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Angaben laut https://inlead.de/products/inlead-premium-sauce?variant=54424888443218 (Stand 18.11.2026), Sorte Samurai Style; Werte je 100 g. Portion laut Tabelle: pro Portion (15 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424462673"
+   ]
   },
   {
    "id": "019a4f7c-d20c-739f-8b94-ca7a47038b24",
@@ -1640,7 +1680,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Angaben laut https://inlead.de/products/inlead-premium-sauce?variant=54424888475986 (Stand 18.11.2026), Sorte Curry Style; Werte je 100 g. Portion laut Tabelle: pro Portion (15 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424462666"
+   ]
   },
   {
    "id": "019a64fb-87d4-7643-81d3-2a2d82e318cd",
@@ -1676,7 +1719,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Angaben laut https://inlead.de/products/inlead-premium-sauce?variant=54424932188498 (Stand 18.11.2026), Sorte Spicy Garlic Style; Werte je 100 g. Portion laut Tabelle: pro Portion (15 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424460853"
+   ]
   },
   {
    "id": "019a4b2b-7241-72ca-878b-04fb5f0b989a",
@@ -1712,7 +1758,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://inlead.de/products/inlead-protein-iced-coffee?variant=54424831557970 (Stand 18.11.2026); Werte je 100 g. Portion laut Tabelle: pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424464448"
+   ]
   },
   {
    "id": "019a782e-742f-7a5b-811e-dcaaa00d091b",
@@ -1730,7 +1779,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://inlead.de/products/inlead-protein-iced-matcha?variant=54424848236882 (Stand 18.11.2026); Werte je 100 g. Portion laut Tabelle: pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424464431"
+   ]
   },
   {
    "id": "019a0900-d5a1-7043-8d09-00a9700a01ef",
@@ -1838,7 +1890,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://inlead.de/products/inlead-protein-pudding?variant=54424882151762 (Stand 18.11.2026), Sorte Vanilla; Werte je 100 g. Portion laut Tabelle: pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424462031"
+   ]
   },
   {
    "id": "019a3ef4-1f16-71ab-8d95-4a5de1e88ba2",
@@ -1876,7 +1931,10 @@
     "tryptophan": 1.216,
     "tyrosine": 2.888,
     "valine": 4.712
-   }
+   },
+   "barcodes": [
+    "4262424461867"
+   ]
   },
   {
    "id": "019a8d82-f6c6-780a-8b22-d72d0bc071f0",
@@ -2258,7 +2316,10 @@
     "tryptophan": 0.864,
     "tyrosine": 2.736,
     "valine": 3.6
-   }
+   },
+   "barcodes": [
+    "0202400463847"
+   ]
   },
   {
    "id": "019adf75-1a6e-708f-84cb-d482dd36fbc8",
@@ -2296,7 +2357,10 @@
     "tryptophan": 0.876,
     "tyrosine": 2.774,
     "valine": 3.65
-   }
+   },
+   "barcodes": [
+    "4262424463243"
+   ]
   },
   {
    "id": "019a4fa9-5255-7a08-8882-a62b95a3bc2e",
@@ -2334,7 +2398,10 @@
     "tryptophan": 0.9,
     "tyrosine": 2.85,
     "valine": 3.75
-   }
+   },
+   "barcodes": [
+    "4262424463236"
+   ]
   },
   {
    "id": "019a4294-87e4-7545-8075-b18d027a85ee",
@@ -2372,7 +2439,11 @@
     "tryptophan": 0.828,
     "tyrosine": 2.622,
     "valine": 3.45
-   }
+   },
+   "barcodes": [
+    "4262424461836",
+    "4262424463212"
+   ]
   },
   {
    "id": "019a401d-c9eb-7f30-8796-5b6cccea98d1",
@@ -2410,7 +2481,10 @@
     "tryptophan": 0.828,
     "tyrosine": 2.553,
     "valine": 3.45
-   }
+   },
+   "barcodes": [
+    "4262424463250"
+   ]
   },
   {
    "id": "019ae339-2218-7e11-8c9b-19f25f97422a",
@@ -2448,7 +2522,10 @@
     "tryptophan": 0.804,
     "tyrosine": 2.546,
     "valine": 3.35
-   }
+   },
+   "barcodes": [
+    "4262424463229"
+   ]
   },
   {
    "id": "019a170a-1447-7a14-8b1c-080293bfddaa",
@@ -2600,7 +2677,11 @@
     "tryptophan": 1.271,
     "tyrosine": 2.118,
     "valine": 3.883
-   }
+   },
+   "barcodes": [
+    "4262424461348",
+    "4262424461591"
+   ]
   },
   {
    "id": "019a0a98-267c-7623-8c0d-52bfe4ea5765",
@@ -2638,7 +2719,10 @@
     "tryptophan": 1.271,
     "tyrosine": 2.118,
     "valine": 3.954
-   }
+   },
+   "barcodes": [
+    "4262424461324"
+   ]
   },
   {
    "id": "019a1aa2-353c-7c01-82bc-3cdeac762526",
@@ -2676,7 +2760,10 @@
     "tryptophan": 1.361,
     "tyrosine": 2.268,
     "valine": 4.158
-   }
+   },
+   "barcodes": [
+    "4262424461331"
+   ]
   }
  ],
  "supplements": [

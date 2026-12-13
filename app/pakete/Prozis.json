@@ -5,7 +5,7 @@
   "key": "prozis",
   "manufacturer": "Prozis",
   "title": "Prozis – Sportnahrung und Gesunde Ernährung",
-  "version": "2026.11.26",
+  "version": "2026.12.13.2",
   "source": "https://www.prozis.com/at/de",
   "description": "Alle Produkte der Kategorien Sportnahrung und Gesunde Ernährung von www.prozis.com/at/de (Stand 25.11.2026), je Geschmacksrichtung ein Eintrag: Lebensmittel (je 100 g/ml) und Supplements (je Portion). Nur Werte aus den Nährwertdeklarationen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -2044,7 +2044,10 @@
    "portionName": "Portion",
    "portionAmount": 31.0,
    "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-2000-g (Stand 25.11.2026); Werte je 100 g. Portion laut Tabelle: Pro Portion (1 gehäufte Messlöffel(31 g)).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5600380895248"
+   ]
   },
   {
    "id": "019a24c7-6c05-7f0b-80e5-9bf678ecd641",
@@ -11865,7 +11868,10 @@
    "portionName": "Portion",
    "portionAmount": 31.0,
    "notes": "Angaben laut https://www.prozis.com/at/de/prozis/sachet-100-whey-hydro-isolate-31g-x-2?sku=1837800179 (Stand 25.11.2026), Sorte Mango; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 Sachet(31 g)).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5607780042678"
+   ]
   },
   {
    "id": "019aeef3-7501-7d32-8ca9-90849216adf3",

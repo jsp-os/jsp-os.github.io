@@ -5,7 +5,7 @@
   "key": "proteini-si",
   "manufacturer": "Proteini.si",
   "title": "Proteini.si – Lebensmittel und Supplements (viele Marken)",
-  "version": "2026.11.26",
+  "version": "2026.12.13.2",
   "source": "https://www.proteini.si/en/",
   "description": "Protein, Snacks, Sporternährung und Vitamine laut proteini.si, Marke laut Produkt. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -3760,7 +3760,10 @@
    "portionName": "Portion",
    "portionAmount": 50.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/ironmaxx-100-whey-protein-2350g#pistachio-coconut (Stand 14.11.2026), Sorte Pistachio - Coconut; Werte je 100 g. Portion laut Tabelle: Per serving (50g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260426832265"
+   ]
   },
   {
    "id": "019a037a-c261-76d7-8c26-0a2cf492b170",
@@ -4324,7 +4327,10 @@
    "portionName": "Portion",
    "portionAmount": 40.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/protein-bars/ironmaxx-lava-bar-18x40g#hazelnut-nougat (Stand 14.11.2026), Sorte Hazelnut Nougat; Werte je 100 g. Portion laut Tabelle: Per bar (40g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648133706"
+   ]
   },
   {
    "id": "019a2e82-fc40-7fc2-8a3c-c0d53be40978",
@@ -5014,7 +5020,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.proteini.si/en/snacks/spreads/ironmaxx-protein-creme-200g#pistachio (Stand 14.11.2026), Sorte Pistachio; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648137162"
+   ]
   },
   {
    "id": "019a632b-c679-783d-86cd-f54440f98871",
@@ -13319,7 +13328,10 @@
    "portionName": "Portion",
    "portionAmount": 36.1,
    "notes": "Angaben laut https://www.proteini.si/en/snacks/pudding/vast-instant-rice-pudding-10x361g#apple-pie (Stand 14.11.2026), Sorte Apple Pie; Werte je 100 g. Portion laut Tabelle: Per serving (36,1g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9120107990682"
+   ]
   },
   {
    "id": "019a4ed4-fd84-7b62-8b05-3242bd8b3971",

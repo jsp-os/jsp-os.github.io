@@ -5,7 +5,7 @@
   "key": "foodtastic",
   "manufacturer": "Foodtastic",
   "title": "Foodtastic – Power Cakes, Vital Sirups, Erythrit",
-  "version": "2026.11.16",
+  "version": "2026.12.13.1",
   "source": "https://www.foodtastic.shop",
   "description": "Alle Produkte von foodtastic.shop. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten."
  },
@@ -238,7 +238,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.foodtastic.shop/products/foodtastic-power-cake-original (Stand 15.11.2026), Sorte Original; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260545850126"
+   ]
   },
   {
    "id": "019a8ea4-87d4-78da-8b1f-869ece43447e",
@@ -256,7 +259,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.foodtastic.shop/products/foodtastic-power-cake-toffee (Stand 15.11.2026), Sorte Toffee; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260545850188"
+   ]
   },
   {
    "id": "019a4f93-1461-7242-879b-43aadaf11d1a",

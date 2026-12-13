@@ -5,7 +5,7 @@
   "key": "more-nutrition",
   "manufacturer": "More Nutrition",
   "title": "More Nutrition – Lebensmittel und Supplements",
-  "version": "2026.11.26",
+  "version": "2026.12.13.2",
   "source": "https://www.morenutrition.de",
   "description": "Produkte von More Nutrition laut morenutrition.de. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -1096,7 +1096,10 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 3 g Pulver (ein Löffel, innenliegend) mit 300 g Quark oder anderen fermentierten Milcherzeugnissen, wie Joghurt/Skyr, oder Dessertspeisen mischen. Auch zum Aromatisieren und Süßen von Getränken geeignet. *Eine Portion (3 g) Pulver hat die Süßkraft von 50 g Zucker und spart somit 49,4 g Zucker. Quelle: https://morenutrition.de/products/chunky-flavour (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260644047601"
+   ]
   },
   {
    "id": "663b0e8b-0944-5b2f-9389-09adb0a176f8",
@@ -1204,7 +1207,10 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 3 g Pulver (ein Löffel, innenliegend) mit 300 g Quark oder anderen fermentierten Milcherzeugnissen, wie Joghurt/Skyr, oder Dessertspeisen mischen. Auch zum Aromatisieren und Süßen von Getränken geeignet. *Eine Portion (3 g) Pulver hat die Süßkraft von 50 g Zucker und spart somit 49,4 g Zucker. Quelle: https://morenutrition.de/products/chunky-flavour (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719301238"
+   ]
   },
   {
    "id": "2d580694-5921-5be8-9314-547344d2fd7e",
@@ -1222,7 +1228,10 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 3 g Pulver (ein Löffel, innenliegend) mit 300 g Quark oder anderen fermentierten Milcherzeugnissen, wie Joghurt/Skyr, oder Dessertspeisen mischen. Auch zum Aromatisieren und Süßen von Getränken geeignet. *Eine Portion (3 g) Pulver hat die Süßkraft von 50 g Zucker und spart somit 49,4 g Zucker. „<“-Angaben als Obergrenze übernommen: Salz. Quelle: https://morenutrition.de/products/chunky-flavour (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260644043283"
+   ]
   },
   {
    "id": "103eaa9b-5af2-58ca-a36f-9dcc62e08254",
@@ -1240,7 +1249,10 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 3 g Pulver (ein Löffel, innenliegend) mit 300 g Quark oder anderen fermentierten Milcherzeugnissen, wie Joghurt/Skyr, oder Dessertspeisen mischen. Auch zum Aromatisieren und Süßen von Getränken geeignet. *Eine Portion (3 g) Pulver hat die Süßkraft von 50 g Zucker und spart somit 49,4 g Zucker. Quelle: https://morenutrition.de/products/chunky-flavour (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260644049261"
+   ]
   },
   {
    "id": "9db2b438-8dd6-5048-b37f-94b76886e2f2",
@@ -1312,7 +1324,10 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 3 g Pulver (ein Löffel, innenliegend) mit 300 g Quark oder anderen fermentierten Milcherzeugnissen, wie Joghurt/Skyr, oder Dessertspeisen mischen. Auch zum Aromatisieren und Süßen von Getränken geeignet. *Eine Portion (3 g) Pulver hat die Süßkraft von 50 g Zucker und spart somit 49,4 g Zucker. Quelle: https://morenutrition.de/products/chunky-flavour (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260644048844"
+   ]
   },
   {
    "id": "9567a5c3-0d4d-5b8e-9164-6e70b5f2b2c0",
@@ -1330,7 +1345,11 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 3 g Pulver (ein Löffel, innenliegend) mit 300 g Quark oder anderen fermentierten Milcherzeugnissen, wie Joghurt/Skyr, oder Dessertspeisen mischen. Auch zum Aromatisieren und Süßen von Getränken geeignet. *Eine Portion (3 g) Pulver hat die Süßkraft von 50 g Zucker und spart somit 49,4 g Zucker. Quelle: https://morenutrition.de/products/chunky-flavour (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260644046482",
+    "4260644046499"
+   ]
   },
   {
    "id": "4fd68260-6778-5a08-9c9b-5f288c408fc1",
@@ -1348,7 +1367,10 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 3 g Pulver (ein Löffel, innenliegend) mit 300 g Quark oder anderen fermentierten Milcherzeugnissen, wie Joghurt/Skyr, oder Dessertspeisen mischen. Auch zum Aromatisieren und Süßen von Getränken geeignet. *Eine Portion (3 g) Pulver hat die Süßkraft von 50 g Zucker und spart somit 49,4 g Zucker. Quelle: https://morenutrition.de/products/chunky-flavour (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719301252"
+   ]
   },
   {
    "id": "b435e81e-a55d-5827-a988-6ddc60cf2834",
@@ -1366,7 +1388,10 @@
    "portionName": "Beutel",
    "portionAmount": 75.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 1. Lege den Beutel auseinandergefalten mit der markierten Seite nach oben in die Mikrowelle ohne Grillrost. Die Mikrowelle nicht unbeaufsichtigt lassen, während das Popcorn darin zubereitet wird. Lasse die Tüte nie länger als fünf Minuten in der Mikrowelle, um das Platzen der Tüte zu vermeiden.2. Quelle: https://morenutrition.de/products/chunky-popcorn (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719317703"
+   ]
   },
   {
    "id": "dd306845-6bdf-5abf-87bd-a48fe44405f6",
@@ -1384,7 +1409,10 @@
    "portionName": "Beutel",
    "portionAmount": 75.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 1. Lege den Beutel auseinandergefalten mit der markierten Seite nach oben in die Mikrowelle ohne Grillrost. Die Mikrowelle nicht unbeaufsichtigt lassen, während das Popcorn darin zubereitet wird. Lasse die Tüte nie länger als fünf Minuten in der Mikrowelle, um das Platzen der Tüte zu vermeiden.2. Quelle: https://morenutrition.de/products/chunky-popcorn (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719309456"
+   ]
   },
   {
    "id": "6f0718fb-6d59-544e-b437-b367b5366089",
@@ -1820,7 +1848,10 @@
     "tryptophan": 1.066,
     "tyrosine": 1.886,
     "valine": 4.1
-   }
+   },
+   "barcodes": [
+    "4255719301450"
+   ]
   },
   {
    "id": "476f5b3a-1bf9-59f8-bab5-4d0e7e617997",
@@ -1858,7 +1889,10 @@
     "tryptophan": 1.079,
     "tyrosine": 1.909,
     "valine": 4.15
-   }
+   },
+   "barcodes": [
+    "4260644049476"
+   ]
   },
   {
    "id": "b6f029dc-2c54-5774-9bc6-d11258362687",
@@ -1896,7 +1930,10 @@
     "tryptophan": 1.053,
     "tyrosine": 1.863,
     "valine": 4.05
-   }
+   },
+   "barcodes": [
+    "4255719300521"
+   ]
   },
   {
    "id": "e3876b47-2bfb-5da5-8eb2-f3cf4f545af7",
@@ -1934,7 +1971,10 @@
     "tryptophan": 1.053,
     "tyrosine": 1.863,
     "valine": 4.05
-   }
+   },
+   "barcodes": [
+    "4260644049803"
+   ]
   },
   {
    "id": "5a26f511-db16-5a25-b208-9634e7b28127",
@@ -2086,7 +2126,10 @@
     "tryptophan": 1.377,
     "tyrosine": 2.187,
     "valine": 4.698
-   }
+   },
+   "barcodes": [
+    "3256612311103"
+   ]
   },
   {
    "id": "8d083e3e-5725-54f8-937a-bdf63235a86d",
@@ -2718,7 +2761,10 @@
    "portionName": "Riegel",
    "portionAmount": 50.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Je nach Bedarf. Weitere Angaben je 100 g: davon mehrwertige Alkohole 26 g. Kann Spuren von glutenhaltigem Getreide, Erdnüssen, Schalenfrüchten und Sesam enthalten. Quelle: https://morenutrition.de/products/more-protein-bar (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "0902353034773"
+   ]
   },
   {
    "id": "eec6db01-006d-5043-a14a-2bad6ea84589",
@@ -2772,7 +2818,10 @@
    "portionName": "Riegel",
    "portionAmount": 50.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Je nach Bedarf. Weitere Angaben je 100 g: davon mehrwertige Alkohole 31 g. Kann Spuren von glutenhaltigem Getreide, Erdnüssen, Schalenfrüchten und Sesam enthalten. Quelle: https://morenutrition.de/products/more-protein-bar (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719305700"
+   ]
   },
   {
    "id": "15606f30-a25d-5ec5-a07b-1c0406775e2d",
@@ -3186,7 +3235,10 @@
    "portionName": "Portion",
    "portionAmount": 25.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 25 g Pulver (1 Messlöffel, innenliegend) mit 300 ml kaltem, ungesüßtem Mandel-Drink in einem Mixer/Shaker zubereiten. Nach Zubereitung zügig genießen. Je nach gewünschter Konsistenz kann die Flüssigkeitsmenge variiert werden. Für eine dünnflüssigere Konsistenz einfach mehr Flüssigkeit hinzugeben. Weitere Angaben je 100 g: Glucomannan 4000 mg; Koffein 338 mg. Quelle: https://morenutrition.de/products/more-protein-milkyccino (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719314870"
+   ]
   },
   {
    "id": "4ed02f32-d1bc-53a5-af5d-8587cc771adb",
@@ -3330,7 +3382,11 @@
    "portionName": "Portion",
    "portionAmount": 62.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Zubereitung: 1. Für eine Portion, 62 g Protein Porridge (1 Sachet) mit 200 ml kochendem Wasser übergießen und mit dem Schneebesen verrühren.2. 5 Minuten abgedeckt quellen lassen und anschließend verzehren. Weitere Angaben je 100 g: Glucomannan 1,62 g. Quelle: https://morenutrition.de/products/more-protein-porridge (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719306820",
+    "4255719310773"
+   ]
   },
   {
    "id": "3c6ab24e-20db-5815-8c5b-c98c114cbf31",
@@ -3546,7 +3602,10 @@
    "portionName": "Portion (2 Bites)",
    "portionAmount": 50.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Kann bei übermäßigem Verzehr abführend wirken. Für optimale Verträglichkeit und Wirkung empfehlen wir 1-2 Gläser Wasser vor den Mahlzeiten zu trinken. Eine abwechslungsreiche und ausgewogene Ernährung sowie eine gesunde Lebensweise sind wichtig. Weitere Angaben je 100 g: davon mehrwertige Alkohole 29 g; Glucomannan 2,0 g. Kann Spuren von glutenhaltigem Getreide, Ei, Erdnüssen, Soja, Schalenfrüchten, Sellerie, Senf und Sulfiten enthalten. Quelle: https://morenutrition.de/products/more-protein-satisbites (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719320413"
+   ]
   },
   {
    "id": "40a10e79-a473-5914-85b6-414fb8a41cda",
@@ -3600,7 +3659,10 @@
    "portionName": "Portion",
    "portionAmount": 40.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Für eine Portion, 40 g More Protein Saucen Fix (1 Sachet) mit mind. 120 ml heißem, nicht mehr kochendem Wasser übergießen und mit dem Schneebesen verrühren. Weitere Angaben je 100 g: Glucomannan 2,5 g. Quelle: https://morenutrition.de/products/more-protein-saucen-fix (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719312135"
+   ]
   },
   {
    "id": "e2669f99-ccf5-5bf9-a66d-175acfaa2fa7",
@@ -3618,7 +3680,10 @@
    "portionName": "Portion",
    "portionAmount": 40.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Für eine Portion, 40 g More Protein Saucen Fix (1 Sachet) mit mind. 120 ml heißem, nicht mehr kochendem Wasser übergießen und mit dem Schneebesen verrühren. Weitere Angaben je 100 g: Glucomannan 2,5 g. Quelle: https://morenutrition.de/products/more-protein-saucen-fix (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719310650"
+   ]
   },
   {
    "id": "db695600-2eaa-5152-a350-89d86702d1de",
@@ -3672,7 +3737,10 @@
    "portionName": "Portion",
    "portionAmount": 40.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Für eine Portion, 40 g More Protein Saucen Fix (1 Sachet) mit mind. 120 ml heißem, nicht mehr kochendem Wasser übergießen und mit dem Schneebesen verrühren. Weitere Angaben je 100 g: Glucomannan 2,5 g. Quelle: https://morenutrition.de/products/more-protein-saucen-fix (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719312142"
+   ]
   },
   {
    "id": "243987d5-2f2b-53a1-a1f1-9e12bdfa9610",
@@ -3842,7 +3910,10 @@
     "tryptophan": 0.836,
     "tyrosine": 2.888,
     "valine": 4.408
-   }
+   },
+   "barcodes": [
+    "4255719322271"
+   ]
   },
   {
    "id": "fa28ab78-be19-5cb6-841d-c3ac6a13cd92",
@@ -4482,7 +4553,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Nach Bedarf über das Essen streuen. Kann Spuren von glutenhaltigem Getreide, Senf und Sellerie enthalten. Quelle: https://morenutrition.de/products/more-spices (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260644044891"
+   ]
   },
   {
    "id": "7011346c-adb1-5b04-9fdf-c146b5ab8023",
@@ -4632,7 +4706,10 @@
     "tryptophan": 0.64,
     "tyrosine": 2.368,
     "valine": 3.392
-   }
+   },
+   "barcodes": [
+    "4260644045812"
+   ]
   },
   {
    "id": "e7fb911c-1654-5362-a371-10587bf13d8b",
@@ -4907,8 +4984,12 @@
    "saltG": 0.61,
    "portionName": "Portion",
    "portionAmount": 25.0,
-   "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 25 g Pulver (1 gestrichener Messlöffel, innenliegend) mit 300 ml kaltem, ungesüßtem Mandel- Drink in einem Mixer/Shaker zubereiten. Weitere Angaben je 100 g: Koffein 322 mg. Quelle: https://morenutrition.de/products/protein-iced-coffee (Stand 02.11.2026).",
-   "archived": false
+   "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 25 g Pulver (1 gestrichener Messlöffel, innenliegend) mit 300 ml kaltem, ungesüßtem Mandel- Drink in einem Mixer/Shaker zubereiten. Weitere Angaben je 100 g: Koffein 322 mg. Quelle: https://morenutrition.de/products/protein-iced-coffee (Stand 02.11.2026). Ergänzt aus Open Food Facts (Code 4260644048462: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4260644048462"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "899628f8-8fcf-56f6-b0de-e45f8b24cc21",
@@ -4998,7 +5079,10 @@
    "portionName": "Portion",
    "portionAmount": 25.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 25 g Pulver (1 gestrichener Messlöffel, innenliegend) mit 300 ml kaltem, ungesüßtem Mandel- Drink in einem Mixer/Shaker zubereiten. Weitere Angaben je 100 g: Koffein 322 mg. Quelle: https://morenutrition.de/products/protein-iced-coffee (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719304062"
+   ]
   },
   {
    "id": "31c518d2-9009-5087-b13a-f9bd394193c1",
@@ -5034,7 +5118,10 @@
    "portionName": "Portion",
    "portionAmount": 25.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 25 g Pulver (1 gestrichener Messlöffel, innenliegend) mit 300 ml kaltem, ungesüßtem Mandel- Drink in einem Mixer/Shaker zubereiten. Weitere Angaben je 100 g: Koffein 319 mg. Quelle: https://morenutrition.de/products/protein-iced-coffee (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719318076"
+   ]
   },
   {
    "id": "5b3f2f77-2a24-5428-9095-245e3026384a",
@@ -5052,7 +5139,11 @@
    "portionName": "Portion",
    "portionAmount": 25.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 25 g Pulver (1 gestrichener Messlöffel, innenliegend) mit 300 ml kaltem, ungesüßtem Mandel- Drink in einem Mixer/Shaker zubereiten. Weitere Angaben je 100 g: Koffein 322 mg. Quelle: https://morenutrition.de/products/protein-iced-coffee (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719310322",
+    "4255719311909"
+   ]
   },
   {
    "id": "f23eb693-e396-56f6-8e08-9f5e1aaf9267",
@@ -5142,7 +5233,10 @@
    "portionName": "Portion",
    "portionAmount": 25.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 25 g Pulver (1 gestrichener Messlöffel, innenliegend) mit 300 ml kaltem, ungesüßtem Mandel- Drink in einem Mixer/Shaker zubereiten. Weitere Angaben je 100 g: Koffein 322 mg. Quelle: https://morenutrition.de/products/protein-iced-coffee (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719314443"
+   ]
   },
   {
    "id": "a540e915-2af4-54bd-a094-f71bf6e05eac",
@@ -5196,7 +5290,10 @@
    "portionName": "Portion",
    "portionAmount": 25.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 25 g Pulver (1 gestrichener Messlöffel, innenliegend) mit 300 ml kaltem, ungesüßtem Mandel- Drink in einem Mixer/Shaker zubereiten. Weitere Angaben je 100 g: Koffein 323 mg. Quelle: https://morenutrition.de/products/protein-iced-coffee (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719315488"
+   ]
   },
   {
    "id": "c2936286-b9e7-5ac5-82c3-d84ff5428a39",
@@ -5250,7 +5347,10 @@
    "portionName": "Portion",
    "portionAmount": 25.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 25 g Pulver (1 gestrichener Messlöffel, innenliegend) mit 300 ml kaltem, ungesüßtem Mandel- Drink in einem Mixer/Shaker zubereiten. Weitere Angaben je 100 g: Koffein 294 mg. Quelle: https://morenutrition.de/products/protein-iced-coffee (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260644049889"
+   ]
   },
   {
    "id": "be414193-ed62-5460-9890-30990f86bf8f",
@@ -5376,7 +5476,10 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 3 g Pulver (ein Löffel, innenliegend) mit 300 g Quark oder anderen fermentierten Milcherzeugnissen, wie Joghurt/Skyr, oder Dessertspeisen mischen. Auch zum Aromatisieren und Süßen von Getränken geeignet. Quelle: https://morenutrition.de/products/stevia-chunky-flavour (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719311688"
+   ]
   },
   {
    "id": "aea481ff-9e41-59ff-9686-83b8da1dd346",

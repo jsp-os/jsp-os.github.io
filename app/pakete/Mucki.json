@@ -5,7 +5,7 @@
   "key": "mucki",
   "manufacturer": "mucki®",
   "title": "mucki® – Protein-Drinks, Whey Protein+ und Müsli",
-  "version": "2026.11.25",
+  "version": "2026.12.13.1",
   "source": "https://mucki-protein.com",
   "description": "Zehn Produkte von mucki-protein.com (Stand 25.11.2026): Protein-Drinks, Whey Protein+ und BIG BOX Müsli → Lebensmitteldatenbank. Nur Werte aus den Nährwertangaben der Produktseiten."
  },
@@ -153,7 +153,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://mucki-protein.com/products/whey-protein-cookies-kopie (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260395840216"
+   ]
   },
   {
    "id": "019a411b-9103-728a-89f3-4f3c0d35e0b8",

@@ -5,7 +5,7 @@
   "key": "wiberg",
   "manufacturer": "WIBERG",
   "title": "WIBERG – Gewürze, Kräuter, Mischungen, Essige, Öle, Saucen, Suppen …",
-  "version": "2026.12.09",
+  "version": "2026.12.13.1",
   "source": "https://www.wiberg.eu/de/produkte",
   "description": "Produkte von www.wiberg.eu aus 13 Rubriken (Stand 09.12.2026) → Lebensmitteldatenbank, je Produkt mit Rubrik. Nährwerte je 100 g laut Produktseite."
  },
@@ -2687,7 +2687,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.wiberg.eu/de/produkte/202164-steak-pfeffer (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: Aroma-Tresor 1200 ml (Art.-Nr. 202164). Zutaten: 40 % Meersalz, 35 % Pfeffer, Paprika, 5 % Rohrzucker, Tomatenflocken, Knoblauch, Zwiebel, Thymian, Piment, Vanilleextrakt.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9002540824185"
+   ]
   },
   {
    "id": "019ab7be-6cc4-7548-8735-dd9d8729ceec",
@@ -4722,7 +4725,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.wiberg.eu/de/produkte/209535-tropical-bbq-sauce (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Saucen. Gebinde: Squeeze-Flasche PP 800 g (Art.-Nr. 209535). Zutaten: Trinkwasser, 21% Mangopüree, 7% Ananassaft-Konzentrat, Roh-Rohrzucker, Zucker, Branntweinessig, Dextrose, modifizierte Stärke, Steinsalz, Gewürze.",
    "category": "Saucen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9002540812243"
+   ]
   },
   {
    "id": "019ac30b-d87d-76db-8170-31d9d983c6b3",
@@ -4840,7 +4846,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.wiberg.eu/de/produkte/216871-teriyaki-sauce (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Saucen. Gebinde: Kanister weiß 5000 ml (Art.-Nr. 216871); Squeeze-Flasche PP 800 g (Art.-Nr. 224558). Zutaten: Trinkwasser, Rohrzucker, SOJASAUCE getrocknet (SOJABOHNEN, WEIZEN, Salz, Maltodextrin), Zucker, modifizierte Stärke, Orangensaftpulver, Reismehl, Knoblauch, Ingwer, Konservierungsstoff: Kaliumsorbat.",
    "category": "Saucen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9002540064581"
+   ]
   },
   {
    "id": "019a690b-3531-752c-84a6-42d792989976",
@@ -4939,7 +4948,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.wiberg.eu/de/produkte/224552-currywurst-sauce (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Saucen. Gebinde: Squeeze-Flasche PP 740 g (Art.-Nr. 224552); Poly-Eimer weiß 6000 g (Art.-Nr. 211555). Zutaten: Tomatenmark, Trinkwasser, Zucker, Apfelmus (Äpfel, Säuerungsmittel: Citronensäure), Invertzuckersirup, Stärke, Branntweinessig, Speisesalz, Curry, Konservierungsstoff: Kaliumsorbat.",
    "category": "Saucen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9002540813363"
+   ]
   },
   {
    "id": "019ab2ec-fa4a-7b06-85d2-1c32287d861e",
@@ -5042,7 +5054,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.wiberg.eu/de/produkte/291087-aioli-sauce (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Saucen. Gebinde: Squeeze-Flasche PP 730 g (Art.-Nr. 291087). Zutaten: Rapsöl, Trinkwasser, Zucker, Branntweinessig, 5 % Natives Oliven-Öl Extra*, 4 % Knoblauch, SENF (Wasser, SENFMEHL, Branntweinessig, Salz, Gewürze), modifizierte Stärke, Speisesalz, VOLLEIPULVER, Gewürz, Konservierungsstoff: Kaliumsorbat, Natriumbenzoat, Gewürzextrakte, Verdickungsmittel: Xanthan, Säuerungsmittel: Citronensäure, 0,05 % Zitronensaftpulver (Zitronensaftkonzentrat, Maltodextrin).  *Erste Güteklasse - direkt aus Oliven ausschließlich mit mechanischen Verfahren gewonnen.",
    "category": "Saucen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9002540095028"
+   ]
   },
   {
    "id": "019abd4a-6d59-76e5-81b9-e1f38a3a7870",
@@ -5231,7 +5246,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.wiberg.eu/de/produkte/154783-rinder-bouillon-kraeftig (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Suppen. Gebinde: Multi Box inkl. Folienbeutel 3800 g (Art.-Nr. 154783); Poly-Eimer weiß 10000 g (Art.-Nr. 211021); Aroma-Tresor 1100 g (Art.-Nr. 285998). Zutaten: Speisesalz, Dextrose, Hefeextrakt, Speisewürze, Stärke, Aromen, Bouillon (Salz, Rindfleischextrakt, Rapsöl), gekörnte Brühe (Würze, Salz, Sonnenblumenöl), Säuerungsmittel: Citronensäure.",
    "category": "Suppen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9002540818306"
+   ]
   },
   {
    "id": "019af5c6-ba96-7604-88ee-482014fd68a0",
@@ -6626,7 +6644,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.wiberg.eu/de/produkte/214143-pommes-frites (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: Aroma-Tresor 1200 ml (Art.-Nr. 214143). Zutaten: Steinsalz, Paprika, Zwiebel, Pfeffer, Oregano, Knoblauch.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9002540871868"
+   ]
   },
   {
    "id": "019af288-a689-7074-83f3-70275ee1605c",
@@ -6647,7 +6668,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.wiberg.eu/de/produkte/108865-schweins-knuspri-fein (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: Aroma-Tresor 1200 ml (Art.-Nr. 108865). Zutaten: Steinsalz, Kümmel, Knoblauch, Zucker, Paprika, Pfeffer, Aroma.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9002540824703"
+   ]
   },
   {
    "id": "019a9489-b287-77ea-8be6-7986f81bec58",

@@ -156,3 +156,23 @@ test("Aminosäuren im Lebensmittel-Formular und in Paketzeilen (Schema 81)", () 
   const item = P.mealItem(P.makeDb({ nutrition: { foods: [{ ...row, id: "fid", archived: 0 }], meals: [] }, pc: {} }, {}), { food_id: "fid", amount: 50 });
   assert.equal(item.aminos.leucine, 4.25);
 });
+
+test("Strichcodes aus dem Paket und Herkunftssatz Open Food Facts (1.303.1, wie PC 1.0.364)", () => {
+  const cat = catalog();
+  const food = N.emptyLocal();
+  const supp = SP.emptySupp();
+  const db = P.makeDb(cat, { supp: SP.phoneSupp(supp) });
+  const pkg = pkgFile();
+  pkg.foods[0].barcodes = ["4069366486145", "40170725", "123"];
+  const plan = V.planInstall(V.parsePackage(JSON.stringify(pkg)), {
+    foods: db.foods, supplements: db.supplements, fields: db.nutrientFields, installed: null, uuid, now: new Date(T),
+    barcodes: { "40170725": "pc-food-1" },
+  });
+  assert.deepEqual(plan.barcodes, [{ code: "4069366486145", foodId: "0199aaaa-0000-7000-8000-000000000001" }], "ungültiger und schon vergebener Code fehlen");
+  V.applyInstall(plan, food, supp, { uuid, now: new Date(T) });
+  assert.equal(N.foodByBarcode(cat, food, "4069366486145")?.id, "0199aaaa-0000-7000-8000-000000000001");
+  assert.equal(N.unsentCount(food), 0, "Paket-Strichcodes gehen nicht einzeln an den PC");
+  const note = "Ergänzt aus Open Food Facts (Code 4069366486145: Ballaststoffe 1 g).";
+  assert.equal(V.completingNotes("Angaben laut Hersteller.", note), "Angaben laut Hersteller. " + note);
+  assert.equal(V.completingNotes("x " + note, note), null);
+});
