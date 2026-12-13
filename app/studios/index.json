@@ -8,7 +8,7 @@
    "website": "https://anytime-gym.de/tue-wilhelmstrasse/",
    "file": "anytime-tuebingen.json",
    "machines": 40,
-   "created": "2026-12-09"
+   "created": "2026-12-13"
   },
   {
    "id": "dasgym-wien",
@@ -16,8 +16,8 @@
    "address": "Handelskai 340 1020 Wien Österreich",
    "website": "https://www.dasgym.com/",
    "file": "dasgym-wien.json",
-   "machines": 205,
-   "created": "2026-12-09"
+   "machines": 207,
+   "created": "2026-12-13"
   },
   {
    "id": "fitness-first-backnang-01a227f6",
@@ -26,7 +26,7 @@
    "website": "https://www.fitnessfirst.de/clubs/backnang",
    "file": "fitness-first-backnang.json",
    "machines": 74,
-   "created": "2026-12-09"
+   "created": "2026-12-13"
   },
   {
    "id": "golds-gym-muenchen-01a223f3",
@@ -35,7 +35,7 @@
    "website": null,
    "file": "golds-gym-muenchen.json",
    "machines": 67,
-   "created": "2026-12-09"
+   "created": "2026-12-13"
   },
   {
    "id": "gruenblick-private-gym-01a1f8bc",
@@ -44,7 +44,7 @@
    "website": "https://www.value-one.com/de/Projekte/Gruenblick-im-Viertel-Zwei_project_1651",
    "file": "gruenblick-private-gym.json",
    "machines": 9,
-   "created": "2026-12-09"
+   "created": "2026-12-13"
   },
   {
    "id": "mcfit-heilbronn-kiliansplatz-01a2310e",
@@ -53,7 +53,7 @@
    "website": "https://www.mcfit.com/studio/heilbronn-kiliansplatz",
    "file": "mcfit-heilbronn-kiliansplatz.json",
    "machines": 61,
-   "created": "2026-12-09"
+   "created": "2026-12-13"
   },
   {
    "id": "stefans-gym-moehringen-01a2271c",
@@ -62,7 +62,7 @@
    "website": "https://www.stefansgym.de/",
    "file": "stefans-gym-moehringen.json",
    "machines": 52,
-   "created": "2026-12-09"
+   "created": "2026-12-13"
   }
  ]
 }

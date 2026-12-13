@@ -5,7 +5,7 @@
   "name": "dasGym Wien",
   "address": "Handelskai 340 1020 Wien Österreich",
   "website": "https://www.dasgym.com/",
-  "created": "2026-12-09",
+  "created": "2026-12-13",
   "machines": [
     {
       "machine": "eigen-mw54m4na-m97lg",
@@ -923,6 +923,11 @@
       "name": "Five Pro | Glut"
     },
     {
+      "machine": "five-five-pro-ischio",
+      "number": "971",
+      "name": "Five Pro | Ischio"
+    },
+    {
       "machine": "five-five-pro-hip",
       "number": "972",
       "name": "Five Pro | Hip"
@@ -971,6 +976,16 @@
       "machine": "prime-specialty-functional-trainer",
       "number": "984",
       "name": "Specialty | Functional Trainer"
+    },
+    {
+      "machine": "eigen-mxhp4cev-k3huf",
+      "number": "985",
+      "name": "Dip / Vertical Knee / Leg  Raise Stand"
+    },
+    {
+      "machine": "atlantis-e155",
+      "number": "986",
+      "name": "E155 Smith Machine"
     },
     {
       "machine": "eigen-mwuyoto9-ml4q9",
@@ -1026,11 +1041,6 @@
       "machine": "gym80-4034",
       "number": "999",
       "name": "4034 Dual Verstellbarer Seilzug"
-    },
-    {
-      "machine": "five-five-pro-ischio",
-      "number": null,
-      "name": "Five Pro | Ischio"
     }
   ]
 }
