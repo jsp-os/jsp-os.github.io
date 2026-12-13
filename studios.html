@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Studio-Pakete und geteilte Gyms für Jumyō Stark Prinzip: Fitnessstudios mit ihrer Maschinenliste und den Gerätenummern im Studio.">
+<link rel="icon" type="image/png" href="app/icons/icon-192.png">
+<title>Studio-Pakete · Jumyō Stark Prinzip</title>
+<style>
+/* Gleiche Farben wie die Startseite (bewusst nur helles Theme, wie index.html). Keine externen Schriften. */
+:root {
+  --bg: #fbfbfd;
+  --surface: #ffffff;
+  --surface-2: #f1f4f9;
+  --line: #e2e7ef;
+  --fg: #0a1a30;
+  --muted: #5b6a80;
+  --navy: #0f3d7a;
+  --blue: #1b80c4;
+  --orange: #f28a1a;
+  --f-body: "Inter", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --f-display: "Inter Display", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 960px; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+header.site { position: sticky; top: 0; z-index: 2; background: rgba(251,251,253,.85); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid rgba(10,26,48,.07); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 30px; height: 30px; border-radius: 7px; }
+.brand span { font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; color: var(--navy); }
+header.site nav a { font-size: .9rem; color: var(--muted); text-decoration: none; }
+h1 { font-family: var(--f-display); font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; margin: 48px 0 14px; }
+.lead { color: var(--muted); font-size: 1.1rem; max-width: 62ch; margin: 0 0 12px; }
+.steps { margin: 28px 0; padding: 18px 20px; background: var(--surface-2); border-radius: 16px; }
+.steps ol { margin: 0; padding-left: 1.2em; }
+.steps li + li { margin-top: 4px; }
+.list { list-style: none; margin: 0 0 56px; padding: 0; display: grid; gap: 12px; }
+.pkg { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.pkg h2 { margin: 0; font-family: var(--f-display); font-size: 1.12rem; letter-spacing: -0.01em; }
+.pkg p { margin: 0; color: var(--muted); font-size: .92rem; }
+.pkg .meta { font-variant-numeric: tabular-nums; }
+.dl { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 600; font-size: .95rem; text-decoration: none; white-space: nowrap; min-height: 44px; }
+.dl:hover { background: #166ca6; }
+.dl svg { width: 16px; height: 16px; }
+.note { color: var(--muted); font-size: .9rem; margin: 0 0 40px; }
+h2.section { font-family: var(--f-display); font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: -0.02em; margin: 56px 0 10px; }
+.submit { margin: 0 0 56px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.submit h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.submit p { margin: 0 0 8px; color: var(--muted); font-size: .95rem; }
+.mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mailrow code { font-size: 1rem; padding: 6px 10px; background: var(--surface-2); border-radius: 8px; user-select: all; }
+.copy { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: .9rem; cursor: pointer; }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #fff1e0; color: #8a4500; font-size: .78rem; font-weight: 600; vertical-align: middle; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: .85rem; }
+@media (max-width: 600px) {
+  .pkg { grid-template-columns: 1fr; }
+  .dl { justify-content: center; }
+}
+</style>
+<script src="umzug.js" defer></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="app/icons/icon-192.png" alt="" width="30" height="30"><span>Jumyō Stark Prinzip</span></a>
+    <nav><a href="./#download">Zum Download der App</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Studio-Pakete</h1>
+  <p class="lead">Ein Studio-Paket enthält ein Fitnessstudio mit seiner Maschinenliste und den Nummern, die die Geräte dort tragen. Nach dem Installieren wählst du das Studio im Training unter „Einheiten“ – dann stehen nur dessen Maschinen mit ihrer Studionummer zur Auswahl.</p>
+  <div class="steps">
+    <ol>
+      <li><b>Handy-App:</b> Training → Meine Gyms → „Studio-Pakete“ – dort stehen alle Pakete direkt zur Auswahl.</li>
+      <li><b>PC:</b> Paket herunterladen, in Jumyō Stark Prinzip unter <b>Training → Meine Gyms</b> auf „Studio-Paket installieren …“ klicken und die Datei wählen.</li>
+      <li>Deine eigenen Angaben (Mitgliedsnummer, Kontakt, Foto, Notizen) bleiben erhalten; eine neuere Fassung ergänzt Maschinen und aktualisiert Nummern.</li>
+    </ol>
+  </div>
+  <ul class="list" id="list" aria-live="polite">
+    <li class="note">Liste wird geladen …</li>
+  </ul>
+  <p class="note">Studio-Pakete enthalten nur Studioname, Anschrift, Website und die Maschinen mit Nummer – keine Mitgliedsnummern, Kontakte, Fotos oder Notizen. Du kannst dein eigenes Studio in Jumyō Stark Prinzip am PC unter Meine Gyms → „Als Studio-Paket exportieren“ als Paket speichern. Studionamen gehören den jeweiligen Betreibern; Jumyō Stark Prinzip steht in keiner Verbindung zu ihnen.</p>
+
+  <h2 class="section" id="geteilte-gyms">Geteilte Gyms</h2>
+  <p class="lead">Komplette Gyms aus Jumyō Stark Prinzip und von Nutzern, die sie mit „Gyms teilen“ weitergegeben haben – mit allen Maschinen samt Nummer, Ausstattung, Foto und Muskelfokus. Beim Installieren gleicht Jumyō Stark Prinzip jede fremde Maschine mit deiner Datenbank ab und zeigt die Ähnlichkeit in Prozent: du entscheidest je Maschine, ob sie mit einer vorhandenen zusammengeführt, neu übernommen oder weggelassen wird.</p>
+  <div class="steps">
+    <ol>
+      <li><b>PC:</b> Datei herunterladen, unter <b>Training → Datenbank → Meine Gyms</b> auf „Studio-Paket installieren …“ klicken und die Datei wählen.</li>
+      <li><b>Handy-App:</b> Datei herunterladen, unter <b>Training → Meine Gyms</b> „Paketdatei wählen …“ antippen.</li>
+    </ol>
+  </div>
+  <ul class="list" id="gyms" aria-live="polite">
+    <li class="note">Liste wird geladen …</li>
+  </ul>
+  <div class="submit">
+    <h3>Dein Gym einreichen</h3>
+    <p>In Jumyō Stark Prinzip unter Training → Datenbank → Meine Gyms auf „Gyms teilen …“ tippen bzw. klicken und die Datei per E-Mail schicken an:</p>
+    <div class="mailrow"><code id="mail">jumyostarkprinzip@phinance.family</code> <button type="button" class="copy" id="copy-mail">Adresse kopieren</button></div>
+    <p style="margin-top:10px">Die Datei enthält keine Mitgliedsnummer und keinen Zutrittscode. Wir sehen sie vor der Veröffentlichung durch. Mit dem Einsenden bist du einverstanden, dass die Datei hier zum Download steht; Fotos bitte nur, wenn du sie selbst gemacht hast.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">© 2026 Jumyō Stark Prinzip · Non-Profit-Projekt · <a href="./#impressum">Impressum</a> · <a href="./#datenschutz">Datenschutz</a></div>
+</footer>
+<script>
+(function () {
+  var list = document.getElementById("list");
+  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>';
+  var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var num = function (n) { return Number(n || 0).toLocaleString("de-DE"); };
+  var stand = function (v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? m[3] + "." + m[2] + "." + m[1] : esc(v); };
+  fetch("app/studios/index.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (d) {
+      var p = (d.studios || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name, "de"); });
+      list.innerHTML = p.length ? p.map(function (x) {
+        return '<li class="pkg"><div><h2>' + esc(x.name) + '</h2>' + (x.address ? '<p>' + esc(x.address) + '</p>' : '') +
+          '<p class="meta">' + num(x.machines) + ' Maschinen · Stand ' + stand(x.created) + '</p></div>' +
+          '<a class="dl" href="app/studios/' + encodeURIComponent(x.file) + '" download="' + esc(x.file) + '">' + icon + 'Herunterladen</a></li>';
+      }).join("") : '<li class="note">Noch keine Studio-Pakete.</li>';
+    })
+    .catch(function () {
+      list.innerHTML = '<li class="note">Die Liste konnte nicht geladen werden. Bitte später erneut versuchen.</li>';
+    });
+  // Geteilte Gyms (Gym-Dateien „lifespan-studios“ von Nutzern, 25.11.2026)
+  var gyms = document.getElementById("gyms");
+  var kb = function (b) { return b >= 1048576 ? (b / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; };
+  fetch("app/gyms/index.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (d) {
+      var g = (d.gyms || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name, "de"); });
+      gyms.innerHTML = g.length ? g.map(function (x) {
+        return '<li class="pkg"><div><h2>' + esc(x.name) + (x.own ? '<span class="tag">' + num(x.own) + (x.own === 1 ? ' eigene Maschine' : ' eigene Maschinen') + '</span>' : '') + '</h2>' + (x.address ? '<p>' + esc(x.address) + '</p>' : '') +
+          '<p class="meta">' + num(x.machines) + (x.machines === 1 ? ' Maschine' : ' Maschinen') + ' · Stand ' + stand(x.created) + (x.size ? ' · ' + kb(x.size) : '') + (x.by ? ' · eingereicht von ' + esc(x.by) : '') + '</p></div>' +
+          '<a class="dl" href="app/gyms/' + encodeURIComponent(x.file) + '" download="' + esc(x.file) + '">' + icon + 'Herunterladen</a></li>';
+      }).join("") : '<li class="note">Noch keine geteilten Gyms – schick uns deins (siehe unten).</li>';
+    })
+    .catch(function () {
+      gyms.innerHTML = '<li class="note">Noch keine geteilten Gyms – schick uns deins (siehe unten).</li>';
+    });
+  var copy = document.getElementById("copy-mail");
+  copy.addEventListener("click", function () {
+    var t = document.getElementById("mail").textContent;
+    var done = function () { copy.textContent = "Kopiert"; setTimeout(function () { copy.textContent = "Adresse kopieren"; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hebel-Labor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Maschinen-Katalog links, Bühne mit Kraftlinie + Regler in der Mitte, Kraftkurve und Quellen darunter. Bewusst ein dunkles Labor-Theme. */
+:root{
+  --bg:#0e1316; --panel:#151c21; --panel2:#1b242a; --line:#26323a;
+  --fg:#e7eef1; --dim:#8b9ba5; --faint:#56656f;
+  --force:#ff6b3d; --react:#4d8dff; --gym80:#e4e9ec; --prime:#ffb547; --free:#7fd1ae;
+  --display:"Barlow Condensed","Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 32px}
+a{color:#9fc3ff}
+.wrap{max-width:1440px;margin:0 auto;display:grid;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-family:var(--display);font-weight:700;font-size:2.1rem;letter-spacing:.02em;margin:0;line-height:1}
+h1 small{display:block;font-family:var(--body);font-weight:500;font-size:.85rem;color:var(--dim);letter-spacing:0;margin-top:6px}
+.pick{display:none;font-family:var(--display);font-size:1.05rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--force);color:#1a0d07;border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px;display:grid;gap:10px;position:sticky;top:12px;max-height:calc(100vh - 24px);grid-template-rows:auto auto auto minmax(0,1fr)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips button,.seg button{font-family:var(--display);font-size:.95rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:var(--panel2);border:1px solid var(--line);color:var(--dim);border-radius:10px;padding:6px 10px;cursor:pointer}
+.chips button[aria-pressed="true"],.seg button[aria-pressed="true"]{color:var(--fg);border-color:var(--force);background:#2a1610}
+#search{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--fg);padding:9px 12px;font:inherit}
+#count{font-size:.75rem;color:var(--faint)}
+#list{overflow:auto;display:grid;gap:2px;align-content:start;min-height:0;padding-right:4px}
+.grp{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;font-weight:600;color:var(--dim);padding:10px 4px 4px;position:sticky;top:0;background:var(--panel)}
+.mi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:6px 8px;color:var(--fg);font:inherit;font-size:.88rem;cursor:pointer}
+.mi:hover{background:var(--panel2)}
+.mi.on{background:#2a1610;border-color:var(--force)}
+.mi:disabled{opacity:.38;cursor:default}
+.mi .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi .nm b{font-family:var(--mono);font-weight:600;font-size:.78rem;color:var(--dim)}
+.br{font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:1px 6px;border:1px solid var(--line)}
+.br-gym80{color:var(--gym80)} .br-prime{color:var(--prime)} .br-frei{color:var(--free)}
+.ty{font-family:var(--mono);font-size:.7rem;color:var(--faint)}
+.main{display:grid;gap:16px;min-width:0}
+.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.mhead .eyebrow{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;color:var(--dim);font-weight:600}
+.mhead h2{margin:2px 0 0;font-family:var(--display);font-size:1.9rem;font-weight:700;letter-spacing:.02em;line-height:1.05}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--dim);background:var(--panel)}
+.stagegrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:16px}
+.stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;align-self:start}
+#scene{display:block;width:100%;aspect-ratio:4/3.1;max-width:100%;cursor:ew-resize;touch-action:pan-y}
+.stagebar{position:absolute;left:12px;top:12px;display:flex;gap:10px;align-items:center}
+.play{width:52px;height:52px;border-radius:50%;border:2px solid var(--force);background:#2a1610;color:var(--force);cursor:pointer;display:grid;place-items:center}
+.play svg{width:20px;height:20px;fill:currentColor}
+.legend{position:absolute;left:12px;bottom:10px;right:12px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.75rem;color:var(--dim);pointer-events:none}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.dash{background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 7px)}
+.ctrlcol{display:grid;gap:12px;align-content:start;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.lbl{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;font-weight:600;color:var(--dim)}
+.ctrl{display:grid;gap:2px;margin-top:10px}
+.ctrl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctrl .val{font-family:var(--mono);font-size:.88rem;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctrl .ends{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;color:var(--faint)}
+.seg{display:flex;gap:4px;margin-top:4px}.seg button{flex:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--force);margin-top:-8px;border:3px solid #2a1610;cursor:grab}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--force);border:3px solid #2a1610;cursor:grab}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.joints{display:grid;gap:10px}
+.jc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:8px;border-left:4px solid var(--c,#666)}
+.jc .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.jc .mus{font-family:var(--display);font-size:1.2rem;font-weight:600;letter-spacing:.03em;color:var(--c)}
+.jc .joint{font-size:.75rem;color:var(--dim)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.nums div{display:grid}
+.nums b{font-family:var(--mono);font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums}
+.nums b.hot{color:var(--force)}
+.nums span{font-size:.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.len{display:grid;gap:3px}
+.len .bar{height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.len .bar span{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:3px;opacity:.85}
+.len .t{display:flex;justify-content:space-between;font-size:.68rem;color:var(--faint)}
+.ratio{display:grid;gap:6px}
+.ratio .bar{height:12px;border-radius:6px;display:flex;overflow:hidden;background:var(--line)}
+.ratio .bar span{display:block;height:100%}
+.ratio .t{display:flex;justify-content:space-between;gap:8px;font-family:var(--display);font-size:1.05rem;font-weight:600;letter-spacing:.04em}
+.warn{background:#2b1a12;border:1px solid #6b3420;color:#ffc2a8;border-radius:12px;padding:8px 12px;font-size:.85rem}
+.chartcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:8px}
+.chartcard .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.chartcard p{margin:0;color:var(--dim);font-size:.85rem;max-width:80ch}
+#chart{display:block;width:100%;height:270px}
+.insight{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.insight .card p{margin:6px 0 0;font-size:.92rem;color:#c9d4d9;max-width:68ch}
+.src ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:.85rem;color:#c9d4d9}
+.src li span{color:var(--dim)}
+@media (max-width:1180px){.stagegrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:980px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .pick{display:inline-block}
+  .side{display:none;position:static;max-height:70vh}
+  .side.open{display:grid}
+}
+
+.stagecol{display:grid;gap:12px;align-content:start;min-width:0}
+.legendcard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;font-size:.82rem;color:#c9d4d9}
+.legendcard .legmus{grid-column:1/-1}
+#legMus{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 16px}
+.lrow{display:flex;align-items:center;gap:10px;margin-top:6px;min-width:0}
+.lrow>span{min-width:0}
+.lrow em{font-style:normal;color:var(--dim);font-size:.76rem}
+.lrow .pc{margin-left:auto;font-family:var(--mono);font-size:.78rem;color:var(--fg)}
+.lrow i{flex:none;display:inline-block}
+.lrow i.ln{width:26px;height:5px;border-radius:3px}
+.lrow i.ln.dash{height:2px;background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 9px)}
+.lrow i.ar{width:26px;height:6px;background:var(--c);position:relative;border-radius:2px}
+.lrow i.ar::after{content:"";position:absolute;right:-6px;top:-5px;border-left:9px solid var(--c);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.lrow i.pv{width:14px;height:14px;border-radius:50%;background:#07090b;border:3px solid #6b7882;margin:0 6px}
+.lrow i.hd{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a5c,#d2401c);border:2px solid #0b0f12;box-shadow:0 0 0 4px rgba(255,107,61,.15);margin:0 4px}
+.lrow i.sw{width:26px;height:14px;border-radius:7px}
+.lscale{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:10px}
+.lscale .grad{height:10px;border-radius:5px}
+.lscale .gl{grid-column:2;display:flex;justify-content:space-between;font-size:.72rem;color:var(--faint)}
+.act{display:grid;gap:3px;font-size:.75rem;color:var(--dim)}
+.abar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.abar span{display:block;height:100%;border-radius:4px}
+.anta{font-size:.78rem;color:var(--dim);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.anta i{width:12px;height:12px;border-radius:50%;display:inline-block}
+@media (max-width:560px){.legendcard{grid-template-columns:minmax(0,1fr)}}
+.zoombar{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:4px;background:rgba(14,19,22,.85);border:1px solid var(--line);border-radius:999px;padding:4px}
+.zoombar button{min-width:34px;height:34px;border-radius:999px;border:0;background:var(--panel2);color:var(--fg);font:600 1.1rem var(--body);cursor:pointer}
+.zoombar button.zr{font:600 .78rem var(--display);letter-spacing:.06em;text-transform:uppercase;padding:0 12px}
+.zoombar button:disabled{opacity:.4;cursor:default}
+.zoombar span{font-family:var(--mono);font-size:.78rem;color:var(--dim);min-width:52px;text-align:center}
+.zoomhint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(14,19,22,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.75rem;color:var(--dim);white-space:nowrap;pointer-events:none;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+#scene{touch-action:none}
+.ctrl .seg{flex-wrap:wrap}
+.ctrl .seg button{flex:1 1 30%;min-width:0;font-size:.85rem;padding:6px 6px}
+
+.dl{font-style:normal;font-family:var(--mono);font-size:.7rem;font-weight:600;margin-left:6px;white-space:nowrap}
+.nums .dl{margin-left:0;display:block}
+.dl.up{color:#ffb547}.dl.down{color:#6fb6ff}.dl.eq{color:var(--faint)}
+.mini{margin-top:6px;width:100%;font-family:var(--display);font-size:.9rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--panel2);color:var(--fg);border:1px dashed var(--faint);border-radius:10px;padding:7px;cursor:pointer}
+.link{background:none;border:0;color:#9fc3ff;font:inherit;font-size:.8rem;cursor:pointer;padding:0}
+.mchips button{display:inline-flex;align-items:center;gap:6px;text-transform:none;font-family:var(--body);font-size:.82rem;letter-spacing:0}
+.mchips button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.mchips button[aria-pressed="false"]{opacity:.45;text-decoration:line-through;border-color:var(--line);background:var(--panel2)}
+.mchips button[aria-pressed="true"]{border-color:var(--faint);background:var(--panel2);color:var(--fg)}
+#ratioCard .t span{display:inline-flex;align-items:baseline;flex-wrap:wrap}
+body.nocat .app{grid-template-columns:minmax(0,1fr)}
+body.nocat .side,body.nocat .pick{display:none!important}
+body.embed header{display:none}
+
+/* Eingebettet in Jumyō Stark Prinzip (katalog=0): Bild und Regler nebeneinander, Bild bleibt beim Scrollen stehen */
+body.nocat{padding-block:10px 20px}
+body.nocat .wrap{gap:12px}
+body.nocat .mhead h2{font-size:1.45rem}
+body.nocat .stagegrid{grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr);gap:12px;align-items:start}
+body.nocat .stagecol{position:sticky;top:8px}
+body.nocat .ctrlcol{gap:10px}
+body.nocat .ctrlcol .card,body.nocat .jc{padding:10px 12px}
+body.nocat .ctrl{margin-top:6px}
+body.nocat .ctrl .ends{font-size:.66rem}
+body.nocat .legendcard{grid-template-columns:minmax(0,1fr);font-size:.78rem;gap:8px}
+body.nocat #legMus{grid-template-columns:minmax(0,1fr)}
+body.nocat .play{width:44px;height:44px}
+body.nocat .zoombar button{min-width:30px;height:30px}
+body.nocat .zoombar button.zr{padding:0 8px;font-size:.7rem}
+@media (max-width:620px){body.nocat .stagegrid{grid-template-columns:minmax(0,1fr)}body.nocat .stagecol{position:static}}
+
+/* ruhige Zahlen: gleich breite Ziffern, Änderungs-Etiketten mit fester Mindestbreite */
+.lrow,.nums b,.act,.len .t,.ratio .t,.ctrl .val{font-variant-numeric:tabular-nums}
+.dl{display:inline-block;min-width:5.6em}
+.nums .dl{min-width:0}
+.lrow .pc{white-space:nowrap}
+.ratio .t{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ratio .t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rR{justify-self:end;text-align:right}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Hebel-Labor<small>Biomechanik an Kraftmaschinen: Kraftlinie, Hebelarme, Drehmoment und Muskelkraft</small></h1>
+    <button class="pick" id="pick">Maschine wählen</button>
+  </header>
+  <div class="app">
+    <aside class="side" id="side" aria-label="Maschinen">
+      <div class="chips" id="brands">
+        <button data-b="Alle" aria-pressed="true">Alle</button><button data-b="Gym80" aria-pressed="false">Gym80</button><button data-b="Prime" aria-pressed="false">Prime</button><button data-b="Frei" aria-pressed="false">Frei</button>
+      </div>
+      <input id="search" type="search" placeholder="Suchen: Name, Nummer, Muskel …" aria-label="Maschine suchen">
+      <div id="count"></div>
+      <div id="list"></div>
+    </aside>
+
+    <main class="main">
+      <div class="mhead">
+        <div><div class="eyebrow" id="mBrand"></div><h2 id="mName"></h2></div>
+        <div class="tags"><span class="tag" id="mType"></span><span class="tag" id="mRes"></span><a class="tag" id="mLink" href="#" target="_blank" rel="noopener">Produktseite ↗</a></div>
+      </div>
+      <div class="stagegrid">
+        <div class="stagecol">
+        <div class="stage">
+          <canvas id="scene" aria-label="Seitenansicht mit Kraftlinie und Hebelarmen"></canvas>
+          <div class="stagebar"><button class="play" id="play" aria-label="Bewegung abspielen"><svg viewBox="0 0 20 20" id="playIcon"><path d="M5 3l12 7-12 7z"/></svg></button></div>
+          <div class="zoombar" role="group" aria-label="Zoom">
+            <button id="zoomOut" aria-label="Herauszoomen">−</button><span id="zoomVal">100 %</span><button id="zoomIn" aria-label="Hineinzoomen">+</button><button id="zoomReset" class="zr" disabled aria-label="Zoom zurücksetzen">Ganze Maschine</button>
+          </div>
+          <div class="zoomhint" id="zoomHint" hidden>Ziehen verschiebt das Bild · Bewegung über Play oder den Positionsregler</div>
+        </div>
+        <section class="card legendcard" aria-label="Legende">
+          <div><div class="lbl">Kräfte</div>
+            <div class="lrow"><i class="ar" style="--c:var(--force)"></i><span>Last: Kraft der Maschine auf den Körper</span></div>
+            <div class="lrow"><i class="ar" style="--c:var(--react)"></i><span>Gegenkraft, Abstützung oder entlastende Last</span></div>
+            <div class="lrow"><i class="ln dash"></i><span>Kraftlinie (Wirkungslinie der Last)</span></div>
+            <div class="lrow"><i class="ln" style="background:#c7d0d6;height:2px"></i><span>Seilzug</span></div>
+          </div>
+          <div><div class="lbl">Hebel</div><div id="legLever"></div></div>
+          <div class="legmus"><div class="lbl">Muskeln · Farbstärke = Kontraktion</div><div id="legMus"></div></div>
+        </section>
+        </div>
+        <div class="ctrlcol">
+          <div class="card">
+            <div class="lbl">Anzeige</div>
+            <div class="ctrl"><div class="row"><span>Einheit für Drehmomente</span></div>
+              <div class="seg" id="unitSeg"><button data-u="Nm" aria-pressed="true">Nm</button><button data-u="kg" aria-pressed="false">kg (kg·m)</button></div></div>
+            <div class="ctrl"><div class="row"><span>Prozent-Änderung im Vergleich zu</span></div>
+              <div class="seg" id="cmpSeg"><button data-c="start" aria-pressed="true">Start</button><button data-c="base" aria-pressed="false">Standard</button><button data-c="ref" aria-pressed="false">Referenz</button></div>
+              <button id="setRef" class="mini">Aktuellen Zustand als Referenz merken</button>
+              <div class="ends"><span id="cmpNote"></span></div></div>
+            <div class="ctrl"><div class="row"><span>Muskeln im Bild und in der Kurve</span><button id="musAll" class="link">alle zeigen</button></div>
+              <div class="chips mchips" id="musChips"></div></div>
+          </div>
+          <div class="card">
+            <div class="lbl">Einstellungen</div>
+            <div class="ctrl">
+              <div class="row"><label for="pos">Position</label><span class="val" id="posVal"></span></div>
+              <input type="range" id="pos" min="0" max="1000" value="350">
+              <div class="ends"><span id="posL"></span><span id="posR"></span></div>
+            </div>
+            <div id="params"></div>
+            <div class="ctrl">
+              <div class="row"><label for="load">Last</label><span class="val" id="loadVal"></span></div>
+              <input type="range" id="load" min="0" max="300" step="5" value="100">
+            </div>
+            <div class="ctrl">
+              <div class="row"><label for="height">Körpergröße</label><span class="val" id="heightVal"></span></div>
+              <input type="range" id="height" min="150" max="205" step="1" value="180">
+            </div>
+            <div class="ctrl">
+              <div class="row"><label for="mass">Körpergewicht (für Maximalkraft)</label><span class="val" id="massVal"></span></div>
+              <input type="range" id="mass" min="45" max="140" step="1" value="80">
+            </div>
+          </div>
+          <div class="card ratio" id="ratioCard">
+            <div class="lbl">Wer macht die Arbeit?</div>
+            <div class="t"><span id="rL"></span><span id="rR"></span></div>
+            <div class="bar"><span id="rbL"></span><span id="rbR"></span></div>
+          </div>
+          <div class="joints" id="joints"></div>
+          <div class="warn" id="warn" hidden></div>
+        </div>
+      </div>
+
+      <section class="chartcard">
+        <div class="head">
+          <div class="lbl">Kraftkurve über die Bewegung</div>
+          <div class="seg" id="modes" style="margin:0"><button data-m="abs" aria-pressed="true">Drehmoment</button><button data-m="rel" aria-pressed="false">% Kraft</button></div>
+        </div>
+        <canvas id="chart" aria-label="Drehmoment-Kurve"></canvas>
+        <p id="chartNote"></p>
+      </section>
+
+      <section class="insight">
+        <div class="card"><div class="lbl">Diese Maschine</div><p id="tip"></p></div>
+        <div class="card"><div class="lbl">So liest du das Bild</div>
+          <p>Die gestrichelte Linie ist die Wirkungslinie der Last. Der farbige Strich vom Gelenk zu dieser Linie ist der Hebelarm, immer im rechten Winkel gemessen. Drehmoment = Kraft × Hebelarm. In der Kraftkurve zeigt die gestrichelte Linie, wie viel der Muskel im jeweiligen Winkel maximal kann. Mit „% Maximalkraft“ siehst du, wo die Übung relativ am schwersten ist.</p></div>
+        <div class="card"><div class="lbl">Modell und Grenzen</div>
+          <p>2D-Modell in der Ansicht, in der die Bewegung hauptsächlich abläuft. Segmentlängen aus Standardanteilen der Körpergröße. Maximalkraft: isometrische Kraft-Winkel-Kurven junger Männer (Hüfte, Knie, Sprunggelenk nach Anderson et al. 2007; Ellbogen angelehnt an Tsunoda et al. 1993). Nockenprofile, Hebellängen und Drehpunkte der Hersteller sind nicht vermessen, sondern aus dem Maschinentyp geschätzt. Gerechnet wird nur die Zusatzlast, ohne Körpergewicht, Reibung und Beschleunigung.</p></div>
+      </section>
+      <section class="card src">
+        <div class="lbl">Quellen</div>
+        <ol>
+          <li>Anderson DE, Madigan ML, Nussbaum MA (2007): Maximum voluntary joint torque as a function of joint angle and angular velocity. <span>J Biomech 40:3105–3113.</span> <a href="https://stacks.cdc.gov/view/cdc/188754" target="_blank" rel="noopener">Volltext</a></li>
+          <li>Maeo S et al. (2021): Greater hamstrings muscle hypertrophy but similar damage protection after training at long versus short muscle lengths. <span>Med Sci Sports Exerc 53:825–837.</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179/" target="_blank" rel="noopener">PMC</a></li>
+          <li>Maeo S et al. (2022): Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position. <span>Eur J Sport Sci.</span> <a href="https://pubmed.ncbi.nlm.nih.gov/35819335/" target="_blank" rel="noopener">PubMed</a></li>
+          <li>Tsunoda N, O'Hagan F, Sale DG, MacDougall JD (1993): Elbow flexion strength curves in untrained men and women and male bodybuilders. <span>Eur J Appl Physiol 66:235–239.</span> <a href="https://experts.mcmaster.ca/display/publication236014" target="_blank" rel="noopener">Abstract</a></li>
+          <li>Pedrosa GF et al. (2022): Partial range of motion training elicits favorable improvements in muscular adaptations when carried out at long muscle lengths. <span>Eur J Sport Sci.</span> <a href="https://researchgate.net/profile/Gustavo-Pedrosa/publication/351538891_Partial_range_of_motion_training_elicits_favorable_improvements_in_muscular_adaptations_when_carried_out_at_long_muscle_lengths/links/61f1e6bbc5e3103375c2e9f9/Partial-range-of-motion-training-elicits-favorable-improvements-in-muscular-adaptations-when-carried-out-at-long-muscle-lengths.pdf" target="_blank" rel="noopener">PDF</a></li>
+          <li>Wolf M et al. (2023): Which ROMs lead to Rome? A systematic review of the effects of range of motion on muscle hypertrophy. <a href="https://pubmed.ncbi.nlm.nih.gov/36662126/" target="_blank" rel="noopener">PubMed</a></li>
+          <li>Prime Fitness: Smart Strength Technology (verstellbare Widerstandskurve über Smart Cam bzw. Torque Arm). <a href="https://www.primefitnessusa.com/pages/smart-strength-technology" target="_blank" rel="noopener">Hersteller</a></li>
+          <li>Grundlagen Muskel-Hebelarme: Muscle Physiology, UC San Diego. <a href="https://muscle.ucsd.edu/refs/musintro/ma.shtml" target="_blank" rel="noopener">muscle.ucsd.edu</a></li>
+        </ol>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="hebel-labor.js"></script>
+
+</body>
+</html>

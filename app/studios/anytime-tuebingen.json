@@ -1,0 +1,211 @@
+{
+  "format": "lifespan-studio",
+  "version": 1,
+  "id": "anytime-tuebingen-01a2054c",
+  "name": "Anytime Tübingen",
+  "address": "Wilhelmstraße 44 Innenstadt 72074 Tübingen Deutschland",
+  "website": "https://anytime-gym.de/tue-wilhelmstrasse/",
+  "created": "2026-12-09",
+  "machines": [
+    {
+      "machine": "gym80-3001",
+      "number": null,
+      "name": "3001 Beinstrecker"
+    },
+    {
+      "machine": "gym80-3002",
+      "number": null,
+      "name": "3002 Beinbeuger Liegend"
+    },
+    {
+      "machine": "gym80-3003",
+      "number": null,
+      "name": "3003 Beinbeuger Sitzend"
+    },
+    {
+      "machine": "gym80-3005",
+      "number": null,
+      "name": "3005 Gluteus Kick Radial"
+    },
+    {
+      "machine": "gym80-3008",
+      "number": null,
+      "name": "3008 Klappsitz"
+    },
+    {
+      "machine": "gym80-3010",
+      "number": null,
+      "name": "3010 Bizepsmaschine"
+    },
+    {
+      "machine": "gym80-3012n",
+      "number": null,
+      "name": "3012N Überzugmaschine"
+    },
+    {
+      "machine": "gym80-3014",
+      "number": null,
+      "name": "3014 Brustmaschine"
+    },
+    {
+      "machine": "gym80-3022",
+      "number": null,
+      "name": "3022 Butterfly"
+    },
+    {
+      "machine": "gym80-3025",
+      "number": null,
+      "name": "3025 Butterfly Reverse"
+    },
+    {
+      "machine": "gym80-3030",
+      "number": null,
+      "name": "3030 Beinpresse Sitzend"
+    },
+    {
+      "machine": "gym80-3031",
+      "number": null,
+      "name": "3031 Beinpresse Liegend"
+    },
+    {
+      "machine": "gym80-3036",
+      "number": null,
+      "name": "3036 Dipmaschine"
+    },
+    {
+      "machine": "gym80-3037",
+      "number": null,
+      "name": "3037 Bauchmuskelmaschine"
+    },
+    {
+      "machine": "gym80-3038",
+      "number": null,
+      "name": "3038 Rückenstrecker"
+    },
+    {
+      "machine": "gym80-3041",
+      "number": null,
+      "name": "3041 Brustpresse Dual"
+    },
+    {
+      "machine": "gym80-3042",
+      "number": null,
+      "name": "3042 Schrägbank Dual"
+    },
+    {
+      "machine": "gym80-3043",
+      "number": null,
+      "name": "3043 Schulterpresse Dual"
+    },
+    {
+      "machine": "gym80-3044",
+      "number": null,
+      "name": "3044 Rückenzugmaschine Dual"
+    },
+    {
+      "machine": "gym80-3045",
+      "number": null,
+      "name": "3045 Rudermaschine Dual"
+    },
+    {
+      "machine": "gym80-3050",
+      "number": null,
+      "name": "3050 Seithebemaschine"
+    },
+    {
+      "machine": "gym80-3225",
+      "number": null,
+      "name": "3225 Rotationsmaschine"
+    },
+    {
+      "machine": "gym80-4018",
+      "number": null,
+      "name": "4018 Rudermaschine T-Bar"
+    },
+    {
+      "machine": "gym80-4023",
+      "number": null,
+      "name": "4023 45 Grad Beinpresse"
+    },
+    {
+      "machine": "gym80-4026",
+      "number": null,
+      "name": "4026 Wadenmaschine Sitzend"
+    },
+    {
+      "machine": "gym80-4032",
+      "number": null,
+      "name": "4032 4-STATIONENTURM"
+    },
+    {
+      "machine": "gym80-4034",
+      "number": null,
+      "name": "4034 Dual Verstellbarer Seilzug"
+    },
+    {
+      "machine": "gym80-4159n",
+      "number": null,
+      "name": "4159N Hackenschmidt"
+    },
+    {
+      "machine": "gym80-4318",
+      "number": null,
+      "name": "4318 Bodenhantel Multi-Grip"
+    },
+    {
+      "machine": "gym80-4322",
+      "number": null,
+      "name": "4322 Rudermaschine Sitzend Dual"
+    },
+    {
+      "machine": "gym80-4328",
+      "number": null,
+      "name": "4328 Bankdrückmaschine Sitzend Dual"
+    },
+    {
+      "machine": "gym80-4329n",
+      "number": null,
+      "name": "4329N Schrägbank Dual"
+    },
+    {
+      "machine": "gym80-4352",
+      "number": null,
+      "name": "4352 Booty Booster"
+    },
+    {
+      "machine": "gym80-4354",
+      "number": null,
+      "name": "4354 Vertikale Beinpresse"
+    },
+    {
+      "machine": "bootybuilder-booty-builder-belt-squat",
+      "number": null,
+      "name": "Belt Squat"
+    },
+    {
+      "machine": "bootybuilder-booty-builder-selectorized-back-extension",
+      "number": null,
+      "name": "Selectorized Back Extension"
+    },
+    {
+      "machine": "bootybuilder-booty-builder-selectorized-standing-hip-adduction",
+      "number": null,
+      "name": "Selectorized Standing Hip Adduction"
+    },
+    {
+      "machine": "bootybuilder-booty-builder-selectorized-standing-hip-thrust",
+      "number": null,
+      "name": "Selectorized Standing Hip Thrust"
+    },
+    {
+      "machine": "bootybuilder-booty-builder-standing-hip-thrust",
+      "number": null,
+      "name": "Standing Hip Thrust"
+    },
+    {
+      "machine": "bootybuilder-booty-builder-v-squat",
+      "number": null,
+      "name": "V Squat"
+    }
+  ]
+}

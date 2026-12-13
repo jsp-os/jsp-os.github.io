@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Was in Jumyō Stark Prinzip neu ist: alle Versionen der letzten Wochen auf einen Blick.">
+<link rel="icon" type="image/png" href="app/icons/icon-192.png">
+<title>Neuigkeiten · Jumyō Stark Prinzip</title>
+<style>
+/* Gleiche Farben wie die Startseite (bewusst nur helles Theme, wie index.html). Keine externen Schriften. */
+:root {
+  --bg: #fbfbfd;
+  --surface: #ffffff;
+  --surface-2: #f1f4f9;
+  --line: #e2e7ef;
+  --fg: #0a1a30;
+  --muted: #5b6a80;
+  --navy: #0f3d7a;
+  --blue: #1b80c4;
+  --orange: #f28a1a;
+  --f-body: "Inter", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --f-display: "Inter Display", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 960px; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+header.site { position: sticky; top: 0; z-index: 2; background: rgba(251,251,253,.85); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid rgba(10,26,48,.07); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 30px; height: 30px; border-radius: 7px; }
+.brand span { font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; color: var(--navy); }
+header.site nav a { font-size: .9rem; color: var(--muted); text-decoration: none; }
+h1 { font-family: var(--f-display); font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; margin: 48px 0 14px; }
+.lead { color: var(--muted); font-size: 1.1rem; max-width: 62ch; margin: 0 0 12px; }
+.steps { margin: 28px 0; padding: 18px 20px; background: var(--surface-2); border-radius: 16px; }
+.steps ol { margin: 0; padding-left: 1.2em; }
+.steps li + li { margin-top: 4px; }
+.ver { margin: 0 0 18px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.ver h2 { margin: 0 0 2px; font-family: var(--f-display); font-size: 1.25rem; letter-spacing: -0.01em; }
+.ver .date { margin: 0 0 10px; color: var(--muted); font-size: .9rem; }
+.ver ul { margin: 0; padding-left: 1.2em; }
+.ver li + li { margin-top: 4px; }
+.ver .tag { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 999px; background: var(--orange); color: #fff; font-size: .75rem; font-weight: 700; vertical-align: middle; }
+.ver figure { margin: 14px 0 4px; }
+.ver figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.ver figure.phone img { max-width: 300px; }
+.ver figcaption { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+.note { color: var(--muted); font-size: .9rem; margin: 0 0 40px; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: .85rem; }
+.ver .src { margin: 10px 0 0; color: var(--muted); font-size: .85rem; }
+.ver h2 .sub { font-weight: 600; color: var(--muted); font-size: .95rem; }
+.ver li ul { margin-top: 4px; }
+</style>
+<script src="umzug.js" defer></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="app/icons/icon-192.png" alt="" width="30" height="30"><span>Jumyō Stark Prinzip</span></a>
+    <nav><a href="./#download">Zum Download der App</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Neuigkeiten</h1>
+  <p class="lead">Was in den letzten Versionen dazugekommen ist. Updates installierst du mit JSP-OS-Setup.exe – deine Daten bleiben erhalten. Neue Maschinen und den aktuellen Lebensmittel-Katalog bekommst du mit dem Komplettpaket (ZIP neu laden, Einrichten.cmd starten).</p>
+  <section class="ver" id="v1.0.363">
+    <h2>Version 1.0.363 / Handy 1.303.0<span class="tag">Neu</span></h2>
+    <p class="date">13.12.2026</p>
+    <ul>
+      <li><b>Mobility als eigene Art:</b> Jede Maschine hat jetzt eine Art (Kraft, Cardio, Mobility, Functional), einstellbar in Training → Datenbank und im Master-Editor. Five und die Dehngeräte (gym80 Mobility Qube, Technogym Flexability, Precor StretchTrainer, MedX Super Stretch, DRAX GoFlex, Life Fitness Flexibility Trainer) sind Mobility; ihre Übungen zählen nicht mehr als Krafttraining (Körperkarte, Volumen, Rekorde, Muskelerholung).</li>
+      <li><b>Neue Gruppe „Mobility-Tools“:</b> Faszienrolle, Faszienball, Duoball, Mobility-Band, Mobility-Stab, Dehngurt, Slant Board, Yoga-Block.</li>
+      <li>Mobility-Sätze mit Haltezeit (m:ss), Wiederholungen, Dehngefühl 1–10 und Seite (links, rechts, beidseitig).</li>
+      <li><b>Körperkarte:</b> Ansicht Kraft | Cardio | Mobility | Kraft + Cardio | Gesamt (Handy als Drop-down), Standard Kraft + Cardio, die zuletzt gewählte bleibt gespeichert.</li>
+      <li><b>Neuer Name:</b> Aus LIFESPAN OS wird „Jumyō Stark Prinzip“, kurz „JSP OS“ – in der App, am Handy, im Installer und auf der Website. Neues Logo mit Schriftzug „JUMYŌ STARK / PRINZIP“; Farben und Schriften bleiben. Deine Daten bleiben erhalten (auch der Ordner Dokumente\LIFESPAN OS); die alte Installation wird beim Update automatisch entfernt.</li>
+      <li><b>Neue Kontaktadresse:</b> jumyostarkprinzip@phinance.family – für Fehlermeldungen, Zugangscodes und Fragen.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.362">
+    <h2>Version 1.0.362 / Handy 1.302.0</h2>
+    <p class="date">13.12.2026</p>
+    <ul>
+      <li><b>Muskelerholung nach deiner Regel:</b> offene Arbeitssätze je Muskel (mit Muskelanteil, RPE-Gewichtung ab 8 voll / 7 halb / 6 ein Viertel, Cardio als Satz-Äquivalente), Abbau 1,5 Sätze pro Tag (im Trainingsprofil einstellbar), fit bei höchstens 0,7 offenen Sätzen; Muskelkater über 6 überstimmt.</li>
+      <li>Muskelkater-Empfehlung richtet sich nach der nächsten geplanten Einheit: nicht betroffene Regionen zugeklappt, Schmerz immer sichtbar, Restday nur bei Überschneidung. Ohne Plan bleibt alles wie bisher.</li>
+      <li><b>Supplement-Stacks:</b> Rhythmus (täglich, alle 2–5 Tage, wöchentlich, alle 2 Wochen) mit Beginn ab heute oder morgen; Erinnerung nur an fälligen Tagen; Name, Rhythmus und Uhrzeit in der Liste untereinander.</li>
+      <li><b>Mikrobiom:</b> Zutatenlisten mit Abkürzungen („Rohrohr- u. Palmzucker“, „ca.“, „bzw.“) wurden beim ersten Punkt abgeschnitten – dadurch fehlten z. B. bei Babette's-Gewürzen alle Kräuter und Gewürze. Jetzt wird die ganze Liste gelesen.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.361">
+    <h2>Version 1.0.361 / Handy 1.301.0</h2>
+    <p class="date">13.12.2026</p>
+    <ul>
+      <li>Hinweis in der Übersicht (PC und Handy), wenn der PC eine Datei vom Handy zurückgehalten hat (z. B. möglicher doppelter Eintrag) – mit „Übernehmen, Doppelte überspringen“ direkt am PC. Vorher fiel das kaum auf, und die Einträge fehlten am PC.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.360">
+    <h2>Version 1.0.360 / Handy 1.300.0</h2>
+    <p class="date">13.12.2026</p>
+    <ul>
+      <li><b>Tagesverlauf (Nutrition):</b> eigene Spur für Training, Nap und Bewegung links, Mahlzeiten rechts daneben – keine Überlappung mehr (PC und Handy).</li>
+      <li><b>Verlauf (Nutrition):</b> Energie je Tag mit Verbrauch als Strich, Überschuss rot und Defizit grün; Tabelle mit Spalten „Verbrauch“ und „Bilanz“ sowie Summe und rechnerischer Gewichtsänderung.</li>
+      <li><b>Supplement-Stacks:</b> Erinnerung „falls nicht eingenommen bis“ je Stack (PC und Handy), Stack-Namen einheitlich linksbündig.</li>
+      <li><b>Maschinenliste als PDF:</b> keine Begrenzung mehr bei großen Gyms („Zu viele Übungen angefragt“ behoben); Angaben im PDF per Häkchen wählbar.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.359">
+    <h2>Version 1.0.359 (Handy-App 1.299.0)<span class="sub"> – Zeitstrahl als Gantt-Zeilen, Grafiken im Querformat</span></h2>
+    <p class="date">12.12.2026</p>
+    <ul>
+      <li><b>Letztes Training – Zeitstrahl neu:</b> Jede Übung hat eine eigene Zeile mit vollem Namen; Sätze und Pausen liegen auf einer gemeinsamen Zeitachse. Der Übungswechsel ist als gestrichelte Treppe vom Ende der vorigen Übung zum ersten Satz eingezeichnet, mit Zeit und ⚠, wenn er deutlich länger dauert als die Satzpausen-Vorgaben; rechts steht die Spalte „Wechsel“. So bleiben auch viele Übungen und Sätze lesbar.</li>
+      <li><b>Handy – Grafiken im Querformat:</b> Hält man das Handy quer, verschwinden Kopf und untere Leiste, und die Grafik im Blick erscheint bildschirmfüllend. Zoomen mit zwei Fingern, Doppeltippen oder − / +, mit ‹ › zur nächsten Grafik; zurück ins Hochformat schließt die Ansicht. Gilt für alle Grafiken der Handy-App.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.358">
+    <h2>Version 1.0.358 (Handy-App 1.298.3)<span class="sub"> – Neue Gewürz-Herstellerpakete, Mikrobiom liest Zutaten richtig</span></h2>
+    <p class="date">12.12.2026</p>
+    <ul>
+      <li><b>Neue Herstellerpakete:</b> Gewürze der Welt (302 Gewürze, Kräuter, Mischungen, Pfeffer, Salze, Chilis und Currys), Babette's (274 Gewürze und Mischungen) und Rabeko (35 Zero-Saucen, Light-Konfitüren, Kochsprays) – mit Zutaten, Allergenen und Nährwerten, soweit die Shops sie nennen.</li>
+      <li><b>Mikrobiom:</b> Stand in den Notizen eines Lebensmittels zuerst „Allergene laut Zutaten: …“, zählte das Mikrobiom nur diese Allergene statt der eigentlichen Zutatenliste. Jetzt wird die echte Zutatenliste gelesen – auch bei schon angelegten Lebensmitteln und Gerichten, ohne neu zu installieren.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.357">
+    <h2>Version 1.0.357 (Handy-App 1.298.0)<span class="sub"> – Gedanke des Tages, iCoach mit Muskelkater/Schmerz</span></h2>
+    <p class="date">12.12.2026</p>
+    <ul>
+      <li><b>Gedanke des Tages:</b> Unter Body &amp; Longevity → Gewohnheiten &amp; Lebensstil steht jeden Tag ein neuer Denkanstoß zu Gesundheit und Lebensstil – in zufälliger Reihenfolge, und erst wenn alle einmal dran waren, beginnt eine neue Runde. Am PC und am Handy ist es derselbe Gedanke.</li>
+      <li><b>Mit der Flamme speichern:</b> Ein Tipp auf die kleine Flamme aus dem JSP-Logo legt den Gedanken als Notiz von heute an.</li>
+      <li><b>iCoach berücksichtigt Muskelkater und Schmerz:</b> Training → Auswertung → Letztes Training: Ist für eine Region heute Muskelkater oder Schmerz eingetragen, rät Fazit und iCoach dort zu weniger Volumen statt zum Aufholen des Wochenziels. Ist heute nichts eingetragen, aber in den letzten 7 Tagen etwas dokumentiert, fragt die App nach, ob die Beschwerden noch bestehen – das erklärt dann auch ein offenes Wochenziel.</li>
+      <li><b>Supplemente vergleichen mit eigener Menge:</b> Unter „Inhaltsstoffe vergleichen“ lässt sich je Produkt die Menge ändern (z. B. 4 statt 1 Kapsel). Die Werte werden umgerechnet, der höchste Wert neu markiert – die Datenbank bleibt unverändert. Am PC und in der Handy-App (Supplementdatenbank → Vergleichen).</li>
+      <li><b>Bereiche anordnen:</b> Wer die Bildlaufleiste einer Liste gedrückt hält oder zieht, startet nicht mehr versehentlich das Anordnen der Seite.</li>
+      <li><b>Abgleich:</b> Post-Workout fehlte am PC: Freie Mahlzeiten (z. B. Pre- und Post-Workout) am selben Tag galten beim Abgleich als doppelt und wurden übersprungen. Jetzt zählen sie nur bei gleichem Namen als doppelt.</li>
+      <li>Handy, Ask iCoach.me: Die lange Liste der Bücher steht jetzt hinter dem ⓘ – mehr Platz für die Suche.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.356">
+    <h2>Version 1.0.356 (Handy-App 1.297.0)<span class="sub"> – Abgleich: der neueste Stand gewinnt, Paket dasGym</span></h2>
+    <p class="date">12.12.2026</p>
+    <ul>
+      <li><b>Neuester Zeitstempel gewinnt – überall:</b> Egal ob am PC oder am Handy geändert, beim Abgleich gilt jetzt durchgehend der zuletzt geänderte Stand. Am Handy verdeckt eine ältere, noch nicht übertragene Änderung keinen neueren Stand vom PC mehr, und ein Löschen am Handy verdrängt keine spätere Änderung am PC.</li>
+      <li><b>Gleicher Eintrag, andere Kennung:</b> Übernimmt der PC einen Eintrag vom Handy unter seiner eigenen Kennung (z. B. Schlaf am selben Tag, ein Termin an derselben Stelle), erkennt das Handy ihn jetzt wieder.</li>
+      <li><b>Zeitstempel als Zeitpunkt verglichen:</b> Stände mit und ohne Millisekunden werden richtig eingeordnet (vorher konnte ein Stand ohne Millisekunden fälschlich als neuer gelten).</li>
+      <li><b>Neues Herstellerpaket „dasGym das Anabol“:</b> 35 Gerichte und Getränke der PROBOWL-Karte (Bowls, Daily Menu, Shakes, Kaffee) mit Nährwerten je Portion, Zutaten, Allergenen und Preis in den Notizen – am PC unter Hersteller-Pakete, am Handy in der Paketliste.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.355">
+    <h2>Version 1.0.355 (Handy-App 1.296.0)<span class="sub"> – Letztes Training: Cardio und Pulskurve</span></h2>
+    <p class="date">12.12.2026</p>
+    <ul>
+      <li><b>Cardio in der Auswertung:</b> „Letztes Training“ wertet jetzt auch Cardio aus. Reine Cardio-Einheiten zeigen Strecke, Ø Leistung und Watt (bzw. Meter) je Herzschlag – mit Vergleich zur letzten Einheit derselben Art. Gemischte Einheiten bekommen die Kachel „Cardio“ mit ihrem Anteil.</li>
+      <li>Zeit in Pulszonen als Balken und eine Tabelle „Cardio gegenüber letztem Mal“.</li>
+      <li><b>Puls über die Einheit:</b> Mit Pulsdaten der Uhr gibt es eine Pulskurve mit Zonenbändern, darunter Cardio- und Kraftblöcke, dazu Cardio-Anteil, Belastung (TRIMP) und Ø Puls-Erholung.</li>
+      <li><b>Handy:</b> Termine vom PC kommen wieder an. Ein am PC verschobener Termin (z. B. OK 3 · Teil 1 von 11:00 auf 12:00) wurde am Handy von einem früher dort gesetzten Termin an derselben Stelle verdeckt. Jetzt gilt der neuere Stand vom PC.</li>
+      <li>ⓘ bei „Dichte“ erklärt die Kennzahl; das große Warndreieck unter dem Zeitband ist weg – die kleinen im Zeitband bleiben.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.354">
+    <h2>Version 1.0.354 (Handy-App 1.295.0)<span class="sub"> – „Training nachtragen“ in der Startkarte</span></h2>
+    <p class="date">12.12.2026</p>
+    <ul>
+      <li><b>Training nachtragen:</b> In der Karte „Nächstes Training“ gibt es unter Restday und Krankheit einen neuen blauen Knopf „Training nachtragen“. Er trägt den geplanten Trainingstag als bereits gemachtes Training ein – Übungen und Richtwerte des Plans sind vorbelegt, du passt nur noch die echten Werte an und speicherst. Am Handy wählst du davor noch Datum, Beginn und Dauer.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.353">
+    <h2>Version 1.0.353 (Handy-App 1.294.0)<span class="sub"> – Longevity-Marker und Magazin „Vier Tests für ein langes Leben“</span></h2>
+    <p class="date">12.12.2026</p>
+    <ul>
+      <li><b>Longevity-Marker im Body-Dashboard:</b> Eine neue Karte oben zeigt VO2max, Griffkraft, Sitting-Rising-Test, Einbeinstand und Sit-and-Reach mit deiner Einordnung nach Alter und Geschlecht („besser als 50 %“, „beste 10 %“ …).</li>
+      <li>Was brauchst du mit 80? Aus deiner VO2max rechnet Jumyō Stark Prinzip, wann du ungefähr die Schwelle von 15–18 ml/kg/min für ein selbstständiges Leben erreichst – und welchen Wert du heute bräuchtest, um mit 80 noch 25 zu haben.</li>
+      <li><b>Erinnerung alle 2 Wochen:</b> Sind Griffkraft, Sitting-Rising, Einbeinstand oder Sit-and-Reach seit zwei Wochen nicht gemessen, erscheint ein Hinweis im Dashboard und ein offener Punkt bei Body &amp; Longevity → Erfassen.</li>
+      <li>Neues Magazin unter iCoach.me → Magazin → Longevity: Warum Jumyō Stark Prinzip genau diese Marker nutzt, wie die Tests funktionieren, was die Studien bis 2025 zeigen und welche Werte in welchem Alter einen Vorsprung bedeuten – mit Griffkraft als fünftem Marker, Altersprofil und Messprotokoll.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.352">
+    <h2>Version 1.0.352 (Handy-App 1.293.0)<span class="sub"> – Recovery → Anwendungen fertig</span></h2>
+    <p class="date">12.12.2026</p>
+    <ul>
+      <li><b>Wochenziel einstellbar:</b> Unter dem Ring „Saunabesuche“ wählst du dein Ziel je Woche (1–7); PC und Handy gleichen es ab, ebenso die Favoriten.</li>
+      <li><b>Alkohol und Hitze:</b> Sauna oder heißes Bad an einem Tag mit Alkohol bekommen einen gelben Hinweis mit den Gramm Alkohol.</li>
+      <li><b>Schweiß und Trinkziel:</b> Jede Wärme-Anwendung zeigt den geschätzten Schweiß- und Salzverlust; der Schweiß des Tages kommt im Wasserhaushalt automatisch zum Trinkziel dazu.</li>
+      <li><b>Muskelkater:</b> Bei Körperbehandlung und Kälte stehen die Muskelkater-Regionen des Tages direkt am Eintrag.</li>
+      <li><b>Gym-Filter:</b> Einträge nach Gym filtern (oder „ohne Gym“).</li>
+      <li><b>Nächte danach – dein Vergleich:</b> HRV, Ruhepuls und Schlaf nach Tagen mit Sauna bzw. Kälte gegen Tage ohne (letzte 8 Wochen).</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.351">
+    <h2>Version 1.0.351 (Handy-App 1.292.0)<span class="sub"> – Schritt-Äquivalent, Normwerte, Dashboard, Zeitband</span></h2>
+    <p class="date">12.12.2026</p>
+    <ul>
+      <li><b>Schritt-Äquivalent aus Cardio:</b> Radfahren, Rudern, Crosstrainer oder Schwimmen zählen als Schritte (Minuten × (MET − 1) ÷ 2 × 100). Overview: zwei Ringe „Schritte“ und „Bewegung gesamt“; Training → NEAT: geteilter Balken und die Rechnung zum Nachlesen; Verlauf „Schritte“ mit dem Äquivalent orange gestapelt. In Settings → Tagesziele wählbar, ob das Schrittziel Cardio mitzählt.</li>
+      <li><b>Normwerte unter den Funktionstests:</b> Unter VO2max, Sitting-Rising-Test, Einbeinstand und Sit-and-Reach steht, ab welchem Wert du in deiner Alters- und Geschlechtsgruppe besser als 50 % bist und ab wann du zu den besten 10 % gehörst; Quellen im ⓘ.</li>
+      <li><b>Body-Dashboard neu geordnet:</b> vier Kernwerte groß oben (austauschbar), darunter die übrigen Werte nach Sachgruppen zum Aufklappen.</li>
+      <li><b>Letztes Training – Zeitband:</b> jede Übung als eigener Abschnitt mit Sätzen und bewerteten Pausen, Übungswechsel als Schnitt mit eigener Zeit; gelbes Dreieck, wenn ein Wechsel deutlich länger dauert als die Satzpausen.</li>
+      <li><b>Maschinendatenbank:</b> „Schließen“ springt wieder ganz nach oben.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.350">
+    <h2>Version 1.0.350 (Handy-App 1.291.0)<span class="sub"> – 964 neue Maschinen, Muskelfokus überall, Bewegungsmuster</span></h2>
+    <p class="date">11.12.2026</p>
+    <ul>
+      <li><b>964 neue Maschinen mit Bild:</b> Klassiker und Bodybuilding-Marken – Arsenal Strength, Nebula, Kieser, Cybex Classic/VR/Galileo/Prestige/Plate Loaded, Paramount, Body Masters, Flex Fitness, Icarian, Magnum, Muscle D Fitness, Legend Fitness, MaxiCam, Polaris u. a.; dazu Atlantis E155 Smith Machine, RS611-8 Half Rack und RS613-8 Power Rack. Insgesamt 4.389 Maschinen.</li>
+      <li><b>Muskelfokus bei jeder Maschine:</b> auch die rund 950 älteren Geräte ohne Muskelgruppen haben jetzt einen Muskelfokus (Hauptmuskel zuerst); Racks, Smith-Maschinen, Kabelzüge und Bänke mit den typischen Hauptübungen.</li>
+      <li><b>Körperkarte und Biomechanik:</b> alle neuen Geräte haben ein festes Bewegungsmuster (758), sind Kombigeräte (120, das Muster wählt der Übungsname) oder Mehrzweckgeräte (89, der Übungsname entscheidet).</li>
+      <li><b>Handy:</b> Startpaket mit allen 4.389 Maschinen, Maschinenbilder als neues Gesamtpaket (8.419 Bilder, die Nachträge entfallen).</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.349">
+    <h2>Version 1.0.349 (Handy-App 1.289.0)<span class="sub"> – Auswertung „Letztes Training“, Timing und Restpause/Drop</span></h2>
+    <p class="date">11.12.2026</p>
+    <ul>
+      <li>Auswertung „Letztes Training“ ganz oben in Training → Auswertung (PC und Handy): Zeitstrahl mit Herzfrequenz, Sätzen und Pausen, echte Pausen gegenüber der Satzpause mit Pulserholung in 60 s, Leistung gegenüber dem letzten Mal (e1RM und Volumen, Verlauf der letzten Einheiten), Dichte, Muskelverteilung und Wochenstand je Muskelgruppe, letzte Mahlzeit und Energieverbrauch, Fazit nach festen Regeln und iCoach-Kommentar. Frühere Einheiten lassen sich wählen. Die Auswertung rechnet bei jedem Öffnen neu – später ankommende Pulswerte fließen automatisch ein.</li>
+      <li><b>Timing je Übung:</b> neuer Abschnitt „Timing“ mit Satzpause (bisher „Pausenzeit“), Zeit pro Wiederholung (8 s), Unilateral: Seitenwechsel (15 s) und Unilateral: Pause (0 s), Restpause-Kurzpause (20 s) und Drop-Kurzpause (10 s). Daraus schätzt die App die Satzdauer und trennt Satz und echte Pause.</li>
+      <li><b>Restpause und Drop-Satz:</b> „8+3+2“ im Feld Wdh. = Restpause, „10+8+6“ mit „60+50+40“ kg = Drop; Chip zum Wechseln. Nach dem Abhaken „+ Drop“ (Gewicht −20 %, einstellbar unter Widerstand) oder „+ RP“ – der Pausentimer startet mit der Kurzpause. Alle Blöcke zählen im Volumen.</li>
+      <li><b>Übungskarte mit Symbolen:</b> Geräteeinstellungen, Widerstand (neues Symbol: Schaltzeichen mit Hantel), Timing und Notiz – am PC wie unter „Menü und Reiter zeigen“ eingestellt, am Handy als vier Reiter nur mit Symbolen. „Einseitig“ heißt am Handy jetzt „Unilateral“.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.348">
+    <h2>Version 1.0.348 (Handy-App 1.288.0)<span class="sub"> – Nachtragen beginnt oben, Kalender am Handy</span></h2>
+    <p class="date">11.12.2026</p>
+    <p class="date">Enthält alles aus 1.0.347 (keine doppelten Plan-Termine mehr, Restday verschiebt nur einmal).</p>
+    <ul>
+      <li><b>Nachtragen beginnt oben:</b> „Nachtragen“, „Cardio erfassen“ und das Öffnen einer Einheit zeigen den Editor von oben – vorher blieb die Ansicht an der Stelle stehen, an der zuvor gescrollt war (z. B. bei der Muskel-Körperkarte).</li>
+      <li><b>Handy-App 1.287.0/1.288.0:</b> „Nachtragen“ fragt wie am PC zuerst, was an dem Tag war – Trainingstag aus Plan, freies Training, Restday oder Krankheit – mit Beginn, Dauer und Anstrengung. Den Tag wählst du in einem Kalender mit vier Wochen, der Einheiten, Restdays und Krankheit zeigt.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.347">
+    <h2>Version 1.0.347 (Handy-App 1.286.0)<span class="sub"> – keine doppelten Termine mehr, Restday nur einmal verschieben</span></h2>
+    <p class="date">11.12.2026</p>
+    <ul>
+      <li><b>Doppelte Termine im Plan-Kalender behoben:</b> Hatte das Handy für einen Plan eigene Kopien der Termine angelegt, kamen sie beim Abgleich zusätzlich dazu und standen doppelt im Kalender. Jetzt gilt ein Termin vom Handy an derselben Stelle als derselbe Termin; der neuere Stand gewinnt. Gleiche Termine (Trainingstag, Tag, Uhrzeit) erscheinen außerdem nie doppelt.</li>
+      <li><b>Restday verschiebt nur einmal:</b> Wurden die Einheiten ab einem Restday schon verschoben – am PC oder am Handy –, verschiebt der andere Weg sie nicht noch einmal. Vorher konnten geplante Restdays doppelt weiterrücken und dann auf einem Trainingstag landen.</li>
+      <li><b>Handy-App 1.286.0:</b> Tag in „Diese Woche“ antippen zeigt den Tag mit allen Einheiten zum Auswählen; ein Farbpunkt je Einheit; die Einheiten-Liste gibt beim Scrollen den Bildlauf an die Seite weiter.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.346">
+    <h2>Version 1.0.346 (Handy-App 1.283.0)<span class="sub"> – Beinbeuger mit eigenem Namen</span></h2>
+    <p class="date">11.12.2026</p>
+    <ul>
+      <li><b>Muskelfokus Beinbeuger:</b> Ein liegender Beinbeuger mit eigenem Übungsnamen wie „Prime Prone Curl“ zeigt jetzt den richtigen Muskelfokus (Beinbeuger liegend) statt Bizeps – in der Muskel-Körperkarte und in allen Auswertungen, am PC und am Handy. „Prone Curl“, „Lying Curl“ und „Curl liegend“ zählen allgemein als Beinbeuger.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.345">
+    <h2>Version 1.0.345 (Handy-App 1.282.0)<span class="sub"> – Restday verschiebt Einheiten auch rückwirkend</span></h2>
+    <p class="date">11.12.2026</p>
+    <ul>
+      <li><b>Restday nachtragen:</b> Trägst du einen Restday für einen vergangenen Tag ein, an dem noch Einheiten geplant sind, fragt die App jetzt ebenfalls, ob sie die Einheiten um einen Tag verschieben soll – am PC und am Handy.</li>
+      <li><b>Nachträglich verschieben:</b> Steht an einem Tag schon ein Restday und sind dort noch Einheiten geplant, gibt es im Kalender „Geplante Einheiten einen Tag verschieben“ – mit „Rückgängig“.</li>
+      <li><b>Handy:</b> Die Rückfrage zum Verschieben erscheint jetzt sichtbar im Bild statt oben über dem Kalender.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.344">
+    <h2>Version 1.0.344 (Handy-App 1.281.0)<span class="sub"> – Pflanzen heute</span></h2>
+    <p class="date">11.12.2026</p>
+    <ul>
+      <li><b>Pflanzen heute:</b> Health → Mikrobiom zeigt über „Pflanzen dieser Woche“ alle Pflanzen des gewählten Tages nach Gruppen – mit Pflanzenpunkten, Ballaststoffen und den Lebensmitteln, die als fermentiert, präbiotisch oder polyphenolreich zählen. Grün umrandet: an diesem Tag zum ersten Mal seit 5 Wochen. Für einen anderen Tag heißt die Karte „Pflanzen am …“.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.343">
+    <h2>Version 1.0.343 (Handy-App 1.280.0)<span class="sub"> – Magazin Darm &amp; Mikrobiom, 99 Precor-Geräte</span></h2>
+    <p class="date">11.12.2026</p>
+    <ul>
+      <li><b>Neues Magazin „Darm &amp; Mikrobiom“:</b> iCoach.me → Magazin, ganz oben. 27 Seiten mit Studienlage 2024–2026 und Evidenz-Stempel bei jeder Aussage – Ballaststoffe, 30 Pflanzen pro Woche, Fermentiertes, Probiotika, Darm-Hirn-Achse, Unverträglichkeiten, Mythen-Check, 7-Tage-Plan – und wie sich der Darm-Score in Jumyō Stark Prinzip zusammensetzt.</li>
+      <li><b>99 Precor-Geräte:</b> Resolute, Vitality und Discovery (Selektorisiert, Scheibengeladen, Bänke und Racks), Multistationen, FTS Glide, Functional-Training-Rigs und der Crosstrainer mit festen Griffen – mit Bildern; die Maschinendatenbank hat jetzt 3.422 Geräte.</li>
+      <li><b>Handy:</b> Namen der Messgrößen in Body &amp; Longevity brechen auch auf schmalen Bildschirmen sauber um.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.342">
+    <h2>Version 1.0.342 (Handy-App 1.278.0)<span class="sub"> – Kohlenhydrate als Rest, Recovery und NEAT verbunden</span></h2>
+    <p class="date">10.12.2026</p>
+    <ul>
+      <li><b>Neueste Werte nach dem Speichern:</b> Training → NEAT zeigt nach dem Speichern sofort die gespeicherten Werte statt kurz die alten.</li>
+      <li><b>Kohlenhydrate als Rest:</b> In den Tageszielen gibt es für Kohlenhydrate „Rest der Kalorien“. Kohlenhydrate = Tagesbedarf minus Eiweiß und Fett, so ergeben die Makros genau den Tagesbedarf. Bei größerer Abweichung zeigt die Tagessumme einen Hinweis.</li>
+      <li><b>Recovery zählt im Verbrauch:</b> Sauna, Kälte, Massage, Mobility &amp; Co. aus Recovery zählen im Tagesverbrauch, stehen in NEAT als „aus Recovery“ und in den Tagesverläufen (Mahlzeiten, Overview).</li>
+      <li><b>Recovery-Maske in NEAT:</b> Tippst du in NEAT z. B. „Sauna“ oder „Dehnen“, kannst du die Tätigkeit direkt mit der Maske aus Recovery erfassen – Kalorien zählen nur einmal. Die Auswahl „Art“ ist breiter.</li>
+      <li><b>Mobility aus Training und Recovery:</b> Recovery → „Diese Woche“ zeigt Mobility-Minuten inklusive Mobilitätsübungen aus dem Training (Einträge „aus Training“); Training → „Diese Woche“ zählt Mobility aus Recovery als Mobilität.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.341">
+    <h2>Version 1.0.341 (Handy-App 1.277.0)<span class="sub"> – Ein Restday überall, Overview-Karte Mikrobiom</span></h2>
+    <p class="date">10.12.2026</p>
+    <ul>
+      <li><b>Ein Restday überall:</b> Ein Restday, den du im Kalender unter Training → Pläne für heute einträgst, steht sofort auch unter Training → Einheiten, in „Diese Woche“ und in den Checklisten. Ein Restday für einen späteren Tag wird an diesem Tag automatisch zum Restday. Umgekehrt steht jeder Restday aus den Einheiten im Kalender und lässt sich dort antippen und entfernen.</li>
+      <li><b>Temperaturen bei den Anwendungen:</b> Die Auswahl „Art“ unter Recovery → Anwendungen zeigt die übliche Temperatur, z. B. „Finnische Sauna · 80–110 °C“.</li>
+      <li><b>Overview-Karte „Mikrobiom“:</b> Darm-Score der letzten 7 Tage mit Vorwoche und heutigen Pflanzen, Link „Zur Darmgesundheit“ und unter „Details“ Pflanzenvielfalt, Breite über 6 Gruppen, Ballaststoffe, Fermentiert, Präbiotika, Polyphenole, neue Pflanzen, Regelmäßigkeit und Verdauung.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.340">
+    <h2>Version 1.0.340 (Handy-App 1.276.0)<span class="sub"> – Recovery-Anwendungen, Restday verschiebt Einheiten</span></h2>
+    <p class="date">10.12.2026</p>
+    <ul>
+      <li><b>Recovery → Anwendungen:</b> Sauna, Kälte (Eisbad, kalte Dusche, Kältekammer …), Kontrast, Atmung &amp; Entspannung, Licht &amp; Natur und Körperbehandlung erfassen – mit Zeitraum, Temperatur, Gängen, Minuten je Gang, Abkühlung, Gefühl danach, Gym und Notiz. „Als Favorit“ merkt sich Vorlagen. „Diese Woche“ zeigt Saunabesuche gegen das Wochenziel, Minuten Sauna, Kälte, Atmung und Natur und Balken je Tag. Hinweis, wenn Kälte bis 4 Stunden nach dem Krafttraining liegt.</li>
+      <li><b>Restday und Krankheit verschieben geplante Einheiten:</b> Restday auf einen Tag mit geplanten Einheiten ziehen oder „Restday“/„Krankheit“ unter Training tippen – nach einer Bestätigung rücken die offenen Einheiten und alle folgenden um einen Tag (auch Restdays und Morgenroutine, Uhrzeit bleibt). Danach „Rückgängig“.</li>
+      <li><b>Auswahl aufheben:</b> Über „Wird eingetragen“ hebt ein Klick alle Häkchen auf.</li>
+      <li><b>Weniger zu senden:</b> Ein Plan, der ohne Änderung gespeichert wird, schreibt nichts neu; „An den PC senden“ zählt am Handy nach Dingen („1 Trainingsplan“ statt Hunderter Einträge).</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.339">
+    <h2>Version 1.0.339 (Handy-App 1.275.0)<span class="sub"> – Zutaten richtig eintragen</span></h2>
+    <p class="date">10.12.2026</p>
+    <ul>
+      <li><b>Erklärung am Notizfeld:</b> Im Formular eines Lebensmittels zeigt das ⓘ an „Notizen“ (am Handy „So legst du die Zutaten an“), wie die Zutatenliste aussehen muss: eigene Zeile mit „Zutaten:“, Zutaten durch Komma getrennt, Punkt am Ende, alles in einer Zeile und ohne Abkürzungen mit Punkt („etwa“ statt „ca.“). Angaben wie das Abtropfgewicht gehören in eine neue Zeile.</li>
+      <li><b>Wofür:</b> Aus dieser Liste erkennt Jumyō Stark Prinzip die Pflanzen für Health → Mikrobiom; bei Gewürzen zählt nur die Liste.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.338">
+    <h2>Version 1.0.338 (Handy-App 1.274.0)<span class="sub"> – Gewürz-Pakete Ankerkraut und Bremer Gewürzhandel</span></h2>
+    <p class="date">10.12.2026</p>
+    <ul>
+      <li><b>Zwei neue Hersteller-Pakete:</b> „Ankerkraut“ (377 Produkte) und „Bremer Gewürzhandel“ (359 Produkte) – Gewürze, Gewürzmischungen, BBQ-Rubs, Salz, Pfeffer, Curry, Chili, Kräuter, Back- und Getränkegewürze und Tee. Jedes Produkt mit Rubrik, Gebinde und Zutatenliste; Nährwerte je 100 g, wo die Shops sie nennen (Ankerkraut 324, Bremer Gewürzhandel 39). Installieren unter Settings → Hersteller-Pakete, am PC und am Handy.</li>
+      <li><b>Mikrobiom bei Gewürzen genauer:</b> Bei Gewürzen mit Zutatenliste zählt die Liste, aus dem Namen nur Gewürze und Kräuter – „Avocado Classic“ oder „Kartoffel“ sind keine Avocado und keine Kartoffel. „Paprika“ in einem Gewürz zählt als Paprikapulver. Gewürze wie „Glühwein“ gelten nicht als Alkohol, „Mayonnaise Chili“ nicht als hochverarbeitet.</li>
+      <li><b>Mehr Gewürze erkannt:</b> Schwarzer Kümmel (Schwarzkümmel), Schabziegerklee; Tellicherry-Pfeffer ist keine Kirsche.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.337">
+    <h2>Version 1.0.337 (Handy-App 1.273.0)<span class="sub"> – Tätigkeiten mit Zeitraum, Mikrobiom erkennt 426 Pflanzen</span></h2>
+    <p class="date">10.12.2026</p>
+    <ul>
+      <li><b>Tätigkeiten mit Zeitraum:</b> Unter Training → Cardio &amp; NEAT → NEAT trägst du bei einer Tätigkeit jetzt „von“ und „bis“ ein – die Minuten rechnet Jumyō Stark Prinzip aus (oder aus „von“ und Minuten das „bis“, auch über Mitternacht). Der Zeitraum ist freiwillig.</li>
+      <li><b>In den Zeitleisten:</b> Tätigkeiten mit Zeitraum stehen in Overview → Tag im Überblick (Liste und Zeitleiste) und als Balken in Nutrition → Tagebuch → Mahlzeiten – wie Training und Nap.</li>
+      <li><b>Mikrobiom erkennt 426 Pflanzen (bisher 190):</b> 104 Gemüse, 101 Obst, 23 Hülsenfrüchte, 23 Vollkorn, 27 Nüsse und Samen, 148 Kräuter und Gewürze – auch über englische und österreichische Namen, bei jedem Lebensmittel (BLS, Open Food Facts, Herstellerpakete, eigene).</li>
+      <li><b>Genauer gezählt:</b> Mischungen wie Suppengrün, Curry oder Kräuter der Provence zählen ihre Bestandteile. Säfte, Sirup, Öl, Aromen, „…geschmack“ und die Sorten von Sportnahrung zählen nicht mehr als Pflanze. Bei Gewürzmischungen mit Zutatenzeile zählt nur die Zeile – nicht das Gericht im Namen („Kartoffel“, „Pommes Frites“).</li>
+      <li><b>Fehler behoben:</b> „Schwein …“ galt als Alkohol, Rucola, Wiener Schnitzel und „chocolate“ als hochverarbeitet – das ist korrigiert.</li>
+      <li><b>Handy:</b> Der Zeitraum braucht Daten von einem PC ab 1.0.337 (bis dahin sind „von“ und „bis“ ausgegraut). Beim Eintragen einer Tätigkeit bleibt das nächste Feld aktiv, und die Meldung „Bitte die Minuten eingeben“ erscheint nicht mehr mitten in der Eingabe. Settings → Hilfe zeigt wieder die richtige Versionsnummer.</li>
+      <li><b>Konto nur am Handy:</b> Die Datei „Ganzes Konto an den PC“ wird jetzt auch mit Alkohol- und Verdauungseinträgen angenommen (Grunddaten auf dem Stand von 1.0.337).</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.336">
+    <h2>Version 1.0.336 (Handy-App 1.272.0)<span class="sub"> – Muster für Hoist-Bänke</span></h2>
+    <p class="date">10.12.2026</p>
+    <ul>
+      <li><b>Hoist-Bänke mit festem Bewegungsmuster:</b> Olympic Flat Bench und 3-Way Olympic Bench zählen als Brustpresse flach, Olympic Incline Bench als schräg, Olympic Decline Bench als negativ, Back Hyper als Rückenstrecker und Adjustable Decline Ab Bench als Bauch/Crunch – in Muskelkarte und Biomechanik, unabhängig vom Übungsnamen.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.335">
+    <h2>Version 1.0.335 (Handy-App 1.271.0)<span class="sub"> – Trainings der Uhr bearbeiten, Kalender wischen</span></h2>
+    <p class="date">10.12.2026</p>
+    <ul>
+      <li><b>Trainings der Uhr bearbeiten und löschen:</b> Unter Health → Heart → „Trainings der Uhr“ änderst du die Dauer mit dem Stift und löschst ein Training mit dem Papierkorb. Beides bleibt beim nächsten Abruf von der Uhr erhalten – ein gelöschtes Training kommt nicht wieder.</li>
+      <li><b>Wischen am Handy:</b> Nach rechts wischen = bearbeiten, nach links = löschen (mit Rückfrage) – bei den Trainings der Uhr und bei geplanten Trainings im Kalender der Pläne (dort am Handy ohne Stift).</li>
+      <li><b>Offene Daten am Handy:</b> Geänderte Zyklus-Einträge stehen jetzt unter Health.</li>
+      <li><b>Handy:</b> Kopfzeilen mit Knopf und Pfeil zum Zuklappen bleiben in einer Zeile.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.334">
+    <h2>Version 1.0.334 (Handy-App 1.270.0)<span class="sub"> – Health mit Labor, Mikrobiom und Zyklus</span></h2>
+    <p class="date">10.12.2026</p>
+    <ul>
+      <li><b>Health neu geordnet:</b> Blutabnahmen · Labor (Verlauf, Termine, Import, Parameter, Arztbericht) · Heart · Mikrobiom · Blutzucker · Zyklus · Once in a Lifetime.</li>
+      <li><b>Mikrobiom:</b> Darm-Score (0–100) aus deinem Ernährungstagebuch der letzten 7 Tage – Pflanzenvielfalt (Ziel 30 Pflanzenpunkte, Gewürze je ¼), Breite über 6 Gruppen, Ballaststoffe, Fermentiertes, Präbiotika, Polyphenole, neue Pflanzen, Regelmäßigkeit und Verdauung; dazu Pflanzen der Woche, Vorschläge zum Ausprobieren und eine Monats-Heatmap.</li>
+      <li><b>Verdauungstagebuch:</b> Stuhlform nach Bristol mit Bildern, Blähungen, Beschwerden und Notiz; Stuhltests mit Befund als PDF oder Bild. Auch über „Schnell erfassen“ → Verdauung.</li>
+      <li><b>Küchengewürze:</b> Die Mischungen haben jetzt ihre typische Zusammensetzung und zählen im Mikrobiom nach Bestandteilen.</li>
+      <li>Zyklus steht jetzt unter Health (vorher Superhuman).</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.333">
+    <h2>Version 1.0.333 (Handy-App 1.269.0)<span class="sub"> – Settings neu, Tag als Zeitleiste</span></h2>
+    <p class="date">09.12.2026</p>
+    <ul>
+      <li><b>Settings übersichtlich:</b> Gruppen Ich, Ziele, Erfassen, App und Weiteres. Jeder Abschnitt besteht aus Zeilen – links die Beschriftung, rechts der aktuelle Wert. Der Stift öffnet das Feld direkt in der Zeile; Ein/Aus sind Schalter, Auswahlen Segmentknöpfe, Mahlzeiten Chips mit „+ Add“. Erklärungen stehen hinter dem ⓘ.</li>
+      <li><b>Tag im Überblick als Zeitleiste:</b> In der Overview schaltet „Zeitleiste“ die Karte auf einen Tagesverlauf wie bei Nutrition – Stunden links, jeder Eintrag an seiner Uhrzeit, Training und Nap als Balken. Am Handy ist die Karte neu.</li>
+      <li><b>Wasser-Erinnerung:</b> alle 1–4 Stunden in einem Zeitfenster (z. B. alle 2 Std. von 08 bis 20 Uhr), bis das Trinkziel des Tages erreicht ist.</li>
+      <li><b>Eiweiß je kg:</b> Die Tagesziele zeigen „2,0 g/kg = … g“ mit deinem letzten Gewicht.</li>
+      <li><b>Handy:</b> Quick Fill lässt sich jetzt auch am Handy einstellen.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.332">
+    <h2>Version 1.0.332 (Handy-App 1.268.0)<span class="sub"> – Import/Export übersichtlich</span></h2>
+    <p class="date">09.12.2026</p>
+    <ul>
+      <li><b>Stand auf einen Blick:</b> Oben unter Import/Export zeigen vier Kacheln, wann zuletzt gesichert, exportiert, bei Polar abgerufen und mit dem Handy getauscht wurde. Grün heißt aktuell, Orange alt oder offen. Ein Klick auf eine Kachel öffnet die passende Zeile.</li>
+      <li><b>Eine Zeile je Aufgabe:</b> Beschriftung, Stand und ein Knopf rechts – „Jetzt sichern“, „Exportieren“, „Abrufen“, „Datei erstellen“ … Tabellen, Zugangsdaten und Formulare klappen erst beim Öffnen auf. Alle Knöpfe sind gleich groß.</li>
+      <li><b>Naps im Tagesverlauf:</b> Ein Nickerchen steht unter Nutrition → Tagesverlauf wie ein Training als Balken und bleibt sichtbar, wenn die Schlafzeit zusammengeklappt ist.</li>
+      <li><b>Handy, dunkler Modus:</b> Die Karte „Nächstes Training“ ist wieder gut lesbar.</li>
+      <li>Am Handy ebenso, mit den Kacheln Letzte Sicherung, An den PC, Daten vom PC und Maschinenbilder.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.331">
+    <h2>Version 1.0.331 (Handy-App 1.267.0)<span class="sub"> – Ultima Edition</span></h2>
+    <p class="date">09.12.2026</p>
+    <ul>
+      <li><b>Neuer Name:</b> Die sieben Bände heißen in der ganzen App „Ultima Edition“ – in iCoach.me, am Buch-Symbol neben den Messwerten, in der Suche, bei den Trainingsregeln und in den Empfehlungen zu deinen Hauptzielen.</li>
+      <li>Speicherst du einen Band, heißt die Datei jetzt z. B. „iCoachMe – Ultima Edition, Band 1 – Fundament.pdf“.</li>
+      <li>Am Handy ebenso.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.330">
+    <h2>Version 1.0.330 (Handy-App 1.266.1)<span class="sub"> – Gerichte übersichtlich, Rubriken in der Lebensmitteldatenbank</span></h2>
+    <p class="date">09.12.2026</p>
+    <ul>
+      <li><b>Gericht als eine Zeile:</b> Wählst du ein Gericht, steht es unter „Wird eingetragen“ als eine Zeile mit Portionen und kcal. Die Zutaten sind zugeklappt und lassen sich mit dem Pfeil aufklappen. Änderst du die Portionen, rechnet die App alle Zutaten mit um. „Als einzelne Zeilen eintragen“ löst das Gericht auf. Beim nächsten Öffnen der Mahlzeit ist das Gericht wieder eine Zeile.</li>
+      <li><b>Rubriken:</b> Lebensmittel können eine Rubrik haben, z. B. „Gewürze“, „Kräuter“ oder „Öle“. Sie steht in der Suche als Etikett vor dem Namen, die Suche nach „Gewürze“ findet alle Gewürze, und die Lebensmitteldatenbank lässt sich nach Rubrik filtern. Hersteller-Pakete bringen ihre Rubriken mit.</li>
+      <li><b>Settings und Import/Export aufgeräumt:</b> „Ändern“ ist ein Stift-Symbol, Hinzufügen heißt überall „+ Add“; unter Import/Export sind alle Knöpfe gleich groß.</li>
+      <li><b>Neue Pakete:</b> „Küchengewürze“ (156 Gewürze, Kräuter, Gewürzmischungen und Würzmittel) und „WIBERG“ (340 Produkte von Gewürzen über Essige und Öle bis Suppen) – unter Hersteller-Pakete, jeweils mit Rubrik.</li>
+      <li>Kleiner Tippfehler in den Hinweisen nach dem Training behoben.</li>
+      <li>Am Handy ebenso.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.329">
+    <h2>Version 1.0.329 (Handy-App 1.266.0)<span class="sub"> – Alkohol im Blick</span></h2>
+    <p class="date">09.12.2026</p>
+    <ul>
+      <li><b>Alkohol eintragen:</b> Getränk wählen (Bier, Wein, Spritzer, Sekt, Longdrink, Schnaps … oder ein eigenes), Uhrzeit, Menge, Vol-% und ob zum Essen getrunken. Die Karte „Alkohol“ steht in der Overview und im Tagebuch unter „Koffein“.</li>
+      <li><b>Verlauf wie beim Koffein:</b> Blutalkohol über den Tag als Modellrechnung aus deinen Körperwerten (Gewicht, Größe, Alter, Geschlecht), mit Höchstwert, getrunkenen Gramm, kcal und der Uhrzeit, ab der du wieder unter 0,5 ‰ bzw. bei 0,0 ‰ bist. Keine Messung und keine Aussage zur Fahrtüchtigkeit.</li>
+      <li><b>Sleep:</b> „Alkohol vor dem Schlafen“ zeigt den Wert beim Einschlafen. Die Verbindung „Alkohol am Vorabend“ vergleicht jetzt auch den Ruhepuls am Morgen.</li>
+      <li>iCoach.me → Widgets: Alkohol-Simulation zum Ausprobieren – es wird nichts gespeichert.</li>
+      <li><b>Tagesbilanz:</b> Die kcal der Getränke (7 kcal je Gramm Alkohol) zählen in die Tagessumme.</li>
+      <li><b>Zusammenhänge:</b> Hinter dem ⓘ steht, wie Alkohol Schlaf, Erholung, Muskelaufbau, Glykogen, Fettverbrennung, Flüssigkeit und Herz beeinflusst – mit Quellen. Die Startkarte im Training weist auf Alkohol am Vorabend hin (ab 20 g).</li>
+      <li>Ich lebe alkoholfrei (Settings → Profil) blendet alles rund um Alkohol aus.</li>
+      <li>Am Handy ebenso.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.328">
+    <h2>Version 1.0.328 (Handy-App 1.265.0)<span class="sub"> – Split Meal, Reiter führen zurück, Trainingseinheiten neu</span></h2>
+    <p class="date">09.12.2026</p>
+    <ul>
+      <li><b>Split Meal:</b> Im Mahlzeit-Editor hat jede Zeile ein Kästchen. Mit „Split Meal“ nimmst du einen Anteil heraus – ein Regler für alle, jede Zeile einzeln anpassbar – und trägst ihn als neue Mahlzeit „Split Meal“ (bzw. „Split Meal 2“, „Split Meal 3“ …) an einem frei wählbaren Tag und zu einer wählbaren Uhrzeit ein. „Aus den Zutaten ein Gericht anlegen“ nimmt nur die angehakten Zeilen.</li>
+      <li><b>Reiter führen immer zurück:</b> Ein Klick auf einen Reiter, der schon offen ist, zeigt ihn wieder von vorn und bricht alles ab, was gerade offen ist. Das gilt auch für den Bereich im Menü.</li>
+      <li><b>Trainingseinheiten neu:</b> oben die Startkarte mit dem nächsten Training, Plan, Gym und der Erholung der Zielmuskeln. Restday und Krankheit stehen direkt in der Karte. Darunter vier Kacheln (anderer Plan-Tag, freies Training, nachtragen, Cardio). Die Einheiten stehen nach Tagen gruppiert, ein Klick auf die Zeile öffnet sie.</li>
+      <li><b>Kleinere Verbesserungen:</b> Das Lebensmittel-Formular hat die Beschriftungen auf einer Linie. Im Protokoll von Austausch &amp; Abgleich sind die letzten 4 Einträge sichtbar, der Rest per Bildlaufleiste. Das Kästchen bei Carb-Cycling hat Abstand zum Text.</li>
+      <li>Am Handy ebenso.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.327">
+    <h2>Version 1.0.327 (Handy-App 1.264.0)<span class="sub"> – Sit-and-Reach-Grafik passend zur Messung</span></h2>
+    <p class="date">09.12.2026</p>
+    <ul>
+      <li>Die Erklärgrafik zum Sit-and-Reach-Test misst jetzt genau wie die Normwerte der App: Abgelesen wird am Kasten, die Fußsohlen liegen bei 26 cm, gewertet wird der beste von zwei Versuchen. Wer mit einem Lineal ab den Sohlen misst, rechnet 26 cm dazu.</li>
+      <li>Am Handy ebenso.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.326">
+    <h2>Version 1.0.326 (Handy-App 1.263.0)<span class="sub"> – Erklärgrafiken der Funktionstests</span></h2>
+    <p class="date">09.12.2026</p>
+    <ul>
+      <li><b>Body &amp; Longevity → Überblick:</b> Sitting-Rising-Test, Einbeinstand und Sit-and-Reach haben jetzt je eine Erklärgrafik mit Ausführung, Messung und Wertung – „So wird getestet“ an der Kachel öffnet sie groß.</li>
+      <li>Unter Erfassen zeigt das „i“ am Eingabefeld dieselbe Grafik.</li>
+      <li><b>Am Handy:</b> Knopf an der Kachel und die Grafik oben im Verlauf des Tests, antippen zum Vergrößern und Zoomen – auch offline.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.325">
+    <h2>Version 1.0.325 (Handy-App 1.262.0)<span class="sub"> – Spiroergometrie, Energiekurve und Trainingsgrafiken</span></h2>
+    <p class="date">09.12.2026</p>
+    <ul>
+      <li><b>Body &amp; Longevity → Überblick:</b> Spiroergometrie eintragen oder den Befund einlesen (PDF, CSV, Excel oder kopierter Text). Du siehst VO2max, Schwellen, Fatmax und den Wechselpunkt Fett → Kohlenhydrate, ein Diagramm kcal/min je Puls und einen Zonen-Vorschlag, den du mit einem Klick übernimmst. Die VO2max geht in deinen Verlauf, der Test steht im Arztbericht.</li>
+      <li><b>Health → Heart → Trainings der Uhr:</b> Herzfrequenz vor den farbigen Zonen (rechts in % der maximalen Herzfrequenz), kleinste Herzfrequenz und „Verbrauchte Energie“ mit Kohlenhydraten, Eiweiß und Fett laut Polar.</li>
+      <li><b>Neu:</b> Energiekurve je Training – kcal pro Minute aus Fett und Kohlenhydraten über die ganze Einheit, mit Spiroergometrie aus deinen gemessenen Werten.</li>
+      <li><b>Settings → Messmethoden übersichtlicher:</b> je Thema eine Zeile, Methoden als Chips, „+ Add“ öffnet ein kleines Feld.</li>
+      <li>Am Handy alles ebenso.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.324">
+    <h2>Version 1.0.324 (Handy-App 1.261.0)<span class="sub"> – alkoholfrei, geplante Trainings in den To-dos, Ziele auf einen Blick</span></h2>
+    <p class="date">09.12.2026</p>
+    <ul>
+      <li><b>Settings → Profil:</b> „Ich lebe alkoholfrei“. Die Kernwerte in Prime zeigen dann keine Alkohol-Kachel mehr, jeder Tag zählt mit 0,0 g.</li>
+      <li><b>Checklisten:</b> Geplante Trainings des Tages stehen in den To-dos unter „Automatisch aus der App“. Sie haken sich selbst ab, sobald die Einheit erfasst ist; von Hand abhaken geht auch.</li>
+      <li><b>Prime-Kernwerte:</b> Schritte und Eiweiß sind orange umrandet, solange das Tagesziel noch nicht erreicht ist.</li>
+      <li>Maschinenbilder fürs Handy wieder als ein Gesamtpaket mit dem aktuellen Stand (inkl. Hoist) statt vieler Nachträge.</li>
+      <li>Am Handy alles ebenso.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.323">
+    <h2>Version 1.0.323 (Handy-App 1.260.0)<span class="sub"> – Prime-Kernwerte, schlankeres Prime, Funktionstests für die Lebensspanne</span></h2>
+    <p class="date">08.12.2026</p>
+    <ul>
+      <li><b>Prime zeigt oben auf „Heute“ zehn Kernwerte auf einen Blick:</b> Schlaf, HRV, Ruhepuls, Schritte, Gewicht, Erholung, Eiweiß, Training, Blutdruck und Alkohol. Grün heißt heute vorhanden, orange heißt offen. Gewicht, Blutdruck und Erholung trägst du direkt in der Kachel ein.</li>
+      <li><b>Prime ist schlanker:</b> ohne Training → Datenbank und Stage, ohne Body → Lebensstil und Messgrößen, in Health nur Blutabnahmen und Termine, im Tagebuch ohne „Ballaststoffe, Zucker, Salz“ und im Menü ohne Superhuman und iCoach.me (Superhuman erscheint wieder, solange eine Hormongabe fällig ist). Charged zeigt weiter alles.</li>
+      <li><b>Funktionstests unter Body &amp; Longevity:</b> Sitting-Rising-Test (0–10 Punkte), Einbeinstand (Sekunden, mit 10-Sekunden-Test) und Sit-and-Reach (cm) – eintragen unter Erfassen → „VO2max &amp; Funktionstests“, Einordnung nach Alter und Geschlecht mit Verlauf und Quelle im Überblick.</li>
+      <li><b>Zeitstrahl im Tagebuch:</b> Eine neue Mahlzeit bekommt die Uhrzeit der Stelle, an der du sie anlegst.</li>
+      <li><b>Training → Pläne:</b> Die geplanten Termine eines Tages erscheinen erst nach Klick auf das Kalendersymbol.</li>
+      <li>Hinweistexte außerhalb von Karten liegen jetzt ebenfalls hinter dem ⓘ; Links in den Infoblasen sind gut lesbar.</li>
+      <li><b>Body &amp; Longevity → Erfassen:</b> klarer Trennstrich über dem Blutdruck.</li>
+      <li>Am Handy alles ebenso.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.322">
+    <h2>Version 1.0.322 (Handy-App 1.258.0)<span class="sub"> – Uhr → Übung, Mobilität, erledigte Termine, Karten zuklappen am Handy</span></h2>
+    <p class="date">08.12.2026</p>
+    <ul>
+      <li><b>Training der Uhr in eine Übung übernehmen:</b> In der Zeile eines zugeordneten Trainings (z. B. „Cycling (Polar)“) „In Übung übernehmen …“ wählen – Dauer, Strecke (wenn gemessen), Ø/max Puls und kcal der Uhr kommen in den Block der Übung, auch wenn dort schon etwas stand. Am Handy ebenso, auch für Trainings, die schon am PC hinterlegt sind (Einheit öffnen, „Bearbeiten“).</li>
+      <li><b>Mobilität ist eine eigene Art:</b> Mobilitätsübungen zählen nicht mehr als Kraft. Eine Morgenroutine mit Ergometer und Dehnen heißt jetzt „Cardio + Mobilität“; „Diese Woche“ zeigt Mobilität als eigene Kachel und im Balken.</li>
+      <li><b>Geplant und erledigt:</b> Wurde ein geplanter Termin durchgeführt, steht er im Pläne-Kalender und in Checklisten → Wochen-/Monatsübersicht nur noch einmal – abgehakt als erfasste Einheit.</li>
+      <li><b>Handy:</b> Die Pfeile zum Zuklappen der Karten funktionieren wieder auf allen Seiten.</li>
+      <li><b>Settings → Erinnerungen:</b> Unter „Feiertag morgen“ steht der nächste Feiertag; die nächste Hormongabe steht direkt unter „Nächste Hormongabe“ (vorher wirkte sie wie ein Teil von „Feiertag morgen“).</li>
+      <li>Blutdruck hat eine eigene Messmethode, Uhrzeit und Messbedingung (Body &amp; Longevity → Vitalwerte); die Methoden pflegst du unter Settings → Messmethoden → Blutdruck. Am Handy ebenso.</li>
+      <li>Mehr Erklärtexte liegen hinter dem ⓘ, z. B. bei „Maximale Herzfrequenz &amp; Trainingszonen“, in den Cardio-Blöcken, in Settings und an vielen Karten – am PC und am Handy.</li>
+      <li>Settings wird erst beim Öffnen geladen – der Start der App bleibt schlank.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.321">
+    <h2>Version 1.0.321 (Handy-App 1.257.0)<span class="sub"> – Training der Uhr in der Einheit, Kalender, Cardio live, Feiertage</span></h2>
+    <p class="date">08.12.2026</p>
+    <ul>
+      <li>Trainings deiner Uhr erscheinen jetzt von selbst unter Training: Ein Krafttraining wird eine eigene Einheit, Laufen, Radfahren usw. eine Cardio-Einheit. Hast du zur selben Zeit (± 20 Minuten) schon eine Einheit eingetragen, wird das Training ihr zugeordnet statt doppelt angelegt.</li>
+      <li>In jeder Einheit – auch beim Nachtragen und bei Trainingstagen aus dem Plan – kannst du unter „Übungen“ ein Training der Uhr vom selben Tag zuordnen. Leere Felder (Beginn, Dauer, ein leerer Cardio-Block) kommen aus der Uhr, Puls und Zonen der Einheit ebenfalls. Die automatisch angelegte Einheit verschwindet dabei, solange du sie nicht geändert hast; „Zuordnung lösen“ macht es rückgängig.</li>
+      <li>Der Kalender der Einheiten ist ein eigener Bereich unter „Trainingseinheiten“.</li>
+      <li><b>„Cardio erfassen“:</b> Die Übung wählst du jetzt in der Einheit, danach „Live aufzeichnen“ oder „Nachtragen“. Live liest den Puls per Bluetooth von Brustgurt, Uhr im Puls-Übertragungsmodus oder Armband (z. B. Polar Verity Sense) und trägt Dauer, Ø und max. Puls in den Block ein – am PC und unter Android; am iPhone erlaubt Safari Web-Apps kein Bluetooth.</li>
+      <li>In Checklisten → Wochen- und Monatsübersicht stehen jetzt die gesetzlichen Feiertage, z. B. „Mariä Empfängnis (AT)“ oder „Neujahr (AT · DE)“; der Tag ist farbig hinterlegt.</li>
+      <li><b>Unter „Feiertage:</b> … Ändern“ wählst du Österreich, Deutschland und auf Wunsch ein Bundesland mit seinen weiteren Feiertagen (z. B. Bayern).</li>
+      <li><b>Am Tag davor erscheint in der Overview „Morgen ist Feiertag:</b> …“, und die neue Erinnerung „Feiertag morgen“ meldet sich um 18:00 Uhr als Benachrichtigung (Settings → Erinnerungen, Uhrzeit änderbar).</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.320">
+    <h2>Version 1.0.320 (Handy-App 1.256.1)<span class="sub"> – Bedienungsanleitung und FAQ auf dem neuesten Stand</span></h2>
+    <p class="date">08.12.2026</p>
+    <ul>
+      <li><b>Bedienungsanleitung überarbeitet:</b> neuer Überblick „Neu seit Version 1.0.303“, alle Reiter wie in der App, dazu Alltagsbewegung, Cardio, Kalender der Pläne, Nährwerte aus Bild oder Video (Y-Tracking), Koffein über Mitternacht, Ersatzwert für Ruhepuls und HRV, Updates per Klick und Health mit allen Reitern.</li>
+      <li><b>FAQ (Settings → FAQ und Suche, PC und Handy):</b> zwölf Antworten an den heutigen Stand angepasst und 17 neue Fragen, z. B. „Wie klappe ich eine Karte zu?“, „Wie übernehme ich Nährwerte aus einer anderen App?“, „Was bedeutet „Ersatzwert“ bei Ruhepuls und HRV?“, „Wie probiere ich aus, was ein Kaffee später für meinen Schlaf bedeutet?“ und „Wie teile ich ein Rezept mit anderen?“.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.319">
+    <h2>Version 1.0.319 (Handy-App 1.256.0)<span class="sub"> – Koffein über Mitternacht, im Tagebuch und als Simulation</span></h2>
+    <p class="date">08.12.2026</p>
+    <ul>
+      <li><b>Koffein läuft über Mitternacht weiter:</b> Der Rest vom Vortag zählt am neuen Tag mit (Kennzahl „vom Vortag um 00:00 Uhr“), im Overview, im Tagebuch und am Handy.</li>
+      <li><b>Nutrition → Tagebuch:</b> Unter „Mahlzeiten“ steht jetzt die Karte „Koffein“ mit Kennzahlen und Zeitstrahl (am heutigen Tag mit Jetzt-Linie).</li>
+      <li>iCoach.me → Widgets: Das Koffein-Widget ist jetzt eine reine Simulation und trägt nichts ein. Per Häkchen übernimmt es deine aktuellen Werte (heute eingetragen und Rest vom Vortag), damit du damit spielen kannst. Einschlaf- und Halbwertszeit gelten nur für die Simulation, bis du „Als meine Einstellung speichern“ wählst.</li>
+      <li><b>Cardio in der Muskel-Körperkarte:</b> Ein gemessener Durchschnittspuls hat wieder Vorrang vor der RPE; die RPE zählt nur ohne Puls.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.318">
+    <h2>Version 1.0.318 (Handy-App 1.255.1)<span class="sub"> – Y-Tracking: genauer und auf der Scanner-Seite</span></h2>
+    <p class="date">07.12.2026</p>
+    <ul>
+      <li><b>Neuer Name:</b> „Nährwerte aus Bild oder Video (Y-Tracking)“. Am PC gibt es den Bereich jetzt auch unter Nutrition → Scanner: Mahlzeit von heute wählen und als Mahlzeit speichern – sie steht danach ganz normal im Tagebuch – oder den ganzen Tag übernehmen.</li>
+      <li><b>Scanner-Seite neu:</b> Oben wählst du per Kachel das Werkzeug (Y-Tracking, Strichcode, Etikett, Foto mit KI), darunter steht nur dieses Werkzeug – am PC und am Handy.</li>
+      <li>Die Texterkennung verliert manchmal Kommas (z. B. „12,0 g“ als „120 g“). Passt die Energie nicht zu Eiweiß, Kohlenhydraten und Fett oder liegt ein Teilwert über seinem Oberwert (Fettsäuren über Fett), ergänzt die App das Komma und lässt den Wert zur Prüfung abgewählt.</li>
+      <li>Videos lassen sich am PC jetzt öffnen (vorher Meldung „Das Video lässt sich hier nicht öffnen“).</li>
+      <li>Vitamine werden nicht mehr verwechselt (z. B. „Vitamin B12“ ohne Wert nicht als Vitamin A).</li>
+      <li>Am PC wird jedes Bild zusätzlich im Original gelesen; widersprüchliche Werte wählt die App passend zur Energie.</li>
+      <li>„Als kompletten Tag übernehmen“ zeigt die schon eingetragenen Mahlzeiten mit ihren Namen wie im Tagebuch.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.317">
+    <h2>Version 1.0.317 (Handy-App 1.255.0)<span class="sub"> – Nährwerte aus Bild oder Video, Tätigkeiten kompakter, Hilfetexte hinter ⓘ</span></h2>
+    <p class="date">07.12.2026</p>
+    <ul>
+      <li><b>Nährwerte aus Bild oder Video:</b> Beim Erfassen einer Mahlzeit gibt es im Scannen-Menü den neuen Bereich „Nährwerte aus Bild oder Video“. Screenshots oder eine Bildschirmaufnahme der Nährwerttabelle einer anderen App werden offline gelesen. Die erkannten Werte lassen sich vor dem Übernehmen prüfen und ändern. „&lt; 1“ zählt als 0,5, ein Strich bleibt leer.</li>
+      <li><b>Ganzer Tag:</b> Steht „Heute“ im Bild, fragt die App „Als kompletten Tag übernehmen?“. Die Werte kommen als Mahlzeit „Tagesimport“ ohne Uhrzeit in den gewählten Tag. Bei schon eingetragenen Mahlzeiten wählst du „Ausgleich“ (nur die Differenz kommt dazu) oder „Ersetzen“ (Mahlzeiten löschen nach Bestätigung, danach „Rückgängig“). Ein neuer Tagesimport ersetzt den alten.</li>
+      <li><b>Neue Nährstoffe im Schnelleintrag:</b> einfach und mehrfach ungesättigte Fettsäuren, Transfettsäuren, Zuckerzusatz, Alkohol, Salz und Wasser. Direkt eingetragenes Wasser zählt im Wasserhaushalt bei „Wasser aus Lebensmitteln“.</li>
+      <li><b>Tätigkeiten der Alltagsbewegung:</b> Das Feld für eine neue Tätigkeit steht immer oben. Die angelegten stehen zugeklappt darunter (Name, Minuten, MET) und lassen sich zum Bearbeiten aufklappen.</li>
+      <li><b>Mehr Platz:</b> Erklärtexte auf allen Seiten liegen hinter dem ⓘ der jeweiligen Karte.</li>
+      <li><b>Tagesverlauf:</b> „Jetzt eintragen“ springt sofort zur aktuellen Uhrzeit.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.316">
+    <h2>Version 1.0.316 (Handy-App 1.254.0)<span class="sub"> – Herzfrequenz je Disziplin, Kalender auch am Handy</span></h2>
+    <p class="date">07.12.2026</p>
+    <ul>
+      <li><b>Herzfrequenz Rad und Schwimmen:</b> Beim Radfahren (auch Ergometer und Spinning) und beim Schwimmen liegt der Puls bei gleicher Belastung tiefer als beim Laufen. Die App bewertet diese Einheiten deshalb mit um 12,5 Schläge tieferen Zonen – in der Muskel-Körperkarte, bei „Minuten je Zone“ und in der Cardio-Auswertung. Am Block steht die Zone dazu, z. B. „Rad-Z1 unten“.</li>
+      <li><b>Eigene Rad-Zonen:</b> Unter Settings → Cardio in der Körperkarte → Herzfrequenz je Disziplin lassen sich der Abstand ändern und eigene Rad-Zonen aus einer Leistungsdiagnostik eintragen; sie gehen der Umrechnung vor.</li>
+      <li><b>Handy wie PC:</b> Kalender der Pläne mit Kacheln (antippen und Tag wählen oder ziehen), Uhrzeit sofort eintragen, Restdays planen, „Schema übernehmen“ mit Vorschau für 30 Tage, Dauer und Beginn beim Nachtragen von Cardio automatisch, Herzfrequenz je Disziplin auch in den Einstellungen am Handy.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.315">
+    <h2>Version 1.0.315 (Handy-App 1.253.0)<span class="sub"> – Cardio übersichtlich erfassen</span></h2>
+    <p class="date">07.12.2026</p>
+    <ul>
+      <li><b>Cardio-Blöcke ohne Laufleiste:</b> Jeder Block steht als eigene Karte, die Felder (Dauer, Strecke, Watt, Frequenz, Stufe, Puls, RPE, kcal …) brechen in mehrere Zeilen um – nichts mehr seitlich verschieben.</li>
+      <li><b>Am Handy dieselben Felder wie am PC:</b> Neben Minuten und km lassen sich je Block die Felder der Cardio-Art (z. B. Watt, Frequenz, Stufe; beim Laufen Steigung und Höhenmeter), Ø und max. Puls sowie kcal brutto und netto eintragen.</li>
+      <li><b>Körperkarte:</b> Stehen Puls und RPE im selben Block, zählt die höhere Intensität. Bisher galt immer der Puls – ein Ø Puls unter Zone 1 machte auch RPE 10 wirkungslos.</li>
+      <li><b>Dauer und Beginn automatisch:</b> Bei einer Cardio-Einheit ist die Dauer die Summe der Blöcke; der Beginn wird ab dem Moment der Eingabe zurückgerechnet. Beides lässt sich von Hand überschreiben – dann rechnet die App nicht mehr nach.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.314">
+    <h2>Version 1.0.314 (Handy-App 1.252.0)<span class="sub"> – Trainingsplan per Ziehen, Ersatzwert für Ruhepuls und HRV</span></h2>
+    <p class="date">07.12.2026</p>
+    <ul>
+      <li><b>Kalender der Pläne:</b> Über dem Kalender stehen die Trainingstage deiner Pläne und „Restday“ als Kacheln. Eine Kachel auf einen Tag ziehen – oder antippen und dann den Tag anklicken. Bei einem Trainingstag öffnet sich sofort ein Fenster für die geplante Uhrzeit; Enter oder „Speichern“ legt den Termin an. Mehrere Einheiten an einem Tag sind möglich.</li>
+      <li><b>Restdays planen:</b> genauso wie Trainingstage. Geplante Restdays stehen gestrichelt im Kalender, ein Klick darauf entfernt sie wieder.</li>
+      <li><b>Schema übernehmen:</b> Der Knopf unter dem Kalender erkennt dein Trainingsschema der letzten acht Wochen (Reihenfolge der Trainingstage, Rhythmus aus Training und Pause, übliche Uhrzeit) und zeigt eine Vorschau für die nächsten 30 Tage. Erst „… Tage einplanen“ speichert; schon Geplantes bleibt, wie es ist.</li>
+      <li><b>Plan bearbeiten speichert sofort:</b> Jede Eingabe – auch in den Übungen eines Trainingstags – ist kurz danach gespeichert, mit „Rückgängig“ für die letzte Änderung.</li>
+      <li><b>Planansicht aufgeräumt:</b> Übungen und Sätze stehen in festen Spalten, über alle Trainingstage gleich ausgerichtet.</li>
+      <li><b>Ruhepuls und HRV ohne Nightly Recharge:</b> Liefert Polar für eine gemessene Nacht kein Nightly Recharge, berechnet die App beide Werte aus den Herzdaten der Nacht und kennzeichnet sie als „Ersatzwert“ mit Hinweis (Overview, Morgen-Check-in, Recovery, Handy). Eine Messung von Polar, dem Brustgurt oder eine eigene Eingabe ersetzt den Ersatzwert.</li>
+      <li><b>Checklisten „Tagesfokus“:</b> jetzt auch am PC im Installer.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.313">
+    <h2>Version 1.0.313 (Handy-App 1.252.0)<span class="sub"> – Ersatzwert für Ruhepuls und HRV</span></h2>
+    <p class="date">07.12.2026</p>
+    <ul>
+      <li><b>Ruhepuls und HRV ohne Nightly Recharge:</b> Liefert Polar für eine gemessene Nacht kein Nightly Recharge, berechnet die App beide Werte aus den Herzdaten der Nacht – den Ruhepuls als Ø Herzfrequenz während des Schlafs, die HRV (RMSSD) aus den Herzschlag-Intervallen. Sie stehen als „Ersatzwert (Polar)“ in Body &amp; Longevity und zählen in Erholung, Tagesaussage und Verläufen mit.</li>
+      <li><b>Deutlich gekennzeichnet:</b> Overview (Regeneration), Morgen-Check-in und Recovery → ANS-Werte erfassen zeigen „Ersatzwert“ am Wert und einen Hinweis, wie er entstanden ist; am Handy ebenso.</li>
+      <li><b>Ersatzwerte weichen echten Messungen:</b> Liefert Polar Nightly Recharge nach, misst du mit dem Brustgurt oder trägst einen eigenen Wert ein, ersetzt das den Ersatzwert. Ein unverändert gespeicherter Ersatzwert bleibt Ersatzwert, damit Polar ihn später noch ersetzen kann.</li>
+      <li>Der Polar-Abgleich meldet, wie viele Ersatzwerte er eingetragen hat.</li>
+      <li><b>Checklisten „Tagesfokus“:</b> jetzt auch am PC im Installer.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.312">
+    <h2>Version 1.0.312 (Handy-App 1.247.0)<span class="sub"> – Training am Handy, Plan nebeneinander</span></h2>
+    <p class="date">07.12.2026</p>
+    <ul>
+      <li><b>Training am Handy mit Startkarte:</b> Oben steht „Als Nächstes“ mit dem geplanten Tag, dem Hinweis aus der HRV-Regel und dem Hauptknopf – bei auffälliger HRV „Leicht starten (−20 %)“, sonst der gewohnte Start. Darunter „Normal“ und das gewählte Gym, dann sechs Kacheln für Plan, Cardio, Verlauf, Maschinen, Übungen und Pause.</li>
+      <li><b>Plan bearbeiten am PC:</b> Zwei Einheiten stehen ab 1200 px nebeneinander statt untereinander – die Woche ist auf einen Blick zu überschauen.</li>
+      <li><b>Supplements:</b> Bei jeder Einnahme zeigt die Mahlzeitenauswahl jetzt wie beim schnellen Erfassen, ob die Mahlzeit belegt oder frei ist, dazu ihre Uhrzeit und die passende Farbe. Gespeichert wird weiterhin nur der Name der Mahlzeit.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.311">
+    <h2>Version 1.0.311 (Handy-App 1.242.0)<span class="sub"> – Datenbank mit Bildern, ruhigere Seiten</span></h2>
+    <p class="date">06.12.2026</p>
+    <ul>
+      <li><b>Training → Datenbank als Galerie:</b> Maschinen, Übungen und Sportarten stehen jetzt als Bildkacheln; ein Klick öffnet die Vorschau mit allen Angaben, Bearbeiten und Löschen. Oben rechts lässt sich auf die dichte Liste umschalten, die Wahl bleibt je Karte gespeichert.</li>
+      <li><b>Training → NEAT:</b> Die Erfassung liegt quer über der Seite, links daneben die Kopfkachel „Heute“, darunter die Grafiken – ab 1400 px zweispaltig.</li>
+      <li><b>Erklärtexte hinter dem Info-Zeichen:</b> Hinweise unter Feldern stehen jetzt überall hinter dem „i“ der Beschriftung, dazu die Kartenbeschreibungen von 17 Seiten. Die Seiten werden dadurch deutlich kürzer; für Vorlesehilfen bleiben die Texte erhalten.</li>
+      <li><b>Orange Punkte führen zum Ziel:</b> Ein Klick oder Tipp auf einen Reiter oder Navigationseintrag mit Punkt springt zur nächsten offenen Stelle – nicht mehr nur der Punkt selbst, sondern die ganze Fläche.</li>
+      <li><b>Reiter verschieben läuft flüssig:</b> Der gezogene Reiter folgt dem Finger, die Nachbarn rücken weich zur Seite; die neue Reihenfolge wird erst beim Loslassen gespeichert.</li>
+      <li><b>Kein Sprung mehr beim Seitenwechsel:</b> Nutrition und andere Seiten, die Inhalte nachladen, bleiben oben stehen. Am Handy hält die Ansicht zusätzlich die Karte fest, auf die gerade getippt wurde – die Muskel-Körperkarte springt beim Umschalten nicht mehr weg.</li>
+      <li><b>Karten zuklappen behoben:</b> Karten, deren Titel in einer Zeile mit Knöpfen steht (zum Beispiel Gerichte &amp; Rezepte), verschwanden zugeklappt vollständig und ließen sich nicht mehr öffnen. Der Kopf bleibt jetzt stehen.</li>
+      <li><b>Trainingseinheit:</b> Neben „Letztes Mal“ steht jetzt „Bestwerte“ – die Einheit mit dem schwersten Arbeitssatz, mit einem Klick zu übernehmen.</li>
+      <li><b>Maschinen im Training (Handy):</b> Jede Maschine öffnet ihre Ansicht mit den angelegten Übungen, der Muskelverteilung und dem Feld für eine weitere Übung. Maschinen ohne Übung bieten dort einen Knopf, der die Übung mit dem Maschinennamen anlegt.</li>
+      <li><b>Suche:</b> Seilzug, Seil, Kabelturm, Kabelzug, Cable, Pulley und Zugturm finden einander.</li>
+      <li><b>Supplements:</b> „Bearbeiten“ steht an jeder Zeile und öffnet genau dieses Supplement – hervorgehoben und mit dem Schreibzeiger in der Menge.</li>
+      <li><b>Schlaf → Nacht bearbeiten:</b> gleichmäßiges Raster, ab 1200 px vier Spalten, „Effizienz“ statt „Efficiency“.</li>
+      <li><b>Master-Editor:</b> Die Hersteller-Auswahl findet eigene Maschinen unter ihrem eingetragenen Hersteller, nicht mehr nur unter „Eigene“.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.310">
+    <h2>Version 1.0.310 (Handy-App 1.241.0)<span class="sub"> – Alltagsbewegung neu gedacht</span></h2>
+    <p class="date">06.12.2026</p>
+    <ul>
+      <li><b>Training → NEAT:</b> Die Seite zeigt jetzt eine Kopfkachel „Heute“, Schritte als Säulen mit Durchschnitts- und Ziellinie, ein Wochentagsmuster und wählbare Zeiträume von 7 Tagen bis 1 Jahr. Die Schritte der Uhr lassen sich mit einem Klick übernehmen.</li>
+      <li><b>Trainingsminuten zählen nicht mehr als Alltagsbewegung:</b> Sie stehen in einem eigenen, gesperrten Feld und gehen von der „Zeit zum Verteilen“ ab, statt den Verbrauch doppelt zu zählen. Der Balken ist dreigeteilt (Training, erfasste Minuten, Rest).</li>
+      <li><b>Training → Cardio:</b> Der Verlauf gehört jetzt hierher. Neu sind die Kopfkachel „Diese Woche“ gegen die WHO-Empfehlung, eine Durchschnittslinie und der Umschalter Minuten / Einheiten / Zone 3–5.</li>
+      <li><b>„Sonstiges“ wird zur Liste:</b> Je Tag lassen sich beliebig viele Tätigkeiten eintragen – mit Art, Minuten, MET-Wert und dem Häkchen „schon in den Schritten enthalten“. 77 Tätigkeiten in acht Gruppen stehen als Vorschläge bereit; freie Eingaben sucht JSP OS über Synonyme und Übersetzungen („hoovern“, „vacuuming“ → Staubsaugen 3,3) und kennzeichnet geschätzte Werte.</li>
+      <li><b>Keine doppelten Kalorien mehr:</b> Ist eine Tätigkeit schon in den Schritten enthalten, zählen ihre Minuten weiter für die Zeit zum Verteilen, beim Verbrauch aber nur, was über Gehen (MET 3,4) hinausgeht. Wandern bringt damit mehr als ein gemütlicher Spaziergang, und beides zählt nicht zweimal.</li>
+      <li><b>Karten zuklappen:</b> Jede Karte hat oben rechts einen Pfeil; der Zustand bleibt je Seite und Gerät erhalten.</li>
+      <li><b>Reiterleiste umsortieren:</b> Einen Reiter drei Sekunden halten, dann ziehen – auf allen Seiten, gespeichert je Gerät.</li>
+      <li><b>Mahlzeiten:</b> Überall, wo eine Mahlzeit gewählt wird, stehen jetzt dieselben Punkte (grün belegt, orange frei) und hinter belegten Mahlzeiten klein die Uhrzeit. In der Lebensmittelsuche zeigt jeder Treffer farbig seine Quelle (Eigene, BLS 4.0, Open Food Facts).</li>
+      <li><b>Schlaf → Nacht bearbeiten:</b> Die langen Erklärungen stehen hinter dem Info-Zeichen der Feldbeschriftung, das Formular bleibt dadurch ruhig.</li>
+      <li><b>Handy-App 1.241.0:</b> dieselben Neuerungen, dazu die Korrektur eines Fehlers, durch den sich Karten und Reiterleiste am Handy nicht umsortieren ließen.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.305">
+    <h2>Version 1.0.305 (Handy-App 1.235.0)<span class="sub"> – iCoach.me mit der Ultima Edition</span></h2>
+    <p class="date">05.12.2026</p>
+    <ul>
+      <li>iCoach.me: Die fünf bisherigen Bücher sind durch „iCoach.Me – Ultima Edition“ in sieben Bänden ersetzt: Fundament, Bewegung und Körper, Ernährung und Stoffwechsel, Hormone und Blut, Schlaf/Nervensystem und Geist, Organe/Abwehr und Substanzen, Praxis und Nachschlagen. Alle sieben liegen in der App und lassen sich lesen, im PDF-Programm öffnen oder speichern.</li>
+      <li>Ask iCoach.me: 4.128 Fragen und Antworten mit Seitenzahl, je Band eine eigene Gruppe, Suche über alle. Gespeicherte Verweise und alte Adressen führen weiter zum passenden Band.</li>
+      <li>Hinweise aus den Infofeldern, die Querverbindungen und die Ziel-Empfehlungen zeigen jetzt Band, Frage und Seite der Ultima-Edition.</li>
+      <li><b>Trainingsempfehlungen:</b> Alle 79 Regeln nennen ihre Fundstelle neu – Band, Teil, Kapitel und Seite.</li>
+      <li><b>Evolve-Quiz:</b> 992 Fragen aus den sieben Bänden statt bisher 1.258 aus den alten Büchern; ausgewählt wird nach Band.</li>
+      <li><b>Programm per Klick aktualisieren:</b> Unter Einstellungen prüft Jumyō Stark Prinzip auf eine neue Fassung und installiert sie auf Wunsch selbst. Vorher wird eine Sicherung angelegt; während eines laufenden Trainings bleibt die Schaltfläche gesperrt. Jedes Update ist signiert und wird vor der Installation geprüft.</li>
+      <li><b>Handy-App 1.235.0:</b> dieselben sieben Bände, dieselben Fragen und dasselbe Quiz.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.293">
+    <h2>Version 1.0.293 (Handy-App 1.226.0)<span class="sub"> – Prime | Charged, Polar v4 mit Herzschlag-Intervallen, Ultima Edition Biomechanik</span></h2>
+    <p class="date">02.12.2026</p>
+    <ul>
+      <li><b>Prime | Charged:</b> zwei Ansichten der App – Prime zeigt ruhig und reduziert das Wichtigste des Tages, Charged alle Bereiche und Karten. Der Schalter steht im Kopf der App (am Handy im Menü); ist Charged gewählt, leuchtet er orange.</li>
+      <li><b>Recovery → Belastung und Erholung:</b> je Woche (8 Wochen) Trainingsbelastung, Veränderung, Verhältnis akut zu chronisch, HRV und Ruhepuls gegen deinen Normalbereich, Erholungswert und Muskelkater je Region. Einstufung nur mit Einwilligung.</li>
+      <li><b>Body &amp; Longevity → Gesamtbild nach Bereichen:</b> Ausdauer, Kraft, Herz-Kreislauf, Körperzusammensetzung, Stoffwechsel, Entzündung und Blutfette mit Grenzwert und Quelle je Wert, dazu das biologische Alter nach PhenoAge (Levine 2018) aus neun Blutwerten einer Abnahme.</li>
+      <li><b>Sleep:</b> Wachphasen gesamt und über 90 Sekunden im Schlafprotokoll – Polar trägt beide direkt ein. Der Sleep-Score-Teilwert heißt jetzt „Lange Wachphasen“.</li>
+      <li><b>Polar AccessLink v4 zusätzlich zu v3:</b> Polars eigene Zählung der Unterbrechungen, die Teilwerte des Sleep Score, der Normalbereich von HRV, Schlag-zu-Schlag-Intervall und Atmung (fehlt Polars Mittelwert, gilt dein Schnitt der 28 Nächte davor) und der Recovery-Indikator.</li>
+      <li><b>Herzschlag-Intervalle (PPI) der Nacht:</b> Jumyō Stark Prinzip holt die Rohdaten über v4 und rechnet daraus RMSSD, SDNN, pNN50 und das Ø Intervall zwischen Einschlafen und Aufwachen, mit Anteil verwertbarer Intervalle. Wer v4 schon verbunden hat: unter Import/Export → Polar einmal „Neu verbinden (v4)“.</li>
+      <li><b>Sleep → Eine Nacht im Detail:</b> Jedes Feld hat ein Info-Symbol – was es misst, wie du den Wert deutest und wie du ihn beeinflusst (Schlafwert, Teilwerte, Nightly Recharge, Herzschlag-Intervalle, Hauttemperatur).</li>
+      <li><b>Training:</b> Tage ohne Einheit und ohne Uhr-Training bekommen automatisch einen Restday, rückwirkend ab deinem ersten Training. Trägst du für den Tag später eine Einheit nach, verschwindet er wieder; eigene Angaben bleiben unverändert.</li>
+      <li><b>Muskelfokus:</b> 1.407 Kraftgeräte haben jetzt ein per Bild bestätigtes Bewegungsmuster – die Körperkarte verteilt die Sätze an diesen Geräten richtig.</li>
+      <li><b>Maschinendatenbank:</b> Miniaturen öffnen das Bild groß, in den Details blätterst du zur vorigen oder nächsten Maschine (Pfeiltasten bzw. Wischen). Neu sind 20 Geräte Cybex Eagle aus dem Katalog und Westside Plyo Swing – über 3.100 Maschinen.</li>
+      <li><b>Health:</b> Vorgabebereiche mit Quelle für Omega-3-Index, Albumin, Lymphozyten, MCV, RDW, alkalische Phosphatase und Homocystein.</li>
+      <li>iCoach.me → Downloads: neues Buch „Ultima Edition Biomechanik“ (97 Seiten) – Kraft, Hebel, Kraft- und Widerstandskurven, Geräte und Übungen je Muskelgruppe – mit 363 Fragen in Ask iCoach.me.</li>
+      <li><b>Wasser:</b> Getränke mit Koffein zählen auch am Handy zum Wasser.</li>
+      <li><b>Darstellung:</b> Layout-Prüfung am PC (1280 und 1707 px) und am Handy ohne Funde, jetzt auch mit Uhr-Nächten.</li>
+      <li><b>Handy-App 1.226.0:</b> alles oben wie am PC; die automatischen Restdays legt der PC an, das Handy zeigt sie nach dem nächsten Austausch.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.281">
+    <h2>Version 1.0.281 (Handy-App 1.215.1)<span class="sub"> – Zyklus, Bildersuche für Maschinen, Dashboard, Muskelkater je Region</span></h2>
+    <p class="date">02.12.2026</p>
+    <ul>
+      <li><b>Body &amp; Longevity → Dashboard:</b> alle Körperwerte als Kacheln mit letztem Wert, Veränderung, kleinem Verlauf und Min/Max – Zeitraum 30 oder 90 Tage, 12 Monate oder alles. Ein Klick zeigt den Verlauf groß.</li>
+      <li><b>Superhuman → Zyklus:</b> neuer Reiter (bei „weiblich“ im Profil oder per Schalter) – Periode und Blutung, 22 Symptome, Stimmung, Energie, Basaltemperatur, Zervixschleim, LH- und Schwangerschaftstest. Kalender, Eisprung, Vorhersage und fruchtbares Fenster, Auffälligkeiten nach FIGO (Einordnung nur mit Einwilligung), Verhütung sowie Ruhepuls, HRV und Schlaf je Zyklusphase.</li>
+      <li><b>Bildersuche für Maschinen:</b> Foto wählen oder einfügen – Google Cloud Vision oder Gemini (eigener Schlüssel, nur auf Klick) erkennt das Gerät und findet es in deiner Datenbank, auch über Übersetzungen und Synonyme („Abdominal“ = „Bauchmuskulatur“). Dazu der Knopf „In Google Lens öffnen“. Auch beim Hinzufügen von Maschinen zu einem Gym.</li>
+      <li><b>Muskelkater je Muskelregion:</b> 16 Regionen mit Stufe 1–10 und Art (Muskelkater, Gelenk, stechend, Zerrung). Hinweise beim Trainingsstart (ab 7 nicht direkt belasten, ab 4 weniger Volumen, bei mehreren großen Regionen ein Restday-Vorschlag) und als eigene Ebene in der Muskelkarte.</li>
+      <li><b>Einflüsse auf Schlaf und Erholung:</b> Koffein ab 14 Uhr, Alkohol, späte Mahlzeit, spätes Training, Trinken ab 20 Uhr, Trainingsbelastung und HRT gegen Schlafdauer, Einschlafdauer, Tiefschlaf, HRV und Ruhepuls (Insights und Sleep). Bewertung nur mit Einwilligung.</li>
+      <li><b>Health → Verlauf „Blutwerte und Zufuhr“:</b> je Blutwert bis zu 10 Abnahmen mit der Zufuhr der 90 Tage davor; Omega-3-Index gegen EPA + DHA, neue Laborparameter.</li>
+      <li><b>Suche:</b> findet jetzt auch Messwerte, Nährstoffe, Supplemente, Substanzen, Maschinen und Eingabefelder – mit Infokarte und Direktlink zum Eintragen („wo trage ich Wasser ein“).</li>
+      <li><b>Meine Gyms:</b> Maschinen als Kacheln mit doppelt so großem Bild, sortiert nach Muskelgruppe, A–Z oder Nummer. Dieselbe Übung lässt sich an mehreren Maschinen anlegen.</li>
+      <li><b>Nutrition:</b> Wasserglas direkt im Tagesverlauf, Mahlzeit-Knöpfe mit grünem bzw. rotem Punkt, neues Paket „Lebensmittel Backwaren“ (Lidl Österreich).</li>
+      <li><b>Polar:</b> Atemfrequenz, Schlag-zu-Schlag-Intervall und ANS-Status aus Nightly Recharge als Körperwerte.</li>
+      <li><b>Maschinen:</b> über 3.000 im Startpaket – neu 176 Geräte von Maxpump, MegaMass Xpload Linear Press, gym80 Basic Decline Bench, Matrix Rower und Hammer Strength H-Squat, mit Bildern am PC und am Handy.</li>
+      <li><b>Darstellung:</b> Die Layout-Prüfung erkennt jetzt auch unterschiedlich hohe oder versetzte Felder in einer Zeile und Text in zu schmalen Spalten und prüft aufgeklappte Bereiche mit. Alle Funde am PC und am Handy sind behoben – Werkzeugleisten, Startknopf im Training, Wirkstoffrechner, Geräte-Import, Suchfelder; die Schrift kleiner Diagramme bleibt lesbar. Kein Wort bricht mehr mit einem einzelnen Buchstaben um.</li>
+      <li><b>Datenschutz:</b> Zutrittscodes und Zugangsdaten gehen nicht mehr in den Export.</li>
+      <li><b>Website:</b> Alle Gyms aus Jumyō Stark Prinzip mit ihren Maschinen stehen jetzt unter Studio-Pakete → Geteilte Gyms zum Herunterladen.</li>
+      <li><b>Handy-App 1.215.1:</b> alles oben wie am PC; Werte von Uhr, Ring oder Waage direkt am Handy einlesen, die App arbeitet eigenständig (der letzte Stand zählt, Erinnerung an die Datensicherung), Open-Food-Facts-Treffer sofort übernehmen und Mahlzeiten am Handy bearbeiten.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.257">
+    <h2>Version 1.0.257 (Handy-App 1.189.0)<span class="sub"> – Gym-Ausstattung, neue Gerätefilter, Suche mit Synonymen</span></h2>
+    <p class="date">29.11.2026</p>
+    <ul>
+      <li><b>Meine Gyms – Ausstattung:</b> 43 Punkte zum Abhaken in fünf Gruppen (Training, Regeneration &amp; Wellness, Wasser, Service &amp; Ausstattung, Anreise &amp; Zugang) und „Sonstiges“. Die Gym-Ansicht zeigt die Ausstattung, die Gym-Liste lässt sich danach filtern (z. B. Sauna und Eisbad). Die Ausstattung geht mit „Gyms teilen“ und Studio-Paketen mit.</li>
+      <li><b>Meine Gyms – Maschinen auswählen:</b> neue Filter Cardio / Kraft, Bauart (Steckgewicht, Scheibengewicht, Kabelzug, Körpergewicht, Bänke &amp; Racks …), Bewegungsmuster (Drücken, Ziehen, Kniebeuge / Beinpresse, Hüftstreckung, Isolation) und Nutzung (schon / noch nie trainiert).</li>
+      <li><b>Suche:</b> versteht Abkürzungen, Englisch und Umgangssprache – „Lat“ findet den Latzug, „Biceps“ den Bizeps, „Row“ das Rudern, „Po“, „Booty“ und „Glutes“ die Gesäßgeräte.</li>
+      <li><b>Gewichtssprung:</b> Training am Vortag gilt nur bis ±1 kg als Erklärung; ab mehr als ±3 kg bittet die App, die Messung zu prüfen (Tippfehler, andere Waage, Kleidung).</li>
+      <li><b>Darstellung:</b> Die ⓘ-Erklärungen bleiben immer im Fenster.</li>
+      <li><b>Handy-App 1.189.0:</b> alles oben wie am PC; Rückgabedateien mit Zielen zu einer Übung lassen sich am PC wieder einlesen.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.256">
+    <h2>Version 1.0.256 (Handy-App 1.187.0)<span class="sub"> – Trainingsregeln, RPE beim Cardio, Layout auf jeder Breite</span></h2>
+    <p class="date">28.11.2026</p>
+    <ul>
+      <li><b>Trainingsregeln:</b> Insights → Training wertet den freigegebenen Regelkatalog aus (79 Regeln, 13 Splits, 7 Trainingsmodelle) – erkannter Split und erkanntes Modell, Treffer zu Übungsauswahl, Volumen, Frequenz, Intensität, Pausen, Progression, Aufwärmen, Planung, Cardio, Verletzungen, Deload und Fettabbau. Passende Hinweise auch im laufenden Training und unter Training → Pläne. Empfehlung und Begründung nur mit Einwilligung.</li>
+      <li><b>Trainingsprofil:</b> neu in Settings – Ziel, Phase, Erfahrung, Tage, Zeit, Schwerpunkte und Einschränkungen.</li>
+      <li><b>Schmerz in Notizen:</b> wird erkannt (Deutsch und Englisch, mit Ort, Seite und Stufe 1–10); unter jedem Notizfeld fragt die App bei Bedarf nach der Stufe.</li>
+      <li><b>Cardio:</b> RPE 1–10 statt „Wie anstrengend?“, daneben Zone und Lage („Z4 unten“), Tafel RPE → Zone hinter dem ⓘ. Gemessener Puls hat Vorrang; ohne Puls und RPE zählt ein Block als Zone 1 (geschätzt). „Cardio erfassen“ zeigt das häufigste Programm oben.</li>
+      <li><b>Gewicht:</b> Ein Sprung wird direkt beim Wiegen erklärt – Tendenz, Werte der Waage, Trinkmenge, späte Mahlzeit, Lebensmittel, nüchtern gewogen.</li>
+      <li><b>Nutrition:</b> „Was passt noch?“ eingeklappt und neu geordnet; „Fehlende Werte nachtragen“ nach Sachgruppen.</li>
+      <li><b>Darstellung:</b> Zahl und Einheit stehen immer zusammen. Neu: Settings → Layout prüfen geht alle Bereiche und Reiter durch und meldet Überstehendes, zu schmale Spalten und abgeschnittenen Text – schmal und breit ohne Funde. Behoben: zu breite Seiten im schmalen Fenster, abgeschnittene Achsenwerte; die Figur im Seitenkopf sitzt mittig.</li>
+      <li><b>Handy-App 1.187.0:</b> alles oben wie am PC; Wertetabellen stehen untereinander, Zeitachse, Übungskopf und Kacheln passen auch auf 320 px.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.254">
+    <h2>Version 1.0.254 (Handy-App 1.185.0)<span class="sub"> – Start mit einem Knopf, 16 Verbindungen, Tagesaussage, Brustgurt per Bluetooth</span></h2>
+    <p class="date">28.11.2026</p>
+    <ul>
+      <li><b>Training – ein Knopf zum Start:</b> „Heute: … starten“ schlägt den nächsten Tag aus deinem Plan vor – nach Termin, sonst nach der Reihenfolge deiner letzten Einheiten. Haben deine Pläne nur je einen Trainingstag, wechseln sich die Tage ab: Dran ist, was am längsten her ist. Darunter steht, welche Muskeln des Tags noch nicht erholt sind; bei auffälliger HRV kommt „Leichter starten (−20 %)“ dazu. Alle anderen Wege (Tag aus Plan, freies Training, Nachtragen, Cardio) liegen aufgeräumt unter „Anderes Training, Cardio oder nachtragen“.</li>
+      <li><b>Verbindungen – 16 neue Auswertungen</b> (Insights und Sleep)
+      <ul>
+        <li>Diät und Körper: Krafterhalt in der Diät, Gewichtssprung erklärt (Kohlenhydrate, Salz, späte Mahlzeit, Trinken, Training), Wochentags-Muster, Schritte in der Diät, Energieverfügbarkeit.</li>
+        <li>Training: Plateau mit Ursache, Pausenlänge gegen nächsten Satz, Ermüdung über vier Marker, Cardio-Effizienz, Trainingszeit und Vorlauf, Dosis und Wirkung je Muskelgruppe (Muskelgruppen wie in der Körperkarte).</li>
+        <li>Schlaf: Trinken nach 20 Uhr, letzte Mahlzeit und Trainingsende gegen Wachzeit und Einschlafdauer; Alkohol am Vorabend.</li>
+        <li>Gesundheit: Blutdruck mit Salz, Kalium und Gewicht; Mikronährstoff-Lücken mit Lebensmitteln, die du ohnehin isst.</li>
+        <li>Jede Verbindung zeigt die Beobachtung, die verwendeten Werte, den Rechenweg hinter dem ⓘ und die Fundstelle in Ask iCoach.me. Bewertung und Empfehlung gibt es nur mit Einwilligung.</li>
+      </ul>
+    </li>
+      <li><b>Nutrition – „Was passt noch?“:</b> In der Tagessumme stehen Vorschläge aus deinen häufigen Zusammenstellungen und Lebensmitteln, passend zum Rest des Tages – ein Klick trägt ein.</li>
+      <li><b>Eine Tagesaussage:</b> Overview, Recovery und Insights zeigen dieselbe Aussage zum Tag – der Erholungswert als Grundlage, gebremst durch HRV-Regel, Belastung oder Griffkraft, dazu die Dauerthemen der letzten 14 Tage. Die Karte „Bereitschaft“ entfällt.</li>
+      <li><b>Brustgurt per Bluetooth (erste Fassung):</b> Ruhepuls und HRV (RMSSD) direkt vom Pulsgurt, z. B. Polar H9/H10, Garmin HRM oder Wahoo Tickr – ohne Hersteller-Cloud: 1 Minute Einpendeln, 2 Minuten Messung. Zu finden im Morgen-Check-in (Overview) und unter Recovery → ANS-Werte erfassen. Gestörte Herzschläge werden erkannt und nicht gewertet; die App zeigt, wie sauber die Messung war. Eine Uhr ist keine Voraussetzung mehr: Leere Seiten nennen alle Wege (Abgleich, Geräte-Import, Brustgurt, Handeingabe).</li>
+      <li><b>Handy-App:</b>
+      <ul>
+        <li>„Training“ öffnet immer die Einheiten mit dem Startknopf. Die Startseite erklärt den aktuellen Weg der Exportdatei.</li>
+        <li>Verbindungen, „Was passt noch?“ und Tagesaussage wie am PC.</li>
+        <li>Brustgurt-Messung über Bluetooth in Chrome auf Android. Safari auf dem iPhone bietet Web-Apps kein Bluetooth an – dort am PC messen oder die Werte von Hand eintragen.</li>
+      </ul>
+    </li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.253">
+    <h2>Version 1.0.253 (Handy-App 1.184.0)<span class="sub"> – Recovery-Cockpit, Sleep als Grafik, Ultima Edition Schlaf</span></h2>
+    <p class="date">27.11.2026 · enthält alle Neuerungen aus 1.0.233 bis 1.0.253 (Handy-App 1.169.0 bis 1.184.0)</p>
+    <ul>
+      <li><b>Recovery – das neue Cockpit</b>
+      <ul>
+        <li>Erholungswert von 0 bis 100 aus HRV, Ruhepuls, Schlaf und Selbsteinschätzung – jeweils gegen deinen eigenen Normalbereich der letzten 28 Tage, mit Verlauf über 14 Tage und Wochenübersicht.</li>
+        <li>Muskelerholung je Muskelgruppe (wie die Körperkarte), „Nächste Einheit“ aus deinem Trainingsplan und Griffkraft als Ermüdungsmarker.</li>
+        <li>„Was deine Erholung bewegt“: deine Nacht-HRV mit und ohne Schlaf ab 7,5 h, späte Mahlzeit, Koffein nach 14 Uhr, Training am Vortag und Stress. Dazu eine Prognose für die nächste Nacht und die Blutwerte zur Erholung.</li>
+        <li>Karten frei anordnen und in der Breite einstellen wie bei Sleep. Die ANS-Karte zeigt alle Verläufe nebeneinander.</li>
+      </ul>
+    </li>
+      <li><b>Sleep – acht neue Grafiken:</b> Schlafverlauf je Nacht, Nightly Recharge, Anteile der Phasen, Schlafphasen und Schlaffenster je Nacht, Schlafdauer gegen HRV, Koffein und Schlafdauer, niedrigste Herzfrequenz und HRV. Jede Karte erklärt hinter dem ⓘ, was sie zeigt, was sie aussagt und was du anpassen kannst. „Eine Nacht im Detail“ ist jetzt eine eigene Karte, SleepWise eine Grafik, und die Karten verteilen sich automatisch auf den Platz.</li>
+      <li><b>Bessere Daten</b>
+      <ul>
+        <li>Messbedingungen (z. B. nüchtern, nach dem Aufstehen), persönlicher Normalbereich und Normtabelle.</li>
+        <li>Zeitpunkt je abgehaktem Satz als Grundlage für Pausen und Dichte, „Wie anstrengend?“ beim Cardio, kcal brutto und netto laut Gerät.</li>
+        <li>Aktivitäten aus FIT- und TCX-Dateien importieren (Import/Export → Aktivitäten).</li>
+        <li>Polar: Ruhepuls aus Nightly Recharge, Schlafeffizienz und Schlafqualität aus der Polar-Bewertung.</li>
+        <li>Wertebereiche bei allen Eingaben: RPE 1–10, Gewicht 0,25–600 kg, Leistung 1–2.700 W (mit Hinweis über 250 W), Frequenz 1–300, Stufe 1–100, Puls 1–220, kcal bis 20.000. Body &amp; Longevity prüft jede Messgröße gegen einen Bereich, der jeden Menschen abdeckt.</li>
+      </ul>
+    </li>
+      <li><b>Auswertung:</b> Insights → Training mit Erholung am Folgetag und Regelkatalog, Koffein nach 14 Uhr, Wochenbericht „Ernährung im Detail“, Blutwerte und Zufuhr im Verlauf (Health).</li>
+      <li><b>iCoach.me:</b> neu ist „Ultima Edition Schlaf“ (179 Seiten) mit 673 Fragen im Ask.</li>
+      <li><b>Oberfläche:</b> Alle Bereiche haben ein Symbol. Beim Verschieben zeigt eine größere Miniatur, welche Karte du bewegst. Die Tagebuch-Liste steht nach Uhrzeit, „Mahlzeit bearbeiten“ öffnet oben. Die 3D-Muskelkarte hat eine geschlossene Körperhülle und zoomt nur mit Strg + Mausrad.</li>
+      <li><b>Handy-App:</b>
+      <ul>
+        <li>Mahlzeit erfassen: Das Suchfeld steht oben, „Wie immer“, „Oft gegessen“ und „Wie gestern“ lassen sich wieder abwählen, die Seite springt nicht mehr.</li>
+        <li>Sleep-Grafiken, Ultima Edition Schlaf, Aktivitäten-Import und die neuen Datenfelder wie am PC.</li>
+      </ul>
+    </li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.232">
+    <h2>Version 1.0.232 (Handy-App 1.168.0)<span class="sub"> – Makro-Details mit Aminosäuren, Omega-6 zu Omega-3, DRAX und Synergy</span></h2>
+    <p class="date">26.11.2026 · enthält alle Neuerungen aus 1.0.227 bis 1.0.232 (Handy-App 1.162.0 bis 1.168.0)</p>
+    <ul>
+      <li><b>Ernährung – woher kommen Fett, Protein und Kohlenhydrate?</b>
+      <ul>
+        <li>Tagessumme → „Details“: für Fett, Protein und Kohlenhydrate die Aufteilung, die Menge je Mahlzeit, die Lebensmittel mit dem größten Anteil und der Verlauf der letzten 14 Tage. Die Referenzwerte der DGE stehen zur Einordnung dabei – bewertet wird nichts.</li>
+        <li>Aminosäuren: Lebensmittel haben jetzt ein Aminosäurenprofil (9 essenzielle, 9 nicht essenzielle). Beim Protein siehst du beide Gruppen getrennt, zum Auf- und Zuklappen. BLS-Lebensmittel bringen die Werte mit, 1.111 Lebensmittel und 113 Supplements in 14 Hersteller-Paketen ebenfalls.</li>
+        <li>Omega-6 zu Omega-3: eine Skala zeigt das heutige Verhältnis und die Referenz der DGE (höchstens 5 : 1).</li>
+        <li>Neue Angaben je Lebensmittel: einfach und mehrfach ungesättigte Fettsäuren, Trans-Fettsäuren, Stärke und Wasser – bei BLS-Lebensmitteln automatisch.</li>
+        <li>Wasser aus Lebensmitteln erscheint im Wasserhaushalt getrennt von den Getränken; per Schalter zählt es zum Trinkziel.</li>
+        <li>Omega-3 aus Supplements zählt beim Fett mit, wenn am Supplement kein Fett eingetragen ist.</li>
+        <li>Mehr Platz: „Weitere Nährwerte“ und die Details im Wasserhaushalt klappen auf Wunsch auf; Lebensmittel „ohne Angabe“ stehen zugeklappt darunter.</li>
+        <li>Hersteller-Paket erneut installieren ergänzt fehlende Werte (z. B. Aminosäuren) – deine eigenen Angaben bleiben.</li>
+      </ul>
+    </li>
+      <li><b>Maschinendatenbank – jetzt 2.799 Maschinen:</b> neu sind DRAX (VECTOR, TWMA, PUREPLATE, TWF, NR Series, Cardio) und Synergy Fitness (Infinity, Dual, Air) mit Bildern, übersetzter Beschreibung und technischen Daten. Neue Maschinen kommen mit dem Komplettpaket (ZIP neu laden, Einrichten.cmd starten).</li>
+      <li><b>Training:</b> In der 3D-Ansicht der Muskelkarte ist die Brust klar von Sägemuskel und Bauch getrennt.</li>
+      <li><b>Recovery:</b> Auch die Karte „Einschätzungen“ trägt den orangen Punkt, solange du heute noch nicht eingeschätzt hast.</li>
+      <li><b>Hilfe:</b> Die Fragen und Antworten (Settings → FAQ und Suche) sind überarbeitet und um sieben Fragen erweitert.</li>
+      <li><b>Dunkelmodus:</b> Die Hinweise zu Pre- und Post-Workout im Tagesverlauf und andere orange Hinweisflächen sind wieder gut lesbar.</li>
+      <li><b>Handy-App:</b>
+      <ul>
+        <li>Alle Neuerungen der Ernährung wie am PC.</li>
+        <li>Neue Konten starten mit allen 2.799 Maschinen.</li>
+        <li>Maschinenbilder: Neue Maschinen kommen als kleiner Nachtrag dazu (Import/Export → Maschinenbilder → „Alle laden“, gut 2 MB) – das große Bilderpaket muss nicht neu geladen werden.</li>
+      </ul>
+    </li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.226">
+    <h2>Version 1.0.226 (Handy-App 1.161.0)<span class="sub"> – Bereiche verschieben, To-do-Listen, 200 neue Maschinen</span></h2>
+    <p class="date">25.–26.11.2026 · enthält alle Neuerungen aus 1.0.213 bis 1.0.226 (Handy-App 1.143.0 bis 1.161.0)</p>
+    <ul>
+      <li><b>Bereiche verschieben – wie beim iPhone:</b> Eine Karte 3 Sekunden gedrückt halten. Alle Karten klappen zu und wackeln leicht, dann ziehst du sie in die neue Reihenfolge; am Rand läuft die Seite mit. Das Auge blendet eine Karte aus oder wieder ein, „Standard“ stellt die ursprüngliche Reihenfolge her, „Fertig“ speichert. Gilt auf jeder Seite und in jedem Reiter, am PC und am Handy, und ersetzt die bisherigen Knöpfe „… anpassen“.</li>
+      <li><b>Checklisten:</b>
+      <ul>
+        <li>Neben „To-dos am …“ bis zu drei eigene Listen (z. B. Einkauf), umbenennen, löschen, neu anlegen.</li>
+        <li>Offene To-dos der letzten sieben Tage wandern von selbst auf heute; erledigte rutschen nach unten.</li>
+      </ul>
+    </li>
+      <li><b>Orange Punkte bis aufs Feld:</b> Der Punkt zeigt auf jeder Ebene, wo heute noch etwas fehlt – Seite, Reiter, Bereich und das einzelne Feld (z. B. Gewicht, VO2max, Griffkraft). Er verschwindet, sobald der Wert eingetragen ist.</li>
+      <li><b>Training:</b>
+      <ul>
+        <li>Gym → Maschine hinzufügen: Filter nach Hersteller und Muskelgruppe, alle Treffer mit Bild, Mehrfachauswahl („N Maschinen hinzufügen“); schon trainierte Maschinen stehen vorn.</li>
+        <li>Muskelgruppen als Rubriken zusammengefasst (z. B. Brust mit oberer und unterer Brust, Schultern mit vorderer, seitlicher und hinterer).</li>
+        <li>„Als Plan anlegen“: eine Einheit mit einem Klick als Trainingsplan speichern.</li>
+        <li>Mehr Geräteeinstellungen je Übung: Fußstütze Winkel, Drehachse 1 und 2, Anzahl und Farbe der Resistance-Bänder (Farben kombinierbar, z. B. „Rot + Blau“).</li>
+      </ul>
+    </li>
+      <li><b>Maschinendatenbank – jetzt 2.651 Maschinen, jede mit Serie:</b>
+      <ul>
+        <li>Neu: Nautilus Early Series, 1st Gen, Next Gen, Nitro, 2ST und XPload, MedX Strength, Rogers Pendulum sowie einzelne Hammer-Strength-Geräte – mit Bildern, Maßen und Muskelgruppen.</li>
+        <li>Hammer Strength ist ein eigener Hersteller (Serien Plate Loaded, Select, MTS, HD und mehr), nicht mehr unter Life Fitness.</li>
+        <li>Neue Maschinen kommen mit dem Komplettpaket (ZIP neu laden, Einrichten.cmd starten).</li>
+      </ul>
+    </li>
+      <li><b>Body &amp; Longevity:</b> Griffkraft – vor der Messung zeigt JSP OS, wann eine Messung am sinnvollsten ist, damit die Werte vergleichbar bleiben (gleiche Tageszeit, ausgeruht).</li>
+      <li><b>Ernährung:</b>
+      <ul>
+        <li>Mahlzeit erfassen kompakter: „Wie immer?“ rückt nach oben, die Suche über alle Datenbanken hat einen orangen Rahmen.</li>
+        <li>Mahlzeiten und Koffein sind im Tagebuch beim Öffnen zugeklappt.</li>
+        <li>Neues Lebensmittel-Paket „Sweets“ (Hitschies, Ritter Sport, HARIBO, MAOAM, Lindt, Milka, Manner, Läderach).</li>
+      </ul>
+    </li>
+      <li><b>iCoach.me:</b> Neues Magazin „Die Kartoffel. Kohlenhydrat mit Upgrade.“</li>
+      <li><b>Handy-App:</b>
+      <ul>
+        <li>Startet deutlich schneller (alle Bausteine in einer Datei, sofort aus dem Speicher).</li>
+        <li>Nutrition wie am PC: Vorlagen &amp; Rezepte und Datenbanken (Lebensmittel, BLS, Open Food Facts, Supplemente), Stacks bearbeiten.</li>
+        <li>Griffkraft und Trainingszonen erfassen wie am PC; Grafiken im Querformat groß und zoombar.</li>
+        <li>Neue Konten am Handy starten mit allen 2.651 Maschinen.</li>
+      </ul>
+    </li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.212">
+    <h2>Version 1.0.212 (Handy-App 1.142.0)<span class="sub"> – Maschinen per Nummer finden, mehr Einstellungen am Handy, Dunkelmodus</span></h2>
+    <p class="date">25.11.2026</p>
+    <ul>
+      <li><b>Training → Meine Gyms → Maschine hinzufügen:</b>
+      <ul>
+        <li>Die Suche findet jetzt jede Maschine der Datenbank, auch über die Studionummer, die dasGym-Nummer oder die Artikelnummer. Eine genau passende Nummer steht ganz oben.</li>
+        <li>Maschinen, die schon im Gym stehen, bleiben in der Liste und sind mit „steht schon im Gym (Nr. …)“ markiert.</li>
+        <li>Das Referenz-Studio kommt jetzt immer vollständig in der Handy-Datei mit.</li>
+      </ul>
+    </li>
+      <li><b>Handy-App wie am PC:</b>
+      <ul>
+        <li>Settings → Tagesziele: „Verbrauch und Carb-Cycling“ einstellen.</li>
+        <li>Superhuman → HRT: die Abstände der nächsten Laborkontrolle ändern.</li>
+        <li>Insights: Zielvorschläge aus deinen Hauptzielen übernehmen und den echten Verbrauch als Kalorienziel setzen.</li>
+        <li>Schnellerfassung: „Eingabe für alles“ – eine Zeile wie „82,4 kg“, „2 Glas Wasser“, „Espresso“ oder der Name eines Stacks genügt.</li>
+        <li>Tagesverlauf: Beim Bearbeiten eines geplanten Trainings merkt sich das Handy „Nur an diesem Tag / Jeden …“ und „mitverschieben“.</li>
+      </ul>
+    </li>
+      <li><b>Dunkelmodus:</b> Häkchen, erledigte To-dos, der gewählte Tag der To-do-Woche, die untere Leiste und die Longevity-Kacheln sind im hellen und dunklen Modus wieder gut lesbar.</li>
+      <li><b>Schneller:</b> Zahlen werden beim Start der App schneller formatiert.</li>
+      <li><b>Website:</b> Neuer Abschnitt <a href="studios.html">„Geteilte Gyms“</a> – reiche dein Gym ein, damit andere es übernehmen können.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.210">
+    <h2>Version 1.0.210 (Handy-App 1.139.0)<span class="sub"> – Mahlzeit erfassen neu, Tagesverlauf zum Ziehen, Overview „Reduziert“, Gyms teilen</span></h2>
+    <p class="date">23.–24.11.2026</p>
+    <p class="date">Enthält alle Neuerungen aus 1.0.190 bis 1.0.210 (Handy-App 1.114.0 bis 1.139.0). Alles davon ist im aktuellen Download enthalten.</p>
+    <ul>
+      <li><b>Nutrition → Mahlzeit erfassen:</b> eine Karte statt „Schnell eintragen“ und „Lebensmittel suchen“.
+      <ul>
+        <li>Oben Mahlzeit und Uhrzeit, darunter „Wie immer?“ mit deinen typischen Zusammenstellungen für diese Mahlzeit.</li>
+        <li>Eine Suche über alle Datenbanken – eigene Lebensmittel, BLS, Open Food Facts, Gerichte, Supplemente, Stacks und Koffein – oder der Schnelleintrag nur mit Nährwerten.</li>
+        <li>Aus den Zutaten lässt sich direkt ein Gericht anlegen, auch mit Supplementen. Die Favoriten passen sich der gewählten Mahlzeit an.</li>
+      </ul>
+    </li>
+      <li><b>Nutrition → Tagesverlauf (beta):</b>
+      <ul>
+        <li>Mahlzeiten, Supplemente, Wasser und Koffein gedrückt halten und an eine andere Uhrzeit ziehen; eine gestrichelte orange Linie zeigt die Zeit auf der Achse.</li>
+        <li>Am Uhrzeit-Griff drei Symbole: Lebensmittel, Supplement oder Koffein zu genau dieser Uhrzeit eintragen. „Jetzt eintragen“ springt zur aktuellen Uhrzeit.</li>
+        <li>Pre- und Post-Workout-Hinweise lassen sich einzeln wegklicken.</li>
+      </ul>
+    </li>
+      <li><b>Nutrition → Tagebuch:</b>
+      <ul>
+        <li>Protein, Kohlenhydrate und Fett zweistufig: Ein Strich im Balken zeigt das Minimum, das Ende des Balkens das Tagesziel inklusive Training und Alltagsbewegung.</li>
+        <li>Neue Karte „Ballaststoffe, Zucker, Salz“: woher der Stoff an diesem Tag kommt und der Verlauf der letzten 14 Tage.</li>
+        <li>Mikronährstoffe aus dem BLS: Lebensmittel aus dem Bundeslebensmittelschlüssel liefern alle ihre Stoffe. Unter 70 % des DGE-Referenzwerts gibt es einen Hinweis.</li>
+        <li>Koffein aus Lebensmitteln: neues Feld „Koffein“ mit Richtwerten für Kaffee, Tee, Cola und Energy-Drinks. Es zählt im Tagesverlauf und in den Schlaf-Auswertungen mit.</li>
+        <li>Carb-Cycling (optional, unter Settings → Ziele): an Trainingstagen mehr, an Ruhetagen weniger Kohlenhydrate.</li>
+      </ul>
+    </li>
+      <li><b>Overview „Reduziert“</b> (am Handy voreingestellt):
+      <ul>
+        <li>Oben steht der Block „Heute“ mit Erholung, Kalorien, Protein, Training, offenen Punkten, Wasser und Schritten.</li>
+        <li>Darunter der „Tagesablauf“: Jeder Punkt führt direkt zum Eintragen, welche Punkte erscheinen, stellst du ein.</li>
+        <li>„Datenqualität“ zeigt, welche Daten den Auswertungen noch fehlen. Alle anderen Karten stehen als zugeklappte Zeilen darunter.</li>
+      </ul>
+    </li>
+      <li><b>Training:</b>
+      <ul>
+        <li>Das passende Gym ist beim Start vorgewählt.</li>
+        <li>Gewicht und Wiederholungen werden nach der doppelten Progression vorgeschlagen.</li>
+        <li>Ein freies Training, das zu einem Trainingstag passt, bekommt dessen Namen vorgeschlagen.</li>
+        <li>„Maschinen je Muskel“ zeigt die beste Maschine deines Gyms für jeden Muskel.</li>
+      </ul>
+    </li>
+      <li><b>Training → Datenbank → Meine Gyms → „Gyms teilen“:</b> eigene Gyms mit Maschinen, Fotos und Muskelfokus als Datei weitergeben – ohne Mitgliedsnummer und Zutrittscode.
+      <ul>
+        <li>Beim Einlesen gleicht Jumyō Stark Prinzip fremde Maschinen mit deiner Datenbank ab (Artikelnummer, Hersteller, Name mit Übersetzungen und Tippfehlern) und zeigt die Ähnlichkeit in Prozent.</li>
+        <li>Du entscheidest je Maschine: zusammenführen, als neue Maschine übernehmen oder weglassen.</li>
+      </ul>
+    </li>
+      <li><b>Insights:</b> Start mit der letzten vollständigen Woche, neue Auswertungen „Spätes Training und Schlaf“ und „Echter Verbrauch“ aus dem Gewichtsverlauf; der Plan aus dem Weekly Report lässt sich als To-dos übernehmen.</li>
+      <li><b>Body:</b> Hume-Screenshots werden zuverlässiger gelesen; Griffkraft mit Uhrzeit und deiner üblichen Messzeit.</li>
+      <li><b>Superhuman → HRT:</b> „Nächste Laborkontrolle“ mit den fälligen Werten; die nächste Gabe steht als Punkt in den Checklisten.</li>
+      <li><b>Settings:</b> Suche oben, zuklappbare Gruppen, und alles speichert sofort – mit „Rückgängig“. In der Handy-App gilt das jetzt für fast alle Formulare.</li>
+      <li><b>iCoach.me → Magazin:</b> zwei neue Ausgaben – „Straight-Sätze“ und „Griffkraft“.</li>
+      <li><b>Maschinen:</b> Nautilus Torso Arm Pull Down (dasGym Wien Nr. 989) mit Muskelfokus „Überzug“.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.189">
+    <h2>Version 1.0.189 (Handy-App 1.113.0)<span class="sub"> – Trainings im Tagesverlauf, Pläne als Kalender, orange Punkte, Erinnerung an die Hormongabe</span></h2>
+    <p class="date">23.11.2026</p>
+    <p class="date">Enthält alle Neuerungen aus 1.0.180 bis 1.0.189 (Handy-App 1.106.0 bis 1.113.0):</p>
+    <ul>
+      <li><b>Nutrition → Tagesverlauf (beta):</b> Trainings erscheinen als Balken über alle Spalten – erfasste Einheiten von Start bis Ende, geplante Einheiten aus den Trainingsplänen.
+      <ul>
+        <li>Hinweise bei Krafttraining und intensivem Cardio: Pre-Workout (30–90 Minuten vorher bzw. eine Mahlzeit 1–3 Stunden vorher) und Post-Workout (Kohlenhydrate und Protein nach dem Training). „Pre-/Post-Workout eintragen“ setzt den Knopf gleich auf die passende Uhrzeit; mit „✕“ blendest du die Hinweise für ein Training aus.</li>
+        <li>Doppelklick bzw. zweimal tippen auf eine geplante Einheit: verschieben, Dauer ändern oder löschen – nur an diesem Tag oder jeden Wochentag. Workout-Mahlzeiten ziehen mit.</li>
+        <li>Beim Eintragen oder Planen zeigt die Auswahl der Mahlzeit, was schon belegt ist: grüner Punkt = frei, roter Punkt = schon Lebensmittel eingetragen.</li>
+      </ul>
+    </li>
+      <li><b>Settings → Mahlzeiten:</b> Pre-, Intra- und Post-Workout stehen immer zur Wahl; ein Häkchen entscheidet, ob eine Mahlzeit jeden Tag im Tagebuch steht. Neu sind die <b>Workout-Richtwerte</b> – Post-Workout in festen Gramm oder pro kg Körpergewicht, dazu die Zeitfenster.</li>
+      <li><b>Nutrition → Tagebuch → Liste</b> (PC): Uhrzeit, Kalorien, Protein, Kohlenhydrate und Fett in eigenen Spalten; Supplements mit Kalorien und Makronährstoffen werden mitgezählt.</li>
+      <li><b>Training → Pläne als Kalender:</b> Umschalter „Liste | Kalender“ mit allen Terminen im Monat. Termine verschieben, Uhrzeit und Dauer ändern, löschen oder direkt starten; „+“ plant ein neues Training. Jede Rubrik hat ihre Farbe – Krafttraining, Cardio, Sportart, Mobilität –, Restdays sind grün markiert, Krankheitstage rot. Erfasste Einheiten öffnen sich per Klick bzw. Tipp.</li>
+      <li><b>Orange Punkte:</b> Ein oranger Punkt im Menü zeigt, wo heute noch etwas offen ist – Körperwerte, Schlaf, Ernährung, geplantes Training, To-dos oder eine fällige Hormongabe. Ein Klick führt direkt zur Stelle zum Eintragen; der passende Reiter trägt ebenfalls einen Punkt.</li>
+      <li><b>Superhuman → HRT:</b> neues Feld „Injektionsintervall (in Tagen)“ je Präparat. Ist die nächste Gabe fällig, erscheint der orange Punkt bei Superhuman; nach 6 Stunden ohne Eintrag leuchtet der Bereich komplett orange, nach 12 Stunden kommt beim Öffnen eine Warnung, die du bestätigen musst.</li>
+      <li><b>Werte nachtragen → Upload:</b> Die Waagen-Auswertung (Foto oder PDF) übernimmt jetzt alle erkannten Werte – die heute fälligen in ihre Felder, alle weiteren zum Auswählen darunter.</li>
+      <li><b>Maschinen:</b> neue Kategorie „Basics“ mit 50 Geräten (gym80 Bänke &amp; Basics, Eleiko Racks und Bänke); Studio-Paket dasGym Wien aktualisiert (194 Geräte).</li>
+      <li><b>Handy-App bis 1.113.0:</b> alles oben auch am Handy (außer den Spalten der Tagebuch-Liste).</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.179">
+    <h2>Version 1.0.179 (Handy-App 1.105.0)<span class="sub"> – Schlafzeit im Tagesverlauf, Weekly Report im laufenden Betrieb</span></h2>
+    <p class="date">23.11.2026</p>
+    <ul>
+      <li><b>Nutrition → Tagesverlauf (beta):</b> Die Schlafzeit aus dem Schlafprotokoll – die Nacht bis zum Morgen und die Nacht ab dem Abend – wird zu einer schmalen Zeile „Schlaf …“ zusammengeklappt, solange dort nichts eingetragen ist. „Einblenden“ zeigt sie für den Tag.</li>
+      <li><b>Settings → Darstellung und Tageswechsel:</b> „Tagesverlauf der Mahlzeiten“ – „Optimiert anhand der Schlafdaten“ (Voreinstellung) oder „Alles anzeigen“; gilt auch in der Handy-App.</li>
+      <li><b>Insights → Weekly Report:</b> Der Bericht der Vorwoche entsteht jetzt auch, wenn die App über Nacht offen bleibt, und kommt gleich mit der nächsten Datei aufs Handy.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.178">
+    <h2>Version 1.0.178 (Handy-App 1.104.0)<span class="sub"> – Tagesverlauf, Longevity, FAQ</span></h2>
+    <p class="date">23.11.2026</p>
+    <p class="date">Enthält alle Neuerungen aus 1.0.160 bis 1.0.177 (Handy-App 1.70.1 bis 1.103.0):</p>
+    <ul>
+      <li><b>Nutrition → Tagebuch → Tagesverlauf:</b> Mahlzeiten auf einer Zeitachse vom Tageswechsel (Settings) bis eine Minute davor, in festen Spalten: Mahlzeiten, Supplements, Wasser und Koffein. Rechts nur Symbole (Koffein mit mg), nahe Einträge als ein Symbol mit Anzahl. Umschalten zwischen „Tagesverlauf“ und „Liste“.
+      <ul>
+        <li>Der Knopf steht auf der aktuellen Uhrzeit und lässt sich minutengenau ziehen: davor = gegessen eintragen, danach = planen. Geplante Mahlzeiten erscheinen hellgrau in Tagessumme und Makro-Balken und zählen erst mit „Gegessen“.</li>
+        <li>Rechtsklick (Handy: Wischen bzw. Symbol antippen) auf jeden Eintrag: bearbeiten oder löschen – auch einzelne Gläser Wasser.</li>
+        <li>Zoom mit STRG + Mausrad bzw. zwei Fingern; beim Ziehen scrollt die Seite mit.</li>
+      </ul>
+    </li>
+      <li><b>Koffein</b> als eigene Zeile unter den Mahlzeiten; neue Mahlzeiten bekommen die aktuelle Uhrzeit, Stacks die Uhrzeit der Mahlzeit.</li>
+      <li><b>Training:</b> Einheiten als Liste oder Kalender, Muskel-Körperkarte in jeder Einheit, Cardio zählt in der Körperkarte (Satz-Äquivalente). Maschine im Training: Übungen an der Maschine ansehen und neu anlegen, Muskelfokusgruppe nach Schlagwort (z. B. „Wadenheben stehend“). Griffkraft in der Tagesbereitschaft.</li>
+      <li><b>Meine Gyms:</b> Zutrittskarte mit Vorder- und Rückseite, Bildausschnitt, Knopf „Zutrittscode“ im Training; Maschinenliste mit Bild-Großansicht, Schlagworte für Maschinen, Studio-Paket „Grünblick Private Gym“.</li>
+      <li><b>Body &amp; Longevity:</b> Longevity-Überblick mit Normwerten (VO2max, Griffkraft, Ruhepuls, HRV, Körperfett, Laborwerte); Protocols mit 9 Büchern – gemeinsamer Nenner und Widersprüche.</li>
+      <li><b>Health und Superhuman:</b> Blutwerte und Hormongabe (Wirkstoffspiegel) mit Verweis in die Ultima Edition; HRT-Formular und Wirkstoffrechner neu geordnet.</li>
+      <li><b>iCoach.me:</b> neue Bücher Ultima Edition Longevity (579 Seiten, 835 Fragen) und Ultima Edition Blutwerte+ (145 Seiten, 602 Fragen) – zusammen über 3.000 Antworten in Ask iCoach.me.</li>
+      <li><b>Settings → FAQ:</b> über 90 Fragen zur App mit Suche, die auch gleichbedeutende Wörter versteht (Gym = Studio, Fitnessstudio …); die Suche oben zeigt passende Antworten direkt.</li>
+      <li><b>Insights → Wochenbericht:</b> das PDF enthält das Ernährungstagebuch der Woche (Montag bis Sonntag).</li>
+      <li><b>Oberfläche:</b> Reitergruppen, einheitliche Seitenleisten, Sleep neu angeordnet, Kleingedrucktes hinter ⓘ; Muskel-Körperkarte mit Schulter als Sichel.</li>
+      <li><b>Handy-App bis 1.104.0:</b> alles oben auch am Handy, dazu Datensicherung mit Wiederherstellung, Maschinen ohne PC, Ziele bearbeiten, PDFs am Handy und Uhr-Trainings übernehmen.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.159">
+    <h2>Version 1.0.159 (Handy-App 1.70.0)<span class="sub"> – Meine Gyms, Muskelfokus mit Hauptmuskel = 100 %</span></h2>
+    <p class="date">20.11.2026</p>
+    <ul>
+      <li><b>Training → Meine Gyms:</b> mehrere Studios mit Anschrift, Kontakt, Mitgliedsnummer, Website und Foto; je Studio eine Maschinenliste mit eigener Nummer. <a href="studios.html">Studio-Pakete</a> installieren oder das eigene Studio als Paket exportieren.</li>
+      <li><b>Muskelfokus:</b> der Hauptmuskel einer Übung zählt als voller Satz, alle anderen anteilig.</li>
+      <li><b>Training und Maschinen:</b> intelligente Suche (Übersetzungen, Schreibweisen, Tippfehler) mit Miniaturbild, Pläne mit Symbol, sortierbare Einheiten, Jahresübersicht, eigenes Foto je Maschine.</li>
+      <li><b>Overview:</b> Kachel „Koffein“ mit Verlauf über den Tag; Settings → Profil: Profilbild.</li>
+      <li><b>Handy-App 1.59.0 bis 1.70.0:</b> Meine Gyms mit Studio-Paketen, <a href="bilder.html">Maschinenbilder</a> als Gesamtpaket, Tag wechseln per Wischen.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.158">
+    <h2>Version 1.0.158 (Handy-App 1.58.0)<span class="sub"> – Open Food Facts, Strichcode im Lebensmittel-Formular</span></h2>
+    <p class="date">19.11.2026</p>
+    <p class="date">Enthält auch die Neuerungen aus 1.0.156 und 1.0.157:</p>
+    <ul>
+      <li><b>Open Food Facts:</b> rund 240.000 Markenprodukte aus Deutschland und Österreich, lokal auf dem PC – keine Verbindung ins Internet. Übernommen werden nur geprüfte Produkte (Pflichtwerte vorhanden, kcal höchstens 15 % neben der Rechnung aus den Makros).
+      <ul>
+        <li><b>Nutrition → Open Food Facts:</b> suchen nach Name, Marke oder Strichcode, „Übernehmen …“ öffnet das Formular – alles lässt sich vor dem Speichern bearbeiten.</li>
+        <li>„Lebensmittel hinzufügen“ durchsucht jetzt eigene Lebensmittel, BLS 4.0 und Open Food Facts zusammen.</li>
+        <li>Der Katalog ist im Download-Paket enthalten; „Einrichten.cmd“ kopiert ihn mit.</li>
+      </ul>
+    </li>
+      <li><b>Nutrition → Lebensmitteldatenbank → Neues Lebensmittel:</b> Feld für den Strichcode und Nährwerte vom Foto der Packung erkennen (wie am Handy); bekannte Strichcodes werden in Open Food Facts nachgesehen.</li>
+      <li><b>Mahlzeit erfassen:</b> „Lebensmittel hinzufügen“ steht über dem Freitext; die Mengen-Knöpfe (50/100/150/200, ±10) sind wieder entfernt.</li>
+      <li><b>Maschinenbilder:</b> Dateien mit falscher Endung in echte JPG/PNG umgewandelt.</li>
+      <li><b>Handy-App 1.58.0:</b> Open Food Facts als optionaler Download (Import/Export → Open Food Facts), Treffer bei der Suche und beim Strichcode-Scan; Suche steht über dem Freitext.</li>
+    </ul>
+    <p class="src">Daten: Open Food Facts (world.openfoodfacts.org), Open Database License (ODbL).</p>
+  </section>
+  <section class="ver" id="v1.0.155">
+    <h2>Version 1.0.155 (Handy-App 1.56.0)</h2>
+    <p class="date">19.11.2026</p>
+    <ul>
+      <li><b>Abgleich auch während die App läuft:</b> Polar höchstens einmal je Stunde, neue Handy-Datei alle 2 Stunden bzw. 30 Minuten nach einer Änderung, Rückgabedateien vom Handy alle 10 Minuten.</li>
+      <li><b>Settings → Polar:</b> Schalter „Automatisch synchronisieren“ (beim Start und im laufenden Betrieb).</li>
+      <li><b>Handy:</b> Griffkraft im Quick Fill (links und rechts, Rhythmus aus Settings → Quick Fill).</li>
+      <li><b>Handy:</b> „Importieren“ direkt in der Overview – ein Tipp öffnet die Dateiauswahl; ältere Dateien werden erkannt.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.154">
+    <h2>Version 1.0.154<span class="sub"> – Mahlzeiten schneller eintragen</span></h2>
+    <p class="date">18.11.2026</p>
+    <ul>
+      <li><b>Tagebuch:</b> „Wie gestern“ und „Wie letzten &lt;Wochentag&gt;“ sowie oft gegessene Zusammenstellungen mit einem Klick eintragen – danach „Rückgängig“.</li>
+      <li>Geplante Gerichte aus Nutrition → Planen mit „Gegessen“ ins Tagebuch übernehmen.</li>
+      <li><b>Mahlzeit erfassen:</b> Freitext („200 g Hähnchen, 150 g Reis, 1 EL Olivenöl“), Favoriten mit üblicher Menge und Mengen-Knöpfe (50/100/150/200 g, ±10, ½/1/2 Portionen).</li>
+      <li><b>Handy-App 1.55.0:</b> dieselben Funktionen, Mehrfachauswahl in der Suche und Fasttracking direkt am Handy.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.153">
+    <h2>Version 1.0.153<span class="sub"> – Griffkraft im Quick Fill</span></h2>
+    <p class="date">18.11.2026</p>
+    <ul>
+      <li>Quick Fill fragt auf Wunsch die Griffkraft ab (links und rechts, nach Rhythmus: täglich bis monatlich). Einstellen unter Settings → Quick Fill.</li>
+      <li><b>Import/Export:</b> kürzere Einleitung, mehr Platz für die Inhalte.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.152">
+    <h2>Version 1.0.152</h2>
+    <p class="date">18.11.2026</p>
+    <ul>
+      <li><b>Handy-App 1.54.0:</b> Quick Fill zum Nachtragen fehlender Werte und des Schlafs, Empfehlungen zu deinen Hauptzielen, Ziele, Datenqualität mit „Erledigt“, Health → Termine und Nutrition → Planen.</li>
+      <li>Training: „HYROX-Wettkampf-Angaben“ erscheinen nur noch bei HYROX-Einheiten.</li>
+      <li>Insights → mögliche Zusammenhänge: Eiweiß und Muskelkater am Folgetag entfällt; Empfehlungen ohne Aufzählungspunkte.</li>
+    </ul>
+    <figure class="phone"><a href="media/neu/handy-quick-fill.jpg"><img src="media/neu/handy-quick-fill.jpg" alt="Handy-App: Werte nachtragen mit Zubettgehen und Aufstehen der letzten Nacht" width="585" height="650" loading="lazy"></a><figcaption>Handy-App 1.54.0: Quick Fill fragt die fehlende Nacht ab.</figcaption></figure>
+  </section>
+  <section class="ver" id="v1.0.151">
+    <h2>Version 1.0.151</h2>
+    <p class="date">18.11.2026</p>
+    <ul>
+      <li><b>Quick Fill mit Schlaf:</b> fehlt die letzte Nacht, fragt die App Zubettgehen und Aufstehen ab, sonst leere Angaben wie die Schlafqualität.</li>
+      <li><b>Insights → Datenqualität:</b> Hinweise lassen sich als erledigt bestätigen und verschwinden danach.</li>
+      <li>Settings und Import/Export: Die Sprungleiste zeigt beim Scrollen, wo du gerade bist.</li>
+      <li>Handy-App 1.53.0: kleinerer Kopf in der Overview mit Schritten zum Schrittziel.</li>
+    </ul>
+    <figure><a href="media/neu/datenqualitaet-erledigt.jpg"><img src="media/neu/datenqualitaet-erledigt.jpg" alt="Insights → Datenqualität mit „Erledigt“ je Hinweis" width="1371" height="260" loading="lazy"></a><figcaption>Datenqualität: jeden Hinweis einzeln oder alle auf einmal bestätigen.</figcaption></figure>
+  </section>
+  <section class="ver" id="v1.0.150">
+    <h2>Version 1.0.150</h2>
+    <p class="date">18.11.2026</p>
+    <ul>
+      <li>Austausch-Ordner wird wiedergefunden, wenn Google Drive für Windows „Meine Ablage“ an einen anderen Ort verlegt – mit „Diesen Ordner verwenden“.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.149">
+    <h2>Version 1.0.149</h2>
+    <p class="date">18.11.2026</p>
+    <ul>
+      <li><b>Quick Fill:</b> Werte, die kein Import liefert (z. B. intrazelluläres Wasser), sammelt die App – „Werte nachtragen“ oben fragt sie gesammelt ab.</li>
+      <li><b>Hauptziele</b> in Settings, z. B. Fettabbau, Muskelaufbau oder besserer Schlaf.</li>
+      <li><b>Insights → Empfehlungen zu deinen Hauptzielen:</b> aus „iCoach.Me – Ultima Edition“ zu deinen Werten der letzten 14 Tage, jeweils mit Buchstelle – nur mit deiner Einwilligung.</li>
+    </ul>
+    <figure><a href="media/neu/empfehlungen-hauptziele.jpg"><img src="media/neu/empfehlungen-hauptziele.jpg" alt="Insights → Empfehlungen zu deinen Hauptzielen mit Werten und Buchstelle" width="1377" height="388" loading="lazy"></a><figcaption>Empfehlungen mit deinen Werten und der Fundstelle in der Ultima Edition.</figcaption></figure>
+  </section>
+  <section class="ver" id="v1.0.148">
+    <h2>Version 1.0.148</h2>
+    <p class="date">18.11.2026</p>
+    <ul>
+      <li>Oberfläche aufgeräumt: schmaler Kopfbereich beim Scrollen, breitere Ansicht auf großen Bildschirmen, ruhigere Diagramme.</li>
+      <li>Training → Auswertung übersichtlicher; Sprungleiste in Settings und Import/Export.</li>
+      <li>Handy-App 1.52.0: Tabellen repariert, Overview-Karten zuklappbar, Schrift ohne Google Fonts.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.147">
+    <h2>Version 1.0.147</h2>
+    <p class="date">18.11.2026</p>
+    <ul>
+      <li><b>Nutrition → Planen:</b> Wochenplan aus deinen Vorlagen und Rezepten mit Nährwerten je Tag und Einkaufsliste mit Mengen (in die Zwischenablage oder als To-dos).</li>
+      <li><b>Insights → Monats- und Jahresrückblick:</b> Kennzahlen mit Vergleich zum Vormonat bzw. Vorjahr, Aufteilung nach Wochen bzw. Monaten und neue Rekorde – als PDF.</li>
+      <li><b>Geräte-Import:</b> Oura und WHOOP über deren Exportdateien (Schlaf mit Phasen, HRV, Ruhepuls, bei Oura auch Schritte).</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.146">
+    <h2>Version 1.0.146</h2>
+    <p class="date">18.11.2026</p>
+    <ul>
+      <li><b>Training → Fortschritt:</b> „Neue Rekorde“ erkennt jede verbesserte Bestleistung und das geschätzte 1RM (Epley); Bestenliste mit 1RM und Sortierung.</li>
+      <li><b>Insights → Ziele:</b> z. B. Kniebeuge 140 kg oder Körperfett unter 15 % – mit Fortschrittsbalken, Meilensteinen, Verlauf und nötigem Tempo bis zum Zieldatum.</li>
+      <li><b>Health → Termine:</b> Blutabnahme, Arzt- und Labortermine mit Erinnerung – in der Terminübersicht, der Kalender-Datei, im Weekly Report und als Hinweis in der Overview.</li>
+      <li><b>Globale Suche:</b> Strg+K oder „Suchen“ in der Kopfleiste – Übungen, Lebensmittel, Laborwerte, Einheiten, Notizen, Ziele, Termine und Tage.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.145">
+    <h2>Version 1.0.145</h2>
+    <p class="date">17.11.2026</p>
+    <ul>
+      <li><b>Insights → Datenqualität:</b> findet Lücken, Ausreißer (z. B. 8 kg Gewichtssprung an einem Tag) und Doppelte über alle Bereiche, mit „Öffnen“ zum Korrigieren.</li>
+      <li><b>Sleep → Schlaf-Regelmäßigkeit:</b> Streuung von Zubett-, Aufstehzeit und Schlafmitte, Verschiebung zur Vornacht und Wochenende gegenüber Werktagen.</li>
+      <li>Sleep → „Koffein vor dem Schlafen“: hellbraune Fläche unter der Kurve.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.144">
+    <h2>Version 1.0.144</h2>
+    <p class="date">17.11.2026</p>
+    <ul>
+      <li>Schritte über den Tag von Polar werden wieder übernommen (Uhrzeiten ohne Sekunden).</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.143">
+    <h2>Version 1.0.143</h2>
+    <p class="date">17.11.2026</p>
+    <ul>
+      <li>Import/Export → Freigabe-Paket für Trainer oder Ärztin: Tabellen, optional Arztbericht-PDF – weitergeben machst du selbst.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.142">
+    <h2>Version 1.0.142</h2>
+    <p class="date">17.11.2026</p>
+    <ul>
+      <li>Training → NEAT → Schritte über 24 Stunden.</li>
+      <li>Kalender-Datei (.ics) für die nächsten 8 Wochen.</li>
+      <li>Kurzanleitung fürs iPhone beim Austausch-Ordner.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.141">
+    <h2>Version 1.0.141</h2>
+    <p class="date">17.11.2026</p>
+    <ul>
+      <li>Austausch & Abgleich über einen Ordner in Google Drive; Import-Ordner für Uhr, Ring, Waage und Sensor.</li>
+      <li>Polar: Synchronisieren beim Start (abschaltbar).</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.140">
+    <h2>Version 1.0.140</h2>
+    <p class="date">17.11.2026</p>
+    <ul>
+      <li>Plan der Woche als To-dos, Datenprüfung mit „Öffnen“, Tag im Überblick, Superhuman-Zeitachse.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.139">
+    <h2>Version 1.0.139</h2>
+    <p class="date">17.11.2026</p>
+    <ul>
+      <li><b>Weekly Reports:</b> jeden Montag der Wochenbericht der abgeschlossenen Woche – lesen oder als PDF.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.138">
+    <h2>Version 1.0.138</h2>
+    <p class="date">17.11.2026</p>
+    <ul>
+      <li>Schritte: der zuletzt erfasste Wert gilt; Handy-Settings bearbeitbar.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.137">
+    <h2>Version 1.0.137</h2>
+    <p class="date">17.11.2026</p>
+    <ul>
+      <li>Polar-Datenexport (ZIP) vollständig einlesen.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.136">
+    <h2>Version 1.0.136</h2>
+    <p class="date">16.11.2026</p>
+    <ul>
+      <li>Eigene Mahlzeiten, Seiten anpassen in Sleep, Recovery und Import/Export, Koffeinspiegel in der Nacht.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.135">
+    <h2>Version 1.0.135</h2>
+    <p class="date">16.11.2026</p>
+    <ul>
+      <li>Hersteller-Pakete zum Herunterladen statt fest eingebauter Herstellerprodukte.</li>
+    </ul>
+  </section>
+  <section class="ver" id="v1.0.134">
+    <h2>Version 1.0.134</h2>
+    <p class="date">16.11.2026</p>
+    <ul>
+      <li>113 neue Übungen, HYROX-Simulation und -Wettkampf.</li>
+    </ul>
+  </section>
+  <p class="note">Alle Daten bleiben auf deinem Computer. Ältere Versionen findest du auf GitHub unter „Releases“.</p>
+</main>
+<footer>
+  <div class="wrap">© 2026 Jumyō Stark Prinzip · Non-Profit-Projekt · <a href="./#impressum">Impressum</a> · <a href="./#datenschutz">Datenschutz</a></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,346 @@
+{
+  "format": "lifespan-studio",
+  "version": 1,
+  "id": "golds-gym-muenchen-01a223f3",
+  "name": "Golds Gym München",
+  "address": "Berg am Laim 111 81673 München",
+  "website": null,
+  "created": "2026-12-09",
+  "machines": [
+    {
+      "machine": "gym80-3001",
+      "number": null,
+      "name": "3001 Beinstrecker"
+    },
+    {
+      "machine": "gym80-3002",
+      "number": null,
+      "name": "3002 Beinbeuger Liegend"
+    },
+    {
+      "machine": "gym80-3003",
+      "number": null,
+      "name": "3003 Beinbeuger Sitzend"
+    },
+    {
+      "machine": "gym80-3008",
+      "number": null,
+      "name": "3008 Klappsitz"
+    },
+    {
+      "machine": "gym80-3013",
+      "number": null,
+      "name": "3013 Beinbeuger Stehend"
+    },
+    {
+      "machine": "gym80-3016",
+      "number": null,
+      "name": "3016 Brustpresse"
+    },
+    {
+      "machine": "gym80-3017",
+      "number": null,
+      "name": "3017 Klimmzug-Barrenmaschine"
+    },
+    {
+      "machine": "gym80-3018",
+      "number": null,
+      "name": "3018 Wadenmaschine Stehend"
+    },
+    {
+      "machine": "gym80-3020",
+      "number": null,
+      "name": "3020 Rückenzugmaschine"
+    },
+    {
+      "machine": "gym80-3021",
+      "number": null,
+      "name": "3021 Butterfly mit Pads"
+    },
+    {
+      "machine": "gym80-3022",
+      "number": null,
+      "name": "3022 Butterfly"
+    },
+    {
+      "machine": "gym80-3025",
+      "number": null,
+      "name": "3025 Butterfly Reverse"
+    },
+    {
+      "machine": "gym80-3030",
+      "number": null,
+      "name": "3030 Beinpresse Sitzend"
+    },
+    {
+      "machine": "gym80-3031",
+      "number": null,
+      "name": "3031 Beinpresse Liegend"
+    },
+    {
+      "machine": "gym80-3032",
+      "number": null,
+      "name": "3032 Schulterpresse"
+    },
+    {
+      "machine": "gym80-3036",
+      "number": null,
+      "name": "3036 Dipmaschine"
+    },
+    {
+      "machine": "gym80-3037",
+      "number": null,
+      "name": "3037 Bauchmuskelmaschine"
+    },
+    {
+      "machine": "gym80-3038",
+      "number": null,
+      "name": "3038 Rückenstrecker"
+    },
+    {
+      "machine": "gym80-3040",
+      "number": null,
+      "name": "3040 Rudermaschine"
+    },
+    {
+      "machine": "gym80-3043",
+      "number": null,
+      "name": "3043 Schulterpresse Dual"
+    },
+    {
+      "machine": "gym80-3045",
+      "number": null,
+      "name": "3045 Rudermaschine Dual"
+    },
+    {
+      "machine": "gym80-3050",
+      "number": null,
+      "name": "3050 Seithebemaschine"
+    },
+    {
+      "machine": "gym80-4002",
+      "number": null,
+      "name": "4002 Basic Multidrückstation"
+    },
+    {
+      "machine": "gym80-4007",
+      "number": null,
+      "name": "4007 Basic Negativbank mit Doppelrolle"
+    },
+    {
+      "machine": "gym80-4010",
+      "number": null,
+      "name": "4010 Basic Universalbank"
+    },
+    {
+      "machine": "gym80-4012",
+      "number": null,
+      "name": "4012 Kabelzug Crossover Verstellbar"
+    },
+    {
+      "machine": "gym80-4018",
+      "number": null,
+      "name": "4018 Rudermaschine T-Bar"
+    },
+    {
+      "machine": "gym80-4021",
+      "number": null,
+      "name": "4021 Basic Barren"
+    },
+    {
+      "machine": "gym80-4023",
+      "number": null,
+      "name": "4023 45 Grad Beinpresse"
+    },
+    {
+      "machine": "gym80-4026",
+      "number": null,
+      "name": "4026 Wadenmaschine Sitzend"
+    },
+    {
+      "machine": "gym80-4027",
+      "number": null,
+      "name": "4027 Basic Bauchmuskelbank"
+    },
+    {
+      "machine": "gym80-4028",
+      "number": null,
+      "name": "4028 Basic Roman Chair"
+    },
+    {
+      "machine": "gym80-4046",
+      "number": null,
+      "name": "4046 Basic Beinhebegerät"
+    },
+    {
+      "machine": "gym80-4093",
+      "number": null,
+      "name": "4093 Basic Scott Curl sitzend"
+    },
+    {
+      "machine": "gym80-4159n",
+      "number": null,
+      "name": "4159N Hackenschmidt"
+    },
+    {
+      "machine": "gym80-4321",
+      "number": null,
+      "name": "4321 Gluteus Kick Maschine"
+    },
+    {
+      "machine": "gym80-4322",
+      "number": null,
+      "name": "4322 Rudermaschine Sitzend Dual"
+    },
+    {
+      "machine": "gym80-4325",
+      "number": null,
+      "name": "4325 Seithebemaschine Dual"
+    },
+    {
+      "machine": "gym80-4335",
+      "number": null,
+      "name": "4335 Trizeps Dip Maschine Dual"
+    },
+    {
+      "machine": "gym80-4340",
+      "number": null,
+      "name": "4340 High Row Dual"
+    },
+    {
+      "machine": "gym80-4341",
+      "number": null,
+      "name": "4341 Butterfly Dual"
+    },
+    {
+      "machine": "gym80-4342n",
+      "number": null,
+      "name": "4342N Bauchmuskelmaschine Klappsitz"
+    },
+    {
+      "machine": "gym80-4343",
+      "number": null,
+      "name": "4343 Bauchmuskelmaschine Crunch"
+    },
+    {
+      "machine": "gym80-4346",
+      "number": null,
+      "name": "4346 Negativdrückbank Dual"
+    },
+    {
+      "machine": "gym80-4347",
+      "number": null,
+      "name": "4347 Sissy Squat"
+    },
+    {
+      "machine": "gym80-4350n",
+      "number": null,
+      "name": "4350N Überzugmaschine"
+    },
+    {
+      "machine": "gym80-4352",
+      "number": null,
+      "name": "4352 Booty Booster"
+    },
+    {
+      "machine": "gym80-4353n",
+      "number": null,
+      "name": "4353N Pendulum Squat"
+    },
+    {
+      "machine": "gym80-4355",
+      "number": null,
+      "name": "4355 Bizepsmaschine Dual"
+    },
+    {
+      "machine": "gym80-4363",
+      "number": null,
+      "name": "4363 Schulterdrückmaschine Dual"
+    },
+    {
+      "machine": "gym80-4364",
+      "number": null,
+      "name": "4364 Drückbank Dual"
+    },
+    {
+      "machine": "gym80-4365",
+      "number": null,
+      "name": "4365 Schrägbank Dual"
+    },
+    {
+      "machine": "gym80-4423",
+      "number": null,
+      "name": "4423 Glute Booster Rack"
+    },
+    {
+      "machine": "gym80-4434",
+      "number": null,
+      "name": "4434 Glute Ham Developer"
+    },
+    {
+      "machine": "gym80-5004",
+      "number": null,
+      "name": "5004 Innovation Curler Maschine"
+    },
+    {
+      "machine": "gym80-5011",
+      "number": null,
+      "name": "5011 Abduktion und Adduktion Combo"
+    },
+    {
+      "machine": "gym80-80a00009",
+      "number": null,
+      "name": "80A00009 Verstellbare Drückbank"
+    },
+    {
+      "machine": "gym80-80a00024",
+      "number": null,
+      "name": "80A00024 Functional Performance Hub"
+    },
+    {
+      "machine": "gym80-80a00026",
+      "number": null,
+      "name": "80A00026 Universalbank"
+    },
+    {
+      "machine": "assault-assaultbike-elite",
+      "number": null,
+      "name": "AssaultBike Elite"
+    },
+    {
+      "machine": "matrix-endurance-climbmill",
+      "number": null,
+      "name": "Endurance ClimbMill"
+    },
+    {
+      "machine": "matrix-endurance-elliptical",
+      "number": null,
+      "name": "Endurance Elliptical"
+    },
+    {
+      "machine": "matrix-endurance-recumbent-cycle",
+      "number": null,
+      "name": "Endurance Recumbent Cycle"
+    },
+    {
+      "machine": "matrix-endurance-treadmill",
+      "number": null,
+      "name": "Endurance Treadmill"
+    },
+    {
+      "machine": "matrix-endurance-upright-cycle",
+      "number": null,
+      "name": "Endurance Upright Cycle"
+    },
+    {
+      "machine": "concept2-rowerg",
+      "number": null,
+      "name": "RowErg"
+    },
+    {
+      "machine": "concept2-skierg",
+      "number": null,
+      "name": "SkiErg"
+    }
+  ]
+}

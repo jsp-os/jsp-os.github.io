@@ -1,0 +1,381 @@
+{
+  "format": "lifespan-studio",
+  "version": 1,
+  "id": "fitness-first-backnang-01a227f6",
+  "name": "Fitness First Backnang",
+  "address": "Stuttgarter Straße 135 71552 Backnang",
+  "website": "https://www.fitnessfirst.de/clubs/backnang",
+  "created": "2026-12-09",
+  "machines": [
+    {
+      "machine": "glutebuilder-3d-multi-abductor",
+      "number": null,
+      "name": "3D Multi Abductor"
+    },
+    {
+      "machine": "lifefitness-plate-loaded-abdominal-oblique-crunch",
+      "number": null,
+      "name": "Abdominal / Oblique Crunch"
+    },
+    {
+      "machine": "lifefitness-adjustable-cable-crossover",
+      "number": null,
+      "name": "Adjustable Cable Crossover"
+    },
+    {
+      "machine": "lifefitness-aspire-lifecycle-recumbent-bike",
+      "number": null,
+      "name": "Aspire Lifecycle Recumbent Bike"
+    },
+    {
+      "machine": "assault-assaultbike-elite",
+      "number": null,
+      "name": "AssaultBike Elite"
+    },
+    {
+      "machine": "lifefitness-axiom-series-lat-pulldown",
+      "number": null,
+      "name": "Axiom Series - Lat Pulldown"
+    },
+    {
+      "machine": "lifefitness-axiom-series-shoulder-press",
+      "number": null,
+      "name": "Axiom Series - Shoulder Press"
+    },
+    {
+      "machine": "lifefitness-benches-racks-abdominal-crunch-bench",
+      "number": null,
+      "name": "Benches & Racks | Abdominal Crunch Bench"
+    },
+    {
+      "machine": "lifefitness-benches-racks-arm-curl-bench",
+      "number": null,
+      "name": "Benches & Racks | Arm Curl Bench"
+    },
+    {
+      "machine": "lifefitness-benches-racks-dip-leg-raise",
+      "number": null,
+      "name": "Benches & Racks | Dip/Leg Raise"
+    },
+    {
+      "machine": "glutebuilder-dual-45-hip-extension",
+      "number": null,
+      "name": "Dual 45 Hip Extension"
+    },
+    {
+      "machine": "lifefitness-life-fitness-dual-adjustable-pulley-with-stabilization",
+      "number": null,
+      "name": "Dual Adjustable Pulley mit Stabilisationspad"
+    },
+    {
+      "machine": "matrix-endurance-climbmill",
+      "number": null,
+      "name": "Endurance ClimbMill"
+    },
+    {
+      "machine": "matrix-endurance-elliptical",
+      "number": null,
+      "name": "Endurance Elliptical"
+    },
+    {
+      "machine": "matrix-endurance-recumbent-cycle",
+      "number": null,
+      "name": "Endurance Recumbent Cycle"
+    },
+    {
+      "machine": "matrix-endurance-treadmill",
+      "number": null,
+      "name": "Endurance Treadmill"
+    },
+    {
+      "machine": "matrix-endurance-upright-cycle",
+      "number": null,
+      "name": "Endurance Upright Cycle"
+    },
+    {
+      "machine": "five-five-faszien-feet-2-0",
+      "number": null,
+      "name": "Five Faszien | Feet 2.0"
+    },
+    {
+      "machine": "five-five-pro-glut",
+      "number": null,
+      "name": "Five Pro | Glut"
+    },
+    {
+      "machine": "five-five-pro-hip",
+      "number": null,
+      "name": "Five Pro | Hip"
+    },
+    {
+      "machine": "five-five-pro-ischio",
+      "number": null,
+      "name": "Five Pro | Ischio"
+    },
+    {
+      "machine": "five-five-pro-lateral",
+      "number": null,
+      "name": "Five Pro | Lateral"
+    },
+    {
+      "machine": "five-five-pro-spagat",
+      "number": null,
+      "name": "Five Pro | Spagat"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-hip-abduction",
+      "number": null,
+      "name": "Hammer Strength Select Hip Abduction"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-hip-adduction",
+      "number": null,
+      "name": "Hammer Strength Select Hip Adduction"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-hip-and-glute",
+      "number": null,
+      "name": "Hammer Strength Select Hip and Glute"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-pectoral-fly",
+      "number": null,
+      "name": "Hammer Strength Select Pectoral Fly"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-standing-calf",
+      "number": null,
+      "name": "Hammer Strength Select Standing Calf"
+    },
+    {
+      "machine": "lifefitness-hd-athletic-nx-power-rack",
+      "number": null,
+      "name": "HD Athletic NX Power Rack"
+    },
+    {
+      "machine": "glutebuilder-hip-thrust-elite",
+      "number": null,
+      "name": "Hip Thrust Elite"
+    },
+    {
+      "machine": "lifefitness-insignia-series-abdominal",
+      "number": null,
+      "name": "Insignia Series Abdominal"
+    },
+    {
+      "machine": "lifefitness-insignia-series-arc-leg-press",
+      "number": null,
+      "name": "Insignia Series Arc Leg Press"
+    },
+    {
+      "machine": "lifefitness-insignia-series-assist-dip-chin",
+      "number": null,
+      "name": "Insignia Series Assist Dip Chin"
+    },
+    {
+      "machine": "lifefitness-insignia-series-back-extension",
+      "number": null,
+      "name": "Insignia Series Back Extension"
+    },
+    {
+      "machine": "lifefitness-insignia-series-biceps-curl",
+      "number": null,
+      "name": "Insignia Series Biceps Curl"
+    },
+    {
+      "machine": "lifefitness-insignia-series-dual-axis-chest-press",
+      "number": null,
+      "name": "Insignia Series Chest Press - Dual Axis"
+    },
+    {
+      "machine": "lifefitness-insignia-series-lateral-raise",
+      "number": null,
+      "name": "Insignia Series Lateral Raise"
+    },
+    {
+      "machine": "lifefitness-insignia-series-leg-curl",
+      "number": null,
+      "name": "Insignia Series Leg Curl"
+    },
+    {
+      "machine": "lifefitness-insignia-series-pectoral-fly-rear-deltoid",
+      "number": null,
+      "name": "Insignia Series Pectoral Fly/Rear Deltoid"
+    },
+    {
+      "machine": "lifefitness-insignia-series-row",
+      "number": null,
+      "name": "Insignia Series Row"
+    },
+    {
+      "machine": "lifefitness-insignia-series-seated-leg-curl",
+      "number": null,
+      "name": "Insignia Series Seated Leg Curl"
+    },
+    {
+      "machine": "lifefitness-insignia-series-torso-rotation",
+      "number": null,
+      "name": "Insignia Series Torso Rotation"
+    },
+    {
+      "machine": "lifefitness-insignia-series-triceps-press",
+      "number": null,
+      "name": "Insignia Series Triceps Press"
+    },
+    {
+      "machine": "lifefitness-plate-loaded-iso-lateral-wide-chest",
+      "number": null,
+      "name": "Iso-Lateral Wide Chest"
+    },
+    {
+      "machine": "glutebuilder-kneeling-glute-isolator",
+      "number": null,
+      "name": "Kneeling Glute Isolator"
+    },
+    {
+      "machine": "eigen-mx2e3psz-lu8ii",
+      "number": null,
+      "name": "Linear Hack Squat"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-mts-abdominal-crunch",
+      "number": null,
+      "name": "MTS Abdominal Crunch"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-mts-iso-lateral-chest-press",
+      "number": null,
+      "name": "MTS Iso-Lateral Chest Press"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-mts-kneeling-leg-curl",
+      "number": null,
+      "name": "MTS Iso-Lateral Kneeling Leg Curl"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-mts-iso-lateral-leg-extension",
+      "number": null,
+      "name": "MTS Iso-Lateral Leg Extension"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-mts-iso-lateral-row",
+      "number": null,
+      "name": "MTS Iso-Lateral Row"
+    },
+    {
+      "machine": "lifefitness-mts-iso-lateral-shoulder-press",
+      "number": null,
+      "name": "MTS Iso-Lateral Shoulder Press"
+    },
+    {
+      "machine": "glutebuilder-pendulum-kick-back",
+      "number": null,
+      "name": "Pendulum Kick Back"
+    },
+    {
+      "machine": "lifefitness-life-fitness-calf-raise",
+      "number": null,
+      "name": "Plate Loaded Calf Raise"
+    },
+    {
+      "machine": "lifefitness-life-fitness-decline-chest-press",
+      "number": null,
+      "name": "Plate Loaded Decline Chest Press"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-plate-loaded-glute-drive",
+      "number": null,
+      "name": "Plate Loaded Glute Drive"
+    },
+    {
+      "machine": "lifefitness-hack-squat",
+      "number": null,
+      "name": "Plate Loaded Hack Squat"
+    },
+    {
+      "machine": "lifefitness-life-fitness-high-row",
+      "number": null,
+      "name": "Plate Loaded High Row"
+    },
+    {
+      "machine": "lifefitness-life-fitness-incline-press",
+      "number": null,
+      "name": "Plate Loaded Incline Press"
+    },
+    {
+      "machine": "lifefitness-life-fitness-kneeling-leg-curl",
+      "number": null,
+      "name": "Plate Loaded Kneeling Leg Curl"
+    },
+    {
+      "machine": "lifefitness-life-fitness-leg-extension",
+      "number": null,
+      "name": "Plate Loaded Leg Extension"
+    },
+    {
+      "machine": "lifefitness-life-fitness-linear-leg-press",
+      "number": null,
+      "name": "Plate Loaded Linear Leg Press"
+    },
+    {
+      "machine": "lifefitness-life-fitness-row",
+      "number": null,
+      "name": "Plate Loaded Row"
+    },
+    {
+      "machine": "lifefitness-life-fitness-seated-dip",
+      "number": null,
+      "name": "Plate Loaded Seated Dip"
+    },
+    {
+      "machine": "lifefitness-life-fitness-shoulder-press",
+      "number": null,
+      "name": "Plate Loaded Shoulder Press"
+    },
+    {
+      "machine": "concept2-rowerg",
+      "number": null,
+      "name": "RowErg"
+    },
+    {
+      "machine": "concept2-skierg",
+      "number": null,
+      "name": "SkiErg"
+    },
+    {
+      "machine": "egym-smart-strength-series-3-abdominal-crunch",
+      "number": null,
+      "name": "Smart Strength Series 3 | Abdominal Crunch"
+    },
+    {
+      "machine": "egym-smart-strength-series-3-back-extension",
+      "number": null,
+      "name": "Smart Strength Series 3 | Back Extension"
+    },
+    {
+      "machine": "egym-smart-strength-series-3-chest-press",
+      "number": null,
+      "name": "Smart Strength Series 3 | Chest Press"
+    },
+    {
+      "machine": "egym-smart-strength-series-3-leg-curl",
+      "number": null,
+      "name": "Smart Strength Series 3 | Leg Curl"
+    },
+    {
+      "machine": "egym-smart-strength-series-3-leg-extension",
+      "number": null,
+      "name": "Smart Strength Series 3 | Leg Extension"
+    },
+    {
+      "machine": "egym-smart-strength-series-3-seated-row",
+      "number": null,
+      "name": "Smart Strength Series 3 | Seated Row"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-plate-loaded-t-bar-row",
+      "number": null,
+      "name": "T-Bar Row"
+    }
+  ]
+}

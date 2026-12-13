@@ -1,0 +1,37 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import * as MS from "./machinesync.js";
+
+const T = "2026-11-01T10:00:00.000Z";
+const row = (id, over = {}) => ({ id, manufacturer: "Technogym", folder: "TG", article_number: null, category: "Cardio", series: "", name: id, display_name: id, machine_type: "", muscle_groups: "[]", features: "[]", images: "[]", product_url: null, own_number: null, gym_number: null, notes: null, archived: 0, created_at: T, updated_at: T, origin: "import", own_photo: null, tags: "[]", ...over });
+
+test("Maschinen aktualisieren (1.99.0): neu, geändert, eigene Angaben bleiben, eigene Maschinen bleiben", () => {
+  const now = new Date("2026-11-22T18:00:00Z");
+  const current = [row("a", { own_number: "7", notes: "OG", tags: '["Lieblingsgerät"]' }), row("b"), row("eigen", { origin: "app" })];
+  const incoming = [row("a", { name: "Neu", own_number: null, notes: null }), row("b"), row("c")];
+  const r = MS.mergeMachines(current, incoming, { now });
+  assert.deepEqual([r.added, r.updated, r.unchanged, r.archived], [1, 1, 1, 0]);
+  const a = r.machines.find((m) => m.id === "a");
+  assert.deepEqual([a.name, a.own_number, a.notes, a.tags, a.updated_at], ["Neu", "7", "OG", '["Lieblingsgerät"]', now.toISOString()]);
+  assert.ok(r.machines.some((m) => m.id === "eigen"));
+  // Master-Import: Fehlendes wird archiviert, eigene nicht
+  const m = MS.mergeMachines(current, [row("a")], { archiveMissing: true, now });
+  assert.equal(m.archived, 1);
+  assert.equal(m.machines.find((x) => x.id === "b").archived, 1);
+  assert.equal(m.machines.find((x) => x.id === "eigen").archived, 0);
+});
+
+test("maschinen_master.json am Handy wie am PC lesen", () => {
+  const text = JSON.stringify({ version: 3, maschinen: [
+    { id: "gym80-3001", hersteller: "gym80", ordner: "Gym80", kategorie: "Weight Stack", serie: "Sygnum", name: "Beinstrecker", anzeigename: "Sygnum | Beinstrecker", muskelgruppen: ["Quadrizeps", "Quadrizeps", " "], bilder: ["Gym80/a.webp", "../geheim.jpg", "C:/x.jpg", "Gym80/a.txt"], eigene_nummer: "12", notiz: "" },
+    { id: "gym80-3001", hersteller: "gym80", kategorie: "K", name: "Doppelt" },
+    { id: "", hersteller: "X", kategorie: "K", name: "Ohne ID" },
+  ] });
+  const r = MS.parseMaster(text);
+  assert.equal(r.machines.length, 1);
+  assert.equal(r.skipped.length, 2);
+  const m = r.machines[0];
+  assert.deepEqual([m.display_name, m.muscle_groups, m.images, m.own_number, m.notes], ["Sygnum | Beinstrecker", '["Quadrizeps"]', '["Gym80/a.webp"]', "12", null]);
+  assert.match(MS.parseMaster("{}").error, /maschinen/);
+  assert.equal(MS.machinesFromStartpaket({ tables: { machine: { c: ["id", "name"], r: [["x", "X"]] } } })[0].name, "X");
+});

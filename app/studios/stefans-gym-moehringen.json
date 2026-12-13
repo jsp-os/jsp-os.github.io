@@ -1,0 +1,271 @@
+{
+  "format": "lifespan-studio",
+  "version": 1,
+  "id": "stefans-gym-moehringen-01a2271c",
+  "name": "Stefans Gym Möhringen",
+  "address": "Albstadtweg 6\n70567 Stuttgart Möhringen",
+  "website": "https://www.stefansgym.de/",
+  "created": "2026-12-09",
+  "machines": [
+    {
+      "machine": "gymleco-045-pendulum-squat",
+      "number": null,
+      "name": "045 Pendulum Squat"
+    },
+    {
+      "machine": "panatta-standing-multi-flight",
+      "number": null,
+      "name": "1FE028 Standing multi flight"
+    },
+    {
+      "machine": "panatta-pullover-machine",
+      "number": null,
+      "name": "1FE039 Pullover machine"
+    },
+    {
+      "machine": "panatta-standing-abductor-machine",
+      "number": null,
+      "name": "1FE096 Standing abductor machine"
+    },
+    {
+      "machine": "panatta-super-vertical-chest-press",
+      "number": null,
+      "name": "1FW036 Super vertical chest press"
+    },
+    {
+      "machine": "panatta-super-lat-pulldown-circular",
+      "number": null,
+      "name": "1FW101 Super lat pulldown circular"
+    },
+    {
+      "machine": "panatta-super-rowing",
+      "number": null,
+      "name": "1FW104 Super Rowing"
+    },
+    {
+      "machine": "panatta-super-peck-back",
+      "number": null,
+      "name": "1FW117 Super Peck Back"
+    },
+    {
+      "machine": "panatta-three-angles-bicep-machine",
+      "number": null,
+      "name": "1FW451 Three Angles Biceps Machine"
+    },
+    {
+      "machine": "panatta-iperextension-45-bench-sec",
+      "number": null,
+      "name": "1SC221 45° Hyperextension"
+    },
+    {
+      "machine": "gym80-3123",
+      "number": null,
+      "name": "3123 Beinstrecker Liegend mit verstellbarer Rückenlehne"
+    },
+    {
+      "machine": "gym80-4018",
+      "number": null,
+      "name": "4018 Rudermaschine T-Bar"
+    },
+    {
+      "machine": "gym80-4337n",
+      "number": null,
+      "name": "4337N Beinbeuger"
+    },
+    {
+      "machine": "startrac-4ct-cross-trainer",
+      "number": null,
+      "name": "4CT Cross Trainer"
+    },
+    {
+      "machine": "startrac-4ub-upright-bike",
+      "number": null,
+      "name": "4UB Upright Bike"
+    },
+    {
+      "machine": "lifefitness-adjustable-pulley-station-mj4-stack",
+      "number": null,
+      "name": "Adjustable Pulley Station MJ4 Stack"
+    },
+    {
+      "machine": "glutebuilder-dual-45-hip-extension",
+      "number": null,
+      "name": "Dual 45 Hip Extension"
+    },
+    {
+      "machine": "atlantis-e449",
+      "number": null,
+      "name": "E449 Converging shoulder press"
+    },
+    {
+      "machine": "eigen-mwmoiyio-22pk7",
+      "number": null,
+      "name": "Eagle | Abdominal (11090)"
+    },
+    {
+      "machine": "cybex-eagle-11080",
+      "number": null,
+      "name": "Eagle | Arm Extension (11080)"
+    },
+    {
+      "machine": "eigen-mwmo87h2-21b23",
+      "number": null,
+      "name": "Eagle | Glute (11170)"
+    },
+    {
+      "machine": "cybex-eagle-11040",
+      "number": null,
+      "name": "Eagle | Leg Press (11040)"
+    },
+    {
+      "machine": "eigen-mw4wccvs-7pyn0",
+      "number": null,
+      "name": "Eagle | Seated Leg Curl (11061)"
+    },
+    {
+      "machine": "matrix-endurance-climbmill",
+      "number": null,
+      "name": "Endurance ClimbMill"
+    },
+    {
+      "machine": "eigen-mw2dnqvl-f0bub",
+      "number": null,
+      "name": "Hack Squat"
+    },
+    {
+      "machine": "prime-hybrid-lat-pulldown",
+      "number": null,
+      "name": "Hybrid | Lat Pulldown"
+    },
+    {
+      "machine": "prime-hybrid-lateral-raise",
+      "number": null,
+      "name": "Hybrid | Lateral Raise"
+    },
+    {
+      "machine": "prime-hybrid-pec-rear-delt",
+      "number": null,
+      "name": "Hybrid | Pec/Rear Delt"
+    },
+    {
+      "machine": "lifefitness-insignia-series-arc-leg-press",
+      "number": null,
+      "name": "Insignia Series Arc Leg Press"
+    },
+    {
+      "machine": "nautilus-nautilus-inspiration-biceps-curl",
+      "number": null,
+      "name": "Inspiration Biceps Curl"
+    },
+    {
+      "machine": "nautilus-nautilus-inspiration-tricep-dip",
+      "number": null,
+      "name": "Inspiration Tricep Dip"
+    },
+    {
+      "machine": "drax-nr20x",
+      "number": null,
+      "name": "NR Series | NR20X Treadmill"
+    },
+    {
+      "machine": "newtech-seated-chest-press-1",
+      "number": null,
+      "name": "OnHim Chest Press (Rotary)"
+    },
+    {
+      "machine": "prime-plate-loaded-chest-press",
+      "number": null,
+      "name": "Plate Loaded | Chest Press"
+    },
+    {
+      "machine": "prime-plate-loaded-lat-pulldown",
+      "number": null,
+      "name": "Plate Loaded | Lat Pulldown"
+    },
+    {
+      "machine": "prime-plate-loaded-seated-row",
+      "number": null,
+      "name": "Plate Loaded | Seated Row"
+    },
+    {
+      "machine": "drax-pplr-104",
+      "number": null,
+      "name": "PUREPLATE | Low Row (PPLR-104)"
+    },
+    {
+      "machine": "lifefitness-pwr-play-dual-cable-pulldown",
+      "number": null,
+      "name": "PWR Play | Dual Cable Pulldown"
+    },
+    {
+      "machine": "glutebuilder-selectorized-hip-thrust-elite",
+      "number": null,
+      "name": "Selectorized Hip Thrust Elite"
+    },
+    {
+      "machine": "cybex-smith-machine",
+      "number": null,
+      "name": "Smith Machine"
+    },
+    {
+      "machine": "newtech-hip-thrust-1",
+      "number": null,
+      "name": "Torture Hip Thrust (Rotary)"
+    },
+    {
+      "machine": "newtech-torture-linear-t-bar-row",
+      "number": null,
+      "name": "Torture Linear T-Bar Row"
+    },
+    {
+      "machine": "newtech-over-head-extension",
+      "number": null,
+      "name": "Torture Overhead Extension"
+    },
+    {
+      "machine": "newtech-shoulder-press-2",
+      "number": null,
+      "name": "Torture Shoulder Press"
+    },
+    {
+      "machine": "drax-twma-231",
+      "number": null,
+      "name": "TWMA | Abdominal - Back Extension DUAL (TWMA 231)"
+    },
+    {
+      "machine": "drax-twma-308",
+      "number": null,
+      "name": "TWMA | Assist Chin - Dip DUAL (TWMA 308)"
+    },
+    {
+      "machine": "drax-twma-402",
+      "number": null,
+      "name": "TWMA | Dual Pulley (TWMA 402)"
+    },
+    {
+      "machine": "drax-twma-109",
+      "number": null,
+      "name": "TWMA | Hip Adductor-Abductor DUAL (TWMA 109)"
+    },
+    {
+      "machine": "drax-twma-305",
+      "number": null,
+      "name": "TWMA | Lat Pull Down (TWMA 305)"
+    },
+    {
+      "machine": "drax-twma-331",
+      "number": null,
+      "name": "TWMA | Long Pull - Lat Pull Down DUAL (TWMA 331)"
+    },
+    {
+      "machine": "drax-twma-311",
+      "number": null,
+      "name": "TWMA | Seated Row (TWMA 311)"
+    },
+    {
+      "machine": "drax-twma-108",
+      "number": null,
+      "name": "TWMA | Squat - Calf DUAL (TWMA 108)"
+    }
+  ]
+}

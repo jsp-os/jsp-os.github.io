@@ -1,0 +1,316 @@
+{
+  "format": "lifespan-studio",
+  "version": 1,
+  "id": "mcfit-heilbronn-kiliansplatz-01a2310e",
+  "name": "McFit Heilbronn Kiliansplatz",
+  "address": "Kaiserstraße 48 74072 Heilbronn",
+  "website": "https://www.mcfit.com/studio/heilbronn-kiliansplatz",
+  "created": "2026-12-09",
+  "machines": [
+    {
+      "machine": "gym80-3001",
+      "number": null,
+      "name": "3001 Beinstrecker"
+    },
+    {
+      "machine": "gym80-3002",
+      "number": null,
+      "name": "3002 Beinbeuger Liegend"
+    },
+    {
+      "machine": "gym80-3008",
+      "number": null,
+      "name": "3008 Klappsitz"
+    },
+    {
+      "machine": "gym80-3010",
+      "number": null,
+      "name": "3010 Bizepsmaschine"
+    },
+    {
+      "machine": "gym80-3016",
+      "number": null,
+      "name": "3016 Brustpresse"
+    },
+    {
+      "machine": "gym80-3017",
+      "number": null,
+      "name": "3017 Klimmzug-Barrenmaschine"
+    },
+    {
+      "machine": "gym80-3018",
+      "number": null,
+      "name": "3018 Wadenmaschine Stehend"
+    },
+    {
+      "machine": "gym80-3022",
+      "number": null,
+      "name": "3022 Butterfly"
+    },
+    {
+      "machine": "gym80-3025",
+      "number": null,
+      "name": "3025 Butterfly Reverse"
+    },
+    {
+      "machine": "gym80-3028",
+      "number": null,
+      "name": "3028 Abduktionsmaschine"
+    },
+    {
+      "machine": "gym80-3029",
+      "number": null,
+      "name": "3029 Adduktionsmaschine"
+    },
+    {
+      "machine": "gym80-3030",
+      "number": null,
+      "name": "3030 Beinpresse Sitzend"
+    },
+    {
+      "machine": "gym80-3034",
+      "number": null,
+      "name": "3034 Klappsitz Liegend"
+    },
+    {
+      "machine": "gym80-3036",
+      "number": null,
+      "name": "3036 Dipmaschine"
+    },
+    {
+      "machine": "gym80-3037",
+      "number": null,
+      "name": "3037 Bauchmuskelmaschine"
+    },
+    {
+      "machine": "gym80-3040",
+      "number": null,
+      "name": "3040 Rudermaschine"
+    },
+    {
+      "machine": "gym80-3096",
+      "number": null,
+      "name": "3096 Nackendrückmaschine"
+    },
+    {
+      "machine": "gym80-3097",
+      "number": null,
+      "name": "3097 Inner Chest Press"
+    },
+    {
+      "machine": "gym80-4002",
+      "number": null,
+      "name": "4002 Basic Multidrückstation"
+    },
+    {
+      "machine": "gym80-4004",
+      "number": null,
+      "name": "4004 Kabelzug Crossover"
+    },
+    {
+      "machine": "gym80-4005",
+      "number": null,
+      "name": "4005 Basic Flachbank"
+    },
+    {
+      "machine": "gym80-4010",
+      "number": null,
+      "name": "4010 Basic Universalbank"
+    },
+    {
+      "machine": "gym80-4012",
+      "number": null,
+      "name": "4012 Kabelzug Crossover Verstellbar"
+    },
+    {
+      "machine": "gym80-4018",
+      "number": null,
+      "name": "4018 Rudermaschine T-Bar"
+    },
+    {
+      "machine": "gym80-4023",
+      "number": null,
+      "name": "4023 45 Grad Beinpresse"
+    },
+    {
+      "machine": "gym80-4026",
+      "number": null,
+      "name": "4026 Wadenmaschine Sitzend"
+    },
+    {
+      "machine": "gym80-4032",
+      "number": null,
+      "name": "4032 4-STATIONENTURM"
+    },
+    {
+      "machine": "gym80-4033",
+      "number": null,
+      "name": "4033 Duplexstation"
+    },
+    {
+      "machine": "gym80-4046",
+      "number": null,
+      "name": "4046 Basic Beinhebegerät"
+    },
+    {
+      "machine": "gym80-4093",
+      "number": null,
+      "name": "4093 Basic Scott Curl sitzend"
+    },
+    {
+      "machine": "gym80-4096",
+      "number": null,
+      "name": "4096 Basic Schrägbank"
+    },
+    {
+      "machine": "gym80-4107",
+      "number": null,
+      "name": "4107 Basic Negativbank"
+    },
+    {
+      "machine": "gym80-4116",
+      "number": null,
+      "name": "4116 Rückenzugstation"
+    },
+    {
+      "machine": "gym80-4119",
+      "number": null,
+      "name": "4119 Basic 45-Grad-Rückenstrecker"
+    },
+    {
+      "machine": "gym80-4125",
+      "number": null,
+      "name": "4125 Seilzug Explosiv"
+    },
+    {
+      "machine": "gym80-4159n",
+      "number": null,
+      "name": "4159N Hackenschmidt"
+    },
+    {
+      "machine": "gym80-4319",
+      "number": null,
+      "name": "4319 Low Row Dual"
+    },
+    {
+      "machine": "gym80-4324",
+      "number": null,
+      "name": "4324 45 Grad Pivot Beinpresse"
+    },
+    {
+      "machine": "gym80-4325",
+      "number": null,
+      "name": "4325 Seithebemaschine Dual"
+    },
+    {
+      "machine": "gym80-4331",
+      "number": null,
+      "name": "4331 Drückbank Liegend Dual"
+    },
+    {
+      "machine": "gym80-4338n",
+      "number": null,
+      "name": "4338N Bizepsmaschine"
+    },
+    {
+      "machine": "gym80-4340",
+      "number": null,
+      "name": "4340 High Row Dual"
+    },
+    {
+      "machine": "gym80-4352",
+      "number": null,
+      "name": "4352 Booty Booster"
+    },
+    {
+      "machine": "gym80-4360",
+      "number": null,
+      "name": "4360 Belt Squat"
+    },
+    {
+      "machine": "gym80-4374",
+      "number": null,
+      "name": "4374 Stehende Abduktion"
+    },
+    {
+      "machine": "gym80-4389",
+      "number": null,
+      "name": "4389 Leverage Squat"
+    },
+    {
+      "machine": "gym80-4423",
+      "number": null,
+      "name": "4423 Glute Booster Rack"
+    },
+    {
+      "machine": "gym80-4446",
+      "number": null,
+      "name": "4446 IronQube L"
+    },
+    {
+      "machine": "gym80-4847",
+      "number": null,
+      "name": "4847 Basic Decline Bench"
+    },
+    {
+      "machine": "gym80-80a00001",
+      "number": null,
+      "name": "80A00001 Half Rack"
+    },
+    {
+      "machine": "gym80-80a00003",
+      "number": null,
+      "name": "80A00003 Half Rack BACK2BACK"
+    },
+    {
+      "machine": "gym80-80a00013",
+      "number": null,
+      "name": "80A00013 Reverse Hyper Extension Machine"
+    },
+    {
+      "machine": "assault-assaultbike-elite",
+      "number": null,
+      "name": "AssaultBike Elite"
+    },
+    {
+      "machine": "matrix-endurance-climbmill",
+      "number": null,
+      "name": "Endurance ClimbMill"
+    },
+    {
+      "machine": "matrix-endurance-elliptical",
+      "number": null,
+      "name": "Endurance Elliptical"
+    },
+    {
+      "machine": "matrix-endurance-recumbent-cycle",
+      "number": null,
+      "name": "Endurance Recumbent Cycle"
+    },
+    {
+      "machine": "matrix-endurance-treadmill",
+      "number": null,
+      "name": "Endurance Treadmill"
+    },
+    {
+      "machine": "matrix-endurance-upright-cycle",
+      "number": null,
+      "name": "Endurance Upright Cycle"
+    },
+    {
+      "machine": "matrix-rower-rower",
+      "number": null,
+      "name": "Rower | Rower"
+    },
+    {
+      "machine": "concept2-rowerg",
+      "number": null,
+      "name": "RowErg"
+    },
+    {
+      "machine": "concept2-skierg",
+      "number": null,
+      "name": "SkiErg"
+    }
+  ]
+}

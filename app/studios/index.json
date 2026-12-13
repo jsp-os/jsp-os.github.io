@@ -1,0 +1,68 @@
+{
+ "format": "lifespan-studio-index",
+ "studios": [
+  {
+   "id": "anytime-tuebingen-01a2054c",
+   "name": "Anytime Tübingen",
+   "address": "Wilhelmstraße 44 Innenstadt 72074 Tübingen Deutschland",
+   "website": "https://anytime-gym.de/tue-wilhelmstrasse/",
+   "file": "anytime-tuebingen.json",
+   "machines": 40,
+   "created": "2026-12-09"
+  },
+  {
+   "id": "dasgym-wien",
+   "name": "dasGym Wien",
+   "address": "Handelskai 340 1020 Wien Österreich",
+   "website": "https://www.dasgym.com/",
+   "file": "dasgym-wien.json",
+   "machines": 205,
+   "created": "2026-12-09"
+  },
+  {
+   "id": "fitness-first-backnang-01a227f6",
+   "name": "Fitness First Backnang",
+   "address": "Stuttgarter Straße 135 71552 Backnang",
+   "website": "https://www.fitnessfirst.de/clubs/backnang",
+   "file": "fitness-first-backnang.json",
+   "machines": 74,
+   "created": "2026-12-09"
+  },
+  {
+   "id": "golds-gym-muenchen-01a223f3",
+   "name": "Golds Gym München",
+   "address": "Berg am Laim 111 81673 München",
+   "website": null,
+   "file": "golds-gym-muenchen.json",
+   "machines": 67,
+   "created": "2026-12-09"
+  },
+  {
+   "id": "gruenblick-private-gym-01a1f8bc",
+   "name": "Grünblick Private Gym",
+   "address": "Meiereistraße 14 1020 Wien, Austria",
+   "website": "https://www.value-one.com/de/Projekte/Gruenblick-im-Viertel-Zwei_project_1651",
+   "file": "gruenblick-private-gym.json",
+   "machines": 9,
+   "created": "2026-12-09"
+  },
+  {
+   "id": "mcfit-heilbronn-kiliansplatz-01a2310e",
+   "name": "McFit Heilbronn Kiliansplatz",
+   "address": "Kaiserstraße 48 74072 Heilbronn",
+   "website": "https://www.mcfit.com/studio/heilbronn-kiliansplatz",
+   "file": "mcfit-heilbronn-kiliansplatz.json",
+   "machines": 61,
+   "created": "2026-12-09"
+  },
+  {
+   "id": "stefans-gym-moehringen-01a2271c",
+   "name": "Stefans Gym Möhringen",
+   "address": "Albstadtweg 6\n70567 Stuttgart Möhringen",
+   "website": "https://www.stefansgym.de/",
+   "file": "stefans-gym-moehringen.json",
+   "machines": 52,
+   "created": "2026-12-09"
+  }
+ ]
+}
