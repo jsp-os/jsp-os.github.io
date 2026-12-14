@@ -14,6 +14,11 @@ import * as L from "./logsdata.js";
 import * as GLD from "./glucosedata.js";
 import { buildDb, nutritionTabs, today } from "./diary.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
+import * as HD from "./healthdata.js";
+import * as SD from "./superdata.js";
+import * as CD from "./checklistdata.js";
+import * as PS from "./pcsettings.js";
+import { workoutsBetween } from "./pcdb.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go }
 
@@ -24,6 +29,7 @@ export function initExtras(ctx) {
 const esc = (v) => X.esc(v);
 const F = (v, d = 0) => D.formatNumber(v, d);
 const Q = () => D.quickFill;
+const QD = () => D.quickFillDay;
 const SKIP_KEY = "lifespan.quickfill.skips";
 const DQ_KEY = "lifespan.dq.confirmed";
 
@@ -67,7 +73,7 @@ function metricsWithLatest(db, measurements) {
 
 /** Fehlende Werte wie am PC (Auswahl aus den PC-Einstellungen, Überspringen PC + Handy). */
 export function missingAll(db = buildDb()) {
-  if (!X.S.catalog?.body) return { values: [], sleep: [], sleepRows: [], grip: null };
+  if (!X.S.catalog?.body) return { values: [], sleep: [], sleepRows: [], grip: null, day: [] };
   const t = today();
   const measurements = O.measurementsBetween(db, null, D.trends.shiftDays(t, -400), t);
   const metrics = metricsWithLatest(db, measurements);
@@ -90,13 +96,69 @@ export function missingAll(db = buildDb()) {
     skips,
     today: t,
   });
-  return { values, sleep, sleepRows, grip };
+  // Tageswerte (1.307.0 wie PC 1.0.370): Erholung, Tagesstatus, Schritte, Darm, Zyklus, Check-in-Fotos
+  let day = [];
+  try {
+    day = QD().missingDayValues({ ...dayLast(db, t, raw), skips, today: t, now: nowClock() });
+  } catch {
+    day = [];
+  }
+  return { values, sleep, sleepRows, grip, day };
+}
+
+const nowClock = () => {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+};
+
+const maxDate = (dates, t) => dates.filter((d) => d && d <= t).reduce((a, d) => (a === null || d > a ? d : a), null);
+
+/** Letzte Einträge der Tageswerte am Handy (PC-Daten plus Handy-Einträge). */
+function dayLast(db, t, raw) {
+  const S = X.S;
+  const cat = S.catalog;
+  const status = CD.dayStatusOf(cat, S.checklists ?? CD.emptyChecklistLocal(), t, t);
+  const workoutsToday = workoutsBetween(db, t, t);
+  const gut = HD.gutOf(cat, S.health ?? HD.emptyHealthLocal());
+  const cycleDays = SD.cycleDaysOf(cat, S.super ?? SD.emptySuperLocal());
+  const C = D.cycle;
+  const profile = C.parseCycleProfile(PS.effective(cat, S.pcsettings, C.CYCLE_PROFILE_KEY));
+  const cycleOn = C.cycleTabVisible(db.profile?.sex ?? null, profile);
+  const prediction = cycleOn ? C.predictCycle(C.cycles(cycleDays), profile) : null;
+  return {
+    rules: QD().parseDayRules(raw),
+    last: {
+      recovery: maxDate((db.recovery ?? []).map((r) => r.date), t),
+      daystatus: status.length || workoutsToday.length ? t : null,
+      steps: db.neatByDate?.get(t)?.steps != null ? t : null,
+      gut: maxDate(gut.map((g) => g.date), t),
+      cycle: maxDate(cycleDays.map((c) => c.date), t),
+      checkin: maxDate((db.pc?.checkin_date ?? []).map((c) => c.date), t),
+    },
+    cycleOn,
+    cycleWindow: QD().cycleAskToday({
+      today: t,
+      nextStart: prediction?.nextStart ?? null,
+      lastPeriodDay: maxDate(cycleDays.filter((c) => C.isPeriodDay(c)).map((c) => c.date), t),
+    }),
+  };
+}
+
+/** Wo ein Tageswert am Handy eingetragen wird. */
+export function openDayValue(key) {
+  const S = X.S;
+  if (key === "steps") S.trainTab = "neat";
+  if (key === "checkin") S.trainTab = "checkins";
+  if (key === "gut") S.healthTab = "microbiome";
+  if (key === "cycle") S.healthTab = "cycle";
+  const view = { recovery: "recovery", daystatus: "todos", steps: "training", checkin: "training", gut: "health", cycle: "health" }[key];
+  X.go(view ?? "home");
 }
 
 export function missingCount() {
   try {
     const m = missingAll();
-    return m.values.length + m.sleep.length + (m.grip ? 1 : 0);
+    return m.values.length + m.sleep.length + (m.grip ? 1 : 0) + m.day.length;
   } catch {
     return 0;
   }
@@ -124,7 +186,7 @@ export function quickFillBanner() {
   const n = missingCount();
   if (!n) return "";
   return `<section class="card qf-banner"><div><strong>${n} ${n === 1 ? "Wert fehlt" : "Werte fehlen"}</strong>
-    <span class="muted small">Werte ohne Import, Schlaf der letzten Nacht und Griffkraft – Auswahl unter Settings → Quick Fill.</span></div>
+    <span class="muted small">Werte ohne Import, Schlaf, Griffkraft und Tageswerte – Auswahl unter Settings → Quick Fill.</span></div>
     <button class="btn sm primary" data-go="quickfill">Nachtragen</button></section>`;
 }
 
@@ -134,7 +196,7 @@ const valueKey = (m) => `${m.metricId}|${m.date}`;
 export function viewQuickFill() {
   const S = X.S;
   const f = (S.qf ??= { inputs: {}, errors: {} });
-  const { values, sleep, grip } = missingAll();
+  const { values, sleep, grip, day } = missingAll();
   const input = (key, attrs = "") =>
     `<input class="qf-input" id="qf-${esc(key.replace(/[^a-z0-9]/gi, "-"))}" data-qf="${esc(key)}" value="${esc(f.inputs[key] ?? "")}" ${attrs} autocomplete="off">`;
   const err = (key) => (f.errors[key] ? `<p class="err small">${esc(f.errors[key])}</p>` : "");
@@ -208,9 +270,20 @@ export function viewQuickFill() {
         )
         .join("")}</section>`
     : "";
-  const empty = !values.length && !sleep.length && !grip;
+  // Tageswerte (1.307.0): Verweis zum Eintragen und überspringen (wie PC)
+  const dayHtml = day.length
+    ? `<section class="card qf-day"><div class="wo-head"><h3>Tageswerte</h3><button class="linkbtn" data-act="qf-skip-day" data-arg="${esc(day.map((d) => d.key).join(","))}">alle überspringen</button></div>
+      ${day
+        .map(
+          (d) => `<div class="qf-row qf-row--day"><div class="qf-head"><strong class="qf-name">${esc(d.label)}</strong><span class="qf-rhythm muted small">${esc(Q().RHYTHM_LABELS[d.rhythm])}</span></div>
+          <div class="qf-info muted small"><span>${d.lastDate ? `zuletzt am ${esc(D.formatDate(d.lastDate))}` : "noch kein Eintrag"}</span></div>
+          <div class="qf-day__actions"><button class="btn sm" data-act="qf-day-open" data-arg="${esc(d.key)}">Eintragen</button><button class="linkbtn" data-act="qf-skip-day" data-arg="${esc(d.key)}">überspringen</button></div></div>`,
+        )
+        .join("")}</section>`
+    : "";
+  const empty = !values.length && !sleep.length && !grip && !day.length;
   return `${X.header("Werte nachtragen", { back: "home", intro: QF_INTRO })}<main class="wrap" ${autoAttrs("qf")}>
-    ${empty ? `<section class="card"><p class="ok-note">Alles erfasst – es fehlt gerade kein Wert.</p></section>` : `${sleepHtml}${gripHtml}${valuesHtml}${extraHtml}${autoSaveHtml("qf-save", { note: "Jeder Wert wird beim Verlassen des Feldes gespeichert; Schlaf und Griffkraft, sobald beide Felder ausgefüllt sind." })}`}
+    ${empty ? `<section class="card"><p class="ok-note">Alles erfasst – es fehlt gerade kein Wert.</p></section>` : `<div class="qf-later-row"><button class="btn sm ghost" data-act="qf-later">Später erinnern (1 Std.)</button></div>${sleepHtml}${gripHtml}${valuesHtml}${dayHtml}${extraHtml}${autoSaveHtml("qf-save", { note: "Jeder Wert wird beim Verlassen des Feldes gespeichert; Schlaf und Griffkraft, sobald beide Felder ausgefüllt sind." })}`}
   </main>`;
 }
 
@@ -291,16 +364,17 @@ export function quickFillInput(el) {
   return true;
 }
 
-function skip(values, sleep, grip = false) {
+function skip(values, sleep, grip = false, day = []) {
   const t = today();
   const list = [
     ...readLocal(SKIP_KEY),
     ...values.map((m) => ({ k: m.reason, m: m.metricId, d: m.reason === "gap" ? m.date : t })),
     ...sleep.map((m) => ({ k: "gap", m: Q().sleepSkipId(m), d: m.date })),
     ...(grip ? [{ k: "due", m: Q().GRIP_SKIP_ID, d: t }] : []),
+    ...day.map((k) => ({ k: "due", m: QD().daySkipId(k), d: t })),
   ];
   writeLocal(SKIP_KEY, JSON.parse(Q().serializeSkips(Q().parseSkips(JSON.stringify(list)), t)));
-  const n = values.length + sleep.length + (grip ? 1 : 0);
+  const n = values.length + sleep.length + (grip ? 1 : 0) + day.length;
   X.toast(n === 1 && grip ? "Griffkraft übersprungen." : n === 1 ? "Übersprungen." : `${n} Werte übersprungen.`);
   X.rerender();
 }
@@ -327,6 +401,16 @@ function sleepDraftOf(r) {
 }
 
 export const extrasActions = {
+  "qf-skip-day": (el) => skip([], [], false, String(el.dataset.arg ?? "").split(",").filter(Boolean)),
+  "qf-day-open": (el) => openDayValue(String(el.dataset.arg ?? "")),
+  // „Später“ (1.307.0 wie PC): Quick-Fill-Erinnerungen eine Stunde ruhen lassen
+  "qf-later": () => {
+    const S = X.S;
+    S.prefs.fillSnooze = { d: today(), u: QD().snoozeTime(nowClock()) };
+    void X.store?.set?.("prefs", S.prefs);
+    X.toast(`Erinnerung pausiert bis ${S.prefs.fillSnooze.u} Uhr.`);
+    X.go("home");
+  },
   "qf-skip-group": (el) => {
     const keys = new Set(String(el.dataset.arg).split(","));
     skip(missingAll().values.filter((m) => keys.has(valueKey(m))), []);

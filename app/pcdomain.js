@@ -80,9 +80,9 @@ function formatDuration(totalMinutes) {
   if (!Number.isFinite(totalMinutes) || totalMinutes < 0) {
     return "\u2013";
   }
-  const minutes3 = Math.round(totalMinutes);
-  const h = Math.floor(minutes3 / 60);
-  const m = minutes3 % 60;
+  const minutes4 = Math.round(totalMinutes);
+  const h = Math.floor(minutes4 / 60);
+  const m = minutes4 % 60;
   if (h === 0) return `${m} min`;
   if (m === 0) return `${h} h`;
   return `${h} h ${m} min`;
@@ -253,8 +253,8 @@ var FormParser = class {
   }
   /** Dauer in Minuten (Kommazahl) → Sekunden. */
   minutesToSeconds(field2, text3) {
-    const minutes3 = this.decimal(field2, text3);
-    return minutes3 === null ? null : Math.round(minutes3 * 60);
+    const minutes4 = this.decimal(field2, text3);
+    return minutes4 === null ? null : Math.round(minutes4 * 60);
   }
   /** Strecke in km (Kommazahl) → Meter. */
   kmToMeters(field2, text3) {
@@ -1797,13 +1797,13 @@ function parseDurations(raw) {
 function plannedDuration(map, dayId, date) {
   return map[`${dayId}@${date}`] ?? map[dayId] ?? DEFAULT_PLANNED_MIN;
 }
-function setDuration(map, dayId, minutes3, date, keepFrom) {
+function setDuration(map, dayId, minutes4, date, keepFrom) {
   const out = {};
   for (const [k, v] of Object.entries(map)) {
     const at = k.split("@")[1];
     if (at === void 0 || at >= keepFrom) out[k] = v;
   }
-  out[date ? `${dayId}@${date}` : dayId] = Math.max(5, Math.min(600, Math.round(minutes3)));
+  out[date ? `${dayId}@${date}` : dayId] = Math.max(5, Math.min(600, Math.round(minutes4)));
   return out;
 }
 var TIME = /^([01]\d|2[0-3]):([0-5]\d)$/;
@@ -3387,8 +3387,8 @@ function parseDuration(text3) {
     const [a2 = 0, b = 0, c = 0] = nums;
     return parts2.length === 3 ? a2 * 3600 + b * 60 + c : a2 * 60 + b;
   }
-  const minutes3 = Number(t.replace(",", "."));
-  return Number.isFinite(minutes3) && /^\d+([.,]\d+)?$/.test(t) ? Math.round(minutes3 * 60) : NaN;
+  const minutes4 = Number(t.replace(",", "."));
+  return Number.isFinite(minutes4) && /^\d+([.,]\d+)?$/.test(t) ? Math.round(minutes4 * 60) : NaN;
 }
 function cardioPace(kind, durationSeconds, distanceM) {
   if (!durationSeconds || !distanceM || durationSeconds <= 0 || distanceM <= 0) return null;
@@ -3904,8 +3904,8 @@ function localTime(date) {
 function minutesSince(startedAt, now) {
   const start = Date.parse(startedAt);
   if (Number.isNaN(start)) return null;
-  const minutes3 = Math.round((now.getTime() - start) / 6e4);
-  return Math.min(1440, Math.max(1, minutes3));
+  const minutes4 = Math.round((now.getTime() - start) / 6e4);
+  return Math.min(1440, Math.max(1, minutes4));
 }
 function startDraft(base, now, today) {
   return {
@@ -3919,11 +3919,11 @@ function startDraft(base, now, today) {
   };
 }
 function finishDraft(d, now) {
-  const minutes3 = d.startedAt ? minutesSince(d.startedAt, now) : null;
+  const minutes4 = d.startedAt ? minutesSince(d.startedAt, now) : null;
   return {
     ...d,
     status: "done",
-    durationMin: d.durationMin.trim() === "" && minutes3 !== null ? String(minutes3) : d.durationMin
+    durationMin: d.durationMin.trim() === "" && minutes4 !== null ? String(minutes4) : d.durationMin
   };
 }
 function setColumns(category) {
@@ -4016,9 +4016,9 @@ function minutesOf(time2) {
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 }
 function validDayStart(time2) {
-  const minutes3 = minutesOf(time2);
+  const minutes4 = minutesOf(time2);
   const latest = minutesOf(LATEST_DAY_START) ?? 720;
-  return minutes3 !== null && minutes3 <= latest ? time2.trim() : null;
+  return minutes4 !== null && minutes4 <= latest ? time2.trim() : null;
 }
 var current = DEFAULT_DAY_START;
 function load() {
@@ -15376,8 +15376,8 @@ function nightMinutes(time2) {
   if (m === null) return null;
   return m < 12 * 60 ? m + 24 * 60 : m;
 }
-function clock(minutes3) {
-  const m = (Math.round(minutes3) % 1440 + 1440) % 1440;
+function clock(minutes4) {
+  const m = (Math.round(minutes4) % 1440 + 1440) % 1440;
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
 var signedMin = (d) => {
@@ -16445,8 +16445,8 @@ function parseClock(time2) {
   const m = TIME3.exec(time2.trim());
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 }
-function formatClock2(minutes3) {
-  const m = (Math.round(minutes3) % DAY_MIN + DAY_MIN) % DAY_MIN;
+function formatClock2(minutes4) {
+  const m = (Math.round(minutes4) % DAY_MIN + DAY_MIN) % DAY_MIN;
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
 var CAFFEINE_SOURCE_LABELS = {
@@ -16489,9 +16489,9 @@ function halfLifeError(hours) {
   }
   return null;
 }
-function remainingFraction(minutes3, halfLifeH) {
-  if (minutes3 < 0) return 0;
-  return 0.5 ** (minutes3 / (halfLifeH * 60));
+function remainingFraction(minutes4, halfLifeH) {
+  if (minutes4 < 0) return 0;
+  return 0.5 ** (minutes4 / (halfLifeH * 60));
 }
 function levelAt(intakes, offset, halfLifeH) {
   return intakes.reduce(
@@ -16514,8 +16514,8 @@ function clearedAt(intakes, halfLifeH, belowMg = CLEARED_BELOW_MG) {
   const last = Math.max(...intakes.map((i) => i.offset));
   const level = levelAt(intakes, last, halfLifeH);
   if (level < belowMg) return last;
-  const minutes3 = halfLifeH * 60 * Math.log2(level / belowMg);
-  return Math.ceil(last + minutes3);
+  const minutes4 = halfLifeH * 60 * Math.log2(level / belowMg);
+  return Math.ceil(last + minutes4);
 }
 function formatDayTime(offset) {
   const day2 = Math.floor(offset / DAY_MIN);
@@ -16903,20 +16903,20 @@ function typicalShareText(info) {
   return `Ca. ${info.typicalMin}\u2013${info.typicalMax} % der Schlafzeit`;
 }
 function phaseShares(values) {
-  const minutes3 = {
+  const minutes4 = {
     light: values.lightMin,
     deep: values.deepMin,
     rem: values.remMin
   };
-  if (SLEEP_PHASES.some((p) => minutes3[p.key] == null || Number.isNaN(minutes3[p.key]))) {
+  if (SLEEP_PHASES.some((p) => minutes4[p.key] == null || Number.isNaN(minutes4[p.key]))) {
     return null;
   }
-  const totalMin = SLEEP_PHASES.reduce((s, p) => s + minutes3[p.key], 0);
+  const totalMin = SLEEP_PHASES.reduce((s, p) => s + minutes4[p.key], 0);
   if (totalMin <= 0) return null;
   return {
     totalMin,
     phases: SLEEP_PHASES.map((p) => {
-      const m = minutes3[p.key];
+      const m = minutes4[p.key];
       const percent = m / totalMin * 100;
       const rounded = Math.round(percent);
       return {
@@ -17595,15 +17595,15 @@ function weeklyGoals(input) {
     value: `${done} von ${target}`,
     note: own.trainings !== null ? `Eigenes Ziel: ${target} ${target === 1 ? "Einheit" : "Einheiten"} je Woche` : fromPlan ? `Ziel: ${target} Tage deines Plans \u201E${input.planName ?? ""}\u201C` : `Ziel: ${target} Einheiten (ohne Plan)`
   });
-  const minutes3 = Math.round(
+  const minutes4 = Math.round(
     input.cardio.filter((s) => inWeek2(s.date)).reduce((a2, s) => a2 + s.durationSeconds, 0) / 60
   );
   const cardioTarget = own.cardioMin ?? CARDIO_WEEK_MINUTES;
   out.push({
     key: "cardio",
     label: "Cardio",
-    share: Math.min(1, minutes3 / cardioTarget),
-    value: `${minutes3} von ${cardioTarget} min`,
+    share: Math.min(1, minutes4 / cardioTarget),
+    value: `${minutes4} von ${cardioTarget} min`,
     note: own.cardioMin !== null ? `Eigenes Ziel: ${cardioTarget} min je Woche (WHO: mindestens ${CARDIO_WEEK_MINUTES} min)` : `WHO-Empfehlung: mindestens ${CARDIO_WEEK_MINUTES} Minuten je Woche`
   });
   const targetOf = proteinTargetsFor(
@@ -17852,8 +17852,8 @@ function clockMinutes(hhmm4) {
   if (!m) return null;
   return Number(m[1]) * 60 + Number(m[2]);
 }
-function formatClock3(minutes3) {
-  const t = (Math.round(minutes3) % 1440 + 1440) % 1440;
+function formatClock3(minutes4) {
+  const t = (Math.round(minutes4) % 1440 + 1440) % 1440;
   return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }
 function sd(values) {
@@ -19055,25 +19055,25 @@ function emptyNeatDraft(date) {
 }
 var str = (v) => v === null ? "" : String(v);
 function neatToDraft(d) {
-  const minutes3 = emptyMinutes();
-  for (const a2 of MINUTE_ACTIVITIES) minutes3[a2.key] = str(d[a2.key]);
+  const minutes4 = emptyMinutes();
+  for (const a2 of MINUTE_ACTIVITIES) minutes4[a2.key] = str(d[a2.key]);
   return {
     date: d.date,
     exists: true,
     steps: str(d.steps),
-    minutes: minutes3,
+    minutes: minutes4,
     notes: d.notes ?? ""
   };
 }
 function neatDraftToInput(d, hasActivities = false) {
   const p = new FormParser();
   const steps = p.integer("steps", d.steps.replace(/\./g, ""));
-  const minutes3 = {};
-  for (const a2 of MINUTE_ACTIVITIES) minutes3[a2.key] = p.integer(a2.key, d.minutes[a2.key]);
-  if (p.ok && !hasActivities && steps === null && Object.values(minutes3).every((m) => m === null)) {
+  const minutes4 = {};
+  for (const a2 of MINUTE_ACTIVITIES) minutes4[a2.key] = p.integer(a2.key, d.minutes[a2.key]);
+  if (p.ok && !hasActivities && steps === null && Object.values(minutes4).every((m) => m === null)) {
     p.error("steps", "Bitte Schritte, eine T\xE4tigkeit oder eine Minutenangabe eintragen.");
   }
-  const total = Object.values(minutes3).reduce((s, m) => s + (m ?? 0), 0);
+  const total = Object.values(minutes4).reduce((s, m) => s + (m ?? 0), 0);
   if (p.ok && total > 1440) {
     p.error("standingMin", "Zusammen h\xF6chstens 1.440 Minuten (24 Stunden) je Tag.");
   }
@@ -19083,7 +19083,7 @@ function neatDraftToInput(d, hasActivities = false) {
     input: {
       date: d.date,
       steps,
-      ...minutes3,
+      ...minutes4,
       otherMin: null,
       otherLabel: null,
       notes: textOrNull(d.notes)
@@ -19165,8 +19165,8 @@ var span = (from, to) => to > from ? to - from : to + DAY_MIN2 - from;
 function withActivityStart(draft, start) {
   const s = clockMinute2(start);
   if (s === null) return { ...draft, start, end: start.trim() === "" ? "" : draft.end };
-  const minutes3 = wholeMinutes(draft.minutes);
-  if (minutes3 !== null) return { ...draft, start, end: minuteClock(s + minutes3) };
+  const minutes4 = wholeMinutes(draft.minutes);
+  if (minutes4 !== null) return { ...draft, start, end: minuteClock(s + minutes4) };
   const e = clockMinute2(draft.end);
   return e === null ? { ...draft, start } : { ...draft, start, minutes: String(span(s, e)) };
 }
@@ -19175,18 +19175,18 @@ function withActivityEnd(draft, end) {
   if (e === null) return { ...draft, end };
   const s = clockMinute2(draft.start);
   if (s !== null) return { ...draft, end, minutes: String(span(s, e)) };
-  const minutes3 = wholeMinutes(draft.minutes);
-  return minutes3 === null ? { ...draft, end } : { ...draft, end, start: minuteClock(e - minutes3) };
+  const minutes4 = wholeMinutes(draft.minutes);
+  return minutes4 === null ? { ...draft, end } : { ...draft, end, start: minuteClock(e - minutes4) };
 }
-function withActivityMinutes(draft, minutes3) {
+function withActivityMinutes(draft, minutes4) {
   const s = clockMinute2(draft.start);
-  const m = wholeMinutes(minutes3);
-  return { ...draft, minutes: minutes3, end: s !== null && m !== null ? minuteClock(s + m) : draft.end };
+  const m = wholeMinutes(minutes4);
+  return { ...draft, minutes: minutes4, end: s !== null && m !== null ? minuteClock(s + m) : draft.end };
 }
-function activityPeriod(start, minutes3) {
+function activityPeriod(start, minutes4) {
   const s = start === null ? null : clockMinute2(start);
   if (s === null) return null;
-  return minutes3 !== null && minutes3 > 0 ? `${minuteClock(s)}\u2013${minuteClock(s + minutes3)}` : minuteClock(s);
+  return minutes4 !== null && minutes4 > 0 ? `${minuteClock(s)}\u2013${minuteClock(s + minutes4)}` : minuteClock(s);
 }
 function activityToDraft(a2) {
   return {
@@ -19245,8 +19245,8 @@ function activityDraftsToInput(drafts) {
     const field2 = `activity${i}`;
     const label = d.label.trim();
     if (label === "") p.error(field2, "Bitte eine T\xE4tigkeit eingeben.");
-    const minutes3 = p.requiredInteger(field2, d.minutes, "die Minuten");
-    if (p.errors[field2] === void 0 && minutes3 < 1) {
+    const minutes4 = p.requiredInteger(field2, d.minutes, "die Minuten");
+    if (p.errors[field2] === void 0 && minutes4 < 1) {
       p.error(field2, "Bitte mindestens 1 Minute eintragen.");
     }
     const met = d.met.trim() === "" ? matchActivity(label).met : p.decimal(field2, d.met) ?? 0;
@@ -19263,7 +19263,7 @@ function activityDraftsToInput(drafts) {
       met,
       metEstimated: d.metEstimated,
       inSteps: d.inSteps,
-      minutes: minutes3,
+      minutes: minutes4,
       startTime: start === null ? null : minuteClock(start)
     });
   });
@@ -19342,18 +19342,18 @@ function awakeShare(entered, availableMin) {
   };
 }
 function trainingMinutes(trainings) {
-  let minutes3 = 0;
+  let minutes4 = 0;
   let withoutDuration = 0;
   for (const t of trainings) {
     if (t.durationMin !== null && t.durationMin > 0) {
-      minutes3 += t.durationMin;
+      minutes4 += t.durationMin;
       continue;
     }
     const cardioSec = (t.cardio ?? []).reduce((a2, c) => a2 + c.durationSeconds, 0);
-    if (cardioSec > 0) minutes3 += Math.round(cardioSec / 60);
+    if (cardioSec > 0) minutes4 += Math.round(cardioSec / 60);
     else withoutDuration += 1;
   }
-  return { minutes: Math.round(minutes3), withoutDuration };
+  return { minutes: Math.round(minutes4), withoutDuration };
 }
 function awakeSplit(entered, availableMin, trainingMin = 0) {
   const awake = Math.max(0, Math.round(availableMin));
@@ -25747,10 +25747,10 @@ function parseDateCell(text3) {
     const ms = Math.round((serial - 25569) * 864e5);
     const dt = new Date(ms);
     const date = `${dt.getUTCFullYear()}-${pad14(dt.getUTCMonth() + 1)}-${pad14(dt.getUTCDate())}`;
-    const minutes3 = dt.getUTCHours() * 60 + dt.getUTCMinutes();
+    const minutes4 = dt.getUTCHours() * 60 + dt.getUTCMinutes();
     return {
       date,
-      time: minutes3 > 0 ? `${pad14(dt.getUTCHours())}:${pad14(dt.getUTCMinutes())}` : null
+      time: minutes4 > 0 ? `${pad14(dt.getUTCHours())}:${pad14(dt.getUTCMinutes())}` : null
     };
   }
   return null;
@@ -25765,8 +25765,8 @@ function parseTimeCell(text3) {
     return h < 24 && min2 < 60 ? `${pad14(h)}:${pad14(min2)}` : null;
   }
   if (/^0?\.\d+$/.test(t)) {
-    const minutes3 = Math.round(Number(t) * 1440);
-    return minutes3 > 0 && minutes3 < 1440 ? `${pad14(Math.floor(minutes3 / 60))}:${pad14(minutes3 % 60)}` : null;
+    const minutes4 = Math.round(Number(t) * 1440);
+    return minutes4 > 0 && minutes4 < 1440 ? `${pad14(Math.floor(minutes4 / 60))}:${pad14(minutes4 % 60)}` : null;
   }
   return null;
 }
@@ -29358,9 +29358,9 @@ function blockIntensity(block, zones) {
   const rpe = block.rpe != null && block.rpe > 0 ? { zone: zoneOfRpe(block.rpe), source: "rpe", part: partOfRpe(block.rpe) } : null;
   return pulse ?? rpe ?? { zone: ASSUMED_ZONE, source: "assumed", part: "Mitte" };
 }
-function setEquivalents(minutes3, zone, s, part = "Mitte") {
-  if (zone < 1 || !(minutes3 > 0) || !(s.minutesPerSet > 0)) return 0;
-  return minutes3 * zonePartFactor(zone, part, s) / s.minutesPerSet;
+function setEquivalents(minutes4, zone, s, part = "Mitte") {
+  if (zone < 1 || !(minutes4 > 0) || !(s.minutesPerSet > 0)) return 0;
+  return minutes4 * zonePartFactor(zone, part, s) / s.minutesPerSet;
 }
 var RUN = [
   ["Quadrizeps", 100],
@@ -29816,8 +29816,8 @@ function cardioMuscleLoad(log, ctx, include) {
   const skipped = /* @__PURE__ */ new Map();
   for (const s of log) {
     if (s.exerciseCategory !== "cardio" || s.isWarmup || !include(s)) continue;
-    const minutes3 = (s.durationSeconds ?? 0) / 60;
-    if (!(minutes3 > 0)) continue;
+    const minutes4 = (s.durationSeconds ?? 0) / 60;
+    if (!(minutes4 > 0)) continue;
     const shares = sharesFor(s);
     if (!shares) {
       const name = exerciseById.get(s.exerciseId)?.name ?? "Unbekannte \xDCbung";
@@ -29826,11 +29826,11 @@ function cardioMuscleLoad(log, ctx, include) {
     }
     const kind = s.cardioKind ?? exerciseById.get(s.exerciseId)?.cardioKindEffective ?? exerciseById.get(s.exerciseId)?.cardioKind;
     const { zone, source, part } = blockIntensity(s, zonesOf(kind));
-    const eq = setEquivalents(minutes3, zone, ctx.settings, part);
+    const eq = setEquivalents(minutes4, zone, ctx.settings, part);
     out.blocks += 1;
-    out.minutes += minutes3;
-    out.minutesBySource[source] += minutes3;
-    out.minutesByZone[zone] = (out.minutesByZone[zone] ?? 0) + minutes3;
+    out.minutes += minutes4;
+    out.minutesBySource[source] += minutes4;
+    out.minutesByZone[zone] = (out.minutesByZone[zone] ?? 0) + minutes4;
     out.equivalents += eq;
     if (eq <= 0) continue;
     let sum = perWorkout.get(s.workoutId);
@@ -33383,9 +33383,13 @@ function weeklyReportDoc(r2, opts) {
 // src/domain/quickFill.ts
 var quickFill_exports = {};
 __export(quickFill_exports, {
+  DEFAULT_FILL_TIME: () => DEFAULT_FILL_TIME,
   DEFAULT_GRIP_RULE: () => DEFAULT_GRIP_RULE,
+  DEFAULT_QUIET: () => DEFAULT_QUIET,
   DEFAULT_SLEEP_RULE: () => DEFAULT_SLEEP_RULE,
   DEFAULT_WITH_MEASUREMENT: () => DEFAULT_WITH_MEASUREMENT,
+  EVENING_FILL_TIME: () => EVENING_FILL_TIME,
+  FILL_RHYTHMS: () => FILL_RHYTHMS,
   GAP_DAYS: () => GAP_DAYS,
   GRIP_MAX_KG: () => GRIP_MAX_KG,
   GRIP_MIN_KG: () => GRIP_MIN_KG,
@@ -33409,12 +33413,14 @@ __export(quickFill_exports, {
   parseFillInput: () => parseFillInput,
   parseFillRules: () => parseFillRules,
   parseGripRule: () => parseGripRule,
+  parseQuiet: () => parseQuiet,
   parseSkips: () => parseSkips2,
   parseSleepRule: () => parseSleepRule,
   serializeFillRules: () => serializeFillRules,
   serializeSkips: () => serializeSkips,
   sleepInputError: () => sleepInputError,
-  sleepSkipId: () => sleepSkipId
+  sleepSkipId: () => sleepSkipId,
+  validFillTime: () => validFillTime
 });
 var QUICK_FILL_KEY = "ui.quick_fill";
 var QUICK_FILL_SKIP_KEY = "ui.quick_fill_skip";
@@ -33422,17 +33428,50 @@ var GAP_DAYS = 30;
 var SKIP_KEEP_DAYS = 120;
 var RHYTHM_DAYS = {
   daily: 1,
+  every2: 2,
   weekly: 7,
   biweekly: 14,
-  monthly: 30
+  monthly: 30,
+  quarterly: 91,
+  halfyear: 182,
+  yearly: 365
 };
 var RHYTHM_LABELS = {
   off: "kein Rhythmus",
   daily: "t\xE4glich",
+  every2: "alle 2 Tage",
   weekly: "w\xF6chentlich",
   biweekly: "alle 2 Wochen",
-  monthly: "monatlich"
+  monthly: "monatlich",
+  quarterly: "viertelj\xE4hrlich",
+  halfyear: "halbj\xE4hrlich",
+  yearly: "j\xE4hrlich"
 };
+var FILL_RHYTHMS = [
+  "off",
+  "daily",
+  "every2",
+  "weekly",
+  "biweekly",
+  "monthly",
+  "quarterly",
+  "halfyear",
+  "yearly"
+];
+var DEFAULT_FILL_TIME = "08:00";
+var EVENING_FILL_TIME = "21:00";
+var CLOCK = /^([01]\d|2[0-3]):[0-5]\d$/;
+var validFillTime = (t) => typeof t === "string" && CLOCK.test(t);
+var DEFAULT_QUIET = { from: "22:00", to: "07:00" };
+function parseQuiet(raw) {
+  if (!raw) return DEFAULT_QUIET;
+  try {
+    const q = JSON.parse(raw).q;
+    return q && validFillTime(q.f) && validFillTime(q.t) ? { from: q.f, to: q.t } : DEFAULT_QUIET;
+  } catch {
+    return DEFAULT_QUIET;
+  }
+}
 var IMPORTED_METRIC_IDS = new Set(
   [1, 2, 3, 14, 15, 16, 18, 19, 20, 21, 22, 25, 26, 28, 29, 32, 36, 37, 38, 39, 42, 43].map(
     builtinMetricId
@@ -33441,10 +33480,25 @@ var IMPORTED_METRIC_IDS = new Set(
 var DEFAULT_WITH_MEASUREMENT = new Set(
   [24, 27, 30, 31, 33, 34, 35, 40, 41].map(builtinMetricId)
 );
-var RHYTHMS = ["off", "daily", "weekly", "biweekly", "monthly"];
+var RHYTHMS = FILL_RHYTHMS;
 var dayNumber3 = (iso3) => Math.round(Date.parse(`${iso3}T00:00:00Z`) / 864e5);
+var START_RHYTHM = new Map([
+  [builtinMetricId(1), { rhythm: "daily", time: "07:30" }],
+  ...[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(
+    (n3) => [builtinMetricId(n3), { rhythm: "weekly", time: DEFAULT_FILL_TIME }]
+  ),
+  ...[44, 45, 46].map(
+    (n3) => [builtinMetricId(n3), { rhythm: "monthly", time: DEFAULT_FILL_TIME }]
+  )
+]);
 function defaultRule(metricId) {
-  return { metricId, withMeasurement: DEFAULT_WITH_MEASUREMENT.has(metricId), rhythm: "off" };
+  const start = START_RHYTHM.get(metricId);
+  return {
+    metricId,
+    withMeasurement: DEFAULT_WITH_MEASUREMENT.has(metricId),
+    rhythm: start?.rhythm ?? "off",
+    ...start ? { time: start.time } : {}
+  };
 }
 function parseFillRules(raw) {
   if (!raw) return null;
@@ -33455,22 +33509,38 @@ function parseFillRules(raw) {
     for (const r2 of data.rules) {
       if (typeof r2?.m !== "string") continue;
       const rhythm = RHYTHMS.find((x) => x === r2.r) ?? "off";
-      out.push({ metricId: r2.m, withMeasurement: r2.g === true, rhythm });
+      out.push({
+        metricId: r2.m,
+        withMeasurement: r2.g === true,
+        rhythm,
+        ...validFillTime(r2.t) ? { time: r2.t } : {}
+      });
     }
     return out;
   } catch {
     return null;
   }
 }
-function serializeFillRules(rules, sleep2 = DEFAULT_SLEEP_RULE, grip = DEFAULT_GRIP_RULE) {
+function serializeFillRules(rules, sleep2 = DEFAULT_SLEEP_RULE, grip = DEFAULT_GRIP_RULE, extra = {}) {
+  const time2 = (t) => validFillTime(t) ? { t } : {};
   return JSON.stringify({
     v: 1,
-    rules: rules.filter((r2) => r2.withMeasurement || r2.rhythm !== "off").map((r2) => ({ m: r2.metricId, g: r2.withMeasurement, r: r2.rhythm })),
-    sleep: { night: sleep2.night, fields: sleep2.fields },
-    grip: { r: grip.rhythm }
+    rules: rules.filter((r2) => r2.withMeasurement || r2.rhythm !== "off").map((r2) => ({
+      m: r2.metricId,
+      g: r2.withMeasurement,
+      r: r2.rhythm,
+      ...time2(r2.time)
+    })),
+    sleep: { night: sleep2.night, fields: sleep2.fields, ...time2(sleep2.time) },
+    grip: { r: grip.rhythm, ...time2(grip.time) },
+    ...extra.day ? { day: extra.day } : {},
+    ...extra.quiet ? { q: { f: extra.quiet.from, t: extra.quiet.to } } : {}
   });
 }
-var DEFAULT_GRIP_RULE = { rhythm: "off" };
+var DEFAULT_GRIP_RULE = {
+  rhythm: "biweekly",
+  time: DEFAULT_FILL_TIME
+};
 var GRIP_SKIP_ID = "grip";
 var GRIP_MIN_KG = 1;
 var GRIP_MAX_KG = 150;
@@ -33479,7 +33549,11 @@ function parseGripRule(raw) {
   try {
     const data = JSON.parse(raw);
     const rhythm = RHYTHMS.find((x) => x === data.grip?.r);
-    return rhythm ? { rhythm } : DEFAULT_GRIP_RULE;
+    if (!rhythm) return { rhythm: "off" };
+    return {
+      rhythm,
+      ...validFillTime(data.grip?.t) ? { time: data.grip.t } : {}
+    };
   } catch {
     return DEFAULT_GRIP_RULE;
   }
@@ -33513,11 +33587,26 @@ function gripInputError(value3) {
 }
 var SLEEP_FILL_FIELDS = [
   { key: "quality", label: "Schlafqualit\xE4t", unit: "1\u201310", min: 1, max: 10 },
-  { key: "sleepLatencyMin", label: "Einschlafdauer", unit: "Min.", min: 0, max: 300 },
+  {
+    key: "sleepLatencyMin",
+    label: "Einschlafdauer",
+    unit: "Min.",
+    min: 0,
+    max: 300
+  },
   { key: "awakenings", label: "Wachphasen", unit: "Anzahl", min: 0, max: 50 },
-  { key: "awakeMin", label: "Wachzeit in der Nacht", unit: "Min.", min: 0, max: 600 }
+  {
+    key: "awakeMin",
+    label: "Wachzeit in der Nacht",
+    unit: "Min.",
+    min: 0,
+    max: 600
+  }
 ];
-var DEFAULT_SLEEP_RULE = { night: true, fields: ["quality"] };
+var DEFAULT_SLEEP_RULE = {
+  night: true,
+  fields: ["quality"]
+};
 function parseSleepRule(raw) {
   if (!raw) return DEFAULT_SLEEP_RULE;
   try {
@@ -33526,7 +33615,8 @@ function parseSleepRule(raw) {
     const fields = Array.isArray(data.sleep.fields) ? data.sleep.fields : [];
     return {
       night: data.sleep.night === true,
-      fields: SLEEP_FILL_FIELDS.map((f) => f.key).filter((k) => fields.includes(k))
+      fields: SLEEP_FILL_FIELDS.map((f) => f.key).filter((k) => fields.includes(k)),
+      ...validFillTime(data.sleep.t) ? { time: data.sleep.t } : {}
     };
   } catch {
     return DEFAULT_SLEEP_RULE;
@@ -33549,7 +33639,12 @@ function missingSleep(input) {
   if (!log) return out;
   for (const field2 of input.rule.fields) {
     if (log[field2] !== null) continue;
-    const m = { kind: "field", date: log.date, field: field2, logId: log.id };
+    const m = {
+      kind: "field",
+      date: log.date,
+      field: field2,
+      logId: log.id
+    };
     if (ok(m)) out.push(m);
   }
   return out;
@@ -33574,7 +33669,11 @@ function parseClock2(text3) {
 function effectiveRules(stored, metrics) {
   const byId = new Map((stored ?? []).map((r2) => [r2.metricId, r2]));
   return metrics.filter((m) => !m.archived).map(
-    (m) => stored === null ? defaultRule(m.id) : byId.get(m.id) ?? { metricId: m.id, withMeasurement: false, rhythm: "off" }
+    (m) => stored === null ? defaultRule(m.id) : byId.get(m.id) ?? {
+      metricId: m.id,
+      withMeasurement: false,
+      rhythm: "off"
+    }
   );
 }
 function parseSkips2(raw) {
@@ -33684,6 +33783,177 @@ function fillInputError(value3, m) {
   if (Number.isNaN(value3)) return "Bitte eine Zahl eingeben.";
   if (value3 < m.minValue || value3 > m.maxValue) return "Au\xDFerhalb des Bereichs der Messgr\xF6\xDFe.";
   return null;
+}
+
+// src/domain/quickFillDay.ts
+var quickFillDay_exports = {};
+__export(quickFillDay_exports, {
+  DAY_FILL_KEYS: () => DAY_FILL_KEYS,
+  DAY_FILL_VALUES: () => DAY_FILL_VALUES,
+  cycleAskToday: () => cycleAskToday,
+  daySkipId: () => daySkipId,
+  defaultDayRules: () => defaultDayRules,
+  fillNoticeKey: () => fillNoticeKey,
+  fillNotices: () => fillNotices,
+  fillSlotsUpTo: () => fillSlotsUpTo,
+  inQuiet: () => inQuiet,
+  missingDayValues: () => missingDayValues,
+  parseDayRules: () => parseDayRules,
+  slotTime: () => slotTime,
+  snoozeTime: () => snoozeTime,
+  storeDayRules: () => storeDayRules
+});
+var DAY_FILL_VALUES = [
+  {
+    key: "recovery",
+    label: "Erholung (Selbsteinsch\xE4tzung)",
+    note: "Erholung, M\xFCdigkeit, Muskelkater und Stress",
+    rhythm: "daily",
+    time: DEFAULT_FILL_TIME
+  },
+  {
+    key: "daystatus",
+    label: "Tagesstatus",
+    note: "Training, Ruhetag oder krank \u2013 wenn nichts eingetragen ist",
+    rhythm: "daily",
+    time: EVENING_FILL_TIME
+  },
+  {
+    key: "steps",
+    label: "Schritte",
+    note: "nur wenn weder Uhr noch Eintrag Schritte liefern",
+    rhythm: "daily",
+    time: EVENING_FILL_TIME
+  },
+  {
+    key: "gut",
+    label: "Darm (Bristol-Typ)",
+    note: "Eintrag im Verdauungstagebuch",
+    rhythm: "daily",
+    time: EVENING_FILL_TIME
+  },
+  {
+    key: "cycle",
+    label: "Zyklus: Blutung heute?",
+    note: "nur rund um die erwartete Periode (\xB1 5 Tage) und w\xE4hrend der Periode",
+    rhythm: "daily",
+    time: DEFAULT_FILL_TIME,
+    femaleOnly: true
+  },
+  {
+    key: "checkin",
+    label: "Check-in-Fotos",
+    note: "Fotos der Posen",
+    rhythm: "weekly",
+    time: DEFAULT_FILL_TIME
+  }
+];
+var DAY_FILL_KEYS = DAY_FILL_VALUES.map((d) => d.key);
+var defaultDayRules = () => Object.fromEntries(
+  DAY_FILL_VALUES.map((d) => [d.key, { rhythm: d.rhythm, time: d.time }])
+);
+function parseDayRules(raw) {
+  const out = defaultDayRules();
+  if (!raw) return out;
+  try {
+    const day2 = JSON.parse(raw).day;
+    if (!day2 || typeof day2 !== "object") return out;
+    for (const key of DAY_FILL_KEYS) {
+      const r2 = day2[key];
+      if (!r2) continue;
+      const rhythm = FILL_RHYTHMS.find((x) => x === r2.r);
+      if (rhythm) out[key] = { rhythm, time: validFillTime(r2.t) ? r2.t : out[key].time };
+    }
+  } catch {
+    return out;
+  }
+  return out;
+}
+function storeDayRules(rules) {
+  return Object.fromEntries(
+    DAY_FILL_KEYS.map((k) => [k, { r: rules[k].rhythm, t: rules[k].time }])
+  );
+}
+var daySkipId = (key) => `day:${key}`;
+var dayNumber4 = (iso3) => Math.round(Date.parse(`${iso3}T00:00:00Z`) / 864e5);
+var minutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+function missingDayValues(input) {
+  const out = [];
+  for (const def of DAY_FILL_VALUES) {
+    const rule = input.rules[def.key];
+    if (rule.rhythm === "off") continue;
+    if (def.key === "cycle" && (!input.cycleOn || !input.cycleWindow)) continue;
+    if (def.key === "steps" && input.stepsImported) continue;
+    const last = input.last[def.key] ?? null;
+    const skipped = input.skips.filter((s) => s.kind === "due" && s.metricId === daySkipId(def.key) && s.date <= input.today).map((s) => s.date);
+    const refs = [last, ...skipped].filter((d) => d !== null && d <= input.today);
+    const ref2 = refs.length ? refs.reduce((a2, b) => a2 > b ? a2 : b) : null;
+    if (ref2 !== null && dayNumber4(input.today) - dayNumber4(ref2) < RHYTHM_DAYS[rule.rhythm])
+      continue;
+    const short = rule.rhythm === "daily" || rule.rhythm === "every2";
+    if (short && minutes(input.now) < minutes(rule.time)) continue;
+    out.push({
+      key: def.key,
+      label: def.label,
+      date: input.today,
+      rhythm: rule.rhythm,
+      time: rule.time,
+      lastDate: last
+    });
+  }
+  return out;
+}
+function cycleAskToday(input) {
+  if (input.lastPeriodDay && dayNumber4(input.today) - dayNumber4(input.lastPeriodDay) <= 1)
+    return true;
+  if (!input.nextStart) return true;
+  return Math.abs(dayNumber4(input.today) - dayNumber4(input.nextStart)) <= 5;
+}
+function inQuiet(time2, q) {
+  const t = minutes(time2);
+  const f = minutes(q.from);
+  const e = minutes(q.to);
+  if (f === e) return false;
+  return f < e ? t >= f && t < e : t >= f || t < e;
+}
+var slotTime = (time2, q) => inQuiet(time2, q) ? q.to : time2;
+var fillNoticeKey = (slot) => `fill|${slot}`;
+function fillNotices(input) {
+  if (inQuiet(input.now, input.quiet)) return [];
+  if (input.snoozeUntil && validFillTime(input.snoozeUntil) && input.now < input.snoozeUntil)
+    return [];
+  const bySlot = /* @__PURE__ */ new Map();
+  for (const it of input.items) {
+    if (!validFillTime(it.time)) continue;
+    const slot = slotTime(it.time, input.quiet);
+    if (slot > input.now) continue;
+    if (input.shown.has(fillNoticeKey(slot))) continue;
+    bySlot.set(slot, [...bySlot.get(slot) ?? [], it]);
+  }
+  const slots = [...bySlot.keys()].sort();
+  if (!slots.length) return [];
+  const items = slots.flatMap((s) => bySlot.get(s));
+  const names = [...new Set(items.map((i) => i.label))];
+  const shown = names.slice(0, 4).join(", ") + (names.length > 4 ? ` und ${names.length - 4} weitere` : "");
+  return [
+    {
+      key: fillNoticeKey(slots[slots.length - 1]),
+      title: names.length === 1 ? "Wert nachtragen" : `${names.length} Werte nachtragen`,
+      body: `${shown}. \xD6ffne Quick Fill \xFCber \u201EWerte nachtragen\u201C.`,
+      count: names.length
+    }
+  ];
+}
+function fillSlotsUpTo(items, now, quiet) {
+  return [
+    ...new Set(
+      items.filter((i) => validFillTime(i.time)).map((i) => slotTime(i.time, quiet)).filter((s) => s <= now)
+    )
+  ].map(fillNoticeKey);
+}
+function snoozeTime(now, minutesLater = 60) {
+  const m = Math.min(minutes(now) + minutesLater, 23 * 60 + 59);
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
 
 // src/domain/goalAdvice.ts
@@ -34667,7 +34937,7 @@ function metricSeries2(measurements, metricId) {
   }
   return [...byDay.values()].map((m) => ({ date: m.date, value: m.value })).sort((a2, b) => a2.date.localeCompare(b.date));
 }
-function dayNumber4(date) {
+function dayNumber5(date) {
   const [y, m, d] = date.split("-").map(Number);
   return Math.round(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / 864e5);
 }
@@ -34713,7 +34983,7 @@ function goalProgress2(goal, series2, today, decimals = 1) {
     share2 = target === start ? 1 : Math.min(1, Math.max(0, (best.value - start) / (target - start)));
   }
   const remaining = best && !reachedOn ? round5(Math.abs(target - best.value), decimals) : reachedOn ? 0 : null;
-  const daysLeft = goal.targetDate ? dayNumber4(goal.targetDate) - dayNumber4(today) : null;
+  const daysLeft = goal.targetDate ? dayNumber5(goal.targetDate) - dayNumber5(today) : null;
   const perWeekNeeded = remaining !== null && remaining > 0 && daysLeft !== null && daysLeft > 0 ? round5(remaining / daysLeft * 7, 2) : null;
   return {
     direction,
@@ -36329,9 +36599,9 @@ function changeTone(key, percent) {
   const better2 = key === "sickDays" ? percent < 0 : percent > 0;
   return better2 ? "up" : "down";
 }
-function formatHoursMinutes(minutes3) {
-  const h = Math.floor(minutes3 / 60);
-  const m = Math.round(minutes3 - h * 60);
+function formatHoursMinutes(minutes4) {
+  const h = Math.floor(minutes4 / 60);
+  const m = Math.round(minutes4 - h * 60);
   if (h === 0) return `${m} min`;
   return `${h} h ${String(m).padStart(2, "0")} min`;
 }
@@ -41993,17 +42263,17 @@ function hrFile(v, out) {
     const d = obj(day2);
     const date = str2(d.date);
     if (!date || !validDate(date)) continue;
-    const minutes3 = /* @__PURE__ */ new Map();
+    const minutes4 = /* @__PURE__ */ new Map();
     for (const s of arr(d.samples)) {
       const hr = num7(obj(s).heartRate);
       const sec2 = num7(obj(s).secondsFromDayStart);
       if (hr === null || sec2 === null || hr < 25 || hr > 250 || sec2 < 0 || sec2 >= 86400) continue;
       const m = Math.floor(sec2 / 60);
-      const e = minutes3.get(m) ?? [0, 0];
-      minutes3.set(m, [e[0] + Math.trunc(hr), e[1] + 1]);
+      const e = minutes4.get(m) ?? [0, 0];
+      minutes4.set(m, [e[0] + Math.trunc(hr), e[1] + 1]);
     }
-    if (!minutes3.size) continue;
-    const points2 = [...minutes3.entries()].sort((a2, b) => a2[0] - b[0]).map(([m, [sum, n3]]) => [m, Math.round(sum / n3)]);
+    if (!minutes4.size) continue;
+    const points2 = [...minutes4.entries()].sort((a2, b) => a2[0] - b[0]).map(([m, [sum, n3]]) => [m, Math.round(sum / n3)]);
     const old = out.heart.find((h) => h.date === date);
     if (old) {
       const map = new Map(old.points);
@@ -42374,7 +42644,7 @@ function clock4(ts) {
   const hm5 = ts.slice(i + 1, i + 6);
   return minuteOfDay2(hm5) === null ? null : hm5;
 }
-var minutes = (s) => typeof s === "number" ? Math.round(s / 60) : null;
+var minutes2 = (s) => typeof s === "number" ? Math.round(s / 60) : null;
 function secondsBetween(from, to) {
   const tz = /([+-]\d\d:\d\d|Z)$/;
   if (tz.test(from) && tz.test(to)) {
@@ -42454,10 +42724,10 @@ function sleepLogEntry(s) {
   return {
     bedTime: bed,
     wakeTime: wake,
-    awakeMin: minutes(s.interruption_s),
-    lightMin: minutes(s.light_s),
-    deepMin: minutes(s.deep_s),
-    remMin: minutes(s.rem_s),
+    awakeMin: minutes2(s.interruption_s),
+    lightMin: minutes2(s.light_s),
+    deepMin: minutes2(s.deep_s),
+    remMin: minutes2(s.rem_s),
     efficiencyPct: sleepEfficiency(s),
     quality: r2,
     awakenings: w ? w[0] : null,
@@ -44822,9 +45092,9 @@ var BEFORE_MIN = 180;
 var AFTER_MIN = 120;
 var PROTEIN_AFTER_G = 20;
 var DAY_MS3 = 864e5;
-function stamp2(date, minutes3) {
+function stamp2(date, minutes4) {
   const [y, m, d] = date.split("-").map(Number);
-  return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / DAY_MS3 * 1440 + minutes3;
+  return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / DAY_MS3 * 1440 + minutes4;
 }
 var empty2 = () => ({ proteinG: 0, carbsG: 0, energyKcal: 0, meals: 0 });
 function trainingNutrition(workouts, meals) {
@@ -45059,12 +45329,12 @@ function points(nights) {
   }
   return out.sort((a2, b) => a2.date.localeCompare(b.date));
 }
-function dayNumber5(date) {
+function dayNumber6(date) {
   const [y, m, d] = date.split("-").map(Number);
   return Math.round(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / 864e5);
 }
 function weekday(date) {
-  return (dayNumber5(date) + 3) % 7;
+  return (dayNumber6(date) + 3) % 7;
 }
 var round16 = (v) => Math.round(v * 10) / 10;
 function regularity(nights) {
@@ -45074,7 +45344,7 @@ function regularity(nights) {
   for (let i = 1; i < pts.length; i++) {
     const a2 = pts[i - 1];
     const b = pts[i];
-    if (dayNumber5(b.date) - dayNumber5(a2.date) === 1) shifts.push(Math.abs(b.bed - a2.bed));
+    if (dayNumber6(b.date) - dayNumber6(a2.date) === 1) shifts.push(Math.abs(b.bed - a2.bed));
   }
   const weekend = pts.filter((p) => weekday(p.date) >= 5).map((p) => p.mid);
   const workdays = pts.filter((p) => weekday(p.date) < 5).map((p) => p.mid);
@@ -58105,8 +58375,8 @@ function nightMinutes2(logs) {
     const wake = min2(s.wakeTime);
     if (bed === null || wake === null) return [];
     const inBed = (wake - bed + 1440) % 1440;
-    const minutes3 = inBed - (s.sleepLatencyMin ?? 0) - (s.awakeMin ?? 0);
-    return minutes3 > 0 ? [{ date: s.date, minutes: minutes3 }] : [];
+    const minutes4 = inBed - (s.sleepLatencyMin ?? 0) - (s.awakeMin ?? 0);
+    return minutes4 > 0 ? [{ date: s.date, minutes: minutes4 }] : [];
   });
 }
 function moreHits(c) {
@@ -59882,9 +60152,9 @@ function trendBefore(points2, date, flatPerWeek = JUMP_LIMITS.trendFlatKgWeek) {
   };
 }
 var trendText = (t, unit, digits = 1) => `${TREND_LABELS[t.direction]}, ${formatSigned(t.perWeek, digits)} ${unit} je Woche`;
-var hm4 = (minutes3) => {
-  const h = Math.floor(minutes3 / 60);
-  const m = Math.round(minutes3 - h * 60);
+var hm4 = (minutes4) => {
+  const h = Math.floor(minutes4 / 60);
+  const m = Math.round(minutes4 - h * 60);
   return m ? `${h} h ${m} min` : `${h} h`;
 };
 var foodsText = (list3, unit, digits = 0) => list3.map((f) => `${f.name} (${F4(f.value, digits)} ${unit})`).join(", ");
@@ -63704,16 +63974,16 @@ function vo2Reserve(vo2, age) {
 var FUNCTION_TEST_INTERVAL_DAYS = 14;
 var DUE_SOON_DAYS = 3;
 var REMINDER_KEYS = ["grip", "srt", "stance", "sitReach"];
-var dayNumber6 = (iso3) => Math.round(Date.parse(`${iso3}T00:00:00Z`) / 864e5);
+var dayNumber7 = (iso3) => Math.round(Date.parse(`${iso3}T00:00:00Z`) / 864e5);
 function testsDue(lastDates, today, intervalDays = FUNCTION_TEST_INTERVAL_DAYS) {
-  const t = dayNumber6(today);
+  const t = dayNumber7(today);
   const due = [];
   let next = null;
   for (const key of REMINDER_KEYS) {
     const name = MARKERS.find((m) => m.key === key)?.name ?? key;
     const last = lastDates[key];
     if (!last) continue;
-    const left = dayNumber6(last) + intervalDays - t;
+    const left = dayNumber7(last) + intervalDays - t;
     if (left <= 0) due.push(name);
     else next = next === null ? left : Math.min(next, left);
   }
@@ -63781,9 +64051,9 @@ var KIND_LABEL = {
 };
 var WALK_MET = 3;
 var WALK_CADENCE = 100;
-function stepsFromMet(minutes3, met) {
-  if (!Number.isFinite(minutes3) || !Number.isFinite(met) || minutes3 <= 0) return 0;
-  return Math.round(minutes3 * Math.max(0, met - 1) / (WALK_MET - 1) * WALK_CADENCE);
+function stepsFromMet(minutes4, met) {
+  if (!Number.isFinite(minutes4) || !Number.isFinite(met) || minutes4 <= 0) return 0;
+  return Math.round(minutes4 * Math.max(0, met - 1) / (WALK_MET - 1) * WALK_CADENCE);
 }
 function basisOf(methods) {
   if (methods?.includes("power")) return "Leistung";
@@ -63795,18 +64065,18 @@ function stepEquivalents(blocks, weightKg) {
   const items = [];
   for (const b of blocks) {
     if (EQUIV_EXCLUDED_KINDS.includes(b.kind)) continue;
-    const minutes3 = b.durationSeconds / 60;
-    if (!(minutes3 > 0)) continue;
+    const minutes4 = b.durationSeconds / 60;
+    if (!(minutes4 > 0)) continue;
     const kcal3 = b.kcal ?? 0;
     const fromEnergy = weightKg !== null && weightKg > 0 && kcal3 > 0;
-    const met = fromEnergy ? 1 + kcal3 / (weightKg * (minutes3 / 60)) : KIND_MET[b.kind];
+    const met = fromEnergy ? 1 + kcal3 / (weightKg * (minutes4 / 60)) : KIND_MET[b.kind];
     items.push({
       name: b.exerciseName || KIND_LABEL[b.kind],
       kind: b.kind,
-      minutes: Math.round(minutes3),
+      minutes: Math.round(minutes4),
       met: Math.round(met * 10) / 10,
       basis: fromEnergy ? basisOf(b.methods) : "MET der Art",
-      steps: stepsFromMet(minutes3, met)
+      steps: stepsFromMet(minutes4, met)
     });
   }
   return { items, total: items.reduce((a2, i) => a2 + i.steps, 0) };
@@ -63843,7 +64113,7 @@ __export(dailyThought_exports, {
   DAILY_THOUGHTS: () => DAILY_THOUGHTS,
   DAILY_THOUGHT_CATEGORY: () => DAILY_THOUGHT_CATEGORY,
   DAILY_THOUGHT_PREFIX: () => DAILY_THOUGHT_PREFIX,
-  dayNumber: () => dayNumber7,
+  dayNumber: () => dayNumber8,
   isThoughtSaved: () => isThoughtSaved,
   roundOrder: () => roundOrder,
   thoughtForDate: () => thoughtForDate,
@@ -64251,12 +64521,12 @@ function roundOrder(round19, count2 = DAILY_THOUGHTS.length) {
   orderCache.set(key, order);
   return order;
 }
-function dayNumber7(isoDate) {
+function dayNumber8(isoDate) {
   const [y = 1970, m = 1, d = 1] = isoDate.split("-").map(Number);
   return Math.floor((Date.UTC(y, (m || 1) - 1, d || 1) - EPOCH_MS) / DAY_MS5);
 }
 function thoughtIndexForDate(isoDate, count2 = DAILY_THOUGHTS.length) {
-  const n3 = dayNumber7(isoDate);
+  const n3 = dayNumber8(isoDate);
   const round19 = Math.floor(n3 / count2);
   const pos = n3 - round19 * count2;
   return roundOrder(round19, count2)[pos] ?? 0;
@@ -64755,10 +65025,10 @@ function liveClock(seconds2) {
   return formatDuration2(seconds2) || "0:00";
 }
 function applyLive(draft, exerciseKey, live) {
-  const minutes3 = Math.max(1, Math.round(live.elapsedS / 60));
+  const minutes4 = Math.max(1, Math.round(live.elapsedS / 60));
   return {
     ...draft,
-    durationMin: draft.durationMin.trim() === "" ? String(minutes3) : draft.durationMin,
+    durationMin: draft.durationMin.trim() === "" ? String(minutes4) : draft.durationMin,
     exercises: draft.exercises.map((e) => {
       if (e.key !== exerciseKey || e.sets.length === 0) return e;
       const [first, ...rest] = e.sets;
@@ -65155,7 +65425,7 @@ function csvObjects(rows3) {
 }
 var SESSION_GAP_MIN = 90;
 var MIN_NIGHT_MIN = 120;
-var minutes2 = (a2, b) => (b.getTime() - a2.getTime()) / 6e4;
+var minutes3 = (a2, b) => (b.getTime() - a2.getTime()) / 6e4;
 function nightsFromSegments(segments2) {
   const sorted = segments2.filter((s) => validDate2(s.start) && validDate2(s.end) && s.end > s.start).sort((a2, b) => a2.start.getTime() - b.start.getTime());
   const sessions2 = [];
@@ -65174,10 +65444,10 @@ function nightsFromSegments(segments2) {
   for (const session of sessions2) {
     const start = new Date(Math.min(...session.map((s) => s.start.getTime())));
     const end = new Date(Math.max(...session.map((s) => s.end.getTime())));
-    const span3 = minutes2(start, end);
+    const span3 = minutes3(start, end);
     if (span3 < MIN_NIGHT_MIN || span3 > 24 * 60) continue;
     const sum = (stage) => Math.round(
-      session.filter((s) => s.stage === stage).reduce((n3, s) => n3 + minutes2(s.start, s.end), 0)
+      session.filter((s) => s.stage === stage).reduce((n3, s) => n3 + minutes3(s.start, s.end), 0)
     );
     const light = sum("light");
     const deep = sum("deep");
@@ -65206,7 +65476,7 @@ function nightsFromSegments(segments2) {
 }
 function nightFromTotals(start, end, m, date) {
   if (!validDate2(start) || !validDate2(end) || end <= start) return null;
-  const span3 = minutes2(start, end);
+  const span3 = minutes3(start, end);
   if (span3 < MIN_NIGHT_MIN || span3 > 24 * 60) return null;
   const r2 = (v) => v === null || v === void 0 || !Number.isFinite(v) ? null : Math.max(0, Math.round(v));
   const light = r2(m.light);
@@ -65470,8 +65740,8 @@ async function parseApple(file, onProgress) {
     series2.set(date, d);
     return d;
   };
-  for (const [date, minutes3] of heart) {
-    dayOf2(date).heart = [...minutes3.entries()].sort((x, y) => x[0] - y[0]).map(([m, [sum, n3]]) => [m, Math.round(sum / n3)]);
+  for (const [date, minutes4] of heart) {
+    dayOf2(date).heart = [...minutes4.entries()].sort((x, y) => x[0] - y[0]).map(([m, [sum, n3]]) => [m, Math.round(sum / n3)]);
   }
   const bestStepSource = /* @__PURE__ */ new Map();
   const bestTotal = /* @__PURE__ */ new Map();
@@ -68511,8 +68781,8 @@ function summarizeWeek(monday, workouts, cardio, statuses, recovery2 = []) {
     const hasMobility = parts2.includes("mobility");
     const cardioMin = Math.round(cardioSec / 60);
     const mobilityOwnMin = Math.round(Math.max(0, w.mobilitySeconds ?? 0) / 60);
-    const minutes3 = w.durationMin ?? (hasCardio || hasMobility ? (hasCardio ? cardioMin : 0) + mobilityOwnMin : null);
-    const mobilityMin = !hasMobility ? 0 : hasStrength ? mobilityOwnMin : Math.max(0, (minutes3 ?? 0) - (hasCardio ? cardioMin : 0));
+    const minutes4 = w.durationMin ?? (hasCardio || hasMobility ? (hasCardio ? cardioMin : 0) + mobilityOwnMin : null);
+    const mobilityMin = !hasMobility ? 0 : hasStrength ? mobilityOwnMin : Math.max(0, (minutes4 ?? 0) - (hasCardio ? cardioMin : 0));
     const active = w.status === "active";
     const list3 = entriesBy.get(w.date) ?? [];
     list3.push({
@@ -68520,7 +68790,7 @@ function summarizeWeek(monday, workouts, cardio, statuses, recovery2 = []) {
       title: w.title,
       kind: partsKind(parts2),
       label: partsLabel(parts2),
-      minutes: minutes3,
+      minutes: minutes4,
       active,
       mobilityMinutes: mobilityMin
     });
@@ -68530,7 +68800,7 @@ function summarizeWeek(monday, workouts, cardio, statuses, recovery2 = []) {
       strength.sessions += 1;
       strength.sets += strengthSets;
       strength.volumeKg += Math.max(0, w.volumeKg);
-      strength.minutes += Math.max(0, (minutes3 ?? 0) - (hasCardio ? cardioMin : 0) - mobilityMin);
+      strength.minutes += Math.max(0, (minutes4 ?? 0) - (hasCardio ? cardioMin : 0) - mobilityMin);
     }
     if (hasMobility) {
       mobility.sessions += 1;
@@ -69064,10 +69334,10 @@ function cardioMinutes(draft, isCardio) {
     }
   return seconds2 > 0 ? Math.max(1, Math.round(seconds2 / 60)) : null;
 }
-function startBefore(now, minutes3) {
+function startBefore(now, minutes4) {
   const total = Math.max(
     0,
-    now.getHours() * 60 + now.getMinutes() - Math.max(0, Math.round(minutes3))
+    now.getHours() * 60 + now.getMinutes() - Math.max(0, Math.round(minutes4))
   );
   return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 }
@@ -70180,7 +70450,7 @@ function energyCurve(input) {
         const sum = w.reduce((s, v) => s + v, 0);
         kcalRows = w.map((v) => input.kcal * v / sum);
       } else return null;
-      const minutes4 = rows3.map((r2, i2) => {
+      const minutes5 = rows3.map((r2, i2) => {
         const k = kcalRows[i2];
         return {
           minute: r2.minute,
@@ -70191,7 +70461,7 @@ function energyCurve(input) {
         };
       });
       return finish(
-        minutes4,
+        minutes5,
         "spiro",
         null,
         a2.crossover?.hr ? a2.crossover.hr - shift5 : null,
@@ -70244,7 +70514,7 @@ function energyCurve(input) {
     p = h ?? DEFAULT_CROSSOVER;
     source = h !== null ? "history" : "literature";
   }
-  const minutes3 = rel.map((r2) => {
+  const minutes4 = rel.map((r2) => {
     const k = kcalOf(r2);
     const f = fatShare(r2.x, p);
     return {
@@ -70257,15 +70527,15 @@ function energyCurve(input) {
   });
   const i = (p * vo2max - REST_VO2) / (vo2max - REST_VO2);
   const crossoverHr = i > 0 && i < 1 ? Math.round(rest + i * (max - rest)) : null;
-  return finish(minutes3, source, p, crossoverHr, clamped, kcal3);
+  return finish(minutes4, source, p, crossoverHr, clamped, kcal3);
 }
-function finish(minutes3, source, crossover, crossoverHr, clamped, watchKcal) {
-  const sum = (k) => minutes3.reduce((s, m) => s + m[k], 0);
+function finish(minutes4, source, crossover, crossoverHr, clamped, watchKcal) {
+  const sum = (k) => minutes4.reduce((s, m) => s + m[k], 0);
   const carbs = sum("carbs");
   const fat2 = sum("fat");
   const protein = sum("protein");
   return {
-    minutes: minutes3,
+    minutes: minutes4,
     totals: { kcal: carbs + fat2 + protein, carbs, fat: fat2, protein },
     source,
     crossover,
@@ -70648,11 +70918,11 @@ function alcoholTimeline(intakes, body, betaPerHour = DEFAULT_BETA, step2 = 5) {
   const n3 = end - from + 1;
   const rate = new Array(n3).fill(0);
   for (const i of placed) {
-    const minutes3 = i.withFood ? 90 : 40;
+    const minutes4 = i.withFood ? 90 : 40;
     const pm = i.grams * (i.withFood ? 0.8 : 0.9) * perGram;
-    for (let k = 0; k < minutes3; k += 1) {
+    for (let k = 0; k < minutes4; k += 1) {
       const idx = i.offset - from + k;
-      if (idx >= 0 && idx < n3) rate[idx] = (rate[idx] ?? 0) + pm / minutes3;
+      if (idx >= 0 && idx < n3) rate[idx] = (rate[idx] ?? 0) + pm / minutes4;
     }
   }
   const values = new Array(n3).fill(0);
@@ -74176,23 +74446,23 @@ function coveredByRecovery(activity2, sessions2) {
   const k = recoveryKindForLabel(activity2.label);
   return k !== null && sessions2.some((s) => s.date === activity2.date && s.category === k.category);
 }
-function plusMinutes(start, minutes3) {
+function plusMinutes(start, minutes4) {
   const m = /^(\d{1,2}):(\d{2})$/.exec(start.trim());
-  if (!m || !(minutes3 > 0)) return "";
-  const t = (Number(m[1]) * 60 + Number(m[2]) + Math.round(minutes3)) % 1440;
+  if (!m || !(minutes4 > 0)) return "";
+  const t = (Number(m[1]) * 60 + Number(m[2]) + Math.round(minutes4)) % 1440;
   return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }
 function draftFromActivity(activity2, date) {
   const k = recoveryKindForLabel(activity2.label);
   if (!k) return null;
-  const minutes3 = Number(String(activity2.minutes).replace(",", "."));
+  const minutes4 = Number(String(activity2.minutes).replace(",", "."));
   const base = withKind(emptyDraft(date, k.category), k.kind);
   const start = activity2.start.trim();
-  const end = activity2.end.trim() || plusMinutes(start, minutes3);
+  const end = activity2.end.trim() || plusMinutes(start, minutes4);
   if (start && end) return { ...base, start, end };
   return {
     ...base,
-    duration: Number.isFinite(minutes3) && minutes3 > 0 ? String(Math.round(minutes3)) : ""
+    duration: Number.isFinite(minutes4) && minutes4 > 0 ? String(Math.round(minutes4)) : ""
   };
 }
 
@@ -75488,6 +75758,7 @@ export {
   protocols_exports as protocols,
   quickEntry_exports as quickEntry,
   quickFill_exports as quickFill,
+  quickFillDay_exports as quickFillDay,
   readXlsx,
   recordHistory_exports as recordHistory,
   recovery_exports as recovery,

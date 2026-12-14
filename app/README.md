@@ -4180,6 +4180,14 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.308.0 (14.12.2026): Quick Fill mit Regel je Wert (wie PC 1.0.370)
+
+- Settings → Quick Fill: alle Rhythmen (täglich bis jährlich), Uhrzeit je Wert, Tageswerte (Erholung, Tagesstatus,
+  Schritte, Darm, Zyklus, Check-in-Fotos) und Ruhezeit – gleiche Einstellung wie am PC (`ui.quick_fill`).
+- „Werte nachtragen“: Tageswerte mit „Eintragen“ (springt zur Stelle) und „überspringen“, „Später erinnern (1 Std.)“.
+- Erinnerungen gebündelt je Uhrzeit als Hinweis bzw. Benachrichtigung (`devsettings.fillRemindersDue`, Regeln aus
+  `pcdomain.js` → `quickFillDay`), nicht in der Ruhezeit.
+
 ## Version 1.307.0 (14.12.2026): Magazin und Protokoll „Wasserfasten“ (wie PC 1.0.369)
 
 - iCoach.Me → Magazine: neues Heft „Wasserfasten – 14 Tage nur Wasser“ (Titelbild `icoach/magazin/wasserfasten.jpg`,

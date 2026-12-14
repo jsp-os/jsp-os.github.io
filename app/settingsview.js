@@ -594,10 +594,20 @@ function quickFillCard(db) {
   const sleep = Q.parseSleepRule(raw);
   const grip = Q.parseGripRule(raw);
   const showImported = !!X.S.qfShowImported;
-  const RH = ["off", "daily", "weekly", "biweekly", "monthly"];
+  const QD = D.quickFillDay;
+  const day = QD.parseDayRules(raw);
+  const quiet = Q.parseQuiet(raw);
+  const RH = Q.FILL_RHYTHMS;
   const rhythm = (attr, value, label) =>
     `<select ${attr} aria-label="${esc(label)}">${RH.map((x) => `<option value="${x}" ${x === value ? "selected" : ""}>${esc(Q.RHYTHM_LABELS[x])}</option>`).join("")}</select>`;
-  const chosen = [...rules.values()].filter((x) => x.withMeasurement || x.rhythm !== "off").length + (sleep.night ? 1 : 0) + sleep.fields.length + (grip.rhythm !== "off" ? 1 : 0);
+  // Uhrzeit der Erinnerung (1.307.0 wie PC 1.0.370): nur mit Rhythmus, leer = Standardzeit
+  const timeIn = (attr, value, on, label) => `<input type="time" class="qfs-time" ${attr} value="${esc(value ?? Q.DEFAULT_FILL_TIME)}" ${on ? "" : "disabled"} aria-label="${esc(label)}: Uhrzeit der Erinnerung">`;
+  const chosen =
+    [...rules.values()].filter((x) => x.withMeasurement || x.rhythm !== "off").length +
+    (sleep.night ? 1 : 0) +
+    sleep.fields.length +
+    (grip.rhythm !== "off" ? 1 : 0) +
+    Object.values(day).filter((r) => r.rhythm !== "off").length;
   const visible = metrics.filter((m) => showImported || !Q.IMPORTED_METRIC_IDS.has(m.id));
   const sections = D.metricSections(visible.map((m) => ({ ...m, category: m.category ?? "other" })))
     .filter((sec) => sec.groups.some((g) => g.metrics.length))
@@ -609,7 +619,7 @@ function quickFillCard(db) {
           return srowHtml({
             label: m.name,
             note: esc(`${m.unit ?? ""}${Q.IMPORTED_METRIC_IDS.has(m.id) ? " · kommt per Import" : ""}`),
-            control: `<div class="qfs-ctl"><label class="sw-label">${switchInput(`data-qfs-meas="${esc(m.id)}"`, rule.withMeasurement, `${m.name}: bei Messung abfragen`)}<span>bei Messung</span></label>${rhythm(`data-qfs-rhythm="${esc(m.id)}"`, rule.rhythm, `${m.name}: Rhythmus`)}</div>`,
+            control: `<div class="qfs-ctl"><label class="sw-label">${switchInput(`data-qfs-meas="${esc(m.id)}"`, rule.withMeasurement, `${m.name}: bei Messung abfragen`)}<span>bei Messung</span></label>${rhythm(`data-qfs-rhythm="${esc(m.id)}"`, rule.rhythm, `${m.name}: Rhythmus`)}${timeIn(`data-qfs-time="${esc(m.id)}"`, rule.time, rule.rhythm !== "off", m.name)}</div>`,
           });
         })
         .join("")}</div>`,
@@ -621,14 +631,20 @@ function quickFillCard(db) {
     <div class="srows">
     ${srowHtml({ icon: "rows", label: "Ausgewählt", note: `${chosen} Werte`, control: `<span class="row-actions"><button class="btn sm" data-go="quickfill">Jetzt nachtragen</button><button class="btn sm ghost" data-act="qfs-default">Standardwerte</button></span>` })}
     ${srowHtml({ icon: "rows", label: "Auch Werte zeigen, die ein Import liefert", inline: true, control: `<input type="checkbox" class="sw-input" role="switch" data-act="qfs-imported" ${showImported ? "checked" : ""} aria-label="Auch importierte Werte zeigen">` })}
+    ${srowHtml({ icon: "moon", label: "Ruhezeit", note: "keine Erinnerung; was hineinfällt, kommt an ihrem Ende", control: `<div class="qfs-ctl"><input type="time" class="qfs-time" data-qfs-quiet="from" value="${esc(quiet.from)}" aria-label="Ruhezeit von"><span class="muted small">bis</span><input type="time" class="qfs-time" data-qfs-quiet="to" value="${esc(quiet.to)}" aria-label="Ruhezeit bis"></div>` })}
+    </div>
+    <h4 class="logs-sub">Tageswerte</h4>
+    <div class="srows">
+    ${QD.DAY_FILL_VALUES.map((d) => srowHtml({ icon: "calendar", label: d.label, note: esc(d.note), control: `<div class="qfs-ctl">${rhythm(`data-qfs-day="${esc(d.key)}"`, day[d.key].rhythm, `${d.label}: Rhythmus`)}${timeIn(`data-qfs-daytime="${esc(d.key)}"`, day[d.key].time, day[d.key].rhythm !== "off", d.label)}</div>` })).join("")}
     </div>
     <h4 class="logs-sub">Schlaf</h4>
     <div class="srows">
     ${srowHtml({ icon: "sleep", label: "Letzte Nacht fehlt ganz", note: "Zubettgehen und Aufstehen abfragen", inline: true, control: switchInput('data-qfs-night="1"', sleep.night, "Letzte Nacht fehlt ganz") })}
     ${Q.SLEEP_FILL_FIELDS.map((f) => srowHtml({ icon: "moon", label: `${f.label} (${f.unit})`, note: "wenn sie im Eintrag der letzten Nacht fehlt", inline: true, control: switchInput(`data-qfs-sleep="${esc(f.key)}"`, sleep.fields.includes(f.key), f.label) })).join("")}
+    ${srowHtml({ icon: "moon", label: "Erinnerung an den Schlaf", control: timeIn('data-qfs-sleeptime="1"', sleep.time, sleep.night || sleep.fields.length > 0, "Schlaf") })}
     </div>
     <h4 class="logs-sub">Griffkraft</h4>
-    <div class="srows">${srowHtml({ icon: "protein", label: "Griffkraft (links und rechts, kg) abfragen", control: rhythm('data-qfs-grip="1"', grip.rhythm, "Griffkraft: Rhythmus") })}</div>
+    <div class="srows">${srowHtml({ icon: "protein", label: "Griffkraft (links und rechts, kg) abfragen", control: `<div class="qfs-ctl">${rhythm('data-qfs-grip="1"', grip.rhythm, "Griffkraft: Rhythmus")}${timeIn('data-qfs-griptime="1"', grip.time, grip.rhythm !== "off", "Griffkraft")}</div>` })}</div>
     ${sections}
     ${syncNote}
   </section>`;
@@ -641,7 +657,7 @@ async function saveQuickFill({ reset = false } = {}) {
   const raw = setting(db, Q.QUICK_FILL_KEY);
   const metrics = qfMetrics();
   if (reset) {
-    await saveSettings("quickfill", [[Q.QUICK_FILL_KEY, Q.serializeFillRules(metrics.map((m) => Q.defaultRule(m.id)), Q.DEFAULT_SLEEP_RULE, Q.DEFAULT_GRIP_RULE)]]);
+    await saveSettings("quickfill", [[Q.QUICK_FILL_KEY, Q.serializeFillRules(metrics.map((m) => Q.defaultRule(m.id)), Q.DEFAULT_SLEEP_RULE, Q.DEFAULT_GRIP_RULE, { day: D.quickFillDay.storeDayRules(D.quickFillDay.defaultDayRules()), quiet: Q.DEFAULT_QUIET })]]);
     return X.rerender();
   }
   const rules = new Map(Q.effectiveRules(Q.parseFillRules(raw), metrics).map((x) => [x.metricId, { ...x }]));
@@ -653,11 +669,29 @@ async function saveQuickFill({ reset = false } = {}) {
     const r = rules.get(el.dataset.qfsRhythm);
     if (r) r.rhythm = el.value;
   }
+  // Uhrzeiten (1.307.0)
+  const timeOf = (el) => (el && Q.validFillTime(el.value) ? el.value : undefined);
+  for (const el of document.querySelectorAll("[data-qfs-time]")) {
+    const r = rules.get(el.dataset.qfsTime);
+    const t = timeOf(el);
+    if (r && t) r.time = t;
+  }
   const night = document.querySelector("[data-qfs-night]")?.checked ?? Q.parseSleepRule(raw).night;
   const picked = new Set([...document.querySelectorAll("[data-qfs-sleep]")].filter((el) => el.checked).map((el) => el.dataset.qfsSleep));
-  const sleep = { night, fields: Q.SLEEP_FILL_FIELDS.map((f) => f.key).filter((k) => picked.has(k)) };
-  const grip = { rhythm: document.querySelector("[data-qfs-grip]")?.value ?? Q.parseGripRule(raw).rhythm };
-  await saveSettings("quickfill", [[Q.QUICK_FILL_KEY, Q.serializeFillRules([...rules.values()], sleep, grip)]]);
+  const oldSleep = Q.parseSleepRule(raw);
+  const oldGrip = Q.parseGripRule(raw);
+  const sleep = { night, fields: Q.SLEEP_FILL_FIELDS.map((f) => f.key).filter((k) => picked.has(k)), time: timeOf(document.querySelector("[data-qfs-sleeptime]")) ?? oldSleep.time };
+  const grip = { rhythm: document.querySelector("[data-qfs-grip]")?.value ?? oldGrip.rhythm, time: timeOf(document.querySelector("[data-qfs-griptime]")) ?? oldGrip.time };
+  const QD = D.quickFillDay;
+  const day = QD.parseDayRules(raw);
+  for (const el of document.querySelectorAll("[data-qfs-day]")) if (day[el.dataset.qfsDay]) day[el.dataset.qfsDay].rhythm = el.value;
+  for (const el of document.querySelectorAll("[data-qfs-daytime]")) {
+    const t = timeOf(el);
+    if (t && day[el.dataset.qfsDaytime]) day[el.dataset.qfsDaytime].time = t;
+  }
+  const oldQuiet = Q.parseQuiet(raw);
+  const quiet = { from: timeOf(document.querySelector('[data-qfs-quiet="from"]')) ?? oldQuiet.from, to: timeOf(document.querySelector('[data-qfs-quiet="to"]')) ?? oldQuiet.to };
+  await saveSettings("quickfill", [[Q.QUICK_FILL_KEY, Q.serializeFillRules([...rules.values()], sleep, grip, { day: QD.storeDayRules(day), quiet })]]);
   X.rerender();
 }
 
@@ -1012,7 +1046,7 @@ export const settingsActions = {
 export function settingsChange(el) {
   const S = X.S;
   // Quick Fill (1.269.0)
-  if (el.dataset?.qfsMeas || el.dataset?.qfsRhythm || el.dataset?.qfsNight || el.dataset?.qfsSleep || el.dataset?.qfsGrip) {
+  if (el.dataset?.qfsMeas || el.dataset?.qfsRhythm || el.dataset?.qfsNight || el.dataset?.qfsSleep || el.dataset?.qfsGrip || el.dataset?.qfsTime || el.dataset?.qfsSleeptime || el.dataset?.qfsGriptime || el.dataset?.qfsDay || el.dataset?.qfsDaytime || el.dataset?.qfsQuiet) {
     void saveQuickFill();
     return true;
   }

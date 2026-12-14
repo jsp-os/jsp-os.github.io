@@ -12,6 +12,7 @@ import * as D from "./pcdomain.js";
 import * as store from "./store.js";
 import { esc, S, saveSoon, toast, unsent, unsentBodyCount, unsentFood } from "./appbase.js";
 import { renderNav, rerenderKeepScroll } from "./navshell.js";
+import { missingAll } from "./extras.js";
 
 // ------------------------------------------------------------------ Einstellungen je Gerät (1.48.0)
 
@@ -127,6 +128,45 @@ export function stackRemindersDue() {
     .filter((n) => !shown.has(n.key));
 }
 
+/**
+ * Quick Fill (1.307.0, wie PC 1.0.370): fällige Werte gebündelt je Uhrzeit – nicht in der Ruhezeit,
+ * nicht während „Später“, einmal am Tag je Uhrzeit. Liefert Meldungen mit allen Zeiten bis jetzt zum Merken.
+ */
+export function fillRemindersDue() {
+  if (!S.catalog || !D.quickFillDay) return [];
+  const Q = D.quickFill;
+  const QD = D.quickFillDay;
+  const t = todayIso();
+  const now = C.localTime(new Date());
+  const db = buildDb();
+  const raw = db.settings.get(Q.QUICK_FILL_KEY) ?? null;
+  const quiet = Q.parseQuiet(raw);
+  const sleepRule = Q.parseSleepRule(raw);
+  const gripRule = Q.parseGripRule(raw);
+  const stored = Q.parseFillRules(raw);
+  const timeOf = (id) => {
+    const r = stored ? stored.find((x) => x.metricId === id) : Q.defaultRule(id);
+    return r?.time ?? Q.DEFAULT_FILL_TIME;
+  };
+  const shown = new Set((S.prefs?.remShown ?? []).filter((k) => k.startsWith("fill|") && k.endsWith(t)).map((k) => k.slice(0, -(t.length + 1))));
+  const snooze = S.prefs?.fillSnooze?.d === t ? S.prefs.fillSnooze.u : null;
+  if (snooze && now < snooze) return [];
+  const m = missingAll(db);
+  const items = [
+    ...m.values.filter((v) => v.reason === "due").map((v) => ({ key: v.metricId, label: v.name, time: timeOf(v.metricId) })),
+    ...(m.sleep.length ? [{ key: "sleep", label: "Schlaf", time: sleepRule.time ?? Q.DEFAULT_FILL_TIME }] : []),
+    ...(m.grip ? [{ key: "grip", label: "Griffkraft", time: gripRule.time ?? Q.DEFAULT_FILL_TIME }] : []),
+    ...m.day.map((d) => ({ key: d.key, label: d.label, time: d.time })),
+  ];
+  const marks = QD.fillSlotsUpTo(items, now, quiet).map((k) => `${k}:${t}`);
+  return QD.fillNotices({ items, now, quiet, shown }).map((n) => ({
+    key: `${n.key}:${t}`,
+    title: n.title,
+    body: n.body.replace("über „Werte nachtragen“", "über „Nachtragen“ in der Overview"),
+    marks,
+  }));
+}
+
 export async function checkReminders() {
   let fresh = [];
   try {
@@ -139,8 +179,13 @@ export async function checkReminders() {
   } catch {
     // ohne Stack-Erinnerung weiter
   }
+  try {
+    fresh = [...fresh, ...fillRemindersDue()];
+  } catch {
+    // ohne Quick-Fill-Erinnerung weiter
+  }
   if (!fresh.length) return;
-  DP.markShown(S.prefs, fresh.map((n) => n.key), todayIso());
+  DP.markShown(S.prefs, fresh.flatMap((n) => [n.key, ...(n.marks ?? [])]), todayIso());
   saveSoon();
   for (const n of fresh) await notify(n.title, n.body);
   if (S.view === "home") rerenderKeepScroll();

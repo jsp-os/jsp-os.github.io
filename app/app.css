@@ -5307,3 +5307,10 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
   border-radius: 999px;
   font-size: 0.85rem;
 }
+
+/* Quick Fill 1.307.0 (wie PC 1.0.370): Tageswerte, Uhrzeit je Wert, Später */
+.qf-row--day { align-items: center; }
+.qf-day h3 { margin: 0; }
+.qf-day__actions { grid-area: value; display: flex; align-items: center; gap: 10px; }
+.qfs-time { width: auto; min-width: 92px; }
+.qf-later-row { display: flex; justify-content: flex-end; margin: 0 0 8px; }
