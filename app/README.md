@@ -4180,6 +4180,18 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.307.0 (14.12.2026): Magazin und Protokoll „Wasserfasten“ (wie PC 1.0.369)
+
+- iCoach.Me → Magazine: neues Heft „Wasserfasten – 14 Tage nur Wasser“ (Titelbild `icoach/magazin/wasserfasten.jpg`,
+  PDF auf der Website). Body & Longevity → Protocols: neues Protokoll „Wasserfasten“ mit Plan zum Abhaken
+  (Daten aus `pcdomain.js`, `protocols.PROTOCOLS`).
+
+## Version 1.306.0 (14.12.2026): geteiltes Rezept als Freitext eintragen (wie PC 1.0.368)
+
+- Freitext im Mahlzeit-Erfassen erkennt einen geteilten Rezepttext („Teilen → Text kopieren“ bzw. WhatsApp/E-Mail) Zutat
+  für Zutat (genau über Name und Marke), Menge für eine Portion; Supplemente des Rezepts als Hinweiszeile. Regeln aus
+  `pcdomain.js` (`mealQuick.parseSharedRecipeText`).
+
 ## Version 1.305.0 (14.12.2026): Teilen per WhatsApp/E-Mail, Mahlzeit mit Uhrzeit, Salz und Supplemente im Rezept (wie PC 1.0.367)
 
 - Vorlagen & Rezepte → „Teilen“ öffnet eine Auswahl: WhatsApp, E-Mail, „Weitere Apps …“ (Teilen-Menü), Text kopieren,

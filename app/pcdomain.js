@@ -27932,6 +27932,22 @@ var MAGAZINE_CATEGORY_ORDER = [
 ];
 var MAGAZINES = [
   {
+    id: "wasserfasten",
+    title: "Wasserfasten \u2013 14 Tage nur Wasser",
+    series: "iCoach.Me Magazin \xB7 Gesundheit \xB7 Fasten",
+    category: "gesundheit",
+    pages: 15,
+    issued: "Dezember 2026",
+    summary: "Was beim Wasserfasten im Stoffwechsel passiert, warum vor allem das Fett in Leber und Bauchspeicheldr\xFCse z\xE4hlt und was Klinikstudien mit \xFCber 1.400 Fastenden zeigen \u2013 ehrlich eingeordnet, auch wo die Daten fehlen. Dazu Gegenanzeigen und Medikamente, der 14-Tage-Fahrplan, Warnsignale und das richtige Fastenbrechen.",
+    learn: [
+      "Vom Zucker zum Fett: was an Tag 1\u20132, 3\u20134 und ab Tag 5 im K\xF6rper passiert",
+      "Was Studien zu Leberfett, Blutdruck, Blutzucker und Muskelverlust zeigen \u2013 und welche Mythen nicht belegt sind",
+      "Wer nicht fasten sollte und welche Medikamente vorher \xE4rztlich gekl\xE4rt werden m\xFCssen",
+      "Der 14-Tage-Fahrplan mit Wasser, Salz und Bewegung, Warnsignalen und vier Aufbautagen"
+    ],
+    bytes: 328185
+  },
+  {
     id: "kreatin",
     title: "Kreatin \u2013 Kraft f\xFCr Muskel und Kopf",
     series: "iCoach.Me Magazin \xB7 Supplement-Report",
@@ -35055,6 +35071,7 @@ __export(mealQuick_exports, {
   mealSuggestions: () => mealSuggestions,
   normText: () => normText,
   parseFreeText: () => parseFreeText,
+  parseSharedRecipeText: () => parseSharedRecipeText,
   planEaten: () => planEaten,
   planItems: () => planItems,
   planSlotKey: () => planSlotKey,
@@ -35345,7 +35362,96 @@ function amountFor(q, food) {
     return { amount: roundAmountText(q.value), note: `Menge als ${unit} gelesen.`, assumed: true };
   return { amount: null, note: "Menge ohne Einheit \u2013 bitte eintragen.", assumed: true };
 }
+function germanNumber(t) {
+  return Number(t.replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", "."));
+}
+function parseSharedRecipeText(text3) {
+  if (!/Zutaten:/.test(text3) || !text3.includes("\u2022")) return null;
+  const blocks = text3.split(/———/);
+  const out = [];
+  for (const block of blocks) {
+    const z = block.indexOf("Zutaten:");
+    if (z < 0) continue;
+    const head3 = block.slice(0, z);
+    const m = /^\s*(.+?)\s*\((?:Rezept · ([\d.,]+) Portionen|Vorlage)\)/.exec(head3);
+    const portions = m?.[2] ? germanNumber(m[2]) : 1;
+    let body = block.slice(z + "Zutaten:".length);
+    let supplements = [];
+    const sup = /Supplemente:\s*([\s\S]*?)(?=\n\s*\n|Geteilt mit|$)/.exec(body);
+    if (sup) {
+      supplements = sup[1].split(/,\s*/).map((x) => x.trim()).filter(Boolean);
+      body = body.slice(0, sup.index);
+    }
+    const items = [];
+    for (const seg of body.split("\u2022").slice(1)) {
+      const it = /^\s*(.+?)\s+[–-]\s+(\d+(?:[.,]\d+)*)\s*(g|ml)\b/.exec(seg);
+      if (!it) continue;
+      const amount = germanNumber(it[2]);
+      if (Number.isFinite(amount) && amount > 0)
+        items.push({ label: it[1].trim(), amount, unit: it[3] });
+    }
+    if (items.length || supplements.length) {
+      out.push({
+        name: m?.[1]?.trim() ?? "",
+        portions: Number.isFinite(portions) && portions > 0 ? portions : 1,
+        items,
+        supplements
+      });
+    }
+  }
+  return out.length ? out : null;
+}
+function matchShared(label, foods, rank) {
+  const exact = (name, brand) => foods.filter(
+    (f) => normText(f.name.trim()) === normText(name.trim()) && (brand === null || normText((f.brand ?? "").trim()) === normText(brand.trim()))
+  );
+  const b = /^(.*)\s\(([^()]+)\)$/.exec(label);
+  const hits = [
+    ...b ? exact(b[1], b[2]) : [],
+    ...exact(label, ""),
+    ...b ? exact(b[1], null) : []
+  ];
+  if (hits[0]) {
+    const ids = [...new Set(hits.map((f) => f.id))];
+    return { foodId: ids[0], candidates: ids.slice(0, 5), ambiguous: false };
+  }
+  return matchFood(b ? `${b[1]} ${b[2]}` : label, foods, rank);
+}
+function parseSharedLines(recipes, foods, rank) {
+  const lines = [];
+  for (const r2 of recipes) {
+    const per = r2.portions > 1 ? `1 Portion von ${formatPortions(r2.portions)} (\u201E${r2.name}\u201C).` : null;
+    for (const it of r2.items) {
+      const m = matchShared(it.label, foods, rank);
+      const amount = roundAmountText(it.amount / r2.portions);
+      const valid2 = amount > 0 && amount <= MAX_AMOUNT;
+      lines.push({
+        text: `${it.label} \u2013 ${it.amount.toLocaleString("de-DE")} ${it.unit}`,
+        foodId: m.foodId,
+        candidates: m.candidates,
+        amount: valid2 ? amount : null,
+        uncertain: !m.foodId || m.ambiguous || !valid2,
+        note: !m.foodId ? `Kein Lebensmittel zu \u201E${it.label}\u201C gefunden.` : m.ambiguous ? "Mehrere passende Lebensmittel \u2013 bitte pr\xFCfen." : per
+      });
+    }
+    for (const name of r2.supplements) {
+      const m = matchShared(name, foods, rank);
+      lines.push({
+        text: `Supplement: ${name}`,
+        foodId: m.foodId,
+        candidates: m.candidates,
+        amount: null,
+        uncertain: true,
+        note: m.foodId ? "Supplement aus dem Rezept \u2013 als Lebensmittel nur mit eigener Menge." : "Supplement aus dem Rezept \u2013 bitte im Bereich Supplements eintragen."
+      });
+    }
+  }
+  return lines;
+}
+var formatPortions = (n3) => String(Math.round(n3 * 10) / 10).replace(".", ",");
 function parseFreeText(text3, foods, rank = /* @__PURE__ */ new Map()) {
+  const shared = parseSharedRecipeText(text3);
+  if (shared) return parseSharedLines(shared, foods, rank);
   const byId = new Map(foods.map((f) => [f.id, f]));
   return splitFreeText(text3).map((part) => {
     const q = splitQuantity(part);
@@ -44015,6 +44121,192 @@ var PROTOCOLS = [
     ],
     labs: ["HbA1c (Netzhaut bei Diabetes)", "N\xFCchternglukose", "LDL-Cholesterin"],
     tracking: "Bildschirmpausen als To-do, Zeit drau\xDFen \xFCber Schritte; Augenarzt-Termine im Kalender. Sehsch\xE4rfe misst nur der Augenarzt oder Optiker."
+  },
+  {
+    id: "wasserfasten",
+    name: "Wasserfasten",
+    author: "Jumy\u014D Stark Prinzip",
+    book: "Wasserfasten \u2013 14 Tage nur Wasser",
+    source: "iCoach.Me Magazin \u201EWasserfasten \u2013 14 Tage nur Wasser\u201C, Dezember 2026, mit Studien zu l\xE4ngerem Fasten (Klinikkohorten 2018\u20132025)",
+    basis: "Magazin (eigene Zusammenfassung eines Fastenbuchs und der Studienlage); Studien \xFCberwiegend aus Kliniken mit \xE4rztlicher Begleitung",
+    tagline: "14 Tage nur Wasser, Tee und etwas Salz: Der Stoffwechsel stellt auf Fett und Ketonk\xF6rper um, Organfett in Leber und Pankreas schmilzt.",
+    keyFigure: {
+      value: "3\u20134 Tage",
+      text: "bis der Stoffwechsel auf Fettverbrennung und Ketonk\xF6rper umgestellt hat \u2013 danach wird es f\xFCr die meisten leichter."
+    },
+    pillars: [
+      { title: "\xC4rztlich kl\xE4ren", text: "Gegenanzeigen und Medikamente vor dem Start besprechen." },
+      { title: "Wasser und Salz", text: "3\u20134 l am Tag, t\xE4glich ein Glas Wasser mit Salz." },
+      {
+        title: "Bewegung",
+        text: "Mindestens 10.000 Schritte, leichte Kraft\xFCbungen gegen Muskelabbau."
+      },
+      { title: "Langsam aufbauen", text: "Vier Aufbautage, danach dauerhaft anders essen." }
+    ],
+    day: [
+      { time: "Morgens", text: "Wiegen, Blutdruck und Puls messen; 4 Liter Wasser bereitstellen." },
+      {
+        time: "Vormittags",
+        text: "Ein Glas Wasser mit 1,5\u20133 g Kochsalz; unges\xFC\xDFter Kr\xE4uter- oder Gr\xFCntee."
+      },
+      {
+        time: "Mittags",
+        text: "Spaziergang an der frischen Luft \u2013 gegen Hungerwellen und Kopfweh."
+      },
+      {
+        time: "Nachmittags",
+        text: "Leichte Kraft\xFCbungen (Kniebeugen, Liegest\xFCtze, Band); bei Bedarf ein kleiner schwarzer Espresso."
+      },
+      { time: "Abends", text: "Befinden notieren, fr\xFCh schlafen. Warnsignale ernst nehmen." }
+    ],
+    rules: [
+      { value: "3\u20134 l", label: "Trinken", text: "Wasser und unges\xFC\xDFter Tee, kein Fr\xFCchtetee." },
+      { value: "1,5\u20133 g", label: "Salz", text: "T\xE4glich in einem Glas Wasser; bei Hitze mehr." },
+      { value: "\u2265 10.000", label: "Schritte", text: "Jeden Tag, dazu leichte Kraft\xFCbungen." },
+      { value: "14 Tage", label: "Dauer", text: "Zu Hause nicht l\xE4nger als 14\u201316 Tage." },
+      { value: "4 Tage", label: "Aufbau", text: "800 \u2192 1.000 \u2192 1.200 \u2192 1.400 kcal, dann normal." },
+      {
+        value: "\u2265 3 Monate",
+        label: "Pause",
+        text: "Zwischen zwei langen Fasten; h\xF6chstens 1\u20132 \xD7 im Jahr."
+      }
+    ],
+    sections: [
+      {
+        title: "Was im K\xF6rper passiert",
+        items: [
+          {
+            label: "Tag 1\u20132",
+            text: "Glykogen wird aufgebraucht, viel Wasser geht \u2013 die Waage f\xE4llt schnell."
+          },
+          {
+            label: "Tag 2\u20134",
+            text: "Umstellung: Kopfweh, Frieren, M\xFCdigkeit und Muskelbrennen sind jetzt am h\xE4ufigsten."
+          },
+          {
+            label: "Ab Tag 4\u20135",
+            text: "Ketose: Hunger l\xE4sst nach, viele f\xFChlen sich klar und wach."
+          },
+          {
+            label: "Ab Tag 7",
+            text: "Insulin bleibt niedrig, Organfett schmilzt; Bewegung sch\xFCtzt den Muskel."
+          }
+        ]
+      },
+      {
+        title: "Erlaubt und nicht erlaubt",
+        items: [
+          {
+            label: "Erlaubt",
+            text: "Wasser, unges\xFC\xDFter Kr\xE4uter-, Gr\xFCn- oder Schwarztee, Ingwersud, Salz, ein kleiner schwarzer Espresso."
+          },
+          {
+            label: "Nicht erlaubt",
+            text: "Zucker, Honig, S\xFC\xDFstoff, Saft, Milch, Alkohol, Br\xFChe mit Kalorien, Rauchen."
+          },
+          {
+            label: "Abf\xFChren",
+            text: "Medizinisch nicht n\xF6tig; wer es m\xF6chte, kl\xE4rt Mittel und Menge mit Arzt oder Apotheke."
+          }
+        ]
+      },
+      {
+        title: "Abbrechen und \xE4rztlich abkl\xE4ren",
+        items: [
+          {
+            label: "Kreislauf",
+            text: "Starker oder anhaltender Schwindel, Ohnmacht, Herzrasen, Herzstolpern, Brustschmerz."
+          },
+          {
+            label: "Salze",
+            text: "Wiederholtes Erbrechen, Kr\xE4mpfe, gro\xDFe Schw\xE4che, Verwirrtheit."
+          },
+          {
+            label: "Bauch, Gelenke",
+            text: "Starke Bauchschmerzen (Galle), hei\xDFes geschwollenes Gelenk (Gicht)."
+          },
+          { label: "Psyche", text: "Panik oder starke depressive Verstimmung." }
+        ]
+      },
+      {
+        title: "Fastenbrechen",
+        items: [
+          { label: "Tag 1", text: "Apfel oder Apfelmark, etwas Naturjoghurt \u2013 langsam essen." },
+          {
+            label: "Tag 2\u20133",
+            text: "Ged\xFCnstetes Gem\xFCse, Kartoffeln, Reis, wenig gutes \xD6l; mehrere kleine Mahlzeiten."
+          },
+          {
+            label: "Ab Tag 4",
+            text: "Rohkost und H\xFClsenfr\xFCchte dazu; Fleisch, Alkohol und S\xFC\xDFes erst sp\xE4ter."
+          }
+        ]
+      }
+    ],
+    assessment: "Klinikkohorten mit \xFCber 1.400 Fastenden zeigen sinkenden Blutdruck, Blutzucker, Blutfette und Fettleber-Index bei meist milden Nebenwirkungen \u2013 allerdings ohne Vergleichsgruppe und oft mit 200\u2013250 kcal statt reinem Wasser. Rund zwei Drittel des Gewichtsverlusts sind fettfreie Masse. Diabetes-Remission ist mit Formula-Di\xE4t belegt, f\xFCr Wasserfasten noch offen; Autophagie beim Menschen ist nicht belegt. Eine Studie 2025 fand vor\xFCbergehend mehr Entz\xFCndungszeichen und Blutpl\xE4ttchen-Aktivierung.",
+    caution: "Nicht f\xFCr Kinder, Schwangere und Stillende, bei Untergewicht, Essst\xF6rung, Typ-1-Diabetes, Herzschw\xE4che, Herzinfarkt in den letzten 6 Monaten, schwerer Nieren- oder Lebererkrankung. Insulin, Sulfonylharnstoffe, SGLT2-Hemmer, Blutdrucksenker und Entw\xE4sserungsmittel nur mit \xE4rztlicher Anpassung \u2013 nie eigenm\xE4chtig absetzen. Bei Gicht, Gallensteinen und \xFCber 70 nur mit Begleitung.",
+    tiers: {
+      foundation: [
+        "Vorher \xE4rztlich kl\xE4ren (Gegenanzeigen, Medikamente, Labor)",
+        "3\u20134 l Wasser und unges\xFC\xDFter Tee",
+        "T\xE4glich ein Glas Wasser mit Salz",
+        "Mindestens 10.000 Schritte",
+        "Warnsignale kennen und abbrechen, wenn n\xF6tig",
+        "Vier Tage langsam aufbauen"
+      ],
+      addOn: [
+        "Ein bis zwei Entlastungstage vorher",
+        "Kaffee in der Woche davor reduzieren",
+        "Leichte Kraft\xFCbungen gegen Muskelabbau",
+        "Fastentagebuch: Gewicht, Blutdruck, Puls, Befinden"
+      ],
+      optional: [
+        "Ein kleiner schwarzer Espresso am Tag",
+        "Laborkontrolle w\xE4hrend des Fastens bei Risiko",
+        "Essfenster 16:8 zwischen zwei Fastenkuren"
+      ]
+    },
+    start: [
+      {
+        title: "Vorbereitung \xB7 1\u20132 Wochen davor",
+        items: [
+          { id: "v-arzt", text: "\xC4rztliches Gespr\xE4ch: Vorerkrankungen und Medikamente" },
+          { id: "v-labor", text: "Basislabor und Blutdruck als Vorher-Wert" },
+          { id: "v-kaffee", text: "Kaffee schrittweise reduzieren, Alkohol weglassen" },
+          { id: "v-einkauf", text: "Tee, Salz und Zutaten f\xFCrs Fastenbrechen besorgen" },
+          { id: "v-entlastung", text: "1\u20132 Entlastungstage: leicht und pflanzlich" }
+        ]
+      },
+      {
+        title: "Fasten \xB7 Tag 1\u201314",
+        items: [
+          { id: "f-trinken", text: "Jeden Tag 3\u20134 l getrunken" },
+          { id: "f-salz", text: "Jeden Tag ein Glas Wasser mit Salz" },
+          { id: "f-schritte", text: "Jeden Tag mindestens 10.000 Schritte" },
+          { id: "f-messen", text: "Morgens Gewicht, Blutdruck und Puls notiert" },
+          { id: "f-tag4", text: "Die Umstellung (Tag 1\u20134) geschafft" },
+          { id: "f-tag7", text: "Halbzeit (Tag 7) erreicht" },
+          { id: "f-tag14", text: "Tag 14 erreicht \u2013 oder bewusst fr\xFCher gebrochen" }
+        ]
+      },
+      {
+        title: "Aufbau \xB7 danach",
+        items: [
+          { id: "a-tag1", text: "Aufbautag 1: rund 800 kcal, Apfel und Joghurt" },
+          { id: "a-tag4", text: "Aufbautage 2\u20134 langsam gesteigert" },
+          { id: "a-labor", text: "Labor und Blutdruck nachher verglichen" },
+          { id: "a-alltag", text: "Neue Essgewohnheit festgelegt (Gem\xFCse, Eiwei\xDF, wenig Zucker)" }
+        ]
+      }
+    ],
+    labs: [
+      "Natrium, Kalium, Kreatinin",
+      "Harns\xE4ure",
+      "Leberwerte (GOT, GPT, GGT)",
+      "N\xFCchternglukose und HbA1c",
+      "Triglyzeride und LDL-Cholesterin"
+    ],
+    tracking: "Gewicht, Trinkmenge, Schritte, Blutdruck und Puls wie gewohnt eintragen; Laborwerte vorher und nachher unter Labor. Mehr im Magazin \u201EWasserfasten\u201C (iCoach.Me)."
   }
 ];
 var GENETICS_BASICS = {
@@ -44061,7 +44353,8 @@ var DISAGREEMENTS = [
       darm: "keine feste Zahl",
       truebel: "keine feste Zahl; 10\u201320 g nach hartem Training",
       kompass: "eiwei\xDFreich, ohne feste Zahl",
-      augen: "kein Thema"
+      augen: "kein Thema",
+      wasserfasten: "keins w\xE4hrend des Fastens, danach genug"
     }
   },
   {
@@ -44075,7 +44368,8 @@ var DISAGREEMENTS = [
       darm: "Vollkorn, resistente St\xE4rke",
       truebel: "Vollkorn, kaum Hochverarbeitetes",
       kompass: "Vollkorn, wenig mit hohem glyk\xE4mischen Index",
-      augen: "kein Thema"
+      augen: "kein Thema",
+      wasserfasten: "keine im Fasten; danach Gem\xFCse, wenig Zucker"
     }
   },
   {
@@ -44089,7 +44383,8 @@ var DISAGREEMENTS = [
       darm: "3 Mahlzeiten ohne Snacks",
       truebel: "10\u201318 Uhr oder 5:2 testen",
       kompass: "16:8, z. B. 12\u201320 Uhr",
-      augen: "kein Thema"
+      augen: "kein Thema",
+      wasserfasten: "14 Tage nichts, 1\u20132 \xD7 im Jahr"
     }
   }
 ];
