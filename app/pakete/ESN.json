@@ -5,7 +5,7 @@
   "key": "esn",
   "manufacturer": "ESN",
   "title": "ESN – Lebensmittel und Supplements",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "https://www.esn.com",
   "description": "Produkte von ESN laut esn.com. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -1624,7 +1624,10 @@
    "portionName": "Portion",
    "portionAmount": 45.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Milch, Schalenfrüchte (Mandel), Soja. Quelle: https://www.esn.com/products/designer-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519680286"
+   ]
   },
   {
    "id": "6a7c3621-46cb-402c-89e4-33640d3f96a0",
@@ -1642,7 +1645,10 @@
    "portionName": "Portion",
    "portionAmount": 45.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Milch, Soja, Gluten (Gerste). Quelle: https://www.esn.com/products/designer-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519668239"
+   ]
   },
   {
    "id": "13e96d2c-e3f0-4a05-8995-f0d0e9102ee9",
@@ -1732,7 +1738,11 @@
    "portionName": "Portion",
    "portionAmount": 45.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Milch, Schalenfrüchte (Mandel), Soja. Quelle: https://www.esn.com/products/designer-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519378596",
+    "4250519668796"
+   ]
   },
   {
    "id": "e6d157d9-1c7a-481e-899a-79e50b168bff",
@@ -1825,7 +1835,10 @@
    "portionName": "Portion",
    "portionAmount": 45.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Milch, Soja. Quelle: https://www.esn.com/products/designer-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519692302"
+   ]
   },
   {
    "id": "bdda8d05-2642-4873-8325-fa4938e4e94f",
@@ -1843,7 +1856,10 @@
    "portionName": "Portion",
    "portionAmount": 45.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Milch, Soja. Quelle: https://www.esn.com/products/designer-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519682792"
+   ]
   },
   {
    "id": "c213dfca-d05c-4539-9506-a2319dea35ff",
@@ -2523,6 +2539,7 @@
     "4250519652955",
     "4250519658681",
     "4250519660837",
+    "4250519689128",
     "4250519689173",
     "4250519689289"
    ]
@@ -2604,7 +2621,11 @@
     "tryptophan": 1.303,
     "tyrosine": 2.453,
     "valine": 4.6
-   }
+   },
+   "barcodes": [
+    "4250519667546",
+    "4250519668215"
+   ]
   },
   {
    "id": "01a18a2f-b3e0-76b3-9f8a-f4f749bf96af",
@@ -2683,7 +2704,14 @@
     "tryptophan": 1.247,
     "tyrosine": 2.347,
     "valine": 4.4
-   }
+   },
+   "barcodes": [
+    "4250519602073",
+    "4250519647180",
+    "4250519647272",
+    "4250519647456",
+    "4250519665559"
+   ]
   },
   {
    "id": "01a18a2f-b41a-76eb-be28-f4872d83f167",
@@ -2841,6 +2869,7 @@
     "valine": 4.6
    },
    "barcodes": [
+    "4250519647234",
     "4250519647296",
     "4250519660851",
     "4250519667522"
@@ -2963,7 +2992,8 @@
     "valine": 4.8
    },
    "barcodes": [
-    "4250519663593"
+    "4250519663593",
+    "6550060913252"
    ]
   },
   {
@@ -3170,7 +3200,9 @@
    },
    "barcodes": [
     "4250519652894",
-    "4250519665566"
+    "4250519662787",
+    "4250519665566",
+    "4250519667560"
    ]
   },
   {
@@ -3529,7 +3561,8 @@
     "valine": 4.6
    },
    "barcodes": [
-    "4250519661919"
+    "4250519661919",
+    "4250519662794"
    ]
   },
   {
@@ -5281,7 +5314,8 @@
     "valine": 4.83
    },
    "barcodes": [
-    "4250519653747"
+    "4250519653747",
+    "4250519660813"
    ]
   },
   {
@@ -5703,7 +5737,10 @@
     "tryptophan": 1.5,
     "tyrosine": 2.417,
     "valine": 5.25
-   }
+   },
+   "barcodes": [
+    "4250519660332"
+   ]
   },
   {
    "id": "01a18a2f-bc3f-74fd-8ca4-f0d9ecf50796",
@@ -5976,7 +6013,10 @@
     "tryptophan": 1.44,
     "tyrosine": 2.32,
     "valine": 5.04
-   }
+   },
+   "barcodes": [
+    "4250519662060"
+   ]
   },
   {
    "id": "01a18a2f-bcdb-7462-86bb-ec900b5101cc",

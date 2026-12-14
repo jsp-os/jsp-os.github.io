@@ -5,7 +5,7 @@
   "key": "evo",
   "manufacturer": "EVO Sports Fuel",
   "title": "EVO Sports Fuel – Lebensmittel und Supplements",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "https://evosportsfuel.de",
   "description": "Alle Produkte von evosportsfuel.de mit Nährwerttabelle (Stand 25.11.2026), je Sorte ein Eintrag: Proteinpulver, Riegel und Snacks → Lebensmitteldatenbank; Booster, Kreatin, Vitamine, Mineralstoffe und Kapseln → Supplementdatenbank. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -441,7 +441,10 @@
     "tryptophan": 1.125,
     "tyrosine": 2.025,
     "valine": 4.05
-   }
+   },
+   "barcodes": [
+    "4260752812825"
+   ]
   },
   {
    "id": "019a7e2a-317e-75fb-89be-3b10aa898994",
@@ -779,7 +782,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://evosportsfuel.de/products/evobar-proteinriegel-ohne-kollagen?variant=48734191485193 (Stand 25.11.2026), Sorte Coconut Crunch; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260752812269"
+   ]
   },
   {
    "id": "019a87e8-17f4-760b-8474-cbf31f45dc98",
@@ -1656,7 +1662,10 @@
     "tryptophan": 1.215,
     "tyrosine": 2.268,
     "valine": 4.536
-   }
+   },
+   "barcodes": [
+    "4260752811972"
+   ]
   },
   {
    "id": "019ae0f8-c8de-7a43-81ea-f47c5a6e1807",
@@ -1773,7 +1782,10 @@
     "tryptophan": 1.14,
     "tyrosine": 2.052,
     "valine": 4.104
-   }
+   },
+   "barcodes": [
+    "4260752813273"
+   ]
   },
   {
    "id": "019a0193-bd02-765a-84d1-c841458e0839",

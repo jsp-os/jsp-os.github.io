@@ -5,7 +5,7 @@
   "key": "ankerkraut",
   "manufacturer": "Ankerkraut",
   "title": "Ankerkraut – Gewürze, Gewürzmischungen, BBQ-Rubs, Salz, Pfeffer, Curry, Tee …",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "https://www.ankerkraut.de/collections/alle-produkte",
   "description": "Lebensmittel von www.ankerkraut.de (alle Produkte mit Zutaten oder Nährwerten, Stand 10.12.2026) → Lebensmitteldatenbank, je Produkt mit Rubrik und Zutaten. Nährwerte je 100 g laut Produktseite."
  },
@@ -572,7 +572,8 @@
    "category": "Gewürzmischungen",
    "archived": false,
    "barcodes": [
-    "4260347890184"
+    "4260347890184",
+    "4260347891266"
    ]
   },
   {
@@ -4019,7 +4020,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/steaksalz-no1 (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Salz. Gebinde: 80g im Korkenglas; 170g im Streuer. Zutaten: Siedespeisesalz, Zwiebel, Rohrzucker, Knoblauch, Senfmehl, schwarzer Pfeffer, Chilischrot, Paprika edelsüß, Koriandersaat, Petersilie, Basilikum, Rosmarin, Majoran.",
    "category": "Salz",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4062988840104"
+   ]
   },
   {
    "id": "019a27ce-038a-708a-8675-d98c8b14be92",
@@ -6590,7 +6594,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/apfel-joghurt-limette (Stand 10.12.2026); Werte je 100 ml zubereiteter Tee (2,5 g Tee) laut Produktseite. Rubrik: Tee. Gebinde: 100g im Korkenglas. Zutaten: Apfelstücke (75%), Ananaswürfel (Ananas, Zucker), Aroma, Zitronengras.",
    "category": "Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347897886"
+   ]
   },
   {
    "id": "019af3f7-fd21-7df6-834a-ef4ae058fe98",

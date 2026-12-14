@@ -5,7 +5,7 @@
   "key": "foodtastic",
   "manufacturer": "Foodtastic",
   "title": "Foodtastic – Power Cakes, Vital Sirups, Erythrit",
-  "version": "2026.12.13.1",
+  "version": "2026.12.14.1",
   "source": "https://www.foodtastic.shop",
   "description": "Alle Produkte von foodtastic.shop. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten."
  },
@@ -166,7 +166,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.foodtastic.shop/products/foodtastic-power-cake-chocolate-chip (Stand 15.11.2026), Sorte Chip; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260545850041"
+   ]
   },
   {
    "id": "019afb57-74e8-7d47-8adb-9744521b7813",

@@ -5,7 +5,7 @@
   "key": "sinob",
   "manufacturer": "#sinob",
   "title": "#sinob – Lebensmittel und Supplements",
-  "version": "2026.12.13.1",
+  "version": "2026.12.14.1",
   "source": "https://sinob.de",
   "description": "Produkte laut sinob.de, je Sorte ein Eintrag. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -1519,7 +1519,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://sinob.de/products/honest-whey?variant=47624640528665 (Stand 12.11.2026), Sorte Butter-Keeeks; Werte je 100 g. Portion laut Tabelle: Pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260446282712"
+   ]
   },
   {
    "id": "019a1174-6666-79fa-847e-e94667eee00d",
@@ -1555,7 +1558,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://sinob.de/products/honest-whey?variant=55804117254527 (Stand 12.11.2026), Sorte Cocos & Cream; Werte je 100 g. Portion laut Tabelle: Pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260446283047"
+   ]
   },
   {
    "id": "019a3694-c73a-7c04-8aca-8343b1e3cba1",
@@ -1667,7 +1673,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://sinob.de/products/honest-whey?variant=46753497415961 (Stand 12.11.2026), Sorte Milchreis Zimt; Werte je 100 g. Portion laut Tabelle: Pro Portion (30 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260446283122"
+   ]
   },
   {
    "id": "019a595b-3f7e-77a2-8c56-176f3995eda4",

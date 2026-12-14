@@ -5,7 +5,7 @@
   "key": "hsn",
   "manufacturer": "HSN",
   "title": "HSN – Sportnahrung und Gesunde Ernährung",
-  "version": "2026.12.13.1",
+  "version": "2026.12.14.1",
   "source": "https://www.hsnstore.at",
   "description": "Alle Produkte der Rubriken Sportnahrung und Gesunde Ernährung von www.hsnstore.at (Stand 25.11.2026), je Geschmacksrichtung ein Eintrag: Protein, Riegel, Kohlenhydrate und Lebensmittel → Lebensmitteldatenbank; Creatin, Aminosäuren, Vitamine und weitere → Supplementdatenbank. Nur Werte aus den Nährwertangaben der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -9340,7 +9340,10 @@
     "tryptophan": 0.57,
     "tyrosine": 3.315,
     "valine": 3.961
-   }
+   },
+   "barcodes": [
+    "5056329571511"
+   ]
   },
   {
    "id": "019af3ef-ca07-7c93-83c1-d4e538d1040f",
@@ -19127,7 +19130,10 @@
     "tryptophan": 1.283,
     "tyrosine": 2.437,
     "valine": 4.71
-   }
+   },
+   "barcodes": [
+    "5056329531379"
+   ]
   },
   {
    "id": "019ae58d-cc8d-7e90-8c86-bdd0e4a4fbf7",

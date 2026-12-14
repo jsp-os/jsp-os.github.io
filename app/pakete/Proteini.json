@@ -5,7 +5,7 @@
   "key": "proteini-si",
   "manufacturer": "Proteini.si",
   "title": "Proteini.si – Lebensmittel und Supplements (viele Marken)",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "https://www.proteini.si/en/",
   "description": "Protein, Snacks, Sporternährung und Vitamine laut proteini.si, Marke laut Produkt. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -4219,7 +4219,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.proteini.si/en/snacks/snacks/ironmaxx-fitness-pizza-500g (Stand 14.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260426834047"
+   ]
   },
   {
    "id": "019a9f17-0e86-75c2-8618-d6f2d6ee76f6",
@@ -5350,7 +5353,10 @@
    "portionName": "Portion",
    "portionAmount": 50.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/protein-bars/ironmaxx-softbite-12x50g#caramel-chocolate (Stand 14.11.2026), Sorte Caramel - Chocolate; Werte je 100 g. Portion laut Tabelle: 1 bar (50 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648136998"
+   ]
   },
   {
    "id": "019adff1-0a62-7dd3-894f-9431a96c1bb9",
@@ -7471,7 +7477,10 @@
     "tryptophan": 1.225,
     "tyrosine": 2.159,
     "valine": 3.093
-   }
+   },
+   "barcodes": [
+    "8594073170880"
+   ]
   },
   {
    "id": "019afec6-4575-734b-8c53-9abaaa0edc98",
@@ -8649,8 +8658,9 @@
    "saltG": 0.38,
    "portionName": "Portion",
    "portionAmount": 31.0,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/optimum-gold-standard-100-whey-new-2000g#double-rich-chocolate (Stand 14.11.2026), Sorte Double Rich Chocolate; Werte je 100 g. Portion laut Tabelle: 1 scoop (31 g)(%RI).",
-   "archived": false
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/optimum-gold-standard-100-whey-new-2000g#double-rich-chocolate (Stand 14.11.2026), Sorte Double Rich Chocolate; Werte je 100 g. Portion laut Tabelle: 1 scoop (31 g)(%RI). Ergänzt aus Open Food Facts (Code 5060245600507: Stärke 0 g).",
+   "archived": false,
+   "starchG": 0.0
   },
   {
    "id": "019a8147-5c26-7da9-8f4d-4c09bcacd989",
@@ -8937,8 +8947,9 @@
    "saltG": 0.38,
    "portionName": "Portion",
    "portionAmount": 31.0,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/optimum-whey-protein-gold-standard-2270g#double-rich-chocolate (Stand 14.11.2026), Sorte Double Rich Chocolate; Werte je 100 g. Portion laut Tabelle: 1 scoop (31 g)(%RI).",
-   "archived": false
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/optimum-whey-protein-gold-standard-2270g#double-rich-chocolate (Stand 14.11.2026), Sorte Double Rich Chocolate; Werte je 100 g. Portion laut Tabelle: 1 scoop (31 g)(%RI). Ergänzt aus Open Food Facts (Code 5060245600507: Stärke 0 g).",
+   "archived": false,
+   "starchG": 0.0
   },
   {
    "id": "019aa3f2-105b-7428-87a5-aab20b6b6a30",
@@ -10162,7 +10173,10 @@
    "portionName": "Portion",
    "portionAmount": 55.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/protein-bars/proteini-si-protein-bar-24x55g#coconut-milk-chocolate (Stand 14.11.2026), Sorte Coconut Milk Chocolate; Werte je 100 g. Portion laut Tabelle: per bar (55g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "3830059011330"
+   ]
   },
   {
    "id": "019ad196-0449-7a3d-8060-19a252e4a591",
@@ -11168,7 +11182,10 @@
    "portionName": "Portion",
    "portionAmount": 57.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/protein-bars/snickers-hi-protein-low-sugar-white-bar-12x57g (Stand 14.11.2026); Werte je 100 g. Portion laut Tabelle: 57 g (%RI).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5056357916469"
+   ]
   },
   {
    "id": "019a9332-e579-7afe-84fb-981579e7b062",
@@ -13924,7 +13941,10 @@
     "tryptophan": 1.4,
     "tyrosine": 2.0,
     "valine": 4.8
-   }
+   },
+   "barcodes": [
+    "9120107991498"
+   ]
   },
   {
    "id": "019a3ae3-3962-7dda-8cea-20d383c9943e",

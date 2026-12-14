@@ -5,7 +5,7 @@
   "key": "bodylab24",
   "manufacturer": "Bodylab24",
   "title": "Bodylab24-Shop – Lebensmittel und Supplements (viele Marken)",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "https://www.bodylab24.de",
   "description": "Produkte laut bodylab24.de, alle Marken des Shops (u. a. BODYLAB, Scitec Nutrition, Optimum Nutrition, Biotech USA). Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -3568,7 +3568,10 @@
    "portionName": "Portion",
    "portionAmount": 25.0,
    "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 25 g. Natrium aus Salz (0,22 g) berechnet. Verzehr: Mische eine Portion (25 g) Iso Whey Zero mit 200 ml Wasser oder Milch. Allergene: Enthält Soja, Milcherzeugnisse. Kann Spuren von Eier, Erdnüsse, Schalenfrüchte, Sellerie, Fisch, Krebstiere und Schwefeldioxid enthalten.. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Das Nahrungsergänzungsmittel nicht als Ersatz für eine ausgewogene und abwechslungsreiche Ernährung verwenden. Außerhalb der Reichweite von Kindern aufbewahren. Quelle: https://www.bodylab24.de/products/iso-whey-zero-1816g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 25 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5999076264094"
+   ]
   },
   {
    "id": "01a18a2f-a276-7715-b2fb-d1f9ea7876fb",
@@ -9929,7 +9932,10 @@
     "tryptophan": 1.574,
     "tyrosine": 1.944,
     "valine": 3.881
-   }
+   },
+   "barcodes": [
+    "4260495466347"
+   ]
   },
   {
    "id": "01a18a2f-bd9e-7625-beb5-91d6f3d1e0c9",
@@ -10893,8 +10899,9 @@
    "saltG": 0.37,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 30 g. Natrium aus Salz (0,11 g) berechnet. Verzehr: Geben Sie 30 g (1 gehäuften Messlöffel) in 180-240 ml kaltes Wasser und mischen, schütteln oder rühren Sie, bis das Pulver komplett im Wasser gelöst ist. Allergene: Enthält Soja, Milcherzeugnisse. Kann Spuren von Gluten, Eier und Erdnüssen enthalten.. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Das Nahrungsergänzungsmittel nicht als Ersatz für eine ausgewogene und abwechslungsreiche Ernährung verwenden. Außerhalb der Reichweite von Kindern aufbewahren. Quelle: https://www.bodylab24.de/products/100-whey-gold-standard-2040g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 30 g auf 100 g).",
-   "archived": false
+   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 30 g. Natrium aus Salz (0,11 g) berechnet. Verzehr: Geben Sie 30 g (1 gehäuften Messlöffel) in 180-240 ml kaltes Wasser und mischen, schütteln oder rühren Sie, bis das Pulver komplett im Wasser gelöst ist. Allergene: Enthält Soja, Milcherzeugnisse. Kann Spuren von Gluten, Eier und Erdnüssen enthalten.. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Das Nahrungsergänzungsmittel nicht als Ersatz für eine ausgewogene und abwechslungsreiche Ernährung verwenden. Außerhalb der Reichweite von Kindern aufbewahren. Quelle: https://www.bodylab24.de/products/100-whey-gold-standard-2040g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 30 g auf 100 g). Ergänzt aus Open Food Facts (Code 5060245600507: Stärke 0 g).",
+   "archived": false,
+   "starchG": 0.0
   },
   {
    "id": "01a18a2f-c015-7482-9405-656b32f5c20c",
@@ -11235,8 +11242,9 @@
    "saltG": 0.37,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 30 g. Natrium aus Salz (0,11 g) berechnet. Verzehr: Geben Sie 30 g (1 gehäuften Messlöffel) in 180-240 ml kaltes Wasser und mischen, schütteln oder rühren Sie, bis das Pulver komplett im Wasser gelöst ist. Allergene: Enthält Soja, Milcherzeugnisse. Kann Spuren von Gluten, Eier und Erdnüssen enthalten.. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Das Nahrungsergänzungsmittel nicht als Ersatz für eine ausgewogene und abwechslungsreiche Ernährung verwenden. Außerhalb der Reichweite von Kindern aufbewahren. Quelle: https://www.bodylab24.de/products/100-whey-gold-standard-780g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 30 g auf 100 g).",
-   "archived": false
+   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 30 g. Natrium aus Salz (0,11 g) berechnet. Verzehr: Geben Sie 30 g (1 gehäuften Messlöffel) in 180-240 ml kaltes Wasser und mischen, schütteln oder rühren Sie, bis das Pulver komplett im Wasser gelöst ist. Allergene: Enthält Soja, Milcherzeugnisse. Kann Spuren von Gluten, Eier und Erdnüssen enthalten.. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Das Nahrungsergänzungsmittel nicht als Ersatz für eine ausgewogene und abwechslungsreiche Ernährung verwenden. Außerhalb der Reichweite von Kindern aufbewahren. Quelle: https://www.bodylab24.de/products/100-whey-gold-standard-780g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 30 g auf 100 g). Ergänzt aus Open Food Facts (Code 5060245600507: Stärke 0 g).",
+   "archived": false,
+   "starchG": 0.0
   },
   {
    "id": "01a18a2f-c23e-74e1-b9b3-d5e0d32e1d3a",
@@ -11474,7 +11482,10 @@
     "tryptophan": 0.962,
     "tyrosine": 1.786,
     "valine": 3.16
-   }
+   },
+   "barcodes": [
+    "4260492040120"
+   ]
   },
   {
    "id": "01a18a2f-c365-769c-a192-6009edbd373c",
@@ -11914,7 +11925,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Hafer. Kann Spuren von Krebstieren, Eiern, Fischen, Erdnüssen, Schalenfrüchten, Soja, Milch, Sulphite und Lupinen enthalten.. Quelle: https://www.bodylab24.de/products/prime-crunchy-vegan-bar-12x60g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262410837171"
+   ]
   },
   {
    "id": "ef4734ce-1127-4a67-82e8-3bc829d48889",
@@ -14968,7 +14982,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Soja. Kann Spuren von Milch und Ei enthalten.. Quelle: https://www.bodylab24.de/products/whey-protein-shake-420g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006643010792"
+   ]
   },
   {
    "id": "9a34c76d-4232-4622-a75f-36c237b97a8d",
@@ -15040,7 +15057,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g laut Bodylab24. Allergene: Enthält Soja, Milcherzeugnisse. Kann Spuren von Gluten, Nüssen, Erdnüssen, Schalenfrüchten, Ei enthalten.. Quelle: https://www.bodylab24.de/products/whey-crisp-bar-25x50g (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250031353712"
+   ]
   },
   {
    "id": "fb48eaf1-2e91-401b-9f26-3ead3b7a8386",

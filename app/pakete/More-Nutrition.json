@@ -5,7 +5,7 @@
   "key": "more-nutrition",
   "manufacturer": "More Nutrition",
   "title": "More Nutrition – Lebensmittel und Supplements",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "https://www.morenutrition.de",
   "description": "Produkte von More Nutrition laut morenutrition.de. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -1006,7 +1006,10 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 3 g Pulver (ein Löffel, innenliegend) mit 300 g Quark oder anderen fermentierten Milcherzeugnissen, wie Joghurt/Skyr, oder Dessertspeisen mischen. Auch zum Aromatisieren und Süßen von Getränken geeignet. *Eine Portion (3 g) Pulver hat die Süßkraft von 50 g Zucker und spart somit 49,4 g Zucker. Quelle: https://morenutrition.de/products/chunky-flavour (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260644044426"
+   ]
   },
   {
    "id": "55634475-313e-5d08-be67-6213883bd0ba",
@@ -1326,6 +1329,7 @@
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 3 g Pulver (ein Löffel, innenliegend) mit 300 g Quark oder anderen fermentierten Milcherzeugnissen, wie Joghurt/Skyr, oder Dessertspeisen mischen. Auch zum Aromatisieren und Süßen von Getränken geeignet. *Eine Portion (3 g) Pulver hat die Süßkraft von 50 g Zucker und spart somit 49,4 g Zucker. Quelle: https://morenutrition.de/products/chunky-flavour (Stand 02.11.2026).",
    "archived": false,
    "barcodes": [
+    "4255719302457",
     "4260644048844"
    ]
   },
@@ -1466,7 +1470,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Portion (15 g) aus dem Verhältnis der Shopwerte je Portion und je 100 g abgeleitet. Verzehrempfehlung Je nach Bedarf. Quelle: https://morenutrition.de/products/light-gourmet-sauce (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719306837"
+   ]
   },
   {
    "id": "361777f3-1c08-5b26-ab88-e75653d6b04b",
@@ -1556,7 +1563,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Portion (15 g) aus dem Verhältnis der Shopwerte je Portion und je 100 g abgeleitet. Verzehrempfehlung Je nach Bedarf. Quelle: https://morenutrition.de/products/light-gourmet-sauce (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719304949"
+   ]
   },
   {
    "id": "f2544045-f839-5f74-b3a0-ecfba78f851e",
@@ -1574,7 +1584,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Portion (15 g) aus dem Verhältnis der Shopwerte je Portion und je 100 g abgeleitet. Verzehrempfehlung Je nach Bedarf. Quelle: https://morenutrition.de/products/light-gourmet-sauce (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719309258"
+   ]
   },
   {
    "id": "1836716b-8346-5848-8877-2bd4764b4f9f",
@@ -1718,7 +1731,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Portion (15 g) aus dem Verhältnis der Shopwerte je Portion und je 100 g abgeleitet. Verzehrempfehlung Je nach Bedarf. „<“-Angaben als Obergrenze übernommen: davon Zucker. Quelle: https://morenutrition.de/products/light-gourmet-sauce (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260644047779"
+   ]
   },
   {
    "id": "1aaa847c-beb3-56eb-bc71-b9c18729d87d",
@@ -2012,7 +2028,10 @@
     "tryptophan": 1.36,
     "tyrosine": 2.16,
     "valine": 4.64
-   }
+   },
+   "barcodes": [
+    "4255719309180"
+   ]
   },
   {
    "id": "ea4841cf-713a-54ac-b9e9-dedde08c155f",
@@ -2281,7 +2300,10 @@
     "tryptophan": 1.309,
     "tyrosine": 2.079,
     "valine": 4.466
-   }
+   },
+   "barcodes": [
+    "4255719305717"
+   ]
   },
   {
    "id": "eee320d1-80ad-5892-b650-215287997d1d",
@@ -3364,7 +3386,10 @@
    "portionName": "Portion",
    "portionAmount": 62.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Zubereitung: 1. Für eine Portion, 62 g Protein Porridge (1 Sachet) mit 200 ml kochendem Wasser übergießen und mit dem Schneebesen verrühren.2. 5 Minuten abgedeckt quellen lassen und anschließend verzehren. Weitere Angaben je 100 g: Glucomannan 1,62 g. Quelle: https://morenutrition.de/products/more-protein-porridge (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719312081"
+   ]
   },
   {
    "id": "82fbcef2-0a9b-5e10-8324-7e3f8e980dca",
@@ -3872,7 +3897,10 @@
     "tryptophan": 0.704,
     "tyrosine": 2.432,
     "valine": 3.712
-   }
+   },
+   "barcodes": [
+    "4255719317833"
+   ]
   },
   {
    "id": "2872256e-2608-52e4-a8ed-6159968032fd",
@@ -5440,7 +5468,10 @@
    "portionName": "Wrap",
    "portionAmount": 62.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Zubereitungshinweis: Die Packung gut knicken, um die Wraps voneinander zu lösen. In der Mikrowelle bei 600 Watt für ca.30 Sekunden aufwärmen oder in einer heißen Pfanne von jeder Seite für 10-30 Sekunden, bis zum gewünschten Bräunungsgrad, erhitzen. Quelle: https://morenutrition.de/products/protein-wrap (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260446281142"
+   ]
   },
   {
    "id": "1176121a-3d4b-5c9b-bea5-144731d8c7bb",

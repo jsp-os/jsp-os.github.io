@@ -15314,6 +15314,48 @@ function hrtDuplicateHint(dupes) {
   };
 }
 
+// src/domain/dataReview.ts
+var PAIN_LOOKBACK_DAYS = 14;
+var LEG = /\bbein|\bleg|legcurl|legpress|quad|squat|kniebeug|lunge|ausfall|hack|step/i;
+var REGION_EXERCISES = {
+  R\u00FCcken: /rücken|kreuzheben|deadlift|rudern|\brow|latzug|\blat\b|pulldown|pull-?up|klimm|hyperext|\bback|good ?morning|kniebeug|squat|beinpresse|leg ?press|leg ?curl|beinbeuger|hip ?thrust|glute|booty|gesäß|kickback|abduk|adduk|pullover|shrug|t-?bar/i,
+  Nacken: /shrug|nacken|\bneck|schulterdrück|shoulder ?press|military|face ?pull|upright|aufrecht/i,
+  Schulter: /schulter|shoulder|press|drück|\bbank|bench|dips|\bfly|butterfly|lateral|seitheben|frontheben|raise|pull|\bzug|latzug|rudern|\brow|face/i,
+  Ellbogen: /curl|bizeps|biceps|trizeps|triceps|extension|press|drück|dips|pushdown|pull|\bzug|latzug|rudern|\brow|chin|unterarm|forearm|grip/i,
+  Handgelenk: /unterarm|forearm|wrist|handgelenk|grip|griff|curl|pronation|supination|squeeze|farmer|press|drück|\bbank|bench/i,
+  Hand: /grip|griff|squeeze|\bhand|finger|farmer|unterarm|forearm/i,
+  Unterarm: /unterarm|forearm|wrist|handgelenk|grip|griff|curl|pronation|supination|squeeze|farmer|rudern|\brow|\bzug|pull|latzug|klimm|chin|deadlift|kreuzheben|shrug/i,
+  Bizeps: /curl|bizeps|biceps|rudern|\brow|\bzug|latzug|pull|chin|klimm/i,
+  Trizeps: /trizeps|triceps|extension|pushdown|dips|press|drück|\bbank|bench|kickback/i,
+  Brust: /brust|chest|bench|\bbank|press|drück|\bfly|butterfly|dips|push/i,
+  Bauch: /bauch|abdom|crunch|sit-?up|plank|core|leg ?raise|beinheben/i,
+  Ges\u00E4\u00DF: /gesäß|glute|booty|\bhip|hüft|kickback|abduk|squat|kniebeug|leg ?press|beinpresse|lunge|ausfall|deadlift|kreuzheben/i,
+  H\u00FCfte: /hüft|\bhip|abduk|adduk|glute|booty|squat|kniebeug|lunge|ausfall|leg ?press|beinpresse|deadlift|kreuzheben|leg ?curl|beinbeuger/i,
+  Oberschenkel: LEG,
+  Knie: LEG,
+  Wade: /wade|waden|calf|calves|\btoe|zehen/i,
+  Sprunggelenk: /wade|waden|calf|calves|squat|kniebeug|lunge|ausfall|jump|sprung|step/i,
+  Achillessehne: /wade|waden|calf|calves|jump|sprung|step/i,
+  Fu\u00DF: /wade|waden|calf|calves|squat|kniebeug|lunge|ausfall|jump|sprung|step/i
+};
+var regionInvolved = (region, exerciseName) => REGION_EXERCISES[region]?.test(exerciseName) ?? false;
+function painRegionsFor(exerciseName, date, pain) {
+  const from = shiftDays(date, -PAIN_LOOKBACK_DAYS);
+  const name = exerciseName.trim().toLowerCase();
+  const out = [];
+  for (const p of pain) {
+    if (p.date < from || p.date > date) continue;
+    const same3 = Boolean(p.exercise) && p.exercise?.trim().toLowerCase() === name;
+    const region = p.region ?? (same3 ? "Schmerz" : null);
+    if (!region) continue;
+    if (same3 || regionInvolved(region, exerciseName)) {
+      if (!out.includes(region)) out.push(region);
+    }
+  }
+  return out;
+}
+var painQuestion = (regions) => regions.length === 1 && regions[0] === "Schmerz" ? "Wegen Schmerzen bewusst reduziert?" : `Wegen Schmerzen (${regions.filter((r2) => r2 !== "Schmerz").join(", ")}) bewusst reduziert?`;
+
 // src/domain/weeklyAnalysis.ts
 var MIN_VALUES = 3;
 var HRV_DROP = 0.2;
@@ -15523,7 +15565,7 @@ function sessions(setLog) {
   for (const e of out) e.sets.sort((a2, b) => a2.setIndex - b.setIndex);
   return out;
 }
-function trainingIssues(setLog, workouts, week) {
+function trainingIssues(setLog, workouts, week, pain = []) {
   const issues = [];
   const all = sessions(setLog.filter((s) => s.exerciseCategory !== "cardio"));
   const lastByExercise = /* @__PURE__ */ new Map();
@@ -15540,9 +15582,11 @@ function trainingIssues(setLog, workouts, week) {
       if (previous && now !== null && before !== null) {
         const change2 = relativeChange(now, before);
         if (change2 !== null && Math.abs(change2) > 0.2) {
+          const regions = change2 < 0 ? painRegionsFor(s.exerciseName, s.date, pain) : [];
           hints.push({
             key: `${s.workoutId}.${s.exerciseId}.jump`,
-            text: `${s.exerciseName}: h\xF6chstes Arbeitsgewicht ${formatNumber(now, 1)} kg nach ${formatNumber(before, 1)} kg am ${formatDate(previous.date)} (${formatSigned(change2 * 100, 0)} %).`
+            text: `${s.exerciseName}: h\xF6chstes Arbeitsgewicht ${formatNumber(now, 1)} kg nach ${formatNumber(before, 1)} kg am ${formatDate(previous.date)} (${formatSigned(change2 * 100, 0)} %).`,
+            ...regions.length ? { question: painQuestion(regions) } : {}
           });
         }
       }
@@ -15552,7 +15596,8 @@ function trainingIssues(setLog, workouts, week) {
           date: s.date,
           area: "Training",
           text: h.text,
-          ref: { kind: "workout", id: s.workoutId, date: s.date }
+          ref: { kind: "workout", id: s.workoutId, date: s.date },
+          ...h.question ? { question: h.question } : {}
         });
     }
     lastByExercise.set(s.exerciseId, s);
@@ -15641,7 +15686,7 @@ function measurementIssues(measurements, categoryOf, week) {
 }
 function dataCheck(input) {
   return [
-    ...trainingIssues(input.setLog, input.workouts, input.week),
+    ...trainingIssues(input.setLog, input.workouts, input.week, input.pain ?? []),
     ...measurementIssues(input.measurements, input.categoryOf, input.week),
     ...input.hrt ? hrtIssues(input.hrt, input.week) : []
   ].sort((a2, b) => a2.date.localeCompare(b.date));
@@ -31183,6 +31228,231 @@ function emptyText(mode) {
     default:
       return "Keine S\xE4tze in dieser Ansicht.";
   }
+}
+
+// src/domain/painNotes.ts
+var painNotes_exports = {};
+__export(painNotes_exports, {
+  DATED_NOTE_TABLES: () => DATED_NOTE_TABLES,
+  PAIN_MAX: () => PAIN_MAX,
+  PAIN_MIN: () => PAIN_MIN,
+  PAIN_STRONG_MIN: () => PAIN_STRONG_MIN,
+  findPain: () => findPain,
+  noteSourcesFromTables: () => noteSourcesFromTables,
+  painEntries: () => painEntries,
+  painLevelText: () => painLevelText,
+  painPrompt: () => painPrompt,
+  painSourcesOf: () => painSourcesOf,
+  withPainLevel: () => withPainLevel
+});
+var PAIN_MIN = 1;
+var PAIN_MAX = 10;
+var PAIN_STRONG_MIN = 5;
+var TERMS3 = [
+  /schmerz\w*/i,
+  /\bweh\s?getan\b|\bwehgetan\b|\bweh\s?tun\b|\bwehtun\b|\bweh\b/i,
+  /verletz\w*/i,
+  /\bzerrung\w*|\bgezerrt\b/i,
+  /\bstechen\w*|\bsticht\b/i,
+  /\bpain\w*/i,
+  /\bhurt\w*/i,
+  /\bach(?:e|es|ed|ing)\b/i,
+  /\binjur\w*/i,
+  /\bstrained\b|\bsprain\w*/i
+];
+var FREE = /schmerzfrei\w*|schmerzlos\w*|beschwerdefrei\w*|pain[- ]?free|painless|unverletzt/i;
+var NEG_BEFORE = /(?:^|[\s,(])(?:kein|keine|keinen|keinem|keiner|keinerlei|ohne|nicht|nie|niemals|no|not|without|never|kaum)$|n't$/i;
+var GONE_AFTER = /^(?:\S+\s+){0,2}(?:weg|vorbei|abgeklungen|verschwunden|gone)\b/i;
+var STRONG = /\b(?:stark\w*|massiv\w*|hart\w*|intensiv\w*|strong\w*|severe\w*|massive\w*|hard|intense\w*)\b/i;
+var REST = /\bruheschmerz\w*|\bin ruhe\b|\bnachts?\b|\bim liegen\b|\bim sitzen\b|\bbeim schlafen\b|\bat rest\b|\bat night\b|\bresting\b|\bwhile sleeping\b/i;
+var UNIT_AFTER = /^\s*(?:kg|x|×|wdh\w*|wh\b|tag\w*|woche\w*|min\w*|sek\w*|s\b|sätz\w*|satz\b|reps?\b|days?\b|weeks?\b|sets?\b|mal\b|h\b|uhr\b|°|%|cm|mm|jahr\w*|monat\w*|,\d|\.\d)/i;
+var REGIONS = [
+  { region: "Achillessehne", test: /achilles\w*/i },
+  { region: "Sprunggelenk", test: /sprunggelenk\w*|knöchel\w*|\bankle\w*/i },
+  { region: "Knie", test: /\bknie\w*|\bknee\w*|patella\w*/i },
+  { region: "H\xFCfte", test: /\bhüft\w*|\bhip\b|\bhips\b|\bleiste\w*|\bgroin\b/i },
+  {
+    region: "R\xFCcken",
+    test: /rücken\w*|\bkreuz\b|\blws\b|\bbws\b|lendenwirbel\w*|bandscheibe\w*|ischias\w*|\bback\b|\bspine\b/i
+  },
+  { region: "Nacken", test: /\bnacken\w*|\bneck\b|\bhws\b/i },
+  { region: "Schulter", test: /schulter\w*|\bshoulder\w*|rotatorenmanschette\w*/i },
+  { region: "Ellbogen", test: /ell(?:en)?bogen\w*|\belbow\w*/i },
+  { region: "Handgelenk", test: /handgelenk\w*|\bwrist\w*/i },
+  { region: "Hand", test: /\bhand\b|\bhände\w*|\bfinger\w*|\bdaumen\w*|\bthumb\w*/i },
+  { region: "Unterarm", test: /unterarm\w*|\bforearm\w*/i },
+  { region: "Bizeps", test: /bizeps\w*|\bbiceps\w*/i },
+  { region: "Trizeps", test: /trizeps\w*|\btriceps\w*/i },
+  { region: "Brust", test: /\bbrust\w*|\bchest\b|\bpec\w*/i },
+  { region: "Bauch", test: /\bbauch\w*|\babdom\w*/i },
+  { region: "Ges\xE4\xDF", test: /gesäß\w*|\bglute\w*|\bpo\b/i },
+  {
+    region: "Oberschenkel",
+    test: /oberschenkel\w*|quadrizeps\w*|\bquad\w*|beinbeuger\w*|hamstring\w*|adduktor\w*/i
+  },
+  { region: "Wade", test: /\bwade\w*|\bcalf\b|\bcalves\b|schienbein\w*|\bshin\w*/i },
+  { region: "Fu\xDF", test: /\bfuß\w*|\bfüße\w*|\bferse\w*|\bfoot\b|\bfeet\b|\bheel\w*/i },
+  { region: "Kopf", test: /\bkopf\w*|\bhead\w*|migräne\w*/i }
+];
+function levelIn(clause, at) {
+  const ok = (n3) => Number.isInteger(n3) && n3 >= 0 && n3 <= PAIN_MAX ? n3 : null;
+  const scale2 = /(\d{1,2})\s*(?:\/|von|out of|of)\s*10\b/i.exec(clause);
+  if (scale2) return ok(Number(scale2[1]));
+  const named = /\b(?:stufe|level|skala|scale|vas|nrs)\s*:?\s*(\d{1,2})\b/i.exec(clause);
+  if (named) return ok(Number(named[1]));
+  const rest = clause.slice(at);
+  const direct = /^\s*[:=]?\s*(\d{1,2})(?!\d)/.exec(rest);
+  if (direct && !UNIT_AFTER.test(rest.slice(direct[0].length))) return ok(Number(direct[1]));
+  return null;
+}
+function sideIn(clause) {
+  if (/\bbeidseit\w*|\bbeide[rn]?\b|\bboth\b/i.test(clause)) return "beidseitig";
+  const left = /\blink\w*|\bleft\b|\bli\.?(?=\s|$)/i.test(clause);
+  const right = /\brecht[es]{0,2}n?\b|\brechts\b|\bright\b|\bre\.?(?=\s|$)/i.test(clause);
+  if (left && right) return "beidseitig";
+  return left ? "links" : right ? "rechts" : null;
+}
+var regionIn = (text3) => REGIONS.find((r2) => r2.test.test(text3))?.region ?? null;
+function findPain(text3) {
+  if (!text3) return [];
+  const out = [];
+  for (const raw of text3.split(/[.;!?\n]+|\s[–—-]\s|\baber\b|\bbut\b/i)) {
+    const clause = raw.trim();
+    if (!clause) continue;
+    if (FREE.test(clause)) continue;
+    let found = null;
+    for (const term of TERMS3) {
+      const m = term.exec(clause);
+      if (m && (!found || m.index < found.index)) found = m;
+    }
+    if (!found) continue;
+    const before = clause.slice(0, found.index).trimEnd();
+    const lastWords = before.split(/\s+/).slice(-3);
+    if (lastWords.some((_, i) => NEG_BEFORE.test(lastWords.slice(0, i + 1).join(" ")))) continue;
+    const after = clause.slice(found.index + found[0].length).trimStart();
+    if (GONE_AFTER.test(after)) continue;
+    const level = levelIn(clause, found.index + found[0].length);
+    if (level === 0) continue;
+    const strong = STRONG.test(clause);
+    out.push({
+      term: found[0],
+      level,
+      strong,
+      effective: level ?? (strong ? PAIN_STRONG_MIN : null),
+      region: regionIn(clause) ?? regionIn(text3),
+      side: sideIn(clause),
+      rest: REST.test(clause),
+      clause
+    });
+  }
+  return out;
+}
+function painPrompt(text3) {
+  const list3 = findPain(text3);
+  const open = list3.find((m) => m.level === null);
+  if (!open || list3.some((m) => m.level !== null)) return null;
+  return { term: open.term, min: open.strong ? PAIN_STRONG_MIN : PAIN_MIN };
+}
+var painLevelText = (level) => `Schmerz ${level}/10`;
+function withPainLevel(text3, level) {
+  const n3 = Math.min(PAIN_MAX, Math.max(PAIN_MIN, Math.round(level)));
+  const base = text3.trimEnd();
+  return base ? `${base} \u2013 ${painLevelText(n3)}` : painLevelText(n3);
+}
+function painEntries(notes) {
+  const out = [];
+  for (const n3 of notes) {
+    const list3 = findPain(n3.text);
+    if (!list3.length) continue;
+    const top = [...list3].sort((a2, b) => (b.effective ?? 0) - (a2.effective ?? 0))[0];
+    if (!top) continue;
+    out.push({
+      date: n3.date,
+      source: n3.source,
+      exercise: n3.exercise ?? null,
+      region: top.region ?? list3.find((m) => m.region)?.region ?? null,
+      // Seite und „in Ruhe“ können in einem anderen Satzteil stehen als die Stufe („… – Schmerz 6/10“)
+      side: top.side ?? list3.find((m) => m.side)?.side ?? null,
+      level: top.level,
+      effective: top.effective,
+      atRest: n3.atRest === true || list3.some((m) => m.rest),
+      text: (n3.text ?? "").trim()
+    });
+  }
+  return out.sort((a2, b) => a2.date.localeCompare(b.date));
+}
+var DATED_NOTE_TABLES = [
+  ["sleep_log", "notes", "Sleep", true],
+  ["sleep_nap", "notes", "Nickerchen", true],
+  ["recovery_log", "notes", "Recovery", false],
+  ["training_day_status", "notes", "Tagesstatus", false],
+  ["grip_strength_measurement", "notes", "Griffkraft", false],
+  ["neat_day", "notes", "Alltagsbewegung", false],
+  ["meal", "notes", "Mahlzeit", false],
+  ["nutrition_day_entry", "notes", "Ern\xE4hrung", false],
+  ["supplement_intake", "notes", "Supplements", false],
+  ["hrt_entry", "notes", "HRT", false],
+  ["protocol_entry", "notes", "Protokoll", false],
+  ["glucose_reading", "notes", "Glukose", false],
+  ["lab_draw", "notes", "Labor", false],
+  ["checkin_photo", "notes", "Check-in", false],
+  ["lifestyle_note", "text", "Lebensstil-Notiz", false],
+  ["lifetime_record", "notes", "Lebenszeit-Eintrag", false]
+];
+function noteSourcesFromTables(tables, from, to) {
+  const out = [];
+  const str6 = (v) => typeof v === "string" ? v : "";
+  const rows3 = (name) => tables[name] ?? [];
+  const add = (date, source, text3, more = {}) => {
+    const t = text3.trim();
+    if (t && date >= from && date <= to) out.push({ date, source, text: t, ...more });
+  };
+  for (const [table2, column, label, atRest] of DATED_NOTE_TABLES)
+    for (const r2 of rows3(table2)) add(str6(r2.date), label, str6(r2[column]), atRest ? { atRest } : {});
+  const metrics = new Map(rows3("body_metric").map((m) => [str6(m.id), str6(m.name)]));
+  for (const r2 of rows3("body_measurement"))
+    add(str6(r2.date), `K\xF6rperwert: ${metrics.get(str6(r2.metric_id)) ?? ""}`.trim(), str6(r2.notes));
+  const draws = new Map(rows3("lab_draw").map((d) => [str6(d.id), str6(d.date)]));
+  for (const r2 of rows3("lab_result")) add(draws.get(str6(r2.draw_id)) ?? "", "Labor", str6(r2.notes));
+  const workouts = new Map(rows3("workout").map((w) => [str6(w.id), w]));
+  for (const w of workouts.values()) add(str6(w.date), `Training: ${str6(w.title)}`, str6(w.notes));
+  const exercises = new Map(rows3("exercise").map((e) => [str6(e.id), e]));
+  const wex = new Map(rows3("workout_exercise").map((x) => [str6(x.id), x]));
+  const exerciseNote = (x, text3) => {
+    const w = x ? workouts.get(str6(x.workout_id)) : void 0;
+    const e = x ? exercises.get(str6(x.exercise_id)) : void 0;
+    if (!w || !e) return;
+    const name = str6(e.name);
+    const kind = str6(e.category) === "cardio" ? "Cardio" : "Training";
+    add(str6(w.date), `${kind}: ${name}`, text3, { exercise: name });
+  };
+  for (const x of wex.values()) exerciseNote(x, str6(x.notes));
+  for (const s of rows3("workout_set"))
+    exerciseNote(wex.get(str6(s.workout_exercise_id)), str6(s.notes));
+  return out.sort((a2, b) => a2.date.localeCompare(b.date) || a2.source.localeCompare(b.source));
+}
+function painSourcesOf(inp) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  const add = (n3) => {
+    const key = `${n3.date}|${n3.source}|${n3.text ?? ""}`;
+    if (!n3.text || seen.has(key)) return;
+    seen.add(key);
+    out.push(n3);
+  };
+  for (const s of inp.setLog)
+    add({
+      date: s.date,
+      source: `${s.exerciseCategory === "cardio" ? "Cardio" : "Training"}: ${s.exerciseName}`,
+      text: s.notes,
+      exercise: s.exerciseName
+    });
+  for (const s of inp.sleep) add({ date: s.date, source: "Sleep", text: s.notes, atRest: true });
+  for (const r2 of inp.recovery) add({ date: r2.date, source: "Recovery", text: r2.notes });
+  for (const b of inp.measurements)
+    add({ date: b.date, source: `K\xF6rperwert: ${b.metricName}`, text: b.notes });
+  for (const g2 of inp.grip ?? []) add({ date: g2.date, source: "Griffkraft", text: g2.notes });
+  return out;
 }
 
 // src/domain/weeklyReport.ts
@@ -58016,231 +58286,6 @@ function hitsFor(hits, place) {
     const display = h.rule.display ?? "";
     return display.includes(place) || display === "alle";
   });
-}
-
-// src/domain/painNotes.ts
-var painNotes_exports = {};
-__export(painNotes_exports, {
-  DATED_NOTE_TABLES: () => DATED_NOTE_TABLES,
-  PAIN_MAX: () => PAIN_MAX,
-  PAIN_MIN: () => PAIN_MIN,
-  PAIN_STRONG_MIN: () => PAIN_STRONG_MIN,
-  findPain: () => findPain,
-  noteSourcesFromTables: () => noteSourcesFromTables,
-  painEntries: () => painEntries,
-  painLevelText: () => painLevelText,
-  painPrompt: () => painPrompt,
-  painSourcesOf: () => painSourcesOf,
-  withPainLevel: () => withPainLevel
-});
-var PAIN_MIN = 1;
-var PAIN_MAX = 10;
-var PAIN_STRONG_MIN = 5;
-var TERMS3 = [
-  /schmerz\w*/i,
-  /\bweh\s?getan\b|\bwehgetan\b|\bweh\s?tun\b|\bwehtun\b|\bweh\b/i,
-  /verletz\w*/i,
-  /\bzerrung\w*|\bgezerrt\b/i,
-  /\bstechen\w*|\bsticht\b/i,
-  /\bpain\w*/i,
-  /\bhurt\w*/i,
-  /\bach(?:e|es|ed|ing)\b/i,
-  /\binjur\w*/i,
-  /\bstrained\b|\bsprain\w*/i
-];
-var FREE = /schmerzfrei\w*|schmerzlos\w*|beschwerdefrei\w*|pain[- ]?free|painless|unverletzt/i;
-var NEG_BEFORE = /(?:^|[\s,(])(?:kein|keine|keinen|keinem|keiner|keinerlei|ohne|nicht|nie|niemals|no|not|without|never|kaum)$|n't$/i;
-var GONE_AFTER = /^(?:\S+\s+){0,2}(?:weg|vorbei|abgeklungen|verschwunden|gone)\b/i;
-var STRONG = /\b(?:stark\w*|massiv\w*|hart\w*|intensiv\w*|strong\w*|severe\w*|massive\w*|hard|intense\w*)\b/i;
-var REST = /\bruheschmerz\w*|\bin ruhe\b|\bnachts?\b|\bim liegen\b|\bim sitzen\b|\bbeim schlafen\b|\bat rest\b|\bat night\b|\bresting\b|\bwhile sleeping\b/i;
-var UNIT_AFTER = /^\s*(?:kg|x|×|wdh\w*|wh\b|tag\w*|woche\w*|min\w*|sek\w*|s\b|sätz\w*|satz\b|reps?\b|days?\b|weeks?\b|sets?\b|mal\b|h\b|uhr\b|°|%|cm|mm|jahr\w*|monat\w*|,\d|\.\d)/i;
-var REGIONS = [
-  { region: "Achillessehne", test: /achilles\w*/i },
-  { region: "Sprunggelenk", test: /sprunggelenk\w*|knöchel\w*|\bankle\w*/i },
-  { region: "Knie", test: /\bknie\w*|\bknee\w*|patella\w*/i },
-  { region: "H\xFCfte", test: /\bhüft\w*|\bhip\b|\bhips\b|\bleiste\w*|\bgroin\b/i },
-  {
-    region: "R\xFCcken",
-    test: /rücken\w*|\bkreuz\b|\blws\b|\bbws\b|lendenwirbel\w*|bandscheibe\w*|ischias\w*|\bback\b|\bspine\b/i
-  },
-  { region: "Nacken", test: /\bnacken\w*|\bneck\b|\bhws\b/i },
-  { region: "Schulter", test: /schulter\w*|\bshoulder\w*|rotatorenmanschette\w*/i },
-  { region: "Ellbogen", test: /ell(?:en)?bogen\w*|\belbow\w*/i },
-  { region: "Handgelenk", test: /handgelenk\w*|\bwrist\w*/i },
-  { region: "Hand", test: /\bhand\b|\bhände\w*|\bfinger\w*|\bdaumen\w*|\bthumb\w*/i },
-  { region: "Unterarm", test: /unterarm\w*|\bforearm\w*/i },
-  { region: "Bizeps", test: /bizeps\w*|\bbiceps\w*/i },
-  { region: "Trizeps", test: /trizeps\w*|\btriceps\w*/i },
-  { region: "Brust", test: /\bbrust\w*|\bchest\b|\bpec\w*/i },
-  { region: "Bauch", test: /\bbauch\w*|\babdom\w*/i },
-  { region: "Ges\xE4\xDF", test: /gesäß\w*|\bglute\w*|\bpo\b/i },
-  {
-    region: "Oberschenkel",
-    test: /oberschenkel\w*|quadrizeps\w*|\bquad\w*|beinbeuger\w*|hamstring\w*|adduktor\w*/i
-  },
-  { region: "Wade", test: /\bwade\w*|\bcalf\b|\bcalves\b|schienbein\w*|\bshin\w*/i },
-  { region: "Fu\xDF", test: /\bfuß\w*|\bfüße\w*|\bferse\w*|\bfoot\b|\bfeet\b|\bheel\w*/i },
-  { region: "Kopf", test: /\bkopf\w*|\bhead\w*|migräne\w*/i }
-];
-function levelIn(clause, at) {
-  const ok = (n3) => Number.isInteger(n3) && n3 >= 0 && n3 <= PAIN_MAX ? n3 : null;
-  const scale2 = /(\d{1,2})\s*(?:\/|von|out of|of)\s*10\b/i.exec(clause);
-  if (scale2) return ok(Number(scale2[1]));
-  const named = /\b(?:stufe|level|skala|scale|vas|nrs)\s*:?\s*(\d{1,2})\b/i.exec(clause);
-  if (named) return ok(Number(named[1]));
-  const rest = clause.slice(at);
-  const direct = /^\s*[:=]?\s*(\d{1,2})(?!\d)/.exec(rest);
-  if (direct && !UNIT_AFTER.test(rest.slice(direct[0].length))) return ok(Number(direct[1]));
-  return null;
-}
-function sideIn(clause) {
-  if (/\bbeidseit\w*|\bbeide[rn]?\b|\bboth\b/i.test(clause)) return "beidseitig";
-  const left = /\blink\w*|\bleft\b|\bli\.?(?=\s|$)/i.test(clause);
-  const right = /\brecht[es]{0,2}n?\b|\brechts\b|\bright\b|\bre\.?(?=\s|$)/i.test(clause);
-  if (left && right) return "beidseitig";
-  return left ? "links" : right ? "rechts" : null;
-}
-var regionIn = (text3) => REGIONS.find((r2) => r2.test.test(text3))?.region ?? null;
-function findPain(text3) {
-  if (!text3) return [];
-  const out = [];
-  for (const raw of text3.split(/[.;!?\n]+|\s[–—-]\s|\baber\b|\bbut\b/i)) {
-    const clause = raw.trim();
-    if (!clause) continue;
-    if (FREE.test(clause)) continue;
-    let found = null;
-    for (const term of TERMS3) {
-      const m = term.exec(clause);
-      if (m && (!found || m.index < found.index)) found = m;
-    }
-    if (!found) continue;
-    const before = clause.slice(0, found.index).trimEnd();
-    const lastWords = before.split(/\s+/).slice(-3);
-    if (lastWords.some((_, i) => NEG_BEFORE.test(lastWords.slice(0, i + 1).join(" ")))) continue;
-    const after = clause.slice(found.index + found[0].length).trimStart();
-    if (GONE_AFTER.test(after)) continue;
-    const level = levelIn(clause, found.index + found[0].length);
-    if (level === 0) continue;
-    const strong = STRONG.test(clause);
-    out.push({
-      term: found[0],
-      level,
-      strong,
-      effective: level ?? (strong ? PAIN_STRONG_MIN : null),
-      region: regionIn(clause) ?? regionIn(text3),
-      side: sideIn(clause),
-      rest: REST.test(clause),
-      clause
-    });
-  }
-  return out;
-}
-function painPrompt(text3) {
-  const list3 = findPain(text3);
-  const open = list3.find((m) => m.level === null);
-  if (!open || list3.some((m) => m.level !== null)) return null;
-  return { term: open.term, min: open.strong ? PAIN_STRONG_MIN : PAIN_MIN };
-}
-var painLevelText = (level) => `Schmerz ${level}/10`;
-function withPainLevel(text3, level) {
-  const n3 = Math.min(PAIN_MAX, Math.max(PAIN_MIN, Math.round(level)));
-  const base = text3.trimEnd();
-  return base ? `${base} \u2013 ${painLevelText(n3)}` : painLevelText(n3);
-}
-function painEntries(notes) {
-  const out = [];
-  for (const n3 of notes) {
-    const list3 = findPain(n3.text);
-    if (!list3.length) continue;
-    const top = [...list3].sort((a2, b) => (b.effective ?? 0) - (a2.effective ?? 0))[0];
-    if (!top) continue;
-    out.push({
-      date: n3.date,
-      source: n3.source,
-      exercise: n3.exercise ?? null,
-      region: top.region ?? list3.find((m) => m.region)?.region ?? null,
-      // Seite und „in Ruhe“ können in einem anderen Satzteil stehen als die Stufe („… – Schmerz 6/10“)
-      side: top.side ?? list3.find((m) => m.side)?.side ?? null,
-      level: top.level,
-      effective: top.effective,
-      atRest: n3.atRest === true || list3.some((m) => m.rest),
-      text: (n3.text ?? "").trim()
-    });
-  }
-  return out.sort((a2, b) => a2.date.localeCompare(b.date));
-}
-var DATED_NOTE_TABLES = [
-  ["sleep_log", "notes", "Sleep", true],
-  ["sleep_nap", "notes", "Nickerchen", true],
-  ["recovery_log", "notes", "Recovery", false],
-  ["training_day_status", "notes", "Tagesstatus", false],
-  ["grip_strength_measurement", "notes", "Griffkraft", false],
-  ["neat_day", "notes", "Alltagsbewegung", false],
-  ["meal", "notes", "Mahlzeit", false],
-  ["nutrition_day_entry", "notes", "Ern\xE4hrung", false],
-  ["supplement_intake", "notes", "Supplements", false],
-  ["hrt_entry", "notes", "HRT", false],
-  ["protocol_entry", "notes", "Protokoll", false],
-  ["glucose_reading", "notes", "Glukose", false],
-  ["lab_draw", "notes", "Labor", false],
-  ["checkin_photo", "notes", "Check-in", false],
-  ["lifestyle_note", "text", "Lebensstil-Notiz", false],
-  ["lifetime_record", "notes", "Lebenszeit-Eintrag", false]
-];
-function noteSourcesFromTables(tables, from, to) {
-  const out = [];
-  const str6 = (v) => typeof v === "string" ? v : "";
-  const rows3 = (name) => tables[name] ?? [];
-  const add = (date, source, text3, more = {}) => {
-    const t = text3.trim();
-    if (t && date >= from && date <= to) out.push({ date, source, text: t, ...more });
-  };
-  for (const [table2, column, label, atRest] of DATED_NOTE_TABLES)
-    for (const r2 of rows3(table2)) add(str6(r2.date), label, str6(r2[column]), atRest ? { atRest } : {});
-  const metrics = new Map(rows3("body_metric").map((m) => [str6(m.id), str6(m.name)]));
-  for (const r2 of rows3("body_measurement"))
-    add(str6(r2.date), `K\xF6rperwert: ${metrics.get(str6(r2.metric_id)) ?? ""}`.trim(), str6(r2.notes));
-  const draws = new Map(rows3("lab_draw").map((d) => [str6(d.id), str6(d.date)]));
-  for (const r2 of rows3("lab_result")) add(draws.get(str6(r2.draw_id)) ?? "", "Labor", str6(r2.notes));
-  const workouts = new Map(rows3("workout").map((w) => [str6(w.id), w]));
-  for (const w of workouts.values()) add(str6(w.date), `Training: ${str6(w.title)}`, str6(w.notes));
-  const exercises = new Map(rows3("exercise").map((e) => [str6(e.id), e]));
-  const wex = new Map(rows3("workout_exercise").map((x) => [str6(x.id), x]));
-  const exerciseNote = (x, text3) => {
-    const w = x ? workouts.get(str6(x.workout_id)) : void 0;
-    const e = x ? exercises.get(str6(x.exercise_id)) : void 0;
-    if (!w || !e) return;
-    const name = str6(e.name);
-    const kind = str6(e.category) === "cardio" ? "Cardio" : "Training";
-    add(str6(w.date), `${kind}: ${name}`, text3, { exercise: name });
-  };
-  for (const x of wex.values()) exerciseNote(x, str6(x.notes));
-  for (const s of rows3("workout_set"))
-    exerciseNote(wex.get(str6(s.workout_exercise_id)), str6(s.notes));
-  return out.sort((a2, b) => a2.date.localeCompare(b.date) || a2.source.localeCompare(b.source));
-}
-function painSourcesOf(inp) {
-  const out = [];
-  const seen = /* @__PURE__ */ new Set();
-  const add = (n3) => {
-    const key = `${n3.date}|${n3.source}|${n3.text ?? ""}`;
-    if (!n3.text || seen.has(key)) return;
-    seen.add(key);
-    out.push(n3);
-  };
-  for (const s of inp.setLog)
-    add({
-      date: s.date,
-      source: `${s.exerciseCategory === "cardio" ? "Cardio" : "Training"}: ${s.exerciseName}`,
-      text: s.notes,
-      exercise: s.exerciseName
-    });
-  for (const s of inp.sleep) add({ date: s.date, source: "Sleep", text: s.notes, atRest: true });
-  for (const r2 of inp.recovery) add({ date: r2.date, source: "Recovery", text: r2.notes });
-  for (const b of inp.measurements)
-    add({ date: b.date, source: `K\xF6rperwert: ${b.metricName}`, text: b.notes });
-  for (const g2 of inp.grip ?? []) add({ date: g2.date, source: "Griffkraft", text: g2.notes });
-  return out;
 }
 
 // src/domain/trainingRecovery.ts

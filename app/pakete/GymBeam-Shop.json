@@ -5,7 +5,7 @@
   "key": "gymbeam-shop",
   "manufacturer": "GymBeam",
   "title": "GymBeam-Shop – Lebensmittel, Protein und Sportnahrung (viele Marken)",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "https://gymbeam.at",
   "description": "Lebensmittel, Protein und Sportnahrung laut gymbeam.at, alle Marken des Shops (u. a. GymBeam, Olimp, NOW Foods, Optimum Nutrition), je Sorte ein Eintrag. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -8935,7 +8935,10 @@
    "portionName": "Portion",
    "portionAmount": 5.0,
    "notes": "Angaben laut https://gymbeam.at/flavour-powder-gymbeam.html (Stand 05.11.2026), Sorte Strawberry cream; Werte je 100 g. Portion laut Tabelle: Portion (5 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "8586022211324"
+   ]
   },
   {
    "id": "019a75fb-7d49-791f-89d1-f232c030ad68",

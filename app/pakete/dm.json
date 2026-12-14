@@ -5,7 +5,7 @@
   "key": "dm",
   "manufacturer": "dm",
   "title": "dm – Ernährung (Lebensmittel, Getränke, Sportnahrung)",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "https://www.dm.at/ernaehrung",
   "description": "Sortiment der Kategorie Ernährung von www.dm.at (Stand 13.12.2026): Backen, Soßen & Gewürze, Frühstück, Snacks & Süßigkeiten, Sportnahrung, Getränke, Milch & Milchalternativen, Kaffee, Tee & Kakao, Beilagen, Fertiggerichte & Konserven, Tofu & Fleischersatz – dm-Marken (dmBio, Sportness, Mivolis …) und Fremdmarken. Nährwerte je 100 g/ml laut Produktseite → Lebensmitteldatenbank; Nahrungsergänzungsmittel mit Angaben je Portion → Supplementdatenbank. Zutaten, Allergene und Rubrik in den Notizen."
  },
@@ -406,6 +406,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1175800/schaer-cookies-choco-chip-glutenfrei (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Kekse, Waffeln & Cookies. Packung 200 g. Merkmale: Glutenfrei, Vegetarisch. Allergene: enthält Sojabohne; kann Spuren enthalten von Lupine, Milch. Zutaten: Maisstärke, Palmöl, Maismehl, Schokoladentropfen 12% (Zucker, Kakaomasse 33%, Kakaobutter, Emulgator: SOJALECITHIN, natürliches Aroma), Zucker, Maltodextrin, SOJAMEHL, Kokosflocken, modifizierte Tapiokastärke, Backtriebmittel: Ammoniumhydrogencarbonat und Natriumhydrogencarbonat, Salz, natürliches Aroma. Kann Spuren von LUPINEN enthalten.",
    "archived": false,
    "barcodes": [
+    "0048098005491",
     "8008698005491"
    ]
   },
@@ -637,6 +638,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1316316/dmbio-reiswaffeln-mini-kokos-mit-zartbitter (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Kekse, Waffeln & Cookies. Packung 60 g. Merkmale: Vegan, Bio, Glutenfrei, laktosefrei. Herkunft: Hergestellt in den Niederlanden. Zartbitterschokolade aus der EU, Reis und Kokosflocken aus Nicht-EU. Zutaten: 57,4% Zartbitterschokolade* (Rohrzucker*, Kakaomasse*, Kakaobutter*, Emulgator: Lecithin* (SOJA)), 36,6% Vollkornreis*, 6% Kokosflocken*. * aus biologischer Landwirtschaft",
    "archived": false,
    "barcodes": [
+    "4066447562408",
     "4067796161458"
    ]
   },
@@ -658,6 +660,9 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1316317/dmbio-reiswaffeln-mini-schoko-vollmilch (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Kekse, Waffeln & Cookies. Packung 60 g. Merkmale: Bio, Glutenfrei, Vegetarisch. Allergene: enthält Sojabohne; kann Spuren enthalten von Milch, Nüsse, Sesamsamen. Herkunft: Hergestellt in den Niederlanden. Vollmilchschokolade aus der EU und Vollkornreis aus Nicht-EU. Zutaten: 60% Vollmilchschokolade* (Rohrohrzucker*, Kakaobutter*1, 21% VOLLMILCHPULVER*, 13,2% Kakaomasse*1, Emulgator : Lecithine, Vanilleextrakt*), 40% Vollkornreis*. Ergänzt aus Open Food Facts (Code 4067796161472: einfach ungesättigte Fettsäuren 7,48 g, mehrfach ungesättigte Fettsäuren 1,03 g, Stärke 18,51 g).",
    "archived": false,
    "barcodes": [
+    "0097780161472",
+    "4010355392602",
+    "4066447562439",
     "4067796161472"
    ],
    "monoFatG": 7.48,
@@ -1160,8 +1165,8 @@
     "4066447707540",
     "4070765083057"
    ],
-   "monoFatG": 0.97,
-   "polyFatG": 0.92,
+   "monoFatG": null,
+   "polyFatG": null,
    "starchG": 70.01
   },
   {
@@ -1914,6 +1919,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1445885/dmbio-nudeln-dinkel-vollkorn-locken (Stand 13.12.2026); Werte je 100 g. Rubrik Beilagen › Nudeln. Packung 500 g. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Allergene: kann Spuren enthalten von Eier. Herkunft: Deutschland. Zutaten: DINKELWEIZENVOLLKORNMEHL*. *aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4070765018523: Salz 0,01 g).",
    "archived": false,
    "barcodes": [
+    "4010355511485",
     "4070765018523"
    ]
   },
@@ -3656,7 +3662,7 @@
     "4066447855425"
    ],
    "monoFatG": 0.01,
-   "polyFatG": 0.04,
+   "polyFatG": -0.01,
    "starchG": 0.0
   },
   {
@@ -3975,6 +3981,7 @@
    "archived": false,
    "barcodes": [
     "4010355427236",
+    "4058172506208",
     "4066447519662"
    ],
    "monoFatG": 4.82
@@ -4401,8 +4408,8 @@
    "barcodes": [
     "4067796236170"
    ],
-   "monoFatG": 1.32,
-   "polyFatG": 1.77,
+   "monoFatG": null,
+   "polyFatG": null,
    "starchG": 8.77
   },
   {
@@ -5004,7 +5011,7 @@
     "4066447991673"
    ],
    "monoFatG": 0.8,
-   "polyFatG": 2.22
+   "polyFatG": 2.1
   },
   {
    "id": "019aadc1-7575-73c7-8414-de34baa9f64b",
@@ -5024,6 +5031,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1470397/dmbio-nussriegel-kakao-nibs-und-cashew (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Müsliriegel & Fruchtriegel. Packung 40 g. Merkmale: Bio, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Allergene: enthält Kaschunuss; kann Spuren enthalten von Eier, Erdnüsse, Milch, Nüsse, Sesamsamen, Sojabohne, glutenhaltiges Getreide. Herkunft: Deutschland. Zutaten: 63% Datteln* getrocknet, 8% Kakaokernstücke*, 8% CASHEWKERNE*, Apfelsaftkonzentrat*, Kokosfett*, Erdmandelmehl*, 5% stark entölter Kakao*, Meersalz. *aus biologischer Landwirtschaft. Kann Spuren von HASELNÜSSEN und MANDELN enthalten.",
    "archived": false,
    "barcodes": [
+    "4058172390043",
     "4067796041019"
    ]
   },
@@ -5306,7 +5314,7 @@
     "4066447918809",
     "4067796059267"
    ],
-   "monoFatG": 60.0,
+   "monoFatG": 59.7,
    "polyFatG": 25.0
   },
   {
@@ -5648,6 +5656,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1488265/dmbio-schokoriegel-vollmilch-himbeer-joghurt (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Schokolade & Schokoriegel. Packung 37,5 g. Merkmale: Bio, ohne Farbstoffe. Allergene: enthält Milch; kann Spuren enthalten von Nüsse, glutenhaltiges Getreide. Herkunft: Deutschland, Vollmilch-, Magermilch-Joghurt- und Himbeerpulver aus der EU, Kakaomasse und -butter hergestellt mit Kakaobohnen aus Nicht-EU. Zutaten: 50 % VOLLMILCHschokolade* (Rohrohrzucker*, 26% VOLLMILCHPULVER*, Kakaobutter*, Kakaomasse*), 48 % Joghurt-Füllung* (Roh- Rohrzucker*, Palmfett*, MAGERMILCHPULVER*, Kakaobutter*, 9 % MAGERMILCH-JOGHURTPULVER*, SÜSSMOLKENPULVER*), 1,8% Himbeerpulver*. *aus biologischer Landwirtschaft. Kakao: 37% mindestens in der VOLLMILCHschokolade. Kann Spuren von SCHALENFRÜCHTEN und GLUTEN enthalten.",
    "archived": false,
    "barcodes": [
+    "4058172411502",
     "4067796194159"
    ]
   },
@@ -5669,6 +5678,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1488268/dmbio-schokoriegel-vollmilch-espresso-crunch (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Schokolade & Schokoriegel. Packung 37,5 g. Merkmale: Bio, Vegetarisch. Allergene: enthält Milch, glutenhaltiges Getreide; kann Spuren enthalten von Nüsse. Herkunft: Deutschland, Vollmilchpulver und Waffelstücke aus der EU, Espresso-Kaffee aus Nicht-EU, Kakaomasse und -butter hergestellt mit Kakaobohnen aus Nicht-EU. Zutaten: 50 % VOLLMILCHschokolade* (Rohrohrzucker*, 26% VOLLMILCHPULVER*, Kakaobutter*, Kakaomasse*), 47 % Espresso- Milchcreme- Füllung* (Roh-Rohrzucker*, 25 % VOLLMILCHPULVER*, Palmfett*, Kakaobutter*, 3 % Espresso-Kaffee*), 2,5% Waffelbrösel* (WEIZENMEHL*, Emulgator: Lecithine (Sonnenblume)*; Sonnenblumenöl*, Meersalz). *aus biologischer Landwirtschaft. Kakao: 37% mindestens in der VOLLMILCHschokolade. Kann Spuren von SCHALENFRÜCHTEN enthalten.",
    "archived": false,
    "barcodes": [
+    "4058172166778",
     "4067796174359"
    ]
   },
@@ -5800,7 +5810,10 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1488556/dmbio-chili-sin-carne (Stand 13.12.2026); Werte je 100 g. Rubrik Fertiggerichte & Konserven › Suppen & Eintöpfe. Packung 400 g. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Zutaten: 24% Tomatenmark*, Wasser, 18% Kidneybohnen*, Kartoﬀeln*, 5% Tomaten*, Karotten*, 5% Mais*, 4% Paprika* rot, 3% WEIZENERZEUGNIS* (WEIZENGLUTEN*, WEIZEN- VOLLKORNSCHROT*, WEIZENKLEIE*, Meersalz), Zwiebeln*, Gemüsebrühe* (Meersalz, Zwiebeln*, Lauch*, Karotten*, Pastinaken*, Petersilie*, Kurkuma*, Knoblauch*, Muskatnuss*, Liebstock- blatt*, Pfeﬀer*), Traubensaftkonzentrat*, Röstzwiebeln* (Zwiebeln*, Sonnenblumenöl*), Verdickungsmittel: Guarkernmehl*; Salz geräuchert (Meersalz, Buchenholzrauch), Meersalz, Chili*, Knoblauch*, Koriander*, Kreuzkümmel*, Liebstöckel*. *aus biologischer Landwirtschaft",
    "archived": false,
    "barcodes": [
+    "4058172469510",
+    "4058172960260",
     "4066447892482",
+    "4067796062519",
     "4067796067736",
     "4067796067866",
     "4070765101621"
@@ -5928,7 +5941,7 @@
     "4066447717945"
    ],
    "monoFatG": 0.44,
-   "polyFatG": 0.81,
+   "polyFatG": 0.76,
    "starchG": 43.4
   },
   {
@@ -6106,7 +6119,7 @@
    "barcodes": [
     "4066447599466"
    ],
-   "monoFatG": 3.26,
+   "monoFatG": 3.02,
    "polyFatG": 2.08,
    "starchG": 55.36
   },
@@ -6382,6 +6395,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1494147/dmbio-knuspermuesli-kerne-und-saaten-granola (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Müsli & Granola. Packung 500 g. Merkmale: Vegan, Bio. Allergene: enthält glutenhaltiges Getreide; kann Spuren enthalten von Lupine, Nüsse, Sesamsamen, Sojabohne. Herkunft: Österreich, Haferflocken aus der EU. Zutaten: 20% HAFERFLOCKEN*, 15% Sonnenblumenkerne*, 13% Kürbiskerne, Reissirup*, 10% SESAM*, 8% Leinsamen*, 7% Chiasamen (slavia hispanica)*, Kokoschips* getoastet, Sonnenblumenöl*, Kokosraspeln*, Meersalz ; Kann Spuren von Soja und Schalenfrüchten enthalten.Da es sich um ein Naturprodukt handelt, können trotz größter Sorgfalt unvermeidbare Reste von Kern- und Schalenbestandteilen enthalten sein. Ergänzt aus Open Food Facts (Code 4067796194685: einfach ungesättigte Fettsäuren 15 g, mehrfach ungesättigte Fettsäuren 14 g).",
    "archived": false,
    "barcodes": [
+    "4066447265231",
+    "4067796000269",
     "4067796194685"
    ],
    "monoFatG": 15.0,
@@ -7268,6 +7283,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1535202/clif-bar-energieriegel-crunchy-peanut-butter (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 68 g. Merkmale: Vegetarisch. Zutaten: Haferflocken* (21,3 %), Naturreissirup*, Soja-Reiskrispies (Sojaeiweißisolat, Reismehl, Gerstenmalzextrakt), Tapiokasirup*, Rohrzuckersirup*, Erdnussbutter* (6,2 %), Erdnüsse (6,0 %), Erdnussmehl (4,5 % ), Chicorée-Wurzelfaser*, geröstete Sojabohnen*, Sojamehl*, natürliche Aromen, Salz. 70 % biologische Zutaten *Bio",
    "archived": false,
    "barcodes": [
+    "0722252130082",
+    "0722252153302",
     "0722252387530",
     "722252387530"
    ]
@@ -7377,6 +7394,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1535388/dmbio-waffeln-dinkel-frischei (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Kekse, Waffeln & Cookies. Packung 165 g. Merkmale: Bio. Allergene: enthält Eier, Lupine, Milch, glutenhaltiges Getreide; kann Spuren enthalten von Erdnüsse, Nüsse. Zutaten: 32% HÜHNEREI*, Rohrzucker*, Rapsöl*, 22% DINKELMEHL*1, LUPINENMEHL*, MAGERMILCHPULVER*, Meersalz, Emulgator: Lecithine*, Bourbon-Vanilleextrakt*. *aus biologischer Landwirtschaft 1Dinkel ist eine Weizenart Ergänzt aus Open Food Facts (Code 4066447712865: einfach ungesättigte Fettsäuren 14,85 g, mehrfach ungesättigte Fettsäuren 6,98 g).",
    "archived": false,
    "barcodes": [
+    "4010355476678",
+    "4058172182235",
     "4066447231915",
     "4066447712865"
    ],
@@ -7998,6 +8017,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1560411/dmbio-tomatensauce-arrabbiata (Stand 13.12.2026); Werte je 100 ml. Rubrik Soße & Gewürze › Soßen. Packung 350 ml. Merkmale: Vegan, Bio, Glutenfrei, Vegetarisch, laktosefrei. Herkunft: Deutschland, Tomaten aus der EU, Chili aus Nicht-EU. Zutaten: 60% Tomatenmark* einfach konzentriert, 30% Tomaten*, Olivenöl*, 3% Paprika* rot, Meersalz, Petersilie*, Knoblauch*, Chili*, Zitronensaftkonzentrat*. * aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4066447887761: einfach ungesättigte Fettsäuren 1,59 g, mehrfach ungesättigte Fettsäuren 0,75 g, Stärke 0,14 g).",
    "archived": false,
    "barcodes": [
+    "4058172321993",
     "4066447887761"
    ],
    "monoFatG": 1.59,
@@ -8178,6 +8198,7 @@
    "archived": false,
    "barcodes": [
     "4058172944581",
+    "4066447422764",
     "4066447951349"
    ]
   },
@@ -8419,7 +8440,7 @@
    "barcodes": [
     "8008698013113"
    ],
-   "monoFatG": 0.4,
+   "monoFatG": 0.2,
    "polyFatG": 0.4,
    "starchG": 73.23
   },
@@ -8553,6 +8574,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1581771/dmbio-schokoriegel-vollmilch-mit-gepufftem-dinkel (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Schokolade & Schokoriegel. Packung 45 g. Merkmale: Bio. Allergene: enthält Milch, glutenhaltiges Getreide. Zutaten: 79,4% VOLLMILCHSCHOKOLADE (Rohrzucker*, Kakaobutter*, VOLLMILCHPULVER*, Kakaomasse*), 18,6% gepuffter DINKEL*, 2% Reiscrisp (Reismehl*). *aus biologischer Landwirtschaft. Dinkel ist eine WEIZENART. Kann Spuren von Erdnüssen, Soja, Mandeln und Haselnüssen enthalten.",
    "archived": false,
    "barcodes": [
+    "4058172248504",
     "4066447200287"
    ]
   },
@@ -9376,6 +9398,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1601879/dmbio-gemueseaufstrich-tomate-basilikum (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Herzhafte Brotaufstriche. Packung 135 g. Merkmale: Bio, laktosefrei. Herkunft: Deutschland, Tomaten aus der EU/Nicht-EU, Tomatenmark, Zwiebeln und Basilikum aus der EU. Zutaten: 59 % Tomaten*, 14 % Tomatenmark 2 fach konzentriert*, Sonnenblumenkerne*, 5 % Zwiebeln*, Sonnenblumenöl*, 2 % Basilikum*, Maisstärke*, Agavendicksaft*, Meersalz, Zitronensaftkonzentrat*, Knoblauch*, Oregano*, Thymian*, Rosmarin*. *aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4066447892284: einfach ungesättigte Fettsäuren 1,63 g, mehrfach ungesättigte Fettsäuren 4,6 g, Stärke 0 g).",
    "archived": false,
    "barcodes": [
+    "4058172921544",
     "4066447892284"
    ],
    "monoFatG": 1.63,
@@ -9664,7 +9687,7 @@
    "barcodes": [
     "4066447890136"
    ],
-   "monoFatG": 1.6,
+   "monoFatG": 1.5,
    "polyFatG": 0.5
   },
   {
@@ -10017,7 +10040,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1622791/verival-porridge-erdbeer-chia (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Porridge & Frühstücksbrei. Packung 350 g. Merkmale: Bio, ohne Zuckerzusatz. Allergene: enthält Nüsse; kann Spuren enthalten von Sesamsamen, Sojabohne. Herkunft: Herkunft Hafer: EU. Zutaten: ZUTATEN: Vollkorn-Haferschrot* glutenfrei 74%, Datteln* geschnitten (Datteln* 95%, Reismehl*), Apfelwürfel*, MANDELN* gehackt und geröstet, Erdbeeren* 3%, Chiasamen* „Salvia Hispanica\" 3%, Leinsaat* braun. * Aus kontrolliert biologischem Anbau. Ergänzt aus Open Food Facts (Code 9004617066580: Stärke 38,98 g).",
    "archived": false,
    "barcodes": [
-    "9004617066580"
+    "9004617066580",
+    "9004617068126"
    ],
    "starchG": 38.98
   },
@@ -10714,7 +10738,7 @@
     "4066447087277"
    ],
    "monoFatG": 0.25,
-   "polyFatG": 0.81,
+   "polyFatG": 0.65,
    "starchG": 47.69
   },
   {
@@ -11555,6 +11579,7 @@
    "archived": false,
    "barcodes": [
     "4066447875492",
+    "4066447875515",
     "4070765055337"
    ]
   },
@@ -12006,7 +12031,7 @@
    "barcodes": [
     "4067796001983"
    ],
-   "monoFatG": 0.15,
+   "monoFatG": 0.06,
    "polyFatG": 0.04,
    "starchG": 0.0
   },
@@ -12392,7 +12417,7 @@
    "barcodes": [
     "4067796112726"
    ],
-   "monoFatG": 1.02,
+   "monoFatG": 0.81,
    "polyFatG": 0.39,
    "starchG": 0.68
   },
@@ -12676,6 +12701,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1712470/tressbrueder-eintopf-kichererbsen-erdnuss-curry (Stand 13.12.2026); Werte je 100 g. Rubrik Fertiggerichte & Konserven. Packung 375 ml. Zutaten: Wasser, Kichererbsen* (25 %), Karotten*, Kokosmilch* (3 %), Tomatenmark*, Bananen*, Zwiebeln*, Süßkartoffeln*, ERDNUSSMUS* (2 %), Paprika*, Hirse*, Zitronensaft*, Steinsalz, Gewürze*, Ingwer*, Knoblauch*, Curry*, Kräuter*. *) aus kontrolliert biologischem Anbau Kann Spuren von Gluten, Schalenfrüchten, Sellerie, Senf und Soja enthalten. Ergänzt aus Open Food Facts (Code 4260189683609: einfach ungesättigte Fettsäuren 0,19 g, mehrfach ungesättigte Fettsäuren 0,32 g, Stärke 3,61 g).",
    "archived": false,
    "barcodes": [
+    "17372961",
     "4260189683609"
    ],
    "monoFatG": 0.19,
@@ -12739,11 +12765,13 @@
    "saltG": 0.67,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1712820/sportness-protein-peanut-butter-cups (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung. Packung 42 g. Merkmale: ohne Farbstoffe, ohne Konservierungsstoffe. Allergene: enthält Erdnüsse, Milch; kann Spuren enthalten von Nüsse, Sojabohne. Herkunft: EU, Slowenien Maltit-Erythrit-Milchschokolade und Milcheiweiss aus der EU, Erdnusspaste aus Nicht-EU. Kohlenhydrate enthalten 25 g mehrwertige Alkohole (Polyole) je 100 g. Zutaten: ERDNUSSPASTE 25 %, MILCHEIWEIß 23 %, Süßungsmittel: Maltit; Kakaobutter1, Kakaomasse1, Palmöl, Süßungsmittel: Erythrit; MAGERMILCHPULVER, Palmkernfett, BUTTERREINFETT, Emulgator: Lecithine; Speisesalz, Vanilleextrakt, Süßungsmittel: Steviolglycoside aus Stevia. Kakao: 54 % mindestens in der Schokolade. 1Rainforest Alliance-zertifiziert.",
+   "notes": "Angaben laut https://www.dm.at/p/d/1712820/sportness-protein-peanut-butter-cups (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung. Packung 42 g. Merkmale: ohne Farbstoffe, ohne Konservierungsstoffe. Allergene: enthält Erdnüsse, Milch; kann Spuren enthalten von Nüsse, Sojabohne. Herkunft: EU, Slowenien Maltit-Erythrit-Milchschokolade und Milcheiweiss aus der EU, Erdnusspaste aus Nicht-EU. Kohlenhydrate enthalten 25 g mehrwertige Alkohole (Polyole) je 100 g. Zutaten: ERDNUSSPASTE 25 %, MILCHEIWEIß 23 %, Süßungsmittel: Maltit; Kakaobutter1, Kakaomasse1, Palmöl, Süßungsmittel: Erythrit; MAGERMILCHPULVER, Palmkernfett, BUTTERREINFETT, Emulgator: Lecithine; Speisesalz, Vanilleextrakt, Süßungsmittel: Steviolglycoside aus Stevia. Kakao: 54 % mindestens in der Schokolade. 1Rainforest Alliance-zertifiziert. Ergänzt aus Open Food Facts (Code 4066447600926: Stärke 0 g).",
    "archived": false,
    "barcodes": [
+    "4066447600926",
     "4070765052824"
-   ]
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a05e7-abeb-74d9-8516-57ceafd187e5",
@@ -13424,6 +13452,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1720963/be-kind-nussriegel-dark-chocolate-nuts-und-sea-salt-3x30-g (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Müsliriegel & Fruchtriegel. Packung 90 g. Zutaten: MANDELN, ERDNÜSSE, Überzug aus dunkler Schokolade (Zucker, Kakaomasse, Kakaobutter, Emulgator SOJALECITHIN, natürliches Aroma), Chicoreewurzelfaser, Honig, Glukosesirup, Reis-Crispies (Reismehl), Kakaomasse, Meersalz, Emulgator SOJALECITHIN. (Kann enthalten: andere NÜSSE, MILCH).",
    "archived": false,
    "barcodes": [
+    "5000159528481",
     "5000159532969"
    ]
   },
@@ -13616,7 +13645,7 @@
     "9120061095621"
    ],
    "monoFatG": 0.28,
-   "polyFatG": 0.89,
+   "polyFatG": 0.7,
    "starchG": 59.82
   },
   {
@@ -14083,7 +14112,7 @@
    "barcodes": [
     "4016249218218"
    ],
-   "monoFatG": 1.59,
+   "monoFatG": 1.46,
    "polyFatG": 0.24
   },
   {
@@ -15749,7 +15778,7 @@
     "5411188115496"
    ],
    "monoFatG": 0.42,
-   "polyFatG": 1.15
+   "polyFatG": 1.08
   },
   {
    "id": "019a632e-044d-7e41-8c23-0d095e26bedb",
@@ -16574,7 +16603,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1878934/landgarten-schokolade-dreierlei-bio-beeren (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Schokolade & Schokoriegel. Packung 50 g. Merkmale: Bio, Vegetarisch. Allergene: enthält Milch, Sojabohne; kann Spuren enthalten von Nüsse. Zutaten: Zartbitterschokolade* 30% (Kakaomasse*, Rohrzucker*, Kakaobutter*, Kakaopulver stark entölt*, Emulgator: Lecithine (SOJA*)), Vollmilchschokolade* 30% (Rohrzucker*, Kakaobutter*, VOLLMILCHPULVER*, Kakaomasse*, Emulgator: Lecithine (SOJA*)), , weiße Schokolade* 30% (Rohrzucker*, Kakaobutter*, VOLLMILCHPULVER*, Emulgator: Lecithine (SOJA*)), , Heidelbeeren* 3%, Himbeeren* 3%, Erdbeeren* 3%, Überzugsmittel: Gummi arabicum*, Zucker*, Dextrose*, Holunderbeersaftkonzentrat*, Johannisbeersaftkonzentrat*, Heidelbeerpulver*. *aus kontrolliert biologischem Anbau Kann Spuren von Schalenfrüchten enthalten. Kakao: 37% mindestens in d… Ergänzt aus Open Food Facts (Code 9004998002085: Ballaststoffe 5,33 g).",
    "archived": false,
    "barcodes": [
-    "9004998002085"
+    "9004998002085",
+    "9004998003952"
    ]
   },
   {
@@ -20749,6 +20779,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/2978532/oatsome-smoothie-bowl-protein-yogurella (Stand 13.12.2026); Werte je 100 g. Rubrik Getränke › Smoothies. Packung 50 g. Merkmale: Vegan, Bio. Allergene: kann Spuren enthalten von Nüsse, Sesamsamen. Zutaten: Hafervollkorn* zartschmelzend Vollkorn-Hafer* gemahlen Haferdrinkpulver* fermentiert (18%) Haferprotein* (6%) Erdbeere* gefriergetrocknet (14%) Bitterschokoladenstücke* (8%) (Kakaomasse, Kokosblütenzucker, Kakaobutter) Datteln* gemahlen *aus biologischem Anbau",
    "archived": false,
    "barcodes": [
+    "0900609524580",
     "4260686524580"
    ]
   },
@@ -21439,6 +21470,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3058135/red-bull-erfrischungsgetraenk-energy-drink-sugarfree (Stand 13.12.2026); Werte je 100 ml. Rubrik Getränke › Erfrischung. Packung 250 ml EINWEG mit Pfand. Merkmale: ohne Zuckerzusatz. Zutaten: Wasser, Säuerungsmittel (Citronensäure), Kohlensäure, Taurin (0,4%), Säureregulatoren (Natriumcarbonate, Magnesiumcarbonate), Koffein (0,03%), Süßungsmittel (Sucralose, Acesulfam K), Vitamine (Niacin, Pantothensäure, B6, B12), Aromen, Verdickungsmittel (Xanthan), Farbstoffe (Zuckerkulör, Riboflavine) Ergänzt aus Open Food Facts (Code 90457517: Ballaststoffe 0 g).",
    "archived": false,
    "barcodes": [
+    "9002490200220",
     "90457517"
    ]
   },
@@ -21653,8 +21685,8 @@
    "barcodes": [
     "4070765053708"
    ],
-   "monoFatG": 0.35,
-   "polyFatG": 0.79,
+   "monoFatG": null,
+   "polyFatG": null,
    "starchG": 34.77
   },
   {
@@ -22558,7 +22590,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3064623/dmbio-brotaufstrich-kokos-mandel-creme (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Marmelade, Fruchtaufstrich & Honig. Packung 250 g. Merkmale: Vegan, Bio, ohne Farbstoffe, ohne Konservierungsstoffe, ohne Aromastoffe. Allergene: enthält Nüsse; kann Spuren enthalten von Erdnüsse, Lupine, Milch, Sesamsamen. Herkunft: Hergestellt in Deutschland. Kokosnuss und Datteln aus Nicht-EU, Mandeln aus der EU. Zutaten: 42,5 % Kokosnuss*, 42,5 % MANDELN* geröstet, 15 % Datteln*. *aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4066447948455: einfach ungesättigte Fettsäuren 14,9 g, mehrfach ungesättigte Fettsäuren 5,46 g, Stärke 0,43 g).",
    "archived": false,
    "barcodes": [
-    "4066447948455"
+    "4066447948455",
+    "4067796197587"
    ],
    "monoFatG": 14.9,
    "polyFatG": 5.46,
@@ -22603,6 +22636,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3064758/dmbio-brotaufstrich-dattel-haselnuss-creme (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Nuss- & Schokocreme. Packung 250 g. Merkmale: Vegan, Bio, Glutenfrei, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Zutaten: 54% Dattelsirup, 44% Haselnüsse, 2% Kakaopulver fettarm Ergänzt aus Open Food Facts (Code 4070765004540: einfach ungesättigte Fettsäuren 19,6 g, mehrfach ungesättigte Fettsäuren 2,4 g, Stärke 0,08 g).",
    "archived": false,
    "barcodes": [
+    "4067796198607",
     "4070765004540"
    ],
    "monoFatG": 19.6,
@@ -22649,7 +22683,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3064765/dmbio-brotaufstrich-rote-beete-meerrettich (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Herzhafte Brotaufstriche. Packung 180 g. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Zutaten: 33 % Rote Bete*, Rapsöl*, 14 % Sonnenblumenkerne*, Wasser, Meerrettich-Zubereitung (7 % Meerrettich*, Branntweinessig*, Wasser, Meersalz), 3,5 % Rote Bete Saftkonzentrat*, Zitronensaftkonzentrat*, Apfelessig*, Meersalz. *aus biologischer Landwirtschaft",
    "archived": false,
    "barcodes": [
-    "4066447910025"
+    "4066447910025",
+    "7066307910025"
    ]
   },
   {
@@ -22769,15 +22804,16 @@
    "proteinG": 0.0,
    "carbsG": 4.3,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 4.3,
    "saturatedFatG": null,
    "saltG": null,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3065033/voeslauer-erfrischungsgetraenk-limonade-sizilianische-zitrone-bio (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,1 g; Eiweiß < 0,1 g. Rubrik Getränke › Erfrischung. Packung 0,5 l EINWEG mit Pfand. Merkmale: Bio. Herkunft: Bad Vöslau. Zutaten: Natürliches Mineralwasser, Zucker*, Zitronensaft aus Zitronensaftkonzentrat (3%)*°, Kohlensäure, Säuerungsmittel: Citronensäure, natürliches Citrusaroma, Antioxidationsmittel: Ascorbinsäure - *aus biologischem Anbau °Zitronen aus Sizilien",
+   "notes": "Angaben laut https://www.dm.at/p/d/3065033/voeslauer-erfrischungsgetraenk-limonade-sizilianische-zitrone-bio (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,1 g; Eiweiß < 0,1 g. Rubrik Getränke › Erfrischung. Packung 0,5 l EINWEG mit Pfand. Merkmale: Bio. Herkunft: Bad Vöslau. Zutaten: Natürliches Mineralwasser, Zucker*, Zitronensaft aus Zitronensaftkonzentrat (3%)*°, Kohlensäure, Säuerungsmittel: Citronensäure, natürliches Citrusaroma, Antioxidationsmittel: Ascorbinsäure - *aus biologischem Anbau °Zitronen aus Sizilien Ergänzt aus Open Food Facts (Code 90097973: Ballaststoffe 0 g).",
    "archived": false,
    "barcodes": [
+    "90097973",
     "90098482"
    ]
   },
@@ -23279,6 +23315,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3066169/voeslauer-erfrischungsgetraenk-balance-juicy-zitrone (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,1 g; Eiweiß < 0,1 g. Rubrik Getränke › Erfrischung. Packung 0,75 l EINWEG mit Pfand. Herkunft: Bad Vöslau. Zutaten: Natürliches Mineralwasser, Zitronensaft aus Zitronensaftkonzentrat (7%), Zucker, Kohlensäure, natürliches Zitronenaroma mit anderen natürlichen Aromen, konzentrierter Citrusextrakt, Antioxidationsmittel: Ascorbinsäure, Stabilisatoren: Pektin, Johannisbrotkernmehl Ergänzt aus Open Food Facts (Code 9009700313947: gesättigte Fettsäuren 0 g).",
    "archived": false,
    "barcodes": [
+    "9009700306604",
     "9009700313947"
    ]
   },
@@ -23849,7 +23886,7 @@
     "4067796203639"
    ],
    "monoFatG": 3.76,
-   "polyFatG": 10.07,
+   "polyFatG": 9.84,
    "starchG": 2.07
   },
   {
@@ -23976,6 +24013,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3072011/rauch-kaffee-cappuccino-cafe-mio (Stand 13.12.2026); Werte je 100 ml. Rubrik Kaffee, Tee & Kakao. Packung 250 ml. Allergene: enthält Milch. Zutaten: 75% MILCH, Wasser, Zucker, 1,1% Kaffee-Extrakt, Farbstoff: Zuckerkulör; Stabilisatoren: Natriumphosphate, Cellulose, Cellulosegummi; Aroma, jodiertes Speisesalz (Salz, Kaliumjodat), Emulgatoren: Mono- und Diglyceride von Speisefettsäuren, Zuckerester von Speisefettsäuren.",
    "archived": false,
    "barcodes": [
+    "9008700230346",
     "9008700231367"
    ]
   },
@@ -25097,6 +25135,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3086705/tonys-chocolonely-schokolade-vollmilch-karamell-meersalz (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Schokolade & Schokoriegel. Packung 90 g. Zutaten: Zucker, 20% Vollmilchpulver, Kakaobutter, Kakaomasse, 10% Karamellstückchen (Zucker, Glukosesirup, Butter (Milch), Sahnepulver (Milch), Emulgator (Sojalecithin)), Emulgator (Lecithine (Soja)), 0,5% Meersalz. Kann Gluten, Ei und Nüsse enthalten. Zucker, VollMILCHpulver, Kakaobutter, Kakaomasse, 10.00% Karamellstückchen (Zucker, Glukosesirup, Sahne (MILCH), Butter (MILCH)), 0. 50% Meersalz, Emulgator (Lecithine (SOJA))",
    "archived": false,
    "barcodes": [
+    "8717677338115",
+    "8718377338054",
     "8720701145696"
    ]
   },
@@ -26235,6 +26275,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3102214/esn-proteinriegel-dark-chocolate-salted-almond (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 45 g. Allergene: enthält Milch, Nüsse, Sojabohne; kann Spuren enthalten von Eier, Erdnüsse, Schwefeldioxid, Sellerie, Senf, glutenhaltiges Getreide. Herkunft: Herkunft Zutaten: EU/Nicht-EU. Kohlenhydrate enthalten 26 g mehrwertige Alkohole (Polyole) je 100 g. Zutaten: MANDELstückchen 4.4%, Füllstoff 4.2% (PolyDEXTROSE), CALCIUMCASEINAT 4.1%, Kakaopulver stark entölt 2.8%, Sonnenblumenöl 1.9%, Aroma 0.6%, Salz 0.4%, Säureregulator 0.1% (Calciumcarbonat), Süßungsmittel 0,02% (Sucralose) Zartbitterschokolade mit Süßungsmittel (Kakaomasse 43,5%, Süßungsmittel (Maltit) 43,5%, Kakaobutter 12%, Emulgator (Lecithine (Sonnenblume, Raps)) 1%, natürliches Vanille-Aroma 1%) 31.1%, MILCHPROTEIN 12.2%, Kakaocreme (MILCHPROTEIN 29%, Sonnenblumenöl 26%, Süßungsmittel (Maltit) 20%, Kakaopulver stark entölt 15%, Kakaobutter 7%, Kokos…",
    "archived": false,
    "barcodes": [
+    "0940513680279",
     "4250519680279"
    ]
   },
@@ -26663,7 +26704,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3108510/katjes-fruchtgummi-gruen-ohr-hase (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 210 g. Merkmale: Vegan. Allergene: kann Spuren enthalten von Milch. Zutaten: Glukosesirup, Zucker, Maltodextrin, Glukose-Fruktose-Sirup, Apfelsaft aus Apfelsaftkonzentrat, Säureregulatoren: Natrium- Kaliumtartrat und Kaliumcitrat, Säuerungsmittel: Citronensäure, Geliermittel: Pektine, hydrolysiertes Erbsenprotein, natürliche Aromen, färbende Frucht- und Pflanzenkonzentrate (Schwarze Karotte, Apfel, Saflor), Holunderbeersaft aus Holunderbeersaftkonzentrat, färbendes Spirulinakonzentrat, Kartoffelprotein, Sonnenblumenöl, Überzugsmittel: Carnaubawachs. Kann Spuren von MILCH enthalten. Ergänzt aus Open Food Facts (Code 4037400345871: gesättigte Fettsäuren 0,1 g).",
    "archived": false,
    "barcodes": [
-    "4037400345871"
+    "4037400345871",
+    "6034742431512"
    ]
   },
   {
@@ -27172,7 +27214,10 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3113586/dmbio-vegane-bolognese (Stand 13.12.2026); Werte je 100 ml. Rubrik Fertiggerichte & Konserven. Packung 350 ml. Merkmale: Bio, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Allergene: enthält Sojabohne. Herkunft: Deutschland, Tomaten, Gemüse und Sojaerzeugnis aus der EU. Zutaten: 38% Tomatenmark* einfach konzentriert, 20% Tomaten* passiert, 13% Karotten*, 7,3% Zwiebeln*, 5% Sojaerzeugnis* (SOJAMEHL* teilentfettet und texturiert), 4,5% Paprika* rot, 3% Zucchini*, Sonnenblumenöl*, 2% Lauch*, Sojasauce* (Wasser, SOJABOHNEN*, Salz), Maisstärke*, Zitronensaftkonzentrat*, Meersalz, Basilikum*, Knoblauch*, Thymian*, Oregano*, Paprika*, Pfeffer*. *aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4070765007824: einfach ungesättigte Fettsäuren 0,62 g, mehrfach ungesättigte Fettsäuren 1,34 g, Stärke 0,66 g).",
    "archived": false,
    "barcodes": [
-    "4070765007824"
+    "4058172657894",
+    "4058172814389",
+    "4070765007824",
+    "8058871814389"
    ],
    "monoFatG": 0.62,
    "polyFatG": 1.34,
@@ -27349,8 +27394,9 @@
    "barcodes": [
     "4066447948172"
    ],
-   "monoFatG": 0.77,
-   "starchG": 45.13
+   "monoFatG": null,
+   "starchG": 45.13,
+   "polyFatG": null
   },
   {
    "id": "019a8c88-ebb0-785b-8da5-55796d4f5a70",
@@ -28753,7 +28799,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3121420/allos-fruchtaufstrich-himbeere-frucht-pur-75-prozent (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Marmelade, Fruchtaufstrich & Honig. Packung 200 g. Merkmale: Bio, ohne Farbstoffe, ohne Konservierungsstoffe, ohne Aromastoffe. Zutaten: Himbeeren* 75%, Agavendicksaft* 20%, Geliermittel: Pektine, Festigungsmittel: Calciumcitrate, Zitronensaftkonzentrat*. *aus ökologischem Landbau. Ergänzt aus Open Food Facts (Code 4016249074913: gesättigte Fettsäuren 0,1 g).",
    "archived": false,
    "barcodes": [
-    "4016249074913"
+    "4016249074913",
+    "4016249282813"
    ]
   },
   {
@@ -30586,6 +30633,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3132384/mivolis-traubenzucker-mango-maracuja (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Traubenzucker. Packung 50 g. Merkmale: Vegan, Glutenfrei, Vegetarisch, ohne Konservierungsstoffe, laktosefrei. Herkunft: EFTA, Schweiz, Dextrose aus der EU. Zutaten: Dextrose, Säuerungsmittel: (L+)-Weinsäure, Kurkumaextrakt, Trennmittel: Magnesiumsalze der Speisefettsäuren, natürliche Aromen, Maracujafruchtpulver (0,4%), Mangosaftkonzentrat (0,3%), schwarzes Karottensaftpulver, pflanzliches Öl (Kokosnuss)",
    "archived": false,
    "barcodes": [
+    "4066447668193",
     "4066447834741"
    ]
   },
@@ -31051,6 +31099,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3132429/mivolis-molke-riegel-mit-heidelbeer-geschmack (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Schokolade & Schokoriegel. Packung 35 g. Merkmale: ohne Konservierungsstoffe. Allergene: enthält Milch, Sojabohne, glutenhaltiges Getreide; kann Spuren enthalten von Eier, Erdnüsse, Nüsse. Herkunft: Deutschland, Süßmolkenpulver aus EU. Zutaten: Glukosesirup, VOLLMILCHSCHOKOLADE 20% (Zucker, Kakaobutter*, VOLLMILCHPULVER, Kakaomasse*, Emulgator: Lecithine, natürliches Vanillearoma), SÜSSMOLKENPULVER 16%, Fruktosesirup, MILCHEIWEISS, Oligofruktosesirup, Palmfett, SOJAPROTEIN, Inulin, Erbsenprotein, Reis-WEIZEN-Crispies (Reisgrieß, WEIZENMEHL, Zucker, GERSTENMALZ, Salz), natürliches Aroma, Säuerungsmittel: Citronensäure, L-Ascorbinsäure, Rote Betesaftpulver, Farbstoff: Anthocyane, DL-alpha-Tocopherylacetat, Nicotinamid, Thiaminmononitrat, Pyridoxinhydrochlorid. *RAC-zertifiziert \"mass balance\" Kann Spuren von EI, ERDNÜSSEN und SCHALENF…",
    "archived": false,
    "barcodes": [
+    "4066447257649",
     "4066447867305"
    ]
   },
@@ -31074,7 +31123,7 @@
    "barcodes": [
     "4070765022735"
    ],
-   "monoFatG": 1.84,
+   "monoFatG": 1.72,
    "polyFatG": 0.68,
    "starchG": 3.82
   },
@@ -31557,8 +31606,8 @@
     "4058172283437",
     "4066447796032"
    ],
-   "monoFatG": 0.29,
-   "polyFatG": 0.92,
+   "monoFatG": null,
+   "polyFatG": null,
    "starchG": 61.72
   },
   {
@@ -31584,8 +31633,8 @@
     "4058172283437",
     "4066447796056"
    ],
-   "monoFatG": 0.29,
-   "polyFatG": 0.92,
+   "monoFatG": null,
+   "polyFatG": null,
    "starchG": 61.72
   },
   {
@@ -32352,11 +32401,15 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3148479/dmbio-griechisches-natives-olivenoel-extra (Stand 13.12.2026); Werte je 100 ml. Rubrik Soße & Gewürze › Essig & Öl. Packung 500 ml. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, laktosefrei, ohne Aromastoffe. Herkunft: Griechenland. Zutaten: 100% Natives Olivenöl* extra *aus biologischer Landwirtschaft",
+   "notes": "Angaben laut https://www.dm.at/p/d/3148479/dmbio-griechisches-natives-olivenoel-extra (Stand 13.12.2026); Werte je 100 ml. Rubrik Soße & Gewürze › Essig & Öl. Packung 500 ml. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, laktosefrei, ohne Aromastoffe. Herkunft: Griechenland. Zutaten: 100% Natives Olivenöl* extra *aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4010355277107: Stärke 0 g).",
    "archived": false,
    "barcodes": [
+    "4010355277107",
+    "4058172267871",
+    "4058172588587",
     "4070765085433"
-   ]
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019af74c-632f-738e-8f2b-03f32dddce3d",
@@ -34212,6 +34265,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3168662/alpro-pflanzendrink-barista-cinnamon-roll (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan, laktosefrei. Zutaten: Wasser, HAFER [4,7%], geschälte SOJABOHNEN [2,1%], Sonnenblumenöl, Zucker, Calciumcarbonat, Säureregulator [Kaliumphosphate], Meersalz, natürliche Aromen, Stabilisator [Gellan], Vitamine B2, D2.",
    "archived": false,
    "barcodes": [
+    "5411188141662",
     "5411188142867"
    ]
   },

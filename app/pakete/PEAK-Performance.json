@@ -5,7 +5,7 @@
   "key": "peak-performance",
   "manufacturer": "PEAK",
   "title": "PEAK Performance – Lebensmittel und Supplements",
-  "version": "2026.11.26",
+  "version": "2026.12.14.1",
   "source": "https://www.peak.ag",
   "description": "Produkte von PEAK laut peak.ag. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -1664,7 +1664,10 @@
     "tryptophan": 0.616,
     "tyrosine": 2.079,
     "valine": 6.083
-   }
+   },
+   "barcodes": [
+    "5453001865805"
+   ]
   },
   {
    "id": "019a40f7-4f9d-7a07-85c5-d24bd4af386e",
@@ -1740,7 +1743,10 @@
     "tryptophan": 1.679,
     "tyrosine": 2.555,
     "valine": 4.307
-   }
+   },
+   "barcodes": [
+    "5453001866345"
+   ]
   },
   {
    "id": "019a360d-5a7a-7eb0-8084-7e9ca9194adf",

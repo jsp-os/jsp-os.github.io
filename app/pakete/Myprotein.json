@@ -5,7 +5,7 @@
   "key": "myprotein",
   "manufacturer": "Myprotein",
   "title": "Myprotein – Protein, Supplemente, Vitamine, Food und Vegan",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "https://www.myprotein.at",
   "description": "Produkte der Rubriken Protein, Supplemente, Vitamine, Food, Bars & Snacks und Vegan von www.myprotein.at (Stand 25.11.2026), je Geschmacksrichtung ein Eintrag: Protein, Food und Kohlenhydrate → Lebensmitteldatenbank; Supplemente und Vitamine → Supplementdatenbank. Nur Werte aus den Nährwertangaben der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -619,7 +619,10 @@
    "portionName": "Portion",
    "portionAmount": 75.0,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/baked-protein-cookie/11214993/?variation=12232830 (Stand 25.11.2026), Sorte Chocolate Salted Caramel (Gooey Filled); Werte je 100 g. Portion laut Tabelle: Pro Portion (75g). Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung SCHOKOLADE UND SALZKARAMELL“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4563073348364"
+   ]
   },
   {
    "id": "019a9326-9831-76e2-8cc2-ad60e1144e32",
@@ -3322,7 +3325,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-isolate/10530911/?variation=17007194 (Stand 25.11.2026), Sorte Natural Chocolate (Grass-Fed); Werte je 100 g. Portion laut Tabelle: Pro Portion (30g). Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Kakao (künstlich)“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5059883500256"
+   ]
   },
   {
    "id": "019a9a1e-4ce1-7f13-8844-7599a90e5965",
@@ -3594,8 +3600,12 @@
    "saltG": 0.65,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-isolate/10530911/?variation=17716556 (Stand 25.11.2026), Sorte Vanille; Werte je 100 g. Portion laut Tabelle: Pro 30 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-isolate/10530911/?variation=17716556 (Stand 25.11.2026), Sorte Vanille; Werte je 100 g. Portion laut Tabelle: Pro 30 g. Ergänzt aus Open Food Facts (Code 5055534303139: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "5055534303139"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019ab52b-ee35-7900-8048-f61b2308d3d5",
@@ -4083,6 +4093,8 @@
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-protein/10530943/?variation=17545531 (Stand 25.11.2026), Sorte Acai; Werte je 100 g. Portion laut Tabelle: Pro 30 g. Für diese Sorte zeigt die Seite keine eigenen Nährwertangaben; übernommen sind die Angaben der Sorte „Schokolade Minze“. Ergänzt aus Open Food Facts (Code 5059883523989: Ballaststoffe 3,67 g).",
    "archived": false,
    "barcodes": [
+    "0412445093552",
+    "5056104549599",
     "5059883523989"
    ]
   },
@@ -4817,7 +4829,10 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-protein/10530943/?variation=17831976 (Stand 25.11.2026), Sorte Unflavoured (Milkshake); Werte je 100 g. Portion laut Tabelle: Pro 30 g. Für diese Sorte zeigt die Seite keine eigenen Nährwertangaben; übernommen sind die Angaben der Sorte „Schokolade Minze“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "5059883594910"
+   ]
   },
   {
    "id": "019a5aeb-5131-7ca8-871c-9ec8568735a6",
@@ -6048,13 +6063,16 @@
    "carbsG": 11.0,
    "fatG": 6.3,
    "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
+   "sugarG": 3.3,
+   "saturatedFatG": 2.4,
    "saltG": 2.3,
    "portionName": "Portion",
    "portionAmount": 50.0,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/protein-pancake-mix/10867261/?variation=10867262 (Stand 25.11.2026), Sorte Geschmacksneutral; Werte je 100 g. Portion laut Tabelle: Pro 50g. Laut Seite basieren die Nährwertangaben auf „geschmacksneutralen“.",
-   "archived": false
+   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/protein-pancake-mix/10867261/?variation=10867262 (Stand 25.11.2026), Sorte Geschmacksneutral; Werte je 100 g. Portion laut Tabelle: Pro 50g. Laut Seite basieren die Nährwertangaben auf „geschmacksneutralen“. Ergänzt aus Open Food Facts (Code 5055534325728: Zucker 3,3 g, gesättigte Fettsäuren 2,4 g).",
+   "archived": false,
+   "barcodes": [
+    "5055534325728"
+   ]
   },
   {
    "id": "019ae4c0-72fd-7c06-81d5-0846a266b5de",
@@ -6066,12 +6084,12 @@
    "carbsG": 15.0,
    "fatG": 6.5,
    "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
+   "sugarG": 4.7,
+   "saturatedFatG": 4.6,
    "saltG": 2.3,
    "portionName": "Portion",
    "portionAmount": 50.0,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/protein-pancake-mix/10867261/?variation=10867265 (Stand 25.11.2026), Sorte Schokolade; Werte je 100 g. Portion laut Tabelle: Pro 50g. Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Schokolade“.",
+   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/protein-pancake-mix/10867261/?variation=10867265 (Stand 25.11.2026), Sorte Schokolade; Werte je 100 g. Portion laut Tabelle: Pro 50g. Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Schokolade“. Ergänzt aus Open Food Facts (Code 5056185786777: Zucker 4,7 g, gesättigte Fettsäuren 4,6 g).",
    "archived": false
   },
   {
@@ -6102,12 +6120,12 @@
    "carbsG": 17.0,
    "fatG": 5.9,
    "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
+   "sugarG": 4.7,
+   "saturatedFatG": 4.6,
    "saltG": 1.6,
    "portionName": "Portion",
    "portionAmount": 50.0,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/protein-pancake-mix/10867261/?variation=11720954 (Stand 25.11.2026), Sorte Heidelbeere; Werte je 100 g. Portion laut Tabelle: Pro 50g. Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Blaubeere“.",
+   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/protein-pancake-mix/10867261/?variation=11720954 (Stand 25.11.2026), Sorte Heidelbeere; Werte je 100 g. Portion laut Tabelle: Pro 50g. Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Blaubeere“. Ergänzt aus Open Food Facts (Code 5056185786777: Zucker 4,7 g, gesättigte Fettsäuren 4,6 g).",
    "archived": false
   },
   {

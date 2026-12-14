@@ -5,7 +5,7 @@
   "key": "ironmaxx",
   "manufacturer": "IronMaxx",
   "title": "IronMaxx – Lebensmittel und Supplements",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "https://www.ironmaxx.de",
   "description": "Produkte von IronMaxx laut ironmaxx.de, je Sorte ein Eintrag. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -1670,7 +1670,8 @@
    "notes": "Angaben laut https://www.ironmaxx.de/products/100-whey-protein-30g-probe-cookies-cream-im-10er-tray (Stand 12.11.2026), Sorte Cookies & Cream; Werte je 100 g. Portion laut Tabelle: pro 30g.",
    "archived": false,
    "barcodes": [
-    "4260426831206"
+    "4260426831206",
+    "4260426832036"
    ]
   },
   {
@@ -2980,7 +2981,10 @@
    "portionName": "Portion",
    "portionAmount": 50.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/100-whey-protein-beutel-vanilla-coffee-500g (Stand 12.11.2026), Sorte Vanilla Coffee; Werte je 100 g. Portion laut Tabelle: Pro 50g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648132594"
+   ]
   },
   {
    "id": "019a0610-f61e-70fc-87b3-c32f424beb47",
@@ -3177,14 +3181,17 @@
    "proteinG": 0.0,
    "carbsG": 0.0,
    "fatG": 90.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 7.2,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ironmaxx.de/products/2-kcal-oil-spray-200ml-butter (Stand 12.11.2026), Sorte Butter; Werte je 100 ml.",
-   "archived": false
+   "notes": "Angaben laut https://www.ironmaxx.de/products/2-kcal-oil-spray-200ml-butter (Stand 12.11.2026), Sorte Butter; Werte je 100 ml. Ergänzt aus Open Food Facts (Code 4255900400856: Ballaststoffe 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4255900400856"
+   ]
   },
   {
    "id": "019a6fa4-a4a1-7565-8242-f70a48010836",
@@ -4852,7 +4859,10 @@
    "portionName": "Portion",
    "portionAmount": 40.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/lava-bar-weisse-salzige-erdnuss-40g (Stand 12.11.2026), Sorte White Salty Peanut; Werte je 100 g. Portion laut Tabelle: Pro 40g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648135632"
+   ]
   },
   {
    "id": "019ac0f7-f463-72f0-833e-af6244681af7",
@@ -5203,7 +5213,10 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/ironmaxx-phantasty-250g-sachet-cherry-banana (Stand 12.11.2026), Sorte Cherry Banana; Werte je 100 g. Portion laut Tabelle: pro 3g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648134321"
+   ]
   },
   {
    "id": "019a8f00-1baa-7acf-8eec-d771f64ff46c",
@@ -5328,8 +5341,12 @@
    "saltG": 0.8,
    "portionName": "Portion",
    "portionAmount": 45.0,
-   "notes": "Angaben laut https://www.ironmaxx.de/products/prookie-cookies-cream-flavour-45g (Stand 12.11.2026), Sorte Cookies & Cream; Werte je 100 g. Portion laut Tabelle: Pro 45g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ironmaxx.de/products/prookie-cookies-cream-flavour-45g (Stand 12.11.2026), Sorte Cookies & Cream; Werte je 100 g. Portion laut Tabelle: Pro 45g. Ergänzt aus Open Food Facts (Code 4260648138282: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4260648138282"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a4d9f-de52-739c-84b8-3c581a178bbe",
@@ -6345,7 +6362,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ironmaxx.de/products/protein-chips-40-paprika (Stand 12.11.2026), Sorte Paprika; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260426838359"
+   ]
   },
   {
    "id": "019aff61-78a1-78a7-8784-c25d8acc135f",
@@ -7405,7 +7425,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ironmaxx.de/products/wafix-24x39g-tray-peanut-caramel (Stand 12.11.2026), Sorte Peanut Caramel; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648139159"
+   ]
   },
   {
    "id": "019a7d14-99f3-7289-8c4c-055e040f4d28",

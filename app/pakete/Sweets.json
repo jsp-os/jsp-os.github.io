@@ -5,7 +5,7 @@
   "key": "sweets",
   "manufacturer": "Sweets",
   "title": "Sweets – Fruchtgummi, Schokolade, Waffeln und Pralinen",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "hitschies.de, ritter-sport.com/de, haribo.com/de-at, lindt.at, milka.com/at, manner.com/de-at, laderach.com/eu-de",
   "description": "Süßwaren mehrerer Hersteller in einem Paket (Stand 25.11.2026): Hitschies, Ritter Sport, HARIBO, MAOAM, Lindt, Milka, Manner und Läderach → Lebensmitteldatenbank (je 100 g bzw. 100 ml). Nur Werte aus den Nährwertangaben der Produktseiten; Hersteller steht als Marke am Lebensmittel."
  },
@@ -153,7 +153,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.hitschies.de/products/mini-hitschies-mystery-edition-1 (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4100250004523"
+   ]
   },
   {
    "id": "019aaa59-d03c-7fe9-8d13-4f734c29460a",
@@ -609,7 +612,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.hitschies.de/products/hitschies-original-mix-150-g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4100250006510"
+   ]
   },
   {
    "id": "019af97a-cd0a-7ea1-839b-a900b81e09a9",
@@ -930,6 +936,7 @@
    "notes": "Angaben laut https://www.hitschies.de/products/saure-drachenzungen-blau (Stand 25.11.2026); Werte je 100 g.",
    "archived": false,
    "barcodes": [
+    "4003840007938",
     "4003840008751"
    ]
   },
@@ -2234,7 +2241,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/pasta-frutta (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001686009420"
+   ]
   },
   {
    "id": "019a267c-d128-7bd3-80b0-3f9b96f3d7f9",
@@ -2640,6 +2650,7 @@
    "notes": "Angaben laut https://www.lindt.at/creation-creme-brulee-150g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 3046920020619: Ballaststoffe 0 g, einfach ungesättigte Fettsäuren 12,25 g, mehrfach ungesättigte Fettsäuren 1,25 g, Stärke 0 g).",
    "archived": false,
    "barcodes": [
+    "3046920020084",
     "3046920020619"
    ],
    "monoFatG": 12.25,
@@ -2673,14 +2684,18 @@
    "proteinG": 6.2,
    "carbsG": 43.0,
    "fatG": 32.0,
-   "fiberG": null,
+   "fiberG": 0.03,
    "sugarG": 39.0,
    "saturatedFatG": 20.0,
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/edelbitter-mousse-sauerkirsch-chili-150g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/edelbitter-mousse-sauerkirsch-chili-150g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539045806: Ballaststoffe 0,03 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539045806"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a131c-068d-71f2-8de0-013d091e806e",
@@ -2894,14 +2909,18 @@
    "proteinG": 10.0,
    "carbsG": 14.0,
    "fatG": 55.0,
-   "fiberG": null,
+   "fiberG": 2.81,
    "sugarG": 7.0,
    "saturatedFatG": 30.0,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/excellence-90-cacao-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/excellence-90-cacao-100g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 3046920029766: Ballaststoffe 2,81 g, Stärke 0,81 g).",
+   "archived": false,
+   "barcodes": [
+    "3046920029766"
+   ],
+   "starchG": 0.81
   },
   {
    "id": "019a4d6d-aaec-7253-8c26-23d742208a79",
@@ -3225,14 +3244,18 @@
    "proteinG": 8.5,
    "carbsG": 51.0,
    "fatG": 35.0,
-   "fiberG": null,
+   "fiberG": 1.2,
    "sugarG": 49.0,
    "saturatedFatG": 17.0,
    "saltG": 0.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/hello-crunchy-nougat-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/hello-crunchy-nougat-100g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539222108: Ballaststoffe 1,2 g, Stärke 0,39 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539222108"
+   ],
+   "starchG": 0.39
   },
   {
    "id": "019afabf-aa2d-7c41-8a60-2dcd0af4e92a",
@@ -3243,14 +3266,19 @@
    "proteinG": 4.9,
    "carbsG": 56.0,
    "fatG": 30.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 53.0,
    "saturatedFatG": 13.0,
    "saltG": 0.12,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/hello-salted-caramel-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/hello-salted-caramel-100g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539224607: Ballaststoffe 0 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539200144",
+    "4000539224607"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019aa720-b928-7997-87ea-317e9733b4e5",
@@ -3261,14 +3289,18 @@
    "proteinG": 7.3,
    "carbsG": 53.0,
    "fatG": 34.0,
-   "fiberG": null,
+   "fiberG": 0.02,
    "sugarG": 52.0,
    "saturatedFatG": 20.0,
    "saltG": 0.21,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.lindt.at/hello-strawberry-cheesecake-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.lindt.at/hello-strawberry-cheesecake-100g (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000539221408: Ballaststoffe 0,02 g, Stärke 0,14 g).",
+   "archived": false,
+   "barcodes": [
+    "4000539221408"
+   ],
+   "starchG": 0.14
   },
   {
    "id": "019ad3d9-1911-720a-84af-7c0112962736",
@@ -3358,7 +3390,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.lindt.at/lindor-dark-60-stick-38g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9003600580539"
+   ]
   },
   {
    "id": "019ab1dc-80b8-7d04-86e7-ed5a5cbd905a",
@@ -3574,7 +3609,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.lindt.at/lindortafel-salted-caramel-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7610400096362"
+   ]
   },
   {
    "id": "019a0db1-d4ba-7c95-89af-ee22a0cb321e",
@@ -4477,7 +4515,8 @@
     "4000539316500",
     "4000539705045",
     "4000539732669",
-    "4000539765346"
+    "4000539765346",
+    "4000539780622"
    ],
    "starchG": 0.03
   },
@@ -5448,7 +5487,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.lindt.at/lindor-tafel-golden-caramel-100g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000539154447",
+    "4000539154485"
+   ]
   },
   {
    "id": "019a331f-2078-737e-872f-80c0f6b6901c",
@@ -5556,7 +5599,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.lindt.at/lindorkugeln-weiss-200g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "8003340801384"
+   ]
   },
   {
    "id": "019a357f-75b1-7081-8547-34da749c10ff",
@@ -5907,7 +5953,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-hauchzarte-herzen-alpenmilch-130g-30480/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622400779756"
+   ]
   },
   {
    "id": "019a4ad0-f1a5-725b-8e10-cddcc8de7702",
@@ -6182,7 +6231,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-choco-mini-stars-185g-30528/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622202371547"
+   ]
   },
   {
    "id": "019ad663-e3e2-799a-8724-371ac08f8551",
@@ -6311,7 +6363,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-oreo-minis-original-153g-30990/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622210704764"
+   ]
   },
   {
    "id": "019aa988-243b-78ee-8d0f-cbf4cc7656d3",
@@ -6512,7 +6567,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-mmmax-strawberry-cheesecake-300g-36197/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622210653215"
+   ]
   },
   {
    "id": "019aab3a-f055-7316-8d9c-e7d26f5874b8",
@@ -6662,7 +6720,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-alles-gute-110g-37350/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622300350147"
+   ]
   },
   {
    "id": "019a86a9-b48f-79af-85c8-d04d0b728be4",
@@ -7167,7 +7228,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.milka.com/at/produkte/milka-choco-wafer-coconut-150g-43709/ (Stand 25.11.2026); Werte je 100 g. Salz laut Seite in der Zeile „Natrium“.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7622202379369"
+   ]
   },
   {
    "id": "019a6846-6690-7db3-80eb-7d9bea89439d",
@@ -7550,14 +7614,17 @@
    "proteinG": 3.2,
    "carbsG": 65.0,
    "fatG": 24.0,
-   "fiberG": null,
+   "fiberG": 3.0,
    "sugarG": 35.0,
    "saturatedFatG": 21.0,
    "saltG": 0.04,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.manner.com/de-at/sortiment/waffelprodukte/manner-sommer-glueck-himbeere/ (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.manner.com/de-at/sortiment/waffelprodukte/manner-sommer-glueck-himbeere/ (Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 9000331628356: Ballaststoffe 3 g).",
+   "archived": false,
+   "barcodes": [
+    "9000331628356"
+   ]
   },
   {
    "id": "019af04e-440e-7535-8a7e-d902040dc43f",
@@ -7759,7 +7826,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.manner.com/de-at/sortiment/waffelprodukte/manner-winterglueck-bratapfel-zimt-185g/ (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9015810000608"
+   ]
   },
   {
    "id": "019a2d53-8bea-7746-843b-bd8a351d0978",
@@ -12172,14 +12242,18 @@
    "proteinG": 8.4,
    "carbsG": 39.0,
    "fatG": 41.0,
-   "fiberG": null,
+   "fiberG": 2.9,
    "sugarG": 37.0,
    "saturatedFatG": 16.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/dunkle_voll-nuss (Art.-Nr. A-702; 100g Nuss-Klasse, Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/dunkle_voll-nuss (Art.-Nr. A-702; 100g Nuss-Klasse, Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417670212: Ballaststoffe 2,9 g, Stärke 0,04 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417670212"
+   ],
+   "starchG": 0.04
   },
   {
    "id": "019ab629-7bf3-7b57-8415-954b7f55d549",
@@ -12771,7 +12845,7 @@
    "barcodes": [
     "4000417601216"
    ],
-   "monoFatG": 10.93,
+   "monoFatG": 10.86,
    "polyFatG": 1.14,
    "starchG": 0.03
   },
@@ -12841,14 +12915,18 @@
    "proteinG": 7.2,
    "carbsG": 50.0,
    "fatG": 37.0,
-   "fiberG": null,
+   "fiberG": 0.07,
    "sugarG": 49.0,
    "saturatedFatG": 22.0,
    "saltG": 0.24,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/schokoherz (Art.-Nr. A-6856; Sorte aus „Alles Liebe“ (Schokowuerfel), Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "notes": "Angaben laut https://www.ritter-sport.com/de/produkte/schokoherz (Art.-Nr. A-6856; Sorte aus „Alles Liebe“ (Schokowuerfel), Stand 25.11.2026); Werte je 100 g. Ergänzt aus Open Food Facts (Code 4000417650900: Ballaststoffe 0,07 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4000417650900"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a1d3c-6fa7-7103-8a9c-e28bee1854a8",

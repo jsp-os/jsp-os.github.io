@@ -5,7 +5,7 @@
   "key": "ruehl24",
   "manufacturer": "Rühl24",
   "title": "Rühl24 – Rühls Bestes, Lebensmittel und Supplements",
-  "version": "2026.12.13.2",
+  "version": "2026.12.14.1",
   "source": "https://www.ruehl24.de",
   "description": "Produkte von Rühls Bestes laut ruehl24.de. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten."
  },
@@ -1227,7 +1227,10 @@
    "portionName": "Portion",
    "portionAmount": 55.0,
    "notes": "Nährwerte je 100 g laut Rühl24. Allergene: Milch, Soja, Sulfite. Quelle: https://www.ruehl24.de/de/protein/proteinriegel/protein-riegel-box-mit-12-stueck-je-50g.html (Stand 29.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "0714824380926"
+   ]
   },
   {
    "id": "fd93e336-715e-4781-9a88-9a8f8c961dcc",
@@ -1317,7 +1320,12 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Werte pro 100g laut Rühl24 (Proteine). Aminosäuren aus dem Profil je 100 g Protein auf 86,2 g Protein umgerechnet. Natrium aus Salz (0,5 g) berechnet. Verzehr: Rühls Bestes Whey-Protein-Isolat ist hervorragend löslich und lässt sich selbst bei hoher Dosierung problemlos in Wasser oder Milch einmischen. Es empfielt sich, 30-40g Pulver in 250 ml Wasser oder Milch zu mixen. Je weniger Flüssigkeit und je mehr Pulver, desto intensiver wird der Geschmack des Proteinshakes. Allergene: Milch. Quelle: https://www.ruehl24.de/de/protein/whey-protein-isolat/whey-isolat-protein.html (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 4051,4 mg; L-Arginin 1293 mg; L-Asparaginsäure (Aspartat) 9051 mg; L-Cystein 1896,4 mg; Glutaminsäure (Glutamat) 13964,4 mg; Glycin 1379,2 mg; L-Histidin 1206,8 mg; L-Isoleucin 5085,8 mg; L-Leucin 7585,6 mg; L-Lysin 7758 mg; L-Methionin 1724 mg; L-Phenylalanin 2155 mg; L-Prolin 4913,4 mg; L-Serin 4310 mg; L-Threonin 5947,8 mg; L-Tryptophan 1379,2 mg; L-Tyrosi…",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255773600551",
+    "4255773600650",
+    "4255773601060"
+   ]
   },
   {
    "id": "01a189ff-85cf-7705-bff3-8ed188d39206",
@@ -1385,14 +1393,17 @@
    "proteinG": 90.0,
    "carbsG": 0.2,
    "fatG": 0.3,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.2,
    "saturatedFatG": 0.2,
    "saltG": 0.5,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Werte pro 100g laut Rühl24 (Proteine). Aminosäuren aus dem Profil je 100 g Protein auf 90 g Protein umgerechnet. Natrium aus Salz (0,5 g) berechnet. Verzehr: Rühls Bestes Whey-Protein-Isolat ist hervorragend löslich und lässt sich selbst bei hoher Dosierung problemlos in Wasser oder Milch zubereiten. Es empfielt sich, 30g bis 40g Pulver in 250 ml Wasser oder Milch zu mixen. Je weniger Flüssigkeit und je mehr Pulver verwendet wird, desto stärker wird der Geschmack des Eiweißshakes. Allergene: Milch, Soja. Quelle: https://www.ruehl24.de/de/protein/whey-protein-isolat/whey-protein-isolat-zero-l-laktosefrei-super-instant.html (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 4230 mg; L-Arginin 1350 mg; L-Asparaginsäure (Aspartat) 9450 mg; L-Cystein 1980 mg; Glutaminsäure (Glutamat) 14580 mg; Glycin 1440 mg; L-Histidin 1260 mg; L-Isoleucin 5310 mg; L-Leucin 7920 mg; L-Lysin 8100 mg; L-Methionin 1800 mg; L-Phenylalanin 2250 mg; L-Prolin 5130 mg; L-Serin 4500 mg; L-Threonin 6210 m…",
-   "archived": false
+   "notes": "Werte pro 100g laut Rühl24 (Proteine). Aminosäuren aus dem Profil je 100 g Protein auf 90 g Protein umgerechnet. Natrium aus Salz (0,5 g) berechnet. Verzehr: Rühls Bestes Whey-Protein-Isolat ist hervorragend löslich und lässt sich selbst bei hoher Dosierung problemlos in Wasser oder Milch zubereiten. Es empfielt sich, 30g bis 40g Pulver in 250 ml Wasser oder Milch zu mixen. Je weniger Flüssigkeit und je mehr Pulver verwendet wird, desto stärker wird der Geschmack des Eiweißshakes. Allergene: Milch, Soja. Quelle: https://www.ruehl24.de/de/protein/whey-protein-isolat/whey-protein-isolat-zero-l-laktosefrei-super-instant.html (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 4230 mg; L-Arginin 1350 mg; L-Asparaginsäure (Aspartat) 9450 mg; L-Cystein 1980 mg; Glutaminsäure (Glutamat) 14580 mg; Glycin 1440 mg; L-Histidin 1260 mg; L-Isoleucin 5310 mg; L-Leucin 7920 mg; L-Lysin 8100 mg; L-Methionin 1800 mg; L-Pheny… Ergänzt aus Open Food Facts (Code 4255773602869: Ballaststoffe 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4255773602869"
+   ]
   },
   {
    "id": "01a189ff-85f7-74f4-9794-ec624a68b034",

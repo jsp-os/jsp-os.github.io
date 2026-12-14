@@ -5,17 +5,17 @@
    "key": "eat-and-drink-expansion-pack",
    "manufacturer": "Eat and Drink Expansion Pack",
    "title": "9.572 Lebensmittel aus 31 Herstellerpaketen",
-   "version": "2026.12.13.2",
+   "version": "2026.12.14.1",
    "file": "Eat-and-Drink-Expansion-Pack.json",
    "foods": 9572,
    "supplements": 0,
-   "bytes": 6508800
+   "bytes": 6514446
   },
   {
    "key": "supplement-expansion-pack",
    "manufacturer": "Supplement Expansion Pack",
    "title": "5.763 Supplements aus 18 Herstellerpaketen",
-   "version": "2026.12.13.2",
+   "version": "2026.12.14.1",
    "file": "Supplement-Expansion-Pack.json",
    "foods": 0,
    "supplements": 5763,

@@ -4180,6 +4180,14 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.303.5 (14.12.2026): Datenprüfung im Weekly Report fragt bei Schmerzen nach (wie PC 1.0.365)
+
+- Weekly Report → Datenprüfung: Sinkt das höchste Arbeitsgewicht einer Übung um mehr als 20 % und war in den 14 Tagen
+  davor ein Schmerz an einer beteiligten Stelle notiert (z. B. Rücken bei Legcurl, Unterarm bei Pronation), steht der
+  Punkt als „rückfrage“ mit „Wegen Schmerzen (…) bewusst reduziert?“ statt als „offen“ da und zählt nicht als Fehler
+  (`pcdomain.js` neu erzeugt, `dataReview.ts`). Bewerten und kommentieren geht am PC unter Insights → Datenprüfung.
+- Nährwert-Pakete 2026.12.14.1: Fettsäuren-Summe nie über dem Fett (Wiberg-Öle, dm, Sweets, Gesamtpakete).
+
 ## Version 1.303.4 (13.12.2026): neue Adresse im Text, Alkohol-Simulation immer unter Widgets (wie PC 1.0.364)
 
 - Start → „Wo sind meine Daten?“: Die App wird von jsp-os.github.io geladen (bisher lifespan-os.github.io).
