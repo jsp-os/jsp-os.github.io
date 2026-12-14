@@ -6,6 +6,7 @@
 // fehlen, öffnet sich das Formular zum Ergänzen.
 
 import * as O from "./off.js";
+import * as TS from "./textsearch.js";
 import * as N from "./nutrition.js";
 import { foodActions, foodResults } from "./food.js";
 
@@ -61,9 +62,9 @@ const kcalNote = (p) => {
   return d === null ? "" : ` · kcal ↔ Makros ${d > 0 ? "+" : ""}${d} %`;
 };
 
-function hitHtml(p, act) {
+function hitHtml(p, act, query = "") {
   const meta = [p.brand, p.quantity, `EAN ${p.code}`].filter(Boolean).map(esc).join(" · ");
-  return `<button class="item" data-act="off-use" data-arg="${esc(p.code)}|${esc(act)}"><span class="main"><span class="src-tag src-tag--off">Open Food Facts</span><b>${esc(p.name)}</b>
+  return `<button class="item" data-act="off-use" data-arg="${esc(p.code)}|${esc(act)}"><span class="main"><span class="src-tag src-tag--off">Open Food Facts</span><b>${TS.highlightHtml(p.name, query, esc)}</b>
       <span class="muted small">${meta}</span>
       <span class="muted small">${fmt(p.energyKcal, 0)} kcal · E ${fmt(p.proteinG)} g · KH ${fmt(p.carbsG)} g · F ${fmt(p.fatG)} g je 100 ${esc(p.basisUnit)}${kcalNote(p)}</span></span><span class="chev">+</span></button>`;
 }
@@ -81,7 +82,7 @@ export function offResultsHtml(query, act) {
   const hits = O.searchOff(c, q, 15).filter((p) => !own(p.code));
   if (!hits.length) return "";
   return `<p class="list-head small"><b>Open Food Facts</b> <span class="muted">– Tippen legt es an und trägt es ein</span></p>${hits
-    .map((p) => hitHtml(p, act))
+    .map((p) => hitHtml(p, act, q))
     .join("")}`;
 }
 
@@ -100,7 +101,7 @@ export function offSearchHtml(query) {
   return hits
     .map((p) => {
       const own = N.foodByBarcode(X.S.catalog, X.S.food.local, p.code);
-      if (!own) return hitHtml(p, "food-pick");
+      if (!own) return hitHtml(p, "food-pick", q);
       return `<button class="item" data-act="fdb-edit" data-arg="${esc(own.id)}"><span class="main"><b>${esc(p.name)}</b> <span class="tag">schon übernommen</span>
       <span class="muted small">${esc([p.brand, p.quantity, `EAN ${p.code}`].filter(Boolean).join(" · "))}</span></span><span class="chev">›</span></button>`;
     })

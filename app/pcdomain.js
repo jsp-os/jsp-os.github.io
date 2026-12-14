@@ -23249,10 +23249,10 @@ function sliceRanges(gray, w, h, maxHeight = 2400) {
   out.push([start, h]);
   return out;
 }
-function combinePasses(passes) {
-  const first = passes[0] ?? [];
+function combinePasses(passes2) {
+  const first = passes2[0] ?? [];
   return first.map((base, i) => {
-    const every2 = passes.map((p) => p[i]).filter((x) => x !== void 0);
+    const every2 = passes2.map((p) => p[i]).filter((x) => x !== void 0);
     const paired = every2.some((x) => x.ok && x.value !== null && !x.single);
     const all = paired ? every2.filter((x) => !x.single) : every2;
     const good = all.filter((x) => x.ok && x.value !== null);
@@ -30461,25 +30461,424 @@ __export(machines_exports, {
   splitList: () => splitList
 });
 
-// src/domain/search.ts
+// src/domain/foodSearch.ts
+var foodSearch_exports = {};
+__export(foodSearch_exports, {
+  FILTER_LABELS: () => FILTER_LABELS,
+  TIER: () => TIER,
+  describeQuery: () => describeQuery,
+  foodValues: () => foodValues,
+  fromVendor: () => fromVendor,
+  highlightParts: () => highlightParts,
+  isEmptyQuery: () => isEmptyQuery,
+  makeHay: () => makeHay,
+  matchHay: () => matchHay,
+  matchTier: () => matchTier,
+  parseFoodQuery: () => parseFoodQuery,
+  searchFoodLikes: () => searchFoodLikes,
+  searchFoods: () => searchFoods,
+  stems: () => stems,
+  typoMap: () => typoMap,
+  vocabularyOf: () => vocabularyOf
+});
+
+// src/domain/foodSearchWords.json
+var foodSearchWords_default = {
+  _hinweis: "Suchw\xF6rter f\xFCr Lebensmittel und Supplements (1.0.366): gleichbedeutende Begriffe (\xD6sterreich, Deutschland, Englisch) und Merkmale, die auch in den Notizen gesucht werden. Gilt am PC (foodSearch.ts, Open Food Facts in off.rs) und am Handy (pcdomain.js). Alles klein, ohne Umlautpunkte, \xDF als ss.",
+  synonyms: [
+    ["topfen", "quark", "speisequark"],
+    ["paradeiser", "tomate", "tomaten", "tomato"],
+    ["schlagobers", "obers", "sahne", "schlagsahne", "cream"],
+    ["sauerrahm", "saure sahne", "sour cream"],
+    ["erdapfel", "kartoffel", "kartoffeln", "potato", "potatoes"],
+    ["faschiertes", "hackfleisch", "hack", "gehacktes", "mince", "minced"],
+    ["marille", "marillen", "aprikose", "aprikosen", "apricot"],
+    ["whey", "molkenprotein", "molkeneiweiss", "molke"],
+    ["chicken", "hahnchen", "huhn", "hendl", "huhner", "poulet", "gefluegel", "geflugel"],
+    ["karfiol", "blumenkohl", "cauliflower"],
+    ["kren", "meerrettich", "horseradish"],
+    ["ribisel", "johannisbeere", "johannisbeeren", "currant"],
+    ["schwammerl", "pilze", "pilz", "champignons", "mushroom", "mushrooms"],
+    ["eierschwammerl", "pfifferling", "pfifferlinge", "chanterelle"],
+    ["fisolen", "grune bohnen", "brechbohnen", "green beans"],
+    ["kukuruz", "mais", "corn"],
+    ["melanzani", "aubergine", "auberginen", "eggplant"],
+    ["semmel", "brotchen", "weckerl", "roll"],
+    ["palatschinke", "palatschinken", "pfannkuchen", "crepe", "pancake"],
+    ["zwetschke", "zwetschken", "zwetschge", "pflaume", "pflaumen", "plum"],
+    ["powidl", "pflaumenmus"],
+    ["vogerlsalat", "feldsalat", "rapunzel", "lamb s lettuce"],
+    ["kohlsprossen", "rosenkohl", "brussels sprouts"],
+    ["porree", "lauch", "leek"],
+    ["beiried", "roastbeef", "rumpsteak"],
+    ["germ", "hefe", "yeast"],
+    ["staubzucker", "puderzucker", "icing sugar"],
+    ["obers", "sahne", "cream"],
+    ["beef", "rind", "rindfleisch"],
+    ["pork", "schwein", "schweinefleisch"],
+    ["egg", "eggs", "ei", "eier"],
+    ["milk", "milch"],
+    ["oat", "oats", "hafer", "haferflocken"],
+    ["rice", "reis"],
+    ["peanut", "peanuts", "erdnuss", "erdnusse"],
+    ["almond", "almonds", "mandel", "mandeln"],
+    ["cheese", "kase"],
+    ["yogurt", "yoghurt", "joghurt", "jogurt"],
+    ["salmon", "lachs"],
+    ["tuna", "thunfisch"],
+    ["banana", "banane"],
+    ["apple", "apfel"],
+    ["strawberry", "erdbeere", "erdbeeren"],
+    ["chocolate", "schokolade", "schoko", "choco"],
+    ["vanilla", "vanille"],
+    ["coconut", "kokos", "kokosnuss"],
+    ["hazelnut", "haselnuss"],
+    ["protein", "eiweiss"],
+    ["creatine", "kreatin"],
+    ["casein", "kasein"]
+  ],
+  features: [
+    ["vegan"],
+    ["vegetarisch", "vegetarian", "veggie"],
+    ["laktosefrei", "lactosefrei", "lactose free", "ohne laktose"],
+    ["glutenfrei", "gluten free", "ohne gluten"],
+    ["bio", "organic", "biologisch"],
+    ["zuckerfrei", "ohne zucker", "sugar free", "ohne zuckerzusatz"],
+    ["palmolfrei", "ohne palmol"],
+    ["fructosefrei", "fruktosefrei"],
+    ["histaminarm"],
+    ["koscher", "kosher"],
+    ["halal"]
+  ]
+};
+
+// src/domain/searchFold.ts
 function normalizeSearch2(text3) {
   return text3.toLocaleLowerCase("de-DE").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 }
+function foldSearch(text3) {
+  return normalizeSearch2(text3).replace(/[^a-z0-9]+/g, " ").replace(/(\d)([a-z])/g, "$1 $2").replace(/([a-z])(\d)/g, "$1 $2").trim();
+}
+function squashSearch(text3) {
+  return foldSearch(text3).replace(/ /g, "").replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
+}
+
+// src/domain/foodSearch.ts
+var FILTER_NAMES = {
+  kcal: "energyKcal",
+  kalorien: "energyKcal",
+  energie: "energyKcal",
+  protein: "proteinG",
+  eiweiss: "proteinG",
+  kh: "carbsG",
+  kohlenhydrate: "carbsG",
+  carbs: "carbsG",
+  fett: "fatG",
+  fat: "fatG",
+  zucker: "sugarG",
+  sugar: "sugarG",
+  ballaststoffe: "fiberG",
+  fiber: "fiberG",
+  salz: "saltG",
+  salt: "saltG",
+  gesattigt: "saturatedFatG",
+  gesattigte: "saturatedFatG"
+};
+var FILTER_LABELS = {
+  energyKcal: "kcal",
+  proteinG: "Eiwei\xDF",
+  carbsG: "KH",
+  fatG: "Fett",
+  sugarG: "Zucker",
+  fiberG: "Ballaststoffe",
+  saltG: "Salz",
+  saturatedFatG: "ges\xE4ttigte Fetts\xE4uren"
+};
+var TIER = { exact: 0, prefix: 1, start: 2, contains: 3, variant: 4, typo: 5 };
+var fold = (s) => foldSearch(s);
+var SYNONYMS = (() => {
+  const map = /* @__PURE__ */ new Map();
+  for (const group of foodSearchWords_default.synonyms) {
+    const g2 = group.map(fold);
+    for (const w of g2) {
+      const set = map.get(w) ?? /* @__PURE__ */ new Set();
+      g2.forEach((x) => set.add(x));
+      map.set(w, set);
+    }
+  }
+  return new Map([...map].map(([k, v]) => [k, [...v].filter((x) => x !== k)]));
+})();
+var FEATURES = foodSearchWords_default.features.map((g2) => g2.map(fold));
+function stems(word) {
+  const out = [];
+  for (const end of ["en", "er", "n", "s", "e"]) {
+    if (word.length - end.length >= 4 && word.endsWith(end)) out.push(word.slice(0, -end.length));
+  }
+  if (word === "eier") out.push("ei");
+  return out;
+}
+function variantsOf(word) {
+  const set = /* @__PURE__ */ new Set();
+  for (const s of stems(word)) set.add(s);
+  for (const w of [word, ...stems(word)]) for (const syn of SYNONYMS.get(w) ?? []) set.add(syn);
+  set.delete(word);
+  return [...set];
+}
+var FILTER_RE = /([a-zäöüß]+)\s*(<=|>=|=<|=>|<|>|=)\s*(\d+(?:[.,]\d+)?)\s*(?:g|kcal|mg)?(?![a-z0-9])/gi;
+function parseFoodQuery(raw) {
+  const filters = [];
+  const rest = raw.replace(FILTER_RE, (all, name, op, num13) => {
+    const key = FILTER_NAMES[fold(name).replace(/ /g, "")];
+    if (!key) return all;
+    const o = op === "=<" ? "<=" : op === "=>" ? ">=" : op;
+    filters.push({ key, op: o, value: Number(num13.replace(",", ".")) });
+    return " ";
+  });
+  let text3 = ` ${fold(rest)} `;
+  const features = [];
+  for (const g2 of FEATURES) {
+    const hit2 = g2.find((w) => text3.includes(` ${w} `));
+    if (hit2) {
+      features.push(g2);
+      text3 = text3.replace(` ${hit2} `, " ");
+    }
+  }
+  text3 = text3.trim().replace(/\s+/g, " ");
+  const terms2 = text3.split(" ").filter(Boolean).map((w) => ({ full: w, squashed: squashSearch(w), variants: variantsOf(w) }));
+  return { text: text3, terms: terms2, features, filters };
+}
+var isEmptyQuery = (q) => q.terms.length === 0 && q.features.length === 0 && q.filters.length === 0;
+var hayCache = /* @__PURE__ */ new WeakMap();
+var makeHay = (name, full, squashed = squashSearch(full)) => ({
+  name,
+  full,
+  padded: ` ${full} `,
+  squashed
+});
+function hayOf(item2) {
+  const cached = hayCache.get(item2);
+  if (cached) return cached;
+  const hay = makeHay(
+    fold(item2.name),
+    fold(`${item2.name} ${item2.brand ?? ""} ${item2.category ?? ""}`)
+  );
+  hayCache.set(item2, hay);
+  return hay;
+}
+function contains(h, w, squashed) {
+  if (w.length <= 2) return h.padded.includes(` ${w}`);
+  return h.full.includes(w) || squashed.length >= 3 && h.squashed.includes(squashed);
+}
+function passes(values, f) {
+  const v = values?.[f.key];
+  if (v === null || v === void 0 || !Number.isFinite(v)) return false;
+  switch (f.op) {
+    case "<":
+      return v < f.value;
+    case "<=":
+      return v <= f.value;
+    case ">":
+      return v > f.value;
+    case ">=":
+      return v >= f.value;
+    default:
+      return Math.abs(v - f.value) < 0.05;
+  }
+}
+function hasFeature(notesRaw, h, group) {
+  const notes = ` ${fold(notesRaw ?? "")} `;
+  return group.some((w) => h.padded.includes(` ${w} `) || notes.includes(` ${w}`));
+}
+function matchTier(item2, q, typo) {
+  return matchHay(hayOf(item2), q, typo, item2.notes, item2.values);
+}
+function matchHay(h, q, typo, notes, values) {
+  if (!q.filters.every((f) => passes(values, f))) return null;
+  if (!q.features.every((g2) => hasFeature(notes, h, g2))) return null;
+  let viaVariant = false;
+  let viaTypo = false;
+  for (const t of q.terms) {
+    if (contains(h, t.full, t.squashed)) continue;
+    if (t.variants.some((v) => contains(h, v, squashSearch(v)))) {
+      viaVariant = true;
+      continue;
+    }
+    const alt = typo?.get(t.full);
+    if (alt && alt.some((v) => contains(h, v, squashSearch(v)))) {
+      viaTypo = true;
+      continue;
+    }
+    return null;
+  }
+  if (viaTypo) return TIER.typo;
+  if (viaVariant) return TIER.variant;
+  if (q.text === "" || h.name === q.text) return TIER.exact;
+  if (h.name.startsWith(q.text)) return TIER.prefix;
+  const first = q.terms[0]?.full ?? "";
+  if (h.name.startsWith(first) || h.name.includes(` ${first}`)) return TIER.start;
+  return TIER.contains;
+}
+function editDistance2(a2, b, max) {
+  if (Math.abs(a2.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a2.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      const v = Math.min(
+        prev[j] + 1,
+        cur[j - 1] + 1,
+        prev[j - 1] + (a2[i - 1] === b[j - 1] ? 0 : 1)
+      );
+      cur.push(v);
+      if (v < best) best = v;
+    }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function vocabularyOf(texts2) {
+  const set = /* @__PURE__ */ new Set();
+  for (const t of texts2) for (const w of t.split(" ")) if (w.length >= 3) set.add(w);
+  return set;
+}
+var vocabulary = (items) => vocabularyOf(items.map((it) => hayOf(it).full));
+function typoMap(terms2, vocab) {
+  const words2 = [...vocab];
+  const out = /* @__PURE__ */ new Map();
+  for (const t of terms2) {
+    if (t.full.length < 4 || /^\d/.test(t.full)) continue;
+    const max = t.full.length >= 8 ? 2 : 1;
+    const alt = words2.filter((w) => {
+      if (Math.abs(w.length - t.full.length) > max && !w.startsWith(t.full.slice(0, 3)))
+        return false;
+      return editDistance2(t.full, w, max) <= max || w.length > t.full.length && editDistance2(t.full, w.slice(0, t.full.length), max) <= max;
+    });
+    if (alt.length) out.set(t.full, alt.slice(0, 20));
+  }
+  return out;
+}
+function searchFoods(items, query, get, limit = Infinity) {
+  const q = typeof query === "string" ? parseFoodQuery(query) : query;
+  if (isEmptyQuery(q)) return items.slice(0, limit).map((item2) => ({ item: item2, tier: TIER.exact }));
+  const likes = items.map(get);
+  let hits = [];
+  likes.forEach((l, i) => {
+    const tier = matchTier(l, q);
+    if (tier !== null) hits.push({ i, tier });
+  });
+  if (hits.length === 0 && q.terms.length > 0) {
+    const typo = typoMap(q.terms, vocabulary(likes));
+    if (typo.size) {
+      likes.forEach((l, i) => {
+        const tier = matchTier(l, q, typo);
+        if (tier !== null) hits.push({ i, tier });
+      });
+    }
+  }
+  hits = hits.sort((a2, b) => {
+    const x = likes[a2.i];
+    const y = likes[b.i];
+    return a2.tier - b.tier || (y.usage ?? 0) - (x.usage ?? 0) || Number(y.own ?? false) - Number(x.own ?? false) || x.name.localeCompare(y.name, "de");
+  });
+  return hits.slice(0, limit).map((h) => ({ item: items[h.i], tier: h.tier }));
+}
+var searchFoodLikes = (items, query, limit = Infinity) => searchFoods(items, query, (x) => x, limit).map((h) => h.item);
+var fromVendor = (notes) => /Angaben laut https?:\/\/|Open Food Facts|Herstellerpaket/i.test(notes ?? "");
+function foodValues(f) {
+  return {
+    energyKcal: f.energyKcal,
+    proteinG: f.proteinG,
+    carbsG: f.carbsG,
+    fatG: f.fatG,
+    sugarG: f.sugarG,
+    fiberG: f.fiberG,
+    saltG: f.saltG,
+    saturatedFatG: f.saturatedFatG
+  };
+}
+function foldMap(text3) {
+  let folded = "";
+  const from = [];
+  let i = 0;
+  for (const ch of text3) {
+    const f = foldSearch(ch === " " ? " " : `${ch}`) || " ";
+    for (const c of f) {
+      folded += c;
+      from.push(i);
+    }
+    i += ch.length;
+  }
+  return { folded, from };
+}
+function highlightParts(text3, query) {
+  const q = typeof query === "string" ? parseFoodQuery(query) : query;
+  if (!q.terms.length || !text3) return [{ text: text3, hit: false }];
+  const { folded, from } = foldMap(text3);
+  const words2 = [
+    ...new Set(
+      q.terms.flatMap(
+        (t) => folded.includes(t.full) ? [t.full] : t.variants.filter((v) => folded.includes(v))
+      )
+    )
+  ].filter((w) => w.length >= 2 || q.terms.some((t) => t.full === w));
+  const mark = new Array(text3.length).fill(false);
+  for (const w of words2) {
+    let at = folded.indexOf(w);
+    while (at >= 0) {
+      const start = from[at];
+      const endFold = at + w.length - 1;
+      const end = (from[endFold] ?? text3.length - 1) + 1;
+      for (let k = start; k < end; k++) mark[k] = true;
+      at = folded.indexOf(w, at + 1);
+    }
+  }
+  const parts2 = [];
+  for (let k = 0; k < text3.length; k++) {
+    const last = parts2[parts2.length - 1];
+    if (last && last.hit === mark[k]) last.text += text3[k];
+    else parts2.push({ text: text3[k], hit: mark[k] });
+  }
+  return parts2;
+}
+function describeQuery(q) {
+  const f = q.filters.map(
+    (x) => `${FILTER_LABELS[x.key]} ${x.op.replace("<=", "\u2264").replace(">=", "\u2265")} ${String(x.value).replace(".", ",")}`
+  );
+  return [...f, ...q.features.map((g2) => g2[0])].join(" \xB7 ");
+}
+
+// src/domain/search.ts
+var searchText = (text3) => ({
+  full: foldSearch(text3),
+  squashed: squashSearch(text3)
+});
+var searchTerms2 = (query) => foldSearch(query).split(" ").filter(Boolean).map((w) => ({ full: w, squashed: squashSearch(w) }));
+function matchesTerms(hay, terms2) {
+  return terms2.every(
+    (w) => hay.full.includes(w.full) || w.squashed !== "" && hay.squashed.includes(w.squashed)
+  );
+}
 function filterOptions(options, query, limit = 8) {
   const words2 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
-  const scored = options.map((o) => {
+  const hits = searchFoods(options, query, (o) => ({
+    name: o.label,
+    brand: o.detail ?? null,
+    category: (o.keywords ?? []).join(" "),
+    notes: o.notes ?? null,
+    values: o.values
+  }));
+  const first = words2[0] ?? "";
+  const scored = hits.map(({ item: o, tier }) => {
     const label = normalizeSearch2(o.label);
-    const haystack2 = `${label} ${normalizeSearch2(o.detail ?? "")} ${normalizeSearch2((o.keywords ?? []).join(" "))}`;
-    if (!words2.every((w) => haystack2.includes(w))) return null;
-    const first = words2[0] ?? "";
     const rank = first === "" ? 2 : label.startsWith(first) ? 0 : label.includes(` ${first}`) ? 1 : 2;
     const exact = (o.exact ?? []).map(normalizeSearch2);
     const hit2 = words2.some((w) => exact.includes(w)) ? 0 : 1;
-    return { o, hit: hit2, rank, label, prio: o.priority ?? 0, usage: o.usage ?? 0 };
-  }).filter(
-    (x) => x !== null
-  ).sort(
-    (a2, b) => a2.hit - b.hit || a2.prio - b.prio || b.usage - a2.usage || a2.rank - b.rank || a2.label.localeCompare(b.label, "de")
+    return { o, hit: hit2, tier, rank, label, prio: o.priority ?? 0, usage: o.usage ?? 0 };
+  });
+  scored.sort(
+    (a2, b) => a2.hit - b.hit || a2.tier - b.tier || a2.prio - b.prio || b.usage - a2.usage || a2.rank - b.rank || a2.label.localeCompare(b.label, "de")
   );
   return scored.slice(0, limit).map((x) => x.o);
 }
@@ -30663,7 +31062,7 @@ var RELATED = {
 function compactSearch(text3) {
   return normalizeSearch2(text3).replace(/[^a-z0-9]/g, "");
 }
-function editDistance2(a2, b, max = 2) {
+function editDistance3(a2, b, max = 2) {
   if (Math.abs(a2.length - b.length) > max) return max + 1;
   const d = Array.from(
     { length: a2.length + 1 },
@@ -30698,11 +31097,11 @@ function matchingGroups(query) {
       // Tippfehler ab 5 Buchstaben („Bizpes“); zweistellige Begriffe („Po“) nur genau
       [q].some(
         (w) => terms2.some(
-          (t) => t === w || w.length >= 4 && t.startsWith(w) || t.length >= 5 && w.length >= 4 && editDistance2(w, t, typoBudget(t.length)) <= typoBudget(t.length)
+          (t) => t === w || w.length >= 4 && t.startsWith(w) || t.length >= 5 && w.length >= 4 && editDistance3(w, t, typoBudget(t.length)) <= typoBudget(t.length)
         )
       )
     ) : q.length >= 3 && terms2.some(
-      (t) => t === q || q.length >= 4 && t.startsWith(q) || t.length >= 4 && q.includes(t) || editDistance2(q, t, typoBudget(t.length)) <= typoBudget(t.length)
+      (t) => t === q || q.length >= 4 && t.startsWith(q) || t.length >= 4 && q.includes(t) || editDistance3(q, t, typoBudget(t.length)) <= typoBudget(t.length)
     );
     if (hit2) out.push(i);
   });
@@ -30771,9 +31170,9 @@ function smartFilter(options, query, limit = 8) {
         const candidates = [...p.words, ...pairs];
         const ok = words2.every((w) => {
           const budget = typoBudget(w.length);
-          return p.words.some((x) => x.includes(w)) || budget > 0 && candidates.some((c) => editDistance2(w, c, budget) <= budget);
+          return p.words.some((x) => x.includes(w)) || budget > 0 && candidates.some((c) => editDistance3(w, c, budget) <= budget);
         });
-        const okCompact = q.length >= 4 && candidates.some((c) => editDistance2(q, c, typoBudget(q.length)) <= typoBudget(q.length));
+        const okCompact = q.length >= 4 && candidates.some((c) => editDistance3(q, c, typoBudget(q.length)) <= typoBudget(q.length));
         if (ok || okCompact) kinds.set(p, "typo");
       }
     }
@@ -44838,7 +45237,7 @@ __export(globalSearch_exports, {
   coreQuery: () => coreQuery,
   dayEntries: () => dayEntries,
   entry: () => entry,
-  matchTier: () => matchTier,
+  matchTier: () => matchTier2,
   parseDayQuery: () => parseDayQuery,
   primaryHref: () => primaryHref,
   searchAll: () => searchAll
@@ -44936,7 +45335,7 @@ function dayEntries(date) {
     entry("day", `${date}:neat`, `${label} \u2013 Alltagsbewegung`, `#/training?tab=neat&date=${date}`)
   ];
 }
-function matchTier(label, query) {
+function matchTier2(label, query) {
   const l = normalizeSearch2(label);
   const q = normalizeSearch2(query);
   if (l === q) return 0;
@@ -44986,7 +45385,7 @@ function searchAll(entries, query, today, limit = 12) {
   const day2 = parseDayQuery(query, today);
   const days3 = day2 ? dayEntries(day2) : [];
   const q = coreQuery(query);
-  const hits = filterOptions(entries, q, Math.max(limit * 20, 200)).map((h, i) => ({ h, i, tier: matchTier(h.label, q) })).sort((a2, b) => a2.tier - b.tier || a2.i - b.i).map((x) => x.h);
+  const hits = filterOptions(entries, q, Math.max(limit * 20, 200)).map((h, i) => ({ h, i, tier: matchTier2(h.label, q) })).sort((a2, b) => a2.tier - b.tier || a2.i - b.i).map((x) => x.h);
   return [...days3, ...hits].slice(0, limit);
 }
 
@@ -45390,7 +45789,7 @@ __export(imageSearch_exports, {
   matchMachines: () => matchMachines,
   parseWebDetection: () => parseWebDetection,
   scaledSize: () => scaledSize,
-  searchTerms: () => searchTerms2,
+  searchTerms: () => searchTerms3,
   validVisionKey: () => validVisionKey,
   visionRequestBody: () => visionRequestBody,
   words: () => words
@@ -45461,7 +45860,7 @@ function sources(det) {
   for (const p of det.pages.slice(0, 10)) add(p.title, 1);
   return out;
 }
-function searchTerms2(det, max = 8) {
+function searchTerms3(det, max = 8) {
   const seen = /* @__PURE__ */ new Set();
   const out = [];
   for (const t of [...det.bestGuess, ...det.entities.map((e) => e.description)]) {
@@ -47759,7 +48158,7 @@ __export(appFaq_exports, {
   APP_FAQ: () => APP_FAQ,
   FAQ_AREAS: () => FAQ_AREAS,
   FAQ_DEVICE_LABELS: () => FAQ_DEVICE_LABELS,
-  SYNONYMS: () => SYNONYMS,
+  SYNONYMS: () => SYNONYMS2,
   expandWord: () => expandWord,
   foldFaq: () => foldFaq,
   searchFaq: () => searchFaq2
@@ -49546,7 +49945,7 @@ var APP_FAQ = [
   }
 ];
 var FAQ_AREAS = [...new Set(APP_FAQ.map((f) => f.area))];
-var SYNONYMS = [
+var SYNONYMS2 = [
   [
     "gym",
     "studio",
@@ -49631,7 +50030,7 @@ var STOP3 = new Set(
 function foldFaq(text3) {
   return text3.toLowerCase().replace(/ß/g, "ss").replace(/ae/g, "\xE4").replace(/oe/g, "\xF6").replace(/ue/g, "\xFC").replace(/[„“”"'’()?!.,:;/→–-]+/g, " ").replace(/\s+/g, " ").trim();
 }
-var FOLDED_SYNONYMS = SYNONYMS.map((g2) => g2.map(foldFaq));
+var FOLDED_SYNONYMS = SYNONYMS2.map((g2) => g2.map(foldFaq));
 function expandWord(word) {
   const w = foldFaq(word);
   const out = /* @__PURE__ */ new Set([w]);
@@ -50702,7 +51101,7 @@ var sameToken = (a2, b) => {
   const len = Math.min(a2.length, b.length);
   if (len < 5) return false;
   const budget = len < 8 ? 1 : 2;
-  return editDistance2(a2, b, budget) <= budget;
+  return editDistance3(a2, b, budget) <= budget;
 };
 function dice(a2, b) {
   if (!a2.length || !b.length) return 0;
@@ -68013,11 +68412,10 @@ __export(supplementCompare_exports, {
 });
 var MAX_COMPARE = 5;
 function matchesSupplement(s, query, catalog) {
-  const words2 = normalizeSearch(query).split(" ").filter(Boolean);
-  if (words2.length === 0) return true;
+  const terms2 = searchTerms2(query);
+  if (terms2.length === 0) return true;
   const labels2 = Object.keys(s.values).map((k) => catalog.nutrients.find((n3) => n3.key === k)?.label ?? "").join(" ");
-  const haystack2 = normalizeSearch(`${s.name} ${s.manufacturer ?? ""} ${s.unit} ${labels2}`);
-  return words2.every((w) => haystack2.includes(w));
+  return matchesTerms(searchText(`${s.name} ${s.manufacturer ?? ""} ${s.unit} ${labels2}`), terms2);
 }
 function toggleCompare(selected, id6) {
   if (selected.includes(id6)) return selected.filter((x) => x !== id6);
@@ -74601,7 +74999,7 @@ export {
   dueNotices,
   duplicateHrtEntries,
   duplicates_exports as duplicates,
-  editDistance2 as editDistance,
+  editDistance3 as editDistance,
   emptyFastDraft,
   energy_exports as energy,
   energyCurve_exports as energyCurve,
@@ -74619,6 +75017,7 @@ export {
   firstPage,
   foodCaffeine_exports as foodCaffeine,
   foodCategory_exports as foodCategory,
+  foodSearch_exports as foodSearch,
   foodWater,
   formatAmount,
   formatDate,

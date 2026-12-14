@@ -6,6 +6,7 @@ import { deletionYields, localYields } from "./syncrule.js";
 import { LABEL_KEYS, extrasNote, guessName, validBarcode } from "./label.js";
 import { appDay } from "./appday.js";
 import * as RC from "./recipes.js";
+import { foodValues, fromVendor, isEmptyQuery, parseQuery, rankedSearch } from "./textsearch.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 const localDate = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -178,18 +179,24 @@ export function searchFoods(catalog, local, query, limit = 30) {
     const byId = allFoods(catalog, local);
     return [...recent].map((id) => byId.get(id)).filter((f) => f && !f.archived).slice(0, limit);
   }
-  const words = q.split(/\s+/);
-  return foods
-    .map((f) => {
-      const hay = norm(`${f.name} ${f.brand ?? ""} ${f.category ?? ""}`);
-      if (!words.every((w) => hay.includes(w))) return null;
-      const name = norm(f.name);
-      return { f, score: (name.startsWith(words[0]) ? 0 : 1) + (local.foods[f.id] ? -1 : 0) };
-    })
-    .filter(Boolean)
-    .sort((a, b) => a.score - b.score || a.f.name.localeCompare(b.f.name, "de"))
-    .slice(0, limit)
-    .map((x) => x.f);
+  // Suche wie am PC (1.304.0): Tippfehler, andere Wörter, Einzahl/Mehrzahl, Merkmale, Nährwert-Filter;
+  // Reihenfolge genau → Anfang → am Handy verwendet → eigene → Name
+  const used = new Map();
+  for (const m of Object.values(local.meals)) for (const it of m.items) used.set(it.food_id, (used.get(it.food_id) ?? 0) + 1);
+  return rankedSearch(
+    foods,
+    query,
+    (f) => ({
+      name: f.name,
+      brand: f.brand,
+      category: f.category,
+      notes: f.notes,
+      values: foodValues(f),
+      usage: used.get(f.id) ?? 0,
+      own: Boolean(local.foods[f.id]) || !fromVendor(f.notes),
+    }),
+    limit,
+  ).map((h) => h.item);
 }
 
 export const foodLabel = (f) => (f.brand ? `${f.name} (${f.brand})` : f.name);
@@ -423,15 +430,15 @@ export const FOOD_SORTS = [
 
 /** Alle bekannten Lebensmittel mit Verwendung, gefiltert und sortiert (rein, getestet). */
 export function foodRows(foods, { query = "", archived = false, sort = "name", usedBy = new Map(), unsent = new Set() } = {}) {
-  const words = norm(query).trim().split(/\s+/).filter(Boolean);
-  const list = [...foods.values()]
-    .filter((f) => archived || !f.archived)
-    .filter((f) => {
-      if (!words.length) return true;
-      const hay = norm(`${f.name} ${f.brand ?? ""} ${f.category ?? ""}`);
-      return words.every((w) => hay.includes(w));
-    })
-    .map((f) => ({ f, used: usedBy.get(f.id) ?? 0, unsent: unsent.has(f.id) }));
+  const q = parseQuery(query);
+  const ranked = rankedSearch(
+    [...foods.values()].filter((f) => archived || !f.archived),
+    q,
+    (f) => ({ name: f.name, brand: f.brand, category: f.category, notes: f.notes, values: foodValues(f), usage: usedBy.get(f.id) ?? 0, own: !fromVendor(f.notes) }),
+  );
+  const list = ranked.map(({ item: f }) => ({ f, used: usedBy.get(f.id) ?? 0, unsent: unsent.has(f.id) }));
+  // Bei Sortierung nach Name und einer Suche: beste Treffer zuerst (1.304.0)
+  if (sort === "name" && !isEmptyQuery(q)) return list;
   const by = {
     kcal: (r) => r.f.energy_kcal ?? -1,
     protein: (r) => r.f.protein_g ?? -1,

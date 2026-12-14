@@ -5,7 +5,7 @@
   "key": "dm",
   "manufacturer": "dm",
   "title": "dm – Ernährung (Lebensmittel, Getränke, Sportnahrung)",
-  "version": "2026.12.14.1",
+  "version": "2026.12.14.2",
   "source": "https://www.dm.at/ernaehrung",
   "description": "Sortiment der Kategorie Ernährung von www.dm.at (Stand 13.12.2026): Backen, Soßen & Gewürze, Frühstück, Snacks & Süßigkeiten, Sportnahrung, Getränke, Milch & Milchalternativen, Kaffee, Tee & Kakao, Beilagen, Fertiggerichte & Konserven, Tofu & Fleischersatz – dm-Marken (dmBio, Sportness, Mivolis …) und Fremdmarken. Nährwerte je 100 g/ml laut Produktseite → Lebensmitteldatenbank; Nahrungsergänzungsmittel mit Angaben je Portion → Supplementdatenbank. Zutaten, Allergene und Rubrik in den Notizen."
  },
@@ -2866,6 +2866,7 @@
    "archived": false,
    "barcodes": [
     "0097780066265",
+    "4058172365904",
     "4058172513930",
     "4066447607499",
     "4067796066265",
@@ -3661,8 +3662,8 @@
    "barcodes": [
     "4066447855425"
    ],
-   "monoFatG": 0.01,
-   "polyFatG": -0.01,
+   "monoFatG": null,
+   "polyFatG": null,
    "starchG": 0.0
   },
   {
@@ -5765,6 +5766,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1488553/dmbio-indische-curry-sauce (Stand 13.12.2026); Werte je 100 ml. Rubrik Fertiggerichte & Konserven › Schnelle Gerichte. Packung 325 ml. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Herkunft: Gemüse aus der EU, Curry aus der EU und Nicht-EU. Zutaten: Wasser, 23% Tomaten*, 8% Karottenstücke* (Karotten*, Antioxidationsmittel: Citronensäure), 5% Paprika* rot, 4,5% Kokosmilch* (2,6% Kokosnussextrakt*, Wasser), 4% Tomatenmark*, Agavendicksaft*, 3,8 % Brechbohnen*, 3,8% Kokosnuss*, 3% Zwiebeln*, 2,5% Paprika* gelb, Maisstärke*, Meersalz, Curry* (Koriander*, Kurkuma*, Bockshornklee*, Fenchel*, Meersalz, Ingwer*, Zwiebeln*, Pfeffer* weiß, Kreuzkümmel*, Knoblauch*), Zitronensaftkonzentrat*, CASHEWKERNE*, Koriander*, Kreuzkümmel*, Garam-Masala- Ge… Ergänzt aus Open Food Facts (Code 4070765101881: einfach ungesättigte Fettsäuren 0,22 g, mehrfach ungesättigte Fettsäuren 0,12 g, Stärke 0,74 g).",
    "archived": false,
    "barcodes": [
+    "4058172469558",
     "4070765101881"
    ],
    "monoFatG": 0.22,
@@ -6674,6 +6676,10 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1503059/dmbio-tofu-mandel-nuss (Stand 13.12.2026); Werte je 100 g. Rubrik Tofu & Fleischersatz. Packung 200 g. Merkmale: Vegan, Bio, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Herkunft: Sojabohnen aus Österreich. Zutaten: Wasser, 19 % SOJABOHNEN*, 2,4 % MANDELN* geröstet, Sojasauce * (Wasser, SOJABOHNEN*, Salz), 1,4 % HASELNÜSSE* geröstet, Salz, Thymian*, Rosmarin*, Basilikum*, Majoran*, Bohnenkraut*, Oregano*, Karotten*, Petersilie*, Paprikapulver* scharf, Gerinnungsmittel: Calciumsulfat, Magnesiumchlorid, Calciumchlorid; Buchenholzrauch. *aus biologischer Landwirtschaft",
    "archived": false,
    "barcodes": [
+    "4058172624230",
+    "4066447019469",
+    "4067796067101",
+    "4067796251913",
     "4070765155426"
    ]
   },
@@ -7059,6 +7065,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1517830/dmbio-nudeln-fusilli-aus-roten-linsen (Stand 13.12.2026); Werte je 100 g. Rubrik Beilagen › Nudeln. Packung 300 g. Merkmale: Vegan, Bio, Glutenfrei, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Herkunft: Italien, Rote Linsen aus der EU/Nicht-EU. Zutaten: 100 % Rote Linsen* gemahlen. *aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4067796096347: Salz 0,01 g, einfach ungesättigte Fettsäuren 0,23 g, mehrfach ungesättigte Fettsäuren 0,37 g, Stärke 43,6 g).",
    "archived": false,
    "barcodes": [
+    "4058172166952",
+    "4058172516030",
     "4067796096347"
    ],
    "monoFatG": 0.23,
@@ -7485,7 +7493,9 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1537079/bad-heilbrunner-kraeutertee-einschlaf-tee-mit-melatonin (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Kohlenhydrate < 0,5 g; Eiweiß < 0,5 g. Rubrik Kaffee, Tee & Kakao › Tee. Packung 10 g. Merkmale: Vegan, Glutenfrei, laktosefrei, ohne Fluorid. Allergene: enthält keine Allergene, kennzeichnungspflichtig. Zutaten: Maltodextrin, Kräuterextrakte (Pfefferminz-Extrakt, süße Brombeerblätter-Extrakt, Passionsblumenkraut-Extrakt (2%), Lavendelblüten-Extrakt (2%)), natürliches Aroma, Melatonin, Lavendelöl (0,05%). Von Natur aus glutenfrei, lactosefrei, Ohne Zuckerzusatz. Ergänzt aus Open Food Facts (Code 4008137015085: Ballaststoffe 0 g).",
    "archived": false,
    "barcodes": [
-    "4008137015085"
+    "4008137009442",
+    "4008137015085",
+    "4008137015146"
    ]
   },
   {
@@ -7565,15 +7575,16 @@
    "proteinG": 0.6,
    "carbsG": 7.7,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.5,
    "sugarG": 7.4,
    "saturatedFatG": null,
    "saltG": null,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1539815/dmbio-ingwer-shot-kurkuma (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g. Rubrik Getränke › Gemüsesäfte & Ingwershots. Packung 280 ml. Merkmale: Vegan, Bio, Glutenfrei, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Herkunft: Deutschland, Orangensaft aus der EU/Nicht-EU, Ingwersaft und Kurkumasaft aus der EU mit Ingwer und Kurkuma aus Nicht-EU, Acerolakirschmark aus Nicht-EU. Zutaten: 73 % Orangensaft*, 9,7 % Ingwersaft*, 9 % Acerolakirschmark*, 4,8 % Kurkumasaft*, 3 % Sanddornmark*, 0,5 % Zitronensaftkonzentrat*, Pfeffer*. * aus biologischer Landwirtschaft",
+   "notes": "Angaben laut https://www.dm.at/p/d/1539815/dmbio-ingwer-shot-kurkuma (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g. Rubrik Getränke › Gemüsesäfte & Ingwershots. Packung 280 ml. Merkmale: Vegan, Bio, Glutenfrei, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Herkunft: Deutschland, Orangensaft aus der EU/Nicht-EU, Ingwersaft und Kurkumasaft aus der EU mit Ingwer und Kurkuma aus Nicht-EU, Acerolakirschmark aus Nicht-EU. Zutaten: 73 % Orangensaft*, 9,7 % Ingwersaft*, 9 % Acerolakirschmark*, 4,8 % Kurkumasaft*, 3 % Sanddornmark*, 0,5 % Zitronensaftkonzentrat*, Pfeffer*. * aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4058172487064: Ballaststoffe 0,5 g).",
    "archived": false,
    "barcodes": [
+    "4058172487064",
     "4066447855845"
    ]
   },
@@ -8147,6 +8158,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1567494/dmbio-mandelmus-braun (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Nuss- & Schokocreme. Packung 250 g. Merkmale: Vegan, Bio, ohne Farbstoffe, ohne Konservierungsstoffe, ohne Aromastoffe. Allergene: enthält Mandeln; kann Spuren enthalten von Erdnüsse, Laktose, Lupine, Milch, Nüsse, Sesamsamen. Herkunft: Deutschland, Mandeln aus der EU EU, Deutschland, Mandeln aus der EU. Zutaten: 100% MANDELN* geröstet. *aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4066447948356: einfach ungesättigte Fettsäuren 33,51 g, mehrfach ungesättigte Fettsäuren 12,44 g, Stärke 1 g).",
    "archived": false,
    "barcodes": [
+    "4010355208651",
     "4058172194320",
     "4058172366000",
     "4066447102130",
@@ -9155,6 +9167,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1593476/dmbio-butterkekse-dinkel (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Kekse, Waffeln & Cookies. Packung 150 g. Merkmale: Bio, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, ohne Aromastoffe. Allergene: enthält Milch, glutenhaltiges Getreide; kann Spuren enthalten von Eier, Nüsse, Sesamsamen, Sojabohne. Herkunft: Deutschland, Dinkelmehl und Butter aus der EU. Zutaten: 63 % DINKELMEHL*, 18 % BUTTER*, Rohrzucker*, VOLLMILCHPULVER*, Backtriebmittel: Natriumhydrogencarbonat (Natron), Meersalz. * aus biologischer Landwirtschaft Kann Spuren von Eiern, Soja, Sesam und Schalenfrüchten enthalten. Ergänzt aus Open Food Facts (Code 4066447210224: einfach ungesättigte Fettsäuren 4,3 g, mehrfach ungesättigte Fettsäuren 1,37 g, Stärke 39,29 g).",
    "archived": false,
    "barcodes": [
+    "4058172797590",
     "4066447210224"
    ],
    "monoFatG": 4.3,
@@ -31145,7 +31158,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3132537/dmbio-haselnussmus (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Nuss- & Schokocreme. Packung 0,25 kg. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, ohne Aromastoffe. Allergene: kann Spuren enthalten von Erdnüsse, Nüsse, Sojabohne. Herkunft: Deutschland. Zutaten: 100% HASELNÜSSE geröstet aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4066447948332: einfach ungesättigte Fettsäuren 44,35 g, mehrfach ungesättigte Fettsäuren 5,42 g, Stärke 0,18 g).",
    "archived": false,
    "barcodes": [
-    "4066447948332"
+    "4066447948332",
+    "4067796065558"
    ],
    "monoFatG": 44.35,
    "polyFatG": 5.42,

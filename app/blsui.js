@@ -2,6 +2,7 @@
 // Die Daten liegen einmal je Gerät (für alle Konten) im Speicher „global:bls“.
 
 import * as B from "./bls.js";
+import * as TS from "./textsearch.js";
 import * as N from "./nutrition.js";
 import { foodActions } from "./food.js";
 
@@ -108,7 +109,7 @@ export function blsResultsHtml(query, act) {
   if (!hits.length) return "";
   return `<p class="list-head small"><b>BLS 4.0</b> <span class="muted">– Tippen übernimmt das Lebensmittel (je 100 g)</span></p>${hits
     .map(
-      (h) => `<button class="item" data-act="bls-use" data-arg="${esc(h.code)}|${esc(act)}"><span class="main"><span class="src-tag src-tag--bls">BLS 4.0</span><b>${esc(h.name)}</b>
+      (h) => `<button class="item" data-act="bls-use" data-arg="${esc(h.code)}|${esc(act)}"><span class="main"><span class="src-tag src-tag--bls">BLS 4.0</span><b>${TS.highlightHtml(h.name, query, esc)}</b>
       <span class="muted small">${fmt(h.energyKcal, 0)} kcal · E ${fmt(h.proteinG)} g · KH ${fmt(h.carbsG)} g · F ${fmt(h.fatG)} g je 100 g</span></span><span class="chev">+</span></button>`,
     )
     .join("")}`;
@@ -159,7 +160,7 @@ function resultsHtml(b, q) {
   if (!hits.length) return `<p class="empty">Nichts gefunden.</p>`;
   return hits
     .map(
-      (h) => `<button class="item" data-act="bls-show" data-arg="${esc(h.code)}"><span class="main"><b>${esc(h.name)}</b>
+      (h) => `<button class="item" data-act="bls-show" data-arg="${esc(h.code)}"><span class="main"><b>${TS.highlightHtml(h.name, q, esc)}</b>
       <span class="muted small">${fmt(h.energyKcal, 0)} kcal · E ${fmt(h.proteinG)} g · KH ${fmt(h.carbsG)} g · F ${fmt(h.fatG)} g</span></span><span class="chev">›</span></button>`,
     )
     .join("");

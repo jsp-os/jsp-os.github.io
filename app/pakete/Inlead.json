@@ -5,7 +5,7 @@
   "key": "inlead",
   "manufacturer": "Inlead",
   "title": "Inlead – Saucen, Syrup, Proteine, Food und Vitalstoffe",
-  "version": "2026.12.14.1",
+  "version": "2026.12.14.2",
   "source": "https://inlead.de",
   "description": "Alle Sorten der Kategorien Saucen, Syrup, Proteine und Food (→ Lebensmitteldatenbank) sowie Vitalstoffe (→ Supplementdatenbank) laut inlead.de (Stand 18.11.2026), je Sorte ein Eintrag. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -388,7 +388,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Angaben laut https://inlead.de/products/inlead-classic-sauce?variant=55071246680402 (Stand 18.11.2026), Sorte Hot Sweet Chili Style; Werte je 100 g. Portion laut Tabelle: pro Portion (15 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4262424460945"
+   ]
   },
   {
    "id": "019a34e0-32aa-7bb0-8b02-1a41dfb7f903",
@@ -516,7 +519,10 @@
     "tryptophan": 1.394,
     "tyrosine": 2.214,
     "valine": 4.674
-   }
+   },
+   "barcodes": [
+    "4262424462154"
+   ]
   },
   {
    "id": "019a1449-3989-7d6f-80ad-a2a8cb37aae7",
@@ -1772,6 +1778,7 @@
    "notes": "Angaben laut https://inlead.de/products/inlead-protein-iced-coffee?variant=54424831557970 (Stand 18.11.2026); Werte je 100 g. Portion laut Tabelle: pro Portion (30 g).",
    "archived": false,
    "barcodes": [
+    "4262424462642",
     "4262424464448"
    ]
   },

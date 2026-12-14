@@ -5,7 +5,7 @@
   "key": "ankerkraut",
   "manufacturer": "Ankerkraut",
   "title": "Ankerkraut – Gewürze, Gewürzmischungen, BBQ-Rubs, Salz, Pfeffer, Curry, Tee …",
-  "version": "2026.12.14.1",
+  "version": "2026.12.14.2",
   "source": "https://www.ankerkraut.de/collections/alle-produkte",
   "description": "Lebensmittel von www.ankerkraut.de (alle Produkte mit Zutaten oder Nährwerten, Stand 10.12.2026) → Lebensmitteldatenbank, je Produkt mit Rubrik und Zutaten. Nährwerte je 100 g laut Produktseite."
  },
@@ -427,7 +427,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/roasted-garlic (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürzmischungen. Gebinde: 95g im Korkenglas; 225g im Streuer; 250g im Beutel. Zutaten: Gerösteter Knoblauch (38 %), Meersalz, Rohrohrzucker, Knoblauch, Zwiebel, Oregano, Chilischrot, schwarzer Pfeffer, Thymian, Majoran.",
    "category": "Gewürzmischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260547995245"
+   ]
   },
   {
    "id": "019a0c01-2b5b-74d4-80ea-99988ec4057f",
@@ -612,7 +615,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ankerkraut.de/products/bruschetta (Stand 10.12.2026); Werte je 100 g laut Produktseite. Rubrik: Dip-Mischungen. Gebinde: 55g im Korkenglas; 110g im Beutel. Zutaten: Tomatenchips (Tomate, Maisstärke), Paprikagranulat grün, Knoblauch, Oregano, weißer Pfeffer, Basilikum.",
    "category": "Dip-Mischungen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260347890269"
+   ]
   },
   {
    "id": "019ab947-64a7-7d9d-8591-535418db23ed",

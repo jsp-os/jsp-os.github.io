@@ -67,8 +67,21 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--m
 <main class="wrap">
   <h1>Neuigkeiten</h1>
   <p class="lead">Was in den letzten Versionen dazugekommen ist. Updates installierst du mit JSP-OS-Setup.exe – deine Daten bleiben erhalten. Neue Maschinen und den aktuellen Lebensmittel-Katalog bekommst du mit dem Komplettpaket (ZIP neu laden, Einrichten.cmd starten).</p>
+  <section class="ver" id="v1.0.366">
+    <h2>Version 1.0.366 / Handy 1.304.0<span class="tag">Neu</span></h2>
+    <p class="date">14.12.2026</p>
+    <ul>
+      <li>Bessere Suche bei Lebensmitteln, Supplements, BLS und Open Food Facts: Bindestriche und Satzzeichen zählen wie ein Leerzeichen („vital universal“ findet „Vital-Universal“), ohne Leerzeichen geht auch, „ß“ = „ss“, „ae“ = „ä“, „500g“ = „500 g“.</li>
+      <li>Tippfehler werden erkannt, wenn sonst nichts gefunden wird („hafeflocken“ findet Haferflocken).</li>
+      <li>Gleichbedeutende Wörter aus Österreich, Deutschland und Englisch: Topfen = Quark, Paradeiser = Tomate, Schlagobers = Sahne, Erdäpfel = Kartoffel, Faschiertes = Hackfleisch, Marille = Aprikose, Whey = Molkenprotein, Chicken = Hähnchen und viele mehr. Einzahl und Mehrzahl werden gleich behandelt.</li>
+      <li>Merkmale wie „vegan“, „laktosefrei“, „glutenfrei“ oder „bio“ werden auch in den Notizen gesucht. Nährwert-Filter direkt im Suchfeld, z. B. „protein&gt;30“ oder „kcal&lt;100“.</li>
+      <li>Treffer sind fett hervorgehoben; genau passende Namen und der Namensanfang stehen oben, danach oft verwendete und eigene Einträge. Ein- und zweistellige Suchwörter zählen nur am Wortanfang („ei“ findet nicht mehr „Reis“).</li>
+      <li><b>Herstellerpakete:</b> Fettsäuren nie negativ; weitere doppelte Produkte mit Open Food Facts zusammengeführt.</li>
+      <li><b>Overview/Recovery:</b> Polar-Belastungsstatus jetzt auf Deutsch, auch beim Wechsel (z. B. „produktiv (vorher Überbelastung)“).</li>
+    </ul>
+  </section>
   <section class="ver" id="v1.0.365">
-    <h2>Version 1.0.365 / Handy 1.303.5<span class="tag">Neu</span></h2>
+    <h2>Version 1.0.365 / Handy 1.303.5</h2>
     <p class="date">14.12.2026</p>
     <ul>
       <li><b>Insights hat jetzt zwei Reiter:</b> „Auswertungen“ und „Datenprüfung“. Unter Datenprüfung siehst du alle auffälligen Einträge der letzten 4 Wochen, 3 Monate oder des Jahres und kannst sie bestätigen, als korrigiert abhaken und kommentieren. Bewertete Punkte zählen in neuen Weekly Reports nicht mehr als offen. Die Datenqualität steht jetzt ebenfalls dort.</li>

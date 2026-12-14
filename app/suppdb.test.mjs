@@ -137,7 +137,9 @@ test("Lebensmitteldatenbank: Suche, archivierte, Sortierung", () => {
   const local = N.emptyLocal();
   const cat = { nutrition: { foods: [foods.get("a"), foods.get("b")], barcodes: {}, meals: [] } };
   N.setFoodArchived(local, foods.get("a"), true, now);
-  assert.deepEqual(N.searchFoods(cat, local, "a").map((x) => x.id), ["b"]);
+  assert.deepEqual(N.searchFoods(cat, local, "nan").map((x) => x.id), ["b"]);
+  // kurze Suchwörter (1–2 Zeichen) nur am Wortanfang (1.304.0): „a“ fände sonst auch „Banane“
+  assert.deepEqual(N.searchFoods(cat, local, "a").map((x) => x.id), []);
 });
 
 test("Stacks am Handy (1.149.0): anlegen, vom PC ändern, löschen, senden", () => {

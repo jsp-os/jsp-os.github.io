@@ -5,7 +5,7 @@
   "key": "sinob",
   "manufacturer": "#sinob",
   "title": "#sinob – Lebensmittel und Supplements",
-  "version": "2026.12.14.1",
+  "version": "2026.12.14.2",
   "source": "https://sinob.de",
   "description": "Produkte laut sinob.de, je Sorte ein Eintrag. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -814,7 +814,10 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Angaben laut https://sinob.de/products/flasty-geschmackspulver?variant=45170865832217 (Stand 12.11.2026), Sorte Banana Joe; Werte je 100 g. Portion laut Tabelle: Pro Portion (3 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260446289643"
+   ]
   },
   {
    "id": "019a46c2-ce17-7278-8091-74bd0325bb1f",

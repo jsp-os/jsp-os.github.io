@@ -5,7 +5,7 @@
   "key": "esn",
   "manufacturer": "ESN",
   "title": "ESN – Lebensmittel und Supplements",
-  "version": "2026.12.14.1",
+  "version": "2026.12.14.2",
   "source": "https://www.esn.com",
   "description": "Produkte von ESN laut esn.com. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -2539,6 +2539,7 @@
     "4250519652955",
     "4250519658681",
     "4250519660837",
+    "4250519676883",
     "4250519689128",
     "4250519689173",
     "4250519689289"
@@ -2993,6 +2994,7 @@
    },
    "barcodes": [
     "4250519663593",
+    "4250519663715",
     "6550060913252"
    ]
   },
@@ -4508,7 +4510,10 @@
     "tryptophan": 1.333,
     "tyrosine": 1.833,
     "valine": 4.416
-   }
+   },
+   "barcodes": [
+    "4250519653198"
+   ]
   },
   {
    "id": "01a18a2f-b8cf-7635-bf91-7788bcefaab5",
@@ -6483,7 +6488,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Nährwerte je 100 g Zubereitung laut Hersteller.  Quelle: https://www.esn.com/products/ultra-syrup (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519666556"
+   ]
   },
   {
    "id": "c57dd440-120f-4145-884b-1e668f9c1313",

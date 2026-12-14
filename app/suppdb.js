@@ -8,6 +8,7 @@
 // Zeile trifft). Entfernte Werte: Löschvermerk in `deleted` ("supplement_value:<id>").
 
 import { valueId } from "./supplements.js";
+import { isEmptyQuery, parseQuery, rankedSearch } from "./textsearch.js";
 
 /** Erlaubte Einheiten (gleiche Liste wie `UNITS` in repo/supplement.rs). */
 export const SUPPLEMENT_UNITS = ["Kapsel(n)", "Tablette(n)", "Messlöffel", "Tropfen", "Portion(en)", "g", "mg", "µg", "IE", "ml"];
@@ -99,14 +100,14 @@ export function supplementModels(db, local = null) {
 
 /** Suche nach Name und Hersteller; archivierte nur auf Wunsch (am Ende). */
 export function filterSupplements(models, { query = "", archived = false } = {}) {
-  const words = norm(query).split(/\s+/).filter(Boolean);
-  return models
-    .filter((s) => archived || !s.archived)
-    .filter((s) => {
-      if (!words.length) return true;
-      const hay = `${norm(s.name)} ${norm(s.manufacturer)}`;
-      return words.every((w) => hay.includes(w));
-    })
+  // Suche wie am PC (1.304.0): Schreibweisen, Tippfehler, andere Wörter, Merkmale (z. B. „vegan“ in den Notizen)
+  const q = parseQuery(query);
+  const pool = models.filter((s) => archived || !s.archived);
+  if (!isEmptyQuery(q)) {
+    const hits = rankedSearch(pool, q, (s) => ({ name: s.name ?? "", brand: s.manufacturer, notes: s.notes }));
+    return hits.map((h) => h.item).sort((a, b) => Number(a.archived) - Number(b.archived));
+  }
+  return pool
     .sort((a, b) => Number(a.archived) - Number(b.archived) || String(a.name).localeCompare(String(b.name), "de", { sensitivity: "base" }));
 }
 

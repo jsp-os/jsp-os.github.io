@@ -500,6 +500,12 @@ function polarLabel(code) {
   if (!code) return null;
   const known = POLAR_LABELS[code] ?? POLAR_LABELS[code.replace(/^LOAD_STATUS_/, "")];
   if (known) return known;
+  const change = /^([A-Z]+)_(?:[A-Z]+_)?FROM_([A-Z]+)$/.exec(code.toUpperCase().replace(/^LOAD_STATUS_/, ""));
+  if (change) {
+    const now = POLAR_LABELS[change[1]];
+    const before = POLAR_LABELS[change[2]];
+    if (now && before) return `${now} (vorher ${before})`;
+  }
   const words = code.replace(
     /^(LOAD_STATUS|GRADE_CLASSIFICATION|SLEEP_INERTIA|ALERTNESS_LEVEL|CIRCADIAN_BEDTIME_QUALITY|SPO2_CLASS|ECG_HRV_LEVEL|TM)_/,
     ""

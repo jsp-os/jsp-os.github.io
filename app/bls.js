@@ -11,6 +11,7 @@
 
 import { foodRow } from "./vendor.js";
 import { AMINOS } from "./aminos.js";
+import { foldSearch, isEmptyQuery, makeHay, parseQuery, searchPrepared, vocabularyOf } from "./textsearch.js";
 
 export const BLS_FILE = "bls/bls_4_0.json";
 export const BLS_BRAND = "BLS 4.0";
@@ -47,8 +48,8 @@ const norm = (s) =>
 export function prepare(data) {
   if (!data || !Array.isArray(data.nutrients) || !Array.isArray(data.foods) || !data.citation) throw new Error("Die BLS-Datei ist unvollständig.");
   const pos = Object.fromEntries(data.nutrients.map((n, i) => [n.code, i]));
-  // Auch ohne Leerzeichen: „haferflocken“ findet „Hafer Flocken“
-  const search = data.foods.map((f) => `${norm(f[1])} ${norm(f[2])} ${norm(f[1]).replace(/[\s-]/g, "")}`);
+  // Suchregeln wie am PC (1.304.0): ohne Leerzeichen/Bindestrich („haferflocken“ = „Hafer-Flocken“), ß/ss, ae/ä
+  const search = data.foods.map((f) => makeHay(foldSearch(f[1]), foldSearch(`${f[1]} ${f[2] ?? ""}`)));
   return { data, pos, search };
 }
 
@@ -70,18 +71,18 @@ export function short(b, f) {
 
 /** Suche wie am PC: alle Wörter in deutschem oder englischem Namen; Namensanfang zuerst. */
 export function searchBls(b, query, limit = 25) {
-  const words = norm(query).split(/\s+/).filter(Boolean);
-  if (!b || !words.length) return [];
-  const hits = [];
-  b.data.foods.forEach((f, i) => {
-    const hay = b.search[i];
-    if (!words.every((w) => hay.includes(w))) return;
-    const name = norm(f[1]);
-    const compact = name.replace(/[\s-]/g, "");
-    hits.push({ i, rank: name.startsWith(words[0]) || compact.startsWith(words[0]) ? 0 : name.includes(words[0]) ? 1 : 2, len: name.length });
-  });
+  // Suche wie am PC (1.304.0): Tippfehler, andere Wörter, Einzahl/Mehrzahl, Nährwert-Filter
+  const q = parseQuery(query);
+  if (!b || isEmptyQuery(q)) return [];
+  const hits = searchPrepared(b.data.foods.length, q, (i) => b.search[i], {
+    valuesAt: (i) => {
+      const s = short(b, b.data.foods[i]);
+      return { energyKcal: s.energyKcal, proteinG: s.proteinG, carbsG: s.carbsG, fatG: s.fatG };
+    },
+    vocab: () => (b._vocab ??= vocabularyOf(b.search.map((h) => h.full))),
+  }).map((h) => ({ ...h, len: String(b.data.foods[h.i][1]).length }));
   return hits
-    .sort((a, b2) => a.rank - b2.rank || a.len - b2.len)
+    .sort((a, b2) => a.tier - b2.tier || a.len - b2.len)
     .slice(0, limit)
     .map((h) => short(b, b.data.foods[h.i]));
 }

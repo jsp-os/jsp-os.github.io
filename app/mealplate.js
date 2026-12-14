@@ -9,6 +9,7 @@
 // „Split Meal (N)“ an einem wählbaren Tag zu einer wählbaren Uhrzeit ein (`D.mealSplit`).
 
 import * as D from "./pcdomain.js";
+import { matches, parseQuery } from "./textsearch.js";
 import * as N from "./nutrition.js";
 import * as SP from "./supplements.js";
 import * as FT from "./fastdata.js";
@@ -111,12 +112,13 @@ function extraIndex() {
   return idx;
 }
 
-const hit = (words, text) => words.every((w) => norm(text).includes(w));
+// Suche wie am PC (1.304.0): Schreibweisen, andere Wörter, Einzahl/Mehrzahl
+const hit = (q, text) => matches({ name: text }, q);
 
 /** Gerichte, Supplemente, Stacks und Koffein zur Suche (unter den Lebensmitteln). */
 export function extraResultsHtml(query) {
-  const words = norm(query).split(/\s+/).filter(Boolean);
-  if (!words.length) return "";
+  const words = parseQuery(query);
+  if (!words.terms.length) return "";
   const planned = Boolean(H.F().planAt);
   const ix = extraIndex();
   const out = [];

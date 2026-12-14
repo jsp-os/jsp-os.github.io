@@ -5,7 +5,7 @@
   "key": "wiberg",
   "manufacturer": "WIBERG",
   "title": "WIBERG – Gewürze, Kräuter, Mischungen, Essige, Öle, Saucen, Suppen …",
-  "version": "2026.12.14.1",
+  "version": "2026.12.14.2",
   "source": "https://www.wiberg.eu/de/produkte",
   "description": "Produkte von www.wiberg.eu aus 13 Rubriken (Stand 09.12.2026) → Lebensmitteldatenbank, je Produkt mit Rubrik. Nährwerte je 100 g laut Produktseite."
  },
@@ -5312,7 +5312,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.wiberg.eu/de/produkte/281126-fleisch-bouillon-mit-ursalz (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Suppen. Gebinde: Poly-Eimer weiß 15000 g (Art.-Nr. 281126); Aroma-Tresor 1200 g (Art.-Nr. 281119). Zutaten: 25,6% Ursalz, Dextrose, Stärke, Speisewürze, Bouillon (Salz, Rindfleischextrakt, Rapsöl), gekörnte Brühe (Würze, Salz, Sonnenblumenö l), Maltodextrin, natürliche Aromen, Rapsöl, Karamell (Glucose-Fructose-Sirup, Maltodextrin, Wasser), Säuerungsmittel: Citronensäure, Gewürzextrakt.",
    "category": "Suppen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9002540815244"
+   ]
   },
   {
    "id": "019aa3f4-4a28-79d4-86cf-2dcddaf07f7a",

@@ -5,7 +5,7 @@
   "key": "sweets",
   "manufacturer": "Sweets",
   "title": "Sweets – Fruchtgummi, Schokolade, Waffeln und Pralinen",
-  "version": "2026.12.14.1",
+  "version": "2026.12.14.2",
   "source": "hitschies.de, ritter-sport.com/de, haribo.com/de-at, lindt.at, milka.com/at, manner.com/de-at, laderach.com/eu-de",
   "description": "Süßwaren mehrerer Hersteller in einem Paket (Stand 25.11.2026): Hitschies, Ritter Sport, HARIBO, MAOAM, Lindt, Milka, Manner und Läderach → Lebensmitteldatenbank (je 100 g bzw. 100 ml). Nur Werte aus den Nährwertangaben der Produktseiten; Hersteller steht als Marke am Lebensmittel."
  },
@@ -859,7 +859,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.hitschies.de/products/brizzl-ufos-75g (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4100250005612"
+   ]
   },
   {
    "id": "019a54c5-793c-7c87-8bc4-c65359a8959d",
@@ -1624,14 +1627,18 @@
    "proteinG": 1.8,
    "carbsG": 82.0,
    "fatG": 3.5,
-   "fiberG": null,
+   "fiberG": 0.81,
    "sugarG": 61.0,
    "saturatedFatG": 2.2,
-   "saltG": null,
+   "saltG": 0.04,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/balla-stixx-kirsche (Stand 25.11.2026); Werte je 100 g. Salz laut Seite „< 0,12 g“.",
-   "archived": false
+   "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/balla-stixx-kirsche (Stand 25.11.2026); Werte je 100 g. Salz laut Seite „< 0,12 g“. Ergänzt aus Open Food Facts (Code 4001686114421: Ballaststoffe 0,81 g, Salz 0,04 g, Stärke 8,22 g).",
+   "archived": false,
+   "barcodes": [
+    "4001686114421"
+   ],
+   "starchG": 8.22
   },
   {
    "id": "019aef10-ae1a-787c-8dce-59ae3a2df36f",
@@ -2346,6 +2353,7 @@
    "notes": "Angaben laut https://www.haribo.com/de-at/produkte/haribo/nimm-dir-saures (Stand 25.11.2026); Werte je 100 g. Fett laut Seite „< 0,5 g“, eingetragen als 0; davon gesättigte Fettsäuren laut Seite „< 0,1 g“.",
    "archived": false,
    "barcodes": [
+    "4001686003398",
     "4001686018248",
     "4001686346020"
    ]
@@ -3276,6 +3284,7 @@
    "archived": false,
    "barcodes": [
     "4000539200144",
+    "4000539200540",
     "4000539224607"
    ],
    "starchG": 0.0
@@ -8066,7 +8075,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.manner.com/de-at/sortiment/backen-kakao/manner-kuvertuere-weisse-schokolade-200g/ (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9000331602325"
+   ]
   },
   {
    "id": "019ad4a5-24fd-7fb6-8a77-0dd706ed3de4",

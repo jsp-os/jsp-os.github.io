@@ -9,6 +9,8 @@
 // Übernommen wird nie direkt: Das Produkt füllt das Formular „Neues Lebensmittel“, der Nutzer
 // prüft und ändert, dann entsteht ein normales eigenes Lebensmittel.
 
+import { foldSearch, isEmptyQuery, makeHay, parseQuery, searchPrepared, squashSearch, vocabularyOf } from "./textsearch.js";
+
 export const OFF_FILE = "off/off-de-at.tsv.gz";
 export const OFF_SOURCE = "Open Food Facts";
 export const OFF_LICENSE_NOTE = "Daten: Open Food Facts (world.openfoodfacts.org), Open Database License (ODbL)";
@@ -149,6 +151,7 @@ export function prepare(text) {
   const extra = EXTRA.map((n) => cols.indexOf(n));
   const rows = [];
   const keys = [];
+  const squashed = [];
   const byCode = new Map();
   let skipped = 0;
   for (let i = 1; i < lines.length; i++) {
@@ -160,10 +163,12 @@ export function prepare(text) {
       continue;
     }
     byCode.set(p.code, rows.length);
-    keys.push(normalize(`${p.name} ${p.brand ?? ""}`));
+    // Suchregeln wie am PC (1.304.0): Bindestrich/Satzzeichen wie Leerzeichen, ohne Leerzeichen, ae = ä
+    keys.push(foldSearch(`${p.name} ${p.brand ?? ""}`));
+    squashed.push(squashSearch(`${p.name} ${p.brand ?? ""}`));
     rows.push(line);
   }
-  return { idx, extra, rows, keys, byCode, skipped };
+  return { idx, extra, rows, keys, squashed, byCode, skipped };
 }
 
 export const count = (c) => c?.rows.length ?? 0;
@@ -181,16 +186,17 @@ export function searchOff(c, query, limit = 20) {
     const p = byCode(c, compact);
     return p ? [p] : [];
   }
-  const words = normalize(query).split(/\s+/).filter(Boolean);
-  if (!words.length || words.join("").length < 2) return [];
-  const first = words[0];
-  const hits = [];
-  for (let i = 0; i < c.keys.length; i++) {
-    const k = c.keys[i];
-    if (!words.every((w) => k.includes(w))) continue;
-    hits.push({ i, rank: k.startsWith(first) ? 0 : k.includes(` ${first}`) ? 1 : 2, len: k.length });
-  }
-  hits.sort((a, b) => a.rank - b.rank || a.len - b.len || a.i - b.i);
+  // Suche wie am PC (1.304.0, `off.rs`): Tippfehler, andere Wörter, Einzahl/Mehrzahl, Merkmale, Filter
+  const q = parseQuery(query);
+  if (isEmptyQuery(q) || (!q.filters.length && !q.features.length && q.text.replace(/ /g, "").length < 2)) return [];
+  const hits = searchPrepared(c.keys.length, q, (i) => makeHay(c.keys[i], c.keys[i], c.squashed[i]), {
+    valuesAt: (i) => {
+      const p = product(c.rows[i], c.idx, c.extra);
+      return p && { energyKcal: p.energyKcal, proteinG: p.proteinG, carbsG: p.carbsG, fatG: p.fatG, sugarG: p.sugarG, fiberG: p.fiberG, saltG: p.saltG, saturatedFatG: p.saturatedFatG };
+    },
+    vocab: () => (c._vocab ??= vocabularyOf(c.keys)),
+  }).map((h) => ({ ...h, len: c.keys[h.i].length }));
+  hits.sort((a, b) => a.tier - b.tier || a.len - b.len || a.i - b.i);
   return hits.slice(0, limit).map((h) => product(c.rows[h.i], c.idx, c.extra));
 }
 

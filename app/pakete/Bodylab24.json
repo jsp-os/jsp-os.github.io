@@ -5,7 +5,7 @@
   "key": "bodylab24",
   "manufacturer": "Bodylab24",
   "title": "Bodylab24-Shop – Lebensmittel und Supplements (viele Marken)",
-  "version": "2026.12.14.1",
+  "version": "2026.12.14.2",
   "source": "https://www.bodylab24.de",
   "description": "Produkte laut bodylab24.de, alle Marken des Shops (u. a. BODYLAB, Scitec Nutrition, Optimum Nutrition, Biotech USA). Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -4028,7 +4028,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Werte Pro Portion laut Bodylab24 (Kohlenhydrate, Energie & Gainer). Portionsgröße: 100 g. Natrium aus Salz (0,01 g) berechnet. Verzehr: Für eine Portion 100 g Instant Rice Pudding Pulver mit 300 ml kochendem Wasser mischen, 2 Minuten quellen lassen und warm oder kalt genießen. Allergene: Kann Spuren von Milch, Gluten und Eiern enthalten.. Hinweis: Eine abwechslungsreiche und ausgewogene Ernährung sowie eine gesunde Lebensweise sind wichtig Quelle: https://www.bodylab24.de/products/instant-rice-pudding-2000g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 100 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "0403324632672",
+    "4262410830424"
+   ]
   },
   {
    "id": "01a18a04-7a4a-702d-800a-880db5ebb1fa",
@@ -9905,13 +9909,13 @@
    "proteinG": 66.12,
    "carbsG": 12.0,
    "fatG": 8.32,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 6.92,
    "saturatedFatG": 5.8,
    "saltG": 0.68,
    "portionName": "Portion",
    "portionAmount": 25.0,
-   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 25g. Natrium aus Salz (0,17 g) berechnet. Verzehr: Pro Portion 25g Pulver mit 300 ml fettarmer Milch (1,5%) verzehren. Allergene: Enthält Milch. Kann Spuren von Gluten, Soja, Hühnereiweiß und Krebstieren enthalten.. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Das Nahrungsergänzungsmittel nicht als Ersatz für eine ausgewogene und abwechslungsreiche Ernährung verwenden. Außerhalb der Reichweite von Kindern aufbewahren. Quelle: https://www.bodylab24.de/products/mammut-whey-protein-1000g (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3400 mg; L-Arginin 2000 mg; L-Asparaginsäure (Aspartat) 7400 mg; L-Cystein 1600 mg; Glutaminsäure (Glutamat) 12400 mg; Glycin 1400 mg; L-Histidin 1320 mg; L-Isoleucin 4000 mg; L-Leucin 6400 mg; L-Lysin 1200 mg; L-Methionin 2320 mg; L-Phenylalanin 2320 mg; L-Prolin 4200 mg; L-Serin 3800 mg; L-Threonin 5120 mg; L-Tryptophan 1000 mg; L-Tyrosin…",
+   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 25g. Natrium aus Salz (0,17 g) berechnet. Verzehr: Pro Portion 25g Pulver mit 300 ml fettarmer Milch (1,5%) verzehren. Allergene: Enthält Milch. Kann Spuren von Gluten, Soja, Hühnereiweiß und Krebstieren enthalten.. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Das Nahrungsergänzungsmittel nicht als Ersatz für eine ausgewogene und abwechslungsreiche Ernährung verwenden. Außerhalb der Reichweite von Kindern aufbewahren. Quelle: https://www.bodylab24.de/products/mammut-whey-protein-1000g (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3400 mg; L-Arginin 2000 mg; L-Asparaginsäure (Aspartat) 7400 mg; L-Cystein 1600 mg; Glutaminsäure (Glutamat) 12400 mg; Glycin 1400 mg; L-Histidin 1320 mg; L-Isoleucin 4000 mg; L-Leucin 6400 mg; L-Lysin 1200 mg; L-Methionin 2320 mg; L-Phenylalanin 2320 mg; L-Prolin 4200 mg;… Ergänzt aus Open Food Facts (Code 4251650807945: Ballaststoffe 0 g).",
    "archived": false,
    "aminos": {
     "alanine": 3.055,
@@ -9934,6 +9938,9 @@
     "valine": 3.881
    },
    "barcodes": [
+    "4251650802339",
+    "4251650807945",
+    "4251650812383",
     "4260495466347"
    ]
   },
@@ -10011,7 +10018,11 @@
     "tryptophan": 1.697,
     "tyrosine": 2.097,
     "valine": 4.186
-   }
+   },
+   "barcodes": [
+    "4251650812482",
+    "4260495466286"
+   ]
   },
   {
    "id": "01a18a2f-bdc7-72aa-a521-cd4f6db46a8d",
@@ -11038,14 +11049,15 @@
    "proteinG": 77.0,
    "carbsG": 4.3,
    "fatG": 4.7,
-   "fiberG": null,
+   "fiberG": 2.26,
    "sugarG": 2.3,
    "saturatedFatG": 1.7,
    "saltG": 0.33,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 1 Messlöffel (30g). Natrium aus Salz (0,1 g) berechnet. Verzehr: 1 Messlöffel (30g) in 180-240 ml Wasser geben schütteln, rühren oder mischen. Allergene: Enthält Soja, Milch.. Hinweis: Nahrungsergänzungsmittel sollten nicht als Ersatz für eine ausgewogene Ernährung konsumiert werden. Enthält eine Phenylalaninquelle. Kann bei übermäßigem Verzehr abführend wirken. Außerhalb der Reichweite von Kindern aufbewahren. Die angegebene empfohlene tägliche Verzehrmenge darf nicht überschritten werden. Quelle: https://www.bodylab24.de/products/100-whey-gold-standard-450g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 30 g auf 100 g).",
-   "archived": false
+   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 1 Messlöffel (30g). Natrium aus Salz (0,1 g) berechnet. Verzehr: 1 Messlöffel (30g) in 180-240 ml Wasser geben schütteln, rühren oder mischen. Allergene: Enthält Soja, Milch.. Hinweis: Nahrungsergänzungsmittel sollten nicht als Ersatz für eine ausgewogene Ernährung konsumiert werden. Enthält eine Phenylalaninquelle. Kann bei übermäßigem Verzehr abführend wirken. Außerhalb der Reichweite von Kindern aufbewahren. Die angegebene empfohlene tägliche Verzehrmenge darf nicht überschritten werden. Quelle: https://www.bodylab24.de/products/100-whey-gold-standard-450g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 30 g auf 100 g). Ergänzt aus Open Food Facts (Code 5060245600507: Ballaststoffe 2,26 g, Stärke 0 g).",
+   "archived": false,
+   "starchG": 0.0
   },
   {
    "id": "01a18a2f-c0ef-710d-8833-8d0aa9b9beb3",
@@ -11092,14 +11104,15 @@
    "proteinG": 75.99,
    "carbsG": 4.24,
    "fatG": 4.64,
-   "fiberG": null,
+   "fiberG": 2.26,
    "sugarG": 2.27,
    "saturatedFatG": 1.68,
    "saltG": 0.33,
    "portionName": "Portion",
    "portionAmount": 30.4,
-   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 1 Messlöffel (30.4g). Natrium aus Salz (0,1 g) berechnet. Verzehr: 1 Messlöffel (30.4g) in 180-240 ml Wasser geben schütteln, rühren oder mischen. Allergene: Enthält Milch, Soja.. Hinweis: Nahrungsergänzungsmittel sollten nicht als Ersatz für eine ausgewogene Ernährung konsumiert werden. Außerhalb der Reichweite von Kindern aufbewahren. Die angegebene empfohlene tägliche Verzehrmenge darf nicht überschritten werden. Quelle: https://www.bodylab24.de/products/100-whey-gold-standard-4-545g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 30,4 g auf 100 g).",
-   "archived": false
+   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 1 Messlöffel (30.4g). Natrium aus Salz (0,1 g) berechnet. Verzehr: 1 Messlöffel (30.4g) in 180-240 ml Wasser geben schütteln, rühren oder mischen. Allergene: Enthält Milch, Soja.. Hinweis: Nahrungsergänzungsmittel sollten nicht als Ersatz für eine ausgewogene Ernährung konsumiert werden. Außerhalb der Reichweite von Kindern aufbewahren. Die angegebene empfohlene tägliche Verzehrmenge darf nicht überschritten werden. Quelle: https://www.bodylab24.de/products/100-whey-gold-standard-4-545g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 30,4 g auf 100 g). Ergänzt aus Open Food Facts (Code 5060245600507: Ballaststoffe 2,26 g, Stärke 0 g).",
+   "archived": false,
+   "starchG": 0.0
   },
   {
    "id": "01a18a2f-c16f-73cc-95cf-c7cd46566c42",
@@ -11309,14 +11322,15 @@
    "proteinG": 77.0,
    "carbsG": 4.3,
    "fatG": 4.7,
-   "fiberG": null,
+   "fiberG": 2.26,
    "sugarG": 2.3,
    "saturatedFatG": 1.9,
    "saltG": 0.33,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 1 Messlöffel (30g). Natrium aus Salz (0,1 g) berechnet. Verzehr: 1 Messlöffel (30g) in 180-240 ml Wasser geben schütteln, rühren oder mischen. Allergene: Enthält Soja, Milch. Kann Spuren von Gluten, Erdnüssen oder Nüssen enthalten.. Hinweis: Nahrungsergänzungsmittel sollten nicht als Ersatz für eine ausgewogene Ernährung konsumiert werden. Enthält eine Phenylalaninquelle. Kann bei übermäßigem Verzehr abführend wirken. Außerhalb der Reichweite von Kindern aufbewahren. Die angegebene empfohlene tägliche Verzehrmenge darf nicht überschritten werden. Quelle: https://www.bodylab24.de/products/100-whey-gold-standard-900g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 30 g auf 100 g).",
-   "archived": false
+   "notes": "Werte Pro Portion laut Bodylab24 (Proteine). Portionsgröße: 1 Messlöffel (30g). Natrium aus Salz (0,1 g) berechnet. Verzehr: 1 Messlöffel (30g) in 180-240 ml Wasser geben schütteln, rühren oder mischen. Allergene: Enthält Soja, Milch. Kann Spuren von Gluten, Erdnüssen oder Nüssen enthalten.. Hinweis: Nahrungsergänzungsmittel sollten nicht als Ersatz für eine ausgewogene Ernährung konsumiert werden. Enthält eine Phenylalaninquelle. Kann bei übermäßigem Verzehr abführend wirken. Außerhalb der Reichweite von Kindern aufbewahren. Die angegebene empfohlene tägliche Verzehrmenge darf nicht überschritten werden. Quelle: https://www.bodylab24.de/products/100-whey-gold-standard-900g (Stand 29.10.2026). Aus der Supplementdatenbank übernommen (umgerechnet von 30 g auf 100 g). Ergänzt aus Open Food Facts (Code 5060245600507: Ballaststoffe 2,26 g, Stärke 0 g).",
+   "archived": false,
+   "starchG": 0.0
   },
   {
    "id": "01a18a2f-c29f-7707-96f5-deb39628933d",

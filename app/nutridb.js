@@ -4,6 +4,7 @@
 // Logik in nutrition.js (Lebensmittel) und suppdb.js (Supplemente).
 
 import * as D from "./pcdomain.js";
+import * as TS from "./textsearch.js";
 import * as N from "./nutrition.js";
 import * as SB from "./suppdb.js";
 import { X, buildDb, nutrientCatalog, nutritionTabs, today } from "./diary.js";
@@ -76,12 +77,12 @@ function usedByFood(db) {
   return out;
 }
 
-function foodRowHtml(r, openId = null) {
+function foodRowHtml(r, openId = null, query = "") {
   const f = r.f;
   const open = f.id === openId;
   const portion = f.portion_amount ? ` · ${esc(f.portion_name)} ${F(f.portion_amount, 1)} ${esc(f.basis_unit)}` : "";
   return `<div class="fdb-row${f.archived ? " is-archived" : ""}">
-    <button class="item fdb-row__main${open ? " is-open" : ""}" data-act="fdb-open" data-arg="${esc(f.id)}" aria-expanded="${open}"><span class="main"><b>${esc(f.name)}</b>${f.brand ? ` <span class="muted small">${esc(f.brand)}</span>` : ""}
+    <button class="item fdb-row__main${open ? " is-open" : ""}" data-act="fdb-open" data-arg="${esc(f.id)}" aria-expanded="${open}"><span class="main"><b>${TS.highlightHtml(f.name, query, esc)}</b>${f.brand ? ` <span class="muted small">${esc(f.brand)}</span>` : ""}
       <span class="muted small">${F(f.energy_kcal, 0)} kcal · P ${F(f.protein_g, 1)} g · KH ${F(f.carbs_g, 1)} g · F ${F(f.fat_g, 1)} g je 100 ${esc(f.basis_unit)}${portion}</span>
       <span class="fdb-tags">${f.category ? `<span class="tag food-category">${esc(f.category)}</span>` : ""}${r.used ? `<span class="tag">${r.used}× benutzt</span>` : ""}${f.archived ? `<span class="tag">Archiviert</span>` : ""}${r.unsent ? `<span class="tag tag--phone">noch nicht am PC</span>` : ""}</span></span><span class="chev">${open ? "⌄" : "›"}</span></button>
     <button class="btn sm ghost fdb-row__arch" data-act="fdb-archive" data-arg="${esc(f.id)}" aria-label="${f.archived ? "Zurückholen" : "Archivieren"}">${f.archived ? "Zurückholen" : "Archivieren"}</button>
@@ -121,7 +122,7 @@ export function viewFoodDb() {
 function foodListHtml(rows, st) {
   if (!rows.length) return `<p class="empty">${st.query.trim() ? "Nichts gefunden." : "Noch keine Lebensmittel."}</p>`;
   const more = rows.length > st.shown ? `<button class="btn block" data-act="fdb-more">Weitere ${F(Math.min(PAGE, rows.length - st.shown), 0)} anzeigen (${F(rows.length - st.shown, 0)} übrig)</button>` : "";
-  return rows.slice(0, st.shown).map((r) => foodRowHtml(r, st.open ?? null)).join("") + more;
+  return rows.slice(0, st.shown).map((r) => foodRowHtml(r, st.open ?? null, st.query ?? "")).join("") + more;
 }
 
 function refreshFoodList() {

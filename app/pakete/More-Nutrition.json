@@ -5,7 +5,7 @@
   "key": "more-nutrition",
   "manufacturer": "More Nutrition",
   "title": "More Nutrition – Lebensmittel und Supplements",
-  "version": "2026.12.14.1",
+  "version": "2026.12.14.2",
   "source": "https://www.morenutrition.de",
   "description": "Produkte von More Nutrition laut morenutrition.de. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -1212,7 +1212,8 @@
    "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung 3 g Pulver (ein Löffel, innenliegend) mit 300 g Quark oder anderen fermentierten Milcherzeugnissen, wie Joghurt/Skyr, oder Dessertspeisen mischen. Auch zum Aromatisieren und Süßen von Getränken geeignet. *Eine Portion (3 g) Pulver hat die Süßkraft von 50 g Zucker und spart somit 49,4 g Zucker. Quelle: https://morenutrition.de/products/chunky-flavour (Stand 02.11.2026).",
    "archived": false,
    "barcodes": [
-    "4255719301238"
+    "4255719301238",
+    "4260644043900"
    ]
   },
   {
@@ -1527,7 +1528,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Portion (15 g) aus dem Verhältnis der Shopwerte je Portion und je 100 g abgeleitet. Verzehrempfehlung Je nach Bedarf. Quelle: https://morenutrition.de/products/light-gourmet-sauce (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260644048233"
+   ]
   },
   {
    "id": "82122c76-e838-5ccd-8fef-3855e21a7a1d",
@@ -1641,7 +1645,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Portion (15 g) aus dem Verhältnis der Shopwerte je Portion und je 100 g abgeleitet. Verzehrempfehlung Je nach Bedarf. Quelle: https://morenutrition.de/products/light-gourmet-sauce (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719327481"
+   ]
   },
   {
    "id": "3164b0f7-76fe-54b2-9196-c1b540631e83",
@@ -1677,7 +1684,10 @@
    "portionName": "Portion",
    "portionAmount": 15.0,
    "notes": "Nährwerte je 100 g laut More Nutrition. Portion (15 g) aus dem Verhältnis der Shopwerte je Portion und je 100 g abgeleitet. Verzehrempfehlung Je nach Bedarf. Quelle: https://morenutrition.de/products/light-gourmet-sauce (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255719311312"
+   ]
   },
   {
    "id": "18c2875a-ab3e-54a8-9a37-ee03ec53ff46",

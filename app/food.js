@@ -6,6 +6,7 @@ import * as OFF from "./off.js";
 import * as N from "./nutrition.js";
 import * as FT from "./fastdata.js";
 import * as D from "./pcdomain.js";
+import * as TS from "./textsearch.js";
 import * as PDB from "./pcdb.js";
 import * as L from "./label.js";
 import { buildDb, nutritionTabs } from "./diary.js";
@@ -241,9 +242,9 @@ function openFood(id) {
 // Seit 1.125.0 kommt jeder Treffer auf den Teller („Wird eingetragen“)
 const resultAct = () => "plt-add";
 
-function foodItem(f, act) {
+function foodItem(f, act, query = "") {
   const portion = f.portion_amount ? ` · ${esc(f.portion_name)} ${num(f.portion_amount)} ${f.basis_unit}` : "";
-  return `<button class="item${act === "plt-add" ? " plt-hit" : ""}" data-act="${act}" data-arg="${esc(f.id)}"><span class="main">${act === "plt-add" ? (f.category ? `<span class="plt-tag plt-tag--meal">${esc(f.category)}</span>` : tagHtml("meal")) : ""}<span class="src-tag src-tag--own">Eigene</span><b>${esc(N.foodLabel(f))}</b>
+  return `<button class="item${act === "plt-add" ? " plt-hit" : ""}" data-act="${act}" data-arg="${esc(f.id)}"><span class="main">${act === "plt-add" ? (f.category ? `<span class="plt-tag plt-tag--meal">${esc(f.category)}</span>` : tagHtml("meal")) : ""}<span class="src-tag src-tag--own">Eigene</span><b>${TS.highlightHtml(N.foodLabel(f), query, esc)}</b>
     <span class="muted small">${Math.round(f.energy_kcal)} kcal · E ${num(f.protein_g)} g je 100 ${f.basis_unit}${portion}</span></span><span class="chev">+</span></button>`;
 }
 
@@ -260,7 +261,7 @@ export function foodResults(query, act) {
       ? `${bls ? "" : `<p class="empty">Nichts gefunden. Scanne das Etikett, um das Lebensmittel anzulegen.</p>`}${bls}`
       : `<p class="empty muted small">Name, Marke oder Strichcode eingeben.</p>`;
   }
-  return list.map((f) => foodItem(f, act)).join("") + extra + bls;
+  return list.map((f) => foodItem(f, act, query)).join("") + extra + bls;
 }
 
 // ------------------------------------------------------------------ Ansicht „Ernährung“

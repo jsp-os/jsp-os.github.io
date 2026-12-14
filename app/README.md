@@ -4180,6 +4180,19 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.304.0 (14.12.2026): bessere Suche (wie PC 1.0.366)
+
+- Lebensmittel, Supplements, Gerichte, BLS und Open Food Facts: Bindestrich, Punkt, Klammern … zählen wie ein Leerzeichen
+  („vital universal“ findet „Vital-Universal“), ohne Leerzeichen geht auch („erdnussbutter“), „ß“ = „ss“ (auch in der
+  Lebensmittelsuche, dort fehlte es) und „ae/oe/ue“ = „ä/ö/ü“ („kaese“ findet „Käse“). Neues Modul `textsearch.js`
+  (+ Test), gleiche Regeln wie `src/domain/search.ts` und `off.rs`.
+- Außerdem (Wünsche 14.12.2026, Rechnung aus pcdomain.js `D.foodSearch`, Wortliste `src/domain/foodSearchWords.json`):
+  Tippfehler nur ohne andere Treffer („hafeflocken“), gleichbedeutende Wörter (Topfen = Quark, Paradeiser = Tomate,
+  Whey = Molkenprotein, Chicken = Hähnchen …), Einzahl/Mehrzahl, Merkmale wie „vegan“/„bio“ auch in den Notizen,
+  Nährwert-Filter („protein>30“, „kcal<100“), Zahlen tolerant („500g“ = „500 g“), Reihenfolge genau → Anfang →
+  verwendet → eigene, gefundene Stelle fett (Tracker, Datenbank, BLS, Open Food Facts). Kurze Suchwörter (1–2 Zeichen)
+  nur am Wortanfang („ei“ findet nicht mehr „Reis“).
+
 ## Version 1.303.5 (14.12.2026): Datenprüfung im Weekly Report fragt bei Schmerzen nach (wie PC 1.0.365)
 
 - Weekly Report → Datenprüfung: Sinkt das höchste Arbeitsgewicht einer Übung um mehr als 20 % und war in den 14 Tagen
