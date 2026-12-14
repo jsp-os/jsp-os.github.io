@@ -115,3 +115,19 @@ test("Hin und zurück: Handy-Datei lässt sich wieder übernehmen", () => {
   assert.equal(neu.energy_kcal, 67);
   assert.equal(Object.values(local.recipes)[0].row.kind, "meal");
 });
+
+test("Teilen als Text (1.305.0): gleicher Text wie am PC, WhatsApp- und Mail-Link", () => {
+  const reis = food("f1", "Reis", null, 350);
+  const sosse = food("f2", "Hausgemachte Soße", "Eigene", 120);
+  const m = model("Chili", [[reis, 250], [sosse, 400]]);
+  const p = RS.buildShare([m], new Map([[reis.id, reis], [sosse.id, sosse]]), "2026-12-14");
+  const t = RS.shareText(p);
+  assert.match(t, /Chili \(Rezept · 4 Portionen\)/);
+  assert.match(t, /Je Portion: 339 kcal/);
+  assert.match(t, /• Hausgemachte Soße \(Eigene\) – 400 g/);
+  assert.ok(t.endsWith("Geteilt mit Jumyō Stark Prinzip"));
+  assert.equal(RS.shareSubject(p), "Rezept: Chili");
+  assert.equal(RS.mailtoUrl("Rezept: Chili", "x"), "mailto:?subject=Rezept%3A%20Chili&body=x");
+  assert.ok(RS.whatsappUrl("a b").startsWith("https://wa.me/?text=a%20b"));
+  assert.ok(decodeURIComponent(RS.whatsappUrl("a".repeat(5000)).slice(20)).length <= RS.SHARE_LINK_MAX);
+});

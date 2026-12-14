@@ -2928,6 +2928,10 @@ html[data-theme="dark"] .plt-tag--caffeine { color: #c8956a; background: #3a2a1c
 .rcp-table td.num { text-align: right; white-space: nowrap; }
 .rcp-actions { flex-wrap: wrap; gap: 6px; }
 .rcp-log { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+/* Teilen-Auswahl (1.305.0, wie PC 1.0.367) */
+.rcp-share-menu { margin-top: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--c-sunken); }
+.rcp-share-menu a { color: var(--blue); font-weight: 600; overflow-wrap: anywhere; }
+.rcp-share-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0; }
 .fdb-row { display: flex; align-items: center; gap: 6px; }
 .fdb-row__main { flex: 1; min-width: 0; }
 .fdb-row__arch { flex: none; }

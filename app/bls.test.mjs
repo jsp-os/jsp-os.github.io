@@ -33,3 +33,15 @@ test("BLS (1.30.0): Suche, Übernahme wie blsFoodInput, Kennzeichen und fehlende
   assert.equal(g[0].items.length, 7, "ohne Angabe ausgeblendet");
   assert.equal(B.describe(g[0].items.find((i) => i.nutrient.code === "FIBT")), "unter Nachweisgrenze");
 });
+
+test("BLS (1.305.0): „Salz“ findet Speisesalz vor gesalzenen Lebensmitteln", () => {
+  const b = B.prepare({
+    ...data,
+    foods: [
+      ["A1", "Salzburger Nockerl gebacken", "Salzburg dumplings", null, [200, 5, 30, 5, 0, 0, 0, 0], []],
+      ["A2", "Speisesalz/Siedesalz/Tafelsalz", "Salt", null, [0, 0, 0, 0, 0, 0, 0, 99], []],
+    ],
+  });
+  assert.equal(B.searchBls(b, "Salz")[0].code, "A2");
+  assert.deepEqual(B.exactWords("Eier gekocht, gesalzen"), []);
+});

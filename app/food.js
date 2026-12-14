@@ -88,29 +88,45 @@ async function persist() {
   }
 }
 
-/** Mahlzeiten des Erfassungstags mit Inhalt (Schlüssel wie `mealKeyOf`), für belegt/frei (1.226.1 wie PC 1.0.294). */
-function filledMealKeys() {
+/**
+ * Mahlzeiten eines Tages mit Inhalt (Schlüssel wie `mealKeyOf` → Uhrzeit „HH:MM“ oder ""), für
+ * belegt/frei (1.226.1 wie PC 1.0.294; Uhrzeit wie PC 1.0.308).
+ */
+function filledMealKeys(date) {
   try {
-    const day = PDB.mealDay(buildDb(), trackDate());
-    const out = new Set();
-    for (const m of day.meals) if (D.mealHasContent(m)) out.add(N.mealKeyOf({ meal_type: m.mealType, name: m.name }));
+    const day = PDB.mealDay(buildDb(), date);
+    const out = new Map();
+    for (const m of day.meals) {
+      if (!D.mealHasContent(m)) continue;
+      const key = N.mealKeyOf({ meal_type: m.mealType, name: m.name });
+      const t = /^(\d{1,2}):(\d{2})/.exec(m.time ?? "");
+      const time = t ? `${t[1].padStart(2, "0")}:${t[2]}` : "";
+      if (!out.has(key) || (!out.get(key) && time)) out.set(key, time);
+    }
     return out;
   } catch {
     return null;
   }
 }
 
-// Mahlzeit wählen: belegt (orange) / frei (grün) am Erfassungstag (1.226.1 wie PC 1.0.294)
-const mealOptions = (value) => {
-  const filled = filledMealKeys();
+/**
+ * Mahlzeit wählen: belegt (orange, mit Uhrzeit) / frei (grün) am Tag `date` (1.226.1 wie PC
+ * 1.0.294; auch beim Eintragen von Gerichten, 1.305.0 wie PC 1.0.367).
+ */
+export const mealOptionsFor = (date, value) => {
+  const filled = filledMealKeys(date);
   return N.mealChoices(value)
     .map((m) => {
       const st = filled === null ? "" : filled.has(m.value) ? "filled" : "free";
-      const label = st === "filled" ? `${m.label} – belegt` : st === "free" ? `${m.label} – frei` : m.label;
+      const time = st === "filled" ? filled.get(m.value) : "";
+      const label =
+        st === "filled" ? `${m.label} – belegt${time ? ` (${time})` : ""}` : st === "free" ? `${m.label} – frei` : m.label;
       return `<option value="${esc(m.value)}"${st ? ` class="meal-opt--${st}"` : ""} ${m.value === value ? "selected" : ""}>${esc(label)}</option>`;
     })
     .join("");
 };
+
+const mealOptions = (value) => mealOptionsFor(trackDate(), value);
 
 /** Aktuelle Uhrzeit „HH:MM“ */
 const clockNow = () => {

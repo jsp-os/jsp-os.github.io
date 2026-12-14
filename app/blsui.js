@@ -100,6 +100,9 @@ export function applyBlsLink(form, code, D) {
   return { name: f[1], labels: fill.labels };
 }
 
+/** Weitere Ziele für „bls-use“ außerhalb von food.js (1.305.0: Zutaten im Rezept-Editor). */
+export const blsUseTargets = {};
+
 /** BLS-Treffer unter den eigenen Lebensmitteln (Tracker, Gerichte). */
 export function blsResultsHtml(query, act) {
   if (!X.S.blsInfo || !String(query ?? "").trim() || /^\d{8,14}$/.test(query.trim())) return "";
@@ -256,7 +259,7 @@ export const blsActions = {
       X.S.food.query = "";
       X.go("food");
     }
-    const fn = foodActions[act];
+    const fn = foodActions[act] ?? blsUseTargets[act];
     if (fn) fn({ dataset: { arg: id } });
   },
 };

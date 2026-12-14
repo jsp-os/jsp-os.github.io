@@ -11,6 +11,8 @@ import * as SP from "./supplements.js";
 import * as PR from "./paritydata.js";
 import { X, buildDb, today, nutritionTabs } from "./diary.js";
 import { refreshCatalog } from "./appbase.js";
+import { mealOptionsFor } from "./food.js";
+import { blsResultsHtml, blsUseTargets } from "./blsui.js";
 
 const esc = (v) => X.esc(v);
 const F = (v, d = 0) => D.formatNumber(v, d);
@@ -54,9 +56,7 @@ function logFormHtml(r) {
   return `<div class="rcp-log" id="rcp-log">
     <div class="nf-grid">
       <div class="field"><label for="rcp-log-date">Datum</label><input id="rcp-log-date" type="date" data-rcplog="date" value="${esc(l.date)}" max="${esc(today())}">${e.date ? `<p class="err small">${esc(e.date)}</p>` : ""}</div>
-      <div class="field"><label for="rcp-log-meal">Mahlzeit</label><select id="rcp-log-meal" data-rcplog="mealType">${N.mealChoices(l.mealType)
-        .map((m) => `<option value="${esc(m.value)}" ${m.value === l.mealType ? "selected" : ""}>${esc(m.label)}</option>`)
-        .join("")}</select></div>
+      <div class="field"><label for="rcp-log-meal">Mahlzeit</label><select id="rcp-log-meal" data-rcplog="mealType">${mealOptionsFor(l.date, l.mealType)}</select></div>
       <div class="field"><label for="rcp-log-servings">Portionen</label><input id="rcp-log-servings" type="text" inputmode="decimal" data-rcplog="servings" value="${esc(l.servings)}" autocomplete="off">${e.servings ? `<p class="err small">${esc(e.servings)}</p>` : ""}</div>
     </div>
     <div class="row"><button class="btn primary" data-act="rcp-log-save" data-arg="${esc(r.id)}">Eintragen</button><button class="btn ghost" data-act="rcp-log-cancel">Abbrechen</button></div>
@@ -82,7 +82,9 @@ function recipeCard(r) {
     ${
       logging
         ? logFormHtml(r)
-        : `<div class="row rcp-actions">${r.archived ? "" : `<button class="btn sm" data-act="rcp-log" data-arg="${esc(r.id)}">Eintragen …</button>`}<button class="btn sm ghost" data-act="rcp-share" data-arg="${esc(r.id)}">Teilen</button><button class="btn sm ghost" data-act="rcp-edit" data-arg="${esc(r.id)}">Bearbeiten</button><button class="btn sm ghost danger" data-act="rcp-delete" data-arg="${esc(r.id)}">Löschen</button></div>`
+        : `<div class="row rcp-actions">${r.archived ? "" : `<button class="btn sm" data-act="rcp-log" data-arg="${esc(r.id)}">Eintragen …</button>`}<button class="btn sm ghost" data-act="rcp-share" data-arg="${esc(r.id)}" aria-expanded="${X.S.recipeShare?.id === r.id ? "true" : "false"}">Teilen</button><button class="btn sm ghost" data-act="rcp-edit" data-arg="${esc(r.id)}">Bearbeiten</button><button class="btn sm ghost danger" data-act="rcp-delete" data-arg="${esc(r.id)}">Löschen</button></div>${
+            X.S.recipeShare?.id === r.id ? shareMenuHtml([r], r.id) : ""
+          }`
     }
   </section>`;
 }
@@ -105,7 +107,9 @@ export function viewRecipes() {
       }</div>
     </section>
     ${notice ? `<p class="${notice.tone === "error" ? "warn" : "ok"} small" role="status">${esc(notice.text)}</p>` : ""}
-    <div id="rcp-share-result"></div>
+    <div id="rcp-share-result">${
+      S.recipeShare?.id === "picked" && pickedCount ? shareMenuHtml(list.filter((r) => S.recipePick?.[r.id]), "picked") : ""
+    }</div>
     ${
       shown.length
         ? shown.map(recipeCard).join("")
@@ -143,30 +147,76 @@ function importCardHtml() {
   </section>`;
 }
 
-/** Gerichte als Datei weitergeben (Teilen-Menü des Handys), sonst als Link zum Sichern. */
-async function shareRecipes(list) {
-  if (!list.length) return;
-  const { foods } = lookups(buildDb());
-  const name = RS.shareFileName(list);
-  const blob = new Blob([JSON.stringify(RS.buildShare(list, foods, today()), null, 2)], { type: "application/json" });
-  const file = new File([blob], name, { type: "application/json" });
+/**
+ * Teilen-Auswahl (1.305.0, wie PC 1.0.367 – Wunsch des Nutzers vom 14.12.2026): WhatsApp, E-Mail,
+ * das Teilen-Menü des Handys, Text kopieren oder die Datei für JSP OS.
+ */
+function shareMenuHtml(list, key) {
   const what = list.length === 1 ? `„${list[0].name}“` : `${list.length} Rezepte`;
+  const msg = X.S.recipeShare?.msg;
+  const k = esc(key);
+  return `<div class="rcp-share-menu" role="group" aria-label="${esc(what)} teilen">
+    <p class="small"><b>${esc(what)} teilen</b></p>
+    <div class="rcp-share-grid">
+      <button class="btn sm" data-act="rcp-share-wa" data-arg="${k}">WhatsApp</button>
+      <button class="btn sm" data-act="rcp-share-mail" data-arg="${k}">E-Mail</button>
+      ${navigator.share ? `<button class="btn sm" data-act="rcp-share-system" data-arg="${k}">Weitere Apps …</button>` : ""}
+      <button class="btn sm" data-act="rcp-share-copy" data-arg="${k}">Text kopieren</button>
+      <button class="btn sm" data-act="rcp-share-file" data-arg="${k}">Datei für JSP OS</button>
+      <button class="btn sm ghost" data-act="rcp-share-close">Schließen</button>
+    </div>
+    ${msg ? `<p class="${msg.tone === "error" ? "warn" : "ok"} small" role="status">${msg.html ?? esc(msg.text)}</p>` : ""}
+  </div>`;
+}
+
+/** Gerichte zu einem Teilen-Schlüssel („picked“ oder Rezept-ID). */
+function shareList(key) {
+  const { list } = models();
+  return key === "picked" ? list.filter((r) => X.S.recipePick?.[r.id]) : list.filter((r) => r.id === key);
+}
+
+function sharePayload(list) {
+  const { foods } = lookups(buildDb());
+  return RS.buildShare(list, foods, today());
+}
+
+function shareMsg(tone, text, html) {
+  if (X.S.recipeShare) X.S.recipeShare.msg = { tone, text, html };
+  X.rerender();
+}
+
+const shortNote = (text) => (text.length > RS.SHARE_LINK_MAX ? " Der Text ist lang und wurde gekürzt – ganz geht es als Datei." : "");
+
+/** Link öffnen (WhatsApp bzw. Mail-App); in der installierten App über ein Ankerelement. */
+function openLink(url) {
+  const a = document.createElement("a");
+  a.href = url;
+  a.target = url.startsWith("mailto:") ? "_self" : "_blank";
+  a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+/** Datei für JSP OS: über das Teilen-Menü (mit Datei), sonst als Link zum Sichern. */
+async function shareFile(list) {
+  if (!list.length) return;
+  const name = RS.shareFileName(list);
+  const blob = new Blob([JSON.stringify(sharePayload(list), null, 2)], { type: "application/json" });
+  const file = new File([blob], name, { type: "application/json" });
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: name });
-      X.S.recipePick = {};
-      X.toast(`${what} weitergegeben.`);
-      return X.rerender();
+      return shareMsg("ok", "Datei weitergegeben. JSP OS übernimmt sie unter „Rezepte übernehmen“.");
     } catch (e) {
-      if (e.name === "AbortError") return X.toast("Abgebrochen");
+      if (e.name === "AbortError") return shareMsg("ok", "Abgebrochen.");
     }
   }
-  const box = document.getElementById("rcp-share-result");
-  if (box) {
-    box.innerHTML = `<section class="card"><p class="small">Die Datei mit ${esc(what)} ist bereit – zum Öffnen oder Sichern antippen:</p>
-      <a class="btn blue block" href="${URL.createObjectURL(blob)}" download="${esc(name)}">${esc(name)}</a></section>`;
-    box.scrollIntoView({ block: "center", behavior: "smooth" });
-  }
+  shareMsg(
+    "ok",
+    "",
+    `Die Datei ist bereit – zum Öffnen oder Sichern antippen: <a href="${URL.createObjectURL(blob)}" download="${esc(name)}">${esc(name)}</a>`,
+  );
 }
 
 /** Gewählte Datei lesen und die Vorschau zeigen. */
@@ -242,13 +292,29 @@ function foodHits(query) {
   const q = String(query ?? "");
   if (!q.trim()) return `<p class="muted small">Name, Marke oder Strichcode eingeben.</p>`;
   const list = N.searchFoods(X.S.catalog, X.S.food.local, q, 30);
-  if (!list.length) return `<p class="empty">Nichts gefunden. Neue Lebensmittel legst du im Scanner oder unter Datenbanken an.</p>`;
-  return list
+  // Supplemente und BLS 4.0 (z. B. „Salz“) in derselben Suche (1.305.0, wie PC 1.0.367)
+  const supps = /^\d{8,14}$/.test(q.trim())
+    ? []
+    : SP.searchSupplements(buildDb(), q, 8).filter((s) => !s.archived);
+  const suppHtml = supps
     .map(
-      (f) => `<button class="item" data-act="rcp-add-food" data-arg="${esc(f.id)}"><span class="main"><b>${esc(N.foodLabel(f))}</b>
-      <span class="muted small">${F(f.energy_kcal, 0)} kcal · E ${F(f.protein_g, 1)} g je 100 ${esc(f.basis_unit)}${f.portion_amount ? ` · ${esc(f.portion_name)} ${F(f.portion_amount, 1)} ${esc(f.basis_unit)}` : ""}</span></span><span class="chev">+</span></button>`,
+      (s) => `<button class="item" data-act="rcp-add-sup" data-arg="${esc(s.id)}"><span class="main"><span class="plt-tag plt-tag--supplement">Supplement</span><b>${esc(s.name)}</b>
+      <span class="muted small">${esc([s.manufacturer, s.unit].filter(Boolean).join(" · "))} – kommt unten zu „Supplemente“</span></span><span class="chev">+</span></button>`,
     )
     .join("");
+  const blsHtml = blsResultsHtml(q, "rcp-add-food");
+  if (!list.length && !suppHtml && !blsHtml)
+    return `<p class="empty">Nichts gefunden. Neue Lebensmittel legst du im Scanner oder unter Datenbanken an.</p>`;
+  return (
+    list
+      .map(
+        (f) => `<button class="item" data-act="rcp-add-food" data-arg="${esc(f.id)}"><span class="main"><b>${esc(N.foodLabel(f))}</b>
+      <span class="muted small">${F(f.energy_kcal, 0)} kcal · E ${F(f.protein_g, 1)} g je 100 ${esc(f.basis_unit)}${f.portion_amount ? ` · ${esc(f.portion_name)} ${F(f.portion_amount, 1)} ${esc(f.basis_unit)}` : ""}</span></span><span class="chev">+</span></button>`,
+      )
+      .join("") +
+    suppHtml +
+    blsHtml
+  );
 }
 
 function supHits(db, query) {
@@ -481,6 +547,7 @@ export const recipeActions = {
     const start = SP.startAmount(s);
     ed.draft.supplements.push(RC.draftSupplement(s.id, String(start).replace(".", ",")));
     ed.supQuery = "";
+    ed.query = "";
     X.rerender();
   },
   "rcp-sup-remove": (el) => {
@@ -503,11 +570,49 @@ export const recipeActions = {
   "rcp-log-save": (el) => logRecipe(el.dataset.arg),
   // Teilen und übernehmen (1.244.0, wie PC)
   "rcp-share": (el) => {
-    const r = models().list.find((x) => x.id === el.dataset.arg);
-    if (!r) return X.toast("Gericht nicht gefunden.", true);
-    return shareRecipes([r]);
+    const id = el.dataset.arg;
+    if (!models().list.some((x) => x.id === id)) return X.toast("Gericht nicht gefunden.", true);
+    X.S.recipeShare = X.S.recipeShare?.id === id ? null : { id, msg: null };
+    X.rerender();
   },
-  "rcp-share-picked": () => shareRecipes(models().list.filter((r) => X.S.recipePick?.[r.id])),
+  "rcp-share-picked": () => {
+    X.S.recipeShare = X.S.recipeShare?.id === "picked" ? null : { id: "picked", msg: null };
+    X.rerender();
+    requestAnimationFrame(() => document.getElementById("rcp-share-result")?.scrollIntoView({ block: "center", behavior: "smooth" }));
+  },
+  "rcp-share-close": () => {
+    X.S.recipeShare = null;
+    X.rerender();
+  },
+  "rcp-share-wa": (el) => {
+    const text = RS.shareText(sharePayload(shareList(el.dataset.arg)));
+    openLink(RS.whatsappUrl(text));
+    shareMsg("ok", `WhatsApp wird geöffnet – Kontakt wählen und senden.${shortNote(text)}`);
+  },
+  "rcp-share-mail": (el) => {
+    const p = sharePayload(shareList(el.dataset.arg));
+    const text = RS.shareText(p);
+    openLink(RS.mailtoUrl(RS.shareSubject(p), text));
+    shareMsg("ok", `Die Mail-App wird geöffnet – Empfänger eintragen und senden.${shortNote(text)}`);
+  },
+  "rcp-share-system": async (el) => {
+    const p = sharePayload(shareList(el.dataset.arg));
+    try {
+      await navigator.share({ title: RS.shareSubject(p), text: RS.shareText(p) });
+      shareMsg("ok", "Weitergegeben.");
+    } catch (e) {
+      shareMsg(e.name === "AbortError" ? "ok" : "error", e.name === "AbortError" ? "Abgebrochen." : "Teilen ist hier nicht möglich – nimm „Text kopieren“.");
+    }
+  },
+  "rcp-share-copy": async (el) => {
+    try {
+      await navigator.clipboard.writeText(RS.shareText(sharePayload(shareList(el.dataset.arg))));
+      shareMsg("ok", "Text kopiert – in jede App einfügen.");
+    } catch {
+      shareMsg("error", "Kopieren ist hier nicht möglich – nimm „Weitere Apps …“.");
+    }
+  },
+  "rcp-share-file": (el) => shareFile(shareList(el.dataset.arg)),
   "rcp-import-save": () => saveImport(),
   "rcp-import-cancel": () => {
     X.S.recipeImport = null;
@@ -578,6 +683,11 @@ export function recipeChange(el) {
   }
   if (el.dataset?.rcplog && S.recipeLog) {
     S.recipeLog[el.dataset.rcplog] = el.value;
+    // anderer Tag: belegt/frei mit Uhrzeit neu (1.305.0)
+    if (el.dataset.rcplog === "date") {
+      const sel = document.getElementById("rcp-log-meal");
+      if (sel) sel.innerHTML = mealOptionsFor(S.recipeLog.date, S.recipeLog.mealType);
+    }
     return true;
   }
   const ed = S.recipeEdit;
@@ -599,3 +709,6 @@ export function recipeChange(el) {
   }
   return false;
 }
+
+// BLS-Treffer im Rezept-Editor übernehmen und als Zutat einfügen (1.305.0)
+blsUseTargets["rcp-add-food"] = (el) => recipeActions["rcp-add-food"](el);

@@ -4180,6 +4180,15 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.305.0 (14.12.2026): Teilen per WhatsApp/E-Mail, Mahlzeit mit Uhrzeit, Salz und Supplemente im Rezept (wie PC 1.0.367)
+
+- Vorlagen & Rezepte → „Teilen“ öffnet eine Auswahl: WhatsApp, E-Mail, „Weitere Apps …“ (Teilen-Menü), Text kopieren,
+  Datei für JSP OS (`recipeshare.js` `shareText`, `whatsappUrl`, `mailtoUrl` + Test).
+- „Eintragen …“ eines Gerichts: Mahlzeiten mit belegt/frei und Uhrzeit für den gewählten Tag (`food.js` `mealOptionsFor`).
+- Rezept-Editor: Zutatensuche zeigt auch Supplemente und BLS 4.0; „Salz“ findet Speisesalz zuerst (`bls.js` `exactWords`,
+  `blsui.js` `blsUseTargets`).
+- Magazine und Ultima-Bände mit neuem Logo und Namen; neues Kreatin-Heft.
+
 ## Version 1.304.0 (14.12.2026): bessere Suche (wie PC 1.0.366)
 
 - Lebensmittel, Supplements, Gerichte, BLS und Open Food Facts: Bindestrich, Punkt, Klammern … zählen wie ein Leerzeichen

@@ -27932,6 +27932,22 @@ var MAGAZINE_CATEGORY_ORDER = [
 ];
 var MAGAZINES = [
   {
+    id: "kreatin",
+    title: "Kreatin \u2013 Kraft f\xFCr Muskel und Kopf",
+    series: "iCoach.Me Magazin \xB7 Supplement-Report",
+    category: "supplements",
+    pages: 15,
+    issued: "Dezember 2026",
+    summary: "Warum Kreatin zu den am besten untersuchten Supplementen geh\xF6rt: was es in Muskel und Gehirn tut, was Studien zu Kraft, \xC4lteren, Frauen, Vegetariern und zur Sicherheit zeigen und welche Mythen nicht stimmen. Dazu die Menge nach fettfreier Masse und der Geheimtipp: Kreatin in warmen Getr\xE4nken einr\xFChren.",
+    learn: [
+      "Was Kreatin in Muskel und Gehirn bewirkt und wie gut das belegt ist",
+      "Wie viel du nimmst: 1 g je 10 kg fettfreier Masse, mit Tabelle",
+      "Warum Kreatin f\xFCr Nieren, Haare und Wasserhaushalt bei Gesunden unbedenklich ist",
+      "Geheimtipp: warm einr\xFChren \u2013 l\xF6st sich besser, wird gut aufgenommen"
+    ],
+    bytes: 368358
+  },
+  {
     id: "vier-tests",
     title: "Vier Tests f\xFCr ein langes Leben",
     series: "iCoach.Me Magazin \xB7 Longevity-Report \xB7 Ausgabe 12",
@@ -27945,7 +27961,7 @@ var MAGAZINES = [
       "Richtwerte nach Alter und Geschlecht: besser als 50 % und beste 10 % \u2013 genau wie unter den Eingabefeldern in Jumy\u014D Stark Prinzip",
       "Was brauchst du mit 80? Reserve rechnen und gezielt trainieren: Zone 2, 4 \xD7 4, Boden-\xDCberg\xE4nge, Balance-Stufenleiter, Mobilit\xE4t"
     ],
-    bytes: 315374
+    bytes: 526748
   },
   {
     id: "darm-mikrobiom",
@@ -27961,7 +27977,7 @@ var MAGAZINES = [
       "Laktose, Fruktose, Gluten, FODMAP und Bristol-Skala: Beschwerden richtig einordnen, nutzlose Tests erkennen",
       "Wie der Darm-Score in Jumy\u014D Stark Prinzip aus neun Bausteinen entsteht \u2013 mit 7-Tage-Plan und Wochen-Checkliste"
     ],
-    bytes: 2084650
+    bytes: 2002340
   },
   {
     id: "gelenkkraefte",
@@ -27977,7 +27993,7 @@ var MAGAZINES = [
       "Gleicher Reiz, weniger Scherung: Polster n\xE4her am Knie, an der Schulter Dr\xFCcken statt Fliegender",
       "Warum die Endstellung eines Gelenks unter Last besondere Sorgfalt braucht"
     ],
-    bytes: 383400
+    bytes: 318423
   },
   {
     id: "kartoffel",
@@ -27993,7 +28009,7 @@ var MAGAZINES = [
       "Gek\xFChlt mit Essig-Dressing \u221243 % Blutzuckeranstieg \u2013 kleine Studien, klarer, aber moderater Effekt",
       "Vom Darm zum Testosteron: welche Glieder der Kette belegt sind und welche nie getestet wurden"
     ],
-    bytes: 1153806
+    bytes: 1164949
   },
   {
     id: "straight-saetze",
@@ -28009,7 +28025,7 @@ var MAGAZINES = [
       "Vier Vorteile von Straight-S\xE4tzen: mehr Reiz pro Erm\xFCdung, bessere Satzqualit\xE4t, klare Progression mit RIR",
       "Wann Drop- und Rest-Pause-S\xE4tze sinnvoll sind: bei Zeitmangel, am Ende der Einheit, an Maschinen"
     ],
-    bytes: 443830
+    bytes: 449022
   },
   {
     id: "griffkraft",
@@ -28025,7 +28041,7 @@ var MAGAZINES = [
       "Griffkraft und ZNS-Erm\xFCdung \u2013 was daf\xFCr und was dagegen spricht",
       "Das Messprotokoll in 6 Schritten und die Ampel gegen deinen 7-Tage-Schnitt"
     ],
-    bytes: 737860
+    bytes: 748084
   },
   {
     id: "soja-oestrogen",
@@ -28041,7 +28057,7 @@ var MAGAZINES = [
       "Mythos-Check: M\xE4nnerbr\xFCste, Fruchtbarkeit, Brustkrebs, Kapseln und Schilddr\xFCse",
       "Warum Soja unter TRT als Proteinquelle in Ordnung ist, aber kein Mittel gegen hohes \xD6stradiol"
     ],
-    bytes: 495601
+    bytes: 454743
   },
   {
     id: "lebensmittel-kalorie",
@@ -28057,7 +28073,7 @@ var MAGAZINES = [
       "Woher die Durchschnittswerte 4 kcal/g f\xFCr Kohlenhydrate und Protein und 9 kcal/g f\xFCr Fett stammen",
       "Wie Wilbur Olin Atwater und Max Rubner die Nahrungskalorie gepr\xE4gt haben"
     ],
-    bytes: 723531
+    bytes: 659098
   },
   {
     id: "brutto-netto",
@@ -28073,7 +28089,7 @@ var MAGAZINES = [
       "Trainingskalorien brutto und netto mit MET berechnen \u2013 Rechenbeispiel 80 kg, 1 Stunde Laufen",
       "Warum Uhren Bruttowerte zeigen und wer Sportkalorien \u201Ezur\xFCckisst\u201C, seinen Fortschritt bremst"
     ],
-    bytes: 599975
+    bytes: 546247
   },
   {
     id: "icoach-02",
@@ -28089,7 +28105,7 @@ var MAGAZINES = [
       "Vitamin D und K2 richtig dosieren, ohne zu \xFCberdosieren",
       "Training bei Infekt: warum Fieber Trainingsverbot bedeutet und welche Supplemente bei Erk\xE4ltung helfen"
     ],
-    bytes: 2987260
+    bytes: 3210666
   },
   {
     id: "icoach-01",
@@ -28105,7 +28121,7 @@ var MAGAZINES = [
       "Kreatin ohne Hype und ob 5,5 Stunden Schlaf reichen",
       "Eine S\xE4ttigungsroutine, die du in 6 Wochen aufbaust, plus Mythos-Check mit 8 Behauptungen"
     ],
-    bytes: 3050380
+    bytes: 3299051
   },
   {
     id: "natron",
@@ -28121,7 +28137,7 @@ var MAGAZINES = [
       "Warum es f\xFCr Schlaf, Entz\xFCndung, Testosteron oder Krebsschutz keine tragf\xE4higen Belege gibt",
       "Der Preis: viel Natrium und h\xE4ufig Magen-Darm-Probleme"
     ],
-    bytes: 1517462
+    bytes: 1640564
   },
   {
     id: "supplemente-zeit",
@@ -28137,22 +28153,7 @@ var MAGAZINES = [
       "Warum Omega-3 in den roten Blutzellen erst nach etwa 5,5 Monaten ein Plateau erreicht",
       "Wann eine Laborkontrolle sinnvoll ist"
     ],
-    bytes: 447395
-  },
-  {
-    id: "kreatin",
-    title: "Kreatin hei\xDF gemixt?",
-    series: "Supplement-Report",
-    category: "supplements",
-    pages: 2,
-    issued: "November 2026",
-    summary: "Warum warmes Wasser deinen Kreatin-Shake besser macht \u2013 und wann es dem Kreatin die Wirkung kostet. Vier Fakten und eine einfache Regel f\xFCr den Alltag im Gym.",
-    learn: [
-      "Warum sich Kreatin-Monohydrat in warmem Wasser schneller und feiner l\xF6st",
-      "Wann Kreatin in Fl\xFCssigkeit zu unwirksamem Kreatinin zerf\xE4llt (Hitze, S\xE4fte, Kaffee)",
-      "Die Gym-Regel: warm, vollst\xE4ndig aufl\xF6sen, sofort trinken"
-    ],
-    bytes: 238934
+    bytes: 480524
   },
   {
     id: "koffein",
@@ -28168,7 +28169,7 @@ var MAGAZINES = [
       "Die 32-mg-Grenze f\xFCr Energy-Drinks und warum Kaffee mehr darf",
       "Halbwertszeit von rund 5 Stunden: was davon am Abend noch \xFCbrig ist"
     ],
-    bytes: 389808
+    bytes: 421178
   },
   {
     id: "latissimus",
@@ -28184,7 +28185,7 @@ var MAGAZINES = [
       "Warum der Widerstand der \xDCbung zur Kraftkurve des Muskels passen muss",
       "Eine \xDCbungsauswahl f\xFCr den ganzen Lat, auch wenn keine guten Ger\xE4te da sind"
     ],
-    bytes: 481417
+    bytes: 474017
   },
   {
     id: "testosteron",
@@ -28200,7 +28201,7 @@ var MAGAZINES = [
       "Zu wenig, normal, zu viel: welche Risiken ein zu hoher Spiegel hat",
       "Das Ziel einer TRT: ein physiologischer Spiegel, nicht m\xF6glichst viel"
     ],
-    bytes: 406748
+    bytes: 443016
   },
   {
     id: "blutdruck",
@@ -28216,7 +28217,7 @@ var MAGAZINES = [
       "Richtig messen nach ESH: 3 Tage morgens und abends, Oberarm auf Herzh\xF6he",
       "Ab welchem Durchschnitt der Heimmessung du zum Arzt solltest"
     ],
-    bytes: 401908
+    bytes: 438293
   },
   {
     id: "herz-hrv",
@@ -28232,7 +28233,7 @@ var MAGAZINES = [
       "HRV richtig messen und den 7-Tage-Trend zur Trainingssteuerung nutzen",
       "Womit du deine HRV verbesserst"
     ],
-    bytes: 488778
+    bytes: 531155
   },
   {
     id: "sauerstoff",
@@ -28248,7 +28249,7 @@ var MAGAZINES = [
       "Warum Testosteron das H\xE4moglobin erh\xF6ht, die S\xE4ttigung aber gleich bleibt",
       "Warum zu dickes Blut gef\xE4hrlich wird und Hb und H\xE4matokrit kontrolliert werden m\xFCssen"
     ],
-    bytes: 301960
+    bytes: 327496
   },
   {
     id: "blutwerte",
@@ -28264,7 +28265,7 @@ var MAGAZINES = [
       "Wie Referenzbereiche entstehen und was deine Werte verschiebt",
       "Was Sportler beachten m\xFCssen und warum \xDCbertraining kein Bluttest ist"
     ],
-    bytes: 458797
+    bytes: 450143
   },
   {
     id: "haargesundheit",
@@ -28280,7 +28281,7 @@ var MAGAZINES = [
       "Was wirklich wirkt \u2013 von Minoxidil und Finasterid/Dutasterid bis Rotlicht und Transplantation",
       "Was von au\xDFen schadet und was du jetzt tun kannst"
     ],
-    bytes: 389570
+    bytes: 383899
   },
   {
     id: "longevity-protokoll",
@@ -28296,7 +28297,7 @@ var MAGAZINES = [
       "Ein Trainingsplan mit Kraft, Cardio und t\xE4glichem Gehen",
       "Priorit\xE4ten und ein Start in 7 Wochen"
     ],
-    bytes: 922578
+    bytes: 1003323
   },
   {
     id: "how-not-to-age",
@@ -28312,7 +28313,7 @@ var MAGAZINES = [
       "Die acht Anti-Aging-Tipps, dein Teller und dein Glas",
       "Bewegung, Schlaf, Supplemente und ein Start in 7 Wochen"
     ],
-    bytes: 886342
+    bytes: 961790
   },
   {
     id: "gen-trick",
@@ -28328,7 +28329,7 @@ var MAGAZINES = [
       "Warum Protein in der Fastenpause den Effekt kippt",
       "N\xE4hrstoffe & Labor, Priorit\xE4ten und ein Start in 7 Wochen"
     ],
-    bytes: 844069
+    bytes: 918578
   }
 ];
 function magazinesIn(category) {

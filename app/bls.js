@@ -69,6 +69,20 @@ export function short(b, f) {
   };
 }
 
+/**
+ * Kurznamen wie am PC (`domain/blsAliases.ts`, 1.305.0): „Salz“ stellt Speisesalz ganz nach oben,
+ * statt es zwischen gesalzenen Lebensmitteln zu verstecken.
+ */
+const ALIASES = [
+  { start: "speisesalz/", words: ["salz", "kochsalz", "tafelsalz", "speisesalz"] },
+  { start: "speisesalz jodiert", words: ["jodsalz", "salz jodiert"] },
+  { start: "meersalz", words: ["meersalz", "salz"] },
+];
+export function exactWords(name) {
+  const n = String(name ?? "").trim().toLocaleLowerCase("de-DE");
+  return ALIASES.filter((a) => n.startsWith(a.start)).flatMap((a) => a.words);
+}
+
 /** Suche wie am PC: alle Wörter in deutschem oder englischem Namen; Namensanfang zuerst. */
 export function searchBls(b, query, limit = 25) {
   // Suche wie am PC (1.304.0): Tippfehler, andere Wörter, Einzahl/Mehrzahl, Nährwert-Filter
@@ -81,8 +95,11 @@ export function searchBls(b, query, limit = 25) {
     },
     vocab: () => (b._vocab ??= vocabularyOf(b.search.map((h) => h.full))),
   }).map((h) => ({ ...h, len: String(b.data.foods[h.i][1]).length }));
+  // Kurzname genau getroffen („Salz“ → Speisesalz) steht vor allem anderen (1.305.0)
+  const words = String(query ?? "").trim().toLocaleLowerCase("de-DE").split(/\s+/).filter(Boolean);
+  const exact = (h) => (words.some((w) => exactWords(b.data.foods[h.i][1]).includes(w)) ? 0 : 1);
   return hits
-    .sort((a, b2) => a.tier - b2.tier || a.len - b2.len)
+    .sort((a, b2) => exact(a) - exact(b2) || a.tier - b2.tier || a.len - b2.len)
     .slice(0, limit)
     .map((h) => short(b, b.data.foods[h.i]));
 }

@@ -251,3 +251,65 @@ export function importShare(catalog, local, payload, supplements, { uuid, now = 
   }
   return { recipes: checkedRecipes.length, newFoods: create.length, missingSupplements: [...missing], names };
 }
+
+// ------------------------------------------------------------------ Teilen als Text (1.305.0, wie PC 1.0.367)
+
+const zahl = (v, stellen = 0) =>
+  v.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
+const gramm = (v) => `${zahl(v, Math.abs(v) < 10 ? 1 : 0)} g`;
+
+/** Lesbarer Text für WhatsApp, E-Mail und die Zwischenablage – gleicher Text wie am PC (`shareText`). */
+export function shareText(payload) {
+  const teile = payload.recipes.map((r) => {
+    const portionen = r.kind === "recipe" && r.servings > 0 ? r.servings : 1;
+    let kcal = 0;
+    let protein = 0;
+    let kh = 0;
+    let fett = 0;
+    const zeilen = r.items.map((i) => {
+      const f = payload.foods[i.food];
+      if (!f) return `• ${zahl(i.amount)} g`;
+      const anteil = i.amount / 100;
+      kcal += f.energyKcal * anteil;
+      protein += f.proteinG * anteil;
+      kh += f.carbsG * anteil;
+      fett += f.fatG * anteil;
+      const marke = f.brand ? ` (${f.brand})` : "";
+      return `• ${f.name}${marke} – ${zahl(i.amount, Number.isInteger(i.amount) ? 0 : 1)} ${f.basisUnit}`;
+    });
+    const kopf =
+      r.kind === "recipe"
+        ? `${r.name} (Rezept · ${zahl(portionen, Number.isInteger(portionen) ? 0 : 1)} Portionen)`
+        : `${r.name} (Vorlage)`;
+    const werte =
+      `${r.kind === "recipe" ? "Je Portion: " : ""}${zahl(Math.round(kcal / portionen))} kcal · ` +
+      `Protein ${gramm(protein / portionen)} · KH ${gramm(kh / portionen)} · Fett ${gramm(fett / portionen)}`;
+    const supps = (r.supplements ?? []).map((s) => s.name);
+    return [
+      kopf,
+      werte,
+      "",
+      "Zutaten:",
+      ...zeilen,
+      ...(supps.length ? ["", `Supplemente: ${supps.join(", ")}`] : []),
+      ...(r.notes?.trim() ? ["", r.notes.trim()] : []),
+    ].join("\n");
+  });
+  return `${teile.join("\n\n———\n\n")}\n\nGeteilt mit Jumyō Stark Prinzip`;
+}
+
+export function shareSubject(payload) {
+  const n = payload.recipes.length;
+  return n === 1 ? `Rezept: ${payload.recipes[0]?.name ?? ""}` : `${n} Rezepte`;
+}
+
+export const SHARE_LINK_MAX = 1800;
+
+export function kurzText(text, max = SHARE_LINK_MAX) {
+  if (text.length <= max) return text;
+  return `${text.slice(0, max - 40).trimEnd()}\n… (gekürzt – ganzes Rezept als Datei)`;
+}
+
+export const whatsappUrl = (text) => `https://wa.me/?text=${encodeURIComponent(kurzText(text))}`;
+export const mailtoUrl = (subject, text) =>
+  `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(kurzText(text))}`;
