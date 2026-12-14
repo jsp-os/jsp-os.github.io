@@ -4180,6 +4180,11 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.309.0 (14.12.2026): Magazin „Alles an einem Ort“ (wie PC 1.0.371)
+
+- iCoach.Me → Magazine: neues Heft „Alles an einem Ort – Jumyō Stark Prinzip“ (Titelbild
+  `icoach/magazin/alles-an-einem-ort.jpg`, PDF auf der Website; Daten aus `pcdomain.js`, `magazines.MAGAZINES`).
+
 ## Version 1.308.0 (14.12.2026): Quick Fill mit Regel je Wert (wie PC 1.0.370)
 
 - Settings → Quick Fill: alle Rhythmen (täglich bis jährlich), Uhrzeit je Wert, Tageswerte (Erholung, Tagesstatus,

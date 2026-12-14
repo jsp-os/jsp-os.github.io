@@ -27932,6 +27932,22 @@ var MAGAZINE_CATEGORY_ORDER = [
 ];
 var MAGAZINES = [
   {
+    id: "alles-an-einem-ort",
+    title: "Alles an einem Ort \u2013 Jumy\u014D Stark Prinzip",
+    series: "iCoach.Me Magazin \xB7 Die App",
+    category: "ausgabe",
+    pages: 14,
+    issued: "Dezember 2026",
+    summary: "Welche Werte Jumy\u014D Stark Prinzip aufnimmt \u2013 von K\xF6rper und Training \xFCber Ern\xE4hrung, Schlaf und Erholung bis zu Labor, Darm und Zyklus \u2013 und warum gerade das B\xFCndeln auf einer Zeitachse so viel bringt. Dazu die Auswertungen der App, ein Beispieltag, Quick Fill mit Erinnerungen und warum deine Daten dir geh\xF6ren.",
+    learn: [
+      "Die 19 Bereiche der App auf einen Blick \u2013 was automatisch kommt und was du eintr\xE4gst",
+      "Warum geb\xFCndelte Werte Zusammenh\xE4nge, Trends und Ziele mit Bezug zeigen",
+      "Welche Auswertungen die App liefert: Overview, Insights, Energiebilanz, Wochen- und Arztbericht",
+      "Wie Quick Fill dich zur richtigen Uhrzeit erinnert und wie du in drei Schritten startest"
+    ],
+    bytes: 320104
+  },
+  {
     id: "wasserfasten",
     title: "Wasserfasten \u2013 14 Tage nur Wasser",
     series: "iCoach.Me Magazin \xB7 Gesundheit \xB7 Fasten",
