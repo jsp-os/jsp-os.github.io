@@ -61,6 +61,14 @@ export const SECTIONS = [
   { id: "transfer", label: "Import/Export", view: "transfer", views: ["transfer", "send", "pending", "vendor", "bls"], header: true },
 ];
 
+/** Hauptgruppen wie am PC (1.314.0, wie `routes.NAV_GROUPS` in PC 1.0.376, Entwurf A) */
+export const NAV_GROUPS = [
+  { id: "today", label: "Heute", sections: ["overview", "checklists"] },
+  { id: "capture", label: "Erfassen", sections: ["training", "nutrition", "sleep", "recovery", "body", "health"] },
+  { id: "analyze", label: "Auswerten", sections: ["insights", "superhuman"] },
+  { id: "learn", label: "Wissen", sections: ["icoach"] },
+];
+
 export const icon = (name) => ICONS[name] ?? "";
 
 // Ausgeblendete Bereiche (1.48.0): „Superhuman“ nur mit Secret Protocols, wie am PC
@@ -96,6 +104,8 @@ const markLabel = (label, m) => (m ? `${label}, ${m.title}` : label);
 export function drawerHtml({ view, arg, open, esc, back = null, marks = null, mode = "" }) {
   const current = sectionOf(view, arg, back);
   const mk = (id) => marks?.get(id) ?? null;
+  const item = (s) => `<li><button class="drawer__item ${s.id === current ? "active" : ""} ${s.view ? "" : "pc-only"}${mk(s.id)?.alert ? " is-alert" : ""}" data-act="menu-go" data-arg="${s.id}"${markAttrs(mk(s.id), esc)} ${mk(s.id) ? `aria-label="${esc(markLabel(s.label, mk(s.id)))}"` : ""} ${s.id === current ? 'aria-current="page"' : ""}>
+          ${icon(s.id)}<span>${esc(s.label)}</span>${s.view ? "" : `<small>PC</small>`}${markDot(mk(s.id))}</button></li>`;
   return `<div class="drawer-backdrop ${open ? "open" : ""}" data-act="menu-close"></div>
   <nav class="drawer ${open ? "open" : ""}" aria-label="Hauptmenü" ${open ? "" : 'aria-hidden="true" inert'}>
     <div class="drawer__brand"><img src="icons/icon-192.png" alt=""><div><b>Jumyō Stark Prinzip</b><small>Alle Bereiche</small></div>
@@ -104,10 +114,11 @@ export function drawerHtml({ view, arg, open, esc, back = null, marks = null, mo
     <button class="drawer__search" data-act="gs-open">${icon("search")}<span>Suchen …</span></button>
     ${mode ? `<div class="drawer__mode">${mode}</div>` : ""}
     <ul>
-      ${SECTIONS.filter((s) => !s.header && (shown(s) || s.id === current)).map(
-        (s) => `<li><button class="drawer__item ${s.id === current ? "active" : ""} ${s.view ? "" : "pc-only"}${mk(s.id)?.alert ? " is-alert" : ""}" data-act="menu-go" data-arg="${s.id}"${markAttrs(mk(s.id), esc)} ${mk(s.id) ? `aria-label="${esc(markLabel(s.label, mk(s.id)))}"` : ""} ${s.id === current ? 'aria-current="page"' : ""}>
-          ${icon(s.id)}<span>${esc(s.label)}</span>${s.view ? "" : `<small>PC</small>`}${markDot(mk(s.id))}</button></li>`,
-      ).join("")}
+      ${NAV_GROUPS.map((g) => {
+        const list = SECTIONS.filter((s) => !s.header && g.sections.includes(s.id) && (shown(s) || s.id === current));
+        return list.length ? `<li class="drawer__group" aria-hidden="true">${esc(g.label)}</li>${list.map(item).join("")}` : "";
+      }).join("")}
+      ${SECTIONS.filter((s) => !s.header && !NAV_GROUPS.some((g) => g.sections.includes(s.id)) && (shown(s) || s.id === current)).map(item).join("")}
     </ul>
   </nav>`;
 }
