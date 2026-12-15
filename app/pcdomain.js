@@ -3466,8 +3466,8 @@ function machineCardioKind(m) {
   return "other";
 }
 function sameCardioDevice(a2, b) {
-  const norm9 = (k) => k === "walk" ? "run" : k;
-  return norm9(a2) === norm9(b);
+  const norm10 = (k) => k === "walk" ? "run" : k;
+  return norm10(a2) === norm10(b);
 }
 var CARDIO_RPE_INFO = "RPE = wahrgenommene Anstrengung von 1 (sehr leicht) bis 10 (maximal). Ohne Puls bestimmt sie die Herzfrequenzzone f\xFCr die Muskel-K\xF6rperkarte und die Trainingshinweise: bis 3 = Zone 1, 4\u20135 = Zone 2, 6 = Zone 3, 7\u20138 = Zone 4, 9\u201310 = Zone 5. Ein gemessener \xD8 Puls hat Vorrang. Ohne Puls und ohne RPE z\xE4hlt der Block als Zone 1 (gesch\xE4tzt).";
 
@@ -22992,9 +22992,9 @@ function fieldOfRow(row2) {
   const text3 = normalizeLabel(row2);
   if (text3.length < 3) return null;
   let best = null;
-  for (const { field: field2, norm: norm9 } of NORMALIZED) {
-    if (text3.length > norm9.length + 4) continue;
-    const score2 = 1 - editDistance(text3, norm9) / Math.max(text3.length, norm9.length);
+  for (const { field: field2, norm: norm10 } of NORMALIZED) {
+    if (text3.length > norm10.length + 4) continue;
+    const score2 = 1 - editDistance(text3, norm10) / Math.max(text3.length, norm10.length);
     if (!best || score2 > best.score) best = { field: field2, score: score2 };
   }
   return best && best.score >= 0.7 ? best.field : null;
@@ -25957,9 +25957,9 @@ function splitHeaderUnit(header3) {
   const h = clean(header3);
   const square = /^(.*?)\s*\[([^\]]+)\]$/.exec(h);
   if (square) return { name: clean(square[1] ?? ""), unit: clean(square[2] ?? "") };
-  const round19 = /^(.*?)\s*\(([^)]+)\)$/.exec(h);
-  if (round19 && /[/%µ]|^(mg|g|ng|pg|µg|u|iu|ie|mmol|nmol|pmol|mu)\b/i.test(round19[2] ?? "")) {
-    return { name: clean(round19[1] ?? ""), unit: clean(round19[2] ?? "") };
+  const round20 = /^(.*?)\s*\(([^)]+)\)$/.exec(h);
+  if (round20 && /[/%µ]|^(mg|g|ng|pg|µg|u|iu|ie|mmol|nmol|pmol|mu)\b/i.test(round20[2] ?? "")) {
+    return { name: clean(round20[1] ?? ""), unit: clean(round20[2] ?? "") };
   }
   return { name: h, unit: "" };
 }
@@ -27243,10 +27243,10 @@ function nextHrtDoses(entries) {
     for (let i = 1; i < dates.length; i++) gaps.push(isoDiff(dates[i - 1], dates[i]));
     const recent = gaps.slice(-HRT_INTERVAL_SAMPLES).sort((a2, b) => a2 - b);
     const mid = Math.floor(recent.length / 2);
-    const median8 = recent.length % 2 === 1 ? recent[mid] : Math.round((recent[mid - 1] + recent[mid]) / 2);
-    if (median8 < 1) continue;
+    const median9 = recent.length % 2 === 1 ? recent[mid] : Math.round((recent[mid - 1] + recent[mid]) / 2);
+    if (median9 < 1) continue;
     const last = dates[dates.length - 1];
-    out.push({ hormone: g2.hormone, last, intervalDays: median8, next: shiftDays(last, median8) });
+    out.push({ hormone: g2.hormone, last, intervalDays: median9, next: shiftDays(last, median9) });
   }
   return out.sort((a2, b) => a2.next.localeCompare(b.next) || a2.hormone.localeCompare(b.hormone));
 }
@@ -34653,9 +34653,9 @@ function wakeAdvice(input, inside) {
       basis: `${times.length} von ${ADVICE_DAYS} N\xE4chten erfasst (mind. ${MIN_DAYS})`
     };
   }
-  const median8 = times[Math.floor(times.length / 2)];
-  const off = times.filter((t) => Math.abs(t - median8) > LIMITS.wakeDeviationMin).length;
-  const clock9 = `${String(Math.floor(median8 / 60)).padStart(2, "0")}:${String(median8 % 60).padStart(2, "0")}`;
+  const median9 = times[Math.floor(times.length / 2)];
+  const off = times.filter((t) => Math.abs(t - median9) > LIMITS.wakeDeviationMin).length;
+  const clock9 = `${String(Math.floor(median9 / 60)).padStart(2, "0")}:${String(median9 % 60).padStart(2, "0")}`;
   const basis = `\xFCbliche Aufstehzeit ${clock9} Uhr, an ${days2(off)} mehr als 60 Min. abweichend (${times.length} N\xE4chte)`;
   if (off > 0) {
     return {
@@ -40712,31 +40712,31 @@ function findNorm(norms, sex, ageYears, heightCm) {
   const first = group[0];
   const last = group[group.length - 1];
   if (!first || !last) return null;
-  const norm9 = heightCm < first.height_min_cm ? first : last;
-  return { norm: norm9, heightClamped: true };
+  const norm10 = heightCm < first.height_min_cm ? first : last;
+  return { norm: norm10, heightClamped: true };
 }
 function evaluateGrip(norms, input) {
   const found = findNorm(norms, input.sex, input.ageYears, input.heightCm);
   if (!found) return null;
-  const { norm: norm9, heightClamped } = found;
+  const { norm: norm10, heightClamped } = found;
   const averageKg2 = round14((input.leftKg + input.rightKg) / 2);
-  const zScore = (averageKg2 - norm9.mean_kg) / norm9.sd_kg;
+  const zScore = (averageKg2 - norm10.mean_kg) / norm10.sd_kg;
   const percentile = round14(normalCdf(zScore) * 100);
   const category = CATEGORY_BOUNDS.find((b) => percentile >= b.minPercentile).category;
   const nextBound = [...CATEGORY_BOUNDS].reverse().find((b) => b.minPercentile > percentile);
   let kgToNextLevel = null;
   if (nextBound) {
-    const target = nextBound.minPercentile === 10 ? norm9.p10_kg : nextBound.minPercentile === 90 ? norm9.p90_kg : norm9.mean_kg + (Z[nextBound.minPercentile] ?? 0) * norm9.sd_kg;
+    const target = nextBound.minPercentile === 10 ? norm10.p10_kg : nextBound.minPercentile === 90 ? norm10.p90_kg : norm10.mean_kg + (Z[nextBound.minPercentile] ?? 0) * norm10.sd_kg;
     kgToNextLevel = round14(Math.max(0, target - averageKg2));
   }
   return {
     averageKg: averageKg2,
-    norm: norm9,
+    norm: norm10,
     percentile,
     zScore: Math.round(zScore * 100) / 100,
     category,
-    diffToMeanKg: round14(averageKg2 - norm9.mean_kg),
-    percentOfMean: Math.round(averageKg2 / norm9.mean_kg * 100),
+    diffToMeanKg: round14(averageKg2 - norm10.mean_kg),
+    percentOfMean: Math.round(averageKg2 / norm10.mean_kg * 100),
     kgToNextLevel,
     heightClamped,
     asymmetry: evaluateAsymmetry(input.leftKg, input.rightKg, input.dominantHand)
@@ -40810,10 +40810,10 @@ var RESTING_HR_NORMS = {
     ]
   }
 };
-var hrv = (ageMin, ageMax, p2, median8, p98) => {
-  const lo = (Math.log(median8) - Math.log(p2)) / 2.0537;
-  const hi = (Math.log(p98) - Math.log(median8)) / 2.0537;
-  const at = (z2) => Math.exp(Math.log(median8) + z2 * (z2 < 0 ? lo : hi));
+var hrv = (ageMin, ageMax, p2, median9, p98) => {
+  const lo = (Math.log(median9) - Math.log(p2)) / 2.0537;
+  const hi = (Math.log(p98) - Math.log(median9)) / 2.0537;
+  const at = (z2) => Math.exp(Math.log(median9) + z2 * (z2 < 0 ? lo : hi));
   const z = [-1.6449, -1.2816, -0.6745, 0, 0.6745, 1.2816, 1.6449];
   const values = z.map((x) => Math.round(at(x) * 10) / 10);
   return {
@@ -40935,8 +40935,8 @@ function assess(table2, sex, age, value3) {
   if (!band2) return null;
   const { percentile, clamped } = percentileOf(band2.points, value3);
   const betterThan = table2.higherIsBetter ? percentile : 100 - percentile;
-  const median8 = band2.points.find(([p]) => p === 50)?.[1] ?? NaN;
-  return { percentile, betterThan, level: levelOfRank(betterThan), band: band2, median: median8, clamped };
+  const median9 = band2.points.find(([p]) => p === 50)?.[1] ?? NaN;
+  return { percentile, betterThan, level: levelOfRank(betterThan), band: band2, median: median9, clamped };
 }
 function rankText(result, sex) {
   const group = `${sex === "male" ? "der M\xE4nner" : "der Frauen"} ${bandLabel(result.band)}`;
@@ -43303,20 +43303,20 @@ function evaluateFor(leftKg, rightKg, dominantHand, person) {
   return { ok: true, result, person };
 }
 var evaluateMeasurement = (m, profile) => evaluateFor(m.leftKg, m.rightKg, m.dominantHand, personFor(m, profile));
-function describeNorm(norm9) {
-  const sex = norm9.sex === "male" ? "M\xE4nner" : "Frauen";
-  const height = norm9.height_max_cm === null ? `ab ${norm9.height_min_cm} cm` : `${norm9.height_min_cm}\u2013${norm9.height_max_cm} cm`;
-  return `${sex}, ${norm9.age_min}\u2013${norm9.age_max} Jahre, ${height}`;
+function describeNorm(norm10) {
+  const sex = norm10.sex === "male" ? "M\xE4nner" : "Frauen";
+  const height = norm10.height_max_cm === null ? `ab ${norm10.height_min_cm} cm` : `${norm10.height_min_cm}\u2013${norm10.height_max_cm} cm`;
+  return `${sex}, ${norm10.age_min}\u2013${norm10.age_max} Jahre, ${height}`;
 }
 var averageKg = (leftKg, rightKg) => Math.round((leftKg + rightKg) / 2 * 10) / 10;
 var markerPosition = (percentile) => Math.min(99, Math.max(1, percentile));
-function levelLimitsKg(norm9) {
-  const round19 = (n3) => Math.round(n3 * 10) / 10;
+function levelLimitsKg(norm10) {
+  const round20 = (n3) => Math.round(n3 * 10) / 10;
   return {
-    p10: norm9.p10_kg,
-    p25: round19(norm9.mean_kg - 0.6745 * norm9.sd_kg),
-    p75: round19(norm9.mean_kg + 0.6745 * norm9.sd_kg),
-    p90: norm9.p90_kg
+    p10: norm10.p10_kg,
+    p25: round20(norm10.mean_kg - 0.6745 * norm10.sd_kg),
+    p75: round20(norm10.mean_kg + 0.6745 * norm10.sd_kg),
+    p90: norm10.p90_kg
   };
 }
 function gripChartPoints(measurements, profile) {
@@ -57030,10 +57030,10 @@ function restStats(log, today, weeks = 4) {
   }
   rests.sort((a2, b) => a2 - b);
   const m = Math.floor(rests.length / 2);
-  const median8 = rests.length === 0 ? null : rests.length % 2 === 1 ? rests[m] : (rests[m - 1] + rests[m]) / 2;
+  const median9 = rests.length === 0 ? null : rests.length % 2 === 1 ? rests[m] : (rests[m - 1] + rests[m]) / 2;
   return {
     n: rests.length,
-    medianSeconds: median8 === null ? null : Math.round(median8),
+    medianSeconds: median9 === null ? null : Math.round(median9),
     sessions: sessions2.size
   };
 }
@@ -59271,7 +59271,7 @@ function intensityHits(c) {
   }
   const r5 = approvedRule("TR-WH-001");
   if (r5 && hasGoal(c, "muscle") && !hasModel(c, "KA")) {
-    const median8 = (xs) => {
+    const median9 = (xs) => {
       const s = [...xs].sort((a2, b) => a2 - b);
       const m = Math.floor(s.length / 2);
       return s.length % 2 ? s[m] ?? 0 : ((s[m - 1] ?? 0) + (s[m] ?? 0)) / 2;
@@ -59280,7 +59280,7 @@ function intensityHits(c) {
       const last = e.sessions.slice(0, A.manyRepsSessions);
       return last.length >= A.manyRepsSessions && last.every((sets2) => {
         const reps = sets2.flatMap((x) => x.reps !== null ? [x.reps] : []);
-        return reps.length > 0 && median8(reps) > A.manyReps;
+        return reps.length > 0 && median9(reps) > A.manyReps;
       });
     }).map((e) => e.name).sort((a2, b) => a2.localeCompare(b, "de"));
     if (items.length)
@@ -63662,14 +63662,14 @@ function bpMarker(input) {
 function waistMarkers(input) {
   const last = input.waist.at(-1) ?? null;
   const c = last && input.sex ? classifyWaist(last.value, input.sex) : null;
-  const norm9 = input.sex === "male" ? "M\xE4nner: erh\xF6htes Risiko ab 94 cm, deutlich erh\xF6ht ab 102 cm." : input.sex === "female" ? "Frauen: erh\xF6htes Risiko ab 80 cm, deutlich erh\xF6ht ab 88 cm." : "M\xE4nner ab 94 bzw. 102 cm, Frauen ab 80 bzw. 88 cm (Geschlecht im Profil fehlt).";
+  const norm10 = input.sex === "male" ? "M\xE4nner: erh\xF6htes Risiko ab 94 cm, deutlich erh\xF6ht ab 102 cm." : input.sex === "female" ? "Frauen: erh\xF6htes Risiko ab 80 cm, deutlich erh\xF6ht ab 88 cm." : "M\xE4nner ab 94 bzw. 102 cm, Frauen ab 80 bzw. 88 cm (Geschlecht im Profil fehlt).";
   const waist = {
     key: "waist",
     label: "Taillenumfang",
     valueText: last ? `${num9(last.value, 1)} cm` : null,
     date: last?.date ?? null,
     facts: [],
-    norm: norm9,
+    norm: norm10,
     source: AREA_SOURCES.waist,
     status: c?.status ?? null,
     statusText: c?.text ?? null,
@@ -64391,11 +64391,11 @@ function functionNormHint(metricId, age, sex) {
   if (metricId === LONGEVITY_METRICS.vo2max || metricId === FUNCTION_TEST_METRICS.sitReach) {
     const table2 = metricId === LONGEVITY_METRICS.vo2max ? VO2MAX_NORMS : SIT_REACH_NORMS;
     const band2 = bandFor(table2, sex, age);
-    const median8 = pointAt(band2, 50);
-    if (!band2 || median8 === null) return null;
+    const median9 = pointAt(band2, 50);
+    if (!band2 || median9 === null) return null;
     const isVo2 = table2 === VO2MAX_NORMS;
     return finish2({
-      median: median8,
+      median: median9,
       top10: pointAt(band2, 90),
       top25: null,
       unit: isVo2 ? "ml/kg/min" : "cm",
@@ -64408,9 +64408,9 @@ function functionNormHint(metricId, age, sex) {
   if (metricId === FUNCTION_TEST_METRICS.srt) {
     const row2 = SRT_REFERENCE.find((r2) => age >= r2.ageMin && (r2.ageMax === null || age < r2.ageMax)) ?? (age < 16 ? SRT_REFERENCE[0] : SRT_REFERENCE.at(-1));
     if (!row2) return null;
-    const [median8, top25] = row2[sex];
+    const [median9, top25] = row2[sex];
     return finish2({
-      median: median8,
+      median: median9,
       top10: null,
       top25,
       unit: "Punkte",
@@ -65070,12 +65070,12 @@ function mulberry32(seed) {
   };
 }
 var orderCache = /* @__PURE__ */ new Map();
-function roundOrder(round19, count2 = DAILY_THOUGHTS.length) {
-  const key = round19 * 1e5 + count2;
+function roundOrder(round20, count2 = DAILY_THOUGHTS.length) {
+  const key = round20 * 1e5 + count2;
   const hit2 = orderCache.get(key);
   if (hit2) return hit2;
   const order = Array.from({ length: count2 }, (_, i) => i);
-  const rnd = mulberry32(24301 + round19 * 7919);
+  const rnd = mulberry32(24301 + round20 * 7919);
   for (let i = count2 - 1; i > 0; i--) {
     const j = Math.floor(rnd() * (i + 1));
     const tmp = order[i] ?? i;
@@ -65091,9 +65091,9 @@ function dayNumber8(isoDate) {
 }
 function thoughtIndexForDate(isoDate, count2 = DAILY_THOUGHTS.length) {
   const n3 = dayNumber8(isoDate);
-  const round19 = Math.floor(n3 / count2);
-  const pos = n3 - round19 * count2;
-  return roundOrder(round19, count2)[pos] ?? 0;
+  const round20 = Math.floor(n3 / count2);
+  const pos = n3 - round20 * count2;
+  return roundOrder(round20, count2)[pos] ?? 0;
 }
 function thoughtForDate(isoDate) {
   return DAILY_THOUGHTS[thoughtIndexForDate(isoDate)] ?? DAILY_THOUGHTS[0] ?? "";
@@ -70258,7 +70258,7 @@ function matchers(catalog) {
   const out = [];
   for (const [key, names] of Object.entries(ALIASES3)) {
     const def = byKey.get(key);
-    if (def) for (const norm9 of names) out.push({ key, norm: norm9, def });
+    if (def) for (const norm10 of names) out.push({ key, norm: norm10, def });
   }
   for (const def of catalog) {
     out.push({ key: def.key, norm: normName2(def.label), def });
@@ -71264,9 +71264,9 @@ var validSplitTime = (time2) => /^([01]\d|2[0-3]):[0-5]\d$/.test(time2.trim());
 function splitDish(dish, pct3) {
   if (!dish) return { part: null, rest: null };
   const p = clampPct(pct3) / 100;
-  const round19 = (v) => Math.round(v * 1e3) / 1e3;
-  const partPortions = round19(dish.portions * p);
-  const restPortions = round19(dish.portions - partPortions);
+  const round20 = (v) => Math.round(v * 1e3) / 1e3;
+  const partPortions = round20(dish.portions * p);
+  const restPortions = round20(dish.portions - partPortions);
   return {
     part: partPortions > 0 ? { key: `${dish.key}-s`, name: dish.name, portions: partPortions } : null,
     rest: restPortions > 0 ? { ...dish, portions: restPortions } : null
@@ -74012,7 +74012,7 @@ function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT) {
   const seen = /* @__PURE__ */ new Set([...before, ...byPlant.keys()]);
   const byFew = [...groups].sort((a2, b) => a2.plants.length - b.plants.length);
   const suggestions = [];
-  for (let round19 = 0; round19 < 3 && suggestions.length < 6; round19++)
+  for (let round20 = 0; round20 < 3 && suggestions.length < 6; round20++)
     for (const g2 of byFew) {
       const next = SUGGESTIONS[g2.group].map((id6) => PLANT_BY_ID.get(id6)).filter((p) => !!p && !seen.has(p.id) && !suggestions.includes(p))[0];
       if (next && suggestions.length < 6) suggestions.push(next);
@@ -75526,6 +75526,159 @@ function layoutDay(events, opts = {}) {
   return { startMin, endMin, height, hours, placed, untimed };
 }
 
+// src/domain/repSensor.ts
+var repSensor_exports = {};
+__export(repSensor_exports, {
+  MIN_TRAVEL_M: () => MIN_TRAVEL_M,
+  NOTE_MAX: () => NOTE_MAX,
+  PHASE_LABEL: () => PHASE_LABEL,
+  RepCounter: () => RepCounter,
+  VELOCITY_THRESHOLD: () => VELOCITY_THRESHOLD,
+  sensorNote: () => sensorNote,
+  tempoDropPercent: () => tempoDropPercent,
+  tempoOfNote: () => tempoOfNote,
+  tempoText: () => tempoText,
+  tutSeconds: () => tutSeconds
+});
+var PHASE_LABEL = { down: "ab", hold: "halten", up: "hoch" };
+var VELOCITY_THRESHOLD = 0.04;
+var MIN_TRAVEL_M = 0.04;
+var MIN_SEGMENT_MS = 120;
+var LEAK_S = 6;
+var SMOOTH_S = 0.08;
+var GRAVITY_S = 0.6;
+var REST_CLOSE_MS = 700;
+var RepCounter = class {
+  constructor() {
+    __publicField(this, "lastT", null);
+    __publicField(this, "up", null);
+    __publicField(this, "acc", 0);
+    __publicField(this, "vel", 0);
+    __publicField(this, "phase", "hold");
+    __publicField(this, "phaseMs", 0);
+    __publicField(this, "phaseTravel", 0);
+    __publicField(this, "current", []);
+    __publicField(this, "firstDir", null);
+    __publicField(this, "reps", 0);
+    __publicField(this, "timings", []);
+  }
+  push(s) {
+    if (this.lastT === null) {
+      this.lastT = s.t;
+      this.up = norm9([s.gx, s.gy, s.gz]);
+      return this.state();
+    }
+    const dt = Math.min(0.1, Math.max(0, (s.t - this.lastT) / 1e3));
+    this.lastT = s.t;
+    if (dt === 0) return this.state();
+    const kg4 = dt / (GRAVITY_S + dt);
+    const g2 = norm9([s.gx, s.gy, s.gz]);
+    const u = this.up ?? g2;
+    this.up = norm9([
+      u[0] + kg4 * (g2[0] - u[0]),
+      u[1] + kg4 * (g2[1] - u[1]),
+      u[2] + kg4 * (g2[2] - u[2])
+    ]);
+    const raw = s.ax * this.up[0] + s.ay * this.up[1] + s.az * this.up[2];
+    this.acc += dt / (SMOOTH_S + dt) * (raw - this.acc);
+    this.vel = (this.vel + this.acc * dt) * (1 - dt / LEAK_S);
+    const next = this.vel > VELOCITY_THRESHOLD ? "up" : this.vel < -VELOCITY_THRESHOLD ? "down" : "hold";
+    this.phaseTravel += Math.abs(this.vel) * dt;
+    if (next === this.phase) {
+      this.phaseMs += dt * 1e3;
+      if (this.phase === "hold" && this.phaseMs >= REST_CLOSE_MS) this.closeIfComplete();
+      return this.state();
+    }
+    if (this.phaseMs < MIN_SEGMENT_MS && this.current.length > 0) {
+      const prev = this.current[this.current.length - 1];
+      prev.ms += this.phaseMs;
+      prev.travel += this.phase === "hold" ? 0 : this.phaseTravel;
+    } else {
+      this.addSegment({ phase: this.phase, ms: this.phaseMs, travel: this.phaseTravel });
+    }
+    this.phase = next;
+    this.phaseMs = dt * 1e3;
+    this.phaseTravel = 0;
+    return this.state();
+  }
+  state() {
+    return { reps: this.reps, phase: this.phase, timings: [...this.timings] };
+  }
+  addSegment(seg) {
+    if (seg.phase !== "hold" && seg.travel < MIN_TRAVEL_M) seg = { ...seg, phase: "hold" };
+    const last = this.current[this.current.length - 1];
+    if (last && last.phase === seg.phase) {
+      last.ms += seg.ms;
+      last.travel += seg.travel;
+      return;
+    }
+    if (seg.phase !== "hold" && seg.phase === this.firstDir && this.complete()) this.close();
+    if (seg.phase !== "hold" && this.firstDir === null) this.firstDir = seg.phase;
+    if (this.current.length === 0 && seg.phase === "hold") return;
+    this.current.push({ ...seg });
+  }
+  complete() {
+    return this.current.some((x) => x.phase === "up") && this.current.some((x) => x.phase === "down");
+  }
+  closeIfComplete() {
+    if (this.phase === "hold" && this.complete()) {
+      this.current.push({ phase: "hold", ms: 0, travel: 0 });
+      this.close();
+    }
+  }
+  close() {
+    const firstMove = this.current.findIndex((x) => x.phase !== "hold");
+    const lastMove = this.current.reduce((n3, x, i) => x.phase !== "hold" ? i : n3, -1);
+    const core = this.current.slice(firstMove, lastMove + 1);
+    const sum = (p) => core.filter((x) => x.phase === p).reduce((n3, x) => n3 + x.ms, 0);
+    this.timings.push({
+      downS: round18(sum("down") / 1e3),
+      holdS: round18(sum("hold") / 1e3),
+      upS: round18(sum("up") / 1e3)
+    });
+    this.reps += 1;
+    this.current = [];
+  }
+};
+var round18 = (v) => Math.round(v * 10) / 10;
+function norm9(v) {
+  const l = Math.hypot(v[0], v[1], v[2]);
+  return l > 0 ? [v[0] / l, v[1] / l, v[2] / l] : [0, 0, 1];
+}
+var median8 = (xs) => {
+  const s = [...xs].sort((a2, b) => a2 - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+function tempoText(timings) {
+  if (!timings.length) return "";
+  const r2 = (xs) => String(Math.round(median8(xs)));
+  return `${r2(timings.map((t) => t.downS))}-${r2(timings.map((t) => t.holdS))}-${r2(timings.map((t) => t.upS))}`;
+}
+function tutSeconds(timings) {
+  return Math.round(timings.reduce((n3, t) => n3 + t.downS + t.holdS + t.upS, 0));
+}
+function tempoDropPercent(timings) {
+  if (timings.length < 3) return null;
+  const d = (t) => t.downS + t.holdS + t.upS;
+  const first = d(timings[0]);
+  const last = d(timings[timings.length - 1]);
+  return first > 0 ? Math.round((last - first) / first * 100) : null;
+}
+var NOTE_RE = /\s*(?:·\s*)?Tempo \d+-\d+-\d+ · TUT \d+ s\s*(?:·\s*)?/u;
+var NOTE_MAX = 200;
+function sensorNote(notes, timings) {
+  const rest = (notes ?? "").replace(NOTE_RE, " ").trim();
+  if (!timings.length) return rest;
+  const tag = `Tempo ${tempoText(timings)} \xB7 TUT ${tutSeconds(timings)} s`;
+  const out = rest ? `${tag} \xB7 ${rest}` : tag;
+  return [...out].slice(0, NOTE_MAX).join("");
+}
+function tempoOfNote(notes) {
+  const m = /Tempo (\d+-\d+-\d+)/u.exec(notes ?? "");
+  return m ? m[1] : null;
+}
+
 // src/domain/workoutAnalysis.ts
 var workoutAnalysis_exports = {};
 __export(workoutAnalysis_exports, {
@@ -75597,7 +75750,7 @@ function exerciseBlocks(sets2, pauses, restSeconds) {
 }
 var WINDOW_MIN = 45;
 var RECOVERY_SECONDS = 60;
-var round18 = (v) => Math.round(v * 10) / 10;
+var round19 = (v) => Math.round(v * 10) / 10;
 var pct2 = (now, before) => before > 0 ? Math.round((now - before) / before * 1e3) / 10 : null;
 function localMs(date, hhmm4) {
   if (!hhmm4 || !/^\d{1,2}:\d{2}/.test(hhmm4)) return null;
@@ -75836,12 +75989,12 @@ function analyzeWorkout(input) {
   const muscles = MUSCLE_GROUPS.map((g2) => ({
     id: g2.id,
     label: g2.label,
-    sets: round18(g2.parts.reduce((a2, p) => a2 + map.sets[p], 0))
+    sets: round19(g2.parts.reduce((a2, p) => a2 + map.sets[p], 0))
   })).filter((g2) => g2.sets > 0);
   const week = MUSCLE_GROUPS.map((g2) => ({
     id: g2.id,
     label: g2.label,
-    sets: round18(g2.parts.reduce((a2, p) => a2 + weekMap.sets[p], 0)),
+    sets: round19(g2.parts.reduce((a2, p) => a2 + weekMap.sets[p], 0)),
     // Ziel der Gruppe: das größte Aufbau-Ziel ihrer Teile (Sätze wirken auf die ganze Gruppe)
     target: Math.max(0, ...g2.parts.map((p) => input.targets[p]?.build ?? 0))
   })).filter((g2) => g2.target > 0 && (g2.sets > 0 || muscles.some((m) => m.id === g2.id)));
@@ -75998,7 +76151,7 @@ function fazitOf(a2) {
   if (a2.context.sleepHours != null && a2.context.sleepHours < 6)
     out.push({
       tone: "warn",
-      text: `Nur ${String(round18(a2.context.sleepHours)).replace(".", ",")} h Schlaf in der Nacht davor.`
+      text: `Nur ${String(round19(a2.context.sleepHours)).replace(".", ",")} h Schlaf in der Nacht davor.`
     });
   if (a2.noTimes)
     out.push({
@@ -76412,6 +76565,7 @@ export {
   recoverySessions_exports as recoverySessions,
   referenceGroup,
   reminderKey,
+  repSensor_exports as repSensor,
   repeatDates,
   report_exports as report,
   reportPdf_exports as reportPdf,

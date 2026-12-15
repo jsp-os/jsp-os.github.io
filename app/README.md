@@ -4180,6 +4180,10 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.319.0 (15.12.2026): Bewegungssensor am Satz (wie PC 1.0.381)
+
+- Training: Chip „≋ Sensor“ am offenen Satz zählt Wiederholungen und misst das Tempo (ab, halten, hoch) über den Bewegungssensor (`repsensor.js`, Rechnung `pcdomain.repSensor`). „Fertig · eintragen“ setzt die Wiederholungen, schreibt Tempo und Zeit unter Spannung in die Satz-Notiz und hakt ab. Das iPhone fragt beim ersten Mal nach „Bewegung und Ausrichtung“.
+
 ## Version 1.318.0 (15.12.2026): abgehakte Sätze eingeklappt (wie PC 1.0.380)
 
 - Training: Abgehakte Sätze stehen als eine Zeile („66,25 kg × 10 · RPE 9“); Tippen klappt sie auf, „Zuklappen“ wieder zu.

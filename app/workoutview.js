@@ -3,6 +3,7 @@ import * as C from "./core.js";
 import { icon } from "./nav.js";
 import { focusInfo, machineNamesOf } from "./focusinfo.js";
 import * as PDOM from "./pcdomain.js";
+import { barsHtml, sensorOn, sensorState, sensorSubText } from "./repsensor.js";
 import { buildDb, today as todayIso } from "./diary.js";
 import { trainingHintsHtml } from "./trainingadvice.js";
 import * as MI from "./machineimages.js";
@@ -577,6 +578,7 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
             s.rpe ? `RPE ${C.fmtNum(s.rpe, 1)}` : "",
             s.isFailure ? "Fail" : "",
             s.isUnilateral ? "Unilateral" : "",
+            PDOM.repSensor?.tempoOfNote(s.notes) ? `Tempo ${PDOM.repSensor.tempoOfNote(s.notes)}` : "",
           ];
     return `<div class="set${cardio ? " cardio" : ""} done set--mini">${idx}<button class="set-sum" data-act="set-open" data-arg="${s.id}" aria-expanded="false" aria-label="Satz aufklappen">${esc(sum.filter(Boolean).join(" · "))}</button>
       <button class="check on" data-act="toggle-done" data-we="${we.id}" data-set="${s.id}" aria-label="Satz abhaken" aria-pressed="true">✓</button>
@@ -585,6 +587,7 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
   return `<div class="set${cardio ? " cardio" : ""}${cardio && weighted ? " kg" : ""}${s.isDone ? " done" : ""}">${idx}${inputs}
       <button class="check${s.isDone ? " on" : ""}" data-act="toggle-done" data-we="${we.id}" data-set="${s.id}" aria-label="Satz abhaken" aria-pressed="${s.isDone}">✓</button>
     </div>
+    ${sensorOn(s.id) ? sensorPanel(we, s) : ""}
     ${s.notes ? `<p class="set-note muted small">${esc(s.notes)}</p>` : ""}
     ${
       profiles.length
@@ -600,7 +603,8 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
       <button class="chip${s.isWarmup ? " on" : ""}" data-act="flag" data-flag="isWarmup" data-we="${we.id}" data-set="${s.id}">Aufwärmen</button>
       ${mobility ? SIDES.map(([v, l]) => `<button class="chip${s.side === v ? " on" : ""}" data-act="set-side" data-arg="${v}" data-we="${we.id}" data-set="${s.id}" aria-pressed="${s.side === v}">${l}</button>`).join("") : ""}
       ${cardio || mobility ? "" : `<button class="chip${s.isFailure ? " on" : ""}" data-act="flag" data-flag="isFailure" data-we="${we.id}" data-set="${s.id}">Fail</button>
-      <button class="chip${s.isUnilateral ? " on" : ""}" data-act="flag" data-flag="isUnilateral" data-we="${we.id}" data-set="${s.id}">Unilateral</button>${
+${!s.isDone && PDOM.repSensor && !sensorOn(s.id) ? `<button class="chip chip--sensor" data-act="sensor-start" data-we="${we.id}" data-set="${s.id}" title="Wiederholungen und Tempo über den Bewegungssensor zählen">≋ Sensor</button>` : ""}
+            <button class="chip${s.isUnilateral ? " on" : ""}" data-act="flag" data-flag="isUnilateral" data-we="${we.id}" data-set="${s.id}">Unilateral</button>${
         parts ? `<button class="chip kind kind--${parts.k}" data-act="set-kind" data-we="${we.id}" data-set="${s.id}" title="${T.SET_KIND_NAME[parts.k]} – zum Wechseln tippen">${T.SET_KIND_LABEL[parts.k]}</button>` : ""
       }${
         T && s.isDone && !S.active?.editOf
@@ -610,6 +614,21 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
 ${s.isDone ? `<button class="chip" data-act="set-open" data-arg="${s.id}" aria-expanded="true">Zuklappen</button>` : ""}
       <button class="chip del" data-act="del-set" data-we="${we.id}" data-set="${s.id}" aria-label="Satz löschen">✕</button>
     </div>${cardio ? `${cardioMoreHtml(we, s, kind)}${effortRow(we, s)}` : ""}`;
+}
+
+/** Live-Messung am Satz (1.319.0, Vorschlag A): Zähler, Phase, Balken je Wiederholung. */
+function sensorPanel(we, s) {
+  const st = sensorState() ?? { reps: 0, phase: "hold", timings: [] };
+  const ph = (p, l) => `<div id="sens-ph-${p}" class="${st.phase === p ? "on" : ""}">${l}</div>`;
+  return `<div class="sens-live" role="status" aria-live="polite">
+      <div class="sens-top"><span><i class="sens-dot" aria-hidden="true"></i>Sensor misst</span><span>Satz ${we.sets.filter((x) => !x.isWarmup).indexOf(s) + 1 || "W"}</span></div>
+      <div id="sens-n" class="sens-n">${st.reps}</div>
+      <div id="sens-sub" class="sens-sub">${esc(sensorSubText(st))}</div>
+      <div class="sens-phase">${ph("down", "ab")}${ph("hold", "halten")}${ph("up", "hoch")}</div>
+      <div id="sens-bars" class="sens-bars">${barsHtml(st.timings)}</div>
+      <div class="sens-btns"><button class="btn sm ghost" data-act="sensor-cancel">Abbrechen</button><button class="btn sm primary" data-act="sensor-finish" data-we="${we.id}" data-set="${s.id}">Fertig · eintragen</button></div>
+      <p class="muted small">Handy fest am Unterarm, Griff oder an der Hantel. Gemessen wird die Bewegung nach oben und unten.</p>
+    </div>`;
 }
 
 /**

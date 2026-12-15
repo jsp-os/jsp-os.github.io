@@ -140,6 +140,22 @@ textarea { min-height: 80px; resize: vertical; }
 .set.set--mini { grid-template-columns: 30px 1fr 52px; padding-top: 4px; padding-bottom: 4px; }
 .set-sum { min-height: 40px; padding: 6px 10px; border: 1px dashed var(--line); border-radius: 10px; background: transparent; color: var(--fg); font: inherit; font-weight: 650; font-variant-numeric: tabular-nums; text-align: left; }
 .set--mini .check { min-height: 40px; }
+/* Bewegungssensor am Satz (1.319.0) */
+.chip--sensor { border-color: var(--blue); color: var(--blue); }
+.sens-live { margin: 6px 14px 10px; padding: 10px 12px; border: 2px solid var(--blue); border-radius: 14px; background: var(--surface); }
+.sens-top { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--blue); }
+.sens-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--danger); animation: sens-blink 1s infinite; }
+@keyframes sens-blink { 50% { opacity: .25; } }
+.sens-n { margin: 4px 0 2px; font-size: 3rem; font-weight: 900; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.sens-sub { font-size: .74rem; color: var(--muted); text-align: center; }
+.sens-phase { display: flex; gap: 4px; margin-top: 8px; }
+.sens-phase div { flex: 1; padding: 6px 0; border-radius: 8px; background: var(--bg); color: var(--muted); font-size: .72rem; font-weight: 700; text-align: center; }
+.sens-phase div.on { background: var(--blue); color: var(--surface); }
+.sens-bars { display: flex; align-items: flex-end; gap: 3px; height: 36px; margin-top: 8px; }
+.sens-bars span { flex: 1; border-radius: 3px 3px 0 0; background: var(--blue); opacity: .8; }
+.sens-bars span.slow { background: var(--orange); }
+.sens-btns { display: flex; gap: 6px; margin-top: 8px; }
+.sens-btns .btn { flex: 1; }
 .set .idx { font-weight: 700; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
 .set .idx.w { color: var(--blue); font-size: .82rem; }
 .set input { min-height: 50px; text-align: center; font-size: 1.15rem; font-weight: 650; padding: 6px; font-variant-numeric: tabular-nums; }

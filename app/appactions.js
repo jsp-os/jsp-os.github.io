@@ -58,6 +58,7 @@ import { exById, go, refreshCatalog, render, S, saveNow, saveSoon, toast } from 
 import { foldTabs, jumpTargets } from "./sheets.js";
 import { quickGo, renderNav, rerenderKeepScroll, setMenu } from "./navshell.js";
 import { adjustRest, startRest, stopRest, wakeLock } from "./resttimer.js";
+import { sensorState, startSensor, stopSensor } from "./repsensor.js";
 import { accountName, createAccount, switchAccount } from "./accounts.js";
 import { addExercise, applyDivisionWeights, exComplete, findSet, findWe, focusExId, isOpen, pcWorkout, planDayMatchOf, setFocus, startWorkout } from "./workoutview.js";
 import { backupActions, exportAccount, markSent, sendFile, transferRowActions } from "./transferview.js";
@@ -182,6 +183,33 @@ export const actions = {
     } catch (e) {
       toast(e.message, true);
     }
+  },
+  // Bewegungssensor am Satz (1.319.0, Vorschlag A)
+  "sensor-start": (el) => {
+    const { we, set } = el.dataset;
+    const wait = startSensor(we, set, rerenderKeepScroll);
+    void wait.then((err) => {
+      if (err) {
+        toast(err, true);
+        rerenderKeepScroll();
+      }
+    });
+  },
+  "sensor-cancel": () => {
+    stopSensor();
+    rerenderKeepScroll();
+  },
+  "sensor-finish": (el) => {
+    const st = stopSensor() ?? sensorState();
+    const s = findSet(el.dataset.we, el.dataset.set);
+    if (!s || !st) return rerenderKeepScroll();
+    if (st.reps > 0) {
+      s.reps = st.reps;
+      s.notes = D.repSensor.sensorNote(s.notes, st.timings);
+    }
+    if (!s.isDone && st.reps > 0) return actions["toggle-done"](el);
+    saveSoon();
+    rerenderKeepScroll();
   },
   // Eingeklappten (abgehakten) Satz aufklappen bzw. wieder zuklappen (1.318.0)
   "set-open": (el) => {

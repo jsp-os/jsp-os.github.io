@@ -1,0 +1,108 @@
+// Bewegungssensor im Training (1.319.0, wie PC 1.0.381, Vorschlag A „Sensor-Knopf am Satz“).
+// Zählt Wiederholungen und misst das Tempo über `devicemotion`; die Rechnung steht in
+// `pcdomain.js` (`repSensor`, aus src/domain/repSensor.ts). Gemessen wird nur, solange die App
+// offen und der Bildschirm an ist.
+
+import * as PDOM from "./pcdomain.js";
+import { wakeLock } from "./resttimer.js";
+
+let live = null;
+
+/** Läuft gerade eine Messung für diesen Satz? */
+export const sensorOn = (setId) => live !== null && live.setId === setId;
+
+/** Stand der laufenden Messung (oder null). */
+export const sensorState = () => (live ? live.state : null);
+
+/** Sensor im Browser vorhanden? */
+export const sensorAvailable = () => typeof window !== "undefined" && "DeviceMotionEvent" in window;
+
+/**
+ * Messung starten. Muss direkt aus dem Tippen heraus aufgerufen werden: das iPhone fragt
+ * dann einmal nach „Bewegung und Ausrichtung“.
+ * @returns Promise<string|null> Fehlertext oder null
+ */
+export function startSensor(weId, setId, onStart) {
+  stopSensor();
+  if (!sensorAvailable()) return Promise.resolve("Dieses Gerät hat keinen Bewegungssensor.");
+  const ask =
+    typeof DeviceMotionEvent.requestPermission === "function" ? DeviceMotionEvent.requestPermission() : Promise.resolve("granted");
+  return ask
+    .then((answer) => {
+      if (answer !== "granted") return "Ohne Zugriff auf „Bewegung und Ausrichtung“ kann die App nicht zählen. Du kannst das in den Einstellungen des iPhones für Safari erlauben.";
+      const counter = new PDOM.repSensor.RepCounter();
+      const run = { weId, setId, counter, state: counter.state(), samples: 0, painted: 0, handler: null, check: 0 };
+      run.handler = (e) => {
+        const a = e.acceleration;
+        const g = e.accelerationIncludingGravity;
+        if (!g || g.x === null) return;
+        run.samples += 1;
+        run.state = counter.push({
+          t: e.timeStamp,
+          ax: a?.x ?? 0,
+          ay: a?.y ?? 0,
+          az: a?.z ?? 0,
+          gx: g.x,
+          gy: g.y,
+          gz: g.z,
+        });
+        if (e.timeStamp - run.painted > 100) {
+          run.painted = e.timeStamp;
+          paint(run.state);
+        }
+      };
+      window.addEventListener("devicemotion", run.handler);
+      live = run;
+      void wakeLock(true);
+      onStart?.();
+      return new Promise((resolve) => {
+        run.check = window.setTimeout(() => {
+          if (live === run && run.samples === 0) {
+            stopSensor();
+            resolve("Vom Bewegungssensor kommen keine Werte. Die Messung geht nur am Handy.");
+          } else resolve(null);
+        }, 1500);
+      });
+    })
+    .catch(() => "Der Zugriff auf den Bewegungssensor wurde nicht erlaubt.");
+}
+
+/** Messung beenden; liefert den letzten Stand. */
+export function stopSensor() {
+  if (!live) return null;
+  window.removeEventListener("devicemotion", live.handler);
+  window.clearTimeout(live.check);
+  const st = live.state;
+  live = null;
+  return st;
+}
+
+/** Live-Anzeige ohne neu zu zeichnen (Zähler, Phase, Balken). */
+function paint(st) {
+  const n = document.getElementById("sens-n");
+  if (n) n.textContent = String(st.reps);
+  const sub = document.getElementById("sens-sub");
+  if (sub) sub.textContent = sensorSubText(st);
+  for (const p of ["down", "hold", "up"]) document.getElementById(`sens-ph-${p}`)?.classList.toggle("on", st.phase === p);
+  const bars = document.getElementById("sens-bars");
+  if (bars && bars.childElementCount !== st.timings.length) bars.innerHTML = barsHtml(st.timings);
+  const reps = live ? document.getElementById(`r-${live.weId}-${live.setId}`) : null;
+  if (reps && st.reps > 0) reps.value = String(st.reps);
+}
+
+/** Zeile unter dem Zähler. */
+export function sensorSubText(st) {
+  const last = st.timings[st.timings.length - 1];
+  const f = (v) => String(v).replace(".", ",");
+  return last
+    ? `Wiederholungen · letzte: ${f(last.downS)} s ab · ${f(last.holdS)} s halten · ${f(last.upS)} s hoch`
+    : "Wiederholungen · Bewegung starten";
+}
+
+/** Ein Balken je Wiederholung; gelb, wenn sie deutlich länger dauert als die erste. */
+export function barsHtml(timings) {
+  if (!timings.length) return "";
+  const dur = timings.map((t) => t.downS + t.holdS + t.upS);
+  const max = Math.max(...dur, 0.1);
+  return dur.map((d) => `<span class="${d > dur[0] * 1.15 ? "slow" : ""}" style="height:${Math.max(12, Math.round((d / max) * 100))}%"></span>`).join("");
+}
