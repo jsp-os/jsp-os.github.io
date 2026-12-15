@@ -9,7 +9,7 @@ import { connData, connectionsCard, influenceCard, loadRecoveryCard } from "./co
 import { cockpitCards } from "./recoverycockpit.js";
 import { focusIndex, machinesOf } from "./overview.js";
 import { arrangeCards } from "./layoutedit.js";
-import { isPrime, primeCardList } from "./primemode.js";
+import { isPrime, pageView, primeCardList, viewCardList } from "./primemode.js";
 import * as P from "./pcdb.js";
 import * as O from "./pcoverview.js";
 import * as D from "./pcdomain.js";
@@ -24,7 +24,7 @@ import { caffeineIntakesOn, caffeineSettings, sleepCaffeineHtml } from "./icoach
 import { sleepAlcoholHtml } from "./alcoholview.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
 import { initChestStrap, strapActions, strapPanelHtml } from "./cheststrap.js";
-import { initRecSessions, recSessionActions, recSessionInput, recSessionsHtml } from "./recsessview.js";
+import { initRecSessions, recSessionActions, recSessionInput, recSessionCards } from "./recsessview.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
 
@@ -116,7 +116,8 @@ const note = (t) => (t ? `<p class="card__note">${t}</p>` : "");
  * Karten der Kurzansicht (1.219.0, wie PC 1.0.285; Liste in appMode.ts), auch im Anpassen-Fenster.
  */
 function arranged(db, key, cards, page) {
-  return arrangeCards(db, key, primeCardList(page, cards), { emptyLast: false })
+  // Erfassen | Auswerten (1.323.0, wie PC 1.0.385): nur die Karten der Ansicht
+  return arrangeCards(db, key, primeCardList(page, viewCardList(page, cards)), { emptyLast: false })
     .map((c) => c.node)
     .join("");
 }
@@ -217,25 +218,27 @@ export function viewSleep() {
   const avg = D.stats.mean(logs.map((l) => D.sleep.sleepWithNaps(l, napMin)));
   const open = L.unsentLogs(S.logs);
 
+  const entry = pageView() === "entry";
   let out = `${X.header("Sleep")}<main class="wrap">
     <section class="card logs-toolbar">
-      ${select("sleep-days", days, [
+      ${entry ? "" : select("sleep-days", days, [
         [7, "7 Nächte"],
         [30, "30 Nächte"],
         [90, "90 Nächte"],
         [365, "1 Jahr"],
       ], "Zeitraum")}
-      <div class="logs-actions">
+      ${entry ? `<div class="logs-actions">
         <button class="btn primary" data-act="sleep-new">Nacht erfassen</button>
         <button class="btn" data-act="nap-new">Nap erfassen</button>
-      </div>
+      </div>` : ""}
       ${open ? `<p class="muted small">${open} ${open === 1 ? "Änderung" : "Änderungen"} bei Schlaf/Regeneration noch nicht am PC · <button class="linkbtn" data-go="send">An den PC senden</button></p>` : ""}
     </section>`;
   // Grafische Karten der gemessenen Nächte (1.180.0, wie SleepVisualCards.tsx am PC) – oben
   const vizCards = sleepVizCards(wearableOf(S.catalog), { from, to: t, logs, goalMin: goal?.sleepMin ?? null, pick: S.sleepHypno ?? null });
   // Prime (1.219.0, wie PC 1.0.285): Kurzfassung „Letzte Nacht und 7 Tage“ ganz oben
-  const cards = [...(isPrime() ? [{ id: "prime-summary", node: primeSleepCard(logs, t, goal?.sleepMin ?? null) }] : []), ...vizCards];
-  if (!logs.length) {
+  // seit 1.323.0 auch immer unter Erfassen (heutiger Stand, wie PC 1.0.385)
+  const cards = [...(isPrime() || entry ? [{ id: "prime-summary", node: primeSleepCard(logs, t, goal?.sleepMin ?? null) }] : []), ...vizCards];
+  if (!logs.length && entry) {
     out += card("Keine Einträge in diesem Zeitraum", "", `<p class="muted">Erfasse eine Nacht mit „Nacht erfassen“. Als Datum gilt der Tag des Aufwachens.</p>`, "sleep");
   } else {
     cards.push({ id: "duration", node: card(
@@ -721,19 +724,20 @@ export function viewRecovery() {
   const chart = D.insights.recoverySeries(data.recovery, scale);
   const open = L.unsentLogs(S.logs) + BD.unsentBody(S.body.local);
 
+  const entry = pageView() === "entry";
   let out = `${X.header("Recovery")}<main class="wrap">
     <section class="card logs-toolbar">
-      ${select("recovery-days", days, [
+      ${entry ? "" : select("recovery-days", days, [
         [14, "14 Tage"],
         [30, "30 Tage"],
         [90, "90 Tage"],
         [365, "1 Jahr"],
       ], "Zeitraum")}
-      <div class="logs-actions">
+      ${entry ? `<div class="logs-actions">
         <button class="btn primary" data-act="rec-today">${todayLog ? "Heute bearbeiten" : "Heute einschätzen"}</button>
         ${todayLog ? `<button class="btn" data-act="rec-other">Anderen Tag erfassen</button>` : ""}
         <button class="btn" data-act="vitals-new">ANS-Werte erfassen</button>
-      </div>
+      </div>` : ""}
       ${open ? `<p class="muted small">${open} ${open === 1 ? "Änderung" : "Änderungen"} noch nicht am PC · <button class="linkbtn" data-go="send">An den PC senden</button></p>` : ""}
     </section>${sorenessAdviceCard(db, t)}`;
   const cards = [];
@@ -746,7 +750,7 @@ export function viewRecovery() {
   cards.push({ id: "rc-load", node: loadRecoveryCard(card, db, t) });
   cards.push(...rc.slice(at + 1));
   if (!logs.length) {
-    out += card("Keine Einschätzungen in diesem Zeitraum", "", `<p class="muted card__note">Schätze täglich ein, wie erholt, müde, verkatert oder gestresst du dich fühlst. Es wird nichts berechnet oder bewertet.</p>`, "recovery");
+    if (entry) out += card("Keine Einschätzungen in diesem Zeitraum", "", `<p class="muted card__note">Schätze täglich ein, wie erholt, müde, verkatert oder gestresst du dich fühlst. Es wird nichts berechnet oder bewertet.</p>`, "recovery");
   } else {
     cards.push({ id: "selfrating", node: card(
       "Selbsteinschätzung",
@@ -760,9 +764,10 @@ export function viewRecovery() {
   }
   cards.push({ id: "vitals", node: vitalsCard(data) });
   if (logs.length) cards.push({ id: "list", node: recoveryListCard(logs, data) });
+  // Anwendungen (Sauna, Kälte …) seit 1.323.0 als Karten im selben Raster (vorher eigener Block, über
+  // dessen Grenze sich keine Karte verschieben ließ; wie PC 1.0.385)
+  cards.push(...recSessionCards());
   out += arranged(db, "ui.recovery_layout", cards, "recovery");
-  // Anwendungen (Sauna, Kälte …) seit 1.310.0 unter dem Status, wie PC 1.0.372
-  out += recSessionsHtml();
   return `${out}</main>`;
 }
 

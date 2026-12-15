@@ -5,7 +5,7 @@
 // Logik: healthdata.js (wie repo/lab.rs, repo/lifetime.rs). Änderungen gehen mit der Datei
 // „Körperwerte“ an den PC.
 
-import { isPrime, primeSubFor, primeSubList, primeTabList } from "./primemode.js";
+import { isPrime, pageView, primeSubFor, primeSubList, primeTabList, viewHasTab } from "./primemode.js";
 import { microbiomeTabHtml } from "./microbiome.js";
 import { cycleTab, cycleVisible } from "./cycle.js";
 import * as PS from "./pcsettings.js";
@@ -66,8 +66,11 @@ function groupTarget(g, subs) {
 /** Reiterleiste von Health mit Umschalter der Labor-Unterreiter. */
 export function healthNav(active) {
   const group = healthGroupOf(active);
-  const subs = primeSubList("health", group[2], active);
-  const groups = HEALTH_GROUPS.filter(([g]) => g !== "cycle" || group[0] === "cycle" || cycleVisible());
+  // Erfassen | Auswerten (1.323.0, wie PC 1.0.385): nur Reiter der Ansicht (Labor-Verlauf, Arztbericht, Heart unter Auswerten)
+  const subs = primeSubList("health", group[2].filter(([v]) => viewHasTab("health", v)), active);
+  const groups = HEALTH_GROUPS.map(([g, l, list]) => [g, l, list.filter(([v]) => viewHasTab("health", v))]).filter(
+    ([g, , list]) => list.length > 0 && (g !== "cycle" || group[0] === "cycle" || cycleVisible()),
+  );
   return `<nav class="tabs" aria-label="Health">${primeTabList("health", groups, group[0]).map(
     ([g, l, list]) => `<button class="tab ${g === group[0] ? "active" : ""}" data-act="health-tab" data-arg="${groupTarget(g, list)}" ${g === group[0] ? 'aria-current="page"' : ""}>${l}</button>`,
   ).join("")}</nav>${
@@ -123,6 +126,8 @@ function analyteOptions(analytes, value, keepId = "") {
 export function viewHealth() {
   const S = X.S;
   const nav = healthNav;
+  // Reiter der anderen Ansicht → erster Reiter dieser (Erfassen: Blutabnahmen, Auswerten: Laborverlauf)
+  if (!viewHasTab("health", S.healthTab ?? "draws")) S.healthTab = pageView() === "analysis" ? "trend" : "draws";
   // Zyklus (seit 1.270.0 unter Health, wie PC 1.0.334)
   if (S.healthTab === "cycle") {
     return `${X.header("Health", { intro: "Zyklus: Periode und Blutung, Symptome und Befinden, Fruchtbarkeitszeichen, Vorhersage mit Auffälligkeiten, Labor mit Zyklustag und deine Werte je Zyklusphase." })}<main class="wrap">
@@ -153,7 +158,7 @@ export function viewHealth() {
   </main>`;
   }
   // Heart (1.42.0) braucht keine Laborwerte
-  if ((S.healthTab === "heart" || (!S.catalog?.pc?.lab_analyte?.length && hasWearable(S.catalog))) && S.catalog?.pc) {
+  if ((S.healthTab === "heart" || (pageView() === "analysis" && !S.catalog?.pc?.lab_analyte?.length && hasWearable(S.catalog))) && S.catalog?.pc) {
     S.healthTab = "heart";
     return `${X.header("Health", { intro: "Herzdaten deiner Uhr: Tagesverlauf, niedrigste Herzfrequenz der Nacht, HRV, Zeit in den Trainingszonen, nächtliche Erholung und Trainings der Uhr." })}<main class="wrap">
     ${nav("heart")}
@@ -1016,6 +1021,8 @@ export const healthActions = {
   "lab-trend": (el) => {
     X.S.healthTrend = el.dataset.arg;
     X.S.healthTab = "trend";
+    // Der Laborverlauf steht seit 1.323.0 unter Auswerten
+    X.S.pageView = "analysis";
     X.rerender();
     window.scrollTo(0, 0);
   },

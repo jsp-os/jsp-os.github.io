@@ -2,7 +2,7 @@
 // (Verlauf → „… – letzte Werte“), Verlauf je Messgröße, Werte erfassen und an den PC senden.
 
 import { viewTrainingSection } from "./training.js";
-import { isPrime, primeTabList } from "./primemode.js";
+import { isPrime, primeTabList, viewHasTab, viewTabList } from "./primemode.js";
 import * as B from "./bodydata.js";
 import * as BP from "./bodyparity.js";
 import * as D from "./pcdomain.js";
@@ -193,7 +193,7 @@ const BODY_TAB_IDS = new Set(BODY_TABS.map(([v]) => v));
 
 // Oranger Punkt am Reiter mit offenen Punkten für heute (1.109.0, z. B. „Erfassen“ am Morgen)
 const bodyTabsHtml = (tab, marks = openTabsOf("body")) =>
-  `<nav class="tabs" aria-label="Body &amp; Longevity">${primeTabList("body", BODY_TABS, tab).map(
+  `<nav class="tabs" aria-label="Body &amp; Longevity">${primeTabList("body", viewTabList("body", BODY_TABS), tab).map(
     ([v, l]) => `<button class="tab ${v === tab ? "active" : ""}" data-act="body-tab" data-arg="${v}" ${v === tab ? 'aria-current="page"' : ""}>${esc(l)}${marks.has(v) ? dotHtml() : ""}</button>`,
   ).join("")}</nav>`;
 
@@ -206,7 +206,9 @@ export function viewBody() {
     return viewTrainingSection();
   }
   const st = S();
-  const tab = BODY_TAB_IDS.has(X.S.bodyTab) ? X.S.bodyTab : "overview";
+  // Erfassen | Auswerten (1.323.0, wie PC 1.0.385): Reiter der anderen Ansicht → erster Reiter dieser
+  // („Erfassen“ öffnet zuerst)
+  const tab = BODY_TAB_IDS.has(X.S.bodyTab) && viewHasTab("body", X.S.bodyTab) ? X.S.bodyTab : viewTabList("body", BODY_TABS)[0][0];
   const head = X.header("Body & Longevity", { back: "home" });
   const nav = bodyTabsHtml(tab);
   if (tab === "overview" || tab === "protocols") {

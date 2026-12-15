@@ -3,7 +3,7 @@
 // und „Verlauf“ (Energie je Tag). Rechnung: pcdb.js (wie der Rust-Kern) und pcdomain.js (wie
 // src/domain). Wasser kann am Handy bearbeitet werden und geht mit der Ernährung an den PC.
 // Seit 1.75.0 aufgeteilt: Supplements und Fasttracking in diarysupp.js, Aktionen und Eingaben in diaryactions.js.
-import { primeCardList, primeTabList } from "./primemode.js";
+import { primeCardList, primeTabList, viewHasTab } from "./primemode.js";
 import * as P from "./pcdb.js";
 import * as C from "./core.js";
 import * as PS from "./pcsettings.js";
@@ -182,6 +182,9 @@ export const GROUPS_N = [
   ],
 ];
 
+/** Reiter-Kennung am PC je Gruppe (für Erfassen | Auswerten, `domain/pageView.ts`) */
+const PC_TAB_OF_GROUP = { diary: "diary", scanner: "scanner", recipes: "recipes", history: "history", databases: "foods" };
+
 /** Bisherige Liste (Ansicht → Name) für Verweise. */
 export const TABS = GROUPS_N.flatMap(([, , subs]) => subs);
 
@@ -207,7 +210,9 @@ export function nutritionTabs(active) {
   }
   const marked = (subs) => subs.some(([v]) => marks.has(v));
   const subs = group[2];
-  return `<nav class="tabs" aria-label="Nutrition">${primeTabList("nutrition", GROUPS_N, group[0]).map(
+  // Erfassen | Auswerten (1.323.0, wie PC 1.0.385): „Verlauf“ unter Auswerten, der Rest unter Erfassen
+  const inView = GROUPS_N.filter(([g]) => viewHasTab("nutrition", PC_TAB_OF_GROUP[g] ?? g));
+  return `<nav class="tabs" aria-label="Nutrition">${primeTabList("nutrition", inView, group[0]).map(
     ([g, l, list]) =>
       `<button class="tab ${g === group[0] ? "active" : ""}" data-go="${list[0][0]}" ${g === group[0] ? 'aria-current="page"' : ""}>${l}${marked(list) ? dotHtml() : ""}</button>`,
   ).join("")}</nav>${

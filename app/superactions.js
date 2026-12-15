@@ -42,6 +42,13 @@ export const superActions = {
     X.S.protoEdit = { draft: PR().entryToDraft(e), errors: {}, message: "" };
     X.go("protocol-edit");
   },
+  // Angaben der letzten Einnahme derselben Substanz (1.323.0, Aufbau wie HRT – wie PC 1.0.385)
+  "proto-prefill": () => {
+    const f = X.S.protoEdit;
+    if (!f) return;
+    f.draft = PR().prefillEntryFromLast(f.draft, protocolEntries());
+    X.rerender();
+  },
   "proto-delete": (el) => {
     if (!X.confirmTwice(el, "Nochmal tippen: Eintrag löschen")) return;
     const e = protocolEntries().find((x) => x.id === el.dataset.arg);

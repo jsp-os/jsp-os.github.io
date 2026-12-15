@@ -21963,6 +21963,8 @@ __export(protocol_exports, {
   emptySubstanceDraft: () => emptySubstanceDraft,
   entryDraftToInput: () => entryDraftToInput,
   entryToDraft: () => entryToDraft,
+  lastEntryOf: () => lastEntryOf,
+  prefillEntryFromLast: () => prefillEntryFromLast,
   routeOptions: () => routeOptions,
   substanceDraftToInput: () => substanceDraftToInput,
   substanceToDraft: () => substanceToDraft,
@@ -22053,6 +22055,25 @@ function entryToDraft(e) {
     route: e.route ?? "",
     site: e.site ?? "",
     notes: e.notes ?? ""
+  };
+}
+function lastEntryOf(substanceId, entries) {
+  let best = null;
+  for (const e of entries) {
+    if (e.substanceId !== substanceId) continue;
+    const key = `${e.date} ${e.time ?? ""}`;
+    if (!best || key > `${best.date} ${best.time ?? ""}`) best = e;
+  }
+  return best;
+}
+function prefillEntryFromLast(d, entries) {
+  const last = lastEntryOf(d.substanceId, entries);
+  if (!last) return d;
+  return {
+    ...d,
+    amount: numberToInput(last.amount, 3),
+    route: last.route ?? d.route,
+    site: last.site ?? d.site
   };
 }
 function entryDraftToInput(d) {
@@ -63885,20 +63906,25 @@ var PRIME_HIDDEN_SUBS = {
 };
 var PRIME_CARDS = {
   recovery: [
-    // PC (Recovery-Cockpit und Karten)
+    // Erfassen bleibt vollständig (seit 1.0.385 getrennt von der Auswertung, `domain/pageView.ts`)
     "rc-hero",
+    "rc-self",
+    "today",
+    "list",
+    "rs-form",
+    "rs-week",
+    "rs-list",
+    "verdict",
+    // Auswerten: nur das Wichtigste (Wunsch des Nutzers 15.12.2026: 3–4 Karten)
     "rc-hrv",
     "rc-rhr",
-    "rc-self",
+    "rc-history",
     "rc-muscles",
-    "today",
-    // Handy (noch ohne Cockpit)
-    "verdict",
-    // beide
-    "vitals",
-    "list"
+    // Handy: Verläufe
+    "vitals"
   ],
-  sleep: ["prime-summary", "entries"],
+  // Erfassen vollständig; Auswerten nur Schlafdauer, Trend, Schlafverlauf und Regelmäßigkeit (1.0.385)
+  sleep: ["prime-summary", "entries", "duration", "trends", "viz-hypnogram", "regularity"],
   diary: ["totals", "water", "fasttrack", "meals", "caffeine", "supplements"]
 };
 var PRIME_BODY_METRICS = [
@@ -75920,6 +75946,99 @@ function tempoOfNote(notes) {
   return m ? m[1] : null;
 }
 
+// src/domain/pageView.ts
+var pageView_exports = {};
+__export(pageView_exports, {
+  ENTRY_CARDS: () => ENTRY_CARDS,
+  ENTRY_TABS: () => ENTRY_TABS,
+  firstViewTab: () => firstViewTab,
+  viewCards: () => viewCards,
+  viewGroups: () => viewGroups,
+  viewOfTab: () => viewOfTab,
+  viewShowsCard: () => viewShowsCard,
+  viewTabs: () => viewTabs
+});
+var ENTRY_CARDS = {
+  recovery: [
+    // heutiger Stand
+    "rc-hero",
+    "rc-self",
+    "today",
+    // Eingaben und Einträge
+    "list",
+    "rs-form",
+    "rs-week",
+    "rs-list",
+    // Handy
+    "verdict"
+  ],
+  // Kurzfassung der letzten Nacht und die Einträge (Nächte, Naps)
+  sleep: ["prime-summary", "entries"]
+};
+var ENTRY_TABS = {
+  // Einnahmen: HRT, Protokoll (Einnahme erfassen) und Substanzen
+  superhuman: ["hrt", "log", "substances"],
+  // „Erfassen“ öffnet zuerst; Protocols (Abhaken) und Messgrößen (eigene Größen anlegen) gehören dazu
+  body: ["entry", "lifestyle", "protocols", "metrics"],
+  // Training: Reiter-Kennungen (Unterreiter); unter Auswerten nur „Auswertung“ und „Verlauf“
+  training: [
+    "workouts",
+    "plans",
+    "cardio",
+    "neat",
+    "exercises",
+    "gyms",
+    "checkins",
+    "posing",
+    "peakweek"
+  ],
+  // Nutrition: alles außer „Verlauf“ (Tage, Wochen, Nährstoffe im Verlauf)
+  nutrition: ["diary", "scanner", "recipes", "plan", "foods", "bls", "off", "supplements"],
+  // Health: Auswerten = Laborverlauf, Arztbericht und Heart
+  health: [
+    "draws",
+    "appointments",
+    "import",
+    "analytes",
+    "microbiome",
+    "glucose",
+    "cycle",
+    "lifetime"
+  ]
+};
+function viewOfTab(area, tabId2) {
+  const entry2 = ENTRY_TABS[area];
+  if (!entry2) return null;
+  return entry2.includes(tabId2) ? "entry" : "analysis";
+}
+function viewShowsCard(view, page, cardId) {
+  const entry2 = ENTRY_CARDS[page];
+  if (!entry2) return true;
+  return entry2.includes(cardId) === (view === "entry");
+}
+function viewCards(view, page, cards) {
+  return cards.filter((c) => viewShowsCard(view, page, c.id));
+}
+function viewTabs(view, area, tabs) {
+  const entry2 = ENTRY_TABS[area];
+  if (!entry2) return [...tabs];
+  if (view === "entry") {
+    return entry2.map((id6) => tabs.find((t) => t.id === id6)).filter((t) => t !== void 0);
+  }
+  return tabs.filter((t) => !entry2.includes(t.id));
+}
+function viewGroups(view, area, groups) {
+  const entry2 = ENTRY_TABS[area];
+  if (!entry2) return [...groups];
+  return groups.map((g2) => ({
+    ...g2,
+    subs: g2.subs.filter((sub) => entry2.includes(sub) === (view === "entry"))
+  })).filter((g2) => g2.subs.length > 0);
+}
+function firstViewTab(view, area, tabs) {
+  return viewTabs(view, area, tabs)[0];
+}
+
 // src/domain/workoutAnalysis.ts
 var workoutAnalysis_exports = {};
 __export(workoutAnalysis_exports, {
@@ -76753,6 +76872,7 @@ export {
   openItems_exports as openItems,
   optionalOf,
   overviewToday_exports as overviewToday,
+  pageView_exports as pageView,
   painNotes_exports as painNotes,
   parseBarcodeInput,
   parseChecklistText,

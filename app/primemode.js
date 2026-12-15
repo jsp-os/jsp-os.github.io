@@ -34,6 +34,42 @@ export function primeSubFor(area, subs, wanted) {
 /** Karten einer Seite (Objekte mit `id`) für die Ansicht. */
 export const primeCardList = (page, cards) => D.appMode.primeCards(appMode(), page, cards);
 
+// ------------------------------------------------------------------ Erfassen | Auswerten (1.323.0, wie PC 1.0.385)
+// Regeln in src/domain/pageView.ts. `S.pageView` meldet app.js an (wie die Ansicht Prime | Charged).
+let viewSource = () => "entry";
+export function setPageViewSource(fn) {
+  viewSource = fn;
+}
+
+/** Ansicht der Seite: Erfassen (Eingaben, heutiger Stand) oder Auswertung (Verläufe, Diagramme). */
+export const pageView = () => (viewSource() === "analysis" ? "analysis" : "entry");
+
+/** Karten einer Seite (Objekte mit `id`) für Erfassen bzw. Auswerten. */
+export const viewCardList = (page, cards) => D.pageView.viewCards(pageView(), page, cards);
+
+/** Reiter als Paare [id, Beschriftung, …] für Erfassen bzw. Auswerten (Reihenfolge der Regel beim Erfassen). */
+export function viewTabList(area, list) {
+  const objs = list.map((t) => ({ id: t[0], t }));
+  return D.pageView.viewTabs(pageView(), area, objs).map((o) => o.t);
+}
+
+/** Gehört der Reiter (Kennung) in die Ansicht? Ohne Regel immer. */
+export function viewHasTab(area, id) {
+  const v = D.pageView.viewOfTab(area, id);
+  return v === null || v === pageView();
+}
+
+/** Schalter „Erfassen | Auswerten“ oben auf den Seiten von Training, Nutrition, Sleep, Recovery, Body, Health, Superhuman. */
+export function viewSwitchHtml() {
+  const v = pageView();
+  return `<div class="segmented page-view-switch" role="radiogroup" aria-label="Erfassen oder Auswerten">${[
+    ["entry", "Erfassen"],
+    ["analysis", "Auswerten"],
+  ]
+    .map(([k, l]) => `<button type="button" role="radio" aria-checked="${v === k}" class="${v === k ? "is-active" : ""}" data-act="page-view" data-arg="${k}">${l}</button>`)
+    .join("")}</div>`;
+}
+
 /** Schalter „Prime | Charged“ (Hauptmenü oben und Settings → Darstellung). */
 export function modeSwitchHtml(cls = "") {
   const m = appMode();

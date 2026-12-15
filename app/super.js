@@ -13,6 +13,7 @@ import { calculatorTab, checklistTab, fromFor, hrtTab, levelsTab } from "./super
 import { timelineTab } from "./parity.js";
 import { dotHtml, openTabsOf } from "./openitems.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
+import { viewTabList } from "./primemode.js";
 export { viewHrtEdit } from "./supertabs.js";
 export { superActions, superChange, superInput } from "./superactions.js";
 
@@ -98,14 +99,16 @@ export function viewSuper() {
   }
   // früher „Superhuman → Zyklus“: gemerkter Reiter fällt auf „Protokoll“ zurück
   if (S.superTab === "cycle") S.superTab = "log";
-  const tab = S.superTab ?? "log";
+  // Erfassen: HRT, Protokoll, Substanzen; Auswerten: der Rest (1.323.0, wie PC 1.0.385)
+  const tabs = viewTabList("superhuman", TABS);
+  const tab = tabs.some(([v]) => v === S.superTab) ? S.superTab : tabs[0][0];
   const pending = SD.unsentSuper(S.super);
   const views = { log: logTab, analysis: analysisTab, timeline: () => timelineTab(entries()), substances: substancesTab, levels: levelsTab, calculator: calculatorTab, checklist: checklistTab };
   const body = (views[tab] ?? hrtTab)();
   // Punkt am Reiter HRT, wenn eine Gabe fällig ist (1.113.0)
   const marks = openTabsOf("superhuman");
   return `${X.header("Superhuman")}<main class="wrap">
-    <nav class="tabs" aria-label="Superhuman">${TABS.map(
+    <nav class="tabs" aria-label="Superhuman">${tabs.map(
       ([v, l]) => `<button class="tab ${v === tab ? "active" : ""}" data-act="sh-tab" data-arg="${v}" ${v === tab ? 'aria-current="page"' : ""}>${l}${marks.has(v) ? dotHtml() : ""}</button>`,
     ).join("")}</nav>
     ${pending ? `<p class="muted small">${pending} ${pending === 1 ? "Änderung" : "Änderungen"} in Superhuman noch nicht am PC · <button class="linkbtn" data-go="send">An den PC senden</button></p>` : ""}
@@ -256,14 +259,27 @@ export function viewProtocolEdit() {
   const current = d.substanceId && !subs.some((s) => s.id === d.substanceId) ? substances(true).find((s) => s.id === d.substanceId) : null;
   const options = [...subs, ...(current ? [current] : [])];
   const chosen = options.find((s) => s.id === d.substanceId);
-  return `${X.header(d.id ? "Eintrag bearbeiten" : "Einnahme erfassen", { back: "super" })}<main class="wrap">
-    <section class="card" ${autoAttrs("proto", d.id ? "edit" : "new")}>
+  // Aufbau wie „Hormongabe erfassen“ (1.323.0, Wunsch des Nutzers 15.12.2026, wie PC 1.0.385):
+  // Substanz · Einnahme · Anwendung, Angaben der letzten Einnahme übernehmbar
+  const last = !d.id && d.substanceId ? PR().lastEntryOf(d.substanceId, protocolEntries()) : null;
+  return `${X.header(d.id ? "Eintrag bearbeiten" : "Einnahme erfassen", { back: "super" })}<main class="wrap" ${autoAttrs("proto", d.id ? "edit" : "new")}>
+    <section class="card">
+      <h3>Substanz</h3>
       ${pselect("pf", "substanceId", "Substanz", d.substanceId, [["", "Bitte wählen …"], ...options.map((s) => [s.id, s.name, PR().CATEGORY_SHORT[s.category]])], e.substanceId, true)}
+      ${chosen ? `<p class="muted small">${esc(PR().CATEGORY_LABELS[chosen.category] ?? chosen.category)} · Einheit ${esc(chosen.unit)}</p>` : ""}
+      ${last ? `<p class="small"><button class="linkbtn" data-act="proto-prefill">Angaben der letzten Einnahme übernehmen</button> <span class="muted">(${esc(fmtAmount(last.amount, last.unit))} am ${esc(D.formatDate(last.date))}${last.route ? `, ${esc(D.ROUTE_LABELS[last.route] ?? last.route)}` : ""}${last.site ? `, ${esc(last.site)}` : ""})</span></p>` : ""}
+      <p class="small"><button class="linkbtn" data-act="sh-tab" data-arg="substances">Substanzen verwalten</button></p>
+    </section>
+    <section class="card">
+      <h3>Einnahme</h3>
       ${pfield("pf", "amount", "Menge", d.amount, { unit: chosen?.unit ?? "", mode: "decimal", error: e.amount, req: true })}
       <div class="lab-row__grid">
         ${pfield("pf", "date", "Datum", d.date, { type: "date", error: e.date, req: true })}
         ${pfield("pf", "time", "Uhrzeit (optional)", d.time, { type: "time", error: e.time })}
       </div>
+    </section>
+    <section class="card">
+      <h3>Anwendung</h3>
       ${pselect("pf", "route", "Anwendung (optional)", d.route, routeOptions(), e.route)}
       ${pfield("pf", "site", "Stelle (optional)", d.site, { placeholder: "z. B. Bauch links", error: e.site })}
       ${ptextarea("pf", "notes", "Notiz (optional)", d.notes, e.notes)}

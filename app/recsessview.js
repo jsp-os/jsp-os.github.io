@@ -256,12 +256,18 @@ function trainingMobilityOf(db, from, to) {
 export const sessionsOn = (date) => sessionsOf(buildDb()).filter((s) => s.date === date);
 
 /** Bereich „Anwendungen“ in Recovery */
-export function recSessionsHtml() {
+/** Karten der Anwendungen für das Raster der Recovery-Seite (1.323.0, Kennungen wie PC 1.0.385). */
+export function recSessionCards() {
   const db = buildDb();
   const sessions = sessionsOf(db);
   const t = today();
   const fromTraining = trainingMobilityOf(db, P.addDays(RS().weekStart(t), -28), t);
-  return `${weekHtml(sessions, fromTraining, saunaGoal(db))}${formHtml(db)}${listHtml(db, sessions, fromTraining)}${compareHtml(db, sessions)}`;
+  return [
+    { id: "rs-form", node: formHtml(db) },
+    { id: "rs-week", node: weekHtml(sessions, fromTraining, saunaGoal(db)) },
+    { id: "rs-list", node: listHtml(db, sessions, fromTraining) },
+    { id: "rs-compare", node: compareHtml(db, sessions) },
+  ];
 }
 
 async function putSetting(key, value) {

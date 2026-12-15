@@ -181,6 +181,7 @@ navRoot.addEventListener("click", (ev) => {
   if (el.dataset.act === "tabbar-go") {
     S.menuOpen = false;
     S.quickOpen = false;
+    S.pageView = "entry";
     // Mit orangem Punkt direkt zum Reiter zum Eintragen (wie im Menü)
     if (el.dataset.tab) return actions["menu-go"](el);
     const id = el.dataset.arg;
@@ -195,6 +196,7 @@ navRoot.addEventListener("click", (ev) => {
   if (el.dataset.act === "hrt-alarm-ok" || el.dataset.act === "hrt-alarm-go") return actions[el.dataset.act](el);
   if (el.dataset.act === "menu-go") {
     S.menuOpen = false;
+    if (!el.dataset.tab) S.pageView = "entry";
     // Mit orangem Punkt direkt zum Reiter zum Eintragen (z. B. Superhuman → HRT)
     if (el.dataset.tab) return actions["menu-go"](el);
     const sec = SECTIONS.find((x) => x.id === el.dataset.arg);

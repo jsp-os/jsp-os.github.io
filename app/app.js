@@ -2,7 +2,7 @@
 // Oberfläche seit 1.74.0 auf Module verteilt (appbase, sheets, navshell, workoutview, transferview, appactions …).
 import { limitRows } from "./scrollrows.js";
 import { isActiveTab, resetTransientState } from "./tabreset.js";
-import { setModeSource } from "./primemode.js";
+import { setModeSource, setPageViewSource, viewSwitchHtml } from "./primemode.js";
 import { readActivityFiles } from "./watchparity.js";
 import { readPolarExport, readWearableFiles } from "./wearableui.js";
 import "./sheets.js";
@@ -170,10 +170,25 @@ const VIEWS = {
   search: viewSearch,
 };
 
+/**
+ * Erfassen | Auswerten (1.323.0, wie PC 1.0.385, Entwurf C): Hauptansicht je Bereich mit dem Schalter
+ * oben. Nutrition: „Verlauf“ ist die Auswertung, alle anderen Ansichten gehören zum Erfassen.
+ */
+const SPLIT_VIEWS = new Set(["training", "diary", "food-history", "sleep", "recovery", "body", "health", "super"]);
+const NUTRITION_ENTRY_VIEWS = new Set(["diary", "food", "dish", "fast-entry", "meal-plan", "recipes", "recipe-edit", "food-db", "bls-db", "off-db", "supp-db", "supp-db-edit", "stack-edit"]);
+
+function syncPageView() {
+  if (S.view === "food-history") S.pageView = "analysis";
+  else if (NUTRITION_ENTRY_VIEWS.has(S.view)) S.pageView = "entry";
+}
+
 function renderApp() {
   if (!S.catalog && S.view !== "help" && S.view !== "account-new") S.view = "setup";
   syncSections();
-  app.innerHTML = (VIEWS[S.view] || viewHome)();
+  syncPageView();
+  let html = (VIEWS[S.view] || viewHome)();
+  if (SPLIT_VIEWS.has(S.view) && S.catalog) html = html.replace("</header>", `</header><div class="wrap page-view-bar">${viewSwitchHtml()}</div>`);
+  app.innerHTML = html;
   // Kleingedrucktes hinter das Info-Symbol (1.64.0) – sofort, damit nichts aufblitzt
   enhanceInfo(app);
   foldTabs();
@@ -594,6 +609,8 @@ initDiary(moduleCtx);
 setNutritionMarks(() => openTabsOf("nutrition"));
 // Prime | Charged (1.219.0): Wahl dieses Handys
 setModeSource(() => S.prefs?.appMode);
+// Erfassen | Auswerten (1.323.0, wie PC 1.0.385)
+setPageViewSource(() => S.pageView);
 initTimelineDrag();
 
 initVendor(moduleCtx);
@@ -773,7 +790,7 @@ async function startCardArrange() {
   stopArrange = D.startArranger({
     root: document.getElementById("app"),
     scroller: null,
-    route: () => S.view || "home",
+    route: () => (S.pageView === "analysis" && SPLIT_VIEWS.has(S.view) ? `auswerten/${S.view}` : S.view || "home"),
     tabs: () => [...document.querySelectorAll('#app [data-act="tabs-fold"]')].map((b) => b.textContent.trim()),
     fetch: async (page) => saved[page],
     save: (page, entry) => {
@@ -796,7 +813,7 @@ function startCardCollapse() {
   if (!root || stopCollapse) return;
   stopCollapse = D.startCardCollapse({
     root,
-    route: () => S.view || "home",
+    route: () => (S.pageView === "analysis" && SPLIT_VIEWS.has(S.view) ? `auswerten/${S.view}` : S.view || "home"),
     tabs: () => [...root.querySelectorAll(".tabs .tab.active, .subtabs .is-active")].map((b) => b.textContent.trim()),
     read: () => {
       try {
@@ -815,7 +832,7 @@ function startCardCollapse() {
   });
   stopTabOrder = D.startTabOrder({
     root,
-    route: () => S.view || "home",
+    route: () => (S.pageView === "analysis" && SPLIT_VIEWS.has(S.view) ? `auswerten/${S.view}` : S.view || "home"),
     read: () => {
       try {
         return D.tabOrder.parseTabOrder(localStorage.getItem(TABORDER_KEY));

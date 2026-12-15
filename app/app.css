@@ -623,6 +623,10 @@ button.water-glass:active { background: var(--c-sunken); border-color: var(--lin
 .segmented > button { border: 0; border-radius: 0; background: transparent; color: var(--muted); padding: 8px 12px; font-size: .84rem; min-height: 40px; }
 .segmented > button + button { border-left: 1px solid #c3cedc; }
 .segmented > button.is-active { background: #e3ebfa; color: var(--fg); font-weight: 650; }
+/* Erfassen | Auswerten oben auf den Seiten der Bereiche (1.323.0, wie PC 1.0.385) */
+.page-view-bar { padding-top: 10px; padding-bottom: 8px; }
+.page-view-switch { display: flex; width: 100%; }
+.page-view-switch > button { flex: 1 1 0; font-weight: 650; }
 .muscle-map { display: flex; flex-direction: column; gap: 8px; }
 .muscle-map__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .muscle-map__views { display: flex; gap: 6px; justify-content: center; }

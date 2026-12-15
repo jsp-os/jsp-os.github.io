@@ -731,8 +731,18 @@ export const actions = {
     rerenderKeepScroll();
   },
   "menu-open": () => setMenu(true),
+  // Erfassen | Auswerten oben auf der Seite (1.323.0, wie PC 1.0.385)
+  "page-view": (el) => {
+    const want = el.dataset.arg === "analysis" ? "analysis" : "entry";
+    if (S.pageView === want) return;
+    S.pageView = want;
+    if (S.view === "diary" || S.view === "food-history") return go(want === "analysis" ? "food-history" : "diary");
+    go(S.view, S.arg);
+  },
   "menu-go": (el) => {
     S.menuOpen = false;
+    // Erfassen, außer ein Verweis zeigt auf einen Reiter der Auswertung (1.323.0)
+    S.pageView = el.dataset.tab && D.pageView.viewOfTab(el.dataset.arg, el.dataset.tab) === "analysis" ? "analysis" : "entry";
     // Links auf einen Reiter (wie #/training?tab=neat am PC). Aus dem Menü und der unteren Leiste führt
     // „Training“ seit 1.185.0 immer zu den Einheiten (Trainingsstart) – auch mit orangem Punkt für
     // fehlende Schritte; der Punkt bleibt und zeigt im Untermenü auf NEAT.

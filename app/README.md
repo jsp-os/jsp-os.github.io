@@ -4180,6 +4180,13 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.323.0 (15.12.2026): Erfassen und Auswertung getrennt (wie PC 1.0.385, Entwurf C)
+
+- Oben auf Training, Nutrition, Sleep, Recovery, Body & Longevity, Health und Superhuman: Schalter „Erfassen | Auswerten“. Erfassen zeigt die Eingaben und den heutigen Stand, Auswerten die Verläufe und Diagramme.
+- Body & Longevity öffnet mit „Erfassen“. Superhuman: unter Erfassen HRT, Protokoll und Substanzen, der Rest unter Auswerten. Im Menü steht Superhuman jetzt bei den Bereichen zum Erfassen.
+- Recovery: Anwendungen (Sauna, Kälte …) stehen im selben Raster wie die übrigen Karten und lassen sich überallhin verschieben.
+- „Einnahme erfassen“ aufgebaut wie die Hormongabe: Substanz · Einnahme · Anwendung, mit „Angaben der letzten Einnahme übernehmen“.
+
 ## Version 1.322.0 (15.12.2026): Messort des Sensors je Übung (wie PC 1.0.384)
 
 - Training: fünfter Reiter „≋ Bewegungssensor“ in der Übung (nur mit eingeschaltetem Sensor). Dort wählst du, wo das Handy misst: Weight Stack, Loading Pin oder Body. Die App merkt sich die Wahl je Übung und übernimmt sie beim nächsten Mal; ohne Wahl schlägt sie den Messort nach dem Gerät vor.

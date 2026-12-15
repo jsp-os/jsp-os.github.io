@@ -61,11 +61,15 @@ export const SECTIONS = [
   { id: "transfer", label: "Import/Export", view: "transfer", views: ["transfer", "send", "pending", "vendor", "bls"], header: true },
 ];
 
-/** Hauptgruppen wie am PC (1.314.0, wie `routes.NAV_GROUPS` in PC 1.0.376, Entwurf A) */
+/**
+ * Hauptgruppen wie am PC (1.314.0, wie `routes.NAV_GROUPS` in PC 1.0.376, Entwurf A). Seit 1.323.0 (wie PC
+ * 1.0.385, Entwurf C) steht Superhuman unter Erfassen; die Auswertungen der Bereiche öffnet am Handy der
+ * Schalter „Erfassen | Auswerten“ oben auf der Seite, darum unter Auswerten im Menü nur Insights.
+ */
 export const NAV_GROUPS = [
   { id: "today", label: "Heute", sections: ["overview", "checklists"] },
-  { id: "capture", label: "Erfassen", sections: ["training", "nutrition", "sleep", "recovery", "body", "health"] },
-  { id: "analyze", label: "Auswerten", sections: ["insights", "superhuman"] },
+  { id: "capture", label: "Erfassen", sections: ["training", "nutrition", "sleep", "recovery", "body", "health", "superhuman"] },
+  { id: "analyze", label: "Auswerten", sections: ["insights"] },
   { id: "learn", label: "Wissen", sections: ["icoach"] },
 ];
 

@@ -5,7 +5,7 @@
 // Auswertung, Verlauf, Cardio: trainingstats.js. Datenbank, Check-Ins: trainingdb.js.
 // Daten: trainingdata.js (Änderungen am Handy, gehen mit „Körperwerte … senden“ an den PC).
 // Seit 1.75.0 aufgeteilt: Pläne in trainingplans.js, Aktionen und Eingaben in trainingactions.js.
-import { primeSubList, primeTabList } from "./primemode.js";
+import { pageView, primeSubList, primeTabList, viewHasTab } from "./primemode.js";
 import * as D from "./pcdomain.js";
 import { stepsDayHtml } from "./parity.js";
 import * as P from "./pcdb.js";
@@ -109,6 +109,8 @@ export function subAside() {
 
 export function viewTrainingSection() {
   const S = X.S;
+  // Erfassen | Auswerten (1.323.0, wie PC 1.0.385): Auswertung und Verlauf unter Auswerten, der Rest unter Erfassen
+  if (!viewHasTab("training", S.trainTab ?? "workouts")) S.trainTab = pageView() === "analysis" ? "review" : "workouts";
   const tab = S.trainTab ?? "workouts";
   const views = {
     review: viewReviewTab,
@@ -136,7 +138,8 @@ export function viewTrainingSection() {
       // Orange Punkte (1.109.0): Gruppe bzw. Unterreiter mit offenen Punkten für heute
       const marks = openTabsOf("training");
       const groupMarked = (g) => TRAINING_GROUPS.find(([x]) => x === g)?.[2].some(([v]) => marks.has(v));
-      return `<nav class="tabs" aria-label="Training">${primeTabList("training", TRAINING_GROUPS, gid).map(
+      const inView = TRAINING_GROUPS.map(([g, l, list]) => [g, l, list.filter(([v]) => viewHasTab("training", v))]).filter(([, , list]) => list.length > 0);
+      return `<nav class="tabs" aria-label="Training">${primeTabList("training", inView, gid).map(
         ([g, l]) => `<button class="tab ${g === gid ? "active" : ""}" data-act="train-group" data-arg="${g}" ${g === gid ? 'aria-current="page"' : ""}>${esc(l)}${groupMarked(g) ? dotHtml() : ""}</button>`,
       ).join("")}</nav>${
         primeSubList("training", subs, tab).length > 1
