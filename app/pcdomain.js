@@ -3601,6 +3601,9 @@ function copySet(previous) {
     doneAt: null,
     // Mobility (1.0.363): nach links folgt rechts und umgekehrt
     side: previous.side === "left" ? "right" : previous.side === "right" ? "left" : previous.side,
+    // Wiederholungen je Seite (1.0.386) sind Messwerte des Satzes, nicht der Vorgabe
+    repsRight: "",
+    repsLeft: "",
     rp: { ...previous.rp },
     // Messwerte des Geräts bzw. der Uhr gehören zum Block, nicht zum nächsten
     cardio: {
@@ -3772,6 +3775,8 @@ function workoutToDraft(w) {
         isWarmup: s.isWarmup,
         isUnilateral: s.isUnilateral === true,
         side: s.side ?? null,
+        repsRight: numberToInput(s.repsRight ?? null, 0),
+        repsLeft: numberToInput(s.repsLeft ?? null, 0),
         notes: s.notes ?? "",
         isDone: s.isDone === true,
         isFailure: s.isFailure === true,
@@ -3869,6 +3874,9 @@ function draftToInput(d, defaults = noDefaults) {
           isWarmup: s.isWarmup,
           isUnilateral: s.isUnilateral,
           side: s.side ?? null,
+          // Wiederholungen je Seite (1.0.386) nur bei unilateralen Sätzen
+          repsRight: s.isUnilateral ? p.integer(f("repsRight"), s.repsRight ?? "") : null,
+          repsLeft: s.isUnilateral ? p.integer(f("repsLeft"), s.repsLeft ?? "") : null,
           notes: textOrNull(s.notes),
           isDone: s.isDone,
           isFailure: s.isFailure,
@@ -76039,6 +76047,55 @@ function firstViewTab(view, area, tabs) {
   return viewTabs(view, area, tabs)[0];
 }
 
+// src/domain/setSides.ts
+var setSides_exports = {};
+__export(setSides_exports, {
+  BODY_SIDES: () => BODY_SIDES,
+  DEFAULT_FIRST_SIDE: () => DEFAULT_FIRST_SIDE,
+  assignSides: () => assignSides,
+  firstSideOf: () => firstSideOf,
+  isBodySide: () => isBodySide,
+  nextOpenSet: () => nextOpenSet,
+  otherSide: () => otherSide,
+  sideLabel: () => sideLabel,
+  sideRepsText: () => sideRepsText,
+  switchSeconds: () => switchSeconds
+});
+var BODY_SIDES = [
+  { key: "right", label: "rechts", short: "R" },
+  { key: "left", label: "links", short: "L" }
+];
+var DEFAULT_FIRST_SIDE = "right";
+var isBodySide = (v) => v === "right" || v === "left";
+var otherSide = (s) => s === "right" ? "left" : "right";
+var sideLabel = (s) => s === "right" ? "rechts" : "links";
+var firstSideOf = (saved) => isBodySide(saved) ? saved : DEFAULT_FIRST_SIDE;
+function assignSides(first, firstReps, secondReps) {
+  return first === "right" ? { repsRight: firstReps, repsLeft: secondReps } : { repsRight: secondReps, repsLeft: firstReps };
+}
+function sideRepsText(s) {
+  if (!s.isUnilateral) return null;
+  const r2 = s.repsRight ?? null;
+  const l = s.repsLeft ?? null;
+  if (r2 === null && l === null) return null;
+  return [r2 !== null ? `R ${r2}` : null, l !== null ? `L ${l}` : null].filter((x) => x !== null).join(" \xB7 ");
+}
+function switchSeconds(timingJson) {
+  const t = parseTiming(timingJson);
+  return Math.max(0, Math.round(t.side + t.uniPause));
+}
+function nextOpenSet(exercises, fromId, fromIndex = 0) {
+  if (exercises.length === 0) return null;
+  const at = fromId ? exercises.findIndex((e) => e.id === fromId) : -1;
+  const start = at >= 0 ? at : Math.min(Math.max(0, fromIndex), exercises.length - 1);
+  const order = [...exercises.slice(start), ...exercises.slice(0, start)];
+  for (const e of order) {
+    const s = e.sets.find((x) => !x.isDone);
+    if (s) return { exerciseId: e.id, setId: s.id, otherExercise: e.id !== fromId };
+  }
+  return null;
+}
+
 // src/domain/workoutAnalysis.ts
 var workoutAnalysis_exports = {};
 __export(workoutAnalysis_exports, {
@@ -76263,7 +76320,7 @@ function analyzeWorkout(input) {
       fromHeart,
       isWarmup: r2.s.isWarmup,
       kind: parts2?.k ?? null,
-      label: `${reps}${weight}${parts2 ? ` (${SET_KIND_LABEL[parts2.k]})` : ""}${r2.s.isUnilateral ? " \xB7 unilateral" : ""}`
+      label: `${reps}${weight}${parts2 ? ` (${SET_KIND_LABEL[parts2.k]})` : ""}${r2.s.isUnilateral ? ` \xB7 unilateral${sideRepsText(r2.s) ? ` (${sideRepsText(r2.s)})` : ""}` : ""}`
     });
     if (prevEnd !== null) {
       const seconds2 = Math.max(0, start - prevEnd);
@@ -76950,6 +77007,7 @@ export {
   searchTerms,
   setMealList,
   setMealNames,
+  setSides_exports as setSides,
   setTiming_exports as setTiming,
   sleep_exports as sleep,
   sleepVisual_exports as sleepVisual,

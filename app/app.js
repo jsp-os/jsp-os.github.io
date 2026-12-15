@@ -332,6 +332,8 @@ app.addEventListener("input", (ev) => {
       return;
     }
     if (f === "reps") s.reps = v === null ? null : Number.isNaN(v) ? NaN : Math.round(v);
+    // Wiederholungen je Seite bei unilateralen Sätzen (1.324.0, wie PC 1.0.386)
+    else if (f === "repsRight" || f === "repsLeft") s[f] = v === null ? null : Number.isNaN(v) ? NaN : Math.round(v);
     else if (f === "weightKg") s.weightKg = v;
     else if (f === "rpe") s.rpe = v;
     else if (f === "durationMin") {

@@ -209,7 +209,13 @@ export const actions = {
     const run = sensorState() && we.sets.find((x) => sensorOn(x.id));
     if (run) {
       stopSensor();
-      void startSensor(we.id, run.id, rerenderKeepScroll, { ...sensorOpts(we), ask: false });
+      void startSensor(we.id, run.id, rerenderKeepScroll, { ...sensorOpts(we), ask: false }).then((err) => {
+        if (err) {
+          sensorOff();
+          toast(err, true);
+          rerenderKeepScroll();
+        }
+      });
     }
     rerenderKeepScroll();
   },
@@ -221,6 +227,35 @@ export const actions = {
   "sensor-off": () => {
     stopSensor();
     sensorOff();
+    rerenderKeepScroll();
+  },
+  // Unilateral (1.324.0, wie PC 1.0.386): Seite 2 wie Seite 1 übernehmen bzw. Wdh. anpassen
+  "side-step": (el) => {
+    const run = S.sideRun;
+    if (!run || run.setId !== el.dataset.set) return;
+    run.second = Math.max(0, Math.min(1000, (run.second ?? 0) + Number(el.dataset.arg)));
+    rerenderKeepScroll();
+  },
+  "side-measure": (el) => {
+    const run = S.sideRun;
+    const we = findWe(el.dataset.we);
+    if (!run || run.setId !== el.dataset.set || !we) return;
+    run.phase = "measure2";
+    void startSensor(we.id, run.setId, rerenderKeepScroll, { ...sensorOpts(we), ask: false }).then((err) => {
+      if (err) {
+        run.phase = "ask";
+        toast(err, true);
+        rerenderKeepScroll();
+      }
+    });
+    rerenderKeepScroll();
+  },
+  // Mit welcher Seite die Übung beginnt (Sensor-Einstellung je Übung, Standard rechts)
+  "side-first": (el) => {
+    const we = findWe(el.dataset.we);
+    if (!we || !D.setSides?.isBodySide(el.dataset.arg)) return;
+    S.prefs.sensorFirstSide = { ...(S.prefs.sensorFirstSide ?? {}), [we.exerciseId]: el.dataset.arg };
+    saveSoon();
     rerenderKeepScroll();
   },
   "sensor-finish": (el) => {
@@ -242,6 +277,9 @@ export const actions = {
     const we = findWe(el.dataset.we);
     const s = findSet(el.dataset.we, el.dataset.set);
     if (!s) return;
+    // Unilateral mit Sensor (1.324.0): erst Seite 1, Seitenwechsel, dann Seite 2 – abgehakt wird
+    // erst nach Seite 2
+    if (!s.isDone && sideFlow(we, s)) return;
     // Satz mit laufender Messung abgehakt: Ergebnis des Sensors übernehmen (1.320.0)
     if (!s.isDone && sensorOn(s.id)) applySensor(s);
     s.isDone = !s.isDone;
@@ -824,29 +862,130 @@ function sensorOpts(we) {
 function sensorOff() {
   S.sensorEx = null;
   S.sensorWait = false;
+  S.sideRun = null;
   restHooks.onEnd = null;
 }
 
-/** Nach dem Abhaken: nächster offener Satz der Übung, Start nach der Pause (oder sofort ohne Pause). */
+/** Übung, die der Sensor zählen kann (keine Cardio- oder Mobility-Übung). */
+function sensorable(we) {
+  const ex = we ? exById().get(we.exerciseId) : null;
+  return !!ex && ex.category !== "cardio" && ex.category !== "mobility";
+}
+
+/**
+ * Unilaterale Sätze mit Sensor (1.324.0, wie PC 1.0.386; Wunsch des Nutzers vom 15.12.2026).
+ * Seite 1 fertig → Seitenwechsel (Timing der Übung: Seitenwechsel + Unilateral-Pause) → Seite 2:
+ * am Weight Stack misst der Sensor weiter, an Loading Pin und Body fragt die App kurz, ob Seite 2
+ * gleich war (Umstecken des Handys wäre zu umständlich). Erst danach wird der Satz abgehakt.
+ * @returns true, wenn der Satz (noch) nicht abgehakt werden soll
+ */
+function sideFlow(we, s) {
+  const SS = D.setSides;
+  if (!SS) return false;
+  const run = S.sideRun && S.sideRun.setId === s.id ? S.sideRun : null;
+  if (run) {
+    if (run.phase === "measure2" && sensorOn(s.id)) {
+      const st = stopSensor();
+      run.second = st && st.reps > 0 ? st.reps : run.second;
+    }
+    if (run.phase === "switch") {
+      // Abgehakt im Seitenwechsel: Seite 2 wie Seite 1, Countdown endet ohne Folgen
+      restHooks.onEnd = null;
+      if (S.rest?.label) stopRest();
+    }
+    const sides = SS.assignSides(run.first, run.firstReps, run.second ?? run.firstReps);
+    s.repsRight = sides.repsRight;
+    s.repsLeft = sides.repsLeft;
+    if (run.firstReps !== null) s.reps = run.firstReps;
+    S.sideRun = null;
+    return false;
+  }
+  if (!s.isUnilateral || !sensorOn(s.id)) return false;
+  const st = stopSensor();
+  if (st && st.reps > 0) {
+    s.reps = st.reps;
+    s.notes = D.repSensor.sensorNote(s.notes, st.timings);
+  }
+  const firstReps = Number.isFinite(s.reps) ? s.reps : null;
+  const first = SS.firstSideOf(S.prefs.sensorFirstSide?.[we.exerciseId]);
+  S.sideRun = { weId: we.id, setId: s.id, first, firstReps, second: firstReps, phase: "switch" };
+  S.sensorEx = we.id;
+  S.sensorWait = false;
+  const sec = SS.switchSeconds(we.timing);
+  if (sec > 0) {
+    startRest(sec, "Seitenwechsel");
+    restHooks.onEnd = () => sideTwo(we.id, s.id);
+  } else sideTwo(we.id, s.id);
+  saveSoon();
+  rerenderKeepScroll();
+  return true;
+}
+
+/** Nach dem Seitenwechsel: Seite 2 messen (Weight Stack) oder kurz fragen (Loading Pin, Body). */
+function sideTwo(weId, setId) {
+  const run = S.sideRun;
+  if (!run || run.setId !== setId || !S.active) return;
+  const we = findWe(weId);
+  const s = findSet(weId, setId);
+  if (!we || !s || s.isDone) {
+    S.sideRun = null;
+    rerenderKeepScroll();
+    return;
+  }
+  if (mountInfo(we.exerciseId).mount === "stack") {
+    run.phase = "measure2";
+    void startSensor(weId, setId, rerenderKeepScroll, { ...sensorOpts(we), ask: false }).then((err) => {
+      if (err) {
+        run.phase = "ask";
+        toast(err, true);
+        rerenderKeepScroll();
+      }
+    });
+  } else run.phase = "ask";
+  rerenderKeepScroll();
+}
+
+/**
+ * Nach dem Abhaken (1.324.0): Der nächste offene Satz wird erst am Ende der Pause im aktuellen
+ * Plan gesucht – gelöschte, verschobene oder neue Sätze und Übungen zählen so mit. Liegt er in
+ * einer anderen Übung, startet der Sensor dort erst nach Tippen auf „≋ Sensor“ (Handy umsetzen).
+ */
 function armNextSensor(we) {
-  const next = we.sets.find((x) => !x.isDone);
-  if (!next || !S.prefs.sensorOn) {
-    if (!next) toast("Übung fertig – der Sensor ist aus. Bei der nächsten Übung einmal „≋ Sensor“ tippen.");
+  if (!S.prefs.sensorOn) {
     sensorOff();
     return;
   }
+  const fromIndex = Math.max(0, S.active.exercises.findIndex((e) => e.id === we.id));
   const go = () => {
     S.sensorWait = false;
-    if (S.sensorEx !== we.id || !S.active) return;
-    const s = findSet(we.id, next.id);
-    if (!s || s.isDone) return;
-    void startSensor(we.id, next.id, rerenderKeepScroll, { ...sensorOpts(we), ask: false }).then((err) => {
+    if (!S.active || S.sensorEx === null) return;
+    const next = D.setSides.nextOpenSet(S.active.exercises, S.sensorEx, fromIndex);
+    const nwe = next ? findWe(next.exerciseId) : null;
+    if (!next || !nwe) {
+      sensorOff();
+      toast("Alle Sätze erledigt – der Sensor ist aus.");
+      rerenderKeepScroll();
+      return;
+    }
+    if (next.otherExercise || !sensorable(nwe)) {
+      sensorOff();
+      toast(
+        sensorable(nwe)
+          ? `Nächste Übung: Handy an den Messort (${mountInfo(nwe.exerciseId).label}) und dort „≋ Sensor“ tippen.`
+          : "Die nächste Übung zählt der Sensor nicht (Cardio oder Mobility) – er ist aus.",
+      );
+      rerenderKeepScroll();
+      return;
+    }
+    S.sensorEx = nwe.id;
+    void startSensor(nwe.id, next.setId, rerenderKeepScroll, { ...sensorOpts(nwe), ask: false }).then((err) => {
       if (err) {
         sensorOff();
         toast(err, true);
         rerenderKeepScroll();
       }
     });
+    rerenderKeepScroll();
   };
   if (S.rest) {
     S.sensorWait = true;

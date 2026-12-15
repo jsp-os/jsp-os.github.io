@@ -160,6 +160,15 @@ textarea { min-height: 80px; resize: vertical; }
 .sens-bars span.slow { background: var(--orange); }
 .sens-btns { display: flex; gap: 6px; margin-top: 8px; }
 .sens-btns .btn { flex: 1; }
+/* Unilateral mit Sensor (1.324.0): Seitenwechsel und Seite 2 */
+.side-run { margin: 6px 14px 10px; padding: 10px 12px; border: 2px dashed var(--blue); border-radius: 14px; background: var(--surface); }
+.side-run__head { margin: 0 0 4px; font-weight: 700; color: var(--fg); }
+.side-run__q { margin: 6px 0 4px; font-weight: 650; color: var(--blue); }
+.side-run__step { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.side-run__n { min-width: 2.5em; text-align: center; font-size: 1.6rem; font-weight: 800; color: var(--fg); font-variant-numeric: tabular-nums; }
+.side-reps { display: inline-flex; gap: 6px; align-items: center; }
+.side-reps label { display: inline-flex; align-items: center; gap: 3px; font-size: .8rem; color: var(--muted); }
+.side-reps input { width: 3.2em; padding: 4px 6px; text-align: center; }
 .set .idx { font-weight: 700; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
 .set .idx.w { color: var(--blue); font-size: .82rem; }
 .set input { min-height: 50px; text-align: center; font-size: 1.15rem; font-weight: 650; padding: 6px; font-variant-numeric: tabular-nums; }

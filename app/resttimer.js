@@ -104,8 +104,9 @@ function restEnded() {
   fn?.();
 }
 
-export function startRest(seconds) {
-  S.rest = { endsAt: Date.now() + seconds * 1000, total: seconds, beeped: false };
+/** Pause starten; `label` z. B. „Seitenwechsel“ bei unilateralen Sätzen (1.324.0), sonst „Pause“. */
+export function startRest(seconds, label = null) {
+  S.rest = { endsAt: Date.now() + seconds * 1000, total: seconds, beeped: false, label };
   renderRest();
 }
 
@@ -142,7 +143,7 @@ export function renderRest() {
   restEl.className = over ? "rest over" : "rest";
   const pct = Math.max(0, Math.min(100, (left / S.rest.total) * 100));
   restEl.innerHTML = `<div class="box"><span class="t">${over ? "Los!" : fmtSec(left)}</span>
-    <span class="lbl">${over ? "Pause vorbei" : "Pause"}</span>
+    <span class="lbl">${over ? (S.rest.label ? "Seite wechseln" : "Pause vorbei") : (S.rest.label ?? "Pause")}</span>
     <button data-act="rest-minus" aria-label="15 Sekunden weniger">−15</button>
     <button data-act="rest-plus" aria-label="15 Sekunden mehr">+15</button>
     <button data-act="rest-stop">✕</button>

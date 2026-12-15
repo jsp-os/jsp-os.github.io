@@ -11,7 +11,7 @@ import { appDay } from "./appday.js";
 
 export const FORMAT_NAME = "performance-os-export";
 export const FORMAT_VERSION = 2;
-export const MOBILE_VERSION = "1.323.0";
+export const MOBILE_VERSION = "1.324.0";
 
 // ------------------------------------------------------------------ IDs und Zeit
 
@@ -829,6 +829,9 @@ export function checkWorkout(w, { keepUnticked = false, allowEmpty = false } = {
     for (const s of e.sets) {
       for (const [v, lo, hi, label] of [
         [s.reps, 0, 1000, "Wiederholungen"],
+        // Wiederholungen je Seite (1.324.0, wie PC 1.0.386)
+        [s.isUnilateral ? (s.repsRight ?? null) : null, 0, 1000, "Wiederholungen rechts"],
+        [s.isUnilateral ? (s.repsLeft ?? null) : null, 0, 1000, "Wiederholungen links"],
         // Gewicht 0,25–600 kg wie am PC (1.183.0); 0 kg = ohne Gewicht
         [s.weightKg === 0 ? null : s.weightKg, 0.25, 600, "Gewicht"],
         [s.rpe, 1, 10, "RPE"],
@@ -973,6 +976,9 @@ export function workoutFromPc(w, wexRows, setsByWex) {
           isWarmup: !!s.is_warmup,
           isUnilateral: !!s.is_unilateral,
           side: s.side ?? null,
+          // Wiederholungen je Seite (PC Schema 116, 1.324.0)
+          repsRight: s.reps_right ?? null,
+          repsLeft: s.reps_left ?? null,
           isDone: true,
           isFailure: !!s.is_failure,
           doneAt: s.done_at ?? null,
@@ -1164,6 +1170,9 @@ export function buildReturnFile(catalog, localExercises, workouts, now = new Dat
           is_unilateral: s.isUnilateral ? 1 : 0,
           // Seite (PC Schema 115, Mobility)
           side: s.side ?? null,
+          // Wiederholungen je Seite bei unilateralen Sätzen (PC Schema 116); ältere PC-Stände kennen die Spalten nicht (fit)
+          reps_right: s.isUnilateral ? nn(s.repsRight ?? null) : null,
+          reps_left: s.isUnilateral ? nn(s.repsLeft ?? null) : null,
           is_done: s.isDone ? 1 : 0,
           is_failure: s.isFailure ? 1 : 0,
           // Zeitpunkt des Abhakens (PC Schema 82); ältere PC-Stände kennen die Spalte nicht (fit)

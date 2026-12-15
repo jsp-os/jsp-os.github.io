@@ -4180,6 +4180,12 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.324.0 (15.12.2026): Unilaterale Sätze mit dem Sensor (wie PC 1.0.386)
+
+- Unilaterale Sätze: „× 10“ heißt 10 Wiederholungen je Seite. Nach „Seite 1 fertig“ läuft der Seitenwechsel (Zeit aus dem Timing der Übung: Seitenwechsel + Unilateral-Pause). Danach misst der Sensor am Weight Stack Seite 2 weiter; an Loading Pin und Body fragt die App kurz „Seite 2 gleich?“ – mit − / +, „Seite 2 messen“ oder übernehmen. Erst dann ist der Satz abgehakt und die Pause beginnt.
+- Wiederholungen je Seite werden getrennt gespeichert (R/L am Satz, auch von Hand). Welche Seite zuerst kommt, stellst du je Übung im Reiter „≋ Bewegungssensor“ ein (Standard rechts).
+- Nach der Pause misst der Sensor immer den nächsten offenen Satz – auch wenn du Sätze gelöscht oder hinzugefügt hast. Ist die Übung fertig, startest du ihn an der nächsten Übung mit „≋ Sensor“, sobald das Handy am Messort ist.
+
 ## Version 1.323.0 (15.12.2026): Erfassen und Auswertung getrennt (wie PC 1.0.385, Entwurf C)
 
 - Oben auf Training, Nutrition, Sleep, Recovery, Body & Longevity, Health und Superhuman: Schalter „Erfassen | Auswerten“. Erfassen zeigt die Eingaben und den heutigen Stand, Auswerten die Verläufe und Diagramme.

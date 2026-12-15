@@ -348,7 +348,7 @@ function exTabsHtml(we, ex, st, cardio) {
         (x) => `<button type="button" class="chip${x.key === mount.mount ? " on" : ""}" role="radio" aria-checked="${x.key === mount.mount}" data-act="sensor-mount" data-we="${we.id}" data-arg="${x.key}">${esc(x.label)}</button>`,
       ).join("")}</div>
       <p class="sens-mount-hint">${esc(hint)}${mount.mount === "body" ? ` Konzentrisch ist hier die Bewegung nach ${mount.concentric === "down" ? "unten" : "oben"}.` : ""}</p>
-      <p class="muted small">${mount.saved ? "Gilt für diese Übung und wird beim nächsten Mal übernommen." : "Vorschlag aus dem Gerät – antippen, dann merkt sich die App die Wahl für diese Übung."}</p>`;
+      <p class="muted small">${mount.saved ? "Gilt für diese Übung und wird beim nächsten Mal übernommen." : "Vorschlag aus dem Gerät – antippen, dann merkt sich die App die Wahl für diese Übung."}</p>${firstSideHtml(we)}`;
   } else if (tab === "n") {
     panel = `<h4 class="ex-tabpanel__title">Notiz</h4><textarea id="note-${we.id}" rows="2" maxlength="500" placeholder="z. B. Sitz zu tief, nächstes Mal mehr Gewicht" data-we="${we.id}" data-field="notes">${esc(we.notes ?? "")}</textarea>`;
   }
@@ -593,7 +593,7 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
             parts ? `${T.weightsText(parts, s.weightKg)} kg × ${T.repsText(parts)}` : `${kg !== null ? `${C.fmtNum(kg)} kg` : "–"} × ${s.reps ?? "–"}`,
             s.rpe ? `RPE ${C.fmtNum(s.rpe, 1)}` : "",
             s.isFailure ? "Fail" : "",
-            s.isUnilateral ? "Unilateral" : "",
+            s.isUnilateral ? (PDOM.setSides?.sideRepsText(s) ?? "Unilateral") : "",
             // geschützte Bindestriche: „3-1-1“ bricht nicht um
             PDOM.repSensor?.tempoOfNote(s.notes) ? `Tempo ${PDOM.repSensor.tempoOfNote(s.notes).replace(/-/g, "\u2011")}` : "",
           ];
@@ -604,7 +604,7 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
   return `<div class="set${cardio ? " cardio" : ""}${cardio && weighted ? " kg" : ""}${s.isDone ? " done" : ""}">${idx}${inputs}
       <button class="check${s.isDone ? " on" : ""}" data-act="toggle-done" data-we="${we.id}" data-set="${s.id}" aria-label="Satz abhaken" aria-pressed="${s.isDone}">✓</button>
     </div>
-    ${sensorOn(s.id) ? sensorPanel(we, s) : ""}
+    ${sensorOn(s.id) ? sensorPanel(we, s) : ""}${sidePanel(we, s)}
     ${s.notes ? `<p class="set-note muted small">${esc(s.notes)}</p>` : ""}
     ${
       profiles.length
@@ -622,6 +622,10 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
       ${mobility ? SIDES.map(([v, l]) => `<button class="chip${s.side === v ? " on" : ""}" data-act="set-side" data-arg="${v}" data-we="${we.id}" data-set="${s.id}" aria-pressed="${s.side === v}">${l}</button>`).join("") : ""}
       ${cardio || mobility ? "" : `<button class="chip${s.isFailure ? " on" : ""}" data-act="flag" data-flag="isFailure" data-we="${we.id}" data-set="${s.id}">Fail</button>
             <button class="chip${s.isUnilateral ? " on" : ""}" data-act="flag" data-flag="isUnilateral" data-we="${we.id}" data-set="${s.id}">Unilateral</button>${
+        s.isUnilateral
+          ? `<span class="side-reps" title="Wiederholungen je Seite (leer = wie Wdh.)"><label>R <input id="rr-${id}" type="text" inputmode="numeric" value="${s.repsRight ?? ""}" data-we="${we.id}" data-set="${s.id}" data-f="repsRight" aria-label="Wiederholungen rechts"></label><label>L <input id="rl-${id}" type="text" inputmode="numeric" value="${s.repsLeft ?? ""}" data-we="${we.id}" data-set="${s.id}" data-f="repsLeft" aria-label="Wiederholungen links"></label></span>`
+          : ""
+      }${
         parts ? `<button class="chip kind kind--${parts.k}" data-act="set-kind" data-we="${we.id}" data-set="${s.id}" title="${T.SET_KIND_NAME[parts.k]} – zum Wechseln tippen">${T.SET_KIND_LABEL[parts.k]}</button>` : ""
       }${
         T && s.isDone && !S.active?.editOf
@@ -648,14 +652,55 @@ export function sensorWaitHtml(we) {
 function sensorPanel(we, s) {
   const st = sensorState() ?? { reps: 0, phase: "hold", timings: [] };
   return `<div class="sens-live" role="status" aria-live="polite">
-      <div class="sens-top"><span><i class="sens-dot" aria-hidden="true"></i>Sensor misst · ${esc(mountInfo(we.exerciseId).label)}</span><span>Satz ${we.sets.filter((x) => !x.isWarmup).indexOf(s) + 1 || "W"}</span></div>
+      <div class="sens-top"><span><i class="sens-dot" aria-hidden="true"></i>Sensor misst · ${esc(mountInfo(we.exerciseId).label)}${s.isUnilateral ? ` · ${esc(sideNow(we, s))}` : ""}</span><span>Satz ${we.sets.filter((x) => !x.isWarmup).indexOf(s) + 1 || "W"}</span></div>
       <div id="sens-n" class="sens-n">${st.reps}</div>
       <div id="sens-sub" class="sens-sub">${esc(sensorSubText(st))}</div>
       <div id="sens-move" class="sens-move${st.phase === "hold" ? "" : " on"}">${moveText(st)}</div>
       <div id="sens-bars" class="sens-bars">${barsHtml(st.timings)}</div>
-      <div class="sens-btns"><button class="btn sm ghost" data-act="sensor-cancel">Sensor aus</button><button class="btn sm primary" data-act="sensor-finish" data-we="${we.id}" data-set="${s.id}">Fertig · eintragen</button></div>
+      <div class="sens-btns"><button class="btn sm ghost" data-act="sensor-cancel">Sensor aus</button><button class="btn sm primary" data-act="sensor-finish" data-we="${we.id}" data-set="${s.id}">${s.isUnilateral && S.sideRun?.setId !== s.id ? "Seite 1 fertig" : "Fertig · eintragen"}</button></div>
       <p class="muted small">Handy fest am Unterarm, Griff oder an der Hantel. Abhaken oder „Fertig“ startet die Pause, danach zählt der Sensor den nächsten Satz.</p>
     </div>`;
+}
+
+/** Welche Seite gerade misst (unilateral, 1.324.0): „Seite 1 · rechts“ bzw. „Seite 2 · links“. */
+function sideNow(we, s) {
+  const SS = PDOM.setSides;
+  if (!SS) return "";
+  const run = S.sideRun?.setId === s.id ? S.sideRun : null;
+  const first = run ? run.first : SS.firstSideOf(S.prefs.sensorFirstSide?.[we.exerciseId]);
+  return run ? `Seite 2 · ${SS.sideLabel(SS.otherSide(first))}` : `Seite 1 · ${SS.sideLabel(first)}`;
+}
+
+/** Sensor-Einstellung je Übung (1.324.0): mit welcher Seite unilaterale Sätze beginnen. */
+function firstSideHtml(we) {
+  const SS = PDOM.setSides;
+  if (!SS) return "";
+  const first = SS.firstSideOf(S.prefs.sensorFirstSide?.[we.exerciseId]);
+  return `<h4 class="ex-tabpanel__title">Unilateral – welche Seite zuerst?</h4>
+      <div class="sens-mounts" role="radiogroup" aria-label="Erste Seite bei unilateralen Sätzen">${SS.BODY_SIDES.map(
+        (x) => `<button type="button" class="chip${x.key === first ? " on" : ""}" role="radio" aria-checked="${x.key === first}" data-act="side-first" data-we="${we.id}" data-arg="${x.key}">${esc(x.label)}</button>`,
+      ).join("")}</div>
+      <p class="muted small">Nach Seite 1 läuft der Seitenwechsel aus dem Timing (Seitenwechsel + Unilateral-Pause). Am Weight Stack misst der Sensor Seite 2 weiter, an Loading Pin und Body fragt die App kurz nach.</p>`;
+}
+
+/** Seitenwechsel und Seite 2 am unilateralen Satz (1.324.0). */
+function sidePanel(we, s) {
+  const run = S.sideRun;
+  const SS = PDOM.setSides;
+  if (!run || run.setId !== s.id || !SS || run.phase === "measure2") return "";
+  const one = SS.sideLabel(run.first);
+  const two = SS.sideLabel(SS.otherSide(run.first));
+  const firstTxt = `Seite 1 · ${one}: ${run.firstReps ?? "–"} Wdh.`;
+  if (run.phase === "switch") {
+    const stack = mountInfo(we.exerciseId).mount === "stack";
+    return `<div class="side-run" role="status" aria-live="polite"><p class="side-run__head">${esc(firstTxt)}</p>
+      <p class="muted small">Seitenwechsel läuft – danach ${stack ? `misst der Sensor Seite 2 (${esc(two)})` : `fragt die App nach Seite 2 (${esc(two)})`}.</p>
+      <div class="sens-btns"><button class="btn sm ghost" data-act="sensor-off">Sensor aus</button><button class="btn sm primary" data-act="rest-stop">Jetzt Seite 2</button></div></div>`;
+  }
+  return `<div class="side-run" role="group" aria-label="Seite 2"><p class="side-run__head">${esc(firstTxt)}</p>
+      <p class="side-run__q">Seite 2 · ${esc(two)} gleich?</p>
+      <div class="side-run__step"><button class="btn sm ghost" data-act="side-step" data-arg="-1" data-set="${s.id}" aria-label="Eine Wiederholung weniger">−</button><span class="side-run__n">${run.second ?? "–"}</span><button class="btn sm ghost" data-act="side-step" data-arg="1" data-set="${s.id}" aria-label="Eine Wiederholung mehr">+</button></div>
+      <div class="sens-btns"><button class="btn sm ghost" data-act="side-measure" data-we="${we.id}" data-set="${s.id}">Seite 2 messen</button><button class="btn sm primary" data-act="toggle-done" data-we="${we.id}" data-set="${s.id}">✓ ${run.second ?? "–"} übernehmen</button></div></div>`;
 }
 
 /**
