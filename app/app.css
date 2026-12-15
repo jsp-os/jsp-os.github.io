@@ -5348,4 +5348,3 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .scale-story__verdict { font-weight: 600; margin: 4px 0 8px; }
 .scale-story li { padding: 4px 0; }
 /* 1.314.0 (wie PC 1.0.376, Entwurf A): Gruppenüberschriften im Menü */
-.drawer__group { padding: 12px 14px 4px; font-size: .78rem; font-weight: 700; color: var(--muted); }

@@ -116,7 +116,8 @@ export function drawerHtml({ view, arg, open, esc, back = null, marks = null, mo
     <ul>
       ${NAV_GROUPS.map((g) => {
         const list = g.sections.map((id) => SECTIONS.find((s) => s.id === id)).filter((s) => s && !s.header && (shown(s) || s.id === current));
-        return list.length ? `<li class="drawer__group" aria-hidden="true">${esc(g.label)}</li>${list.map(item).join("")}` : "";
+        // ohne Gruppen-Überschriften (1.317.0, Wunsch des Nutzers: sie nahmen im Kachel-Raster Platz weg); Reihenfolge nach Gruppen bleibt
+        return list.map(item).join("");
       }).join("")}
       ${SECTIONS.filter((s) => !s.header && !NAV_GROUPS.some((g) => g.sections.includes(s.id)) && (shown(s) || s.id === current)).map(item).join("")}
     </ul>
