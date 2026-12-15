@@ -31,7 +31,7 @@ export function startSensor(weId, setId, onStart, { ask: askUser = true } = {}) 
     askUser && typeof DeviceMotionEvent.requestPermission === "function" ? DeviceMotionEvent.requestPermission() : Promise.resolve("granted");
   return ask
     .then((answer) => {
-      if (answer !== "granted") return "Ohne Zugriff auf „Bewegung und Ausrichtung“ kann die App nicht zählen. Du kannst das in den Einstellungen des iPhones für Safari erlauben.";
+      if (answer !== "granted") return "Ohne Zugriff auf „Bewegung und Ausrichtung“ kann die App nicht zählen. Das iPhone merkt sich die Antwort, bis die App ganz geschlossen wird: App schließen (aus der App-Übersicht wegwischen), wieder öffnen, auf „≋ Sensor“ tippen und „Erlauben“ wählen.";
       const counter = new PDOM.repSensor.RepCounter();
       const run = { weId, setId, counter, state: counter.state(), samples: 0, painted: 0, handler: null, check: 0 };
       run.handler = (e) => {
@@ -82,18 +82,25 @@ export function stopSensor() {
   return st;
 }
 
-/** Live-Anzeige ohne neu zu zeichnen (Zähler, Phase, Balken). */
+/** Live-Anzeige ohne neu zu zeichnen (Zähler, Bewegung/Ruhe, Balken). */
 function paint(st) {
   const n = document.getElementById("sens-n");
   if (n) n.textContent = String(st.reps);
   const sub = document.getElementById("sens-sub");
   if (sub) sub.textContent = sensorSubText(st);
-  for (const p of ["down", "hold", "up"]) document.getElementById(`sens-ph-${p}`)?.classList.toggle("on", st.phase === p);
+  const mv = document.getElementById("sens-move");
+  if (mv) {
+    mv.classList.toggle("on", st.phase !== "hold");
+    mv.textContent = moveText(st);
+  }
   const bars = document.getElementById("sens-bars");
   if (bars && bars.childElementCount !== st.timings.length) bars.innerHTML = barsHtml(st.timings);
   const reps = live ? document.getElementById(`r-${live.weId}-${live.setId}`) : null;
   if (reps && st.reps > 0) reps.value = String(st.reps);
 }
+
+/** Live nur „Bewegung“ oder „Ruhe“: ab, halten, hoch wertet die App nach jeder Wiederholung aus. */
+export const moveText = (st) => (st.phase === "hold" ? "Ruhe" : "Bewegung");
 
 /** Zeile unter dem Zähler. */
 export function sensorSubText(st) {

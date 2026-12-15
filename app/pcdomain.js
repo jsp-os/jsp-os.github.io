@@ -75534,6 +75534,9 @@ __export(repSensor_exports, {
   PHASE_LABEL: () => PHASE_LABEL,
   RepCounter: () => RepCounter,
   VELOCITY_THRESHOLD: () => VELOCITY_THRESHOLD,
+  analyzeTimings: () => analyzeTimings,
+  bursts: () => bursts,
+  movesOf: () => movesOf,
   sensorNote: () => sensorNote,
   tempoDropPercent: () => tempoDropPercent,
   tempoOfNote: () => tempoOfNote,
@@ -75575,6 +75578,8 @@ var RepCounter = class {
     __publicField(this, "firstDir", null);
     __publicField(this, "reps", 0);
     __publicField(this, "timings", []);
+    /** Senkrechte Beschleunigung (ohne Grundabweichung) des Satzes für die Auswertung im Nachhinein */
+    __publicField(this, "rec", []);
   }
   push(s) {
     if (this.lastT === null) {
@@ -75606,6 +75611,7 @@ var RepCounter = class {
     const smooth = hasRot ? SMOOTH_S : SMOOTH_NO_GYRO_S;
     const leak = hasRot ? LEAK_S : LEAK_NO_GYRO_S;
     this.acc += dt / (smooth + dt) * (raw - this.bias - this.acc);
+    if (this.rec.length < MAX_REC) this.rec.push({ t: s.t, a: raw - this.bias });
     this.vel = this.stillMs >= STILL_MS ? 0 : (this.vel + this.acc * dt) * (1 - dt / leak);
     const turning = hasRot && this.quietRot > STILL_ROT * 0.75 && this.stillMs === 0;
     const next = this.vel > VELOCITY_THRESHOLD || turning && this.vel > DIR_EPS ? "up" : this.vel < -VELOCITY_THRESHOLD || turning && this.vel < -DIR_EPS ? "down" : turning && this.phase !== "hold" ? this.phase : "hold";
@@ -75664,8 +75670,83 @@ var RepCounter = class {
     });
     this.reps += 1;
     this.current = [];
+    const after = analyzeTimings(this.rec, this.firstDir ?? "up");
+    if (after.length === this.reps) this.timings = after;
   }
 };
+var MAX_REC = 18e3;
+var BURST_HALF_MS = 60;
+var BURST_ACC = 0.04;
+var BURST_MIN_IMPULSE = 0.03;
+var BURST_JOIN_MS = 80;
+function bursts(rec) {
+  const out = [];
+  let cur = null;
+  let lo = 0;
+  let hi = 0;
+  let sum = 0;
+  for (let i = 0; i < rec.length; i += 1) {
+    const r2 = rec[i];
+    while (hi < rec.length && rec[hi].t <= r2.t + BURST_HALF_MS) sum += rec[hi++].a;
+    while (rec[lo].t < r2.t - BURST_HALF_MS) sum -= rec[lo++].a;
+    const sm = sum / (hi - lo);
+    const dt = i > 0 ? Math.min(0.1, (r2.t - rec[i - 1].t) / 1e3) : 0;
+    const sign = sm > BURST_ACC ? 1 : sm < -BURST_ACC ? -1 : 0;
+    if (cur && sign === cur.sign) {
+      cur.end = r2.t;
+      cur.impulse += Math.abs(sm) * dt;
+      continue;
+    }
+    if (cur) out.push(cur);
+    cur = sign === 0 ? null : { sign, start: r2.t, end: r2.t, impulse: Math.abs(sm) * dt };
+  }
+  if (cur) out.push(cur);
+  const strong = out.filter((b) => b.impulse >= BURST_MIN_IMPULSE);
+  const joined = [];
+  for (const b of strong) {
+    const last = joined[joined.length - 1];
+    if (last && last.sign === b.sign && b.start - last.end < BURST_JOIN_MS) {
+      last.end = b.end;
+      last.impulse += b.impulse;
+    } else joined.push({ ...b });
+  }
+  return joined;
+}
+function movesOf(list3) {
+  const moves = [];
+  let i = 0;
+  while (i < list3.length) {
+    const first = list3[i];
+    let j = i + 1;
+    while (j < list3.length && list3[j].sign === first.sign) j += 1;
+    if (j >= list3.length) break;
+    moves.push({ dir: first.sign > 0 ? "up" : "down", start: first.start, end: list3[j].end });
+    i = j + 1;
+  }
+  return moves;
+}
+function analyzeTimings(rec, firstDir) {
+  const moves = movesOf(bursts(rec));
+  const out = [];
+  let k = moves.findIndex((m) => m.dir === firstDir);
+  while (k >= 0 && k + 1 < moves.length) {
+    const a2 = moves[k];
+    const b = moves[k + 1];
+    if (b.dir === a2.dir) {
+      k += 1;
+      continue;
+    }
+    const dur = (m) => (m.end - m.start) / 1e3;
+    const hold = Math.max(0, (b.start - a2.end) / 1e3);
+    out.push({
+      downS: round18(a2.dir === "down" ? dur(a2) : dur(b)),
+      holdS: round18(hold),
+      upS: round18(a2.dir === "up" ? dur(a2) : dur(b))
+    });
+    k += 2;
+  }
+  return out;
+}
 var round18 = (v) => Math.round(v * 10) / 10;
 function norm9(v) {
   const l = Math.hypot(v[0], v[1], v[2]);

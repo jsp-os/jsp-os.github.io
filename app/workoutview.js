@@ -3,7 +3,7 @@ import * as C from "./core.js";
 import { icon } from "./nav.js";
 import { focusInfo, machineNamesOf } from "./focusinfo.js";
 import * as PDOM from "./pcdomain.js";
-import { barsHtml, sensorOn, sensorState, sensorSubText } from "./repsensor.js";
+import { barsHtml, moveText, sensorOn, sensorState, sensorSubText } from "./repsensor.js";
 import { buildDb, today as todayIso } from "./diary.js";
 import { trainingHintsHtml } from "./trainingadvice.js";
 import * as MI from "./machineimages.js";
@@ -633,12 +633,11 @@ export function sensorWaitHtml(we) {
 /** Live-Messung am Satz (1.319.0, Vorschlag A): Zähler, Phase, Balken je Wiederholung. */
 function sensorPanel(we, s) {
   const st = sensorState() ?? { reps: 0, phase: "hold", timings: [] };
-  const ph = (p, l) => `<div id="sens-ph-${p}" class="${st.phase === p ? "on" : ""}">${l}</div>`;
   return `<div class="sens-live" role="status" aria-live="polite">
       <div class="sens-top"><span><i class="sens-dot" aria-hidden="true"></i>Sensor misst</span><span>Satz ${we.sets.filter((x) => !x.isWarmup).indexOf(s) + 1 || "W"}</span></div>
       <div id="sens-n" class="sens-n">${st.reps}</div>
       <div id="sens-sub" class="sens-sub">${esc(sensorSubText(st))}</div>
-      <div class="sens-phase">${ph("down", "ab")}${ph("hold", "halten")}${ph("up", "hoch")}</div>
+      <div id="sens-move" class="sens-move${st.phase === "hold" ? "" : " on"}">${moveText(st)}</div>
       <div id="sens-bars" class="sens-bars">${barsHtml(st.timings)}</div>
       <div class="sens-btns"><button class="btn sm ghost" data-act="sensor-cancel">Sensor aus</button><button class="btn sm primary" data-act="sensor-finish" data-we="${we.id}" data-set="${s.id}">Fertig · eintragen</button></div>
       <p class="muted small">Handy fest am Unterarm, Griff oder an der Hantel. Abhaken oder „Fertig“ startet die Pause, danach zählt der Sensor den nächsten Satz.</p>

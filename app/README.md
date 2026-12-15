@@ -4180,6 +4180,11 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.321.0 (15.12.2026): Tempo im Nachhinein ausgewertet (wie PC 1.0.383)
+
+- Training: Live zeigt der Sensor nur noch die Wiederholungen und „Bewegung“ oder „Ruhe“. Ab, halten und hoch rechnet die App nach jeder Wiederholung aus den Beschleunigungsstößen (Halten = Zeit zwischen zwei Bewegungen).
+- Ohne Erlaubnis erklärt die App jetzt richtig: App ganz schließen, wieder öffnen, „≋ Sensor“ tippen, „Erlauben“.
+
 ## Version 1.320.0 (15.12.2026): Sensor einmal je Übung, Haltezeit genauer (wie PC 1.0.382)
 
 - Training: Schalter „≋ Bewegungssensor“ oben; „≋ Sensor“ einmal je Übung tippen – nach Abhaken oder „Fertig“ läuft die Pause, danach zählt der Sensor den nächsten Satz von selbst. „Sensor aus“ beendet ihn.
