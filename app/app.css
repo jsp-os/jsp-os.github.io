@@ -5325,3 +5325,10 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .qf-day__actions { grid-area: value; display: flex; align-items: center; gap: 10px; }
 .qfs-time { width: auto; min-width: 92px; }
 .qf-later-row { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+/* 1.311.0 (wie PC 1.0.373): Bereichsauswahl in Insights, Knöpfe nach Textlänge */
+.ins-groups { display: flex; flex-wrap: wrap; margin: 4px 0 10px; }
+.ins-groups .btn { width: auto; padding-inline: 10px; }
+/* 1.311.0 (wie PC 1.0.373): „Heute in 3 Sätzen“ über allen Karten */
+.today-three { grid-column: 1 / -1; }
+.today-three__list { margin: 6px 0 0; padding-left: 1.3rem; display: grid; gap: 4px; }
+.today-three__list > li::marker { color: var(--orange); font-weight: 700; }

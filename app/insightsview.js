@@ -20,7 +20,7 @@ import { dataQualityCard, goalAdviceCard } from "./extras.js";
 import { targetGoalsCard } from "./goalsparity.js";
 import { periodReviewCard } from "./reviewparity.js";
 import { reportCard } from "./pdfparity.js";
-import { connData, connectionsCard, influenceCard, primeInsightsCard, verdictData, verdictLineHtml } from "./connections.js";
+import { actionInsightsCard, connData, connectionsCard, influenceCard, primeInsightsCard, verdictData, verdictLineHtml } from "./connections.js";
 import { isPrime } from "./primemode.js";
 import { legacyHits, trainingAdviceHtml } from "./trainingadvice.js";
 
@@ -474,8 +474,12 @@ export function viewInsights() {
   // Datenauszug mit PDF (1.93.0, wie ReportCard.tsx am PC)
   cards.push({ id: "report", node: reportCard(db, card) });
 
-  const arranged = arrangeCards(db, D.INSIGHTS_LAYOUT_KEY, cards);
+  // Bereiche (wie PC 1.0.373): Auswahl statt einer sehr langen Seite
+  const PV = D.primeView;
+  const group = PV.parseInsightsGroup(S.insightsGroup);
+  const arranged = arrangeCards(db, D.INSIGHTS_LAYOUT_KEY, cards).filter((c) => group === "all" || PV.insightsGroupOf(c.id) === group);
   const layout = D.parseLayout(db.settings.get(D.INSIGHTS_LAYOUT_KEY) ?? null);
+  const groupBar = `<div class="seg-grid ins-groups" role="group" aria-label="Bereich der Auswertungen">${PV.INSIGHTS_GROUPS.map((g) => `<button class="btn sm${g.id === group ? " primary" : ""}" data-act="ins-group" data-arg="${g.id}" aria-pressed="${g.id === group}">${esc(g.label)}</button>`).join("")}</div>`;
   return `${X.header("Insights")}<main class="wrap">
     <section class="card day-nav">
       <button class="btn sm" data-act="ins-week" data-arg="-7" aria-label="Vorherige Woche">‹</button>
@@ -484,6 +488,8 @@ export function viewInsights() {
       <button class="btn sm" data-act="ins-week" data-arg="7" aria-label="Nächste Woche" ${week >= currentWeek ? "disabled" : ""}>›</button>
     </section>
     ${verdictLineHtml(verdictData(db, t))}
+    ${actionInsightsCard(card, conn)}
+    ${groupBar}
     <div class="ov-grid">${arranged.map((c) => (c.empty && layout.emptyLast ? `<div class="overview-card--empty">${c.node}</div>` : c.node)).join("")}</div>
     ${hasAny ? "" : `<section class="card"><h3>Keine Daten in dieser und der Vorwoche</h3><p class="muted">Sobald du Schlaf, Regeneration, Training, Ernährung oder Körperwerte erfasst, entsteht hier ein Wochenrückblick. Es werden keine Werte geschätzt oder ergänzt.</p></section>`}
   </main>`;
@@ -504,6 +510,10 @@ export const insightsActions = {
       return X.toast(e.message, true);
     }
     X.toast(`Ab heute gilt ${D.formatNumber(Number(el.dataset.arg), 0)} kcal als Kalorienziel (Settings → Tagesziele).`);
+    X.rerender();
+  },
+  "ins-group": (el) => {
+    X.S.insightsGroup = el.dataset.arg;
     X.rerender();
   },
   "ins-week": (el) => {

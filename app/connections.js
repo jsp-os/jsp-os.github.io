@@ -48,9 +48,11 @@ export function connInput(db, t) {
   }
   const { micro, ownFoods } = connMicro(db, dates);
   const profile = db.profile ? { sex: db.profile.sex ?? null, birthDate: db.profile.birth_date ?? null, birthYear: db.profile.birth_year ?? null, lifePhase: db.profile.life_phase ?? null } : null;
+  // Einschlafdauer aus der Uhr für Nächte ohne eigene Angabe (wie PC 1.0.373)
+  const watchSleep = watchRows(S.catalog, "wearable_sleep");
   return {
     today: t,
-    sleep: long.sleep,
+    sleep: D.sleep.withWatchLatency(long.sleep, watchSleep),
     recovery: long.recovery,
     workouts: long.workouts,
     nutrition: long.nutrition,
@@ -163,6 +165,16 @@ export function primeInsightsCard(card, data, t = today()) {
   const body = `${top.length ? `<div class="advice-list">${top.map((f) => findingHtml(f, consent)).join("")}</div>` : `<p class="muted">Für Aussagen fehlen noch Werte. Erfasse ein paar Tage, dann erscheinen sie hier.</p>`}
     <p class="card__note">Höchstens ${P.PRIME_FINDINGS} Aussagen aus Ernährung, Training, Schlaf und Gesundheit. Alle Auswertungen zeigt die Ansicht „Charged“.</p>`;
   return card("prime-findings", "Die wichtigsten Aussagen", `bis ${D.formatDate(t)}`, body, { wide: true });
+}
+
+/** Handlungsbedarf oben in Insights (wie PC 1.0.373): bis zu drei Aussagen, nur mit Einwilligung. */
+export function actionInsightsCard(card, data) {
+  if (data.consent === null) return "";
+  const { top, total } = D.primeView.actFindings(C().allFindings(data.input));
+  const body = top.length
+    ? `<div class="advice-list">${top.map((f) => findingHtml(f, true)).join("")}</div>${total > top.length ? `<p class="card__note">${total - top.length} weitere unter Ernährung, Training, Schlaf und Gesundheit.</p>` : ""}`
+    : `<p class="muted">Keine Aussage mit Handlungsbedarf – alle Verbindungen liegen im Rahmen oder es fehlen noch Werte.</p>`;
+  return card("act-findings", "Handlungsbedarf", top.length ? `${total} ${total === 1 ? "Aussage" : "Aussagen"}` : "nichts offen", body, { wide: true });
 }
 
 // ------------------------------------------------------------------ Einflussmatrix (1.203.0)

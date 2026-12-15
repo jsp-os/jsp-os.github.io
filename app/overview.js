@@ -302,7 +302,8 @@ function dashboardCards(data, w, isToday) {
   const insights = { ...w.insights, goal };
   const next = w.dashboard.nextPlanDay;
   const exportState = D.exportReminderState(w.exportReminder, today);
-  const muscles = D.weeklyMuscleSets(w.log, w.exercises, today, 2);
+  // Muskelgruppen der App wie Körperkarte und Trainingsauswertung (1.311.0, wie PC 1.0.373)
+  const muscles = D.connTraining.appGroupWeeks({ today, setLog: w.log, exercises: w.exercises, machines: w.machines ?? [], focus: w.focus }, 2);
   const current = muscles.weeks.length - 1;
   const regularity = D.dashboard.sleepRegularity(w.insights.sleep, today);
   const due = D.dashboard.dueReminders(w.dashboard, today);
@@ -405,7 +406,8 @@ function dashboardCards(data, w, isToday) {
   const mbar = (x) => {
     const now = x.sets[current] ?? 0;
     const before = x.sets[current - 1] ?? 0;
-    return `<li><div class="review-bars__head"><strong>${esc(x.group)}</strong><span class="review-bars__value">${now} ${now === 1 ? "Satz" : "Sätze"}<span class="muted"> · Vorwoche ${before}</span></span></div>
+    const f = (v) => F(v, Number.isInteger(v) ? 0 : 1);
+    return `<li><div class="review-bars__head"><strong>${esc(x.group)}</strong><span class="review-bars__value">${f(now)} ${now === 1 ? "Satz" : "Sätze"}<span class="muted"> · Vorwoche ${f(before)}</span></span></div>
       <span class="review-bars__track" role="img" aria-label="${esc(`${x.group}: ${now} Sätze diese Woche, ${before} in der Vorwoche`)}"><span class="review-bars__fill" style="width:${(now / mmax) * 100}%;background:${COLOR.training}"></span></span></li>`;
   };
   const musclesCard = card(
@@ -414,7 +416,7 @@ function dashboardCards(data, w, isToday) {
     "diese Woche · Vorwoche",
     `${
       mrows.length === 0
-        ? `<p class="muted">In dieser und der letzten Woche keine Kraftübungen mit Muskelgruppe.</p>`
+        ? `<p class="muted">In dieser und der letzten Woche keine Kraftübungen mit zugeordneten Muskeln.</p>`
         : `<ul class="review-bars">${mrows.slice(0, 8).map(mbar).join("")}</ul>${
             mrows.length > 8
               ? `<details class="ov-more"><summary>Weitere ${mrows.length - 8} Muskelgruppen anzeigen</summary><ul class="review-bars">${mrows.slice(8).map(mbar).join("")}</ul></details>`
@@ -1156,6 +1158,22 @@ export function heroSteps(steps, goal, entryDate = null) {
       </${tag}>`;
 }
 
+/** Drei Sätze: Erholung, offene Punkte, nächster Schritt (wie `TodayInThree` am PC 1.0.373). */
+function todayThreeHtml(db, data, widgets, date) {
+  const { todayInput } = todayInputOf(data, widgets, true);
+  const { verdict: v, consent } = verdictData(db, date);
+  const lines = D.overviewToday.overviewToday(todayInput);
+  const line = (k) => lines.find((l) => l.key === k);
+  const sentences = D.overviewToday.todayInThree({
+    verdict: v?.band ? { label: v.label, score: v.score, action: v.action } : null,
+    consent: consent !== null,
+    openLabels: openItemsNow().map((o) => o.label),
+    training: line("training"),
+    food: line("food"),
+  });
+  return `<section class="card today-three"><h3>Heute in 3 Sätzen</h3><ol class="today-three__list">${sentences.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></section>`;
+}
+
 const PRIME_BAND = { high: "verdict--high", normal: "verdict--normal", low: "verdict--low" };
 
 /**
@@ -1225,6 +1243,15 @@ export function overviewCardsHtml(db, catalog, date, today) {
   // Ansicht dieses Handys (Settings → Darstellung, 1.118.0)
   const reduced = (X.S.prefs?.overviewMode ?? "reduced") === "reduced";
   let todayHtml = "";
+  let threeHtml = "";
+  // „Heute in 3 Sätzen“ über allen Karten (1.311.0, wie PC 1.0.373) – nur in der vollen Ansicht
+  if (!reduced && date === today) {
+    try {
+      threeHtml = todayThreeHtml(db, data, widgets, date);
+    } catch (e) {
+      console.error(e);
+    }
+  }
   if (reduced) {
     try {
       const t = todayBlockHtml(data, widgets, date === today);
@@ -1236,13 +1263,13 @@ export function overviewCardsHtml(db, catalog, date, today) {
     }
   }
   try {
-    return overviewGridHtml(db, catalog, date, today, data, week, widgets, layout, todayHtml);
+    return overviewGridHtml(db, catalog, date, today, data, week, widgets, layout, todayHtml, threeHtml);
   } finally {
     reducedFigures = null;
   }
 }
 
-function overviewGridHtml(db, catalog, date, today, data, week, widgets, layout, todayHtml) {
+function overviewGridHtml(db, catalog, date, today, data, week, widgets, layout, todayHtml, threeHtml = "") {
   const live = liveCards(data, week, widgets, date === today);
   // Schritte über den Tag mit Median (1.45.5, wie am PC); nur mit Schrittverlauf der Uhr
   const now = new Date();
@@ -1283,7 +1310,7 @@ function overviewGridHtml(db, catalog, date, today, data, week, widgets, layout,
   const emptyHtml = empty.length
     ? `<details class="card ov-empties"><summary>${empty.length === 1 ? "1 Karte" : `${empty.length} Karten`} noch ohne Daten</summary>${empty.map((c) => `<div class="overview-card--empty">${c.node}</div>`).join("")}</details>`
     : "";
-  return `<div class="ov-grid${todayHtml ? " ov-grid--reduced" : ""}">${todayHtml}${filled.map((c) => c.node).join("")}${emptyHtml}</div>`;
+  return `<div class="ov-grid${todayHtml ? " ov-grid--reduced" : ""}">${threeHtml}${todayHtml}${filled.map((c) => c.node).join("")}${emptyHtml}</div>`;
 }
 
 const DAY_VIEW_KEY = "lifespan.dayTimelineView";

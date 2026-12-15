@@ -558,7 +558,8 @@ export function viewProgressTab() {
     const mainKind = e.category === "cardio" ? "longestDistance" : "heaviest";
     return { exercise: e, main: recs.find((r) => r.kind === mainKind) ?? recs[0], sessions: C().summarizeSessions(entries).length };
   });
-  const muscleWeeks = D.weeklyMuscleSets(log, exercises, today());
+  // Muskelgruppen der App wie Körperkarte (1.311.0, wie PC 1.0.373)
+  const muscleWeeks = D.connTraining.appGroupWeeks({ today: today(), setLog: log, exercises, machines: machinesOf(S.catalog), focus: focusIndex(S.catalog) }, 4);
   const decimals = metric === "distance" ? 2 : metric === "reps" || metric === "volume" ? 0 : 1;
   return `<section class="card card--training" id="progress-title"><h3>Verlauf je Übung</h3>
       <div class="progress-pick"><div class="field"><label for="progress-exercise">Übung</label><select id="progress-exercise" data-schange="progEx">${used.map((e) => `<option value="${esc(e.id)}" ${e.id === selected.id ? "selected" : ""}>${esc(D.nameWithHint(e, hints))}</option>`).join("")}</select></div>${exerciseThumbHtml(db, selected)}</div>
@@ -585,8 +586,8 @@ export function viewProgressTab() {
       muscleWeeks.rows.length
         ? `<section class="card card--training"><div class="wo-head"><h3>Arbeitssätze je Muskelgruppe</h3><span class="tag">letzte 4 Wochen</span></div>
           <div class="table-scroll"><table class="data-table"><thead><tr><th>Muskelgruppe</th>${muscleWeeks.weeks.map((w, i) => `<th class="num" title="${esc(`${fmtDate(w.start)} – ${fmtDate(w.end)}`)}">${esc(i === muscleWeeks.weeks.length - 1 ? `${w.label} (laufend)` : w.label)}</th>`).join("")}</tr></thead>
-          <tbody>${muscleWeeks.rows.map((r) => `<tr><td>${esc(r.group)}</td>${r.sets.map((n, i) => `<td class="num">${n > 0 ? `${n}${(r.volumeKg[i] ?? 0) > 0 ? `<span class="sub">${esc(C().formatVolume(r.volumeKg[i] ?? 0))}</span>` : ""}` : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-          <p class="muted small card__note">Arbeitssätze von Kraftübungen je Kalenderwoche (Montag–Sonntag), darunter das Volumen. Die Muskelgruppe kommt aus der Übungsdatenbank (Reiter „Datenbank“).</p></section>`
+          <tbody>${muscleWeeks.rows.map((r) => `<tr><td>${esc(r.group)}</td>${r.sets.map((n, i) => `<td class="num">${n > 0 ? `${F(n, Number.isInteger(n) ? 0 : 1)}${(r.volumeKg[i] ?? 0) > 0 ? `<span class="sub">${esc(C().formatVolume(r.volumeKg[i] ?? 0))}</span>` : ""}` : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+          <p class="muted small card__note">Arbeitssätze von Kraftübungen je Kalenderwoche (Montag–Sonntag), darunter das Volumen. Verteilung wie in der Körperkarte: Fokus der Übung bzw. Maschine, sonst die Muskelgruppe aus der Übungsdatenbank; je Gruppe zählt der am stärksten belastete Teil.</p></section>`
         : ""
     }
     <section class="card"><div class="wo-head"><h3>Bestleistungen aller Übungen</h3><span class="tag">gemessen, nicht geschätzt</span></div>

@@ -4180,6 +4180,14 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.311.0 (15.12.2026): Prüfbericht Teil 2 (wie PC 1.0.373)
+
+- Overview (volle Ansicht): „Heute in 3 Sätzen“ über den Karten; Arbeitssätze je Muskelgruppe nach den Gruppen der
+  App. Insights: „Handlungsbedarf“ oben und Bereichsauswahl (Alle, Woche & Berichte, Training, Ernährung & Körper,
+  Schlaf & Erholung; gemerkt für die Sitzung).
+- Arztbericht mit Supplementen, Verdauung, Zyklus und einmaligen Befunden (`pcoverview.doctorReportData` liefert die
+  Supplement-Tage). Einschlafdauer aus der Uhr für Nächte ohne eigene Angabe. Gewichtstrend aus einer Quelle.
+
 ## Version 1.310.0 (15.12.2026): Verbesserungen aus dem Prüfbericht (wie PC 1.0.372)
 
 - Overview: leere Karten zusammengefasst unter „N Karten noch ohne Daten“; eingeklappte Titel brechen um statt

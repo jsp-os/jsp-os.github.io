@@ -312,7 +312,25 @@ export function doctorReportData(db, from, to) {
       .map((w) => workoutSummary(db, w)),
     measurements: measurementsBetween(db, null, from, to),
     metrics: (db.pc.body_metric ?? []).map((m) => ({ id: m.id, name: m.name, unit: m.unit ?? "", category: m.category, decimals: m.decimals ?? 1, position: m.position ?? 0, archived: !!m.archived })),
+    supplements: supplementDays(db, from, to),
   };
+}
+
+/** Supplement-Tage wie `report_data` (Datum, Zahl, Namen) – für den Arztbericht (1.311.0). */
+function supplementDays(db, from, to) {
+  const out = [];
+  for (const [date, intakes] of db.intakesByDate ?? new Map()) {
+    if (date < from || date > to) continue;
+    const names = [];
+    for (const i of intakes) {
+      for (const it of db.intakeItems?.get(i.id) ?? []) {
+        const name = db.supplements?.get(it.supplement_id)?.name;
+        if (name) names.push(name);
+      }
+    }
+    if (names.length) out.push({ date, count: names.length, names });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 // ------------------------------------------------------------------ Dashboard (dashboard.rs)

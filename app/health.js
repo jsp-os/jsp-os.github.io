@@ -571,7 +571,18 @@ function buildReport(analytes, draws) {
   } catch {
     spiro = [];
   }
-  return D.doctorReport.buildDoctorReport({ from: r.from, to: r.to, data, draws, analytes, hrt, profile: profileOf(), today: today(), wearable, spiro });
+  const safe = (f) => {
+    try {
+      return f();
+    } catch {
+      return [];
+    }
+  };
+  // Supplemente, Verdauung, Zyklus und einmalige Befunde (wie PC 1.0.373)
+  const lifetime = safe(() => H.lifetimeOf(X.S.catalog, X.S.health));
+  const gut = safe(() => H.gutOf(X.S.catalog, X.S.health));
+  const cycleDays = cycleVisible() ? safe(() => SD.cycleDaysOf(X.S.catalog, X.S.super)) : [];
+  return D.doctorReport.buildDoctorReport({ from: r.from, to: r.to, data, draws, analytes, hrt, profile: profileOf(), today: today(), wearable, spiro, lifetime, gut, cycleDays });
 }
 
 function reportTab({ analytes, draws }) {
@@ -583,7 +594,7 @@ function reportTab({ analytes, draws }) {
   void draws;
   return `<section class="card">
       <h3>Bericht für den Arzttermin</h3>
-      <p class="card__note">Knapp und tabellarisch: Laborwerte mit Referenzbereich und Vorwert, Vitalwerte, Gewicht und Körper, Messungen der Uhr und Blutzucker${secret ? ", auf Wunsch Hormontherapie mit Wirkstoffspiegel" : ""}, Training und Schlaf im gewählten Zeitraum, dazu die letzte Spiroergometrie. Das PDF entsteht hier auf dem Handy und verlässt es nur, wenn du es weitergibst.</p>
+      <p class="card__note">Knapp und tabellarisch: Laborwerte mit Referenzbereich und Vorwert, Vitalwerte, Gewicht und Körper, Messungen der Uhr und Blutzucker${secret ? ", auf Wunsch Hormontherapie mit Wirkstoffspiegel" : ""}, Training und Schlaf im gewählten Zeitraum, Supplemente, Verdauung und Zyklus, dazu die letzte Spiroergometrie und deine einmaligen Befunde (Once in a Lifetime). Das PDF entsteht hier auf dem Handy und verlässt es nur, wenn du es weitergibst.</p>
       <div class="lab-row__grid">
         <div class="field"><label for="doc-from">Von</label><input id="doc-from" type="date" data-doc="from" value="${esc(r.from)}"></div>
         <div class="field"><label for="doc-to">Bis</label><input id="doc-to" type="date" data-doc="to" value="${esc(r.to)}"></div>
@@ -604,6 +615,9 @@ function reportTab({ analytes, draws }) {
         ${(rep.measured?.length || rep.glucose) ? `<li>${rep.measured?.length ? `${rep.measured.length} Messungen der Uhr` : ""}${rep.measured?.length && rep.glucose ? " · " : ""}${rep.glucose ? `Blutzucker: ${rep.glucose.count} Werte, ${D.formatNumber(rep.glucose.ranges.inRange, 0)} % im Bereich 70–180 mg/dl` : ""}</li>` : ""}
         ${rep.spiro ? `<li>Spiroergometrie vom ${esc(D.formatDate(rep.spiro.date))}: VO2max ${rep.spiro.vo2maxMlKg !== null ? D.formatNumber(rep.spiro.vo2maxMlKg, 1) : "–"} ml/kg/min</li>` : ""}
         <li>Training: ${rep.training.sessions} Einheiten (${esc(D.formatNumber(rep.training.perWeek, 1))} je Woche) · Schlaf: ${rep.sleep.meanMinutes === null ? "keine Einträge" : `Ø ${esc(D.formatDuration(Math.round(rep.sleep.meanMinutes)))}`}</li>
+        ${rep.supplements?.length || rep.lifetime?.length ? `<li>${rep.supplements.length} Supplemente mit Einnahmen · ${rep.lifetime.length} einmalige Befunde</li>` : ""}
+        ${rep.gut ? `<li>Verdauung: ${rep.gut.entries} Einträge, ${rep.gut.complaintDays} ${rep.gut.complaintDays === 1 ? "Tag" : "Tage"} mit Beschwerden</li>` : ""}
+        ${rep.cycle ? `<li>Zyklus: ${rep.cycle.periods} ${rep.cycle.periods === 1 ? "Periode" : "Perioden"} im Zeitraum${rep.cycle.meanCycleDays !== null ? `, Ø ${esc(D.formatNumber(rep.cycle.meanCycleDays, 1))} Tage Zykluslänge` : ""}</li>` : ""}
         ${rep.hrt ? `<li>Hormontherapie: ${rep.hrt.rows.length} ${rep.hrt.rows.length === 1 ? "Präparat" : "Präparate"} mit Gaben im Zeitraum</li>` : ""}
       </ul>
       ${
