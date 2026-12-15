@@ -21795,6 +21795,7 @@ __export(lifetime_exports, {
   LIFETIME_CATEGORIES: () => LIFETIME_CATEGORIES,
   LIFETIME_CATEGORY_HINTS: () => LIFETIME_CATEGORY_HINTS,
   LIFETIME_CATEGORY_LABELS: () => LIFETIME_CATEGORY_LABELS,
+  LIFETIME_SECTIONS: () => LIFETIME_SECTIONS,
   LIFETIME_SUGGESTIONS: () => LIFETIME_SUGGESTIONS,
   LPA_ANALYTE_ID: () => LPA_ANALYTE_ID,
   RHESUS_NAME: () => RHESUS_NAME,
@@ -21805,7 +21806,11 @@ __export(lifetime_exports, {
   kellShort: () => kellShort,
   latestLpa: () => latestLpa,
   lifetimeDraftToInput: () => lifetimeDraftToInput,
-  lifetimeToDraft: () => lifetimeToDraft
+  lifetimeSectionFilled: () => lifetimeSectionFilled,
+  lifetimeSectionsFor: () => lifetimeSectionsFor,
+  lifetimeTabIn: () => lifetimeTabIn,
+  lifetimeToDraft: () => lifetimeToDraft,
+  sectionRecords: () => sectionRecords
 });
 var LIFETIME_CATEGORIES = [
   "blood_group",
@@ -21921,6 +21926,26 @@ function bloodGroupSummary(records) {
   if (!ab0 && !rh && !kell) return null;
   const main = [ab0, rh ? `Rh ${rh}` : null].filter(Boolean).join(" ");
   return [main, kell ? kellShort(kell) : null].filter(Boolean).join(" \xB7 ");
+}
+var LIFETIME_SECTIONS = ["blood", ...LIFETIME_CATEGORIES];
+function sectionRecords(records, c) {
+  return records.filter(
+    (r2) => r2.category === c && !(c === "blood_group" && BLOOD_GROUP_FIXED.includes(r2.name))
+  );
+}
+function lifetimeSectionFilled(records, section) {
+  if (section === "blood") {
+    return BLOOD_GROUP_FIXED.every((n3) => !!findRecord(records, "blood_group", n3)?.value);
+  }
+  return sectionRecords(records, section).length > 0;
+}
+function lifetimeSectionsFor(records, view) {
+  return LIFETIME_SECTIONS.filter(
+    (s) => lifetimeSectionFilled(records, s) === (view === "analysis")
+  );
+}
+function lifetimeTabIn(records, view) {
+  return lifetimeSectionsFor(records, view).length > 0;
 }
 var LPA_ANALYTE_ID = "00000000-0000-7000-8000-000000000121";
 function latestLpa(draws) {
@@ -75957,6 +75982,7 @@ function tempoOfNote(notes) {
 // src/domain/pageView.ts
 var pageView_exports = {};
 __export(pageView_exports, {
+  BOTH_TABS: () => BOTH_TABS,
   ENTRY_CARDS: () => ENTRY_CARDS,
   ENTRY_TABS: () => ENTRY_TABS,
   firstViewTab: () => firstViewTab,
@@ -75984,8 +76010,9 @@ var ENTRY_CARDS = {
   sleep: ["prime-summary", "entries"]
 };
 var ENTRY_TABS = {
-  // Einnahmen: HRT, Protokoll (Einnahme erfassen) und Substanzen
-  superhuman: ["hrt", "log", "substances"],
+  // Einnahmen: HRT, Protokoll (Einnahme erfassen) und Substanzen; die Checkliste (Abhaken vor der
+  // Gabe) nützt beim Erfassen mehr (Wunsch des Nutzers 15.12.2026, 1.0.387)
+  superhuman: ["hrt", "log", "substances", "checklist"],
   // „Erfassen“ öffnet zuerst; Protocols (Abhaken) und Messgrößen (eigene Größen anlegen) gehören dazu
   body: ["entry", "lifestyle", "protocols", "metrics"],
   // Training: Reiter-Kennungen (Unterreiter); unter Auswerten nur „Auswertung“ und „Verlauf“
@@ -76002,21 +76029,17 @@ var ENTRY_TABS = {
   ],
   // Nutrition: alles außer „Verlauf“ (Tage, Wochen, Nährstoffe im Verlauf)
   nutrition: ["diary", "scanner", "recipes", "plan", "foods", "bls", "off", "supplements"],
-  // Health: Auswerten = Laborverlauf, Arztbericht und Heart
-  health: [
-    "draws",
-    "appointments",
-    "import",
-    "analytes",
-    "microbiome",
-    "glucose",
-    "cycle",
-    "lifetime"
-  ]
+  // Health: Auswerten = Laborverlauf, Arztbericht, Heart und Mikrobiom (seit 1.0.387); Once in a
+  // Lifetime steht in beiden Ansichten (siehe BOTH_TABS)
+  health: ["draws", "appointments", "import", "analytes", "glucose", "cycle", "lifetime"]
 };
+var BOTH_TABS = {
+  health: ["lifetime"]
+};
+var inBoth = (area, id6) => BOTH_TABS[area]?.includes(id6) ?? false;
 function viewOfTab(area, tabId2) {
   const entry2 = ENTRY_TABS[area];
-  if (!entry2) return null;
+  if (!entry2 || inBoth(area, tabId2)) return null;
   return entry2.includes(tabId2) ? "entry" : "analysis";
 }
 function viewShowsCard(view, page, cardId) {
@@ -76033,14 +76056,14 @@ function viewTabs(view, area, tabs) {
   if (view === "entry") {
     return entry2.map((id6) => tabs.find((t) => t.id === id6)).filter((t) => t !== void 0);
   }
-  return tabs.filter((t) => !entry2.includes(t.id));
+  return tabs.filter((t) => !entry2.includes(t.id) || inBoth(area, t.id));
 }
 function viewGroups(view, area, groups) {
   const entry2 = ENTRY_TABS[area];
   if (!entry2) return [...groups];
   return groups.map((g2) => ({
     ...g2,
-    subs: g2.subs.filter((sub) => entry2.includes(sub) === (view === "entry"))
+    subs: g2.subs.filter((sub) => entry2.includes(sub) === (view === "entry") || inBoth(area, sub))
   })).filter((g2) => g2.subs.length > 0);
 }
 function firstViewTab(view, area, tabs) {

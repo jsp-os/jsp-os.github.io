@@ -4180,6 +4180,12 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.325.0 (15.12.2026): Once in a Lifetime nach Ausfüllstand (wie PC 1.0.387)
+
+- Health → Once in a Lifetime: Unter „Erfassen“ stehen nur noch die offenen Bereiche. Jeder ausgefüllte Bereich wandert unter „Auswerten“ (dort weiter bearbeitbar). Ist nichts mehr offen, verschwindet der Reiter aus „Erfassen“.
+- Mikrobiom steht unter „Auswerten“, die Checkliste von Superhuman unter „Erfassen“.
+- Bewegungssensor: Beim Start der Messung verlässt die App das aktive Eingabefeld. Sonst fragte das iPhone beim Stoßen am Weight Stack „Eingeben widerrufen“ und das Fenster hielt die Zählung auf.
+
 ## Version 1.324.0 (15.12.2026): Unilaterale Sätze mit dem Sensor (wie PC 1.0.386)
 
 - Unilaterale Sätze: „× 10“ heißt 10 Wiederholungen je Seite. Nach „Seite 1 fertig“ läuft der Seitenwechsel (Zeit aus dem Timing der Übung: Seitenwechsel + Unilateral-Pause). Danach misst der Sensor am Weight Stack Seite 2 weiter; an Loading Pin und Body fragt die App kurz „Seite 2 gleich?“ – mit − / +, „Seite 2 messen“ oder übernehmen. Erst dann ist der Satz abgehakt und die Pause beginnt.

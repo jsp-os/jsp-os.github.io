@@ -57,6 +57,40 @@ export function healthGroupOf(tab) {
   return HEALTH_GROUPS.find(([, , subs]) => subs.some(([v]) => v === tab)) ?? HEALTH_GROUPS[0];
 }
 
+/**
+ * Once in a Lifetime (1.325.0, wie PC 1.0.387): unter Erfassen nur, solange ein Bereich offen ist,
+ * unter Auswerten nur mit Ausgefülltem.
+ */
+function lifeShown(view = pageView()) {
+  try {
+    return LT().lifetimeTabIn(H.lifetimeOf(X.S.catalog, X.S.health), view);
+  } catch {
+    return true;
+  }
+}
+
+/** Offene Bereiche (Erfassen) – zum Vergleich vor und nach dem Speichern. */
+function openLifeSections() {
+  try {
+    return LT().lifetimeSectionsFor(H.lifetimeOf(X.S.catalog, X.S.health), "entry");
+  } catch {
+    return [];
+  }
+}
+
+/** Nach dem Speichern: ausgefüllte Bereiche wandern in die Auswertung – Hinweis, wohin (sonst null). */
+function lifeMovedText(before) {
+  if (pageView() !== "entry") return null;
+  const now = openLifeSections();
+  const done = before.filter((x) => !now.includes(x));
+  if (!done.length) return null;
+  // Letzter offener Bereich ausgefüllt: Reiter verschwindet aus Erfassen → weiter zur Auswertung
+  if (!now.length) X.S.pageView = "analysis";
+  const LTm = LT();
+  const name = (x) => (x === "blood" ? "Blutgruppe" : x === "blood_group" ? "Weitere Blutgruppenmerkmale" : LTm.LIFETIME_CATEGORY_LABELS[x]);
+  return now.length ? `${done.map(name).join(", ")} steht jetzt unter „Auswerten“.` : "Once in a Lifetime ist vollständig – alles steht jetzt unter „Auswerten“.";
+}
+
 /** Unterreiter beim Tipp auf eine Gruppe: Labor öffnet den zuletzt gewählten (in Prime den ersten sichtbaren). */
 function groupTarget(g, subs) {
   const wanted = g === "lab" && subs.some(([v]) => v === X.S.healthLabSub) ? X.S.healthLabSub : subs[0][0];
@@ -67,8 +101,9 @@ function groupTarget(g, subs) {
 export function healthNav(active) {
   const group = healthGroupOf(active);
   // Erfassen | Auswerten (1.323.0, wie PC 1.0.385): nur Reiter der Ansicht (Labor-Verlauf, Arztbericht, Heart unter Auswerten)
-  const subs = primeSubList("health", group[2].filter(([v]) => viewHasTab("health", v)), active);
-  const groups = HEALTH_GROUPS.map(([g, l, list]) => [g, l, list.filter(([v]) => viewHasTab("health", v))]).filter(
+  const inView = (v) => viewHasTab("health", v) && (v !== "lifetime" || lifeShown());
+  const subs = primeSubList("health", group[2].filter(([v]) => inView(v)), active);
+  const groups = HEALTH_GROUPS.map(([g, l, list]) => [g, l, list.filter(([v]) => inView(v))]).filter(
     ([g, , list]) => list.length > 0 && (g !== "cycle" || group[0] === "cycle" || cycleVisible()),
   );
   return `<nav class="tabs" aria-label="Health">${primeTabList("health", groups, group[0]).map(
@@ -128,6 +163,8 @@ export function viewHealth() {
   const nav = healthNav;
   // Reiter der anderen Ansicht → erster Reiter dieser (Erfassen: Blutabnahmen, Auswerten: Laborverlauf)
   if (!viewHasTab("health", S.healthTab ?? "draws")) S.healthTab = pageView() === "analysis" ? "trend" : "draws";
+  // Once in a Lifetime (1.325.0): alles ausgefüllt → nur noch unter Auswerten; ohne Einträge nicht unter Auswerten
+  if (S.healthTab === "lifetime" && !S.lifeEdit && !lifeShown()) S.healthTab = pageView() === "analysis" ? "trend" : "draws";
   // Zyklus (seit 1.270.0 unter Health, wie PC 1.0.334)
   if (S.healthTab === "cycle") {
     return `${X.header("Health", { intro: "Zyklus: Periode und Blutung, Symptome und Befinden, Fruchtbarkeitszeichen, Vorhersage mit Auffälligkeiten, Labor mit Zyklustag und deine Werte je Zyklusphase." })}<main class="wrap">
@@ -423,8 +460,12 @@ function lifetimeTab({ draws }) {
   const val = (name) => LTm.findRecord(records, "blood_group", name)?.value ?? "";
   const lpa = LTm.latestLpa(draws);
   const editing = S.lifeEdit;
-  const groups = LTm.LIFETIME_CATEGORIES.map((c) => {
-    const list = records.filter((r) => r.category === c && !(c === "blood_group" && LTm.BLOOD_GROUP_FIXED.includes(r.name)));
+  // Erfassen: offene Bereiche, Auswerten: ausgefüllte (1.325.0, wie PC 1.0.387); ein gerade bearbeiteter bleibt
+  const view = pageView();
+  const sections = LTm.lifetimeSectionsFor(records, view);
+  const shows = (x) => sections.includes(x) || (x !== "blood" && editing?.draft.category === x);
+  const groups = LTm.LIFETIME_CATEGORIES.filter(shows).map((c) => {
+    const list = LTm.sectionRecords(records, c);
     const open = editing?.draft.category === c;
     return `<section class="card lifetime-group">
       <div class="wo-head"><h3>${esc(c === "blood_group" ? "Weitere Blutgruppenmerkmale" : LTm.LIFETIME_CATEGORY_LABELS[c])}</h3>
@@ -445,7 +486,11 @@ function lifetimeTab({ draws }) {
       ${open && !editing.draft.id ? lifeForm(editing.draft, editing.errors) : ""}
     </section>`;
   }).join("");
-  return `<section class="card">
+  const note = view === "entry"
+    ? (sections.length ? "Hier stehen nur die Bereiche, die noch offen sind. Jeder ausgefüllte Bereich steht unter „Auswerten“." : "Alles eingetragen – deine Angaben stehen unter „Auswerten“.")
+    : (sections.length ? "Deine ausgefüllten Bereiche. Offene Bereiche trägst du unter „Erfassen“ ein." : "Noch nichts eingetragen – das geht unter „Erfassen“.");
+  return `<p class="muted small">${esc(note)}</p>
+    ${shows("blood") ? `<section class="card">
       <h3>Blutgruppe ${summary ? `<span class="tag">${esc(summary)}</span>` : ""}</h3>
       <div class="blood-grid">
         ${bloodSelect(LTm.AB0_NAME, "Blutgruppe (AB0)", LTm.AB0_OPTIONS, val(LTm.AB0_NAME))}
@@ -453,7 +498,7 @@ function lifetimeTab({ draws }) {
         ${bloodSelect(LTm.KELL_NAME, "Kell-System", LTm.KELL_OPTIONS, val(LTm.KELL_NAME))}
       </div>
       <p class="muted small">${esc(LTm.KELL_HINT)}</p>
-    </section>
+    </section>` : ""}
     ${groups}
     <p class="muted small card__note">Angaben, die man meist nur einmal im Leben bestimmt. Die App bewertet nichts.</p>`;
 }
@@ -1104,13 +1149,19 @@ export const healthActions = {
     X.rerender();
   },
   "life-cancel": () => {
+    const before = X.S.lifeBefore ?? openLifeSections();
     X.S.lifeEdit = null;
+    X.S.lifeBefore = null;
+    const moved = lifeMovedText(before);
+    if (moved) X.toast(moved);
     X.rerender();
   },
   "life-save": async () => {
     const S = X.S;
     const ed = S.lifeEdit;
     try {
+      // offene Bereiche vor dem ersten Speichern (für den Hinweis beim Schließen des Formulars)
+      if (!S.lifeBefore) S.lifeBefore = openLifeSections();
       const id = H.saveLifetime(S.catalog, S.health, ed.draft, opts());
       await persist();
       // Sofort speichern (1.131.0): Formular bleibt offen und bearbeitet den gespeicherten Eintrag
@@ -1241,7 +1292,8 @@ export function healthChange(el) {
     return true;
   }
   if (el.dataset?.health === "blood") {
-    change(() => H.setBloodGroupField(S.catalog, S.health, el.dataset.name, el.value, opts()), "Gespeichert.");
+    const before = openLifeSections();
+    change(() => H.setBloodGroupField(S.catalog, S.health, el.dataset.name, el.value, opts()), () => lifeMovedText(before) ?? "Gespeichert.");
     return true;
   }
   if (el.dataset?.lab === "group" && S.labEdit) {

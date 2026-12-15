@@ -70,6 +70,10 @@ export function startSensor(weId, setId, onStart, { ask: askUser = true, mount =
       };
       window.addEventListener("devicemotion", run.handler);
       live = run;
+      // „Schütteln zum Widerrufen“ (iPhone, Meldung des Nutzers 16.12.2026): Stößt das Handy am
+      // Weight Stack, fragt iOS „Eingeben widerrufen“, solange ein Eingabefeld aktiv ist – das Fenster
+      // blockiert die Zählung. Darum während der Messung kein Feld aktiv lassen (1.325.0).
+      releaseFocus();
       void wakeLock(true);
       onStart?.();
       return new Promise((resolve) => {
@@ -82,6 +86,12 @@ export function startSensor(weId, setId, onStart, { ask: askUser = true, mount =
       });
     })
     .catch(() => "Der Zugriff auf den Bewegungssensor wurde nicht erlaubt.");
+}
+
+/** Aktives Eingabefeld verlassen (Tastatur zu, nichts mehr zum Widerrufen). */
+export function releaseFocus() {
+  const el = typeof document !== "undefined" ? document.activeElement : null;
+  if (el && el !== document.body && typeof el.blur === "function") el.blur();
 }
 
 /** Messung beenden; liefert den letzten Stand. */
