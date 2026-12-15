@@ -734,7 +734,7 @@ export function viewRecovery() {
         <button class="btn" data-act="vitals-new">ANS-Werte erfassen</button>
       </div>
       ${open ? `<p class="muted small">${open} ${open === 1 ? "Änderung" : "Änderungen"} noch nicht am PC · <button class="linkbtn" data-go="send">An den PC senden</button></p>` : ""}
-    </section>${sorenessAdviceCard(db, t)}${recSessionsHtml()}`;
+    </section>${sorenessAdviceCard(db, t)}`;
   const cards = [];
   // Recovery-Cockpit wie am PC (1.229.0, PC 1.0.251): „Erholung heute“ zeigt auch die Tagesaussage (vorher eigene
   // Karte „verdict“), dazu HRV, Ruhepuls, Schlaf, Selbsteinschätzung, Verlauf, Woche, Muskeln, nächste Einheit, Griffkraft
@@ -760,6 +760,8 @@ export function viewRecovery() {
   cards.push({ id: "vitals", node: vitalsCard(data) });
   if (logs.length) cards.push({ id: "list", node: recoveryListCard(logs, data) });
   out += arranged(db, "ui.recovery_layout", cards, "recovery");
+  // Anwendungen (Sauna, Kälte …) seit 1.310.0 unter dem Status, wie PC 1.0.372
+  out += recSessionsHtml();
   return `${out}</main>`;
 }
 

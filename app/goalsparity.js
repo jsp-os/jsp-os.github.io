@@ -133,6 +133,7 @@ function goalHtml(db, g, t) {
     <div class="goal-row__head"><span><strong>${esc(g.title)}</strong> <span class="muted small">· ${esc(subject)} · ${esc(T().TARGET_GOAL_KIND_LABELS[g.kind])}${g.archived ? " · archiviert" : ""}</span></span><button class="linkbtn small" data-act="tg-edit" data-arg="${esc(g.id)}">Bearbeiten</button></div>
     <div class="tg-track" role="progressbar" aria-label="${esc(`Fortschritt ${g.title}`)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct ?? 0}"><span class="tg-fill" style="width:${pct ?? 0}%"></span>${marks}</div>
     <p class="small">${facts}</p>
+    ${p.startStale && p.level !== null ? `<p class="small tg-stale">Der Startwert ${esc(fmt(p.start ?? 0))} liegt deutlich ${p.direction === "up" ? "über" : "unter"} deinem aktuellen Stand (${esc(fmt(Math.round(p.level * 10 ** dec) / 10 ** dec))}, Median der letzten 3 Werte) – deshalb bewegt sich der Fortschritt kaum. Unter „Bearbeiten“ kannst du den Ausgangswert anpassen oder leeren (dann gilt der letzte Wert vor Beginn).</p>` : ""}
     <ul class="tg-milestones small">${p.milestones
       .map((m) => `<li class="${m.reachedOn ? "is-reached" : ""}"><span>${m.isTarget ? "Ziel" : "Meilenstein"} ${esc(fmt(m.value))}</span><span>${m.reachedOn ? `erreicht ${esc(D.formatDate(m.reachedOn))}` : "offen"}</span></li>`)
       .join("")}</ul>
@@ -176,14 +177,14 @@ function suggestionList(db, goals, t) {
   for (const e of log) if (!e.isWarmup && e.exerciseCategory === "strength" && e.date >= since) count.set(e.exerciseId, (count.get(e.exerciseId) ?? 0) + 1);
   const topId = [...count.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
   const topLog = topId ? log.filter((e) => e.exerciseId === topId && e.date >= since) : [];
-  const best = D.trainingVolume.bestE1RM(topLog);
+  const level = D.goalSuggestions.recentE1RM(topLog);
   const measured = O.measurementsBetween(db, null, "1900-01-01", t);
   const latest = (id) => measured.filter((m) => m.metricId === id).at(-1)?.value ?? null;
   return D.goalSuggestions.goalSuggestions({
     today: t,
     mainGoals,
     latest,
-    topExercise: topId && best ? { id: topId, name: topLog[0]?.exerciseName ?? "Übung", e1rm: Math.round(best.value * 10) / 10 } : null,
+    topExercise: topId && level !== null ? { id: topId, name: topLog[0]?.exerciseName ?? "Übung", e1rm: level } : null,
     existing: goals,
   });
 }

@@ -32,18 +32,19 @@ const esc = (v) => X.esc(v);
 const L = () => D.lab;
 const LT = () => D.lifetime;
 
-// Reiter wie am PC (seit 1.0.334 gruppiert): Labor fasst Verlauf, Termine, Import, Parameter und
-// Arztbericht zusammen; die Kennungen der Unterreiter bleiben (Sprünge aus Suche und Longevity).
+// Reiter wie am PC (seit 1.0.334 gruppiert): Labor fasst Verlauf, Termine, Import und Parameter
+// zusammen; die Kennungen der Unterreiter bleiben (Sprünge aus Suche und Longevity). Arztbericht seit
+// 1.310.0 eigener Reiter (wie PC 1.0.372).
 const LAB_SUBS = [
   ["trend", "Verlauf"],
   ["appointments", "Termine"],
   ["import", "Import"],
   ["analytes", "Parameter"],
-  ["report", "Arztbericht"],
 ];
 export const HEALTH_GROUPS = [
   ["draws", "Blutabnahmen", [["draws", "Blutabnahmen"]]],
   ["lab", "Labor", LAB_SUBS],
+  ["report", "Arztbericht", [["report", "Arztbericht"]]],
   ["heart", "Heart", [["heart", "Heart"]]],
   ["microbiome", "Mikrobiom", [["microbiome", "Mikrobiom"]]],
   ["glucose", "Blutzucker", [["glucose", "Blutzucker"]]],

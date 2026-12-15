@@ -35,7 +35,7 @@ const HEALTH_TABS = [
   ["appointments", "Labor → Termine"],
   ["import", "Labor → Import"],
   ["analytes", "Labor → Parameter"],
-  ["report", "Labor → Arztbericht"],
+  ["report", "Arztbericht"],
   ["heart", "Heart"],
   ["microbiome", "Mikrobiom"],
   ["glucose", "Blutzucker"],

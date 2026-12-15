@@ -4180,6 +4180,16 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.310.0 (15.12.2026): Verbesserungen aus dem Prüfbericht (wie PC 1.0.372)
+
+- Overview: leere Karten zusammengefasst unter „N Karten noch ohne Daten“; eingeklappte Titel brechen um statt
+  abgeschnitten zu werden; bei einem Konto am Handy kein Hinweis „Stand der Daten vom PC“.
+- Quick Fill: Startwerte fragen einen nie erfassten Wert nicht nach (neues Konto: keine „20 Werte fehlen“).
+- Health: „Arztbericht“ als eigener Reiter. Recovery: Anwendungen (Sauna, Kälte …) unter dem Status.
+- Insights → Ziele: Hinweis, wenn der Startwert über dem aktuellen Stand liegt; 1RM-Vorschlag aus dem Median der
+  letzten 3 Einheiten. Gewichtstrend mit Ziellinie, Pausen-Diagramm mit Dauer je Balken, Mahlzeiten-Tagesverlauf
+  mit Hinweisen nur zum nächsten Training, Korrelation in Worten, Koffein unter 1 mg als „< 1“.
+
 ## Version 1.309.0 (14.12.2026): Magazin „Alles an einem Ort“ (wie PC 1.0.371)
 
 - iCoach.Me → Magazine: neues Heft „Alles an einem Ort – Jumyō Stark Prinzip“ (Titelbild

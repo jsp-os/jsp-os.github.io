@@ -86,7 +86,11 @@ export function viewHome() {
     ${date === today ? remindersCardHtml() : ""}
     ${date === today && c.pc ? setupCardHtml() : ""}
     ${cards}
-    <p class="muted small ov-source">Stand der Daten vom PC: ${fmtDateTime(c.exportedAt)} – plus alles, was du seitdem am Handy erfasst hast. Anordnung der Karten wie am PC (Overview → Übersicht anpassen).</p>
+    <p class="muted small ov-source">${
+      c.startpaket
+        ? "Konto am Handy – alle Daten liegen auf diesem Gerät. Anordnung der Karten unter Overview → Übersicht anpassen."
+        : `Stand der Daten vom PC: ${fmtDateTime(c.exportedAt)} – plus alles, was du seitdem am Handy erfasst hast. Anordnung der Karten wie am PC (Overview → Übersicht anpassen).`
+    }</p>
   </main>`;
 }
 

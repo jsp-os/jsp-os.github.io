@@ -1064,7 +1064,8 @@ function liveCards(data, week, widgets, isToday) {
                 decimals: 1,
                 label: "Körpergewicht der letzten 30 Tage",
                 trend: chart.filter((p) => p.average !== null).map((p) => ({ date: p.date, value: p.average })),
-              })}<ul class="legend"><li><span class="swatch" style="background:${COLOR.body}"></span>Messwert</li><li><span class="swatch" style="background:${COLOR.ink}"></span>Gewichtstrend (Mittel der letzten 7 Tage)</li></ul>`
+                target: goal?.weightKg ?? null,
+              })}<ul class="legend"><li><span class="swatch" style="background:${COLOR.body}"></span>Messwert</li><li><span class="swatch" style="background:${COLOR.ink}"></span>Gewichtstrend (Mittel der letzten 7 Tage)</li>${goal?.weightKg != null ? `<li><span class="swatch swatch--dashed"></span>Zielgewicht ${F(goal.weightKg, 1)} kg</li>` : ""}</ul>`
             : ""
         }`
       : missing("In den letzten 30 Tagen kein Gewicht erfasst.", "body", "Gewicht erfassen", "entry:weight"),
@@ -1276,7 +1277,13 @@ function overviewGridHtml(db, catalog, date, today, data, week, widgets, layout,
     console.error(e);
   }
   const cards = arrangeCards(db, D.OVERVIEW_LAYOUT_KEY, live);
-  return `<div class="ov-grid${todayHtml ? " ov-grid--reduced" : ""}">${todayHtml}${cards.map((c) => (c.empty && layout.emptyLast ? `<div class="overview-card--empty">${c.node}</div>` : c.node)).join("")}</div>`;
+  // Leere Karten zusammengefasst am Ende (1.310.0, wie PC 1.0.372): „N Karten noch ohne Daten“
+  const filled = layout.emptyLast ? cards.filter((c) => !c.empty) : cards;
+  const empty = layout.emptyLast ? cards.filter((c) => c.empty) : [];
+  const emptyHtml = empty.length
+    ? `<details class="card ov-empties"><summary>${empty.length === 1 ? "1 Karte" : `${empty.length} Karten`} noch ohne Daten</summary>${empty.map((c) => `<div class="overview-card--empty">${c.node}</div>`).join("")}</details>`
+    : "";
+  return `<div class="ov-grid${todayHtml ? " ov-grid--reduced" : ""}">${todayHtml}${filled.map((c) => c.node).join("")}${emptyHtml}</div>`;
 }
 
 const DAY_VIEW_KEY = "lifespan.dayTimelineView";

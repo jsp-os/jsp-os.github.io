@@ -394,6 +394,8 @@ input, textarea, select { font-size: max(16px, 1em); }
 
 .swatch { display: inline-block; width: 10px; height: 10px; flex: none; border-radius: 2px; }
 .swatch--marker { background: var(--fg); width: 3px; }
+/* Ziellinie (1.310.0) */
+.swatch--dashed { width: 16px; height: 2px; background: repeating-linear-gradient(90deg, var(--muted) 0 4px, transparent 4px 7px); }
 /* Geplante Mahlzeiten (1.102.0): hellgrau, mehrere durch einen dunkleren Strich getrennt */
 .goal-bar__fill--planned { flex: none; background: color-mix(in srgb, var(--muted) 20%, var(--surface)); }
 .goal-bar__fill--planned + .goal-bar__fill--planned { border-left: 2px solid var(--muted); }
@@ -530,6 +532,9 @@ button.water-glass:active { background: var(--c-sunken); border-color: var(--lin
 .card--recovery { border-top-color: #1E7A72; }
 .card--body { border-top-color: #A8415F; }
 .overview-card--empty { opacity: .72; }
+/* Leere Karten zusammengefasst (1.310.0) */
+.ov-empties > summary { cursor: pointer; font-weight: 650; }
+.ov-empties[open] > summary { margin-bottom: 10px; }
 .ov-source { margin: 14px 2px 0; }
 .linkbtn { background: none; border: 0; padding: 0; color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .card__subject { margin: 0; font-size: 1.1rem; font-weight: 600; }
@@ -2209,6 +2214,8 @@ html[data-theme="dark"] .muscle-map__hatch-line { stroke: #e8eef6; }
 .tg-milestones { list-style: none; margin: 6px 0 0; padding: 0; }
 .tg-milestones li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 2px 0; color: var(--muted); }
 .tg-milestones li.is-reached { color: inherit; }
+/* Startwert passt nicht zum aktuellen Stand (1.310.0, wie PC 1.0.372) */
+.tg-stale { margin: 6px 0 0; padding: 6px 10px; border-left: 3px solid var(--orange); background: var(--surface-2); border-radius: 6px; }
 .mg-list { display: grid; gap: 8px; margin: 8px 0 12px; }
 .mg-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
 .mg-item input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--orange); }
@@ -2447,6 +2454,9 @@ html[data-theme="dark"] .mtl-mark--water { background: #12324a; }
 .mtl-train-shift { display: flex; align-items: flex-start; gap: 8px; font-size: .85rem; }
 .mtl-train-shift input { flex: none; margin-top: 2px; }
 .mtl-hints { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+/* Hinweise zu späteren Trainings zusammengefasst (1.310.0) */
+.mtl-more-hints { margin: 0 0 8px; }
+.mtl-more-hints > summary { cursor: pointer; color: var(--muted); }
 .mtl-hint { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 8px; padding: 8px 10px; border-left: 3px solid var(--orange); border-radius: 10px; background: color-mix(in srgb, var(--orange) 12%, var(--surface)); }
 .mtl-hint > span:first-child { color: var(--orange-text); }
 .mtl-hint .btn { grid-column: 2; justify-self: start; }
@@ -2674,7 +2684,8 @@ button.sum-card__more { display: inline-flex; align-items: center; gap: 4px; mar
 .ov-grid--reduced .ov-card--row:not([open]) { padding-top: 12px; padding-bottom: 12px; }
 /* Zeilen einzeilig: Titel links (gekürzt), Kennzahl rechts; ⓘ erst im aufgeklappten Zustand */
 .ov-grid--reduced .ov-card--row:not([open]) > summary { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
-.ov-grid--reduced .ov-card--row:not([open]) > summary h3 { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Titel umbrechen statt abschneiden („MUSKEL-KÖRPERK…“, 1.310.0) */
+.ov-grid--reduced .ov-card--row:not([open]) > summary h3 { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; hyphens: auto; font-size: 1.1rem; line-height: 1.2; }
 .ov-grid--reduced .ov-card--row:not([open]) > summary .tag { flex: none; }
 .ov-grid--reduced .ov-card--row:not([open]) .card-info__btn { display: none; }
 

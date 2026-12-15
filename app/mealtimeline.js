@@ -713,15 +713,23 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
       return `<div class="mtl-train mtl-train--activity" style="top:${top.toFixed(1)}px;height:${hh.toFixed(1)}px;left:${ACT_LEFT}px;width:${ACT_W}px" aria-label="${esc(tip)}"></div><span class="mtl-train-label mtl-train-label--activity" style="top:${ly.toFixed(1)}px;left:${ACT_LEFT + 2}px;width:${ACT_W - 4}px" data-mtl-info="${esc(`${a.title} · ${clockOf(a.from)}–${clockOf(a.to)}`)}" aria-label="${esc(tip)}">👣<small>${clockOf(a.from)}</small></span>`;
     })
     .join("");
+  // Nur die Hinweise zum nächsten Training offen, die übrigen zusammengefasst (1.310.0, wie PC 1.0.372)
+  const hintLi = (h) => {
+    const b = shown.find((x) => x.key === h.barKey);
+    const name = h.type === "pre" ? "Pre-Workout" : "Post-Workout";
+    return `<li class="mtl-hint"><span aria-hidden="true">⚠</span><span class="small"><b>${esc(b?.title ?? "")} ${b ? clockOf(b.from) : ""}:</b> ${esc(h.text)}</span><button class="btn sm" data-act="mtl-hint" data-arg="${Math.round(h.minute)}|${esc(name)}">＋ ${esc(name)}</button>${b ? `<button class="btn sm ghost mtl-hint__close" data-act="mtl-hint-off" data-arg="${esc(b.key)}|${h.type}" aria-label="${esc(name)}-Hinweis zu ${esc(b.title)} ausblenden" title="${esc(name)}-Hinweis zu diesem Training ausblenden (beim nächsten Training wieder)">✕</button>` : ""}</li>`;
+  };
+  const fromOf = (key) => shown.find((x) => x.key === key)?.from ?? 0;
+  const sortedHints = [...hints].sort((a, b) => fromOf(a.barKey) - fromOf(b.barKey));
+  const firstKey = sortedHints[0]?.barKey;
+  const laterHints = sortedHints.filter((h) => h.barKey !== firstKey);
   const hintsHtml =
     hintText && hints.length
-      ? `<ul class="mtl-hints">${hints
-          .map((h) => {
-            const b = shown.find((x) => x.key === h.barKey);
-            const name = h.type === "pre" ? "Pre-Workout" : "Post-Workout";
-            return `<li class="mtl-hint"><span aria-hidden="true">⚠</span><span class="small"><b>${esc(b?.title ?? "")} ${b ? clockOf(b.from) : ""}:</b> ${esc(h.text)}</span><button class="btn sm" data-act="mtl-hint" data-arg="${Math.round(h.minute)}|${esc(name)}">＋ ${esc(name)}</button>${b ? `<button class="btn sm ghost mtl-hint__close" data-act="mtl-hint-off" data-arg="${esc(b.key)}|${h.type}" aria-label="${esc(name)}-Hinweis zu ${esc(b.title)} ausblenden" title="${esc(name)}-Hinweis zu diesem Training ausblenden (beim nächsten Training wieder)">✕</button>` : ""}</li>`;
-          })
-          .join("")}</ul>`
+      ? `<ul class="mtl-hints">${sortedHints.filter((h) => h.barKey === firstKey).map(hintLi).join("")}</ul>${
+          laterHints.length
+            ? `<details class="mtl-more-hints"><summary class="small">${laterHints.length === 1 ? "1 weiterer Hinweis" : `${laterHints.length} weitere Hinweise`} zu späteren Trainings</summary><ul class="mtl-hints">${laterHints.map(hintLi).join("")}</ul></details>`
+            : ""
+        }`
       : "";
   let editHtml = "";
   if (te && editBar?.plan) {

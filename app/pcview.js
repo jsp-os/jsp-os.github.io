@@ -59,7 +59,7 @@ export function dayGoalHtml({ totals, goal, stepKcal = null, expenditure = null,
   if (energy) {
     const balance =
       energy.balance.kind === "deficit"
-        ? `<span class="balance balance--deficit">Defizit: noch ${esc(D.formatKcal(energy.balance.kcal))} offen</span>`
+        ? `<span class="balance balance--deficit">noch ${esc(D.formatKcal(energy.balance.kcal))} bis zum Ziel</span>`
         : energy.balance.kind === "surplus"
           ? `<span class="balance balance--surplus">Überschuss: ${esc(D.formatKcal(energy.balance.kcal))} über dem Ziel</span>`
           : `<span class="balance balance--exact">Kalorienziel genau erreicht</span>`;
@@ -219,14 +219,15 @@ export function barTrendSvg(data, { color = COLOR.training, format = (v) => D.fo
 }
 
 /** Linie über Datumswerte wie `TrendChart.tsx` (optional Mittel-/Trendlinie). */
-export function trendSvg(points, { color = COLOR.body, decimals = 1, height = 160, label = "", trend = null, from = null, to = null, domain = null } = {}) {
+export function trendSvg(points, { color = COLOR.body, decimals = 1, height = 160, label = "", trend = null, from = null, to = null, domain = null, target = null } = {}) {
   if (!points.length) return "";
   const W = 340;
   const H = height;
   const R = 8;
   const T = 10;
   const B = 22;
-  const all = [...points.map((p) => p.value), ...(trend ?? []).map((p) => p.value)];
+  // Ziellinie (1.310.0, wie PC 1.0.372): gestrichelt, geht in die Achse ein
+  const all = [...points.map((p) => p.value), ...(trend ?? []).map((p) => p.value), ...(target !== null && Number.isFinite(target) ? [target] : [])];
   // Feste Achse (z. B. Skala 1–10) wie TrendChart `domain`
   let lo = domain ? domain[0] : Math.min(...all);
   let hi = domain ? domain[1] : Math.max(...all);
@@ -254,6 +255,7 @@ export function trendSvg(points, { color = COLOR.body, decimals = 1, height = 16
   const line = (list) => list.map((p) => `${x(p.date).toFixed(1)},${y(p.value).toFixed(1)}`).join(" ");
   return `<svg class="pc-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
     ${ticks.map((v, i) => `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="grid"/><text x="${L - 4}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${esc(tickLabels[i])}</text>`).join("")}
+    ${target !== null && Number.isFinite(target) ? `<line x1="${L}" x2="${W - R}" y1="${y(target).toFixed(1)}" y2="${y(target).toFixed(1)}" stroke="${COLOR.ink}" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="5 4"/>` : ""}
     ${trend && trend.length > 1 ? `<polyline points="${line(trend)}" fill="none" stroke="${COLOR.ink}" stroke-width="2.5" stroke-linejoin="round"/>` : ""}
     <polyline points="${line(points)}" fill="none" stroke="${color}" stroke-width="${trend ? 1.4 : 2}" stroke-linejoin="round" ${trend ? 'stroke-opacity=".7"' : ""}/>
     ${points.length > 90 ? "" : points.map((p) => `<circle cx="${x(p.date).toFixed(1)}" cy="${y(p.value).toFixed(1)}" r="2.4" fill="${color}"><title>${esc(D.formatDate(p.date))}: ${esc(D.formatNumber(p.value, decimals))}</title></circle>`).join("")}

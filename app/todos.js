@@ -489,7 +489,7 @@ function scheduleCard(date) {
     : "";
   return `<section class="card schedule">
     <button class="lab-group__toggle" data-act="sched-open" aria-expanded="${open}"><strong>${mode === "week" ? "Wochenübersicht" : "Monatsübersicht"}</strong><span class="muted small">${open ? "▴" : "▾"}</span></button>
-    <p class="muted small">${c.trainings} Training · ${c.todosOpen} von ${c.todos} To-dos offen · ${c.alarms} Alarme · ${c.notes} Hinweise${holidays.size ? ` · ${holidays.size} ${holidays.size === 1 ? "Feiertag" : "Feiertage"}` : ""}</p>
+    <p class="muted small">${c.trainings} Training · ${c.todosOpen} von ${c.todos} To-dos offen · ${c.alarms} ${c.alarms === 1 ? "Alarm" : "Alarme"} · ${c.notes} ${c.notes === 1 ? "Hinweis" : "Hinweise"}${holidays.size ? ` · ${holidays.size} ${holidays.size === 1 ? "Feiertag" : "Feiertage"}` : ""}</p>
     ${body}
   </section>`;
 }

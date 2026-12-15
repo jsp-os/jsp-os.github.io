@@ -299,7 +299,7 @@ function scatterCard(range) {
     "Schlafdauer und HRV",
     nights(sc.points.length),
     `${svg(Wd, H, "Punktwolke Schlafdauer gegen HRV je Nacht", body)}
-    <p class="muted small">${esc(sc.r !== null ? `r = ${F(sc.r, 2)} aus ${nights(sc.points.length)}.` : `Für eine Kennzahl des Zusammenhangs braucht es mindestens ${sc.minPairs} Nächte mit beiden Werten (bisher ${sc.points.length}).`)}</p>
+    <p class="muted small">${esc(sc.r !== null ? `${D.insights.correlationWords(sc.r)} (r = ${F(sc.r, 2)} aus ${nights(sc.points.length)}).` : `Für eine Kennzahl des Zusammenhangs braucht es mindestens ${sc.minPairs} Nächte mit beiden Werten (bisher ${sc.points.length}).`)}</p>
     ${info(
       "Jeder Punkt ist eine Nacht: rechts = länger geschlafen, oben = höhere mittlere HRV (RMSSD aus Nightly Recharge). Antippen eines Punkts zeigt Datum und Werte. Ab 10 Nächten erscheinen eine Ausgleichsgerade und der Korrelationskoeffizient r.",
       "r liegt zwischen −1 und +1: nahe +1 = längere Nächte gingen bei dir mit höherer HRV einher, nahe 0 = kein erkennbarer Zusammenhang. Das ist eine Beobachtung in deinen Daten, kein Nachweis einer Ursache – HRV hängt auch von Training, Alkohol, Krankheit und Stress ab.",

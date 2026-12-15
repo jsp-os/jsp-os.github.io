@@ -15699,6 +15699,7 @@ __export(insights_exports, {
   MIN_PAIRS: () => MIN_PAIRS,
   MIN_WEEK_VALUES: () => MIN_WEEK_VALUES,
   afterTrainingComparison: () => afterTrainingComparison,
+  correlationWords: () => correlationWords,
   describeAssociation: () => describeAssociation,
   metricSeries: () => metricSeries,
   pairByDate: () => pairByDate,
@@ -15772,6 +15773,12 @@ function pearson(xs, ys) {
   }
   if (sxx === 0 || syy === 0) return null;
   return sxy / Math.sqrt(sxx * syy);
+}
+function correlationWords(r2) {
+  const a2 = Math.abs(r2);
+  if (a2 < 0.1) return "Kein erkennbarer Zusammenhang";
+  const strength = a2 < 0.3 ? "Schwacher" : a2 < 0.5 ? "Mittlerer" : "Deutlicher";
+  return `${strength} ${r2 > 0 ? "gleichl\xE4ufiger" : "gegenl\xE4ufiger"} Zusammenhang`;
 }
 function pairByDate(x, y, lagDays = 0) {
   const xs = new Map(x.map((p) => [p.date, p.value]));
@@ -16586,6 +16593,7 @@ function fallAsleepClock(bedTime, latencyMin) {
   return formatClock2(bed + latency);
 }
 function formatMg(mg) {
+  if (mg > 0 && mg < 1) return "< 1";
   return mg < 10 ? formatNumber(mg, 1) : formatNumber(mg, 0);
 }
 var CAFFEINE_SETTINGS_KEY = "ui.caffeine";
@@ -17542,12 +17550,12 @@ function weekGoalsFromInput(input) {
     }
     return n3;
   };
-  const sleepText = (input.sleepHours ?? "").trim();
+  const sleepText2 = (input.sleepHours ?? "").trim();
   let sleepMin = null;
-  if (sleepText !== "") {
-    const hours = Number(sleepText.replace(",", "."));
+  if (sleepText2 !== "") {
+    const hours = Number(sleepText2.replace(",", "."));
     const min2 = Math.round(hours * 60);
-    if (!/^\d+([.,]\d{1,2})?$/.test(sleepText) || min2 < WEEK_SLEEP_MIN_MIN || min2 > WEEK_SLEEP_MAX_MIN) {
+    if (!/^\d+([.,]\d{1,2})?$/.test(sleepText2) || min2 < WEEK_SLEEP_MIN_MIN || min2 > WEEK_SLEEP_MAX_MIN) {
       errors.sleepHours = `Bitte Stunden von ${WEEK_SLEEP_MIN_MIN / 60} bis ${WEEK_SLEEP_MAX_MIN / 60} angeben, z. B. 7,5.`;
     } else sleepMin = min2;
   }
@@ -27060,10 +27068,10 @@ function nextHrtDoses(entries) {
     for (let i = 1; i < dates.length; i++) gaps.push(isoDiff(dates[i - 1], dates[i]));
     const recent = gaps.slice(-HRT_INTERVAL_SAMPLES).sort((a2, b) => a2 - b);
     const mid = Math.floor(recent.length / 2);
-    const median7 = recent.length % 2 === 1 ? recent[mid] : Math.round((recent[mid - 1] + recent[mid]) / 2);
-    if (median7 < 1) continue;
+    const median8 = recent.length % 2 === 1 ? recent[mid] : Math.round((recent[mid - 1] + recent[mid]) / 2);
+    if (median8 < 1) continue;
     const last = dates[dates.length - 1];
-    out.push({ hormone: g2.hormone, last, intervalDays: median7, next: shiftDays(last, median7) });
+    out.push({ hormone: g2.hormone, last, intervalDays: median8, next: shiftDays(last, median8) });
   }
   return out.sort((a2, b) => a2.next.localeCompare(b.next) || a2.hormone.localeCompare(b.hormone));
 }
@@ -33513,7 +33521,8 @@ function defaultRule(metricId) {
     metricId,
     withMeasurement: DEFAULT_WITH_MEASUREMENT.has(metricId),
     rhythm: start?.rhythm ?? "off",
-    ...start ? { time: start.time } : {}
+    ...start ? { time: start.time } : {},
+    preset: true
   };
 }
 function parseFillRules(raw) {
@@ -33555,7 +33564,8 @@ function serializeFillRules(rules, sleep2 = DEFAULT_SLEEP_RULE, grip = DEFAULT_G
 }
 var DEFAULT_GRIP_RULE = {
   rhythm: "biweekly",
-  time: DEFAULT_FILL_TIME
+  time: DEFAULT_FILL_TIME,
+  preset: true
 };
 var GRIP_SKIP_ID = "grip";
 var GRIP_MIN_KG = 1;
@@ -33585,6 +33595,7 @@ function missingGrip(input) {
   const skipped = input.skips.filter((s) => s.kind === "due" && s.metricId === GRIP_SKIP_ID).map((s) => s.date);
   const refs = [last?.date ?? null, ...skipped].filter((d) => d !== null);
   const ref2 = refs.length ? refs.reduce((a2, b) => a2 > b ? a2 : b) : null;
+  if (ref2 === null && rule.preset) return null;
   if (ref2 !== null && dayNumber3(today) - dayNumber3(ref2) < RHYTHM_DAYS[rule.rhythm]) return null;
   return {
     date: today,
@@ -33621,7 +33632,8 @@ var SLEEP_FILL_FIELDS = [
 ];
 var DEFAULT_SLEEP_RULE = {
   night: true,
-  fields: ["quality"]
+  fields: ["quality"],
+  preset: true
 };
 function parseSleepRule(raw) {
   if (!raw) return DEFAULT_SLEEP_RULE;
@@ -33646,6 +33658,7 @@ function missingSleep(input) {
   const ok = (m) => !skipped.has(`${sleepSkipId(m)}|${m.date}`);
   const todayLog = input.sleep.find((l) => l.date === input.today);
   const out = [];
+  if (input.rule.preset && input.sleep.length === 0) return out;
   if (!todayLog && input.rule.night) {
     const night = { kind: "night", date: input.today };
     if (ok(night)) out.push(night);
@@ -33777,6 +33790,7 @@ function missingValues(input) {
     const skippedAt = dueSkipped.get(metric.id) ?? null;
     const refs = [lastOne?.date ?? null, skippedAt].filter((d) => d !== null);
     const ref2 = refs.length ? refs.reduce((a2, b) => a2 > b ? a2 : b) : null;
+    if (ref2 === null && rule.preset) continue;
     if (ref2 === null || dayNumber3(today) - dayNumber3(ref2) >= days3) {
       out.push({ ...base, date: today, reason: "due", rhythm: rule.rhythm });
     }
@@ -33866,7 +33880,7 @@ var DAY_FILL_VALUES = [
 ];
 var DAY_FILL_KEYS = DAY_FILL_VALUES.map((d) => d.key);
 var defaultDayRules = () => Object.fromEntries(
-  DAY_FILL_VALUES.map((d) => [d.key, { rhythm: d.rhythm, time: d.time }])
+  DAY_FILL_VALUES.map((d) => [d.key, { rhythm: d.rhythm, time: d.time, preset: true }])
 );
 function parseDayRules(raw) {
   const out = defaultDayRules();
@@ -33904,6 +33918,7 @@ function missingDayValues(input) {
     const skipped = input.skips.filter((s) => s.kind === "due" && s.metricId === daySkipId(def.key) && s.date <= input.today).map((s) => s.date);
     const refs = [last, ...skipped].filter((d) => d !== null && d <= input.today);
     const ref2 = refs.length ? refs.reduce((a2, b) => a2 > b ? a2 : b) : null;
+    if (ref2 === null && rule.preset) continue;
     if (ref2 !== null && dayNumber4(input.today) - dayNumber4(ref2) < RHYTHM_DAYS[rule.rhythm])
       continue;
     const short = rule.rhythm === "daily" || rule.rhythm === "every2";
@@ -34416,9 +34431,9 @@ function wakeAdvice(input, inside) {
       basis: `${times.length} von ${ADVICE_DAYS} N\xE4chten erfasst (mind. ${MIN_DAYS})`
     };
   }
-  const median7 = times[Math.floor(times.length / 2)];
-  const off = times.filter((t) => Math.abs(t - median7) > LIMITS.wakeDeviationMin).length;
-  const clock9 = `${String(Math.floor(median7 / 60)).padStart(2, "0")}:${String(median7 % 60).padStart(2, "0")}`;
+  const median8 = times[Math.floor(times.length / 2)];
+  const off = times.filter((t) => Math.abs(t - median8) > LIMITS.wakeDeviationMin).length;
+  const clock9 = `${String(Math.floor(median8 / 60)).padStart(2, "0")}:${String(median8 % 60).padStart(2, "0")}`;
   const basis = `\xFCbliche Aufstehzeit ${clock9} Uhr, an ${days2(off)} mehr als 60 Min. abweichend (${times.length} N\xE4chte)`;
   if (off > 0) {
     return {
@@ -34918,6 +34933,8 @@ function withoutConfirmed(issues, confirmed) {
 var targetGoals_exports = {};
 __export(targetGoals_exports, {
   AUTO_SHARES: () => AUTO_SHARES,
+  STALE_LEVEL_POINTS: () => STALE_LEVEL_POINTS,
+  STALE_START_SHARE: () => STALE_START_SHARE,
   TARGET_GOAL_KIND_LABELS: () => TARGET_GOAL_KIND_LABELS,
   exerciseSeries: () => exerciseSeries,
   goalProgress: () => goalProgress2,
@@ -34968,6 +34985,13 @@ function milestoneValues(start, target, own, decimals = 1) {
   const sorted = [...new Set(inner)].sort((a2, b) => target >= start ? a2 - b : b - a2);
   return [...sorted, target];
 }
+var STALE_LEVEL_POINTS = 3;
+var STALE_START_SHARE = 0.05;
+function median(xs) {
+  const s = [...xs].sort((a2, b) => a2 - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
 function goalProgress2(goal, series2, today, decimals = 1) {
   const before = series2.filter((p) => p.date <= goal.startDate);
   const after = series2.filter((p) => p.date >= goal.startDate);
@@ -34994,6 +35018,9 @@ function goalProgress2(goal, series2, today, decimals = 1) {
     isTarget: i === all.length - 1
   }));
   const reachedOn = milestones[milestones.length - 1]?.reachedOn ?? null;
+  const recent = (after.length ? after : before).slice(-STALE_LEVEL_POINTS).map((p) => p.value);
+  const level = recent.length ? median(recent) : null;
+  const startStale = startSource === "saved" && start !== null && start !== 0 && level !== null && !reachedOn && (direction === "up" ? level < start * (1 - STALE_START_SHARE) : level > start * (1 + STALE_START_SHARE));
   let share2 = null;
   if (start !== null && best) {
     share2 = target === start ? 1 : Math.min(1, Math.max(0, (best.value - start) / (target - start)));
@@ -35010,6 +35037,8 @@ function goalProgress2(goal, series2, today, decimals = 1) {
     share: share2,
     milestones,
     reachedOn,
+    level,
+    startStale,
     points: after,
     remaining,
     perWeekNeeded,
@@ -35022,12 +35051,22 @@ var goalSuggestions_exports = {};
 __export(goalSuggestions_exports, {
   BODY_FAT_ID: () => BODY_FAT_ID,
   HRV_ID: () => HRV_ID,
+  LEVEL_SESSIONS: () => LEVEL_SESSIONS,
   MUSCLE_MASS_ID: () => MUSCLE_MASS_ID,
   SUGGEST_WEEKS: () => SUGGEST_WEEKS,
   VO2MAX_ID: () => VO2MAX_ID,
-  goalSuggestions: () => goalSuggestions
+  goalSuggestions: () => goalSuggestions,
+  recentE1RM: () => recentE1RM
 });
 var SUGGEST_WEEKS = 12;
+var LEVEL_SESSIONS = 3;
+function recentE1RM(log) {
+  const pts = e1rmBySession(log).sort((a2, b) => a2.date.localeCompare(b.date)).slice(-LEVEL_SESSIONS).map((p) => p.value).sort((a2, b) => a2 - b);
+  if (!pts.length) return null;
+  const m = Math.floor(pts.length / 2);
+  const v = pts.length % 2 ? pts[m] : (pts[m - 1] + pts[m]) / 2;
+  return Math.round(v * 10) / 10;
+}
 var BODY_FAT_ID = "00000000-0000-7000-8000-000000000002";
 var MUSCLE_MASS_ID = "00000000-0000-7000-8000-000000000003";
 var VO2MAX_ID = "00000000-0000-7000-8000-000000000016";
@@ -36768,10 +36807,10 @@ var RESTING_HR_NORMS = {
     ]
   }
 };
-var hrv = (ageMin, ageMax, p2, median7, p98) => {
-  const lo = (Math.log(median7) - Math.log(p2)) / 2.0537;
-  const hi = (Math.log(p98) - Math.log(median7)) / 2.0537;
-  const at = (z2) => Math.exp(Math.log(median7) + z2 * (z2 < 0 ? lo : hi));
+var hrv = (ageMin, ageMax, p2, median8, p98) => {
+  const lo = (Math.log(median8) - Math.log(p2)) / 2.0537;
+  const hi = (Math.log(p98) - Math.log(median8)) / 2.0537;
+  const at = (z2) => Math.exp(Math.log(median8) + z2 * (z2 < 0 ? lo : hi));
   const z = [-1.6449, -1.2816, -0.6745, 0, 0.6745, 1.2816, 1.6449];
   const values = z.map((x) => Math.round(at(x) * 10) / 10);
   return {
@@ -36893,8 +36932,8 @@ function assess(table2, sex, age, value3) {
   if (!band2) return null;
   const { percentile, clamped } = percentileOf(band2.points, value3);
   const betterThan = table2.higherIsBetter ? percentile : 100 - percentile;
-  const median7 = band2.points.find(([p]) => p === 50)?.[1] ?? NaN;
-  return { percentile, betterThan, level: levelOfRank(betterThan), band: band2, median: median7, clamped };
+  const median8 = band2.points.find(([p]) => p === 50)?.[1] ?? NaN;
+  return { percentile, betterThan, level: levelOfRank(betterThan), band: band2, median: median8, clamped };
 }
 function rankText(result, sex) {
   const group = `${sex === "male" ? "der M\xE4nner" : "der Frauen"} ${bandLabel(result.band)}`;
@@ -48362,7 +48401,7 @@ function needBlock(l, d) {
   const p = l.page;
   p.rect(M6, top, CONTENT_W3, h, { fill: tint3(NAVY5, 0.94), radius: 6 });
   p.text(M6 + 12, top + 18, `${n3.label} und Tagessumme`, { size: 10.5, bold: true, color: INK5 });
-  const status = n3.diff > 0 ? `Defizit: noch ${formatKcal(n3.diff)} offen` : n3.diff < 0 ? `\xDCberschuss: ${formatKcal(-n3.diff)} \xFCber dem Bedarf` : "Bedarf genau erreicht";
+  const status = n3.diff > 0 ? `noch ${formatKcal(n3.diff)} bis zum Bedarf` : n3.diff < 0 ? `\xDCberschuss: ${formatKcal(-n3.diff)} \xFCber dem Bedarf` : "Bedarf genau erreicht";
   const statusColor = n3.diff < 0 ? ACCENT2 : NAVY5;
   const sw = textWidth(status, 8.5, true) + 16;
   p.rect(M6 + CONTENT_W3 - 12 - sw, top + 7, sw, 16, { fill: tint3(statusColor, 0.85), radius: 8 });
@@ -50291,7 +50330,7 @@ var APP_FAQ = [
     area: "Health",
     device: "pc",
     question: "Was ist der Arztbericht?",
-    answer: "Unter Health \u2192 Labor \u2192 Arztbericht einen Zeitraum w\xE4hlen, die Vorschau pr\xFCfen und als PDF speichern. Das PDF liegt unter Dokumente\\LIFESPAN OS\\Export\\Berichte.",
+    answer: "Unter Health \u2192 Arztbericht einen Zeitraum w\xE4hlen, die Vorschau pr\xFCfen und als PDF speichern. Das PDF liegt unter Dokumente\\LIFESPAN OS\\Export\\Berichte.",
     keywords: ["arztbericht", "bericht", "arzt", "pdf", "ausdrucken"]
   },
   {
@@ -51204,7 +51243,7 @@ __export(normalRange_exports, {
   NORMAL_RUN: () => NORMAL_RUN,
   NORM_REFERENCES: () => NORM_REFERENCES,
   bmiWeightRange: () => bmiWeightRange,
-  median: () => median,
+  median: () => median2,
   normalRange: () => normalRange,
   positionOf: () => positionOf,
   sampleSd: () => sampleSd2
@@ -51212,7 +51251,7 @@ __export(normalRange_exports, {
 var NORMAL_DAYS = 60;
 var NORMAL_MIN_N = 10;
 var NORMAL_RUN = 3;
-function median(values) {
+function median2(values) {
   const s = [...values].sort((a2, b) => a2 - b);
   const m = Math.floor(s.length / 2);
   return s.length % 2 === 1 ? s[m] : (s[m - 1] + s[m]) / 2;
@@ -51240,7 +51279,7 @@ function normalRange(points2, today, days3 = NORMAL_DAYS) {
   const same3 = sameCondition(window2, condition);
   if (same3.length < NORMAL_MIN_N) return null;
   const values = same3.map((p) => p.value);
-  const med2 = median(values);
+  const med2 = median2(values);
   const sd3 = sampleSd2(values);
   const low3 = med2 - sd3;
   const high = med2 + sd3;
@@ -51316,7 +51355,7 @@ var minuteOf3 = (t) => {
   const [h, m] = t.split(":").map(Number);
   return (h ?? 0) * 60 + (m ?? 0);
 };
-function median2(values) {
+function median3(values) {
   if (!values.length) return null;
   const s = [...values].sort((a2, b) => a2 - b);
   const mid = Math.floor(s.length / 2);
@@ -51328,7 +51367,7 @@ var clock6 = (min2) => {
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 };
 function lateTraining(workouts, sleep2) {
-  const usualBed = median2(sleep2.map((s) => bedMinute2(s.bedTime)));
+  const usualBed = median3(sleep2.map((s) => bedMinute2(s.bedTime)));
   const byWake = new Map(sleep2.map((s) => [s.date, s]));
   const late = [];
   const early = [];
@@ -52978,10 +53017,10 @@ function restStats(log, today, weeks = 4) {
   }
   rests.sort((a2, b) => a2 - b);
   const m = Math.floor(rests.length / 2);
-  const median7 = rests.length === 0 ? null : rests.length % 2 === 1 ? rests[m] : (rests[m - 1] + rests[m]) / 2;
+  const median8 = rests.length === 0 ? null : rests.length % 2 === 1 ? rests[m] : (rests[m - 1] + rests[m]) / 2;
   return {
     n: rests.length,
-    medianSeconds: median7 === null ? null : Math.round(median7),
+    medianSeconds: median8 === null ? null : Math.round(median8),
     sessions: sessions2.size
   };
 }
@@ -57666,7 +57705,7 @@ var ISOLATION2 = new Set(
 );
 var clock7 = (sec2) => `${Math.floor(sec2 / 60)}:${String(Math.round(sec2 % 60)).padStart(2, "0")} min`;
 var diffDays = (a2, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a2}T12:00:00Z`)) / 864e5);
-var median3 = (xs) => {
+var median4 = (xs) => {
   if (!xs.length) return null;
   const s = [...xs].sort((a2, b) => a2 - b);
   const m = Math.floor(s.length / 2);
@@ -57732,7 +57771,7 @@ function restHits(m) {
       if (!pattern || !kinds.has(pattern)) continue;
       const timed = e.sessions.map(restPairs).filter((p) => p.length > 0);
       if (timed.length < A.restSessions) continue;
-      const med2 = median3(
+      const med2 = median4(
         timed.slice(0, A.restSessions).flat().map((p) => p.sec)
       );
       if (med2 !== null && med2 < limit) items.push(`${e.name}: Median ${clock7(med2)}`);
@@ -58170,7 +58209,7 @@ function loadHits(m, stalled, returning) {
       m.out.push(
         hit(
           r5,
-          `Ein Schwerpunktmuskel aus dem Trainingsprofil stagniert, bei im Mittel ${F2(sleep2.hours, 1)} h Schlaf in den letzten ${A.sleepDays} Tagen.`,
+          `Ein Schwerpunktmuskel aus dem Trainingsprofil stagniert, bei im Mittel ${sleepText(sleep2.hours)} Schlaf in den letzten ${A.sleepDays} Tagen.`,
           items
         )
       );
@@ -58179,7 +58218,7 @@ function loadHits(m, stalled, returning) {
   if (rd && stalled.length >= A.deloadExercises) {
     const signs = [];
     if (sleep2 && sleep2.hours < A.sleepHours)
-      signs.push(`Schlaf im Mittel ${F2(sleep2.hours, 1)} h in den letzten ${A.sleepDays} Tagen`);
+      signs.push(`Schlaf im Mittel ${sleepText(sleep2.hours)} in den letzten ${A.sleepDays} Tagen`);
     const limits = c.inp.profile.limitations.filter((l) => limitationActive(l, m.today));
     if (limits.length)
       signs.push(`Einschr\xE4nkung im Trainingsprofil: ${limits.map((l) => l.region).join(", ")}`);
@@ -58192,12 +58231,13 @@ function loadHits(m, stalled, returning) {
       m.out.push(
         hit(
           rd,
-          `${stalled.length} \xDCbungen ohne Steigerung in den letzten ${A.stallSessions} Einheiten und dazu: ${signs.join("; ")}.`,
+          `${stalled.length} \xDCbungen ohne Steigerung in den letzten ${A.stallSessions} Einheiten und dazu: ${signs.join("; ")}. Diese Regel z\xE4hlt Stagnation zusammen mit Schlaf, Einschr\xE4nkung oder Schmerz \u2013 die vier Messwerte unter \u201EErm\xFCdung in vier Messwerten\u201C (RPE, HRV, Griffkraft, Schlaf der letzten 7 Tage) k\xF6nnen dabei unauff\xE4llig sein.`,
           stalled.map((s) => s.name)
         )
       );
   }
 }
+var sleepText = (hours) => formatDuration(hours * 60);
 var recentPain = (m, days3) => {
   const from = shiftDays(m.today, -(days3 - 1));
   return (m.c.inp.pain ?? []).filter((p) => p.date >= from && p.date <= m.today);
@@ -58320,7 +58360,7 @@ function fatLossHits(m, stalled, blocks) {
     m.out.push(
       hit(
         r4,
-        `${why}; Schlaf im Mittel ${F2(sleep2.hours, 1)} h in den letzten ${A.dietSleepDays} Tagen (${sleep2.n} N\xE4chte).`
+        `${why}; Schlaf im Mittel ${sleepText(sleep2.hours)} in den letzten ${A.dietSleepDays} Tagen (${sleep2.n} N\xE4chte).`
       )
     );
   const weekly = completeWeeks(m.today, A.stallWeeks + 1).map((w) => {
@@ -58968,7 +59008,7 @@ function intensityHits(c) {
   }
   const r5 = approvedRule("TR-WH-001");
   if (r5 && hasGoal(c, "muscle") && !hasModel(c, "KA")) {
-    const median7 = (xs) => {
+    const median8 = (xs) => {
       const s = [...xs].sort((a2, b) => a2 - b);
       const m = Math.floor(s.length / 2);
       return s.length % 2 ? s[m] ?? 0 : ((s[m - 1] ?? 0) + (s[m] ?? 0)) / 2;
@@ -58977,7 +59017,7 @@ function intensityHits(c) {
       const last = e.sessions.slice(0, A.manyRepsSessions);
       return last.length >= A.manyRepsSessions && last.every((sets2) => {
         const reps = sets2.flatMap((x) => x.reps !== null ? [x.reps] : []);
-        return reps.length > 0 && median7(reps) > A.manyReps;
+        return reps.length > 0 && median8(reps) > A.manyReps;
       });
     }).map((e) => e.name).sort((a2, b) => a2.localeCompare(b, "de"));
     if (items.length)
@@ -59278,7 +59318,7 @@ __export(trainingRecovery_exports, {
 });
 var HRV_BASELINE_DAYS = 28;
 var HRV_BASELINE_MIN = 5;
-var median4 = (xs) => {
+var median5 = (xs) => {
   const s = [...xs].sort((a2, b) => a2 - b);
   const m = Math.floor(s.length / 2);
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
@@ -59298,7 +59338,7 @@ function nextDayRecovery(workouts, series2, today, count2 = 8) {
     const from = shiftDays(date, -HRV_BASELINE_DAYS);
     const base = series2.hrv.filter((p) => p.date >= from && p.date < date).map((p) => p.value);
     const h = hrv2.get(next) ?? null;
-    const ref2 = base.length >= HRV_BASELINE_MIN ? median4(base) : null;
+    const ref2 = base.length >= HRV_BASELINE_MIN ? median5(base) : null;
     return {
       date,
       titles: list3.map((w) => w.title),
@@ -61636,8 +61676,8 @@ function fatigueMarkers(inp) {
   const base = {
     id: "V11",
     area: "training",
-    title: "Erm\xFCdung \xFCber mehrere Marker",
-    method: "Vier Marker, letzte 7 Tage gegen die 28 Tage davor: Anstrengung (\xD8 RPE der Arbeitss\xE4tze +0,5 oder mehr; ohne RPE die Anstrengung der Einheiten +1), HRV (\xD8 mindestens 7,5 % niedriger), Griffkraft (\xD8 beider H\xE4nde der letzten 14 Tage mindestens 5 % unter den 90 Tagen davor), Schlaf (\xD8 mindestens 30 Minuten k\xFCrzer oder unter 7 Stunden). Der Ruhepuls steht zur Einordnung dabei und z\xE4hlt nicht mit. Ab 2 Markern: Hinweis auf eine Entlastungswoche. Ein Marker braucht in beiden Zeitr\xE4umen genug Werte (RPE 6 S\xE4tze, HRV 4 bzw. 8, Schlaf 4 bzw. 8, Griffkraft 1 bzw. 2).",
+    title: "Erm\xFCdung in vier Messwerten",
+    method: "Vier Marker, letzte 7 Tage gegen die 28 Tage davor: Anstrengung (\xD8 RPE der Arbeitss\xE4tze +0,5 oder mehr; ohne RPE die Anstrengung der Einheiten +1), HRV (\xD8 mindestens 7,5 % niedriger), Griffkraft (\xD8 beider H\xE4nde der letzten 14 Tage mindestens 5 % unter den 90 Tagen davor), Schlaf (\xD8 mindestens 30 Minuten k\xFCrzer oder unter 7 Stunden). Der Ruhepuls steht zur Einordnung dabei und z\xE4hlt nicht mit. Ab 2 Markern: Hinweis auf eine Entlastungswoche. Getrennt davon pr\xFCft die Trainingsregel \u201EDeload \u2013 Mehrere Zeichen von Erm\xFCdung\u201C Stagnation in mindestens 3 \xDCbungen zusammen mit Schlaf, Einschr\xE4nkung oder Schmerz; beide k\xF6nnen zu verschiedenen Ergebnissen kommen. Ein Marker braucht in beiden Zeitr\xE4umen genug Werte (RPE 6 S\xE4tze, HRV 4 bzw. 8, Schlaf 4 bzw. 8, Griffkraft 1 bzw. 2).",
     sources: [CONN_SOURCES.deload, CONN_SOURCES.overtraining]
   };
   const t = inp.today;
@@ -61748,7 +61788,13 @@ function fatigueMarkers(inp) {
       advice: "Ein einzelner Marker reicht nicht f\xFCr eine Entlastungswoche \u2013 beobachte ihn in den n\xE4chsten Tagen.",
       rows: rows3
     };
-  return { ...base, status: "ok", summary, advice: "Kein Zeichen f\xFCr angestaute Erm\xFCdung.", rows: rows3 };
+  return {
+    ...base,
+    status: "ok",
+    summary,
+    advice: "Kein Zeichen f\xFCr angestaute Erm\xFCdung in diesen vier Messwerten. Stagnation und Schmerz pr\xFCft die Trainingsregel \u201EDeload\u201C getrennt.",
+    rows: rows3
+  };
 }
 var CARDIO_EFF = { days: 56, minSessions: 3, minSeconds: 600, changePct: 3 };
 function cardioEfficiency(inp) {
@@ -63373,7 +63419,8 @@ var PRIME_HIDDEN_TABS = {
   nutrition: ["history"],
   body: ["dashboard", "protocols", "lifestyle", "metrics"],
   // seit 1.0.334 gruppiert: Labor bleibt (nur „Termine“), Mikrobiom bleibt (Darm-Score)
-  health: ["heart", "glucose", "lifetime"]
+  // Arztbericht seit 1.0.372 eigener Reiter (vorher Unterreiter von Labor, dort ebenfalls ausgeblendet)
+  health: ["heart", "glucose", "lifetime", "report"]
 };
 var PRIME_HIDDEN_SUBS = {
   training: ["review"],
@@ -63843,11 +63890,11 @@ function functionNormHint(metricId, age, sex) {
   if (metricId === LONGEVITY_METRICS.vo2max || metricId === FUNCTION_TEST_METRICS.sitReach) {
     const table2 = metricId === LONGEVITY_METRICS.vo2max ? VO2MAX_NORMS : SIT_REACH_NORMS;
     const band2 = bandFor(table2, sex, age);
-    const median7 = pointAt(band2, 50);
-    if (!band2 || median7 === null) return null;
+    const median8 = pointAt(band2, 50);
+    if (!band2 || median8 === null) return null;
     const isVo2 = table2 === VO2MAX_NORMS;
     return finish2({
-      median: median7,
+      median: median8,
       top10: pointAt(band2, 90),
       top25: null,
       unit: isVo2 ? "ml/kg/min" : "cm",
@@ -63860,9 +63907,9 @@ function functionNormHint(metricId, age, sex) {
   if (metricId === FUNCTION_TEST_METRICS.srt) {
     const row2 = SRT_REFERENCE.find((r2) => age >= r2.ageMin && (r2.ageMax === null || age < r2.ageMax)) ?? (age < 16 ? SRT_REFERENCE[0] : SRT_REFERENCE.at(-1));
     if (!row2) return null;
-    const [median7, top25] = row2[sex];
+    const [median8, top25] = row2[sex];
     return finish2({
-      median: median7,
+      median: median8,
       top10: null,
       top25,
       unit: "Punkte",
@@ -64643,7 +64690,7 @@ function strapBeats(packets) {
   }
   return out;
 }
-var median5 = (values) => {
+var median6 = (values) => {
   const s = [...values].sort((a2, b) => a2 - b);
   const mid = Math.floor(s.length / 2);
   return s.length % 2 === 1 ? s[mid] ?? 0 : ((s[mid - 1] ?? 0) + (s[mid] ?? 0)) / 2;
@@ -64663,7 +64710,7 @@ function validBeats(beats) {
       if (n3 && inRange9[k]) around.push(n3.rr);
     }
     if (around.length < 2) return true;
-    const m = median5(around);
+    const m = median6(around);
     return Math.abs(b.rr - m) <= STRAP.artifactShare * m;
   });
 }
@@ -70436,7 +70483,7 @@ function fatShare(x, p) {
   const c = p - CURVE_WIDTH * Math.log(FAT_CEILING / 0.5 - 1);
   return FAT_CEILING / (1 + Math.exp((x - c) / CURVE_WIDTH));
 }
-var median6 = (xs) => {
+var median7 = (xs) => {
   const s = [...xs].sort((a2, b) => a2 - b);
   if (!s.length) return null;
   const m = Math.floor(s.length / 2);
@@ -70526,7 +70573,7 @@ function energyCurve(input) {
     }
     source = "watch";
   } else {
-    const h = median6(input.history ?? []);
+    const h = median7(input.history ?? []);
     p = h ?? DEFAULT_CROSSOVER;
     source = h !== null ? "history" : "literature";
   }

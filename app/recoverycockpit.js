@@ -173,7 +173,7 @@ function vitalTile(id, title, unit, days, pick, base, higherIsBetter) {
       ? `<p class="muted">Noch kein Wert.</p>`
       : `<p class="rc-tile__value">${F(v, 0)} <span>${unit}</span></p>
         ${sparkSvg(days.slice(-14).map(pick), `${title} der letzten 14 Tage`)}
-        <p class="rc-tile__diff ${diff === null ? "" : good ? "rc-up" : "rc-down"}">${diff === null || !b ? "Normalbereich ab 5 Werten der 28 Tage davor" : `${esc(D.formatSigned(diff, 0))} ${unit} zum Schnitt · Normalbereich <span class="nowrap">${F(b.mean - b.sd, 0)}–${F(b.mean + b.sd, 0)}</span>`}</p>`;
+        <p class="rc-tile__diff ${diff === null ? "" : good ? "rc-up" : "rc-down"}">${diff === null || !b ? "Normalbereich ab 5 Werten der 28 Tage davor" : `${esc(D.formatSigned(diff, 0))} ${unit} zum Schnitt · Normalbereich (28 Tage) <span class="nowrap">${F(b.mean - b.sd, 0)}–${F(b.mean + b.sd, 0)}</span>`}</p>`;
   return `<section class="card card--recovery rc-tile" aria-labelledby="${id}-title">${head(`${id}-title`, title, last ? D.formatDate(last.date) : "")}${body}</section>`;
 }
 
@@ -317,7 +317,7 @@ function forecastCard(base, effects) {
   const body = !f
     ? `<p class="muted">Für eine Schätzung braucht es mindestens 5 Nächte mit HRV in den letzten 28 Tagen.</p>`
     : `<p class="rc-forecast__value">${F(f.low, 0)}–${F(f.high, 0)} <span>ms HRV</span></p>
-      <p class="muted small">dein Normalbereich: ${F(f.base.mean - f.base.sd, 0)}–${F(f.base.mean + f.base.sd, 0)} ms</p>
+      <p class="muted small">dein Normalbereich (28 Tage): ${F(f.base.mean - f.base.sd, 0)}–${F(f.base.mean + f.base.sd, 0)} ms</p>
       ${
         usable.length
           ? `<div class="rc-forecast__choices">${usable

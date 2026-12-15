@@ -263,17 +263,20 @@ function pauseSvg(a) {
   const W = 360;
   const H = 80;
   const bw = W / Math.max(list.length, 1);
-  return `<h4>Echte Pausen gegenüber der Satzpause</h4><svg class="lw-svg" viewBox="0 0 ${W} ${H + 12}" role="img" aria-label="Pausen je Satz">
+  // Dauer über jedem Balken (1.310.0, wie PC 1.0.372)
+  const TOP = 12;
+  const anyHr = list.some((p) => p.hrDrop60 !== null);
+  return `<h4>Echte Pausen gegenüber der Satzpause</h4><svg class="lw-svg" viewBox="0 ${-TOP} ${W} ${H + 12 + TOP}" role="img" aria-label="Pausen je Satz">
     ${list
       .map((p, i) => {
         const h = (p.seconds / max) * H;
         const t = p.target ? H - (p.target / max) * H : null;
         return `<rect x="${(i * bw + bw * 0.2).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw * 0.6).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${STATUS_COLOR[p.status]}"/>${
           t !== null ? `<line x1="${(i * bw + bw * 0.1).toFixed(1)}" x2="${(i * bw + bw * 0.9).toFixed(1)}" y1="${t.toFixed(1)}" y2="${t.toFixed(1)}" stroke="#14233B" stroke-dasharray="3 2"/>` : ""
-        }${p.hrDrop60 !== null ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H + 10}" text-anchor="middle">−${p.hrDrop60}</text>` : ""}`;
+        }<text x="${(i * bw + bw / 2).toFixed(1)}" y="${(H - h - 3).toFixed(1)}" text-anchor="middle">${mmss(p.seconds)}</text>${p.hrDrop60 !== null ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H + 10}" text-anchor="middle">−${p.hrDrop60}</text>` : ""}`;
       })
       .join("")}
-  </svg><p class="muted small">Strich = Satzpause · Zahl = Pulsabfall in 60 s</p>`;
+  </svg><p class="muted small">Zahl oben = echte Pause · Strich = Satzpause${anyHr ? " · Zahl unten = Pulsabfall in 60 s" : " · Pulsabfall nur mit Brustgurt bzw. Uhr-Puls"}</p>`;
 }
 
 function spark(values) {
