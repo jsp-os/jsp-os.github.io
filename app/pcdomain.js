@@ -75533,9 +75533,14 @@ __export(repSensor_exports, {
   NOTE_MAX: () => NOTE_MAX,
   PHASE_LABEL: () => PHASE_LABEL,
   RepCounter: () => RepCounter,
+  SENSOR_MOUNTS: () => SENSOR_MOUNTS,
   VELOCITY_THRESHOLD: () => VELOCITY_THRESHOLD,
+  analyzeRotation: () => analyzeRotation,
   analyzeTimings: () => analyzeTimings,
   bursts: () => bursts,
+  concentricDirOf: () => concentricDirOf,
+  defaultMount: () => defaultMount,
+  isSensorMount: () => isSensorMount,
   movesOf: () => movesOf,
   sensorNote: () => sensorNote,
   tempoDropPercent: () => tempoDropPercent,
@@ -75543,6 +75548,37 @@ __export(repSensor_exports, {
   tempoText: () => tempoText,
   tutSeconds: () => tutSeconds
 });
+var SENSOR_MOUNTS = [
+  {
+    key: "stack",
+    label: "Weight Stack",
+    hint: "Am Gewichtsblock oder Steckbolzen. L\xE4uft nur senkrecht mit: hoch ist konzentrisch."
+  },
+  {
+    key: "pin",
+    label: "Loading Pin",
+    hint: "An der Scheibenaufnahme oder am Hebelarm \u2013 nicht an einer Scheibe (die dreht sich mit). Gemessen wird die Drehung des Hebels."
+  },
+  {
+    key: "body",
+    label: "Body",
+    hint: "Am Unterarm, Griff oder an der Hantel. Welche Richtung konzentrisch ist, kommt aus der \xDCbung."
+  }
+];
+var isSensorMount = (v) => v === "stack" || v === "pin" || v === "body";
+function defaultMount(machine) {
+  if (!machine) return "body";
+  const t = `${machine.machineType ?? ""} ${machine.category ?? ""}`.toLowerCase();
+  if (/scheibengeladen|plate/.test(t)) return "pin";
+  if (/bank|bench|rack|hantel|free ?weight|dumbbell|barbell|kettlebell|rig|cardio|mobil/.test(t))
+    return "body";
+  return "stack";
+}
+function concentricDirOf(exerciseName) {
+  return /pull ?down|latzug|lat pull|push ?down|trizepsdr[üu]cken am|abw[äa]rts|straight.?arm/i.test(
+    exerciseName ?? ""
+  ) ? "down" : "up";
+}
 var PHASE_LABEL = { down: "ab", hold: "halten", up: "hoch" };
 var VELOCITY_THRESHOLD = 0.04;
 var MIN_TRAVEL_M = 0.04;
@@ -75562,7 +75598,13 @@ var BIAS_S = 1;
 var BIAS_AFTER_MS = 500;
 var BIAS_MAX_STEP = 0.05;
 var RepCounter = class {
-  constructor() {
+  constructor(opts = {}) {
+    __publicField(this, "mount");
+    __publicField(this, "concentric");
+    /** Drehrate je Achse (°/s) für Loading Pin */
+    __publicField(this, "rot", []);
+    __publicField(this, "quietPin", 0);
+    __publicField(this, "lastAnalysis", -Infinity);
     __publicField(this, "lastT", null);
     __publicField(this, "up", null);
     __publicField(this, "acc", 0);
@@ -75580,6 +75622,8 @@ var RepCounter = class {
     __publicField(this, "timings", []);
     /** Senkrechte Beschleunigung (ohne Grundabweichung) des Satzes für die Auswertung im Nachhinein */
     __publicField(this, "rec", []);
+    this.mount = opts.mount ?? "body";
+    this.concentric = this.mount === "body" ? opts.concentric ?? "up" : "up";
   }
   push(s) {
     if (this.lastT === null) {
@@ -75601,6 +75645,8 @@ var RepCounter = class {
     const raw = s.ax * this.up[0] + s.ay * this.up[1] + s.az * this.up[2];
     const kq = dt / (QUIET_S + dt);
     this.quietAcc += kq * (raw - this.bias - this.quietAcc);
+    if (this.mount === "pin") return this.pushPin(s, dt);
+    if (this.mount === "stack") s = { ...s, rx: void 0, ry: void 0, rz: void 0 };
     const rotNow = Math.hypot(s.rx ?? 0, s.ry ?? 0, s.rz ?? 0);
     this.quietRot += kq * (rotNow - this.quietRot);
     const hasRot = s.rx !== void 0 || s.ry !== void 0 || s.rz !== void 0;
@@ -75616,6 +75662,11 @@ var RepCounter = class {
     const turning = hasRot && this.quietRot > STILL_ROT * 0.75 && this.stillMs === 0;
     const next = this.vel > VELOCITY_THRESHOLD || turning && this.vel > DIR_EPS ? "up" : this.vel < -VELOCITY_THRESHOLD || turning && this.vel < -DIR_EPS ? "down" : turning && this.phase !== "hold" ? this.phase : "hold";
     this.phaseTravel += Math.abs(this.vel) * dt;
+    if (this.mount === "stack") {
+      this.phase = next;
+      this.analyzeSoon(s.t);
+      return this.state();
+    }
     if (next === this.phase) {
       this.phaseMs += dt * 1e3;
       if (this.phase === "hold" && this.phaseMs >= REST_CLOSE_MS) this.closeIfComplete();
@@ -75634,7 +75685,33 @@ var RepCounter = class {
     return this.state();
   }
   state() {
-    return { reps: this.reps, phase: this.phase, timings: [...this.timings] };
+    const timings = this.concentric === "down" ? this.timings.map((t) => ({ downS: t.upS, holdS: t.holdS, upS: t.downS })) : [...this.timings];
+    return { reps: this.reps, phase: this.phase, timings };
+  }
+  /** Ende der Messung: letzte Auswertung im Nachhinein (Weight Stack, Loading Pin). */
+  finish() {
+    if (this.mount !== "body") this.analyze();
+    return this.state();
+  }
+  /** Loading Pin: Drehrate speichern; „Bewegung/Ruhe“ aus der Drehung, Zählung im Nachhinein. */
+  pushPin(s, dt) {
+    const w = [s.rx ?? 0, s.ry ?? 0, s.rz ?? 0];
+    if (this.rot.length < MAX_REC) this.rot.push({ t: s.t, w });
+    this.quietPin += dt / (QUIET_S + dt) * (Math.hypot(w[0], w[1], w[2]) - this.quietPin);
+    this.phase = this.quietPin > PIN_MOVE_DEG ? "up" : "hold";
+    this.analyzeSoon(s.t);
+    return this.state();
+  }
+  analyzeSoon(t) {
+    if (t - this.lastAnalysis < ANALYZE_EVERY_MS) return;
+    this.lastAnalysis = t;
+    this.analyze();
+  }
+  /** Zählung und Tempo im Nachhinein über alle Messwerte des Satzes. */
+  analyze() {
+    const list3 = this.mount === "pin" ? analyzeRotation(this.rot) : analyzeTimings(debias(this.rec), "up", STACK_BURST);
+    this.timings = list3;
+    this.reps = list3.length;
   }
   addSegment(seg) {
     if (seg.phase !== "hold" && seg.travel < MIN_TRAVEL_M) seg = { ...seg, phase: "hold" };
@@ -75674,14 +75751,22 @@ var RepCounter = class {
     if (after.length === this.reps) this.timings = after;
   }
 };
+var ANALYZE_EVERY_MS = 300;
+var PIN_MOVE_DEG = 6;
+var PIN_EDGE_DEG = 1.5;
+var PIN_MIN_ANGLE = 4;
 var MAX_REC = 18e3;
 var BURST_HALF_MS = 60;
-var BURST_ACC = 0.04;
-var BURST_MIN_IMPULSE = 0.03;
 var BURST_JOIN_MS = 80;
-function bursts(rec) {
+var BODY_BURST = { acc: 0.04, impulse: 0.03 };
+var STACK_BURST = { acc: 0.025, impulse: 0.02 };
+function debias(rec) {
+  if (!rec.length) return [];
+  const mean17 = rec.reduce((n3, r2) => n3 + r2.a, 0) / rec.length;
+  return rec.map((r2) => ({ t: r2.t, a: r2.a - mean17 }));
+}
+function centered(rec) {
   const out = [];
-  let cur = null;
   let lo = 0;
   let hi = 0;
   let sum = 0;
@@ -75689,9 +75774,19 @@ function bursts(rec) {
     const r2 = rec[i];
     while (hi < rec.length && rec[hi].t <= r2.t + BURST_HALF_MS) sum += rec[hi++].a;
     while (rec[lo].t < r2.t - BURST_HALF_MS) sum -= rec[lo++].a;
-    const sm = sum / (hi - lo);
+    out.push(sum / (hi - lo));
+  }
+  return out;
+}
+function bursts(rec, tune = BODY_BURST) {
+  const out = [];
+  let cur = null;
+  const smooth = centered(rec);
+  for (let i = 0; i < rec.length; i += 1) {
+    const r2 = rec[i];
+    const sm = smooth[i];
     const dt = i > 0 ? Math.min(0.1, (r2.t - rec[i - 1].t) / 1e3) : 0;
-    const sign = sm > BURST_ACC ? 1 : sm < -BURST_ACC ? -1 : 0;
+    const sign = sm > tune.acc ? 1 : sm < -tune.acc ? -1 : 0;
     if (cur && sign === cur.sign) {
       cur.end = r2.t;
       cur.impulse += Math.abs(sm) * dt;
@@ -75701,7 +75796,7 @@ function bursts(rec) {
     cur = sign === 0 ? null : { sign, start: r2.t, end: r2.t, impulse: Math.abs(sm) * dt };
   }
   if (cur) out.push(cur);
-  const strong = out.filter((b) => b.impulse >= BURST_MIN_IMPULSE);
+  const strong = out.filter((b) => b.impulse >= tune.impulse);
   const joined = [];
   for (const b of strong) {
     const last = joined[joined.length - 1];
@@ -75725,8 +75820,47 @@ function movesOf(list3) {
   }
   return moves;
 }
-function analyzeTimings(rec, firstDir) {
-  const moves = movesOf(bursts(rec));
+function analyzeTimings(rec, firstDir, tune = BODY_BURST) {
+  return pairMoves(movesOf(bursts(rec, tune)), firstDir);
+}
+function analyzeRotation(rot) {
+  if (rot.length < 3) return [];
+  const mean17 = [0, 1, 2].map((i2) => rot.reduce((n3, r2) => n3 + r2.w[i2], 0) / rot.length);
+  const power = [0, 1, 2].map((i2) => rot.reduce((n3, r2) => n3 + (r2.w[i2] - mean17[i2]) ** 2, 0));
+  const axis3 = power.indexOf(Math.max(...power));
+  const smooth = centered(rot.map((r2) => ({ t: r2.t, a: r2.w[axis3] - mean17[axis3] })));
+  const segs = [];
+  let i = 0;
+  while (i < rot.length) {
+    const w = smooth[i];
+    if (Math.abs(w) <= PIN_MOVE_DEG) {
+      i += 1;
+      continue;
+    }
+    const sign = w > 0 ? 1 : -1;
+    let a2 = i;
+    while (a2 > 0 && sign * smooth[a2 - 1] > PIN_EDGE_DEG) a2 -= 1;
+    let b = i;
+    while (b + 1 < rot.length && sign * smooth[b + 1] > PIN_EDGE_DEG) b += 1;
+    let angle = 0;
+    for (let k = a2 + 1; k <= b; k += 1)
+      angle += Math.abs(smooth[k]) * Math.min(0.1, (rot[k].t - rot[k - 1].t) / 1e3);
+    const last = segs[segs.length - 1];
+    if (last && last.sign === sign && rot[a2].t - last.end < BURST_JOIN_MS * 2) {
+      last.end = rot[b].t;
+      last.angle += angle;
+    } else segs.push({ sign, start: rot[a2].t, end: rot[b].t, angle });
+    i = b + 1;
+  }
+  const real = segs.filter((x) => x.angle >= PIN_MIN_ANGLE);
+  if (!real.length) return [];
+  const first = real[0].sign;
+  return pairMoves(
+    real.map((x) => ({ dir: x.sign === first ? "up" : "down", start: x.start, end: x.end })),
+    "up"
+  );
+}
+function pairMoves(moves, firstDir) {
   const out = [];
   let k = moves.findIndex((m) => m.dir === firstDir);
   while (k >= 0 && k + 1 < moves.length) {

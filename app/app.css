@@ -152,6 +152,9 @@ textarea { min-height: 80px; resize: vertical; }
 .sens-sub { font-size: .74rem; color: var(--muted); text-align: center; }
 .sens-move { margin-top: 8px; padding: 6px 0; border-radius: 8px; background: var(--bg); color: var(--muted); font-size: .72rem; font-weight: 700; text-align: center; }
 .sens-move.on { background: var(--blue); color: var(--surface); }
+/* Messort des Handys je Übung (1.322.0) */
+.sens-mounts { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.sens-mount-hint { margin: 0 0 4px; font-size: .85rem; color: var(--fg); }
 .sens-bars { display: flex; align-items: flex-end; gap: 3px; height: 36px; margin-top: 8px; }
 .sens-bars span { flex: 1; border-radius: 3px 3px 0 0; background: var(--blue); opacity: .8; }
 .sens-bars span.slow { background: var(--orange); }
@@ -4915,6 +4918,18 @@ html[data-theme="dark"] { --rs-heat: #F57C1F; --rs-heat-soft: #4A2A12; --rs-cold
   height: 7px;
   border-radius: 50%;
   background: #f39a22;
+}
+/* Fünf Reiter mit Bewegungssensor (1.322.0): etwas schmaler, damit alle in eine Zeile passen */
+.ex-tabs--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.ex-tabs--5 .ex-tab svg {
+  width: 24px;
+  height: 24px;
+}
+.ex-tabs--5 .ex-tab__dot {
+  right: 6px;
 }
 .ex-tabpanel {
   border: 1px solid var(--line, #dce3ec);

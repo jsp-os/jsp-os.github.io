@@ -3,7 +3,7 @@ import * as C from "./core.js";
 import { icon } from "./nav.js";
 import { focusInfo, machineNamesOf } from "./focusinfo.js";
 import * as PDOM from "./pcdomain.js";
-import { barsHtml, moveText, sensorOn, sensorState, sensorSubText } from "./repsensor.js";
+import { barsHtml, mountInfo, moveText, sensorOn, sensorState, sensorSubText } from "./repsensor.js";
 import { buildDb, today as todayIso } from "./diary.js";
 import { trainingHintsHtml } from "./trainingadvice.js";
 import * as MI from "./machineimages.js";
@@ -291,8 +291,9 @@ export const EX_TAB_ICONS = {
   w: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="13" rx="1.2"/><path d="M0.5 12H4M20 12h3.5"/><path stroke-width="1.7" d="M9 12h6M9 9v6M15 9v6M7 10.3v3.4M17 10.3v3.4"/></svg>',
   t: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>',
   n: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  s: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0M2 13c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0M2 18c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0"/></svg>',
 };
-const EX_TAB_NAMES = { g: "Geräteeinstellungen", w: "Widerstand", t: "Timing", n: "Notiz" };
+const EX_TAB_NAMES = { g: "Geräteeinstellungen", w: "Widerstand", t: "Timing", n: "Notiz", s: "Bewegungssensor" };
 
 /**
  * Einstellungen einer Übung als vier Reiter mit Symbolen in einer Zeile (1.289.0, Entwurf B):
@@ -310,7 +311,11 @@ function exTabsHtml(we, ex, st, cardio) {
     t: we.restSeconds != null || Object.keys(raw).some((k) => k !== "dropPct"),
     n: !!we.notes || we.sets.some((x) => x.notes),
   };
-  const keys = cardio ? ["g", "w", "n"] : ["g", "w", "t", "n"];
+  // Fünfter Reiter „Bewegungssensor“ (1.322.0): nur bei Kraftübungen und eingeschaltetem Sensor
+  const sensor = !cardio && ex?.category !== "mobility" && S.prefs.sensorOn && !!PDOM.repSensor;
+  const mount = sensor ? mountInfo(we.exerciseId) : null;
+  filled.s = !!mount?.saved;
+  const keys = cardio ? ["g", "w", "n"] : sensor ? ["g", "w", "t", "n", "s"] : ["g", "w", "t", "n"];
   const buttons = keys
     .map(
       (k) => `<button type="button" role="tab" class="ex-tab${tab === k ? " on" : ""}" data-act="ex-tab" data-we="${we.id}" data-arg="${k}" aria-selected="${tab === k}" aria-label="${EX_TAB_NAMES[k]}" title="${EX_TAB_NAMES[k]}">${EX_TAB_ICONS[k]}${filled[k] ? '<i class="ex-tab__dot"></i>' : ""}</button>`,
@@ -335,10 +340,19 @@ function exTabsHtml(we, ex, st, cardio) {
       ).join("")}
     </div>
     <p class="muted small">Satzpause startet nach jedem Abhaken den Timer. Restpause „8+3+2“, Drop „10+8+6“ mit „60+50+40“ ins Feld Wdh. bzw. kg; „+ RP“/„+ Drop“ nach dem Abhaken starten die Kurzpause. Leer = Standard (grau).</p>`;
+  } else if (tab === "s" && mount) {
+    const R = PDOM.repSensor;
+    const hint = R.SENSOR_MOUNTS.find((x) => x.key === mount.mount)?.hint ?? "";
+    panel = `<h4 class="ex-tabpanel__title">Bewegungssensor – wo misst das Handy?</h4>
+      <div class="sens-mounts" role="radiogroup" aria-label="Messort des Handys">${R.SENSOR_MOUNTS.map(
+        (x) => `<button type="button" class="chip${x.key === mount.mount ? " on" : ""}" role="radio" aria-checked="${x.key === mount.mount}" data-act="sensor-mount" data-we="${we.id}" data-arg="${x.key}">${esc(x.label)}</button>`,
+      ).join("")}</div>
+      <p class="sens-mount-hint">${esc(hint)}${mount.mount === "body" ? ` Konzentrisch ist hier die Bewegung nach ${mount.concentric === "down" ? "unten" : "oben"}.` : ""}</p>
+      <p class="muted small">${mount.saved ? "Gilt für diese Übung und wird beim nächsten Mal übernommen." : "Vorschlag aus dem Gerät – antippen, dann merkt sich die App die Wahl für diese Übung."}</p>`;
   } else if (tab === "n") {
     panel = `<h4 class="ex-tabpanel__title">Notiz</h4><textarea id="note-${we.id}" rows="2" maxlength="500" placeholder="z. B. Sitz zu tief, nächstes Mal mehr Gewicht" data-we="${we.id}" data-field="notes">${esc(we.notes ?? "")}</textarea>`;
   }
-  return `<div class="ex-tabs" role="tablist" aria-label="Einstellungen der Übung">${buttons}</div>${panel ? `<div class="ex-tabpanel" role="tabpanel">${panel}</div>` : ""}`;
+  return `<div class="ex-tabs${keys.length === 5 ? " ex-tabs--5" : ""}" role="tablist" aria-label="Einstellungen der Übung">${buttons}</div>${panel ? `<div class="ex-tabpanel" role="tabpanel">${panel}</div>` : ""}`;
 }
 
 function GERAET_HTML(we, st) {
@@ -603,10 +617,10 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
         : ""
     }
     <div class="set-opts">
+      ${!cardio && !mobility && !s.isDone && S.prefs.sensorOn && PDOM.repSensor && !sensorOn(s.id) && S.sensorEx !== we.id ? `<button class="chip chip--sensor" data-act="sensor-start" data-we="${we.id}" data-set="${s.id}" title="Wiederholungen und Tempo über den Bewegungssensor zählen">≋ Sensor</button>` : ""}
       <button class="chip${s.isWarmup ? " on" : ""}" data-act="flag" data-flag="isWarmup" data-we="${we.id}" data-set="${s.id}">Aufwärmen</button>
       ${mobility ? SIDES.map(([v, l]) => `<button class="chip${s.side === v ? " on" : ""}" data-act="set-side" data-arg="${v}" data-we="${we.id}" data-set="${s.id}" aria-pressed="${s.side === v}">${l}</button>`).join("") : ""}
       ${cardio || mobility ? "" : `<button class="chip${s.isFailure ? " on" : ""}" data-act="flag" data-flag="isFailure" data-we="${we.id}" data-set="${s.id}">Fail</button>
-${!s.isDone && S.prefs.sensorOn && PDOM.repSensor && !sensorOn(s.id) && S.sensorEx !== we.id ? `<button class="chip chip--sensor" data-act="sensor-start" data-we="${we.id}" data-set="${s.id}" title="Wiederholungen und Tempo über den Bewegungssensor zählen">≋ Sensor</button>` : ""}
             <button class="chip${s.isUnilateral ? " on" : ""}" data-act="flag" data-flag="isUnilateral" data-we="${we.id}" data-set="${s.id}">Unilateral</button>${
         parts ? `<button class="chip kind kind--${parts.k}" data-act="set-kind" data-we="${we.id}" data-set="${s.id}" title="${T.SET_KIND_NAME[parts.k]} – zum Wechseln tippen">${T.SET_KIND_LABEL[parts.k]}</button>` : ""
       }${
@@ -634,7 +648,7 @@ export function sensorWaitHtml(we) {
 function sensorPanel(we, s) {
   const st = sensorState() ?? { reps: 0, phase: "hold", timings: [] };
   return `<div class="sens-live" role="status" aria-live="polite">
-      <div class="sens-top"><span><i class="sens-dot" aria-hidden="true"></i>Sensor misst</span><span>Satz ${we.sets.filter((x) => !x.isWarmup).indexOf(s) + 1 || "W"}</span></div>
+      <div class="sens-top"><span><i class="sens-dot" aria-hidden="true"></i>Sensor misst · ${esc(mountInfo(we.exerciseId).label)}</span><span>Satz ${we.sets.filter((x) => !x.isWarmup).indexOf(s) + 1 || "W"}</span></div>
       <div id="sens-n" class="sens-n">${st.reps}</div>
       <div id="sens-sub" class="sens-sub">${esc(sensorSubText(st))}</div>
       <div id="sens-move" class="sens-move${st.phase === "hold" ? "" : " on"}">${moveText(st)}</div>

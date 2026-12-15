@@ -58,7 +58,7 @@ import { exById, go, refreshCatalog, render, S, saveNow, saveSoon, toast } from 
 import { foldTabs, jumpTargets } from "./sheets.js";
 import { quickGo, renderNav, rerenderKeepScroll, setMenu } from "./navshell.js";
 import { adjustRest, restHooks, startRest, stopRest, wakeLock } from "./resttimer.js";
-import { sensorOn, sensorState, startSensor, stopSensor } from "./repsensor.js";
+import { mountInfo, sensorOn, sensorState, startSensor, stopSensor } from "./repsensor.js";
 import { accountName, createAccount, switchAccount } from "./accounts.js";
 import { addExercise, applyDivisionWeights, exComplete, findSet, findWe, focusExId, isOpen, pcWorkout, planDayMatchOf, setFocus, startWorkout } from "./workoutview.js";
 import { backupActions, exportAccount, markSent, sendFile, transferRowActions } from "./transferview.js";
@@ -190,7 +190,7 @@ export const actions = {
     const { we, set } = el.dataset;
     S.sensorEx = we;
     S.sensorWait = false;
-    const wait = startSensor(we, set, rerenderKeepScroll);
+    const wait = startSensor(we, set, rerenderKeepScroll, sensorOpts(findWe(we)));
     void wait.then((err) => {
       if (err) {
         S.sensorEx = null;
@@ -198,6 +198,20 @@ export const actions = {
         rerenderKeepScroll();
       }
     });
+  },
+  // Messort je Übung (1.322.0, wie PC 1.0.384): gemerkt und beim nächsten Mal übernommen; eine
+  // laufende Messung der Übung startet mit dem neuen Messort neu
+  "sensor-mount": (el) => {
+    const we = findWe(el.dataset.we);
+    if (!we) return;
+    S.prefs.sensorMount = { ...(S.prefs.sensorMount ?? {}), [we.exerciseId]: el.dataset.arg };
+    saveSoon();
+    const run = sensorState() && we.sets.find((x) => sensorOn(x.id));
+    if (run) {
+      stopSensor();
+      void startSensor(we.id, run.id, rerenderKeepScroll, { ...sensorOpts(we), ask: false });
+    }
+    rerenderKeepScroll();
   },
   "sensor-cancel": () => {
     stopSensor();
@@ -791,6 +805,12 @@ function applySensor(s) {
   s.notes = D.repSensor.sensorNote(s.notes, st.timings);
 }
 
+/** Messort und konzentrische Richtung der Übung für den Zähler. */
+function sensorOpts(we) {
+  const m = mountInfo(we?.exerciseId);
+  return { mount: m.mount, concentric: m.concentric };
+}
+
 function sensorOff() {
   S.sensorEx = null;
   S.sensorWait = false;
@@ -810,7 +830,7 @@ function armNextSensor(we) {
     if (S.sensorEx !== we.id || !S.active) return;
     const s = findSet(we.id, next.id);
     if (!s || s.isDone) return;
-    void startSensor(we.id, next.id, rerenderKeepScroll, { ask: false }).then((err) => {
+    void startSensor(we.id, next.id, rerenderKeepScroll, { ...sensorOpts(we), ask: false }).then((err) => {
       if (err) {
         sensorOff();
         toast(err, true);

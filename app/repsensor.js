@@ -5,6 +5,18 @@
 
 import * as PDOM from "./pcdomain.js";
 import { wakeLock } from "./resttimer.js";
+import { exById, machineById, S } from "./appbase.js";
+
+/** Messort des Handys je Übung (1.322.0, wie PC 1.0.384): gemerkt in `S.prefs.sensorMount`. */
+export function mountInfo(exerciseId) {
+  const R = PDOM.repSensor;
+  const ex = exById().get(exerciseId);
+  const m = ex?.machine_id ? machineById().get(ex.machine_id) : null;
+  const saved = S.prefs.sensorMount?.[exerciseId];
+  const mount = R.isSensorMount(saved) ? saved : R.defaultMount(m ? { category: m.category, machineType: m.machine_type } : null);
+  const concentric = mount === "body" ? R.concentricDirOf(ex?.name) : "up";
+  return { mount, saved: R.isSensorMount(saved), concentric, label: R.SENSOR_MOUNTS.find((x) => x.key === mount)?.label ?? "" };
+}
 
 let live = null;
 
@@ -22,7 +34,7 @@ export const sensorAvailable = () => typeof window !== "undefined" && "DeviceMot
  * dann einmal nach „Bewegung und Ausrichtung“.
  * @returns Promise<string|null> Fehlertext oder null
  */
-export function startSensor(weId, setId, onStart, { ask: askUser = true } = {}) {
+export function startSensor(weId, setId, onStart, { ask: askUser = true, mount = "body", concentric = "up" } = {}) {
   stopSensor();
   if (!sensorAvailable()) return Promise.resolve("Dieses Gerät hat keinen Bewegungssensor.");
   // Nach dem ersten Start (Erlaubnis erteilt) startet die App den nächsten Satz selbst – ohne
@@ -32,7 +44,7 @@ export function startSensor(weId, setId, onStart, { ask: askUser = true } = {}) 
   return ask
     .then((answer) => {
       if (answer !== "granted") return "Ohne Zugriff auf „Bewegung und Ausrichtung“ kann die App nicht zählen. Das iPhone merkt sich die Antwort, bis die App ganz geschlossen wird: App schließen (aus der App-Übersicht wegwischen), wieder öffnen, auf „≋ Sensor“ tippen und „Erlauben“ wählen.";
-      const counter = new PDOM.repSensor.RepCounter();
+      const counter = new PDOM.repSensor.RepCounter({ mount, concentric });
       const run = { weId, setId, counter, state: counter.state(), samples: 0, painted: 0, handler: null, check: 0 };
       run.handler = (e) => {
         const a = e.acceleration;
@@ -77,7 +89,7 @@ export function stopSensor() {
   if (!live) return null;
   window.removeEventListener("devicemotion", live.handler);
   window.clearTimeout(live.check);
-  const st = live.state;
+  const st = live.counter.finish();
   live = null;
   return st;
 }
@@ -107,7 +119,7 @@ export function sensorSubText(st) {
   const last = st.timings[st.timings.length - 1];
   const f = (v) => String(v).replace(".", ",");
   return last
-    ? `Wiederholungen · letzte: ${f(last.downS)} s ab · ${f(last.holdS)} s halten · ${f(last.upS)} s hoch`
+    ? `Wiederholungen · letzte: exzentrisch ${f(last.downS)} s · halten ${f(last.holdS)} s · konzentrisch ${f(last.upS)} s`
     : "Wiederholungen · Bewegung starten";
 }
 

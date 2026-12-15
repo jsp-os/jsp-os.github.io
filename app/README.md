@@ -4180,6 +4180,12 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.322.0 (15.12.2026): Messort des Sensors je Übung (wie PC 1.0.384)
+
+- Training: fünfter Reiter „≋ Bewegungssensor“ in der Übung (nur mit eingeschaltetem Sensor). Dort wählst du, wo das Handy misst: Weight Stack, Loading Pin oder Body. Die App merkt sich die Wahl je Übung und übernimmt sie beim nächsten Mal; ohne Wahl schlägt sie den Messort nach dem Gerät vor.
+- Weight Stack: hoch ist konzentrisch, die Drehung zählt nicht. Loading Pin: gemessen wird die Drehung des Hebels. Body: konzentrische Richtung aus der Übung (z. B. Latzug: runter).
+- „≋ Sensor“ steht ganz links am Satz. Tempo als exzentrisch · halten · konzentrisch.
+
 ## Version 1.321.0 (15.12.2026): Tempo im Nachhinein ausgewertet (wie PC 1.0.383)
 
 - Training: Live zeigt der Sensor nur noch die Wiederholungen und „Bewegung“ oder „Ruhe“. Ab, halten und hoch rechnet die App nach jeder Wiederholung aus den Beschleunigungsstößen (Halten = Zeit zwischen zwei Bewegungen).
