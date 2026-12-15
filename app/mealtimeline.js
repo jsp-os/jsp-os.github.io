@@ -505,9 +505,15 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
     const minute = ax(t);
     if (minute !== null) icons.supplement.push({ key: `sup:${i.id}`, kind: "supplement", id: i.id, label: i.name, count: i.items.length, minute, time: t, text: `${i.name}${i.items.length > 1 ? ` · ${i.items.length} Supplements` : ""}` });
   }
-  for (const g of P.waterDay(db, date).glasses) {
+  const wday = P.waterDay(db, date);
+  for (const g of wday.glasses) {
     const minute = ax(g.time);
     if (minute !== null) icons.water.push({ key: `water:${g.id}`, kind: "water", id: g.id, label: `Wasser ${liters(g.amountMl)}`, ml: g.amountMl, minute, time: g.time, text: `Wasser · ${liters(g.amountMl)}` });
+  }
+  // Wasser aus Koffein-Getränken neben der Koffein-Einnahme (1.316.0 wie PC 1.0.378); Menü und Verschieben wirken auf die Koffein-Einnahme
+  for (const d of wday.drinks ?? []) {
+    const minute = ax(d.time);
+    if (minute !== null) icons.water.push({ key: `drink:${d.id}`, kind: "drink", drink: true, id: d.id, label: d.label, ml: d.amountMl, minute, time: d.time, text: `${d.label} · ${d.amountMl} ml Wasser aus Koffein-Getränk` });
   }
   // Trainings (1.107.0)
   let bars = [];
@@ -572,11 +578,12 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
   // Breite der Achse: gemessen an der bisherigen Ansicht, sonst geschätzt
   const measured = document.querySelector(".mtl")?.clientWidth ?? 0;
   const width = Math.max(280, measured > 0 ? measured : Math.min(window.innerWidth || 390, 760) - 40);
-  const mealsW = Math.max(130, Math.min(560, width - MEALS_LEFT - 2 * ICON_W - CAF_W - 3 * LANE_GAP));
+  const mealsW = Math.max(130, Math.min(560, width - MEALS_LEFT - ICON_W - 2 * CAF_W - 3 * LANE_GAP));
   // Spalten von rechts (1.107.0): ragen bei keiner Breite über den Rand
-  const laneW = { supplement: ICON_W, water: ICON_W, caffeine: CAF_W };
-  const laneRight = { caffeine: 0, water: CAF_W + LANE_GAP, supplement: CAF_W + ICON_W + 2 * LANE_GAP };
-  const lanesW = CAF_W + 2 * ICON_W + 3 * LANE_GAP;
+  // Wasser-Spalte so breit wie Koffein: Menge neben dem Tropfen (1.316.0)
+  const laneW = { supplement: ICON_W, water: CAF_W, caffeine: CAF_W };
+  const laneRight = { caffeine: 0, water: CAF_W + LANE_GAP, supplement: 2 * CAF_W + 2 * LANE_GAP };
+  const lanesW = 2 * CAF_W + ICON_W + 3 * LANE_GAP;
   const laneLeftCss = (l) => `left:calc(100% - ${laneRight[l] + laneW[l]}px);width:${laneW[l]}px`;
   // Schlafzeit zusammenklappen (Einstellung „ui.meals_sleep_fold“, Voreinstellung optimiert)
   const foldAll = (db.settings?.get?.("ui.meals_sleep_fold") ?? null) === "all";
@@ -674,10 +681,12 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
       .map((c) => {
         const count = lane === "supplement" ? c.items.reduce((n, e) => n + (e.count || 1), 0) : c.items.length;
         const mg = c.items.reduce((n, e) => n + (e.mg || 0), 0);
+        const ml = c.items.reduce((n, e) => n + (e.ml || 0), 0);
+        const drink = c.items.some((e) => e.drink);
         const label = `${LANE_LABEL[lane]}: ${c.items.map((e) => `${e.time} ${e.text}`).join(" · ")}`;
         // gedrückt halten und ziehen verschiebt alle Einträge des Symbols (1.132.0)
         const move = `marks|${c.items.map((e) => `${e.kind}:${e.id}`).join(",")}`;
-        return `<button type="button" class="mtl-mark mtl-mark--${lane}" data-move="${esc(move)}" data-minute="${c.minute}" style="top:${Math.max(0, c.y - MARK_H / 2).toFixed(1)}px;left:calc(100% - ${laneRight[lane] + laneW[lane] - 2}px);max-width:${laneW[lane] - 4}px" data-act="mtl-menu" data-arg="${esc(c.items.map((e) => swipeKey(e)).join("\n"))}" aria-label="${esc(label)}"><span aria-hidden="true">${LANE_ICON[lane]}</span>${lane === "caffeine" ? `<span class="mtl-mg">${Math.round(mg)}</span>` : ""}${count > 1 ? `<span class="mtl-badge">${count}</span>` : ""}</button>`;
+        return `<button type="button" class="mtl-mark mtl-mark--${lane}${drink ? " mtl-mark--drink" : ""}" data-move="${esc(move)}" data-minute="${c.minute}" style="top:${Math.max(0, c.y - MARK_H / 2).toFixed(1)}px;left:calc(100% - ${laneRight[lane] + laneW[lane] - 2}px);max-width:${laneW[lane] - 4}px" data-act="mtl-menu" data-arg="${esc(c.items.map((e) => swipeKey(e)).join("\n"))}" aria-label="${esc(label)}"><span aria-hidden="true">${LANE_ICON[lane]}</span>${lane === "caffeine" ? `<span class="mtl-mg">${Math.round(mg)}</span>` : ""}${lane === "water" && ml > 0 ? `<span class="mtl-mg">${liters(ml).replace(" l", "")}</span>` : ""}${count > 1 ? `<span class="mtl-badge">${count}</span>` : ""}</button>`;
       })
       .join(""),
   ).join("");
@@ -788,7 +797,7 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
               ? // Uhrzeit erst mit „Fertig“ speichern (1.200.0, Meldung des Nutzers 30.11.2026: das Zeitrad am iPhone
                 // meldet schon beim Drehen eine Änderung, sofortiges Speichern nahm eine halbe Uhrzeit)
                 `<span class="row"><input type="time" id="mtl-water-time" value="${esc(it.time)}" data-was="${esc(it.time)}" aria-label="Uhrzeit"><button class="btn sm primary" data-act="mtl-water-save" data-arg="${esc(id)}">Fertig</button></span>`
-              : `<span class="row"><button class="btn sm" data-act="${kind === "water" ? "mtl-menu-edit" : "mtl-menu-go"}" data-arg="${esc(kind === "water" ? id : k)}">✎ ${kind === "water" ? "Uhrzeit" : "Bearbeiten"}</button><button class="btn sm ghost" data-act="mtl-menu-del" data-arg="${esc(`${kind}|${id}|${rest.join("|")}`)}">🗑 Löschen</button></span>`
+              : `<span class="row"><button class="btn sm" data-act="${kind === "water" ? "mtl-menu-edit" : "mtl-menu-go"}" data-arg="${esc(kind === "water" ? id : k)}">✎ ${kind === "water" ? "Uhrzeit" : "Bearbeiten"}</button>${it.drink ? "" : `<button class="btn sm ghost" data-act="mtl-menu-del" data-arg="${esc(`${kind}|${id}|${rest.join("|")}`)}">🗑 Löschen</button>`}</span>`
           }</div>`;
         })
         .join("")}<button class="btn sm ghost" data-act="mtl-menu-close">Schließen</button></div>`
@@ -1340,7 +1349,7 @@ async function moveMarks(list, delta) {
         touched.add("water");
         label = "Glas Wasser";
         at = t;
-      } else if (kind === "caffeine") {
+      } else if (kind === "caffeine" || kind === "drink") {
         const c = cafs.find((x) => x.id === id);
         const t = c ? shifted(c.time) : null;
         if (!t) continue;
@@ -1498,7 +1507,7 @@ async function swipeEdit(kind, id) {
     timelineActions["mtl-open"]({ dataset: { arg: slot ? (slot.ref.name ? N.extraKey(slot.ref.name) : slot.ref.mealType) : id } });
   }
   else if (kind === "planned") timelineActions["mtl-plan-add"](fake);
-  else if (kind === "caffeine") {
+  else if (kind === "caffeine" || kind === "drink") {
     diaryCaffeineActions["dcf-edit"](fake);
     requestAnimationFrame(() => document.getElementById("dcf-drink")?.scrollIntoView({ block: "center" }));
   } else if (kind === "supplement") diaryActions["supp-edit"](fake);

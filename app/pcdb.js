@@ -597,7 +597,7 @@ export function dailyTotals(db, from, to) {
 
 // ------------------------------------------------------------------ Wasser (water.rs)
 
-export const GLASS_SIZES_ML = [200, 330, 500, 1000];
+export const GLASS_SIZES_ML = [200, 250, 330, 500, 1000];
 export const DEFAULT_GLASS_ML = 200;
 export const MAX_GLASSES = 60;
 
@@ -1119,7 +1119,7 @@ export function setWaterCount(db, local, date, count, time, { uuid, now = new Da
 /** Ein Glas mit eigener Menge eintragen (wie `water::add_glass`, 1.205.0); die Glasgröße bleibt. */
 export function addWaterGlass(db, local, date, ml, time, { uuid, now = new Date() }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Bitte ein gültiges Datum wählen.");
-  if (!GLASS_SIZES_ML.includes(ml)) throw new Error("Bitte eine Glasgröße wählen: 0,2 l, 0,33 l, 0,5 l oder 1,0 l.");
+  if (!GLASS_SIZES_ML.includes(ml)) throw new Error("Bitte eine Glasgröße wählen: 0,2 l, 0,25 l, 0,33 l, 0,5 l oder 1,0 l.");
   if (waterDay(db, date).glasses.length >= MAX_GLASSES) throw new Error(`Höchstens ${MAX_GLASSES} Gläser je Tag.`);
   const at = now.toISOString();
   const id = uuid();
@@ -1156,7 +1156,7 @@ export function moveWaterGlass(db, local, id, time, now = new Date()) {
 
 /** Glasgröße für neue Gläser (wie `water::save_glass_ml`). */
 export function setGlassMl(local, ml, now = new Date()) {
-  if (!GLASS_SIZES_ML.includes(ml)) throw new Error("Bitte eine Glasgröße wählen: 0,2 l, 0,33 l, 0,5 l oder 1,0 l.");
+  if (!GLASS_SIZES_ML.includes(ml)) throw new Error("Bitte eine Glasgröße wählen: 0,2 l, 0,25 l, 0,33 l, 0,5 l oder 1,0 l.");
   local.glass = { ml, updatedAt: now.toISOString(), sent: false };
   return local;
 }

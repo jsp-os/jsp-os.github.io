@@ -2404,6 +2404,7 @@ a.btn { color: var(--fg); text-decoration: none; }
 .mtl-card__time { flex: none; font-size: .75rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .mtl-mark { position: absolute; z-index: 1; height: 28px; min-width: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 2px; padding: 0 4px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font: inherit; font-size: .8rem; line-height: 1; white-space: nowrap; color: var(--fg); }
 .mtl-mark--water { background: #d6ecf8; }
+.mtl-mark--drink { border-style: dashed; }
 .mtl-mark--caffeine { background: #f6eee6; }
 .mtl-mg { font-size: .68rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .mtl-badge { min-width: 14px; height: 14px; padding: 0 3px; box-sizing: border-box; border-radius: 7px; background: var(--fg); color: var(--surface); font-size: .6rem; line-height: 14px; text-align: center; font-weight: 700; }

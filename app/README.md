@@ -4180,6 +4180,11 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.316.0 (15.12.2026): Koffein-Wasser im Tagesverlauf, Glas 0,25 l (wie PC 1.0.378)
+
+- Tagesverlauf: Wasser aus Koffein-Getränken steht in der Wasser-Spalte neben dem Kaffee (gestrichelt, mit Menge); Wasser-Symbole zeigen die Menge.
+- Neue Glasgröße 0,25 l.
+
 ## Version 1.315.0 (15.12.2026): Feinschliff Navigation (wie PC 1.0.377)
 
 - Menü: Bereiche in der Reihenfolge der Gruppe (Insights vor Superhuman). „Heute in 3 Sätzen“ nennt gleiche offene Punkte nur einmal.

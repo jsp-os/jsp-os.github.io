@@ -899,7 +899,7 @@ function dayCompleteness(meals, foods, bls) {
 }
 
 // src/domain/water.ts
-var GLASS_SIZES_ML = [200, 330, 500, 1e3];
+var GLASS_SIZES_ML = [200, 250, 330, 500, 1e3];
 function formatLiters(ml) {
   const liters3 = Math.round(ml / 10) / 100;
   const decimals = Number.isInteger(liters3) ? 1 : Number.isInteger(liters3 * 10) ? 1 : 2;

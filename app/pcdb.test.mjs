@@ -84,7 +84,7 @@ test("Wasser: Glas mit eigener Menge aus dem Tagesverlauf, Glasgröße bleibt", 
   assert.equal(day.totalMl, before.totalMl + 330);
   assert.equal(day.glassMl, before.glassMl);
   assert.equal(day.glasses.at(-1).time, "11:16");
-  assert.throws(() => P.addWaterGlass(db(), local, "2026-11-10", 250, null, { uuid: () => "x" }));
+  assert.throws(() => P.addWaterGlass(db(), local, "2026-11-10", 300, null, { uuid: () => "x" }));
 });
 
 test("Wasser: Gläser vom PC, Koffein-Getränke, am Handy ändern und senden", () => {
@@ -103,7 +103,9 @@ test("Wasser: Gläser vom PC, Koffein-Getränke, am Handy ändern und senden", (
   assert.deepEqual(Object.keys(local.rows), []);
   assert.deepEqual(Object.keys(local.deleted), ["w2"]);
   P.setGlassMl(local, 330);
-  assert.throws(() => P.setGlassMl(local, 250));
+  assert.throws(() => P.setGlassMl(local, 300));
+  P.setGlassMl(local, 250); // 0,25 l seit 1.316.0 bzw. 1.0.378
+  P.setGlassMl(local, 330);
   const t = P.waterTables(local);
   assert.equal(t.deleted_record[0].id, "water_intake:w2");
   assert.equal(t.settings[0].value, "330");
