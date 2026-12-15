@@ -15001,8 +15001,8 @@ function ansPercent(value3) {
 function previousMean(values, date) {
   const before = values.filter((v) => v.date < date);
   if (before.length === 0) return null;
-  const mean16 = before.reduce((s, v) => s + v.value, 0) / before.length;
-  return { mean: Math.round(mean16 * 10) / 10, count: before.length };
+  const mean17 = before.reduce((s, v) => s + v.value, 0) / before.length;
+  return { mean: Math.round(mean17 * 10) / 10, count: before.length };
 }
 
 // src/domain/bodyDashboard.ts
@@ -16675,9 +16675,9 @@ function relativePerformanceSeries(workouts) {
   const byDay2 = /* @__PURE__ */ new Map();
   for (const list3 of groups.values()) {
     if (list3.length < MIN_SAME_TITLE) continue;
-    const mean16 = list3.reduce((a2, w) => a2 + w.volumeKg, 0) / list3.length;
+    const mean17 = list3.reduce((a2, w) => a2 + w.volumeKg, 0) / list3.length;
     for (const w of list3)
-      byDay2.set(w.date, [...byDay2.get(w.date) ?? [], w.volumeKg / mean16 * 100]);
+      byDay2.set(w.date, [...byDay2.get(w.date) ?? [], w.volumeKg / mean17 * 100]);
   }
   return [...byDay2.entries()].map(([date, values]) => ({ date, value: values.reduce((a2, b) => a2 + b, 0) / values.length })).sort((a2, b) => a2.date.localeCompare(b.date));
 }
@@ -19443,6 +19443,7 @@ __export(cycle_exports, {
   meansByPhase: () => meansByPhase,
   parseCycleProfile: () => parseCycleProfile,
   periods: () => periods,
+  phaseBands: () => phaseBands,
   phaseByDate: () => phaseByDate,
   predictCycle: () => predictCycle,
   serializeCycleProfile: () => serializeCycleProfile,
@@ -20081,6 +20082,16 @@ function phaseByDate(days3, profile, from, to) {
   for (let d = from; d <= to; d = addDays3(d, 1)) {
     const info = dayInfo(d, cs, prediction);
     if (info.phase) out.set(d, info.phase);
+  }
+  return out;
+}
+function phaseBands(phases, phase = "luteal") {
+  const days3 = [...phases.entries()].filter(([, p]) => p === phase).map(([d]) => d).sort();
+  const out = [];
+  for (const d of days3) {
+    const last = out[out.length - 1];
+    if (last && addDays3(last.to, 1) === d) last.to = d;
+    else out.push({ from: d, to: d });
   }
   return out;
 }
@@ -23478,8 +23489,8 @@ function glucoseStats(readings) {
       ranges
     };
   }
-  const mean16 = values.reduce((a2, b) => a2 + b, 0) / n3;
-  const sd3 = n3 > 1 ? Math.sqrt(values.reduce((a2, b) => a2 + (b - mean16) ** 2, 0) / (n3 - 1)) : null;
+  const mean17 = values.reduce((a2, b) => a2 + b, 0) / n3;
+  const sd3 = n3 > 1 ? Math.sqrt(values.reduce((a2, b) => a2 + (b - mean17) ** 2, 0) / (n3 - 1)) : null;
   for (const v of values) {
     const r2 = RANGES.find((x) => v < x.max);
     ranges[r2.key] += 100 / n3;
@@ -23488,10 +23499,10 @@ function glucoseStats(readings) {
   return {
     count: n3,
     days: days3,
-    mean: mean16,
+    mean: mean17,
     sd: sd3,
-    cv: sd3 !== null && mean16 > 0 ? sd3 / mean16 * 100 : null,
-    gmi: days3 >= 10 ? 3.31 + 0.02392 * mean16 : null,
+    cv: sd3 !== null && mean17 > 0 ? sd3 / mean17 * 100 : null,
+    gmi: days3 >= 10 ? 3.31 + 0.02392 * mean17 : null,
     min: Math.min(...values),
     max: Math.max(...values),
     ranges
@@ -24454,11 +24465,11 @@ function cycleSummary(days3, from, to) {
   if (!inRange9.length) return null;
   const lengths = cs.filter((c) => c.length !== null && c.start >= from).map((c) => c.length);
   const periodDays2 = inRange9.map((c) => c.period.days);
-  const mean16 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+  const mean17 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
   return {
     periods: inRange9.length,
-    meanCycleDays: mean16(lengths),
-    meanPeriodDays: mean16(periodDays2),
+    meanCycleDays: mean17(lengths),
+    meanPeriodDays: mean17(periodDays2),
     lastStart: inRange9[inRange9.length - 1]?.start ?? null
   };
 }
@@ -32314,14 +32325,14 @@ function weeklyNutritionDetail(days3, foods, bls) {
     }
   const meals = [...groups.entries()].map(([label, e]) => {
     const count2 = e.protein.length;
-    const mean16 = e.protein.reduce((a2, b) => a2 + b, 0) / count2;
+    const mean17 = e.protein.reduce((a2, b) => a2 + b, 0) / count2;
     const min2 = Math.min(...e.protein);
     const max = Math.max(...e.protein);
     const covered = e.leuTotal > 0 ? e.leuKnown / e.leuTotal : 0;
     return {
       label,
       count: count2,
-      protein: g(mean16),
+      protein: g(mean17),
       leucine: e.leuKnown > 0 ? g(e.leucine / count2) : "\u2013",
       sub: `${count2 === 1 ? "1 Mahlzeit" : `${count2} Mahlzeiten`}${count2 > 1 ? `, Eiwei\xDF ${g(min2)}\u2013${g(max)}` : ""} \xB7 Leucin-Angabe f\xFCr ${pct(covered)} des Eiwei\xDFes`
     };
@@ -34211,9 +34222,9 @@ function weightRate(measurements, today) {
     shiftDays(today, -WEIGHT_RATE.beforeTo)
   );
   if (now.length < WEIGHT_RATE.minWeighIns || before.length < WEIGHT_RATE.minWeighIns) return null;
-  const mean16 = (xs) => xs.reduce((a3, b2) => a3 + b2, 0) / xs.length;
-  const a2 = mean16(now);
-  const b = mean16(before);
+  const mean17 = (xs) => xs.reduce((a3, b2) => a3 + b2, 0) / xs.length;
+  const a2 = mean17(now);
+  const b = mean17(before);
   return {
     now: a2,
     before: b,
@@ -50981,7 +50992,7 @@ function changeOf(series2) {
     if (p.value > max.value) max = p;
     sum += p.value;
   }
-  const mean16 = sum / pts.length;
+  const mean17 = sum / pts.length;
   let change2 = null;
   let base = null;
   let basis;
@@ -51010,7 +51021,7 @@ function changeOf(series2) {
     last,
     min: min2,
     max,
-    mean: mean16,
+    mean: mean17,
     change: change2,
     changePercent: change2 !== null && base !== null && base !== 0 ? change2 / Math.abs(base) * 100 : null,
     basis
@@ -55259,8 +55270,8 @@ function median2(values) {
 }
 function sampleSd2(values) {
   if (values.length < 2) return 0;
-  const mean16 = values.reduce((a2, v) => a2 + v, 0) / values.length;
-  const sq = values.reduce((a2, v) => a2 + (v - mean16) ** 2, 0);
+  const mean17 = values.reduce((a2, v) => a2 + v, 0) / values.length;
+  const sq = values.reduce((a2, v) => a2 + (v - mean17) ** 2, 0);
   return Math.sqrt(sq / (values.length - 1));
 }
 function positionOf(value3, low3, high) {
@@ -59065,13 +59076,13 @@ function volumeHits(c) {
   }
   const rule002 = approvedRule("TR-VO-002");
   if (rule002 && hasGoal(c, "muscle") && c.inp.profile.experience !== "beginner" && !c.inDiet && !hasModel(c, "HIT")) {
-    const mean16 = (id6) => weeks.slice(0, A.growthWeeks).reduce((a2, w) => a2 + (w.sets[id6] ?? 0), 0) / A.growthWeeks;
-    const low3 = trained.filter((g2) => !hit001.has(g2.id) && mean16(g2.id) < A.growthMin);
+    const mean17 = (id6) => weeks.slice(0, A.growthWeeks).reduce((a2, w) => a2 + (w.sets[id6] ?? 0), 0) / A.growthWeeks;
+    const low3 = trained.filter((g2) => !hit001.has(g2.id) && mean17(g2.id) < A.growthMin);
     if (low3.length)
       hit2(
         rule002,
         `Im Mittel der letzten ${A.growthWeeks} vollen Wochen lagen die harten S\xE4tze unter ${A.growthMin} je Woche.`,
-        low3.map((g2) => `${g2.label}: \xD8 ${F3(mean16(g2.id), 1)} S\xE4tze je Woche`)
+        low3.map((g2) => `${g2.label}: \xD8 ${F3(mean17(g2.id), 1)} S\xE4tze je Woche`)
       );
   }
   const rule003 = approvedRule("TR-VO-003");
@@ -60470,12 +60481,12 @@ function compValue(inp, metricId, date, flat) {
   const today = points2.find((p) => p.date === date);
   if (!today) return null;
   const prior = valuesIn(points2, shiftDays(date, -7), shiftDays(date, -1));
-  const mean16 = prior.length >= JUMP_LIMITS.compMinValues ? avg(prior) : null;
-  if (mean16 === null) return null;
+  const mean17 = prior.length >= JUMP_LIMITS.compMinValues ? avg(prior) : null;
+  if (mean17 === null) return null;
   return {
     today: today.value,
-    mean: mean16,
-    delta: today.value - mean16,
+    mean: mean17,
+    delta: today.value - mean17,
     trend: trendBefore(points2, date, flat).trend
   };
 }
@@ -60493,14 +60504,14 @@ function weightJump(inp) {
   if (!last || daysBetween(last.date, inp.today) - 1 > 1)
     return noData(base, "Keine Wiegung von heute oder gestern.");
   const prior = valuesIn(weights, shiftDays(last.date, -7), shiftDays(last.date, -1));
-  const mean16 = prior.length >= lim.meanMinWeighIns ? avg(prior) : null;
+  const mean17 = prior.length >= lim.meanMinWeighIns ? avg(prior) : null;
   const { trend, found } = trendBefore(weights, last.date);
-  if (mean16 === null && trend === null)
+  if (mean17 === null && trend === null)
     return noData(
       base,
       `F\xFCr den Vergleich braucht es mindestens ${lim.meanMinWeighIns} Wiegungen in den 7 Tagen davor.`
     );
-  const reference = trend ? trend.expected : mean16 ?? last.value;
+  const reference = trend ? trend.expected : mean17 ?? last.value;
   const diff = last.value - reference;
   const when2 = last.date === inp.today ? "Heute" : `Am ${formatDate(last.date)}`;
   const missing = lim.trendWeighIns - found;
@@ -60527,10 +60538,10 @@ function weightJump(inp) {
       }
     );
   }
-  if (mean16 !== null)
+  if (mean17 !== null)
     rows3.push({
       label: "Mittel der 7 Tage davor",
-      value: `${F4(mean16, 1)} kg`,
+      value: `${F4(mean17, 1)} kg`,
       note: `${prior.length} Wiegungen`
     });
   const M7 = JUMP_METRICS;
@@ -60557,8 +60568,8 @@ function weightJump(inp) {
   compRow("K\xF6rperfettanteil", fatPct, "%");
   compRow("Skelettmuskelmasse", muscle, "kg");
   compRow("Magermasse", lean, "kg");
-  const waterDeltaL = icw && ecw ? icw.delta + ecw.delta : waterPct && mean16 !== null ? waterPct.today / 100 * last.value - waterPct.mean / 100 * mean16 : null;
-  const fatDeltaKg = fatMass?.delta ?? (fatPct && mean16 !== null ? fatPct.today / 100 * last.value - fatPct.mean / 100 * mean16 : null);
+  const waterDeltaL = icw && ecw ? icw.delta + ecw.delta : waterPct && mean17 !== null ? waterPct.today / 100 * last.value - waterPct.mean / 100 * mean17 : null;
+  const fatDeltaKg = fatMass?.delta ?? (fatPct && mean17 !== null ? fatPct.today / 100 * last.value - fatPct.mean / 100 * mean17 : null);
   const compParts = [];
   if (waterDeltaL !== null)
     compParts.push(
@@ -61323,15 +61334,15 @@ function microGapList(inp) {
   const group = referenceGroup(inp.profile ?? null, t);
   const gaps = [];
   for (const [key, info] of Object.entries(inp.nutrients)) {
-    const mean16 = avg(days3.map((d) => d.values[key] ?? 0)) ?? 0;
-    const pct3 = nutrientPercents(key, mean16, info.unit, group).reference.percent;
+    const mean17 = avg(days3.map((d) => d.values[key] ?? 0)) ?? 0;
+    const pct3 = nutrientPercents(key, mean17, info.unit, group).reference.percent;
     if (pct3 === null || pct3 >= MICRO_GAPS.share) continue;
     const foods = (inp.ownFoods ?? []).flatMap((f) => {
       const v = f.values[key] ?? 0;
       const p = v > 0 ? nutrientPercents(key, v, info.unit, group).reference.percent : null;
       return p !== null && p >= 5 ? [{ name: f.name, amount: f.amount, unit: f.unit, percent: p }] : [];
     }).sort((a2, b) => b.percent - a2.percent).slice(0, MICRO_GAPS.maxFoods);
-    gaps.push({ key, label: info.label, unit: info.unit, mean: mean16, percent: pct3, foods });
+    gaps.push({ key, label: info.label, unit: info.unit, mean: mean17, percent: pct3, foods });
   }
   gaps.sort((a2, b) => a2.percent - b.percent);
   return { gaps, days: days3.length, logged: all.length };
@@ -62364,6 +62375,7 @@ __export(connMatrix_exports, {
   MATRIX_METHOD: () => MATRIX_METHOD,
   MATRIX_SOURCES: () => MATRIX_SOURCES,
   OUTCOMES: () => OUTCOMES,
+  STRESS_HIGH: () => STRESS_HIGH,
   cellDetail: () => cellDetail,
   cellText: () => cellText,
   influenceMatrix: () => influenceMatrix
@@ -62382,6 +62394,7 @@ var MATRIX = {
   /** Getrunken ab 20 Uhr: ab so vielen ml */
   lateWaterMl: 500
 };
+var STRESS_HIGH = 7;
 var OUTCOMES = [
   { id: "sleep", label: "Schlafdauer", unit: "min", better: "higher", notable: 15 },
   { id: "latency", label: "Einschlafdauer", unit: "min", better: "lower", notable: 5 },
@@ -62532,6 +62545,21 @@ function factorsOf(inp, nights, extra) {
       (_n, eve) => hrt.has(eve)
     );
   }
+  const stressOf = new Map(
+    inp.recovery.filter((r2) => r2.stress !== null).map((r2) => [r2.date, r2.stress])
+  );
+  if (stressOf.size > 0)
+    add(
+      {
+        id: "stress-high",
+        label: "Hoher Stress",
+        detail: `Selbsteinsch\xE4tzung Stress ab ${STRESS_HIGH} (von 10) gegen ${STRESS_HIGH - 1} und weniger`
+      },
+      (_n, eve) => {
+        const v = stressOf.get(eve);
+        return v === void 0 ? null : v >= STRESS_HIGH;
+      }
+    );
   if (extra.cyclePhase && extra.cyclePhase.size > 0) {
     const ph = extra.cyclePhase;
     add(
@@ -62803,6 +62831,138 @@ function portionText(factor) {
   return `${String(factor).replace(".", ",")} Portionen`;
 }
 
+// src/domain/allergy.ts
+var allergy_exports = {};
+__export(allergy_exports, {
+  activeAllergens: () => activeAllergens,
+  allergyHits: () => allergyHits
+});
+var ALLERGENS = [
+  { key: "peanut", label: "Erdnuss", test: /erdnuss|peanut/, food: /erdnuss|peanut/ },
+  {
+    key: "nut",
+    label: "Schalenfr\xFCchte",
+    test: /haselnuss|walnuss|mandel|cashew|pistazie|pekan|paranuss|macadamia|schalenfr/,
+    food: /haselnuss|walnuss|mandel|cashew|pistazie|pekan|paranuss|macadamia|nougat|marzipan|nutella/
+  },
+  {
+    key: "milk",
+    label: "Milch",
+    test: /kuhmilch|milcheiweiß|milcheiweiss|casein|kasein|\bmilch|laktoglobulin|lactoglobulin/,
+    food: /milch|käse|kaese|joghurt|quark|sahne|butter|molke|whey|casein|skyr|kefir|mozzarella|parmesan/
+  },
+  {
+    key: "egg",
+    label: "Ei",
+    test: /hühnerei|huehnerei|eiweiß|eigelb|ovalbumin|\bei\b/,
+    food: /\bei\b|eier|eiweiß|eigelb|mayonnaise|omelett/
+  },
+  {
+    key: "gluten",
+    label: "Gluten",
+    test: /weizen|gluten|roggen|gerste|dinkel|gliadin/,
+    food: /weizen|gluten|roggen|gerste|dinkel|grünkern|brot|brötchen|nudel|pasta|couscous|bulgur|seitan/
+  },
+  { key: "soy", label: "Soja", test: /soja|soy/, food: /soja|soy|tofu|tempeh|edamame|miso/ },
+  {
+    key: "fish",
+    label: "Fisch",
+    test: /(?<![a-zäöüß])fisch|kabeljau|dorsch|lachs|thunfisch|parvalbumin/,
+    food: /fisch|lachs|thunfisch|kabeljau|hering|makrele|forelle|sardine|seelachs|sardelle/
+  },
+  {
+    key: "crustacean",
+    label: "Krebstiere",
+    test: /krebstier|garnele|shrimp|krabbe|hummer|tropomyosin/,
+    food: /garnele|shrimp|krabbe|hummer|languste|scampi|krebs/
+  },
+  {
+    key: "mollusc",
+    label: "Weichtiere",
+    test: /weichtier|muschel|tintenfisch|schnecke/,
+    food: /muschel|tintenfisch|calamar|oktopus|schnecke/
+  },
+  { key: "celery", label: "Sellerie", test: /sellerie/, food: /sellerie/ },
+  { key: "mustard", label: "Senf", test: /senf/, food: /senf/ },
+  { key: "sesame", label: "Sesam", test: /sesam/, food: /sesam|tahin/ },
+  { key: "lupin", label: "Lupine", test: /lupine/, food: /lupine/ },
+  { key: "kiwi", label: "Kiwi", test: /kiwi/, food: /kiwi/ },
+  { key: "apple", label: "Apfel", test: /apfel|mal d 1/, food: /apfel|äpfel/ }
+];
+var NEGATIVE = /negativ|nicht nachweisbar|keine|klasse 0|kl\. ?0|unauffällig|< ?0[,.]35/;
+function activeAllergens(records) {
+  const out = /* @__PURE__ */ new Map();
+  for (const r2 of records) {
+    if (r2.category !== "allergy") continue;
+    for (const part of `${r2.name}
+${r2.value}`.toLowerCase().split(/[\n,;]+/)) {
+      if (NEGATIVE.test(part)) continue;
+      for (const a2 of ALLERGENS)
+        if (a2.test.test(part) && !out.has(a2.key))
+          out.set(a2.key, { key: a2.key, label: a2.label, food: a2.food });
+    }
+  }
+  return [...out.values()];
+}
+function allergyHits(text3, allergens) {
+  if (!allergens.length) return [];
+  const t = text3.toLowerCase();
+  return allergens.filter((a2) => a2.food.test(t)).map((a2) => a2.label);
+}
+
+// src/domain/scaleStory.ts
+var scaleStory_exports = {};
+__export(scaleStory_exports, {
+  MUSCLE_METRIC_ID: () => MUSCLE_METRIC_ID,
+  WATER_PCT_METRIC_ID: () => WATER_PCT_METRIC_ID,
+  scaleStory: () => scaleStory
+});
+var MUSCLE_METRIC_ID = "00000000-0000-7000-8000-000000000003";
+var WATER_PCT_METRIC_ID = "00000000-0000-7000-8000-000000000032";
+var WINDOW = 14;
+var GAP = 28;
+var MIN = 2;
+var mean14 = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
+function scaleStory(measurements, today) {
+  const nowFrom = shiftDays(today, -(WINDOW - 1));
+  const beforeTo = shiftDays(today, -GAP);
+  const beforeFrom = shiftDays(beforeTo, -(WINDOW - 1));
+  const change2 = (key, id6, label, unit) => {
+    const of = (a2, b2) => measurements.filter((m) => m.metricId === id6 && m.date >= a2 && m.date <= b2).map((m) => m.value);
+    const n3 = of(nowFrom, today);
+    const b = of(beforeFrom, beforeTo);
+    if (n3.length < MIN || b.length < MIN) return null;
+    const now = mean14(n3);
+    const before = mean14(b);
+    return { key, label, now, before, diff: now - before, unit };
+  };
+  const changes = [
+    change2("weight", WEIGHT_METRIC_ID, "Gewicht", "kg"),
+    change2("fat", BODY_FAT_METRIC_ID, "K\xF6rperfett", "%"),
+    change2("muscle", MUSCLE_METRIC_ID, "Skelettmuskelmasse", "kg"),
+    change2("water", WATER_PCT_METRIC_ID, "K\xF6rperwasser", "%")
+  ].filter((c) => c !== null);
+  const get = (k) => changes.find((c) => c.key === k) ?? null;
+  const w = get("weight");
+  const f = get("fat");
+  let verdict = null;
+  if (w && f) {
+    const fatKg = (w.now * f.now - w.before * f.before) / 100;
+    const leanKg = w.diff - fatKg;
+    const kg4 = (v) => `${formatNumber(Math.abs(v), 1)} kg`;
+    const dir = (v, up, down) => v > 0 ? up : down;
+    if (Math.abs(w.diff) < 0.3 && Math.abs(fatKg) < 0.3)
+      verdict = "Dein K\xF6rper ist in den letzten Wochen stabil \u2013 Gewicht und Fettmasse haben sich kaum ver\xE4ndert.";
+    else
+      verdict = `Rechnerisch hast du ${kg4(fatKg)} Fett ${dir(fatKg, "zugelegt", "verloren")} und ${kg4(leanKg)} fettfreie Masse (Muskeln, Wasser, Glykogen) ${dir(leanKg, "zugelegt", "verloren")}.${w.diff < 0 && leanKg < 0 && Math.abs(leanKg) > Math.abs(fatKg) ? " Mehr als die H\xE4lfte der Abnahme ist fettfrei \u2013 oft Wasser, aber achte auf Eiwei\xDF und Krafttraining." : w.diff > 0 && fatKg > leanKg ? " Die Zunahme ist \xFCberwiegend Fett." : ""}`;
+  }
+  return {
+    changes,
+    verdict,
+    basis: "Mittel der letzten 14 Tage gegen die 14 Tage vier Wochen davor, je Wert mindestens 2 Messungen. Bioimpedanz-Waagen schwanken mit Wasserhaushalt und Tageszeit \u2013 miss m\xF6glichst zur gleichen Zeit."
+  };
+}
+
 // src/domain/dayVerdict.ts
 var dayVerdict_exports = {};
 __export(dayVerdict_exports, {
@@ -62914,7 +63074,7 @@ var LR_SOURCES = [
 ];
 var LR_LITERATURE = "Gabbett 2016 (Br J Sports Med 50:273\u2013280); Kritik am ACWR: Impellizzeri et al. 2020 (Int J Sports Physiol Perform 15:907\u2013913); HRV im Wochenmittel: Plews et al. 2013 (Sports Med 43:773\u2013781); Ruhepuls und HRV als Erholungszeichen: Buchheit 2014 (Front Physiol 5:73)";
 var LR_METHOD = `Je Woche (gleitend, die j\xFCngste endet heute): Belastung = Summe aus Dauer \xD7 Anstrengung der Einheiten; ACWR = Belastung der Woche geteilt durch die mittlere Woche der letzten 28 Tage. HRV und Ruhepuls: Mittel der Woche gegen deinen Normalbereich der 28 Tage davor (Mittel \xB1 eine Streuung). Muskelkater aus deiner Selbsteinsch\xE4tzung je Region. Hinweise: ACWR \xFCber ${formatNumber(ACWR_COMMON_RANGE.high, 1)} oder mehr als ${LR_RISE_PCT} % \xFCber der Vorwoche; HRV unter bzw. Ruhepuls \xFCber deinem Bereich; an ${LR_SORE_DAYS} Tagen eine Region ab ${SORENESS_RULES.avoid} oder Schmerz. Ein Bereich mit Hinweis = \u201EBeobachten\u201C, zwei oder mehr oder ACWR \xFCber ${formatNumber(ACWR_COMMON_RANGE.steep, 1)} = \u201EEntlasten\u201C.`;
-var mean14 = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
+var mean15 = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
 var pctOf = (v, b) => v === null || !b || b.mean === 0 ? null : (v - b.mean) / b.mean * 100;
 function levelOf2(flags, ratio, hasData) {
   if (!hasData) return null;
@@ -62932,8 +63092,8 @@ function weekOf(inp, workouts, logs, to) {
   const hrvs = days3.map((d) => d.hrv).filter((v) => v !== null);
   const rhrs = days3.map((d) => d.restingHr).filter((v) => v !== null);
   const scores = days3.map((d) => d.score).filter((v) => v !== null);
-  const hrv2 = hrvs.length ? mean14(hrvs) : null;
-  const rhr = rhrs.length ? mean14(rhrs) : null;
+  const hrv2 = hrvs.length ? mean15(hrvs) : null;
+  const rhr = rhrs.length ? mean15(rhrs) : null;
   const hrvBase = days3[0]?.hrvBase ?? null;
   const rhrBase = days3[0]?.restingHrBase ?? null;
   let soreLogged = 0;
@@ -63009,7 +63169,7 @@ function weekOf(inp, workouts, logs, to) {
     rhr,
     rhrBase,
     rhrPct: pctOf(rhr, rhrBase),
-    score: scores.length ? Math.round(mean14(scores)) : null,
+    score: scores.length ? Math.round(mean15(scores)) : null,
     soreLogged,
     soreHighDays,
     painDays,
@@ -64263,10 +64423,10 @@ function functionNormHint(metricId, age, sex) {
     const row2 = STANCE_NORMS.find((r2) => age >= r2.ageMin && (r2.ageMax === null || age < r2.ageMax));
     const sd3 = row2 ? STANCE_SD.find((r2) => r2.ageMin === row2.ageMin) : void 0;
     if (!row2 || !sd3) return null;
-    const mean16 = row2[sex];
-    const top10 = Math.min(45, Math.round((mean16 + 1.28 * sd3[sex]) * 10) / 10);
+    const mean17 = row2[sex];
+    const top10 = Math.min(45, Math.round((mean17 + 1.28 * sd3[sex]) * 10) / 10);
     return finish2({
-      median: mean16,
+      median: mean17,
       top10,
       top25: null,
       unit: "s",
@@ -65946,7 +66106,7 @@ var DayCollector = class {
       ...this.steps.keys(),
       ...this.weight.keys()
     ]);
-    const mean16 = (a2) => a2 && a2.length > 0 ? a2.reduce((x, y) => x + y, 0) / a2.length : null;
+    const mean17 = (a2) => a2 && a2.length > 0 ? a2.reduce((x, y) => x + y, 0) / a2.length : null;
     return [...dates].filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().map((date) => {
       const n3 = this.nights.get(date);
       const day2 = { date };
@@ -65961,9 +66121,9 @@ var DayCollector = class {
           efficiencyPct: n3.efficiencyPct ?? null
         };
       }
-      const r2 = mean16(this.rhr.get(date));
+      const r2 = mean17(this.rhr.get(date));
       if (r2 !== null) day2.restingHr = Math.round(r2 * 10) / 10;
-      const h = mean16(this.hrv.get(date));
+      const h = mean17(this.hrv.get(date));
       if (h !== null) day2.hrvMs = Math.round(h * 10) / 10;
       const s = this.steps.get(date);
       if (s !== void 0) day2.steps = s;
@@ -74789,7 +74949,7 @@ var COMPARE_LABELS = {
 var COMPARE_DAYS = 56;
 var COMPARE_MIN_NIGHTS = 3;
 var COMPARE_INFO = "Deine N\xE4chte nach einem Tag mit Anwendung gegen N\xE4chte ohne \u2013 in den letzten 8 Wochen. HRV und Ruhepuls vom Morgen danach (K\xF6rperwerte), Schlaf aus dem Schlafprotokoll. Es ist ein Vergleich, kein Beweis: Training, Alkohol, sp\xE4tes Essen und Stress mischen mit. Ab 3 N\xE4chten je Seite.";
-var mean15 = (v) => v.length ? v.reduce((a2, b) => a2 + b, 0) / v.length : null;
+var mean16 = (v) => v.length ? v.reduce((a2, b) => a2 + b, 0) / v.length : null;
 function nightComparison(sessions2, mornings, today, group) {
   const byDate3 = new Map(mornings.map((m) => [m.date, m]));
   const test = group === "heat" ? isHeat : isCold;
@@ -74820,8 +74980,8 @@ function nightComparison(sessions2, mornings, today, group) {
     sleep: { label: "Schlaf", unit: "min", higherBetter: true }
   };
   const rows3 = ["hrv", "rhr", "sleep"].map((k) => {
-    const w = mean15(acc[k].w);
-    const o = mean15(acc[k].o);
+    const w = mean16(acc[k].w);
+    const o = mean16(acc[k].o);
     const enough = acc[k].w.length >= COMPARE_MIN_NIGHTS && acc[k].o.length >= COMPARE_MIN_NIGHTS;
     const diff = enough && w !== null && o !== null ? Math.round(w - o) : null;
     return {
@@ -75955,6 +76115,7 @@ export {
   addNutrients,
   ageOn,
   alcohol_exports as alcohol,
+  allergy_exports as allergy,
   amountFromPortions,
   ansPercent,
   appFaq_exports as appFaq,
@@ -76266,6 +76427,7 @@ export {
   scaleNutrients,
   scaleRecipeItems,
   scaleScan_exports as scaleScan,
+  scaleStory_exports as scaleStory,
   schedule_exports as schedule,
   searchFaq,
   searchInfo_exports as searchInfo,

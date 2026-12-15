@@ -219,7 +219,7 @@ export function barTrendSvg(data, { color = COLOR.training, format = (v) => D.fo
 }
 
 /** Linie über Datumswerte wie `TrendChart.tsx` (optional Mittel-/Trendlinie). */
-export function trendSvg(points, { color = COLOR.body, decimals = 1, height = 160, label = "", trend = null, from = null, to = null, domain = null, target = null } = {}) {
+export function trendSvg(points, { color = COLOR.body, decimals = 1, height = 160, label = "", trend = null, from = null, to = null, domain = null, target = null, bands = [] } = {}) {
   if (!points.length) return "";
   const W = 340;
   const H = height;
@@ -255,6 +255,16 @@ export function trendSvg(points, { color = COLOR.body, decimals = 1, height = 16
   const line = (list) => list.map((p) => `${x(p.date).toFixed(1)},${y(p.value).toFixed(1)}`).join(" ");
   return `<svg class="pc-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
     ${ticks.map((v, i) => `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="grid"/><text x="${L - 4}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${esc(tickLabels[i])}</text>`).join("")}
+    ${bands
+      .filter((b) => b.to >= first && b.from <= last)
+      .map((b) => {
+        // Zweite Zyklushälfte als Band (1.313.0, wie PC 1.0.375); halber Tag Rand je Seite
+        const half = t1 === t0 ? 0 : ((W - L - R) * 43200000) / (t1 - t0);
+        const a = Math.max(L, x(b.from < first ? first : b.from) - half);
+        const z = Math.min(W - R, x(b.to > last ? last : b.to) + half);
+        return z > a ? `<rect x="${a.toFixed(1)}" y="${T}" width="${(z - a).toFixed(1)}" height="${H - T - B}" fill="${COLOR.body}" fill-opacity=".09"><title>zweite Zyklushälfte</title></rect>` : "";
+      })
+      .join("")}
     ${target !== null && Number.isFinite(target) ? `<line x1="${L}" x2="${W - R}" y1="${y(target).toFixed(1)}" y2="${y(target).toFixed(1)}" stroke="${COLOR.ink}" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="5 4"/>` : ""}
     ${trend && trend.length > 1 ? `<polyline points="${line(trend)}" fill="none" stroke="${COLOR.ink}" stroke-width="2.5" stroke-linejoin="round"/>` : ""}
     <polyline points="${line(points)}" fill="none" stroke="${color}" stroke-width="${trend ? 1.4 : 2}" stroke-linejoin="round" ${trend ? 'stroke-opacity=".7"' : ""}/>

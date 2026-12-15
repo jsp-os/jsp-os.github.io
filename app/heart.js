@@ -8,6 +8,7 @@
 import * as D from "./pcdomain.js";
 import * as W from "./wearabledata.js";
 import { buildDb, today } from "./diary.js";
+import { cycleBands } from "./cyclebands.js";
 import { COLOR, esc, trendSvg } from "./pcview.js";
 import { icon } from "./nav.js";
 import { heartOn } from "./trainingstats.js";
@@ -567,11 +568,11 @@ export function heartTabHtml(catalog, state = {}) {
       ${note("Jeder Messwert der Uhr steht für die Zeit bis zum nächsten (Polar: 5 Minuten). Schritte: Summe je 5 Minuten. Optische Messung am Handgelenk – geeignet für Verläufe, nicht für einzelne Werte.")}
     </section>
     <section class="card"><div class="wo-head"><h3>Niedrigste Herzfrequenz der Nacht</h3></div>
-      ${lowSeries.length > 1 ? trendSvg(lowSeries, { color: COLOR.body, decimals: 0, height: 160, label: "Niedrigste Herzfrequenz je Nacht" }) : `<p class="muted small">Für einen Verlauf werden mindestens zwei Nächte benötigt.</p>`}
+      ${lowSeries.length > 1 ? trendSvg(lowSeries, { color: COLOR.body, decimals: 0, height: 160, label: "Niedrigste Herzfrequenz je Nacht", bands: cycleBands(today()) }) : `<p class="muted small">Für einen Verlauf werden mindestens zwei Nächte benötigt.</p>`}
       ${compare(W.recentVsBaseline(nightLow, t), "/min")}
     </section>
     <section class="card"><div class="wo-head"><h3>HRV (RMSSD) der Nacht</h3></div>
-      ${hrvSeries.length > 1 ? trendSvg(hrvSeries, { color: COLOR.recovery, decimals: 0, height: 160, label: "HRV je Nacht" }) : `<p class="muted small">Für einen Verlauf werden mindestens zwei Nächte benötigt.</p>`}
+      ${hrvSeries.length > 1 ? trendSvg(hrvSeries, { color: COLOR.recovery, decimals: 0, height: 160, label: "HRV je Nacht", bands: cycleBands(today()) }) : `<p class="muted small">Für einen Verlauf werden mindestens zwei Nächte benötigt.</p>`}
       ${compare(W.recentVsBaseline(hrv, t), "ms")}
       ${note("HRV aus Polar Nightly Recharge. Werte verschiedener Geräte sind nicht direkt vergleichbar – aussagekräftig ist dein eigener Verlauf.")}
     </section>

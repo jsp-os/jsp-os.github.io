@@ -7,6 +7,7 @@ import * as D from "./pcdomain.js";
 import * as B from "./bodydata.js";
 import * as PR from "./paritydata.js";
 import { X, today } from "./diary.js";
+import { cycleBands } from "./cyclebands.js";
 import { trendSvg, COLOR } from "./pcview.js";
 import { refreshCatalog } from "./appbase.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
@@ -110,7 +111,7 @@ export function historyTab() {
         const avg = D.stats.movingAverage(pts.map((p) => p.value), 7);
         trend = pts.map((p, i) => ({ date: p.date, value: avg[i] })).filter((p) => p.value !== null);
       }
-      chart = `${trendSvg(pts, { color: COLOR.body, decimals: d, label: `Verlauf ${metric.name}`, trend })}
+      chart = `${trendSvg(pts, { color: COLOR.body, decimals: d, label: `Verlauf ${metric.name}`, trend, bands: cycleBands(today()) })}
         ${trend ? `<p class="muted small">${isWeight ? "Die dunkle Linie zeigt den Gewichtstrend: das Mittel aller Messungen der jeweils letzten 7 Tage." : "Die dunkle Linie zeigt das Mittel der jeweils letzten 7 Messungen."}</p>` : ""}`;
     }
     const table = `<div class="table-scroll" data-rows="10"><table class="data-table"><thead><tr><th>Datum</th><th class="tnum">Wert</th><th>Methode</th><th>Notiz</th></tr></thead><tbody>${[...values]

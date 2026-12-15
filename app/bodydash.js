@@ -95,6 +95,20 @@ export function markerData(day = today()) {
   return { latest, grip: grips.length ? grips[grips.length - 1] : null, profile, day };
 }
 
+/** „Was sagt deine Waage?“ (1.313.0, wie PC 1.0.375 `DashboardTab.ScaleStoryBox`) */
+export function scaleStoryHtml(day = today()) {
+  const all = B.allValues(X.S.catalog, X.S.body?.local ?? B.emptyBodyLocal());
+  const list = [];
+  for (const [metricId, vals] of all) for (const v of vals) list.push({ metricId, date: v.row.date, value: Number(v.row.value) });
+  const s = D.scaleStory.scaleStory(list, day);
+  if (!s.changes.length) return "";
+  const F = (v) => D.formatNumber(v, 1);
+  return `<section class="scale-story"><h4>Was sagt deine Waage?</h4>${s.verdict ? `<p class="scale-story__verdict">${esc(s.verdict)}</p>` : ""}
+    <ul class="plain-list">${s.changes
+      .map((c) => `<li><span>${esc(c.label)}</span> <strong class="tnum">${esc(D.formatSigned(c.diff, 1))} ${c.unit === "%" ? "Prozentpunkte" : esc(c.unit)}</strong> <span class="muted small">${F(c.before)} → ${F(c.now)} ${esc(c.unit)}</span></li>`)
+      .join("")}</ul><p class="card__note">${esc(s.basis)}</p></section>`;
+}
+
 /** Karte „Longevity-Marker“ oben im Dashboard (Vorschlag A vom 12.12.2026) */
 export function markersCardHtml() {
   const LM = D.longevityMarkers;
@@ -163,7 +177,7 @@ export function dashboardTabHtml({ only = null, title = "Dashboard" } = {}) {
           ${isClosed ? "" : `<div class="dash-grid">${g.metrics.map((m) => tileHtml(m, null)).join("")}</div>`}</section>`;
       })
       .join("");
-    body = `${markersCardHtml()}${core || groups ? `${core}${groups}` : ""}`;
+    body = `${scaleStoryHtml()}${markersCardHtml()}${core || groups ? `${core}${groups}` : ""}`;
   }
   return `<section class="card card--body"><div class="card__head"><h3>${esc(title)}</h3></div>
     <p class="card__note">Veränderung, Min/Max und Verlauf beziehen sich auf den gewählten Zeitraum. Gibt es darin keinen

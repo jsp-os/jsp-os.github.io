@@ -17,6 +17,7 @@ import * as L from "./logsdata.js";
 import * as BD from "./bodydata.js";
 import { barTrendSvg, COLOR, trendSvg } from "./pcview.js";
 import { buildDb, today } from "./diary.js";
+import { cycleBands } from "./cyclebands.js";
 import { measuredSleepHtml, wearableOf } from "./heart.js";
 import { sleepVizCards } from "./sleepviz.js";
 import { caffeineIntakesOn, caffeineSettings, sleepCaffeineHtml } from "./icoach.js";
@@ -814,7 +815,7 @@ function vitalsCard(data) {
       ${VITALS.map((v) => {
         const series = D.insights.metricSeries(data.measurements, v.id);
         if (series.length < 2) return "";
-        return `<h4 class="logs-sub">${esc(v.label)}</h4>${trendSvg(series, { color: COLOR.recovery, decimals: v.decimals, height: 150, label: `Verlauf ${v.label}`, ...(v.id === ANS_STATUS ? { domain: [D.ANS_MIN, D.ANS_MAX] } : {}) })}`;
+        return `<h4 class="logs-sub">${esc(v.label)}</h4>${trendSvg(series, { color: COLOR.recovery, decimals: v.decimals, height: 150, label: `Verlauf ${v.label}`, bands: cycleBands(today()), ...(v.id === ANS_STATUS ? { domain: [D.ANS_MIN, D.ANS_MAX] } : {}) })}`;
       }).join("")}
       ${tenRows(
         rows

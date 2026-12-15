@@ -5337,3 +5337,12 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .gut-trig li.is-notable strong { color: var(--orange-text); }
 .info-more { margin-top: 8px; }
 .info-more > summary { cursor: pointer; color: var(--muted); font-size: .86rem; }
+/* 1.313.0 (wie PC 1.0.375): Band der zweiten Zyklushälfte in der Legende */
+.swatch--band { background: color-mix(in srgb, var(--body) 22%, transparent); }
+/* 1.313.0 (wie PC 1.0.375): Allergie-Hinweis am Lebensmittel */
+.tag--allergy { border: 1px solid var(--orange); color: var(--orange-text); font-weight: 600; }
+/* 1.313.0 (wie PC 1.0.375): Was sagt deine Waage? */
+.scale-story { margin: 10px 0; padding: 12px; border-radius: 10px; background: var(--line); }
+.scale-story h4 { margin: 0 0 6px; }
+.scale-story__verdict { font-weight: 600; margin: 4px 0 8px; }
+.scale-story li { padding: 4px 0; }

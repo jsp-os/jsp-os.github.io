@@ -16,6 +16,7 @@ import * as FT from "./fastdata.js";
 import * as CF from "./caffeinedata.js";
 import * as QM from "./quickmeal.js";
 import { buildDb, nutrientCatalog } from "./diary.js";
+import { allergyLabels } from "./allergydata.js";
 import { initValuesImport, valuesImportActions, valuesImportHtml } from "./nutriimport.js";
 
 let H = null; // Helfer aus food.js: X, F, esc, today, trackDate, persist, quickData, startAmount, timeFieldHtml, mealOptions, foodResults
@@ -228,7 +229,11 @@ function plateHtml(p) {
     const a = num(it.amount);
     const kcal = f && a ? (f.energy_kcal * a) / 100 : null;
     const mg = foodMg(f, a);
-    return `<li class="plt-row${sub ? " plt-row--sub" : ""}">${checkHtml(`i|${i}`, !it.off, f ? N.foodLabel(f) : "Lebensmittel")}<div class="plt-row__main"><b>${esc(f ? N.foodLabel(f) : "Unbekannt")}</b>${sub ? "" : tagHtml("meal")}${mg > 0 ? tagHtml("caffeine") : ""}
+    return `<li class="plt-row${sub ? " plt-row--sub" : ""}">${checkHtml(`i|${i}`, !it.off, f ? N.foodLabel(f) : "Lebensmittel")}<div class="plt-row__main"><b>${esc(f ? N.foodLabel(f) : "Unbekannt")}</b>${sub ? "" : tagHtml("meal")}${mg > 0 ? tagHtml("caffeine") : ""}${(() => {
+      // Allergie-Hinweis (1.313.0, wie PC 1.0.375)
+      const al = allergyLabels(f);
+      return al.length ? `<span class="tag tag--allergy" title="Aus deinen Allergietests – bitte die Zutaten prüfen">Allergie: ${esc(al.join(", "))}</span>` : "";
+    })()}
       <span class="muted small">${f && a ? `E ${r1((f.protein_g * a) / 100)} g · KH ${r1((f.carbs_g * a) / 100)} g · F ${r1((f.fat_g * a) / 100)} g${mg > 0 ? ` · ${r0(mg)} mg Koffein` : ""}` : "Menge fehlt"}</span></div>
       ${stepper(i, "i", it.amount, f?.basis_unit ?? "g")}<span class="plt-row__right">${kcal === null ? "–" : `${r0(kcal)} kcal`}</span>
       <button class="plt-row__x" data-act="plt-del" data-arg="i|${i}" aria-label="Entfernen">✕</button></li>`;

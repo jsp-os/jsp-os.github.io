@@ -18,6 +18,7 @@ import * as CM from "./cardiomap.js";
 import * as PS from "./pcsettings.js";
 import * as store from "./store.js";
 import { buildDb } from "./diary.js";
+import { cycleBands } from "./cyclebands.js";
 import { openItemsNow, phoneTab } from "./openitems.js";
 import { withCarbCycle } from "./carbcycle.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
@@ -1067,7 +1068,8 @@ function liveCards(data, week, widgets, isToday) {
                 label: "Körpergewicht der letzten 30 Tage",
                 trend: chart.filter((p) => p.average !== null).map((p) => ({ date: p.date, value: p.average })),
                 target: goal?.weightKg ?? null,
-              })}<ul class="legend"><li><span class="swatch" style="background:${COLOR.body}"></span>Messwert</li><li><span class="swatch" style="background:${COLOR.ink}"></span>Gewichtstrend (Mittel der letzten 7 Tage)</li>${goal?.weightKg != null ? `<li><span class="swatch swatch--dashed"></span>Zielgewicht ${F(goal.weightKg, 1)} kg</li>` : ""}</ul>`
+                bands: cycleBands(data.date),
+              })}<ul class="legend"><li><span class="swatch" style="background:${COLOR.body}"></span>Messwert</li><li><span class="swatch" style="background:${COLOR.ink}"></span>Gewichtstrend (Mittel der letzten 7 Tage)</li>${goal?.weightKg != null ? `<li><span class="swatch swatch--dashed"></span>Zielgewicht ${F(goal.weightKg, 1)} kg</li>` : ""}${cycleBands(data.date).some((b) => b.to >= weights[0].date) ? `<li><span class="swatch swatch--band"></span>zweite Zyklushälfte</li>` : ""}</ul>`
             : ""
         }`
       : missing("In den letzten 30 Tagen kein Gewicht erfasst.", "body", "Gewicht erfassen", "entry:weight"),

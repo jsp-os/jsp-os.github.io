@@ -4180,6 +4180,12 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.313.0 (15.12.2026): restliche Prüfpunkte (wie PC 1.0.375)
+
+- Verläufe (Gewicht, Körperwerte, Vitalwerte, Herz): zweite Zyklushälfte als Band (`cyclebands.js`, `trendSvg` `bands`).
+- Einflussmatrix: Zeile „Hoher Stress“. Mahlzeit: Hinweis „Allergie: …“ aus den Allergietests (`allergydata.js`).
+- Body → Dashboard: „Was sagt deine Waage?“ (`bodydash.scaleStoryHtml`).
+
 ## Version 1.312.0 (15.12.2026): Prüfbericht Teil 3 (wie PC 1.0.374)
 
 - Insights → Einflussmatrix: Zeile „Zweite Zyklushälfte“ (nur mit sichtbarem Zyklus-Reiter).
