@@ -183,11 +183,20 @@ export const actions = {
       toast(e.message, true);
     }
   },
+  // Eingeklappten (abgehakten) Satz aufklappen bzw. wieder zuklappen (1.318.0)
+  "set-open": (el) => {
+    S.setOpen = S.setOpen ?? {};
+    if (S.setOpen[el.dataset.arg]) delete S.setOpen[el.dataset.arg];
+    else S.setOpen[el.dataset.arg] = true;
+    rerenderKeepScroll();
+  },
   "toggle-done": (el) => {
     const we = findWe(el.dataset.we);
     const s = findSet(el.dataset.we, el.dataset.set);
     if (!s) return;
     s.isDone = !s.isDone;
+    // Abgehakt: Satz klappt ein (1.318.0)
+    if (S.setOpen) delete S.setOpen[s.id];
     // Zeitpunkt des Abhakens (unsichtbar, PC Schema 82): nur im laufenden Training
     if (!s.isDone) s.doneAt = null;
     else if (!S.active.editOf) s.doneAt = new Date().toISOString();

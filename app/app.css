@@ -137,6 +137,9 @@ textarea { min-height: 80px; resize: vertical; }
 .set { display: grid; grid-template-columns: 30px 1fr 1fr 64px 52px; gap: 8px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
 .set.cardio { grid-template-columns: 30px 1fr 1fr 52px; }
 .set.done { background: rgba(31,157,92,.08); }
+.set.set--mini { grid-template-columns: 30px 1fr 52px; padding-top: 4px; padding-bottom: 4px; }
+.set-sum { min-height: 40px; padding: 6px 10px; border: 1px dashed var(--line); border-radius: 10px; background: transparent; color: var(--fg); font: inherit; font-weight: 650; font-variant-numeric: tabular-nums; text-align: left; }
+.set--mini .check { min-height: 40px; }
 .set .idx { font-weight: 700; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
 .set .idx.w { color: var(--blue); font-size: .82rem; }
 .set input { min-height: 50px; text-align: center; font-size: 1.15rem; font-weight: 650; padding: 6px; font-variant-numeric: tabular-nums; }

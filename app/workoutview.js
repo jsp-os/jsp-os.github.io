@@ -565,6 +565,23 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
     : `<input id="w-${id}" type="text" inputmode="${parts && parts.k === "drop" ? "text" : "decimal"}" placeholder="kg" value="${parts && C.profileTotal(s.rp) === null ? esc(T.weightsText(parts, s.weightKg)) : C.fmtNum(C.profileTotal(s.rp) ?? s.weightKg)}" data-we="${we.id}" data-set="${s.id}" data-f="weightKg" aria-label="Gewicht in kg"${C.profileTotal(s.rp) !== null ? ' readonly class="sum" title="Summe der Profilgewichte"' : ""}>
        <input id="r-${id}" type="text" inputmode="tel" placeholder="Wdh." value="${parts ? esc(T.repsText(parts).replace(/\+0$/, "+")) : (s.reps ?? "")}" data-we="${we.id}" data-set="${s.id}" data-f="reps" aria-label="Wiederholungen (Restpause 8+3+2)">
        <input id="p-${id}" class="rpe" type="text" inputmode="decimal" placeholder="–" value="${C.fmtNum(s.rpe, 1)}" data-we="${we.id}" data-set="${s.id}" data-f="rpe" aria-label="RPE">`;
+  // Abgehakte Sätze klappen ein (1.318.0, Wunsch des Nutzers); Tippen klappt sie wieder auf
+  if (s.isDone && !S.setOpen?.[s.id]) {
+    const kg = C.profileTotal(s.rp) ?? s.weightKg;
+    const sum = mobility
+      ? [s.durationSeconds ? PDOM.formatDuration(s.durationSeconds) : "", s.reps ? `${s.reps} Wdh.` : ""]
+      : cardio
+        ? [s.durationSeconds ? `${C.fmtNum(s.durationSeconds / 60)} min` : "", s.distanceM !== null ? `${C.fmtNum(s.distanceM / 1000, 3)} km` : "", weighted && kg !== null ? `${C.fmtNum(kg)} kg` : ""]
+        : [
+            parts ? `${T.weightsText(parts, s.weightKg)} kg × ${T.repsText(parts)}` : `${kg !== null ? `${C.fmtNum(kg)} kg` : "–"} × ${s.reps ?? "–"}`,
+            s.rpe ? `RPE ${C.fmtNum(s.rpe, 1)}` : "",
+            s.isFailure ? "Fail" : "",
+            s.isUnilateral ? "Unilateral" : "",
+          ];
+    return `<div class="set${cardio ? " cardio" : ""} done set--mini">${idx}<button class="set-sum" data-act="set-open" data-arg="${s.id}" aria-expanded="false" aria-label="Satz aufklappen">${esc(sum.filter(Boolean).join(" · "))}</button>
+      <button class="check on" data-act="toggle-done" data-we="${we.id}" data-set="${s.id}" aria-label="Satz abhaken" aria-pressed="true">✓</button>
+    </div>`;
+  }
   return `<div class="set${cardio ? " cardio" : ""}${cardio && weighted ? " kg" : ""}${s.isDone ? " done" : ""}">${idx}${inputs}
       <button class="check${s.isDone ? " on" : ""}" data-act="toggle-done" data-we="${we.id}" data-set="${s.id}" aria-label="Satz abhaken" aria-pressed="${s.isDone}">✓</button>
     </div>
@@ -590,6 +607,7 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
           ? `<button class="chip add-block" data-act="set-add-block" data-arg="drop" data-we="${we.id}" data-set="${s.id}">+ Drop</button><button class="chip add-block" data-act="set-add-block" data-arg="rp" data-we="${we.id}" data-set="${s.id}">+ RP</button>`
           : ""
       }`}
+${s.isDone ? `<button class="chip" data-act="set-open" data-arg="${s.id}" aria-expanded="true">Zuklappen</button>` : ""}
       <button class="chip del" data-act="del-set" data-we="${we.id}" data-set="${s.id}" aria-label="Satz löschen">✕</button>
     </div>${cardio ? `${cardioMoreHtml(we, s, kind)}${effortRow(we, s)}` : ""}`;
 }
