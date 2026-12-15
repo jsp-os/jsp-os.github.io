@@ -86,6 +86,7 @@ import { foldTabs, sheetRoot } from "./sheets.js";
 import { initAutosave } from "./autosave.js";
 import { initPainPrompt } from "./painprompt.js";
 import { measureHead, renderNav, rerenderKeepScroll } from "./navshell.js";
+import { stopSensor } from "./repsensor.js";
 import { readBackupFile, readMasterFile, setBackupRerender } from "./transferview.js";
 import { renderRest, unlockAudio, wakeLock } from "./resttimer.js";
 import { applyPrefs, notify, startReminders, syncSections } from "./devsettings.js";
@@ -469,6 +470,16 @@ app.addEventListener("change", async (ev) => {
     S.prefs[el.id === "pick-show-m" ? "pickHideMachines" : "pickHideExercises"] = !el.checked;
     saveSoon();
     document.getElementById("results").innerHTML = pickerResults();
+  } else if (el.id === "sensor-on") {
+    // Bewegungssensor im Training (1.320.0): Schalter gilt auf diesem Handy
+    S.prefs.sensorOn = el.checked;
+    if (!el.checked) {
+      stopSensor();
+      S.sensorEx = null;
+      S.sensorWait = false;
+    }
+    saveSoon();
+    rerenderKeepScroll();
   } else if (el.id === "keep-unticked") {
     S.prefs.keepUnticked = el.checked;
     saveSoon();

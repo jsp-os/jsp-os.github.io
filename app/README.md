@@ -4180,6 +4180,11 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.320.0 (15.12.2026): Sensor einmal je Übung, Haltezeit genauer (wie PC 1.0.382)
+
+- Training: Schalter „≋ Bewegungssensor“ oben; „≋ Sensor“ einmal je Übung tippen – nach Abhaken oder „Fertig“ läuft die Pause, danach zählt der Sensor den nächsten Satz von selbst. „Sensor aus“ beendet ihn.
+- Haltezeit: Ruhe wird über die Drehrate erkannt; Halten wird nicht mehr als Bewegung gewertet.
+
 ## Version 1.319.0 (15.12.2026): Bewegungssensor am Satz (wie PC 1.0.381)
 
 - Training: Chip „≋ Sensor“ am offenen Satz zählt Wiederholungen und misst das Tempo (ab, halten, hoch) über den Bewegungssensor (`repsensor.js`, Rechnung `pcdomain.repSensor`). „Fertig · eintragen“ setzt die Wiederholungen, schreibt Tempo und Zeit unter Spannung in die Satz-Notiz und hakt ab. Das iPhone fragt beim ersten Mal nach „Bewegung und Ausrichtung“.

@@ -22,11 +22,13 @@ export const sensorAvailable = () => typeof window !== "undefined" && "DeviceMot
  * dann einmal nach „Bewegung und Ausrichtung“.
  * @returns Promise<string|null> Fehlertext oder null
  */
-export function startSensor(weId, setId, onStart) {
+export function startSensor(weId, setId, onStart, { ask: askUser = true } = {}) {
   stopSensor();
   if (!sensorAvailable()) return Promise.resolve("Dieses Gerät hat keinen Bewegungssensor.");
+  // Nach dem ersten Start (Erlaubnis erteilt) startet die App den nächsten Satz selbst – ohne
+  // erneute Frage, die das iPhone nur direkt nach einem Tippen zulässt.
   const ask =
-    typeof DeviceMotionEvent.requestPermission === "function" ? DeviceMotionEvent.requestPermission() : Promise.resolve("granted");
+    askUser && typeof DeviceMotionEvent.requestPermission === "function" ? DeviceMotionEvent.requestPermission() : Promise.resolve("granted");
   return ask
     .then((answer) => {
       if (answer !== "granted") return "Ohne Zugriff auf „Bewegung und Ausrichtung“ kann die App nicht zählen. Du kannst das in den Einstellungen des iPhones für Safari erlauben.";
@@ -35,6 +37,7 @@ export function startSensor(weId, setId, onStart) {
       run.handler = (e) => {
         const a = e.acceleration;
         const g = e.accelerationIncludingGravity;
+        const r = e.rotationRate;
         if (!g || g.x === null) return;
         run.samples += 1;
         run.state = counter.push({
@@ -45,6 +48,8 @@ export function startSensor(weId, setId, onStart) {
           gx: g.x,
           gy: g.y,
           gz: g.z,
+          // Drehrate (°/s) für die Ruhe-Erkennung im Halten (1.320.0)
+          ...(r && r.alpha !== null ? { rx: r.alpha ?? 0, ry: r.beta ?? 0, rz: r.gamma ?? 0 } : {}),
         });
         if (e.timeStamp - run.painted > 100) {
           run.painted = e.timeStamp;

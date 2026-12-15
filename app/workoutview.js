@@ -131,6 +131,7 @@ export function viewWorkout() {
     ${cardioLiveHtml(w)}
     ${cardioLiveOfferHtml(w, isCardio)}
     ${GY.workoutGymSelectHtml(w)}
+    ${edit ? "" : sensorToggleHtml()}
     ${ruleHints("Training")}
     ${w.competition ? competitionCard(w.competition) : ""}
     ${planDayMatchHtml(w)}
@@ -399,6 +400,7 @@ export function exerciseCard(we, i, exs, machines) {
     ${bestText(we, best, last, cardio)}
     ${cardio || mobility ? "" : suggestionHtml(we, last, ex)}
     ${exTabsHtml(we, ex, st, cardio)}
+    ${cardio || mobility ? "" : sensorWaitHtml(we)}
     <div class="set-head${cardio ? " cardio" : ""}${weighted ? " kg" : ""}"><span>#</span>${cardio ? `<span>Minuten</span><span>km</span>${weighted ? "<span>kg</span>" : ""}` : mobility ? "<span>Halten</span><span>Wdh.</span><span>Dehnung</span>" : "<span>kg</span><span>Wdh.</span><span>RPE</span>"}<span>✓</span></div>
     ${cardio ? rpeInfoHtml() : ""}
     <div class="sets">
@@ -578,7 +580,8 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
             s.rpe ? `RPE ${C.fmtNum(s.rpe, 1)}` : "",
             s.isFailure ? "Fail" : "",
             s.isUnilateral ? "Unilateral" : "",
-            PDOM.repSensor?.tempoOfNote(s.notes) ? `Tempo ${PDOM.repSensor.tempoOfNote(s.notes)}` : "",
+            // geschützte Bindestriche: „3-1-1“ bricht nicht um
+            PDOM.repSensor?.tempoOfNote(s.notes) ? `Tempo ${PDOM.repSensor.tempoOfNote(s.notes).replace(/-/g, "\u2011")}` : "",
           ];
     return `<div class="set${cardio ? " cardio" : ""} done set--mini">${idx}<button class="set-sum" data-act="set-open" data-arg="${s.id}" aria-expanded="false" aria-label="Satz aufklappen">${esc(sum.filter(Boolean).join(" · "))}</button>
       <button class="check on" data-act="toggle-done" data-we="${we.id}" data-set="${s.id}" aria-label="Satz abhaken" aria-pressed="true">✓</button>
@@ -603,7 +606,7 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
       <button class="chip${s.isWarmup ? " on" : ""}" data-act="flag" data-flag="isWarmup" data-we="${we.id}" data-set="${s.id}">Aufwärmen</button>
       ${mobility ? SIDES.map(([v, l]) => `<button class="chip${s.side === v ? " on" : ""}" data-act="set-side" data-arg="${v}" data-we="${we.id}" data-set="${s.id}" aria-pressed="${s.side === v}">${l}</button>`).join("") : ""}
       ${cardio || mobility ? "" : `<button class="chip${s.isFailure ? " on" : ""}" data-act="flag" data-flag="isFailure" data-we="${we.id}" data-set="${s.id}">Fail</button>
-${!s.isDone && PDOM.repSensor && !sensorOn(s.id) ? `<button class="chip chip--sensor" data-act="sensor-start" data-we="${we.id}" data-set="${s.id}" title="Wiederholungen und Tempo über den Bewegungssensor zählen">≋ Sensor</button>` : ""}
+${!s.isDone && S.prefs.sensorOn && PDOM.repSensor && !sensorOn(s.id) && S.sensorEx !== we.id ? `<button class="chip chip--sensor" data-act="sensor-start" data-we="${we.id}" data-set="${s.id}" title="Wiederholungen und Tempo über den Bewegungssensor zählen">≋ Sensor</button>` : ""}
             <button class="chip${s.isUnilateral ? " on" : ""}" data-act="flag" data-flag="isUnilateral" data-we="${we.id}" data-set="${s.id}">Unilateral</button>${
         parts ? `<button class="chip kind kind--${parts.k}" data-act="set-kind" data-we="${we.id}" data-set="${s.id}" title="${T.SET_KIND_NAME[parts.k]} – zum Wechseln tippen">${T.SET_KIND_LABEL[parts.k]}</button>` : ""
       }${
@@ -616,6 +619,17 @@ ${s.isDone ? `<button class="chip" data-act="set-open" data-arg="${s.id}" aria-e
     </div>${cardio ? `${cardioMoreHtml(we, s, kind)}${effortRow(we, s)}` : ""}`;
 }
 
+/** Schalter „Bewegungssensor“ (1.320.0): gilt auf diesem Handy, vor dem Training ein- oder ausschalten. */
+function sensorToggleHtml() {
+  return `<label class="toggle sens-toggle"><input id="sensor-on" type="checkbox" ${S.prefs.sensorOn ? "checked" : ""}> ≋ Bewegungssensor zählt Wiederholungen <span class="muted small">(einmal je Übung starten, nach der Pause zählt er den nächsten Satz selbst)</span></label>`;
+}
+
+/** Hinweis an der Übung, solange der Sensor auf das Ende der Pause wartet. */
+export function sensorWaitHtml(we) {
+  if (S.sensorEx !== we.id || !S.sensorWait) return "";
+  return `<div class="sens-wait"><span>≋ Sensor zählt nach der Pause den nächsten Satz</span><button class="btn sm ghost" data-act="sensor-off">Sensor aus</button></div>`;
+}
+
 /** Live-Messung am Satz (1.319.0, Vorschlag A): Zähler, Phase, Balken je Wiederholung. */
 function sensorPanel(we, s) {
   const st = sensorState() ?? { reps: 0, phase: "hold", timings: [] };
@@ -626,8 +640,8 @@ function sensorPanel(we, s) {
       <div id="sens-sub" class="sens-sub">${esc(sensorSubText(st))}</div>
       <div class="sens-phase">${ph("down", "ab")}${ph("hold", "halten")}${ph("up", "hoch")}</div>
       <div id="sens-bars" class="sens-bars">${barsHtml(st.timings)}</div>
-      <div class="sens-btns"><button class="btn sm ghost" data-act="sensor-cancel">Abbrechen</button><button class="btn sm primary" data-act="sensor-finish" data-we="${we.id}" data-set="${s.id}">Fertig · eintragen</button></div>
-      <p class="muted small">Handy fest am Unterarm, Griff oder an der Hantel. Gemessen wird die Bewegung nach oben und unten.</p>
+      <div class="sens-btns"><button class="btn sm ghost" data-act="sensor-cancel">Sensor aus</button><button class="btn sm primary" data-act="sensor-finish" data-we="${we.id}" data-set="${s.id}">Fertig · eintragen</button></div>
+      <p class="muted small">Handy fest am Unterarm, Griff oder an der Hantel. Abhaken oder „Fertig“ startet die Pause, danach zählt der Sensor den nächsten Satz.</p>
     </div>`;
 }
 

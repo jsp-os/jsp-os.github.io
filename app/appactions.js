@@ -57,8 +57,8 @@ import { extrasActions } from "./extras.js";
 import { exById, go, refreshCatalog, render, S, saveNow, saveSoon, toast } from "./appbase.js";
 import { foldTabs, jumpTargets } from "./sheets.js";
 import { quickGo, renderNav, rerenderKeepScroll, setMenu } from "./navshell.js";
-import { adjustRest, startRest, stopRest, wakeLock } from "./resttimer.js";
-import { sensorState, startSensor, stopSensor } from "./repsensor.js";
+import { adjustRest, restHooks, startRest, stopRest, wakeLock } from "./resttimer.js";
+import { sensorOn, sensorState, startSensor, stopSensor } from "./repsensor.js";
 import { accountName, createAccount, switchAccount } from "./accounts.js";
 import { addExercise, applyDivisionWeights, exComplete, findSet, findWe, focusExId, isOpen, pcWorkout, planDayMatchOf, setFocus, startWorkout } from "./workoutview.js";
 import { backupActions, exportAccount, markSent, sendFile, transferRowActions } from "./transferview.js";
@@ -184,12 +184,16 @@ export const actions = {
       toast(e.message, true);
     }
   },
-  // Bewegungssensor am Satz (1.319.0, Vorschlag A)
+  // Bewegungssensor (1.319.0, Vorschlag A; ab 1.320.0 einmal je Übung starten): nach dem Abhaken
+  // läuft die Pause, danach zählt der Sensor den nächsten offenen Satz der Übung von selbst.
   "sensor-start": (el) => {
     const { we, set } = el.dataset;
+    S.sensorEx = we;
+    S.sensorWait = false;
     const wait = startSensor(we, set, rerenderKeepScroll);
     void wait.then((err) => {
       if (err) {
+        S.sensorEx = null;
         toast(err, true);
         rerenderKeepScroll();
       }
@@ -197,17 +201,19 @@ export const actions = {
   },
   "sensor-cancel": () => {
     stopSensor();
+    sensorOff();
+    rerenderKeepScroll();
+  },
+  "sensor-off": () => {
+    stopSensor();
+    sensorOff();
     rerenderKeepScroll();
   },
   "sensor-finish": (el) => {
-    const st = stopSensor() ?? sensorState();
     const s = findSet(el.dataset.we, el.dataset.set);
-    if (!s || !st) return rerenderKeepScroll();
-    if (st.reps > 0) {
-      s.reps = st.reps;
-      s.notes = D.repSensor.sensorNote(s.notes, st.timings);
-    }
-    if (!s.isDone && st.reps > 0) return actions["toggle-done"](el);
+    if (!s) return rerenderKeepScroll();
+    if (!s.isDone) return actions["toggle-done"](el);
+    applySensor(s);
     saveSoon();
     rerenderKeepScroll();
   },
@@ -222,6 +228,8 @@ export const actions = {
     const we = findWe(el.dataset.we);
     const s = findSet(el.dataset.we, el.dataset.set);
     if (!s) return;
+    // Satz mit laufender Messung abgehakt: Ergebnis des Sensors übernehmen (1.320.0)
+    if (!s.isDone && sensorOn(s.id)) applySensor(s);
     s.isDone = !s.isDone;
     // Abgehakt: Satz klappt ein (1.318.0)
     if (S.setOpen) delete S.setOpen[s.id];
@@ -229,6 +237,7 @@ export const actions = {
     if (!s.isDone) s.doneAt = null;
     else if (!S.active.editOf) s.doneAt = new Date().toISOString();
     if (s.isDone && we.restSeconds) startRest(we.restSeconds);
+    if (s.isDone && S.sensorEx === we.id) armNextSensor(we);
     // Übung fertig: nächste offene Übung wird die aktuelle (aufgeklappt), diese klappt zu
     if (s.isDone && we.sets.every((x) => x.isDone)) {
       const list = S.active.exercises;
@@ -770,4 +779,47 @@ export function confirmTwice(el, text) {
     }
   }, 3500);
   return false;
+}
+
+// ------------------------------------------------------------------ Bewegungssensor je Übung (1.320.0)
+
+/** Ergebnis der laufenden Messung in den Satz schreiben (Wdh., Tempo in der Notiz). */
+function applySensor(s) {
+  const st = stopSensor() ?? sensorState();
+  if (!st || st.reps <= 0) return;
+  s.reps = st.reps;
+  s.notes = D.repSensor.sensorNote(s.notes, st.timings);
+}
+
+function sensorOff() {
+  S.sensorEx = null;
+  S.sensorWait = false;
+  restHooks.onEnd = null;
+}
+
+/** Nach dem Abhaken: nächster offener Satz der Übung, Start nach der Pause (oder sofort ohne Pause). */
+function armNextSensor(we) {
+  const next = we.sets.find((x) => !x.isDone);
+  if (!next || !S.prefs.sensorOn) {
+    if (!next) toast("Übung fertig – der Sensor ist aus. Bei der nächsten Übung einmal „≋ Sensor“ tippen.");
+    sensorOff();
+    return;
+  }
+  const go = () => {
+    S.sensorWait = false;
+    if (S.sensorEx !== we.id || !S.active) return;
+    const s = findSet(we.id, next.id);
+    if (!s || s.isDone) return;
+    void startSensor(we.id, next.id, rerenderKeepScroll, { ask: false }).then((err) => {
+      if (err) {
+        sensorOff();
+        toast(err, true);
+        rerenderKeepScroll();
+      }
+    });
+  };
+  if (S.rest) {
+    S.sensorWait = true;
+    restHooks.onEnd = go;
+  } else go();
 }

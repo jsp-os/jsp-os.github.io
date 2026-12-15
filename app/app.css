@@ -142,6 +142,8 @@ textarea { min-height: 80px; resize: vertical; }
 .set--mini .check { min-height: 40px; }
 /* Bewegungssensor am Satz (1.319.0) */
 .chip--sensor { border-color: var(--blue); color: var(--blue); }
+.sens-toggle { margin: 4px 0 10px; }
+.sens-wait { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 14px 8px; padding: 8px 10px; border: 1px dashed var(--blue); border-radius: 12px; color: var(--blue); font-size: .82rem; font-weight: 650; }
 .sens-live { margin: 6px 14px 10px; padding: 10px 12px; border: 2px solid var(--blue); border-radius: 14px; background: var(--surface); }
 .sens-top { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--blue); }
 .sens-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--danger); animation: sens-blink 1s infinite; }

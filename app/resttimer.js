@@ -95,6 +95,15 @@ export function beep() {
   navigator.vibrate?.([200, 100, 200]);
 }
 
+/** Wird einmal aufgerufen, wenn die Pause abläuft oder weggetippt wird (Bewegungssensor, 1.320.0). */
+export const restHooks = { onEnd: null };
+
+function restEnded() {
+  const fn = restHooks.onEnd;
+  restHooks.onEnd = null;
+  fn?.();
+}
+
 export function startRest(seconds) {
   S.rest = { endsAt: Date.now() + seconds * 1000, total: seconds, beeped: false };
   renderRest();
@@ -111,9 +120,12 @@ export function adjustRest(delta) {
 export function stopRest() {
   S.rest = null;
   renderRest();
+  restEnded();
 }
 
 export function renderRest() {
+  // Ende der Pause auch melden, wenn gerade eine andere Ansicht offen ist (Sensor startet dann trotzdem)
+  if (S.rest && S.view !== "workout" && S.rest.endsAt <= Date.now()) restEnded();
   if (!S.rest || S.view !== "workout") {
     restEl.hidden = true;
     return;
@@ -123,6 +135,7 @@ export function renderRest() {
   if (over && !S.rest.beeped) {
     S.rest.beeped = true;
     restSignal();
+    restEnded();
   }
   if (left < -60) return stopRest();
   restEl.hidden = false;

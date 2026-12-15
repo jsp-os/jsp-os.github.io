@@ -75544,16 +75544,30 @@ var PHASE_LABEL = { down: "ab", hold: "halten", up: "hoch" };
 var VELOCITY_THRESHOLD = 0.04;
 var MIN_TRAVEL_M = 0.04;
 var MIN_SEGMENT_MS = 120;
-var LEAK_S = 6;
-var SMOOTH_S = 0.08;
+var LEAK_S = 20;
+var LEAK_NO_GYRO_S = 6;
+var SMOOTH_S = 0.01;
+var SMOOTH_NO_GYRO_S = 0.08;
 var GRAVITY_S = 0.6;
 var REST_CLOSE_MS = 700;
+var STILL_ACC = 0.15;
+var STILL_ROT = 8;
+var DIR_EPS = 4e-3;
+var STILL_MS = 250;
+var QUIET_S = 0.1;
+var BIAS_S = 1;
+var BIAS_AFTER_MS = 500;
+var BIAS_MAX_STEP = 0.05;
 var RepCounter = class {
   constructor() {
     __publicField(this, "lastT", null);
     __publicField(this, "up", null);
     __publicField(this, "acc", 0);
     __publicField(this, "vel", 0);
+    __publicField(this, "bias", 0);
+    __publicField(this, "stillMs", 0);
+    __publicField(this, "quietAcc", 0);
+    __publicField(this, "quietRot", 0);
     __publicField(this, "phase", "hold");
     __publicField(this, "phaseMs", 0);
     __publicField(this, "phaseTravel", 0);
@@ -75580,9 +75594,21 @@ var RepCounter = class {
       u[2] + kg4 * (g2[2] - u[2])
     ]);
     const raw = s.ax * this.up[0] + s.ay * this.up[1] + s.az * this.up[2];
-    this.acc += dt / (SMOOTH_S + dt) * (raw - this.acc);
-    this.vel = (this.vel + this.acc * dt) * (1 - dt / LEAK_S);
-    const next = this.vel > VELOCITY_THRESHOLD ? "up" : this.vel < -VELOCITY_THRESHOLD ? "down" : "hold";
+    const kq = dt / (QUIET_S + dt);
+    this.quietAcc += kq * (raw - this.bias - this.quietAcc);
+    const rotNow = Math.hypot(s.rx ?? 0, s.ry ?? 0, s.rz ?? 0);
+    this.quietRot += kq * (rotNow - this.quietRot);
+    const hasRot = s.rx !== void 0 || s.ry !== void 0 || s.rz !== void 0;
+    const quiet = Math.abs(this.quietAcc) < STILL_ACC && Math.abs(raw - this.bias) < 3 * STILL_ACC && hasRot && this.quietRot < STILL_ROT && rotNow < STILL_ROT * 0.75;
+    this.stillMs = quiet ? this.stillMs + dt * 1e3 : 0;
+    if (this.stillMs >= BIAS_AFTER_MS && Math.abs(this.quietAcc) < BIAS_MAX_STEP || this.stillMs >= 2 * BIAS_AFTER_MS)
+      this.bias += dt / (BIAS_S + dt) * (raw - this.bias);
+    const smooth = hasRot ? SMOOTH_S : SMOOTH_NO_GYRO_S;
+    const leak = hasRot ? LEAK_S : LEAK_NO_GYRO_S;
+    this.acc += dt / (smooth + dt) * (raw - this.bias - this.acc);
+    this.vel = this.stillMs >= STILL_MS ? 0 : (this.vel + this.acc * dt) * (1 - dt / leak);
+    const turning = hasRot && this.quietRot > STILL_ROT * 0.75 && this.stillMs === 0;
+    const next = this.vel > VELOCITY_THRESHOLD || turning && this.vel > DIR_EPS ? "up" : this.vel < -VELOCITY_THRESHOLD || turning && this.vel < -DIR_EPS ? "down" : turning && this.phase !== "hold" ? this.phase : "hold";
     this.phaseTravel += Math.abs(this.vel) * dt;
     if (next === this.phase) {
       this.phaseMs += dt * 1e3;
