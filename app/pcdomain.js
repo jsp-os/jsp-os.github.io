@@ -55073,8 +55073,9 @@ function overviewToday(i) {
 function todayInThree(i) {
   const v = i.verdict;
   const first = v ? `${v.label}${v.score !== null ? ` (Erholungswert ${v.score} von 100)` : ""}.` : "Noch kein Erholungswert \u2013 Schlaf, HRV oder deine Einsch\xE4tzung fehlen.";
-  const n3 = i.openLabels.length;
-  const second = n3 === 0 ? "F\xFCr heute ist alles eingetragen." : `Noch offen: ${i.openLabels.slice(0, 2).join(", ")}${n3 > 2 ? ` und ${n3 - 2} weitere` : ""}.`;
+  const labels2 = [...new Set(i.openLabels)];
+  const n3 = labels2.length;
+  const second = n3 === 0 ? "F\xFCr heute ist alles eingetragen." : `Noch offen: ${labels2.slice(0, 2).join(", ")}${n3 > 2 ? ` und ${n3 - 2} weitere` : ""}.`;
   const third = i.consent && v?.action ? v.action : i.training.state === "open" ? `Als N\xE4chstes: ${i.training.value}.` : i.food.state === "open" ? `Ern\xE4hrung: ${i.food.value}.` : i.training.state === "ok" ? `Training: ${i.training.value}.` : "Kein Training geplant.";
   return [first, second, third];
 }

@@ -115,7 +115,7 @@ export function drawerHtml({ view, arg, open, esc, back = null, marks = null, mo
     ${mode ? `<div class="drawer__mode">${mode}</div>` : ""}
     <ul>
       ${NAV_GROUPS.map((g) => {
-        const list = SECTIONS.filter((s) => !s.header && g.sections.includes(s.id) && (shown(s) || s.id === current));
+        const list = g.sections.map((id) => SECTIONS.find((s) => s.id === id)).filter((s) => s && !s.header && (shown(s) || s.id === current));
         return list.length ? `<li class="drawer__group" aria-hidden="true">${esc(g.label)}</li>${list.map(item).join("")}` : "";
       }).join("")}
       ${SECTIONS.filter((s) => !s.header && !NAV_GROUPS.some((g) => g.sections.includes(s.id)) && (shown(s) || s.id === current)).map(item).join("")}
