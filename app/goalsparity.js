@@ -171,20 +171,15 @@ function suggestionList(db, goals, t) {
   const G = D.goalAdvice;
   const mainGoals = G.parseMainGoals(PS.effective(X.S.catalog, X.S.pcsettings, G.MAIN_GOALS_KEY));
   if (!mainGoals.length) return [];
-  const since = D.trends.shiftDays(t, -84);
-  const log = O.setLog(db);
-  const count = new Map();
-  for (const e of log) if (!e.isWarmup && e.exerciseCategory === "strength" && e.date >= since) count.set(e.exerciseId, (count.get(e.exerciseId) ?? 0) + 1);
-  const topId = [...count.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
-  const topLog = topId ? log.filter((e) => e.exerciseId === topId && e.date >= since) : [];
-  const level = D.goalSuggestions.recentE1RM(topLog);
+  // Leitübung (1.312.0, wie PC 1.0.374): meistgenutzte Grundübung, sonst meistgenutzte Kraftübung
+  const lead = D.goalSuggestions.leadExercise(O.setLog(db), t);
   const measured = O.measurementsBetween(db, null, "1900-01-01", t);
   const latest = (id) => measured.filter((m) => m.metricId === id).at(-1)?.value ?? null;
   return D.goalSuggestions.goalSuggestions({
     today: t,
     mainGoals,
     latest,
-    topExercise: topId && level !== null ? { id: topId, name: topLog[0]?.exerciseName ?? "Übung", e1rm: level } : null,
+    topExercise: lead ? { id: lead.id, name: lead.name, e1rm: lead.e1rm } : null,
     existing: goals,
   });
 }

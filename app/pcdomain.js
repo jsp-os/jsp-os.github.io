@@ -19443,6 +19443,7 @@ __export(cycle_exports, {
   meansByPhase: () => meansByPhase,
   parseCycleProfile: () => parseCycleProfile,
   periods: () => periods,
+  phaseByDate: () => phaseByDate,
   predictCycle: () => predictCycle,
   serializeCycleProfile: () => serializeCycleProfile,
   suppressesOvulation: () => suppressesOvulation,
@@ -20071,6 +20072,17 @@ function symptomCounts(days3) {
     days: v.length,
     meanLevel: mean5(v) ?? 0
   })).sort((a2, b) => b.days - a2.days || a2.label.localeCompare(b.label, "de"));
+}
+function phaseByDate(days3, profile, from, to) {
+  const out = /* @__PURE__ */ new Map();
+  const cs = cycles(days3.filter((d) => d.date <= to));
+  if (!cs.length) return out;
+  const prediction = predictCycle(cs, profile);
+  for (let d = from; d <= to; d = addDays3(d, 1)) {
+    const info = dayInfo(d, cs, prediction);
+    if (info.phase) out.set(d, info.phase);
+  }
+  return out;
 }
 
 // src/domain/recovery.ts
@@ -32713,6 +32725,13 @@ ${card(`Energieaufnahme und K\xF6rpergewicht (dunkel: ${kw})`, chartSvg(energyCh
     ) : `<p class="wr-muted">Keine K\xF6rpermesswerte in den beiden Wochen.</p>`
   )}</div>
 ${nutritionDetailHtml(r2)}
+${r2.lifestyle?.length ? card(
+    "Genuss, Darm, Zyklus und Anwendungen",
+    table(
+      ["Wert", "Vorwoche", kw],
+      r2.lifestyle.map((b) => [b.label, b.prev, b.cur])
+    )
+  ) : ""}
 <div class="wr-cols">${box("Erkenntnisse", list(r2.nutrition.insights), "insight")}${box("Empfehlungen", tips(r2.hints, ["Ern\xE4hrung"]), "tip")}</div>
 </section>`);
   const sh = opts.showSuperhuman ? r2.superhuman : null;
@@ -33434,6 +33453,15 @@ function weeklyReportDoc(r2, opts) {
       );
     }
     w.paragraph(NUTRITION_DETAIL_NOTE);
+  }
+  if (r2.lifestyle?.length) {
+    w.sub("Genuss, Darm, Zyklus und Anwendungen");
+    w.table(
+      ["Wert", "Vorwoche", kw],
+      r2.lifestyle.map((b) => [b.label, b.prev, b.cur]),
+      [0.34, 0.33, 0.33],
+      { firstBold: true }
+    );
   }
   w.boxes(
     { title: "Erkenntnisse", items: r2.nutrition.insights, kind: "insight" },
@@ -35239,8 +35267,3762 @@ __export(goalSuggestions_exports, {
   SUGGEST_WEEKS: () => SUGGEST_WEEKS,
   VO2MAX_ID: () => VO2MAX_ID,
   goalSuggestions: () => goalSuggestions,
+  isCompound: () => isCompound,
+  leadExercise: () => leadExercise,
   recentE1RM: () => recentE1RM
 });
+
+// src/domain/trainingCatalog.ts
+var trainingCatalog_exports = {};
+__export(trainingCatalog_exports, {
+  GUARD_GROUP: () => GUARD_GROUP,
+  RULE_GROUPS: () => RULE_GROUPS,
+  TRAINING_CATALOG: () => TRAINING_CATALOG,
+  approvedModel: () => approvedModel,
+  approvedRule: () => approvedRule,
+  approvedSplit: () => approvedSplit,
+  guardRules: () => guardRules,
+  isApproved: () => isApproved,
+  ruleSources: () => ruleSources,
+  sourceText: () => sourceText
+});
+
+// src/data/trainingsregeln.json
+var trainingsregeln_default = {
+  source: "Trainingsregeln-freigegeben-2026-11-28.ods",
+  approvedOn: "2026-11-28",
+  rules: [
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-001",
+      status: "freigegeben",
+      area: "Beinbeuger",
+      condition: "In den letzten Einheiten mit Beinbeuger-\xDCbung nur liegender (bzw. stehender) Beinbeuger, kein sitzender",
+      metric: "Bewegungsmuster leg_curl_lying ohne leg_curl_seated",
+      threshold: "3 Einheiten mit Beinbeuger-Muster",
+      period: "laufend (letzte Einheiten)",
+      recommendation: "Sitzenden Beinbeuger in den Plan aufnehmen (Schl\xFCssel\xFCbung), 2\u20133 \xD7 8\u201312 mit 1\u20132 RIR.",
+      reason: "Sitzend ist die H\xFCfte gebeugt \u2013 die zweigelenkigen Beinbeuger arbeiten unter Last in gedehnter Position. In 12 Wochen wuchsen die Beinbeuger sitzend um 14,1 % statt 9,3 % liegend, der lange Bizeps-femoris-Kopf um 14,4 % statt 6,5 %.",
+      alternative: "Liegend (H\xFCfte gestreckt) bleibt wirksam (+9,3 %) und belastet den Muskel eher in verk\xFCrzter Position; Nordic Curls (in der App unter \u201Eliegend\u201C) erh\xF6hten die Sarkomere in Serie um 25\u201349 % \u2013 gut als Erg\xE4nzung, wenn kein sitzendes Ger\xE4t da ist.",
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: "\xDCbung ausgeschlossen / Verletzung; Ger\xE4t fehlt im aktiven Gym \u2192 Alternative Rum\xE4nisches Kreuzheben nennen",
+      sourceIds: [
+        "Q-MC",
+        "Q-01",
+        "Q-17"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 44 (S. 146); Teil II Kap. 23 (S. 44)",
+      evidence: "hoch",
+      dataNote: "vorhanden (Bewegungsmuster je Maschine/\xDCbung)",
+      review: "Schwelle 3 Einheiten vom Nutzer (25.11.2026).",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-002",
+      status: "freigegeben",
+      area: "Beinbeuger",
+      condition: "Nur sitzender Beinbeuger, nie liegender bzw. Nordic Curl",
+      metric: "leg_curl_seated ohne leg_curl_lying",
+      threshold: "3 Einheiten mit Beinbeuger-Muster",
+      period: "laufend",
+      recommendation: "Optional: liegenden Beinbeuger oder Nordic Curls erg\xE4nzen (z. B. 2 \xD7 8\u201312 bzw. Nordic 2\u20133 \xD7 pro Woche \xFCber \u2265 8 Wochen).",
+      reason: "Abwechslung der Gelenkstellung trainiert den Muskel auch in verk\xFCrzter Position; Nordic Curls erh\xF6hten die Sarkomere in Serie deutlich (bis +49 %), Faszikel schrumpften nach 3 Wochen Pause wieder um 12\u201316 %.",
+      alternative: "Sitzend bleibt die wirksamere Haupt\xFCbung (+14,1 % vs. +9,3 %) \u2013 nicht ersetzen, nur erg\xE4nzen.",
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: "\xDCbung ausgeschlossen / Verletzung",
+      sourceIds: [
+        "Q-MC",
+        "Q-01",
+        "Q-17"
+      ],
+      masterclassRef: "Band 2, Teil II Kap. 23 (S. 45); Teil V Kap. 44 (S. 146)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: "ENTSCHEIDEN: Die Ultima Edition empfiehlt als zweite Beinbeuger-\xDCbung das Rum\xE4nische Kreuzheben (TR-UE-003), nicht den liegenden Beinbeuger. Regel behalten (Wunsch: beide Richtungen) oder sperren? Der liegende Beinbeuger ist ebenfalls eine Option die angboten werden kann. Liegender Beinbeuger (Lying Leg Curl)\n\n* H\xFCftposition: Die H\xFCfte ist weitgehend gestreckt.\n* Muskelspannung: Die Hamstrings starten in einer weniger stark vorgedehnten, eher verk\xFCrzten Position.\n* Praxis & Komfort: Oft angenehm f\xFCr Einsteiger, im Deload oder wenn eine sitzende Maschine nicht optimal passt.\n* Einsatz im Plan: Gut geeignet als Erg\xE4nzung im Trainingsplan oder f\xFCr einseitiges (unilaterales) Arbeiten, je nach Ger\xE4t.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-003",
+      status: "freigegeben",
+      area: "Beinbeuger",
+      condition: "Keine \xDCbung mit H\xFCftstreckung f\xFCr die Beinbeuger (Rum\xE4nisches Kreuzheben o. \xE4.)",
+      metric: "kein Muster deadlift (bzw. back_extension) neben leg_curl_*",
+      threshold: "3 Einheiten mit Beinbeuger-Muster",
+      period: "laufend",
+      recommendation: "Rum\xE4nisches Kreuzheben als zweite Beinbeuger-\xDCbung aufnehmen (2\u20133 \xD7 6\u201310, 1\u20133 RIR).",
+      reason: "Die Beinbeuger beugen das Knie UND strecken die H\xFCfte. Kniebeugen und Hip Thrusts trainieren die Beinbeuger kaum \u2013 die H\xFCftstreckung braucht eine eigene \xDCbung.",
+      alternative: "Wer nur Kreuzheben macht, erg\xE4nzt umgekehrt den sitzenden Beinbeuger (TR-UE-001).",
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: "R\xFCcken-/Bandscheibenbeschwerden im Profil",
+      sourceIds: [
+        "Q-MC",
+        "Q-12",
+        "Q-13"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 44 (S. 144\u2013146); Kap. 46 (S. 169)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-004",
+      status: "freigegeben",
+      area: "Trizeps",
+      condition: "Nur Pushdowns/Dips (neutrale Armposition), keine \xDCberkopf-\xDCbung",
+      metric: "triceps bzw. dip ohne triceps_overhead",
+      threshold: "3 Einheiten mit Trizeps-Muster",
+      period: "laufend",
+      recommendation: "Mindestens eine \xDCberkopf-Extension aufnehmen (einarmig am Kabel, Kurzhantel, Overhead-Rope).",
+      reason: "\xDCber Kopf ist der zweigelenkige lange Kopf gedehnt. In 12 Wochen wuchs der Trizeps \xFCber Kopf um 19,9 % statt 13,9 %, der lange Kopf um 28,5 % statt 19,6 % \u2013 bei 34\u201339 % weniger Gewicht.",
+      alternative: "Pushdowns und Dips bleiben sinnvoll f\xFCr schwere Lasten und Kraft; ideal ist die Kombination.",
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: "Schulterbeschwerden im Profil",
+      sourceIds: [
+        "Q-MC",
+        "Q-02"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 40 (S. 122\u2013123)",
+      evidence: "hoch",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-005",
+      status: "freigegeben",
+      area: "Waden",
+      condition: "Nur sitzendes Wadenheben",
+      metric: "calf_seated ohne calf_standing",
+      threshold: "3 Einheiten mit Waden-Muster",
+      period: "laufend",
+      recommendation: "Wadenheben mit gestrecktem Knie (stehend oder an der Beinpresse) aufnehmen, tief in die Dehnung, kurz halten; am Satzende Teilwiederholungen unten.",
+      reason: "Sitzend (Knie gebeugt) ist der zweigelenkige Gastrocnemius schon verk\xFCrzt: er wuchs sitzend um ~1 %, stehend um 9\u201312 %; der Soleus legte in beiden Varianten gleich zu. Teilwiederholungen im gedehnten Bereich: +15 % vs. +7 % voll.",
+      alternative: "Sitzendes Wadenheben nur erg\xE4nzend (Soleus).",
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: "Achillessehnenbeschwerden im Profil",
+      sourceIds: [
+        "Q-MC",
+        "Q-03",
+        "Q-04"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 45 (S. 149); Kap. 46 (S. 170)",
+      evidence: "hoch",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-006",
+      status: "freigegeben",
+      area: "Quadrizeps",
+      condition: "Nur Mehrgelenks\xFCbungen (Beinpresse, Kniebeuge/Hack, Belt Squat), kein Beinstrecker",
+      metric: "leg_press/hack_squat/belt_squat ohne leg_extension (bzw. sissy_squat)",
+      threshold: "3 Einheiten mit Quadrizeps-Muster",
+      period: "laufend",
+      recommendation: "Beinstrecker aufnehmen, Lehne nach hinten geneigt (etwa 40\xB0 H\xFCftwinkel), 2 \xD7 10\u201315.",
+      reason: "Der Rectus femoris (beugt auch die H\xFCfte) wuchs am Beinstrecker um 13,2 %, an der Beinpresse nur um 1,1 %. Mit zur\xFCckgelehnter Lehne wuchs der obere Rectus femoris um 12,4 % statt 4,6 % aufrecht.",
+      alternative: "Mehrgelenks\xFCbungen bleiben die Basis f\xFCr Vasti, Ges\xE4\xDF und Adduktoren (TR-UE-007).",
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: "Kniebeschwerden im Profil",
+      sourceIds: [
+        "Q-MC",
+        "Q-05",
+        "Q-06"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 43 (S. 140, 143); Kap. 46 (S. 151)",
+      evidence: "hoch",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-007",
+      status: "freigegeben",
+      area: "Quadrizeps / Ges\xE4\xDF",
+      condition: "Nur Beinstrecker, keine Mehrgelenks\xFCbung f\xFCr die Beine",
+      metric: "leg_extension ohne leg_press/hack_squat/belt_squat/step_up",
+      threshold: "3 Einheiten mit Quadrizeps-Muster",
+      period: "laufend",
+      recommendation: "Beinpresse oder tiefe Kniebeuge aufnehmen (3 \xD7 5\u201312).",
+      reason: "Die Beinpresse baute Ges\xE4\xDF (+15,4 %) und Adductor magnus (+6,2 %) auf, der Beinstrecker praktisch nicht. Grund- und Isolations\xFCbungen erg\xE4nzen sich.",
+      alternative: "Beinstrecker behalten f\xFCr den Rectus femoris.",
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: "Knie-/H\xFCftbeschwerden im Profil",
+      sourceIds: [
+        "Q-MC",
+        "Q-05"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 46 (S. 151); Kap. 43 (S. 140)",
+      evidence: "hoch",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-008",
+      status: "freigegeben",
+      area: "Obere Brust",
+      condition: "Nur Flach- bzw. Negativdr\xFCcken, keine Schr\xE4gbank",
+      metric: "press_flat/press_decline ohne press_incline",
+      threshold: "3 Einheiten mit Brust-Muster",
+      period: "laufend",
+      recommendation: "Schr\xE4gbankdr\xFCcken mit etwa 30\xB0 (Bereich 15\u201345\xB0) aufnehmen.",
+      reason: "Der obere (Schl\xFCsselbein-)Anteil ist bei etwa 30\xB0 am aktivsten; \xFCber 45\xB0 \xFCbernimmt zunehmend die vordere Schulter. Mit Schr\xE4gbank wuchs die obere Brust etwas st\xE4rker als mit Flachbank.",
+      alternative: "\u201E\u221245\xB0 f\xFCr unten\u201C ist nicht durch Wachstumsdaten belegt \u2013 keine Empfehlung f\xFCr Negativdr\xFCcken.",
+      display: "Insights + Planung",
+      appliesTo: "Muskelaufbau",
+      exceptions: "Schulterbeschwerden im Profil",
+      sourceIds: [
+        "Q-MC",
+        "Q-07",
+        "Q-08"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 46 (S. 151\u2013152); Kap. 36 (S. 112)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-009",
+      status: "freigegeben",
+      area: "Brust",
+      condition: "Nur Druck\xFCbungen, keine Fly-Bewegung",
+      metric: "press_* ohne fly",
+      threshold: "3 Einheiten mit Brust-Muster",
+      period: "laufend",
+      recommendation: "Butterfly / Pec Deck mit Fokus auf die Dehnung erg\xE4nzen (2\u20133 \xD7 10\u201315).",
+      reason: "Butterfly trainiert oberen und mittleren Anteil \xE4hnlich gut (+17\u201321 %) und belastet die Brust in der Dehnung.",
+      alternative: null,
+      display: "Insights + Planung",
+      appliesTo: "Muskelaufbau",
+      exceptions: "Schulterbeschwerden im Profil",
+      sourceIds: [
+        "Q-MC",
+        "Q-09"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 36 (S. 114); Kap. 46 (S. 151)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-010",
+      status: "freigegeben",
+      area: "Bizeps",
+      condition: "Nur eine Curl-Art (nur Incline oder nur Preacher/Scott)",
+      metric: "Muster biceps_curl + \xDCbungsname (incline/schr\xE4g bzw. preacher/scott)",
+      threshold: "3 Einheiten mit Bizeps-Muster",
+      period: "laufend",
+      recommendation: "Incline Curls und Preacher Curls kombinieren; Hammer Curls erg\xE4nzen Brachialis und Unterarm.",
+      reason: "Incline Curls (Arm hinter dem K\xF6rper) betonen eher den oberen, Preacher Curls eher den unteren Bizeps; Training im gedehnten Teil f\xF6rdert den unteren Bizeps. * Arm- und Schulterposition: Bei Incline Curls lehnst du dich an eine Schr\xE4gbank; die Arme h\xE4ngen seitlich hinter dem K\xF6rper. Das dehnt den zweigelenkigen Bizeps besonders stark \xFCber die Schulter. Bei Preacher Curls liegen die Oberarme auf einem Pult (Scott-Bank oder Maschine), was Schwung verhindert und die Schulter fixiert.\n* Widerstandsverlauf (Strength Curve): Bei Incline Curls (mit Kurzhanteln) ist die Spannung in der gestreckten Startposition gering und nimmt zur Spitze hin zu. Bei Preacher Curls ist der Widerstand oft schon im unteren Bereich hoch und l\xE4sst nach oben hin nach.\n* Muskelaufbau & Schwerpunkt: Studien zeigen, dass Incline Curls tendenziell mehr Wachstum im eher schulternahen/mittleren Bereich des Bizeps f\xF6rdern, w\xE4hrend Preacher Curls st\xE4rker auf den ellbogennahen Bereich sowie den Brachialis (und teils Brachioradialis) wirken.",
+      alternative: null,
+      display: "Insights + Planung",
+      appliesTo: "Muskelaufbau",
+      exceptions: "Schulterbeschwerden oder Verletzungen der Schulter",
+      sourceIds: [
+        "Q-MC",
+        "Q-10",
+        "Q-11"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 40 (S. 123); Kap. 46 (S. 156)",
+      evidence: "mittel",
+      dataNote: "teilweise \u2013 das Muster unterscheidet die Curl-Arten nicht; Erkennung \xFCber den \xDCbungsnamen",
+      review: "ENTSCHEIDEN: Erkennung nur \xFCber den \xDCbungsnamen m\xF6glich (ungenau). Behalten.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-011",
+      status: "freigegeben",
+      area: "R\xFCcken",
+      condition: "Nur vertikales Ziehen (Latzug/Klimmzug) ODER nur Rudern",
+      metric: "pulldown ohne row bzw. row ohne pulldown",
+      threshold: "3 Einheiten mit R\xFCcken-Muster",
+      period: "laufend",
+      recommendation: "Die fehlende Zugrichtung erg\xE4nzen: Latzug/Klimmzug plus Rudern mit voller Streckung vorne.",
+      reason: "Der Latissimus zieht den Arm nach unten und hinten; der mittlere Trapez zieht das Schulterblatt zur\xFCck (Rudern). Beide Zugrichtungen decken die Funktionen ab.",
+      alternative: null,
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 37 (S. 115\u2013116)",
+      evidence: "gering",
+      dataNote: "vorhanden",
+      review: "Hinweis: Vergleichsstudien zum Wachstum fehlen hier, die Regel folgt der Funktionslogik der Ultima Edition.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-012",
+      status: "freigegeben",
+      area: "Ges\xE4\xDF",
+      condition: "Nur Hip Thrust/Glute Kick, keine Kniebeuge, Beinpresse oder Split Squat",
+      metric: "hip_thrust/glute_kick ohne leg_press/hack_squat/belt_squat/step_up",
+      threshold: "3 Einheiten mit Ges\xE4\xDF-Muster",
+      period: "laufend",
+      recommendation: "Tiefe Kniebeuge, Beinpresse oder Bulgarian Split Squat erg\xE4nzen.",
+      reason: "Hip Thrust und Kniebeuge bauen gleich viel Ges\xE4\xDF auf \u2013 die Kniebeuge trainiert zus\xE4tzlich Quadrizeps und Adduktoren. Tiefe Kniebeugen: Ges\xE4\xDF +6,7 % statt +2,2 % bei halben.",
+      alternative: "Die Glute Bridge ist dem Hip Thrust nicht \xFCberlegen (halber Bewegungsweg) \u2013 keine Empfehlung.",
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: "Knie-/H\xFCftbeschwerden im Profil",
+      sourceIds: [
+        "Q-MC",
+        "Q-12",
+        "Q-13"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 44 (S. 146); Kap. 46 (S. 151)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-013",
+      status: "freigegeben",
+      area: "Seitliche Schulter",
+      condition: "Keine Seitheben-\xDCbung",
+      metric: "kein Muster lateral_raise",
+      threshold: "3 Einheiten mit Schulter-/Push-Muster",
+      period: "laufend",
+      recommendation: "Seitheben aufnehmen (Kabel oder Kurzhantel nach Wahl), 2\u20133 \xD7 10\u201315.",
+      reason: "Druck\xFCbungen trainieren vor allem die vordere Schulter; der seitliche Anteil braucht Seitheben. Kabel und Kurzhantel brachten gleiches Wachstum (+3\u20135 % in 8 Wochen).",
+      alternative: null,
+      display: "Insights + Planung",
+      appliesTo: "Muskelaufbau",
+      exceptions: "Schulterbeschwerden im Profil",
+      sourceIds: [
+        "Q-MC",
+        "Q-14"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 36 (S. 114); Kap. 46 (S. 154)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-014",
+      status: "freigegeben",
+      area: "Hintere Schulter",
+      condition: "Keine \xDCbung f\xFCr die hintere Schulter",
+      metric: "kein Muster reverse_fly",
+      threshold: "3 Einheiten mit Pull-/R\xFCcken-Muster",
+      period: "laufend",
+      recommendation: "Reverse Flys, Face Pulls oder Rear-Delt-Maschine aufnehmen.",
+      reason: "Der hintere Anteil hebt den Arm nach hinten \u2013 Rudern trifft ihn nur teilweise.",
+      alternative: null,
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 36 (S. 114); Kap. 46 (S. 154)",
+      evidence: "gering",
+      dataNote: "vorhanden",
+      review: "Funktionslogik, keine Vergleichsstudie.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "\xDCbungsauswahl",
+      id: "TR-UE-015",
+      status: "freigegeben",
+      area: "alle Muskeln",
+      condition: "Ein trainierter Muskel hat keine \xDCbung, die ihn unter Last in die Dehnung bringt",
+      metric: "Blatt \u201EBewegungsmuster\u201C, Spalte \u201EDehnung\u201C = ja",
+      threshold: "3 Einheiten mit dem Muskel",
+      period: "laufend",
+      recommendation: "Je Muskel eine Grund\xFCbung + mindestens eine \xDCbung in der Dehnung (Baukasten Kap. 17).",
+      reason: "Muskeln wachsen h\xE4ufig st\xE4rker, wenn sie unter Last in gedehnter Position arbeiten (Beinbeuger, Trizeps, Waden, Beinstrecker zur\xFCckgelehnt). Ausl\xF6ser ist hohe Kraft bei langer Muskell\xE4nge \u2013 die Last z\xE4hlt.",
+      alternative: "Voller Bewegungsumfang bleibt Standard; Teilwiederholungen im gedehnten Drittel am Satzende optional.",
+      display: "Insights + Planung",
+      appliesTo: "Muskelaufbau",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-01",
+        "Q-02",
+        "Q-03",
+        "Q-04"
+      ],
+      masterclassRef: "Band 2, Teil II Kap. 23 (S. 45); Teil V Kap. 44 (S. 146)",
+      evidence: "hoch",
+      dataNote: "vorhanden (Zuordnung Dehnung je Muster im Blatt \u201EBewegungsmuster\u201C)",
+      review: "Zuordnung \u201EDehnung\u201C je Bewegungsmuster bitte im Blatt \u201EBewegungsmuster\u201C pr\xFCfen.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Volumen",
+      id: "TR-VO-001",
+      status: "freigegeben",
+      area: "alle Muskeln",
+      condition: "Harte S\xE4tze je Muskel und Woche unter der Mindestdosis",
+      metric: "harte Arbeitss\xE4tze (keine Aufw\xE4rms\xE4tze; mit RPE: \u2265 7), indirekte S\xE4tze anteilig (Muskelanteile der App)",
+      threshold: "< 4 je Woche",
+      period: "2 Kalenderwochen in Folge",
+      recommendation: "Auf mindestens 4, besser 6\u201310 harte S\xE4tze pro Woche bringen.",
+      reason: "Ab etwa 4 harten S\xE4tzen pro Woche w\xE4chst ein Muskel messbar bzw. bleibt erhalten; 6\u201310 liefern sehr effizient einen gro\xDFen Teil des Effekts.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "alle Ziele",
+      exceptions: "Muskel bewusst nicht trainiert (Verletzung / Priorit\xE4t \u201Eniedrig\u201C im Profil)",
+      sourceIds: [
+        "Q-MC",
+        "Q-20",
+        "Q-21"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73); Teil VIII Kap. 57 (S. 234)",
+      evidence: "hoch",
+      dataNote: "vorhanden (Wochenvolumen je Muskel)",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Volumen",
+      id: "TR-VO-002",
+      status: "freigegeben",
+      area: "alle Muskeln",
+      condition: "Ziel Muskelaufbau, Wochenvolumen unter 6",
+      metric: "harte S\xE4tze je Muskel und Woche",
+      threshold: "< 6 je Woche",
+      period: "4 Wochen im Mittel",
+      recommendation: "Schrittweise auf \u2265 6 harte S\xE4tze steigern (alle 4\u20136 Wochen +1\u20132 S\xE4tze), wenn Leistung und Erholung stimmen und ein Muskelzuwachs noch nicht zu verzeichnen ist.",
+      reason: "Jeder zus\xE4tzliche Wochensatz brachte im Mittel +0,37 % Muskelzuwachs (\u2265 6  S\xE4tze: 9,8 %, 5\u20139: 6,6 %, < 5: 5,4 %). Das ACSM-Positionspapier 2026 empfiehlt f\xFCr Muskelaufbau mindestens 10 S\xE4tze pro Woche.",
+      alternative: "6\u201310 S\xE4tze sind die zeiteffiziente Basis (Einsteiger, wenig Zeit, HIT).",
+      display: "Insights",
+      appliesTo: "Muskelaufbau, Fortgeschrittene",
+      exceptions: "Di\xE4tphase (TR-VO-006); HIT-Modell (TR-MO-002)",
+      sourceIds: [
+        "Q-MC",
+        "Q-20",
+        "Q-21",
+        "Q-22"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 27 (S. 75); Teil VIII Kap. 57 (S. 234)",
+      evidence: "hoch",
+      dataNote: "vorhanden; Ziel braucht das Trainingsprofil",
+      review: "ENTSCHEIDEN: Ziel (Muskelaufbau/Kraft/Gesundheit) steht nicht in deiner Liste der Angaben \u2013 ins Trainingsprofil aufnehmen? JA",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Volumen",
+      id: "TR-VO-003",
+      status: "freigegeben",
+      area: "alle Muskeln",
+      condition: "Wochenvolumen \xFCber 20 harte S\xE4tze",
+      metric: "harte S\xE4tze je Muskel und Woche",
+      threshold: "> 20 je Woche",
+      period: "3 Wochen in Folge",
+      recommendation: "Hinweis: \xFCber 20 S\xE4tze nur zeitlich begrenzt f\xFCr Schwerpunktmuskeln und mit Erm\xFCdungskontrolle.",
+      reason: "Mehr Volumen bringt weiter mehr Wachstum, aber mit abnehmendem Ertrag; \xFCber 20 S\xE4tze gibt es wenig Daten.",
+      alternative: "Schwerpunktmuskel aus dem Profil: Hinweis entf\xE4llt, solange Leistung steigt.",
+      display: "Insights",
+      appliesTo: "alle Ziele",
+      exceptions: "Schwerpunktmuskel mit steigender Leistung",
+      sourceIds: [
+        "Q-MC",
+        "Q-21",
+        "Q-23"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Volumen",
+      id: "TR-VO-004",
+      status: "freigegeben",
+      area: "alle Muskeln",
+      condition: "Zu viele harte S\xE4tze f\xFCr einen Muskel in einer Einheit",
+      metric: "fraktionelle S\xE4tze je Muskel und Einheit",
+      threshold: "> 4 (Hinweis ab > 4)",
+      period: "je Einheit",
+      recommendation: "Volumen auf mehr Einheiten verteilen: 2\u20133 harte S\xE4tze pro Muskel und Einheit.",
+      reason: "Ab etwa 11 fraktionellen S\xE4tzen pro Muskel und Einheit war kein Zusatznutzen f\xFCr Wachstum mehr nachweisbar (Preprint), f\xFCr Kraft schon ab etwa 2 direkten S\xE4tzen.",
+      alternative: null,
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-24"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73\u201374)",
+      evidence: "gering",
+      dataNote: "vorhanden",
+      review: "ENTSCHEIDEN: Schwelle f\xFCr den Hinweis (> 4 aus der Empfehlung 2\u20134",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Volumen",
+      id: "TR-VO-005",
+      status: "freigegeben",
+      area: "Schwerpunktmuskeln",
+      condition: "Schwerpunktmuskel (Profil) stagniert, Erholung gut",
+      metric: "keine Steigerung Last \xD7 Wdh. in den \xDCbungen des Muskels, Schlaf \u2265 7 h",
+      threshold: "3 Einheiten ohne Steigerung",
+      period: "4\u20136 Wochen",
+      recommendation: "F\xFCr diesen Muskel 1\u20132 S\xE4tze pro Woche erg\xE4nzen (h\xF6chstens bis etwa 20).",
+      reason: "Beim Steigern zuerst Last und Wiederholungen; erst wenn das stockt und die Erholung gut ist, alle 4\u20136 Wochen 1\u20132 S\xE4tze erg\xE4nzen \u2013 immer nur eine Stellschraube.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "Muskelaufbau",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 24 (S. 50\u201351)",
+      evidence: "mittel",
+      dataNote: "vorhanden; Schwerpunkte aus dem Trainingsprofil",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Volumen",
+      id: "TR-VO-006",
+      status: "freigegeben",
+      area: "alle Muskeln",
+      condition: "Di\xE4t (Kaloriendefizit), Wochenvolumen deutlich \xFCber dem Erhaltungsbedarf",
+      metric: "Energiebilanz aus Nutrition (Defizit) bzw. Phase im Profil; harte S\xE4tze je Muskel",
+      threshold: "> 6 je Woche im Defizit",
+      period: "laufend",
+      recommendation: "Hinweis: Im Defizit reichen 6-8 harte S\xE4tze pro Muskel zum Erhalt; Gewichte halten, nah am Versagen bleiben, keine neuen riskanten \xDCbungen.",
+      reason: "20 S\xE4tze pro Woche sch\xFCtzten die Magermasse im Defizit nicht besser als 6-8. Schweres, intensives Training ist der wichtigste Schutz der Muskulatur.",
+      alternative: "Intensit\xE4t nie senken \u2013 h\xF6chstens das Volumen.",
+      display: "Insights",
+      appliesTo: "alle in Di\xE4t",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-25"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 32 (S. 91\u201392)",
+      evidence: "mittel",
+      dataNote: "Energiebilanz vorhanden; Phase evtl. im Profil",
+      review: "ENTSCHEIDEN: Di\xE4tphase aus der Energiebilanz erkennen oder als Angabe \u201EPhase\u201C (Aufbau/Erhalt/Di\xE4t) im Trainingsprofil?",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Frequenz",
+      id: "TR-FR-001",
+      status: "freigegeben",
+      area: "alle Muskeln",
+      condition: "Muskel nur 1 \xD7 pro Woche trainiert, Wochenvolumen > 6",
+      metric: "Einheiten mit harten S\xE4tzen f\xFCr den Muskel je Woche",
+      threshold: "1 \xD7 / Woche bei > 6 S\xE4tzen",
+      period: "3 Wochen",
+      recommendation: "Den Muskel auf 2\u20133 Einheiten pro Woche verteilen (je 2\u20136 S\xE4tze).",
+      reason: "Bei gleichem Wochenvolumen ist die Frequenz f\xFCr Wachstum fast egal \u2013 aber pro Einheit lassen sich nur begrenzt viele produktive S\xE4tze unterbringen. Deshalb verteilt man h\xF6heres Volumen besser.",
+      alternative: "Bei \u2264 6 Wochens\xE4tzen ist 1 \xD7 pro Woche in Ordnung.",
+      display: "Insights + Planung",
+      appliesTo: "Muskelaufbau",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-21",
+        "Q-26"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73, 75)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Frequenz",
+      id: "TR-FR-002",
+      status: "freigegeben",
+      area: "Kraft\xFCbungen",
+      condition: "Ziel Kraft: Haupt\xFCbung seltener als 2 \xD7 pro Woche",
+      metric: "Kniebeuge/Bankdr\xFCcken/Kreuzheben je Woche",
+      threshold: "< 2 \xD7 / Woche",
+      period: "4 Wochen",
+      recommendation: "Die Kraft\xFCbung 2\u20133 \xD7 pro Woche mit wenigen schweren S\xE4tzen \xFCben.",
+      reason: "F\xFCr Kraft wirkt die Frequenz stark (etwa +3 % je zus\xE4tzlicher Einheit), f\xFCr Masse z\xE4hlt die Menge.",
+      alternative: null,
+      display: "Insights + Planung",
+      appliesTo: "Ziel Kraft",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-21"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 27 (S. 75); Kap. 24 (S. 50)",
+      evidence: "mittel",
+      dataNote: "vorhanden; Ziel aus Profil",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Intensit\xE4t",
+      id: "TR-IN-001",
+      status: "freigegeben",
+      area: "alle \xDCbungen",
+      condition: "Arbeitss\xE4tze \xFCberwiegend weit vom Versagen",
+      metric: "Anteil Arbeitss\xE4tze mit RPE \u2264 6 (RIR \u2265 4)",
+      threshold: "> 50 % der Arbeitss\xE4tze mit RPE",
+      period: "4 Wochen",
+      recommendation: "Arbeitss\xE4tze n\xE4her ans Versagen: Standard 1\u20132 RIR (RPE 8\u20139).",
+      reason: "Je n\xE4her ein Satz am Versagen endet, desto mehr Wachstum. Bei 5+ RIR ist der Reiz deutlich geringer (aber nicht null). RPE = 10 \u2212 RIR.",
+      alternative: "Aufw\xE4rms\xE4tze bleiben weit vom Versagen.",
+      display: "Insights",
+      appliesTo: "Muskelaufbau",
+      exceptions: "nur S\xE4tze mit RPE-Angabe z\xE4hlen",
+      sourceIds: [
+        "Q-MC",
+        "Q-28",
+        "Q-29"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 28 (S. 77); Kap. 27 (S. 74)",
+      evidence: "hoch",
+      dataNote: "vorhanden (RPE je Satz)",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Intensit\xE4t",
+      id: "TR-IN-002",
+      status: "freigegeben",
+      area: "freie Grund\xFCbungen",
+      condition: "H\xE4ufig \u201EFail\u201C bei schweren freien Grund\xFCbungen",
+      metric: "Fail bei Kniebeuge/Kreuzheben/Bankdr\xFCcken mit Langhantel (Muster + Ausr\xFCstung)",
+      threshold: "\u2265 2 Fail-S\xE4tze",
+      period: "in den letzten 3 Einheiten der \xDCbung",
+      recommendation: "Bei freien Grund\xFCbungen 1\u20133 RIR halten; echtes Versagen nur im letzten Satz an Maschinen und Isolations\xFCbungen.",
+      reason: "Versagen bringt gegen\xFCber 1\u20132 RIR h\xF6chstens einen trivialen Vorteil (Quadrizeps 6,96 % vs. 6,98 %), erzeugt aber mehr Erm\xFCdung und verl\xE4ngert die Erholung (48 h statt 6 h).",
+      alternative: null,
+      display: "Insights + Training",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-30",
+        "Q-31"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 28 (S. 78); Kap. 24 (S. 51)",
+      evidence: "hoch",
+      dataNote: "vorhanden (Fail, Muster, Ausr\xFCstung)",
+      review: "ENTSCHEIDEN: gilt auch f\xFCr dich mit HIT-Modell? (HIT nimmt Versagen bewusst in Kauf \u2013 Vorschlag: Regel bei erkanntem HIT nur f\xFCr freie Langhantel\xFCbungen und Kurzhantel\xFCbungen",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Intensit\xE4t",
+      id: "TR-IN-003",
+      status: "freigegeben",
+      area: "alle \xDCbungen",
+      condition: "Alle Arbeitss\xE4tze einer \xDCbung bis \u201EFail\u201C bei mehreren S\xE4tzen",
+      metric: "Fail in jedem Arbeitssatz, \u2265 3 Arbeitss\xE4tze je \xDCbung",
+      threshold: "3 Einheiten",
+      period: "laufend",
+      recommendation: "Versagen nur im letzten Satz; die S\xE4tze davor mit 1\u20132 RIR.",
+      reason: "Gleiches Wachstum mit 1\u20132 RIR wie mit Versagen, aber deutlich weniger Erm\xFCdung; bei hohem Volumen eher mehr Reserve einplanen.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-30"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 27 (S. 74); Kap. 28 (S. 78)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Intensit\xE4t",
+      id: "TR-IN-004",
+      status: "freigegeben",
+      area: "Kalibrierung",
+      condition: "Kein einziger Satz bis zum Versagen an einer sicheren \xDCbung",
+      metric: "Fail an Maschine/Isolation",
+      threshold: "0",
+      period: "8 Wochen",
+      recommendation: "Gelegentlich einen Satz an einer Maschine bis zum Versagen ausf\xFChren, um die eigene RIR-Sch\xE4tzung zu pr\xFCfen.",
+      reason: "Wir untersch\xE4tzen unsere Reserve im Schnitt um knapp eine Wiederholung, bei S\xE4tzen \xFCber 12 Wiederholungen deutlich mehr.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "alle Ziele",
+      exceptions: "Verletzung im Profil",
+      sourceIds: [
+        "Q-MC",
+        "Q-29",
+        "Q-16"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 27 (S. 74)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Wiederholungen",
+      id: "TR-WH-001",
+      status: "freigegeben",
+      area: "alle \xDCbungen",
+      condition: "Arbeitss\xE4tze mit sehr vielen Wiederholungen",
+      metric: "Wdh. je Arbeitssatz",
+      threshold: "> 15",
+      period: "\xDCbung in den letzten 3 Einheiten",
+      recommendation: "Last erh\xF6hen, sodass etwa 5\u201315 Wiederholungen bis 0\u20133 RIR m\xF6glich sind (Grund\xFCbungen 5\u201312, Isolation 5\u201312).",
+      reason: "Lasten von etwa 30\u201385 % 1RM bauen \xE4hnlich viel Muskel auf, wenn der Satz nah ans Versagen geht; unter etwa 30 % 1RM wird es ineffizient (20 % 1RM: 8,9 % statt ~20 % Wachstum).",
+      alternative: "Kraftausdauer-Ziel: hohe Wiederholungen gewollt.",
+      display: "Insights",
+      appliesTo: "Muskelaufbau",
+      exceptions: "Modell Kraftausdauer",
+      sourceIds: [
+        "Q-MC",
+        "Q-32",
+        "Q-33"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 24 (S. 50); Kap. 31 (S. 89)",
+      evidence: "hoch",
+      dataNote: "vorhanden",
+      review: "ENTSCHEIDEN: Schwelle \u201E> 15 Wdh",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Wiederholungen",
+      id: "TR-WH-002",
+      status: "freigegeben",
+      area: "Kraft\xFCbungen",
+      condition: "Ziel Kraft, aber kaum schwere S\xE4tze",
+      metric: "Arbeitss\xE4tze mit \u2264 6 Wdh. bei Grund\xFCbungen",
+      threshold: "< 1 je Woche",
+      period: "4 Wochen",
+      recommendation: "Regelm\xE4\xDFig schwer trainieren (> 75\u201380 % 1RM, etwa 3\u20136 Wdh.), 2\u20133 \xD7 pro Woche.",
+      reason: "F\xFCr Maximalkraft sind schwere Lasten besser; das ACSM 2026 nennt f\xFCr Kraft mindestens 80 % 1RM und zwei Einheiten pro Woche.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "Ziel Kraft",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-22"
+      ],
+      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 234); Teil III Kap. 27 (S. 75)",
+      evidence: "hoch",
+      dataNote: "vorhanden; Ziel aus Profil",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Pausen",
+      id: "TR-PA-001",
+      status: "freigegeben",
+      area: "Grund\xFCbungen",
+      condition: "Satzpausen bei schweren Grund\xFCbungen zu kurz",
+      metric: "Zeit zwischen zwei abgehakten S\xE4tzen derselben \xDCbung (Zeitstempel), Median je \xDCbung",
+      threshold: "< 2 min",
+      period: "letzte 3 Einheiten der \xDCbung",
+      recommendation: "Bei Kniebeuge, Kreuzheben, Bankdr\xFCcken, Rudern 2\u20134 min pausieren, mit Kraftfokus 3\u20135 min.",
+      reason: "3 statt 1 Minute Pause: Oberschenkel +13,3 % statt +6,9 %, Kniebeuge +15,2 % statt +7,6 %. Kurze Pausen kosten vor allem Wiederholungen im n\xE4chsten Satz.",
+      alternative: null,
+      display: "Insights + Training",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-34",
+        "Q-35"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 29 (S. 83); Kap. 24 (S. 50)",
+      evidence: "hoch",
+      dataNote: "NEU: Zeitstempel je Satz (wird gebaut)",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Pausen",
+      id: "TR-PA-002",
+      status: "freigegeben",
+      area: "Isolation / Maschinen",
+      condition: "Satzpausen bei Isolations\xFCbungen sehr kurz",
+      metric: "Pause zwischen S\xE4tzen derselben \xDCbung",
+      threshold: "< 60 s",
+      period: "letzte 3 Einheiten der \xDCbung",
+      recommendation: "1,5\u20132,5 min pausieren.",
+      reason: "Pausen \xFCber 60 Sekunden bringen einen kleinen Vorteil f\xFCr Wachstum, \xFCber etwa 90 Sekunden hinaus keinen weiteren.",
+      alternative: "Pausen \xFCber 3 min bei Isolation sind nicht n\xF6tig (kein Hinweis, nur Zeitverlust).",
+      display: "Insights + Training",
+      appliesTo: "Muskelaufbau",
+      exceptions: "Modell Kraftausdauer",
+      sourceIds: [
+        "Q-MC",
+        "Q-36"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 29 (S. 83)",
+      evidence: "mittel",
+      dataNote: "NEU: Zeitstempel",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Pausen",
+      id: "TR-PA-003",
+      status: "freigegeben",
+      area: "alle \xDCbungen",
+      condition: "Wiederholungen brechen von Satz zu Satz stark ein",
+      metric: "Wdh. Satz n+1 gegen\xFCber Satz n bei gleichem Gewicht, mit Pause aus Zeitstempel",
+      threshold: "> 2 Wdh. weniger",
+      period: "letzte 3 Einheiten",
+      recommendation: "Pause verl\xE4ngern \u2013 sie ist lang genug, wenn du im n\xE4chsten Satz h\xF6chstens 1\u20132 Wiederholungen weniger schaffst.",
+      reason: "Faustregel der Ultima Edition; kurze Pausen senken das effektive Volumen.",
+      alternative: null,
+      display: "Training (Hinweis beim n\xE4chsten Mal)",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 29 (S. 83\u201384)",
+      evidence: "gering",
+      dataNote: "NEU: Zeitstempel",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Pausen",
+      id: "TR-PA-004",
+      status: "freigegeben",
+      area: "Zeitsparen",
+      condition: "Einheit dauert deutlich l\xE4nger als geplant",
+      metric: "Dauer aus erstem bis letztem Zeitstempel vs. \u201EZeit pro Einheit\u201C im Profil",
+      threshold: "> 20 % \xFCber Plan",
+      period: "3 Einheiten",
+      recommendation: "Nicht konkurrierende \xDCbungen abwechseln (z. B. Curls + Wadenheben, Brust + R\xFCcken); Dropsets am letzten Satz von Maschinen-/Isolations\xFCbungen (1\u20132 Drops \xE0 20\u201330 %).",
+      reason: "So bekommt jeder Muskel trotzdem \u2265 2 min Pause. Dropsets bauen genauso viel Muskel auf wie normale S\xE4tze, oft in der H\xE4lfte bis einem Drittel der Zeit.",
+      alternative: null,
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-37"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 29 (S. 84); Kap. 28 (S. 79)",
+      evidence: "mittel",
+      dataNote: "NEU: Zeitstempel + Profil",
+      review: "ENTSCHEIDEN: Schwelle \u201E> 20 % \xFCber Plan\u201C",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Progression",
+      id: "TR-PR-001",
+      status: "freigegeben",
+      area: "alle \xDCbungen",
+      condition: "\xDCbung stagniert",
+      metric: "Last \xD7 Wdh. im ersten Arbeitssatz ohne Steigerung",
+      threshold: "3 Einheiten der \xDCbung",
+      period: "laufend",
+      recommendation: "Doppelprogression pr\xFCfen (erst Wdh. bis zur Obergrenze, dann Gewicht +2\u201310 %); Schlaf, Volumen und Ern\xE4hrung pr\xFCfen. Plateaus bei Fortgeschrittenen sind normal.",
+      reason: "Ohne Steigerung kein langfristiger Fortschritt; Gewicht oder Wiederholungen zu steigern wirkt gleich. ACSM: +2\u201310 %, wenn an zwei Einheiten in Folge 1\u20132 Wdh. \xFCber dem Ziel gelingen.",
+      alternative: null,
+      display: "Insights + Training",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-38",
+        "Q-39"
+      ],
+      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 233\u2013234)",
+      evidence: "hoch",
+      dataNote: "vorhanden (doppelte Progression ist schon in der App)",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Progression",
+      id: "TR-PR-002",
+      status: "freigegeben",
+      area: "Programm",
+      condition: "Grundstruktur des Plans wird h\xE4ufig ge\xE4ndert",
+      metric: "Plan-/\xDCbungswechsel",
+      threshold: "Wechsel < 12 Wochen nach Planbeginn",
+      period: "laufend",
+      recommendation: "Einem Programm mindestens 12 Wochen geben und danach immer nur eine Stellschraube \xE4ndern (z. B. +2 S\xE4tze f\xFCr einen Muskel).",
+      reason: "Nur so erkennst du, was wirkt. St\xE4ndiges Wechseln (\u201EMuscle Confusion\u201C) ist kein Vorteil.",
+      alternative: "Empfehlungen der App erg\xE4nzen \xDCbungen, statt den Plan umzubauen.",
+      display: "Planung",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil I Kap. 17 (S. 15); Teil VIII Kap. 57 (S. 234)",
+      evidence: "mittel",
+      dataNote: "vorhanden (Pl\xE4ne mit Datum)",
+      review: "Auch als Grundregel f\xFCr die App: h\xF6chstens eine \xC4nderungsempfehlung je Muskel gleichzeitig.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Progression",
+      id: "TR-PR-003",
+      status: "freigegeben",
+      area: "Erholung",
+      condition: "Muskel nach harter Einheit zu fr\xFCh wieder hart trainiert und Leistung f\xE4llt",
+      metric: "Abstand zwischen Einheiten mit Fail bzw. schweren Grund\xFCbungen f\xFCr denselben Muskel; erster Arbeitssatz schw\xE4cher als zuletzt",
+      threshold: "< 48 h und Leistungsabfall",
+      period: "laufend",
+      recommendation: "Nach S\xE4tzen bis zum Versagen und schweren Grund\xFCbungen 48\u201372 h bis zur n\xE4chsten harten Einheit; mit 1\u20133 RIR und Isolation reichen oft 24\u201348 h. Nach Leistung entscheiden, nicht nach Muskelkater.",
+      reason: "Bis zum Versagen trainiert war die Bankdr\xFCck-Leistung erst nach 48 h zur\xFCck, mit Reserve schon nach 6 h. Gef\xFChlte und tats\xE4chliche Erholung fallen oft auseinander.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-31"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 29 (S. 81\u201382)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Progression",
+      id: "TR-PR-004",
+      status: "freigegeben",
+      area: "R\xFCckkehr",
+      condition: "Muskel nach l\xE4ngerer Pause wieder trainiert",
+      metric: "Tage ohne Training des Muskels",
+      threshold: "\u2265 14 Tage",
+      period: "beim Wiedereinstieg",
+      recommendation: "Mit weniger Volumen einsteigen und \xFCber 1\u20133 Wochen steigern.",
+      reason: "Nach Pausen und bei neuen \xDCbungen flie\xDFen die ersten 1\u20133 Wochen vor allem in die Reparatur (Repeated-Bout-Effekt).",
+      alternative: null,
+      display: "Training + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 29 (S. 82)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: "ENTSCHEIDEN: Schwelle 14 Tage",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Deload",
+      id: "TR-DL-001",
+      status: "freigegeben",
+      area: "gesamt",
+      condition: "Mehrere Zeichen von Erm\xFCdung",
+      metric: "Stagnation in \u2265 3 \xDCbungen (TR-PR-001) UND (Schlaf < 7 h im Mittel ODER Gelenkschmerz im Profil/Notizen)",
+      threshold: "alle 4\u20138 Wochen pr\xFCfen",
+      period: "4\u20138 Wochen",
+      recommendation: "5\u20137 Tage mit halbiertem Volumen und 2\u20133 RIR mehr trainieren (Frequenz und \xDCbungen beibehalten).",
+      reason: "Eine Woche komplette Pause brachte keinen Wachstumsvorteil, eher etwas Kraftverlust. Deloads sind ein Werkzeug bei Bedarf, keine Pflicht.",
+      alternative: "Keine komplette Trainingspause empfehlen.",
+      display: "Insights",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-40",
+        "Q-41"
+      ],
+      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 234)",
+      evidence: "mittel",
+      dataNote: "vorhanden (Schlaf, S\xE4tze); Gelenkschmerz NEU",
+      review: "ENTSCHEIDEN: Schmerz/Gelenkbeschwerden erfassen (siehe TR-VE-002)?",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Aufw\xE4rmen",
+      id: "TR-AW-001",
+      status: "freigegeben",
+      area: "erste schwere \xDCbung",
+      condition: "Erste schwere \xDCbung der Einheit ohne Aufw\xE4rmsatz",
+      metric: "erste Mehrgelenks\xFCbung ohne Satz mit \u201EAufw\xE4rmen\u201C",
+      threshold: "3 Einheiten",
+      period: "laufend",
+      recommendation: "2\u20133 Aufw\xE4rms\xE4tze mit steigender Last, z. B. 50 % \xD7 8, 70 % \xD7 4, 85 % \xD7 1\u20132 des Arbeitsgewichts; weitere \xDCbungen f\xFCr dasselbe Gelenk 0\u20131 Aufw\xE4rmsatz.",
+      reason: "Das beste Aufw\xE4rmen f\xFCr Krafttraining ist die \xDCbung selbst mit steigender Last \u2013 es verbessert Maximalkraft und Wiederholungsleistung am verl\xE4sslichsten.",
+      alternative: null,
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-42"
+      ],
+      masterclassRef: "Band 2, Teil VI Kap. 49 (S. 196)",
+      evidence: "mittel",
+      dataNote: "vorhanden (Aufw\xE4rmsatz-Markierung)",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Aufw\xE4rmen",
+      id: "TR-AW-002",
+      status: "freigegeben",
+      area: "alle \xDCbungen",
+      condition: "Aufw\xE4rmsatz bis zum Versagen",
+      metric: "Satz mit \u201EAufw\xE4rmen\u201C und Fail bzw. RPE \u2265 9",
+      threshold: "1",
+      period: "je Einheit",
+      recommendation: "Aufw\xE4rms\xE4tze weit vom Versagen halten.",
+      reason: "Aufw\xE4rms\xE4tze dienen Technik und Ann\xE4herung an die Arbeitslast; Versagen kostet nur Leistung f\xFCr die Arbeitss\xE4tze.",
+      alternative: null,
+      display: "Training",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil VI Kap. 49 (S. 196); Teil III Kap. 27 (S. 74)",
+      evidence: "gering",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Planung",
+      id: "TR-PL-001",
+      status: "freigegeben",
+      area: "Reihenfolge",
+      condition: "Isolations\xFCbung vor der Grund\xFCbung desselben Muskels",
+      metric: "Reihenfolge der \xDCbungen (Position) und Zeitstempel",
+      threshold: "3 Einheiten",
+      period: "laufend",
+      recommendation: "Wichtigste und schwerste \xDCbungen an den Anfang der Einheit.",
+      reason: "Die erste \xDCbung setzt den Hauptreiz bei voller Leistungsf\xE4higkeit.",
+      alternative: "Bewusste Vorerm\xFCdung: Regel im Profil abschaltbar.",
+      display: "Planung",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil VIII Kap. 61 (S. 260); Kap. 57 (S. 233)",
+      evidence: "gering",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Planung",
+      id: "TR-PL-002",
+      status: "freigegeben",
+      area: "Split-Wahl",
+      condition: "Plan passt nicht zu den geplanten Tagen pro Woche",
+      metric: "Tage pro Woche (Profil) vs. erkannte Split-Art (Blatt \u201ESplits\u201C)",
+      threshold: "Abweichung",
+      period: "laufend",
+      recommendation: "3 Tage: 3 \xD7 Ganzk\xF6rper oder Oberk\xF6rper/Unterk\xF6rper/Ganzk\xF6rper \xB7 4 Tage: 2 \xD7 Oberk\xF6rper/Unterk\xF6rper oder Push/Pull/Beine/Ganzk\xF6rper \xB7 5 Tage: Push/Pull/Beine + Oberk\xF6rper/Unterk\xF6rper.",
+      reason: "Split oder Ganzk\xF6rper ist bei gleichem Wochenvolumen gleichwertig (14 Studien, 392 Teilnehmer) \u2013 entscheidend ist, dass der Split zu den Tagen passt und jeder Muskel 2\u20133 \xD7 pro Woche trainiert wird.",
+      alternative: "Kein Wechsel empfehlen, nur weil ein anderer Split \u201Ebesser\u201C w\xE4re.",
+      display: "Insights + Planung",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-43"
+      ],
+      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 233\u2013234)",
+      evidence: "hoch",
+      dataNote: "vorhanden; Tage aus Profil",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Planung",
+      id: "TR-PL-003",
+      status: "freigegeben",
+      area: "Bro-Split",
+      condition: "Klassischer Body-Part-Split: jeder Muskel 1 \xD7 pro Woche mit sehr vielen S\xE4tzen",
+      metric: "Split \u201EBro-Split\u201C erkannt und > 11 S\xE4tze je Muskel und Einheit",
+      threshold: "2 Wochen",
+      period: "laufend",
+      recommendation: "Volumen pro Einheit begrenzen und jeden Muskel 2 \xD7 pro Woche trainieren (z. B. Push/Pull/Beine + Oberk\xF6rper/Unterk\xF6rper).",
+      reason: "Wettkampf-Bodybuilder trainieren oft 12\u201330 S\xE4tze pro Muskel und Einheit \u2013 weit mehr als zeiteffizient; Profi-Pl\xE4ne lassen sich wegen Genetik und Pharmakologie nicht \xFCbertragen.",
+      alternative: null,
+      display: "Insights + Planung",
+      appliesTo: "Fitness/Gesundheit, Naturals",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-44",
+        "Q-24"
+      ],
+      masterclassRef: "Band 2, Teil I Kap. 17 (S. 15\u201316); Teil III Kap. 27 (S. 73)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Planung",
+      id: "TR-PL-004",
+      status: "freigegeben",
+      area: "Ruhetage",
+      condition: "Keine trainingsfreien Tage",
+      metric: "Tage ohne Training je Woche",
+      threshold: "0",
+      period: "2 Wochen",
+      recommendation: "1\u20132 komplett freie Tage pro Woche einplanen.",
+      reason: "Hilft Schlaf und Motivation. Feste Regeln wie \u201Emaximal 3 Tage am St\xFCck\u201C sind Erfahrungswerte; hohe Frequenzen sind bei passendem Volumen unproblematisch.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 29 (S. 84)",
+      evidence: "gering",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Modelle",
+      id: "TR-MO-001",
+      status: "freigegeben",
+      area: "HIT",
+      condition: "HIT-Modell erkannt, aber mehr als 2 Arbeitss\xE4tze je \xDCbung",
+      metric: "Modell HIT (Blatt \u201EModelle\u201C): Fail und/oder RPE 8\u201310; Arbeitss\xE4tze je \xDCbung",
+      threshold: "> 2 Arbeitss\xE4tze je \xDCbung",
+      period: "letzte 3 Einheiten",
+      recommendation: "Bei HIT 1\u20132 harte Arbeitss\xE4tze pro \xDCbung (nach dem Aufw\xE4rmen).",
+      reason: "HIT-artiges Training mit 1\u20132 harten S\xE4tzen pro \xDCbung ist sehr zeiteffizient, erzeugt wenig Erm\xFCdung und ist f\xFCr Kraft nahezu optimal.",
+      alternative: "F\xFCr maximales Wachstum bringen mehr harte S\xE4tze mehr \u2013 mit abnehmendem Ertrag (TR-VO-002).",
+      display: "Insights + Planung",
+      appliesTo: "Modell HIT",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-19",
+        "Q-20"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73\u201374)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: "Vom Nutzer festgelegt (25.11.2026): HIT = Fail und/oder RPE 8\u201310; ideal 1\u20132 Arbeitss\xE4tze je \xDCbung, so empfehlen.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Modelle",
+      id: "TR-MO-002",
+      status: "freigegeben",
+      area: "HIT",
+      condition: "HIT-Modell, aber Wochenvolumen eines Muskels unter der Mindestdosis",
+      metric: "harte S\xE4tze je Muskel und Woche",
+      threshold: "< 4",
+      period: "2 Wochen",
+      recommendation: "Den Muskel h\xE4ufiger einplanen oder eine zweite \xDCbung erg\xE4nzen, damit mindestens 4 (besser 6\u201310) harte S\xE4tze pro Woche erreicht werden.",
+      reason: "Auch bei HIT gilt die Dosis-Wirkungs-Kurve: etwa 4 Wochens\xE4tze sind die Mindestdosis, 6\u201310 liefern den Gro\xDFteil des Effekts.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "Modell HIT",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-20"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73); Kap. 24 (S. 51)",
+      evidence: "hoch",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Modelle",
+      id: "TR-MO-003",
+      status: "freigegeben",
+      area: "Kraftausdauer",
+      condition: "Kraftausdauer erkannt, aber Ziel Muskelaufbau",
+      metric: "Modell Kraftausdauer (\u2265 15 Wdh., kurze Pausen) vs. Ziel im Profil",
+      threshold: "4 Wochen",
+      period: "laufend",
+      recommendation: "F\xFCr Muskelaufbau Pausen \u2265 90 s und Lasten f\xFCr 5\u201320 Wdh. nah am Versagen.",
+      reason: "Kurze Pausen kosten Wiederholungen und damit effektives Volumen; unter etwa 30 % 1RM wird es ineffizient.",
+      alternative: "F\xFCr Kraftausdauer als Ziel passt das Modell.",
+      display: "Insights",
+      appliesTo: "Ziel Muskelaufbau",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-36",
+        "Q-33"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 29 (S. 83); Kap. 24 (S. 50)",
+      evidence: "mittel",
+      dataNote: "NEU: Zeitstempel; Ziel aus Profil",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Cardio",
+      id: "TR-CA-001",
+      status: "freigegeben",
+      area: "Ausdauer",
+      condition: "W\xF6chentliche Ausdauer unter der WHO-Untergrenze",
+      metric: "Cardio-Minuten je Woche (moderat; intensiv z\xE4hlt doppelt)",
+      threshold: "< 150 min moderat bzw. < 75 min intensiv",
+      period: "2 Wochen",
+      recommendation: "150\u2013300 min moderat oder 75\u2013150 min intensiv pro Woche, \xFCberwiegend locker nach dem Sprechtest, dazu 1\u20132 Intervalleinheiten.",
+      reason: "Jede zus\xE4tzliche MET-Stufe Fitness senkt das Sterberisiko um etwa 13 %; Kraft plus Ausdauer senkt die Gesamtsterblichkeit um 40 %. Cardio bremst weder Muskelwachstum noch Maximalkraft.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-45",
+        "Q-18",
+        "Q-57",
+        "Q-46"
+      ],
+      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 178\u2013179)",
+      evidence: "hoch",
+      dataNote: "vorhanden (Cardio, HF-Zonen)",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Cardio",
+      id: "TR-CA-002",
+      status: "freigegeben",
+      area: "Reihenfolge",
+      condition: "Cardio vor dem Krafttraining in derselben Einheit",
+      metric: "Zeitstempel/Reihenfolge Cardio-\xDCbung vor Kraft\xFCbungen",
+      threshold: "3 Einheiten",
+      period: "laufend",
+      recommendation: "Kraft zuerst; f\xFCr Sprung- und Sprintziele mindestens 3 Stunden Abstand.",
+      reason: "Kraft zuerst bringt einen kleinen Vorteil f\xFCr die Beinkraft; Explosivkraft wird nur gehemmt, wenn beides direkt hintereinander stattfindet.",
+      alternative: "F\xFCr Wachstum und Maximalkraft spielt die Reihenfolge laut Meta-Analyse keine Rolle.",
+      display: "Insights",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-46",
+        "Q-47"
+      ],
+      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 178\u2013179)",
+      evidence: "mittel",
+      dataNote: "vorhanden (Position) bzw. NEU (Zeitstempel)",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Cardio",
+      id: "TR-CA-003",
+      status: "freigegeben",
+      area: "Intervalle",
+      condition: "Keine intensiven Intervalle",
+      metric: "Cardio-Minuten in Zone 4\u20135",
+      threshold: "0",
+      period: "4 Wochen",
+      recommendation: "1\u20132 intensive Intervalleinheiten pro Woche erg\xE4nzen \u2013 bei wenig Zeit eher mehr Intensit\xE4t.",
+      reason: "HIIT verbessert die VO2max etwas st\xE4rker als Dauertraining (+1,2 ml/kg/min) und bringt gleichen Fettverlust mit rund 40 % weniger Zeit.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "alle Ziele",
+      exceptions: "Herz-Kreislauf-Einschr\xE4nkung im Profil",
+      sourceIds: [
+        "Q-MC",
+        "Q-48",
+        "Q-27"
+      ],
+      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 179)",
+      evidence: "mittel",
+      dataNote: "vorhanden (HF-Zonen)",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Cardio",
+      id: "TR-CA-004",
+      status: "freigegeben",
+      area: "Alltag",
+      condition: "Schritte unter dem Zielbereich",
+      metric: "Schritte pro Tag (Mittel)",
+      threshold: "< 7000",
+      period: "2 Wochen",
+      recommendation: "Schritte schrittweise um 1.000 pro Tag steigern, Ziel 7.000\u201310.000.",
+      reason: "Jede zus\xE4tzlichen 1.000 Schritte gehen mit rund 15 % geringerer Sterblichkeit einher; der Nutzen flacht unter 60 Jahren bei 8.000\u201310.000 ab, bei \xC4lteren bei 6.000\u20138.000.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "alle Ziele",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-49"
+      ],
+      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 179); Kap. 48 (S. 188)",
+      evidence: "mittel",
+      dataNote: "vorhanden (NEAT/Schritte)",
+      review: "Hinweis: Schritte gibt es schon unter Training \u2192 NEAT; nur \xFCbernehmen, wenn es im Bereich Training erscheinen soll.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Verletzungen",
+      id: "TR-VE-001",
+      status: "freigegeben",
+      area: "Verletzungen / Ausschl\xFCsse",
+      condition: "\xDCbung oder Muskel im Trainingsprofil ausgeschlossen bzw. verletzt",
+      metric: "Trainingsprofil: Verletzungen, ausgeschlossene \xDCbungen",
+      threshold: "\u2014",
+      period: "laufend",
+      recommendation: "Diese \xDCbung nie empfehlen; f\xFCr den Muskel eine Variante mit anderem Bewegungsmuster vorschlagen und den Rest des K\xF6rpers weiter trainieren.",
+      reason: "Den Rest weitertrainieren (Oberk\xF6rper bei Beinverletzung, das gesunde Bein) \u2013 davon gibt es sogar einen leichten \xDCbertragungseffekt auf die verletzte Seite.",
+      alternative: null,
+      display: "Insights + Planung",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil VII Kap. 56 (S. 230)",
+      evidence: "mittel",
+      dataNote: "NEU: Trainingsprofil",
+      review: "Grundregel: hat Vorrang vor allen anderen Regeln.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Verletzungen",
+      id: "TR-VE-002",
+      status: "freigegeben",
+      area: "Schmerz-Monitoring",
+      condition: "Schmerz bei einer \xDCbung angegeben",
+      metric: "Schmerz 0\u201310 w\xE4hrend/nach der \xDCbung und am n\xE4chsten Morgen",
+      threshold: "0\u20132 weiter \xB7 3\u20135 halten, wenn bis morgen abklingt \xB7 > 5 oder morgens schlimmer \u2192 reduzieren",
+      period: "je \xDCbung",
+      recommendation: "0\u20132: weiter und langsam steigern \xB7 3\u20135: Belastung halten \xB7 > 5 oder am n\xE4chsten Morgen schlimmer: Last reduzieren (anpassen: weniger Last, anderer Winkel, langsameres Tempo), nicht komplett stoppen.",
+      reason: "Beim Schmerz-Monitoring-Modell erholten sich Sportler mit Achillessehnenbeschwerden genauso gut wie mit sechs Wochen Pause. Ausl\xF6sende \xDCbungen besser anpassen statt streichen.",
+      alternative: null,
+      display: "Training + Insights",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-50"
+      ],
+      masterclassRef: "Band 2, Teil VII Kap. 53 (S. 218)",
+      evidence: "mittel",
+      dataNote: "NEU: Schmerzwert je \xDCbung (eigenes Feld n\xF6tig)",
+      review: "ENTSCHEIDEN: Schmerz-Feld (0\u201310) je \xDCbung im Training einbauen? Grundsatz 4: nur Hinweis auf die Regel der Ultima Edition, keine Diagnose.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Verletzungen",
+      id: "TR-VE-003",
+      status: "freigegeben",
+      area: "Abkl\xE4rung",
+      condition: "Anhaltende Beschwerden",
+      metric: "Schmerz-Monitoring (TR-VE-002): Ruheschmerz bzw. keine Besserung",
+      threshold: "Ruheschmerz oder 6\u20138 Wochen ohne Besserung",
+      period: "laufend",
+      recommendation: "Hinweis: \xE4rztlich und physiotherapeutisch abkl\xE4ren lassen.",
+      reason: "Stufe 4 (dauerhafte Ruheschmerzen) bzw. 6\u20138 Wochen ohne Besserung: Abkl\xE4rung, um z. B. einen Teilriss auszuschlie\xDFen.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil VII Kap. 53 (S. 218); Kap. 54 (S. 221)",
+      evidence: "mittel",
+      dataNote: "NEU: Schmerzwert",
+      review: "Nur Hinweis, keine Diagnose (Grundsatz 4).",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Verletzungen",
+      id: "TR-VE-004",
+      status: "freigegeben",
+      area: "Belastungsspr\xFCnge",
+      condition: "Wochenvolumen eines Muskels springt stark an",
+      metric: "harte S\xE4tze je Muskel: Woche vs. Mittel der 3 Wochen davor",
+      threshold: "> +20 %",
+      period: "je Woche",
+      recommendation: "Belastung um h\xF6chstens 10\u201320 % pro Woche steigern \u2013 keine pl\xF6tzlichen Spr\xFCnge.",
+      reason: "Pl\xF6tzliche Belastungsspitzen erh\xF6hen das Verletzungsrisiko, eine gut aufgebaute hohe Grundbelastung sch\xFCtzt eher. (Die Kennzahl ACWR ist methodisch umstritten.)",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "alle",
+      exceptions: "R\xFCckkehr nach Pause (TR-PR-004)",
+      sourceIds: [
+        "Q-MC",
+        "Q-51",
+        "Q-52"
+      ],
+      masterclassRef: "Band 2, Teil VII Kap. 53 (S. 218)",
+      evidence: "gering",
+      dataNote: "vorhanden",
+      review: "Faustregel der Ultima Edition; App zeigt nur Hinweis.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-001",
+      status: "freigegeben",
+      area: "Seitheben",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Kein Wechsel zwischen Kabel- und Kurzhantel-Seitheben empfehlen.",
+      reason: "Beide brachten bei Trainierten gleiches Wachstum (+3\u20135 % in 8 Wochen).",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-14"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 44 (S. 146); Kap. 36 (S. 114)",
+      evidence: "hoch",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-002",
+      status: "freigegeben",
+      area: "Ges\xE4\xDF",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Glute Bridge nicht als Ersatz f\xFCr den Hip Thrust empfehlen.",
+      reason: "Kein Wachstumsvorteil belegt; halber Bewegungsweg, weniger Arbeit.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-15"
+      ],
+      masterclassRef: "Band 2, Teil V Kap. 44 (S. 146)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-003",
+      status: "freigegeben",
+      area: "Tempo",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Kein bestimmtes Tempo vorschreiben; nur warnen bei Wiederholungen \xFCber 10 s.",
+      reason: "0,5\u20138 s pro Wiederholung f\xFChren zu \xE4hnlichem Wachstum; Superslow (> 10 s) schneidet tendenziell schlechter ab.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-53"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 29 (S. 82\u201383)",
+      evidence: "hoch",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-004",
+      status: "freigegeben",
+      area: "Muskelkater / Pump",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Muskelkater und Pump nie als Erfolgsma\xDFstab verwenden.",
+      reason: "Mechanische Spannung ist der Haupttreiber; Schaden bremst anfangs sogar.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-54"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 24 (S. 48\u201349)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-005",
+      status: "freigegeben",
+      area: "Split",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Keinen Wechsel Split \u2194 Ganzk\xF6rper empfehlen, nur weil eine Form \u201Ebesser\u201C w\xE4re.",
+      reason: "Bei gleichem Wochenvolumen kein Unterschied (14 Studien).",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-43"
+      ],
+      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 233)",
+      evidence: "hoch",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-006",
+      status: "freigegeben",
+      area: "Deload",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Keine komplette Trainingspause als Deload empfehlen.",
+      reason: "Eine Woche Pause brachte keinen Vorteil, eher Kraftverlust.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-40"
+      ],
+      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 234)",
+      evidence: "hoch",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-007",
+      status: "freigegeben",
+      area: "Forced Reps",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Forced Reps nicht empfehlen.",
+      reason: "Nutzen nicht belegt, verl\xE4ngert die Erholung.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 28 (S. 78\u201379)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-008",
+      status: "freigegeben",
+      area: "Abf\xE4lschen",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Leichtes Abf\xE4lschen am Satzende nicht bem\xE4ngeln, aber nicht als Fortschritt werten.",
+      reason: "Schwung-Curls bauten gleich viel Muskel auf; messbare Progression braucht saubere Ausf\xFChrung.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-55"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 28 (S. 79)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-009",
+      status: "freigegeben",
+      area: "Dehnen",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Dehnen nicht zur Verletzungspr\xE4vention empfehlen.",
+      reason: "Dehnen ver\xE4nderte das Verletzungsrisiko nicht (\u22124 %); Krafttraining senkte es um 68 %.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-56"
+      ],
+      masterclassRef: "Band 2, Teil VI Kap. 49 (S. 195\u2013196)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-010",
+      status: "freigegeben",
+      area: "Cardio",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Cardio nicht streichen lassen, um Muskelaufbau zu sch\xFCtzen.",
+      reason: "Cardio bremst weder Wachstum noch Maximalkraft (43 Studien).",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-46"
+      ],
+      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 179)",
+      evidence: "hoch",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-011",
+      status: "freigegeben",
+      area: "Profi-Pl\xE4ne",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Keine Profi-Pl\xE4ne mit 20+ S\xE4tzen pro Muskel und Einheit empfehlen.",
+      reason: "Genetik und Pharmakologie wirken mit; 77 % der Wettkampf-Amateure gaben Steroidkonsum an.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-44"
+      ],
+      masterclassRef: "Band 2, Teil I Kap. 17 (S. 15\u201316)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-012",
+      status: "freigegeben",
+      area: "Hormone",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Keine Aussagen zu Hormonspitzen nach dem Training als Wachstumsfaktor.",
+      reason: "Kurzfristige Testosteron-/GH-Anstiege sagten kein Wachstum voraus.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-32"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 24 (S. 49); Kap. 25 (S. 58)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-013",
+      status: "freigegeben",
+      area: "Problemzonen",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Keine Bauch- oder Zonen\xFCbungen zum gezielten Fettabbau empfehlen; Ganzk\xF6rpertraining statt endloser Bauch\xFCbungen.",
+      reason: "Spot-Training brachte in 13 Studien (1.158 Personen) keinen lokalen Fettverlust; Problemzonen gehen zuletzt.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-73",
+        "Q-74"
+      ],
+      masterclassRef: "Band 3, Teil IV Kap. 81 (S. 137\u2013138)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-014",
+      status: "freigegeben",
+      area: "N\xFCchterncardio",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "N\xFCchterntraining nicht als Fettabbau-Vorteil empfehlen.",
+      reason: "Mehr Fettoxidation w\xE4hrend des Tages, aber laut Meta-Analyse kein Vorteil bei der Fettmasse.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-75",
+        "Q-76"
+      ],
+      masterclassRef: "Band 3, Teil IV Kap. 81 (S. 139)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-015",
+      status: "freigegeben",
+      area: "Fettverbrennungspuls",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Keinen \u201EFettverbrennungspuls\u201C (FATmax) als Ziel f\xFCr Fettabbau vorgeben.",
+      reason: "F\xFCr den Fettverlust z\xE4hlt der Gesamtverbrauch, nicht der Fettanteil an der verbrannten Energie.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-77"
+      ],
+      masterclassRef: "Band 3, Teil IV Kap. 81 (S. 139)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-016",
+      status: "freigegeben",
+      area: "Nachbrenneffekt",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "Keine Empfehlung mit dem Nachbrenneffekt begr\xFCnden.",
+      reason: "Der Nachbrenneffekt macht nur 6\u201315 % der Trainingskalorien aus.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-78"
+      ],
+      masterclassRef: "Band 3, Teil IV Kap. 85 (S. 165)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Keine Empfehlung",
+      id: "TR-NO-017",
+      status: "freigegeben",
+      area: "K\xE4lte",
+      condition: "Schutzregel \u2013 gilt immer",
+      metric: "\u2014",
+      threshold: "\u2014",
+      period: "\u2014",
+      recommendation: "K\xE4lte/Eisb\xE4der nicht als Fettabbau-Strategie empfehlen.",
+      reason: "K\xE4lte verbraucht meist nur 3\u201325 kcal pro Tag zus\xE4tzlich.",
+      alternative: null,
+      display: "alle",
+      appliesTo: "alle",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-79"
+      ],
+      masterclassRef: "Band 3, Teil IV Kap. 85 (S. 166)",
+      evidence: "mittel",
+      dataNote: "\u2014",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Fettabbau",
+      id: "TR-FA-001",
+      status: "freigegeben",
+      area: "gesamt",
+      condition: "Ziel Fettabbau, aber weniger als 2 Krafteinheiten pro Woche",
+      metric: "Krafttrainingseinheiten je Woche; Ziel/Phase aus dem Profil",
+      threshold: "< 2 je Woche",
+      period: "2 Wochen",
+      recommendation: "2\u20134 Krafteinheiten pro Woche beibehalten; Intensit\xE4t halten, Volumen bei Bedarf leicht senken.",
+      reason: "Krafttraining und Protein sind die wichtigsten Hebel f\xFCr die K\xF6rperzusammensetzung; je schlanker, desto gr\xF6\xDFer der Muskelanteil an jedem verlorenen Kilo. Ohne Training verloren 56 % der Studiengruppen 1,5\u20133 kg fettfreie Masse, mit Training nur 8 %.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "Ziel Fettabbau / Di\xE4t",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-62",
+        "Q-63"
+      ],
+      masterclassRef: "Band 2, Teil III Kap. 32 (S. 91\u201392)",
+      evidence: "hoch",
+      dataNote: "vorhanden; Ziel aus Profil",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Fettabbau",
+      id: "TR-FA-002",
+      status: "freigegeben",
+      area: "Alltag",
+      condition: "Schritte sinken in der Di\xE4t",
+      metric: "Schritte (Wochenmittel) vs. Mittel der 2 Wochen vor Di\xE4tbeginn",
+      threshold: "\u221215 % oder mehr",
+      period: "laufend in der Di\xE4t",
+      recommendation: "Schrittziel halten (z. B. 8.000\u201312.000 pro Tag) \u2013 Telefonate im Gehen, Treppe statt Aufzug, Rad statt Auto.",
+      reason: "Wenn Energie fehlt, sinkt die Alltagsbewegung unbemerkt. NEAT kann sich zwischen gleich gro\xDFen Menschen um bis zu ~2.000 kcal pro Tag unterscheiden; bei \xDCberf\xFCtterung entschied die Zunahme an Alltagsbewegung, wer Fett ansetzte.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "Ziel Fettabbau / Di\xE4t",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-64"
+      ],
+      masterclassRef: "Band 3, Teil IV Kap. 85 (S. 165\u2013166)",
+      evidence: "mittel",
+      dataNote: "vorhanden (Schritte/NEAT)",
+      review: "ENTSCHEIDEN: Schwelle \u201E\u221215 %",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Fettabbau",
+      id: "TR-FA-003",
+      status: "freigegeben",
+      area: "Cardio",
+      condition: "Ziel Fettabbau, mehr Cardio und gleichzeitig sinkende Kraftleistung",
+      metric: "Cardio-Minuten je Woche steigen UND Stagnation/Abfall in \u2265 3 Kraft\xFCbungen",
+      threshold: "4 Wochen",
+      period: "laufend",
+      recommendation: "Cardio nach Vorliebe (Dauer, Intervalle, Sportart) \u2013 aber so legen, dass das Krafttraining nicht leidet: Kraft zuerst bzw. \u2265 3 h Abstand; gelenkschonend Rad, Ruderger\xE4t oder Crosstrainer.",
+      reason: "F\xFCr den Fettverlust z\xE4hlen Gesamtverbrauch und Durchhalten: Zwei Meta-Analysen fanden keinen Unterschied zwischen Intervall- und Dauertraining, eine etwas mehr Fettverlust mit (Sprint-)Intervallen. Das Krafttraining sch\xFCtzt die Muskeln.",
+      alternative: "Intervalle sparen oft Zeit (Zeitvorteil umstritten).",
+      display: "Insights",
+      appliesTo: "Ziel Fettabbau / Di\xE4t",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-27",
+        "Q-65",
+        "Q-66"
+      ],
+      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 179); Band 3, Teil IV Kap. 85 (S. 165)",
+      evidence: "mittel",
+      dataNote: "vorhanden",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Fettabbau",
+      id: "TR-FA-004",
+      status: "freigegeben",
+      area: "Schlaf",
+      condition: "In der Di\xE4t zu wenig Schlaf",
+      metric: "Schlafdauer (7-Tage-Mittel) w\xE4hrend Di\xE4tphase",
+      threshold: "< 7 h",
+      period: "laufend in der Di\xE4t",
+      recommendation: "Schlaf als festen Teil des Di\xE4tplans behandeln: 7\u20139 Stunden mit festen Zeiten.",
+      reason: "Bei gleichem Defizit verloren Menschen mit 5,5 statt 8,5 Stunden Zeit im Bett nur 0,6 statt 1,4 kg Fett, aber 2,4 statt 1,5 kg fettfreie Masse \u2013 und waren hungriger.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "Ziel Fettabbau / Di\xE4t",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-67",
+        "Q-68"
+      ],
+      masterclassRef: "Band 3, Teil IV Kap. 85 (S. 166)",
+      evidence: "mittel",
+      dataNote: "vorhanden (Schlaf)",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Fettabbau",
+      id: "TR-FA-005",
+      status: "freigegeben",
+      area: "Tempo",
+      condition: "Gewicht sinkt zu schnell",
+      metric: "Gewicht (Wochenmittel) \u2013 Ver\xE4nderung pro Woche",
+      threshold: "> 1 % pro Woche",
+      period: "2 Wochen in Folge",
+      recommendation: "Langsamer abnehmen: 0,5\u20131 % des K\xF6rpergewichts pro Woche, je schlanker desto langsamer (~0,5 %); Defizit etwa 300\u2013500 kcal.",
+      reason: "Wer 0,7 % statt 1,4 % pro Woche verlor, gewann bei gleichem Gewichtsverlust 2,1 % Magermasse, die schnellere Gruppe nichts.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "Ziel Fettabbau / Di\xE4t",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-69",
+        "Q-70"
+      ],
+      masterclassRef: "Band 3, Teil IV Kap. 89 (S. 187); Band 2, Teil III Kap. 32 (S. 92)",
+      evidence: "mittel",
+      dataNote: "vorhanden (K\xF6rpergewicht)",
+      review: "Grenzt an Ern\xE4hrung \u2013 nur Hinweis, keine Kalorienvorgabe der App.",
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Fettabbau",
+      id: "TR-FA-006",
+      status: "freigegeben",
+      area: "Stillstand",
+      condition: "Fortschritt in der Di\xE4t stockt",
+      metric: "Gewicht (Wochenmittel) unver\xE4ndert",
+      threshold: "2\u20133 Wochen",
+      period: "laufend in der Di\xE4t",
+      recommendation: "Zuerst pr\xFCfen: Ist die Alltagsbewegung gesunken? Wird mehr gegessen als notiert? Dann 100\u2013200 kcal weniger oder 2.000 Schritte mehr. Di\xE4tpause (1\u20132 Wochen Erhalt) nur, wenn Hunger und Motivation kippen.",
+      reason: "Der Spareffekt einer normalen Di\xE4t liegt bei rund 90 kcal pro Tag; Di\xE4tpausen brachten Kraftsportlern gleichen Fettverlust, aber weniger Hunger \u2013 kein Trick f\xFCr mehr Fettabbau.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "Ziel Fettabbau / Di\xE4t",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC",
+        "Q-71",
+        "Q-60",
+        "Q-72"
+      ],
+      masterclassRef: "Band 3, Teil IV Kap. 84 (S. 162\u2013163); Kap. 89 (S. 188)",
+      evidence: "mittel",
+      dataNote: "vorhanden (Gewicht, Schritte, Ern\xE4hrung)",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    },
+    {
+      group: "Fettabbau",
+      id: "TR-FA-007",
+      status: "freigegeben",
+      area: "Ausgangswerte",
+      condition: "Di\xE4t beginnt ohne Ausgangswerte",
+      metric: "Phase \u201EDi\xE4t\u201C neu; keine Taillenmessung, Fotos oder Kraftwerte in den 14 Tagen davor",
+      threshold: "\u2014",
+      period: "bei Di\xE4tbeginn",
+      recommendation: "Ausgangswerte festhalten: Gewicht als Wochenmittel, Taillenumfang, Fotos, Kraftwerte, Schritte.",
+      reason: "Kraft und K\xF6rperumf\xE4nge zeigen den Muskelerhalt; Waagen-Schwankungen sind oft Wasser und Glykogen.",
+      alternative: null,
+      display: "Insights",
+      appliesTo: "Ziel Fettabbau / Di\xE4t",
+      exceptions: null,
+      sourceIds: [
+        "Q-MC"
+      ],
+      masterclassRef: "Band 3, Teil IV Kap. 89 (S. 188); Kap. 87 (S. 174)",
+      evidence: "gering",
+      dataNote: "vorhanden (K\xF6rper, Check-ins, Training)",
+      review: null,
+      approvedOn: "2026-11-28",
+      note: null
+    }
+  ],
+  splits: [
+    {
+      name: "Ganzk\xF6rper",
+      id: "GK",
+      status: "freigegeben",
+      unitTypes: "jede Einheit: Brust/Schulter + R\xFCcken + Beine",
+      detection: "jede Einheit enth\xE4lt Druck-, Zug- und Beinmuster",
+      daysPerWeek: "2\u20135",
+      frequency: "2\u20135 \xD7 je Muskel",
+      classification: "gleichwertig zu Splits; ideal bei 3 Tagen und f\xFCr Einsteiger",
+      source: "Q-MC Kap. 16; Q-43",
+      review: null,
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "Oberk\xF6rper/Unterk\xF6rper",
+      id: "UL",
+      status: "freigegeben",
+      unitTypes: "Upper: Brust, R\xFCcken, Schulter, Arme \xB7 Lower: Beine, Ges\xE4\xDF, Waden",
+      detection: "Einheiten abwechselnd nur Oberk\xF6rper- bzw. nur Bein-/Ges\xE4\xDFmuster",
+      daysPerWeek: "4",
+      frequency: "2 \xD7",
+      classification: "gut f\xFCr Fortgeschrittene (Beispielplan B)",
+      source: "Q-MC Kap. 16",
+      review: null,
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "Push/Pull/Beine",
+      id: "PPL",
+      status: "freigegeben",
+      unitTypes: "Push: Brust, Schulter vorne/seitlich, Trizeps \xB7 Pull: R\xFCcken, hintere Schulter, Bizeps \xB7 Beine",
+      detection: "Druckmuster / Zugmuster / Beinmuster je Einheit getrennt",
+      daysPerWeek: "3 oder 6",
+      frequency: "1 \xD7 (3 Tage) bzw. 2 \xD7 (6 Tage)",
+      classification: "bei 3 Tagen nur 1 \xD7 je Muskel \u2192 Hinweis TR-FR-001",
+      source: "Q-MC Kap. 16",
+      review: null,
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "PPL + Oberk\xF6rper/Unterk\xF6rper",
+      id: "PPLUL",
+      status: "freigegeben",
+      unitTypes: "Push, Pull, Beine, Upper, Lower",
+      detection: "Folge aus PPL und UL innerhalb einer Woche",
+      daysPerWeek: "5",
+      frequency: "2 \xD7",
+      classification: "Beispielplan C der Ultima Edition",
+      source: "Q-MC Kap. 16 (S. 53)",
+      review: null,
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "Push/Pull/Beine + Ganzk\xF6rper",
+      id: "PPLGK",
+      status: "freigegeben",
+      unitTypes: "Push, Pull, Beine, Ganzk\xF6rper",
+      detection: "PPL-Folge + eine Ganzk\xF6rper-Einheit",
+      daysPerWeek: "4",
+      frequency: "2 \xD7",
+      classification: "Ultima-Edition-Vorschlag f\xFCr 4 Tage",
+      source: "Q-MC Kap. 16 (S. 51)",
+      review: null,
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "Oberk\xF6rper/Unterk\xF6rper/Ganzk\xF6rper",
+      id: "ULGK",
+      status: "freigegeben",
+      unitTypes: "Upper, Lower, Ganzk\xF6rper",
+      detection: "je eine UL-Einheit + eine GK-Einheit",
+      daysPerWeek: "3",
+      frequency: "2 \xD7",
+      classification: "Ultima-Edition-Vorschlag f\xFCr 3 Tage",
+      source: "Q-MC Kap. 16 (S. 51)",
+      review: null,
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "Torso/Limbs",
+      id: "TL",
+      status: "freigegeben",
+      unitTypes: "Torso: Brust, R\xFCcken, Schulter \xB7 Limbs: Arme + Beine",
+      detection: "Einheiten nur Rumpfmuskeln bzw. nur Arme + Beine",
+      daysPerWeek: "4",
+      frequency: "2 \xD7",
+      classification: "gleichwertig, wenn das Wochenvolumen stimmt",
+      source: "Q-MC Kap. 16 (Prinzip)",
+      review: "ENTSCHEIDEN: nicht in der Ultima Edition beschrieben \u2013 Erkennungsregel von Claude",
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "2er-Split (A/B)",
+      id: "S2",
+      status: "freigegeben",
+      unitTypes: "zwei verschiedene Einheitstypen im Wechsel",
+      detection: "genau 2 wiederkehrende Einheitstypen",
+      daysPerWeek: "2\u20134",
+      frequency: "1\u20132 \xD7",
+      classification: "Sammelbegriff; konkrete Form (UL, TL) hat Vorrang",
+      source: "Q-MC Kap. 16 (Prinzip)",
+      review: "Erkennung \xFCber wiederkehrende Einheitstypen (Muskelrubriken)",
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "3er-Split",
+      id: "S3",
+      status: "freigegeben",
+      unitTypes: "drei verschiedene Einheitstypen",
+      detection: "3 wiederkehrende Einheitstypen (z. B. PPL oder Brust/R\xFCcken/Beine)",
+      daysPerWeek: "3\u20136",
+      frequency: "1\u20132 \xD7",
+      classification: null,
+      source: "Q-MC Kap. 16 (Prinzip)",
+      review: "wie oben",
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "4er-Split",
+      id: "S4",
+      status: "freigegeben",
+      unitTypes: "vier verschiedene Einheitstypen",
+      detection: "4 wiederkehrende Einheitstypen",
+      daysPerWeek: "4\u20135",
+      frequency: "1 \xD7",
+      classification: "1 \xD7 je Muskel \u2192 Hinweis TR-FR-001 bei > 6 Wochens\xE4tzen",
+      source: "Q-MC Kap. 16 (Prinzip)",
+      review: "wie oben",
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "5er-Split / Bro-Split",
+      id: "S5",
+      status: "freigegeben",
+      unitTypes: "je Einheit eine Muskelgruppe: Brust, R\xFCcken, Schulter, Arme, Beine",
+      detection: "5 Einheitstypen mit je einer Hauptrubrik",
+      daysPerWeek: "5\u20136",
+      frequency: "1 \xD7",
+      classification: "typisch Wettkampf-Bodybuilder; hohes Volumen je Einheit \u2192 TR-PL-003",
+      source: "Q-MC Kap. 15; Q-44",
+      review: null,
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "PHUL",
+      id: "PHUL",
+      status: "freigegeben",
+      unitTypes: "Upper Power, Lower Power, Upper Hypertrophie, Lower Hypertrophie",
+      detection: "UL-Folge; je H\xE4lfte einmal schwer (\u2264 6 Wdh.) und einmal moderat (8\u201315 Wdh.)",
+      daysPerWeek: "4",
+      frequency: "2 \xD7",
+      classification: "Kraft + Muskelaufbau kombiniert; passt zu \u201EKraft \xF6fter \xFCben\u201C",
+      source: "Q-MC Kap. 9/16 (Prinzip)",
+      review: "ENTSCHEIDEN: nicht in der Ultima Edition beschrieben \u2013 Erkennungsregel von Claude",
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "PHAT",
+      id: "PHAT",
+      status: "freigegeben",
+      unitTypes: "Upper Power, Lower Power, R\xFCcken/Schulter Hypertrophie, Beine Hypertrophie, Brust/Arme Hypertrophie",
+      detection: "2 Power-Einheiten (\u2264 6 Wdh.) + 3 Hypertrophie-Einheiten (8\u201315 Wdh.)",
+      daysPerWeek: "5",
+      frequency: "2 \xD7",
+      classification: "Kraft + Muskelaufbau kombiniert",
+      source: "Q-MC Kap. 9/16 (Prinzip)",
+      review: "ENTSCHEIDEN: nicht in der Ultima Edition beschrieben \u2013 Erkennungsregel von Claude",
+      approvedOn: "2026-11-28"
+    }
+  ],
+  models: [
+    {
+      name: "High Intensity Training (allgemein)",
+      id: "HIT",
+      status: "freigegeben",
+      setsPerExercise: "1\u20132 Arbeitss\xE4tze je \xDCbung",
+      reps: "6\u201312",
+      intensity: "Fail und/oder RPE 8\u201310",
+      rests: "2\u20133 min",
+      frequency: "2\u20133 \xD7 je Muskel",
+      detection: "\u2265 70 % der Arbeitss\xE4tze Fail oder RPE 8\u201310 UND im Mittel \u2264 2 Arbeitss\xE4tze je \xDCbung",
+      recommendation: "1\u20132 harte Arbeitss\xE4tze je \xDCbung (TR-MO-001); Mindestdosis \u2265 4 Wochens\xE4tze je Muskel (TR-MO-002)",
+      classification: "sehr zeiteffizient, wenig Erm\xFCdung, f\xFCr Kraft nahezu optimal; f\xFCr maximales Wachstum nicht das Maximum",
+      source: "Q-MC Kap. 4; Q-19; Q-20",
+      review: "Festlegung des Nutzers 25.11.2026: Fail und/oder RPE 8\u201310, ideal 1\u20132 Arbeitss\xE4tze je \xDCbung",
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "HIT nach Mentzer (Heavy Duty)",
+      id: "HIT-M",
+      status: "freigegeben",
+      setsPerExercise: "1 Arbeitssatz je \xDCbung, wenige \xDCbungen",
+      reps: "6\u201310",
+      intensity: "bis Versagen, Intensit\xE4tstechniken",
+      rests: "lang",
+      frequency: "sehr niedrig (je Muskel alle 5\u20137+ Tage)",
+      detection: "HIT erkannt UND je Muskel \u2264 1 \xD7 pro Woche, \u2264 2 \xDCbungen je Muskel",
+      recommendation: "Mindestdosis pr\xFCfen (TR-MO-002); Forced Reps nicht empfehlen (TR-NO-007)",
+      classification: "in der Ultima Edition nicht eigens beschrieben; niedrige Frequenz ist bei gleichem Volumen kein Nachteil, das Volumen bleibt aber sehr niedrig",
+      source: "Q-58; Q-MC Kap. 4/9",
+      review: "ENTSCHEIDEN: Frequenwechsel auf 3 mal w\xF6chentlich empfehlen.",
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "HIT nach Yates (Blood & Guts)",
+      id: "HIT-Y",
+      status: "freigegeben",
+      setsPerExercise: "nach Aufw\xE4rms\xE4tzen 1 Arbeitssatz je \xDCbung, 3\u20134 \xDCbungen je Muskel",
+      reps: "6\u201310 (Beine mehr)",
+      intensity: "bis Versagen, teils Teilwdh./Forced Reps",
+      rests: "2\u20133 min",
+      frequency: "1 \xD7 je Muskel (4er-Split)",
+      detection: "HIT erkannt UND 4er-Split UND 3\u20134 \xDCbungen je Muskel",
+      recommendation: "Aufw\xE4rmen beibehalten (TR-AW-001); Forced Reps nicht empfehlen (TR-NO-007)",
+      classification: "in der Ultima Edition nicht eigens beschrieben",
+      source: "Q-59; Q-MC Kap. 4/12",
+      review: "ENTSCHEIDEN: Frequenwechsel auf 3 mal w\xF6chentlich empfehlen.",
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "Volumentraining",
+      id: "VOL",
+      status: "freigegeben",
+      setsPerExercise: "3\u20136 Arbeitss\xE4tze je \xDCbung",
+      reps: "6\u201315",
+      intensity: "RPE 7\u20139, selten Fail",
+      rests: "1,5\u20133 min",
+      frequency: "2 \xD7 je Muskel",
+      detection: "im Mittel \u2265 3 Arbeitss\xE4tze je \xDCbung, \xFCberwiegend RPE 7\u20139",
+      recommendation: "Wochenvolumen 10\u201320 (TR-VO-002/003); je Einheit \u2264 6\u201311 S\xE4tze je Muskel (TR-VO-004)",
+      classification: "mehr absolutes Wachstum mit abnehmendem Ertrag; mehr Zeit und Erm\xFCdung",
+      source: "Q-MC Kap. 4/9; Q-21",
+      review: null,
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "Krafttraining",
+      id: "KRAFT",
+      status: "freigegeben",
+      setsPerExercise: "3\u20135 Arbeitss\xE4tze bei Grund\xFCbungen",
+      reps: "1\u20136",
+      intensity: "RPE 7\u20139 (2\u20134 RIR)",
+      rests: "3\u20135 min",
+      frequency: "Haupt\xFCbung 2\u20133 \xD7 pro Woche",
+      detection: "Grund\xFCbungen \xFCberwiegend \u2264 6 Wdh., lange Pausen",
+      recommendation: "Kraft\xFCbung 2\u20133 \xD7 pro Woche (TR-FR-002); lange Pausen (TR-PA-001)",
+      classification: "Frequenz wirkt f\xFCr Kraft stark; Periodisierung macht etwas st\xE4rker (ES ~0,3)",
+      source: "Q-MC Kap. 3/9/16; Q-22",
+      review: null,
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "Kraftausdauer",
+      id: "KA",
+      status: "freigegeben",
+      setsPerExercise: "2\u20134 Arbeitss\xE4tze",
+      reps: "15\u201330",
+      intensity: "mittel bis hoch",
+      rests: "< 60\u201390 s",
+      frequency: "2\u20133 \xD7",
+      detection: "\xFCberwiegend \u2265 15 Wdh. UND kurze Pausen (Zeitstempel)",
+      recommendation: "Bei Ziel Muskelaufbau: TR-MO-003",
+      classification: "unter ~30 % 1RM ineffizient f\xFCr Wachstum; kurze Pausen kosten Wiederholungen",
+      source: "Q-MC Kap. 3/13; Q-33; Q-36",
+      review: null,
+      approvedOn: "2026-11-28"
+    },
+    {
+      name: "Bodybuilding-Split (Wettkampf)",
+      id: "BB",
+      status: "freigegeben",
+      setsPerExercise: "4\u20135 \xDCbungen je Muskel \xE0 3\u20136 S\xE4tze",
+      reps: "7\u201312",
+      intensity: "nah am Versagen",
+      rests: "1\u20132 min",
+      frequency: "1 \xD7 je Muskel, 5\u20136 Einheiten",
+      detection: "5er-Split UND > 11 S\xE4tze je Muskel und Einheit",
+      recommendation: "TR-PL-003",
+      classification: "weit \xFCber zeiteffizientem Volumen; Profi-Pl\xE4ne nicht \xFCbertragbar",
+      source: "Q-MC Kap. 15; Q-44",
+      review: null,
+      approvedOn: "2026-11-28"
+    }
+  ],
+  patterns: [
+    {
+      pattern: "row",
+      label: "Rudern",
+      mainMuscle: "Latissimus, mittlerer Trapez",
+      joints: "mehrgelenkig",
+      stretch: "teilweise",
+      variantGroup: "R\xFCcken: horizontal",
+      hint: "volle Streckung vorne",
+      correction: null
+    },
+    {
+      pattern: "pulldown",
+      label: "Latzug",
+      mainMuscle: "Latissimus",
+      joints: "mehrgelenkig",
+      stretch: "teilweise",
+      variantGroup: "R\xFCcken: vertikal",
+      hint: "oben ganz strecken",
+      correction: null
+    },
+    {
+      pattern: "press_flat",
+      label: "Brustpresse flach",
+      mainMuscle: "Brust (mittlerer Anteil)",
+      joints: "mehrgelenkig",
+      stretch: "teilweise",
+      variantGroup: "Brust: Druck",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "press_incline",
+      label: "Brustpresse schr\xE4g",
+      mainMuscle: "Brust (oberer Anteil)",
+      joints: "mehrgelenkig",
+      stretch: "teilweise",
+      variantGroup: "Brust: Druck",
+      hint: "etwa 30\xB0 (15\u201345\xB0)",
+      correction: null
+    },
+    {
+      pattern: "press_decline",
+      label: "Brustpresse negativ",
+      mainMuscle: "Brust (unterer Anteil)",
+      joints: "mehrgelenkig",
+      stretch: "teilweise",
+      variantGroup: "Brust: Druck",
+      hint: "\u201E\u221245\xB0 f\xFCr unten\u201C nicht belegt",
+      correction: null
+    },
+    {
+      pattern: "shoulder_press",
+      label: "Schulterdr\xFCcken",
+      mainMuscle: "vordere Schulter",
+      joints: "mehrgelenkig",
+      stretch: "nein",
+      variantGroup: "Schulter vorne",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "dip",
+      label: "Dips",
+      mainMuscle: "Brust (unten), Trizeps",
+      joints: "mehrgelenkig",
+      stretch: "teilweise",
+      variantGroup: "Trizeps: Grund",
+      hint: "kontrolliert umkehren",
+      correction: null
+    },
+    {
+      pattern: "fly",
+      label: "Butterfly",
+      mainMuscle: "Brust (oben + mitte)",
+      joints: "eingelenkig",
+      stretch: "ja",
+      variantGroup: "Brust: Fly",
+      hint: "tiefe Dehnung",
+      correction: null
+    },
+    {
+      pattern: "reverse_fly",
+      label: "Reverse Butterfly",
+      mainMuscle: "hintere Schulter",
+      joints: "eingelenkig",
+      stretch: "nein",
+      variantGroup: "Schulter hinten",
+      hint: "auch Face Pulls",
+      correction: null
+    },
+    {
+      pattern: "leg_press",
+      label: "Beinpresse",
+      mainMuscle: "Quadrizeps (Vasti), Ges\xE4\xDF, Adduktoren",
+      joints: "mehrgelenkig",
+      stretch: "teilweise",
+      variantGroup: "Quadrizeps: Grund",
+      hint: "Ges\xE4\xDF +15 %, Rectus femoris +1 %",
+      correction: null
+    },
+    {
+      pattern: "hack_squat",
+      label: "Hack-/Pendulum-Squat (auch Kniebeuge)",
+      mainMuscle: "Quadrizeps, Ges\xE4\xDF, Adduktoren",
+      joints: "mehrgelenkig",
+      stretch: "ja (tief)",
+      variantGroup: "Quadrizeps: Grund",
+      hint: "tief schl\xE4gt halb",
+      correction: null
+    },
+    {
+      pattern: "belt_squat",
+      label: "Belt Squat",
+      mainMuscle: "Quadrizeps, Ges\xE4\xDF",
+      joints: "mehrgelenkig",
+      stretch: "ja (tief)",
+      variantGroup: "Quadrizeps: Grund",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "leg_extension",
+      label: "Beinstrecker",
+      mainMuscle: "Quadrizeps inkl. Rectus femoris",
+      joints: "eingelenkig",
+      stretch: "ja (Lehne zur\xFCck)",
+      variantGroup: "Quadrizeps: Isolation",
+      hint: "Lehne ~40\xB0 H\xFCftwinkel",
+      correction: null
+    },
+    {
+      pattern: "leg_curl_seated",
+      label: "Beinbeuger sitzend",
+      mainMuscle: "Beinbeuger (alle K\xF6pfe)",
+      joints: "eingelenkig",
+      stretch: "ja",
+      variantGroup: "Beinbeuger: Kniebeugung",
+      hint: "Schl\xFCssel\xFCbung",
+      correction: null
+    },
+    {
+      pattern: "leg_curl_lying",
+      label: "Beinbeuger liegend/stehend (auch Nordic)",
+      mainMuscle: "Beinbeuger",
+      joints: "eingelenkig",
+      stretch: "nein (Nordic: exzentrisch lang)",
+      variantGroup: "Beinbeuger: Kniebeugung",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "adduction",
+      label: "Adduktion",
+      mainMuscle: "Adduktoren",
+      joints: "eingelenkig",
+      stretch: "teilweise",
+      variantGroup: "Adduktoren",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "abduction",
+      label: "Abduktion",
+      mainMuscle: "Gluteus medius/minimus",
+      joints: "eingelenkig",
+      stretch: "nein",
+      variantGroup: "Ges\xE4\xDF seitlich",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "glute_kick",
+      label: "Glute Kick",
+      mainMuscle: "Ges\xE4\xDF",
+      joints: "eingelenkig",
+      stretch: "teilweise",
+      variantGroup: "Ges\xE4\xDF: Isolation",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "hip_thrust",
+      label: "Hip Thrust (auch Glute Bridge)",
+      mainMuscle: "Ges\xE4\xDF",
+      joints: "eingelenkig (H\xFCfte)",
+      stretch: "nein",
+      variantGroup: "Ges\xE4\xDF: H\xFCftstreckung",
+      hint: "gleich viel Ges\xE4\xDF wie Kniebeuge",
+      correction: null
+    },
+    {
+      pattern: "reverse_hyper",
+      label: "Reverse Hyper",
+      mainMuscle: "Ges\xE4\xDF, unterer R\xFCcken",
+      joints: "eingelenkig",
+      stretch: "teilweise",
+      variantGroup: "H\xFCftstreckung",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "back_extension",
+      label: "R\xFCckenstrecker",
+      mainMuscle: "unterer R\xFCcken, Ges\xE4\xDF, Beinbeuger",
+      joints: "eingelenkig (H\xFCfte)",
+      stretch: "teilweise",
+      variantGroup: "H\xFCftstreckung",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "calf_standing",
+      label: "Wade stehend",
+      mainMuscle: "Gastrocnemius + Soleus",
+      joints: "eingelenkig",
+      stretch: "ja",
+      variantGroup: "Waden",
+      hint: "tief dehnen, kurz halten",
+      correction: null
+    },
+    {
+      pattern: "calf_seated",
+      label: "Wade sitzend",
+      mainMuscle: "Soleus",
+      joints: "eingelenkig",
+      stretch: "nein (Gastrocnemius verk\xFCrzt)",
+      variantGroup: "Waden",
+      hint: "nur erg\xE4nzend",
+      correction: null
+    },
+    {
+      pattern: "tibialis",
+      label: "Tibialis",
+      mainMuscle: "vorderer Schienbeinmuskel",
+      joints: "eingelenkig",
+      stretch: "teilweise",
+      variantGroup: "Tibialis",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "biceps_curl",
+      label: "Bizepscurl",
+      mainMuscle: "Bizeps",
+      joints: "eingelenkig",
+      stretch: "je nach Variante (Incline ja)",
+      variantGroup: "Bizeps",
+      hint: "Incline + Preacher kombinieren",
+      correction: null
+    },
+    {
+      pattern: "triceps",
+      label: "Trizeps (Pushdown)",
+      mainMuscle: "Trizeps",
+      joints: "eingelenkig",
+      stretch: "nein",
+      variantGroup: "Trizeps: neutral",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "triceps_overhead",
+      label: "Trizeps \xDCberkopf",
+      mainMuscle: "Trizeps (langer Kopf)",
+      joints: "eingelenkig",
+      stretch: "ja",
+      variantGroup: "Trizeps: \xFCber Kopf",
+      hint: "+40 % Wachstum gg\xFC. neutral",
+      correction: null
+    },
+    {
+      pattern: "forearm",
+      label: "Unterarm",
+      mainMuscle: "Unterarme",
+      joints: "eingelenkig",
+      stretch: "teilweise",
+      variantGroup: "Unterarm",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "crunch",
+      label: "Bauch/Crunch",
+      mainMuscle: "Bauch",
+      joints: "eingelenkig",
+      stretch: "teilweise",
+      variantGroup: "Rumpf",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "rotation",
+      label: "Rotation",
+      mainMuscle: "schr\xE4ge Bauchmuskeln",
+      joints: "eingelenkig",
+      stretch: "teilweise",
+      variantGroup: "Rumpf",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "lateral_raise",
+      label: "Seitheben",
+      mainMuscle: "seitliche Schulter",
+      joints: "eingelenkig",
+      stretch: "nein",
+      variantGroup: "Schulter seitlich",
+      hint: "Kabel = Kurzhantel",
+      correction: null
+    },
+    {
+      pattern: "pullover",
+      label: "\xDCberzug",
+      mainMuscle: "Latissimus",
+      joints: "eingelenkig",
+      stretch: "ja",
+      variantGroup: "R\xFCcken: Schulterextension",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "shrug",
+      label: "Shrug",
+      mainMuscle: "oberer Trapez",
+      joints: "eingelenkig",
+      stretch: "teilweise",
+      variantGroup: "Trapez oben",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "hip_flexion",
+      label: "H\xFCftbeugen",
+      mainMuscle: "H\xFCftbeuger",
+      joints: "eingelenkig",
+      stretch: "teilweise",
+      variantGroup: "H\xFCftbeuger",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "deadlift",
+      label: "Kreuzheben (auch Rum\xE4nisch)",
+      mainMuscle: "Beinbeuger, Ges\xE4\xDF, unterer R\xFCcken",
+      joints: "mehrgelenkig",
+      stretch: "ja (Rum\xE4nisch)",
+      variantGroup: "Beinbeuger: H\xFCftstreckung",
+      hint: "zweite Beinbeuger-\xDCbung",
+      correction: null
+    },
+    {
+      pattern: "sissy_squat",
+      label: "Sissy Squat",
+      mainMuscle: "Quadrizeps inkl. Rectus femoris",
+      joints: "mehrgelenkig",
+      stretch: "ja",
+      variantGroup: "Quadrizeps: Isolation",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "rotator_cuff",
+      label: "Rotatorenmanschette",
+      mainMuscle: "Rotatorenmanschette",
+      joints: "eingelenkig",
+      stretch: "teilweise",
+      variantGroup: "Schulter-Stabilit\xE4t",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "neck",
+      label: "Nacken",
+      mainMuscle: "Nackenmuskulatur",
+      joints: "eingelenkig",
+      stretch: "teilweise",
+      variantGroup: "Nacken",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "step_up",
+      label: "Step-up (auch Ausfallschritt, Bulgarian)",
+      mainMuscle: "Ges\xE4\xDF, Quadrizeps",
+      joints: "mehrgelenkig",
+      stretch: "ja (Bulgarian)",
+      variantGroup: "Ges\xE4\xDF/Quadrizeps",
+      hint: null,
+      correction: null
+    },
+    {
+      pattern: "upright_row",
+      label: "Aufrechtes Rudern",
+      mainMuscle: "seitliche Schulter, Trapez",
+      joints: "mehrgelenkig",
+      stretch: "nein",
+      variantGroup: "Schulter seitlich",
+      hint: null,
+      correction: null
+    }
+  ],
+  profile: [
+    {
+      field: "Trainingserfahrung",
+      kind: "Auswahl",
+      options: "Einsteiger (< 1 Jahr) \xB7 Fortgeschritten (1\u20133 Jahre) \xB7 Erfahren (> 3 Jahre)",
+      example: "Erfahren",
+      usedFor: "Volumen-Startwert (6\u201310 vs. 10\u201320), Progressionstempo",
+      origin: "vom Nutzer gew\xFCnscht",
+      value: "Einsteiger (< 1 Jahr) \xB7 Fortgeschritten (1\u20133 Jahre) \xB7 Erfahren (> 3 Jahre)"
+    },
+    {
+      field: "Tage pro Woche (geplant)",
+      kind: "Zahl",
+      options: "1\u20137",
+      example: "4",
+      usedFor: "Split-Vorschlag (TR-PL-002), Frequenz",
+      origin: "vom Nutzer gew\xFCnscht",
+      value: "Oberk\xF6rper/Unterk\xF6rper, Torso Limbs, Ganzk\xF6rper und Push Pull Legs vorrangig Empfehlen"
+    },
+    {
+      field: "Zeit pro Einheit (geplant)",
+      kind: "Minuten",
+      options: "20\u2013180",
+      example: "75",
+      usedFor: "Zeitsparen (TR-PA-004), Satzzahl je Einheit",
+      origin: "vom Nutzer gew\xFCnscht",
+      value: "Jeder Satz sollte ca 1 Minute ben\xF6tigen (Bilateral) und Unilateral 2-3 Minuten. Bei einer Pausenzeit von 3 Minuten pro Satz. 80-90 Minuten Trainingsdauer reichen vollkommen aus um ein effizientes Training zu gestalten."
+    },
+    {
+      field: "Schwachstellen / Priorit\xE4ten",
+      kind: "Muskelauswahl mit Stufe",
+      options: "je Muskel: hoch \xB7 normal \xB7 niedrig",
+      example: "Beinbeuger hoch, Waden hoch",
+      usedFor: "Schwerpunktmuskeln (TR-VO-003/005), Reihenfolge der Empfehlungen",
+      origin: "vom Nutzer gew\xFCnscht",
+      value: "Erst die gro\xDFen Muskelanteile dann ins Detail zu den kleinen. Erst der Lattisimus dann die hintere Schulter \u2026"
+    },
+    {
+      field: "Ausgeschlossene \xDCbungen",
+      kind: "\xDCbungs-/Maschinenauswahl + Grund",
+      options: "nicht m\xF6glich \xB7 nicht gew\xFCnscht",
+      example: "Kniebeuge mit Langhantel \u2013 nicht gew\xFCnscht",
+      usedFor: "werden nie empfohlen (TR-VE-001)",
+      origin: "vom Nutzer gew\xFCnscht",
+      value: "nicht gew\xFCnschte \xDCbungen werden nicht empfohlen."
+    },
+    {
+      field: "Verletzungen / Einschr\xE4nkungen",
+      kind: "K\xF6rperregion + Text + seit/bis",
+      options: "Schulter, Ellbogen, Handgelenk, R\xFCcken, H\xFCfte, Knie, Sprunggelenk \u2026",
+      example: "Knie links seit 10/2026",
+      usedFor: "\xDCbungen mit dieser Region werden nicht empfohlen bzw. angepasst (TR-VE-001)",
+      origin: "vom Nutzer gew\xFCnscht",
+      value: "Nach 4 Wochen leichtes Volumentraining empfehlen wenn Schmerzen nicht mehr erw\xE4hnt werden"
+    },
+    {
+      field: "Gym / Ger\xE4te",
+      kind: "aus \u201EMeine Gyms\u201C",
+      options: "aktives Gym",
+      example: "dasGym Wien",
+      usedFor: "Empfehlungen nur mit Ger\xE4ten, die es im Gym gibt",
+      origin: "vorhanden",
+      value: "Empfehlungen nur mit Ger\xE4ten, die es im Gym gibt wenn eines angelegt und aktiv ist."
+    },
+    {
+      field: "Ziel",
+      kind: "Auswahl",
+      options: "Muskelaufbau \xB7 Kraft \xB7 Fettabbau \xB7 Gesundheit/Fitness \xB7 Kraftausdauer",
+      example: "Muskelaufbau",
+      usedFor: "Volumen- und Wiederholungsregeln (TR-VO-002, TR-WH-002, TR-FR-002, TR-MO-003, TR-FA-*)",
+      origin: "ENTSCHEIDEN: Vorschlag von Claude",
+      value: "Vorschlag von Claude"
+    },
+    {
+      field: "Phase",
+      kind: "Auswahl",
+      options: "Aufbau \xB7 Erhalt \xB7 Di\xE4t (oder aus der Energiebilanz)",
+      example: "Aufbau",
+      usedFor: "Volumen in der Di\xE4t (TR-VO-006), Fettabbau-Regeln (TR-FA-*)",
+      origin: "ENTSCHEIDEN: Vorschlag von Claude",
+      value: "Vorschlag von Claude"
+    },
+    {
+      field: "Vorerm\xFCdung erlaubt",
+      kind: "Ja/Nein",
+      options: null,
+      example: "Nein",
+      usedFor: "schaltet TR-PL-001 ab",
+      origin: "ENTSCHEIDEN: Vorschlag von Claude",
+      value: "Vorerm\xFCdung ist m\xF6glich. Ja"
+    }
+  ],
+  timestamps: [
+    {
+      id: "ZS-01",
+      topic: "Wann",
+      rule: "Beim Abhaken eines Satzes (\u201EDone\u201C) im laufenden Training wird ein interner Zeitstempel (UTC, Millisekunden) gespeichert; er wird nicht angezeigt.",
+      decidedBy: "Nutzer 25.11.2026"
+    },
+    {
+      id: "ZS-02",
+      topic: "Erneutes Abhaken",
+      rule: "Wird ein Satz abgew\xE4hlt und wieder abgehakt, bleibt die alte (erste) Uhrzeit.",
+      decidedBy: "Nutzer 25.11.2026"
+    },
+    {
+      id: "ZS-03",
+      topic: "Nachtr\xE4gliches Erfassen",
+      rule: "Bei nachtr\xE4glich erfassten oder bearbeiteten Einheiten wird kein Zeitstempel gesetzt.",
+      decidedBy: "Nutzer 25.11.2026"
+    },
+    {
+      id: "ZS-04",
+      topic: "Unplausibel",
+      rule: "Werden drei oder mehr S\xE4tze bzw. \xDCbungen innerhalb einer Minute abgehakt, z\xE4hlen diese Zeitstempel nicht f\xFCr Auswertungen (bleiben aber gespeichert).",
+      decidedBy: "Nutzer 25.11.2026"
+    },
+    {
+      id: "ZS-05",
+      topic: "PC und APP",
+      rule: "Gilt gleich am PC und am Handy; der Zeitstempel wird exportiert und abgeglichen.",
+      decidedBy: "Grundregel APP = PC"
+    },
+    {
+      id: "ZS-06",
+      topic: "Auswertungen",
+      rule: "Pausen (TR-PA-*), Dauer je \xDCbung und Einheit (TR-PA-004), Reihenfolge (TR-CA-002, TR-PL-001), Modell Kraftausdauer.",
+      decidedBy: "Claude"
+    }
+  ],
+  sources: [
+    {
+      id: "Q-MC",
+      type: "Ultima-Edition-Buch",
+      title: "iCoach.Me \u2013 Ultima Edition (Teil I Training, Teil IV Verletzungen & Regeneration)",
+      author: "iCoach.Me",
+      year: "2026",
+      journal: "474 Seiten, Stand 30.10.2026",
+      ref: "in der App: iCoach.me \u2192 Downloads",
+      note: null
+    },
+    {
+      id: "Q-01",
+      type: "Studie",
+      title: "Greater hamstrings muscle hypertrophy but similar damage protection after training at long versus short muscle lengths",
+      author: "Maeo S et al.",
+      year: "2021",
+      journal: "Med Sci Sports Exerc 53(4):825\u2013837",
+      ref: "PMID 33009197",
+      note: "Beinbeuger sitzend vs. liegend"
+    },
+    {
+      id: "Q-02",
+      type: "Studie",
+      title: "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position",
+      author: "Maeo S et al.",
+      year: "2023",
+      journal: "Eur J Sport Sci 23(7):1240\u20131250",
+      ref: "DOI 10.1080/17461391.2022.2100279",
+      note: "Trizeps \xFCber Kopf"
+    },
+    {
+      id: "Q-03",
+      type: "Studie",
+      title: "Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training",
+      author: "Kinoshita M, Maeo S et al.",
+      year: "2023",
+      journal: "Front Physiol 14:1272106",
+      ref: "DOI 10.3389/fphys.2023.1272106",
+      note: "Waden stehend vs. sitzend"
+    },
+    {
+      id: "Q-04",
+      type: "Studie",
+      title: "Greater gastrocnemius muscle hypertrophy after partial range of motion training performed at long muscle lengths",
+      author: "Kassiano W et al.",
+      year: "2023",
+      journal: "J Strength Cond Res 37(9):1746\u20131753",
+      ref: "PMID 37015016",
+      note: "Teilwiederholungen gedehnt"
+    },
+    {
+      id: "Q-05",
+      type: "Studie",
+      title: "Hypertrophic effects of single- versus multi-joint exercise: knee extension vs. leg press",
+      author: "Kinoshita M, Maeo S et al.",
+      year: "2026",
+      journal: "Med Sci Sports Exerc",
+      ref: "DOI 10.1249/MSS.0000000000003957",
+      note: "Beinstrecker vs. Beinpresse"
+    },
+    {
+      id: "Q-06",
+      type: "Studie",
+      title: "The effects of hip flexion angle on quadriceps femoris muscle hypertrophy in the leg extension exercise",
+      author: "Larsen S et al.",
+      year: "2025",
+      journal: "J Sports Sci",
+      ref: "PMID 39699974",
+      note: "Beinstrecker zur\xFCckgelehnt"
+    },
+    {
+      id: "Q-07",
+      type: "Studie",
+      title: "Effect of five bench inclinations on the EMG activity of the pectoralis major, anterior deltoid, and triceps brachii",
+      author: "Rodr\xEDguez-Ridao D et al.",
+      year: "2020",
+      journal: "Int J Environ Res Public Health 17(19):7339",
+      ref: "PMID 33049982",
+      note: "Schr\xE4gbank 30\xB0"
+    },
+    {
+      id: "Q-08",
+      type: "Studie",
+      title: "Effects of horizontal and incline bench press on neuromuscular adaptations in untrained young men",
+      author: "Chaves SFN et al.",
+      year: "2020",
+      journal: "Int J Exerc Sci 13(6):859\u2013872",
+      ref: "digitalcommons.wku.edu/ijes/vol13/iss6/12",
+      note: null
+    },
+    {
+      id: "Q-09",
+      type: "Studie",
+      title: "Pectoralis clavicular and sternocostal thicknesses increase similarly \u2026 pec deck",
+      author: "Pinto MD et al.",
+      year: "2025",
+      journal: "J Strength Cond Res 39(5):523\u2013530",
+      ref: "DOI 10.1519/JSC.0000000000005045",
+      note: "Butterfly"
+    },
+    {
+      id: "Q-10",
+      type: "Studie",
+      title: "Distinct muscle growth and strength adaptations after preacher and incline biceps curls",
+      author: "Kassiano W et al.",
+      year: "2025",
+      journal: "Int J Sports Med 46(5):334\u2013343",
+      ref: null,
+      note: null
+    },
+    {
+      id: "Q-11",
+      type: "Studie",
+      title: "Training in the initial range of motion promotes greater muscle adaptations than at final in the arm curl",
+      author: "Pedrosa GF et al.",
+      year: "2023",
+      journal: "Sports 11(2):39",
+      ref: "DOI 10.3390/sports11020039",
+      note: null
+    },
+    {
+      id: "Q-12",
+      type: "Studie",
+      title: "Hip thrust and back squat training elicit similar gluteus muscle hypertrophy",
+      author: "Plotkin DL et al.",
+      year: "2023",
+      journal: "Front Physiol 14:1279170",
+      ref: "PMID 37877099",
+      note: null
+    },
+    {
+      id: "Q-13",
+      type: "Studie",
+      title: "Effects of squat training with different depths on lower limb muscle volumes",
+      author: "Kubo K, Ikebukuro T, Yata H",
+      year: "2019",
+      journal: "Eur J Appl Physiol 119:1933\u20131942",
+      ref: "DOI 10.1007/s00421-019-04181-y",
+      note: "tiefe vs. halbe Kniebeuge"
+    },
+    {
+      id: "Q-14",
+      type: "Studie",
+      title: "Dumbbell versus cable lateral raises for lateral deltoid hypertrophy",
+      author: "Larsen S et al.",
+      year: "2025",
+      journal: "Front Physiol 16:1611468",
+      ref: "DOI 10.3389/fphys.2025.1611468",
+      note: null
+    },
+    {
+      id: "Q-15",
+      type: "Studie",
+      title: "Biomechanical differences between hip thrust and glute bridge for hip extensors",
+      author: "Zabaleta-Korta A, Fern\xE1ndez-Pe\xF1a E",
+      year: "2024",
+      journal: "Cultura, Ciencia y Deporte 19(59)",
+      ref: "DOI 10.12800/ccd.v19i59.2084",
+      note: null
+    },
+    {
+      id: "Q-16",
+      type: "Studie",
+      title: "Novel resistance training-specific RPE scale measuring repetitions in reserve",
+      author: "Zourdos MC et al.",
+      year: "2016",
+      journal: "J Strength Cond Res 30(1):267\u2013275",
+      ref: "PMID 26049792",
+      note: "RIR-Skala"
+    },
+    {
+      id: "Q-17",
+      type: "Studie",
+      title: "Multiscale hamstring muscle adaptations following 9 weeks of eccentric training",
+      author: "Andrews MH et al.",
+      year: "2025",
+      journal: "J Sport Health Sci 14:100996",
+      ref: "DOI 10.1016/j.jshs.2024.100996",
+      note: "Nordic Curls"
+    },
+    {
+      id: "Q-18",
+      type: "Meta-Analyse",
+      title: "Cardiorespiratory fitness as a quantitative predictor of all-cause mortality and cardiovascular events",
+      author: "Kodama S et al.",
+      year: "2009",
+      journal: "JAMA 301(19):2024\u20132035",
+      ref: "PMID 19454641",
+      note: "MET"
+    },
+    {
+      id: "Q-19",
+      type: "Meta-Analyse",
+      title: "Single vs. multiple sets of resistance exercise for muscle hypertrophy",
+      author: "Krieger JW",
+      year: "2010",
+      journal: "J Strength Cond Res 24(4):1150\u20131159",
+      ref: "PMID 20300012",
+      note: null
+    },
+    {
+      id: "Q-20",
+      type: "Meta-Analyse",
+      title: "Dose-response relationship between weekly resistance training volume and increases in muscle mass",
+      author: "Schoenfeld BJ, Ogborn D, Krieger JW",
+      year: "2017",
+      journal: "J Sports Sci 35(11):1073\u20131082",
+      ref: "PMID 27433992",
+      note: null
+    },
+    {
+      id: "Q-21",
+      type: "Meta-Analyse",
+      title: "The resistance training dose response: meta-regressions \u2026 weekly volume and frequency",
+      author: "Pelland JC et al.",
+      year: "2026",
+      journal: "Sports Med 56(2):481\u2013505",
+      ref: "DOI 10.1007/s40279-025-02344-w",
+      note: null
+    },
+    {
+      id: "Q-22",
+      type: "Positionspapier",
+      title: "ACSM Position Stand: Resistance training prescription \u2026 overview of reviews",
+      author: "Currier BS et al.",
+      year: "2026",
+      journal: "Med Sci Sports Exerc 58(4):851\u2013872",
+      ref: "DOI 10.1249/MSS.0000000000003897",
+      note: null
+    },
+    {
+      id: "Q-23",
+      type: "Studie",
+      title: "Resistance training volume enhances muscle hypertrophy but not strength in trained men",
+      author: "Schoenfeld BJ et al.",
+      year: "2019",
+      journal: "Med Sci Sports Exerc 51(1):94\u2013103",
+      ref: "PMID 30153194",
+      note: null
+    },
+    {
+      id: "Q-24",
+      type: "Preprint",
+      title: "Is there too much of a good thing? Meta-regressions of per-session volume",
+      author: "Remmert JF et al.",
+      year: "2025",
+      journal: "SportRxiv (nicht begutachtet)",
+      ref: "sportrxiv.org/index.php/server/preprint/view/537",
+      note: null
+    },
+    {
+      id: "Q-25",
+      type: "Studie",
+      title: "Resistance training volume does not influence lean mass preservation during energy restriction",
+      author: "Roth C et al.",
+      year: "2023",
+      journal: "Scand J Med Sci Sports 33(1):20\u201335",
+      ref: "DOI 10.1111/sms.14237",
+      note: null
+    },
+    {
+      id: "Q-26",
+      type: "Meta-Analyse",
+      title: "How many times per week should a muscle be trained to maximize muscle hypertrophy?",
+      author: "Schoenfeld BJ, Grgic J, Krieger J",
+      year: "2019",
+      journal: "J Sports Sci 37(11):1286\u20131295",
+      ref: "DOI 10.1080/02640414.2018.1555906",
+      note: null
+    },
+    {
+      id: "Q-27",
+      type: "Meta-Analyse",
+      title: "HIIT vs. moderate-intensity continuous training on body composition",
+      author: "Wewege M et al.",
+      year: "2017",
+      journal: "Obes Rev 18(6):635\u2013646",
+      ref: "PMID 28401638",
+      note: null
+    },
+    {
+      id: "Q-28",
+      type: "Meta-Analyse",
+      title: "Dose\u2013response relationship between proximity to failure, strength gain and hypertrophy",
+      author: "Robinson ZP et al.",
+      year: "2024",
+      journal: "Sports Med 54:2209\u20132231",
+      ref: null,
+      note: null
+    },
+    {
+      id: "Q-29",
+      type: "Meta-Analyse",
+      title: "Accuracy in predicting repetitions to task failure in resistance exercise",
+      author: "Halperin I et al.",
+      year: "2022",
+      journal: "Sports Med 52(2):377\u2013390",
+      ref: "PMID 34542869",
+      note: null
+    },
+    {
+      id: "Q-30",
+      type: "Studie",
+      title: "Similar muscle hypertrophy following eight weeks of training to failure or with RIR",
+      author: "Refalo MC et al.",
+      year: "2024",
+      journal: "J Sports Sci",
+      ref: "PMID 38393985",
+      note: null
+    },
+    {
+      id: "Q-31",
+      type: "Studie",
+      title: "Time course of recovery following resistance training leading or not to failure",
+      author: "Mor\xE1n-Navarro R et al.",
+      year: "2017",
+      journal: "Eur J Appl Physiol 117:2387\u20132399",
+      ref: "PMID 28965198",
+      note: null
+    },
+    {
+      id: "Q-32",
+      type: "Studie",
+      title: "Neither load nor systemic hormones determine resistance training-mediated hypertrophy",
+      author: "Morton RW et al.",
+      year: "2016",
+      journal: "J Appl Physiol 121(1):129\u2013138",
+      ref: "PMID 27174923",
+      note: null
+    },
+    {
+      id: "Q-33",
+      type: "Studie",
+      title: "Effects of different intensities of resistance training with equated volume load",
+      author: "Lasevicius T et al.",
+      year: "2018",
+      journal: "Eur J Sport Sci 18(6):772\u2013780",
+      ref: "PMID 29564973",
+      note: null
+    },
+    {
+      id: "Q-34",
+      type: "Studie",
+      title: "Longer interset rest periods enhance muscle strength and hypertrophy in resistance-trained men",
+      author: "Schoenfeld BJ et al.",
+      year: "2016",
+      journal: "J Strength Cond Res 30(7):1805\u20131812",
+      ref: "PMID 26605807",
+      note: null
+    },
+    {
+      id: "Q-35",
+      type: "Review",
+      title: "Effects of rest interval duration in resistance training on measures of muscular strength",
+      author: "Grgic J et al.",
+      year: "2018",
+      journal: "Sports Med 48(1):137\u2013151",
+      ref: "DOI 10.1007/s40279-017-0788-x",
+      note: null
+    },
+    {
+      id: "Q-36",
+      type: "Meta-Analyse",
+      title: "Give it a rest: Bayesian meta-analysis on inter-set rest interval duration and hypertrophy",
+      author: "Singer A et al.",
+      year: "2024",
+      journal: "Front Sports Act Living 6:1429789",
+      ref: "PMID 39205815",
+      note: null
+    },
+    {
+      id: "Q-37",
+      type: "Meta-Analyse",
+      title: "Muscular adaptations in drop set vs. traditional training",
+      author: "Coleman M et al.",
+      year: "2022",
+      journal: "Int J Strength Cond 2(1)",
+      ref: "DOI 10.47206/ijsc.v2i1.135",
+      note: null
+    },
+    {
+      id: "Q-38",
+      type: "Studie",
+      title: "Progressive overload without progressing load?",
+      author: "Plotkin D et al.",
+      year: "2022",
+      journal: "PeerJ 10:e14142",
+      ref: "PMID 36199287",
+      note: null
+    },
+    {
+      id: "Q-39",
+      type: "Positionspapier",
+      title: "Progression models in resistance training for healthy adults",
+      author: "American College of Sports Medicine",
+      year: "2009",
+      journal: "Med Sci Sports Exerc 41(3):687\u2013708",
+      ref: "PMID 19204579",
+      note: null
+    },
+    {
+      id: "Q-40",
+      type: "Studie",
+      title: "Gaining more from doing less? One-week deload period",
+      author: "Coleman M et al.",
+      year: "2024",
+      journal: "PeerJ 12:e16777",
+      ref: "PMID 38274324",
+      note: null
+    },
+    {
+      id: "Q-41",
+      type: "Konsens",
+      title: "Integrating deloading into strength and physique sports training programmes: Delphi consensus",
+      author: "Bell L et al.",
+      year: "2023",
+      journal: "Sports Med Open 9",
+      ref: "DOI 10.1186/s40798-023-00633-0",
+      note: null
+    },
+    {
+      id: "Q-42",
+      type: "Review",
+      title: "The effect of warm-up in resistance training and strength performance",
+      author: "Ribeiro B et al.",
+      year: "2021",
+      journal: "Motricidade 17(1):87\u201394",
+      ref: "DOI 10.6063/motricidade.21143",
+      note: null
+    },
+    {
+      id: "Q-43",
+      type: "Meta-Analyse",
+      title: "Efficacy of split versus full-body resistance training on strength and muscle growth",
+      author: "Ramos-Campo DJ et al.",
+      year: "2024",
+      journal: "J Strength Cond Res 38(7):1330\u20131340",
+      ref: "PMID 38595233",
+      note: null
+    },
+    {
+      id: "Q-44",
+      type: "Studie",
+      title: "Training practices and ergogenic aids used by male bodybuilders",
+      author: "Hackett DA, Johnson NA, Chow CM",
+      year: "2013",
+      journal: "J Strength Cond Res 27(6):1609\u20131617",
+      ref: "PMID 22990567",
+      note: null
+    },
+    {
+      id: "Q-45",
+      type: "Leitlinie",
+      title: "WHO 2020 guidelines on physical activity and sedentary behaviour",
+      author: "Bull FC et al.",
+      year: "2020",
+      journal: "Br J Sports Med 54(24):1451\u20131462",
+      ref: "PMID 33239350",
+      note: null
+    },
+    {
+      id: "Q-46",
+      type: "Meta-Analyse",
+      title: "Compatibility of concurrent aerobic and strength training for skeletal muscle size and function",
+      author: "Schumann M et al.",
+      year: "2022",
+      journal: "Sports Med 52:601\u2013612",
+      ref: "PMID 34757594",
+      note: null
+    },
+    {
+      id: "Q-47",
+      type: "Meta-Analyse",
+      title: "Effects of concurrent training sequence on VO2max and lower limb strength",
+      author: "Gao J, Yu L",
+      year: "2023",
+      journal: "Front Physiol 14:1072679",
+      ref: "DOI 10.3389/fphys.2023.1072679",
+      note: null
+    },
+    {
+      id: "Q-48",
+      type: "Meta-Analyse",
+      title: "Effectiveness of HIT and continuous endurance training for VO2max improvements",
+      author: "Milanovi\u0107 Z, Spori\u0161 G, Weston M",
+      year: "2015",
+      journal: "Sports Med 45(10):1469\u20131481",
+      ref: "DOI 10.1007/s40279-015-0365-0",
+      note: null
+    },
+    {
+      id: "Q-49",
+      type: "Meta-Analyse",
+      title: "Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts",
+      author: "Paluch AE et al.",
+      year: "2022",
+      journal: "Lancet Public Health 7(3):e219\u2013e228",
+      ref: "PMID 35258519",
+      note: null
+    },
+    {
+      id: "Q-50",
+      type: "Studie",
+      title: "Continued sports activity, using a pain-monitoring model, during rehabilitation in Achilles tendinopathy",
+      author: "Silbernagel KG et al.",
+      year: "2007",
+      journal: "Am J Sports Med 35(6):897\u2013906",
+      ref: "DOI 10.1177/0363546506298279",
+      note: null
+    },
+    {
+      id: "Q-51",
+      type: "Review",
+      title: "The training-injury prevention paradox",
+      author: "Gabbett TJ",
+      year: "2016",
+      journal: "Br J Sports Med 50(5):273\u2013280",
+      ref: "DOI 10.1136/bjsports-2015-095788",
+      note: null
+    },
+    {
+      id: "Q-52",
+      type: "Review",
+      title: "Acute:chronic workload ratio: conceptual issues and fundamental pitfalls",
+      author: "Impellizzeri FM et al.",
+      year: "2020",
+      journal: "Int J Sports Physiol Perform 15(6):907\u2013913",
+      ref: "DOI 10.1123/ijspp.2019-0864",
+      note: null
+    },
+    {
+      id: "Q-53",
+      type: "Meta-Analyse",
+      title: "Effect of repetition duration during resistance training on muscle hypertrophy",
+      author: "Schoenfeld BJ, Ogborn DI, Krieger JW",
+      year: "2015",
+      journal: "Sports Med 45(4):577\u2013585",
+      ref: "PMID 25601394",
+      note: null
+    },
+    {
+      id: "Q-54",
+      type: "Studie",
+      title: "Resistance training-induced changes in integrated myofibrillar protein synthesis \u2026",
+      author: "Damas F et al.",
+      year: "2016",
+      journal: "J Physiol 594(18):5209\u20135222",
+      ref: "PMID 27219125",
+      note: null
+    },
+    {
+      id: "Q-55",
+      type: "Studie",
+      title: "Do cheaters prosper? Externally supplied momentum during resistance training",
+      author: "Augustin F et al.",
+      year: "2025",
+      journal: "Int J Exerc Sci 18(3):329\u2013342",
+      ref: "digitalcommons.wku.edu/ijes/vol18/iss3/5",
+      note: null
+    },
+    {
+      id: "Q-56",
+      type: "Meta-Analyse",
+      title: "The effectiveness of exercise interventions to prevent sports injuries",
+      author: "Lauersen JB, Bertelsen DM, Andersen LB",
+      year: "2014",
+      journal: "Br J Sports Med 48(11):871\u2013877",
+      ref: "PMID 24100287",
+      note: null
+    },
+    {
+      id: "Q-57",
+      type: "Meta-Analyse",
+      title: "Muscle-strengthening activities are associated with lower risk and mortality in major NCDs",
+      author: "Momma H et al.",
+      year: "2022",
+      journal: "Br J Sports Med 56(13):755\u2013763",
+      ref: "DOI 10.1136/bjsports-2021-105061",
+      note: "Kraft + Ausdauer \u221240 %"
+    },
+    {
+      id: "Q-60",
+      type: "Meta-Analyse",
+      title: "Continuous versus intermittent dieting \u2026 ICECAP trial",
+      author: "Peos JJ et al.",
+      year: "2021",
+      journal: "Med Sci Sports Exerc 53(8):1685\u20131698",
+      ref: null,
+      note: "Di\xE4tpausen bei Kraftsportlern"
+    },
+    {
+      id: "Q-58",
+      type: "Buch",
+      title: "Heavy Duty",
+      author: "Mentzer M, Little J",
+      year: "1993",
+      journal: null,
+      ref: null,
+      note: "nicht Teil der Ultima Edition \u2013 bitte pr\xFCfen"
+    },
+    {
+      id: "Q-59",
+      type: "Buch / Video",
+      title: "Blood & Guts (Trainingssystem)",
+      author: "Yates D",
+      year: null,
+      journal: null,
+      ref: null,
+      note: "nicht Teil der Ultima Edition \u2013 genaue Quelle bitte erg\xE4nzen"
+    },
+    {
+      id: "Q-62",
+      type: "Studie",
+      title: "Higher compared with lower dietary protein during an energy deficit combined with intense exercise",
+      author: "Longland TM et al.",
+      year: "2016",
+      journal: "Am J Clin Nutr 103(3):738\u2013746",
+      ref: "PMID 26817506",
+      note: null
+    },
+    {
+      id: "Q-63",
+      type: "Review",
+      title: "Separate and combined effects of energy restriction and exercise on fat-free mass in middle-aged and older adults",
+      author: "Weinheimer EM, Sands LP, Campbell WW",
+      year: "2010",
+      journal: "Nutr Rev 68(7):375\u2013388",
+      ref: "PMID 20591106",
+      note: null
+    },
+    {
+      id: "Q-64",
+      type: "Studie",
+      title: "Role of nonexercise activity thermogenesis in resistance to fat gain in humans",
+      author: "Levine JA, Eberhardt NL, Jensen MD",
+      year: "1999",
+      journal: "Science 283(5399):212\u2013214",
+      ref: "PMID 9880251",
+      note: null
+    },
+    {
+      id: "Q-65",
+      type: "Meta-Analyse",
+      title: "Interval training versus moderate-intensity continuous training on body adiposity",
+      author: "Keating SE et al.",
+      year: "2017",
+      journal: "Obes Rev 18(8):943\u2013964",
+      ref: "PMID 28513103",
+      note: null
+    },
+    {
+      id: "Q-66",
+      type: "Meta-Analyse",
+      title: "Is interval training the magic bullet for fat loss?",
+      author: "Viana RB et al.",
+      year: "2019",
+      journal: "Br J Sports Med",
+      ref: null,
+      note: null
+    },
+    {
+      id: "Q-67",
+      type: "Studie",
+      title: "Insufficient sleep undermines dietary efforts to reduce adiposity",
+      author: "Nedeltcheva AV et al.",
+      year: "2010",
+      journal: "Ann Intern Med 153(7):435\u2013441",
+      ref: "PMID 20921542",
+      note: null
+    },
+    {
+      id: "Q-68",
+      type: "Studie",
+      title: "Influence of sleep restriction on weight loss outcomes associated with caloric restriction",
+      author: "Wang X et al.",
+      year: "2018",
+      journal: "Sleep 41(5):zsy027",
+      ref: "PMID 29438540",
+      note: null
+    },
+    {
+      id: "Q-69",
+      type: "Studie",
+      title: "Effect of two different weight-loss rates on body composition and strength in elite athletes",
+      author: "Garthe I et al.",
+      year: "2011",
+      journal: "Int J Sport Nutr Exerc Metab 21(2):97\u2013104",
+      ref: "PMID 21558571",
+      note: null
+    },
+    {
+      id: "Q-70",
+      type: "Review",
+      title: "Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation",
+      author: "Helms ER, Aragon AA, Fitschen PJ",
+      year: "2014",
+      journal: "J Int Soc Sports Nutr 11:20",
+      ref: "PMID 24864135",
+      note: null
+    },
+    {
+      id: "Q-71",
+      type: "Studie",
+      title: "Metabolic adaptation is an illusion, only present when participants are in negative energy balance",
+      author: "Martins C et al.",
+      year: "2020",
+      journal: "Am J Clin Nutr 112(5):1212\u20131218",
+      ref: null,
+      note: null
+    },
+    {
+      id: "Q-72",
+      type: "Studie",
+      title: "Intermittent energy restriction attenuates the loss of fat free mass in resistance trained individuals",
+      author: "Campbell BI et al.",
+      year: "2020",
+      journal: "J Funct Morphol Kinesiol 5(1):19",
+      ref: null,
+      note: "Refeeds"
+    },
+    {
+      id: "Q-73",
+      type: "Meta-Analyse",
+      title: "Exercise-induced localized fat reduction (spot reduction): systematic review with meta-analysis",
+      author: "Ramirez-Campillo R et al.",
+      year: "2022",
+      journal: "Hum Mov 23",
+      ref: null,
+      note: null
+    },
+    {
+      id: "Q-74",
+      type: "Studie",
+      title: "The effect of abdominal exercise on abdominal fat",
+      author: "Vispute SS et al.",
+      year: "2011",
+      journal: "J Strength Cond Res 25(9):2559\u20132564",
+      ref: "PMID 21804427",
+      note: null
+    },
+    {
+      id: "Q-75",
+      type: "Meta-Analyse",
+      title: "Effect of overnight fasted exercise on weight loss and body composition",
+      author: "Hackett D, Hagstrom AD",
+      year: "2017",
+      journal: "J Funct Morphol Kinesiol 2(4):43",
+      ref: null,
+      note: null
+    },
+    {
+      id: "Q-76",
+      type: "Studie",
+      title: "Body composition changes associated with fasted versus non-fasted aerobic exercise",
+      author: "Schoenfeld BJ et al.",
+      year: "2014",
+      journal: "J Int Soc Sports Nutr 11:54",
+      ref: "PMID 25429252",
+      note: null
+    },
+    {
+      id: "Q-77",
+      type: "Studie",
+      title: "Determination of the exercise intensity that elicits maximal fat oxidation",
+      author: "Achten J, Gleeson M, Jeukendrup AE",
+      year: "2002",
+      journal: "Med Sci Sports Exerc 34(1):92\u201397",
+      ref: null,
+      note: null
+    },
+    {
+      id: "Q-78",
+      type: "Review",
+      title: "Effects of exercise intensity and duration on the excess post-exercise oxygen consumption",
+      author: "LaForgia J, Withers RT, Gore CJ",
+      year: "2006",
+      journal: "J Sports Sci 24(12):1247\u20131264",
+      ref: "PMID 17101527",
+      note: null
+    },
+    {
+      id: "Q-79",
+      type: "Studie",
+      title: "15O PET measurement of blood flow and oxygen consumption in cold-activated human brown fat",
+      author: "Muzik O et al.",
+      year: "2013",
+      journal: "J Nucl Med 54(4):523\u2013531",
+      ref: "PMID 23362317",
+      note: null
+    }
+  ]
+};
+
+// src/domain/trainingCatalog.ts
+var TRAINING_CATALOG = trainingsregeln_default;
+var RULE_GROUPS = [
+  ...new Set(TRAINING_CATALOG.rules.map((r2) => r2.group))
+];
+var GUARD_GROUP = "Keine Empfehlung";
+var RULES2 = new Map(TRAINING_CATALOG.rules.map((r2) => [r2.id, r2]));
+var SOURCES2 = new Map(TRAINING_CATALOG.sources.map((s) => [s.id, s]));
+var SPLITS = new Map(TRAINING_CATALOG.splits.map((s) => [s.id, s]));
+var MODELS = new Map(TRAINING_CATALOG.models.map((m) => [m.id, m]));
+var isApproved = (x) => x.status === "freigegeben";
+function approvedRule(id6) {
+  const r2 = RULES2.get(id6);
+  return r2 && isApproved(r2) ? r2 : null;
+}
+function approvedSplit(id6) {
+  const s = SPLITS.get(id6);
+  return s && isApproved(s) ? s : null;
+}
+function approvedModel(id6) {
+  const m = MODELS.get(id6);
+  return m && isApproved(m) ? m : null;
+}
+var guardRules = () => TRAINING_CATALOG.rules.filter((r2) => r2.group === GUARD_GROUP && isApproved(r2));
+function ruleSources(rule) {
+  return rule.sourceIds.flatMap((id6) => {
+    const s = SOURCES2.get(id6);
+    return s ? [s] : [];
+  });
+}
+function sourceText(s) {
+  const head3 = [s.author, s.year ? `(${s.year})` : null].filter(Boolean).join(" ");
+  const tail = [s.title, s.journal, s.ref].filter(Boolean).join(". ");
+  return head3 ? `${head3}: ${tail}` : tail;
+}
+
+// src/domain/goalSuggestions.ts
 var SUGGEST_WEEKS = 12;
 var LEVEL_SESSIONS = 3;
 function recentE1RM(log) {
@@ -35328,6 +39110,33 @@ function goalSuggestions(i) {
       });
   }
   return out;
+}
+var COMPOUND_PATTERNS = new Set(
+  TRAINING_CATALOG.patterns.filter((p) => p.joints === "mehrgelenkig").map((p) => p.pattern)
+);
+function isCompound(e) {
+  const p = gripPatternOf(e.machineId ?? null, e.exerciseName);
+  return p !== null && COMPOUND_PATTERNS.has(p);
+}
+function leadExercise(log, today) {
+  const since = shiftDays(today, -84);
+  const count2 = /* @__PURE__ */ new Map();
+  for (const e of log) {
+    if (e.isWarmup || e.exerciseCategory !== "strength" || e.date < since) continue;
+    const c = count2.get(e.exerciseId) ?? { n: 0, compound: isCompound(e) };
+    c.n += 1;
+    count2.set(e.exerciseId, c);
+  }
+  const ranked = [...count2.entries()].sort(
+    (a2, b) => Number(b[1].compound) - Number(a2[1].compound) || b[1].n - a2[1].n
+  );
+  for (const [id6, c] of ranked) {
+    const own = log.filter((e) => e.exerciseId === id6 && e.date >= since);
+    const level = recentE1RM(own);
+    if (level !== null)
+      return { id: id6, name: own[0]?.exerciseName ?? "\xDCbung", e1rm: level, compound: c.compound };
+  }
+  return null;
 }
 
 // src/domain/oneInput.ts
@@ -36288,7 +40097,7 @@ var drink = (id6) => {
   return mg === null ? 0 : mg;
 };
 var WITH_MILK = 63 / 200 * 100;
-var RULES2 = [
+var RULES3 = [
   {
     words: /kaffee mit milch|milchkaffee|cappuccino|latte|macchiato|caf[eé] au lait|melange/,
     label: "Kaffee mit Milch (1 Espresso auf 200 ml)",
@@ -36316,7 +40125,7 @@ function caffeineHint(name, basisUnit) {
   if (basisUnit !== "ml") return null;
   const n3 = name.toLowerCase();
   if (NOT_A_DRINK.test(n3)) return null;
-  const rule = RULES2.find((r2) => r2.words.test(n3));
+  const rule = RULES3.find((r2) => r2.words.test(n3));
   if (!rule) return null;
   const mg = rule.mg();
   return mg > 0 ? { label: rule.label, mgPer100: Math.round(mg) } : null;
@@ -41854,7 +45663,7 @@ function leanMass(weightKg, bf) {
   if (bf === null || !Number.isFinite(bf) || bf <= 0 || bf >= 70) return null;
   return Math.round(weightKg * (1 - bf / 100) * 10) / 10;
 }
-var RULES3 = [
+var RULES4 = [
   {
     id: "deplete",
     days: "7\u20135",
@@ -41926,7 +45735,7 @@ function peakWeekPlan(input) {
   if (!Number.isFinite(w) || w < 30 || w > 250) return [];
   const lbm = leanMass(w, input.bodyFat);
   const luteal = input.sex === "f" && input.luteal === true;
-  return RULES3.map((r2) => {
+  return RULES4.map((r2) => {
     const carbs = luteal && (r2.id === "load" || r2.id === "peak") ? [6, 8] : r2.carbs;
     return {
       id: r2.id,
@@ -53342,3756 +57151,6 @@ function trainingRuleHits(log, today, rules = TRAINING_RULES, minSessions = RULE
   return hits;
 }
 
-// src/domain/trainingCatalog.ts
-var trainingCatalog_exports = {};
-__export(trainingCatalog_exports, {
-  GUARD_GROUP: () => GUARD_GROUP,
-  RULE_GROUPS: () => RULE_GROUPS,
-  TRAINING_CATALOG: () => TRAINING_CATALOG,
-  approvedModel: () => approvedModel,
-  approvedRule: () => approvedRule,
-  approvedSplit: () => approvedSplit,
-  guardRules: () => guardRules,
-  isApproved: () => isApproved,
-  ruleSources: () => ruleSources,
-  sourceText: () => sourceText
-});
-
-// src/data/trainingsregeln.json
-var trainingsregeln_default = {
-  source: "Trainingsregeln-freigegeben-2026-11-28.ods",
-  approvedOn: "2026-11-28",
-  rules: [
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-001",
-      status: "freigegeben",
-      area: "Beinbeuger",
-      condition: "In den letzten Einheiten mit Beinbeuger-\xDCbung nur liegender (bzw. stehender) Beinbeuger, kein sitzender",
-      metric: "Bewegungsmuster leg_curl_lying ohne leg_curl_seated",
-      threshold: "3 Einheiten mit Beinbeuger-Muster",
-      period: "laufend (letzte Einheiten)",
-      recommendation: "Sitzenden Beinbeuger in den Plan aufnehmen (Schl\xFCssel\xFCbung), 2\u20133 \xD7 8\u201312 mit 1\u20132 RIR.",
-      reason: "Sitzend ist die H\xFCfte gebeugt \u2013 die zweigelenkigen Beinbeuger arbeiten unter Last in gedehnter Position. In 12 Wochen wuchsen die Beinbeuger sitzend um 14,1 % statt 9,3 % liegend, der lange Bizeps-femoris-Kopf um 14,4 % statt 6,5 %.",
-      alternative: "Liegend (H\xFCfte gestreckt) bleibt wirksam (+9,3 %) und belastet den Muskel eher in verk\xFCrzter Position; Nordic Curls (in der App unter \u201Eliegend\u201C) erh\xF6hten die Sarkomere in Serie um 25\u201349 % \u2013 gut als Erg\xE4nzung, wenn kein sitzendes Ger\xE4t da ist.",
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: "\xDCbung ausgeschlossen / Verletzung; Ger\xE4t fehlt im aktiven Gym \u2192 Alternative Rum\xE4nisches Kreuzheben nennen",
-      sourceIds: [
-        "Q-MC",
-        "Q-01",
-        "Q-17"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 44 (S. 146); Teil II Kap. 23 (S. 44)",
-      evidence: "hoch",
-      dataNote: "vorhanden (Bewegungsmuster je Maschine/\xDCbung)",
-      review: "Schwelle 3 Einheiten vom Nutzer (25.11.2026).",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-002",
-      status: "freigegeben",
-      area: "Beinbeuger",
-      condition: "Nur sitzender Beinbeuger, nie liegender bzw. Nordic Curl",
-      metric: "leg_curl_seated ohne leg_curl_lying",
-      threshold: "3 Einheiten mit Beinbeuger-Muster",
-      period: "laufend",
-      recommendation: "Optional: liegenden Beinbeuger oder Nordic Curls erg\xE4nzen (z. B. 2 \xD7 8\u201312 bzw. Nordic 2\u20133 \xD7 pro Woche \xFCber \u2265 8 Wochen).",
-      reason: "Abwechslung der Gelenkstellung trainiert den Muskel auch in verk\xFCrzter Position; Nordic Curls erh\xF6hten die Sarkomere in Serie deutlich (bis +49 %), Faszikel schrumpften nach 3 Wochen Pause wieder um 12\u201316 %.",
-      alternative: "Sitzend bleibt die wirksamere Haupt\xFCbung (+14,1 % vs. +9,3 %) \u2013 nicht ersetzen, nur erg\xE4nzen.",
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: "\xDCbung ausgeschlossen / Verletzung",
-      sourceIds: [
-        "Q-MC",
-        "Q-01",
-        "Q-17"
-      ],
-      masterclassRef: "Band 2, Teil II Kap. 23 (S. 45); Teil V Kap. 44 (S. 146)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: "ENTSCHEIDEN: Die Ultima Edition empfiehlt als zweite Beinbeuger-\xDCbung das Rum\xE4nische Kreuzheben (TR-UE-003), nicht den liegenden Beinbeuger. Regel behalten (Wunsch: beide Richtungen) oder sperren? Der liegende Beinbeuger ist ebenfalls eine Option die angboten werden kann. Liegender Beinbeuger (Lying Leg Curl)\n\n* H\xFCftposition: Die H\xFCfte ist weitgehend gestreckt.\n* Muskelspannung: Die Hamstrings starten in einer weniger stark vorgedehnten, eher verk\xFCrzten Position.\n* Praxis & Komfort: Oft angenehm f\xFCr Einsteiger, im Deload oder wenn eine sitzende Maschine nicht optimal passt.\n* Einsatz im Plan: Gut geeignet als Erg\xE4nzung im Trainingsplan oder f\xFCr einseitiges (unilaterales) Arbeiten, je nach Ger\xE4t.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-003",
-      status: "freigegeben",
-      area: "Beinbeuger",
-      condition: "Keine \xDCbung mit H\xFCftstreckung f\xFCr die Beinbeuger (Rum\xE4nisches Kreuzheben o. \xE4.)",
-      metric: "kein Muster deadlift (bzw. back_extension) neben leg_curl_*",
-      threshold: "3 Einheiten mit Beinbeuger-Muster",
-      period: "laufend",
-      recommendation: "Rum\xE4nisches Kreuzheben als zweite Beinbeuger-\xDCbung aufnehmen (2\u20133 \xD7 6\u201310, 1\u20133 RIR).",
-      reason: "Die Beinbeuger beugen das Knie UND strecken die H\xFCfte. Kniebeugen und Hip Thrusts trainieren die Beinbeuger kaum \u2013 die H\xFCftstreckung braucht eine eigene \xDCbung.",
-      alternative: "Wer nur Kreuzheben macht, erg\xE4nzt umgekehrt den sitzenden Beinbeuger (TR-UE-001).",
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: "R\xFCcken-/Bandscheibenbeschwerden im Profil",
-      sourceIds: [
-        "Q-MC",
-        "Q-12",
-        "Q-13"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 44 (S. 144\u2013146); Kap. 46 (S. 169)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-004",
-      status: "freigegeben",
-      area: "Trizeps",
-      condition: "Nur Pushdowns/Dips (neutrale Armposition), keine \xDCberkopf-\xDCbung",
-      metric: "triceps bzw. dip ohne triceps_overhead",
-      threshold: "3 Einheiten mit Trizeps-Muster",
-      period: "laufend",
-      recommendation: "Mindestens eine \xDCberkopf-Extension aufnehmen (einarmig am Kabel, Kurzhantel, Overhead-Rope).",
-      reason: "\xDCber Kopf ist der zweigelenkige lange Kopf gedehnt. In 12 Wochen wuchs der Trizeps \xFCber Kopf um 19,9 % statt 13,9 %, der lange Kopf um 28,5 % statt 19,6 % \u2013 bei 34\u201339 % weniger Gewicht.",
-      alternative: "Pushdowns und Dips bleiben sinnvoll f\xFCr schwere Lasten und Kraft; ideal ist die Kombination.",
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: "Schulterbeschwerden im Profil",
-      sourceIds: [
-        "Q-MC",
-        "Q-02"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 40 (S. 122\u2013123)",
-      evidence: "hoch",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-005",
-      status: "freigegeben",
-      area: "Waden",
-      condition: "Nur sitzendes Wadenheben",
-      metric: "calf_seated ohne calf_standing",
-      threshold: "3 Einheiten mit Waden-Muster",
-      period: "laufend",
-      recommendation: "Wadenheben mit gestrecktem Knie (stehend oder an der Beinpresse) aufnehmen, tief in die Dehnung, kurz halten; am Satzende Teilwiederholungen unten.",
-      reason: "Sitzend (Knie gebeugt) ist der zweigelenkige Gastrocnemius schon verk\xFCrzt: er wuchs sitzend um ~1 %, stehend um 9\u201312 %; der Soleus legte in beiden Varianten gleich zu. Teilwiederholungen im gedehnten Bereich: +15 % vs. +7 % voll.",
-      alternative: "Sitzendes Wadenheben nur erg\xE4nzend (Soleus).",
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: "Achillessehnenbeschwerden im Profil",
-      sourceIds: [
-        "Q-MC",
-        "Q-03",
-        "Q-04"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 45 (S. 149); Kap. 46 (S. 170)",
-      evidence: "hoch",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-006",
-      status: "freigegeben",
-      area: "Quadrizeps",
-      condition: "Nur Mehrgelenks\xFCbungen (Beinpresse, Kniebeuge/Hack, Belt Squat), kein Beinstrecker",
-      metric: "leg_press/hack_squat/belt_squat ohne leg_extension (bzw. sissy_squat)",
-      threshold: "3 Einheiten mit Quadrizeps-Muster",
-      period: "laufend",
-      recommendation: "Beinstrecker aufnehmen, Lehne nach hinten geneigt (etwa 40\xB0 H\xFCftwinkel), 2 \xD7 10\u201315.",
-      reason: "Der Rectus femoris (beugt auch die H\xFCfte) wuchs am Beinstrecker um 13,2 %, an der Beinpresse nur um 1,1 %. Mit zur\xFCckgelehnter Lehne wuchs der obere Rectus femoris um 12,4 % statt 4,6 % aufrecht.",
-      alternative: "Mehrgelenks\xFCbungen bleiben die Basis f\xFCr Vasti, Ges\xE4\xDF und Adduktoren (TR-UE-007).",
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: "Kniebeschwerden im Profil",
-      sourceIds: [
-        "Q-MC",
-        "Q-05",
-        "Q-06"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 43 (S. 140, 143); Kap. 46 (S. 151)",
-      evidence: "hoch",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-007",
-      status: "freigegeben",
-      area: "Quadrizeps / Ges\xE4\xDF",
-      condition: "Nur Beinstrecker, keine Mehrgelenks\xFCbung f\xFCr die Beine",
-      metric: "leg_extension ohne leg_press/hack_squat/belt_squat/step_up",
-      threshold: "3 Einheiten mit Quadrizeps-Muster",
-      period: "laufend",
-      recommendation: "Beinpresse oder tiefe Kniebeuge aufnehmen (3 \xD7 5\u201312).",
-      reason: "Die Beinpresse baute Ges\xE4\xDF (+15,4 %) und Adductor magnus (+6,2 %) auf, der Beinstrecker praktisch nicht. Grund- und Isolations\xFCbungen erg\xE4nzen sich.",
-      alternative: "Beinstrecker behalten f\xFCr den Rectus femoris.",
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: "Knie-/H\xFCftbeschwerden im Profil",
-      sourceIds: [
-        "Q-MC",
-        "Q-05"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 46 (S. 151); Kap. 43 (S. 140)",
-      evidence: "hoch",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-008",
-      status: "freigegeben",
-      area: "Obere Brust",
-      condition: "Nur Flach- bzw. Negativdr\xFCcken, keine Schr\xE4gbank",
-      metric: "press_flat/press_decline ohne press_incline",
-      threshold: "3 Einheiten mit Brust-Muster",
-      period: "laufend",
-      recommendation: "Schr\xE4gbankdr\xFCcken mit etwa 30\xB0 (Bereich 15\u201345\xB0) aufnehmen.",
-      reason: "Der obere (Schl\xFCsselbein-)Anteil ist bei etwa 30\xB0 am aktivsten; \xFCber 45\xB0 \xFCbernimmt zunehmend die vordere Schulter. Mit Schr\xE4gbank wuchs die obere Brust etwas st\xE4rker als mit Flachbank.",
-      alternative: "\u201E\u221245\xB0 f\xFCr unten\u201C ist nicht durch Wachstumsdaten belegt \u2013 keine Empfehlung f\xFCr Negativdr\xFCcken.",
-      display: "Insights + Planung",
-      appliesTo: "Muskelaufbau",
-      exceptions: "Schulterbeschwerden im Profil",
-      sourceIds: [
-        "Q-MC",
-        "Q-07",
-        "Q-08"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 46 (S. 151\u2013152); Kap. 36 (S. 112)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-009",
-      status: "freigegeben",
-      area: "Brust",
-      condition: "Nur Druck\xFCbungen, keine Fly-Bewegung",
-      metric: "press_* ohne fly",
-      threshold: "3 Einheiten mit Brust-Muster",
-      period: "laufend",
-      recommendation: "Butterfly / Pec Deck mit Fokus auf die Dehnung erg\xE4nzen (2\u20133 \xD7 10\u201315).",
-      reason: "Butterfly trainiert oberen und mittleren Anteil \xE4hnlich gut (+17\u201321 %) und belastet die Brust in der Dehnung.",
-      alternative: null,
-      display: "Insights + Planung",
-      appliesTo: "Muskelaufbau",
-      exceptions: "Schulterbeschwerden im Profil",
-      sourceIds: [
-        "Q-MC",
-        "Q-09"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 36 (S. 114); Kap. 46 (S. 151)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-010",
-      status: "freigegeben",
-      area: "Bizeps",
-      condition: "Nur eine Curl-Art (nur Incline oder nur Preacher/Scott)",
-      metric: "Muster biceps_curl + \xDCbungsname (incline/schr\xE4g bzw. preacher/scott)",
-      threshold: "3 Einheiten mit Bizeps-Muster",
-      period: "laufend",
-      recommendation: "Incline Curls und Preacher Curls kombinieren; Hammer Curls erg\xE4nzen Brachialis und Unterarm.",
-      reason: "Incline Curls (Arm hinter dem K\xF6rper) betonen eher den oberen, Preacher Curls eher den unteren Bizeps; Training im gedehnten Teil f\xF6rdert den unteren Bizeps. * Arm- und Schulterposition: Bei Incline Curls lehnst du dich an eine Schr\xE4gbank; die Arme h\xE4ngen seitlich hinter dem K\xF6rper. Das dehnt den zweigelenkigen Bizeps besonders stark \xFCber die Schulter. Bei Preacher Curls liegen die Oberarme auf einem Pult (Scott-Bank oder Maschine), was Schwung verhindert und die Schulter fixiert.\n* Widerstandsverlauf (Strength Curve): Bei Incline Curls (mit Kurzhanteln) ist die Spannung in der gestreckten Startposition gering und nimmt zur Spitze hin zu. Bei Preacher Curls ist der Widerstand oft schon im unteren Bereich hoch und l\xE4sst nach oben hin nach.\n* Muskelaufbau & Schwerpunkt: Studien zeigen, dass Incline Curls tendenziell mehr Wachstum im eher schulternahen/mittleren Bereich des Bizeps f\xF6rdern, w\xE4hrend Preacher Curls st\xE4rker auf den ellbogennahen Bereich sowie den Brachialis (und teils Brachioradialis) wirken.",
-      alternative: null,
-      display: "Insights + Planung",
-      appliesTo: "Muskelaufbau",
-      exceptions: "Schulterbeschwerden oder Verletzungen der Schulter",
-      sourceIds: [
-        "Q-MC",
-        "Q-10",
-        "Q-11"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 40 (S. 123); Kap. 46 (S. 156)",
-      evidence: "mittel",
-      dataNote: "teilweise \u2013 das Muster unterscheidet die Curl-Arten nicht; Erkennung \xFCber den \xDCbungsnamen",
-      review: "ENTSCHEIDEN: Erkennung nur \xFCber den \xDCbungsnamen m\xF6glich (ungenau). Behalten.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-011",
-      status: "freigegeben",
-      area: "R\xFCcken",
-      condition: "Nur vertikales Ziehen (Latzug/Klimmzug) ODER nur Rudern",
-      metric: "pulldown ohne row bzw. row ohne pulldown",
-      threshold: "3 Einheiten mit R\xFCcken-Muster",
-      period: "laufend",
-      recommendation: "Die fehlende Zugrichtung erg\xE4nzen: Latzug/Klimmzug plus Rudern mit voller Streckung vorne.",
-      reason: "Der Latissimus zieht den Arm nach unten und hinten; der mittlere Trapez zieht das Schulterblatt zur\xFCck (Rudern). Beide Zugrichtungen decken die Funktionen ab.",
-      alternative: null,
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 37 (S. 115\u2013116)",
-      evidence: "gering",
-      dataNote: "vorhanden",
-      review: "Hinweis: Vergleichsstudien zum Wachstum fehlen hier, die Regel folgt der Funktionslogik der Ultima Edition.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-012",
-      status: "freigegeben",
-      area: "Ges\xE4\xDF",
-      condition: "Nur Hip Thrust/Glute Kick, keine Kniebeuge, Beinpresse oder Split Squat",
-      metric: "hip_thrust/glute_kick ohne leg_press/hack_squat/belt_squat/step_up",
-      threshold: "3 Einheiten mit Ges\xE4\xDF-Muster",
-      period: "laufend",
-      recommendation: "Tiefe Kniebeuge, Beinpresse oder Bulgarian Split Squat erg\xE4nzen.",
-      reason: "Hip Thrust und Kniebeuge bauen gleich viel Ges\xE4\xDF auf \u2013 die Kniebeuge trainiert zus\xE4tzlich Quadrizeps und Adduktoren. Tiefe Kniebeugen: Ges\xE4\xDF +6,7 % statt +2,2 % bei halben.",
-      alternative: "Die Glute Bridge ist dem Hip Thrust nicht \xFCberlegen (halber Bewegungsweg) \u2013 keine Empfehlung.",
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: "Knie-/H\xFCftbeschwerden im Profil",
-      sourceIds: [
-        "Q-MC",
-        "Q-12",
-        "Q-13"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 44 (S. 146); Kap. 46 (S. 151)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-013",
-      status: "freigegeben",
-      area: "Seitliche Schulter",
-      condition: "Keine Seitheben-\xDCbung",
-      metric: "kein Muster lateral_raise",
-      threshold: "3 Einheiten mit Schulter-/Push-Muster",
-      period: "laufend",
-      recommendation: "Seitheben aufnehmen (Kabel oder Kurzhantel nach Wahl), 2\u20133 \xD7 10\u201315.",
-      reason: "Druck\xFCbungen trainieren vor allem die vordere Schulter; der seitliche Anteil braucht Seitheben. Kabel und Kurzhantel brachten gleiches Wachstum (+3\u20135 % in 8 Wochen).",
-      alternative: null,
-      display: "Insights + Planung",
-      appliesTo: "Muskelaufbau",
-      exceptions: "Schulterbeschwerden im Profil",
-      sourceIds: [
-        "Q-MC",
-        "Q-14"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 36 (S. 114); Kap. 46 (S. 154)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-014",
-      status: "freigegeben",
-      area: "Hintere Schulter",
-      condition: "Keine \xDCbung f\xFCr die hintere Schulter",
-      metric: "kein Muster reverse_fly",
-      threshold: "3 Einheiten mit Pull-/R\xFCcken-Muster",
-      period: "laufend",
-      recommendation: "Reverse Flys, Face Pulls oder Rear-Delt-Maschine aufnehmen.",
-      reason: "Der hintere Anteil hebt den Arm nach hinten \u2013 Rudern trifft ihn nur teilweise.",
-      alternative: null,
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 36 (S. 114); Kap. 46 (S. 154)",
-      evidence: "gering",
-      dataNote: "vorhanden",
-      review: "Funktionslogik, keine Vergleichsstudie.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "\xDCbungsauswahl",
-      id: "TR-UE-015",
-      status: "freigegeben",
-      area: "alle Muskeln",
-      condition: "Ein trainierter Muskel hat keine \xDCbung, die ihn unter Last in die Dehnung bringt",
-      metric: "Blatt \u201EBewegungsmuster\u201C, Spalte \u201EDehnung\u201C = ja",
-      threshold: "3 Einheiten mit dem Muskel",
-      period: "laufend",
-      recommendation: "Je Muskel eine Grund\xFCbung + mindestens eine \xDCbung in der Dehnung (Baukasten Kap. 17).",
-      reason: "Muskeln wachsen h\xE4ufig st\xE4rker, wenn sie unter Last in gedehnter Position arbeiten (Beinbeuger, Trizeps, Waden, Beinstrecker zur\xFCckgelehnt). Ausl\xF6ser ist hohe Kraft bei langer Muskell\xE4nge \u2013 die Last z\xE4hlt.",
-      alternative: "Voller Bewegungsumfang bleibt Standard; Teilwiederholungen im gedehnten Drittel am Satzende optional.",
-      display: "Insights + Planung",
-      appliesTo: "Muskelaufbau",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-01",
-        "Q-02",
-        "Q-03",
-        "Q-04"
-      ],
-      masterclassRef: "Band 2, Teil II Kap. 23 (S. 45); Teil V Kap. 44 (S. 146)",
-      evidence: "hoch",
-      dataNote: "vorhanden (Zuordnung Dehnung je Muster im Blatt \u201EBewegungsmuster\u201C)",
-      review: "Zuordnung \u201EDehnung\u201C je Bewegungsmuster bitte im Blatt \u201EBewegungsmuster\u201C pr\xFCfen.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Volumen",
-      id: "TR-VO-001",
-      status: "freigegeben",
-      area: "alle Muskeln",
-      condition: "Harte S\xE4tze je Muskel und Woche unter der Mindestdosis",
-      metric: "harte Arbeitss\xE4tze (keine Aufw\xE4rms\xE4tze; mit RPE: \u2265 7), indirekte S\xE4tze anteilig (Muskelanteile der App)",
-      threshold: "< 4 je Woche",
-      period: "2 Kalenderwochen in Folge",
-      recommendation: "Auf mindestens 4, besser 6\u201310 harte S\xE4tze pro Woche bringen.",
-      reason: "Ab etwa 4 harten S\xE4tzen pro Woche w\xE4chst ein Muskel messbar bzw. bleibt erhalten; 6\u201310 liefern sehr effizient einen gro\xDFen Teil des Effekts.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "alle Ziele",
-      exceptions: "Muskel bewusst nicht trainiert (Verletzung / Priorit\xE4t \u201Eniedrig\u201C im Profil)",
-      sourceIds: [
-        "Q-MC",
-        "Q-20",
-        "Q-21"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73); Teil VIII Kap. 57 (S. 234)",
-      evidence: "hoch",
-      dataNote: "vorhanden (Wochenvolumen je Muskel)",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Volumen",
-      id: "TR-VO-002",
-      status: "freigegeben",
-      area: "alle Muskeln",
-      condition: "Ziel Muskelaufbau, Wochenvolumen unter 6",
-      metric: "harte S\xE4tze je Muskel und Woche",
-      threshold: "< 6 je Woche",
-      period: "4 Wochen im Mittel",
-      recommendation: "Schrittweise auf \u2265 6 harte S\xE4tze steigern (alle 4\u20136 Wochen +1\u20132 S\xE4tze), wenn Leistung und Erholung stimmen und ein Muskelzuwachs noch nicht zu verzeichnen ist.",
-      reason: "Jeder zus\xE4tzliche Wochensatz brachte im Mittel +0,37 % Muskelzuwachs (\u2265 6  S\xE4tze: 9,8 %, 5\u20139: 6,6 %, < 5: 5,4 %). Das ACSM-Positionspapier 2026 empfiehlt f\xFCr Muskelaufbau mindestens 10 S\xE4tze pro Woche.",
-      alternative: "6\u201310 S\xE4tze sind die zeiteffiziente Basis (Einsteiger, wenig Zeit, HIT).",
-      display: "Insights",
-      appliesTo: "Muskelaufbau, Fortgeschrittene",
-      exceptions: "Di\xE4tphase (TR-VO-006); HIT-Modell (TR-MO-002)",
-      sourceIds: [
-        "Q-MC",
-        "Q-20",
-        "Q-21",
-        "Q-22"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 27 (S. 75); Teil VIII Kap. 57 (S. 234)",
-      evidence: "hoch",
-      dataNote: "vorhanden; Ziel braucht das Trainingsprofil",
-      review: "ENTSCHEIDEN: Ziel (Muskelaufbau/Kraft/Gesundheit) steht nicht in deiner Liste der Angaben \u2013 ins Trainingsprofil aufnehmen? JA",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Volumen",
-      id: "TR-VO-003",
-      status: "freigegeben",
-      area: "alle Muskeln",
-      condition: "Wochenvolumen \xFCber 20 harte S\xE4tze",
-      metric: "harte S\xE4tze je Muskel und Woche",
-      threshold: "> 20 je Woche",
-      period: "3 Wochen in Folge",
-      recommendation: "Hinweis: \xFCber 20 S\xE4tze nur zeitlich begrenzt f\xFCr Schwerpunktmuskeln und mit Erm\xFCdungskontrolle.",
-      reason: "Mehr Volumen bringt weiter mehr Wachstum, aber mit abnehmendem Ertrag; \xFCber 20 S\xE4tze gibt es wenig Daten.",
-      alternative: "Schwerpunktmuskel aus dem Profil: Hinweis entf\xE4llt, solange Leistung steigt.",
-      display: "Insights",
-      appliesTo: "alle Ziele",
-      exceptions: "Schwerpunktmuskel mit steigender Leistung",
-      sourceIds: [
-        "Q-MC",
-        "Q-21",
-        "Q-23"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Volumen",
-      id: "TR-VO-004",
-      status: "freigegeben",
-      area: "alle Muskeln",
-      condition: "Zu viele harte S\xE4tze f\xFCr einen Muskel in einer Einheit",
-      metric: "fraktionelle S\xE4tze je Muskel und Einheit",
-      threshold: "> 4 (Hinweis ab > 4)",
-      period: "je Einheit",
-      recommendation: "Volumen auf mehr Einheiten verteilen: 2\u20133 harte S\xE4tze pro Muskel und Einheit.",
-      reason: "Ab etwa 11 fraktionellen S\xE4tzen pro Muskel und Einheit war kein Zusatznutzen f\xFCr Wachstum mehr nachweisbar (Preprint), f\xFCr Kraft schon ab etwa 2 direkten S\xE4tzen.",
-      alternative: null,
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-24"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73\u201374)",
-      evidence: "gering",
-      dataNote: "vorhanden",
-      review: "ENTSCHEIDEN: Schwelle f\xFCr den Hinweis (> 4 aus der Empfehlung 2\u20134",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Volumen",
-      id: "TR-VO-005",
-      status: "freigegeben",
-      area: "Schwerpunktmuskeln",
-      condition: "Schwerpunktmuskel (Profil) stagniert, Erholung gut",
-      metric: "keine Steigerung Last \xD7 Wdh. in den \xDCbungen des Muskels, Schlaf \u2265 7 h",
-      threshold: "3 Einheiten ohne Steigerung",
-      period: "4\u20136 Wochen",
-      recommendation: "F\xFCr diesen Muskel 1\u20132 S\xE4tze pro Woche erg\xE4nzen (h\xF6chstens bis etwa 20).",
-      reason: "Beim Steigern zuerst Last und Wiederholungen; erst wenn das stockt und die Erholung gut ist, alle 4\u20136 Wochen 1\u20132 S\xE4tze erg\xE4nzen \u2013 immer nur eine Stellschraube.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "Muskelaufbau",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 24 (S. 50\u201351)",
-      evidence: "mittel",
-      dataNote: "vorhanden; Schwerpunkte aus dem Trainingsprofil",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Volumen",
-      id: "TR-VO-006",
-      status: "freigegeben",
-      area: "alle Muskeln",
-      condition: "Di\xE4t (Kaloriendefizit), Wochenvolumen deutlich \xFCber dem Erhaltungsbedarf",
-      metric: "Energiebilanz aus Nutrition (Defizit) bzw. Phase im Profil; harte S\xE4tze je Muskel",
-      threshold: "> 6 je Woche im Defizit",
-      period: "laufend",
-      recommendation: "Hinweis: Im Defizit reichen 6-8 harte S\xE4tze pro Muskel zum Erhalt; Gewichte halten, nah am Versagen bleiben, keine neuen riskanten \xDCbungen.",
-      reason: "20 S\xE4tze pro Woche sch\xFCtzten die Magermasse im Defizit nicht besser als 6-8. Schweres, intensives Training ist der wichtigste Schutz der Muskulatur.",
-      alternative: "Intensit\xE4t nie senken \u2013 h\xF6chstens das Volumen.",
-      display: "Insights",
-      appliesTo: "alle in Di\xE4t",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-25"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 32 (S. 91\u201392)",
-      evidence: "mittel",
-      dataNote: "Energiebilanz vorhanden; Phase evtl. im Profil",
-      review: "ENTSCHEIDEN: Di\xE4tphase aus der Energiebilanz erkennen oder als Angabe \u201EPhase\u201C (Aufbau/Erhalt/Di\xE4t) im Trainingsprofil?",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Frequenz",
-      id: "TR-FR-001",
-      status: "freigegeben",
-      area: "alle Muskeln",
-      condition: "Muskel nur 1 \xD7 pro Woche trainiert, Wochenvolumen > 6",
-      metric: "Einheiten mit harten S\xE4tzen f\xFCr den Muskel je Woche",
-      threshold: "1 \xD7 / Woche bei > 6 S\xE4tzen",
-      period: "3 Wochen",
-      recommendation: "Den Muskel auf 2\u20133 Einheiten pro Woche verteilen (je 2\u20136 S\xE4tze).",
-      reason: "Bei gleichem Wochenvolumen ist die Frequenz f\xFCr Wachstum fast egal \u2013 aber pro Einheit lassen sich nur begrenzt viele produktive S\xE4tze unterbringen. Deshalb verteilt man h\xF6heres Volumen besser.",
-      alternative: "Bei \u2264 6 Wochens\xE4tzen ist 1 \xD7 pro Woche in Ordnung.",
-      display: "Insights + Planung",
-      appliesTo: "Muskelaufbau",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-21",
-        "Q-26"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73, 75)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Frequenz",
-      id: "TR-FR-002",
-      status: "freigegeben",
-      area: "Kraft\xFCbungen",
-      condition: "Ziel Kraft: Haupt\xFCbung seltener als 2 \xD7 pro Woche",
-      metric: "Kniebeuge/Bankdr\xFCcken/Kreuzheben je Woche",
-      threshold: "< 2 \xD7 / Woche",
-      period: "4 Wochen",
-      recommendation: "Die Kraft\xFCbung 2\u20133 \xD7 pro Woche mit wenigen schweren S\xE4tzen \xFCben.",
-      reason: "F\xFCr Kraft wirkt die Frequenz stark (etwa +3 % je zus\xE4tzlicher Einheit), f\xFCr Masse z\xE4hlt die Menge.",
-      alternative: null,
-      display: "Insights + Planung",
-      appliesTo: "Ziel Kraft",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-21"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 27 (S. 75); Kap. 24 (S. 50)",
-      evidence: "mittel",
-      dataNote: "vorhanden; Ziel aus Profil",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Intensit\xE4t",
-      id: "TR-IN-001",
-      status: "freigegeben",
-      area: "alle \xDCbungen",
-      condition: "Arbeitss\xE4tze \xFCberwiegend weit vom Versagen",
-      metric: "Anteil Arbeitss\xE4tze mit RPE \u2264 6 (RIR \u2265 4)",
-      threshold: "> 50 % der Arbeitss\xE4tze mit RPE",
-      period: "4 Wochen",
-      recommendation: "Arbeitss\xE4tze n\xE4her ans Versagen: Standard 1\u20132 RIR (RPE 8\u20139).",
-      reason: "Je n\xE4her ein Satz am Versagen endet, desto mehr Wachstum. Bei 5+ RIR ist der Reiz deutlich geringer (aber nicht null). RPE = 10 \u2212 RIR.",
-      alternative: "Aufw\xE4rms\xE4tze bleiben weit vom Versagen.",
-      display: "Insights",
-      appliesTo: "Muskelaufbau",
-      exceptions: "nur S\xE4tze mit RPE-Angabe z\xE4hlen",
-      sourceIds: [
-        "Q-MC",
-        "Q-28",
-        "Q-29"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 28 (S. 77); Kap. 27 (S. 74)",
-      evidence: "hoch",
-      dataNote: "vorhanden (RPE je Satz)",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Intensit\xE4t",
-      id: "TR-IN-002",
-      status: "freigegeben",
-      area: "freie Grund\xFCbungen",
-      condition: "H\xE4ufig \u201EFail\u201C bei schweren freien Grund\xFCbungen",
-      metric: "Fail bei Kniebeuge/Kreuzheben/Bankdr\xFCcken mit Langhantel (Muster + Ausr\xFCstung)",
-      threshold: "\u2265 2 Fail-S\xE4tze",
-      period: "in den letzten 3 Einheiten der \xDCbung",
-      recommendation: "Bei freien Grund\xFCbungen 1\u20133 RIR halten; echtes Versagen nur im letzten Satz an Maschinen und Isolations\xFCbungen.",
-      reason: "Versagen bringt gegen\xFCber 1\u20132 RIR h\xF6chstens einen trivialen Vorteil (Quadrizeps 6,96 % vs. 6,98 %), erzeugt aber mehr Erm\xFCdung und verl\xE4ngert die Erholung (48 h statt 6 h).",
-      alternative: null,
-      display: "Insights + Training",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-30",
-        "Q-31"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 28 (S. 78); Kap. 24 (S. 51)",
-      evidence: "hoch",
-      dataNote: "vorhanden (Fail, Muster, Ausr\xFCstung)",
-      review: "ENTSCHEIDEN: gilt auch f\xFCr dich mit HIT-Modell? (HIT nimmt Versagen bewusst in Kauf \u2013 Vorschlag: Regel bei erkanntem HIT nur f\xFCr freie Langhantel\xFCbungen und Kurzhantel\xFCbungen",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Intensit\xE4t",
-      id: "TR-IN-003",
-      status: "freigegeben",
-      area: "alle \xDCbungen",
-      condition: "Alle Arbeitss\xE4tze einer \xDCbung bis \u201EFail\u201C bei mehreren S\xE4tzen",
-      metric: "Fail in jedem Arbeitssatz, \u2265 3 Arbeitss\xE4tze je \xDCbung",
-      threshold: "3 Einheiten",
-      period: "laufend",
-      recommendation: "Versagen nur im letzten Satz; die S\xE4tze davor mit 1\u20132 RIR.",
-      reason: "Gleiches Wachstum mit 1\u20132 RIR wie mit Versagen, aber deutlich weniger Erm\xFCdung; bei hohem Volumen eher mehr Reserve einplanen.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-30"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 27 (S. 74); Kap. 28 (S. 78)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Intensit\xE4t",
-      id: "TR-IN-004",
-      status: "freigegeben",
-      area: "Kalibrierung",
-      condition: "Kein einziger Satz bis zum Versagen an einer sicheren \xDCbung",
-      metric: "Fail an Maschine/Isolation",
-      threshold: "0",
-      period: "8 Wochen",
-      recommendation: "Gelegentlich einen Satz an einer Maschine bis zum Versagen ausf\xFChren, um die eigene RIR-Sch\xE4tzung zu pr\xFCfen.",
-      reason: "Wir untersch\xE4tzen unsere Reserve im Schnitt um knapp eine Wiederholung, bei S\xE4tzen \xFCber 12 Wiederholungen deutlich mehr.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "alle Ziele",
-      exceptions: "Verletzung im Profil",
-      sourceIds: [
-        "Q-MC",
-        "Q-29",
-        "Q-16"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 27 (S. 74)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Wiederholungen",
-      id: "TR-WH-001",
-      status: "freigegeben",
-      area: "alle \xDCbungen",
-      condition: "Arbeitss\xE4tze mit sehr vielen Wiederholungen",
-      metric: "Wdh. je Arbeitssatz",
-      threshold: "> 15",
-      period: "\xDCbung in den letzten 3 Einheiten",
-      recommendation: "Last erh\xF6hen, sodass etwa 5\u201315 Wiederholungen bis 0\u20133 RIR m\xF6glich sind (Grund\xFCbungen 5\u201312, Isolation 5\u201312).",
-      reason: "Lasten von etwa 30\u201385 % 1RM bauen \xE4hnlich viel Muskel auf, wenn der Satz nah ans Versagen geht; unter etwa 30 % 1RM wird es ineffizient (20 % 1RM: 8,9 % statt ~20 % Wachstum).",
-      alternative: "Kraftausdauer-Ziel: hohe Wiederholungen gewollt.",
-      display: "Insights",
-      appliesTo: "Muskelaufbau",
-      exceptions: "Modell Kraftausdauer",
-      sourceIds: [
-        "Q-MC",
-        "Q-32",
-        "Q-33"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 24 (S. 50); Kap. 31 (S. 89)",
-      evidence: "hoch",
-      dataNote: "vorhanden",
-      review: "ENTSCHEIDEN: Schwelle \u201E> 15 Wdh",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Wiederholungen",
-      id: "TR-WH-002",
-      status: "freigegeben",
-      area: "Kraft\xFCbungen",
-      condition: "Ziel Kraft, aber kaum schwere S\xE4tze",
-      metric: "Arbeitss\xE4tze mit \u2264 6 Wdh. bei Grund\xFCbungen",
-      threshold: "< 1 je Woche",
-      period: "4 Wochen",
-      recommendation: "Regelm\xE4\xDFig schwer trainieren (> 75\u201380 % 1RM, etwa 3\u20136 Wdh.), 2\u20133 \xD7 pro Woche.",
-      reason: "F\xFCr Maximalkraft sind schwere Lasten besser; das ACSM 2026 nennt f\xFCr Kraft mindestens 80 % 1RM und zwei Einheiten pro Woche.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "Ziel Kraft",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-22"
-      ],
-      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 234); Teil III Kap. 27 (S. 75)",
-      evidence: "hoch",
-      dataNote: "vorhanden; Ziel aus Profil",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Pausen",
-      id: "TR-PA-001",
-      status: "freigegeben",
-      area: "Grund\xFCbungen",
-      condition: "Satzpausen bei schweren Grund\xFCbungen zu kurz",
-      metric: "Zeit zwischen zwei abgehakten S\xE4tzen derselben \xDCbung (Zeitstempel), Median je \xDCbung",
-      threshold: "< 2 min",
-      period: "letzte 3 Einheiten der \xDCbung",
-      recommendation: "Bei Kniebeuge, Kreuzheben, Bankdr\xFCcken, Rudern 2\u20134 min pausieren, mit Kraftfokus 3\u20135 min.",
-      reason: "3 statt 1 Minute Pause: Oberschenkel +13,3 % statt +6,9 %, Kniebeuge +15,2 % statt +7,6 %. Kurze Pausen kosten vor allem Wiederholungen im n\xE4chsten Satz.",
-      alternative: null,
-      display: "Insights + Training",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-34",
-        "Q-35"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 29 (S. 83); Kap. 24 (S. 50)",
-      evidence: "hoch",
-      dataNote: "NEU: Zeitstempel je Satz (wird gebaut)",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Pausen",
-      id: "TR-PA-002",
-      status: "freigegeben",
-      area: "Isolation / Maschinen",
-      condition: "Satzpausen bei Isolations\xFCbungen sehr kurz",
-      metric: "Pause zwischen S\xE4tzen derselben \xDCbung",
-      threshold: "< 60 s",
-      period: "letzte 3 Einheiten der \xDCbung",
-      recommendation: "1,5\u20132,5 min pausieren.",
-      reason: "Pausen \xFCber 60 Sekunden bringen einen kleinen Vorteil f\xFCr Wachstum, \xFCber etwa 90 Sekunden hinaus keinen weiteren.",
-      alternative: "Pausen \xFCber 3 min bei Isolation sind nicht n\xF6tig (kein Hinweis, nur Zeitverlust).",
-      display: "Insights + Training",
-      appliesTo: "Muskelaufbau",
-      exceptions: "Modell Kraftausdauer",
-      sourceIds: [
-        "Q-MC",
-        "Q-36"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 29 (S. 83)",
-      evidence: "mittel",
-      dataNote: "NEU: Zeitstempel",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Pausen",
-      id: "TR-PA-003",
-      status: "freigegeben",
-      area: "alle \xDCbungen",
-      condition: "Wiederholungen brechen von Satz zu Satz stark ein",
-      metric: "Wdh. Satz n+1 gegen\xFCber Satz n bei gleichem Gewicht, mit Pause aus Zeitstempel",
-      threshold: "> 2 Wdh. weniger",
-      period: "letzte 3 Einheiten",
-      recommendation: "Pause verl\xE4ngern \u2013 sie ist lang genug, wenn du im n\xE4chsten Satz h\xF6chstens 1\u20132 Wiederholungen weniger schaffst.",
-      reason: "Faustregel der Ultima Edition; kurze Pausen senken das effektive Volumen.",
-      alternative: null,
-      display: "Training (Hinweis beim n\xE4chsten Mal)",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 29 (S. 83\u201384)",
-      evidence: "gering",
-      dataNote: "NEU: Zeitstempel",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Pausen",
-      id: "TR-PA-004",
-      status: "freigegeben",
-      area: "Zeitsparen",
-      condition: "Einheit dauert deutlich l\xE4nger als geplant",
-      metric: "Dauer aus erstem bis letztem Zeitstempel vs. \u201EZeit pro Einheit\u201C im Profil",
-      threshold: "> 20 % \xFCber Plan",
-      period: "3 Einheiten",
-      recommendation: "Nicht konkurrierende \xDCbungen abwechseln (z. B. Curls + Wadenheben, Brust + R\xFCcken); Dropsets am letzten Satz von Maschinen-/Isolations\xFCbungen (1\u20132 Drops \xE0 20\u201330 %).",
-      reason: "So bekommt jeder Muskel trotzdem \u2265 2 min Pause. Dropsets bauen genauso viel Muskel auf wie normale S\xE4tze, oft in der H\xE4lfte bis einem Drittel der Zeit.",
-      alternative: null,
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-37"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 29 (S. 84); Kap. 28 (S. 79)",
-      evidence: "mittel",
-      dataNote: "NEU: Zeitstempel + Profil",
-      review: "ENTSCHEIDEN: Schwelle \u201E> 20 % \xFCber Plan\u201C",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Progression",
-      id: "TR-PR-001",
-      status: "freigegeben",
-      area: "alle \xDCbungen",
-      condition: "\xDCbung stagniert",
-      metric: "Last \xD7 Wdh. im ersten Arbeitssatz ohne Steigerung",
-      threshold: "3 Einheiten der \xDCbung",
-      period: "laufend",
-      recommendation: "Doppelprogression pr\xFCfen (erst Wdh. bis zur Obergrenze, dann Gewicht +2\u201310 %); Schlaf, Volumen und Ern\xE4hrung pr\xFCfen. Plateaus bei Fortgeschrittenen sind normal.",
-      reason: "Ohne Steigerung kein langfristiger Fortschritt; Gewicht oder Wiederholungen zu steigern wirkt gleich. ACSM: +2\u201310 %, wenn an zwei Einheiten in Folge 1\u20132 Wdh. \xFCber dem Ziel gelingen.",
-      alternative: null,
-      display: "Insights + Training",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-38",
-        "Q-39"
-      ],
-      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 233\u2013234)",
-      evidence: "hoch",
-      dataNote: "vorhanden (doppelte Progression ist schon in der App)",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Progression",
-      id: "TR-PR-002",
-      status: "freigegeben",
-      area: "Programm",
-      condition: "Grundstruktur des Plans wird h\xE4ufig ge\xE4ndert",
-      metric: "Plan-/\xDCbungswechsel",
-      threshold: "Wechsel < 12 Wochen nach Planbeginn",
-      period: "laufend",
-      recommendation: "Einem Programm mindestens 12 Wochen geben und danach immer nur eine Stellschraube \xE4ndern (z. B. +2 S\xE4tze f\xFCr einen Muskel).",
-      reason: "Nur so erkennst du, was wirkt. St\xE4ndiges Wechseln (\u201EMuscle Confusion\u201C) ist kein Vorteil.",
-      alternative: "Empfehlungen der App erg\xE4nzen \xDCbungen, statt den Plan umzubauen.",
-      display: "Planung",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil I Kap. 17 (S. 15); Teil VIII Kap. 57 (S. 234)",
-      evidence: "mittel",
-      dataNote: "vorhanden (Pl\xE4ne mit Datum)",
-      review: "Auch als Grundregel f\xFCr die App: h\xF6chstens eine \xC4nderungsempfehlung je Muskel gleichzeitig.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Progression",
-      id: "TR-PR-003",
-      status: "freigegeben",
-      area: "Erholung",
-      condition: "Muskel nach harter Einheit zu fr\xFCh wieder hart trainiert und Leistung f\xE4llt",
-      metric: "Abstand zwischen Einheiten mit Fail bzw. schweren Grund\xFCbungen f\xFCr denselben Muskel; erster Arbeitssatz schw\xE4cher als zuletzt",
-      threshold: "< 48 h und Leistungsabfall",
-      period: "laufend",
-      recommendation: "Nach S\xE4tzen bis zum Versagen und schweren Grund\xFCbungen 48\u201372 h bis zur n\xE4chsten harten Einheit; mit 1\u20133 RIR und Isolation reichen oft 24\u201348 h. Nach Leistung entscheiden, nicht nach Muskelkater.",
-      reason: "Bis zum Versagen trainiert war die Bankdr\xFCck-Leistung erst nach 48 h zur\xFCck, mit Reserve schon nach 6 h. Gef\xFChlte und tats\xE4chliche Erholung fallen oft auseinander.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-31"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 29 (S. 81\u201382)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Progression",
-      id: "TR-PR-004",
-      status: "freigegeben",
-      area: "R\xFCckkehr",
-      condition: "Muskel nach l\xE4ngerer Pause wieder trainiert",
-      metric: "Tage ohne Training des Muskels",
-      threshold: "\u2265 14 Tage",
-      period: "beim Wiedereinstieg",
-      recommendation: "Mit weniger Volumen einsteigen und \xFCber 1\u20133 Wochen steigern.",
-      reason: "Nach Pausen und bei neuen \xDCbungen flie\xDFen die ersten 1\u20133 Wochen vor allem in die Reparatur (Repeated-Bout-Effekt).",
-      alternative: null,
-      display: "Training + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 29 (S. 82)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: "ENTSCHEIDEN: Schwelle 14 Tage",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Deload",
-      id: "TR-DL-001",
-      status: "freigegeben",
-      area: "gesamt",
-      condition: "Mehrere Zeichen von Erm\xFCdung",
-      metric: "Stagnation in \u2265 3 \xDCbungen (TR-PR-001) UND (Schlaf < 7 h im Mittel ODER Gelenkschmerz im Profil/Notizen)",
-      threshold: "alle 4\u20138 Wochen pr\xFCfen",
-      period: "4\u20138 Wochen",
-      recommendation: "5\u20137 Tage mit halbiertem Volumen und 2\u20133 RIR mehr trainieren (Frequenz und \xDCbungen beibehalten).",
-      reason: "Eine Woche komplette Pause brachte keinen Wachstumsvorteil, eher etwas Kraftverlust. Deloads sind ein Werkzeug bei Bedarf, keine Pflicht.",
-      alternative: "Keine komplette Trainingspause empfehlen.",
-      display: "Insights",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-40",
-        "Q-41"
-      ],
-      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 234)",
-      evidence: "mittel",
-      dataNote: "vorhanden (Schlaf, S\xE4tze); Gelenkschmerz NEU",
-      review: "ENTSCHEIDEN: Schmerz/Gelenkbeschwerden erfassen (siehe TR-VE-002)?",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Aufw\xE4rmen",
-      id: "TR-AW-001",
-      status: "freigegeben",
-      area: "erste schwere \xDCbung",
-      condition: "Erste schwere \xDCbung der Einheit ohne Aufw\xE4rmsatz",
-      metric: "erste Mehrgelenks\xFCbung ohne Satz mit \u201EAufw\xE4rmen\u201C",
-      threshold: "3 Einheiten",
-      period: "laufend",
-      recommendation: "2\u20133 Aufw\xE4rms\xE4tze mit steigender Last, z. B. 50 % \xD7 8, 70 % \xD7 4, 85 % \xD7 1\u20132 des Arbeitsgewichts; weitere \xDCbungen f\xFCr dasselbe Gelenk 0\u20131 Aufw\xE4rmsatz.",
-      reason: "Das beste Aufw\xE4rmen f\xFCr Krafttraining ist die \xDCbung selbst mit steigender Last \u2013 es verbessert Maximalkraft und Wiederholungsleistung am verl\xE4sslichsten.",
-      alternative: null,
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-42"
-      ],
-      masterclassRef: "Band 2, Teil VI Kap. 49 (S. 196)",
-      evidence: "mittel",
-      dataNote: "vorhanden (Aufw\xE4rmsatz-Markierung)",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Aufw\xE4rmen",
-      id: "TR-AW-002",
-      status: "freigegeben",
-      area: "alle \xDCbungen",
-      condition: "Aufw\xE4rmsatz bis zum Versagen",
-      metric: "Satz mit \u201EAufw\xE4rmen\u201C und Fail bzw. RPE \u2265 9",
-      threshold: "1",
-      period: "je Einheit",
-      recommendation: "Aufw\xE4rms\xE4tze weit vom Versagen halten.",
-      reason: "Aufw\xE4rms\xE4tze dienen Technik und Ann\xE4herung an die Arbeitslast; Versagen kostet nur Leistung f\xFCr die Arbeitss\xE4tze.",
-      alternative: null,
-      display: "Training",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil VI Kap. 49 (S. 196); Teil III Kap. 27 (S. 74)",
-      evidence: "gering",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Planung",
-      id: "TR-PL-001",
-      status: "freigegeben",
-      area: "Reihenfolge",
-      condition: "Isolations\xFCbung vor der Grund\xFCbung desselben Muskels",
-      metric: "Reihenfolge der \xDCbungen (Position) und Zeitstempel",
-      threshold: "3 Einheiten",
-      period: "laufend",
-      recommendation: "Wichtigste und schwerste \xDCbungen an den Anfang der Einheit.",
-      reason: "Die erste \xDCbung setzt den Hauptreiz bei voller Leistungsf\xE4higkeit.",
-      alternative: "Bewusste Vorerm\xFCdung: Regel im Profil abschaltbar.",
-      display: "Planung",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil VIII Kap. 61 (S. 260); Kap. 57 (S. 233)",
-      evidence: "gering",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Planung",
-      id: "TR-PL-002",
-      status: "freigegeben",
-      area: "Split-Wahl",
-      condition: "Plan passt nicht zu den geplanten Tagen pro Woche",
-      metric: "Tage pro Woche (Profil) vs. erkannte Split-Art (Blatt \u201ESplits\u201C)",
-      threshold: "Abweichung",
-      period: "laufend",
-      recommendation: "3 Tage: 3 \xD7 Ganzk\xF6rper oder Oberk\xF6rper/Unterk\xF6rper/Ganzk\xF6rper \xB7 4 Tage: 2 \xD7 Oberk\xF6rper/Unterk\xF6rper oder Push/Pull/Beine/Ganzk\xF6rper \xB7 5 Tage: Push/Pull/Beine + Oberk\xF6rper/Unterk\xF6rper.",
-      reason: "Split oder Ganzk\xF6rper ist bei gleichem Wochenvolumen gleichwertig (14 Studien, 392 Teilnehmer) \u2013 entscheidend ist, dass der Split zu den Tagen passt und jeder Muskel 2\u20133 \xD7 pro Woche trainiert wird.",
-      alternative: "Kein Wechsel empfehlen, nur weil ein anderer Split \u201Ebesser\u201C w\xE4re.",
-      display: "Insights + Planung",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-43"
-      ],
-      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 233\u2013234)",
-      evidence: "hoch",
-      dataNote: "vorhanden; Tage aus Profil",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Planung",
-      id: "TR-PL-003",
-      status: "freigegeben",
-      area: "Bro-Split",
-      condition: "Klassischer Body-Part-Split: jeder Muskel 1 \xD7 pro Woche mit sehr vielen S\xE4tzen",
-      metric: "Split \u201EBro-Split\u201C erkannt und > 11 S\xE4tze je Muskel und Einheit",
-      threshold: "2 Wochen",
-      period: "laufend",
-      recommendation: "Volumen pro Einheit begrenzen und jeden Muskel 2 \xD7 pro Woche trainieren (z. B. Push/Pull/Beine + Oberk\xF6rper/Unterk\xF6rper).",
-      reason: "Wettkampf-Bodybuilder trainieren oft 12\u201330 S\xE4tze pro Muskel und Einheit \u2013 weit mehr als zeiteffizient; Profi-Pl\xE4ne lassen sich wegen Genetik und Pharmakologie nicht \xFCbertragen.",
-      alternative: null,
-      display: "Insights + Planung",
-      appliesTo: "Fitness/Gesundheit, Naturals",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-44",
-        "Q-24"
-      ],
-      masterclassRef: "Band 2, Teil I Kap. 17 (S. 15\u201316); Teil III Kap. 27 (S. 73)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Planung",
-      id: "TR-PL-004",
-      status: "freigegeben",
-      area: "Ruhetage",
-      condition: "Keine trainingsfreien Tage",
-      metric: "Tage ohne Training je Woche",
-      threshold: "0",
-      period: "2 Wochen",
-      recommendation: "1\u20132 komplett freie Tage pro Woche einplanen.",
-      reason: "Hilft Schlaf und Motivation. Feste Regeln wie \u201Emaximal 3 Tage am St\xFCck\u201C sind Erfahrungswerte; hohe Frequenzen sind bei passendem Volumen unproblematisch.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 29 (S. 84)",
-      evidence: "gering",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Modelle",
-      id: "TR-MO-001",
-      status: "freigegeben",
-      area: "HIT",
-      condition: "HIT-Modell erkannt, aber mehr als 2 Arbeitss\xE4tze je \xDCbung",
-      metric: "Modell HIT (Blatt \u201EModelle\u201C): Fail und/oder RPE 8\u201310; Arbeitss\xE4tze je \xDCbung",
-      threshold: "> 2 Arbeitss\xE4tze je \xDCbung",
-      period: "letzte 3 Einheiten",
-      recommendation: "Bei HIT 1\u20132 harte Arbeitss\xE4tze pro \xDCbung (nach dem Aufw\xE4rmen).",
-      reason: "HIT-artiges Training mit 1\u20132 harten S\xE4tzen pro \xDCbung ist sehr zeiteffizient, erzeugt wenig Erm\xFCdung und ist f\xFCr Kraft nahezu optimal.",
-      alternative: "F\xFCr maximales Wachstum bringen mehr harte S\xE4tze mehr \u2013 mit abnehmendem Ertrag (TR-VO-002).",
-      display: "Insights + Planung",
-      appliesTo: "Modell HIT",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-19",
-        "Q-20"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73\u201374)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: "Vom Nutzer festgelegt (25.11.2026): HIT = Fail und/oder RPE 8\u201310; ideal 1\u20132 Arbeitss\xE4tze je \xDCbung, so empfehlen.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Modelle",
-      id: "TR-MO-002",
-      status: "freigegeben",
-      area: "HIT",
-      condition: "HIT-Modell, aber Wochenvolumen eines Muskels unter der Mindestdosis",
-      metric: "harte S\xE4tze je Muskel und Woche",
-      threshold: "< 4",
-      period: "2 Wochen",
-      recommendation: "Den Muskel h\xE4ufiger einplanen oder eine zweite \xDCbung erg\xE4nzen, damit mindestens 4 (besser 6\u201310) harte S\xE4tze pro Woche erreicht werden.",
-      reason: "Auch bei HIT gilt die Dosis-Wirkungs-Kurve: etwa 4 Wochens\xE4tze sind die Mindestdosis, 6\u201310 liefern den Gro\xDFteil des Effekts.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "Modell HIT",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-20"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 27 (S. 73); Kap. 24 (S. 51)",
-      evidence: "hoch",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Modelle",
-      id: "TR-MO-003",
-      status: "freigegeben",
-      area: "Kraftausdauer",
-      condition: "Kraftausdauer erkannt, aber Ziel Muskelaufbau",
-      metric: "Modell Kraftausdauer (\u2265 15 Wdh., kurze Pausen) vs. Ziel im Profil",
-      threshold: "4 Wochen",
-      period: "laufend",
-      recommendation: "F\xFCr Muskelaufbau Pausen \u2265 90 s und Lasten f\xFCr 5\u201320 Wdh. nah am Versagen.",
-      reason: "Kurze Pausen kosten Wiederholungen und damit effektives Volumen; unter etwa 30 % 1RM wird es ineffizient.",
-      alternative: "F\xFCr Kraftausdauer als Ziel passt das Modell.",
-      display: "Insights",
-      appliesTo: "Ziel Muskelaufbau",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-36",
-        "Q-33"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 29 (S. 83); Kap. 24 (S. 50)",
-      evidence: "mittel",
-      dataNote: "NEU: Zeitstempel; Ziel aus Profil",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Cardio",
-      id: "TR-CA-001",
-      status: "freigegeben",
-      area: "Ausdauer",
-      condition: "W\xF6chentliche Ausdauer unter der WHO-Untergrenze",
-      metric: "Cardio-Minuten je Woche (moderat; intensiv z\xE4hlt doppelt)",
-      threshold: "< 150 min moderat bzw. < 75 min intensiv",
-      period: "2 Wochen",
-      recommendation: "150\u2013300 min moderat oder 75\u2013150 min intensiv pro Woche, \xFCberwiegend locker nach dem Sprechtest, dazu 1\u20132 Intervalleinheiten.",
-      reason: "Jede zus\xE4tzliche MET-Stufe Fitness senkt das Sterberisiko um etwa 13 %; Kraft plus Ausdauer senkt die Gesamtsterblichkeit um 40 %. Cardio bremst weder Muskelwachstum noch Maximalkraft.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-45",
-        "Q-18",
-        "Q-57",
-        "Q-46"
-      ],
-      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 178\u2013179)",
-      evidence: "hoch",
-      dataNote: "vorhanden (Cardio, HF-Zonen)",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Cardio",
-      id: "TR-CA-002",
-      status: "freigegeben",
-      area: "Reihenfolge",
-      condition: "Cardio vor dem Krafttraining in derselben Einheit",
-      metric: "Zeitstempel/Reihenfolge Cardio-\xDCbung vor Kraft\xFCbungen",
-      threshold: "3 Einheiten",
-      period: "laufend",
-      recommendation: "Kraft zuerst; f\xFCr Sprung- und Sprintziele mindestens 3 Stunden Abstand.",
-      reason: "Kraft zuerst bringt einen kleinen Vorteil f\xFCr die Beinkraft; Explosivkraft wird nur gehemmt, wenn beides direkt hintereinander stattfindet.",
-      alternative: "F\xFCr Wachstum und Maximalkraft spielt die Reihenfolge laut Meta-Analyse keine Rolle.",
-      display: "Insights",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-46",
-        "Q-47"
-      ],
-      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 178\u2013179)",
-      evidence: "mittel",
-      dataNote: "vorhanden (Position) bzw. NEU (Zeitstempel)",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Cardio",
-      id: "TR-CA-003",
-      status: "freigegeben",
-      area: "Intervalle",
-      condition: "Keine intensiven Intervalle",
-      metric: "Cardio-Minuten in Zone 4\u20135",
-      threshold: "0",
-      period: "4 Wochen",
-      recommendation: "1\u20132 intensive Intervalleinheiten pro Woche erg\xE4nzen \u2013 bei wenig Zeit eher mehr Intensit\xE4t.",
-      reason: "HIIT verbessert die VO2max etwas st\xE4rker als Dauertraining (+1,2 ml/kg/min) und bringt gleichen Fettverlust mit rund 40 % weniger Zeit.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "alle Ziele",
-      exceptions: "Herz-Kreislauf-Einschr\xE4nkung im Profil",
-      sourceIds: [
-        "Q-MC",
-        "Q-48",
-        "Q-27"
-      ],
-      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 179)",
-      evidence: "mittel",
-      dataNote: "vorhanden (HF-Zonen)",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Cardio",
-      id: "TR-CA-004",
-      status: "freigegeben",
-      area: "Alltag",
-      condition: "Schritte unter dem Zielbereich",
-      metric: "Schritte pro Tag (Mittel)",
-      threshold: "< 7000",
-      period: "2 Wochen",
-      recommendation: "Schritte schrittweise um 1.000 pro Tag steigern, Ziel 7.000\u201310.000.",
-      reason: "Jede zus\xE4tzlichen 1.000 Schritte gehen mit rund 15 % geringerer Sterblichkeit einher; der Nutzen flacht unter 60 Jahren bei 8.000\u201310.000 ab, bei \xC4lteren bei 6.000\u20138.000.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "alle Ziele",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-49"
-      ],
-      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 179); Kap. 48 (S. 188)",
-      evidence: "mittel",
-      dataNote: "vorhanden (NEAT/Schritte)",
-      review: "Hinweis: Schritte gibt es schon unter Training \u2192 NEAT; nur \xFCbernehmen, wenn es im Bereich Training erscheinen soll.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Verletzungen",
-      id: "TR-VE-001",
-      status: "freigegeben",
-      area: "Verletzungen / Ausschl\xFCsse",
-      condition: "\xDCbung oder Muskel im Trainingsprofil ausgeschlossen bzw. verletzt",
-      metric: "Trainingsprofil: Verletzungen, ausgeschlossene \xDCbungen",
-      threshold: "\u2014",
-      period: "laufend",
-      recommendation: "Diese \xDCbung nie empfehlen; f\xFCr den Muskel eine Variante mit anderem Bewegungsmuster vorschlagen und den Rest des K\xF6rpers weiter trainieren.",
-      reason: "Den Rest weitertrainieren (Oberk\xF6rper bei Beinverletzung, das gesunde Bein) \u2013 davon gibt es sogar einen leichten \xDCbertragungseffekt auf die verletzte Seite.",
-      alternative: null,
-      display: "Insights + Planung",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil VII Kap. 56 (S. 230)",
-      evidence: "mittel",
-      dataNote: "NEU: Trainingsprofil",
-      review: "Grundregel: hat Vorrang vor allen anderen Regeln.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Verletzungen",
-      id: "TR-VE-002",
-      status: "freigegeben",
-      area: "Schmerz-Monitoring",
-      condition: "Schmerz bei einer \xDCbung angegeben",
-      metric: "Schmerz 0\u201310 w\xE4hrend/nach der \xDCbung und am n\xE4chsten Morgen",
-      threshold: "0\u20132 weiter \xB7 3\u20135 halten, wenn bis morgen abklingt \xB7 > 5 oder morgens schlimmer \u2192 reduzieren",
-      period: "je \xDCbung",
-      recommendation: "0\u20132: weiter und langsam steigern \xB7 3\u20135: Belastung halten \xB7 > 5 oder am n\xE4chsten Morgen schlimmer: Last reduzieren (anpassen: weniger Last, anderer Winkel, langsameres Tempo), nicht komplett stoppen.",
-      reason: "Beim Schmerz-Monitoring-Modell erholten sich Sportler mit Achillessehnenbeschwerden genauso gut wie mit sechs Wochen Pause. Ausl\xF6sende \xDCbungen besser anpassen statt streichen.",
-      alternative: null,
-      display: "Training + Insights",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-50"
-      ],
-      masterclassRef: "Band 2, Teil VII Kap. 53 (S. 218)",
-      evidence: "mittel",
-      dataNote: "NEU: Schmerzwert je \xDCbung (eigenes Feld n\xF6tig)",
-      review: "ENTSCHEIDEN: Schmerz-Feld (0\u201310) je \xDCbung im Training einbauen? Grundsatz 4: nur Hinweis auf die Regel der Ultima Edition, keine Diagnose.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Verletzungen",
-      id: "TR-VE-003",
-      status: "freigegeben",
-      area: "Abkl\xE4rung",
-      condition: "Anhaltende Beschwerden",
-      metric: "Schmerz-Monitoring (TR-VE-002): Ruheschmerz bzw. keine Besserung",
-      threshold: "Ruheschmerz oder 6\u20138 Wochen ohne Besserung",
-      period: "laufend",
-      recommendation: "Hinweis: \xE4rztlich und physiotherapeutisch abkl\xE4ren lassen.",
-      reason: "Stufe 4 (dauerhafte Ruheschmerzen) bzw. 6\u20138 Wochen ohne Besserung: Abkl\xE4rung, um z. B. einen Teilriss auszuschlie\xDFen.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil VII Kap. 53 (S. 218); Kap. 54 (S. 221)",
-      evidence: "mittel",
-      dataNote: "NEU: Schmerzwert",
-      review: "Nur Hinweis, keine Diagnose (Grundsatz 4).",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Verletzungen",
-      id: "TR-VE-004",
-      status: "freigegeben",
-      area: "Belastungsspr\xFCnge",
-      condition: "Wochenvolumen eines Muskels springt stark an",
-      metric: "harte S\xE4tze je Muskel: Woche vs. Mittel der 3 Wochen davor",
-      threshold: "> +20 %",
-      period: "je Woche",
-      recommendation: "Belastung um h\xF6chstens 10\u201320 % pro Woche steigern \u2013 keine pl\xF6tzlichen Spr\xFCnge.",
-      reason: "Pl\xF6tzliche Belastungsspitzen erh\xF6hen das Verletzungsrisiko, eine gut aufgebaute hohe Grundbelastung sch\xFCtzt eher. (Die Kennzahl ACWR ist methodisch umstritten.)",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "alle",
-      exceptions: "R\xFCckkehr nach Pause (TR-PR-004)",
-      sourceIds: [
-        "Q-MC",
-        "Q-51",
-        "Q-52"
-      ],
-      masterclassRef: "Band 2, Teil VII Kap. 53 (S. 218)",
-      evidence: "gering",
-      dataNote: "vorhanden",
-      review: "Faustregel der Ultima Edition; App zeigt nur Hinweis.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-001",
-      status: "freigegeben",
-      area: "Seitheben",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Kein Wechsel zwischen Kabel- und Kurzhantel-Seitheben empfehlen.",
-      reason: "Beide brachten bei Trainierten gleiches Wachstum (+3\u20135 % in 8 Wochen).",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-14"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 44 (S. 146); Kap. 36 (S. 114)",
-      evidence: "hoch",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-002",
-      status: "freigegeben",
-      area: "Ges\xE4\xDF",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Glute Bridge nicht als Ersatz f\xFCr den Hip Thrust empfehlen.",
-      reason: "Kein Wachstumsvorteil belegt; halber Bewegungsweg, weniger Arbeit.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-15"
-      ],
-      masterclassRef: "Band 2, Teil V Kap. 44 (S. 146)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-003",
-      status: "freigegeben",
-      area: "Tempo",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Kein bestimmtes Tempo vorschreiben; nur warnen bei Wiederholungen \xFCber 10 s.",
-      reason: "0,5\u20138 s pro Wiederholung f\xFChren zu \xE4hnlichem Wachstum; Superslow (> 10 s) schneidet tendenziell schlechter ab.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-53"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 29 (S. 82\u201383)",
-      evidence: "hoch",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-004",
-      status: "freigegeben",
-      area: "Muskelkater / Pump",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Muskelkater und Pump nie als Erfolgsma\xDFstab verwenden.",
-      reason: "Mechanische Spannung ist der Haupttreiber; Schaden bremst anfangs sogar.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-54"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 24 (S. 48\u201349)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-005",
-      status: "freigegeben",
-      area: "Split",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Keinen Wechsel Split \u2194 Ganzk\xF6rper empfehlen, nur weil eine Form \u201Ebesser\u201C w\xE4re.",
-      reason: "Bei gleichem Wochenvolumen kein Unterschied (14 Studien).",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-43"
-      ],
-      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 233)",
-      evidence: "hoch",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-006",
-      status: "freigegeben",
-      area: "Deload",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Keine komplette Trainingspause als Deload empfehlen.",
-      reason: "Eine Woche Pause brachte keinen Vorteil, eher Kraftverlust.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-40"
-      ],
-      masterclassRef: "Band 2, Teil VIII Kap. 57 (S. 234)",
-      evidence: "hoch",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-007",
-      status: "freigegeben",
-      area: "Forced Reps",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Forced Reps nicht empfehlen.",
-      reason: "Nutzen nicht belegt, verl\xE4ngert die Erholung.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 28 (S. 78\u201379)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-008",
-      status: "freigegeben",
-      area: "Abf\xE4lschen",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Leichtes Abf\xE4lschen am Satzende nicht bem\xE4ngeln, aber nicht als Fortschritt werten.",
-      reason: "Schwung-Curls bauten gleich viel Muskel auf; messbare Progression braucht saubere Ausf\xFChrung.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-55"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 28 (S. 79)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-009",
-      status: "freigegeben",
-      area: "Dehnen",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Dehnen nicht zur Verletzungspr\xE4vention empfehlen.",
-      reason: "Dehnen ver\xE4nderte das Verletzungsrisiko nicht (\u22124 %); Krafttraining senkte es um 68 %.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-56"
-      ],
-      masterclassRef: "Band 2, Teil VI Kap. 49 (S. 195\u2013196)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-010",
-      status: "freigegeben",
-      area: "Cardio",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Cardio nicht streichen lassen, um Muskelaufbau zu sch\xFCtzen.",
-      reason: "Cardio bremst weder Wachstum noch Maximalkraft (43 Studien).",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-46"
-      ],
-      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 179)",
-      evidence: "hoch",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-011",
-      status: "freigegeben",
-      area: "Profi-Pl\xE4ne",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Keine Profi-Pl\xE4ne mit 20+ S\xE4tzen pro Muskel und Einheit empfehlen.",
-      reason: "Genetik und Pharmakologie wirken mit; 77 % der Wettkampf-Amateure gaben Steroidkonsum an.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-44"
-      ],
-      masterclassRef: "Band 2, Teil I Kap. 17 (S. 15\u201316)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-012",
-      status: "freigegeben",
-      area: "Hormone",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Keine Aussagen zu Hormonspitzen nach dem Training als Wachstumsfaktor.",
-      reason: "Kurzfristige Testosteron-/GH-Anstiege sagten kein Wachstum voraus.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-32"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 24 (S. 49); Kap. 25 (S. 58)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-013",
-      status: "freigegeben",
-      area: "Problemzonen",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Keine Bauch- oder Zonen\xFCbungen zum gezielten Fettabbau empfehlen; Ganzk\xF6rpertraining statt endloser Bauch\xFCbungen.",
-      reason: "Spot-Training brachte in 13 Studien (1.158 Personen) keinen lokalen Fettverlust; Problemzonen gehen zuletzt.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-73",
-        "Q-74"
-      ],
-      masterclassRef: "Band 3, Teil IV Kap. 81 (S. 137\u2013138)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-014",
-      status: "freigegeben",
-      area: "N\xFCchterncardio",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "N\xFCchterntraining nicht als Fettabbau-Vorteil empfehlen.",
-      reason: "Mehr Fettoxidation w\xE4hrend des Tages, aber laut Meta-Analyse kein Vorteil bei der Fettmasse.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-75",
-        "Q-76"
-      ],
-      masterclassRef: "Band 3, Teil IV Kap. 81 (S. 139)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-015",
-      status: "freigegeben",
-      area: "Fettverbrennungspuls",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Keinen \u201EFettverbrennungspuls\u201C (FATmax) als Ziel f\xFCr Fettabbau vorgeben.",
-      reason: "F\xFCr den Fettverlust z\xE4hlt der Gesamtverbrauch, nicht der Fettanteil an der verbrannten Energie.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-77"
-      ],
-      masterclassRef: "Band 3, Teil IV Kap. 81 (S. 139)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-016",
-      status: "freigegeben",
-      area: "Nachbrenneffekt",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "Keine Empfehlung mit dem Nachbrenneffekt begr\xFCnden.",
-      reason: "Der Nachbrenneffekt macht nur 6\u201315 % der Trainingskalorien aus.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-78"
-      ],
-      masterclassRef: "Band 3, Teil IV Kap. 85 (S. 165)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Keine Empfehlung",
-      id: "TR-NO-017",
-      status: "freigegeben",
-      area: "K\xE4lte",
-      condition: "Schutzregel \u2013 gilt immer",
-      metric: "\u2014",
-      threshold: "\u2014",
-      period: "\u2014",
-      recommendation: "K\xE4lte/Eisb\xE4der nicht als Fettabbau-Strategie empfehlen.",
-      reason: "K\xE4lte verbraucht meist nur 3\u201325 kcal pro Tag zus\xE4tzlich.",
-      alternative: null,
-      display: "alle",
-      appliesTo: "alle",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-79"
-      ],
-      masterclassRef: "Band 3, Teil IV Kap. 85 (S. 166)",
-      evidence: "mittel",
-      dataNote: "\u2014",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Fettabbau",
-      id: "TR-FA-001",
-      status: "freigegeben",
-      area: "gesamt",
-      condition: "Ziel Fettabbau, aber weniger als 2 Krafteinheiten pro Woche",
-      metric: "Krafttrainingseinheiten je Woche; Ziel/Phase aus dem Profil",
-      threshold: "< 2 je Woche",
-      period: "2 Wochen",
-      recommendation: "2\u20134 Krafteinheiten pro Woche beibehalten; Intensit\xE4t halten, Volumen bei Bedarf leicht senken.",
-      reason: "Krafttraining und Protein sind die wichtigsten Hebel f\xFCr die K\xF6rperzusammensetzung; je schlanker, desto gr\xF6\xDFer der Muskelanteil an jedem verlorenen Kilo. Ohne Training verloren 56 % der Studiengruppen 1,5\u20133 kg fettfreie Masse, mit Training nur 8 %.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "Ziel Fettabbau / Di\xE4t",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-62",
-        "Q-63"
-      ],
-      masterclassRef: "Band 2, Teil III Kap. 32 (S. 91\u201392)",
-      evidence: "hoch",
-      dataNote: "vorhanden; Ziel aus Profil",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Fettabbau",
-      id: "TR-FA-002",
-      status: "freigegeben",
-      area: "Alltag",
-      condition: "Schritte sinken in der Di\xE4t",
-      metric: "Schritte (Wochenmittel) vs. Mittel der 2 Wochen vor Di\xE4tbeginn",
-      threshold: "\u221215 % oder mehr",
-      period: "laufend in der Di\xE4t",
-      recommendation: "Schrittziel halten (z. B. 8.000\u201312.000 pro Tag) \u2013 Telefonate im Gehen, Treppe statt Aufzug, Rad statt Auto.",
-      reason: "Wenn Energie fehlt, sinkt die Alltagsbewegung unbemerkt. NEAT kann sich zwischen gleich gro\xDFen Menschen um bis zu ~2.000 kcal pro Tag unterscheiden; bei \xDCberf\xFCtterung entschied die Zunahme an Alltagsbewegung, wer Fett ansetzte.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "Ziel Fettabbau / Di\xE4t",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-64"
-      ],
-      masterclassRef: "Band 3, Teil IV Kap. 85 (S. 165\u2013166)",
-      evidence: "mittel",
-      dataNote: "vorhanden (Schritte/NEAT)",
-      review: "ENTSCHEIDEN: Schwelle \u201E\u221215 %",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Fettabbau",
-      id: "TR-FA-003",
-      status: "freigegeben",
-      area: "Cardio",
-      condition: "Ziel Fettabbau, mehr Cardio und gleichzeitig sinkende Kraftleistung",
-      metric: "Cardio-Minuten je Woche steigen UND Stagnation/Abfall in \u2265 3 Kraft\xFCbungen",
-      threshold: "4 Wochen",
-      period: "laufend",
-      recommendation: "Cardio nach Vorliebe (Dauer, Intervalle, Sportart) \u2013 aber so legen, dass das Krafttraining nicht leidet: Kraft zuerst bzw. \u2265 3 h Abstand; gelenkschonend Rad, Ruderger\xE4t oder Crosstrainer.",
-      reason: "F\xFCr den Fettverlust z\xE4hlen Gesamtverbrauch und Durchhalten: Zwei Meta-Analysen fanden keinen Unterschied zwischen Intervall- und Dauertraining, eine etwas mehr Fettverlust mit (Sprint-)Intervallen. Das Krafttraining sch\xFCtzt die Muskeln.",
-      alternative: "Intervalle sparen oft Zeit (Zeitvorteil umstritten).",
-      display: "Insights",
-      appliesTo: "Ziel Fettabbau / Di\xE4t",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-27",
-        "Q-65",
-        "Q-66"
-      ],
-      masterclassRef: "Band 2, Teil VI Kap. 47 (S. 179); Band 3, Teil IV Kap. 85 (S. 165)",
-      evidence: "mittel",
-      dataNote: "vorhanden",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Fettabbau",
-      id: "TR-FA-004",
-      status: "freigegeben",
-      area: "Schlaf",
-      condition: "In der Di\xE4t zu wenig Schlaf",
-      metric: "Schlafdauer (7-Tage-Mittel) w\xE4hrend Di\xE4tphase",
-      threshold: "< 7 h",
-      period: "laufend in der Di\xE4t",
-      recommendation: "Schlaf als festen Teil des Di\xE4tplans behandeln: 7\u20139 Stunden mit festen Zeiten.",
-      reason: "Bei gleichem Defizit verloren Menschen mit 5,5 statt 8,5 Stunden Zeit im Bett nur 0,6 statt 1,4 kg Fett, aber 2,4 statt 1,5 kg fettfreie Masse \u2013 und waren hungriger.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "Ziel Fettabbau / Di\xE4t",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-67",
-        "Q-68"
-      ],
-      masterclassRef: "Band 3, Teil IV Kap. 85 (S. 166)",
-      evidence: "mittel",
-      dataNote: "vorhanden (Schlaf)",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Fettabbau",
-      id: "TR-FA-005",
-      status: "freigegeben",
-      area: "Tempo",
-      condition: "Gewicht sinkt zu schnell",
-      metric: "Gewicht (Wochenmittel) \u2013 Ver\xE4nderung pro Woche",
-      threshold: "> 1 % pro Woche",
-      period: "2 Wochen in Folge",
-      recommendation: "Langsamer abnehmen: 0,5\u20131 % des K\xF6rpergewichts pro Woche, je schlanker desto langsamer (~0,5 %); Defizit etwa 300\u2013500 kcal.",
-      reason: "Wer 0,7 % statt 1,4 % pro Woche verlor, gewann bei gleichem Gewichtsverlust 2,1 % Magermasse, die schnellere Gruppe nichts.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "Ziel Fettabbau / Di\xE4t",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-69",
-        "Q-70"
-      ],
-      masterclassRef: "Band 3, Teil IV Kap. 89 (S. 187); Band 2, Teil III Kap. 32 (S. 92)",
-      evidence: "mittel",
-      dataNote: "vorhanden (K\xF6rpergewicht)",
-      review: "Grenzt an Ern\xE4hrung \u2013 nur Hinweis, keine Kalorienvorgabe der App.",
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Fettabbau",
-      id: "TR-FA-006",
-      status: "freigegeben",
-      area: "Stillstand",
-      condition: "Fortschritt in der Di\xE4t stockt",
-      metric: "Gewicht (Wochenmittel) unver\xE4ndert",
-      threshold: "2\u20133 Wochen",
-      period: "laufend in der Di\xE4t",
-      recommendation: "Zuerst pr\xFCfen: Ist die Alltagsbewegung gesunken? Wird mehr gegessen als notiert? Dann 100\u2013200 kcal weniger oder 2.000 Schritte mehr. Di\xE4tpause (1\u20132 Wochen Erhalt) nur, wenn Hunger und Motivation kippen.",
-      reason: "Der Spareffekt einer normalen Di\xE4t liegt bei rund 90 kcal pro Tag; Di\xE4tpausen brachten Kraftsportlern gleichen Fettverlust, aber weniger Hunger \u2013 kein Trick f\xFCr mehr Fettabbau.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "Ziel Fettabbau / Di\xE4t",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC",
-        "Q-71",
-        "Q-60",
-        "Q-72"
-      ],
-      masterclassRef: "Band 3, Teil IV Kap. 84 (S. 162\u2013163); Kap. 89 (S. 188)",
-      evidence: "mittel",
-      dataNote: "vorhanden (Gewicht, Schritte, Ern\xE4hrung)",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    },
-    {
-      group: "Fettabbau",
-      id: "TR-FA-007",
-      status: "freigegeben",
-      area: "Ausgangswerte",
-      condition: "Di\xE4t beginnt ohne Ausgangswerte",
-      metric: "Phase \u201EDi\xE4t\u201C neu; keine Taillenmessung, Fotos oder Kraftwerte in den 14 Tagen davor",
-      threshold: "\u2014",
-      period: "bei Di\xE4tbeginn",
-      recommendation: "Ausgangswerte festhalten: Gewicht als Wochenmittel, Taillenumfang, Fotos, Kraftwerte, Schritte.",
-      reason: "Kraft und K\xF6rperumf\xE4nge zeigen den Muskelerhalt; Waagen-Schwankungen sind oft Wasser und Glykogen.",
-      alternative: null,
-      display: "Insights",
-      appliesTo: "Ziel Fettabbau / Di\xE4t",
-      exceptions: null,
-      sourceIds: [
-        "Q-MC"
-      ],
-      masterclassRef: "Band 3, Teil IV Kap. 89 (S. 188); Kap. 87 (S. 174)",
-      evidence: "gering",
-      dataNote: "vorhanden (K\xF6rper, Check-ins, Training)",
-      review: null,
-      approvedOn: "2026-11-28",
-      note: null
-    }
-  ],
-  splits: [
-    {
-      name: "Ganzk\xF6rper",
-      id: "GK",
-      status: "freigegeben",
-      unitTypes: "jede Einheit: Brust/Schulter + R\xFCcken + Beine",
-      detection: "jede Einheit enth\xE4lt Druck-, Zug- und Beinmuster",
-      daysPerWeek: "2\u20135",
-      frequency: "2\u20135 \xD7 je Muskel",
-      classification: "gleichwertig zu Splits; ideal bei 3 Tagen und f\xFCr Einsteiger",
-      source: "Q-MC Kap. 16; Q-43",
-      review: null,
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "Oberk\xF6rper/Unterk\xF6rper",
-      id: "UL",
-      status: "freigegeben",
-      unitTypes: "Upper: Brust, R\xFCcken, Schulter, Arme \xB7 Lower: Beine, Ges\xE4\xDF, Waden",
-      detection: "Einheiten abwechselnd nur Oberk\xF6rper- bzw. nur Bein-/Ges\xE4\xDFmuster",
-      daysPerWeek: "4",
-      frequency: "2 \xD7",
-      classification: "gut f\xFCr Fortgeschrittene (Beispielplan B)",
-      source: "Q-MC Kap. 16",
-      review: null,
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "Push/Pull/Beine",
-      id: "PPL",
-      status: "freigegeben",
-      unitTypes: "Push: Brust, Schulter vorne/seitlich, Trizeps \xB7 Pull: R\xFCcken, hintere Schulter, Bizeps \xB7 Beine",
-      detection: "Druckmuster / Zugmuster / Beinmuster je Einheit getrennt",
-      daysPerWeek: "3 oder 6",
-      frequency: "1 \xD7 (3 Tage) bzw. 2 \xD7 (6 Tage)",
-      classification: "bei 3 Tagen nur 1 \xD7 je Muskel \u2192 Hinweis TR-FR-001",
-      source: "Q-MC Kap. 16",
-      review: null,
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "PPL + Oberk\xF6rper/Unterk\xF6rper",
-      id: "PPLUL",
-      status: "freigegeben",
-      unitTypes: "Push, Pull, Beine, Upper, Lower",
-      detection: "Folge aus PPL und UL innerhalb einer Woche",
-      daysPerWeek: "5",
-      frequency: "2 \xD7",
-      classification: "Beispielplan C der Ultima Edition",
-      source: "Q-MC Kap. 16 (S. 53)",
-      review: null,
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "Push/Pull/Beine + Ganzk\xF6rper",
-      id: "PPLGK",
-      status: "freigegeben",
-      unitTypes: "Push, Pull, Beine, Ganzk\xF6rper",
-      detection: "PPL-Folge + eine Ganzk\xF6rper-Einheit",
-      daysPerWeek: "4",
-      frequency: "2 \xD7",
-      classification: "Ultima-Edition-Vorschlag f\xFCr 4 Tage",
-      source: "Q-MC Kap. 16 (S. 51)",
-      review: null,
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "Oberk\xF6rper/Unterk\xF6rper/Ganzk\xF6rper",
-      id: "ULGK",
-      status: "freigegeben",
-      unitTypes: "Upper, Lower, Ganzk\xF6rper",
-      detection: "je eine UL-Einheit + eine GK-Einheit",
-      daysPerWeek: "3",
-      frequency: "2 \xD7",
-      classification: "Ultima-Edition-Vorschlag f\xFCr 3 Tage",
-      source: "Q-MC Kap. 16 (S. 51)",
-      review: null,
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "Torso/Limbs",
-      id: "TL",
-      status: "freigegeben",
-      unitTypes: "Torso: Brust, R\xFCcken, Schulter \xB7 Limbs: Arme + Beine",
-      detection: "Einheiten nur Rumpfmuskeln bzw. nur Arme + Beine",
-      daysPerWeek: "4",
-      frequency: "2 \xD7",
-      classification: "gleichwertig, wenn das Wochenvolumen stimmt",
-      source: "Q-MC Kap. 16 (Prinzip)",
-      review: "ENTSCHEIDEN: nicht in der Ultima Edition beschrieben \u2013 Erkennungsregel von Claude",
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "2er-Split (A/B)",
-      id: "S2",
-      status: "freigegeben",
-      unitTypes: "zwei verschiedene Einheitstypen im Wechsel",
-      detection: "genau 2 wiederkehrende Einheitstypen",
-      daysPerWeek: "2\u20134",
-      frequency: "1\u20132 \xD7",
-      classification: "Sammelbegriff; konkrete Form (UL, TL) hat Vorrang",
-      source: "Q-MC Kap. 16 (Prinzip)",
-      review: "Erkennung \xFCber wiederkehrende Einheitstypen (Muskelrubriken)",
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "3er-Split",
-      id: "S3",
-      status: "freigegeben",
-      unitTypes: "drei verschiedene Einheitstypen",
-      detection: "3 wiederkehrende Einheitstypen (z. B. PPL oder Brust/R\xFCcken/Beine)",
-      daysPerWeek: "3\u20136",
-      frequency: "1\u20132 \xD7",
-      classification: null,
-      source: "Q-MC Kap. 16 (Prinzip)",
-      review: "wie oben",
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "4er-Split",
-      id: "S4",
-      status: "freigegeben",
-      unitTypes: "vier verschiedene Einheitstypen",
-      detection: "4 wiederkehrende Einheitstypen",
-      daysPerWeek: "4\u20135",
-      frequency: "1 \xD7",
-      classification: "1 \xD7 je Muskel \u2192 Hinweis TR-FR-001 bei > 6 Wochens\xE4tzen",
-      source: "Q-MC Kap. 16 (Prinzip)",
-      review: "wie oben",
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "5er-Split / Bro-Split",
-      id: "S5",
-      status: "freigegeben",
-      unitTypes: "je Einheit eine Muskelgruppe: Brust, R\xFCcken, Schulter, Arme, Beine",
-      detection: "5 Einheitstypen mit je einer Hauptrubrik",
-      daysPerWeek: "5\u20136",
-      frequency: "1 \xD7",
-      classification: "typisch Wettkampf-Bodybuilder; hohes Volumen je Einheit \u2192 TR-PL-003",
-      source: "Q-MC Kap. 15; Q-44",
-      review: null,
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "PHUL",
-      id: "PHUL",
-      status: "freigegeben",
-      unitTypes: "Upper Power, Lower Power, Upper Hypertrophie, Lower Hypertrophie",
-      detection: "UL-Folge; je H\xE4lfte einmal schwer (\u2264 6 Wdh.) und einmal moderat (8\u201315 Wdh.)",
-      daysPerWeek: "4",
-      frequency: "2 \xD7",
-      classification: "Kraft + Muskelaufbau kombiniert; passt zu \u201EKraft \xF6fter \xFCben\u201C",
-      source: "Q-MC Kap. 9/16 (Prinzip)",
-      review: "ENTSCHEIDEN: nicht in der Ultima Edition beschrieben \u2013 Erkennungsregel von Claude",
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "PHAT",
-      id: "PHAT",
-      status: "freigegeben",
-      unitTypes: "Upper Power, Lower Power, R\xFCcken/Schulter Hypertrophie, Beine Hypertrophie, Brust/Arme Hypertrophie",
-      detection: "2 Power-Einheiten (\u2264 6 Wdh.) + 3 Hypertrophie-Einheiten (8\u201315 Wdh.)",
-      daysPerWeek: "5",
-      frequency: "2 \xD7",
-      classification: "Kraft + Muskelaufbau kombiniert",
-      source: "Q-MC Kap. 9/16 (Prinzip)",
-      review: "ENTSCHEIDEN: nicht in der Ultima Edition beschrieben \u2013 Erkennungsregel von Claude",
-      approvedOn: "2026-11-28"
-    }
-  ],
-  models: [
-    {
-      name: "High Intensity Training (allgemein)",
-      id: "HIT",
-      status: "freigegeben",
-      setsPerExercise: "1\u20132 Arbeitss\xE4tze je \xDCbung",
-      reps: "6\u201312",
-      intensity: "Fail und/oder RPE 8\u201310",
-      rests: "2\u20133 min",
-      frequency: "2\u20133 \xD7 je Muskel",
-      detection: "\u2265 70 % der Arbeitss\xE4tze Fail oder RPE 8\u201310 UND im Mittel \u2264 2 Arbeitss\xE4tze je \xDCbung",
-      recommendation: "1\u20132 harte Arbeitss\xE4tze je \xDCbung (TR-MO-001); Mindestdosis \u2265 4 Wochens\xE4tze je Muskel (TR-MO-002)",
-      classification: "sehr zeiteffizient, wenig Erm\xFCdung, f\xFCr Kraft nahezu optimal; f\xFCr maximales Wachstum nicht das Maximum",
-      source: "Q-MC Kap. 4; Q-19; Q-20",
-      review: "Festlegung des Nutzers 25.11.2026: Fail und/oder RPE 8\u201310, ideal 1\u20132 Arbeitss\xE4tze je \xDCbung",
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "HIT nach Mentzer (Heavy Duty)",
-      id: "HIT-M",
-      status: "freigegeben",
-      setsPerExercise: "1 Arbeitssatz je \xDCbung, wenige \xDCbungen",
-      reps: "6\u201310",
-      intensity: "bis Versagen, Intensit\xE4tstechniken",
-      rests: "lang",
-      frequency: "sehr niedrig (je Muskel alle 5\u20137+ Tage)",
-      detection: "HIT erkannt UND je Muskel \u2264 1 \xD7 pro Woche, \u2264 2 \xDCbungen je Muskel",
-      recommendation: "Mindestdosis pr\xFCfen (TR-MO-002); Forced Reps nicht empfehlen (TR-NO-007)",
-      classification: "in der Ultima Edition nicht eigens beschrieben; niedrige Frequenz ist bei gleichem Volumen kein Nachteil, das Volumen bleibt aber sehr niedrig",
-      source: "Q-58; Q-MC Kap. 4/9",
-      review: "ENTSCHEIDEN: Frequenwechsel auf 3 mal w\xF6chentlich empfehlen.",
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "HIT nach Yates (Blood & Guts)",
-      id: "HIT-Y",
-      status: "freigegeben",
-      setsPerExercise: "nach Aufw\xE4rms\xE4tzen 1 Arbeitssatz je \xDCbung, 3\u20134 \xDCbungen je Muskel",
-      reps: "6\u201310 (Beine mehr)",
-      intensity: "bis Versagen, teils Teilwdh./Forced Reps",
-      rests: "2\u20133 min",
-      frequency: "1 \xD7 je Muskel (4er-Split)",
-      detection: "HIT erkannt UND 4er-Split UND 3\u20134 \xDCbungen je Muskel",
-      recommendation: "Aufw\xE4rmen beibehalten (TR-AW-001); Forced Reps nicht empfehlen (TR-NO-007)",
-      classification: "in der Ultima Edition nicht eigens beschrieben",
-      source: "Q-59; Q-MC Kap. 4/12",
-      review: "ENTSCHEIDEN: Frequenwechsel auf 3 mal w\xF6chentlich empfehlen.",
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "Volumentraining",
-      id: "VOL",
-      status: "freigegeben",
-      setsPerExercise: "3\u20136 Arbeitss\xE4tze je \xDCbung",
-      reps: "6\u201315",
-      intensity: "RPE 7\u20139, selten Fail",
-      rests: "1,5\u20133 min",
-      frequency: "2 \xD7 je Muskel",
-      detection: "im Mittel \u2265 3 Arbeitss\xE4tze je \xDCbung, \xFCberwiegend RPE 7\u20139",
-      recommendation: "Wochenvolumen 10\u201320 (TR-VO-002/003); je Einheit \u2264 6\u201311 S\xE4tze je Muskel (TR-VO-004)",
-      classification: "mehr absolutes Wachstum mit abnehmendem Ertrag; mehr Zeit und Erm\xFCdung",
-      source: "Q-MC Kap. 4/9; Q-21",
-      review: null,
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "Krafttraining",
-      id: "KRAFT",
-      status: "freigegeben",
-      setsPerExercise: "3\u20135 Arbeitss\xE4tze bei Grund\xFCbungen",
-      reps: "1\u20136",
-      intensity: "RPE 7\u20139 (2\u20134 RIR)",
-      rests: "3\u20135 min",
-      frequency: "Haupt\xFCbung 2\u20133 \xD7 pro Woche",
-      detection: "Grund\xFCbungen \xFCberwiegend \u2264 6 Wdh., lange Pausen",
-      recommendation: "Kraft\xFCbung 2\u20133 \xD7 pro Woche (TR-FR-002); lange Pausen (TR-PA-001)",
-      classification: "Frequenz wirkt f\xFCr Kraft stark; Periodisierung macht etwas st\xE4rker (ES ~0,3)",
-      source: "Q-MC Kap. 3/9/16; Q-22",
-      review: null,
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "Kraftausdauer",
-      id: "KA",
-      status: "freigegeben",
-      setsPerExercise: "2\u20134 Arbeitss\xE4tze",
-      reps: "15\u201330",
-      intensity: "mittel bis hoch",
-      rests: "< 60\u201390 s",
-      frequency: "2\u20133 \xD7",
-      detection: "\xFCberwiegend \u2265 15 Wdh. UND kurze Pausen (Zeitstempel)",
-      recommendation: "Bei Ziel Muskelaufbau: TR-MO-003",
-      classification: "unter ~30 % 1RM ineffizient f\xFCr Wachstum; kurze Pausen kosten Wiederholungen",
-      source: "Q-MC Kap. 3/13; Q-33; Q-36",
-      review: null,
-      approvedOn: "2026-11-28"
-    },
-    {
-      name: "Bodybuilding-Split (Wettkampf)",
-      id: "BB",
-      status: "freigegeben",
-      setsPerExercise: "4\u20135 \xDCbungen je Muskel \xE0 3\u20136 S\xE4tze",
-      reps: "7\u201312",
-      intensity: "nah am Versagen",
-      rests: "1\u20132 min",
-      frequency: "1 \xD7 je Muskel, 5\u20136 Einheiten",
-      detection: "5er-Split UND > 11 S\xE4tze je Muskel und Einheit",
-      recommendation: "TR-PL-003",
-      classification: "weit \xFCber zeiteffizientem Volumen; Profi-Pl\xE4ne nicht \xFCbertragbar",
-      source: "Q-MC Kap. 15; Q-44",
-      review: null,
-      approvedOn: "2026-11-28"
-    }
-  ],
-  patterns: [
-    {
-      pattern: "row",
-      label: "Rudern",
-      mainMuscle: "Latissimus, mittlerer Trapez",
-      joints: "mehrgelenkig",
-      stretch: "teilweise",
-      variantGroup: "R\xFCcken: horizontal",
-      hint: "volle Streckung vorne",
-      correction: null
-    },
-    {
-      pattern: "pulldown",
-      label: "Latzug",
-      mainMuscle: "Latissimus",
-      joints: "mehrgelenkig",
-      stretch: "teilweise",
-      variantGroup: "R\xFCcken: vertikal",
-      hint: "oben ganz strecken",
-      correction: null
-    },
-    {
-      pattern: "press_flat",
-      label: "Brustpresse flach",
-      mainMuscle: "Brust (mittlerer Anteil)",
-      joints: "mehrgelenkig",
-      stretch: "teilweise",
-      variantGroup: "Brust: Druck",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "press_incline",
-      label: "Brustpresse schr\xE4g",
-      mainMuscle: "Brust (oberer Anteil)",
-      joints: "mehrgelenkig",
-      stretch: "teilweise",
-      variantGroup: "Brust: Druck",
-      hint: "etwa 30\xB0 (15\u201345\xB0)",
-      correction: null
-    },
-    {
-      pattern: "press_decline",
-      label: "Brustpresse negativ",
-      mainMuscle: "Brust (unterer Anteil)",
-      joints: "mehrgelenkig",
-      stretch: "teilweise",
-      variantGroup: "Brust: Druck",
-      hint: "\u201E\u221245\xB0 f\xFCr unten\u201C nicht belegt",
-      correction: null
-    },
-    {
-      pattern: "shoulder_press",
-      label: "Schulterdr\xFCcken",
-      mainMuscle: "vordere Schulter",
-      joints: "mehrgelenkig",
-      stretch: "nein",
-      variantGroup: "Schulter vorne",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "dip",
-      label: "Dips",
-      mainMuscle: "Brust (unten), Trizeps",
-      joints: "mehrgelenkig",
-      stretch: "teilweise",
-      variantGroup: "Trizeps: Grund",
-      hint: "kontrolliert umkehren",
-      correction: null
-    },
-    {
-      pattern: "fly",
-      label: "Butterfly",
-      mainMuscle: "Brust (oben + mitte)",
-      joints: "eingelenkig",
-      stretch: "ja",
-      variantGroup: "Brust: Fly",
-      hint: "tiefe Dehnung",
-      correction: null
-    },
-    {
-      pattern: "reverse_fly",
-      label: "Reverse Butterfly",
-      mainMuscle: "hintere Schulter",
-      joints: "eingelenkig",
-      stretch: "nein",
-      variantGroup: "Schulter hinten",
-      hint: "auch Face Pulls",
-      correction: null
-    },
-    {
-      pattern: "leg_press",
-      label: "Beinpresse",
-      mainMuscle: "Quadrizeps (Vasti), Ges\xE4\xDF, Adduktoren",
-      joints: "mehrgelenkig",
-      stretch: "teilweise",
-      variantGroup: "Quadrizeps: Grund",
-      hint: "Ges\xE4\xDF +15 %, Rectus femoris +1 %",
-      correction: null
-    },
-    {
-      pattern: "hack_squat",
-      label: "Hack-/Pendulum-Squat (auch Kniebeuge)",
-      mainMuscle: "Quadrizeps, Ges\xE4\xDF, Adduktoren",
-      joints: "mehrgelenkig",
-      stretch: "ja (tief)",
-      variantGroup: "Quadrizeps: Grund",
-      hint: "tief schl\xE4gt halb",
-      correction: null
-    },
-    {
-      pattern: "belt_squat",
-      label: "Belt Squat",
-      mainMuscle: "Quadrizeps, Ges\xE4\xDF",
-      joints: "mehrgelenkig",
-      stretch: "ja (tief)",
-      variantGroup: "Quadrizeps: Grund",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "leg_extension",
-      label: "Beinstrecker",
-      mainMuscle: "Quadrizeps inkl. Rectus femoris",
-      joints: "eingelenkig",
-      stretch: "ja (Lehne zur\xFCck)",
-      variantGroup: "Quadrizeps: Isolation",
-      hint: "Lehne ~40\xB0 H\xFCftwinkel",
-      correction: null
-    },
-    {
-      pattern: "leg_curl_seated",
-      label: "Beinbeuger sitzend",
-      mainMuscle: "Beinbeuger (alle K\xF6pfe)",
-      joints: "eingelenkig",
-      stretch: "ja",
-      variantGroup: "Beinbeuger: Kniebeugung",
-      hint: "Schl\xFCssel\xFCbung",
-      correction: null
-    },
-    {
-      pattern: "leg_curl_lying",
-      label: "Beinbeuger liegend/stehend (auch Nordic)",
-      mainMuscle: "Beinbeuger",
-      joints: "eingelenkig",
-      stretch: "nein (Nordic: exzentrisch lang)",
-      variantGroup: "Beinbeuger: Kniebeugung",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "adduction",
-      label: "Adduktion",
-      mainMuscle: "Adduktoren",
-      joints: "eingelenkig",
-      stretch: "teilweise",
-      variantGroup: "Adduktoren",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "abduction",
-      label: "Abduktion",
-      mainMuscle: "Gluteus medius/minimus",
-      joints: "eingelenkig",
-      stretch: "nein",
-      variantGroup: "Ges\xE4\xDF seitlich",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "glute_kick",
-      label: "Glute Kick",
-      mainMuscle: "Ges\xE4\xDF",
-      joints: "eingelenkig",
-      stretch: "teilweise",
-      variantGroup: "Ges\xE4\xDF: Isolation",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "hip_thrust",
-      label: "Hip Thrust (auch Glute Bridge)",
-      mainMuscle: "Ges\xE4\xDF",
-      joints: "eingelenkig (H\xFCfte)",
-      stretch: "nein",
-      variantGroup: "Ges\xE4\xDF: H\xFCftstreckung",
-      hint: "gleich viel Ges\xE4\xDF wie Kniebeuge",
-      correction: null
-    },
-    {
-      pattern: "reverse_hyper",
-      label: "Reverse Hyper",
-      mainMuscle: "Ges\xE4\xDF, unterer R\xFCcken",
-      joints: "eingelenkig",
-      stretch: "teilweise",
-      variantGroup: "H\xFCftstreckung",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "back_extension",
-      label: "R\xFCckenstrecker",
-      mainMuscle: "unterer R\xFCcken, Ges\xE4\xDF, Beinbeuger",
-      joints: "eingelenkig (H\xFCfte)",
-      stretch: "teilweise",
-      variantGroup: "H\xFCftstreckung",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "calf_standing",
-      label: "Wade stehend",
-      mainMuscle: "Gastrocnemius + Soleus",
-      joints: "eingelenkig",
-      stretch: "ja",
-      variantGroup: "Waden",
-      hint: "tief dehnen, kurz halten",
-      correction: null
-    },
-    {
-      pattern: "calf_seated",
-      label: "Wade sitzend",
-      mainMuscle: "Soleus",
-      joints: "eingelenkig",
-      stretch: "nein (Gastrocnemius verk\xFCrzt)",
-      variantGroup: "Waden",
-      hint: "nur erg\xE4nzend",
-      correction: null
-    },
-    {
-      pattern: "tibialis",
-      label: "Tibialis",
-      mainMuscle: "vorderer Schienbeinmuskel",
-      joints: "eingelenkig",
-      stretch: "teilweise",
-      variantGroup: "Tibialis",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "biceps_curl",
-      label: "Bizepscurl",
-      mainMuscle: "Bizeps",
-      joints: "eingelenkig",
-      stretch: "je nach Variante (Incline ja)",
-      variantGroup: "Bizeps",
-      hint: "Incline + Preacher kombinieren",
-      correction: null
-    },
-    {
-      pattern: "triceps",
-      label: "Trizeps (Pushdown)",
-      mainMuscle: "Trizeps",
-      joints: "eingelenkig",
-      stretch: "nein",
-      variantGroup: "Trizeps: neutral",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "triceps_overhead",
-      label: "Trizeps \xDCberkopf",
-      mainMuscle: "Trizeps (langer Kopf)",
-      joints: "eingelenkig",
-      stretch: "ja",
-      variantGroup: "Trizeps: \xFCber Kopf",
-      hint: "+40 % Wachstum gg\xFC. neutral",
-      correction: null
-    },
-    {
-      pattern: "forearm",
-      label: "Unterarm",
-      mainMuscle: "Unterarme",
-      joints: "eingelenkig",
-      stretch: "teilweise",
-      variantGroup: "Unterarm",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "crunch",
-      label: "Bauch/Crunch",
-      mainMuscle: "Bauch",
-      joints: "eingelenkig",
-      stretch: "teilweise",
-      variantGroup: "Rumpf",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "rotation",
-      label: "Rotation",
-      mainMuscle: "schr\xE4ge Bauchmuskeln",
-      joints: "eingelenkig",
-      stretch: "teilweise",
-      variantGroup: "Rumpf",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "lateral_raise",
-      label: "Seitheben",
-      mainMuscle: "seitliche Schulter",
-      joints: "eingelenkig",
-      stretch: "nein",
-      variantGroup: "Schulter seitlich",
-      hint: "Kabel = Kurzhantel",
-      correction: null
-    },
-    {
-      pattern: "pullover",
-      label: "\xDCberzug",
-      mainMuscle: "Latissimus",
-      joints: "eingelenkig",
-      stretch: "ja",
-      variantGroup: "R\xFCcken: Schulterextension",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "shrug",
-      label: "Shrug",
-      mainMuscle: "oberer Trapez",
-      joints: "eingelenkig",
-      stretch: "teilweise",
-      variantGroup: "Trapez oben",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "hip_flexion",
-      label: "H\xFCftbeugen",
-      mainMuscle: "H\xFCftbeuger",
-      joints: "eingelenkig",
-      stretch: "teilweise",
-      variantGroup: "H\xFCftbeuger",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "deadlift",
-      label: "Kreuzheben (auch Rum\xE4nisch)",
-      mainMuscle: "Beinbeuger, Ges\xE4\xDF, unterer R\xFCcken",
-      joints: "mehrgelenkig",
-      stretch: "ja (Rum\xE4nisch)",
-      variantGroup: "Beinbeuger: H\xFCftstreckung",
-      hint: "zweite Beinbeuger-\xDCbung",
-      correction: null
-    },
-    {
-      pattern: "sissy_squat",
-      label: "Sissy Squat",
-      mainMuscle: "Quadrizeps inkl. Rectus femoris",
-      joints: "mehrgelenkig",
-      stretch: "ja",
-      variantGroup: "Quadrizeps: Isolation",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "rotator_cuff",
-      label: "Rotatorenmanschette",
-      mainMuscle: "Rotatorenmanschette",
-      joints: "eingelenkig",
-      stretch: "teilweise",
-      variantGroup: "Schulter-Stabilit\xE4t",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "neck",
-      label: "Nacken",
-      mainMuscle: "Nackenmuskulatur",
-      joints: "eingelenkig",
-      stretch: "teilweise",
-      variantGroup: "Nacken",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "step_up",
-      label: "Step-up (auch Ausfallschritt, Bulgarian)",
-      mainMuscle: "Ges\xE4\xDF, Quadrizeps",
-      joints: "mehrgelenkig",
-      stretch: "ja (Bulgarian)",
-      variantGroup: "Ges\xE4\xDF/Quadrizeps",
-      hint: null,
-      correction: null
-    },
-    {
-      pattern: "upright_row",
-      label: "Aufrechtes Rudern",
-      mainMuscle: "seitliche Schulter, Trapez",
-      joints: "mehrgelenkig",
-      stretch: "nein",
-      variantGroup: "Schulter seitlich",
-      hint: null,
-      correction: null
-    }
-  ],
-  profile: [
-    {
-      field: "Trainingserfahrung",
-      kind: "Auswahl",
-      options: "Einsteiger (< 1 Jahr) \xB7 Fortgeschritten (1\u20133 Jahre) \xB7 Erfahren (> 3 Jahre)",
-      example: "Erfahren",
-      usedFor: "Volumen-Startwert (6\u201310 vs. 10\u201320), Progressionstempo",
-      origin: "vom Nutzer gew\xFCnscht",
-      value: "Einsteiger (< 1 Jahr) \xB7 Fortgeschritten (1\u20133 Jahre) \xB7 Erfahren (> 3 Jahre)"
-    },
-    {
-      field: "Tage pro Woche (geplant)",
-      kind: "Zahl",
-      options: "1\u20137",
-      example: "4",
-      usedFor: "Split-Vorschlag (TR-PL-002), Frequenz",
-      origin: "vom Nutzer gew\xFCnscht",
-      value: "Oberk\xF6rper/Unterk\xF6rper, Torso Limbs, Ganzk\xF6rper und Push Pull Legs vorrangig Empfehlen"
-    },
-    {
-      field: "Zeit pro Einheit (geplant)",
-      kind: "Minuten",
-      options: "20\u2013180",
-      example: "75",
-      usedFor: "Zeitsparen (TR-PA-004), Satzzahl je Einheit",
-      origin: "vom Nutzer gew\xFCnscht",
-      value: "Jeder Satz sollte ca 1 Minute ben\xF6tigen (Bilateral) und Unilateral 2-3 Minuten. Bei einer Pausenzeit von 3 Minuten pro Satz. 80-90 Minuten Trainingsdauer reichen vollkommen aus um ein effizientes Training zu gestalten."
-    },
-    {
-      field: "Schwachstellen / Priorit\xE4ten",
-      kind: "Muskelauswahl mit Stufe",
-      options: "je Muskel: hoch \xB7 normal \xB7 niedrig",
-      example: "Beinbeuger hoch, Waden hoch",
-      usedFor: "Schwerpunktmuskeln (TR-VO-003/005), Reihenfolge der Empfehlungen",
-      origin: "vom Nutzer gew\xFCnscht",
-      value: "Erst die gro\xDFen Muskelanteile dann ins Detail zu den kleinen. Erst der Lattisimus dann die hintere Schulter \u2026"
-    },
-    {
-      field: "Ausgeschlossene \xDCbungen",
-      kind: "\xDCbungs-/Maschinenauswahl + Grund",
-      options: "nicht m\xF6glich \xB7 nicht gew\xFCnscht",
-      example: "Kniebeuge mit Langhantel \u2013 nicht gew\xFCnscht",
-      usedFor: "werden nie empfohlen (TR-VE-001)",
-      origin: "vom Nutzer gew\xFCnscht",
-      value: "nicht gew\xFCnschte \xDCbungen werden nicht empfohlen."
-    },
-    {
-      field: "Verletzungen / Einschr\xE4nkungen",
-      kind: "K\xF6rperregion + Text + seit/bis",
-      options: "Schulter, Ellbogen, Handgelenk, R\xFCcken, H\xFCfte, Knie, Sprunggelenk \u2026",
-      example: "Knie links seit 10/2026",
-      usedFor: "\xDCbungen mit dieser Region werden nicht empfohlen bzw. angepasst (TR-VE-001)",
-      origin: "vom Nutzer gew\xFCnscht",
-      value: "Nach 4 Wochen leichtes Volumentraining empfehlen wenn Schmerzen nicht mehr erw\xE4hnt werden"
-    },
-    {
-      field: "Gym / Ger\xE4te",
-      kind: "aus \u201EMeine Gyms\u201C",
-      options: "aktives Gym",
-      example: "dasGym Wien",
-      usedFor: "Empfehlungen nur mit Ger\xE4ten, die es im Gym gibt",
-      origin: "vorhanden",
-      value: "Empfehlungen nur mit Ger\xE4ten, die es im Gym gibt wenn eines angelegt und aktiv ist."
-    },
-    {
-      field: "Ziel",
-      kind: "Auswahl",
-      options: "Muskelaufbau \xB7 Kraft \xB7 Fettabbau \xB7 Gesundheit/Fitness \xB7 Kraftausdauer",
-      example: "Muskelaufbau",
-      usedFor: "Volumen- und Wiederholungsregeln (TR-VO-002, TR-WH-002, TR-FR-002, TR-MO-003, TR-FA-*)",
-      origin: "ENTSCHEIDEN: Vorschlag von Claude",
-      value: "Vorschlag von Claude"
-    },
-    {
-      field: "Phase",
-      kind: "Auswahl",
-      options: "Aufbau \xB7 Erhalt \xB7 Di\xE4t (oder aus der Energiebilanz)",
-      example: "Aufbau",
-      usedFor: "Volumen in der Di\xE4t (TR-VO-006), Fettabbau-Regeln (TR-FA-*)",
-      origin: "ENTSCHEIDEN: Vorschlag von Claude",
-      value: "Vorschlag von Claude"
-    },
-    {
-      field: "Vorerm\xFCdung erlaubt",
-      kind: "Ja/Nein",
-      options: null,
-      example: "Nein",
-      usedFor: "schaltet TR-PL-001 ab",
-      origin: "ENTSCHEIDEN: Vorschlag von Claude",
-      value: "Vorerm\xFCdung ist m\xF6glich. Ja"
-    }
-  ],
-  timestamps: [
-    {
-      id: "ZS-01",
-      topic: "Wann",
-      rule: "Beim Abhaken eines Satzes (\u201EDone\u201C) im laufenden Training wird ein interner Zeitstempel (UTC, Millisekunden) gespeichert; er wird nicht angezeigt.",
-      decidedBy: "Nutzer 25.11.2026"
-    },
-    {
-      id: "ZS-02",
-      topic: "Erneutes Abhaken",
-      rule: "Wird ein Satz abgew\xE4hlt und wieder abgehakt, bleibt die alte (erste) Uhrzeit.",
-      decidedBy: "Nutzer 25.11.2026"
-    },
-    {
-      id: "ZS-03",
-      topic: "Nachtr\xE4gliches Erfassen",
-      rule: "Bei nachtr\xE4glich erfassten oder bearbeiteten Einheiten wird kein Zeitstempel gesetzt.",
-      decidedBy: "Nutzer 25.11.2026"
-    },
-    {
-      id: "ZS-04",
-      topic: "Unplausibel",
-      rule: "Werden drei oder mehr S\xE4tze bzw. \xDCbungen innerhalb einer Minute abgehakt, z\xE4hlen diese Zeitstempel nicht f\xFCr Auswertungen (bleiben aber gespeichert).",
-      decidedBy: "Nutzer 25.11.2026"
-    },
-    {
-      id: "ZS-05",
-      topic: "PC und APP",
-      rule: "Gilt gleich am PC und am Handy; der Zeitstempel wird exportiert und abgeglichen.",
-      decidedBy: "Grundregel APP = PC"
-    },
-    {
-      id: "ZS-06",
-      topic: "Auswertungen",
-      rule: "Pausen (TR-PA-*), Dauer je \xDCbung und Einheit (TR-PA-004), Reihenfolge (TR-CA-002, TR-PL-001), Modell Kraftausdauer.",
-      decidedBy: "Claude"
-    }
-  ],
-  sources: [
-    {
-      id: "Q-MC",
-      type: "Ultima-Edition-Buch",
-      title: "iCoach.Me \u2013 Ultima Edition (Teil I Training, Teil IV Verletzungen & Regeneration)",
-      author: "iCoach.Me",
-      year: "2026",
-      journal: "474 Seiten, Stand 30.10.2026",
-      ref: "in der App: iCoach.me \u2192 Downloads",
-      note: null
-    },
-    {
-      id: "Q-01",
-      type: "Studie",
-      title: "Greater hamstrings muscle hypertrophy but similar damage protection after training at long versus short muscle lengths",
-      author: "Maeo S et al.",
-      year: "2021",
-      journal: "Med Sci Sports Exerc 53(4):825\u2013837",
-      ref: "PMID 33009197",
-      note: "Beinbeuger sitzend vs. liegend"
-    },
-    {
-      id: "Q-02",
-      type: "Studie",
-      title: "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position",
-      author: "Maeo S et al.",
-      year: "2023",
-      journal: "Eur J Sport Sci 23(7):1240\u20131250",
-      ref: "DOI 10.1080/17461391.2022.2100279",
-      note: "Trizeps \xFCber Kopf"
-    },
-    {
-      id: "Q-03",
-      type: "Studie",
-      title: "Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training",
-      author: "Kinoshita M, Maeo S et al.",
-      year: "2023",
-      journal: "Front Physiol 14:1272106",
-      ref: "DOI 10.3389/fphys.2023.1272106",
-      note: "Waden stehend vs. sitzend"
-    },
-    {
-      id: "Q-04",
-      type: "Studie",
-      title: "Greater gastrocnemius muscle hypertrophy after partial range of motion training performed at long muscle lengths",
-      author: "Kassiano W et al.",
-      year: "2023",
-      journal: "J Strength Cond Res 37(9):1746\u20131753",
-      ref: "PMID 37015016",
-      note: "Teilwiederholungen gedehnt"
-    },
-    {
-      id: "Q-05",
-      type: "Studie",
-      title: "Hypertrophic effects of single- versus multi-joint exercise: knee extension vs. leg press",
-      author: "Kinoshita M, Maeo S et al.",
-      year: "2026",
-      journal: "Med Sci Sports Exerc",
-      ref: "DOI 10.1249/MSS.0000000000003957",
-      note: "Beinstrecker vs. Beinpresse"
-    },
-    {
-      id: "Q-06",
-      type: "Studie",
-      title: "The effects of hip flexion angle on quadriceps femoris muscle hypertrophy in the leg extension exercise",
-      author: "Larsen S et al.",
-      year: "2025",
-      journal: "J Sports Sci",
-      ref: "PMID 39699974",
-      note: "Beinstrecker zur\xFCckgelehnt"
-    },
-    {
-      id: "Q-07",
-      type: "Studie",
-      title: "Effect of five bench inclinations on the EMG activity of the pectoralis major, anterior deltoid, and triceps brachii",
-      author: "Rodr\xEDguez-Ridao D et al.",
-      year: "2020",
-      journal: "Int J Environ Res Public Health 17(19):7339",
-      ref: "PMID 33049982",
-      note: "Schr\xE4gbank 30\xB0"
-    },
-    {
-      id: "Q-08",
-      type: "Studie",
-      title: "Effects of horizontal and incline bench press on neuromuscular adaptations in untrained young men",
-      author: "Chaves SFN et al.",
-      year: "2020",
-      journal: "Int J Exerc Sci 13(6):859\u2013872",
-      ref: "digitalcommons.wku.edu/ijes/vol13/iss6/12",
-      note: null
-    },
-    {
-      id: "Q-09",
-      type: "Studie",
-      title: "Pectoralis clavicular and sternocostal thicknesses increase similarly \u2026 pec deck",
-      author: "Pinto MD et al.",
-      year: "2025",
-      journal: "J Strength Cond Res 39(5):523\u2013530",
-      ref: "DOI 10.1519/JSC.0000000000005045",
-      note: "Butterfly"
-    },
-    {
-      id: "Q-10",
-      type: "Studie",
-      title: "Distinct muscle growth and strength adaptations after preacher and incline biceps curls",
-      author: "Kassiano W et al.",
-      year: "2025",
-      journal: "Int J Sports Med 46(5):334\u2013343",
-      ref: null,
-      note: null
-    },
-    {
-      id: "Q-11",
-      type: "Studie",
-      title: "Training in the initial range of motion promotes greater muscle adaptations than at final in the arm curl",
-      author: "Pedrosa GF et al.",
-      year: "2023",
-      journal: "Sports 11(2):39",
-      ref: "DOI 10.3390/sports11020039",
-      note: null
-    },
-    {
-      id: "Q-12",
-      type: "Studie",
-      title: "Hip thrust and back squat training elicit similar gluteus muscle hypertrophy",
-      author: "Plotkin DL et al.",
-      year: "2023",
-      journal: "Front Physiol 14:1279170",
-      ref: "PMID 37877099",
-      note: null
-    },
-    {
-      id: "Q-13",
-      type: "Studie",
-      title: "Effects of squat training with different depths on lower limb muscle volumes",
-      author: "Kubo K, Ikebukuro T, Yata H",
-      year: "2019",
-      journal: "Eur J Appl Physiol 119:1933\u20131942",
-      ref: "DOI 10.1007/s00421-019-04181-y",
-      note: "tiefe vs. halbe Kniebeuge"
-    },
-    {
-      id: "Q-14",
-      type: "Studie",
-      title: "Dumbbell versus cable lateral raises for lateral deltoid hypertrophy",
-      author: "Larsen S et al.",
-      year: "2025",
-      journal: "Front Physiol 16:1611468",
-      ref: "DOI 10.3389/fphys.2025.1611468",
-      note: null
-    },
-    {
-      id: "Q-15",
-      type: "Studie",
-      title: "Biomechanical differences between hip thrust and glute bridge for hip extensors",
-      author: "Zabaleta-Korta A, Fern\xE1ndez-Pe\xF1a E",
-      year: "2024",
-      journal: "Cultura, Ciencia y Deporte 19(59)",
-      ref: "DOI 10.12800/ccd.v19i59.2084",
-      note: null
-    },
-    {
-      id: "Q-16",
-      type: "Studie",
-      title: "Novel resistance training-specific RPE scale measuring repetitions in reserve",
-      author: "Zourdos MC et al.",
-      year: "2016",
-      journal: "J Strength Cond Res 30(1):267\u2013275",
-      ref: "PMID 26049792",
-      note: "RIR-Skala"
-    },
-    {
-      id: "Q-17",
-      type: "Studie",
-      title: "Multiscale hamstring muscle adaptations following 9 weeks of eccentric training",
-      author: "Andrews MH et al.",
-      year: "2025",
-      journal: "J Sport Health Sci 14:100996",
-      ref: "DOI 10.1016/j.jshs.2024.100996",
-      note: "Nordic Curls"
-    },
-    {
-      id: "Q-18",
-      type: "Meta-Analyse",
-      title: "Cardiorespiratory fitness as a quantitative predictor of all-cause mortality and cardiovascular events",
-      author: "Kodama S et al.",
-      year: "2009",
-      journal: "JAMA 301(19):2024\u20132035",
-      ref: "PMID 19454641",
-      note: "MET"
-    },
-    {
-      id: "Q-19",
-      type: "Meta-Analyse",
-      title: "Single vs. multiple sets of resistance exercise for muscle hypertrophy",
-      author: "Krieger JW",
-      year: "2010",
-      journal: "J Strength Cond Res 24(4):1150\u20131159",
-      ref: "PMID 20300012",
-      note: null
-    },
-    {
-      id: "Q-20",
-      type: "Meta-Analyse",
-      title: "Dose-response relationship between weekly resistance training volume and increases in muscle mass",
-      author: "Schoenfeld BJ, Ogborn D, Krieger JW",
-      year: "2017",
-      journal: "J Sports Sci 35(11):1073\u20131082",
-      ref: "PMID 27433992",
-      note: null
-    },
-    {
-      id: "Q-21",
-      type: "Meta-Analyse",
-      title: "The resistance training dose response: meta-regressions \u2026 weekly volume and frequency",
-      author: "Pelland JC et al.",
-      year: "2026",
-      journal: "Sports Med 56(2):481\u2013505",
-      ref: "DOI 10.1007/s40279-025-02344-w",
-      note: null
-    },
-    {
-      id: "Q-22",
-      type: "Positionspapier",
-      title: "ACSM Position Stand: Resistance training prescription \u2026 overview of reviews",
-      author: "Currier BS et al.",
-      year: "2026",
-      journal: "Med Sci Sports Exerc 58(4):851\u2013872",
-      ref: "DOI 10.1249/MSS.0000000000003897",
-      note: null
-    },
-    {
-      id: "Q-23",
-      type: "Studie",
-      title: "Resistance training volume enhances muscle hypertrophy but not strength in trained men",
-      author: "Schoenfeld BJ et al.",
-      year: "2019",
-      journal: "Med Sci Sports Exerc 51(1):94\u2013103",
-      ref: "PMID 30153194",
-      note: null
-    },
-    {
-      id: "Q-24",
-      type: "Preprint",
-      title: "Is there too much of a good thing? Meta-regressions of per-session volume",
-      author: "Remmert JF et al.",
-      year: "2025",
-      journal: "SportRxiv (nicht begutachtet)",
-      ref: "sportrxiv.org/index.php/server/preprint/view/537",
-      note: null
-    },
-    {
-      id: "Q-25",
-      type: "Studie",
-      title: "Resistance training volume does not influence lean mass preservation during energy restriction",
-      author: "Roth C et al.",
-      year: "2023",
-      journal: "Scand J Med Sci Sports 33(1):20\u201335",
-      ref: "DOI 10.1111/sms.14237",
-      note: null
-    },
-    {
-      id: "Q-26",
-      type: "Meta-Analyse",
-      title: "How many times per week should a muscle be trained to maximize muscle hypertrophy?",
-      author: "Schoenfeld BJ, Grgic J, Krieger J",
-      year: "2019",
-      journal: "J Sports Sci 37(11):1286\u20131295",
-      ref: "DOI 10.1080/02640414.2018.1555906",
-      note: null
-    },
-    {
-      id: "Q-27",
-      type: "Meta-Analyse",
-      title: "HIIT vs. moderate-intensity continuous training on body composition",
-      author: "Wewege M et al.",
-      year: "2017",
-      journal: "Obes Rev 18(6):635\u2013646",
-      ref: "PMID 28401638",
-      note: null
-    },
-    {
-      id: "Q-28",
-      type: "Meta-Analyse",
-      title: "Dose\u2013response relationship between proximity to failure, strength gain and hypertrophy",
-      author: "Robinson ZP et al.",
-      year: "2024",
-      journal: "Sports Med 54:2209\u20132231",
-      ref: null,
-      note: null
-    },
-    {
-      id: "Q-29",
-      type: "Meta-Analyse",
-      title: "Accuracy in predicting repetitions to task failure in resistance exercise",
-      author: "Halperin I et al.",
-      year: "2022",
-      journal: "Sports Med 52(2):377\u2013390",
-      ref: "PMID 34542869",
-      note: null
-    },
-    {
-      id: "Q-30",
-      type: "Studie",
-      title: "Similar muscle hypertrophy following eight weeks of training to failure or with RIR",
-      author: "Refalo MC et al.",
-      year: "2024",
-      journal: "J Sports Sci",
-      ref: "PMID 38393985",
-      note: null
-    },
-    {
-      id: "Q-31",
-      type: "Studie",
-      title: "Time course of recovery following resistance training leading or not to failure",
-      author: "Mor\xE1n-Navarro R et al.",
-      year: "2017",
-      journal: "Eur J Appl Physiol 117:2387\u20132399",
-      ref: "PMID 28965198",
-      note: null
-    },
-    {
-      id: "Q-32",
-      type: "Studie",
-      title: "Neither load nor systemic hormones determine resistance training-mediated hypertrophy",
-      author: "Morton RW et al.",
-      year: "2016",
-      journal: "J Appl Physiol 121(1):129\u2013138",
-      ref: "PMID 27174923",
-      note: null
-    },
-    {
-      id: "Q-33",
-      type: "Studie",
-      title: "Effects of different intensities of resistance training with equated volume load",
-      author: "Lasevicius T et al.",
-      year: "2018",
-      journal: "Eur J Sport Sci 18(6):772\u2013780",
-      ref: "PMID 29564973",
-      note: null
-    },
-    {
-      id: "Q-34",
-      type: "Studie",
-      title: "Longer interset rest periods enhance muscle strength and hypertrophy in resistance-trained men",
-      author: "Schoenfeld BJ et al.",
-      year: "2016",
-      journal: "J Strength Cond Res 30(7):1805\u20131812",
-      ref: "PMID 26605807",
-      note: null
-    },
-    {
-      id: "Q-35",
-      type: "Review",
-      title: "Effects of rest interval duration in resistance training on measures of muscular strength",
-      author: "Grgic J et al.",
-      year: "2018",
-      journal: "Sports Med 48(1):137\u2013151",
-      ref: "DOI 10.1007/s40279-017-0788-x",
-      note: null
-    },
-    {
-      id: "Q-36",
-      type: "Meta-Analyse",
-      title: "Give it a rest: Bayesian meta-analysis on inter-set rest interval duration and hypertrophy",
-      author: "Singer A et al.",
-      year: "2024",
-      journal: "Front Sports Act Living 6:1429789",
-      ref: "PMID 39205815",
-      note: null
-    },
-    {
-      id: "Q-37",
-      type: "Meta-Analyse",
-      title: "Muscular adaptations in drop set vs. traditional training",
-      author: "Coleman M et al.",
-      year: "2022",
-      journal: "Int J Strength Cond 2(1)",
-      ref: "DOI 10.47206/ijsc.v2i1.135",
-      note: null
-    },
-    {
-      id: "Q-38",
-      type: "Studie",
-      title: "Progressive overload without progressing load?",
-      author: "Plotkin D et al.",
-      year: "2022",
-      journal: "PeerJ 10:e14142",
-      ref: "PMID 36199287",
-      note: null
-    },
-    {
-      id: "Q-39",
-      type: "Positionspapier",
-      title: "Progression models in resistance training for healthy adults",
-      author: "American College of Sports Medicine",
-      year: "2009",
-      journal: "Med Sci Sports Exerc 41(3):687\u2013708",
-      ref: "PMID 19204579",
-      note: null
-    },
-    {
-      id: "Q-40",
-      type: "Studie",
-      title: "Gaining more from doing less? One-week deload period",
-      author: "Coleman M et al.",
-      year: "2024",
-      journal: "PeerJ 12:e16777",
-      ref: "PMID 38274324",
-      note: null
-    },
-    {
-      id: "Q-41",
-      type: "Konsens",
-      title: "Integrating deloading into strength and physique sports training programmes: Delphi consensus",
-      author: "Bell L et al.",
-      year: "2023",
-      journal: "Sports Med Open 9",
-      ref: "DOI 10.1186/s40798-023-00633-0",
-      note: null
-    },
-    {
-      id: "Q-42",
-      type: "Review",
-      title: "The effect of warm-up in resistance training and strength performance",
-      author: "Ribeiro B et al.",
-      year: "2021",
-      journal: "Motricidade 17(1):87\u201394",
-      ref: "DOI 10.6063/motricidade.21143",
-      note: null
-    },
-    {
-      id: "Q-43",
-      type: "Meta-Analyse",
-      title: "Efficacy of split versus full-body resistance training on strength and muscle growth",
-      author: "Ramos-Campo DJ et al.",
-      year: "2024",
-      journal: "J Strength Cond Res 38(7):1330\u20131340",
-      ref: "PMID 38595233",
-      note: null
-    },
-    {
-      id: "Q-44",
-      type: "Studie",
-      title: "Training practices and ergogenic aids used by male bodybuilders",
-      author: "Hackett DA, Johnson NA, Chow CM",
-      year: "2013",
-      journal: "J Strength Cond Res 27(6):1609\u20131617",
-      ref: "PMID 22990567",
-      note: null
-    },
-    {
-      id: "Q-45",
-      type: "Leitlinie",
-      title: "WHO 2020 guidelines on physical activity and sedentary behaviour",
-      author: "Bull FC et al.",
-      year: "2020",
-      journal: "Br J Sports Med 54(24):1451\u20131462",
-      ref: "PMID 33239350",
-      note: null
-    },
-    {
-      id: "Q-46",
-      type: "Meta-Analyse",
-      title: "Compatibility of concurrent aerobic and strength training for skeletal muscle size and function",
-      author: "Schumann M et al.",
-      year: "2022",
-      journal: "Sports Med 52:601\u2013612",
-      ref: "PMID 34757594",
-      note: null
-    },
-    {
-      id: "Q-47",
-      type: "Meta-Analyse",
-      title: "Effects of concurrent training sequence on VO2max and lower limb strength",
-      author: "Gao J, Yu L",
-      year: "2023",
-      journal: "Front Physiol 14:1072679",
-      ref: "DOI 10.3389/fphys.2023.1072679",
-      note: null
-    },
-    {
-      id: "Q-48",
-      type: "Meta-Analyse",
-      title: "Effectiveness of HIT and continuous endurance training for VO2max improvements",
-      author: "Milanovi\u0107 Z, Spori\u0161 G, Weston M",
-      year: "2015",
-      journal: "Sports Med 45(10):1469\u20131481",
-      ref: "DOI 10.1007/s40279-015-0365-0",
-      note: null
-    },
-    {
-      id: "Q-49",
-      type: "Meta-Analyse",
-      title: "Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts",
-      author: "Paluch AE et al.",
-      year: "2022",
-      journal: "Lancet Public Health 7(3):e219\u2013e228",
-      ref: "PMID 35258519",
-      note: null
-    },
-    {
-      id: "Q-50",
-      type: "Studie",
-      title: "Continued sports activity, using a pain-monitoring model, during rehabilitation in Achilles tendinopathy",
-      author: "Silbernagel KG et al.",
-      year: "2007",
-      journal: "Am J Sports Med 35(6):897\u2013906",
-      ref: "DOI 10.1177/0363546506298279",
-      note: null
-    },
-    {
-      id: "Q-51",
-      type: "Review",
-      title: "The training-injury prevention paradox",
-      author: "Gabbett TJ",
-      year: "2016",
-      journal: "Br J Sports Med 50(5):273\u2013280",
-      ref: "DOI 10.1136/bjsports-2015-095788",
-      note: null
-    },
-    {
-      id: "Q-52",
-      type: "Review",
-      title: "Acute:chronic workload ratio: conceptual issues and fundamental pitfalls",
-      author: "Impellizzeri FM et al.",
-      year: "2020",
-      journal: "Int J Sports Physiol Perform 15(6):907\u2013913",
-      ref: "DOI 10.1123/ijspp.2019-0864",
-      note: null
-    },
-    {
-      id: "Q-53",
-      type: "Meta-Analyse",
-      title: "Effect of repetition duration during resistance training on muscle hypertrophy",
-      author: "Schoenfeld BJ, Ogborn DI, Krieger JW",
-      year: "2015",
-      journal: "Sports Med 45(4):577\u2013585",
-      ref: "PMID 25601394",
-      note: null
-    },
-    {
-      id: "Q-54",
-      type: "Studie",
-      title: "Resistance training-induced changes in integrated myofibrillar protein synthesis \u2026",
-      author: "Damas F et al.",
-      year: "2016",
-      journal: "J Physiol 594(18):5209\u20135222",
-      ref: "PMID 27219125",
-      note: null
-    },
-    {
-      id: "Q-55",
-      type: "Studie",
-      title: "Do cheaters prosper? Externally supplied momentum during resistance training",
-      author: "Augustin F et al.",
-      year: "2025",
-      journal: "Int J Exerc Sci 18(3):329\u2013342",
-      ref: "digitalcommons.wku.edu/ijes/vol18/iss3/5",
-      note: null
-    },
-    {
-      id: "Q-56",
-      type: "Meta-Analyse",
-      title: "The effectiveness of exercise interventions to prevent sports injuries",
-      author: "Lauersen JB, Bertelsen DM, Andersen LB",
-      year: "2014",
-      journal: "Br J Sports Med 48(11):871\u2013877",
-      ref: "PMID 24100287",
-      note: null
-    },
-    {
-      id: "Q-57",
-      type: "Meta-Analyse",
-      title: "Muscle-strengthening activities are associated with lower risk and mortality in major NCDs",
-      author: "Momma H et al.",
-      year: "2022",
-      journal: "Br J Sports Med 56(13):755\u2013763",
-      ref: "DOI 10.1136/bjsports-2021-105061",
-      note: "Kraft + Ausdauer \u221240 %"
-    },
-    {
-      id: "Q-60",
-      type: "Meta-Analyse",
-      title: "Continuous versus intermittent dieting \u2026 ICECAP trial",
-      author: "Peos JJ et al.",
-      year: "2021",
-      journal: "Med Sci Sports Exerc 53(8):1685\u20131698",
-      ref: null,
-      note: "Di\xE4tpausen bei Kraftsportlern"
-    },
-    {
-      id: "Q-58",
-      type: "Buch",
-      title: "Heavy Duty",
-      author: "Mentzer M, Little J",
-      year: "1993",
-      journal: null,
-      ref: null,
-      note: "nicht Teil der Ultima Edition \u2013 bitte pr\xFCfen"
-    },
-    {
-      id: "Q-59",
-      type: "Buch / Video",
-      title: "Blood & Guts (Trainingssystem)",
-      author: "Yates D",
-      year: null,
-      journal: null,
-      ref: null,
-      note: "nicht Teil der Ultima Edition \u2013 genaue Quelle bitte erg\xE4nzen"
-    },
-    {
-      id: "Q-62",
-      type: "Studie",
-      title: "Higher compared with lower dietary protein during an energy deficit combined with intense exercise",
-      author: "Longland TM et al.",
-      year: "2016",
-      journal: "Am J Clin Nutr 103(3):738\u2013746",
-      ref: "PMID 26817506",
-      note: null
-    },
-    {
-      id: "Q-63",
-      type: "Review",
-      title: "Separate and combined effects of energy restriction and exercise on fat-free mass in middle-aged and older adults",
-      author: "Weinheimer EM, Sands LP, Campbell WW",
-      year: "2010",
-      journal: "Nutr Rev 68(7):375\u2013388",
-      ref: "PMID 20591106",
-      note: null
-    },
-    {
-      id: "Q-64",
-      type: "Studie",
-      title: "Role of nonexercise activity thermogenesis in resistance to fat gain in humans",
-      author: "Levine JA, Eberhardt NL, Jensen MD",
-      year: "1999",
-      journal: "Science 283(5399):212\u2013214",
-      ref: "PMID 9880251",
-      note: null
-    },
-    {
-      id: "Q-65",
-      type: "Meta-Analyse",
-      title: "Interval training versus moderate-intensity continuous training on body adiposity",
-      author: "Keating SE et al.",
-      year: "2017",
-      journal: "Obes Rev 18(8):943\u2013964",
-      ref: "PMID 28513103",
-      note: null
-    },
-    {
-      id: "Q-66",
-      type: "Meta-Analyse",
-      title: "Is interval training the magic bullet for fat loss?",
-      author: "Viana RB et al.",
-      year: "2019",
-      journal: "Br J Sports Med",
-      ref: null,
-      note: null
-    },
-    {
-      id: "Q-67",
-      type: "Studie",
-      title: "Insufficient sleep undermines dietary efforts to reduce adiposity",
-      author: "Nedeltcheva AV et al.",
-      year: "2010",
-      journal: "Ann Intern Med 153(7):435\u2013441",
-      ref: "PMID 20921542",
-      note: null
-    },
-    {
-      id: "Q-68",
-      type: "Studie",
-      title: "Influence of sleep restriction on weight loss outcomes associated with caloric restriction",
-      author: "Wang X et al.",
-      year: "2018",
-      journal: "Sleep 41(5):zsy027",
-      ref: "PMID 29438540",
-      note: null
-    },
-    {
-      id: "Q-69",
-      type: "Studie",
-      title: "Effect of two different weight-loss rates on body composition and strength in elite athletes",
-      author: "Garthe I et al.",
-      year: "2011",
-      journal: "Int J Sport Nutr Exerc Metab 21(2):97\u2013104",
-      ref: "PMID 21558571",
-      note: null
-    },
-    {
-      id: "Q-70",
-      type: "Review",
-      title: "Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation",
-      author: "Helms ER, Aragon AA, Fitschen PJ",
-      year: "2014",
-      journal: "J Int Soc Sports Nutr 11:20",
-      ref: "PMID 24864135",
-      note: null
-    },
-    {
-      id: "Q-71",
-      type: "Studie",
-      title: "Metabolic adaptation is an illusion, only present when participants are in negative energy balance",
-      author: "Martins C et al.",
-      year: "2020",
-      journal: "Am J Clin Nutr 112(5):1212\u20131218",
-      ref: null,
-      note: null
-    },
-    {
-      id: "Q-72",
-      type: "Studie",
-      title: "Intermittent energy restriction attenuates the loss of fat free mass in resistance trained individuals",
-      author: "Campbell BI et al.",
-      year: "2020",
-      journal: "J Funct Morphol Kinesiol 5(1):19",
-      ref: null,
-      note: "Refeeds"
-    },
-    {
-      id: "Q-73",
-      type: "Meta-Analyse",
-      title: "Exercise-induced localized fat reduction (spot reduction): systematic review with meta-analysis",
-      author: "Ramirez-Campillo R et al.",
-      year: "2022",
-      journal: "Hum Mov 23",
-      ref: null,
-      note: null
-    },
-    {
-      id: "Q-74",
-      type: "Studie",
-      title: "The effect of abdominal exercise on abdominal fat",
-      author: "Vispute SS et al.",
-      year: "2011",
-      journal: "J Strength Cond Res 25(9):2559\u20132564",
-      ref: "PMID 21804427",
-      note: null
-    },
-    {
-      id: "Q-75",
-      type: "Meta-Analyse",
-      title: "Effect of overnight fasted exercise on weight loss and body composition",
-      author: "Hackett D, Hagstrom AD",
-      year: "2017",
-      journal: "J Funct Morphol Kinesiol 2(4):43",
-      ref: null,
-      note: null
-    },
-    {
-      id: "Q-76",
-      type: "Studie",
-      title: "Body composition changes associated with fasted versus non-fasted aerobic exercise",
-      author: "Schoenfeld BJ et al.",
-      year: "2014",
-      journal: "J Int Soc Sports Nutr 11:54",
-      ref: "PMID 25429252",
-      note: null
-    },
-    {
-      id: "Q-77",
-      type: "Studie",
-      title: "Determination of the exercise intensity that elicits maximal fat oxidation",
-      author: "Achten J, Gleeson M, Jeukendrup AE",
-      year: "2002",
-      journal: "Med Sci Sports Exerc 34(1):92\u201397",
-      ref: null,
-      note: null
-    },
-    {
-      id: "Q-78",
-      type: "Review",
-      title: "Effects of exercise intensity and duration on the excess post-exercise oxygen consumption",
-      author: "LaForgia J, Withers RT, Gore CJ",
-      year: "2006",
-      journal: "J Sports Sci 24(12):1247\u20131264",
-      ref: "PMID 17101527",
-      note: null
-    },
-    {
-      id: "Q-79",
-      type: "Studie",
-      title: "15O PET measurement of blood flow and oxygen consumption in cold-activated human brown fat",
-      author: "Muzik O et al.",
-      year: "2013",
-      journal: "J Nucl Med 54(4):523\u2013531",
-      ref: "PMID 23362317",
-      note: null
-    }
-  ]
-};
-
-// src/domain/trainingCatalog.ts
-var TRAINING_CATALOG = trainingsregeln_default;
-var RULE_GROUPS = [
-  ...new Set(TRAINING_CATALOG.rules.map((r2) => r2.group))
-];
-var GUARD_GROUP = "Keine Empfehlung";
-var RULES4 = new Map(TRAINING_CATALOG.rules.map((r2) => [r2.id, r2]));
-var SOURCES2 = new Map(TRAINING_CATALOG.sources.map((s) => [s.id, s]));
-var SPLITS = new Map(TRAINING_CATALOG.splits.map((s) => [s.id, s]));
-var MODELS = new Map(TRAINING_CATALOG.models.map((m) => [m.id, m]));
-var isApproved = (x) => x.status === "freigegeben";
-function approvedRule(id6) {
-  const r2 = RULES4.get(id6);
-  return r2 && isApproved(r2) ? r2 : null;
-}
-function approvedSplit(id6) {
-  const s = SPLITS.get(id6);
-  return s && isApproved(s) ? s : null;
-}
-function approvedModel(id6) {
-  const m = MODELS.get(id6);
-  return m && isApproved(m) ? m : null;
-}
-var guardRules = () => TRAINING_CATALOG.rules.filter((r2) => r2.group === GUARD_GROUP && isApproved(r2));
-function ruleSources(rule) {
-  return rule.sourceIds.flatMap((id6) => {
-    const s = SOURCES2.get(id6);
-    return s ? [s] : [];
-  });
-}
-function sourceText(s) {
-  const head3 = [s.author, s.year ? `(${s.year})` : null].filter(Boolean).join(" ");
-  const tail = [s.title, s.journal, s.ref].filter(Boolean).join(". ");
-  return head3 ? `${head3}: ${tail}` : tail;
-}
-
 // src/domain/trainingProfile.ts
 var trainingProfile_exports = {};
 __export(trainingProfile_exports, {
@@ -62471,6 +62530,20 @@ function factorsOf(inp, nights, extra) {
         detail: "Tag mit eingenommener Gabe gegen Tage ohne"
       },
       (_n, eve) => hrt.has(eve)
+    );
+  }
+  if (extra.cyclePhase && extra.cyclePhase.size > 0) {
+    const ph = extra.cyclePhase;
+    add(
+      {
+        id: "luteal",
+        label: "Zweite Zyklush\xE4lfte",
+        detail: "Lutealphase (nach dem Eisprung) gegen Periode und Follikelphase; Tage um den Eisprung z\xE4hlen nicht"
+      },
+      (_n, eve) => {
+        const p = ph.get(eve);
+        return p === void 0 || p === "ovulatory" ? null : p === "luteal";
+      }
     );
   }
   return { factors, flags };
@@ -71399,6 +71472,9 @@ __export(microbiome_exports, {
   REGULAR_MIN_PLANTS: () => REGULAR_MIN_PLANTS,
   SPICE_POINTS: () => SPICE_POINTS,
   SPICE_POINT_KEY: () => SPICE_POINT_KEY,
+  TRIGGER_METHOD: () => TRIGGER_METHOD,
+  TRIGGER_MIN_DAYS: () => TRIGGER_MIN_DAYS,
+  TRIGGER_NOTABLE_PP: () => TRIGGER_NOTABLE_PP,
   WINDOW_DAYS: () => WINDOW_DAYS,
   analyzeDay: () => analyzeDay,
   analyzeFood: () => analyzeFood,
@@ -71406,9 +71482,11 @@ __export(microbiome_exports, {
   goodDigestion: () => goodDigestion,
   gutInputErrors: () => gutInputErrors,
   gutMonth: () => gutMonth,
+  gutTriggers: () => gutTriggers,
   gutWeek: () => gutWeek,
   heatLevel: () => heatLevel,
   ingredientsOf: () => ingredientsOf,
+  isComplaint: () => isComplaint,
   matchPlants: () => matchPlants,
   parseSpicePoint: () => parseSpicePoint,
   pointsText: () => pointsText,
@@ -73886,6 +73964,80 @@ function bristolIcon(type) {
     7: '<path d="M3 15c4-3 8 3 12 0s8 3 12 0 6 2 8 1v3H3z"/>'
   };
   return `<svg viewBox="0 0 38 22" width="38" height="22" fill="currentColor" aria-hidden="true">${shapes[type] ?? ""}</svg>`;
+}
+var TRIGGER_MIN_DAYS = 4;
+var TRIGGER_NOTABLE_PP = 20;
+var TRIGGER_METHOD = "Je Tag mit Eintrag im Verdauungstagebuch: Beschwerden (Bl\xE4hungen ab mittel, Schmerz, Drang oder Stuhlform 1\u20132 bzw. 6\u20137) gegen das Essen des Vortags. Verglichen wird der Anteil der Tage mit Beschwerden nach Tagen mit dem Merkmal gegen Tage ohne \u2013 je Gruppe mindestens 4 Tage, auff\xE4llig ab 20 Prozentpunkten. Beobachtung, keine Ursache.";
+function isComplaint(e) {
+  if (e.kind !== "digestion") return false;
+  return (e.bloating ?? 0) >= 2 || e.pain || e.urgency || e.bristol !== null && (e.bristol <= 2 || e.bristol >= 6);
+}
+function gutTriggers(days3, entries, spicePoint = DEFAULT_SPICE_POINT) {
+  const cache = /* @__PURE__ */ new Map();
+  const byDate3 = new Map(days3.map((d) => [d.date, analyzeDay(d, spicePoint, cache)]));
+  const foodsOf = new Map(
+    days3.map((d) => [d.date, new Set(d.items.filter((i) => i.amount > 0).map((i) => i.food.name))])
+  );
+  const logged = /* @__PURE__ */ new Map();
+  for (const e of entries) {
+    if (e.kind !== "digestion") continue;
+    logged.set(e.date, (logged.get(e.date) ?? false) || isComplaint(e));
+  }
+  const obs = [];
+  for (const [date, complaint] of logged) {
+    const prevDate = addDays7(date, -1);
+    const prev = byDate3.get(prevDate);
+    if (!prev?.hasFood) continue;
+    obs.push({ complaint, prev, foods: foodsOf.get(prevDate) ?? /* @__PURE__ */ new Set() });
+  }
+  const row2 = (key, label, has3) => {
+    const w = obs.filter(has3);
+    const wo = obs.filter((o) => !has3(o));
+    const wc = w.filter((o) => o.complaint).length;
+    const woc = wo.filter((o) => o.complaint).length;
+    const withPct = w.length ? wc / w.length * 100 : 0;
+    const withoutPct = wo.length ? woc / wo.length * 100 : 0;
+    const enough = w.length >= TRIGGER_MIN_DAYS && wo.length >= TRIGGER_MIN_DAYS;
+    return {
+      key,
+      label,
+      withDays: w.length,
+      withComplaints: wc,
+      withoutDays: wo.length,
+      withoutComplaints: woc,
+      withPct,
+      withoutPct,
+      notable: enough && withPct - withoutPct >= TRIGGER_NOTABLE_PP,
+      enough
+    };
+  };
+  const strip = (r2) => ({
+    key: r2.key,
+    label: r2.label,
+    withDays: r2.withDays,
+    withComplaints: r2.withComplaints,
+    withoutDays: r2.withoutDays,
+    withoutComplaints: r2.withoutComplaints,
+    withPct: r2.withPct,
+    withoutPct: r2.withoutPct,
+    notable: r2.notable
+  });
+  const factors = [
+    row2("alcohol", "Alkohol am Vortag", (o) => o.prev.alcohol),
+    row2("upf", "Stark Verarbeitetes am Vortag", (o) => o.prev.upf.length > 0),
+    row2("fiber-low", "Ballaststoffe unter 15 g", (o) => o.prev.fiberG < 15),
+    row2("fiber-high", "Ballaststoffe ab 30 g", (o) => o.prev.fiberG >= 30),
+    row2("fermented", "Fermentiertes am Vortag", (o) => o.prev.fermented.length > 0)
+  ].filter((r2) => r2.enough).map(strip);
+  const counts = /* @__PURE__ */ new Map();
+  for (const o of obs) for (const f of o.foods) counts.set(f, (counts.get(f) ?? 0) + 1);
+  const foods = [...counts].filter(([, n3]) => n3 >= TRIGGER_MIN_DAYS).map(([name]) => row2(`food:${name}`, name, (o) => o.foods.has(name))).filter((r2) => r2.enough && r2.withPct > r2.withoutPct).sort((a2, b) => b.withPct - b.withoutPct - (a2.withPct - a2.withoutPct)).slice(0, 5).map(strip);
+  return {
+    days: obs.length,
+    complaintDays: obs.filter((o) => o.complaint).length,
+    factors,
+    foods
+  };
 }
 
 // src/domain/restShift.ts

@@ -540,7 +540,9 @@ export function viewProgressTab() {
   if (!used.length) {
     return `<section class="card card--training"><div class="empty-state"><p><strong>Noch kein Verlauf</strong></p><p class="muted small">Sobald du eine Einheit mit Arbeitssätzen abgeschlossen hast, siehst du hier den Verlauf und deine Bestleistungen je Übung.</p></div></section>`;
   }
-  const selected = used.find((e) => e.id === S.trainProgEx) ?? used[0];
+  // Vorauswahl Leitübung (1.312.0, wie PC 1.0.374): meistgenutzte Grundübung
+  const lead = D.goalSuggestions.leadExercise(log, today());
+  const selected = used.find((e) => e.id === S.trainProgEx) ?? used.find((e) => e.id === lead?.id) ?? used[0];
   const elog = byExercise.get(selected.id) ?? [];
   const sessions = C().summarizeSessions(elog);
   const records = C().personalRecords(elog, selected.category);
@@ -550,6 +552,7 @@ export function viewProgressTab() {
   const metric = available.includes(S.trainProgMetric) ? S.trainProgMetric : available[0];
   const e1rm = new Map(D.trainingVolume.e1rmBySession(elog).map((p) => [p.workoutId, p.value]));
   const best1RM = isCardio ? null : D.trainingVolume.bestE1RM(elog);
+  const isolation = !isCardio && elog.length > 0 && !D.goalSuggestions.isCompound(elog[0]);
   const valueOf = (s) => ({ weight: s.maxWeightKg, e1rm: e1rm.get(s.workoutId) ?? null, volume: s.volumeKg, reps: s.totalReps, distance: s.totalDistanceM / 1000 })[metric];
   const chartData = sessions.map((s) => ({ date: s.date, value: valueOf(s) })).filter((p) => p.value !== null && p.value !== undefined);
   const overview = used.map((e) => {
@@ -568,7 +571,8 @@ export function viewProgressTab() {
       <p class="muted small card__note">Nur Arbeitssätze abgeschlossener Einheiten. Volumen = Wiederholungen × kg; Sätze ohne Zusatzgewicht zählen 0 kg. Einzige Schätzung ist das 1RM (Epley: Gewicht × (1 + Wdh. ÷ 30), nur aus Sätzen mit 1–12 Wiederholungen).</p>
       <h4>🏆 Bestleistungen</h4>
       ${records.length ? `<dl class="record-list">${records.map((r) => `<div class="record-list__item"><dt>${esc(r.label)}</dt><dd><strong>${esc(r.display)}</strong><span class="muted small"> am ${fmtDate(r.date)}</span></dd></div>`).join("")}</dl>` : `<p class="muted small">Noch keine Messwerte.</p>`}
-      ${best1RM ? `<p class="small">Geschätztes 1RM (Epley): <strong>${esc(C().formatKg(best1RM.value))}</strong><span class="muted"> aus ${esc(C().formatKg(best1RM.weightKg))} × ${best1RM.reps} am ${fmtDate(best1RM.date)}</span></p>` : ""}
+      ${best1RM && isolation ? `<p class="small muted">Isolationsübung bzw. Maschine ohne Grundmuster: Ein geschätztes 1RM sagt hier wenig aus – maßgeblich ist der beste Satz (Last × Wiederholungen) oben.</p>` : ""}
+      ${best1RM && !isolation ? `<p class="small">Geschätztes 1RM (Epley): <strong>${esc(C().formatKg(best1RM.value))}</strong><span class="muted"> aus ${esc(C().formatKg(best1RM.weightKg))} × ${best1RM.reps} am ${fmtDate(best1RM.date)}</span></p>` : ""}
       <h4>Einheiten</h4>
       <ul class="train-list">${[...sessions]
         .reverse()

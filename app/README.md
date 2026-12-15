@@ -4180,6 +4180,14 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.312.0 (15.12.2026): Prüfbericht Teil 3 (wie PC 1.0.374)
+
+- Insights → Einflussmatrix: Zeile „Zweite Zyklushälfte“ (nur mit sichtbarem Zyklus-Reiter).
+- Health → Mikrobiom: Karte „Mögliche Auslöser“ (Beschwerden gegen das Essen des Vortags).
+- Training → Fortschritt: Vorauswahl der Leitübung (meistgenutzte Grundübung), bei Isolationsübungen Hinweis statt
+  1RM; 1RM-Zielvorschlag aus der Leitübung. Wochenberichte vom PC zeigen den neuen Abschnitt „Genuss, Darm, Zyklus
+  und Anwendungen“.
+
 ## Version 1.311.0 (15.12.2026): Prüfbericht Teil 2 (wie PC 1.0.373)
 
 - Overview (volle Ansicht): „Heute in 3 Sätzen“ über den Karten; Arbeitssätze je Muskelgruppe nach den Gruppen der

@@ -12,7 +12,8 @@ import * as N from "./nutrition.js";
 import * as QM from "./quickmeal.js";
 import { CATALOG } from "./nutrientcatalog.js";
 import { buildDb, connMicro, today } from "./diary.js";
-import { hrtEntriesOf } from "./superdata.js";
+import { cycleDaysOf, hrtEntriesOf } from "./superdata.js";
+import * as PS from "./pcsettings.js";
 import { sectionHidden } from "./nav.js";
 
 let X = null; // { S, esc, machinesOf, focusIndex }
@@ -196,7 +197,19 @@ export function influenceCard(card, data, t = today()) {
       hrtDays = undefined;
     }
   }
-  const mx = M.influenceMatrix(data.input, hrtDays ? { hrtDays } : {});
+  // Zyklusphase als Einflussgröße (1.312.0, wie PC 1.0.374)
+  let cyclePhase = null;
+  try {
+    // wie cycle.cycleVisible (ohne Import von cycle.js): bei „weiblich“ im Profil, sonst nach Schalter
+    const prof = D.cycle.parseCycleProfile(PS.effective(S.catalog, S.pcsettings, D.cycle.CYCLE_PROFILE_KEY));
+    if (D.cycle.cycleTabVisible(buildDb().profile?.sex ?? null, prof)) {
+      const days = cycleDaysOf(S.catalog, S.super);
+      if (days.length) cyclePhase = D.cycle.phaseByDate(days, prof, D.trends.shiftDays(t, -(M.MATRIX.days + 1)), t);
+    }
+  } catch {
+    cyclePhase = null;
+  }
+  const mx = M.influenceMatrix(data.input, { ...(hrtDays ? { hrtDays } : {}), ...(cyclePhase ? { cyclePhase } : {}) });
   const rated = data.consent !== null;
   const out = (id) => mx.outcomes.find((o) => o.id === id);
   const fac = (id) => mx.factors.find((f) => f.id === id);

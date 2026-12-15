@@ -5332,3 +5332,8 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .today-three { grid-column: 1 / -1; }
 .today-three__list { margin: 6px 0 0; padding-left: 1.3rem; display: grid; gap: 4px; }
 .today-three__list > li::marker { color: var(--orange); font-weight: 700; }
+/* 1.312.0 (wie PC 1.0.374): mögliche Auslöser im Mikrobiom */
+.gut-trig li { display: grid; gap: 2px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.gut-trig li.is-notable strong { color: var(--orange-text); }
+.info-more { margin-top: 8px; }
+.info-more > summary { cursor: pointer; color: var(--muted); font-size: .86rem; }

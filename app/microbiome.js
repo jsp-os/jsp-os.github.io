@@ -320,7 +320,23 @@ export function microbiomeTabHtml() {
     ${tryCardHtml(week)}
     ${monthCardHtml(days, v.month, spice)}
     ${diaryCardHtml(entries, v.date)}
-    ${tableCardHtml(week, spice)}`;
+    ${tableCardHtml(week, spice)}
+    ${triggersCardHtml(days, entries, spice)}`;
+}
+
+/** Mögliche Auslöser (wie PC 1.0.374, `MicrobiomeTab.TriggersCard`) */
+function triggersCardHtml(days, entries, spice) {
+  const t = M().gutTriggers(days, entries, spice);
+  const rows = [...t.factors, ...t.foods];
+  const pct = (n, of) => (of ? `${n} von ${of} (${Math.round((n / of) * 100)} %)` : "–");
+  const body =
+    t.complaintDays === 0 || rows.length === 0
+      ? `<p class="muted">${t.days === 0 ? "Noch keine Tage mit Eintrag im Verdauungstagebuch und Essen am Vortag." : `Für einen Vergleich braucht es je Gruppe mindestens ${M().TRIGGER_MIN_DAYS} Tage – und Tage mit und ohne Beschwerden.`}</p>`
+      : `<ul class="plain-list gut-trig">${rows
+          .map((r) => `<li class="${r.notable ? "is-notable" : ""}"><strong>${esc(r.label)}</strong><span class="muted small">danach Beschwerden: ${pct(r.withComplaints, r.withDays)} · ohne: ${pct(r.withoutComplaints, r.withoutDays)}</span></li>`)
+          .join("")}</ul>`;
+  return `<section class="card"><h3>Mögliche Auslöser</h3><p class="muted small">${t.days} Tage mit Eintrag · ${t.complaintDays} mit Beschwerden</p>${body}
+    <details class="info-more"><summary>ⓘ So wird verglichen</summary><p class="small">${esc(M().TRIGGER_METHOD)}</p></details></section>`;
 }
 
 // ------------------------------------------------------------------ Aktionen
