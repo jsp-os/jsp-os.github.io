@@ -67,12 +67,12 @@ function parseInteger(input) {
 function formatForInput(value3) {
   return Number.isInteger(value3) ? String(value3) : formatNumber(value3, 1);
 }
-function formatDateShort(iso3) {
-  const m = ISO_DATE.exec(iso3);
-  return m ? `${m[3]}.${m[2]}.` : iso3;
+function formatDateShort(iso4) {
+  const m = ISO_DATE.exec(iso4);
+  return m ? `${m[3]}.${m[2]}.` : iso4;
 }
-function addDaysIso(iso3, days3) {
-  const date = parseIsoDate(iso3);
+function addDaysIso(iso4, days3) {
+  const date = parseIsoDate(iso4);
   date.setDate(date.getDate() + days3);
   return toIsoDate(date);
 }
@@ -105,11 +105,11 @@ var WEEKDAY_NAMES = [
   "Freitag",
   "Samstag"
 ];
-function weekdayName(iso3) {
-  return WEEKDAY_NAMES[parseIsoDate(iso3).getDay()] ?? "";
+function weekdayName(iso4) {
+  return WEEKDAY_NAMES[parseIsoDate(iso4).getDay()] ?? "";
 }
-function formatWeekdayDate(iso3) {
-  return `${weekdayName(iso3)}, ${formatDate(iso3)}`;
+function formatWeekdayDate(iso4) {
+  return `${weekdayName(iso4)}, ${formatDate(iso4)}`;
 }
 function formatSigned(value3, fractionDigits = 1) {
   if (!Number.isFinite(value3)) return "\u2013";
@@ -532,42 +532,42 @@ var MONTHS = [
   "Nov.",
   "Dez."
 ];
-function utcDay(iso3) {
-  const m = ISO.exec(iso3);
-  if (!m) throw new Error(`Ung\xFCltiges Datum: "${iso3}" (erwartet JJJJ-MM-TT)`);
+function utcDay(iso4) {
+  const m = ISO.exec(iso4);
+  if (!m) throw new Error(`Ung\xFCltiges Datum: "${iso4}" (erwartet JJJJ-MM-TT)`);
   const d = /* @__PURE__ */ new Date(0);
   d.setUTCFullYear(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   if (d.getUTCDate() !== Number(m[3]) || d.getUTCMonth() !== Number(m[2]) - 1) {
-    throw new Error(`Ung\xFCltiges Datum: "${iso3}"`);
+    throw new Error(`Ung\xFCltiges Datum: "${iso4}"`);
   }
   return d.getTime();
 }
 function isoFromUtc(t) {
   return new Date(t).toISOString().slice(0, 10);
 }
-function shiftDays(iso3, days3) {
-  return isoFromUtc(utcDay(iso3) + days3 * DAY_MS);
+function shiftDays(iso4, days3) {
+  return isoFromUtc(utcDay(iso4) + days3 * DAY_MS);
 }
 function daysBetween(from, to) {
   return Math.round((utcDay(to) - utcDay(from)) / DAY_MS) + 1;
 }
-function weekStart(iso3) {
-  const t = utcDay(iso3);
+function weekStart(iso4) {
+  const t = utcDay(iso4);
   const weekday3 = (new Date(t).getUTCDay() + 6) % 7;
   return isoFromUtc(t - weekday3 * DAY_MS);
 }
-function isoWeek(iso3) {
-  const monday = utcDay(weekStart(iso3));
+function isoWeek(iso4) {
+  const monday = utcDay(weekStart(iso4));
   const thursday = new Date(monday + 3 * DAY_MS);
   const year = thursday.getUTCFullYear();
   const jan1 = Date.UTC(year, 0, 1);
   const week = Math.floor((thursday.getTime() - jan1) / DAY_MS / 7) + 1;
   return { year, week };
 }
-function periodOf(iso3, period) {
+function periodOf(iso4, period) {
   if (period === "week") {
-    const start2 = weekStart(iso3);
-    const { year, week } = isoWeek(iso3);
+    const start2 = weekStart(iso4);
+    const { year, week } = isoWeek(iso4);
     return {
       key: `${year}-W${String(week).padStart(2, "0")}`,
       start: start2,
@@ -575,7 +575,7 @@ function periodOf(iso3, period) {
       label: `KW ${week}`
     };
   }
-  const [y, m] = iso3.split("-").map(Number);
+  const [y, m] = iso4.split("-").map(Number);
   const start = `${y}-${String(m).padStart(2, "0")}-01`;
   const end = isoFromUtc(Date.UTC(y, m, 0));
   return { key: start.slice(0, 7), start, end, label: `${MONTHS[m - 1]} ${y}` };
@@ -1828,21 +1828,21 @@ var WEEKDAY_SHORT = {
   7: "So"
 };
 var pad = (n3) => String(n3).padStart(2, "0");
-function isoWeekday(iso3) {
-  const [y, m, d] = iso3.split("-").map(Number);
+function isoWeekday(iso4) {
+  const [y, m, d] = iso4.split("-").map(Number);
   const day2 = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1)).getUTCDay();
   return day2 === 0 ? 7 : day2;
 }
-function germanDate(iso3) {
-  const [y, m, d] = iso3.split("-");
+function germanDate(iso4) {
+  const [y, m, d] = iso4.split("-");
   return `${d}.${m}.${y}`;
 }
 function daysBetween2(a2, b) {
-  const ms = (iso3) => {
-    const [y, m, d] = iso3.split("-").map(Number);
+  const ms2 = (iso4) => {
+    const [y, m, d] = iso4.split("-").map(Number);
     return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1);
   };
-  return Math.round((ms(b) - ms(a2)) / 864e5);
+  return Math.round((ms2(b) - ms2(a2)) / 864e5);
 }
 function describeSlot(slot) {
   const time2 = slot.time ? ` um ${slot.time} Uhr` : "";
@@ -1935,9 +1935,9 @@ var minuteOf = (t) => {
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
 var axis = (m, dayStart) => m < dayStart ? m + DAY : m;
-function localMinute(iso3) {
-  if (!iso3) return null;
-  const d = new Date(iso3);
+function localMinute(iso4) {
+  if (!iso4) return null;
+  const d = new Date(iso4);
   return Number.isNaN(d.getTime()) ? null : d.getHours() * 60 + d.getMinutes();
 }
 var INTENSE_WORDS = /hiit|intervall|interval|sprint|tempo|schwelle|threshold|hyrox|vo2|crossfit/i;
@@ -2319,8 +2319,8 @@ function changedSlots(slots, index, date, time2, scope) {
   list3[index] = { ...slot, time: time2 };
   return { slots: list3, skip: false };
 }
-var addDay = (iso3, n3) => {
-  const [y, m, d] = iso3.split("-").map(Number);
+var addDay = (iso4, n3) => {
+  const [y, m, d] = iso4.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + n3));
   return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
 };
@@ -4085,8 +4085,8 @@ function weeklyTotals(workouts, today, weeks) {
   for (let i = weeks - 1; i >= 0; i -= 1) {
     const [y, m, d] = current2.split("-").map(Number);
     const start = new Date(y ?? 1970, (m ?? 1) - 1, (d ?? 1) - i * 7);
-    const iso3 = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
-    result.push({ date: iso3, value: 0, workouts: 0 });
+    const iso4 = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
+    result.push({ date: iso4, value: 0, workouts: 0 });
   }
   for (const w of workouts) {
     const bucket = result.find((r2) => r2.date === weekStart2(w.date));
@@ -4284,7 +4284,7 @@ __export(stackReminder_exports, {
   stackDueOn: () => stackDueOn,
   stackReminderKey: () => stackReminderKey
 });
-var dayNo = (iso3) => Math.round(Date.UTC(+iso3.slice(0, 4), +iso3.slice(5, 7) - 1, +iso3.slice(8, 10)) / 864e5);
+var dayNo = (iso4) => Math.round(Date.UTC(+iso4.slice(0, 4), +iso4.slice(5, 7) - 1, +iso4.slice(8, 10)) / 864e5);
 function stackDueOn(s, date) {
   const every2 = s.everyDays ?? 1;
   if (every2 <= 1 || !s.startDate) return true;
@@ -4842,7 +4842,7 @@ function weeklyMuscleSets(log, exercises, today, count2 = 4) {
 
 // src/domain/backup.ts
 var EXPORT_REMINDER_DAYS = 7;
-var dayNumber = (iso3) => Date.UTC(+iso3.slice(0, 4), +iso3.slice(5, 7) - 1, +iso3.slice(8, 10)) / 864e5;
+var dayNumber = (iso4) => Date.UTC(+iso4.slice(0, 4), +iso4.slice(5, 7) - 1, +iso4.slice(8, 10)) / 864e5;
 function exportReminderState(r2, today) {
   const daysSince2 = r2.lastExportAt ? Math.max(0, Math.round(dayNumber(today) - dayNumber(r2.lastExportAt))) : null;
   const old = daysSince2 === null || daysSince2 >= EXPORT_REMINDER_DAYS;
@@ -15147,9 +15147,9 @@ var DEFAULT_DASHBOARD_RANGE = "90";
 var parseDashRange = (v) => DASHBOARD_RANGES.some((r2) => r2.value === v) ? v : DEFAULT_DASHBOARD_RANGE;
 var STALE_DAYS = 60;
 var dayMs = 864e5;
-var toDay = (iso3) => Date.UTC(Number(iso3.slice(0, 4)), Number(iso3.slice(5, 7)) - 1, Number(iso3.slice(8, 10)));
-function addDays(iso3, days3) {
-  return new Date(toDay(iso3) + days3 * dayMs).toISOString().slice(0, 10);
+var toDay = (iso4) => Date.UTC(Number(iso4.slice(0, 4)), Number(iso4.slice(5, 7)) - 1, Number(iso4.slice(8, 10)));
+function addDays(iso4, days3) {
+  return new Date(toDay(iso4) + days3 * dayMs).toISOString().slice(0, 10);
 }
 var rangeStart = (range, today) => range === "all" ? null : addDays(today, -(Number(range) - 1));
 var round = (v, decimals) => {
@@ -18406,8 +18406,8 @@ function caffeineSleepSplit(nights, context, contextFrom, from = LATE_CAFFEINE) 
   const difference = late.count >= MIN_GROUP && rest.count >= MIN_GROUP && late.meanMin !== null && rest.meanMin !== null ? late.meanMin - rest.meanMin : null;
   return { nights: out, late, rest, difference };
 }
-function shiftIso(iso3, days3) {
-  const d = new Date(Date.UTC(+iso3.slice(0, 4), +iso3.slice(5, 7) - 1, +iso3.slice(8, 10) + days3));
+function shiftIso(iso4, days3) {
+  const d = new Date(Date.UTC(+iso4.slice(0, 4), +iso4.slice(5, 7) - 1, +iso4.slice(8, 10) + days3));
   return d.toISOString().slice(0, 10);
 }
 function niceRange(values, step2, minSpan = step2) {
@@ -22280,8 +22280,8 @@ function summarize(entries) {
     total: Math.round(s.total * 1e3) / 1e3
   })).sort((a2, b) => a2.name.localeCompare(b.name, "de"));
 }
-function weekStart3(iso3) {
-  const [y, m, d] = iso3.split("-").map(Number);
+function weekStart3(iso4) {
+  const [y, m, d] = iso4.split("-").map(Number);
   const date = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1));
   const day2 = (date.getUTCDay() + 6) % 7;
   date.setUTCDate(date.getUTCDate() - day2);
@@ -22942,8 +22942,8 @@ function parseIntervalInput(text3) {
   }
   return { ok: true, days: days3 };
 }
-var shift = (iso3, days3) => {
-  const d = /* @__PURE__ */ new Date(`${iso3}T00:00:00Z`);
+var shift = (iso4, days3) => {
+  const d = /* @__PURE__ */ new Date(`${iso4}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days3);
   return d.toISOString().slice(0, 10);
 };
@@ -23002,7 +23002,7 @@ function alarmText(s) {
 }
 var HRT_ITEM_TITLE = "HRT";
 var HRT_PREVIEW_DAYS = 60;
-var dm = (iso3) => `${iso3.slice(8, 10)}.${iso3.slice(5, 7)}.`;
+var dm = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
 var every = (days3) => `alle ${days3} ${days3 === 1 ? "Tag" : "Tage"}`;
 function hrtDayItems(entries, intervals, days3, today) {
   const inRange9 = new Set(days3);
@@ -24347,8 +24347,8 @@ function parseSpiroText(text3) {
     }
     if (summary.date === void 0) {
       const d = /\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/.exec(line) ?? null;
-      const iso3 = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(line);
-      if (iso3) summary.date = `${iso3[1]}-${iso3[2]}-${iso3[3]}`;
+      const iso4 = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(line);
+      if (iso4) summary.date = `${iso4[1]}-${iso4[2]}-${iso4[3]}`;
       else if (d && /(test|datum|date|untersuchung)/.test(l))
         summary.date = `${d[3]}-${d[2].padStart(2, "0")}-${d[1].padStart(2, "0")}`;
     }
@@ -26104,8 +26104,8 @@ function parseDateCell(text3) {
   if (/^\d{5}(\.\d+)?$/.test(t)) {
     const serial = Number(t);
     if (serial < 2e4 || serial > 8e4) return null;
-    const ms = Math.round((serial - 25569) * 864e5);
-    const dt = new Date(ms);
+    const ms2 = Math.round((serial - 25569) * 864e5);
+    const dt = new Date(ms2);
     const date = `${dt.getUTCFullYear()}-${pad14(dt.getUTCMonth() + 1)}-${pad14(dt.getUTCDate())}`;
     const minutes5 = dt.getUTCHours() * 60 + dt.getUTCMinutes();
     return {
@@ -27497,8 +27497,8 @@ function hrtDueToday(entries, today) {
     (d) => d.next <= today && !takenToday.has(d.hormone.toLowerCase())
   );
 }
-function formatShort(iso3) {
-  return `${iso3.slice(8, 10)}.${iso3.slice(5, 7)}.`;
+function formatShort(iso4) {
+  return `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
 }
 
 // src/domain/checklistExport.ts
@@ -28978,6 +28978,512 @@ function magazinesFor(area, tab) {
   return ids.filter((id6) => MAGAZINES.some((m) => m.id === id6));
 }
 
+// src/domain/btmChallenge.ts
+var btmChallenge_exports = {};
+__export(btmChallenge_exports, {
+  BTM_CHALLENGE: () => BTM_CHALLENGE,
+  CHALLENGE_DAYS: () => CHALLENGE_DAYS,
+  CHALLENGE_TODO_TITLE: () => CHALLENGE_TODO_TITLE,
+  MOBILISATION_ITEM: () => MOBILISATION_ITEM,
+  TEST_TARGET: () => TEST_TARGET,
+  challengeBeforeAfter: () => challengeBeforeAfter,
+  challengeDay: () => challengeDay,
+  challengeTodo: () => challengeTodo,
+  changeWord: () => changeWord,
+  currentDay: () => currentDay,
+  dateOfDay: () => dateOfDay,
+  dayComplete: () => dayComplete,
+  dayItems: () => dayItems,
+  dayProgress: () => dayProgress,
+  daysBetween: () => daysBetween5,
+  isFinished: () => isFinished,
+  parseChallengeState: () => parseChallengeState,
+  pauseChallenge: () => pauseChallenge,
+  resumeChallenge: () => resumeChallenge,
+  setChallengeStart: () => setChallengeStart,
+  startChallenge: () => startChallenge,
+  tileLabel: () => tileLabel,
+  toggleDayItem: () => toggleDayItem
+});
+
+// src/data/btm-challenge.json
+var btm_challenge_default = {
+  id: "built-to-move-21",
+  name: "21-Tage-Built-to-Move-Challenge",
+  source: "Kelly Starrett, Juliet Starrett: Built to Move. riva Verlag, M\xFCnchen 2023 \u2013 eigene Zusammenfassung, nach Studienlage angepasst",
+  tagline: "Drei Wochen, zehn Vitalparameter: jeden Tag ein Test, einfache Alltagsaufgaben und 2\u20133 Mobilisationen. Am Ende alle Werte noch einmal \u2013 vorher und nachher.",
+  minutesPerDay: "10\u201320 min Mobilisation plus Alltag",
+  rules: [
+    "Mindestens eine Mobilisation pro Tag; 10 Minuten reichen.",
+    "W\xE4hrend jeder Mobilisation voll durchatmen k\xF6nnen \u2013 sonst Druck verringern.",
+    "Tests sind Bestandsaufnahmen, keine Noten.",
+    "Verpasste Tage einfach nachholen oder \xFCberspringen; die Challenge l\xE4uft weiter."
+  ],
+  changes: [
+    "Schritte als Zielband nach Alter statt fester 8.000\u201310.000 (Paluch 2022).",
+    "Atem anhalten nur als \xDCbungswert ohne Normtabelle.",
+    "Mund zukleben in der Nacht entf\xE4llt: kaum belegt und bei Schlafapnoe oder verstopfter Nase riskant; stattdessen Nasenatmung am Tag.",
+    "Tabata-Kniebeugen nur gesund, aufgew\xE4rmt und ohne Herz-Kreislauf-Beschwerden.",
+    "Sit-and-rise wird mit der App-Wertung (Brito, halbe Punkte) gemessen."
+  ],
+  days: [
+    {
+      day: 1,
+      week: 1,
+      test: "sitRise",
+      testLabel: "Sitting-Rising-Test",
+      tasks: [
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten)."
+      ],
+      mobilisations: [
+        "Schneidersitz am Boden",
+        "90/90-Sitz",
+        "Langsitz am Boden",
+        "Einbeiniger Langsitz",
+        "Beinbeuger-Smash im Sitzen",
+        "Beinbeuger-Lockout mit Band",
+        "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)",
+        "Erh\xF6hte Taube"
+      ],
+      extras: []
+    },
+    {
+      day: 2,
+      week: 1,
+      test: "breathHold",
+      testLabel: "Atem anhalten",
+      tasks: [
+        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "2 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Morgen-Atmung",
+        "Bauch-Smash mit gro\xDFem Ball",
+        "BWS-Smash mit Doppelball"
+      ],
+      extras: []
+    },
+    {
+      day: 3,
+      week: 1,
+      test: "couch",
+      testLabel: "Couchtest links und rechts",
+      tasks: [
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
+        "3 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Couch Stretch",
+        "Quadrizeps-Smash"
+      ],
+      extras: [
+        "H\xFCftstreckung isometrisch im Knien, im Stehen oder am Sofa"
+      ]
+    },
+    {
+      day: 4,
+      week: 1,
+      test: "steps3d",
+      testLabel: "Schritte z\xE4hlen (Schnitt 3 Tage)",
+      tasks: [
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband.",
+        "Gehe eine Weile barfu\xDF (sicherer Untergrund).",
+        "4 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Beinbeuger-Lockout mit Band",
+        "Couch Stretch",
+        "Erh\xF6hte Taube"
+      ],
+      extras: [
+        "Rucking"
+      ]
+    },
+    {
+      day: 5,
+      week: 1,
+      test: "shoulder",
+      testLabel: "Arme heben in Bauchlage + Schulterrotation (Gef\xFChl)",
+      tasks: [
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband.",
+        "Atme beim Gehen eine Weile nur durch die Nase.",
+        "5 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Wandst\xFCtz",
+        "Oberer R\xFCcken: Ball und Arm \xFCber Kopf",
+        "Hintere Schulter: Smash und Drehen"
+      ],
+      extras: [
+        "Wurm-Liegest\xFCtz \xFCben"
+      ]
+    },
+    {
+      day: 6,
+      week: 1,
+      test: "nutrition",
+      testLabel: "800 g Obst und Gem\xFCse + Protein z\xE4hlen",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
+        "6 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Beinbeuger-Smash im Sitzen",
+        "Quadrizeps-Smash"
+      ],
+      extras: [
+        "Barfu\xDF gehen oder Rucking"
+      ]
+    },
+    {
+      day: 7,
+      week: 1,
+      test: "squatLevel",
+      testLabel: "Kniebeugetest",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband \u2013 am besten mit drei kurzen Spazierg\xE4ngen nach dem Essen.",
+        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
+        "7 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Tiefe Hocke halten"
+      ],
+      extras: [
+        "Tabata-Kniebeugen (nur gesund und aufgew\xE4rmt)"
+      ]
+    },
+    {
+      day: 8,
+      week: 2,
+      test: "balance",
+      testLabel: "Einbeinstand Augen zu + Socke und Schuh",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband.",
+        "\xDCbe die Y-Balance.",
+        "8 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Waden-S\xE4ge mit dem Schienbein",
+        "Wadendehnung \xFCberkreuzt",
+        "F\xFC\xDFe l\xF6sen mit den H\xE4nden"
+      ],
+      extras: [
+        "Seilspringen oder Wippen auf den Ballen"
+      ]
+    },
+    {
+      day: 9,
+      week: 2,
+      test: "sittingHours",
+      testLabel: "Sitzstunden",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Arbeite insgesamt 30 Minuten im Stehen oder bewegt im Sitzen.",
+        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
+        "9 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Hintere Schulter: Smash und Drehen",
+        "BWS-Smash mit Doppelball"
+      ],
+      extras: [
+        "Rucking",
+        "Wurm-Liegest\xFCtz \xFCben"
+      ]
+    },
+    {
+      day: 10,
+      week: 2,
+      test: "sleep3n",
+      testLabel: "Schlafstunden (Schnitt 3 N\xE4chte)",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 40 Minuten im Stehen oder bewegt im Sitzen.",
+        "10 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Wandst\xFCtz",
+        "Bauch-Smash mit gro\xDFem Ball"
+      ],
+      extras: []
+    },
+    {
+      day: 11,
+      week: 2,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband \u2013 am besten mit drei kurzen Spazierg\xE4ngen nach dem Essen.",
+        "\xDCbe die Y-Balance.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 50 Minuten im Stehen oder bewegt im Sitzen.",
+        "11 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Beinbeuger-Smash im Sitzen",
+        "Beinbeuger-Lockout mit Band"
+      ],
+      extras: []
+    },
+    {
+      day: 12,
+      week: 2,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
+        "Ziehe Socken und Schuhe auf einem Bein an.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h im Stehen oder bewegt im Sitzen.",
+        "12 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)",
+        "Quadrizeps-Smash"
+      ],
+      extras: []
+    },
+    {
+      day: 13,
+      week: 2,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h 10 min im Stehen oder bewegt im Sitzen.",
+        "13 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Couch Stretch",
+        "Tiefe Hocke halten",
+        "Erh\xF6hte Taube"
+      ],
+      extras: []
+    },
+    {
+      day: 14,
+      week: 2,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
+        "\xDCbe die Y-Balance.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h 20 min im Stehen oder bewegt im Sitzen.",
+        "14 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Waden-S\xE4ge mit dem Schienbein",
+        "F\xFC\xDFe l\xF6sen mit den H\xE4nden",
+        "Wadendehnung \xFCberkreuzt"
+      ],
+      extras: [
+        "Tabata-Kniebeugen (nur gesund und aufgew\xE4rmt)"
+      ]
+    },
+    {
+      day: 15,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband.",
+        "Gehe eine Weile barfu\xDF (sicherer Untergrund).",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h 30 min im Stehen oder bewegt im Sitzen.",
+        "15 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Oberer R\xFCcken: Ball und Arm \xFCber Kopf",
+        "Wandst\xFCtz"
+      ],
+      extras: [
+        "Wurm-Liegest\xFCtz \xFCben"
+      ]
+    },
+    {
+      day: 16,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h 40 min im Stehen oder bewegt im Sitzen.",
+        "16 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)",
+        "H\xFCftstreckung isometrisch im Knien"
+      ],
+      extras: [
+        "Seilspringen oder Wippen auf den Ballen"
+      ]
+    },
+    {
+      day: 17,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband \u2013 am besten mit drei kurzen Spazierg\xE4ngen nach dem Essen.",
+        "\xDCbe die Y-Balance.",
+        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h 50 min im Stehen oder bewegt im Sitzen.",
+        "17 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Bauch-Smash mit gro\xDFem Ball",
+        "Quadrizeps-Smash"
+      ],
+      extras: []
+    },
+    {
+      day: 18,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Ziehe Socken und Schuhe auf einem Bein an.",
+        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 2 h im Stehen oder bewegt im Sitzen.",
+        "18 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Couch Stretch",
+        "Waden-S\xE4ge mit dem Schienbein"
+      ],
+      extras: []
+    },
+    {
+      day: 19,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 2 h 10 min im Stehen oder bewegt im Sitzen.",
+        "19 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Beinbeuger-Smash im Sitzen",
+        "Beinbeuger-Lockout mit Band",
+        "Tiefe Hocke halten"
+      ],
+      extras: []
+    },
+    {
+      day: 20,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 2 h 20 min im Stehen oder bewegt im Sitzen.",
+        "20 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Hintere Schulter: Smash und Drehen",
+        "BWS-Smash mit Doppelball",
+        "Oberer R\xFCcken: Ball und Arm \xFCber Kopf"
+      ],
+      extras: [
+        "Wurm-Liegest\xFCtz \xFCben"
+      ]
+    },
+    {
+      day: 21,
+      week: 3,
+      test: "retest",
+      testLabel: "Nachtest: alle zehn Werte wiederholen (Vorher-nachher)",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Atme beim Gehen eine Weile nur durch die Nase.",
+        "\xDCbe die Y-Balance.",
+        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 2 h 30 min im Stehen oder bewegt im Sitzen.",
+        "21 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Couch Stretch",
+        "Tiefe Hocke halten"
+      ],
+      extras: [
+        "Rucking",
+        "Tabata-Kniebeugen (nur gesund und aufgew\xE4rmt)"
+      ]
+    }
+  ]
+};
+
 // src/domain/builtToMove.ts
 var builtToMove_exports = {};
 __export(builtToMove_exports, {
@@ -29296,6 +29802,168 @@ function btmLine(test, series2) {
 }
 function btmTestOfMetric(metricId) {
   return BTM_TESTS.find((t) => t.metrics.includes(metricId)) ?? null;
+}
+
+// src/domain/btmChallenge.ts
+var BTM_CHALLENGE = btm_challenge_default;
+var CHALLENGE_DAYS = BTM_CHALLENGE.days.length;
+var CHALLENGE_TODO_TITLE = "Built to Move";
+var MOBILISATION_ITEM = "Mindestens eine Mobilisation (10 Minuten reichen)";
+var ISO3 = /^\d{4}-\d{2}-\d{2}$/;
+var DAY_MS3 = 864e5;
+var ms = (iso4) => Date.parse(`${iso4}T12:00:00Z`);
+var iso2 = (t) => new Date(t).toISOString().slice(0, 10);
+function daysBetween5(a2, b) {
+  return Math.round((ms(b) - ms(a2)) / DAY_MS3);
+}
+function challengeDay(n3) {
+  return BTM_CHALLENGE.days.find((d) => d.day === n3) ?? null;
+}
+var TILE_LABEL = {
+  sitRise: "Sitz-Aufsteh",
+  breathHold: "Atem",
+  couch: "Couchtest",
+  steps3d: "Schritte",
+  shoulder: "Schulter",
+  nutrition: "Ern\xE4hrung",
+  squatLevel: "Kniebeuge",
+  balance: "Balance",
+  sittingHours: "Sitzstunden",
+  sleep3n: "Schlaf",
+  retest: "Nachtest"
+};
+function tileLabel(d) {
+  return d.test && TILE_LABEL[d.test] || "\xDCben";
+}
+var TEST_TARGET = {
+  sitRise: { section: "body", tab: "entry", label: "Test eintragen" },
+  breathHold: { section: "body", tab: "entry", label: "Test eintragen" },
+  couch: { section: "body", tab: "entry", label: "Test eintragen" },
+  shoulder: { section: "body", tab: "entry", label: "Test eintragen" },
+  squatLevel: { section: "body", tab: "entry", label: "Test eintragen" },
+  balance: { section: "body", tab: "entry", label: "Test eintragen" },
+  sittingHours: { section: "body", tab: "entry", label: "Sitzstunden eintragen" },
+  retest: { section: "body", tab: "entry", label: "Werte eintragen" },
+  steps3d: { section: "training", tab: "neat", label: "Zu den Schritten" },
+  nutrition: { section: "nutrition", label: "Zur Ern\xE4hrung" },
+  sleep3n: { section: "sleep", label: "Zum Schlaf" }
+};
+function dayItems(d) {
+  const items = [];
+  if (d.testLabel) items.push(`Test: ${d.testLabel}`);
+  items.push(...d.tasks, MOBILISATION_ITEM);
+  return items;
+}
+function parseChallengeState(v) {
+  if (!v || typeof v !== "object") return null;
+  const o = v;
+  if (typeof o.start !== "string" || !ISO3.test(o.start)) return null;
+  const pausedAt = typeof o.pausedAt === "string" && ISO3.test(o.pausedAt) ? o.pausedAt : null;
+  const done = {};
+  if (o.done && typeof o.done === "object") {
+    for (const [k, list3] of Object.entries(o.done)) {
+      const d = challengeDay(Number(k));
+      if (!d || !Array.isArray(list3)) continue;
+      const max = dayItems(d).length;
+      const idx = [
+        ...new Set(list3.filter((x) => Number.isInteger(x) && x >= 0 && x < max))
+      ].sort((a2, b) => a2 - b);
+      if (idx.length) done[String(d.day)] = idx;
+    }
+  }
+  return { start: o.start, pausedAt, done };
+}
+function startChallenge(today) {
+  return { start: today, pausedAt: null, done: {} };
+}
+function setChallengeStart(s, start) {
+  return ISO3.test(start) ? { ...s, start } : s;
+}
+function currentDay(s, today) {
+  const ref2 = s.pausedAt ?? today;
+  return Math.max(1, daysBetween5(s.start, ref2) + 1);
+}
+function isFinished(s, today) {
+  return currentDay(s, today) > CHALLENGE_DAYS;
+}
+function pauseChallenge(s, today) {
+  return s.pausedAt ? s : { ...s, pausedAt: today };
+}
+function resumeChallenge(s, today) {
+  if (!s.pausedAt) return s;
+  const gap = Math.max(0, daysBetween5(s.pausedAt, today));
+  return { ...s, start: iso2(ms(s.start) + gap * DAY_MS3), pausedAt: null };
+}
+function toggleDayItem(s, day2, index) {
+  const d = challengeDay(day2);
+  if (!d || index < 0 || index >= dayItems(d).length) return s;
+  const cur = new Set(s.done[String(day2)] ?? []);
+  if (cur.has(index)) cur.delete(index);
+  else cur.add(index);
+  const done = { ...s.done };
+  if (cur.size) done[String(day2)] = [...cur].sort((a2, b) => a2 - b);
+  else delete done[String(day2)];
+  return { ...s, done };
+}
+function dayProgress(s, day2) {
+  const d = challengeDay(day2);
+  if (!d) return { done: 0, total: 0 };
+  return { done: (s.done[String(day2)] ?? []).length, total: dayItems(d).length };
+}
+function dayComplete(s, day2) {
+  const p = dayProgress(s, day2);
+  return p.total > 0 && p.done >= p.total;
+}
+function dateOfDay(s, day2) {
+  return iso2(ms(s.start) + (day2 - 1) * DAY_MS3);
+}
+function challengeTodo(s, date) {
+  if (!s || s.pausedAt) return null;
+  const day2 = daysBetween5(s.start, date) + 1;
+  const d = challengeDay(day2);
+  if (!d) return null;
+  const p = dayProgress(s, day2);
+  return {
+    day: day2,
+    title: `${CHALLENGE_TODO_TITLE} \u2013 Tag ${day2}`,
+    detail: `${d.testLabel ?? "\xDCben"} \xB7 ${p.done}/${p.total}`,
+    done: p.done >= p.total
+  };
+}
+function firstLast(line, start) {
+  const since = line.filter((v) => v.date >= start);
+  const before = since[0] ?? null;
+  const last = since.at(-1) ?? null;
+  return { before, after: last && before && last.date > before.date ? last : null };
+}
+function challengeBeforeAfter(start, series2, sitRise) {
+  const srt = [...sitRise].sort((a2, b) => a2.date.localeCompare(b.date));
+  const rows3 = [
+    {
+      key: "sitRise",
+      label: "Sitting-Rising-Test",
+      unit: "Punkte",
+      decimals: 1,
+      better: "higher",
+      ...firstLast(srt, start)
+    }
+  ];
+  for (const t of BTM_TESTS)
+    rows3.push({
+      key: t.key,
+      label: t.label,
+      unit: t.unit,
+      decimals: t.decimals,
+      better: t.better,
+      ...firstLast(btmLine(t, series2), start)
+    });
+  return rows3;
+}
+function changeWord(r2) {
+  if (!r2.before || !r2.after) return null;
+  const d = r2.after.value - r2.before.value;
+  if (Math.abs(d) < 1e-9) return "gleich";
+  return d > 0 === (r2.better === "higher") ? "besser" : "schlechter";
 }
 
 // src/domain/veg800.ts
@@ -31525,8 +32193,8 @@ function analyzeDay(day2, spicePoint = DEFAULT_SPICE_POINT, cache = /* @__PURE__
   }
   return out;
 }
-var addDays5 = (iso3, n3) => {
-  const d = /* @__PURE__ */ new Date(`${iso3}T12:00:00Z`);
+var addDays5 = (iso4, n3) => {
+  const d = /* @__PURE__ */ new Date(`${iso4}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n3);
   return d.toISOString().slice(0, 10);
 };
@@ -35477,7 +36145,7 @@ var WR_AREAS = [
 function weekDays(from, count2 = 7) {
   return Array.from({ length: count2 }, (_, i) => shiftDays(from, i));
 }
-var dayMonth = (iso3) => `${iso3.slice(8, 10)}.${iso3.slice(5, 7)}.`;
+var dayMonth = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
 var rangeText2 = (from, to) => `${dayMonth(from)} \u2013 ${formatDate(to)}`;
 var planPrefix = (kw) => `Plan KW ${kw}: `;
 var TODO_MAX = 300;
@@ -37075,7 +37743,7 @@ var DEFAULT_WITH_MEASUREMENT = new Set(
   [24, 27, 30, 31, 33, 34, 35, 40, 41].map(builtinMetricId)
 );
 var RHYTHMS = FILL_RHYTHMS;
-var dayNumber3 = (iso3) => Math.round(Date.parse(`${iso3}T00:00:00Z`) / 864e5);
+var dayNumber3 = (iso4) => Math.round(Date.parse(`${iso4}T00:00:00Z`) / 864e5);
 var START_RHYTHM = new Map([
   [builtinMetricId(1), { rhythm: "daily", time: "07:30" }],
   ...[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(
@@ -37475,7 +38143,7 @@ function storeDayRules(rules) {
   );
 }
 var daySkipId = (key) => `day:${key}`;
-var dayNumber4 = (iso3) => Math.round(Date.parse(`${iso3}T00:00:00Z`) / 864e5);
+var dayNumber4 = (iso4) => Math.round(Date.parse(`${iso4}T00:00:00Z`) / 864e5);
 var minutes2 = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 function missingDayValues(input) {
   const out = [];
@@ -43951,14 +44619,14 @@ var isLeap = (y) => y % 4 === 0 && y % 100 !== 0 || y % 400 === 0;
 function daysInYear(year) {
   return isLeap(year) ? 366 : 365;
 }
-function dayOfYear(iso3) {
-  const [y, m, d] = iso3.split("-").map(Number);
+function dayOfYear(iso4) {
+  const [y, m, d] = iso4.split("-").map(Number);
   const start = Date.UTC(y ?? 1970, 0, 1);
   const day2 = Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1);
   return Math.round((day2 - start) / 864e5) + 1;
 }
-function sameDayPreviousYear(iso3) {
-  const [y, m, d] = iso3.split("-").map(Number);
+function sameDayPreviousYear(iso4) {
+  const [y, m, d] = iso4.split("-").map(Number);
   const year = (y ?? 1970) - 1;
   const month = m ?? 1;
   const day2 = month === 2 && (d ?? 1) === 29 && !isLeap(year) ? 28 : d ?? 1;
@@ -44324,12 +44992,12 @@ function rankText(result, sex) {
   if (result.clamped && b <= 5) return `besser als unter ${Math.max(b, 1)} % ${group}`;
   return `besser als ${b} % ${group}`;
 }
-var daysBetween5 = (a2, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a2}T12:00:00Z`)) / 864e5);
+var daysBetween6 = (a2, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a2}T12:00:00Z`)) / 864e5);
 function trendOf(values, higherIsBetter, { days: days3 = 90, flat = 0 } = {}) {
   const sorted = [...values].sort((a2, b) => a2.date.localeCompare(b.date));
   const latest = sorted.at(-1);
   if (!latest) return null;
-  const before = sorted.filter((v) => daysBetween5(v.date, latest.date) >= days3).at(-1) ?? null;
+  const before = sorted.filter((v) => daysBetween6(v.date, latest.date) >= days3).at(-1) ?? null;
   if (!before) return { latest, previous: null, delta: null, direction: null };
   const delta = latest.value - before.value;
   const direction = Math.abs(delta) <= flat ? "flat" : delta > 0 === higherIsBetter ? "better" : "worse";
@@ -44339,7 +45007,7 @@ function recentValues(values, days3 = 365) {
   const sorted = [...values].sort((a2, b) => a2.date.localeCompare(b.date));
   const last = sorted.at(-1);
   if (!last) return [];
-  return sorted.filter((v) => daysBetween5(v.date, last.date) <= days3);
+  return sorted.filter((v) => daysBetween6(v.date, last.date) <= days3);
 }
 function dailyMeans(values) {
   const byDay2 = /* @__PURE__ */ new Map();
@@ -52128,8 +52796,13 @@ var DAILY_DOZEN_SOURCE = "Michael Greger, Gene Stone: Das How Not to Die Kochbuc
 var DAILY_DOZEN_TOTAL = DAILY_DOZEN.reduce((s, d) => s + d.servings, 0);
 var PROTOCOLS_SETTING = "ui.protocols";
 var DOZEN_KEEP_DAYS = 14;
-var emptyProtocolState = () => ({ active: null, done: {}, dozen: {} });
-var ISO3 = /^\d{4}-\d{2}-\d{2}$/;
+var emptyProtocolState = () => ({
+  active: null,
+  done: {},
+  dozen: {},
+  challenge: null
+});
+var ISO4 = /^\d{4}-\d{2}-\d{2}$/;
 function parseProtocolState(raw) {
   const out = emptyProtocolState();
   if (!raw) return out;
@@ -52156,7 +52829,7 @@ function parseProtocolState(raw) {
   }
   if (o.dozen && typeof o.dozen === "object") {
     for (const [day2, counts] of Object.entries(o.dozen)) {
-      if (!ISO3.test(day2) || !counts || typeof counts !== "object") continue;
+      if (!ISO4.test(day2) || !counts || typeof counts !== "object") continue;
       const row2 = {};
       for (const d of DAILY_DOZEN) {
         const n3 = counts[d.key];
@@ -52166,6 +52839,7 @@ function parseProtocolState(raw) {
       if (Object.keys(row2).length) out.dozen[day2] = row2;
     }
   }
+  out.challenge = parseChallengeState(o.challenge);
   return out;
 }
 function pruneDozen(dozen, today, keep = DOZEN_KEEP_DAYS) {
@@ -52178,7 +52852,12 @@ function pruneDozen(dozen, today, keep = DOZEN_KEEP_DAYS) {
   return out;
 }
 function serializeProtocolState(s, today) {
-  return JSON.stringify({ active: s.active, done: s.done, dozen: pruneDozen(s.dozen, today) });
+  return JSON.stringify({
+    active: s.active,
+    done: s.done,
+    dozen: pruneDozen(s.dozen, today),
+    ...s.challenge ? { challenge: s.challenge } : {}
+  });
 }
 function toggleStartItem(s, protocolId, itemId) {
   const cur = new Set(s.done[protocolId] ?? []);
@@ -52197,7 +52876,7 @@ function startProgress(p, s) {
 }
 function setDozen(s, day2, key, count2) {
   const def = DAILY_DOZEN.find((d) => d.key === key);
-  if (!def || !ISO3.test(day2)) return s;
+  if (!def || !ISO4.test(day2)) return s;
   const n3 = Math.max(0, Math.min(def.servings, Math.round(count2)));
   const row2 = { ...s.dozen[day2] ?? {} };
   if (n3) row2[key] = n3;
@@ -52393,13 +53072,13 @@ function superhumanTimeline(input) {
   const lab = draws.flatMap(
     (d) => d.results.filter((r2) => r2.analyteId === input.analyteId).map((r2) => ({ date: d.date, value: r2.value }))
   ).sort((a2, b) => a2.date.localeCompare(b.date));
-  const ms = input.measurements.filter((m) => inRange9(m.date));
+  const ms2 = input.measurements.filter((m) => inRange9(m.date));
   const metrics = /* @__PURE__ */ new Map();
-  for (const m of ms)
+  for (const m of ms2)
     if (!metrics.has(m.metricId))
       metrics.set(m.metricId, { id: m.metricId, name: m.metricName, unit: m.unit });
   const byDay2 = /* @__PURE__ */ new Map();
-  for (const m of [...ms].filter((x) => x.metricId === input.metricId).sort((a2, b) => `${a2.date} ${a2.time ?? ""}`.localeCompare(`${b.date} ${b.time ?? ""}`)))
+  for (const m of [...ms2].filter((x) => x.metricId === input.metricId).sort((a2, b) => `${a2.date} ${a2.time ?? ""}`.localeCompare(`${b.date} ${b.time ?? ""}`)))
     byDay2.set(m.date, m.value);
   const body = [...byDay2.entries()].map(([date, value3]) => ({ date, value: value3 })).sort((a2, b) => a2.date.localeCompare(b.date));
   const byName3 = (a2, b) => a2.name.localeCompare(b.name);
@@ -52528,10 +53207,10 @@ __export(trainingNutrition_exports, {
 var BEFORE_MIN = 180;
 var AFTER_MIN = 120;
 var PROTEIN_AFTER_G = 20;
-var DAY_MS3 = 864e5;
+var DAY_MS4 = 864e5;
 function stamp2(date, minutes5) {
   const [y, m, d] = date.split("-").map(Number);
-  return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / DAY_MS3 * 1440 + minutes5;
+  return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / DAY_MS4 * 1440 + minutes5;
 }
 var empty2 = () => ({ proteinG: 0, carbsG: 0, energyKcal: 0, meals: 0 });
 function trainingNutrition(workouts, meals) {
@@ -52600,8 +53279,8 @@ function minutesOf4(measuredAt, date) {
   if (t === null) return null;
   const d = measuredAt.slice(0, 10);
   if (d === date) return t;
-  const ms = Date.parse(`${d}T00:00:00Z`) - Date.parse(`${date}T00:00:00Z`);
-  return t + Math.round(ms / 6e4 / DAY_MIN3) * DAY_MIN3;
+  const ms2 = Date.parse(`${d}T00:00:00Z`) - Date.parse(`${date}T00:00:00Z`);
+  return t + Math.round(ms2 / 6e4 / DAY_MIN3) * DAY_MIN3;
 }
 function mealGlucose(date, time2, readings) {
   const start = minutesOfDay(time2);
@@ -52855,8 +53534,8 @@ function totals3(i, from, to) {
     stepDays: steps.length
   };
 }
-function valueAt(ms, metricId, date, side) {
-  const list3 = ms.filter((m) => m.metricId === metricId).sort((a2, b) => `${a2.date}${a2.time ?? ""}`.localeCompare(`${b.date}${b.time ?? ""}`));
+function valueAt(ms2, metricId, date, side) {
+  const list3 = ms2.filter((m) => m.metricId === metricId).sort((a2, b) => `${a2.date}${a2.time ?? ""}`.localeCompare(`${b.date}${b.time ?? ""}`));
   if (side === "before") return [...list3].reverse().find((m) => m.date <= date) ?? null;
   return list3.find((m) => m.date >= date) ?? null;
 }
@@ -53313,8 +53992,8 @@ function parseDayQuery(query, today) {
   if (q === "heute") return today;
   if (q === "gestern") return shift2(today, -1);
   if (q === "vorgestern") return shift2(today, -2);
-  const iso3 = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(q);
-  if (iso3) return valid(Number(iso3[1]), Number(iso3[2]), Number(iso3[3]));
+  const iso4 = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(q);
+  if (iso4) return valid(Number(iso4[1]), Number(iso4[2]), Number(iso4[3]));
   const de4 = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})?$/.exec(q);
   if (!de4) return null;
   const d = Number(de4[1]);
@@ -53606,9 +54285,9 @@ function fmtNum(v, decimals = 2) {
   const r2 = Number(v.toFixed(Math.max(0, Math.min(6, decimals))));
   return String(r2).replace(".", ",");
 }
-function fmtDay(iso3) {
-  const [y, m, d] = iso3.slice(0, 10).split("-");
-  return y && m && d ? `${d}.${m}.${y}` : iso3;
+function fmtDay(iso4) {
+  const [y, m, d] = iso4.slice(0, 10).split("-");
+  return y && m && d ? `${d}.${m}.${y}` : iso4;
 }
 var withUnit = (v, unit) => unit.trim() ? `${v} ${unit.trim()}` : v;
 function rangeText3(low3, high, unit) {
@@ -54268,11 +54947,11 @@ var RANGE_OPTIONS = [
   { value: "365", label: "Letzte 12 Monate" },
   { value: "custom", label: "Eigener Zeitraum \u2026" }
 ];
-var ISO4 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO5 = /^\d{4}-\d{2}-\d{2}$/;
 function rangeFor2(preset, today, from, to) {
   if (preset === "all") return { from: null, to: null };
   if (preset === "custom") {
-    return { from: ISO4.test(from) ? from : null, to: ISO4.test(to) ? to : null };
+    return { from: ISO5.test(from) ? from : null, to: ISO5.test(to) ? to : null };
   }
   return { from: addDaysIso(today, -(Number(preset) - 1)), to: today };
 }
@@ -54320,7 +54999,7 @@ __export(report_exports, {
   buildReport: () => buildReport,
   changeOf: () => changeOf,
   dayLabel: () => dayLabel2,
-  daysBetween: () => daysBetween6,
+  daysBetween: () => daysBetween7,
   formatChange: () => formatChange,
   formatValue: () => formatValue,
   unitSuffix: () => unitSuffix
@@ -54342,7 +55021,7 @@ var areaLabel = (a2) => REPORT_AREAS.find((x) => x.key === a2)?.label ?? a2;
 var MIN_DAILY_FOR_CHANGE = 4;
 var fmt4 = (v, d = 0) => formatNumber(v, d);
 var round7 = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
-function daysBetween6(from, to) {
+function daysBetween7(from, to) {
   const out = [];
   const d = /* @__PURE__ */ new Date(`${from}T12:00:00Z`);
   const end = /* @__PURE__ */ new Date(`${to}T12:00:00Z`);
@@ -54874,7 +55553,7 @@ function buildReport(data, wanted) {
     from: data.from,
     to: data.to,
     areas,
-    dayCount: daysBetween6(data.from, data.to).length,
+    dayCount: daysBetween7(data.from, data.to).length,
     days: days3,
     series: used,
     changes: used.flatMap((s) => {
@@ -55267,8 +55946,8 @@ function withValue(t, value3) {
   return { ...t, value: (t.value ?? 0) + value3 };
 }
 function exportDates(from, to) {
-  const iso3 = /^\d{4}-\d{2}-\d{2}$/;
-  if (!iso3.test(from) || !iso3.test(to))
+  const iso4 = /^\d{4}-\d{2}-\d{2}$/;
+  if (!iso4.test(from) || !iso4.test(to))
     return { ok: false, error: "Bitte zwei g\xFCltige Daten w\xE4hlen." };
   if (from > to) return { ok: false, error: "Das Startdatum liegt nach dem Enddatum." };
   const dates = [];
@@ -58296,12 +58975,12 @@ function extraSources(day2, key) {
 function extraHistory(daysIn, date, key, days3 = EXTRA_HISTORY_DAYS) {
   const byDate3 = new Map(daysIn.map((d) => [d.date, dayExtrasOf(d)]));
   return Array.from({ length: days3 }, (_, i) => {
-    const iso3 = shiftDays(date, i - (days3 - 1));
-    const d = byDate3.get(iso3);
-    if (!d || d.items === 0) return { date: iso3, grams: null, limit: null, level: null };
+    const iso4 = shiftDays(date, i - (days3 - 1));
+    const d = byDate3.get(iso4);
+    if (!d || d.items === 0) return { date: iso4, grams: null, limit: null, level: null };
     const grams = gramsOf(d, key);
     return {
-      date: iso3,
+      date: iso4,
       grams,
       limit: limitGrams(key, d.energyKcal),
       level: extraLevel(key, grams, d.energyKcal)
@@ -58830,11 +59509,11 @@ var TDEE_MIN_FOOD_DAYS = 10;
 var TDEE_MIN_WEIGHINS = 8;
 var KCAL_PER_KG = 7700;
 var COMPLETE_DAY_KCAL = 1e3;
-var dayNo2 = (iso3) => Math.round(Date.parse(`${iso3}T12:00:00Z`) / 864e5);
+var dayNo2 = (iso4) => Math.round(Date.parse(`${iso4}T12:00:00Z`) / 864e5);
 var isCompleteDay = (d) => d.energyKcal >= COMPLETE_DAY_KCAL && (d.mealCount >= 2 || d.fasttracking === true);
 function adaptiveTdee(days3, weights, today, windowDays = TDEE_WINDOW_DAYS) {
   const from = dayNo2(today) - (windowDays - 1);
-  const inWin = (iso3) => dayNo2(iso3) >= from && dayNo2(iso3) <= dayNo2(today);
+  const inWin = (iso4) => dayNo2(iso4) >= from && dayNo2(iso4) <= dayNo2(today);
   const food = days3.filter((d) => inWin(d.date) && isCompleteDay(d));
   const byDay2 = /* @__PURE__ */ new Map();
   for (const w of weights) if (inWin(w.date)) byDay2.set(w.date, w.value);
@@ -58894,8 +59573,8 @@ var LAB_PANEL = [
   { label: "PSA", match: /\bpsa\b|prostataspezifisch/i },
   { label: "Lipide", match: /ldl|hdl|triglycerid|cholesterin/i }
 ];
-var monthsLater = (iso3, months) => {
-  const d = /* @__PURE__ */ new Date(`${iso3}T12:00:00Z`);
+var monthsLater = (iso4, months) => {
+  const d = /* @__PURE__ */ new Date(`${iso4}T12:00:00Z`);
   d.setUTCMonth(d.getUTCMonth() + months);
   return d.toISOString().slice(0, 10);
 };
@@ -60612,7 +61291,7 @@ var PROFILE_LIMITS = {
   textMax: 200,
   listMax: 40
 };
-var ISO5 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO6 = /^\d{4}-\d{2}-\d{2}$/;
 var oneOf = (list3, v) => list3.some((x) => x.id === v) ? v : null;
 var intIn = (v, min2, max) => typeof v === "number" && Number.isInteger(v) && v >= min2 && v <= max ? v : null;
 var text2 = (v, max) => typeof v === "string" ? v.trim().slice(0, max) : "";
@@ -60647,14 +61326,14 @@ function parseTrainingProfile(raw) {
     const x = p ?? {};
     const region = text2(x.region, 60);
     if (!region) return [];
-    const date = (v) => typeof v === "string" && ISO5.test(v) ? v : null;
+    const date = (v) => typeof v === "string" && ISO6.test(v) ? v : null;
     return [{ region, text: text2(x.text, L2.textMax), from: date(x.from), to: date(x.to) }];
   }).slice(0, L2.listMax);
   const phase = oneOf(TRAINING_PHASES, o.phase);
   return {
     goal: oneOf(TRAINING_GOALS, o.goal),
     phase,
-    phaseSince: phase && typeof o.phaseSince === "string" && ISO5.test(o.phaseSince) ? o.phaseSince : null,
+    phaseSince: phase && typeof o.phaseSince === "string" && ISO6.test(o.phaseSince) ? o.phaseSince : null,
     experience: oneOf(TRAINING_EXPERIENCE, o.experience),
     daysPerWeek: intIn(o.daysPerWeek, L2.daysMin, L2.daysMax),
     minutesPerSession: intIn(o.minutesPerSession, L2.minutesMin, L2.minutesMax),
@@ -60753,7 +61432,7 @@ function profileFromInput(i) {
       errors[`limitation.${row2}`] = "Bitte die K\xF6rperregion w\xE4hlen.";
       return;
     }
-    if (l.from && !ISO5.test(l.from) || l.to && !ISO5.test(l.to)) {
+    if (l.from && !ISO6.test(l.from) || l.to && !ISO6.test(l.to)) {
       errors[`limitation.${row2}`] = "Bitte ein g\xFCltiges Datum eingeben.";
       return;
     }
@@ -60907,16 +61586,16 @@ function recoveryDays(inp, from, to) {
     const hb = baselineBefore(hrv2, d);
     const rb = baselineBefore(rhr, d);
     const log = sleepLogs.get(d);
-    const ms = measured.get(d);
-    const msMin = ms && (ms.lightS ?? 0) + (ms.deepS ?? 0) + (ms.remS ?? 0) > 0 ? Math.round(((ms.lightS ?? 0) + (ms.deepS ?? 0) + (ms.remS ?? 0)) / 60) : null;
+    const ms2 = measured.get(d);
+    const msMin = ms2 && (ms2.lightS ?? 0) + (ms2.deepS ?? 0) + (ms2.remS ?? 0) > 0 ? Math.round(((ms2.lightS ?? 0) + (ms2.deepS ?? 0) + (ms2.remS ?? 0)) / 60) : null;
     const sleepMin = log ? log.sleepMin : msMin;
     let phases = null;
-    if (ms && msMin !== null) {
+    if (ms2 && msMin !== null) {
       phases = {
-        deep: Math.round((ms.deepS ?? 0) / 60),
-        light: Math.round((ms.lightS ?? 0) / 60),
-        rem: Math.round((ms.remS ?? 0) / 60),
-        awake: Math.round((ms.interruptionS ?? 0) / 60)
+        deep: Math.round((ms2.deepS ?? 0) / 60),
+        light: Math.round((ms2.lightS ?? 0) / 60),
+        rem: Math.round((ms2.remS ?? 0) / 60),
+        awake: Math.round((ms2.interruptionS ?? 0) / 60)
       };
     } else if (log && (log.deepMin !== null || log.lightMin !== null || log.remMin !== null)) {
       phases = {
@@ -60999,7 +61678,7 @@ function sessionTime(date, time2) {
   const [hh, mm] = (time2 ?? "12:00").split(":").map(Number);
   return new Date(y ?? 2e3, (m ?? 1) - 1, d ?? 1, hh ?? 12, mm ?? 0).getTime();
 }
-var DAY_MS4 = 864e5;
+var DAY_MS5 = 864e5;
 function setsPerDayOf(v) {
   return typeof v === "number" && Number.isFinite(v) && v >= SETS_PER_DAY_LIMITS.min && v <= SETS_PER_DAY_LIMITS.max ? v : DEFAULT_SETS_PER_DAY;
 }
@@ -61045,13 +61724,13 @@ function muscleRecovery(log, exercises, machines, workouts, now, focus = NO_FOCU
       const v = (add[p] ?? 0) + (cardio[p] ?? 0);
       if (v <= 0) continue;
       const prev = balance2.get(p);
-      const rest = prev ? Math.max(0, prev.value - rate * (x.at - prev.at) / DAY_MS4) : 0;
+      const rest = prev ? Math.max(0, prev.value - rate * (x.at - prev.at) / DAY_MS5) : 0;
       balance2.set(p, { value: rest + v, at: x.at });
     }
   }
   const openAt = (part) => {
     const b = balance2.get(part);
-    return b ? Math.max(0, b.value - rate * (now - b.at) / DAY_MS4) : 0;
+    return b ? Math.max(0, b.value - rate * (now - b.at) / DAY_MS5) : 0;
   };
   const sore = opts.soreParts ?? /* @__PURE__ */ new Set();
   return MUSCLE_GROUPS.map((g2) => {
@@ -61064,7 +61743,7 @@ function muscleRecovery(log, exercises, machines, workouts, now, focus = NO_FOCU
       label: g2.label,
       pct: pct3,
       load: Math.round(load2 * 10) / 10,
-      readyAt: fit4 ? null : now + (load2 - FIT_REST_SETS) / rate * DAY_MS4,
+      readyAt: fit4 ? null : now + (load2 - FIT_REST_SETS) / rate * DAY_MS5,
       ready: fit4 && !soreBlocked,
       soreBlocked
     };
@@ -61117,8 +61796,8 @@ var minutesOf5 = (hhmm4) => {
   const m = /^(\d{1,2}):(\d{2})/.exec(hhmm4.length > 5 ? hhmm4.slice(11, 16) || hhmm4 : hhmm4);
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
-function sleepStartMin(ms, log) {
-  const t = minutesOf5(ms?.sleepStart ?? log?.bedTime ?? null);
+function sleepStartMin(ms2, log) {
+  const t = minutesOf5(ms2?.sleepStart ?? log?.bedTime ?? null);
   if (t === null) return null;
   return t < 12 * 60 ? t + 24 * 60 : t;
 }
@@ -61644,12 +62323,12 @@ function planHits(m) {
     const found = c.sessions.map((s) => {
       const order = [...new Map(s.sets.map((x) => [x.exerciseId, x])).values()];
       for (let i = 0; i < order.length; i += 1) {
-        const iso3 = order[i];
-        if (!iso3.pattern || !ISOLATION2.has(iso3.pattern)) continue;
-        const group = m.mainGroup(iso3);
+        const iso4 = order[i];
+        if (!iso4.pattern || !ISOLATION2.has(iso4.pattern)) continue;
+        const group = m.mainGroup(iso4);
         const comp = order.slice(i + 1).find((x) => x.pattern && COMPOUND.has(x.pattern) && m.mainGroup(x) === group);
         if (comp)
-          return `${formatDate(s.date)}: ${iso3.exerciseName} vor ${comp.exerciseName} (${groupLabel(group)})`;
+          return `${formatDate(s.date)}: ${iso4.exerciseName} vor ${comp.exerciseName} (${groupLabel(group)})`;
       }
       const both = order.some(
         (x) => x.pattern && ISOLATION2.has(x.pattern) && order.some(
@@ -63310,13 +63989,13 @@ function parseTcx(text3) {
     if (mx !== null) hrMax = Math.max(hrMax ?? 0, mx);
   }
   const start = firstStart ?? id6 ?? null;
-  const ms = start ? Date.parse(start) : NaN;
-  if (!Number.isFinite(ms) || time2 <= 0) return null;
+  const ms2 = start ? Date.parse(start) : NaN;
+  if (!Number.isFinite(ms2) || time2 <= 0) return null;
   return {
     format: "tcx",
     sport,
     kind: kindOfSport(sport),
-    start: new Date(ms).toISOString(),
+    start: new Date(ms2).toISOString(),
     durationSeconds: Math.round(time2),
     distanceM: hasDist ? Math.round(dist) : null,
     hrAvg: hrTime > 0 ? Math.round(hrWeighted / hrTime) : null,
@@ -63350,8 +64029,8 @@ function cardioExerciseFor(exercises, kind) {
   return cardio.find((e) => e.cardioKind === kind) ?? cardio.find((e) => e.cardioKind === "other") ?? cardio[0] ?? null;
 }
 var pad8 = (n3) => String(n3).padStart(2, "0");
-function localStart(iso3) {
-  const d = new Date(iso3);
+function localStart(iso4) {
+  const d = new Date(iso4);
   return {
     date: `${d.getFullYear()}-${pad8(d.getMonth() + 1)}-${pad8(d.getDate())}`,
     time: `${pad8(d.getHours())}:${pad8(d.getMinutes())}`
@@ -64325,8 +65004,8 @@ var WEEK_PATTERN = {
   /** Ab diesem Unterschied der erfassten Anteile (Prozentpunkte) wird die Erfassung genannt */
   coverageGap: 25
 };
-var isWeekend = (iso3) => {
-  const d = (/* @__PURE__ */ new Date(`${iso3}T12:00:00`)).getDay();
+var isWeekend = (iso4) => {
+  const d = (/* @__PURE__ */ new Date(`${iso4}T12:00:00`)).getDay();
   return d === 0 || d === 6;
 };
 function weekPattern(inp) {
@@ -67451,7 +68130,7 @@ var BP_DIA_METRIC_ID = "00000000-0000-7000-8000-000000000015";
 var BP_VALID_DAYS = 7;
 var CORE_TOTAL = 10;
 var OPEN = "offen";
-function daysBetween7(from, to) {
+function daysBetween8(from, to) {
   const a2 = Date.parse(`${from}T00:00:00Z`);
   const b = Date.parse(`${to}T00:00:00Z`);
   if (Number.isNaN(a2) || Number.isNaN(b)) return Number.POSITIVE_INFINITY;
@@ -67542,7 +68221,7 @@ function coreValues(i) {
     edit: null,
     link: { section: "training" }
   });
-  const bpAge = i.bp ? daysBetween7(i.bp.date, i.date) : Number.POSITIVE_INFINITY;
+  const bpAge = i.bp ? daysBetween8(i.bp.date, i.date) : Number.POSITIVE_INFINITY;
   const bpOk = bpAge >= 0 && bpAge < BP_VALID_DAYS;
   add({
     key: "bp",
@@ -67922,7 +68601,7 @@ function vo2Reserve(vo2, age) {
 var FUNCTION_TEST_INTERVAL_DAYS = 14;
 var DUE_SOON_DAYS = 3;
 var REMINDER_KEYS = ["grip", "srt", "stance", "sitReach"];
-var dayNumber7 = (iso3) => Math.round(Date.parse(`${iso3}T00:00:00Z`) / 864e5);
+var dayNumber7 = (iso4) => Math.round(Date.parse(`${iso4}T00:00:00Z`) / 864e5);
 function testsDue(lastDates, today, intervalDays = FUNCTION_TEST_INTERVAL_DAYS) {
   const t = dayNumber7(today);
   const due = [];
@@ -68440,7 +69119,7 @@ var DAILY_THOUGHTS = [
 
 // src/domain/dailyThought.ts
 var EPOCH_MS = Date.UTC(2026, 11, 12);
-var DAY_MS5 = 864e5;
+var DAY_MS6 = 864e5;
 var DAILY_THOUGHT_PREFIX = "Gedanke des Tages: ";
 var DAILY_THOUGHT_CATEGORY = "other";
 function mulberry32(seed) {
@@ -68471,7 +69150,7 @@ function roundOrder(round20, count2 = DAILY_THOUGHTS.length) {
 }
 function dayNumber8(isoDate) {
   const [y = 1970, m = 1, d = 1] = isoDate.split("-").map(Number);
-  return Math.floor((Date.UTC(y, (m || 1) - 1, d || 1) - EPOCH_MS) / DAY_MS5);
+  return Math.floor((Date.UTC(y, (m || 1) - 1, d || 1) - EPOCH_MS) / DAY_MS6);
 }
 function thoughtIndexForDate(isoDate, count2 = DAILY_THOUGHTS.length) {
   const n3 = dayNumber8(isoDate);
@@ -69056,7 +69735,7 @@ function parseHolidaySettings(raw) {
   }
 }
 var pad9 = (n3) => String(n3).padStart(2, "0");
-var iso2 = (y, m, d) => `${y}-${pad9(m)}-${pad9(d)}`;
+var iso3 = (y, m, d) => `${y}-${pad9(m)}-${pad9(d)}`;
 function easterSunday(year) {
   const a2 = year % 19;
   const b = Math.floor(year / 100);
@@ -69072,7 +69751,7 @@ function easterSunday(year) {
   const m = Math.floor((a2 + 11 * h + 22 * l) / 451);
   const month = Math.floor((h + l - 7 * m + 114) / 31);
   const day2 = (h + l - 7 * m + 114) % 31 + 1;
-  return iso2(year, month, day2);
+  return iso3(year, month, day2);
 }
 function shift3(date, days3) {
   const d = /* @__PURE__ */ new Date(`${date}T12:00:00Z`);
@@ -69082,9 +69761,9 @@ function shift3(date, days3) {
 function repentanceDay(year) {
   const nov23 = new Date(Date.UTC(year, 10, 23, 12));
   const back = (nov23.getUTCDay() - 3 + 7) % 7 || 7;
-  return shift3(iso2(year, 11, 23), -back);
+  return shift3(iso3(year, 11, 23), -back);
 }
-var fixed = (m, d) => (y) => iso2(y, m, d);
+var fixed = (m, d) => (y) => iso3(y, m, d);
 var fromEaster = (days3) => (_y, e) => shift3(e, days3);
 var RULES5 = [
   // Österreich (bundesweit)
@@ -69466,9 +70145,9 @@ var DayCollector = class {
     if (bpm === null || bpm <= 0) return;
     this.rhr.set(date, [...this.rhr.get(date) ?? [], bpm]);
   }
-  addHrv(date, ms) {
-    if (ms === null || ms <= 0) return;
-    this.hrv.set(date, [...this.hrv.get(date) ?? [], ms]);
+  addHrv(date, ms2) {
+    if (ms2 === null || ms2 <= 0) return;
+    this.hrv.set(date, [...this.hrv.get(date) ?? [], ms2]);
   }
   /** Tageswert der Schritte (bei mehreren Quellen zählt der höchste) */
   addSteps(date, count2) {
@@ -69933,8 +70612,8 @@ function fitbitDay(v) {
     const y = us[3].length === 2 ? `20${us[3]}` : us[3];
     return `${y}-${us[1]}-${us[2]}`;
   }
-  const iso3 = /^(\d{4}-\d{2}-\d{2})/.exec(v.trim());
-  return iso3 ? iso3[1] : null;
+  const iso4 = /^(\d{4}-\d{2}-\d{2})/.exec(v.trim());
+  return iso4 ? iso4[1] : null;
 }
 async function parseFitbit(files) {
   const c = new DayCollector();
@@ -72694,11 +73373,11 @@ function partsKind(parts2) {
   return parts2.length === 1 ? parts2[0] ?? "strength" : "mixed";
 }
 var WEEKDAYS2 = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-function mondayOf(iso3) {
-  const [y, m, d] = iso3.split("-").map(Number);
+function mondayOf(iso4) {
+  const [y, m, d] = iso4.split("-").map(Number);
   const date = new Date(y ?? 2e3, (m ?? 1) - 1, d ?? 1);
   const back = (date.getDay() + 6) % 7;
-  return addDaysIso(iso3, -back);
+  return addDaysIso(iso4, -back);
 }
 function summarizeWeek(monday, workouts, cardio, statuses, recovery2 = []) {
   const dates = WEEKDAYS2.map((_, i) => addDaysIso(monday, i));
@@ -72815,7 +73494,7 @@ function summarizeWeek(monday, workouts, cardio, statuses, recovery2 = []) {
 }
 function weekLabel(monday) {
   const end = addDaysIso(monday, 6);
-  const short = (iso3) => `${iso3.slice(8, 10)}.${iso3.slice(5, 7)}.`;
+  const short = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
   return `${short(monday)}\u2013${short(end)}`;
 }
 var WEEK_KIND_LABELS = {
@@ -72854,7 +73533,7 @@ __export(plannedTodos_exports, {
 });
 var PLANNED_CHECKS_SETTING = "ui.training_checked";
 var PLANNED_CHECKS_KEEP_DAYS = 120;
-var ISO6 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO7 = /^\d{4}-\d{2}-\d{2}$/;
 function parsePlannedChecks(raw) {
   if (!raw) return {};
   try {
@@ -72862,7 +73541,7 @@ function parsePlannedChecks(raw) {
     if (!v || typeof v !== "object" || Array.isArray(v)) return {};
     const out = {};
     for (const [date, keys] of Object.entries(v)) {
-      if (!ISO6.test(date) || !Array.isArray(keys)) continue;
+      if (!ISO7.test(date) || !Array.isArray(keys)) continue;
       const list3 = keys.filter((k) => typeof k === "string" && k.length > 0);
       if (list3.length) out[date] = [...new Set(list3)];
     }
@@ -72871,8 +73550,8 @@ function parsePlannedChecks(raw) {
     return {};
   }
 }
-function shift4(iso3, days3) {
-  const d = /* @__PURE__ */ new Date(`${iso3}T12:00:00Z`);
+function shift4(iso4, days3) {
+  const d = /* @__PURE__ */ new Date(`${iso4}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days3);
   return d.toISOString().slice(0, 10);
 }
@@ -73033,9 +73712,9 @@ var PLANNED_REST_SETTING = "ui.training_planned_rest";
 var KEEP_PAST_DAYS = 60;
 var SCHEME_DAYS = 30;
 var HISTORY_DAYS = 56;
-var ISO7 = /^\d{4}-\d{2}-\d{2}$/;
-function addDays7(iso3, n3) {
-  const [y, m, d] = iso3.split("-").map(Number);
+var ISO8 = /^\d{4}-\d{2}-\d{2}$/;
+function addDays7(iso4, n3) {
+  const [y, m, d] = iso4.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + n3));
   return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
 }
@@ -73044,7 +73723,7 @@ function parsePlannedRest(json2) {
   try {
     const v = JSON.parse(json2);
     if (!Array.isArray(v)) return [];
-    return [...new Set(v.filter((x) => typeof x === "string" && ISO7.test(x)))].sort();
+    return [...new Set(v.filter((x) => typeof x === "string" && ISO8.test(x)))].sort();
   } catch {
     return [];
   }
@@ -73099,7 +73778,7 @@ function bestPeriod(seq, eq, skip, maxP, minShare) {
   }
   return best?.p ?? null;
 }
-var fmtShort = (iso3) => `${iso3.slice(8, 10)}.${iso3.slice(5, 7)}.`;
+var fmtShort = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
 function describeRhythm(pattern) {
   const parts2 = [];
   for (const m of pattern.match(/T+|R+/g) ?? []) {
@@ -73357,13 +74036,13 @@ function neatPeriod(key) {
 function periodFrom(today, period) {
   return addDaysIso(today, -(period.days - 1));
 }
-function monthStart(iso3) {
-  return `${iso3.slice(0, 7)}-01`;
+function monthStart(iso4) {
+  return `${iso4.slice(0, 7)}-01`;
 }
-function bucketStart(iso3, bucket) {
-  if (bucket === "week") return weekStart2(iso3);
-  if (bucket === "month") return monthStart(iso3);
-  return iso3;
+function bucketStart(iso4, bucket) {
+  if (bucket === "week") return weekStart2(iso4);
+  if (bucket === "month") return monthStart(iso4);
+  return iso4;
 }
 function bucketStarts(today, period, bucket) {
   const from = periodFrom(today, period);
@@ -74666,8 +75345,8 @@ __export(workoutDayGroups_exports, {
   workoutLine: () => workoutLine
 });
 var SHORT_DAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
-function shortDayLabel(iso3) {
-  const [y, m, d] = iso3.split("-").map(Number);
+function shortDayLabel(iso4) {
+  const [y, m, d] = iso4.split("-").map(Number);
   const wd = SHORT_DAYS[new Date(y ?? 2e3, (m ?? 1) - 1, d ?? 1).getDay()] ?? "";
   return `${wd} ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.`;
 }
@@ -75525,13 +76204,13 @@ function detailText(s, gymName) {
   return parts2.join(" \xB7 ");
 }
 var pad11 = (n3) => String(n3).padStart(2, "0");
-function addDays8(iso3, n3) {
-  const [y, m, d] = iso3.split("-").map(Number);
+function addDays8(iso4, n3) {
+  const [y, m, d] = iso4.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + n3));
   return `${t.getUTCFullYear()}-${pad11(t.getUTCMonth() + 1)}-${pad11(t.getUTCDate())}`;
 }
-function weekday2(iso3) {
-  const [y, m, d] = iso3.split("-").map(Number);
+function weekday2(iso4) {
+  const [y, m, d] = iso4.split("-").map(Number);
   const w = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1)).getUTCDay();
   return w === 0 ? 7 : w;
 }
@@ -77094,12 +77773,12 @@ function fingerprintOf(parts2) {
   return (h >>> 0).toString(36);
 }
 var relevantSore = (r2) => r2.kind !== "doms" || r2.value >= SORENESS_RULES.reduce;
-var DAY_MS6 = 864e5;
-var daysBetween8 = (a2, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a2}T00:00:00Z`)) / DAY_MS6);
+var DAY_MS7 = 864e5;
+var daysBetween9 = (a2, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a2}T00:00:00Z`)) / DAY_MS7);
 function soreGroupsOf(soreness, groups) {
   if (!soreness) return [];
   const entries = soreness.entries.filter((e) => e.regions.length > 0).filter((e) => {
-    const d = daysBetween8(e.date, soreness.today);
+    const d = daysBetween9(e.date, soreness.today);
     return d >= 0 && d <= 7;
   }).sort((a2, b) => b.date.localeCompare(a2.date));
   const todayEntry = entries.find((e) => e.date === soreness.today);
@@ -77127,7 +77806,7 @@ function soreGroupsOf(soreness, groups) {
   }
   return out;
 }
-var shortDate2 = (iso3) => `${iso3.slice(8, 10)}.${iso3.slice(5, 7)}.`;
+var shortDate2 = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
 var soreText = (r2) => `${SORENESS_KIND_LABELS[r2.kind]} ${r2.value}${r2.side ? ` ${SORENESS_SIDE_LABELS[r2.side]}` : ""}`;
 function analyzeWorkout(input) {
   const { workout: w, log } = input;
@@ -80857,8 +81536,8 @@ function clockOf2(rel, dayStart) {
   const m = ((Math.round(rel) + (clockMin2(dayStart) ?? 0)) % 1440 + 1440) % 1440;
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
-var addDays9 = (iso3, n3) => {
-  const d = /* @__PURE__ */ new Date(`${iso3}T00:00:00Z`);
+var addDays9 = (iso4, n3) => {
+  const d = /* @__PURE__ */ new Date(`${iso4}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n3);
   return d.toISOString().slice(0, 10);
 };
@@ -81233,8 +81912,8 @@ function recordingName(start, exerciseName, mime) {
   const clean2 = exerciseName.replace(/[^\p{L}\p{N}_]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "") || "Training";
   return { date, time: time2, fileName: `${date}_${time2}_${clean2}.${recordingExt(mime)}` };
 }
-function recordingClock(ms) {
-  const s = Math.max(0, Math.floor(ms / 1e3));
+function recordingClock(ms2) {
+  const s = Math.max(0, Math.floor(ms2 / 1e3));
   const h = Math.floor(s / 3600);
   const m = Math.floor(s % 3600 / 60);
   const sec2 = String(s % 60).padStart(2, "0");
@@ -82012,8 +82691,8 @@ function missingItems(p, names) {
   return p.items.filter((i) => !names.has(i.name)).map((i) => i.name);
 }
 var DAY4 = 864e5;
-var isoDay2 = (ms) => new Date(ms).toISOString().slice(0, 10);
-var dayMs2 = (iso3) => Date.parse(`${iso3}T00:00:00Z`);
+var isoDay2 = (ms2) => new Date(ms2).toISOString().slice(0, 10);
+var dayMs2 = (iso4) => Date.parse(`${iso4}T00:00:00Z`);
 function weekBars(p, startDate, doneDates, today) {
   const start = dayMs2(startDate);
   const now = dayMs2(today);
@@ -82167,6 +82846,7 @@ export {
   bodyMapMode_exports as bodyMapMode,
   bookOf,
   browserInflateRaw,
+  btmChallenge_exports as btmChallenge,
   buildBiomechanicsIndex,
   buildFocusIndex,
   buildLibrary,

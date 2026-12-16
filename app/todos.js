@@ -149,6 +149,23 @@ const hrtTodoRows = (hrt) =>
     )
     .join("");
 
+/** Challenge-Tag der 21-Tage-Built-to-Move-Challenge (aus `ui.protocols`), sonst leer. */
+function challengeTodoFor(date) {
+  const raw = PS.effective(X.S.catalog, X.S.pcsettings, D.protocols.PROTOCOLS_SETTING);
+  const item = D.btmChallenge.challengeTodo(D.protocols.parseProtocolState(raw).challenge, date);
+  return item ? [item] : [];
+}
+
+/** Zeile „Built to Move – Tag N“: Haken zeigt nur den Stand, Antippen öffnet die Tageskachel. */
+const challengeTodoRows = (items) =>
+  items
+    .map(
+      (c) => `<li class="todo-item todo-item--hrt ${c.done ? "is-done" : ""}">
+        <span class="todo-check ${c.done ? "is-done" : ""}" aria-label="${c.done ? "erledigt" : "offen"}">${c.done ? "✓" : ""}</span>
+        <button class="linkbtn todo-item__text" data-act="btm-go" data-arg="${c.day}">${esc(c.title)} <span class="muted small">· ${esc(c.detail)}</span></button></li>`,
+    )
+    .join("");
+
 /** Zeilen einer To-do-Liste (Tag oder eigene Liste): Haken, Text, ↑ ↓, ✎ bearbeiten, ✕ löschen. */
 function todoRows(list) {
   const editing = X.S.todoEdit;
@@ -179,8 +196,10 @@ function todosCard(date) {
   const hrt = hrtItemsFor(date);
   // Geplante Trainings (1.260.x, wie PC 1.0.324) zählen ebenfalls mit
   const planned = plannedTodosFor(date);
-  const total = list.length + hrt.length + planned.length;
-  const open = list.filter((t) => !Number(t.done)).length + hrt.filter((h) => !h.done).length + planned.filter((p) => !p.done).length;
+  // „Built to Move – Tag N“ während der 21-Tage-Challenge (1.341.0, wie PC 1.0.403)
+  const btm = challengeTodoFor(date);
+  const total = list.length + hrt.length + planned.length + btm.length;
+  const open = list.filter((t) => !Number(t.done)).length + hrt.filter((h) => !h.done).length + planned.filter((p) => !p.done).length + btm.filter((c) => !c.done).length;
   const add = S.todoAdd ?? { text: "", when: "day", end: "" };
   const repeating = add.when === "daily" || add.when === "weekly" || add.when === "monthly";
   const doneN = total - open;
@@ -209,7 +228,7 @@ function todosCard(date) {
       <button class="btn primary block" data-act="todo-add">Hinzufügen</button>
     </div>
     ${openList.length ? `<p class="todo-section">Offen · ${openList.length}</p><ul class="todo-list">${todoRows(openList)}</ul>` : ""}
-    ${hrt.length || planned.length ? `<p class="todo-section">Automatisch aus der App</p><ul class="todo-list">${plannedTodoRows(planned)}${hrtTodoRows(hrt)}</ul>` : ""}
+    ${hrt.length || planned.length || btm.length ? `<p class="todo-section">Automatisch aus der App</p><ul class="todo-list">${plannedTodoRows(planned)}${hrtTodoRows(hrt)}${challengeTodoRows(btm)}</ul>` : ""}
     ${total && !open ? `<p class="todo-all-done">Alles erledigt.</p>` : ""}
     ${!total ? `<p class="muted">Für diesen Tag sind keine To-dos eingetragen.</p>` : ""}
     ${doneList.length ? `<details class="todo-done"><summary class="todo-section">Erledigt · ${doneList.length}</summary><ul class="todo-list">${todoRows(doneList)}</ul></details>` : ""}

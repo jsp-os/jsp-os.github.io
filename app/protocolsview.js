@@ -8,7 +8,7 @@
 
 import * as D from "./pcdomain.js";
 import * as PS from "./pcsettings.js";
-import { today } from "./diary.js";
+import { buildDb, today } from "./diary.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
 
@@ -57,6 +57,86 @@ function dozenHtml(state) {
         <button class="btn sm" data-act="prot-dozen" data-arg="${d.key}" data-delta="1" ${n >= d.servings ? "disabled" : ""} aria-label="${esc(d.label)} eine Portion mehr">+</button></span></li>`;
     }).join("")}</ul>
     <p class="muted small card-info">Zwölf Lebensmittelgruppen, zusammen ${L.DAILY_DOZEN_TOTAL} Portionen am Tag. Quelle: ${esc(L.DAILY_DOZEN_SOURCE)}. Die letzten 14 Tage bleiben gespeichert.</p>
+  </section>`;
+}
+
+const C = () => D.btmChallenge;
+const fmtDay = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+const num = (v, dec) => v.toLocaleString("de-DE", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+/** Vorher-nachher ab Tag 21 aus den erfassten Messwerten (wie PC `ChallengeCard`). */
+function beforeAfterHtml(start) {
+  const L = C();
+  const db = buildDb();
+  const list = (id) => (db.bodyByMetric?.get(id) ?? []).filter((r) => typeof r.value === "number").map((r) => ({ date: r.date, value: r.value }));
+  const ids = D.builtToMove.BTM_TESTS.flatMap((t) => t.metrics);
+  const series = new Map(ids.map((id) => [id, list(id)]));
+  const rows = L.challengeBeforeAfter(start, series, list(D.functionTests.FUNCTION_TEST_METRICS.srt));
+  const val = (r, v) => (v ? `${num(v.value, r.decimals)}${r.unit ? ` ${esc(r.unit)}` : ""}` : "–");
+  return `<div class="btm-ba"><p class="prot-tier">Vorher – nachher</p><ul class="btm-ba__list">${rows
+    .map((r) => {
+      const w = L.changeWord(r);
+      return `<li><span>${esc(r.label)}</span><span class="btm-ba__val">${val(r, r.before)} → ${val(r, r.after)}</span><span class="btm-ba__word ${w ? `is-${w}` : ""}">${w ?? "noch offen"}</span></li>`;
+    })
+    .join("")}</ul><p class="muted small">Erster Wert ab dem Start gegen den letzten. Bei Sitzstunden, Einbeinstand und Socke und Schuh ist weniger besser; bei zwei Seiten zählt die schlechtere.</p></div>`;
+}
+
+/** 21-Tage-Built-to-Move-Challenge (1.341.0, wie PC 1.0.403, Entwurf A „Kalender-Raster“). */
+function challengeHtml(state) {
+  const L = C();
+  const ch = L.BTM_CHALLENGE;
+  const s = state.challenge;
+  const t = today();
+  const rules = `<details class="btm-more"><summary class="small">Regeln und Anpassungen</summary>${list(ch.rules)}<p class="muted small">Angepasst nach Studienlage:</p>${list(ch.changes)}<p class="muted small">Quelle: ${esc(ch.source)}.</p></details>`;
+  if (!s) {
+    return `<section class="card btm-card" id="btm-challenge">
+      <div class="wo-head"><h3>${esc(ch.name)}</h3></div>
+      <p class="muted small">${esc(ch.tagline)}</p>
+      <div class="btm-start"><label class="small">Start am <input type="date" data-btm="start" value="${t}" max="${t}"></label>
+      <button class="btn primary" data-act="btm-start">▶ Challenge starten</button></div>${rules}</section>`;
+  }
+  const now = L.currentDay(s, t);
+  const finished = now > L.CHALLENGE_DAYS;
+  const sel = X.S.btmDay && X.S.btmDay >= 1 && X.S.btmDay <= L.CHALLENGE_DAYS ? X.S.btmDay : Math.min(now, L.CHALLENGE_DAYS);
+  const tiles = ch.days
+    .map((d) => {
+      const pr = L.dayProgress(s, d.day);
+      const cls = ["btm-tile", L.dayComplete(s, d.day) ? "is-done" : "", d.day === now && !finished ? "is-today" : "", d.day === sel ? "is-picked" : ""].filter(Boolean).join(" ");
+      return `<button class="${cls}" data-act="btm-day" data-arg="${d.day}" aria-pressed="${d.day === sel}" aria-label="Tag ${d.day}, ${pr.done} von ${pr.total}"><b>${d.day}</b><span class="btm-tile__label">${esc(L.tileLabel(d))}</span><span class="btm-bar"><span style="width:${(pr.done / Math.max(1, pr.total)) * 100}%"></span></span></button>`;
+    })
+    .join("");
+  const d = L.challengeDay(sel);
+  const done = new Set(s.done[String(sel)] ?? []);
+  const pr = L.dayProgress(s, sel);
+  const target = d.test ? L.TEST_TARGET[d.test] : null;
+  const meta = finished
+    ? `geschafft · seit ${fmtDay(s.start)}`
+    : `Tag ${now} von ${L.CHALLENGE_DAYS} · seit ${fmtDay(s.start)}${s.pausedAt ? " · pausiert" : ""}`;
+  return `<section class="card btm-card" id="btm-challenge">
+    <div class="wo-head"><h3>${esc(ch.name)}</h3><span class="muted small">${esc(meta)}</span></div>
+    <div class="btm-actions">${
+      s.pausedAt
+        ? `<button class="btn sm" data-act="btm-resume">▶ Fortsetzen</button>`
+        : finished
+          ? ""
+          : `<button class="btn sm" data-act="btm-pause">Pausieren</button>`
+    }<button class="btn sm" data-act="btm-end">Beenden</button></div>
+    <div class="btm-grid" role="group" aria-label="21 Tage">${tiles}</div>
+    <div class="btm-day">
+      <div class="wo-head"><h4>Tag ${sel} · ${esc(d.testLabel ?? "Üben und Alltag")}</h4><span class="muted small">${pr.done} von ${pr.total}</span></div>
+      ${L.dayItems(d)
+        .map((text, i) => `<label class="prot-check"><input type="checkbox" data-btm-check="${sel}" value="${i}" ${done.has(i) ? "checked" : ""}><span>${esc(text)}</span></label>`)
+        .join("")}
+      <div class="btm-mobs"><span class="muted small">Mobilisationen:</span>${d.mobilisations
+        .map((m) => `<button class="btm-chip" data-act="btm-ex" data-arg="${esc(m)}">${esc(m)}</button>`)
+        .join("")}</div>
+      ${d.extras.length ? `<p class="small"><span class="muted">Extra, wenn du magst:</span> ${esc(d.extras.join(" · "))}</p>` : ""}
+      ${target ? `<button class="btn block" data-act="menu-go" data-arg="${esc(target.section)}"${target.tab ? ` data-tab="${esc(target.tab)}"` : ""}>${esc(target.label)}</button>` : ""}
+    </div>
+    ${!s.pausedAt && now > 1 ? `<p class="muted small">Verpasste Tage holst du einfach nach oder überspringst sie – die Challenge läuft nach Kalender weiter.</p>` : ""}
+    ${now >= L.CHALLENGE_DAYS ? beforeAfterHtml(s.start) : ""}
+    ${finished ? "" : `<label class="small btm-startedit">Startdatum <input type="date" data-btm="restart" value="${s.start}" max="${t}"></label>`}
+    ${rules}
   </section>`;
 }
 
@@ -122,6 +202,7 @@ export function protocolsTabHtml() {
         return `<button role="tab" aria-selected="${p.id === active.id}" class="prot-pick__btn ${p.id === active.id ? "is-active" : ""}" data-act="prot-pick" data-arg="${esc(p.id)}"><b>${esc(p.name)}</b><span class="small">${esc(p.book)}</span>${pr.done ? `<span class="muted small">✓ ${pr.done}/${pr.total}</span>` : ""}</button>`;
       }).join("")}</div>
     </section>
+    ${challengeHtml(state)}
     ${detailHtml(active, state)}
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Gemeinsamer Nenner</h3></summary>${list(L.COMMON_GROUND)}</details>
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Wo sich die Protokolle widersprechen</h3></summary>
@@ -131,7 +212,44 @@ export function protocolsTabHtml() {
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>${esc(L.GENETICS_BASICS.title)}</h3></summary>${dl(L.GENETICS_BASICS.items)}<p class="muted small">Quelle: ${esc(L.GENETICS_BASICS.source)}.</p></details>`;
 }
 
+const setChallenge = (c) => writeState({ ...readState(), challenge: c });
+
 export const protocolsActions = {
+  "btm-start": () => {
+    const v = document.querySelector('[data-btm="start"]')?.value || today();
+    void setChallenge(C().startChallenge(v > today() ? today() : v));
+  },
+  "btm-day": (el) => {
+    X.S.btmDay = Number(el.dataset.arg);
+    X.rerender();
+  },
+  "btm-pause": () => {
+    const s = readState().challenge;
+    if (s) void setChallenge(C().pauseChallenge(s, today()));
+  },
+  "btm-resume": () => {
+    const s = readState().challenge;
+    if (s) void setChallenge(C().resumeChallenge(s, today()));
+  },
+  "btm-end": (el) => {
+    if (!X.confirmTwice(el, "Wirklich beenden?")) return;
+    X.S.btmDay = null;
+    void setChallenge(null);
+  },
+  // Übung in der Übungsdatenbank suchen
+  "btm-ex": (el) => {
+    X.S.trainTab = "exercises";
+    X.S.trainExQuery = el.dataset.arg;
+    X.go("training");
+  },
+  // Aus den To-dos: Tageskachel öffnen
+  "btm-go": (el) => {
+    X.S.btmDay = Number(el.dataset.arg);
+    X.S.bodyTab = "protocols";
+    X.S.pageView = D.pageView.viewOfTab("body", "protocols");
+    X.go("body");
+    setTimeout(() => document.getElementById("btm-challenge")?.scrollIntoView({ block: "start" }), 80);
+  },
   "prot-pick": (el) => {
     const s = readState();
     void writeState({ ...s, active: el.dataset.arg });
@@ -147,6 +265,17 @@ export const protocolsActions = {
 
 /** Häkchen im 7-Wochen-Start. true = behandelt. */
 export function protocolsChange(el) {
+  const day = el.dataset?.btmCheck;
+  if (day) {
+    const s = readState().challenge;
+    if (s) void setChallenge(C().toggleDayItem(s, Number(day), Number(el.value)));
+    return true;
+  }
+  if (el.dataset?.btm === "restart") {
+    const s = readState().challenge;
+    if (s && el.value) void setChallenge(C().setChallengeStart(s, el.value > today() ? today() : el.value));
+    return true;
+  }
   const pid = el.dataset?.protCheck;
   if (!pid) return false;
   const s = readState();

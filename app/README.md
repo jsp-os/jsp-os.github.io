@@ -4412,3 +4412,8 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Startpaket: Bibliothek Stand 4 (24 neue Übungen), zehn neue Messgrößen (Schema 119); ältere Daten ergänzt `bodydata.js` (`BTM_TEST_METRIC_ROWS`).
 - Body & Longevity → Auswerten: Karte „Built to Move“ (`btmTiles`, schlechtere Seite, teils „weniger ist besser“).
 - Nutrition → Auswerten → Ballaststoffe: „Obst & Gemüse“ (`veg800CardHtml`, Ziel 800 g, Linie 400 g).
+
+## Version 1.341.0 (16.12.2026): 21-Tage-Built-to-Move-Challenge (wie PC 1.0.403)
+
+- Body & Longevity → Protocols: Karte „21-Tage-Built-to-Move-Challenge“ (`protocolsview.js` → `challengeHtml`, Entwurf A „Kalender-Raster“): starten (Startdatum wählbar), 21 Tageskacheln, Tagesansicht zum Abhaken, Mobilisationen öffnen die Übungsdatenbank, ab Tag 21 Vorher-nachher. Fortschritt im Feld `challenge` von `ui.protocols` (`pcdomain.js` → `btmChallenge`).
+- To-dos: „Built to Move – Tag N“ unter „Automatisch aus der App“ (`todos.js` → `challengeTodoRows`), Antippen öffnet die Tageskachel.
