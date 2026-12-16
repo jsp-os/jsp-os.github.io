@@ -75611,7 +75611,7 @@ var SENSOR_MOUNTS = [
   {
     key: "stack",
     label: "Weight Stack",
-    hint: "Am Gewichtsblock oder Steckbolzen. L\xE4uft nur senkrecht mit: hoch ist konzentrisch."
+    hint: "Am Gewichtsblock oder Steckbolzen: hoch ist konzentrisch. Gez\xE4hlt wird \xFCber Bewegung und Drehung \u2013 das Handy fest anbringen."
   },
   {
     key: "pin",
@@ -75621,7 +75621,7 @@ var SENSOR_MOUNTS = [
   {
     key: "body",
     label: "Body",
-    hint: "Am Unterarm, Griff oder an der Hantel. Welche Richtung konzentrisch ist, kommt aus der \xDCbung."
+    hint: "Am Unterarm, Griff oder an der Hantel. Gez\xE4hlt wird \xFCber Bewegung und Drehung; welche Richtung konzentrisch ist, kommt aus der \xDCbung."
   }
 ];
 var isSensorMount = (v) => v === "stack" || v === "pin" || v === "body";
@@ -75664,6 +75664,10 @@ var RepCounter = class {
     __publicField(this, "rot", []);
     __publicField(this, "quietPin", 0);
     __publicField(this, "lastAnalysis", -Infinity);
+    /** Ergebnis aus der Drehrate gewählt (dann ist die erste Bewegung konzentrisch, kein Tausch) */
+    __publicField(this, "fromRot", false);
+    /** Body: live gezählte Wiederholungen (Beschleunigung) */
+    __publicField(this, "liveTimings", []);
     __publicField(this, "lastT", null);
     __publicField(this, "up", null);
     __publicField(this, "acc", 0);
@@ -75704,7 +75708,10 @@ var RepCounter = class {
     const raw = s.ax * this.up[0] + s.ay * this.up[1] + s.az * this.up[2];
     const kq = dt / (QUIET_S + dt);
     this.quietAcc += kq * (raw - this.bias - this.quietAcc);
-    if (this.mount === "pin") return this.pushPin(s, dt);
+    const w = [s.rx ?? 0, s.ry ?? 0, s.rz ?? 0];
+    if (this.rot.length < MAX_REC) this.rot.push({ t: s.t, w });
+    this.quietPin += dt / (QUIET_S + dt) * (Math.hypot(w[0], w[1], w[2]) - this.quietPin);
+    if (this.mount === "pin") return this.pushPin(s);
     if (this.mount === "stack") s = { ...s, rx: void 0, ry: void 0, rz: void 0 };
     const rotNow = Math.hypot(s.rx ?? 0, s.ry ?? 0, s.rz ?? 0);
     this.quietRot += kq * (rotNow - this.quietRot);
@@ -75722,10 +75729,11 @@ var RepCounter = class {
     const next = this.vel > VELOCITY_THRESHOLD || turning && this.vel > DIR_EPS ? "up" : this.vel < -VELOCITY_THRESHOLD || turning && this.vel < -DIR_EPS ? "down" : turning && this.phase !== "hold" ? this.phase : "hold";
     this.phaseTravel += Math.abs(this.vel) * dt;
     if (this.mount === "stack") {
-      this.phase = next;
+      this.phase = next !== "hold" ? next : this.quietPin > PIN_MOVE_DEG ? "up" : "hold";
       this.analyzeSoon(s.t);
       return this.state();
     }
+    this.analyzeSoon(s.t);
     if (next === this.phase) {
       this.phaseMs += dt * 1e3;
       if (this.phase === "hold" && this.phaseMs >= REST_CLOSE_MS) this.closeIfComplete();
@@ -75744,19 +75752,16 @@ var RepCounter = class {
     return this.state();
   }
   state() {
-    const timings = this.concentric === "down" ? this.timings.map((t) => ({ downS: t.upS, holdS: t.holdS, upS: t.downS })) : [...this.timings];
+    const timings = this.concentric === "down" && !this.fromRot ? this.timings.map((t) => ({ downS: t.upS, holdS: t.holdS, upS: t.downS })) : [...this.timings];
     return { reps: this.reps, phase: this.phase, timings };
   }
   /** Ende der Messung: letzte Auswertung im Nachhinein (Weight Stack, Loading Pin). */
   finish() {
-    if (this.mount !== "body") this.analyze();
+    this.analyze();
     return this.state();
   }
-  /** Loading Pin: Drehrate speichern; „Bewegung/Ruhe“ aus der Drehung, Zählung im Nachhinein. */
-  pushPin(s, dt) {
-    const w = [s.rx ?? 0, s.ry ?? 0, s.rz ?? 0];
-    if (this.rot.length < MAX_REC) this.rot.push({ t: s.t, w });
-    this.quietPin += dt / (QUIET_S + dt) * (Math.hypot(w[0], w[1], w[2]) - this.quietPin);
+  /** Loading Pin: „Bewegung/Ruhe“ aus der Drehung, Zählung im Nachhinein. */
+  pushPin(s) {
     this.phase = this.quietPin > PIN_MOVE_DEG ? "up" : "hold";
     this.analyzeSoon(s.t);
     return this.state();
@@ -75766,11 +75771,25 @@ var RepCounter = class {
     this.lastAnalysis = t;
     this.analyze();
   }
-  /** Zählung und Tempo im Nachhinein über alle Messwerte des Satzes. */
+  /**
+   * Zählung und Tempo im Nachhinein über alle Messwerte des Satzes. Loading Pin: Drehrate. Weight
+   * Stack und Body (seit 1.0.389): Beschleunigung und Drehrate, es gilt das Ergebnis mit mehr
+   * Wiederholungen (bei Gleichstand die Beschleunigung).
+   */
   analyze() {
-    const list3 = this.mount === "pin" ? analyzeRotation(this.rot) : analyzeTimings(debias(this.rec), "up", STACK_BURST);
+    const rot = analyzeRotation(this.rot);
+    if (this.mount === "pin") {
+      this.setResult(rot, true);
+      return;
+    }
+    const acc = this.mount === "stack" ? analyzeTimings(debias(this.rec), "up", STACK_BURST) : this.liveTimings;
+    if (rot.length > acc.length) this.setResult(rot, true);
+    else this.setResult(acc, false);
+  }
+  setResult(list3, fromRot) {
     this.timings = list3;
     this.reps = list3.length;
+    this.fromRot = fromRot;
   }
   addSegment(seg) {
     if (seg.phase !== "hold" && seg.travel < MIN_TRAVEL_M) seg = { ...seg, phase: "hold" };
@@ -75799,15 +75818,15 @@ var RepCounter = class {
     const lastMove = this.current.reduce((n3, x, i) => x.phase !== "hold" ? i : n3, -1);
     const core = this.current.slice(firstMove, lastMove + 1);
     const sum = (p) => core.filter((x) => x.phase === p).reduce((n3, x) => n3 + x.ms, 0);
-    this.timings.push({
+    this.liveTimings.push({
       downS: round18(sum("down") / 1e3),
       holdS: round18(sum("hold") / 1e3),
       upS: round18(sum("up") / 1e3)
     });
-    this.reps += 1;
     this.current = [];
     const after = analyzeTimings(this.rec, this.firstDir ?? "up");
-    if (after.length === this.reps) this.timings = after;
+    if (after.length === this.liveTimings.length) this.liveTimings = after;
+    this.analyze();
   }
 };
 var ANALYZE_EVERY_MS = 300;

@@ -7,34 +7,34 @@ bleiben auf dem Gerät (IndexedDB). Veröffentlicht unter **https://lifespan-os.
 Bewusst **ohne Build-Schritt und ohne Abhängigkeiten**: reines HTML/CSS/JavaScript (ES-Module),
 damit die Dateien direkt auf GitHub Pages laufen.
 
-| Datei | Inhalt |
-|---|---|
-| `core.js` | Reine Logik: Export einlesen, Übung zu Maschine, Suche, Training, Rückgabedatei (mit Tests) |
-| `app.js` | Einstieg: Tabelle der Ansichten, Eingaben (Klick, Eingabe, Änderung), Start (seit 1.74.0 nur noch ~19 KB) |
-| `appbase.js` | Zustand `S`, Formatierung, Meldungen, Speichern, Seitenwechsel `go`, Kopfzeilen, `render` (Hook von app.js) |
-| `appactions.js` | Aktionen der Knöpfe (`data-act`), sammelt die Aktionen der Bereichs-Module |
-| `workoutview.js` | Laufendes Training, Übungsauswahl, Maschine, Abschluss, Detail einer Einheit |
-| `transferview.js` | Import/Export, Senden an den PC, offene Einträge, Dateien bauen |
-| `homeview.js` / `sheets.js` / `navshell.js` | Start und Hilfe / Fächer von unten / Menü, untere Leiste, Tastatur |
-| `resttimer.js` / `accounts.js` / `devsettings.js` / `catalogload.js` | Pausentimer und Bildschirm anlassen / Konten / Einstellungen je Gerät und Erinnerungen / Exportdatei laden |
-| `protocolsview.js` | Body & Longevity → Protocols: Longevity-Protokolle, 7-Wochen-Start, Tägliches Dutzend (1.79.0) |
-| `cardiomap.js` | Cardio in der Muskel-Körperkarte: Satz-Äquivalente, Schalter „Kraft + Cardio“, Schraffur, Kennzahlen (1.85.0) |
-| `longevityview.js` | Body & Longevity → Überblick: Leitwerte gegen Altersnormen, Laborwerte (1.77.0) |
-| `spiroview.js` | Body & Longevity → Überblick: Spiroergometrie eintragen, einlesen, auswerten, Zonen übernehmen (1.262.0) |
-| `functionguide.js` | Erklärgrafiken der Funktionstests (Kachel „So wird getestet“, Verlauf der Messgröße, Zoom) (1.263.0) |
-| `primemode.js` | Prime \| Charged (1.219.0): Ansicht dieses Handys, Filter für Reiter und Karten, Schalter |
-| `store.js` | Speicher auf dem Gerät (IndexedDB) |
-| `sw.js` | Service Worker: App offline verfügbar (nur App-Dateien, nie Nutzerdaten); seit 1.158.0 Start aus dem Speicher (cache first) |
-| `app.bundle.js` | Alle Module in einer Datei (1.158.0) – **erzeugt**, nicht von Hand ändern: `scripts/tools/handy/handy-buendeln.cmd` (auch am Ende von `pcdomain-erzeugen.cmd`); `index.html` lädt nur diese Datei |
-| `core.test.mjs` | Tests: `node --test core.test.mjs nutrition.test.mjs body.test.mjs focus.test.mjs pcdb.test.mjs` |
-| `label.js` | Etikett-Scanner: Nährwerte aus Text lesen (Regeln wie `src/domain/labelScan.ts`, plus spaltenweise gelesener Text) |
-| `nutrition.js` | Ernährung: Lebensmittel aus dem Export, speichern, tracken, Gerichte, Tabellen für die Rückgabedatei (mit Tests) |
-| `quickmeal.js` | Mahlzeiten schneller eintragen: Verlauf für Vorschläge/Favoriten, Eintragen mit „Rückgängig“ (1.55.0) |
-| `fastdata.js` | Fasttracking am Handy: Tages- und Mahlzeitwerte, Tabellen für die Rückgabedatei (mit Tests, 1.55.0) |
-| `food.js` | Oberfläche „Ernährung“ und „Gericht“ |
-| `mealplate.js` | „Mahlzeit erfassen“ wie am PC: Wie immer?, Suche über alle Datenbanken, Schnelleintrag, „Wird eingetragen“ (1.125.0) |
-| `ocr.js` | Texterkennung auf dem Handy (Tesseract.js aus `vendor/ocr/`, erst beim ersten Scan geladen) |
-| `vendor/ocr/` | Tesseract.js 5 + deutsche Sprachdaten; nicht im Git, holen mit `scripts/48-handy-texterkennung-laden.cmd` |
+| Datei                                                                | Inhalt                                                                                                                                                                                            |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `core.js`                                                            | Reine Logik: Export einlesen, Übung zu Maschine, Suche, Training, Rückgabedatei (mit Tests)                                                                                                       |
+| `app.js`                                                             | Einstieg: Tabelle der Ansichten, Eingaben (Klick, Eingabe, Änderung), Start (seit 1.74.0 nur noch ~19 KB)                                                                                         |
+| `appbase.js`                                                         | Zustand `S`, Formatierung, Meldungen, Speichern, Seitenwechsel `go`, Kopfzeilen, `render` (Hook von app.js)                                                                                       |
+| `appactions.js`                                                      | Aktionen der Knöpfe (`data-act`), sammelt die Aktionen der Bereichs-Module                                                                                                                        |
+| `workoutview.js`                                                     | Laufendes Training, Übungsauswahl, Maschine, Abschluss, Detail einer Einheit                                                                                                                      |
+| `transferview.js`                                                    | Import/Export, Senden an den PC, offene Einträge, Dateien bauen                                                                                                                                   |
+| `homeview.js` / `sheets.js` / `navshell.js`                          | Start und Hilfe / Fächer von unten / Menü, untere Leiste, Tastatur                                                                                                                                |
+| `resttimer.js` / `accounts.js` / `devsettings.js` / `catalogload.js` | Pausentimer und Bildschirm anlassen / Konten / Einstellungen je Gerät und Erinnerungen / Exportdatei laden                                                                                        |
+| `protocolsview.js`                                                   | Body & Longevity → Protocols: Longevity-Protokolle, 7-Wochen-Start, Tägliches Dutzend (1.79.0)                                                                                                    |
+| `cardiomap.js`                                                       | Cardio in der Muskel-Körperkarte: Satz-Äquivalente, Schalter „Kraft + Cardio“, Schraffur, Kennzahlen (1.85.0)                                                                                     |
+| `longevityview.js`                                                   | Body & Longevity → Überblick: Leitwerte gegen Altersnormen, Laborwerte (1.77.0)                                                                                                                   |
+| `spiroview.js`                                                       | Body & Longevity → Überblick: Spiroergometrie eintragen, einlesen, auswerten, Zonen übernehmen (1.262.0)                                                                                          |
+| `functionguide.js`                                                   | Erklärgrafiken der Funktionstests (Kachel „So wird getestet“, Verlauf der Messgröße, Zoom) (1.263.0)                                                                                              |
+| `primemode.js`                                                       | Prime \| Charged (1.219.0): Ansicht dieses Handys, Filter für Reiter und Karten, Schalter                                                                                                         |
+| `store.js`                                                           | Speicher auf dem Gerät (IndexedDB)                                                                                                                                                                |
+| `sw.js`                                                              | Service Worker: App offline verfügbar (nur App-Dateien, nie Nutzerdaten); seit 1.158.0 Start aus dem Speicher (cache first)                                                                       |
+| `app.bundle.js`                                                      | Alle Module in einer Datei (1.158.0) – **erzeugt**, nicht von Hand ändern: `scripts/tools/handy/handy-buendeln.cmd` (auch am Ende von `pcdomain-erzeugen.cmd`); `index.html` lädt nur diese Datei |
+| `core.test.mjs`                                                      | Tests: `node --test core.test.mjs nutrition.test.mjs body.test.mjs focus.test.mjs pcdb.test.mjs`                                                                                                  |
+| `label.js`                                                           | Etikett-Scanner: Nährwerte aus Text lesen (Regeln wie `src/domain/labelScan.ts`, plus spaltenweise gelesener Text)                                                                                |
+| `nutrition.js`                                                       | Ernährung: Lebensmittel aus dem Export, speichern, tracken, Gerichte, Tabellen für die Rückgabedatei (mit Tests)                                                                                  |
+| `quickmeal.js`                                                       | Mahlzeiten schneller eintragen: Verlauf für Vorschläge/Favoriten, Eintragen mit „Rückgängig“ (1.55.0)                                                                                             |
+| `fastdata.js`                                                        | Fasttracking am Handy: Tages- und Mahlzeitwerte, Tabellen für die Rückgabedatei (mit Tests, 1.55.0)                                                                                               |
+| `food.js`                                                            | Oberfläche „Ernährung“ und „Gericht“                                                                                                                                                              |
+| `mealplate.js`                                                       | „Mahlzeit erfassen“ wie am PC: Wie immer?, Suche über alle Datenbanken, Schnelleintrag, „Wird eingetragen“ (1.125.0)                                                                              |
+| `ocr.js`                                                             | Texterkennung auf dem Handy (Tesseract.js aus `vendor/ocr/`, erst beim ersten Scan geladen)                                                                                                       |
+| `vendor/ocr/`                                                        | Tesseract.js 5 + deutsche Sprachdaten; nicht im Git, holen mit `scripts/48-handy-texterkennung-laden.cmd`                                                                                         |
 
 ## Version 1.2.0 (12.11.2026): Etikett-Scanner und Ernährung – siehe Ende der Datei
 
@@ -93,6 +93,7 @@ Seit 1.158.0: Nach jeder Änderung an `mobile/*.js` zuerst `scripts/tools/handy/
 ausführen und **`app.bundle.js` immer mit hochladen** (die einzelnen Module dürfen mit, das Handy lädt sie
 nicht mehr). Der Test `src/lib/mobileBundle.test.ts` (in 21/20) meldet ein veraltetes Bündel. Neue Module
 müssen nicht mehr in `sw.js` FILES stehen – das Bündel enthält alles, was `app.js` (auch dynamisch) lädt.
+
 - Heller Modus (1.1.4): Farben wie Desktop-App und Website (`app.css`, Variablen in `:root`),
   Orange als Schrift über `--orange-text` (Kontrast auf Weiß). Statusleiste `default`
   (`index.html`), `theme_color`/`background_color` hell (`manifest.webmanifest`). Auf dem iPhone
@@ -380,7 +381,7 @@ müssen nicht mehr in `sw.js` FILES stehen – das Bündel enthält alles, was `
     Öffnen geladen.
   - **Downloads:** die drei Bücher als PDF. Für die öffentliche Seite mit AES-256 und Benutzerpasswort
     verschlüsselt (`qpdf --encrypt <Passwort> <zufälliges Eigentümerpasswort> 256 --print=full
-    --modify=none --extract=n`); das Passwort steht nicht im Code.
+--modify=none --extract=n`); das Passwort steht nicht im Code.
   - **Magazin:** 16 Magazine und Reports mit Titelbild, Inhalt und „Das lernst du“, nach Rubrik
     filterbar (`icoach/magazin/<id>.pdf|jpg` aus `src-tauri/assets/magazine` und `public/magazin`).
   - **Widgets:** Koffein-Zeitstrahl wie `CaffeineWidget.tsx` (Einschlafzeit, Halbwertszeit,
@@ -1183,7 +1184,7 @@ Erinnerungen, Schnellerfassung, Seiten anpassen, Secret Protocols und Import/Exp
 
 - Wunsch des Nutzers: Die Muskel-Körperkarte steht jetzt auch in jeder abgeschlossenen Einheit (Detailansicht, vor
   „Training bearbeiten“) – wie am PC. Gezählt werden alle Arbeitssätze mit Werten (`workoutBodyMapHtml(w, rows,
-  { finished: true })`).
+{ finished: true })`).
 - Lupe oben rechts an jeder Körperkarte (Overview, Einheit, Auswertung) öffnet sie bildschirmfüllend (`mapzoom.js`):
   zwei Finger oder Doppeltippen zoomen, − / + bis 400 %, Muskel antippen zeigt Sätze und Volumen. Die Ansicht liegt
   direkt im Body, damit das Neuzeichnen der Seite sie nicht schließt.
@@ -2215,13 +2216,11 @@ Wie PC 1.0.177 (Wünsche des Nutzers vom 22.11.2026):
 - Geprüft im Testbrowser: alle 54 Ansichten und deren Reiter ohne Fehler und mit gleichem Inhalt wie vorher,
   Offline-Start, Wechsel auf eine neue Version (Neuladen, neuer Speicher). `core.js` `MOBILE_VERSION` 1.158.0.
 
-
 ## Version 1.159.0 (26.11.2026): Neues Magazin „Die Kartoffel“ (wie PC 1.0.225)
 
 - iCoach.me → Magazin: „Die Kartoffel. Kohlenhydrat mit Upgrade.“ (`kartoffel`, Ernährung, 8 Seiten, 1,1 MB).
   PDF (Seiten als JPEG 1240 px, Qualität 60, A4) unter `media/icoach/magazin/`, Titelbild (280 px) unter
   `app/icoach/magazin/`; Eintrag in `MAGAZINES` (`pcdomain.js` und `app.bundle.js` neu erzeugt).
-
 
 ## Version 1.160.0 (26.11.2026): Bereiche verschieben (wie PC 1.0.226)
 
@@ -2234,8 +2233,6 @@ Wie PC 1.0.177 (Wünsche des Nutzers vom 22.11.2026):
   erklärt die Bedienung.
 - Geprüft im Testbrowser (Maus und Touch): Start nach 3 s, Zuklappen, Verschieben, Ausblenden, Speichern über
   Neuladen; alle 54 Ansichten ohne Fehler. Kein echtes iPhone. `core.js` `MOBILE_VERSION` 1.160.0.
-
-
 
 ## Version 1.161.0 (26.11.2026): Startpaket mit 2.651 Maschinen
 
@@ -2306,7 +2303,6 @@ Wie PC 1.0.177 (Wünsche des Nutzers vom 22.11.2026):
 - FAQ (über `pcdomain.js`): neue Fragen zu Makro-Details, Aminosäuren, Omega-Verhältnis, „ohne Angabe“,
   Herstellern, Geräteeinstellungen, 3D-Karte; Karten verschieben statt „… anpassen“.
 - `core.js` `MOBILE_VERSION` 1.167.0, `sw.js` `lifespan-mobil-1.167.0`.
-
 
 ## Version 1.168.0 (26.11.2026): Startpaket mit DRAX und Synergy Fitness
 
@@ -2517,7 +2513,6 @@ Wie PC 1.0.177 (Wünsche des Nutzers vom 22.11.2026):
 - Geprüft im iPhone-13-Format (Playwright) mit einer Testdatei aus 10 Wochen erzeugter Daten: Start,
   Training, Insights, Sleep, Tagessumme mit Eintragen.
 
-
 ## Version 1.186.0 (28.11.2026): Merkliste – Gewichtssprung beim Wiegen, Reihenfolgen, „Werte nachtragen“, Trainingsregeln
 
 - Werte erfassen → Gewicht (`body.js`): Hinweis „Gewichtssprung“ direkt unter dem Gewicht, wenn die letzte
@@ -2613,7 +2608,6 @@ Wie PC 1.0.177 (Wünsche des Nutzers vom 22.11.2026):
   die Ausstattung mit, beim Installieren wird nur Leeres ergänzt. Solange der PC Schema 87 nicht kennt, schickt die
   Rückgabedatei die beiden Spalten nicht mit (`fit` nach den Spalten der PC-Datei).
 - Gym-Formular: Fotoknopf und Hinweis brechen bei 320 px um (`.gym-head`), Häkchen 20 px.
-
 
 ## Version 1.190.0 (29.11.2026): Mahlzeiten immer löschbar, der letzte Stand zählt
 
@@ -2812,6 +2806,7 @@ eintragen lässt – per Direktlink dorthin gelangen.
 
 Meldung des Nutzers (Video): Nach „Prime Butterfly“ erschien nur die Übung, nicht die Maschine; „In der
 Maschinendatenbank“ zeigte 65 ähnliche Maschinen statt genau dieser.
+
 - Maschinen stehen in der Suche mit Hersteller vor dem Namen („Prime Hybrid | Pec/Rear Delt“), wenn er im Namen fehlt,
   und werden auch über die Übungen an ihnen, Serie, Nummern, Schlagworte und Muskeln gefunden (`machineLabel`,
   `machineKeywords` in `domain/searchInfo.ts`); im Training benutzte Maschinen stehen weiter oben.
@@ -2967,6 +2962,7 @@ laufen jetzt über `softHyphenate` (`longevityview.js`, wie die Dashboard-Kachel
 Die Layout-Prüfung (`scripts/tools/layout/app-layout.mjs`) öffnet jetzt auch zugeklappte Bereiche und die
 Unteransichten (`[data-go]`) und meldet wie am PC unterschiedlich hohe bzw. versetzte Felder in einer Zeile und Text
 in zu schmalen Spalten. 105 Ansichten auf 320, 390 und 430 px: 12 Funde, alle behoben (0 Funde):
+
 - Tagesnavigation, Sortierknöpfe im Training: Knöpfe 48 px hoch und an der Unterkante ausgerichtet.
 - Settings-Raster: Felder mit ein- und zweizeiliger Beschriftung stehen auf einer Linie.
 - Zielvorschläge ohne Einzug; Zeilen brechen sauber um, der Knopf bleibt rechts.
@@ -3252,6 +3248,7 @@ Superhuman) gegen Schlafdauer, Einschlafdauer, Wachzeit, Tiefschlaf, HRV und Ruh
   (Demo-Daten ohne HRT).
 - Superhuman → HRT-Protokoll: die letzten 7 Gaben sichtbar, der Rest per Bildlaufleiste (`supertabs.js` mit
   `data-rows="7"`; `scrollrows.js` kann jetzt auch Listen `ul > li` begrenzen; PC `HrtTab.tsx` mit `ScrollRows rows={7}`).
+
 ## Version 1.237.0 (05.12.2026): Alltagsbewegung mit Verläufen und Kopfkachel (wie PC 1.0.306)
 
 - Training → NEAT beginnt jetzt mit der Kachel **Heute**: Schritte des Tages groß, Zielbalken,
@@ -3545,7 +3542,7 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
   Ausgangslage. Einschlaf- und Halbwertszeit ändern nur die Simulation; „Als meine Einstellung speichern“ übernimmt
   sie für Overview, Tagebuch und Sleep. Echtes Koffein: Tagebuch → Zeile „Koffein“ oder Schnellerfassung.
 - **Cardio in der Körperkarte:** Ein gemessener Ø Puls hat wieder Vorrang vor der RPE (`cardioMuscles.ts
-  blockIntensity`, Regel vor 1.253.0); die RPE zählt nur ohne Puls.
+blockIntensity`, Regel vor 1.253.0); die RPE zählt nur ohne Puls.
 - Im Testbrowser (iPhone-Größe) geprüft: Koffein am Vortag eingetragen → heute Rest 81 mg mit Jetzt-Linie im
   Tagebuch; Simulation mit und ohne echte Werte, nach dem Simulieren keine neue Einnahme im Tagebuch.
 
@@ -3620,8 +3617,8 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - **Settings → Erinnerungen** (`settingsview.js`, Text aus `devsettings.js` → `reminderStatusText`): Unter „Feiertag
   morgen“ steht der nächste Feiertag nach der Auswahl dieses Handys (z. B. „Nächster Feiertag: Christtag (AT) ·
   1. Weihnachtstag (DE) am 25.12.2026“), unter „Nächste Hormongabe“ – wie am PC – die nächste Gabe je Präparat laut
-  bisherigem Abstand. Am PC stand die nächste Gabe bisher unter der letzten Zeile und wirkte dadurch wie ein Teil
-  von „Feiertag morgen“; sie steht jetzt direkt unter ihrer eigenen Zeile.
+     bisherigem Abstand. Am PC stand die nächste Gabe bisher unter der letzten Zeile und wirkte dadurch wie ein Teil
+     von „Feiertag morgen“; sie steht jetzt direkt unter ihrer eigenen Zeile.
 
 ## Version 1.259.0 (08.12.2026): Hersteller Hoist im Startpaket
 
@@ -3698,7 +3695,7 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
   `storePlate()` (Lebensmittel, Schnelleintrag, Supplemente, Koffein). Regler zeichnen beim Ziehen nicht neu.
 - **Reiter-Regel** (`tabreset.js`, `app.js`, `navshell.js`): Ein Tipp auf den schon offenen Reiter oder Unterreiter
   (auch im Fach) verwirft offene Bearbeitungen, Entwürfe, Auswahl und Detailansichten (`S.*Edit|Draft|Open|Pick|Form|
-  Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Seite neu; ebenso der Bereich im Menü
+Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Seite neu; ebenso der Bereich im Menü
   bzw. in der unteren Leiste, wenn er schon offen ist.
 - **Training → Einheiten, Entwurf A** (`training.js`): Startkarte mit „Heute“/„Nächstes Training“, Titel, Plan, Grund,
   Erholung der Zielmuskeln als Chips, „Training starten“, Gym, Restday und Krankheit in der Karte; darunter die Kacheln
@@ -4179,6 +4176,10 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
+
+## Version 1.327.0 (16.12.2026): Sensor zählt an Weight Stack und Body auch über die Drehung (wie PC 1.0.388/1.0.389)
+
+- Weight Stack und Body zählten am iPhone kaum Wiederholungen: Bei ruhigem Tempo ist die Beschleunigung kaum messbar. Jetzt zählen beide zusätzlich über die Drehung des Handys (wie Loading Pin), es gilt das stärkere Ergebnis.
 
 ## Version 1.326.0 (16.12.2026): Schritte der Uhr nur nach Bestätigung (wie PC 1.0.388)
 
