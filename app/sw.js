@@ -1,9 +1,12 @@
 // Service Worker: hält die App offline verfügbar. Speichert nur die App-Dateien,
 // niemals Trainingsdaten (die liegen in IndexedDB auf dem Gerät).
-const VERSION = "lifespan-mobil-1.335.0";
+const VERSION = "lifespan-mobil-1.336.0";
 // Evolve-Lerngrafiken (1.228.0): eigener Speicher, der beim Versionswechsel der App erhalten bleibt
 // (rund 145 MB für alle Module, gefüllt aus den Paketen per „Modul laden“ bzw. „Alle Module laden“)
 const EVOLVE_CACHE = "lifespan-evolve";
+// Körperpunkt-Erkennung der Videoauswertung (1.336.0, MediaPipe Pose, ~12 MB): eigener Speicher, erst bei
+// der ersten Auswertung gefüllt und beim Versionswechsel behalten
+const POSE_CACHE = "lifespan-pose-0.5.1675469404";
 const FILES = [
   "./",
   "index.html",
@@ -81,7 +84,7 @@ self.addEventListener("activate", (ev) => {
   ev.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== EVOLVE_CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== EVOLVE_CACHE && k !== POSE_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -106,6 +109,22 @@ self.addEventListener("fetch", (ev) => {
   // Lerngrafiken (1.228.0): Die Pakete (bis 18 MB je Datei) nicht zusätzlich ablegen – die Seite legt
   // die Grafiken daraus selbst im Speicher „lifespan-evolve“ ab.
   if (/\/evolve\/Evolve-[^/]+\.json$/.test(path)) return;
+  // Pose-Erkennung (1.336.0): aus dem eigenen Speicher, sonst einmal aus dem Netz holen und ablegen
+  if (path.includes("/pose/")) {
+    ev.respondWith(
+      caches.open(POSE_CACHE).then(async (cache) => {
+        const hit = await cache.match(req, { ignoreSearch: true });
+        if (hit) return hit;
+        return fetch(req)
+          .then((res) => {
+            if (res.ok) cache.put(req, res.clone());
+            return res;
+          })
+          .catch(() => new Response("Offline", { status: 503 }));
+      }),
+    );
+    return;
+  }
   // Grafiken aus dem eigenen Speicher, sonst aus dem Netz holen und ablegen. Katalog evolve.json,
   // Quiz quiz.json und Paketliste index.json kommen online frisch, offline aus dem Speicher.
   if (path.includes("/evolve/")) {
