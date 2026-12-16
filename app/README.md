@@ -4177,6 +4177,10 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.333.0 (16.12.2026): Weight Stack empfindlicher (wie PC 1.0.395)
+
+- Bewegungssensor am Weight Stack: die Zählung über die Drehung des Handys spricht schon auf wenig Kippen an (`repSensor` STACK_ROT: ab 2 °/s, Bewegung ab 1,2°; vorher 6 °/s und 4° wie Loading Pin). Loading Pin und Body unverändert.
+
 ## Version 1.332.0 (16.12.2026): Auswertung Wasserhaushalt (wie PC 1.0.394)
 
 - Nutrition → Auswerten → „Wasserhaushalt“ (neues Modul `waterreview.js`, Regeln aus `pcdomain.js` → `hydration`): Kennzahlen, Tagesmengen (Wasser, Getränke, Lebensmittel) mit Ziel, Trinkrhythmus ab dem Tagesbeginn mit dem Fenster vor dem Schlafen, Körperwasser (ICW, ECW, ECW/TBW), Natrium mit Folgetag, Kalium : Natrium, Koffein & Alkohol, Training, Schlaf, Monatskalender.

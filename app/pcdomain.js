@@ -75954,7 +75954,7 @@ var RepCounter = class {
     const next = this.vel > VELOCITY_THRESHOLD || turning && this.vel > DIR_EPS ? "up" : this.vel < -VELOCITY_THRESHOLD || turning && this.vel < -DIR_EPS ? "down" : turning && this.phase !== "hold" ? this.phase : "hold";
     this.phaseTravel += Math.abs(this.vel) * dt;
     if (this.mount === "stack") {
-      this.phase = next !== "hold" ? next : this.quietPin > PIN_MOVE_DEG ? "up" : "hold";
+      this.phase = next !== "hold" ? next : this.quietPin > STACK_ROT.move ? "up" : "hold";
       this.analyzeSoon(s.t);
       return this.state();
     }
@@ -76002,7 +76002,7 @@ var RepCounter = class {
    * Wiederholungen (bei Gleichstand die Beschleunigung).
    */
   analyze() {
-    const rot = analyzeRotation(this.rot);
+    const rot = analyzeRotation(this.rot, this.mount === "stack" ? STACK_ROT : PIN_ROT);
     if (this.mount === "pin") {
       this.setResult(rot, true);
       return;
@@ -76058,6 +76058,8 @@ var ANALYZE_EVERY_MS = 300;
 var PIN_MOVE_DEG = 6;
 var PIN_EDGE_DEG = 1.5;
 var PIN_MIN_ANGLE = 4;
+var PIN_ROT = { move: PIN_MOVE_DEG, edge: PIN_EDGE_DEG, minAngle: PIN_MIN_ANGLE };
+var STACK_ROT = { move: 2, edge: 0.6, minAngle: 1.2 };
 var MAX_REC = 18e3;
 var BURST_HALF_MS = 60;
 var BURST_JOIN_MS = 80;
@@ -76126,7 +76128,7 @@ function movesOf(list3) {
 function analyzeTimings(rec, firstDir, tune = BODY_BURST) {
   return pairMoves(movesOf(bursts(rec, tune)), firstDir);
 }
-function analyzeRotation(rot) {
+function analyzeRotation(rot, tune = PIN_ROT) {
   if (rot.length < 3) return [];
   const mean18 = [0, 1, 2].map((i2) => rot.reduce((n3, r2) => n3 + r2.w[i2], 0) / rot.length);
   const power = [0, 1, 2].map((i2) => rot.reduce((n3, r2) => n3 + (r2.w[i2] - mean18[i2]) ** 2, 0));
@@ -76136,15 +76138,15 @@ function analyzeRotation(rot) {
   let i = 0;
   while (i < rot.length) {
     const w = smooth[i];
-    if (Math.abs(w) <= PIN_MOVE_DEG) {
+    if (Math.abs(w) <= tune.move) {
       i += 1;
       continue;
     }
     const sign = w > 0 ? 1 : -1;
     let a2 = i;
-    while (a2 > 0 && sign * smooth[a2 - 1] > PIN_EDGE_DEG) a2 -= 1;
+    while (a2 > 0 && sign * smooth[a2 - 1] > tune.edge) a2 -= 1;
     let b = i;
-    while (b + 1 < rot.length && sign * smooth[b + 1] > PIN_EDGE_DEG) b += 1;
+    while (b + 1 < rot.length && sign * smooth[b + 1] > tune.edge) b += 1;
     let angle = 0;
     for (let k = a2 + 1; k <= b; k += 1)
       angle += Math.abs(smooth[k]) * Math.min(0.1, (rot[k].t - rot[k - 1].t) / 1e3);
@@ -76155,7 +76157,7 @@ function analyzeRotation(rot) {
     } else segs.push({ sign, start: rot[a2].t, end: rot[b].t, angle });
     i = b + 1;
   }
-  const real = segs.filter((x) => x.angle >= PIN_MIN_ANGLE);
+  const real = segs.filter((x) => x.angle >= tune.minAngle);
   if (!real.length) return [];
   const first = real[0].sign;
   return pairMoves(
