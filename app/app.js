@@ -23,6 +23,7 @@ import * as P from "./pcdb.js";
 import { openTabsOf } from "./openitems.js";
 import { startOpenJump } from "./openjump.js";
 import { hydraChange, viewWaterReview } from "./waterreview.js";
+import { afterRenderSensorik, sensorikActions, sensorikChange, sensorikInput } from "./sensorik.js";
 import { setNutritionMarks, diaryCaffeineChange, diaryChange, diaryInput, initDiary, initTimelineDrag, timelineChange, today as todayIso, viewDiary, viewFastEntry, viewNutritionHistory, viewSuppIntake } from "./diary.js";
 import * as FT from "./fastdata.js";
 import * as SP from "./supplements.js";
@@ -203,6 +204,8 @@ function renderApp() {
     q?.focus();
   }
   renderRest();
+  // Sensorik (1.334.0): laufende Kamera-Vorschau an das neue Video hängen, sonst beenden
+  afterRenderSensorik();
 }
 setRender(renderApp);
 startOpenJump();
@@ -253,6 +256,7 @@ restEl.addEventListener("click", (ev) => {
 app.addEventListener("input", (ev) => {
   if (backfillInput(ev.target)) return;
   const el = ev.target;
+  if (sensorikInput(el)) return;
   if (searchInput(el)) return;
   if (settingsInput(el)) return;
   if (recipeInput(el)) return;
@@ -437,6 +441,7 @@ app.addEventListener("change", async (ev) => {
     void hydraChange(el);
     return;
   }
+  if (sensorikChange(el, rerenderKeepScroll)) return;
   if (vendorChange(el)) return;
   if (MI.machineImageChange(el)) return;
   if (catalogChange(el)) return;

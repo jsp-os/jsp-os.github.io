@@ -4177,6 +4177,12 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.334.0 (16.12.2026): Sensorik (wie PC 1.0.396, Entwurf A)
+
+- Reiter „Sensorik“ in der Übung (Symbol nach Vorlage des Nutzers, `sensorik.js`): oben der Bewegungssensor (Messort, Schieberegler Empfindlichkeit Grob–Fein in 5 Stufen, Live-Test, unilateral erste Seite), Trennstrich, darunter die Kamera (an/aus, Hochkant oder Querformat, Live-Vorschau). Werte je Übung in `S.prefs.sensorik`, sonst die Vorgaben.
+- Settings → App → Sensorik: Bewegungssensor an/aus, Vorgabe Empfindlichkeit mit Live-Test, Kamera vorschlagen, Format mit Live-Vorschau.
+- Der Zähler (`repSensor`) bekommt die Empfindlichkeit der Übung; Ändern startet eine laufende Messung neu.
+
 ## Version 1.333.0 (16.12.2026): Weight Stack empfindlicher (wie PC 1.0.395)
 
 - Bewegungssensor am Weight Stack: die Zählung über die Drehung des Handys spricht schon auf wenig Kippen an (`repSensor` STACK_ROT: ab 2 °/s, Bewegung ab 1,2°; vorher 6 °/s und 4° wie Loading Pin). Loading Pin und Body unverändert.

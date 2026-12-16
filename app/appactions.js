@@ -59,11 +59,14 @@ import { foldTabs, jumpTargets } from "./sheets.js";
 import { quickGo, renderNav, rerenderKeepScroll, setMenu } from "./navshell.js";
 import { adjustRest, restHooks, startRest, stopRest, wakeLock } from "./resttimer.js";
 import { mountInfo, sensorOn, sensorState, startSensor, stopSensor } from "./repsensor.js";
+import { sensitivityOf, sensorikActions, setOnSensitivity } from "./sensorik.js";
 import { accountName, createAccount, switchAccount } from "./accounts.js";
 import { addExercise, applyDivisionWeights, exComplete, findSet, findWe, focusExId, isOpen, pcWorkout, planDayMatchOf, setFocus, startWorkout } from "./workoutview.js";
 import { backupActions, exportAccount, markSent, sendFile, transferRowActions } from "./transferview.js";
 
 export const actions = {
+  // Sensorik je Übung und Vorgaben (1.334.0)
+  ...sensorikActions(() => rerenderKeepScroll()),
   ...backupActions,
   ...transferRowActions,
   ...alcoholActions,
@@ -866,8 +869,17 @@ function applySensor(s) {
 /** Messort und konzentrische Richtung der Übung für den Zähler. */
 function sensorOpts(we) {
   const m = mountInfo(we?.exerciseId);
-  return { mount: m.mount, concentric: m.concentric };
+  return { mount: m.mount, concentric: m.concentric, sensitivity: sensitivityOf(we?.exerciseId) };
 }
+
+// Empfindlichkeit geändert (1.334.0): eine laufende Messung der Übung startet mit dem neuen Wert neu
+setOnSensitivity((exerciseId) => {
+  const we = S.active?.exercises?.find((x) => x.exerciseId === exerciseId);
+  const run = we && sensorState() && we.sets.find((x) => sensorOn(x.id));
+  if (!run) return;
+  stopSensor();
+  void startSensor(we.id, run.id, rerenderKeepScroll, { ...sensorOpts(we), ask: false });
+});
 
 function sensorOff() {
   S.sensorEx = null;

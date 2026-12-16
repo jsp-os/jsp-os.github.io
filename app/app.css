@@ -5508,3 +5508,30 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .hydra-cal__day--low { background: rgba(201, 60, 60, .14); color: var(--danger); }
 .hydra-cal__day--none, .hydra-cal__day--future { background: var(--surface-2); color: var(--muted); }
 .hydra-month { margin: 4px 0 0; }
+
+/* Sensorik (1.334.0, Entwurf A): Bewegungssensor – Trennstrich – Kamera im Reiter der Übung und in Settings */
+.snk-title { display: flex; align-items: center; gap: 6px; }
+.snk-title svg, .snk-ico svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.snk-ico { display: inline-flex; vertical-align: -3px; margin-left: 4px; color: var(--navy, #0b2a4a); }
+.snk-sec { display: grid; gap: 6px; min-width: 0; }
+.snk-head { margin: 0; font-size: .9rem; font-weight: 750; color: var(--navy, #0b2a4a); }
+.snk-sub { margin: 4px 0 0; font-size: .85rem; font-weight: 650; }
+.snk-note { margin: 0; }
+.snk-divider { border: 0; border-top: 2px solid var(--line); margin: 10px 0; }
+.snk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.snk-formats { display: flex; flex-wrap: wrap; gap: 6px; }
+.snk-sens { display: grid; gap: 2px; min-width: 0; }
+.snk-sens__label { font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.snk-sens input[type="range"] { width: 100%; margin: 4px 0 0; accent-color: var(--orange); min-height: 32px; }
+.snk-sens__scale { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); }
+.snk-live { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.snk-live__out { font-size: .88rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.snk-live__move { color: var(--muted); }
+.snk-live__move.on { color: var(--ok-text); font-weight: 700; }
+.snk-cam { position: relative; width: 100%; max-width: 220px; border-radius: 12px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; }
+.snk-cam--portrait { aspect-ratio: 3 / 4; max-width: 180px; }
+.snk-cam--landscape { aspect-ratio: 4 / 3; max-width: 260px; }
+.snk-cam--off { min-height: 44px; max-width: none; }
+.snk-cam__video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.snk-cam__empty { font-size: .8rem; color: var(--muted); text-align: center; padding: 8px; }
+#set-sensorik .snk-live, #set-sensorik .snk-cam { margin-top: 2px; }

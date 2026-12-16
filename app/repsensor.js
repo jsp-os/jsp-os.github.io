@@ -34,7 +34,7 @@ export const sensorAvailable = () => typeof window !== "undefined" && "DeviceMot
  * dann einmal nach „Bewegung und Ausrichtung“.
  * @returns Promise<string|null> Fehlertext oder null
  */
-export function startSensor(weId, setId, onStart, { ask: askUser = true, mount = "body", concentric = "up" } = {}) {
+export function startSensor(weId, setId, onStart, { ask: askUser = true, mount = "body", concentric = "up", sensitivity = 3 } = {}) {
   stopSensor();
   if (!sensorAvailable()) return Promise.resolve("Dieses Gerät hat keinen Bewegungssensor.");
   // Nach dem ersten Start (Erlaubnis erteilt) startet die App den nächsten Satz selbst – ohne
@@ -44,7 +44,7 @@ export function startSensor(weId, setId, onStart, { ask: askUser = true, mount =
   return ask
     .then((answer) => {
       if (answer !== "granted") return "Ohne Zugriff auf „Bewegung und Ausrichtung“ kann die App nicht zählen. Das iPhone merkt sich die Antwort, bis die App ganz geschlossen wird: App schließen (aus der App-Übersicht wegwischen), wieder öffnen, auf „≋ Sensor“ tippen und „Erlauben“ wählen.";
-      const counter = new PDOM.repSensor.RepCounter({ mount, concentric });
+      const counter = new PDOM.repSensor.RepCounter({ mount, concentric, sensitivity });
       const run = { weId, setId, counter, state: counter.state(), samples: 0, painted: 0, handler: null, check: 0 };
       run.handler = (e) => {
         const a = e.acceleration;

@@ -75813,10 +75813,12 @@ function layoutDay(events, opts = {}) {
 // src/domain/repSensor.ts
 var repSensor_exports = {};
 __export(repSensor_exports, {
+  DEFAULT_SENSITIVITY: () => DEFAULT_SENSITIVITY,
   MIN_TRAVEL_M: () => MIN_TRAVEL_M,
   NOTE_MAX: () => NOTE_MAX,
   PHASE_LABEL: () => PHASE_LABEL,
   RepCounter: () => RepCounter,
+  SENSITIVITY_LEVELS: () => SENSITIVITY_LEVELS,
   SENSOR_MOUNTS: () => SENSOR_MOUNTS,
   VELOCITY_THRESHOLD: () => VELOCITY_THRESHOLD,
   analyzeRotation: () => analyzeRotation,
@@ -75826,6 +75828,9 @@ __export(repSensor_exports, {
   defaultMount: () => defaultMount,
   isSensorMount: () => isSensorMount,
   movesOf: () => movesOf,
+  sensitivityFactor: () => sensitivityFactor,
+  sensitivityLabel: () => sensitivityLabel,
+  sensitivityLevel: () => sensitivityLevel,
   sensorNote: () => sensorNote,
   tempoDropPercent: () => tempoDropPercent,
   tempoOfNote: () => tempoOfNote,
@@ -75863,6 +75868,20 @@ function concentricDirOf(exerciseName) {
     exerciseName ?? ""
   ) ? "down" : "up";
 }
+var SENSITIVITY_LEVELS = [
+  { level: 1, label: "Grob", factor: 1.6 },
+  { level: 2, label: "Etwas grob", factor: 1.25 },
+  { level: 3, label: "Normal", factor: 1 },
+  { level: 4, label: "Etwas fein", factor: 0.75 },
+  { level: 5, label: "Fein", factor: 0.55 }
+];
+var DEFAULT_SENSITIVITY = 3;
+function sensitivityLevel(v) {
+  const n3 = typeof v === "string" ? Number(v) : v;
+  return typeof n3 === "number" && Number.isInteger(n3) && n3 >= 1 && n3 <= 5 ? n3 : DEFAULT_SENSITIVITY;
+}
+var sensitivityFactor = (v) => SENSITIVITY_LEVELS.find((x) => x.level === sensitivityLevel(v)).factor;
+var sensitivityLabel = (v) => SENSITIVITY_LEVELS.find((x) => x.level === sensitivityLevel(v)).label;
 var PHASE_LABEL = { down: "ab", hold: "halten", up: "hoch" };
 var VELOCITY_THRESHOLD = 0.04;
 var MIN_TRAVEL_M = 0.04;
@@ -75893,6 +75912,12 @@ var RepCounter = class {
     __publicField(this, "fromRot", false);
     /** Body: live gezählte Wiederholungen (Beschleunigung) */
     __publicField(this, "liveTimings", []);
+    /** Faktor der Empfindlichkeit für alle Schwellen (1 = Normal) */
+    __publicField(this, "k");
+    __publicField(this, "pinRot");
+    __publicField(this, "stackRot");
+    __publicField(this, "stackBurst");
+    __publicField(this, "bodyBurst");
     __publicField(this, "lastT", null);
     __publicField(this, "up", null);
     __publicField(this, "acc", 0);
@@ -75912,6 +75937,11 @@ var RepCounter = class {
     __publicField(this, "rec", []);
     this.mount = opts.mount ?? "body";
     this.concentric = this.mount === "body" ? opts.concentric ?? "up" : "up";
+    this.k = sensitivityFactor(opts.sensitivity);
+    this.pinRot = scaleRot(PIN_ROT, this.k);
+    this.stackRot = scaleRot(STACK_ROT, this.k);
+    this.stackBurst = scaleBurst(STACK_BURST, Math.max(1, this.k));
+    this.bodyBurst = scaleBurst(BODY_BURST, this.k);
   }
   push(s) {
     if (this.lastT === null) {
@@ -75951,10 +75981,10 @@ var RepCounter = class {
     if (this.rec.length < MAX_REC) this.rec.push({ t: s.t, a: raw - this.bias });
     this.vel = this.stillMs >= STILL_MS ? 0 : (this.vel + this.acc * dt) * (1 - dt / leak);
     const turning = hasRot && this.quietRot > STILL_ROT * 0.75 && this.stillMs === 0;
-    const next = this.vel > VELOCITY_THRESHOLD || turning && this.vel > DIR_EPS ? "up" : this.vel < -VELOCITY_THRESHOLD || turning && this.vel < -DIR_EPS ? "down" : turning && this.phase !== "hold" ? this.phase : "hold";
+    const next = this.vel > VELOCITY_THRESHOLD * this.k || turning && this.vel > DIR_EPS ? "up" : this.vel < -VELOCITY_THRESHOLD * this.k || turning && this.vel < -DIR_EPS ? "down" : turning && this.phase !== "hold" ? this.phase : "hold";
     this.phaseTravel += Math.abs(this.vel) * dt;
     if (this.mount === "stack") {
-      this.phase = next !== "hold" ? next : this.quietPin > STACK_ROT.move ? "up" : "hold";
+      this.phase = next !== "hold" ? next : this.quietPin > this.stackRot.move ? "up" : "hold";
       this.analyzeSoon(s.t);
       return this.state();
     }
@@ -75987,7 +76017,7 @@ var RepCounter = class {
   }
   /** Loading Pin: „Bewegung/Ruhe“ aus der Drehung, Zählung im Nachhinein. */
   pushPin(s) {
-    this.phase = this.quietPin > PIN_MOVE_DEG ? "up" : "hold";
+    this.phase = this.quietPin > this.pinRot.move ? "up" : "hold";
     this.analyzeSoon(s.t);
     return this.state();
   }
@@ -76002,12 +76032,12 @@ var RepCounter = class {
    * Wiederholungen (bei Gleichstand die Beschleunigung).
    */
   analyze() {
-    const rot = analyzeRotation(this.rot, this.mount === "stack" ? STACK_ROT : PIN_ROT);
+    const rot = analyzeRotation(this.rot, this.mount === "stack" ? this.stackRot : this.pinRot);
     if (this.mount === "pin") {
       this.setResult(rot, true);
       return;
     }
-    const acc = this.mount === "stack" ? analyzeTimings(debias(this.rec), "up", STACK_BURST) : this.liveTimings;
+    const acc = this.mount === "stack" ? analyzeTimings(debias(this.rec), "up", this.stackBurst) : this.liveTimings;
     if (rot.length > acc.length) this.setResult(rot, true);
     else this.setResult(acc, false);
   }
@@ -76017,7 +76047,7 @@ var RepCounter = class {
     this.fromRot = fromRot;
   }
   addSegment(seg) {
-    if (seg.phase !== "hold" && seg.travel < MIN_TRAVEL_M) seg = { ...seg, phase: "hold" };
+    if (seg.phase !== "hold" && seg.travel < MIN_TRAVEL_M * this.k) seg = { ...seg, phase: "hold" };
     const last = this.current[this.current.length - 1];
     if (last && last.phase === seg.phase) {
       last.ms += seg.ms;
@@ -76049,7 +76079,7 @@ var RepCounter = class {
       upS: round19(sum("up") / 1e3)
     });
     this.current = [];
-    const after = analyzeTimings(this.rec, this.firstDir ?? "up");
+    const after = analyzeTimings(this.rec, this.firstDir ?? "up", this.bodyBurst);
     if (after.length === this.liveTimings.length) this.liveTimings = after;
     this.analyze();
   }
@@ -76060,11 +76090,20 @@ var PIN_EDGE_DEG = 1.5;
 var PIN_MIN_ANGLE = 4;
 var PIN_ROT = { move: PIN_MOVE_DEG, edge: PIN_EDGE_DEG, minAngle: PIN_MIN_ANGLE };
 var STACK_ROT = { move: 2, edge: 0.6, minAngle: 1.2 };
+var scaleRot = (t, k) => ({
+  move: t.move * k,
+  edge: t.edge * k,
+  minAngle: t.minAngle * k
+});
 var MAX_REC = 18e3;
 var BURST_HALF_MS = 60;
 var BURST_JOIN_MS = 80;
 var BODY_BURST = { acc: 0.04, impulse: 0.03 };
 var STACK_BURST = { acc: 0.025, impulse: 0.02 };
+var scaleBurst = (t, k) => ({
+  acc: t.acc * k,
+  impulse: t.impulse * k
+});
 function debias(rec) {
   if (!rec.length) return [];
   const mean18 = rec.reduce((n3, r2) => n3 + r2.a, 0) / rec.length;
@@ -80068,6 +80107,98 @@ function litersText(ml) {
   return `${(ml / 1e3).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} l`;
 }
 
+// src/domain/sensorik.ts
+var sensorik_exports = {};
+__export(sensorik_exports, {
+  CAMERA_FORMATS: () => CAMERA_FORMATS,
+  DEFAULT_SENSORIK: () => DEFAULT_SENSORIK,
+  SENSORIK_SETTING: () => SENSORIK_SETTING,
+  cameraAspect: () => cameraAspect,
+  cameraConstraints: () => cameraConstraints,
+  cameraFormatLabel: () => cameraFormatLabel,
+  isCameraFormat: () => isCameraFormat,
+  parseSensorik: () => parseSensorik,
+  resolveSensorik: () => resolveSensorik,
+  serializeSensorik: () => serializeSensorik,
+  withDefaults: () => withDefaults,
+  withExercise: () => withExercise
+});
+var SENSORIK_SETTING = "ui.sensorik";
+var CAMERA_FORMATS = [
+  { key: "portrait", label: "Hochkant" },
+  { key: "landscape", label: "Querformat" }
+];
+var isCameraFormat = (v) => v === "portrait" || v === "landscape";
+var DEFAULT_SENSORIK = {
+  sensitivity: DEFAULT_SENSITIVITY,
+  camera: false,
+  format: "portrait"
+};
+var MAX_EXERCISES = 2e3;
+function cleanExercise(v) {
+  if (!v || typeof v !== "object") return null;
+  const o = v;
+  const out = {};
+  if (o.sensitivity !== void 0 && sensitivityLevel(o.sensitivity) === o.sensitivity)
+    out.sensitivity = o.sensitivity;
+  if (typeof o.camera === "boolean") out.camera = o.camera;
+  if (isCameraFormat(o.format)) out.format = o.format;
+  return Object.keys(out).length ? out : null;
+}
+function parseSensorik(raw) {
+  let v = raw;
+  if (typeof raw === "string") {
+    try {
+      v = JSON.parse(raw);
+    } catch {
+      v = null;
+    }
+  }
+  const o = v && typeof v === "object" ? v : {};
+  const d = o.defaults && typeof o.defaults === "object" ? o.defaults : {};
+  const defaults = {
+    sensitivity: sensitivityLevel(d.sensitivity),
+    camera: typeof d.camera === "boolean" ? d.camera : DEFAULT_SENSORIK.camera,
+    format: isCameraFormat(d.format) ? d.format : DEFAULT_SENSORIK.format
+  };
+  const exercises = {};
+  const ex = o.exercises && typeof o.exercises === "object" ? o.exercises : {};
+  for (const [id6, val] of Object.entries(ex).slice(0, MAX_EXERCISES)) {
+    const c = cleanExercise(val);
+    if (c && id6) exercises[id6] = c;
+  }
+  return { defaults, exercises };
+}
+var serializeSensorik = (s) => JSON.stringify(s);
+function resolveSensorik(s, exerciseId) {
+  const e = s.exercises[exerciseId] ?? {};
+  return {
+    sensitivity: e.sensitivity ?? s.defaults.sensitivity,
+    camera: e.camera ?? s.defaults.camera,
+    format: e.format ?? s.defaults.format,
+    own: {
+      sensitivity: e.sensitivity !== void 0,
+      camera: e.camera !== void 0,
+      format: e.format !== void 0
+    }
+  };
+}
+function withExercise(s, exerciseId, patch) {
+  const merged = cleanExercise({ ...s.exercises[exerciseId] ?? {}, ...patch });
+  const exercises = { ...s.exercises };
+  if (merged) exercises[exerciseId] = merged;
+  else delete exercises[exerciseId];
+  return { ...s, exercises };
+}
+function withDefaults(s, patch) {
+  return parseSensorik({ ...s, defaults: { ...s.defaults, ...patch } });
+}
+var cameraAspect = (f) => f === "portrait" ? "3 / 4" : "4 / 3";
+function cameraConstraints(f) {
+  return f === "portrait" ? { width: 720, height: 960 } : { width: 960, height: 720 };
+}
+var cameraFormatLabel = (f) => CAMERA_FORMATS.find((x) => x.key === f)?.label ?? "Hochkant";
+
 // src/domain/mobilityPrograms.ts
 var mobilityPrograms_exports = {};
 __export(mobilityPrograms_exports, {
@@ -80924,6 +81055,7 @@ export {
   searchFaq,
   searchInfo_exports as searchInfo,
   searchTerms,
+  sensorik_exports as sensorik,
   setMealList,
   setMealNames,
   setSides_exports as setSides,

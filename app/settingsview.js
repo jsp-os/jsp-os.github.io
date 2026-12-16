@@ -23,6 +23,7 @@ import { QUICK } from "./nav.js";
 import { LAYOUT_PAGES, setLayoutEditing } from "./layoutedit.js";
 import { faqCardHtml } from "./searchview.js";
 import { modeSwitchHtml } from "./primemode.js";
+import { sensorikSettingsCard } from "./sensorik.js";
 
 let X = null; // { S, esc, header, toast, store, rerender, go, saveNow, accountsCard, applyPrefs, pageTitle }
 
@@ -752,7 +753,7 @@ export function viewSettings() {
     ich: [db ? profileCard(db) : "", X.accountsCard(), db ? trainingProfileCard(db) : ""],
     ziele: [goalsCard, db ? weekGoalsCard(db) : "", db ? mainGoalsCard(db) : ""],
     erfassen: [db ? methodsCard(db) : "", db ? mealsCard(db) : "", quickCard(), db ? quickFillCard(db) : "", db ? remindersCard(db) : ""],
-    app: [appearanceCard(), db ? dayStartCard(db) : "", db ? cardioSettingsCard(db) : "", db ? heartDisciplineCard(db) : "", db ? transferCard(db) : "", db ? layoutsCard(db) : ""],
+    app: [appearanceCard(), db ? dayStartCard(db) : "", sensorikSettingsCard(), db ? cardioSettingsCard(db) : "", db ? heartDisciplineCard(db) : "", db ? transferCard(db) : "", db ? layoutsCard(db) : ""],
     weiteres: [db ? secretCard(db) : "", visionSettingsCard(), faqCardHtml(), helpCard],
   };
   // Suche bleibt nach dem Neuzeichnen aktiv
