@@ -482,6 +482,11 @@ app.addEventListener("change", async (ev) => {
     S.prefs.onlyNumbered = el.checked;
     saveSoon();
     document.getElementById("results").innerHTML = pickerResults();
+  } else if (el.id === "pick-mobility") {
+    // Mobilisations-Bibliothek (1.328.0): nur Mobilisationen, nach Zonen geordnet
+    S.prefs.pickMobility = el.checked;
+    saveSoon();
+    document.getElementById("results").innerHTML = pickerResults();
   } else if (el.id === "pick-show-m" || el.id === "pick-show-e") {
     // Übungsauswahl (1.243.0): Maschinen bzw. Übungen ausblenden, gilt auf diesem Handy
     S.prefs[el.id === "pick-show-m" ? "pickHideMachines" : "pickHideExercises"] = !el.checked;

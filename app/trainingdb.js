@@ -21,6 +21,7 @@ import { activeGym } from "./gymsui.js";
 import { autoAttrs, autoSaveHtml, autosaveNow } from "./autosave.js";
 import * as BD from "./bodydata.js";
 import { machineNamesOf as machineNamesRaw, patternOf } from "./focusinfo.js";
+import * as MG from "./mobguide.js";
 let X = null;
 
 export function initTrainingDb(ctx) {
@@ -130,7 +131,8 @@ function exercisesCard() {
     .filter((e) => {
       if (disc === "__none__" && e.discipline) return false;
       if (disc && disc !== "__none__" && e.discipline !== disc) return false;
-      const hay = norm([e.name, e.muscleGroup, e.discipline, e.equipment, D.labelsAll.exerciseCategoryLabel(e.category)].filter(Boolean).join(" "));
+      if (disc === "Mobility" && !MG.matchesFilter(e, S)) return false;
+      const hay = norm([e.name, e.muscleGroup, e.discipline, e.equipment, D.labelsAll.exerciseCategoryLabel(e.category), MG.searchText(e)].filter(Boolean).join(" "));
       return words.every((w) => hay.includes(w));
     })
     .sort((a, b) => a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
@@ -148,6 +150,7 @@ function exercisesCard() {
       own.length
         ? `<div class="field"><label for="exercise-search">Übungen durchsuchen</label><input id="exercise-search" type="search" placeholder="Name, Muskelgruppe, Bereich, Gerät …" value="${esc(q)}" data-dbinput="exQuery" autocomplete="off"></div>
           <div class="field"><label for="exercise-discipline-filter">Bereich</label><select id="exercise-discipline-filter" data-dbchange="exDisc"><option value="">Alle</option>${disciplines.map((d) => `<option value="${esc(d)}" ${d === disc ? "selected" : ""}>${esc(d)}</option>`).join("")}<option value="__none__" ${disc === "__none__" ? "selected" : ""}>Ohne Bereich</option></select></div>
+          ${disc === "Mobility" ? MG.filterHtml(S) : ""}
           <p class="muted small" aria-live="polite" id="ex-count">${filtered ? `${shown.length} von ${own.length}` : `${own.length} Übungen`}${filtered ? ` · <button class="linkbtn" data-act="train-ex-reset">Filter zurücksetzen</button>` : ""}</p>`
         : ""
     }
@@ -163,7 +166,8 @@ function exerciseRows(shown, total) {
     .map(
       (e) => `<li class="train-row"><span class="train-row__main"><strong>${esc(e.name)}</strong>${e.archived ? ' <span class="pill">Archiviert</span>' : ""}
         <span class="muted small">${esc([e.muscleGroup ?? "–", e.discipline ?? "–", D.labelsAll.exerciseCategoryLabel(e.category), e.equipment ?? "–"].join(" · "))} · ${e.usageCount} ${e.usageCount === 1 ? "Einheit" : "Einheiten"}</span>
-        ${e.resistanceProfiles.length ? `<span class="muted small">Profil: ${esc(e.resistanceProfiles.filter((k) => PROFILE_KEYS.includes(k)).map((k) => D.resistance.PROFILE_SHORT[k]).join(", "))}</span>` : ""}</span>
+        ${e.resistanceProfiles.length ? `<span class="muted small">Profil: ${esc(e.resistanceProfiles.filter((k) => PROFILE_KEYS.includes(k)).map((k) => D.resistance.PROFILE_SHORT[k]).join(", "))}</span>` : ""}
+        ${MG.guideFoldHtml(e, true)}</span>
         <span class="row-actions"><button class="linkbtn" data-act="train-ex-edit" data-arg="${esc(e.id)}">Bearbeiten</button><button class="linkbtn danger" data-act="train-ex-delete" data-arg="${esc(e.id)}">Löschen</button></span></li>`,
     )
     .join("")}</ul>${shown.length > limit ? `<button class="btn sm" data-act="train-db-more" data-arg="trainExLimit">Weitere anzeigen (${shown.length - limit})</button>` : ""}`;
@@ -889,7 +893,18 @@ export const dbActions = {
   "train-ex-reset": () => {
     X.S.trainExQuery = "";
     X.S.trainExDisc = "";
+    X.S.trainExZone = X.S.trainExMethod = X.S.trainExTool = "";
     X.rerender();
+  },
+  // Zone aus Anleitung oder Technik (1.328.0): Mobilisationen dieser Zone zeigen
+  "mob-zone": (el) => {
+    const S = X.S;
+    S.trainExQuery = "";
+    S.trainExDisc = "Mobility";
+    S.trainExZone = el.dataset.arg;
+    S.trainExMethod = S.trainExTool = "";
+    X.rerender();
+    document.getElementById("exercises-title")?.scrollIntoView({ block: "start" });
   },
   "train-machine-reset": () => {
     X.S.trainMachineFilter = null;
@@ -1237,7 +1252,13 @@ export function dbChange(el) {
   const k = el.dataset.dbchange;
   if (!k) return false;
   if (k === "exArchived") S.trainExArchived = el.checked;
-  else if (k === "exDisc") S.trainExDisc = el.value;
+  else if (k === "exDisc") {
+    S.trainExDisc = el.value;
+    // Filter der Mobilisations-Bibliothek gelten nur im Bereich Mobility
+    if (el.value !== "Mobility") S.trainExZone = S.trainExMethod = S.trainExTool = "";
+  } else if (k === "exZone") S.trainExZone = el.value;
+  else if (k === "exMethod") S.trainExMethod = el.value;
+  else if (k === "exTool") S.trainExTool = el.value;
   else if (k === "exCategory") syncExercise();
   else if (k === "machineUsed") S.trainMachineUsed = el.checked;
   else if (k === "sportArchived") S.trainSportArchived = el.checked;

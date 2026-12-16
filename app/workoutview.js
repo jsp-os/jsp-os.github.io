@@ -18,6 +18,7 @@ import { cardioExtraFields } from "./cardiofields.js";
 import { viewHome } from "./homeview.js";
 import { watchLinkedListHtml, watchLinkedTo, watchLinkHtml } from "./watchlink.js";
 import { cardioLiveHtml, cardioLiveOfferHtml, cardioPickHtml } from "./cardiolive.js";
+import * as MG from "./mobguide.js";
 
 export function exLabel(ex, machines) {
   const m = ex?.machine_id ? machines.get(ex.machine_id) : null;
@@ -410,6 +411,7 @@ export function exerciseCard(we, i, exs, machines) {
   }
   return `<section class="ex" id="ex-${we.id}">
     ${head}
+    ${MG.guideFoldHtml(ex)}
     ${lastText(last, cardio)}
     ${bestText(we, best, last, cardio)}
     ${cardio || mobility ? "" : suggestionHtml(we, last, ex)}
@@ -730,6 +732,7 @@ export function viewPicker() {
       <div class="pick-kinds" role="group" aria-label="Anzeigen">
         <label class="toggle"><input id="pick-show-m" type="checkbox" ${S.prefs.pickHideMachines ? "" : "checked"}> Maschinen</label>
         <label class="toggle"><input id="pick-show-e" type="checkbox" ${S.prefs.pickHideExercises ? "" : "checked"}> Übungen</label>
+        <label class="toggle"><input id="pick-mobility" type="checkbox" ${S.prefs.pickMobility ? "checked" : ""}> Nur Mobility</label>
       </div>
     </div>
     <div class="list" id="results">${pickerResults()}</div>
@@ -742,6 +745,7 @@ export function usageText(u) {
 }
 
 export function pickerResults() {
+  if (S.prefs.pickMobility) return mobilityResults();
   // Meine Gyms (1.60.0): nur die Maschinen des aktiven Gyms mit dessen Nummer (zuschaltbar)
   const gymOn = Boolean(GY.pickerGymNote());
   const catalog = gymOn ? GY.pickerCatalog() : S.catalog;
@@ -769,6 +773,37 @@ export function pickerResults() {
   const typoOnly = similarFrom >= 0 && hits.slice(similarFrom).every((h) => h.match === "typo");
   return hits
     .map((h, i) => (i === similarFrom ? `<p class="pick-group">${typoOnly ? (i === 0 ? `Keine genauen Treffer – meintest du …?` : "Meintest du …?") : "Ähnlich"}</p>` : "") + hitHtml(h))
+    .join("");
+}
+
+/**
+ * Übungsauswahl „Nur Mobility“ (1.328.0, wie PC-Auswahl „Mobility“): alle Übungen vom Typ Mobilität,
+ * nach Zonen geordnet; die Suche geht über Name, Zone, Hilfsmittel und Verbesserungen.
+ */
+function mobilityResults() {
+  const norm = (t) => String(t ?? "").toLocaleLowerCase("de-DE");
+  const words = norm(S.query).split(/\s+/).filter(Boolean);
+  const list = C.allExercises(S.catalog, S.localExercises)
+    .filter((e) => e.category === "mobility" && !e.archived && !e.machine_id && !e.sport_id)
+    .map((e) => ({ e, mob: MG.guideOf(e).mob }))
+    .filter(({ e, mob }) => {
+      const hay = norm([e.name, e.muscle_group, e.equipment, MG.searchText(e), mob?.tools].filter(Boolean).join(" "));
+      return words.every((w) => hay.includes(w));
+    })
+    .sort((a, b) => (a.mob?.zone ?? 99) - (b.mob?.zone ?? 99) || a.e.name.localeCompare(b.e.name, "de"));
+  if (!list.length) return `<p class="empty">Keine Mobilisation gefunden.</p>`;
+  let zone = null;
+  return list
+    .map(({ e, mob }) => {
+      const z = mob?.zone ?? 0;
+      const groupHead = z !== zone ? `<p class="pick-group">${esc(z ? PDOM.mobilityGuide.zoneLabel(z) : "Weitere")}</p>` : "";
+      zone = z;
+      return `${groupHead}<button class="item" data-act="pick-exercise" data-arg="${esc(e.id)}">
+        <span class="num none">Mob</span>
+        <span class="main"><b>${esc(e.name)}</b><span class="muted small">${esc([mob ? PDOM.mobilityGuide.doseText(mob) : null, e.equipment].filter(Boolean).join(" · "))}</span>
+          <span class="usage small">${esc(usageText(C.usageOf(S.catalog, S.workouts, [e.id])))}</span></span>
+        <span class="chev">+</span></button>`;
+    })
     .join("");
 }
 

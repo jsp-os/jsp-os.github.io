@@ -4177,6 +4177,14 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.328.0 (16.12.2026): Mobilisations-Bibliothek, Technik der Grundübungen, Magazin „Die Midline“ (wie PC 1.0.390)
+
+- Neues Modul `mobguide.js` (Daten und Regeln aus `pcdomain.js` → `mobilityGuide`): 65 Mobilisationen in 13 Zonen und die Technik von 23 Grundübungen (Kategorie 1–3, Aufbau, Fehlerbilder mit Korrektur und Zonen).
+- Training → Datenbank → Übungsdatenbank: aufklappbar „Anleitung“ (Mobilisation) bzw. „Technik und Fehlerbilder“ an jeder passenden Übung; Bereich „Mobility“ mit Filtern Zone, Methode, Hilfsmittel (`S.trainExZone`, `trainExMethod`, `trainExTool`) und den Grundregeln. Zonen in den Fehlerbildern sind Knöpfe (`mob-zone`) und zeigen die Mobilisationen dieser Zone.
+- Laufendes Training: dieselbe Anleitung eingeklappt unter dem Kopf der Übung. Übung hinzufügen: Kästchen „Nur Mobility“ (`S.prefs.pickMobility`) listet alle Mobilisationen nach Zonen.
+- Startpaket (Konto ohne PC): Bibliotheksstand 3 mit den 65 Mobilisationen (Typ Mobilität, Bereich Mobility).
+- Magazin „Die Midline – Wirbelsäule verankern“ (Training, 13 Seiten): Titelbild `icoach/magazin/midline.jpg`, PDF auf der Website unter `media/icoach/magazin/midline.pdf`.
+
 ## Version 1.327.0 (16.12.2026): Sensor zählt an Weight Stack und Body auch über die Drehung (wie PC 1.0.388/1.0.389)
 
 - Weight Stack und Body zählten am iPhone kaum Wiederholungen: Bei ruhigem Tempo ist die Beschleunigung kaum messbar. Jetzt zählen beide zusätzlich über die Drehung des Handys (wie Loading Pin), es gilt das stärkere Ergebnis.

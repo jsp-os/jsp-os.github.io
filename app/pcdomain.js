@@ -15191,13 +15191,13 @@ var MIN_PART = 3;
 var MIN_WORD = 12;
 function hyphenateWord(word) {
   if (word.length <= MIN_WORD) return word;
-  const lower3 = word.toLocaleLowerCase("de-DE");
+  const lower4 = word.toLocaleLowerCase("de-DE");
   const cuts = /* @__PURE__ */ new Set();
   for (const part of PARTS) {
-    let at = lower3.indexOf(part, MIN_PART);
+    let at = lower4.indexOf(part, MIN_PART);
     while (at !== -1) {
       if (at >= MIN_PART && word.length - at >= MIN_PART) cuts.add(at);
-      at = lower3.indexOf(part, at + 1);
+      at = lower4.indexOf(part, at + 1);
     }
   }
   const sorted = [...cuts].sort((a2, b) => a2 - b);
@@ -15661,11 +15661,11 @@ function hrtIssues(entries, week) {
   });
   return issues;
 }
-function measurementIssues(measurements, categoryOf, week) {
+function measurementIssues(measurements, categoryOf2, week) {
   const issues = [];
   const byMetric = /* @__PURE__ */ new Map();
   for (const m of measurements) {
-    const cat = categoryOf(m.metricId);
+    const cat = categoryOf2(m.metricId);
     if (!cat || !STABLE_CATEGORIES.includes(cat)) continue;
     const list3 = byMetric.get(m.metricId) ?? [];
     list3.push(m);
@@ -21111,9 +21111,9 @@ function parseRange(text3) {
     const high = toNumber(upper[1] ?? "");
     return high === null ? null : { low: null, high };
   }
-  const lower3 = new RegExp(`^(?:>|ab|\xFCber)\\s*(${NUMBER})$`, "i").exec(t);
-  if (lower3) {
-    const low3 = toNumber(lower3[1] ?? "");
+  const lower4 = new RegExp(`^(?:>|ab|\xFCber)\\s*(${NUMBER})$`, "i").exec(t);
+  if (lower4) {
+    const low3 = toNumber(lower4[1] ?? "");
     return low3 === null ? null : { low: low3, high: null };
   }
   return null;
@@ -28169,6 +28169,23 @@ var MAGAZINE_CATEGORY_ORDER = [
 ];
 var MAGAZINES = [
   {
+    id: "midline",
+    title: "Die Midline \u2013 Wirbels\xE4ule verankern",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 13,
+    issued: "Dezember 2026",
+    summary: "Jede Kraft l\xE4uft durch den Rumpf. Das Heft zeigt, wie du deine Wirbels\xE4ule in vier Schritten verankerst, mit der Zwei-H\xE4nde-Regel pr\xFCfst, Spannung und Atmung nach Bedarf dosierst und in der H\xFCfte statt im R\xFCcken beugst \u2013 im Training, im Stehen und im Sitzen. Mit ehrlicher Einordnung, was die Studien dazu sagen.",
+    learn: [
+      "Die vier Schritte des Verankerns: Ges\xE4\xDF, Rippen, Bauch, Kopf und Schultern",
+      "Wie die Zwei-H\xE4nde-Regel Hohlkreuz und Rundr\xFCcken sofort sichtbar macht",
+      "Wie viel Spannung du wann brauchst \u2013 und wie du dabei weiteratmest",
+      "Warum unter Last die H\xFCfte beugt und wo Beugen ausdr\xFCcklich erlaubt ist",
+      "Eine 10-Minuten-Routine und wie die App mit Technik-Reiter und Mobilisations-Bibliothek hilft"
+    ],
+    bytes: 364724
+  },
+  {
     id: "alles-an-einem-ort",
     title: "Alles an einem Ort \u2013 Jumy\u014D Stark Prinzip",
     series: "iCoach.Me Magazin \xB7 Die App",
@@ -30697,6 +30714,7 @@ var EXERCISE_DISCIPLINES = [
   "Cardio",
   "Hyrox",
   "Kraftsport",
+  "Mobility",
   "Powerlifting",
   "Weightlifting"
 ];
@@ -33974,12 +33992,12 @@ function serializeSkips(skips, today) {
   }
   return JSON.stringify(out);
 }
-function lastCompositionDay(measurements, categoryOf, today) {
+function lastCompositionDay(measurements, categoryOf2, today) {
   const from = shiftDays(today, -GAP_DAYS);
   let best = null;
   for (const m of measurements) {
     if (m.date > today || m.date < from) continue;
-    if (categoryOf(m.metricId) !== "composition") continue;
+    if (categoryOf2(m.metricId) !== "composition") continue;
     if (best === null || m.date > best) best = m.date;
   }
   return best;
@@ -51415,7 +51433,7 @@ function buildReport(data, wanted) {
       (a2, b) => a2.position - b.position || a2.name.localeCompare(b.name)
     );
     const order = new Map(metrics.map((m, i) => [m.id, i]));
-    const categoryOf = new Map(metrics.map((m) => [m.id, m.category]));
+    const categoryOf2 = new Map(metrics.map((m) => [m.id, m.category]));
     const sorted = [...data.measurements].sort(
       (a2, b) => a2.date.localeCompare(b.date) || (order.get(a2.metricId) ?? 999) - (order.get(b.metricId) ?? 999)
     );
@@ -51424,7 +51442,7 @@ function buildReport(data, wanted) {
       const list3 = byMetric.get(m.metricId) ?? [];
       list3.push({ date: m.date, value: m.value });
       byMetric.set(m.metricId, list3);
-      const cat = categoryOf.get(m.metricId) ?? "other";
+      const cat = categoryOf2.get(m.metricId) ?? "other";
       const day2 = dayParts.get(m.date) ?? /* @__PURE__ */ new Map();
       const parts2 = day2.get(cat) ?? [];
       parts2.push(`${m.metricName} ${fmt3(m.value, m.decimals)}${unitSuffix(m.unit)}`);
@@ -59510,10 +59528,10 @@ function detectSplit(c) {
     id6 = "UL";
     const ul2 = kinds.filter((k) => k.kind === "upper" || k.kind === "torso" || k.kind === "legs");
     const upper = ul2.filter((k) => k.kind !== "legs");
-    const lower3 = ul2.filter((k) => k.kind === "legs");
+    const lower4 = ul2.filter((k) => k.kind === "legs");
     const pu = power(upper);
-    const pl = power(lower3);
-    if (pu > 0 && pu < upper.length && pl > 0 && pl < lower3.length) id6 = "PHUL";
+    const pl = power(lower4);
+    if (pu > 0 && pu < upper.length && pl > 0 && pl < lower4.length) id6 = "PHUL";
   } else if (upperLike && n3("legs") && n3("full") && share2("upper", "torso", "legs", "full") >= 0.85)
     id6 = "ULGK";
   else if (share2("full") >= 0.6) id6 = "GK";
@@ -62352,7 +62370,7 @@ function doseResponse(inp) {
   const trends = strengthTrends(inp.setLog, t, DOSE.weeks);
   const rows3 = [];
   const raise = [];
-  const lower3 = [];
+  const lower4 = [];
   for (const r2 of weeks.rows) {
     const perWeek = r2.sets.slice(firstWeek).reduce((a2, b) => a2 + b, 0) / counted;
     if (perWeek < 0.5) continue;
@@ -62365,7 +62383,7 @@ function doseResponse(inp) {
     });
     if (change2 !== null && change2 < DOSE.progressPct) {
       if (perWeek < DOSE.minimum) raise.push(r2.label);
-      else if (perWeek > DOSE.high) lower3.push(r2.label);
+      else if (perWeek > DOSE.high) lower4.push(r2.label);
     }
   }
   if (!rows3.length)
@@ -62374,14 +62392,14 @@ function doseResponse(inp) {
       "Die trainierten \xDCbungen sind keinem Muskel zugeordnet (Muskelgruppe oder Muskelfokus der \xDCbung bzw. Maschine fehlt)."
     );
   const summary = `Wochens\xE4tze und Kraftentwicklung der letzten ${counted} Wochen f\xFCr ${rows3.length} Muskelgruppen.`;
-  if (raise.length || lower3.length)
+  if (raise.length || lower4.length)
     return {
       ...base,
       status: "act",
       summary,
       advice: [
         raise.length ? `Ohne Fortschritt bei weniger als ${DOSE.minimum} Wochens\xE4tzen: ${raise.join(", ")} \u2013 erh\xF6he auf 6\u201310 harte S\xE4tze je Woche.` : "",
-        lower3.length ? `Ohne Fortschritt bei \xFCber ${DOSE.high} Wochens\xE4tzen: ${lower3.join(", ")} \u2013 weniger S\xE4tze, daf\xFCr n\xE4her am Versagen.` : ""
+        lower4.length ? `Ohne Fortschritt bei \xFCber ${DOSE.high} Wochens\xE4tzen: ${lower4.join(", ")} \u2013 weniger S\xE4tze, daf\xFCr n\xE4her am Versagen.` : ""
       ].filter(Boolean).join(" "),
       rows: rows3
     };
@@ -67353,13 +67371,13 @@ async function classify(file) {
   }
   if (whoopKind(file.name) && looksLikeWhoop(await head2(file, 2048))) return "whoop";
   if (ouraKind(file.name)) return "oura";
-  const lower3 = file.name.toLowerCase();
-  if (lower3.endsWith(".json") && file.size < 3e8) {
+  const lower4 = file.name.toLowerCase();
+  if (lower4.endsWith(".json") && file.size < 3e8) {
     const start = await head2(file);
     if (looksLikeHuawei(start)) return "huawei";
     if (looksLikeOura(start)) return "oura";
   }
-  if (lower3.endsWith(".csv") && file.size < 1e8) {
+  if (lower4.endsWith(".csv") && file.size < 1e8) {
     const start = await head2(file, 2048);
     if (looksLikeOura(start)) return "oura";
     if (looksLikeGenericCsv(start)) return "csv";
@@ -76706,6 +76724,2827 @@ function parseCoachText(json2) {
 function setTotalReps(s) {
   return totalReps(parseParts(s.parts), s.reps);
 }
+
+// src/domain/mobilityGuide.ts
+var mobilityGuide_exports = {};
+__export(mobilityGuide_exports, {
+  MOBILISATIONS: () => MOBILISATIONS,
+  MOBILITY_DISCIPLINE: () => MOBILITY_DISCIPLINE,
+  MOBILITY_METHODS: () => MOBILITY_METHODS,
+  MOBILITY_RULES: () => MOBILITY_RULES,
+  MOBILITY_SAFETY: () => MOBILITY_SAFETY,
+  MOBILITY_ZONES: () => MOBILITY_ZONES,
+  TECHNIQUES: () => TECHNIQUES,
+  TECHNIQUE_CATEGORIES: () => TECHNIQUE_CATEGORIES,
+  TOOL_GROUPS: () => TOOL_GROUPS,
+  categoryOf: () => categoryOf,
+  doseText: () => doseText,
+  filterMobilisations: () => filterMobilisations,
+  methodLabel: () => methodLabel,
+  methodOf: () => methodOf,
+  mobilisationFor: () => mobilisationFor,
+  mobilisationsForZones: () => mobilisationsForZones,
+  techniqueFor: () => techniqueFor,
+  techniqueZones: () => techniqueZones,
+  toolKeys: () => toolKeys,
+  zoneLabel: () => zoneLabel,
+  zoneOf: () => zoneOf
+});
+
+// src/data/mobility-guide.json
+var mobility_guide_default = {
+  version: 1,
+  zones: [
+    {
+      id: 1,
+      name: "Brustwirbels\xE4ule",
+      area: "Oberer R\xFCcken, Nacken, Schulterblatt",
+      muscles: "Oberer R\xFCcken, Nacken",
+      checks: [
+        "Arme \xFCber Kopf",
+        "H\xE4ngen an der Stange",
+        "Front-Rack",
+        "Liegest\xFCtz und Bankdr\xFCcken"
+      ]
+    },
+    {
+      id: 2,
+      name: "Hintere Schulter",
+      area: "Latissimus, hintere Schulter, Rotatoren",
+      muscles: "Latissimus, Hintere Schulter, Rotatorenmanschette",
+      checks: [
+        "Schulterdr\xFCcken",
+        "H\xE4ngen an der Stange",
+        "Front-Rack",
+        "Liegest\xFCtz und Bankdr\xFCcken"
+      ]
+    },
+    {
+      id: 3,
+      name: "Vordere Schulter",
+      area: "Brust, vordere Schulter, Bizeps",
+      muscles: "Brust, Vordere Schulter, Bizeps",
+      checks: [
+        "Dr\xFCcken \xFCber Kopf",
+        "Dips",
+        "Liegest\xFCtz und Bankdr\xFCcken"
+      ]
+    },
+    {
+      id: 4,
+      name: "Arme",
+      area: "Trizeps, Ellbogen, Unterarm, Handgelenk",
+      muscles: "Trizeps, Unterarme",
+      checks: [
+        "Front-Rack",
+        "Arme \xFCber Kopf",
+        "Liegest\xFCtz und Bankdr\xFCcken"
+      ]
+    },
+    {
+      id: 5,
+      name: "Rumpf",
+      area: "Unterer R\xFCcken, Lendenmuskel, schr\xE4ge Bauchmuskeln",
+      muscles: "Unterer R\xFCcken, Schr\xE4ge Bauchmuskulatur, H\xFCftbeuger",
+      checks: [
+        "Strecken \xFCber Kopf",
+        "Kniebeuge",
+        "H\xE4ngen an der Stange"
+      ]
+    },
+    {
+      id: 6,
+      name: "Ges\xE4\xDF und H\xFCftkapsel",
+      area: "Ges\xE4\xDFmuskeln, H\xFCftgelenkkapsel",
+      muscles: "Ges\xE4\xDF, Gluteus medius",
+      checks: [
+        "Tiefe Kniebeuge",
+        "Kreuzheben-Start",
+        "Ausfallschritt"
+      ]
+    },
+    {
+      id: 7,
+      name: "H\xFCftbeuger und Quadrizeps",
+      area: "Vorderseite von H\xFCfte und Oberschenkel",
+      muscles: "H\xFCftbeuger, Quadrizeps",
+      checks: [
+        "Aufrechter Stand",
+        "Ausfallschritt",
+        "Tiefe Kniebeuge"
+      ]
+    },
+    {
+      id: 8,
+      name: "Adduktoren",
+      area: "Innenseite des Oberschenkels",
+      muscles: "Adduktoren",
+      checks: [
+        "Breite Kniebeuge",
+        "Knie nach au\xDFen in der Hocke"
+      ]
+    },
+    {
+      id: 9,
+      name: "Beinbeuger",
+      area: "R\xFCckseite des Oberschenkels",
+      muscles: "Beinbeuger",
+      checks: [
+        "Kreuzheben-Start",
+        "Vorbeugen mit geradem R\xFCcken"
+      ]
+    },
+    {
+      id: 10,
+      name: "Knie",
+      area: "Kniegelenk, Kniekehle, oberhalb der Kniescheibe",
+      muscles: "Quadrizeps, Beinbeuger",
+      checks: [
+        "Knie ganz strecken",
+        "Tiefe Hocke"
+      ]
+    },
+    {
+      id: 11,
+      name: "Schienbein",
+      area: "Innenseite und Vorderseite des Unterschenkels",
+      muscles: "Schienbein",
+      checks: [
+        "Tiefe Hocke",
+        "Laufen und Springen"
+      ]
+    },
+    {
+      id: 12,
+      name: "Wade",
+      area: "Waden, Achillessehne",
+      muscles: "Waden",
+      checks: [
+        "Knie zur Wand",
+        "Tiefe Hocke mit Fersen am Boden"
+      ]
+    },
+    {
+      id: 13,
+      name: "Sprunggelenk und Fu\xDF",
+      area: "Kn\xF6chel, Ferse, Fu\xDFsohle, Vorfu\xDF",
+      muscles: "Waden, Schienbein",
+      checks: [
+        "Knie zur Wand",
+        "Stand auf einem Bein",
+        "Tiefe Hocke"
+      ]
+    }
+  ],
+  methods: [
+    {
+      key: "smash",
+      label: "Smash",
+      short: "Druck mit Ball oder Rolle",
+      text: "Ball, Rolle oder Stange dr\xFCcken mit dem K\xF6rpergewicht auf eine feste Stelle. Du bleibst dort, atmest aus und l\xE4sst das Gewebe nachgeben.",
+      evidence: "gut belegt",
+      evidenceText: "Rollen und Druck vergr\xF6\xDFern den Bewegungsumfang kurzfristig, ohne die Kraft danach zu senken. Ob sich dabei Gewebe \u201El\xF6st\u201C, ist offen \u2013 wahrscheinlich l\xE4sst das Nervensystem mehr Dehnung zu."
+    },
+    {
+      key: "pressure-wave",
+      label: "Druckwelle",
+      short: "Quer \xFCber die Stelle rollen",
+      text: "Langsam und mit viel Druck quer zur Faser \xFCber die feste Stelle bewegen \u2013 eher Zentimeter als Meter.",
+      evidence: "Praxis",
+      evidenceText: "Abwandlung des Rollens; eigene Studien gibt es dazu nicht."
+    },
+    {
+      key: "contract-relax",
+      label: "Anspannen \u2013 Entspannen",
+      short: "5 s anspannen, dann tiefer",
+      text: "In der Dehnstellung etwa 5 Sekunden gegen den Widerstand anspannen, dann ausatmen, locker lassen und ein St\xFCck weiter in die Stellung gehen. 3\u20135 Durchg\xE4nge.",
+      evidence: "gut belegt",
+      evidenceText: "Anspannen-Entspannen (PNF) geh\xF6rt zu den am besten untersuchten Wegen zu mehr Beweglichkeit."
+    },
+    {
+      key: "floss",
+      label: "Bewegen unter Druck",
+      short: "Ball fixiert, Gelenk bewegt",
+      text: "Der Ball h\xE4lt eine Stelle fest, w\xE4hrend du das Gelenk dar\xFCber beugst, streckst oder drehst.",
+      evidence: "Praxis",
+      evidenceText: "Plausibel und verbreitet, aber kaum eigens untersucht."
+    },
+    {
+      key: "band",
+      label: "Band-Distraktion",
+      short: "Gelenk mit Band auseinanderziehen",
+      text: "Ein Widerstandsband zieht das Gelenk sanft in eine Richtung, w\xE4hrend du in der Zielstellung arbeitest.",
+      evidence: "kaum belegt",
+      evidenceText: "F\xFCr Gesunde gibt es keine kontrollierten Studien. F\xFChlt es sich gut an und geht die Bewegung danach besser, spricht nichts dagegen."
+    },
+    {
+      key: "pendel",
+      label: "Pendeln",
+      short: "Kleine Bewegungen an der Grenze",
+      text: "In der Endstellung kleine Bewegungen vor und zur\xFCck \u2013 nicht hinein- und hinausspringen.",
+      evidence: "Praxis",
+      evidenceText: "Entspricht dem dynamischen Dehnen an der Bewegungsgrenze."
+    },
+    {
+      key: "voodoo",
+      label: "Kompressionsband",
+      short: "Wickeln und bewegen (Flossing)",
+      text: "Ein Kompressionsband wird mit etwa halber Spannung um Gelenk oder Muskel gewickelt, dann wird bewegt. Nach h\xF6chstens 2 Minuten ab.",
+      evidence: "schwach belegt",
+      evidenceText: "Kleine, kurze Effekte. Tabu bei Thrombose, Gef\xE4\xDFerkrankungen, Krampfadern, offenen Wunden und Blutverd\xFCnnern. Taubheit, Kribbeln oder blasse Haut: sofort l\xF6sen."
+    }
+  ],
+  rules: [
+    {
+      title: "T\xE4glich 10\u201320 Minuten",
+      text: "Lieber jeden Tag kurz als einmal pro Woche lang. Die Gesamtzeit pro Woche z\xE4hlt."
+    },
+    {
+      title: "H\xF6chstens drei Ziele",
+      text: "Pro Einheit drei Stellen oder Positionen. Wer zehn Dinge will, schafft keines richtig."
+    },
+    {
+      title: "Schmerz zuerst",
+      text: "Zuerst das, was weh tut oder zwickt, dann die Position, die du verbessern willst, dann die Folgen des Sitzens."
+    },
+    {
+      title: "Etwa 2 Minuten je Stelle",
+      text: "Bleib an einer Stelle, bis sie nachgibt \u2013 meist 1\u20132 Minuten. Auch 30\u201360 Sekunden wirken; gesichert ist keine feste Mindestzeit."
+    },
+    {
+      title: "Testen und nachtesten",
+      text: "Vorher eine Pr\xFCfbewegung ausf\xFChren, danach wiederholen. Geht sie nicht besser, war es die falsche Stelle."
+    },
+    {
+      title: "Unangenehm ja, Schmerz nein",
+      text: "Druck darf unangenehm sein. Stechend, brennend, Kribbeln, Taubheit oder ausstrahlender Schmerz: sofort aufh\xF6ren."
+    },
+    {
+      title: "Ruhig atmen, Gesicht locker",
+      text: "Langsam ausatmen und in die Stelle hineinlassen. Nicht die Luft anhalten, keine Grimasse."
+    },
+    {
+      title: "In guter Haltung",
+      text: "Wirbels\xE4ule neutral, Bauch leicht fest. Wer in schlechter Haltung mobilisiert, \xFCbt die schlechte Haltung."
+    },
+    {
+      title: "Oberhalb und unterhalb",
+      text: "Tut ein Gelenk weh, bearbeite auch die Muskeln dar\xFCber und darunter \u2013 zum Beispiel beim Knie Oberschenkel und Wade."
+    }
+  ],
+  safety: "Nicht auf Knochen, Wirbel, Gelenkspalten, Nerven (Kniekehle, Ellbogen-Innenseite, Leiste, Hals vorne) oder Pulsierendes dr\xFCcken. Nicht bei frischen Verletzungen, Entz\xFCndungen, Thrombose, Osteoporose mit Bruchrisiko oder in der Schwangerschaft am Bauch. Bei Blutverd\xFCnnern nur leichter Druck. Im Zweifel \xE4rztlich abkl\xE4ren.",
+  categories: [
+    {
+      id: 1,
+      label: "Kategorie 1 \u2013 Grundmuster",
+      text: "Langsame Bewegungen mit viel Zeit, die Stellung zu halten: Kniebeuge, Kreuzheben, Dr\xFCcken, Klimmzug. Hier lernst du Rumpfspannung und Drehmoment. Erst wenn sie sauber sitzen, kommen Tempo und Schwung dazu."
+    },
+    {
+      id: 2,
+      label: "Kategorie 2 \u2013 mit Tempo",
+      text: "Dieselben Muster, aber schneller oder mit Schwung: Swing, Push Press, Spr\xFCnge, Wall Balls. Fehler, die du langsam noch ausgleichen kannst, zeigen sich hier sofort."
+    },
+    {
+      id: 3,
+      label: "Kategorie 3 \u2013 komplex",
+      text: "Bewegungen, die die Stellung mitten in der Bewegung wechseln: Umsetzen, Rei\xDFen, Sto\xDFen, Muscle-up, Turkish Get-up. Sie verlangen die Grundmuster aus Kategorie 1 \u2013 Technikfehler dort setzen sich hier fort."
+    }
+  ],
+  mobilisations: [
+    {
+      key: "bws-rolle",
+      name: "BWS-Streckung \xFCber die Rolle",
+      zone: 1,
+      methods: [
+        "smash"
+      ],
+      tools: "Faszienrolle",
+      improves: [
+        "Aufrechte Haltung",
+        "Arme \xFCber Kopf",
+        "Stabile Schulter"
+      ],
+      steps: [
+        "Rolle quer unter den unteren Rand der Rippen legen, Arme fest um den Oberk\xF6rper schlingen.",
+        "\xDCber die Rolle nach hinten sinken lassen und ausatmen, bis der Abschnitt nachgibt.",
+        "Ges\xE4\xDF St\xFCck f\xFCr St\xFCck Richtung F\xFC\xDFe schieben und so Abschnitt f\xFCr Abschnitt bis zum Nackenansatz arbeiten."
+      ],
+      dose: "2\u20133 min",
+      sides: "bilateral",
+      caution: "Nicht \xFCber den unteren R\xFCcken rollen \u2013 dort fehlt der Halt der Rippen.",
+      id: "948ea9aa-c078-52cd-a04b-6e878c41599b"
+    },
+    {
+      key: "bws-quer",
+      name: "BWS-Rolle quer und einseitig",
+      zone: 1,
+      methods: [
+        "smash",
+        "pressure-wave"
+      ],
+      tools: "Faszienrolle",
+      improves: [
+        "Drehung der Wirbels\xE4ule",
+        "Seitengleiche Haltung"
+      ],
+      steps: [
+        "Rolle unter den oberen R\xFCcken, Arme um den Oberk\xF6rper.",
+        "An einer festen Stelle den Oberk\xF6rper langsam nach links und rechts \xFCber die Rolle drehen.",
+        "Ist eine Seite fester, nur auf dieser Seite langsam auf und ab rollen."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      id: "9e304be1-5681-516f-b0f2-7c0be53926bb"
+    },
+    {
+      key: "bws-doppelball",
+      name: "BWS-Smash mit Doppelball",
+      zone: 1,
+      methods: [
+        "smash",
+        "floss"
+      ],
+      tools: "Doppelball (zwei B\xE4lle zusammengeklebt)",
+      improves: [
+        "Beweglichkeit einzelner Wirbelabschnitte",
+        "Arme \xFCber Kopf"
+      ],
+      steps: [
+        "Doppelball so unter die Wirbels\xE4ule legen, dass die Dornforts\xE4tze zwischen den B\xE4llen liegen.",
+        "Arme um den Oberk\xF6rper, Bauch fest, Becken anheben und langsam nach hinten \xFCber den Ball strecken.",
+        "Abschnitt f\xFCr Abschnitt nach oben wandern; optional eine Hantelscheibe auf die Brust f\xFCr mehr Druck."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      id: "d900c646-5767-5b98-b5bb-5a458be7e8a5"
+    },
+    {
+      key: "bws-ueberkopf",
+      name: "BWS-Streckung mit Armen \xFCber Kopf",
+      zone: 1,
+      methods: [
+        "smash",
+        "contract-relax"
+      ],
+      tools: "Faszienrolle oder Doppelball",
+      improves: [
+        "Arme \xFCber Kopf",
+        "Streckung der Brustwirbels\xE4ule",
+        "W\xFCrfe und Schl\xE4ge"
+      ],
+      steps: [
+        "Rolle unter den unteren Rand der Rippen, Bauch fest anspannen, damit kein Hohlkreuz entsteht.",
+        "Arme gestreckt \xFCber den Kopf, Achseln nach vorne drehen.",
+        "Mit stabilen Schultern \xFCber die Rolle nach hinten strecken; Abschnitt f\xFCr Abschnitt nach oben."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      id: "92343b6e-1cd6-5102-ace7-ea9fcea20c6a"
+    },
+    {
+      key: "bws-stange",
+      name: "BWS-Streckung mit Stangenanker",
+      zone: 1,
+      methods: [
+        "smash"
+      ],
+      tools: "Faszienrolle oder Doppelball, Hantelstange",
+      improves: [
+        "Arme \xFCber Kopf",
+        "Handstand und Dr\xFCcken \xFCber Kopf"
+      ],
+      steps: [
+        "Rolle unter den oberen R\xFCcken, Becken anheben.",
+        "Hinter dem Kopf eine am Boden liegende Hantelstange mit engem Griff fassen, Ellbogen gestreckt.",
+        "Becken langsam zum Boden sinken lassen und halten, bis sich die Spannung \xE4ndert."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      id: "66a63c96-a8a9-55cb-a9c4-4273dcace2cb"
+    },
+    {
+      key: "bws-ball",
+      name: "Streckung \xFCber den Pezziball",
+      zone: 1,
+      methods: [
+        "smash"
+      ],
+      tools: "Pezziball, Fass oder gro\xDFer Medizinball",
+      improves: [
+        "Gesamte Streckung der Wirbels\xE4ule",
+        "Arme \xFCber Kopf"
+      ],
+      steps: [
+        "Mit dem R\xFCcken auf den Ball legen, Bauch fest, Rippen und Becken in einer Linie.",
+        "Arme eng nebeneinander \xFCber den Kopf strecken.",
+        "Becken anheben und den R\xFCcken \xFCber den Ball nach hinten strecken; ruhig weiteratmen."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      id: "e0342c9b-c820-5561-92f0-28f801fd9771"
+    },
+    {
+      key: "rippen-ueberkopf",
+      name: "Rippen-Mobilisation \xFCber Kopf",
+      zone: 1,
+      methods: [
+        "smash",
+        "floss"
+      ],
+      tools: "Ball",
+      improves: [
+        "Arme \xFCber Kopf",
+        "Beweglichkeit der Rippen"
+      ],
+      steps: [
+        "Ball neben der Wirbels\xE4ule auf H\xF6he der oberen Rippen ablegen, R\xFCckenlage.",
+        "Becken anheben, damit der Ball tief dr\xFCckt, Arm gestreckt \xFCber den Kopf f\xFChren.",
+        "Arm langsam vor und zur\xFCck bewegen; Stelle f\xFCr Stelle nach unten wandern."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "7e3cc01b-c332-52c1-b3e9-08716c0da215"
+    },
+    {
+      key: "schulterblatt-ball",
+      name: "Schulterblatt-Smash mit Ball",
+      zone: 1,
+      methods: [
+        "smash",
+        "floss"
+      ],
+      tools: "Ball",
+      improves: [
+        "Stabile Schulter",
+        "Arme \xFCber Kopf",
+        "Dr\xFCcken"
+      ],
+      steps: [
+        "Ball zwischen Schulterblatt und Wirbels\xE4ule legen, R\xFCckenlage.",
+        "Becken anheben, Arm gestreckt zur Decke strecken und \xFCber den Kopf f\xFChren.",
+        "Arm diagonal \xFCber den K\xF6rper Richtung gegen\xFCberliegende H\xFCfte ziehen; dabei bleibt die Schulter am Boden."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "98b99d37-7421-5c37-932b-87e14e153645"
+    },
+    {
+      key: "erste-rippe",
+      name: "Erste Rippe l\xF6sen",
+      zone: 1,
+      methods: [
+        "smash",
+        "floss"
+      ],
+      tools: "Holzstab oder PVC-Stange, Wand",
+      improves: [
+        "Arme \xFCber Kopf",
+        "Nacken und Schulter bei viel Sitzen"
+      ],
+      steps: [
+        "Stab mit einem Ende in eine Wandecke, das andere auf die Rippe zwischen Halsansatz und Schl\xFCsselbein setzen.",
+        "Einatmen und den K\xF6rper sanft Richtung Wand schieben.",
+        "Arm \xFCber Kopf und zur\xFCck schwingen, ohne dass der Stab verrutscht."
+      ],
+      dose: "1\u20132 min",
+      sides: "unilateral",
+      caution: "Nur sanfter Druck. Bei Kribbeln im Arm, Schwindel oder Schmerz im Hals sofort aufh\xF6ren.",
+      id: "9d8acffe-5411-554a-8d09-9fae44813389"
+    },
+    {
+      key: "rotatoren-ball",
+      name: "Hintere Schulter: Smash und Drehen",
+      zone: 2,
+      methods: [
+        "smash",
+        "floss",
+        "contract-relax"
+      ],
+      tools: "Ball",
+      improves: [
+        "Innen- und Au\xDFendrehung der Schulter",
+        "Runde Schultern"
+      ],
+      steps: [
+        "R\xFCckenlage, Ball hinter die Schulter knapp \xFCber die Achsel legen.",
+        "Ellbogen im rechten Winkel, Unterarm abwechselnd Richtung Boden und zur\xFCck drehen.",
+        "An der Grenze 5 Sekunden gegen den Boden dr\xFCcken, l\xF6sen und weiterdrehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "a4f9c099-3116-5cf7-b0f4-3f008f6fc77c"
+    },
+    {
+      key: "kapsel-kettlebell",
+      name: "Schulterkapsel mit Kettlebell",
+      zone: 2,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Kettlebell",
+      improves: [
+        "Schulter sitzt hinten",
+        "Bankdr\xFCcken und Liegest\xFCtz"
+      ],
+      steps: [
+        "R\xFCckenlage, Kettlebell mit gestrecktem Arm \xFCber der Schulter halten.",
+        "Becken kurz anheben, Schulterbl\xE4tter zusammen, Schulter fest in den Boden dr\xFCcken, Becken senken.",
+        "Arm gestreckt lassen und langsam ein- und ausdrehen, ohne dass die Schulter nach vorne kommt."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      caution: "Nur mit Gewicht, das du sicher h\xE4ltst; am Anfang leicht.",
+      id: "e9bf73c1-ecb3-50db-a6de-20f6297cf02e"
+    },
+    {
+      key: "kapsel-band",
+      name: "Schulterkapsel mit Band",
+      zone: 2,
+      methods: [
+        "band",
+        "contract-relax"
+      ],
+      tools: "Widerstandsband, Stange",
+      improves: [
+        "Schulter sitzt hinten",
+        "Dr\xFCcken"
+      ],
+      steps: [
+        "Band auf Schulterh\xF6he befestigen, mit gestrecktem Arm fassen und r\xFCckw\xE4rts gehen, bis es zieht.",
+        "Mit der freien Hand den Ellbogen von hinten st\xFCtzen, damit der Arm gestreckt bleibt.",
+        "K\xF6rper vom Band wegdrehen und den Arm ein- und ausdrehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "b739c987-07a2-56a5-b5f8-9b7724b742e1"
+    },
+    {
+      key: "lat-smash",
+      name: "Latissimus-Smash \xFCber Kopf",
+      zone: 2,
+      methods: [
+        "smash",
+        "pressure-wave",
+        "contract-relax"
+      ],
+      tools: "Ball oder Faszienrolle, Wand",
+      improves: [
+        "Arme \xFCber Kopf",
+        "Schulterschmerz bei \xDCberkopfarbeit"
+      ],
+      steps: [
+        "Seitlage, Arm \xFCber Kopf, Rolle oder Ball unter die Achsel an den Latissimus.",
+        "Langsam auf und ab rollen, bis eine feste Stelle auftaucht.",
+        "Dort quer rollen oder Arm anspannen und l\xF6sen; im Stand geht es auch mit dem Ball an der Wand."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "2317a70d-7232-5ac1-b7d7-77a7ec468a11"
+    },
+    {
+      key: "band-ueberkopf",
+      name: "Band-Zug \xFCber Kopf",
+      zone: 2,
+      methods: [
+        "band",
+        "contract-relax"
+      ],
+      tools: "Widerstandsband, Stange",
+      improves: [
+        "Arme \xFCber Kopf",
+        "Au\xDFendrehung der Schulter"
+      ],
+      steps: [
+        "Handgelenk in die Bandschlaufe einh\xE4ngen, Band oben befestigen.",
+        "Mit der freien Hand die Handfl\xE4che nach oben drehen (Arm au\xDFen gedreht halten).",
+        "H\xFCfte nach hinten schieben, Oberk\xF6rper senken; anspannen, l\xF6sen, tiefer."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "e4b1b878-d9b6-5bea-8102-891fe9860149"
+    },
+    {
+      key: "band-ellbogen",
+      name: "Band-Zug mit Ellbogenschlinge",
+      zone: 2,
+      methods: [
+        "band",
+        "contract-relax"
+      ],
+      tools: "Widerstandsband, Stange",
+      improves: [
+        "Arme \xFCber Kopf",
+        "Kraft in der Au\xDFendrehung"
+      ],
+      steps: [
+        "Band oben befestigen, Arm durch die Schlaufe, Schlinge knapp \xFCber den Ellbogen.",
+        "Bauch fest, Rippen unten lassen.",
+        "Ellbogen mit der freien Hand Richtung Kopf ziehen und leicht in die Knie gehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "40df3025-ba4e-508b-a262-0bcf84d8492c"
+    },
+    {
+      key: "schulterbeugung-kasten",
+      name: "Beidseitige Schulterbeugung am Kasten",
+      zone: 2,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Kasten oder Bank, Stab",
+      improves: [
+        "Arme \xFCber Kopf",
+        "Front-Rack",
+        "Bankdr\xFCcken und Liegest\xFCtz"
+      ],
+      steps: [
+        "Kniestand vor einem Kasten, Ellbogen eng nebeneinander aufst\xFCtzen, Stab mit Handfl\xE4chen zum Gesicht halten.",
+        "Unterarme nach au\xDFen drehen, Ellbogen eng lassen (Band um die Oberarme hilft).",
+        "H\xFCfte nach hinten schieben, Brust sinken lassen; anspannen, l\xF6sen."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      id: "64dd65e0-bbd5-5ad7-8173-0b2a18503d42"
+    },
+    {
+      key: "front-rack-band",
+      name: "Front-Rack-Mobilisation mit Band",
+      zone: 2,
+      methods: [
+        "band",
+        "contract-relax"
+      ],
+      tools: "Widerstandsband, Stange",
+      improves: [
+        "Front-Rack",
+        "Arme \xFCber Kopf"
+      ],
+      steps: [
+        "Handgelenk in die Schlaufe, Handfl\xE4che nach oben, Schulter au\xDFen gedreht.",
+        "Unter dem Band durchdrehen, sodass der R\xFCcken zum Band zeigt; Ellbogen zeigt nach vorne.",
+        "Ges\xE4\xDF und Bauch fest, Ellbogen mit der freien Hand halten und Gewicht nach vorne verlagern."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "61045128-6235-5661-8e30-fc745c7d20fd"
+    },
+    {
+      key: "trizeps-lat-wand",
+      name: "Trizeps-Latissimus-Dehnung an der Wand",
+      zone: 2,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Wand oder Stange",
+      improves: [
+        "Arme \xFCber Kopf",
+        "Front-Rack"
+      ],
+      steps: [
+        "Ellbogen gebeugt \xFCber Kopf an die Wand, Hand hinter dem Kopf.",
+        "Bauch fest, Rippen unten, Brust Richtung Wand sinken lassen.",
+        "5 Sekunden gegen die Wand dr\xFCcken, l\xF6sen, tiefer."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "29256ba0-50ac-5b3e-88a5-f780f0e1f961"
+    },
+    {
+      key: "brust-smash",
+      name: "Brust- und Schulter-Smash",
+      zone: 3,
+      methods: [
+        "smash",
+        "pressure-wave",
+        "floss"
+      ],
+      tools: "Ball, Wand",
+      improves: [
+        "Stabile Schulter",
+        "Dr\xFCcken (Bankdr\xFCcken, Liegest\xFCtz)",
+        "Arme \xFCber Kopf"
+      ],
+      steps: [
+        "Ball zwischen Brust und vordere Schulter, Bauchlage oder an der Wand.",
+        "Mit dem K\xF6rpergewicht dr\xFCcken und quer \xFCber die Stelle bewegen.",
+        "Arm dabei hinter den R\xFCcken und nach oben f\xFChren."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "091562fd-c635-55f7-8e72-ec865e120179"
+    },
+    {
+      key: "schulter-stange",
+      name: "Vordere Schulter mit Hantelstange",
+      zone: 3,
+      methods: [
+        "smash",
+        "floss"
+      ],
+      tools: "Hantelstange",
+      improves: [
+        "Innendrehung der Schulter",
+        "Schulterschmerz vorne"
+      ],
+      steps: [
+        "R\xFCckenlage, Ende einer Hantelstange quer auf die vordere Schulter legen.",
+        "Mit der freien Hand Druck auf die Stange geben.",
+        "Arm darunter beugen, strecken und drehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "7ac708c5-6c11-5eab-82a2-3179a4738053"
+    },
+    {
+      key: "voodoo-schulter",
+      name: "Kompressionsband an der Schulter",
+      zone: 3,
+      methods: [
+        "voodoo"
+      ],
+      tools: "Kompressionsband",
+      improves: [
+        "Schulterbeweglichkeit",
+        "Schwellung nach Belastung"
+      ],
+      steps: [
+        "Band mit halber Spannung von unterhalb der Schulter nach oben wickeln, Lagen halb \xFCberlappen.",
+        "Arm in alle Richtungen bewegen: kreisen, \xFCber Kopf, hinter den R\xFCcken.",
+        "Nach h\xF6chstens 2 Minuten abnehmen; die Haut ist kurz rot \u2013 das ist normal."
+      ],
+      dose: "max. 2 min",
+      sides: "unilateral",
+      caution: "Tabu bei Thrombose, Gef\xE4\xDFerkrankungen, Blutverd\xFCnnern. Bei Taubheit, Kribbeln oder blasser Haut sofort l\xF6sen.",
+      id: "8663c929-cd44-592f-83f2-0cdead51eb3b"
+    },
+    {
+      key: "innenrotation-beidseitig",
+      name: "Innendrehung beidseitig (H\xE4nde am R\xFCcken)",
+      zone: 3,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Kasten oder Bank",
+      improves: [
+        "Dips",
+        "Bankdr\xFCcken und Liegest\xFCtz"
+      ],
+      steps: [
+        "R\xFCcklings an einem Kasten abst\xFCtzen, Becken anheben, Schultern zur\xFCck.",
+        "Handr\xFCcken auf den unteren R\xFCcken legen.",
+        "Becken langsam bis zu den H\xE4nden absenken; anspannen und l\xF6sen, Schultern bleiben hinten."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      id: "444c4758-7ed5-5adb-9612-85a5f72b2eb5"
+    },
+    {
+      key: "schulter-polizeigriff",
+      name: "Schulterstreckung im Polizeigriff",
+      zone: 3,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Stange oder Rack",
+      improves: [
+        "Dips",
+        "Bankdr\xFCcken und Liegest\xFCtz"
+      ],
+      steps: [
+        "Mit einer Hand hinter dem K\xF6rper eine Stange auf H\xFCfth\xF6he fassen, Daumen nach oben.",
+        "Oberarmkopf nach hinten ziehen und einen Schritt nach vorne machen.",
+        "Oberk\xF6rper von der Stange wegdrehen und in die Knie gehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "5363697b-e30a-58b4-9659-24a89490c2bd"
+    },
+    {
+      key: "universal-stange",
+      name: "Schulterstreckung an der Stange",
+      zone: 3,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Stange oder Rack",
+      improves: [
+        "Schulterstreckung",
+        "Armschwung beim Laufen"
+      ],
+      steps: [
+        "R\xFCcken zur Stange, beide H\xE4nde eng nebeneinander hinter dem K\xF6rper fassen.",
+        "Schultern zur\xFCck, Arme strecken und nach vorne lehnen.",
+        "In die Knie gehen und den Stand senken, ohne dass die Schultern nach vorne kippen."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      id: "d1b9cc4a-fa96-5a5f-9da4-eef860165d09"
+    },
+    {
+      key: "band-seitlich",
+      name: "Seitliche \xD6ffnung mit Band",
+      zone: 3,
+      methods: [
+        "band",
+        "contract-relax"
+      ],
+      tools: "Widerstandsband, Stange",
+      improves: [
+        "Dr\xFCcken (Bankdr\xFCcken, Liegest\xFCtz)",
+        "Brust und Schulter \xF6ffnen"
+      ],
+      steps: [
+        "Hand in die Bandschlaufe, Band auf Schulterh\xF6he gespannt.",
+        "Handfl\xE4che nach oben drehen, Schulter zur\xFCck.",
+        "Oberk\xF6rper vom Band wegdrehen, bis Brust und vordere Schulter ziehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "b3ec7d28-b27d-5f3a-9252-96ad897ea436"
+    },
+    {
+      key: "trizeps-smash",
+      name: "Trizeps-Smash",
+      zone: 4,
+      methods: [
+        "smash",
+        "floss",
+        "pressure-wave"
+      ],
+      tools: "Ball oder Faszienrolle",
+      improves: [
+        "Ellbogen ganz strecken",
+        "Front-Rack",
+        "Ellbogenschmerz"
+      ],
+      steps: [
+        "Seitlage, Ball oder Rolle unter die R\xFCckseite des Oberarms knapp \xFCber dem Ellbogen.",
+        "Gewicht darauf, Arm langsam beugen und strecken.",
+        "Stelle f\xFCr Stelle Richtung Achsel wandern."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "17518076-6af5-5814-b239-bbc6814aaa0c"
+    },
+    {
+      key: "ellbogen-streckung",
+      name: "Ellbogenstreckung mit Band",
+      zone: 4,
+      methods: [
+        "band",
+        "voodoo"
+      ],
+      tools: "Widerstandsband, Kompressionsband",
+      improves: [
+        "Ellbogen ganz strecken",
+        "Dr\xFCcken \xFCber Kopf"
+      ],
+      steps: [
+        "Band unten befestigen, Schlaufe knapp unter dem Ellbogen in die Ellenbeuge legen.",
+        "Arm strecken und die Handfl\xE4che abwechselnd nach oben und unten drehen.",
+        "Alternativ Ellbogen mit Kompressionsband wickeln und beugen und strecken (max. 2 min)."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "995caaee-af20-59dd-b44d-3a2bb18e68e6"
+    },
+    {
+      key: "ellbogen-beugung",
+      name: "Ellbogenbeugung mit Handtuch",
+      zone: 4,
+      methods: [
+        "band",
+        "pendel"
+      ],
+      tools: "Handtuchrolle oder Band",
+      improves: [
+        "Volle Beugung des Ellbogens",
+        "Zug- und H\xE4ngepositionen"
+      ],
+      steps: [
+        "Eine Handtuchrolle in die Ellenbeuge legen.",
+        "Arm \xFCber der Rolle kr\xE4ftig beugen, sodass sich der Gelenkspalt \xF6ffnet.",
+        "Kleine Bewegungen vor und zur\xFCck an der Grenze."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "4ce4110d-3cb2-58cb-99b4-b951bd98ee92"
+    },
+    {
+      key: "unterarm-smash",
+      name: "Unterarm-Smash mit zwei B\xE4llen",
+      zone: 4,
+      methods: [
+        "smash",
+        "floss",
+        "contract-relax"
+      ],
+      tools: "Zwei B\xE4lle",
+      improves: [
+        "Ellbogen- und Handgelenkschmerz",
+        "Griff"
+      ],
+      steps: [
+        "Unterarm zwischen zwei B\xE4lle legen oder einen Ball auf die Unterarmmuskeln dr\xFCcken.",
+        "Hand \xF6ffnen und schlie\xDFen, Handgelenk beugen und strecken.",
+        "Stelle f\xFCr Stelle vom Ellbogen zum Handgelenk."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "e0bc325f-0691-510d-a8e8-9160d150bee6"
+    },
+    {
+      key: "handgelenk-band",
+      name: "Handgelenk-Distraktion mit Band",
+      zone: 4,
+      methods: [
+        "band",
+        "voodoo"
+      ],
+      tools: "Widerstandsband, Kompressionsband",
+      improves: [
+        "Handgelenkschmerz",
+        "Front-Rack",
+        "Liegest\xFCtz und Handstand"
+      ],
+      steps: [
+        "Schlaufe um das Handgelenk, Band unten befestigen.",
+        "Hand flach auf den Boden oder einen Kasten, Arm gestreckt.",
+        "Gewicht \xFCber die Hand verlagern und in alle Richtungen pendeln."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "836dd6ea-98d6-5887-8058-6089791a1a64"
+    },
+    {
+      key: "lws-ball-quer",
+      name: "Unterer R\xFCcken: Ball quer",
+      zone: 5,
+      methods: [
+        "smash",
+        "pressure-wave"
+      ],
+      tools: "Ball, Kasten",
+      improves: [
+        "Schmerz im unteren R\xFCcken",
+        "Neutrale Wirbels\xE4ule"
+      ],
+      steps: [
+        "R\xFCckenlage, Unterschenkel auf einen Kasten, Ball knapp \xFCber den Beckenkamm neben die Wirbels\xE4ule.",
+        "Bauch leicht fest, Becken langsam seitlich verschieben, sodass der Ball quer \xFCber den Muskel rollt.",
+        "Vom Becken Richtung Rippen wandern."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      caution: "Nie direkt auf die Wirbel oder in die Flanke unter den Rippen (Nieren).",
+      id: "1f3c4560-d8fa-51ef-8639-e8510da917d0"
+    },
+    {
+      key: "becken-reset",
+      name: "Becken-Ausgleich im Liegen",
+      zone: 5,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Matte, Medizinball",
+      improves: [
+        "Verklemmung im unteren R\xFCcken",
+        "Seitengleiches Becken"
+      ],
+      steps: [
+        "R\xFCckenlage, Knie angewinkelt. Rechtes Knie mit der Hand wegdr\xFCcken und mit dem Bein dagegenhalten; linkes Knie mit der Hand zu dir ziehen und mit dem Bein dagegenhalten.",
+        "5 Sekunden halten, dann Seiten wechseln; mehrmals.",
+        "Zum Schluss einen Ball zwischen die Knie, 5 Sekunden fest zusammendr\xFCcken, dreimal."
+      ],
+      dose: "3\u20135 Durchg\xE4nge",
+      sides: "bilateral",
+      id: "6ae5cab4-02b1-5c3d-98a2-bb52f82203dc"
+    },
+    {
+      key: "lws-doppelball",
+      name: "Unterer R\xFCcken: Doppelball und Drehen",
+      zone: 5,
+      methods: [
+        "smash",
+        "floss"
+      ],
+      tools: "Doppelball",
+      improves: [
+        "Steifer unterer R\xFCcken",
+        "Drehung der Wirbels\xE4ule"
+      ],
+      steps: [
+        "Doppelball zwischen unteren Rippen und Becken so unter die Wirbels\xE4ule legen, dass die Wirbel zwischen den B\xE4llen liegen.",
+        "Bauch fest, damit kein Hohlkreuz entsteht.",
+        "Knie langsam zur einen und zur anderen Seite fallen lassen; Schultern bleiben am Boden."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      id: "7738d602-4018-5979-babe-37509f8a3473"
+    },
+    {
+      key: "flanke-rolle",
+      name: "Seitlicher Rumpf \xFCber die Rolle",
+      zone: 5,
+      methods: [
+        "smash",
+        "pressure-wave"
+      ],
+      tools: "Faszienrolle",
+      improves: [
+        "Seitliche Streckung",
+        "Drehung der Wirbels\xE4ule"
+      ],
+      steps: [
+        "Seitlage, Rolle zwischen unteren Rippen und Beckenkamm.",
+        "Langsam vor und zur\xFCck \xFCber die Rolle kippen.",
+        "Oberen Arm \xFCber den Kopf strecken, um die Seite lang zu ziehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      caution: "Sanft beginnen \u2013 der Bereich ist empfindlich.",
+      id: "387a0735-e70d-5eb3-822b-1683bb993c24"
+    },
+    {
+      key: "seitlicher-hueftoeffner",
+      name: "Seitlicher H\xFCft- und Rumpf\xF6ffner",
+      zone: 5,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Matte, optional Pezziball",
+      improves: [
+        "Drehung der Wirbels\xE4ule",
+        "Steifheit im unteren R\xFCcken"
+      ],
+      steps: [
+        "Schneidersitz, rechten Fu\xDF auf das linke Knie legen.",
+        "Linken Arm \xFCber den Kopf und den Oberk\xF6rper zur rechten Seite neigen.",
+        "Alternativ seitlich \xFCber einen Pezziball legen und den oberen Arm strecken."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "82b8cff0-7803-5d6f-a4d4-52962c94b0d8"
+    },
+    {
+      key: "psoas-ball",
+      name: "Lendenmuskel-Smash",
+      zone: 5,
+      methods: [
+        "smash",
+        "floss",
+        "contract-relax"
+      ],
+      tools: "Ball, optional Kettlebell",
+      improves: [
+        "R\xFCcken- und H\xFCftschmerz",
+        "Streckung der H\xFCfte"
+      ],
+      steps: [
+        "R\xFCckenlage, Ball einige Zentimeter neben dem Bauchnabel mit beiden H\xE4nden sanft in den Bauch dr\xFCcken.",
+        "Ruhig atmen, das Bein derselben Seite langsam strecken, beugen und nach au\xDFen fallen lassen.",
+        "Fortgeschritten: in Bauchlage auf den Ball legen und beim Ausatmen hineinsinken."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      caution: "Sehr sanft. Nicht in der Schwangerschaft, nach Bauchoperationen nur nach Freigabe. Sp\xFCrst du ein Pochen, Ball versetzen.",
+      id: "74e38ae5-2374-50ee-8c3e-9511ccaa0c4c"
+    },
+    {
+      key: "bauch-ball",
+      name: "Bauch-Smash mit gro\xDFem Ball",
+      zone: 5,
+      methods: [
+        "smash",
+        "pressure-wave",
+        "contract-relax"
+      ],
+      tools: "Gro\xDFer weicher Ball (z. B. Kinderball)",
+      improves: [
+        "Gleitf\xE4higkeit der Bauchwand",
+        "Narben nach Bauch-OP"
+      ],
+      steps: [
+        "Bauchlage, gro\xDFer weicher Ball zwischen Rippen und Becken.",
+        "Tief einatmen, beim Ausatmen Gewicht in den Ball sinken lassen.",
+        "Langsam quer \xFCber den Ball bewegen."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      caution: "Nicht direkt vor schwerem Training. Nach Operationen nur nach \xE4rztlicher Freigabe; nicht in der Schwangerschaft.",
+      id: "f280f636-3d64-5393-b8da-95b75183e8b9"
+    },
+    {
+      key: "gesaess-ball",
+      name: "Ges\xE4\xDF: Smash und Drehen",
+      zone: 6,
+      methods: [
+        "smash",
+        "floss",
+        "pressure-wave"
+      ],
+      tools: "Ball",
+      improves: [
+        "Au\xDFendrehung der H\xFCfte",
+        "R\xFCcken- und H\xFCftschmerz",
+        "H\xFCftstreckung"
+      ],
+      steps: [
+        "Sitzend Ball seitlich unter das Ges\xE4\xDF legen, Gewicht darauf.",
+        "Knie nach au\xDFen fallen lassen und zur\xFCckholen.",
+        "Langsam quer \xFCber den Ball rollen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "08022a98-3397-5b6c-93b0-942e5de862e0"
+    },
+    {
+      key: "hueft-seite-ball",
+      name: "Seitliche H\xFCfte und oberes Ges\xE4\xDF",
+      zone: 6,
+      methods: [
+        "smash",
+        "pressure-wave"
+      ],
+      tools: "Ball, Kasten",
+      improves: [
+        "H\xFCftfunktion",
+        "R\xFCcken- und H\xFCftschmerz"
+      ],
+      steps: [
+        "R\xFCckenlage, Unterschenkel auf einem Kasten, Ball oben ins Ges\xE4\xDF neben das Kreuzbein.",
+        "Langsam zur Seite rollen und das Gewebe quer bearbeiten.",
+        "In Seitlage auch knapp unter den Beckenkamm (seitliche H\xFCfte)."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "e59c4278-d0b4-50b0-adf6-42fd1a1c9c12"
+    },
+    {
+      key: "hueft-aussen-ausfall",
+      name: "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)",
+      zone: 6,
+      methods: [
+        "pendel",
+        "contract-relax",
+        "band"
+      ],
+      tools: "Matte, optional Band",
+      improves: [
+        "Tiefe Kniebeuge",
+        "Start beim Kreuzheben",
+        "H\xFCftbeugung mit Au\xDFendrehung"
+      ],
+      steps: [
+        "Aus dem Kniestand den vorderen Fu\xDF au\xDFen neben die Hand setzen, Schienbein senkrecht.",
+        "Hinteres Bein strecken, vorderes Knie nach au\xDFen fallen lassen, Fu\xDF bleibt flach.",
+        "Oberk\xF6rper zum Knie und weg drehen, H\xFCfte vor und zur\xFCck pendeln; mit Band um die Leiste wird es st\xE4rker."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "175349a1-d0de-5284-bdc3-010875f90e79"
+    },
+    {
+      key: "hueft-aussen-kasten",
+      name: "H\xFCftau\xDFendrehung am Kasten",
+      zone: 6,
+      methods: [
+        "contract-relax",
+        "pendel"
+      ],
+      tools: "Kasten oder Bank",
+      improves: [
+        "Tiefe Kniebeuge",
+        "H\xFCftbeugung mit Au\xDFendrehung"
+      ],
+      steps: [
+        "Unterschenkel quer auf einen Kasten legen, anderes Bein nach hinten strecken.",
+        "Mit geradem R\xFCcken nach vorne lehnen.",
+        "Oberk\xF6rper zum Knie und zum Fu\xDF drehen. Knieschonend: mit einer Ges\xE4\xDFh\xE4lfte auf den Kasten setzen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      caution: "Bei Schmerz im Knie die Sitzvariante am Kasten w\xE4hlen.",
+      id: "ef428cef-e356-59f2-b24d-dc99f2df9d81"
+    },
+    {
+      key: "wandsquat-aussen",
+      name: "Wand-Hocke mit Au\xDFendrehung",
+      zone: 6,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Wand oder Kasten",
+      improves: [
+        "H\xFCftbeugung und Au\xDFendrehung"
+      ],
+      steps: [
+        "R\xFCckenlage, Ges\xE4\xDF nah an die Wand, F\xFC\xDFe schulterbreit an der Wand wie in einer Hocke.",
+        "Rechten Unterschenkel \xFCber das linke Knie legen.",
+        "Knie sanft wegdr\xFCcken; anspannen und l\xF6sen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "8dc88d10-ea9e-5e7d-80b7-4184b8e83426"
+    },
+    {
+      key: "buero-hueftoeffner",
+      name: "H\xFCft\xF6ffner im Sitzen",
+      zone: 6,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Stuhl",
+      improves: [
+        "Folgen langen Sitzens",
+        "Au\xDFendrehung der H\xFCfte"
+      ],
+      steps: [
+        "Aufrecht sitzen, rechten Fu\xDF auf das linke Knie legen.",
+        "Mit geradem R\xFCcken aus der H\xFCfte nach vorne neigen.",
+        "Knie sanft nach unten dr\xFCcken und den Oberk\xF6rper zum Knie drehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "25256a7f-5110-5438-bc02-92acab01e941"
+    },
+    {
+      key: "hueft-distraktion-sanft",
+      name: "Sanfte H\xFCftdistraktion mit Band",
+      zone: 6,
+      methods: [
+        "band"
+      ],
+      tools: "Widerstandsband, Faszienrolle",
+      improves: [
+        "H\xFCft- und Knieschmerz",
+        "Arthrose an H\xFCfte oder Knie"
+      ],
+      steps: [
+        "Band um den Fu\xDF und einmal um die Ferse legen, unten befestigen.",
+        "R\xFCckenlage, Fu\xDF auf eine Rolle, Band spannt das Bein in die L\xE4nge.",
+        "Anderes Bein aufgestellt, locker lassen und atmen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "e2a5a5a4-a8ea-5c58-8a72-39d9ea8a9a1f"
+    },
+    {
+      key: "hueftkapsel-vierfuessler",
+      name: "H\xFCftkapsel im Vierf\xFC\xDFlerstand",
+      zone: 6,
+      methods: [
+        "pendel",
+        "contract-relax",
+        "band"
+      ],
+      tools: "Matte, optional Band",
+      improves: [
+        "Kniebeuge und Kreuzheben",
+        "H\xFCftbeugung und -streckung",
+        "H\xFCftrotation"
+      ],
+      steps: [
+        "Vierf\xFC\xDFlerstand, Gewicht auf ein Knie direkt unter der H\xFCfte.",
+        "H\xFCfte zur belasteten Seite und nach hinten schieben.",
+        "Mit den H\xE4nden nach vorne wandern; 2\u20133 Minuten bleiben, Band um die Leiste verst\xE4rkt."
+      ],
+      dose: "2\u20133 min",
+      sides: "unilateral",
+      id: "23616c16-b994-540c-b8cc-9e0ad27e7957"
+    },
+    {
+      key: "hueft-innen",
+      name: "H\xFCft-Innendrehung (Kapsel)",
+      zone: 6,
+      methods: [
+        "pendel",
+        "contract-relax"
+      ],
+      tools: "Kettlebell",
+      improves: [
+        "Innendrehung der H\xFCfte",
+        "Kraft in Innen- und Au\xDFendrehung"
+      ],
+      steps: [
+        "Vierf\xFC\xDFlerstand, Gewicht auf ein Knie, Fu\xDF dieser Seite au\xDFen an eine Kettlebell legen.",
+        "H\xFCfte nach hinten und zur Seite sinken lassen.",
+        "Mit den H\xE4nden nach vorne wandern und an der Grenze pendeln."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "ebc3e393-ae57-5bc5-b208-181fad195c75"
+    },
+    {
+      key: "hueft-innen-band",
+      name: "Innendrehung mit Band in Bauchlage",
+      zone: 6,
+      methods: [
+        "band"
+      ],
+      tools: "Widerstandsband",
+      improves: [
+        "Innendrehung der H\xFCfte",
+        "Einklemmen vorne in der H\xFCfte"
+      ],
+      steps: [
+        "Band um den Fu\xDF und die Ferse, unten befestigen.",
+        "Auf den Bauch drehen, Bein gestreckt.",
+        "Bein locker lassen und aktiv nach innen drehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "3a37cfd1-494b-5643-a8e0-6a0c395c7c6e"
+    },
+    {
+      key: "wandsquat-innen",
+      name: "Wand-Hocke mit Innendrehung",
+      zone: 6,
+      methods: [
+        "contract-relax",
+        "band"
+      ],
+      tools: "Wand oder Kasten",
+      improves: [
+        "Innendrehung der H\xFCfte"
+      ],
+      steps: [
+        "R\xFCckenlage, Ges\xE4\xDF nah an der Wand, F\xFC\xDFe an der Wand.",
+        "Rechtes Knie nach innen fallen lassen.",
+        "Linken Fu\xDF \xFCber das rechte Knie h\xE4ngen, um die Innendrehung zu verst\xE4rken."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "b14d632e-0868-5a35-8054-d250903e697b"
+    },
+    {
+      key: "quadrizeps-smash",
+      name: "Quadrizeps-Smash",
+      zone: 7,
+      methods: [
+        "smash",
+        "pressure-wave",
+        "floss"
+      ],
+      tools: "Faszienrolle oder Ball",
+      improves: [
+        "H\xFCftstreckung",
+        "Knieschmerz vorne",
+        "Tiefe Kniebeuge"
+      ],
+      steps: [
+        "Bauchlage, Rolle unter den Oberschenkel.",
+        "Langsam quer rollen, an festen Stellen bleiben.",
+        "Knie beugen und strecken, w\xE4hrend die Rolle dr\xFCckt."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "a50f956d-9dfe-5c2b-a6f6-97f4ae268ee8"
+    },
+    {
+      key: "knie-oben-smash",
+      name: "Smash oberhalb der Kniescheibe",
+      zone: 7,
+      methods: [
+        "smash",
+        "floss"
+      ],
+      tools: "Ball",
+      improves: [
+        "Knieschmerz vorne",
+        "Tiefe Kniebeuge"
+      ],
+      steps: [
+        "Ball knapp oberhalb der Kniescheibe auf den Muskelansatz.",
+        "Gewicht darauf, Knie beugen und strecken.",
+        "Seitlich quer \xFCber den Ansatz bewegen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      caution: "Nicht auf die Kniescheibe selbst dr\xFCcken.",
+      id: "801e7f94-85e6-540e-8252-9b3d160a1546"
+    },
+    {
+      key: "hueftstreckung-band",
+      name: "H\xFCftstreckung mit Band",
+      zone: 7,
+      methods: [
+        "band",
+        "contract-relax"
+      ],
+      tools: "Widerstandsband, Stange",
+      improves: [
+        "H\xFCftstreckung",
+        "Aufrechter Stand",
+        "Ausfallschritt"
+      ],
+      steps: [
+        "Band hinten befestigen und knapp unter das Ges\xE4\xDF legen.",
+        "Nach vorne gehen bis Zug entsteht, hinteres Knie absetzen (Ausfallschritt).",
+        "Ges\xE4\xDF des hinteren Beins anspannen und die H\xFCfte nach vorne schieben."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "c8df807b-c7f8-5deb-9a0b-9920deb629db"
+    },
+    {
+      key: "couch-stretch",
+      name: "Couch Stretch",
+      zone: 7,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Wand, Bank oder Sofa, Matte",
+      improves: [
+        "H\xFCftstreckung",
+        "Folgen langen Sitzens",
+        "Aufrechter Stand"
+      ],
+      steps: [
+        "Hinteres Knie an die Wand, Schienbein und Fu\xDFr\xFCcken an der Wand, anderer Fu\xDF vorne aufgestellt.",
+        "Ges\xE4\xDF fest, Bauch fest, Oberk\xF6rper aufrichten.",
+        "5 Sekunden das Schienbein gegen die Wand dr\xFCcken, l\xF6sen, weiter aufrichten."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      caution: "Knie gut polstern. F\xE4ngt es im Knie an zu schmerzen, weiter weg von der Wand beginnen.",
+      id: "9c63ce1c-ad23-514b-b446-03a559f10a3b"
+    },
+    {
+      key: "rueckwaerts-ballerina",
+      name: "H\xFCft\xF6ffner am Kasten (Bein quer)",
+      zone: 7,
+      methods: [
+        "contract-relax",
+        "pendel"
+      ],
+      tools: "Kasten",
+      improves: [
+        "H\xFCftstreckung",
+        "Innendrehung der H\xFCfte",
+        "Adduktoren"
+      ],
+      steps: [
+        "Unterschenkel quer auf einen Kasten legen, Knie aufgesetzt.",
+        "K\xF6rper vom Bein wegdrehen.",
+        "Knie in den Kasten dr\xFCcken und weiterdrehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "1b66aa41-b936-5ad3-a7b7-ed31e8aa47ca"
+    },
+    {
+      key: "adduktoren-smash",
+      name: "Adduktoren-Smash",
+      zone: 8,
+      methods: [
+        "smash",
+        "pressure-wave",
+        "floss"
+      ],
+      tools: "Faszienrolle oder Ball",
+      improves: [
+        "Breite Kniebeuge",
+        "Knie nach au\xDFen",
+        "Neutrales Becken"
+      ],
+      steps: [
+        "Bauchlage, Bein angewinkelt zur Seite, Rolle unter die Innenseite des Oberschenkels.",
+        "Langsam quer rollen.",
+        "Knie beugen und strecken, w\xE4hrend die Rolle dr\xFCckt."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      caution: "Leiste und Kniekehle aussparen.",
+      id: "2196029d-e5a4-5f97-bbec-1da32dee8ddd"
+    },
+    {
+      key: "frosch",
+      name: "Frosch-Mobilisation",
+      zone: 8,
+      methods: [
+        "contract-relax",
+        "band"
+      ],
+      tools: "Matte, optional Band",
+      improves: [
+        "Tiefe Kniebeuge",
+        "Knie nach au\xDFen",
+        "Neutrales Becken"
+      ],
+      steps: [
+        "Vierf\xFC\xDFlerstand, Knie so weit wie m\xF6glich auseinander, Unterschenkel parallel.",
+        "H\xFCfte langsam nach hinten schieben.",
+        "5 Sekunden die Knie in den Boden dr\xFCcken, l\xF6sen, tiefer. Variante: ein Bein mit Band in der Leiste."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      id: "287b86f0-fb8a-522f-baed-d243ffd91c11"
+    },
+    {
+      key: "beinbeuger-smash",
+      name: "Beinbeuger: Smash und Strecken",
+      zone: 9,
+      methods: [
+        "smash",
+        "floss",
+        "pressure-wave"
+      ],
+      tools: "Ball, Kasten oder Bank",
+      improves: [
+        "H\xFCftstreckung",
+        "Kniebeugung",
+        "R\xFCcken-, H\xFCft- und Knieschmerz"
+      ],
+      steps: [
+        "Auf einen Kasten setzen, Ball unter den Oberschenkel.",
+        "Mit den H\xE4nden Druck auf das Bein geben.",
+        "Knie langsam strecken und beugen; Stelle f\xFCr Stelle."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "8a8c582d-c5e3-53eb-8671-4c16edc85e60"
+    },
+    {
+      key: "beinbeuger-band",
+      name: "Beinbeuger in Kreuzheben-Stellung",
+      zone: 9,
+      methods: [
+        "band",
+        "pendel"
+      ],
+      tools: "Widerstandsband, Stange",
+      improves: [
+        "Start beim Kreuzheben",
+        "H\xFCftbeugung",
+        "Vorbeugen mit geradem R\xFCcken"
+      ],
+      steps: [
+        "Band hinten um die H\xFCftbeuge, nach vorne gehen bis Zug entsteht.",
+        "Mit geradem R\xFCcken wie beim Kreuzheben aus der H\xFCfte vorbeugen.",
+        "Knie abwechselnd beugen und strecken; kleine Bewegungen an der Grenze."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "cbc003ca-2f6f-5b7d-98ad-0f809e306bde"
+    },
+    {
+      key: "knie-endstreckung",
+      name: "Knie-Endstreckung mit Band",
+      zone: 10,
+      methods: [
+        "band"
+      ],
+      tools: "Widerstandsband",
+      improves: [
+        "Knie ganz strecken",
+        "Knieschmerz"
+      ],
+      steps: [
+        "Band in Knieh\xF6he befestigen und knapp unter das Knie in die Kniekehle legen.",
+        "R\xFCckw\xE4rts gehen, bis das Band zieht.",
+        "Knie wiederholt ganz durchstrecken, Oberschenkel fest anspannen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "704a9345-f292-56c6-a598-9827838f2cb6"
+    },
+    {
+      key: "kniekehle-gapping",
+      name: "Kniekehle: Ball und Beugen",
+      zone: 10,
+      methods: [
+        "smash",
+        "floss",
+        "contract-relax"
+      ],
+      tools: "Ball oder Handtuchrolle",
+      improves: [
+        "Knie ganz strecken",
+        "Feste Wade",
+        "Sprunggelenk"
+      ],
+      steps: [
+        "Ball oder Handtuchrolle seitlich in die Kniekehle legen (nicht in die Mitte).",
+        "Knie kr\xE4ftig beugen, Unterschenkel mit den H\xE4nden heranziehen.",
+        "Unterschenkel dabei ein- und ausdrehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      caution: "Nicht mittig in die Kniekehle \u2013 dort laufen Nerven und Gef\xE4\xDFe. Bei Kribbeln sofort l\xF6sen.",
+      id: "b9494be4-0e53-5adb-ae0a-26cf133a239f"
+    },
+    {
+      key: "schienbein-innen",
+      name: "Schienbein-Innenseite: Smash und Bewegen",
+      zone: 11,
+      methods: [
+        "smash",
+        "floss"
+      ],
+      tools: "Ball oder Faszienrolle",
+      improves: [
+        "Tiefe Hocke",
+        "Schmerz an der Schienbeinkante"
+      ],
+      steps: [
+        "Unterschenkel-Innenseite auf Rolle oder Ball, mit dem anderen Bein beschweren.",
+        "Fu\xDF kreisen und Zehen anziehen und strecken.",
+        "Stelle f\xFCr Stelle vom Kn\xF6chel bis unters Knie."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "912a049b-be8a-5cf4-9ac8-858791f451e6"
+    },
+    {
+      key: "schienbein-vorne",
+      name: "Vorderes Schienbein-Smash",
+      zone: 11,
+      methods: [
+        "smash",
+        "pressure-wave"
+      ],
+      tools: "Ball oder Faszienrolle",
+      improves: [
+        "Laufen und Springen",
+        "Feste Vorderseite des Unterschenkels"
+      ],
+      steps: [
+        "Vierf\xFC\xDFlerstand, Ball unter den Muskel neben der Schienbeinkante.",
+        "Gewicht darauf und quer bewegen.",
+        "Fu\xDF strecken und anziehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      caution: "Neben der Knochenkante bleiben, nicht auf den Knochen.",
+      id: "98e5626a-e2f5-53ed-91f3-5ba58467a3c2"
+    },
+    {
+      key: "waden-smash",
+      name: "Waden-Smash",
+      zone: 12,
+      methods: [
+        "smash",
+        "pressure-wave",
+        "floss"
+      ],
+      tools: "Faszienrolle oder Ball",
+      improves: [
+        "Knie zur Wand",
+        "Tiefe Hocke mit Fersen am Boden"
+      ],
+      steps: [
+        "Wade auf die Rolle, anderes Bein dar\xFCberlegen f\xFCr mehr Druck.",
+        "Langsam quer rollen und an festen Stellen bleiben.",
+        "Fu\xDF strecken und anziehen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "0cb7fd19-a7d3-5dd4-8df4-579fe2de91c2"
+    },
+    {
+      key: "achilles-band",
+      name: "Sprunggelenk mit Band nach vorne",
+      zone: 12,
+      methods: [
+        "band",
+        "pendel"
+      ],
+      tools: "Widerstandsband, Hantelscheibe",
+      improves: [
+        "Knie zur Wand",
+        "Zwicken vorne im Sprunggelenk"
+      ],
+      steps: [
+        "Band hinten befestigen und vorne knapp \xFCber den Kn\xF6chel legen, stark spannen.",
+        "Fu\xDF flach und gerade, Knie nach vorne und leicht nach au\xDFen schieben.",
+        "Vor und zur\xFCck pendeln; Ballen auf eine Hantelscheibe stellen verst\xE4rkt es."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "d7b72169-9870-56cb-b409-674dc210b56d"
+    },
+    {
+      key: "fusssohle",
+      name: "Fu\xDFsohle und Vorfu\xDF",
+      zone: 13,
+      methods: [
+        "smash",
+        "floss"
+      ],
+      tools: "Ball",
+      improves: [
+        "Stand auf einem Bein",
+        "Fu\xDFschmerz",
+        "Kn\xF6chelbeweglichkeit"
+      ],
+      steps: [
+        "Im Stehen einen Ball unter die Fu\xDFsohle legen und Gewicht darauf geben.",
+        "Langsam von der Ferse zu den Zehen und quer rollen.",
+        "Zehen dabei krallen und spreizen; auch unter den Ballen."
+      ],
+      dose: "2 min",
+      sides: "unilateral",
+      id: "f7cc3a37-973f-54c1-8231-89d2a72b6571"
+    },
+    {
+      key: "knoechel-haut",
+      name: "Haut am Kn\xF6chel l\xF6sen",
+      zone: 13,
+      methods: [
+        "smash"
+      ],
+      tools: "Ball",
+      improves: [
+        "Kn\xF6chelbeweglichkeit",
+        "Steifes Sprunggelenk"
+      ],
+      steps: [
+        "Ball auf die Haut um Kn\xF6chel und Achillessehne legen.",
+        "Fest dr\xFCcken und die Haut darunter verschieben.",
+        "Stelle f\xFCr Stelle rund um den Kn\xF6chel."
+      ],
+      dose: "1\u20132 min",
+      sides: "unilateral",
+      id: "aa2c1c75-8e15-53c5-b7e8-65243d2cd7f7"
+    }
+  ],
+  techniques: [
+    {
+      key: "muscle-up",
+      name: "Muscle-up",
+      category: 3,
+      match: [
+        "muscle-up",
+        "muscle up"
+      ],
+      setup: [
+        "Aus dem stabilen Hang mit festem Griff (bei Ringen: falscher Griff \xFCber dem Handgelenk).",
+        "K\xF6rper zieht eng an Stange oder Ringe, Ellbogen schnell \xFCber die H\xE4nde bringen.",
+        "Im St\xFCtz Schultern tief und hinten, Ellbogen ganz gestreckt."
+      ],
+      faults: [
+        {
+          name: "Ellbogen kommen nicht \xFCber die H\xE4nde",
+          sign: "Der \xDCbergang bleibt h\xE4ngen, die Schulter kippt nach vorne.",
+          fix: "\xDCbergang mit Band oder tiefen Ringen \xFCben; vorher strikte Klimmz\xFCge und Dips sauber beherrschen.",
+          zones: [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          name: "Schultern rollen nach vorne",
+          sign: "Im St\xFCtz kippen die Schultern ein, Ellbogen stehen ab.",
+          fix: "St\xFCtz auf Ringen halten: Schultern tief, Ellbogen am K\xF6rper, Handfl\xE4chen leicht nach au\xDFen.",
+          zones: [
+            1,
+            3
+          ]
+        }
+      ],
+      note: "Setzt sichere Klimmz\xFCge und Dips voraus."
+    },
+    {
+      key: "snatch-balance",
+      name: "\xDCberkopfkniebeuge und Rei\xDFkniebeuge",
+      category: 1,
+      match: [
+        "overhead squat",
+        "\xFCberkopfkniebeuge",
+        "snatch balance",
+        "rei\xDFkniebeuge"
+      ],
+      setup: [
+        "Stange \xFCber dem Kopf, Arme gestreckt, Achseln nach vorne \u2013 die Arme drehen nach au\xDFen.",
+        "Handgelenke gerade, die Stange liegt in der Handmitte.",
+        "Rumpf fest, dann wie in der Kniebeuge nach unten; die Stange bleibt \xFCber der Fu\xDFmitte."
+      ],
+      faults: [
+        {
+          name: "Schultern hochgezogen",
+          sign: "Die Schultern stehen an den Ohren, die Stange wandert nach vorne.",
+          fix: "Arme nach au\xDFen drehen und so Spannung aufbauen, Schultern dabei nicht an die Ohren ziehen.",
+          zones: [
+            1,
+            2
+          ]
+        },
+        {
+          name: "Ellbogen gebeugt",
+          sign: "Die Arme sind nicht ganz gestreckt, die Stange sackt ab.",
+          fix: "Ellbogen strecken und fest halten, Griff gegebenenfalls breiter.",
+          zones: [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          name: "Handgelenk abgeknickt",
+          sign: "Die Stange liegt in den Fingern, das Handgelenk kippt nach hinten.",
+          fix: "Stange in die Handmitte, Handgelenk gerade halten.",
+          zones: [
+            4
+          ]
+        },
+        {
+          name: "Brust schiebt nach vorne",
+          sign: "Unten kippt der Oberk\xF6rper, das Hohlkreuz wird st\xE4rker.",
+          fix: "Spannung fr\xFCh aufbauen und bis unten halten; H\xFCfte und Sprunggelenk freier machen.",
+          zones: [
+            6,
+            7,
+            8,
+            9,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      key: "reissen",
+      name: "Rei\xDFen (Snatch)",
+      category: 3,
+      match: [
+        "rei\xDFen",
+        "snatch",
+        "standrei\xDFen"
+      ],
+      setup: [
+        "Start wie beim Kreuzheben mit breitem Griff: R\xFCcken gerade, Schultern \xFCber der Stange.",
+        "Erst Ges\xE4\xDF und Beinbeuger spannen, dann die Stange vom Boden l\xF6sen.",
+        "H\xFCfte voll strecken, dann schnell unter die Stange und in der \xDCberkopfkniebeuge fangen."
+      ],
+      faults: [
+        {
+          name: "Ges\xE4\xDF schie\xDFt zuerst hoch",
+          sign: "Beim Abheben steigt die H\xFCfte, die Stange bleibt liegen \u2013 der R\xFCcken tr\xE4gt.",
+          fix: "Knie im Start nach au\xDFen, Spannung in H\xFCfte und Beinbeugern, bevor die Stange sich bewegt.",
+          zones: [
+            6,
+            7,
+            9,
+            12
+          ]
+        },
+        {
+          name: "Zu fr\xFCh mit den Armen ziehen",
+          sign: "Die Arme beugen sich, bevor die H\xFCfte gestreckt ist.",
+          fix: "Zug aus dem Hang \xFCben; Arme bleiben lange lang.",
+          zones: [
+            7
+          ]
+        },
+        {
+          name: "Unsicher in der \xDCberkopfstellung",
+          sign: "Die Stange wackelt oder f\xE4llt nach vorne.",
+          fix: "\xDCberkopfkniebeuge und Rei\xDFkniebeuge als Technik\xFCbung.",
+          zones: [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      key: "umsetzen",
+      name: "Umsetzen (Clean)",
+      category: 3,
+      match: [
+        "umsetzen",
+        "clean",
+        "standumsetzen"
+      ],
+      setup: [
+        "Start wie beim Kreuzheben, Griff etwas breiter als schulterbreit.",
+        "R\xFCcken gerade, Knie nach au\xDFen, Ges\xE4\xDF und Beinbeuger spannen, dann abheben.",
+        "H\xFCfte voll strecken, schnell unter die Stange; Stange auf den Schultern, Ellbogen hoch."
+      ],
+      faults: [
+        {
+          name: "Ges\xE4\xDF schie\xDFt zuerst hoch",
+          sign: "Die H\xFCfte steigt, bevor die Stange sich bewegt.",
+          fix: "Knie in der tiefen Stellung nach au\xDFen; H\xFCfte und Beinbeuger anspannen, bevor du ziehst.",
+          zones: [
+            6,
+            7,
+            9,
+            12
+          ]
+        },
+        {
+          name: "Zu fr\xFCh gezogen",
+          sign: "Arme beugen sich, bevor die H\xFCfte ganz gestreckt ist.",
+          fix: "Problemphase einzeln \xFCben: Umsetzzug oder Umsetzen aus dem Hang.",
+          zones: [
+            7
+          ]
+        },
+        {
+          name: "Schultern locker beim Absetzen",
+          sign: "Beim Ablegen rundet der obere R\xFCcken.",
+          fix: "Schultern hinten halten und die H\xE4nde in die Stange drehen, auch auf dem Weg nach unten.",
+          zones: [
+            1,
+            2
+          ]
+        }
+      ],
+      exclude: [
+        "clean & jerk aus dem block"
+      ]
+    },
+    {
+      key: "stossen",
+      name: "Sto\xDFen (Jerk)",
+      category: 3,
+      match: [
+        "jerk",
+        "aussto\xDFen",
+        "sto\xDFen"
+      ],
+      setup: [
+        "Stange auf den Schultern, Ellbogen vorne, Rumpf fest.",
+        "Kurz in die Knie, explosiv strecken.",
+        "Im Ausfallschritt fangen: beide Knie leicht gebeugt, hinterer Fu\xDF zeigt nach vorne."
+      ],
+      faults: [
+        {
+          name: "Hinterer Fu\xDF dreht nach au\xDFen",
+          sign: "Der hintere Fu\xDF zeigt zur Seite, das Knie f\xE4llt nach innen.",
+          fix: "Hinteres Bein leicht gebeugt und nach innen drehen; die Ferse zeigt nach hinten.",
+          zones: [
+            6,
+            7,
+            9
+          ]
+        },
+        {
+          name: "Hinteres Bein ganz gestreckt",
+          sign: "Das hintere Knie ist durchgedr\xFCckt, das Becken kippt.",
+          fix: "Beide Knie beugen, je etwa 135 Grad.",
+          zones: [
+            5,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      key: "get-up",
+      name: "Turkish Get-up",
+      category: 3,
+      match: [
+        "get-up",
+        "get up"
+      ],
+      setup: [
+        "Arm mit dem Gewicht ganz gestreckt, Blick zum Gewicht.",
+        "Schritt f\xFCr Schritt aufstehen: Ellbogen, Hand, H\xFCfte heben, Bein durchziehen, Knie, Stand.",
+        "Die Schulter bleibt die ganze Zeit fest und tief."
+      ],
+      faults: [
+        {
+          name: "Schulter wird weich",
+          sign: "Der Arm wackelt, die Schulter rutscht nach vorne.",
+          fix: "Leichter beginnen, Arm nach au\xDFen drehen, Schulter tief halten.",
+          zones: [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          name: "H\xFCfte bleibt unten",
+          sign: "Beim Durchziehen des Beins sackt das Becken ab.",
+          fix: "Ges\xE4\xDF fest, H\xFCfte hoch halten, bevor das Bein durchgezogen wird.",
+          zones: [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      key: "burpee",
+      name: "Burpee",
+      category: 3,
+      match: [
+        "burpee"
+      ],
+      setup: [
+        "Aus dem Stand in die Hocke, H\xE4nde flach auf den Boden.",
+        "In den Liegest\xFCtz springen, Rumpf gerade wie beim Liegest\xFCtz.",
+        "F\xFC\xDFe unter die H\xFCfte zur\xFCck und aufrecht abspringen."
+      ],
+      faults: [
+        {
+          name: "Durchh\xE4ngender R\xFCcken",
+          sign: "Im Liegest\xFCtz f\xE4llt das Becken, der R\xFCcken h\xE4ngt durch.",
+          fix: "Ges\xE4\xDF und Bauch fest, lieber langsamer.",
+          zones: [
+            5,
+            7
+          ]
+        },
+        {
+          name: "Runder R\xFCcken beim Aufstehen",
+          sign: "Beim Hochkommen wird der R\xFCcken rund.",
+          fix: "F\xFC\xDFe breit genug unter die H\xFCfte setzen und mit geradem R\xFCcken aufstehen.",
+          zones: [
+            6,
+            9,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      key: "kipping",
+      name: "Klimmzug mit Schwung (Kipping)",
+      category: 2,
+      match: [
+        "kipping"
+      ],
+      setup: [
+        "Erst strikte Klimmz\xFCge sicher beherrschen.",
+        "Aus dem stabilen Hang schwingen: Rumpf fest, Schultern aktiv.",
+        "Schwung aus der H\xFCfte, nicht aus den Schultern."
+      ],
+      faults: [
+        {
+          name: "Schultern h\xE4ngen passiv",
+          sign: "Die Schulter wird am Umkehrpunkt gerissen.",
+          fix: "Schultern aktiv halten; Schwung klein beginnen.",
+          zones: [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      note: "Belastet die Schultern stark \u2013 nur mit sicherer Grundkraft."
+    },
+    {
+      key: "wall-ball",
+      name: "Wall Ball",
+      category: 2,
+      match: [
+        "wall ball",
+        "wall-ball"
+      ],
+      setup: [
+        "Ball vor der Brust, Ellbogen unter dem Ball, Rumpf fest.",
+        "Kniebeuge wie gewohnt, Knie nach au\xDFen.",
+        "Aus der Streckung von H\xFCfte und Beinen werfen."
+      ],
+      faults: [
+        {
+          name: "Knie fallen nach innen",
+          sign: "Bei hohem Tempo kippen die Knie ein.",
+          fix: "Knie bewusst nach au\xDFen; Kniebeuge langsam sauber \xFCben.",
+          zones: [
+            6,
+            8,
+            12
+          ]
+        },
+        {
+          name: "Runder R\xFCcken unten",
+          sign: "Am Umkehrpunkt kippt das Becken.",
+          fix: "Nur so tief, wie der R\xFCcken gerade bleibt.",
+          zones: [
+            5,
+            6,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      key: "push-press",
+      name: "Push Press und Thruster",
+      category: 2,
+      match: [
+        "push press",
+        "schwungdr\xFCcken",
+        "thruster",
+        "push jerk"
+      ],
+      setup: [
+        "Stange auf den Schultern, Ellbogen leicht vor der Stange, Rumpf fest.",
+        "Kurz in die Knie, Fersen bleiben am Boden.",
+        "Explosiv strecken und die Stange \xFCber den Kopf dr\xFCcken."
+      ],
+      faults: [
+        {
+          name: "Hohlkreuz oben",
+          sign: "\xDCber Kopf kippt der Brustkorb nach hinten.",
+          fix: "Ges\xE4\xDF und Bauch fest, Rippen unten.",
+          zones: [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          name: "Fersen heben beim Eintauchen",
+          sign: "Das Gewicht wandert auf die Zehen.",
+          fix: "Kurz und senkrecht eintauchen, Fersen am Boden.",
+          zones: [
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      key: "swing",
+      name: "Kettlebell Swing",
+      category: 2,
+      match: [
+        "swing"
+      ],
+      setup: [
+        "F\xFC\xDFe h\xFCftbreit, Kettlebell vor dir.",
+        "Mit geradem R\xFCcken aus der H\xFCfte beugen, Kettlebell nach hinten schwingen.",
+        "H\xFCfte explosiv strecken, Ges\xE4\xDF fest; die Arme f\xFChren nur."
+      ],
+      faults: [
+        {
+          name: "Zu wenig Spannung am Griff",
+          sign: "Die Schultern kippen nach vorne, der obere R\xFCcken wird rund.",
+          fix: "H\xE4nde in den Griff drehen, Schultern zur\xFCck \u2013 Aufbau von oben nach unten.",
+          zones: [
+            2,
+            3
+          ]
+        },
+        {
+          name: "Kopf im Nacken",
+          sign: "Beim Strecken wird der Nacken \xFCberstreckt.",
+          fix: "Blick auf einen Punkt etwa zwei Meter vor dir am Boden.",
+          zones: [
+            1
+          ]
+        },
+        {
+          name: "R\xFCcken folgt dem Gewicht",
+          sign: "Unten wird der R\xFCcken rund.",
+          fix: "Spannung bis zur letzten Wiederholung halten; Kettlebell kontrolliert ablegen.",
+          zones: [
+            6,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      key: "sprung",
+      name: "Springen und Landen",
+      category: 2,
+      match: [
+        "box jump",
+        "sprungkniebeuge",
+        "tuck jump",
+        "sprung",
+        "skater jump"
+      ],
+      setup: [
+        "Abspringen wie aus einer Kniebeuge: Knie nach au\xDFen, Rumpf fest.",
+        "Weich landen: H\xFCfte nach hinten, Knie \xFCber den F\xFC\xDFen.",
+        "Lieber niedriger springen und sauber landen."
+      ],
+      faults: [
+        {
+          name: "Knie fallen bei der Landung nach innen",
+          sign: "Bei der Landung kippen die Knie ein.",
+          fix: "F\xFC\xDFe in den Boden schrauben, Knie nach au\xDFen; Landung einzeln \xFCben.",
+          zones: [
+            6,
+            8,
+            12,
+            13
+          ]
+        },
+        {
+          name: "Harte Landung auf den Fersen",
+          sign: "Die Landung ist laut und steif.",
+          fix: "\xDCber die Fu\xDFballen weich in die H\xFCfte landen.",
+          zones: [
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      key: "rudergeraet",
+      name: "Ruderger\xE4t",
+      category: 2,
+      match: [
+        "ruderger\xE4t",
+        "rudern (ruderger\xE4t)"
+      ],
+      setup: [
+        "Start mit geradem R\xFCcken, Schienbeine senkrecht, Schultern vor der H\xFCfte.",
+        "Beine strecken, dann Oberk\xF6rper zur\xFCck, dann Arme ziehen.",
+        "Zur\xFCck in umgekehrter Folge: Arme, Oberk\xF6rper, Beine."
+      ],
+      faults: [
+        {
+          name: "Runder R\xFCcken vorne",
+          sign: "In der Ausgangsstellung rundet der R\xFCcken.",
+          fix: "Aus der H\xFCfte nach vorne lehnen; Beinbeuger und H\xFCfte freier machen.",
+          zones: [
+            6,
+            9
+          ]
+        },
+        {
+          name: "Falsche Reihenfolge",
+          sign: "H\xFCfte und Knie arbeiten nicht zusammen, der Griff zieht zu fr\xFCh.",
+          fix: "Den K\xF6rper als Ganzes bewegen; Reihenfolge Beine \u2013 Oberk\xF6rper \u2013 Arme.",
+          zones: [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      key: "box-squat",
+      name: "Box Squat",
+      category: 1,
+      match: [
+        "box squat",
+        "box-squat"
+      ],
+      setup: [
+        "F\xFC\xDFe gerade, Rumpf fest, Ges\xE4\xDF nach hinten zur Box.",
+        "Schienbeine m\xF6glichst senkrecht, Knie nach au\xDFen.",
+        "Auf der Box kurz sitzen, Spannung halten, aus der H\xFCfte aufstehen."
+      ],
+      faults: [
+        {
+          name: "Knie schieben beim Aufstehen nach vorne",
+          sign: "Vor dem Aufstehen wandern die Knie vor.",
+          fix: "F\xFC\xDFe in den Boden schrauben, Knie nach au\xDFen.",
+          zones: [
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          name: "Hohlkreuz",
+          sign: "Die Lendenwirbels\xE4ule kippt ins Hohlkreuz.",
+          fix: "Erst Ges\xE4\xDF, dann Bauch anspannen (Verankern), dann absenken.",
+          zones: [
+            5
+          ]
+        }
+      ],
+      exclude: [
+        "pistol"
+      ]
+    },
+    {
+      key: "frontkniebeuge",
+      name: "Frontkniebeuge",
+      category: 1,
+      match: [
+        "frontkniebeuge",
+        "front squat"
+      ],
+      setup: [
+        "Stange vorne auf den Schultern, Fingerspitzen unter der Stange, Ellbogen hoch.",
+        "Rumpf fest, Oberk\xF6rper aufrecht.",
+        "Knie nach au\xDFen, gerade nach unten und hoch."
+      ],
+      faults: [
+        {
+          name: "Griff zu eng, Ellbogen nach au\xDFen",
+          sign: "Die Handgelenke tragen zu viel, die Ellbogen fallen.",
+          fix: "Front-Rack \xFCben: Griff schulterbreit, Ellbogen nach vorne-oben.",
+          zones: [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          name: "Oberk\xF6rper kippt nach vorne",
+          sign: "Die Ellbogen sinken, die Stange rollt nach vorne.",
+          fix: "Ellbogen hoch, Drehmoment in H\xFCfte und Schulter aufbauen.",
+          zones: [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            9
+          ]
+        }
+      ],
+      note: "Arme vor dem K\xF6rper zu kreuzen geht \u2013 verliert aber Spannung im Oberk\xF6rper."
+    },
+    {
+      key: "kniebeuge",
+      name: "Kniebeuge",
+      category: 1,
+      match: [
+        "kniebeuge",
+        "squat",
+        "high bar",
+        "low bar",
+        "goblet"
+      ],
+      setup: [
+        "F\xFC\xDFe etwa schulterbreit und fast gerade, Gewicht auf dem ganzen Fu\xDF.",
+        "Ges\xE4\xDF fest, Bauch fest (Verankern), Schultern zur\xFCck.",
+        "H\xFCfte nach hinten, Knie nach au\xDFen, Schienbeine lange senkrecht; Kopf neutral."
+      ],
+      faults: [
+        {
+          name: "Knie schieben fr\xFCh nach vorne",
+          sign: "Die ersten Zentimeter kommen aus den Knien, nicht aus der H\xFCfte.",
+          fix: "Die ersten 15 cm einzeln \xFCben: H\xFCfte nach hinten, Schienbeine senkrecht.",
+          zones: [
+            6,
+            7
+          ]
+        },
+        {
+          name: "Hohlkreuz",
+          sign: "Schon am Anfang kippt der R\xFCcken ins Hohlkreuz.",
+          fix: "Verankern vor jeder Wiederholung, Rippen unten.",
+          zones: [
+            5,
+            6,
+            7,
+            9
+          ]
+        },
+        {
+          name: "Knie fallen nach innen",
+          sign: "Die Knie kippen auf dem Weg nach unten oder oben ein.",
+          fix: "F\xFC\xDFe in den Boden schrauben, Knie nach au\xDFen.",
+          zones: [
+            6,
+            7,
+            9,
+            12
+          ]
+        },
+        {
+          name: "F\xFC\xDFe drehen nach au\xDFen",
+          sign: "Beim Beugen drehen die F\xFC\xDFe auf, der Fu\xDF kippt.",
+          fix: "Gewicht auf den ganzen Fu\xDF, F\xFC\xDFe bleiben gerade.",
+          zones: [
+            6,
+            7,
+            8,
+            12,
+            13
+          ]
+        },
+        {
+          name: "Becken kippt unten ab",
+          sign: "Kurz vor der tiefsten Stelle wird der untere R\xFCcken rund.",
+          fix: "Nur so tief, wie der R\xFCcken gerade bleibt; Ges\xE4\xDF und Bauch fest.",
+          zones: [
+            5,
+            6,
+            7,
+            9,
+            12
+          ]
+        },
+        {
+          name: "Ges\xE4\xDF schie\xDFt beim Aufstehen hoch",
+          sign: "Aus der Kniebeuge wird ein Vorbeugen.",
+          fix: "F\xFC\xDFe gerade, Brust und H\xFCfte steigen gemeinsam.",
+          zones: [
+            6,
+            9
+          ]
+        },
+        {
+          name: "Kopf im Nacken",
+          sign: "Der Blick geht nach oben, der Nacken knickt.",
+          fix: "Kopf in Verl\xE4ngerung der Wirbels\xE4ule.",
+          zones: [
+            1
+          ]
+        }
+      ],
+      exclude: [
+        "pistol",
+        "shrimp",
+        "sissy",
+        "split",
+        "sprung",
+        "front",
+        "box",
+        "pin squat",
+        "overhead",
+        "\xFCberkopf",
+        "rei\xDF",
+        "belt squat",
+        "hack"
+      ]
+    },
+    {
+      key: "kreuzheben",
+      name: "Kreuzheben",
+      category: 1,
+      match: [
+        "kreuzheben",
+        "deadlift",
+        "rack pull",
+        "block pull",
+        "good morning"
+      ],
+      setup: [
+        "Aufbau von oben nach unten: aufrecht, Ges\xE4\xDF und Bauch fest.",
+        "Mit geradem R\xFCcken aus der H\xFCfte beugen, Stange fassen.",
+        "Knie leicht zur\xFCck, H\xFCfte etwas hoch, bis Beinbeuger und Ges\xE4\xDF spannen \u2013 dann heben."
+      ],
+      faults: [
+        {
+          name: "Aufbau von unten",
+          sign: "Erst rund nach unten, dann den R\xFCcken unter Last geradeziehen.",
+          fix: "Aufbau immer von oben nach unten \xFCben.",
+          zones: [
+            5,
+            9
+          ]
+        },
+        {
+          name: "Spannung suchen",
+          sign: "Unten rundet der R\xFCcken, die H\xFCfte sinkt zu tief.",
+          fix: "Nach dem Greifen Knie zur\xFCck und H\xFCfte hoch, bis die R\xFCckseite spannt.",
+          zones: [
+            6,
+            9
+          ]
+        },
+        {
+          name: "H\xFCfte und Knie strecken nicht zusammen",
+          sign: "Erst die Beine, dann der R\xFCcken \u2013 oder umgekehrt.",
+          fix: "Alles gleichzeitig strecken: R\xFCckseite vorspannen, dann in einer Bewegung heben.",
+          zones: [
+            6,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      key: "liegestuetz",
+      name: "Liegest\xFCtz",
+      category: 1,
+      match: [
+        "liegest\xFCtz",
+        "push-up",
+        "pushup"
+      ],
+      setup: [
+        "H\xE4nde unter den Schultern, Finger nach vorne, H\xE4nde in den Boden schrauben.",
+        "Ges\xE4\xDF und Bauch fest, K\xF6rper wie ein Brett.",
+        "Unterarme bleiben senkrecht, Ellbogen nah am K\xF6rper."
+      ],
+      faults: [
+        {
+          name: "Ellbogen stehen ab",
+          sign: "Beim Absenken gehen die Ellbogen zur Seite.",
+          fix: "H\xE4nde in den Boden schrauben, Unterarme senkrecht halten.",
+          zones: [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          name: "H\xE4nde drehen nach au\xDFen",
+          sign: "Die Finger zeigen zur Seite.",
+          fix: "H\xE4nde etwa auf 11 und 1 Uhr stellen.",
+          zones: [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          name: "Ellbogen nach hinten, Schultern vorne",
+          sign: "Die Schultern kippen nach vorne, der R\xFCcken wird weich.",
+          fix: "Schultern zur\xFCck, Armbeugen nach vorne drehen.",
+          zones: [
+            1,
+            3
+          ]
+        }
+      ],
+      exclude: [
+        "handstand",
+        "pike",
+        "planche"
+      ]
+    },
+    {
+      key: "bankdruecken",
+      name: "Bankdr\xFCcken und Floor Press",
+      category: 1,
+      match: [
+        "bankdr\xFCcken",
+        "bench",
+        "floor press",
+        "spoto",
+        "larsen",
+        "board press",
+        "schr\xE4gbankdr\xFCcken"
+      ],
+      setup: [
+        "Schulterbl\xE4tter zusammen und nach unten, F\xFC\xDFe fest am Boden.",
+        "Stange \xFCber den Schultern, versuchen die Stange zu \u201Ebiegen\u201C \u2013 das baut Drehmoment auf.",
+        "Unterarme senkrecht, Ellbogen nicht ganz zur Seite."
+      ],
+      faults: [
+        {
+          name: "Ellbogen stehen ab",
+          sign: "Die Ellbogen gehen nach au\xDFen, die Schulter rollt vor.",
+          fix: "Schulterbl\xE4tter zur\xFCck, Drehmoment halten.",
+          zones: [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          name: "Ellbogen zu weit unter der Stange",
+          sign: "Die Ellbogen zeigen nach hinten, die Last wandert.",
+          fix: "Unterarme senkrecht, Stange \u201Ebiegen\u201C.",
+          zones: [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      key: "dips",
+      name: "Dips",
+      category: 1,
+      match: [
+        "dips",
+        "dip"
+      ],
+      setup: [
+        "St\xFCtz mit gestreckten Armen, Schultern tief und hinten.",
+        "Beine gestreckt und geschlossen, Ges\xE4\xDF fest.",
+        "Ellbogen nach hinten absenken, nur so tief, wie die Schulter hinten bleibt."
+      ],
+      faults: [
+        {
+          name: "Schultern hochgezogen",
+          sign: "Die Schultern rutschen zu den Ohren, die Schulter kippt vor.",
+          fix: "Schultern tief halten; Schulterstellung erst im Liegest\xFCtz sicher \xFCben.",
+          zones: [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          name: "Hohlkreuz durch gekreuzte Beine",
+          sign: "Gekreuzte, gebeugte Beine ziehen ins Hohlkreuz.",
+          fix: "Beine gestreckt und geschlossen unter oder leicht vor dem K\xF6rper.",
+          zones: [
+            5,
+            7
+          ]
+        }
+      ],
+      exclude: [
+        "bank-dips"
+      ]
+    },
+    {
+      key: "handstand-liegestuetz",
+      name: "Handstand-Liegest\xFCtz",
+      category: 1,
+      match: [
+        "handstand-liegest\xFCtz",
+        "pike-liegest\xFCtz"
+      ],
+      setup: [
+        "H\xE4nde schulterbreit in den Boden schrauben.",
+        "Ges\xE4\xDF und Bauch fest, Beine geschlossen.",
+        "Kopf zwischen die H\xE4nde senken, Ellbogen nicht zur Seite."
+      ],
+      faults: [
+        {
+          name: "Hohlkreuz und gespreizte Beine",
+          sign: "Der K\xF6rper biegt sich, die Beine fallen auseinander.",
+          fix: "Beine zusammen, Ges\xE4\xDF fest, Rippen unten \u2013 wie beim Dr\xFCcken im Stand.",
+          zones: [
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      key: "schulterdruecken",
+      name: "Dr\xFCcken \xFCber Kopf",
+      category: 1,
+      match: [
+        "schulterdr\xFCcken",
+        "military press",
+        "frontdr\xFCcken",
+        "overhead press",
+        "arnold press"
+      ],
+      setup: [
+        "Stange in der Handmitte, Handgelenk \xFCber dem Ellbogen.",
+        "Ges\xE4\xDF und Bauch fest, Rippen unten.",
+        "Gerade nach oben dr\xFCcken, Kopf kurz zur\xFCck und dann unter die Stange."
+      ],
+      faults: [
+        {
+          name: "Stange liegt wie bei der Frontkniebeuge",
+          sign: "Die Stange liegt auf den Fingern, Ellbogen hoch.",
+          fix: "Stange in die Handmitte, Ellbogen unter die Stange.",
+          zones: [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          name: "Hohlkreuz",
+          sign: "Der Oberk\xF6rper kippt nach hinten, um die Last zu bewegen.",
+          fix: "Ges\xE4\xDF und Bauch fest; Band-Dr\xFCcktest machen.",
+          zones: [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          name: "Ellbogen gehen nach au\xDFen",
+          sign: "Beim Strecken drehen die Ellbogen zur Seite.",
+          fix: "Drehmoment aufbauen, Ellbogen nah am K\xF6rper.",
+          zones: [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          name: "Kopf schiebt nach vorne",
+          sign: "Der Kopf wird nach vorne gestreckt.",
+          fix: "Kopf und Rumpf bleiben auf einer Linie.",
+          zones: [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      key: "klimmzug",
+      name: "Klimmzug",
+      category: 1,
+      match: [
+        "klimmzug",
+        "pull-up",
+        "pullup",
+        "chin-up"
+      ],
+      setup: [
+        "Hakengriff: Daumen um die Stange, auch die kleinen Finger oben.",
+        "Schultern aktiv, Ges\xE4\xDF und Bauch fest, Beine geschlossen.",
+        "Aus dem Hang ohne Schwung hoch, Brust Richtung Stange."
+      ],
+      faults: [
+        {
+          name: "Oberer R\xFCcken weicht aus",
+          sign: "Der R\xFCcken wird rund, die Schultern kippen vor.",
+          fix: "Hakengriff und aktive Schultern; Zug aus dem stabilen Hang.",
+          zones: [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          name: "Gekreuzte, gebeugte Beine",
+          sign: "Die Beine h\xE4ngen gekreuzt hinter dem K\xF6rper, das Becken kippt.",
+          fix: "Beine gestreckt und geschlossen, Ges\xE4\xDF fest.",
+          zones: [
+            5,
+            7
+          ]
+        }
+      ],
+      exclude: [
+        "australian",
+        "kipping"
+      ]
+    }
+  ]
+};
+
+// src/domain/mobilityGuide.ts
+var GUIDE = mobility_guide_default;
+var MOBILITY_DISCIPLINE = "Mobility";
+var MOBILITY_ZONES = GUIDE.zones;
+var MOBILITY_METHODS = GUIDE.methods;
+var MOBILITY_RULES = GUIDE.rules;
+var MOBILITY_SAFETY = GUIDE.safety;
+var MOBILISATIONS = GUIDE.mobilisations;
+var TECHNIQUES = GUIDE.techniques;
+var TECHNIQUE_CATEGORIES = GUIDE.categories;
+var lower3 = (s) => s.toLocaleLowerCase("de-DE").trim();
+var BY_NAME2 = new Map(MOBILISATIONS.map((m) => [lower3(m.name), m]));
+var BY_ID = new Map(MOBILISATIONS.map((m) => [m.id, m]));
+function zoneOf(id6) {
+  return MOBILITY_ZONES.find((z) => z.id === id6) ?? null;
+}
+function zoneLabel(id6) {
+  const z = zoneOf(id6);
+  return z ? `Zone ${z.id} \xB7 ${z.name}` : `Zone ${id6}`;
+}
+function methodOf(key) {
+  return MOBILITY_METHODS.find((m) => m.key === key) ?? null;
+}
+function methodLabel(key) {
+  return methodOf(key)?.label ?? key;
+}
+function mobilisationFor(exercise) {
+  if (typeof exercise === "string") return BY_NAME2.get(lower3(exercise)) ?? null;
+  return (exercise.id ? BY_ID.get(exercise.id) : void 0) ?? BY_NAME2.get(lower3(exercise.name)) ?? null;
+}
+function techniqueFor(name) {
+  if (!name) return null;
+  const n3 = lower3(name);
+  for (const t of TECHNIQUES) {
+    if (t.exclude?.some((x) => n3.includes(x))) continue;
+    if (t.match.some((x) => n3.includes(x))) return t;
+  }
+  return null;
+}
+function categoryOf(c) {
+  return TECHNIQUE_CATEGORIES.find((x) => x.id === c) ?? { id: c, label: `Kategorie ${c}`, text: "" };
+}
+function mobilisationsForZones(zones) {
+  const set = new Set(zones);
+  return MOBILISATIONS.filter((m) => set.has(m.zone));
+}
+function techniqueZones(t) {
+  return [...new Set(t.faults.flatMap((f) => f.zones))].sort((a2, b) => a2 - b);
+}
+var TOOL_GROUPS = [
+  { key: "ball", label: "Ball", words: ["ball"] },
+  { key: "rolle", label: "Faszienrolle", words: ["rolle"] },
+  { key: "band", label: "Widerstandsband", words: ["widerstandsband"] },
+  { key: "kompression", label: "Kompressionsband", words: ["kompressionsband"] },
+  { key: "kasten", label: "Kasten oder Bank", words: ["kasten", "bank"] },
+  { key: "stange", label: "Stange oder Rack", words: ["stange", "rack", "stab"] },
+  { key: "kettlebell", label: "Kettlebell", words: ["kettlebell"] },
+  { key: "wand", label: "Wand oder Stuhl", words: ["wand", "stuhl", "sofa"] }
+];
+function toolKeys(m) {
+  const t = lower3(m.tools);
+  return TOOL_GROUPS.filter((g2) => g2.words.some((w) => t.includes(w))).map((g2) => g2.key);
+}
+function filterMobilisations(list3, filter) {
+  return list3.filter(
+    (m) => (!filter.zone || m.zone === filter.zone) && (!filter.method || m.methods.includes(filter.method)) && (!filter.tool || toolKeys(m).includes(filter.tool))
+  );
+}
+function doseText(m) {
+  return m.sides === "unilateral" ? `${m.dose} je Seite` : m.dose;
+}
 export {
   AKH_REFERENCES,
   ANS_INFO,
@@ -76988,6 +79827,7 @@ export {
   metricSections,
   microValues,
   microbiome_exports as microbiome,
+  mobilityGuide_exports as mobilityGuide,
   muscleLevels,
   muscleMap_exports as muscleMapAll,
   muscleMapForRange,
