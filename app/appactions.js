@@ -784,7 +784,7 @@ export const actions = {
     const want = el.dataset.arg === "analysis" ? "analysis" : "entry";
     if (S.pageView === want) return;
     S.pageView = want;
-    if (S.view === "diary" || S.view === "food-history") return go(want === "analysis" ? "food-history" : "diary");
+    if (S.view === "diary" || S.view === "food-history" || S.view === "water-review") return go(want === "analysis" ? "food-history" : "diary");
     go(S.view, S.arg);
   },
   "menu-go": (el) => {

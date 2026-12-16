@@ -4177,6 +4177,11 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.332.0 (16.12.2026): Auswertung Wasserhaushalt (wie PC 1.0.394)
+
+- Nutrition → Auswerten → „Wasserhaushalt“ (neues Modul `waterreview.js`, Regeln aus `pcdomain.js` → `hydration`): Kennzahlen, Tagesmengen (Wasser, Getränke, Lebensmittel) mit Ziel, Trinkrhythmus ab dem Tagesbeginn mit dem Fenster vor dem Schlafen, Körperwasser (ICW, ECW, ECW/TBW), Natrium mit Folgetag, Kalium : Natrium, Koffein & Alkohol, Training, Schlaf, Monatskalender.
+- Fenster vor dem Schlafen: 1, 2 oder 3 Stunden (gemerkt in den Einstellungen des Handys, Vorgabe 2). Schlafenszeit: echte Zubettgehzeit der Nacht, sonst Mittel der letzten 14 Nächte, sonst Tagesbeginn minus Schlafziel.
+
 ## Version 1.331.0 (16.12.2026): Mobility-Tests und -Programme (wie PC 1.0.393)
 
 - Body & Longevity → Überblick: neue Karte „Mobility-Check“ mit vier Tests (Knie zur Wand links/rechts, Hocke halten, Arme an der Wand, Hängen) gegen ein festes Ziel; die fünf Messgrößen sind mitgeliefert (PC Schema 118, `bodydata.js` ergänzt sie in älteren Daten).

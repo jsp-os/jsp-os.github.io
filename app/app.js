@@ -22,6 +22,7 @@ import { barSlots } from "./nav.js";
 import * as P from "./pcdb.js";
 import { openTabsOf } from "./openitems.js";
 import { startOpenJump } from "./openjump.js";
+import { hydraChange, viewWaterReview } from "./waterreview.js";
 import { setNutritionMarks, diaryCaffeineChange, diaryChange, diaryInput, initDiary, initTimelineDrag, timelineChange, today as todayIso, viewDiary, viewFastEntry, viewNutritionHistory, viewSuppIntake } from "./diary.js";
 import * as FT from "./fastdata.js";
 import * as SP from "./supplements.js";
@@ -125,6 +126,7 @@ const VIEWS = {
   "substance-edit": viewSubstanceEdit,
   diary: viewDiary,
   "food-history": viewNutritionHistory,
+  "water-review": viewWaterReview,
   food: viewFood,
   "food-review": viewFoodReview,
   body: viewBody,
@@ -174,11 +176,11 @@ const VIEWS = {
  * Erfassen | Auswerten (1.323.0, wie PC 1.0.385, Entwurf C): Hauptansicht je Bereich mit dem Schalter
  * oben. Nutrition: „Verlauf“ ist die Auswertung, alle anderen Ansichten gehören zum Erfassen.
  */
-const SPLIT_VIEWS = new Set(["training", "diary", "food-history", "sleep", "recovery", "body", "health", "super"]);
+const SPLIT_VIEWS = new Set(["training", "diary", "food-history", "water-review", "sleep", "recovery", "body", "health", "super"]);
 const NUTRITION_ENTRY_VIEWS = new Set(["diary", "food", "dish", "fast-entry", "meal-plan", "recipes", "recipe-edit", "food-db", "bls-db", "off-db", "supp-db", "supp-db-edit", "stack-edit"]);
 
 function syncPageView() {
-  if (S.view === "food-history") S.pageView = "analysis";
+  if (S.view === "food-history" || S.view === "water-review") S.pageView = "analysis";
   else if (NUTRITION_ENTRY_VIEWS.has(S.view)) S.pageView = "entry";
 }
 
@@ -431,6 +433,10 @@ app.addEventListener("change", async (ev) => {
   if (alcoholChange(el)) return;
   if (timelineChange(el)) return;
   if (diaryChange(el)) return;
+  if (el?.dataset?.hydra) {
+    void hydraChange(el);
+    return;
+  }
   if (vendorChange(el)) return;
   if (MI.machineImageChange(el)) return;
   if (catalogChange(el)) return;

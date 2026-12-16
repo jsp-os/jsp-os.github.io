@@ -5457,3 +5457,54 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .mob-ba__values { overflow-wrap: anywhere; }
 .mob-ba__delta.is-better { color: var(--ok-text); }
 .mob-ba__delta.is-worse { color: var(--danger); }
+/* Nutrition → Auswerten → Wasserhaushalt (1.332.0, wie PC 1.0.394) */
+.hydra-card { position: relative; min-width: 0; }
+.hydra-head { display: flex; align-items: baseline; gap: 8px; padding-right: 28px; min-width: 0; }
+.hydra-head > h3 { margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hydra-meta { margin-left: auto; white-space: nowrap; }
+.hydra-info { position: absolute; top: 12px; right: 12px; }
+.hydra-info > summary { list-style: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); font-size: .72rem; text-align: center; line-height: 16px; cursor: pointer; }
+.hydra-info > summary::-webkit-details-marker { display: none; }
+.hydra-info[open] { position: static; margin: 6px 0; }
+.hydra-info[open] > summary { position: absolute; top: 12px; right: 12px; }
+.hydra-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.hydra-controls select { flex: 1 1 12rem; min-width: 0; }
+.hydra-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.hydra-kpi { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
+.hydra-kpi__label { color: var(--muted); font-size: .75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hydra-kpi__value { font-size: 1.15rem; white-space: nowrap; }
+.hydra-chart { display: block; width: 100%; height: auto; margin-top: 6px; }
+.hydra-bar--water, .hydra-sip--water { fill: var(--blue); }
+.hydra-bar--drink, .hydra-sip--drink { fill: #7A4A21; }
+.hydra-sip--food { fill: var(--ok); }
+.hydra-bar--food { fill: var(--line); }
+.hydra-goal { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.hydra-axis { fill: var(--muted); font-size: 9px; }
+.hydra-axis--day { font-size: 10px; }
+.hydra-gridline { stroke: var(--line); stroke-width: 1; }
+.hydra-window { fill: #5446B8; fill-opacity: .14; }
+.hydra-gap { stroke: var(--orange); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.hydra-mini { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.hydra-mini--icw { stroke: var(--blue); }
+.hydra-mini--ecw { stroke: var(--ok); stroke-dasharray: 2 3; }
+.hydra-na { fill: var(--muted); fill-opacity: .55; }
+.hydra-na--high { fill: var(--orange); fill-opacity: 1; }
+.hydra-legend { margin: 6px 0 0; color: var(--muted); font-size: .75rem; }
+.hydra-key { display: inline-block; width: 9px; height: 9px; margin: 0 4px 0 8px; border-radius: 2px; vertical-align: -1px; }
+.hydra-key:first-child { margin-left: 0; }
+.hydra-key--water { background: var(--blue); }
+.hydra-key--drink { background: #7A4A21; }
+.hydra-key--food { background: var(--line); }
+.hydra-key--goal { height: 0; border-top: 2px dashed var(--muted); border-radius: 0; vertical-align: 3px; }
+.hydra-line { margin: 4px 0 0; font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hydra-big { margin: 4px 0 0; font-size: 1.5rem; font-weight: 700; white-space: nowrap; }
+.hydra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 10px; }
+.hydra-grid > .card { margin: 0; }
+.hydra-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-top: 6px; }
+.hydra-cal__head { color: var(--muted); font-size: .72rem; text-align: center; }
+.hydra-cal__day { padding: 4px 0; border-radius: 6px; font-size: .75rem; text-align: center; }
+.hydra-cal__day--good { background: rgba(31, 157, 92, .14); color: var(--ok-text); }
+.hydra-cal__day--close { background: rgba(242, 138, 26, .16); color: var(--orange-text); }
+.hydra-cal__day--low { background: rgba(201, 60, 60, .14); color: var(--danger); }
+.hydra-cal__day--none, .hydra-cal__day--future { background: var(--surface-2); color: var(--muted); }
+.hydra-month { margin: 4px 0 0; }

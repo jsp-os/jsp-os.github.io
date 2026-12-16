@@ -48,7 +48,7 @@ export const SECTIONS = [
     view: "training",
     views: ["training", "plans", "workout", "picker", "machine", "finish", "detail"],
   },
-  { id: "nutrition", label: "Nutrition", view: "diary", views: ["diary", "food-history", "food", "food-review", "dish", "fast-entry", "meal-plan", "recipes", "recipe-edit", "food-db", "bls-db", "off-db", "supp-db", "supp-db-edit", "stack-edit"] },
+  { id: "nutrition", label: "Nutrition", view: "diary", views: ["diary", "food-history", "water-review", "food", "food-review", "dish", "fast-entry", "meal-plan", "recipes", "recipe-edit", "food-db", "bls-db", "off-db", "supp-db", "supp-db-edit", "stack-edit"] },
   { id: "sleep", label: "Sleep", view: "sleep", views: ["sleep"] },
   { id: "recovery", label: "Recovery", view: "recovery", views: ["recovery"] },
   { id: "body", label: "Body & Longevity", view: "body", views: ["body", "body-metric", "body-entry"] },

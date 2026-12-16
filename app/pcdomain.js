@@ -15120,8 +15120,8 @@ function ansPercent(value3) {
 function previousMean(values, date) {
   const before = values.filter((v) => v.date < date);
   if (before.length === 0) return null;
-  const mean17 = before.reduce((s, v) => s + v.value, 0) / before.length;
-  return { mean: Math.round(mean17 * 10) / 10, count: before.length };
+  const mean18 = before.reduce((s, v) => s + v.value, 0) / before.length;
+  return { mean: Math.round(mean18 * 10) / 10, count: before.length };
 }
 
 // src/domain/bodyDashboard.ts
@@ -16794,9 +16794,9 @@ function relativePerformanceSeries(workouts) {
   const byDay2 = /* @__PURE__ */ new Map();
   for (const list3 of groups.values()) {
     if (list3.length < MIN_SAME_TITLE) continue;
-    const mean17 = list3.reduce((a2, w) => a2 + w.volumeKg, 0) / list3.length;
+    const mean18 = list3.reduce((a2, w) => a2 + w.volumeKg, 0) / list3.length;
     for (const w of list3)
-      byDay2.set(w.date, [...byDay2.get(w.date) ?? [], w.volumeKg / mean17 * 100]);
+      byDay2.set(w.date, [...byDay2.get(w.date) ?? [], w.volumeKg / mean18 * 100]);
   }
   return [...byDay2.entries()].map(([date, values]) => ({ date, value: values.reduce((a2, b) => a2 + b, 0) / values.length })).sort((a2, b) => a2.date.localeCompare(b.date));
 }
@@ -23654,8 +23654,8 @@ function glucoseStats(readings) {
       ranges
     };
   }
-  const mean17 = values.reduce((a2, b) => a2 + b, 0) / n3;
-  const sd3 = n3 > 1 ? Math.sqrt(values.reduce((a2, b) => a2 + (b - mean17) ** 2, 0) / (n3 - 1)) : null;
+  const mean18 = values.reduce((a2, b) => a2 + b, 0) / n3;
+  const sd3 = n3 > 1 ? Math.sqrt(values.reduce((a2, b) => a2 + (b - mean18) ** 2, 0) / (n3 - 1)) : null;
   for (const v of values) {
     const r2 = RANGES.find((x) => v < x.max);
     ranges[r2.key] += 100 / n3;
@@ -23664,10 +23664,10 @@ function glucoseStats(readings) {
   return {
     count: n3,
     days: days3,
-    mean: mean17,
+    mean: mean18,
     sd: sd3,
-    cv: sd3 !== null && mean17 > 0 ? sd3 / mean17 * 100 : null,
-    gmi: days3 >= 10 ? 3.31 + 0.02392 * mean17 : null,
+    cv: sd3 !== null && mean18 > 0 ? sd3 / mean18 * 100 : null,
+    gmi: days3 >= 10 ? 3.31 + 0.02392 * mean18 : null,
     min: Math.min(...values),
     max: Math.max(...values),
     ranges
@@ -24630,11 +24630,11 @@ function cycleSummary(days3, from, to) {
   if (!inRange9.length) return null;
   const lengths = cs.filter((c) => c.length !== null && c.start >= from).map((c) => c.length);
   const periodDays2 = inRange9.map((c) => c.period.days);
-  const mean17 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+  const mean18 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
   return {
     periods: inRange9.length,
-    meanCycleDays: mean17(lengths),
-    meanPeriodDays: mean17(periodDays2),
+    meanCycleDays: mean18(lengths),
+    meanPeriodDays: mean18(periodDays2),
     lastStart: inRange9[inRange9.length - 1]?.start ?? null
   };
 }
@@ -32604,14 +32604,14 @@ function weeklyNutritionDetail(days3, foods, bls) {
     }
   const meals = [...groups.entries()].map(([label, e]) => {
     const count2 = e.protein.length;
-    const mean17 = e.protein.reduce((a2, b) => a2 + b, 0) / count2;
+    const mean18 = e.protein.reduce((a2, b) => a2 + b, 0) / count2;
     const min2 = Math.min(...e.protein);
     const max = Math.max(...e.protein);
     const covered = e.leuTotal > 0 ? e.leuKnown / e.leuTotal : 0;
     return {
       label,
       count: count2,
-      protein: g(mean17),
+      protein: g(mean18),
       leucine: e.leuKnown > 0 ? g(e.leucine / count2) : "\u2013",
       sub: `${count2 === 1 ? "1 Mahlzeit" : `${count2} Mahlzeiten`}${count2 > 1 ? `, Eiwei\xDF ${g(min2)}\u2013${g(max)}` : ""} \xB7 Leucin-Angabe f\xFCr ${pct(covered)} des Eiwei\xDFes`
     };
@@ -34501,9 +34501,9 @@ function weightRate(measurements, today) {
     shiftDays(today, -WEIGHT_RATE.beforeTo)
   );
   if (now.length < WEIGHT_RATE.minWeighIns || before.length < WEIGHT_RATE.minWeighIns) return null;
-  const mean17 = (xs) => xs.reduce((a3, b2) => a3 + b2, 0) / xs.length;
-  const a2 = mean17(now);
-  const b = mean17(before);
+  const mean18 = (xs) => xs.reduce((a3, b2) => a3 + b2, 0) / xs.length;
+  const a2 = mean18(now);
+  const b = mean18(before);
   return {
     now: a2,
     before: b,
@@ -51271,7 +51271,7 @@ function changeOf(series2) {
     if (p.value > max.value) max = p;
     sum += p.value;
   }
-  const mean17 = sum / pts.length;
+  const mean18 = sum / pts.length;
   let change2 = null;
   let base = null;
   let basis;
@@ -51300,7 +51300,7 @@ function changeOf(series2) {
     last,
     min: min2,
     max,
-    mean: mean17,
+    mean: mean18,
     change: change2,
     changePercent: change2 !== null && base !== null && base !== 0 ? change2 / Math.abs(base) * 100 : null,
     basis
@@ -55550,8 +55550,8 @@ function median2(values) {
 }
 function sampleSd2(values) {
   if (values.length < 2) return 0;
-  const mean17 = values.reduce((a2, v) => a2 + v, 0) / values.length;
-  const sq = values.reduce((a2, v) => a2 + (v - mean17) ** 2, 0);
+  const mean18 = values.reduce((a2, v) => a2 + v, 0) / values.length;
+  const sq = values.reduce((a2, v) => a2 + (v - mean18) ** 2, 0);
   return Math.sqrt(sq / (values.length - 1));
 }
 function positionOf(value3, low3, high) {
@@ -59356,13 +59356,13 @@ function volumeHits(c) {
   }
   const rule002 = approvedRule("TR-VO-002");
   if (rule002 && hasGoal(c, "muscle") && c.inp.profile.experience !== "beginner" && !c.inDiet && !hasModel(c, "HIT")) {
-    const mean17 = (id6) => weeks.slice(0, A.growthWeeks).reduce((a2, w) => a2 + (w.sets[id6] ?? 0), 0) / A.growthWeeks;
-    const low3 = trained.filter((g2) => !hit001.has(g2.id) && mean17(g2.id) < A.growthMin);
+    const mean18 = (id6) => weeks.slice(0, A.growthWeeks).reduce((a2, w) => a2 + (w.sets[id6] ?? 0), 0) / A.growthWeeks;
+    const low3 = trained.filter((g2) => !hit001.has(g2.id) && mean18(g2.id) < A.growthMin);
     if (low3.length)
       hit2(
         rule002,
         `Im Mittel der letzten ${A.growthWeeks} vollen Wochen lagen die harten S\xE4tze unter ${A.growthMin} je Woche.`,
-        low3.map((g2) => `${g2.label}: \xD8 ${F3(mean17(g2.id), 1)} S\xE4tze je Woche`)
+        low3.map((g2) => `${g2.label}: \xD8 ${F3(mean18(g2.id), 1)} S\xE4tze je Woche`)
       );
   }
   const rule003 = approvedRule("TR-VO-003");
@@ -60761,12 +60761,12 @@ function compValue(inp, metricId, date, flat) {
   const today = points2.find((p) => p.date === date);
   if (!today) return null;
   const prior = valuesIn(points2, shiftDays(date, -7), shiftDays(date, -1));
-  const mean17 = prior.length >= JUMP_LIMITS.compMinValues ? avg(prior) : null;
-  if (mean17 === null) return null;
+  const mean18 = prior.length >= JUMP_LIMITS.compMinValues ? avg(prior) : null;
+  if (mean18 === null) return null;
   return {
     today: today.value,
-    mean: mean17,
-    delta: today.value - mean17,
+    mean: mean18,
+    delta: today.value - mean18,
     trend: trendBefore(points2, date, flat).trend
   };
 }
@@ -60784,14 +60784,14 @@ function weightJump(inp) {
   if (!last || daysBetween(last.date, inp.today) - 1 > 1)
     return noData(base, "Keine Wiegung von heute oder gestern.");
   const prior = valuesIn(weights, shiftDays(last.date, -7), shiftDays(last.date, -1));
-  const mean17 = prior.length >= lim.meanMinWeighIns ? avg(prior) : null;
+  const mean18 = prior.length >= lim.meanMinWeighIns ? avg(prior) : null;
   const { trend, found } = trendBefore(weights, last.date);
-  if (mean17 === null && trend === null)
+  if (mean18 === null && trend === null)
     return noData(
       base,
       `F\xFCr den Vergleich braucht es mindestens ${lim.meanMinWeighIns} Wiegungen in den 7 Tagen davor.`
     );
-  const reference = trend ? trend.expected : mean17 ?? last.value;
+  const reference = trend ? trend.expected : mean18 ?? last.value;
   const diff = last.value - reference;
   const when2 = last.date === inp.today ? "Heute" : `Am ${formatDate(last.date)}`;
   const missing = lim.trendWeighIns - found;
@@ -60818,10 +60818,10 @@ function weightJump(inp) {
       }
     );
   }
-  if (mean17 !== null)
+  if (mean18 !== null)
     rows3.push({
       label: "Mittel der 7 Tage davor",
-      value: `${F4(mean17, 1)} kg`,
+      value: `${F4(mean18, 1)} kg`,
       note: `${prior.length} Wiegungen`
     });
   const M7 = JUMP_METRICS;
@@ -60848,8 +60848,8 @@ function weightJump(inp) {
   compRow("K\xF6rperfettanteil", fatPct, "%");
   compRow("Skelettmuskelmasse", muscle, "kg");
   compRow("Magermasse", lean, "kg");
-  const waterDeltaL = icw && ecw ? icw.delta + ecw.delta : waterPct && mean17 !== null ? waterPct.today / 100 * last.value - waterPct.mean / 100 * mean17 : null;
-  const fatDeltaKg = fatMass?.delta ?? (fatPct && mean17 !== null ? fatPct.today / 100 * last.value - fatPct.mean / 100 * mean17 : null);
+  const waterDeltaL = icw && ecw ? icw.delta + ecw.delta : waterPct && mean18 !== null ? waterPct.today / 100 * last.value - waterPct.mean / 100 * mean18 : null;
+  const fatDeltaKg = fatMass?.delta ?? (fatPct && mean18 !== null ? fatPct.today / 100 * last.value - fatPct.mean / 100 * mean18 : null);
   const compParts = [];
   if (waterDeltaL !== null)
     compParts.push(
@@ -61614,15 +61614,15 @@ function microGapList(inp) {
   const group = referenceGroup(inp.profile ?? null, t);
   const gaps = [];
   for (const [key, info] of Object.entries(inp.nutrients)) {
-    const mean17 = avg(days3.map((d) => d.values[key] ?? 0)) ?? 0;
-    const pct3 = nutrientPercents(key, mean17, info.unit, group).reference.percent;
+    const mean18 = avg(days3.map((d) => d.values[key] ?? 0)) ?? 0;
+    const pct3 = nutrientPercents(key, mean18, info.unit, group).reference.percent;
     if (pct3 === null || pct3 >= MICRO_GAPS.share) continue;
     const foods = (inp.ownFoods ?? []).flatMap((f) => {
       const v = f.values[key] ?? 0;
       const p = v > 0 ? nutrientPercents(key, v, info.unit, group).reference.percent : null;
       return p !== null && p >= 5 ? [{ name: f.name, amount: f.amount, unit: f.unit, percent: p }] : [];
     }).sort((a2, b) => b.percent - a2.percent).slice(0, MICRO_GAPS.maxFoods);
-    gaps.push({ key, label: info.label, unit: info.unit, mean: mean17, percent: pct3, foods });
+    gaps.push({ key, label: info.label, unit: info.unit, mean: mean18, percent: pct3, foods });
   }
   gaps.sort((a2, b) => a2.percent - b.percent);
   return { gaps, days: days3.length, logged: all.length };
@@ -64708,10 +64708,10 @@ function functionNormHint(metricId, age, sex) {
     const row2 = STANCE_NORMS.find((r2) => age >= r2.ageMin && (r2.ageMax === null || age < r2.ageMax));
     const sd3 = row2 ? STANCE_SD.find((r2) => r2.ageMin === row2.ageMin) : void 0;
     if (!row2 || !sd3) return null;
-    const mean17 = row2[sex];
-    const top10 = Math.min(45, Math.round((mean17 + 1.28 * sd3[sex]) * 10) / 10);
+    const mean18 = row2[sex];
+    const top10 = Math.min(45, Math.round((mean18 + 1.28 * sd3[sex]) * 10) / 10);
     return finish2({
-      median: mean17,
+      median: mean18,
       top10,
       top25: null,
       unit: "s",
@@ -66391,7 +66391,7 @@ var DayCollector = class {
       ...this.steps.keys(),
       ...this.weight.keys()
     ]);
-    const mean17 = (a2) => a2 && a2.length > 0 ? a2.reduce((x, y) => x + y, 0) / a2.length : null;
+    const mean18 = (a2) => a2 && a2.length > 0 ? a2.reduce((x, y) => x + y, 0) / a2.length : null;
     return [...dates].filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().map((date) => {
       const n3 = this.nights.get(date);
       const day2 = { date };
@@ -66406,9 +66406,9 @@ var DayCollector = class {
           efficiencyPct: n3.efficiencyPct ?? null
         };
       }
-      const r2 = mean17(this.rhr.get(date));
+      const r2 = mean18(this.rhr.get(date));
       if (r2 !== null) day2.restingHr = Math.round(r2 * 10) / 10;
-      const h = mean17(this.hrv.get(date));
+      const h = mean18(this.hrv.get(date));
       if (h !== null) day2.hrvMs = Math.round(h * 10) / 10;
       const s = this.steps.get(date);
       if (s !== void 0) day2.steps = s;
@@ -76065,8 +76065,8 @@ var BODY_BURST = { acc: 0.04, impulse: 0.03 };
 var STACK_BURST = { acc: 0.025, impulse: 0.02 };
 function debias(rec) {
   if (!rec.length) return [];
-  const mean17 = rec.reduce((n3, r2) => n3 + r2.a, 0) / rec.length;
-  return rec.map((r2) => ({ t: r2.t, a: r2.a - mean17 }));
+  const mean18 = rec.reduce((n3, r2) => n3 + r2.a, 0) / rec.length;
+  return rec.map((r2) => ({ t: r2.t, a: r2.a - mean18 }));
 }
 function centered(rec) {
   const out = [];
@@ -76128,10 +76128,10 @@ function analyzeTimings(rec, firstDir, tune = BODY_BURST) {
 }
 function analyzeRotation(rot) {
   if (rot.length < 3) return [];
-  const mean17 = [0, 1, 2].map((i2) => rot.reduce((n3, r2) => n3 + r2.w[i2], 0) / rot.length);
-  const power = [0, 1, 2].map((i2) => rot.reduce((n3, r2) => n3 + (r2.w[i2] - mean17[i2]) ** 2, 0));
+  const mean18 = [0, 1, 2].map((i2) => rot.reduce((n3, r2) => n3 + r2.w[i2], 0) / rot.length);
+  const power = [0, 1, 2].map((i2) => rot.reduce((n3, r2) => n3 + (r2.w[i2] - mean18[i2]) ** 2, 0));
   const axis3 = power.indexOf(Math.max(...power));
-  const smooth = centered(rot.map((r2) => ({ t: r2.t, a: r2.w[axis3] - mean17[axis3] })));
+  const smooth = centered(rot.map((r2) => ({ t: r2.t, a: r2.w[axis3] - mean18[axis3] })));
   const segs = [];
   let i = 0;
   while (i < rot.length) {
@@ -79766,6 +79766,306 @@ function doseText(m) {
   return m.sides === "unilateral" ? `${m.dose} je Seite` : m.dose;
 }
 
+// src/domain/hydration.ts
+var hydration_exports = {};
+__export(hydration_exports, {
+  BED_NIGHTS: () => BED_NIGHTS,
+  DAY_STATUS_LABELS: () => DAY_STATUS_LABELS,
+  DEFAULT_SLEEP_MIN: () => DEFAULT_SLEEP_MIN,
+  DEFAULT_WINDOW_HOURS: () => DEFAULT_WINDOW_HOURS,
+  ECW_METRIC_ID: () => ECW_METRIC_ID,
+  ECW_RATIO_RANGE: () => ECW_RATIO_RANGE,
+  HYDRATION_WINDOW_SETTING: () => HYDRATION_WINDOW_SETTING,
+  ICW_METRIC_ID: () => ICW_METRIC_ID,
+  K_NA_TARGET: () => K_NA_TARGET,
+  LATE_ML: () => LATE_ML,
+  RANGE_DAYS: () => RANGE_DAYS,
+  RHYTHM_MAX_ROWS: () => RHYTHM_MAX_ROWS,
+  SODIUM_LIMIT_MG: () => SODIUM_LIMIT_MG,
+  SODIUM_PER_SALT_G: () => SODIUM_PER_SALT_G,
+  TRAINING_MIN: () => TRAINING_MIN,
+  WINDOW_HOURS: () => WINDOW_HOURS,
+  bedtimeFor: () => bedtimeFor,
+  bodyWater: () => bodyWater,
+  clockMin: () => clockMin2,
+  clockOf: () => clockOf2,
+  dailyLast: () => dailyLast,
+  dayStatus: () => dayStatus2,
+  drunkMl: () => drunkMl,
+  durationText: () => durationText2,
+  goalAmountMl: () => goalAmountMl,
+  highSodium: () => highSodium,
+  hydrationKpis: () => hydrationKpis,
+  influences: () => influences,
+  isLogged: () => isLogged,
+  lateMl: () => lateMl,
+  litersText: () => litersText,
+  longestGap: () => longestGap,
+  monthCalendar: () => monthCalendar,
+  nextDayEffect: () => nextDayEffect,
+  parseWindowHours: () => parseWindowHours,
+  relMin: () => relMin,
+  rhythmRows: () => rhythmRows,
+  rhythmTicks: () => rhythmTicks
+});
+var ICW_METRIC_ID = "00000000-0000-7000-8000-000000000033";
+var ECW_METRIC_ID = "00000000-0000-7000-8000-000000000034";
+var SODIUM_PER_SALT_G = 400;
+var HYDRATION_WINDOW_SETTING = "ui.hydration_sleep_window_h";
+var WINDOW_HOURS = [1, 2, 3];
+var DEFAULT_WINDOW_HOURS = 2;
+var LATE_ML = 400;
+var SODIUM_LIMIT_MG = 2e3;
+var K_NA_TARGET = 1.75;
+var ECW_RATIO_RANGE = [0.36, 0.39];
+var BED_NIGHTS = 14;
+var DEFAULT_SLEEP_MIN = 480;
+var TRAINING_MIN = 20;
+var RANGE_DAYS = [7, 30, 90];
+var RHYTHM_MAX_ROWS = 30;
+var TIME8 = /^([01]\d|2[0-3]):([0-5]\d)/;
+function clockMin2(time2) {
+  const m = TIME8.exec((time2 ?? "").trim());
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+function relMin(time2, dayStart) {
+  const t = clockMin2(time2);
+  if (t === null) return null;
+  return (t - (clockMin2(dayStart) ?? 0) + 1440) % 1440;
+}
+function clockOf2(rel, dayStart) {
+  const m = ((Math.round(rel) + (clockMin2(dayStart) ?? 0)) % 1440 + 1440) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+var addDays9 = (iso3, n3) => {
+  const d = /* @__PURE__ */ new Date(`${iso3}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n3);
+  return d.toISOString().slice(0, 10);
+};
+var drunkMl = (d) => d.waterMl + d.caffeineMl + d.foodDrinkMl;
+var goalAmountMl = (d) => drunkMl(d) + (d.foodInGoal ? d.foodWaterMl : 0);
+var isLogged = (d) => drunkMl(d) > 0;
+function dayStatus2(d) {
+  if (!d || !isLogged(d) || !d.goalMl) return "none";
+  const p = goalAmountMl(d) / d.goalMl;
+  return p >= 1 ? "good" : p >= 0.8 ? "close" : "low";
+}
+var DAY_STATUS_LABELS = {
+  good: "Ziel erreicht",
+  close: "knapp darunter",
+  low: "darunter",
+  none: "keine Eintr\xE4ge"
+};
+function longestGap(sips) {
+  const s = [...sips].sort((a2, b) => a2.min - b.min);
+  let best = null;
+  for (let i = 1; i < s.length; i++) {
+    const gap = s[i].min - s[i - 1].min;
+    if (!best || gap > best.min) best = { from: s[i - 1].min, to: s[i].min, min: gap };
+  }
+  return best;
+}
+function bedtimeFor(date, nights, dayStart, sleepGoalMin) {
+  const next = addDays9(date, 1);
+  const own = nights.find((n3) => n3.date === next);
+  const ownMin = own ? relMin(own.bedTime, dayStart) : null;
+  if (ownMin !== null) return { min: ownMin, source: "night" };
+  const before = nights.filter((n3) => n3.date <= date).sort((a2, b) => b.date.localeCompare(a2.date)).slice(0, BED_NIGHTS).map((n3) => relMin(n3.bedTime, dayStart)).filter((m) => m !== null);
+  if (before.length) {
+    return {
+      min: Math.round(before.reduce((a2, b) => a2 + b, 0) / before.length),
+      source: "average"
+    };
+  }
+  const ds = clockMin2(dayStart) ?? 0;
+  const wake = ds >= 180 ? ds : 420;
+  const bed = wake - (sleepGoalMin && sleepGoalMin > 0 ? sleepGoalMin : DEFAULT_SLEEP_MIN);
+  return { min: (bed - ds + 2880) % 1440, source: "goal" };
+}
+function lateMl(sips, bedMin, hours) {
+  const from = bedMin - hours * 60;
+  return sips.reduce((sum, s) => sum + (s.min >= from && s.min < bedMin ? s.ml : 0), 0);
+}
+var mean17 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+function hydrationKpis(days3, nights, dayStart, sleepGoalMin, hours) {
+  const logged = days3.filter(isLogged);
+  const withGoal = logged.filter((d) => d.goalMl);
+  let timed = 0;
+  let late = 0;
+  let morning = 0;
+  const noon = (720 - (clockMin2(dayStart) ?? 0) + 1440) % 1440;
+  for (const d of logged) {
+    const bed = bedtimeFor(d.date, nights, dayStart, sleepGoalMin).min;
+    for (const s of d.sips) {
+      timed += s.ml;
+      if (s.min < noon) morning += s.ml;
+    }
+    late += lateMl(d.sips, bed, hours);
+  }
+  const lastDate = days3.length ? days3[days3.length - 1].date : null;
+  const lastBed = lastDate ? bedtimeFor(lastDate, nights, dayStart, sleepGoalMin).min : null;
+  return {
+    loggedDays: logged.length,
+    avgMl: mean17(logged.map(drunkMl)),
+    goalDays: withGoal.filter((d) => dayStatus2(d) === "good").length,
+    goalTotal: withGoal.length,
+    avgGapMin: mean17(
+      logged.map((d) => longestGap(d.sips)?.min).filter((m) => m !== void 0)
+    ),
+    lateShare: timed > 0 ? late / timed : null,
+    lateFrom: lastBed !== null ? clockOf2(lastBed - hours * 60, dayStart) : null,
+    morningShare: timed > 0 ? morning / timed : null
+  };
+}
+function rhythmRows(days3, nights, dayStart, sleepGoalMin, hours) {
+  return days3.slice(-RHYTHM_MAX_ROWS).map((d) => {
+    const bed = bedtimeFor(d.date, nights, dayStart, sleepGoalMin);
+    return {
+      date: d.date,
+      sips: [...d.sips].sort((a2, b) => a2.min - b.min),
+      gap: longestGap(d.sips),
+      windowFrom: Math.max(0, bed.min - hours * 60),
+      windowTo: bed.min,
+      bedSource: bed.source
+    };
+  });
+}
+function rhythmTicks(dayStart) {
+  return [0, 240, 480, 720, 960, 1200, 1440].map((min2) => ({
+    min: min2,
+    label: clockOf2(min2 % 1440, dayStart).slice(0, 2)
+  }));
+}
+function dailyLast(values) {
+  const m = /* @__PURE__ */ new Map();
+  for (const v of [...values].sort((a2, b) => a2.date.localeCompare(b.date))) m.set(v.date, v.value);
+  return [...m.entries()].map(([date, value3]) => ({ date, value: value3 }));
+}
+function bodyWater(icw, ecw, weight) {
+  const i = dailyLast(icw);
+  const e = dailyLast(ecw);
+  const w = dailyLast(weight);
+  const both = e.filter((x) => i.some((y) => y.date === x.date));
+  const last = both.at(-1);
+  let ratio = null;
+  if (last) {
+    const iv = i.find((y) => y.date === last.date).value;
+    const value3 = last.value / (iv + last.value);
+    if (Number.isFinite(value3)) {
+      ratio = {
+        date: last.date,
+        value: value3,
+        level: value3 < ECW_RATIO_RANGE[0] ? "low" : value3 > ECW_RATIO_RANGE[1] ? "high" : "normal"
+      };
+    }
+  }
+  return { icw: i.at(-1) ?? null, ecw: e.at(-1) ?? null, weight: w.at(-1) ?? null, ratio };
+}
+function nextDayEffect(days3, flag, values) {
+  const v = new Map(dailyLast(values).map((x) => [x.date, x.value]));
+  const yes = [];
+  const no = [];
+  for (const d of days3) {
+    const f = flag(d);
+    const a2 = v.get(d.date);
+    const b = v.get(addDays9(d.date, 1));
+    if (f === null || a2 === void 0 || b === void 0) continue;
+    (f ? yes : no).push(b - a2);
+  }
+  if (yes.length < 2 || no.length < 2) return null;
+  return { diff: mean17(yes) - mean17(no), withN: yes.length, withoutN: no.length };
+}
+function influences(days3, nights, dayStart, sleepGoalMin, hours) {
+  const logged = days3.filter(isLogged);
+  const ate = days3.filter((d) => d.sodiumMg !== null && d.sodiumMg > 0);
+  let k = 0;
+  let na = 0;
+  for (const d of ate) {
+    if (d.potassiumMg !== null && d.potassiumMg > 0) {
+      k += d.potassiumMg;
+      na += d.sodiumMg;
+    }
+  }
+  const caffeineMl = logged.reduce((s, d) => s + d.caffeineMl, 0);
+  const alcoholMl = days3.reduce((s, d) => s + d.alcoholMl, 0);
+  const all = logged.reduce((s, d) => s + drunkMl(d), 0) + alcoholMl;
+  const isTraining = (d) => d.trainingMin >= TRAINING_MIN;
+  const tr = logged.filter(isTraining);
+  const rest = logged.filter((d) => !isTraining(d));
+  const tAvg = mean17(tr.map(drunkMl));
+  const rAvg = mean17(rest.map(drunkMl));
+  const lateAwake = [];
+  const normalAwake = [];
+  let lateEvenings = 0;
+  for (const d of logged) {
+    const bed0 = bedtimeFor(d.date, nights, dayStart, sleepGoalMin).min;
+    if (lateMl(d.sips, bed0, hours) > LATE_ML) lateEvenings++;
+  }
+  for (const d of logged) {
+    const night = nights.find((n3) => n3.date === addDays9(d.date, 1));
+    if (!night || night.awakenings === null) continue;
+    const bed = bedtimeFor(d.date, nights, dayStart, sleepGoalMin).min;
+    (lateMl(d.sips, bed, hours) > LATE_ML ? lateAwake : normalAwake).push(night.awakenings);
+  }
+  return {
+    sodiumAvgMg: mean17(ate.map((d) => d.sodiumMg)),
+    sodiumHighDays: ate.filter((d) => d.sodiumMg > SODIUM_LIMIT_MG).length,
+    sodiumDays: ate.length,
+    kNa: na > 0 ? k / na : null,
+    stimShare: all > 0 ? (caffeineMl + alcoholMl) / all : null,
+    caffeineMl,
+    alcoholMl,
+    trainingExtraMl: tr.length >= 2 && rest.length >= 2 ? tAvg - rAvg : null,
+    trainingDays: tr.length,
+    trainingAvgMin: mean17(tr.map((d) => d.trainingMin)),
+    lateEvenings,
+    trainingAvgKcal: mean17(
+      tr.map((d) => d.activeKcal).filter((v) => v !== null && v > 0)
+    ),
+    sleep: lateAwake.length >= 2 && normalAwake.length >= 2 ? {
+      lateAwake: mean17(lateAwake),
+      normalAwake: mean17(normalAwake),
+      lateN: lateAwake.length,
+      normalN: normalAwake.length
+    } : null
+  };
+}
+var highSodium = (d) => d.sodiumMg === null || d.sodiumMg <= 0 ? null : d.sodiumMg > SODIUM_LIMIT_MG;
+function monthCalendar(today, byDate3) {
+  const [y, m] = today.split("-").map(Number);
+  const first = new Date(Date.UTC(y, m - 1, 1));
+  const daysIn = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const lead = (first.getUTCDay() + 6) % 7;
+  const cells = Array.from({ length: lead }, () => ({
+    date: null,
+    day: null,
+    status: "none",
+    future: false
+  }));
+  for (let d = 1; d <= daysIn; d++) {
+    const date = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    cells.push({ date, day: d, status: dayStatus2(byDate3.get(date)), future: date > today });
+  }
+  const label = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("de-DE", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC"
+  });
+  return { label, cells };
+}
+function parseWindowHours(raw) {
+  const n3 = Number(raw);
+  return WINDOW_HOURS.includes(n3) ? n3 : DEFAULT_WINDOW_HOURS;
+}
+function durationText2(min2) {
+  const m = Math.round(min2);
+  const h = Math.floor(m / 60);
+  return h > 0 ? `${h} h ${String(m % 60).padStart(2, "0")}` : `${m} min`;
+}
+function litersText(ml) {
+  return `${(ml / 1e3).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} l`;
+}
+
 // src/domain/mobilityPrograms.ts
 var mobilityPrograms_exports = {};
 __export(mobilityPrograms_exports, {
@@ -80465,6 +80765,7 @@ export {
   hrtSchedule_exports as hrtSchedule,
   hrvRuleText,
   hrvRuleToday,
+  hydration_exports as hydration,
   imageSearch_exports as imageSearch,
   insights_exports as insights,
   insightsDaily_exports as insightsDaily,

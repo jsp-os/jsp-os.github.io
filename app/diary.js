@@ -170,6 +170,8 @@ export const GROUPS_N = [
   ["scanner", "Scanner & Tracken", [["food", "Scanner & Tracken"]]],
   ["recipes", "Gerichte & Planen", [["recipes", "Vorlagen & Rezepte"], ["meal-plan", "Planen"]]],
   ["history", "Verlauf", [["food-history", "Verlauf"]]],
+  // Auswertung Wasserhaushalt (1.332.0, wie PC 1.0.394)
+  ["water", "Wasserhaushalt", [["water-review", "Wasserhaushalt"]]],
   [
     "databases",
     "Datenbanken",
@@ -183,7 +185,7 @@ export const GROUPS_N = [
 ];
 
 /** Reiter-Kennung am PC je Gruppe (für Erfassen | Auswerten, `domain/pageView.ts`) */
-const PC_TAB_OF_GROUP = { diary: "diary", scanner: "scanner", recipes: "recipes", history: "history", databases: "foods" };
+const PC_TAB_OF_GROUP = { diary: "diary", scanner: "scanner", recipes: "recipes", history: "history", water: "water", databases: "foods" };
 
 /** Bisherige Liste (Ansicht → Name) für Verweise. */
 export const TABS = GROUPS_N.flatMap(([, , subs]) => subs);
