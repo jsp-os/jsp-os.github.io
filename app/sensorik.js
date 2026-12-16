@@ -241,6 +241,13 @@ export function sensorikSettingsCard() {
         )
         .join("")}</div>
       ${camHtml("def", d.format)}
+      <p class="snk-sub">Vorschau während der Aufnahme</p>
+      <div class="snk-formats" role="radiogroup" aria-label="Vorschau während der Aufnahme">${K()
+        .PREVIEW_STYLES.map(
+          (f) => `<button type="button" class="chip${f.key === d.preview ? " on" : ""}" role="radio" aria-checked="${f.key === d.preview}" data-act="snk-def-preview" data-arg="${f.key}">${esc(f.label)}</button>`,
+        )
+        .join("")}</div>
+      <p class="muted small snk-note">Kachel und Kreis zeigen das Bild klein unten rechts, Punkt nur Aufnahme und Zeit. Aufgenommen wird, solange die App offen und der Bildschirm an ist.</p>
     </section>
   </section>`;
 }
@@ -330,6 +337,10 @@ export const sensorikActions = (rerender) => ({
   "snk-def-format": async (el) => {
     saveStore(K().withDefaults(store(), { format: el.dataset.arg }));
     await restartCamFormat(el.dataset.key, el.dataset.arg);
+    rerender();
+  },
+  "snk-def-preview": (el) => {
+    saveStore(K().withDefaults(store(), { preview: el.dataset.arg }));
     rerender();
   },
   "snk-sensor-on": () => {

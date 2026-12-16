@@ -23,7 +23,8 @@ import * as P from "./pcdb.js";
 import { openTabsOf } from "./openitems.js";
 import { startOpenJump } from "./openjump.js";
 import { hydraChange, viewWaterReview } from "./waterreview.js";
-import { afterRenderSensorik, sensorikActions, sensorikChange, sensorikInput } from "./sensorik.js";
+import { afterRenderSensorik, sensorikChange, sensorikInput } from "./sensorik.js";
+import { stopRecordingIfLeft } from "./videorec.js";
 import { setNutritionMarks, diaryCaffeineChange, diaryChange, diaryInput, initDiary, initTimelineDrag, timelineChange, today as todayIso, viewDiary, viewFastEntry, viewNutritionHistory, viewSuppIntake } from "./diary.js";
 import * as FT from "./fastdata.js";
 import * as SP from "./supplements.js";
@@ -206,6 +207,8 @@ function renderApp() {
   renderRest();
   // Sensorik (1.334.0): laufende Kamera-Vorschau an das neue Video hängen, sonst beenden
   afterRenderSensorik();
+  // Videoaufnahme (1.335.0): Übung nicht mehr im laufenden Training → Aufnahme beenden
+  stopRecordingIfLeft(S.active);
 }
 setRender(renderApp);
 startOpenJump();

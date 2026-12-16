@@ -60,6 +60,7 @@ import { quickGo, renderNav, rerenderKeepScroll, setMenu } from "./navshell.js";
 import { adjustRest, restHooks, startRest, stopRest, wakeLock } from "./resttimer.js";
 import { mountInfo, sensorOn, sensorState, startSensor, stopSensor } from "./repsensor.js";
 import { sensitivityOf, sensorikActions, setOnSensitivity } from "./sensorik.js";
+import { videoActions } from "./videorec.js";
 import { accountName, createAccount, switchAccount } from "./accounts.js";
 import { addExercise, applyDivisionWeights, exComplete, findSet, findWe, focusExId, isOpen, pcWorkout, planDayMatchOf, setFocus, startWorkout } from "./workoutview.js";
 import { backupActions, exportAccount, markSent, sendFile, transferRowActions } from "./transferview.js";
@@ -67,6 +68,8 @@ import { backupActions, exportAccount, markSent, sendFile, transferRowActions } 
 export const actions = {
   // Sensorik je Übung und Vorgaben (1.334.0)
   ...sensorikActions(() => rerenderKeepScroll()),
+  // Videoaufnahme der Übung (1.335.0)
+  ...videoActions((id) => findWe(id), () => rerenderKeepScroll()),
   ...backupActions,
   ...transferRowActions,
   ...alcoholActions,

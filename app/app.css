@@ -5535,3 +5535,28 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .snk-cam__video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .snk-cam__empty { font-size: .8rem; color: var(--muted); text-align: center; padding: 8px; }
 #set-sensorik .snk-live, #set-sensorik .snk-cam { margin-top: 2px; }
+
+/* Videoaufnahme im Training (1.335.0): kleines Vorschaubild unten rechts – Kachel, Kreis oder Punkt */
+.vrec-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 12px 8px; }
+.chip--video { color: var(--danger); border-color: var(--danger); }
+.chip--video.on { background: var(--danger); color: #fff; }
+.vrec { position: fixed; right: 10px; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); z-index: 60; overflow: hidden; background: #000; box-shadow: 0 4px 14px rgba(15, 27, 45, .28); }
+.vrec[hidden] { display: none; }
+.vrec__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vrec__bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 4px; padding: 2px 4px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vrec__dot { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; flex: none; animation: vrec-blink 1.2s infinite; }
+.vrec__time { flex: 1; min-width: 0; font-weight: 700; }
+.vrec__stop { min-width: 28px; min-height: 28px; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .2); color: #fff; font-size: 12px; }
+@keyframes vrec-blink { 50% { opacity: .25; } }
+.vrec--tile.vrec--portrait { width: 90px; height: 120px; border-radius: 12px; }
+.vrec--tile.vrec--landscape { width: 128px; height: 96px; border-radius: 12px; }
+.vrec--circle { width: 92px; height: 92px; border-radius: 50%; }
+.vrec--circle .vrec__bar { justify-content: center; padding-bottom: 6px; background: linear-gradient(transparent, rgba(0, 0, 0, .65)); }
+.vrec--circle .vrec__time { flex: none; }
+.vrec--circle .vrec__stop { min-width: 24px; min-height: 24px; }
+.vrec--dot { border-radius: 999px; background: rgba(15, 27, 45, .88); }
+.vrec--dot .vrec__bar { position: static; padding: 4px 6px 4px 10px; background: transparent; gap: 6px; font-size: 12px; }
+.vrec--done { display: grid; gap: 6px; padding: 10px; border-radius: 14px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); max-width: min(320px, calc(100vw - 20px)); }
+.vrec__done { display: grid; min-width: 0; }
+.vrec__done .small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vrec__actions { display: flex; gap: 6px; }

@@ -4177,6 +4177,11 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.335.0 (16.12.2026): Videoaufnahme im Training (wie PC 1.0.397)
+
+- Ist für eine Übung die Kamera an (Reiter „Sensorik“), steht in der Übung „● Video“ (`videorec.js`). Während der Aufnahme kleines Vorschaubild unten rechts: Kachel, Kreis oder Punkt (Settings → Sensorik, `sensorik.defaults.preview`). MediaRecorder (MP4 bevorzugt, sonst WebM), Bildschirm bleibt an.
+- Nach dem Beenden: „Sichern“ (Teilen-Menü, z. B. „Video sichern“ in Fotos; sonst Herunterladen) oder „Verwerfen“. Übung aus dem Training entfernt oder Training beendet → Aufnahme endet.
+
 ## Version 1.334.0 (16.12.2026): Sensorik (wie PC 1.0.396, Entwurf A)
 
 - Reiter „Sensorik“ in der Übung (Symbol nach Vorlage des Nutzers, `sensorik.js`): oben der Bewegungssensor (Messort, Schieberegler Empfindlichkeit Grob–Fein in 5 Stufen, Live-Test, unilateral erste Seite), Trennstrich, darunter die Kamera (an/aus, Hochkant oder Querformat, Live-Vorschau). Werte je Übung in `S.prefs.sensorik`, sonst die Vorgaben.

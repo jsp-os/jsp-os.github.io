@@ -80112,12 +80112,19 @@ var sensorik_exports = {};
 __export(sensorik_exports, {
   CAMERA_FORMATS: () => CAMERA_FORMATS,
   DEFAULT_SENSORIK: () => DEFAULT_SENSORIK,
+  PREVIEW_STYLES: () => PREVIEW_STYLES,
+  RECORDING_TYPES: () => RECORDING_TYPES,
   SENSORIK_SETTING: () => SENSORIK_SETTING,
   cameraAspect: () => cameraAspect,
   cameraConstraints: () => cameraConstraints,
   cameraFormatLabel: () => cameraFormatLabel,
   isCameraFormat: () => isCameraFormat,
+  isPreviewStyle: () => isPreviewStyle,
   parseSensorik: () => parseSensorik,
+  recordingClock: () => recordingClock,
+  recordingExt: () => recordingExt,
+  recordingName: () => recordingName,
+  recordingType: () => recordingType,
   resolveSensorik: () => resolveSensorik,
   serializeSensorik: () => serializeSensorik,
   withDefaults: () => withDefaults,
@@ -80129,10 +80136,17 @@ var CAMERA_FORMATS = [
   { key: "landscape", label: "Querformat" }
 ];
 var isCameraFormat = (v) => v === "portrait" || v === "landscape";
+var PREVIEW_STYLES = [
+  { key: "tile", label: "Kachel" },
+  { key: "circle", label: "Kreis" },
+  { key: "dot", label: "Punkt" }
+];
+var isPreviewStyle = (v) => v === "tile" || v === "circle" || v === "dot";
 var DEFAULT_SENSORIK = {
   sensitivity: DEFAULT_SENSITIVITY,
   camera: false,
-  format: "portrait"
+  format: "portrait",
+  preview: "tile"
 };
 var MAX_EXERCISES = 2e3;
 function cleanExercise(v) {
@@ -80159,7 +80173,8 @@ function parseSensorik(raw) {
   const defaults = {
     sensitivity: sensitivityLevel(d.sensitivity),
     camera: typeof d.camera === "boolean" ? d.camera : DEFAULT_SENSORIK.camera,
-    format: isCameraFormat(d.format) ? d.format : DEFAULT_SENSORIK.format
+    format: isCameraFormat(d.format) ? d.format : DEFAULT_SENSORIK.format,
+    preview: isPreviewStyle(d.preview) ? d.preview : DEFAULT_SENSORIK.preview
   };
   const exercises = {};
   const ex = o.exercises && typeof o.exercises === "object" ? o.exercises : {};
@@ -80198,6 +80213,31 @@ function cameraConstraints(f) {
   return f === "portrait" ? { width: 720, height: 960 } : { width: 960, height: 720 };
 }
 var cameraFormatLabel = (f) => CAMERA_FORMATS.find((x) => x.key === f)?.label ?? "Hochkant";
+var RECORDING_TYPES = [
+  "video/mp4;codecs=avc1",
+  "video/mp4",
+  "video/webm;codecs=vp9",
+  "video/webm;codecs=vp8",
+  "video/webm"
+];
+function recordingType(isSupported) {
+  return RECORDING_TYPES.find((t) => isSupported(t)) ?? "";
+}
+var recordingExt = (mime) => /mp4|quicktime/i.test(mime) ? "mp4" : "webm";
+function recordingName(start, exerciseName, mime) {
+  const p = (n3) => String(n3).padStart(2, "0");
+  const date = `${start.getFullYear()}-${p(start.getMonth() + 1)}-${p(start.getDate())}`;
+  const time2 = `${p(start.getHours())}${p(start.getMinutes())}${p(start.getSeconds())}`;
+  const clean2 = exerciseName.replace(/[^\p{L}\p{N}_]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "") || "Training";
+  return { date, time: time2, fileName: `${date}_${time2}_${clean2}.${recordingExt(mime)}` };
+}
+function recordingClock(ms) {
+  const s = Math.max(0, Math.floor(ms / 1e3));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor(s % 3600 / 60);
+  const sec2 = String(s % 60).padStart(2, "0");
+  return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${sec2}` : `${m}:${sec2}`;
+}
 
 // src/domain/mobilityPrograms.ts
 var mobilityPrograms_exports = {};

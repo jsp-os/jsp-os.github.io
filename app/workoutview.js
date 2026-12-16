@@ -5,6 +5,13 @@ import { focusInfo, machineNamesOf } from "./focusinfo.js";
 import * as PDOM from "./pcdomain.js";
 import { barsHtml, mountInfo, moveText, sensorOn, sensorState, sensorSubText } from "./repsensor.js";
 import { exercisePanelHtml, SENSORIK_ICON, sensorikOf } from "./sensorik.js";
+import { videoButtonHtml } from "./videorec.js";
+
+/** Videoaufnahme der Übung (1.335.0): Knopf nur mit eingeschalteter Kamera (Reiter „Sensorik“). */
+function videoLineHtml(we, name) {
+  const b = videoButtonHtml(we, name);
+  return b ? `<div class="vrec-line">${b}</div>` : "";
+}
 import { buildDb, today as todayIso } from "./diary.js";
 import { trainingHintsHtml } from "./trainingadvice.js";
 import * as MI from "./machineimages.js";
@@ -422,6 +429,7 @@ export function exerciseCard(we, i, exs, machines) {
     ${bestText(we, best, last, cardio)}
     ${cardio || mobility ? "" : suggestionHtml(we, last, ex)}
     ${exTabsHtml(we, ex, st, cardio)}
+    ${cardio || mobility ? "" : videoLineHtml(we, name)}
     ${cardio || mobility ? "" : sensorWaitHtml(we)}
     <div class="set-head${cardio ? " cardio" : ""}${weighted ? " kg" : ""}"><span>#</span>${cardio ? `<span>Minuten</span><span>km</span>${weighted ? "<span>kg</span>" : ""}` : mobility ? "<span>Halten</span><span>Wdh.</span><span>Dehnung</span>" : "<span>kg</span><span>Wdh.</span><span>RPE</span>"}<span>✓</span></div>
     ${cardio ? rpeInfoHtml() : ""}
