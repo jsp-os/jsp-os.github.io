@@ -231,6 +231,8 @@ export function emptyForm() {
     barcode: "",
     notes: "",
     category: "",
+    // Schalter „zählt als Getränk“ (1.330.0, wie PC 1.0.392): auto | yes | no
+    drink: "auto",
   };
 }
 
@@ -288,8 +290,12 @@ export function foodToForm(food, barcode = "") {
     barcode,
     notes: food.notes ?? "",
     category: food.category ?? "",
+    drink: food.is_drink === 1 || food.is_drink === true ? "yes" : food.is_drink === 0 || food.is_drink === false ? "no" : "auto",
   };
 }
+
+/** Schalter „zählt als Getränk“ → Spalte `is_drink` (1 / 0 / null = automatisch). */
+export const drinkColumn = (choice) => (choice === "yes" ? 1 : choice === "no" ? 0 : null);
 
 /**
  * Formular prüfen (Regeln wie die Datenbank) → Werte für eine food-Zeile.
@@ -376,6 +382,8 @@ export function checkForm(f) {
       aminos: aminosText(aminos),
       notes: notes || null,
       ...(category ? { category } : {}),
+      // nur mit Wahl: ältere PC-Stände kennen die Spalte nicht (fit)
+      ...(drinkColumn(f.drink) !== null ? { is_drink: drinkColumn(f.drink) } : {}),
     },
   };
 }
@@ -398,6 +406,8 @@ export function saveFood(catalog, local, form, { uuid, now = new Date() }) {
     ...checked.values,
     // Rubrik gelöscht: leer machen (sonst bleibt die Spalte weg, für ältere PC-Stände)
     ...(!checked.values.category && existing?.category ? { category: null } : {}),
+    // „zählt als Getränk“ wieder automatisch: Wahl zurücknehmen
+    ...(checked.values.is_drink === undefined && existing?.is_drink !== null && existing?.is_drink !== undefined ? { is_drink: null } : {}),
     // beim Bearbeiten bleibt „archiviert“ erhalten (1.147.0)
     archived: form.id && existing?.archived ? 1 : 0,
     created_at: existing?.created_at ?? iso,

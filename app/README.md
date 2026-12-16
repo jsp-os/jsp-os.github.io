@@ -4177,6 +4177,15 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.330.0 (16.12.2026): Getränke unter Nutrition zählen zum Wasserhaushalt (wie PC 1.0.392)
+
+- Milch, Haferdrink, Mandeldrink, Saft … zählen mit ihrem Wasser zum Trinkziel. Ohne Wasserangabe schätzt die App das Wasser aus den Nährwerten.
+- Beim Lebensmittel: „Zählt als Getränk“ (Automatisch / Ja / Nein). Ein Kaffee-Getränk, das schon über Koffein zum Wasser zählt, zählt nicht doppelt.
+- Wasser-Karte zeigt „Aus Nutrition: …“, der Tagesverlauf zeigt die Getränke in der Wasser-Spalte.
+- Health → Mikrobiom steht auch unter Erfassen: Verdauungstagebuch, „Neu ausprobieren“ und die Zusammensetzung des Scores.
+- Erfassen | Auswerten oben auf den Seiten gibt es am Handy schon; am PC kommt der Knopf „Zur Auswertung“ / „Zum Erfassen“ dazu.
+- Menü: „Erfassen“ hat ein eigenes Symbol (Notizbuch mit Stift), Nutrition steht dort zuerst.
+
 ## Version 1.329.0 (16.12.2026): Sechs Mobility-Magazine (wie PC 1.0.391)
 
 - iCoach.me → Magazin, Kategorie Training: „Gelenke verschrauben“ (`gelenke-verschrauben`, 11 Seiten), „Die Bewegungs-Hierarchie“ (`bewegungshierarchie`, 10), „Die tiefe Hocke“ (`tiefe-hocke`, 11), „Überkopf frei“ (`ueberkopf-frei`, 11), „Sitzen ohne Schaden“ (`sitzen-ohne-schaden`, 10), „Der Werkzeugkasten“ (`werkzeugkasten`, 12). Titelbilder unter `icoach/magazin/<id>.jpg`, PDFs auf der Website unter `media/icoach/magazin/<id>.pdf`.

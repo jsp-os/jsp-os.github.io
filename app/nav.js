@@ -68,7 +68,7 @@ export const SECTIONS = [
  */
 export const NAV_GROUPS = [
   { id: "today", label: "Heute", sections: ["overview", "checklists"] },
-  { id: "capture", label: "Erfassen", sections: ["training", "nutrition", "sleep", "recovery", "body", "health", "superhuman"] },
+  { id: "capture", label: "Erfassen", sections: ["nutrition", "training", "sleep", "recovery", "body", "health", "superhuman"] },
   { id: "analyze", label: "Auswerten", sections: ["insights"] },
   { id: "learn", label: "Wissen", sections: ["icoach"] },
 ];

@@ -10,6 +10,7 @@ import * as AL from "./alcoholdata.js";
 import * as PS from "./pcsettings.js";
 import { mealDay } from "./pcdb.js";
 import { buildDb, today } from "./diary.js";
+import { pageView } from "./primemode.js";
 
 let X = null; // { S, esc, toast, store, uuid, rerender, confirmTwice }
 export function initMicrobiome(ctx) {
@@ -314,6 +315,12 @@ export function microbiomeTabHtml() {
   if (!S.gutFiles && entries.some((e) => e.fileName)) void loadGutFiles().then(() => X.rerender());
   const week = M().gutWeek(days, entries, v.date, spice);
   const previous = M().gutWeek(days, entries, D.addDaysIso(v.date, -7), spice);
+  // Erfassen (1.330.0, wie PC 1.0.392): Verdauungstagebuch, „Neu ausprobieren“, Zusammensetzung des Scores
+  if (pageView() === "entry") {
+    return `${diaryCardHtml(entries, v.date)}
+    ${tryCardHtml(week)}
+    ${tableCardHtml(week, spice)}`;
+  }
   return `${scoreCardHtml(week, previous, v.date)}
     ${todayCardHtml(week.today)}
     ${plantsCardHtml(week)}

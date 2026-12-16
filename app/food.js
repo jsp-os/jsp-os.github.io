@@ -364,6 +364,9 @@ function formCard() {
       <p class="field-warn small wide" id="ff-dup" ${dupHint() ? "" : "hidden"}>${esc(dupHint())}</p>
       <div class="field"><label for="ff-basis">Werte je</label>
         <select id="ff-basis" data-ff="basis"><option value="g" ${f.basis === "g" ? "selected" : ""}>100 g</option><option value="ml" ${f.basis === "ml" ? "selected" : ""}>100 ml</option></select></div>
+      <div class="field"><label for="ff-drink">Zählt als Getränk</label>
+        <select id="ff-drink" data-ff="drink">${[["auto", `Automatisch (${autoDrinkOfForm(f) ? "ja" : "nein"})`], ["yes", "Ja"], ["no", "Nein"]].map(([v, l]) => `<option value="${v}" ${(f.drink ?? "auto") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
+        <p class="muted small">Getränke zählen mit ihrem Wasser zum Trinkziel (ohne Wasserangabe geschätzt aus den Nährwerten).</p></div>
       ${L.LABEL_KEYS.map((k) => field(`v.${k}`, L.LABEL_NAMES[k] + hint(k), f.values[k], { unit: k === "energyKcal" ? "kcal" : "g" })).join("")}
       ${field("portionName", "Portion (optional)", f.portionName, { mode: "text" })}
       ${field("portionAmount", "Menge der Portion", f.portionAmount, { unit: f.basis })}
@@ -401,6 +404,24 @@ function formCard() {
 }
 
 /** Richtwert fürs Koffein typischer Getränke (1.126.0, wie PC 1.0.201) – nur auf Klick übernommen. */
+/** Was die App ohne Wahl entscheiden würde (Schalter „zählt als Getränk“, wie PC 1.0.392). */
+function autoDrinkOfForm(f) {
+  const v = (x) => {
+    const n = N.parseNum(x ?? "");
+    return n === null || Number.isNaN(n) ? null : n;
+  };
+  return D.drinkWater.autoDrink({
+    name: f.name ?? "",
+    basisUnit: f.basis,
+    proteinG: v(f.values?.proteinG) ?? 0,
+    fatG: v(f.values?.fatG) ?? 0,
+    carbsG: v(f.values?.carbsG) ?? 0,
+    fiberG: v(f.values?.fiberG),
+    saltG: v(f.values?.saltG),
+    waterG: v(f.details?.waterG),
+  });
+}
+
 function caffeineTipHtml(f) {
   const tip = (f.caffeineMg ?? "").trim() === "" ? D.foodCaffeine.caffeineHint(f.name, f.basis) : null;
   if (!tip) return "Zählt im Tagesverlauf in der Spalte „Koffein“ – auch als Zutat einer Mahlzeit.";
@@ -1522,6 +1543,6 @@ export function foodChange(el) {
     return true;
   }
   if (el.dataset.qm === "on" || el.dataset.qm === "food") return foodInput(el);
-  if (el.dataset.ff === "basis" || el.dataset.ft || el.dataset.fd || el.dataset.du !== undefined) return foodInput(el);
+  if (el.dataset.ff === "basis" || el.dataset.ff === "drink" || el.dataset.ft || el.dataset.fd || el.dataset.du !== undefined) return foodInput(el);
   return false;
 }

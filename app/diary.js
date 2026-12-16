@@ -403,12 +403,12 @@ export function waterCard(db, date, goal, food = null) {
     ${
       hasFood
         ? `<div class="water-card__food"><p class="small">Aus Lebensmitteln: <strong>${esc(D.formatLiters(food.ml))}</strong> · Getränke ${esc(D.formatLiters(day.totalMl))} + Lebensmittel ${esc(D.formatLiters(food.ml))} = <strong>${esc(D.formatLiters(day.totalMl + food.ml))}</strong>${foodInGoal && goalL !== null ? " (zählt zum Trinkziel)" : ""}</p>
-          ${food.missing.length ? `<p class="muted small">Ohne Wasserangabe (zählt nicht mit): ${esc(food.missing.slice(0, 4).join(", "))}${food.missing.length > 4 ? ` und ${food.missing.length - 4} weitere` : ""}</p>` : ""}
+          ${food.missing.length ? `<p class="muted small">Geschätzt aus den Nährwerten: ${esc(food.missing.slice(0, 4).join(", "))}${food.missing.length > 4 ? ` und ${food.missing.length - 4} weitere` : ""}</p>` : ""}
           <label class="check-row"><input type="checkbox" data-act="water-food-goal" ${foodInGoal ? "checked" : ""}> Wasser aus Lebensmitteln zum Trinkziel zählen</label>
           <p class="muted small card__note">Die DGE-Empfehlung von etwa 1,5 l gilt für Getränke; rund 0,9 l kommen zusätzlich über das Essen. Deshalb ist der Schalter anfangs aus (gilt für dieses Handy).</p></div>`
         : ""
     }
-    <p class="card__note card__note--keep">Tippen auf ein leeres Glas trägt es als getrunken ein, Tippen auf ein volles Glas nimmt es wieder heraus.</p>
+    <p class="card__note card__note--keep">Tippen auf ein leeres Glas trägt es als getrunken ein, Tippen auf ein volles Glas nimmt es wieder heraus. Getränke unter Nutrition (Milch, Haferdrink, Saft …) zählen mit ihrem Wasser zum Trinkziel; ob ein Lebensmittel als Getränk zählt, stellst du beim Lebensmittel ein.</p>
 `;
   return `<section class="card card--nutrition water-card" id="water-card"><div class="card__head"><h3>Wasserhaushalt</h3>
       <span class="card__meta">${goalL !== null ? `Ziel ${esc(D.formatLiters(goalL * 1000))}${sweatMl > 0 && baseGoalL !== null ? ` (${esc(D.formatLiters(baseGoalL * 1000))} + ${esc(D.formatLiters(sweatMl))} Sauna)` : ""}` : `<button class="linkbtn" data-act="goals-open">Trinkziel festlegen</button>`}</span></div>
@@ -419,6 +419,7 @@ export function waterCard(db, date, goal, food = null) {
         <select data-diary="glass">${D.GLASS_SIZES_ML.map((ml) => `<option value="${ml}" ${ml === day.glassMl ? "selected" : ""}>${esc(D.formatLiters(ml))}</option>`).join("")}</select></label>
     </div>
     ${percent !== null ? `<div class="water-card__bar" role="progressbar" aria-label="Trinkziel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div>` : ""}
+    ${(day.foodDrinks ?? []).length ? `<p class="muted small water-card__food-drinks">Aus Nutrition: ${esc(day.foodDrinks.map(D.foodDrinkLine).join(", "))}</p>` : ""}
     <ul class="water-glasses" aria-label="Gläser des Tages">${glasses
       .map(
         (g) => `<li><button type="button" class="water-glass ${g.filled ? "is-filled" : ""} ${g.next ? "is-next" : ""}" data-act="water-glass" data-arg="${g.index}"
@@ -642,7 +643,8 @@ export async function quickAdd(key, items, label) {
 
 /** BLS-Einträge der Lebensmittel als `BlsFood` (wie am PC `bls_food`); `b` = geladener BLS oder null */
 export function blsEntries(db, items, b = ensureBls()) {
-  const foods = new Map([...db.foods.values()].map((f) => [f.id, { name: f.name, brand: f.brand, notes: f.notes }]));
+  // isDrink (1.330.0): Getränke zählen im Wasserhaushalt, nicht beim Wasser aus Lebensmitteln
+  const foods = new Map([...db.foods.values()].map((f) => [f.id, { name: f.name, brand: f.brand, notes: f.notes, isDrink: P.drinkFoodOf(f).isDrink }]));
   const bls = new Map();
   if (b) {
     for (const it of items) {

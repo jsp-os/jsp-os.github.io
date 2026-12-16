@@ -515,6 +515,12 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
     const minute = ax(d.time);
     if (minute !== null) icons.water.push({ key: `drink:${d.id}`, kind: "drink", drink: true, id: d.id, label: d.label, ml: d.amountMl, minute, time: d.time, text: `${d.label} · ${d.amountMl} ml Wasser aus Koffein-Getränk` });
   }
+  // Getränke aus Nutrition (1.330.0, wie PC 1.0.392): Wasser zur Uhrzeit der Mahlzeit; Bearbeiten öffnet die Mahlzeit,
+  // verschoben wird mit der Mahlzeit (`id` = Mahlzeit~Eintrag)
+  for (const d of wday.foodDrinks ?? []) {
+    const minute = ax(d.time);
+    if (minute !== null) icons.water.push({ key: `fooddrink:${d.id}`, kind: "mealdrink", drink: true, id: `${d.mealId}~${d.id}`, label: d.label, ml: d.amountMl, minute, time: d.time, text: `${d.label} · ${d.amountMl} ml Wasser` });
+  }
   // Trainings (1.107.0)
   let bars = [];
   let tr = null;
@@ -1507,6 +1513,7 @@ async function swipeEdit(kind, id) {
     timelineActions["mtl-open"]({ dataset: { arg: slot ? (slot.ref.name ? N.extraKey(slot.ref.name) : slot.ref.mealType) : id } });
   }
   else if (kind === "planned") timelineActions["mtl-plan-add"](fake);
+  else if (kind === "mealdrink") return swipeEdit("meal", String(id).split("~")[0]);
   else if (kind === "caffeine" || kind === "drink") {
     diaryCaffeineActions["dcf-edit"](fake);
     requestAnimationFrame(() => document.getElementById("dcf-drink")?.scrollIntoView({ block: "center" }));
@@ -1521,6 +1528,8 @@ async function swipeEdit(kind, id) {
 /** Nach Wischen nach links: Rückfrage im Tagesverlauf. */
 function askDelete(kind, id, label) {
   const S = X.S;
+  // Getränk aus Nutrition: Löschen nur in der Mahlzeit
+  if (kind === "mealdrink") return;
   let note = "";
   if (kind === "meal") note = "Entfernt die ganze Mahlzeit – auch wenn sie schon am PC ist (sie wird dort beim nächsten Senden gelöscht).";
   S.mtlAsk = { date: S.diaryDate ?? today(), kind, id, label, note };

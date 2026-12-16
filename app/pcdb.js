@@ -615,13 +615,45 @@ export function waterDay(db, date) {
     .filter((c) => c.date === date && c.in_water && c.ml !== null && c.ml !== undefined)
     .sort((a, b) => cmp(a.time, b.time) || cmp(a.created_at, b.created_at))
     .map((c) => ({ id: c.id, label: c.label, amountMl: rround(c.ml), time: c.time }));
+  const foodDrinks = foodDrinksOn(db, date, drinks);
   return {
     date,
     glassMl: glassMl(db),
     glasses,
     drinks,
-    totalMl: glasses.reduce((s, g) => s + g.amountMl, 0) + drinks.reduce((s, d) => s + d.amountMl, 0),
+    foodDrinks,
+    totalMl:
+      glasses.reduce((s, g) => s + g.amountMl, 0) +
+      drinks.reduce((s, d) => s + d.amountMl, 0) +
+      foodDrinks.reduce((s, d) => s + d.amountMl, 0),
   };
+}
+
+/** Lebensmittel-Zeile → Werte für die Getränke-Regeln (`drinkWater`, wie `water::DrinkFood`). */
+export function drinkFoodOf(f) {
+  return {
+    name: f.name,
+    basisUnit: f.basis_unit,
+    proteinG: f.protein_g ?? 0,
+    fatG: f.fat_g ?? 0,
+    carbsG: f.carbs_g ?? 0,
+    fiberG: f.fiber_g ?? null,
+    saltG: f.salt_g ?? null,
+    waterG: f.water_g ?? null,
+    isDrink: f.is_drink === 1 || f.is_drink === true ? true : f.is_drink === 0 || f.is_drink === false ? false : null,
+  };
+}
+
+/** Getränke aus Nutrition eines Tages wie `water::food_drinks` (Handy 1.330.0, PC 1.0.392). */
+function foodDrinksOn(db, date, caffeineDrinks) {
+  const meals = [...(db.mealsByDate.get(date) ?? [])].sort((a, b) => cmp(a.created_at, b.created_at) || cmp(a.id, b.id));
+  const items = meals.flatMap((m) =>
+    [...(db.itemsByMeal.get(m.id) ?? [])]
+      .filter((it) => db.foods.has(it.food_id))
+      .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+      .map((it) => ({ id: it.id, mealId: m.id, time: m.time ?? null, amount: it.amount, food: drinkFoodOf(db.foods.get(it.food_id)) })),
+  );
+  return D.drinkWater.foodDrinks(items, caffeineDrinks);
 }
 
 // ------------------------------------------------------------------ Körperwerte, Schritte (body.rs, neat.rs)
