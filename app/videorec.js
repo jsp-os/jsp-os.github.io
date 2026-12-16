@@ -58,7 +58,7 @@ function paintFloat() {
     el.className = `vrec vrec--${style} vrec--${rec.format}`;
     const clock = K().recordingClock(Date.now() - rec.start.getTime());
     if (!el.querySelector("video") && style !== "dot") {
-      el.innerHTML = `<video class="vrec__video" playsinline muted autoplay></video><span class="vrec__bar"><i class="vrec__dot" aria-hidden="true"></i><b class="vrec__time">${clock}</b><button type="button" class="vrec__stop" data-vrec="stop" aria-label="Aufnahme beenden">■</button></span>`;
+      el.innerHTML = `<video class="vrec__video${rec.facing === "user" ? " is-mirror" : ""}" playsinline muted autoplay></video><span class="vrec__bar"><i class="vrec__dot" aria-hidden="true"></i><b class="vrec__time">${clock}</b><button type="button" class="vrec__stop" data-vrec="stop" aria-label="Aufnahme beenden">■</button></span>`;
       const v = el.querySelector("video");
       v.srcObject = rec.stream;
       void v.play?.().catch(() => {});
@@ -92,14 +92,10 @@ export async function startRecording(we, exName, rerender) {
     toast("Videoaufnahme ist in diesem Browser nicht möglich.", true);
     return;
   }
-  const format = sensorikOf(we.exerciseId).format;
-  const size = K().cameraConstraints(format);
+  const { format, facing } = sensorikOf(we.exerciseId);
   let stream;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: { facingMode: { ideal: "environment" }, width: { ideal: size.width }, height: { ideal: size.height } },
-    });
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: K().videoConstraints(format, facing) });
   } catch (err) {
     toast(err?.name === "NotAllowedError" ? "Der Zugriff auf die Kamera wurde nicht erlaubt." : "Die Kamera lässt sich nicht starten.", true);
     return;
@@ -117,7 +113,7 @@ export async function startRecording(we, exName, rerender) {
   recorder.ondataavailable = (e) => {
     if (e.data && e.data.size > 0) chunks.push(e.data);
   };
-  rec = { weId: we.id, exName, stream, recorder, chunks, start: new Date(), format, mime: recorder.mimeType || mime };
+  rec = { weId: we.id, exName, stream, recorder, chunks, start: new Date(), format, facing, mime: recorder.mimeType || mime };
   recorder.start(1000);
   void wakeLock(true);
   window.clearInterval(tick);

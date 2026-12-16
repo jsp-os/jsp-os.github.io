@@ -5575,3 +5575,5 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .vana__bar { flex: 1; max-width: 20px; border-radius: 2px 2px 0 0; background: var(--blue); }
 .vana__note { margin: 0; }
 .vana__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Frontkamera gespiegelt (nur Vorschau, 1.337.0) */
+.snk-cam__video.is-mirror, .vrec__video.is-mirror { transform: scaleX(-1); }

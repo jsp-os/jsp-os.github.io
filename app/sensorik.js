@@ -129,13 +129,23 @@ let cam = null;
 
 export const camPreviewOn = (key) => cam !== null && cam.key === key;
 
-function camHtml(key, format) {
+function camHtml(key, format, facing) {
   const on = camPreviewOn(key);
+  // Frontkamera gespiegelt wie ein Spiegel (nur die Vorschau, die Aufnahme bleibt richtig herum)
   return `<div class="snk-cam snk-cam--${on ? format : "off"}">
-      <video id="snk-video-${key}" class="snk-cam__video" playsinline muted autoplay${on ? "" : " hidden"}></video>
-      ${on ? "" : `<span class="snk-cam__empty">${esc(K().cameraFormatLabel(format))} · Vorschau aus</span>`}
+      <video id="snk-video-${key}" class="snk-cam__video${facing === "user" ? " is-mirror" : ""}" playsinline muted autoplay${on ? "" : " hidden"}></video>
+      ${on ? "" : `<span class="snk-cam__empty">${esc(K().cameraFacingLabel(facing))} · ${esc(K().cameraFormatLabel(format))} · Vorschau aus</span>`}
     </div>
-    <button type="button" class="btn sm${on ? " primary" : ""}" data-act="snk-cam" data-arg="${key}" data-format="${format}">${on ? "Vorschau beenden" : "Live-Vorschau"}</button>`;
+    <button type="button" class="btn sm${on ? " primary" : ""}" data-act="snk-cam" data-arg="${key}" data-format="${format}" data-facing="${facing}">${on ? "Vorschau beenden" : "Live-Vorschau"}</button>`;
+}
+
+/** Wahl Rück- oder Frontkamera (1.337.0). */
+function facingChips(value, act, extra) {
+  return `<div class="snk-formats" role="radiogroup" aria-label="Kamera">${K()
+    .CAMERA_FACINGS.map(
+      (f) => `<button type="button" class="chip${f.key === value ? " on" : ""}" role="radio" aria-checked="${f.key === value}" data-act="${act}" ${extra} data-arg="${f.key}">${esc(f.label)}</button>`,
+    )
+    .join("")}</div>`;
 }
 
 export function stopCam() {
@@ -144,19 +154,15 @@ export function stopCam() {
   cam = null;
 }
 
-async function startCam(key, format) {
+async function startCam(key, format, facing = "environment") {
   stopCam();
   if (!navigator.mediaDevices?.getUserMedia) {
     toast("Die Kamera ist in diesem Browser nicht verfügbar.", true);
     return;
   }
-  const size = K().cameraConstraints(format);
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: { facingMode: { ideal: "environment" }, width: { ideal: size.width }, height: { ideal: size.height } },
-    });
-    cam = { key, format, stream };
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: K().videoConstraints(format, facing) });
+    cam = { key, format, facing, stream };
   } catch (err) {
     toast(err?.name === "NotAllowedError" ? "Der Zugriff auf die Kamera wurde nicht erlaubt." : "Die Kamera lässt sich nicht starten.", true);
     cam = null;
@@ -172,6 +178,7 @@ export function afterRenderSensorik() {
     const v = document.getElementById(`snk-video-${cam.key}`);
     if (!v) stopCam();
     else if (v.srcObject !== cam.stream) {
+      v.classList.toggle("is-mirror", cam.facing === "user");
       v.srcObject = cam.stream;
       v.hidden = false;
       void v.play?.().catch(() => {});
@@ -213,8 +220,9 @@ export function exercisePanelHtml(we, mount, mountHtml, sensorEnabled, afterHtml
           )
           .join("")}</div>
       </div>
-      <p class="muted small snk-note">${r.camera ? "Kamera für diese Übung eingeschaltet." : "Kamera für diese Übung ausgeschaltet."} ${r.own.camera || r.own.format ? "Gilt für diese Übung." : "Vorgabe aus Settings → Sensorik."}</p>
-      ${camHtml(key, r.format)}
+      ${facingChips(r.facing, "snk-facing", `data-ex="${esc(we.exerciseId)}" data-key="${key}"`)}
+      <p class="muted small snk-note">${r.camera ? "Kamera für diese Übung eingeschaltet." : "Kamera für diese Übung ausgeschaltet."} ${r.own.camera || r.own.format || r.own.facing ? "Gilt für diese Übung." : "Vorgabe aus Settings → Sensorik."}</p>
+      ${camHtml(key, r.format, r.facing)}
     </section>`;
 }
 
@@ -240,7 +248,9 @@ export function sensorikSettingsCard() {
           (f) => `<button type="button" class="chip${f.key === d.format ? " on" : ""}" role="radio" aria-checked="${f.key === d.format}" data-act="snk-def-format" data-key="def" data-arg="${f.key}">${esc(f.label)}</button>`,
         )
         .join("")}</div>
-      ${camHtml("def", d.format)}
+      <p class="snk-sub">Front- oder Rückkamera</p>
+      ${facingChips(d.facing, "snk-def-facing", 'data-key="def"')}
+      ${camHtml("def", d.format, d.facing)}
       <p class="snk-sub">Vorschau während der Aufnahme</p>
       <div class="snk-formats" role="radiogroup" aria-label="Vorschau während der Aufnahme">${K()
         .PREVIEW_STYLES.map(
@@ -320,7 +330,7 @@ export const sensorikActions = (rerender) => ({
   "snk-cam": async (el) => {
     const key = el.dataset.arg;
     if (camPreviewOn(key)) stopCam();
-    else await startCam(key, el.dataset.format);
+    else await startCam(key, el.dataset.format, el.dataset.facing);
     rerender();
   },
   "snk-camera": (el) => {
@@ -339,6 +349,17 @@ export const sensorikActions = (rerender) => ({
     await restartCamFormat(el.dataset.key, el.dataset.arg);
     rerender();
   },
+  // Front- oder Rückkamera (1.337.0): läuft die Vorschau, wechselt sie sofort
+  "snk-facing": async (el) => {
+    saveStore(K().withExercise(store(), el.dataset.ex, { facing: el.dataset.arg }));
+    await restartCamFacing(el.dataset.key, el.dataset.arg);
+    rerender();
+  },
+  "snk-def-facing": async (el) => {
+    saveStore(K().withDefaults(store(), { facing: el.dataset.arg }));
+    await restartCamFacing(el.dataset.key, el.dataset.arg);
+    rerender();
+  },
   "snk-def-preview": (el) => {
     saveStore(K().withDefaults(store(), { preview: el.dataset.arg }));
     rerender();
@@ -353,5 +374,11 @@ export const sensorikActions = (rerender) => ({
 /** Läuft die Vorschau, startet sie im neuen Format neu (Hochkant ↔ Querformat). */
 async function restartCamFormat(key, format) {
   if (!cam || cam.key !== key || cam.format === format) return;
-  await startCam(key, format);
+  await startCam(key, format, cam.facing);
+}
+
+/** Läuft die Vorschau, startet sie mit der anderen Kamera neu. */
+async function restartCamFacing(key, facing) {
+  if (!cam || cam.key !== key || cam.facing === facing) return;
+  await startCam(key, cam.format, facing);
 }

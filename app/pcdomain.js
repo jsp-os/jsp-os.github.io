@@ -1593,6 +1593,12 @@ var OPTIONAL_LABELS = {
   saturatedFatG: "ges\xE4ttigte Fetts\xE4uren",
   saltG: "Salz"
 };
+var OPTIONAL_INFO = {
+  fiberG: "Unverdauliche Pflanzenfasern aus Gem\xFCse, Obst, Vollkorn, H\xFClsenfr\xFCchten und N\xFCssen. Sie s\xE4ttigen, halten den Blutzucker ruhiger und sind Futter f\xFCr die Darmbakterien. Empfehlung: mindestens 30 g pro Tag.",
+  sugarG: "Alle Zucker eines Lebensmittels, auch Fruchtzucker aus Obst und Milchzucker. Freier, zugesetzter Zucker sollte unter 10 % der Energie bleiben (bei 2000 kcal etwa 50 g, besser unter 25 g).",
+  saturatedFatG: "Fetts\xE4uren vor allem aus Butter, fettem Fleisch, Wurst, K\xE4se und Kokosfett. Viel davon erh\xF6ht das LDL-Cholesterin. Empfehlung: unter 10 % der Energie (bei 2000 kcal etwa 22 g).",
+  saltG: "Kochsalz (Natriumchlorid). 1 g Salz enth\xE4lt etwa 400 mg Natrium. Zu viel Salz erh\xF6ht den Blutdruck und bindet Wasser. Empfehlung: h\xF6chstens 5\u20136 g pro Tag."
+};
 function sumOptional(items, key) {
   let value3 = 0;
   let known = 0;
@@ -71907,6 +71913,8 @@ __export(microbiome_exports, {
   DEFAULT_SPICE_POINT: () => DEFAULT_SPICE_POINT,
   FIBER_TARGET_G: () => FIBER_TARGET_G,
   FLAG_DAYS_TARGET: () => FLAG_DAYS_TARGET,
+  GUT_MAGAZINE_ID: () => GUT_MAGAZINE_ID,
+  GUT_PART_INFO: () => GUT_PART_INFO,
   INGREDIENTS_HELP: () => INGREDIENTS_HELP,
   NEW_LOOKBACK_DAYS: () => NEW_LOOKBACK_DAYS,
   NEW_TARGET: () => NEW_TARGET,
@@ -74484,6 +74492,18 @@ function gutTriggers(days3, entries, spicePoint = DEFAULT_SPICE_POINT) {
     foods
   };
 }
+var GUT_PART_INFO = {
+  variety: `Wie viele verschiedene Pflanzen du in 7 Tagen gegessen hast (Gem\xFCse, Obst, Getreide, H\xFClsenfr\xFCchte, N\xFCsse und Samen, Kr\xE4uter und Gew\xFCrze). Jede Pflanze f\xFCttert andere Darmbakterien \u2013 Ziel sind ${PLANT_TARGET} Pflanzenpunkte pro Woche.`,
+  breadth: "Ob alle sechs Pflanzengruppen mindestens einmal in der Woche vorkommen. Breite schl\xE4gt Menge: Jede Gruppe liefert andere Fasern und Pflanzenstoffe.",
+  fiber: `Ballaststoffe im Schnitt der letzten 7 Tage aus deinem Tagebuch. Sie sind das Hauptfutter der Darmbakterien, die daraus kurzkettige Fetts\xE4uren f\xFCr die Darmwand bilden. Ziel: \xD8 ${FIBER_TARGET_G} g pro Tag.`,
+  fermented: `An wie vielen Tagen du fermentierte Lebensmittel gegessen hast (z. B. Joghurt, Kefir, Sauerkraut, Kimchi). Sie bringen lebende Kulturen mit. Ziel: an ${FLAG_DAYS_TARGET} von 7 Tagen.`,
+  prebiotic: `An wie vielen Tagen pr\xE4biotische Lebensmittel dabei waren (z. B. Zwiebel, Lauch, Knoblauch, Chicor\xE9e, Haferflocken, abgek\xFChlte Kartoffeln). Sie f\xFCttern gezielt n\xFCtzliche Bakterien. Ziel: an ${FLAG_DAYS_TARGET} von 7 Tagen.`,
+  polyphenol: `An wie vielen Tagen polyphenolreiche Lebensmittel dabei waren (z. B. Beeren, Kakao, gr\xFCner Tee, Oliven\xF6l, Kr\xE4uter). Darmbakterien verwerten sie und profitieren davon. Ziel: an ${FLAG_DAYS_TARGET} von 7 Tagen.`,
+  new: `Pflanzen, die du in den 4 Wochen davor nicht gegessen hast. Neues bringt neue Bakterienarten ins Spiel. Ziel: ${NEW_TARGET} neue Pflanzen pro Woche.`,
+  regular: `An wie vielen der 7 Tage du mindestens ${REGULAR_MIN_PLANTS} verschiedene Pflanzen gegessen hast. Gleichm\xE4\xDFig jeden Tag wirkt besser als viel an einem Tag.`,
+  digestion: "Aus dem Verdauungstagebuch: Anteil der Eintr\xE4ge mit Stuhlform Bristol 3\u20135 und wenig Bl\xE4hungen. Ohne Eintr\xE4ge z\xE4hlt der Wert nicht."
+};
+var GUT_MAGAZINE_ID = "darm-mikrobiom";
 
 // src/domain/restShift.ts
 var restShift_exports = {};
@@ -80110,6 +80130,7 @@ function litersText(ml) {
 // src/domain/sensorik.ts
 var sensorik_exports = {};
 __export(sensorik_exports, {
+  CAMERA_FACINGS: () => CAMERA_FACINGS,
   CAMERA_FORMATS: () => CAMERA_FORMATS,
   DEFAULT_SENSORIK: () => DEFAULT_SENSORIK,
   PREVIEW_STYLES: () => PREVIEW_STYLES,
@@ -80117,7 +80138,9 @@ __export(sensorik_exports, {
   SENSORIK_SETTING: () => SENSORIK_SETTING,
   cameraAspect: () => cameraAspect,
   cameraConstraints: () => cameraConstraints,
+  cameraFacingLabel: () => cameraFacingLabel,
   cameraFormatLabel: () => cameraFormatLabel,
+  isCameraFacing: () => isCameraFacing,
   isCameraFormat: () => isCameraFormat,
   isPreviewStyle: () => isPreviewStyle,
   parseSensorik: () => parseSensorik,
@@ -80127,6 +80150,7 @@ __export(sensorik_exports, {
   recordingType: () => recordingType,
   resolveSensorik: () => resolveSensorik,
   serializeSensorik: () => serializeSensorik,
+  videoConstraints: () => videoConstraints,
   withDefaults: () => withDefaults,
   withExercise: () => withExercise
 });
@@ -80136,6 +80160,12 @@ var CAMERA_FORMATS = [
   { key: "landscape", label: "Querformat" }
 ];
 var isCameraFormat = (v) => v === "portrait" || v === "landscape";
+var CAMERA_FACINGS = [
+  { key: "environment", label: "R\xFCckkamera" },
+  { key: "user", label: "Frontkamera" }
+];
+var isCameraFacing = (v) => v === "environment" || v === "user";
+var cameraFacingLabel = (f) => CAMERA_FACINGS.find((x) => x.key === f)?.label ?? "R\xFCckkamera";
 var PREVIEW_STYLES = [
   { key: "tile", label: "Kachel" },
   { key: "circle", label: "Kreis" },
@@ -80146,6 +80176,7 @@ var DEFAULT_SENSORIK = {
   sensitivity: DEFAULT_SENSITIVITY,
   camera: false,
   format: "portrait",
+  facing: "environment",
   preview: "tile"
 };
 var MAX_EXERCISES = 2e3;
@@ -80157,6 +80188,7 @@ function cleanExercise(v) {
     out.sensitivity = o.sensitivity;
   if (typeof o.camera === "boolean") out.camera = o.camera;
   if (isCameraFormat(o.format)) out.format = o.format;
+  if (isCameraFacing(o.facing)) out.facing = o.facing;
   return Object.keys(out).length ? out : null;
 }
 function parseSensorik(raw) {
@@ -80174,6 +80206,7 @@ function parseSensorik(raw) {
     sensitivity: sensitivityLevel(d.sensitivity),
     camera: typeof d.camera === "boolean" ? d.camera : DEFAULT_SENSORIK.camera,
     format: isCameraFormat(d.format) ? d.format : DEFAULT_SENSORIK.format,
+    facing: isCameraFacing(d.facing) ? d.facing : DEFAULT_SENSORIK.facing,
     preview: isPreviewStyle(d.preview) ? d.preview : DEFAULT_SENSORIK.preview
   };
   const exercises = {};
@@ -80191,10 +80224,12 @@ function resolveSensorik(s, exerciseId) {
     sensitivity: e.sensitivity ?? s.defaults.sensitivity,
     camera: e.camera ?? s.defaults.camera,
     format: e.format ?? s.defaults.format,
+    facing: e.facing ?? s.defaults.facing,
     own: {
       sensitivity: e.sensitivity !== void 0,
       camera: e.camera !== void 0,
-      format: e.format !== void 0
+      format: e.format !== void 0,
+      facing: e.facing !== void 0
     }
   };
 }
@@ -80211,6 +80246,14 @@ function withDefaults(s, patch) {
 var cameraAspect = (f) => f === "portrait" ? "3 / 4" : "4 / 3";
 function cameraConstraints(f) {
   return f === "portrait" ? { width: 720, height: 960 } : { width: 960, height: 720 };
+}
+function videoConstraints(format, facing) {
+  const size = cameraConstraints(format);
+  return {
+    facingMode: { ideal: facing },
+    width: { ideal: size.width },
+    height: { ideal: size.height }
+  };
 }
 var cameraFormatLabel = (f) => CAMERA_FORMATS.find((x) => x.key === f)?.label ?? "Hochkant";
 var RECORDING_TYPES = [
@@ -81115,6 +81158,7 @@ export {
   MHH_URL,
   MUSCLE_LABELS,
   MUSCLE_MAP_SETTINGS_KEY,
+  OPTIONAL_INFO,
   OPTIONAL_KEYS,
   OPTIONAL_LABELS,
   OTHER_REFERENCES,

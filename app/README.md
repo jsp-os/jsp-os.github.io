@@ -4390,3 +4390,8 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Start → „Wo sind meine Daten?“: Die App wird von jsp-os.github.io geladen (bisher lifespan-os.github.io).
 - iCoach.me → Widgets: Die Alkohol-Simulation steht jetzt immer da, auch mit „Ich lebe alkoholfrei“ (dann mit Hinweis);
   Overview, Tagebuch und Sleep bleiben in diesem Fall ohne Alkohol (`alcoholview.alcoholWidgetHtml`).
+
+## Version 1.337.0 (16.12.2026): Front- oder Rückkamera (wie PC 1.0.399)
+
+- Settings → Sensorik → Kamera: Vorgabe Rückkamera oder Frontkamera; im Reiter „Sensorik“ der Übung eigens wählbar (`snk-facing`, `snk-def-facing`).
+- Live-Vorschau und Videoaufnahme nutzen `videoConstraints(format, facing)` aus `pcdomain.js`; eine laufende Vorschau wechselt sofort die Kamera. Die Frontkamera wird nur in der Vorschau gespiegelt.
