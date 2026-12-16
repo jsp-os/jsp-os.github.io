@@ -28169,6 +28169,102 @@ var MAGAZINE_CATEGORY_ORDER = [
 ];
 var MAGAZINES = [
   {
+    id: "gelenke-verschrauben",
+    title: "Gelenke verschrauben \u2013 Drehmoment in H\xFCfte und Schulter",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 11,
+    issued: "Dezember 2026",
+    summary: "Warum eine Drehung Gelenke stabil macht: Das Heft erkl\xE4rt die zwei Regeln des Drehmoments, wie du die F\xFC\xDFe in den Boden und die H\xE4nde in die Stange schraubst, woran du erkennst, dass der K\xF6rper Spannung an der falschen Stelle sucht, und sechs Selbsttests f\xFCr zu Hause.",
+    learn: [
+      "Das Prinzip: Drehung macht H\xFCfte und Schulter fest",
+      "Die zwei Regeln f\xFCr Beine und Arme in Beugung und Streckung",
+      "F\xFC\xDFe und H\xE4nde richtig in den Boden schrauben",
+      "Sechs Selbsttests, die fehlende Drehung sichtbar machen"
+    ],
+    bytes: 324710
+  },
+  {
+    id: "bewegungshierarchie",
+    title: "Die Bewegungs-Hierarchie \u2013 vom Grundmuster zur komplexen \xDCbung",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 10,
+    issued: "Dezember 2026",
+    summary: "Jede \xDCbung geh\xF6rt zu einer von drei Kategorien: Grundmuster, Bewegungen mit Tempo und komplexe Bewegungen. Das Heft zeigt, warum Fehler oben in der Hierarchie meist unten entstehen, wie du sie sichtbar machst und wann du zur n\xE4chsten Stufe aufsteigst.",
+    learn: [
+      "Die drei Kategorien und welche \xDCbungen dazugeh\xF6ren",
+      "Warum Tempo und Komplexit\xE4t Fehler sichtbar machen",
+      "Klare Kriterien, wann du aufsteigst",
+      "Wie der Technik-Reiter der App die Kategorien nutzt"
+    ],
+    bytes: 290192
+  },
+  {
+    id: "tiefe-hocke",
+    title: "Die tiefe Hocke \u2013 zur\xFCckholen, was wir verlernt haben",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 11,
+    issued: "Dezember 2026",
+    summary: "Die Hocke ist eine Grundstellung des Menschen \u2013 und geht mit St\xFChlen verloren. Das Heft zeigt drei Tests f\xFCr Sprunggelenk, H\xFCfte und Hocke, die typischen Fehler, einen Vier-Wochen-Plan mit den Mobilisationen der App und f\xFCnf Stufen von der gest\xFCtzten Hocke bis zur Kniebeuge mit Pause.",
+    learn: [
+      "Drei Tests: Knie zur Wand, H\xFCfte im Vierf\xFC\xDFlerstand, Hocke halten",
+      "Welcher Fehler welchen Bremser verr\xE4t",
+      "Ein Vier-Wochen-Plan mit Mobilisationen aus der App",
+      "Grenzen durch Knochenform, Verletzungen und Gelenkersatz"
+    ],
+    bytes: 309529
+  },
+  {
+    id: "ueberkopf-frei",
+    title: "\xDCberkopf frei \u2013 Schultern, Rippen und Brustwirbels\xE4ule",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 11,
+    issued: "Dezember 2026",
+    summary: "Wer die Arme nicht frei \xFCber den Kopf bringt, holt sich die H\xF6he aus dem unteren R\xFCcken. Das Heft zeigt drei einfache Tests, die typischen Fehler, einen Vier-Wochen-Plan von der Brustwirbels\xE4ule bis zur Schulterkapsel und wie du \xFCber H\xE4ngen, Tragen und Dr\xFCcken Kraft in der neuen Stellung aufbaust.",
+    learn: [
+      "Warum \xDCberkopf oft an der Brustwirbels\xE4ule scheitert",
+      "Drei Tests: Arme an der Wand, Stab hinter dem Kopf, H\xE4ngen",
+      "Ein Vier-Wochen-Plan mit Mobilisationen aus der App",
+      "H\xE4ngen, tragen, dr\xFCcken \u2013 und wann Schulterschmerz abgekl\xE4rt werden sollte"
+    ],
+    bytes: 310450
+  },
+  {
+    id: "sitzen-ohne-schaden",
+    title: "Sitzen ohne Schaden \u2013 gut sitzen, oft wechseln",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 10,
+    issued: "Dezember 2026",
+    summary: "Langes Sitzen ver\xE4ndert H\xFCfte, R\xFCcken und Stoffwechsel. Das Heft zeigt, wie gutes Sitzen aussieht, warum Wechseln wichtiger ist als die perfekte Haltung, wie du Schmerzen oberhalb und unterhalb behandelst und ein kurzes B\xFCro-Programm mit den Mobilisationen der App.",
+    learn: [
+      "Was stundenlanges Sitzen mit H\xFCfte, R\xFCcken und Blutzucker macht",
+      "Gut sitzen \u2013 und warum Wechseln mehr z\xE4hlt als Haltung",
+      "Die Regel \u201Eoberhalb und unterhalb\u201C bei Schmerzen",
+      "Ein B\xFCro-Programm und kurze Pausen f\xFCr jeden Tag"
+    ],
+    bytes: 283572
+  },
+  {
+    id: "werkzeugkasten",
+    title: "Der Werkzeugkasten \u2013 Methoden und Hilfsmittel der Mobilisation",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 12,
+    issued: "Dezember 2026",
+    summary: "Ball, Rolle, Band, Kettlebell und sieben Methoden: Das Heft erkl\xE4rt, wie jede Methode funktioniert, wof\xFCr sie gut ist, was die Studien sagen und wo Vorsicht gilt \u2013 mit neun Regeln, einer \xDCbersicht der Hilfsmittel je Zone und einer ehrlichen Einordnung der Belege.",
+    learn: [
+      "Neun Regeln, die jede Mobilisation besser machen",
+      "Sieben Methoden von Smash bis Anspannen-Entspannen",
+      "Welche Methoden gut belegt sind \u2013 und welche kaum",
+      "Wann du nicht mobilisieren solltest"
+    ],
+    bytes: 330572
+  },
+  {
     id: "midline",
     title: "Die Midline \u2013 Wirbels\xE4ule verankern",
     series: "iCoach.Me Magazin \xB7 Training",

@@ -4177,6 +4177,10 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.329.0 (16.12.2026): Sechs Mobility-Magazine (wie PC 1.0.391)
+
+- iCoach.me → Magazin, Kategorie Training: „Gelenke verschrauben“ (`gelenke-verschrauben`, 11 Seiten), „Die Bewegungs-Hierarchie“ (`bewegungshierarchie`, 10), „Die tiefe Hocke“ (`tiefe-hocke`, 11), „Überkopf frei“ (`ueberkopf-frei`, 11), „Sitzen ohne Schaden“ (`sitzen-ohne-schaden`, 10), „Der Werkzeugkasten“ (`werkzeugkasten`, 12). Titelbilder unter `icoach/magazin/<id>.jpg`, PDFs auf der Website unter `media/icoach/magazin/<id>.pdf`.
+
 ## Version 1.328.0 (16.12.2026): Mobilisations-Bibliothek, Technik der Grundübungen, Magazin „Die Midline“ (wie PC 1.0.390)
 
 - Neues Modul `mobguide.js` (Daten und Regeln aus `pcdomain.js` → `mobilityGuide`): 65 Mobilisationen in 13 Zonen und die Technik von 23 Grundübungen (Kategorie 1–3, Aufbau, Fehlerbilder mit Korrektur und Zonen).
