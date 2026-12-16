@@ -53,6 +53,15 @@ export function magazineLinkHtml(id, cls = "") {
   if (!m) return "";
   return `<a class="magazine-link${cls ? ` ${cls}` : ""}" href="${esc(magazinePdf(id))}" target="_blank" rel="noopener"><span aria-hidden="true">📖</span><span>Weiterlesen im Magazin <strong>„${esc(m.title)}“</strong></span></a>`;
 }
+/**
+ * Magazine eines Reiters unten auf der Seite (1.339.0, wie PC 1.0.401, Variante A). Gleiche Liste
+ * wie am PC (`magazineLinks.ts`); Schlüssel „Bereich:Reiter“.
+ */
+export function magazineLinksHtml(area, tab) {
+  const ids = D.magazineLinks?.magazinesFor(area, tab) ?? [];
+  return ids.length ? `<div class="magazine-links">${ids.map((id) => magazineLinkHtml(id)).join("")}</div>` : "";
+}
+
 const FAQ_FILES = [
   ["ultima1", "icoach/icoachme-faq-ultima1.json"],
   ["ultima2", "icoach/icoachme-faq-ultima2.json"],
@@ -61,6 +70,8 @@ const FAQ_FILES = [
   ["ultima5", "icoach/icoachme-faq-ultima5.json"],
   ["ultima6", "icoach/icoachme-faq-ultima6.json"],
   ["ultima7", "icoach/icoachme-faq-ultima7.json"],
+  // Band 8 (1.339.0, wie PC 1.0.401): nur Fragen & Antworten, kein PDF
+  ["ultima8", "icoach/icoachme-faq-ultima8.json"],
 ];
 const PAGE = 40;
 
@@ -857,7 +868,7 @@ function downloadsTab() {
       <h3>Downloads</h3>
       <p class="muted small card__note">Die Bücher als PDF. Sie sind mit einem Passwort geschützt – beim Öffnen fragt das PDF-Programm danach. Das Buch öffnet sich in einem eigenen Fenster; mit „Fertig“ bzw. ✕ oben kommst du zurück in die App.</p>
     </section>
-    ${D.BOOK_ORDER.map((id) => {
+    ${D.DOWNLOAD_BOOKS.map((id) => {
       const b = D.BOOKS[id];
       return `<section class="card icoach-book">
         <div class="icoach-book__cover" aria-hidden="true"><span class="icoach-book__brand">${esc(b.brand)}</span><span class="icoach-book__title">${esc(b.title)}</span><span class="icoach-book__sub">${esc(b.subtitle)}</span></div>

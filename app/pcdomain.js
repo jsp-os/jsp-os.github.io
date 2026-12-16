@@ -27861,6 +27861,19 @@ var BOOKS = {
     parts: 3,
     edition: "Ultima-Edition, Stand Dezember 2026",
     collection: "Ultima Edition \xB7 Band 7 Praxis und Nachschlagen"
+  },
+  // Built to Move (1.0.401): nur Fragen & Antworten, kein PDF
+  ultima8: {
+    id: "ultima8",
+    title: "Ultima Edition \xB7 Band 8",
+    brand: "iCoach.Me",
+    subtitle: "Mobility und Bewegung im Alltag",
+    description: "3 Teile mit 10 Kapiteln: Mobility-Grundlagen mit Methoden, Haltung und Drehmoment, die 10 Vitalparameter mit Tests und \xDCbungen sowie Schmerz, Sicherheit und Einordnung \u2013 nach Studienlage eingeordnet.",
+    pages: 0,
+    parts: 3,
+    edition: "Ultima-Edition, Stand Dezember 2026",
+    collection: "Ultima Edition \xB7 Band 8 Mobility und Bewegung im Alltag",
+    noPdf: true
   }
 };
 var BOOK_ORDER = [
@@ -27870,8 +27883,10 @@ var BOOK_ORDER = [
   "ultima4",
   "ultima5",
   "ultima6",
-  "ultima7"
+  "ultima7",
+  "ultima8"
 ];
+var DOWNLOAD_BOOKS = BOOK_ORDER.filter((b) => !BOOKS[b].noPdf);
 var BOOK = BOOKS.ultima1;
 function firstPage(pages, book = "ultima1") {
   const max = BOOKS[book].pages;
@@ -28291,6 +28306,87 @@ var MAGAZINE_CATEGORY_ORDER = [
   "longevity"
 ];
 var MAGAZINES = [
+  // Built to Move (1.0.401): fünf Hefte im dunklen Stil, Pro als Erzähler
+  {
+    id: "zehn-vitalparameter",
+    title: "Die 10 Vitalparameter \u2013 Tests f\xFCr ein bewegtes Leben",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 12,
+    issued: "Dezember 2026",
+    summary: "Zehn einfache Tests aus \u201EBuilt to Move\u201C \u2013 vom Aufstehen vom Boden bis zum Schlaf: wie du testest, wie du die Werte einordnest, was du t\xE4glich \xFCbst und wo die aktuelle Studienlage das Buch genauer macht.",
+    learn: [
+      "Die zehn Vitalparameter und ihre Tests",
+      "Einordnung jedes Werts \u2013 Praxis und Studien",
+      "Ein Beispieltag und die 21-Tage-Challenge",
+      "Was die App gegen\xFCber dem Buch angepasst hat"
+    ],
+    bytes: 297410
+  },
+  {
+    id: "hueftstreckung",
+    title: "H\xFCftstreckung \u2013 das Bein hinter den K\xF6rper",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 10,
+    issued: "Dezember 2026",
+    summary: "Warum langes Sitzen die H\xFCftstreckung raubt, wie der Couchtest in f\xFCnf Stufen funktioniert, f\xFCnf \xDCbungen mit dem Ges\xE4\xDF als Motor und ein Drei-Wochen-Plan \u2013 mit ehrlicher Einordnung der Studienlage.",
+    learn: [
+      "Der Couchtest in f\xFCnf Stufen",
+      "Couch Stretch und isometrische H\xFCftstreckung",
+      "Typische Fehler wie der Bananenr\xFCcken",
+      "Ein Drei-Wochen-Plan"
+    ],
+    bytes: 265596
+  },
+  {
+    id: "balance",
+    title: "Finde deine Balance \u2013 Gleichgewicht testen und trainieren",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 10,
+    issued: "Dezember 2026",
+    summary: "Zwei Tests f\xFCr zu Hause \u2013 Einbeinstand mit geschlossenen Augen und Socke und Schuh \u2013, wie Augen, Innenohr und F\xFC\xDFe zusammenarbeiten, \xDCbungen von Y-Balance bis Seilspringen und was Studien zu St\xFCrzen und Lebenserwartung zeigen.",
+    learn: [
+      "Zwei Gleichgewichtstests",
+      "Die drei Sinne des Gleichgewichts",
+      "\xDCbungen f\xFCr F\xFC\xDFe, Waden und Balance",
+      "Plan nach Alter und Sicherheit"
+    ],
+    bytes: 292307
+  },
+  {
+    id: "stehen",
+    title: "Stehen ist die Geheimwaffe \u2013 weniger sitzen, \xF6fter wechseln",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 10,
+    issued: "Dezember 2026",
+    summary: "Sitzstunden z\xE4hlen und einordnen, was Studien \xFCber Sitzen und Stehen sagen, warum Bewegung im Kleinen z\xE4hlt, wie ein guter Steharbeitsplatz aussieht und wie du in drei Wochen weniger sitzt.",
+    learn: [
+      "Deine Sitzstunden messen und einordnen",
+      "Warum Abwechseln wichtiger ist als Stehen allein",
+      "Steharbeitsplatz und Zwei-Minuten-Pausen",
+      "Ein Drei-Wochen-Plan"
+    ],
+    bytes: 276572
+  },
+  {
+    id: "wehtut",
+    title: "Was tun, wenn's wehtut? \u2013 Schmerz, PEACE & LOVE, Warnzeichen",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 10,
+    issued: "Dezember 2026",
+    summary: "Was du bei allt\xE4glichen Schmerzen selbst tun kannst: oberhalb und unterhalb mobilisieren, empfindliches Gewebe beruhigen, PEACE & LOVE bei frischen Verletzungen, K\xFChlen und Schmerzmittel nach Studienlage \u2013 und die Warnzeichen, bei denen du Hilfe holst.",
+    learn: [
+      "Schmerz verstehen",
+      "Oberhalb und unterhalb",
+      "PEACE & LOVE und die Frage nach dem K\xFChlen",
+      "Warnzeichen f\xFCr den Arztbesuch"
+    ],
+    bytes: 270535
+  },
   {
     id: "gelenke-verschrauben",
     title: "Gelenke verschrauben \u2013 Drehmoment in H\xFCfte und Schulter",
@@ -28847,6 +28943,39 @@ function magazineMeta(m) {
 }
 function magazineCover(m) {
   return `/magazin/${m.id}.jpg`;
+}
+
+// src/domain/magazineLinks.ts
+var magazineLinks_exports = {};
+__export(magazineLinks_exports, {
+  MAGAZINE_LINKS: () => MAGAZINE_LINKS,
+  magazinesFor: () => magazinesFor
+});
+var MAGAZINE_LINKS = {
+  "nutrition:diary": ["koffein", "wasserfasten"],
+  "nutrition:supplements": ["kreatin", "supplemente-zeit"],
+  "nutrition:foods": ["lebensmittel-kalorie", "brutto-netto", "kartoffel", "soja-oestrogen"],
+  "health:draws": ["blutwerte"],
+  "health:heart": ["herz-hrv", "sauerstoff", "blutdruck"],
+  "body:entry": ["zehn-vitalparameter", "blutdruck", "griffkraft"],
+  "training:exercises": [
+    "zehn-vitalparameter",
+    "hueftstreckung",
+    "balance",
+    "stehen",
+    "wehtut",
+    "bewegungshierarchie",
+    "tiefe-hocke",
+    "ueberkopf-frei",
+    "midline",
+    "gelenke-verschrauben",
+    "latissimus"
+  ],
+  "superhuman:hrt": ["testosteron"]
+};
+function magazinesFor(area, tab) {
+  const ids = MAGAZINE_LINKS[`${area}:${tab}`] ?? [];
+  return ids.filter((id6) => MAGAZINES.some((m) => m.id === id6));
 }
 
 // src/domain/trainingReview.ts
@@ -81149,6 +81278,7 @@ export {
   DEFAULT_LAYOUT,
   DEFAULT_REMINDERS,
   DISPLAY_DECIMALS,
+  DOWNLOAD_BOOKS,
   EXTRA_INFO,
   FASTED_LABEL,
   GLASS_SIZES_ML,
@@ -81404,6 +81534,7 @@ export {
   macroTargetsByDate,
   macroWarning,
   macrosOf,
+  magazineLinks_exports as magazineLinks,
   magazines_exports as magazines,
   masterclassLinks_exports as masterclassLinks,
   matchingGroups,

@@ -4401,3 +4401,8 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Tagessumme, Ballaststoffe/Zucker/Salz und Mikronährstoffe stehen unter Auswerten → Nutrition (`food-totals`, `food-fiber`, `food-micros`, `diary.js` → `viewDiary(review)`); im Tagebuch führt „Σ Tageswerte“ dorthin.
 - „i“ je Wert (`pcview.js` → `infoMark`): Darm-Score-Teilwerte, Ampel und Details der Ballaststoffe & Co., „Weitere Nährwerte“.
 - Darm-Score: „Ballaststoffe“ springt zu Auswerten → Nutrition → Ballaststoffe; „Weiterlesen im Magazin „Darm & Mikrobiom““ (`icoach.js` → `magazineLinkHtml`).
+
+## Version 1.339.0 (16.12.2026): Built to Move – Magazine, Band 8, Magazin-Links (wie PC 1.0.401)
+
+- Fünf neue Magazine (Titelbilder in `icoach/magazin/`, PDFs über die Website), Band 8 in Ask iCoach.me (`icoach/icoachme-faq-ultima8.json`, ohne PDF – nicht unter Downloads).
+- Magazine des Reiters unten (`app.js` → `magazineSpot`, `icoach.js` → `magazineLinksHtml`, Liste aus `pcdomain.js` → `magazineLinks`).

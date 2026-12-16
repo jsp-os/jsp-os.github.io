@@ -58,7 +58,7 @@ import * as CD from "./checklistdata.js";
 import * as CF from "./caffeinedata.js";
 import * as AL from "./alcoholdata.js";
 import * as GLD from "./glucosedata.js";
-import { icoachChange, icoachInput, initICoach, overviewCaffeine, viewICoach } from "./icoach.js";
+import { icoachChange, icoachInput, initICoach, magazineLinksHtml, overviewCaffeine, viewICoach } from "./icoach.js";
 import { alcoholChange } from "./alcoholview.js";
 import { initSettings, layoutChange, settingsChange, settingsInput, viewSettings } from "./settingsview.js";
 import * as PS from "./pcsettings.js";
@@ -190,12 +190,32 @@ function syncPageView() {
   else if (NUTRITION_ENTRY_VIEWS.has(S.view)) S.pageView = "entry";
 }
 
+/** Bereich und Reiter der Ansicht für die Magazin-Links (Schlüssel wie am PC), sonst null. */
+function magazineSpot() {
+  const v = S.view;
+  if (v === "diary") return ["nutrition", "diary"];
+  if (v === "food-db") return ["nutrition", "foods"];
+  if (v === "supp-db") return ["nutrition", "supplements"];
+  if (v === "health") return ["health", S.healthTab ?? "draws"];
+  if (v === "body") return ["body", S.bodyTab ?? ""];
+  if (v === "training") return ["training", S.trainTab ?? ""];
+  if (v === "super") return ["superhuman", S.superTab ?? ""];
+  return null;
+}
+
 function renderApp() {
   if (!S.catalog && S.view !== "help" && S.view !== "account-new") S.view = "setup";
   syncSections();
   syncPageView();
   let html = (VIEWS[S.view] || viewHome)();
   if (SPLIT_VIEWS.has(S.view) && S.catalog) html = html.replace("</header>", `</header><div class="wrap page-view-bar">${viewSwitchHtml()}</div>`);
+  // Magazine des Reiters unten (1.339.0, wie PC 1.0.401)
+  const mag = magazineSpot();
+  if (mag) {
+    const links = magazineLinksHtml(mag[0], mag[1]);
+    const end = html.lastIndexOf("</main>");
+    if (links && end >= 0) html = `${html.slice(0, end)}${links}${html.slice(end)}`;
+  }
   app.innerHTML = html;
   // Kleingedrucktes hinter das Info-Symbol (1.64.0) – sofort, damit nichts aufblitzt
   enhanceInfo(app);

@@ -5590,3 +5590,5 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 /* Link zum Magazin (1.338.0) */
 .magazine-link { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: inherit; font-size: 13px; text-decoration: none; justify-self: start; }
 .diary-review-link { justify-content: flex-end; margin: 0 0 8px; }
+/* Magazine eines Reiters unten (1.339.0) */
+.magazine-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; min-width: 0; }
