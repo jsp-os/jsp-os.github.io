@@ -11,6 +11,8 @@ import * as PS from "./pcsettings.js";
 import { mealDay } from "./pcdb.js";
 import { buildDb, today } from "./diary.js";
 import { pageView } from "./primemode.js";
+import { infoMark } from "./pcview.js";
+import { magazineLinkHtml } from "./icoach.js";
 
 let X = null; // { S, esc, toast, store, uuid, rerender, confirmTwice }
 export function initMicrobiome(ctx) {
@@ -89,7 +91,9 @@ function partsHtml(week) {
   return week.parts
     .map((p) => {
       const off = p.key === "digestion" && !week.digestionCounted;
-      return `<div class="gut-part${off ? " is-off" : ""}"><div class="gut-part__head"><strong>${esc(p.label)}</strong><span>${off ? "nicht gewertet" : `${pts(p.points)} / ${p.max}`}</span></div>
+      // „i“ je Teilwert, Ballaststoffe führen zu Auswerten → Nutrition → Ballaststoffe (1.338.0, wie PC 1.0.400)
+      const label = p.key === "fiber" ? `<button type="button" class="linkbtn gut-part__link" data-go="food-fiber">${esc(p.label)}</button>` : esc(p.label);
+      return `<div class="gut-part${off ? " is-off" : ""}"><div class="gut-part__head"><strong class="gut-part__label">${label}${infoMark(M().GUT_PART_INFO?.[p.key])}</strong><span>${off ? "nicht gewertet" : `${pts(p.points)} / ${p.max}`}</span></div>
         <div class="gut-bar" aria-hidden="true"><span class="gut-bar--${PART_CLASS[p.key]}" style="width:${Math.round(p.share * 100)}%"></span></div>
         <p class="gut-part__sub">${esc(p.value)}</p></div>`;
     })
@@ -109,7 +113,8 @@ function scoreCardHtml(week, previous, date) {
       <p class="muted small">Heute ${week.today.plants} ${week.today.plants === 1 ? "Pflanze" : "Pflanzen"} · ${D.formatNumber(week.today.fiberG, 0)} g Ballaststoffe</p></div>
     <div class="gut-parts">${parts}
       <div class="gut-part gut-part--marker"><div class="gut-part__head"><strong>Marker (neutral)</strong><span>${week.penalty > 0 ? `−${week.penalty}` : "0"}</span></div>
-        <p class="gut-part__sub">Alkohol an ${week.alcoholDays} ${week.alcoholDays === 1 ? "Tag" : "Tagen"} · Hochverarbeitetes an ${week.upfDays} ${week.upfDays === 1 ? "Tag" : "Tagen"} · Antibiotika: ${week.antibiotics ? "in den letzten 30 Tagen vermerkt" : "keine"}</p></div></div>
+        <p class="gut-part__sub">Alkohol an ${week.alcoholDays} ${week.alcoholDays === 1 ? "Tag" : "Tagen"} · Hochverarbeitetes an ${week.upfDays} ${week.upfDays === 1 ? "Tag" : "Tagen"} · Antibiotika: ${week.antibiotics ? "in den letzten 30 Tagen vermerkt" : "keine"}</p></div>
+      ${magazineLinkHtml(M().GUT_MAGAZINE_ID ?? "darm-mikrobiom", "gut-parts__magazine")}</div>
     ${week.daysWithFood === 0 ? `<p class="muted">In diesen 7 Tagen steht nichts im Ernährungstagebuch – trag unter Nutrition → Tagebuch ein, was du isst, dann füllt sich der Score.</p>` : ""}
     <p class="card__note">Darm-Score 0–100 aus deinem Ernährungstagebuch der letzten 7 Tage: Pflanzenvielfalt (Ziel 30 Pflanzenpunkte, Kräuter und Gewürze je ¼, Mischungen nach Bestandteilen), Breite über 6 Gruppen, Ballaststoffe (Ø 30 g), Fermentiertes, Präbiotika und Polyphenole (je an 5 Tagen), neue Pflanzen, Regelmäßigkeit und – mit Tagebuch – deine Verdauung. Alkohol und Hochverarbeitetes ziehen bis zu 10 Punkte ab; Antibiotika stehen nur als Hinweis da.</p>
   </section>`;

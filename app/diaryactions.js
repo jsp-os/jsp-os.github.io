@@ -27,8 +27,9 @@ export const shift = (iso, n) => {
 
 export const diaryActions = {
   // Ballaststoffe, Zucker, Salz: Details auf- und zuklappen (1.114.0)
-  "extras-toggle": () => {
-    X.S.extrasOpen = !X.S.extrasOpen;
+  "extras-toggle": (el) => {
+    // Im Reiter „Ballaststoffe“ (Auswerten) sind die Details anfangs offen (1.338.0)
+    X.S.extrasOpen = el.getAttribute("aria-expanded") !== "true";
     X.rerender();
   },
   // Wasser aus Lebensmitteln zum Trinkziel zählen (1.164.0, je Gerät)

@@ -46,6 +46,13 @@ const BOOK_FILES = {
   ultima7: `${MEDIA}books/iCoachMe_Die_Masterclass_Ultima_Band7_Praxis_und_Nachschlagen.pdf`,
 };
 const magazinePdf = (id) => `${MEDIA}magazin/${encodeURIComponent(id)}.pdf`;
+
+/** Link zum Magazin (1.338.0, wie PC MagazineLink): öffnet das PDF zum Weiterlesen */
+export function magazineLinkHtml(id, cls = "") {
+  const m = M().MAGAZINES.find((x) => x.id === id);
+  if (!m) return "";
+  return `<a class="magazine-link${cls ? ` ${cls}` : ""}" href="${esc(magazinePdf(id))}" target="_blank" rel="noopener"><span aria-hidden="true">📖</span><span>Weiterlesen im Magazin <strong>„${esc(m.title)}“</strong></span></a>`;
+}
 const FAQ_FILES = [
   ["ultima1", "icoach/icoachme-faq-ultima1.json"],
   ["ultima2", "icoach/icoachme-faq-ultima2.json"],

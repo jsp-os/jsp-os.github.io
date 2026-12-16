@@ -15,7 +15,7 @@ import * as SP from "./supplements.js";
 import * as GL from "./goals.js";
 import { phoneLogs } from "./logsdata.js";
 import { CATALOG, GROUPS } from "./nutrientcatalog.js";
-import { COLOR, compareHtml, dayGoalHtml, macroBreakdownHtml } from "./pcview.js";
+import { COLOR, compareHtml, dayGoalHtml, infoMark, macroBreakdownHtml } from "./pcview.js";
 import * as FT from "./fastdata.js";
 import * as QM from "./quickmeal.js";
 import * as GLD from "./glucosedata.js";
@@ -169,6 +169,10 @@ export const GROUPS_N = [
   ["diary", "Tagebuch", [["diary", "Tagebuch"]]],
   ["scanner", "Scanner & Tracken", [["food", "Scanner & Tracken"]]],
   ["recipes", "Gerichte & Planen", [["recipes", "Vorlagen & Rezepte"], ["meal-plan", "Planen"]]],
+  // Aus dem Tagebuch in die Auswertung (1.338.0, wie PC 1.0.400)
+  ["totals", "Tagessumme", [["food-totals", "Tagessumme"]]],
+  ["fiber", "Ballaststoffe", [["food-fiber", "Ballaststoffe"]]],
+  ["micros", "Mikronährstoffe", [["food-micros", "Mikronährstoffe"]]],
   ["history", "Verlauf", [["food-history", "Verlauf"]]],
   // Auswertung Wasserhaushalt (1.332.0, wie PC 1.0.394)
   ["water", "Wasserhaushalt", [["water-review", "Wasserhaushalt"]]],
@@ -185,7 +189,11 @@ export const GROUPS_N = [
 ];
 
 /** Reiter-Kennung am PC je Gruppe (für Erfassen | Auswerten, `domain/pageView.ts`) */
-const PC_TAB_OF_GROUP = { diary: "diary", scanner: "scanner", recipes: "recipes", history: "history", water: "water", databases: "foods" };
+const PC_TAB_OF_GROUP = { diary: "diary", scanner: "scanner", recipes: "recipes", totals: "totals", fiber: "fiber", micros: "micros", history: "history", water: "water", databases: "foods" };
+
+/** Auswerten → Nutrition (1.338.0): Ansicht → Karte des Tagebuchs */
+export const REVIEW_VIEWS = { "food-totals": "totals", "food-fiber": "extras", "food-micros": "micro" };
+const REVIEW_CARD_IDS = new Set(Object.values(REVIEW_VIEWS));
 
 /** Bisherige Liste (Ansicht → Name) für Verweise. */
 export const TABS = GROUPS_N.flatMap(([, , subs]) => subs);
@@ -242,10 +250,16 @@ export const OPTIONALS = ["fiberG", "sugarG", "saturatedFatG", "saltG"];
 
 export const withFast = (t, value) => (value === undefined ? t : { ...t, value: (t.value ?? 0) + value });
 
-export function viewDiary() {
+/** Auswerten → Nutrition → Tagessumme / Ballaststoffe / Mikronährstoffe (1.338.0, wie PC 1.0.400) */
+export const viewFoodTotals = () => viewDiary("food-totals");
+export const viewFoodFiber = () => viewDiary("food-fiber");
+export const viewFoodMicros = () => viewDiary("food-micros");
+
+export function viewDiary(review = null) {
   const S = X.S;
+  const tabView = review ?? "diary";
   if (!S.catalog?.pc) {
-    return `${X.header("Nutrition")}<main class="wrap">${nutritionTabs("diary")}
+    return `${X.header("Nutrition")}<main class="wrap">${nutritionTabs(tabView)}
       <section class="card"><p class="warn">Für das Tagebuch wie am PC fehlen noch Daten: Bitte am PC einen neuen Export erstellen und hier unter Import/Export „Neue Exportdatei laden“.</p></section></main>`;
   }
   if (!S.diaryDate) S.diaryDate = today();
@@ -324,7 +338,7 @@ export function viewDiary() {
     ${
       hasMore && moreOpen
         ? `<div class="optional-nutrients"><dl>${OPTIONALS.map(
-            (k) => `<div><dt>${esc(D.OPTIONAL_LABELS[k])}</dt><dd>${esc(D.describeOptional(optional(k)))}</dd></div>`,
+            (k) => `<div><dt>${esc(D.OPTIONAL_LABELS[k])}${infoMark(D.OPTIONAL_INFO?.[k])}</dt><dd>${esc(D.describeOptional(optional(k)))}</dd></div>`,
           ).join("")}</dl><p class="card__note">Fehlende Angaben werden nicht als 0 g gezählt.</p></div>`
         : ""
     }
@@ -335,7 +349,8 @@ export function viewDiary() {
   const cards = [
     { id: "totals", node: totalsCard },
     { id: "water", node: waterCard(db, date, goal, foodWaterOf(db, allItems, (mealValues.water ?? 0) + (fast?.values.water ?? 0))) },
-    { id: "extras", node: extrasCard(db, date, Boolean(S.extrasOpen)) },
+    // Im Reiter „Ballaststoffe“ anfangs mit Details
+    { id: "extras", node: extrasCard(db, date, review === "food-fiber" ? S.extrasOpen !== false : Boolean(S.extrasOpen)) },
     { id: "micro", node: microCard(catalog, microGroups, micro, refGroup, fast || hasMealValues, fromFoods, db) },
     { id: "fasttrack", empty: !fast, node: fast ? fastCard(catalog, fast, date) : "" },
     { id: "meals", node: mealsCard(slots, fast, date, db) },
@@ -345,12 +360,24 @@ export function viewDiary() {
     { id: "alcohol", node: diaryAlcoholCardHtml(date, date === today() ? D.caffeine.minuteOfDay(date, new Date()) : null) },
     { id: "supplements", node: supplementsCard(intakes, suppMacros, hasSuppMacros) },
   ];
-  // Prime (1.219.0, wie PC 1.0.285): Tagebuch ohne Mikronährstoffe, auch im Anpassen-Fenster
-  const ordered = arrangeCards(db, "ui.diary_layout", primeCardList("diary", cards)).filter((c) => c.node);
+  if (review) {
+    const card = cards.find((c) => c.id === REVIEW_VIEWS[review]);
+    return `${X.header("Nutrition")}<main class="wrap diary diary-review">
+    ${nutritionTabs(review)}
+    ${dayNav(date, "diary-shift")}
+    ${card?.node ?? ""}
+    <div class="row-actions"><button type="button" class="btn" data-go="diary">Im Tagebuch erfassen</button></div>
+  </main>`;
+  }
+
+  // Prime (1.219.0, wie PC 1.0.285): Tagebuch ohne Mikronährstoffe, auch im Anpassen-Fenster.
+  // Tagessumme, Ballaststoffe und Mikronährstoffe stehen unter Auswerten (1.338.0)
+  const ordered = arrangeCards(db, "ui.diary_layout", primeCardList("diary", cards).filter((c) => !REVIEW_CARD_IDS.has(c.id))).filter((c) => c.node);
 
   return `${X.header("Nutrition")}<main class="wrap diary">
     ${nutritionTabs("diary")}
     ${dayNav(date, "diary-shift")}
+    <div class="row-actions diary-review-link"><button type="button" class="btn sm" data-go="food-totals">Σ Tageswerte</button></div>
     ${ordered.map((c) => c.node).join("")}
     ${diaryExportHtml(date)}
     <p class="muted small">Stand vom PC: Export vom ${esc(S.catalog.exportedAt ? D.formatDate(S.catalog.exportedAt.slice(0, 10)) : "–")}. Am Handy Erfasstes ist schon eingerechnet; Anordnung der Karten wie am PC (Tagebuch anpassen).</p>

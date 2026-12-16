@@ -27,6 +27,13 @@ export const COLOR = {
 export const esc = (v) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+/**
+ * Kleines „i“ hinter einem Wert (1.338.0, wie PC InfoMark): Antippen klappt die kurze Erklärung auf.
+ * Ohne Skript (details/summary); nicht in <p> setzen.
+ */
+export const infoMark = (text) =>
+  text ? `<details class="vinfo"><summary aria-label="Erklärung">i</summary><span class="vinfo__text">${esc(text)}</span></details>` : "";
+
 const SEGMENTS = {
   protein: { label: "Protein", fill: COLOR.protein },
   carbs: { label: "Kohlenhydrate", fill: COLOR.carbs },

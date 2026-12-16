@@ -4395,3 +4395,9 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 
 - Settings → Sensorik → Kamera: Vorgabe Rückkamera oder Frontkamera; im Reiter „Sensorik“ der Übung eigens wählbar (`snk-facing`, `snk-def-facing`).
 - Live-Vorschau und Videoaufnahme nutzen `videoConstraints(format, facing)` aus `pcdomain.js`; eine laufende Vorschau wechselt sofort die Kamera. Die Frontkamera wird nur in der Vorschau gespiegelt.
+
+## Version 1.338.0 (16.12.2026): Tageswerte unter Auswerten, Erklärungen, Magazin-Link (wie PC 1.0.400)
+
+- Tagessumme, Ballaststoffe/Zucker/Salz und Mikronährstoffe stehen unter Auswerten → Nutrition (`food-totals`, `food-fiber`, `food-micros`, `diary.js` → `viewDiary(review)`); im Tagebuch führt „Σ Tageswerte“ dorthin.
+- „i“ je Wert (`pcview.js` → `infoMark`): Darm-Score-Teilwerte, Ampel und Details der Ballaststoffe & Co., „Weitere Nährwerte“.
+- Darm-Score: „Ballaststoffe“ springt zu Auswerten → Nutrition → Ballaststoffe; „Weiterlesen im Magazin „Darm & Mikrobiom““ (`icoach.js` → `magazineLinkHtml`).

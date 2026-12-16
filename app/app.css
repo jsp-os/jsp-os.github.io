@@ -4687,7 +4687,7 @@ html[data-theme="dark"] { --k-sleep: #a39be3; --k-meal: #e0a54a; --k-workout: #7
 .gut-part { min-width: 0; }
 .gut-part.is-off { opacity: .6; }
 .gut-part__head { display: flex; justify-content: space-between; gap: 6px; font-size: .8rem; }
-.gut-part__head span { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gut-part__head > span { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .gut-part__sub { margin: 3px 0 0; color: var(--muted); font-size: .72rem; }
 .gut-part--marker { grid-column: 1 / -1; }
 /* Overview-Karte „Mikrobiom“ (1.277.0, wie PC 1.0.341) */
@@ -5577,3 +5577,16 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .vana__actions { display: flex; flex-wrap: wrap; gap: 6px; }
 /* Frontkamera gespiegelt (nur Vorschau, 1.337.0) */
 .snk-cam__video.is-mirror, .vrec__video.is-mirror { transform: scaleX(-1); }
+
+/* Wert-Info „i“ (1.338.0, wie PC InfoMark): Antippen klappt die Erklärung auf */
+.vinfo { display: inline; }
+.vinfo > summary { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 4px; border-radius: 50%; background: color-mix(in srgb, var(--orange) 18%, var(--surface)); color: var(--orange-text); font-size: 10px; font-weight: 700; line-height: 1; cursor: pointer; list-style: none; vertical-align: 1px; }
+.vinfo > summary::-webkit-details-marker { display: none; }
+.vinfo[open] > .vinfo__text { display: block; margin: 4px 0 6px; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); color: var(--fg); font-size: 12px; font-weight: 400; line-height: 1.4; white-space: normal; }
+.gut-part__label { display: inline; min-width: 0; }
+.gut-part__link { font-weight: 700; text-decoration: underline; text-decoration-color: var(--orange); }
+.magazine-link:active { border-color: var(--orange); }
+.gut-parts__magazine { grid-column: 1 / -1; }
+/* Link zum Magazin (1.338.0) */
+.magazine-link { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: inherit; font-size: 13px; text-decoration: none; justify-self: start; }
+.diary-review-link { justify-content: flex-end; margin: 0 0 8px; }

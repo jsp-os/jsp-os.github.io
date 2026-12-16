@@ -1599,6 +1599,12 @@ var OPTIONAL_INFO = {
   saturatedFatG: "Fetts\xE4uren vor allem aus Butter, fettem Fleisch, Wurst, K\xE4se und Kokosfett. Viel davon erh\xF6ht das LDL-Cholesterin. Empfehlung: unter 10 % der Energie (bei 2000 kcal etwa 22 g).",
   saltG: "Kochsalz (Natriumchlorid). 1 g Salz enth\xE4lt etwa 400 mg Natrium. Zu viel Salz erh\xF6ht den Blutdruck und bindet Wasser. Empfehlung: h\xF6chstens 5\u20136 g pro Tag."
 };
+var EXTRA_INFO = {
+  fiber: OPTIONAL_INFO.fiberG,
+  sugar: OPTIONAL_INFO.sugarG,
+  saturatedFat: OPTIONAL_INFO.saturatedFatG,
+  salt: OPTIONAL_INFO.saltG
+};
 function sumOptional(items, key) {
   let value3 = 0;
   let known = 0;
@@ -76446,7 +76452,7 @@ __export(stepsConfirm_exports, {
   parseKeptSteps: () => parseKeptSteps,
   stepsToConfirm: () => stepsToConfirm
 });
-var STEPS_KEPT_KEY = "polar.stepsKept";
+var STEPS_KEPT_KEY = "ui.polar.steps_kept";
 var STEPS_KEPT_MAX = 60;
 function parseKeptSteps(raw) {
   if (!raw) return {};
@@ -81143,6 +81149,7 @@ export {
   DEFAULT_LAYOUT,
   DEFAULT_REMINDERS,
   DISPLAY_DECIMALS,
+  EXTRA_INFO,
   FASTED_LABEL,
   GLASS_SIZES_ML,
   GRIP_NORMS,

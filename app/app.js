@@ -25,7 +25,7 @@ import { startOpenJump } from "./openjump.js";
 import { hydraChange, viewWaterReview } from "./waterreview.js";
 import { afterRenderSensorik, sensorikChange, sensorikInput } from "./sensorik.js";
 import { stopRecordingIfLeft } from "./videorec.js";
-import { setNutritionMarks, diaryCaffeineChange, diaryChange, diaryInput, initDiary, initTimelineDrag, timelineChange, today as todayIso, viewDiary, viewFastEntry, viewNutritionHistory, viewSuppIntake } from "./diary.js";
+import { setNutritionMarks, diaryCaffeineChange, diaryChange, diaryInput, initDiary, initTimelineDrag, timelineChange, today as todayIso, viewDiary, viewFastEntry, viewFoodFiber, viewFoodMicros, viewFoodTotals, viewNutritionHistory, viewSuppIntake } from "./diary.js";
 import * as FT from "./fastdata.js";
 import * as SP from "./supplements.js";
 import { initVendor, vendorChange, viewVendor } from "./vendorui.js";
@@ -126,9 +126,12 @@ const VIEWS = {
   "hrt-edit": viewHrtEdit,
   "protocol-edit": viewProtocolEdit,
   "substance-edit": viewSubstanceEdit,
-  diary: viewDiary,
+  diary: () => viewDiary(),
   "food-history": viewNutritionHistory,
   "water-review": viewWaterReview,
+  "food-totals": viewFoodTotals,
+  "food-fiber": viewFoodFiber,
+  "food-micros": viewFoodMicros,
   food: viewFood,
   "food-review": viewFoodReview,
   body: viewBody,
@@ -178,11 +181,12 @@ const VIEWS = {
  * Erfassen | Auswerten (1.323.0, wie PC 1.0.385, Entwurf C): Hauptansicht je Bereich mit dem Schalter
  * oben. Nutrition: „Verlauf“ ist die Auswertung, alle anderen Ansichten gehören zum Erfassen.
  */
-const SPLIT_VIEWS = new Set(["training", "diary", "food-history", "water-review", "sleep", "recovery", "body", "health", "super"]);
+const SPLIT_VIEWS = new Set(["training", "diary", "food-history", "water-review", "food-totals", "food-fiber", "food-micros", "sleep", "recovery", "body", "health", "super"]);
+const NUTRITION_REVIEW_VIEWS = new Set(["food-history", "water-review", "food-totals", "food-fiber", "food-micros"]);
 const NUTRITION_ENTRY_VIEWS = new Set(["diary", "food", "dish", "fast-entry", "meal-plan", "recipes", "recipe-edit", "food-db", "bls-db", "off-db", "supp-db", "supp-db-edit", "stack-edit"]);
 
 function syncPageView() {
-  if (S.view === "food-history" || S.view === "water-review") S.pageView = "analysis";
+  if (NUTRITION_REVIEW_VIEWS.has(S.view)) S.pageView = "analysis";
   else if (NUTRITION_ENTRY_VIEWS.has(S.view)) S.pageView = "entry";
 }
 

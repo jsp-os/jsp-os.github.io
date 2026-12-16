@@ -3,7 +3,7 @@
 
 import * as P from "./pcdb.js";
 import * as D from "./pcdomain.js";
-import { esc } from "./pcview.js";
+import { esc, infoMark } from "./pcview.js";
 
 const S = D.nutrientSources;
 const F = (v, d = 0) => D.formatNumber(v, d);
@@ -70,7 +70,7 @@ function detailHtml(days, todayDay, date, k) {
   const avg = withData.length ? withData.reduce((a, p) => a + p.grams, 0) / withData.length : 0;
   const label = S.EXTRA_LABELS[k];
   return `<section class="xd__item" aria-label="${esc(label)}">
-    <h4 class="xd__title">${level ? `<span class="readiness__dot readiness__dot--${level}" aria-hidden="true"></span>` : ""}${esc(label)}
+    <h4 class="xd__title">${level ? `<span class="readiness__dot readiness__dot--${level}" aria-hidden="true"></span>` : ""}${esc(label)}${infoMark(D.EXTRA_INFO?.[k])}
       <span class="xd__total">${sums.items > 0 ? `${grams(total)} an diesem Tag` : "an diesem Tag nichts erfasst"}</span></h4>
     <p class="xd__sub">Richtwert ${REFERENCE[k]}${limit !== null && (k === "sugar" || k === "saturatedFat") ? ` (heute ${grams(limit)} bei ${F(sums.energyKcal)} kcal)` : ""}</p>
     ${
@@ -107,7 +107,7 @@ export function extrasCard(db, date, open) {
         ? `<p class="muted">Dafür braucht es an mindestens 3 der letzten 7 Tage Mahlzeiten mit Lebensmitteln (bisher ${ex.days}).</p>`
         : `<ul class="readiness__factors">${ex.checks
             .map(
-              (c) => `<li><span class="readiness__dot readiness__dot--${c.level}" aria-hidden="true"></span><strong>${esc(c.label)}:</strong> ${esc(c.value)}
+              (c) => `<li><span class="readiness__dot readiness__dot--${c.level}" aria-hidden="true"></span><strong>${esc(c.label)}</strong>${infoMark(D.EXTRA_INFO?.[c.key])}: ${esc(c.value)}
             <span class="muted small"> · Richtwert ${esc(c.reference)}</span>${c.missingShare >= 0.2 ? `<span class="muted small"> · bei ${F(c.missingShare * 100)} % der Einträge ohne Angabe</span>` : ""}</li>`,
             )
             .join("")}</ul>`
