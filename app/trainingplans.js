@@ -8,6 +8,7 @@ import { actionBtn, esc, fieldError, notice, X } from "./training.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
 import { buildDb, today } from "./diary.js";
 import { trainingHintsHtml } from "./trainingadvice.js";
+import { mobilityProgramsHtml } from "./mobprograms.js";
 
 /** Hinweise aus den Trainingsregeln für die Planung (1.186.0); ohne Treffer leer */
 function planningHints() {
@@ -48,6 +49,7 @@ export function plansTab() {
     ${planningHints()}`;
   if (view === "calendar") return `${head}<section class="card card--training">${planCalendarHtml()}</section>`;
   return `${head}
+    ${mobilityProgramsHtml(plans)}
     ${plans.length ? "" : `<section class="card card--training"><div class="empty-state"><p><strong>Noch keine Trainingspläne</strong></p><p class="muted small">Ein Plan ist optional. Einheiten kannst du auch ohne Plan erfassen.</p></div></section>`}
     ${plans
       .map(

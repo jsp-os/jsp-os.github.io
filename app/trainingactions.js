@@ -8,6 +8,7 @@ import { checkBackfill, openBackfill } from "./backfillform.js";
 import { lastWorkoutCoach, statsActions, statsChange } from "./trainingstats.js";
 import { dbActions, dbChange, dbInput } from "./trainingdb.js";
 import { planCalActions, shiftState, showShiftAsk } from "./plancalendar.js";
+import { mobilityProgramActions } from "./mobprograms.js";
 import { adoptWorkout, applyDay, failed, fmtDate, groupOfTab, neatActDrafts, neatActListed, neatDraftNow, persistTrain, setNotice, TRAINING_GROUPS, updateNeatLive, X } from "./training.js";
 import { addPlanExercise, isCardioCheck, planPickerResults, syncPlanInputs } from "./trainingplans.js";
 import { autosaveNow } from "./autosave.js";
@@ -24,6 +25,7 @@ export const trainingActions = {
   ...statsActions,
   ...dbActions,
   ...planCalActions,
+  ...mobilityProgramActions,
   // Gruppe der Reiterleiste: zuletzt gewählter Unterreiter dieser Gruppe, sonst der erste (1.72.0)
   "train-group": (el) => {
     const S = X.S;

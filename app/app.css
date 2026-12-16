@@ -5422,3 +5422,38 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .tag.mob-cat3 { border-color: var(--orange); color: var(--orange-text); }
 .mob-rules ul { margin: 4px 0 0; padding-left: 1.2em; font-size: .84rem; display: flex; flex-direction: column; gap: 4px; }
 .mob-filters { display: flex; flex-direction: column; gap: 4px; }
+/* Mobility (1.331.0, wie PC 1.0.393): Nachtest, „Was wirkt bei dir“, Programme */
+.mob-check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.mob-check__label { color: var(--muted); font-size: .86rem; }
+.what-works { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.what-works__row { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; gap: 2px 8px; align-items: center; }
+.what-works__name { min-width: 0; overflow-wrap: anywhere; }
+.what-works__bar { display: block; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.what-works__bar > span { display: block; height: 100%; background: var(--blue); }
+.what-works__count { grid-column: 1 / -1; }
+.mob-programs__list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.mob-programs__item { border-top: 1px solid var(--line); padding-top: 10px; min-width: 0; }
+.mob-programs__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mob-programs__head > strong { min-width: 0; overflow-wrap: anywhere; }
+.mob-programs__goal, .mob-programs__meta { margin: 4px 0 0; overflow-wrap: anywhere; }
+.mob-programs__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.mob-progress { margin-top: 10px; padding: 10px; border-radius: 10px; background: var(--surface-2); min-width: 0; }
+.mob-progress__title { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: .9rem; }
+.mob-weeks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.mob-week { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .75rem; }
+.mob-week__bar { position: relative; display: block; width: 1.6rem; height: 3.2rem; border-radius: 6px; background: var(--line); overflow: hidden; }
+.mob-week__bar > span { position: absolute; inset: auto 0 0 0; background: var(--blue); }
+.mob-week.is-current .mob-week__bar { outline: 2px solid var(--blue); outline-offset: 1px; }
+.mob-week.is-future { opacity: .55; }
+.mob-week__count { color: var(--muted); }
+.mob-ba { display: flex; flex-direction: column; gap: 10px; margin: 0 0 8px; padding: 0; list-style: none; }
+.mob-ba__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+.mob-ba__label { overflow-wrap: anywhere; font-size: .9rem; }
+.mob-ba__bars { position: relative; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mob-ba__bar { display: block; height: .45rem; border-radius: 999px; }
+.mob-ba__bar--before { background: var(--muted); opacity: .45; }
+.mob-ba__bar--after { background: var(--blue); }
+.mob-ba__target { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--fg); }
+.mob-ba__values { overflow-wrap: anywhere; }
+.mob-ba__delta.is-better { color: var(--ok-text); }
+.mob-ba__delta.is-worse { color: var(--danger); }

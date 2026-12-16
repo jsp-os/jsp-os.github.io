@@ -79765,6 +79765,476 @@ function filterMobilisations(list3, filter) {
 function doseText(m) {
   return m.sides === "unilateral" ? `${m.dose} je Seite` : m.dose;
 }
+
+// src/domain/mobilityPrograms.ts
+var mobilityPrograms_exports = {};
+__export(mobilityPrograms_exports, {
+  CHECK_LABELS: () => CHECK_LABELS,
+  MOBILITY_PROGRAMS: () => MOBILITY_PROGRAMS,
+  MOBILITY_TESTS: () => MOBILITY_TESTS,
+  MOBILITY_TEST_METRICS: () => MOBILITY_TEST_METRICS,
+  MOBILITY_TEST_METRIC_ROWS: () => MOBILITY_TEST_METRIC_ROWS,
+  PROGRAM_PLAN_PREFIX: () => PROGRAM_PLAN_PREFIX,
+  TEST_LEVEL_LABELS: () => TEST_LEVEL_LABELS,
+  beforeAfter: () => beforeAfter,
+  checkOf: () => checkOf,
+  dailyBest: () => dailyBest,
+  missingItems: () => missingItems,
+  mobilityTest: () => mobilityTest,
+  parseDose: () => parseDose,
+  programFinished: () => programFinished,
+  programItemNote: () => programItemNote,
+  programOfPlanName: () => programOfPlanName,
+  programPlanInput: () => programPlanInput,
+  programPlanName: () => programPlanName,
+  testLevel: () => testLevel,
+  testOfMetric: () => testOfMetric,
+  testState: () => testState,
+  testValueText: () => testValueText,
+  weekBars: () => weekBars,
+  whatWorks: () => whatWorks,
+  withCheck: () => withCheck
+});
+var MOBILITY_TEST_METRICS = {
+  kneeWallLeft: "00000000-0000-7000-8000-000000000047",
+  kneeWallRight: "00000000-0000-7000-8000-000000000048",
+  squatHold: "00000000-0000-7000-8000-000000000049",
+  wallArms: "00000000-0000-7000-8000-00000000004a",
+  hang: "00000000-0000-7000-8000-00000000004b"
+};
+var MOBILITY_TEST_METRIC_ROWS = [
+  {
+    id: MOBILITY_TEST_METRICS.kneeWallLeft,
+    name: "Knie zur Wand links",
+    unit: "cm",
+    category: "fitness",
+    min_value: 0,
+    max_value: 30,
+    decimals: 1,
+    position: 45,
+    builtin: 1,
+    archived: 0,
+    description: "Ausfallschritt vor der Wand, Ferse bleibt am Boden, Knie ber\xFChrt die Wand. Gr\xF6\xDFter Abstand der Fu\xDFspitze zur Wand in cm. Ziel: mindestens 10 cm."
+  },
+  {
+    id: MOBILITY_TEST_METRICS.kneeWallRight,
+    name: "Knie zur Wand rechts",
+    unit: "cm",
+    category: "fitness",
+    min_value: 0,
+    max_value: 30,
+    decimals: 1,
+    position: 46,
+    builtin: 1,
+    archived: 0,
+    description: "Wie links, mit dem rechten Fu\xDF vorne. Seitenunterschiede \xFCber 2 cm sind ein Hinweis, die engere Seite gezielt zu mobilisieren."
+  },
+  {
+    id: MOBILITY_TEST_METRICS.squatHold,
+    name: "Hocke halten",
+    unit: "s",
+    category: "fitness",
+    min_value: 0,
+    max_value: 900,
+    decimals: 0,
+    position: 47,
+    builtin: 1,
+    archived: 0,
+    description: "Tiefe Hocke mit ganzen F\xFC\xDFen am Boden, R\xFCcken lang, ohne Festhalten. Wie lange in Sekunden. Ziel: 60 Sekunden ohne Ausweichen."
+  },
+  {
+    id: MOBILITY_TEST_METRICS.wallArms,
+    name: "Arme an der Wand",
+    unit: "geschafft",
+    category: "fitness",
+    min_value: 0,
+    max_value: 1,
+    decimals: 0,
+    position: 48,
+    builtin: 1,
+    archived: 0,
+    description: "R\xFCcken, Ges\xE4\xDF und Hinterkopf an der Wand, untere Rippen unten lassen, gestreckte Arme \xFCber Kopf an die Wand f\xFChren. 1 = Daumen erreichen die Wand ohne Hohlkreuz, 0 = nicht."
+  },
+  {
+    id: MOBILITY_TEST_METRICS.hang,
+    name: "H\xE4ngen",
+    unit: "s",
+    category: "fitness",
+    min_value: 0,
+    max_value: 600,
+    decimals: 0,
+    position: 49,
+    builtin: 1,
+    archived: 0,
+    description: "Passiv an der Klimmzugstange h\xE4ngen, Schultern d\xFCrfen hochkommen. Wie lange in Sekunden. Ziel: 60 Sekunden."
+  }
+];
+var MOBILITY_TESTS = [
+  {
+    key: "kneeWall",
+    label: "Knie zur Wand",
+    unit: "cm",
+    decimals: 1,
+    metrics: [MOBILITY_TEST_METRICS.kneeWallLeft, MOBILITY_TEST_METRICS.kneeWallRight],
+    target: 10,
+    targetText: "Ziel \u2265 10 cm je Seite",
+    how: "Fu\xDFspitze zur Wand, Ferse am Boden, Knie an die Wand \u2013 gr\xF6\xDFter Abstand in cm."
+  },
+  {
+    key: "squatHold",
+    label: "Hocke halten",
+    unit: "s",
+    decimals: 0,
+    metrics: [MOBILITY_TEST_METRICS.squatHold],
+    target: 60,
+    targetText: "Ziel 60 s",
+    how: "Tiefe Hocke, ganze F\xFC\xDFe am Boden, ohne Festhalten."
+  },
+  {
+    key: "wallArms",
+    label: "Arme an der Wand",
+    unit: "",
+    decimals: 0,
+    metrics: [MOBILITY_TEST_METRICS.wallArms],
+    target: 1,
+    targetText: "Ziel: Daumen an der Wand ohne Hohlkreuz",
+    how: "R\xFCcken an der Wand, gestreckte Arme \xFCber Kopf an die Wand."
+  },
+  {
+    key: "hang",
+    label: "H\xE4ngen",
+    unit: "s",
+    decimals: 0,
+    metrics: [MOBILITY_TEST_METRICS.hang],
+    target: 60,
+    targetText: "Ziel 60 s",
+    how: "Passiv an der Stange h\xE4ngen."
+  }
+];
+var mobilityTest = (key) => MOBILITY_TESTS.find((t) => t.key === key);
+function testOfMetric(metricId) {
+  for (const t of MOBILITY_TESTS) {
+    const i = t.metrics.indexOf(metricId);
+    if (i >= 0)
+      return { test: t, side: t.metrics.length === 2 ? i === 0 ? "left" : "right" : null };
+  }
+  return null;
+}
+function testValueText(test, value3) {
+  if (test.key === "wallArms") return value3 >= 1 ? "geschafft" : "nicht geschafft";
+  const v = value3.toLocaleString("de-DE", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: test.decimals
+  });
+  return `${v} ${test.unit}`;
+}
+function testLevel(test, value3) {
+  if (value3 >= test.target) return "good";
+  if (test.key === "wallArms") return "low";
+  return value3 >= test.target * 0.7 ? "below" : "low";
+}
+var TEST_LEVEL_LABELS = {
+  good: "Ziel erreicht",
+  below: "knapp darunter",
+  low: "unter dem Ziel"
+};
+function dailyBest(list3) {
+  const byDate3 = /* @__PURE__ */ new Map();
+  for (const v of list3) byDate3.set(v.date, Math.max(byDate3.get(v.date) ?? -Infinity, v.value));
+  return [...byDate3.entries()].sort(([a2], [b]) => a2.localeCompare(b)).map(([date, value3]) => ({ date, value: value3 }));
+}
+function testState(test, series2) {
+  const last = test.metrics.map((id6) => dailyBest(series2.get(id6) ?? []).at(-1) ?? null);
+  const present = last.filter((v) => v !== null);
+  if (!present.length) return null;
+  const value3 = Math.min(...present.map((v) => v.value));
+  const date = present.map((v) => v.date).sort().at(-1);
+  return {
+    value: value3,
+    date,
+    sides: test.metrics.length === 2 ? { left: last[0]?.value ?? null, right: last[1]?.value ?? null } : null,
+    level: testLevel(test, value3)
+  };
+}
+var MOBILITY_PROGRAMS = [
+  {
+    id: "tiefe-hocke",
+    name: "Die tiefe Hocke",
+    goal: "Sprunggelenk, H\xFCfte und Adduktoren f\xFCr eine tiefe, ruhige Hocke.",
+    weeks: 4,
+    perWeek: 3,
+    when: "3\xD7 pro Woche",
+    weekdays: [1, 3, 5],
+    items: [
+      { name: "Waden-Smash", dose: "2 min je Seite" },
+      { name: "Sprunggelenk mit Band nach vorne", dose: "2 min je Seite" },
+      { name: "Adduktoren-Smash", dose: "2 min je Seite" },
+      { name: "H\xFCftkapsel im Vierf\xFC\xDFlerstand", dose: "2 min je Seite" },
+      { name: "Frosch-Mobilisation", dose: "2 min" },
+      { name: "Wand-Hocke mit Au\xDFendrehung", dose: "2 min je Seite" }
+    ],
+    tests: ["kneeWall", "squatHold"],
+    magazine: "tiefe-hocke"
+  },
+  {
+    id: "ueberkopf-frei",
+    name: "\xDCberkopf frei",
+    goal: "Brustwirbels\xE4ule, Latissimus und Schulter f\xFCr Arme \xFCber Kopf ohne Hohlkreuz.",
+    weeks: 4,
+    perWeek: 3,
+    when: "3\xD7 pro Woche",
+    weekdays: [2, 4, 6],
+    items: [
+      { name: "BWS-Streckung \xFCber die Rolle", dose: "2\u20133 min" },
+      { name: "Erste Rippe l\xF6sen", dose: "1\u20132 min je Seite" },
+      { name: "Latissimus-Smash \xFCber Kopf", dose: "2 min je Seite" },
+      { name: "Band-Zug \xFCber Kopf", dose: "2 min je Seite" },
+      { name: "Trizeps-Latissimus-Dehnung an der Wand", dose: "2 min je Seite" },
+      { name: "Beidseitige Schulterbeugung am Kasten", dose: "2 min" }
+    ],
+    tests: ["wallArms", "hang"],
+    magazine: "ueberkopf-frei"
+  },
+  {
+    id: "schreibtisch-reset",
+    name: "Schreibtisch-Reset",
+    goal: "Gegen langes Sitzen: H\xFCfte \xF6ffnen, Brustwirbels\xE4ule strecken, Ges\xE4\xDF l\xF6sen.",
+    weeks: null,
+    perWeek: 7,
+    when: "t\xE4glich, ca. 10 min",
+    weekdays: [1, 2, 3, 4, 5, 6, 7],
+    items: [
+      { name: "Couch Stretch", dose: "2 min je Seite" },
+      { name: "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)", dose: "1 min je Seite" },
+      { name: "BWS-Streckung \xFCber die Rolle", dose: "2 min" },
+      { name: "Ges\xE4\xDF: Smash und Drehen", dose: "1 min je Seite" }
+    ],
+    tests: ["squatHold", "wallArms"],
+    magazine: "sitzen-ohne-schaden"
+  },
+  {
+    id: "laeufer",
+    name: "L\xE4ufer",
+    goal: "Nach dem Lauf: Waden, Oberschenkel, H\xFCftbeuger und Fu\xDF versorgen.",
+    weeks: null,
+    perWeek: 3,
+    when: "nach dem Lauf",
+    weekdays: [],
+    items: [
+      { name: "Waden-Smash", dose: "2 min je Seite" },
+      { name: "Sprunggelenk mit Band nach vorne", dose: "1 min je Seite" },
+      { name: "Quadrizeps-Smash", dose: "2 min je Seite" },
+      { name: "Couch Stretch", dose: "2 min je Seite" },
+      { name: "Fu\xDFsohle und Vorfu\xDF", dose: "1 min je Seite" }
+    ],
+    tests: ["kneeWall"],
+    magazine: "werkzeugkasten"
+  },
+  {
+    id: "schulter-bank",
+    name: "Bankdr\xFCcken & Schulter",
+    goal: "Vordere und hintere Schulter f\xFCr Bankdr\xFCcken und Liegest\xFCtz.",
+    weeks: 4,
+    perWeek: 2,
+    when: "2\xD7 pro Woche, nach dem Oberk\xF6rpertraining",
+    weekdays: [],
+    items: [
+      { name: "Brust- und Schulter-Smash", dose: "2 min je Seite" },
+      { name: "Hintere Schulter: Smash und Drehen", dose: "2 min je Seite" },
+      { name: "Schulterkapsel mit Band", dose: "2 min je Seite" },
+      { name: "Innendrehung beidseitig (H\xE4nde am R\xFCcken)", dose: "2 min" },
+      { name: "Vordere Schulter mit Hantelstange", dose: "2 min je Seite" }
+    ],
+    tests: ["wallArms"],
+    magazine: "gelenke-verschrauben"
+  },
+  {
+    id: "ellbogen-handgelenk",
+    name: "Ellbogen & Handgelenk",
+    goal: "Unterarm, Ellbogen und Handgelenk f\xFCr Zug- und Dr\xFCck\xFCbungen.",
+    weeks: 4,
+    perWeek: 2,
+    when: "2\xD7 pro Woche",
+    weekdays: [],
+    items: [
+      { name: "Trizeps-Smash", dose: "2 min je Seite" },
+      { name: "Unterarm-Smash mit zwei B\xE4llen", dose: "2 min je Seite" },
+      { name: "Ellbogenstreckung mit Band", dose: "1 min je Seite" },
+      { name: "Ellbogenbeugung mit Handtuch", dose: "1 min je Seite" },
+      { name: "Handgelenk-Distraktion mit Band", dose: "1 min je Seite" }
+    ],
+    tests: ["hang"],
+    magazine: "werkzeugkasten"
+  },
+  {
+    id: "wirbelsaeule",
+    name: "Wirbels\xE4ule verankern",
+    goal: "Unterer R\xFCcken, Becken und Flanke f\xFCr einen stabilen, langen Rumpf.",
+    weeks: 4,
+    perWeek: 3,
+    when: "3\xD7 pro Woche",
+    weekdays: [1, 3, 5],
+    items: [
+      { name: "Becken-Ausgleich im Liegen", dose: "3\u20135 Durchg\xE4nge" },
+      { name: "Unterer R\xFCcken: Ball quer", dose: "2 min je Seite" },
+      { name: "Lendenmuskel-Smash", dose: "2 min je Seite" },
+      { name: "Seitlicher Rumpf \xFCber die Rolle", dose: "2 min je Seite" },
+      { name: "BWS-Streckung mit Stangenanker", dose: "2 min" }
+    ],
+    tests: ["squatHold"],
+    magazine: "midline"
+  },
+  {
+    id: "aufwaermen",
+    name: "Aufw\xE4rmen vor dem Krafttraining",
+    goal: "Kurz vor der Einheit die Gelenke f\xFCr die Grund\xFCbungen \xF6ffnen.",
+    weeks: null,
+    perWeek: 3,
+    when: "vor dem Krafttraining, ca. 6 min",
+    weekdays: [],
+    items: [
+      { name: "Sprunggelenk mit Band nach vorne", dose: "1 min je Seite" },
+      { name: "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)", dose: "1 min je Seite" },
+      { name: "BWS-Streckung \xFCber die Rolle", dose: "1 min" },
+      { name: "Band-Zug \xFCber Kopf", dose: "1 min je Seite" }
+    ],
+    tests: [],
+    magazine: "bewegungshierarchie"
+  }
+];
+var PROGRAM_PLAN_PREFIX = "Mobility \xB7 ";
+var programPlanName = (p) => `${PROGRAM_PLAN_PREFIX}${p.name}`;
+function programOfPlanName(name) {
+  return MOBILITY_PROGRAMS.find((p) => programPlanName(p) === name.trim()) ?? null;
+}
+var programItemNote = (item2) => item2.dose;
+function parseDose(dose) {
+  const m = /(\d+(?:,\d+)?)(?:\s*[–-]\s*\d+(?:,\d+)?)?\s*min/.exec(dose);
+  const seconds2 = m ? Math.round(Number(m[1].replace(",", ".")) * 60) : null;
+  return { seconds: seconds2, unilateral: /je Seite/.test(dose) };
+}
+function programPlanInput(p, exerciseId, blank) {
+  const duration2 = p.weeks ? `${p.weeks} Wochen, ${p.when}` : p.when;
+  return {
+    id: null,
+    name: programPlanName(p),
+    description: `${p.goal} ${duration2}. Nach jeder Mobilisation kurz nachtesten: besser, gleich oder schlechter.`,
+    icon: null,
+    gymId: null,
+    archived: false,
+    days: [
+      {
+        id: null,
+        name: p.name,
+        notes: duration2,
+        slots: p.weekdays.map((weekday3) => ({ weekday: weekday3, date: null, time: null })),
+        exercises: p.items.filter((i) => exerciseId.has(i.name)).map((i) => {
+          const d = parseDose(i.dose);
+          return {
+            ...blank(),
+            id: null,
+            exerciseId: exerciseId.get(i.name),
+            targetSets: 1,
+            targetRepsMin: null,
+            targetRepsMax: null,
+            targetWeightKg: null,
+            restSeconds: null,
+            notes: programItemNote(i),
+            sets: [
+              {
+                reps: null,
+                weightKg: null,
+                durationSeconds: d.seconds,
+                distanceM: null,
+                rpe: null,
+                isWarmup: false,
+                isUnilateral: d.unilateral
+              }
+            ]
+          };
+        })
+      }
+    ]
+  };
+}
+function missingItems(p, names) {
+  return p.items.filter((i) => !names.has(i.name)).map((i) => i.name);
+}
+var DAY4 = 864e5;
+var isoDay2 = (ms) => new Date(ms).toISOString().slice(0, 10);
+var dayMs2 = (iso3) => Date.parse(`${iso3}T00:00:00Z`);
+function weekBars(p, startDate, doneDates, today) {
+  const start = dayMs2(startDate);
+  const now = dayMs2(today);
+  const elapsed = Math.max(0, Math.floor((now - start) / (7 * DAY4)));
+  const first = p.weeks === null ? Math.max(0, elapsed - 3) : 0;
+  const count2 = p.weeks === null ? Math.min(4, elapsed + 1) : p.weeks;
+  const bars = [];
+  for (let i = first; i < first + count2; i += 1) {
+    const from = start + i * 7 * DAY4;
+    const to = from + 6 * DAY4;
+    const done = new Set(doneDates.filter((d) => dayMs2(d) >= from && dayMs2(d) <= to)).size;
+    bars.push({
+      week: i + 1,
+      from: isoDay2(from),
+      to: isoDay2(to),
+      done,
+      target: p.perWeek,
+      current: now >= from && now <= to,
+      future: now < from
+    });
+  }
+  return bars;
+}
+function programFinished(p, startDate, today) {
+  if (p.weeks === null) return false;
+  return dayMs2(today) > dayMs2(startDate) + (p.weeks * 7 - 1) * DAY4;
+}
+function beforeAfter(p, startDate, series2) {
+  const out = [];
+  for (const key of p.tests) {
+    const test = mobilityTest(key);
+    test.metrics.forEach((id6, i) => {
+      const list3 = dailyBest(series2.get(id6) ?? []);
+      const until = list3.filter((v) => v.date <= startDate);
+      const week = isoDay2(dayMs2(startDate) + 7 * DAY4);
+      const before = until.at(-1) ?? list3.find((v) => v.date > startDate && v.date <= week) ?? null;
+      const later = list3.filter((v) => before && v.date > before.date);
+      const label = test.metrics.length === 2 ? `${test.label} ${i === 0 ? "links" : "rechts"}` : test.label;
+      out.push({ metricId: id6, label, before, after: later.at(-1) ?? null });
+    });
+  }
+  return out;
+}
+var CHECK_LABELS = {
+  better: "besser",
+  same: "gleich",
+  worse: "schlechter"
+};
+var CHECK_LINE = /^Nachtest: (besser|gleich|schlechter)\s*$/m;
+function checkOf(notes) {
+  const m = CHECK_LINE.exec(notes ?? "");
+  if (!m) return null;
+  return m[1] === "besser" ? "better" : m[1] === "gleich" ? "same" : "worse";
+}
+function withCheck(notes, check) {
+  const rest = (notes ?? "").split("\n").filter((l) => !CHECK_LINE.test(l)).join("\n").trim();
+  const line = check ? `Nachtest: ${CHECK_LABELS[check]}` : "";
+  const out = [line, rest].filter(Boolean).join("\n");
+  return out || null;
+}
+function whatWorks(exercises) {
+  const rows3 = /* @__PURE__ */ new Map();
+  for (const e of exercises) {
+    const c = checkOf(e.notes);
+    if (!c) continue;
+    const r2 = rows3.get(e.exerciseName) ?? { name: e.exerciseName, better: 0, same: 0, worse: 0, total: 0, share: 0 };
+    r2[c] += 1;
+    r2.total += 1;
+    rows3.set(e.exerciseName, r2);
+  }
+  return [...rows3.values()].map((r2) => ({ ...r2, share: Math.round(r2.better / r2.total * 100) })).sort((a2, b) => b.share - a2.share || b.total - a2.total || a2.name.localeCompare(b.name, "de"));
+}
 export {
   AKH_REFERENCES,
   ANS_INFO,
@@ -80052,6 +80522,7 @@ export {
   microValues,
   microbiome_exports as microbiome,
   mobilityGuide_exports as mobilityGuide,
+  mobilityPrograms_exports as mobilityPrograms,
   muscleLevels,
   muscleMap_exports as muscleMapAll,
   muscleMapForRange,

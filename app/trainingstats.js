@@ -207,12 +207,15 @@ export function viewReviewTab() {
     { id: "year", node: yearReviewHtml(summaries, statuses) },
     { id: "weekly", node: weeklyVolumeHtml(summaries) },
   ];
+  // „Was wirkt bei dir“ (1.331.0, wie PC 1.0.393)
+  const addWhatWorks = (log) => common.push({ id: "mobility", node: whatWorksHtml(log) });
   const shell = (cards) => {
     const arranged = arrangeCards(db, REVIEW_LAYOUT_KEY, cards.filter((c) => c.node), { emptyLast: false });
     // „Auswertung anpassen“ steht seit 1.74.0 in der Zeile des Umschalters (training.js)
     return arranged.map((c) => c.node).join("");
   };
   const log = O.setLog(db);
+  addWhatWorks(log);
   const exercises = exerciseModels(db, S.catalog);
   const machines = machinesOf(S.catalog);
   const focus = focusIndex(S.catalog);
@@ -359,6 +362,27 @@ export function viewReviewTab() {
     </section>` },
     { id: "coverage", node: coverageHtml(coverage, `letzte ${n} ${n === 1 ? "Einheit" : "Einheiten"}`, "Gezählt werden nur abgeschlossene Einheiten und Arbeitssätze. Die Hinweise bewerten das Training nicht.") },
   ]);
+}
+
+// ------------------------------------------------------------------ Was wirkt bei dir (WhatWorksCard.tsx, 1.331.0)
+
+function whatWorksHtml(log) {
+  const seen = new Set();
+  const list = [];
+  for (const s of log) {
+    const key = `${s.workoutId}|${s.exerciseId}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    list.push({ exerciseName: s.exerciseName, notes: s.exerciseNotes ?? null });
+  }
+  const rows = D.mobilityPrograms.whatWorks(list);
+  const body = rows.length
+    ? `<ul class="plain-list what-works">${rows
+        .map((r) => `<li class="what-works__row"><span class="what-works__name">${esc(r.name)}</span><span class="what-works__bar" role="img" aria-label="${r.share} % besser"><span style="width:${r.share}%"></span></span><span class="what-works__count muted small">${r.share} % besser · ${r.better}/${r.same}/${r.worse} aus ${r.total}</span></li>`)
+        .join("")}</ul>`
+    : `<p class="muted">Noch keine Nachtests. Nach einer Mobilisation im Training kurz testen und „besser“, „gleich“ oder „schlechter“ antippen – hier siehst du dann, was bei dir am meisten bringt.</p>`;
+  return `<section class="card card--training"><div class="wo-head"><h3>Was wirkt bei dir</h3>${rows.length ? `<span class="tag">${rows.length} Mobilisationen</span>` : ""}</div>${body}
+    <p class="muted small card-info">Zahlen: besser / gleich / schlechter. Der Nachtest ist dein eigener Eindruck direkt nach der Übung – je öfter du testest, desto verlässlicher.</p></section>`;
 }
 
 // ------------------------------------------------------------------ Jahresübersicht (YearReviewCard.tsx, 1.65.0)

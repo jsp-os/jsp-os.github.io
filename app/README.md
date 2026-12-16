@@ -4177,6 +4177,13 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.331.0 (16.12.2026): Mobility-Tests und -Programme (wie PC 1.0.393)
+
+- Body & Longevity → Überblick: neue Karte „Mobility-Check“ mit vier Tests (Knie zur Wand links/rechts, Hocke halten, Arme an der Wand, Hängen) gegen ein festes Ziel; die fünf Messgrößen sind mitgeliefert (PC Schema 118, `bodydata.js` ergänzt sie in älteren Daten).
+- Training → Pläne: „Mobility-Programme“ (neues Modul `mobprograms.js`) mit acht Vorlagen. „Übernehmen“ legt einen eigenen Plan „Mobility · …“ an, „Starten“ beginnt eine Einheit, „Fortschritt“ zeigt Wochenbalken und Vorher-nachher der Tests.
+- Im Training: bei Mobilisationen „Nachtest“ besser / gleich / schlechter (Zeile in der Notiz der Übung).
+- Training → Auswertung: Karte „Was wirkt bei dir“ aus den Nachtests (`pcoverview.setLog` liefert dafür `exerciseNotes`).
+
 ## Version 1.330.0 (16.12.2026): Getränke unter Nutrition zählen zum Wasserhaushalt (wie PC 1.0.392)
 
 - Milch, Haferdrink, Mandeldrink, Saft … zählen mit ihrem Wasser zum Trinkziel. Ohne Wasserangabe schätzt die App das Wasser aus den Nährwerten.

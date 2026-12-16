@@ -6,7 +6,10 @@
 // (natürlicher Schlüssel metric_id + date); der neuere (updated_at) gewinnt.
 
 import { deletionYields, localYields, pcNewer } from "./syncrule.js";
-import { functionTests } from "./pcdomain.js";
+import { functionTests, mobilityPrograms } from "./pcdomain.js";
+
+/** Mitgelieferte Messgrößen jüngerer PC-Migrationen: Funktionstests (0102) und Mobility-Tests (0118, Handy 1.331.0). */
+const BUILTIN_METRIC_ROWS = () => [...functionTests.FUNCTION_TEST_METRIC_ROWS, ...mobilityPrograms.MOBILITY_TEST_METRIC_ROWS];
 
 const pad = (n) => String(n).padStart(2, "0");
 const localDate = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -107,7 +110,7 @@ export function bodyFromRows(rows) {
   const all = rows("body_metric");
   // 1.260.0: Funktionstests (PC-Migration 0102) ergänzen, solange die Datei aus einem älteren Stand stammt
   const known = new Set(all.map((m) => m.id));
-  const added = functionTests.FUNCTION_TEST_METRIC_ROWS.filter((m) => !known.has(m.id)).map((m) => ({ ...m }));
+  const added = BUILTIN_METRIC_ROWS().filter((m) => !known.has(m.id)).map((m) => ({ ...m }));
   const metrics = [...all, ...added]
     .filter((m) => !m.archived)
     .sort((a, b) => (a.position ?? 0) - (b.position ?? 0) || String(a.name).localeCompare(String(b.name), "de"));
@@ -121,7 +124,7 @@ export function bodyFromRows(rows) {
 export function withFunctionTestMetrics(catalog) {
   if (!catalog?.body) return catalog;
   const known = new Set([...(catalog.body.metrics ?? []), ...(catalog.pc?.body_metric ?? [])].map((m) => m.id));
-  const added = functionTests.FUNCTION_TEST_METRIC_ROWS.filter((m) => !known.has(m.id)).map((m) => ({ ...m }));
+  const added = BUILTIN_METRIC_ROWS().filter((m) => !known.has(m.id)).map((m) => ({ ...m }));
   if (!added.length) return catalog;
   const metrics = [...(catalog.body.metrics ?? []), ...added].sort(
     (a, b) => (a.position ?? 0) - (b.position ?? 0) || String(a.name).localeCompare(String(b.name), "de"),

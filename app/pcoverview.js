@@ -547,6 +547,8 @@ export function setLog(db) {
           // Ausführung und Restpause-/Drop-Satz für „Letztes Training“ (1.289.0)
           isUnilateral: Boolean(s.is_unilateral),
           parts: n(s.parts),
+          // Notiz der Übung (1.331.0, wie PC 1.0.393): Nachtest nach Mobilisationen
+          exerciseNotes: n(e.notes),
         });
       }
     }

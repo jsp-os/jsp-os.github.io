@@ -199,6 +199,16 @@ export const actions = {
       }
     });
   },
+  // Nachtest nach einer Mobilisation (1.331.0, wie PC 1.0.393): Zeile „Nachtest: …“ in der Notiz der Übung
+  "mob-check": (el) => {
+    const we = findWe(el.dataset.we);
+    if (!we) return;
+    const MP = D.mobilityPrograms;
+    const next = MP.checkOf(we.notes) === el.dataset.arg ? null : el.dataset.arg;
+    we.notes = MP.withCheck(we.notes, next);
+    saveSoon();
+    rerenderKeepScroll();
+  },
   // Messort je Übung (1.322.0, wie PC 1.0.384): gemerkt und beim nächsten Mal übernommen; eine
   // laufende Messung der Übung startet mit dem neuen Messort neu
   "sensor-mount": (el) => {

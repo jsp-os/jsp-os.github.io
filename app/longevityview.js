@@ -224,6 +224,44 @@ function tileHtml(tile) {
   </article>`;
 }
 
+/** Mobility-Check (1.331.0, wie PC 1.0.393): vier Tests gegen ein festes Ziel, Knie zur Wand mit beiden Seiten. */
+export function mobilityTiles(db) {
+  const MP = D.mobilityPrograms;
+  const LEVEL = { good: "good", below: "below", low: "low" };
+  return MP.MOBILITY_TESTS.map((t) => {
+    const series = new Map(t.metrics.map((id) => [id, bestSeriesOf(db, id)]));
+    const st = MP.testState(t, series);
+    const byDate = new Map();
+    for (const id of t.metrics) for (const v of series.get(id)) byDate.set(v.date, Math.min(byDate.get(v.date) ?? Infinity, v.value));
+    const line = [...byDate.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([date, value]) => ({ date, value }));
+    const side = (v) => (v === null ? "–" : `${fmt(v, t.decimals)} ${t.unit}`);
+    return {
+      key: `mob-${t.key}`,
+      label: t.label,
+      unit: t.key === "wallArms" ? "" : t.unit,
+      decimals: t.decimals,
+      current: st ? { date: st.date, value: st.value } : null,
+      currentNote: st?.sides ? `links ${side(st.sides.left)} · rechts ${side(st.sides.right)}` : t.key === "wallArms" && st ? MP.testValueText(t, st.value) : null,
+      series: line,
+      higherIsBetter: true,
+      flat: t.key === "kneeWall" || t.key === "wallArms" ? 0.5 : 5,
+      rank: null,
+      assessment: st ? { level: LEVEL[st.level], label: MP.TEST_LEVEL_LABELS[st.level], text: `${t.targetText}. ${t.how}` } : null,
+      source: null,
+      caveat: `${t.targetText}. ${t.how} Programme dazu: Training → Pläne → Mobility-Programme.`,
+      metricId: t.metrics[0],
+    };
+  });
+}
+
+function mobilityCheckHtml(db) {
+  return `<section class="card lng">
+      <div class="wo-head"><h3>Mobility-Check</h3><span class="muted small">Funktionstests der Beweglichkeit</span></div>
+      <p class="muted small card-info">Vier einfache Tests für Sprunggelenk, Hüfte, Schulter und Griff – gewertet gegen ein festes Ziel; bei „Knie zur Wand“ zählt die engere Seite. Passende Programme stehen unter Training → Pläne.</p>
+      <div class="lng__grid">${mobilityTiles(db).map(tileHtml).join("")}</div>
+    </section>`;
+}
+
 /** Kacheln und Laborzeilen aus den zusammengeführten Daten (für Ansicht und Tests). */
 export function longevityData(db, analytes, draws, day) {
   const L = LG();
@@ -395,6 +433,7 @@ export function longevityTabHtml() {
       <p class="muted small card-info">Eingeordnet wird jeweils gegen Menschen gleichen Geschlechts und Alters aus großen Studien (Quelle in jeder Kachel). Normen stammen aus Labor- bzw. Praxismessungen; Uhr und Waage messen anders – entscheidend ist dein eigener Verlauf. Die Leiste zeigt „besser als x %“: links ungünstig, rechts günstig.</p>
       <div class="lng__grid">${tiles.map(tileHtml).join("")}</div>
     </section>
+    ${mobilityCheckHtml(db)}
     ${areasHtml(areas, consent)}
     ${phenoHtml(course, consent)}
     <section class="card lng-labs">

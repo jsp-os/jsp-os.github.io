@@ -412,6 +412,7 @@ export function exerciseCard(we, i, exs, machines) {
   return `<section class="ex" id="ex-${we.id}">
     ${head}
     ${MG.guideFoldHtml(ex)}
+    ${mobCheckHtml(we, ex)}
     ${lastText(last, cardio)}
     ${bestText(we, best, last, cardio)}
     ${cardio || mobility ? "" : suggestionHtml(we, last, ex)}
@@ -1173,4 +1174,17 @@ export function addExercise(exerciseId) {
   S.query = "";
   go("workout");
   requestAnimationFrame(() => document.getElementById(`ex-${we.id}`)?.scrollIntoView({ block: "start", behavior: "smooth" }));
+}
+
+/**
+ * Nachtest nach einer Mobilisation (1.331.0, wie PC 1.0.393): „besser / gleich / schlechter“ als Zeile
+ * in der Notiz der Übung; nochmal tippen löscht. Ausgewertet unter Training → Auswertung („Was wirkt bei dir“).
+ */
+function mobCheckHtml(we, ex) {
+  if (!MG.guideOf(ex).mob) return "";
+  const MP = PDOM.mobilityPrograms;
+  const cur = MP.checkOf(we.notes);
+  return `<div class="mob-check"><span class="mob-check__label">Nachtest:</span><div class="segmented" role="radiogroup" aria-label="Nachtest nach der Mobilisation">${["better", "same", "worse"]
+    .map((c) => `<button type="button" role="radio" aria-checked="${cur === c}" class="${cur === c ? "is-active" : ""}" data-act="mob-check" data-we="${esc(we.id)}" data-arg="${c}">${esc(MP.CHECK_LABELS[c])}</button>`)
+    .join("")}</div></div>`;
 }

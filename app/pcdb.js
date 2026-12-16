@@ -801,6 +801,8 @@ export function workoutOf(db, w) {
         // Satzpause und Timing für „Letztes Training“ (1.289.0)
         restSeconds: we.rest_seconds ?? null,
         timing: we.timing ?? null,
+        // Notiz der Übung (1.331.0): Nachtest nach Mobilisationen
+        notes: we.notes ?? null,
         sets: [...(db.setsByWex.get(we.id) ?? [])].sort((a, b) => (a.position ?? 0) - (b.position ?? 0)),
       };
     });

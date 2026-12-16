@@ -227,7 +227,8 @@ test("Funktionstests auch in gespeicherten Daten aus älterem Stand ergänzen (1
   const cat = { body: { metrics: [{ id: B.builtinMetricId(1), name: "Gewicht", position: 1 }] }, pc: { body_metric: [{ id: B.builtinMetricId(46), name: "Sit-and-Reach" }] } };
   const out = B.withFunctionTestMetrics(cat);
   const ids = out.body.metrics.map((m) => m.id);
-  assert.deepEqual(ids, [B.builtinMetricId(1), B.builtinMetricId(44), B.builtinMetricId(45)]);
+  // ab 1.331.0 auch die Mobility-Tests (PC Schema 118: 0x47–0x4b)
+  assert.deepEqual(ids, [B.builtinMetricId(1), B.builtinMetricId(44), B.builtinMetricId(45), ...[0x47, 0x48, 0x49, 0x4a, 0x4b].map((n) => `00000000-0000-7000-8000-${n.toString(16).padStart(12, "0")}`)]);
   assert.equal(B.withFunctionTestMetrics(out), out);
   assert.equal(B.withFunctionTestMetrics(null), null);
 });
