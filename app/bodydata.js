@@ -6,10 +6,11 @@
 // (natürlicher Schlüssel metric_id + date); der neuere (updated_at) gewinnt.
 
 import { deletionYields, localYields, pcNewer } from "./syncrule.js";
-import { functionTests, mobilityPrograms } from "./pcdomain.js";
+import { builtToMove, functionTests, mobilityPrograms } from "./pcdomain.js";
 
 /** Mitgelieferte Messgrößen jüngerer PC-Migrationen: Funktionstests (0102) und Mobility-Tests (0118, Handy 1.331.0). */
-const BUILTIN_METRIC_ROWS = () => [...functionTests.FUNCTION_TEST_METRIC_ROWS, ...mobilityPrograms.MOBILITY_TEST_METRIC_ROWS];
+// Built-to-Move-Tests (1.340.0, wie PC 1.0.402, Migration 0119)
+const BUILTIN_METRIC_ROWS = () => [...functionTests.FUNCTION_TEST_METRIC_ROWS, ...mobilityPrograms.MOBILITY_TEST_METRIC_ROWS, ...builtToMove.BTM_TEST_METRIC_ROWS];
 
 const pad = (n) => String(n).padStart(2, "0");
 const localDate = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;

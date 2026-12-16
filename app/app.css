@@ -5592,3 +5592,20 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .diary-review-link { justify-content: flex-end; margin: 0 0 8px; }
 /* Magazine eines Reiters unten (1.339.0) */
 .magazine-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; min-width: 0; }
+/* Obst & Gemüse (1.340.0) */
+.v8__top { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.v8__ring { flex: none; width: 88px; height: 88px; }
+.v8__track { fill: none; stroke: var(--line); stroke-width: 8; }
+.v8__value { fill: none; stroke: var(--orange); stroke-width: 8; stroke-linecap: round; }
+.v8__value.is-done { stroke: var(--ok); }
+.v8__txt { fill: var(--fg); font-size: 13px; font-weight: 700; }
+.v8__items { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.v8__items li { display: flex; justify-content: space-between; gap: 8px; }
+.v8__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v8__g { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.v8__bars { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 80px; margin-top: 12px; border-bottom: 1px solid var(--line); }
+.v8__bar { flex: 1; min-width: 0; min-height: 2px; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--orange) 55%, transparent); }
+.v8__bar.is-who { background: color-mix(in srgb, var(--ok) 45%, transparent); }
+.v8__bar.is-done { background: var(--ok); }
+.v8__line { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--muted); pointer-events: none; }
+.v8__line--who { border-top-style: dotted; opacity: .6; }

@@ -32,7 +32,7 @@ export { viewFastEntry, viewSuppIntake } from "./diarysupp.js";
 export { diaryActions, diaryChange, diaryInput } from "./diaryactions.js";
 
 import { diaryExportHtml } from "./pdfparity.js";
-import { extrasCard } from "./diaryextras.js";
+import { extrasCard, veg800CardHtml } from "./diaryextras.js";
 import { macroDetailsHtml } from "./diarymacros.js";
 import * as BL from "./bls.js";
 import { fitList, fitRestHtml } from "./connections.js";
@@ -192,8 +192,8 @@ export const GROUPS_N = [
 const PC_TAB_OF_GROUP = { diary: "diary", scanner: "scanner", recipes: "recipes", totals: "totals", fiber: "fiber", micros: "micros", history: "history", water: "water", databases: "foods" };
 
 /** Auswerten → Nutrition (1.338.0): Ansicht → Karte des Tagebuchs */
-export const REVIEW_VIEWS = { "food-totals": "totals", "food-fiber": "extras", "food-micros": "micro" };
-const REVIEW_CARD_IDS = new Set(Object.values(REVIEW_VIEWS));
+export const REVIEW_VIEWS = { "food-totals": ["totals"], "food-fiber": ["extras", "veg800"], "food-micros": ["micro"] };
+const REVIEW_CARD_IDS = new Set(Object.values(REVIEW_VIEWS).flat());
 
 /** Bisherige Liste (Ansicht → Name) für Verweise. */
 export const TABS = GROUPS_N.flatMap(([, , subs]) => subs);
@@ -351,6 +351,8 @@ export function viewDiary(review = null) {
     { id: "water", node: waterCard(db, date, goal, foodWaterOf(db, allItems, (mealValues.water ?? 0) + (fast?.values.water ?? 0))) },
     // Im Reiter „Ballaststoffe“ anfangs mit Details
     { id: "extras", node: extrasCard(db, date, review === "food-fiber" ? S.extrasOpen !== false : Boolean(S.extrasOpen)) },
+    // Obst & Gemüse (1.340.0, wie PC 1.0.402) unter Auswerten → Ballaststoffe
+    { id: "veg800", node: review === "food-fiber" ? veg800CardHtml(db, date) : "" },
     { id: "micro", node: microCard(catalog, microGroups, micro, refGroup, fast || hasMealValues, fromFoods, db) },
     { id: "fasttrack", empty: !fast, node: fast ? fastCard(catalog, fast, date) : "" },
     { id: "meals", node: mealsCard(slots, fast, date, db) },
@@ -361,11 +363,11 @@ export function viewDiary(review = null) {
     { id: "supplements", node: supplementsCard(intakes, suppMacros, hasSuppMacros) },
   ];
   if (review) {
-    const card = cards.find((c) => c.id === REVIEW_VIEWS[review]);
+    const shown = REVIEW_VIEWS[review].map((id) => cards.find((c) => c.id === id)?.node ?? "").join("");
     return `${X.header("Nutrition")}<main class="wrap diary diary-review">
     ${nutritionTabs(review)}
     ${dayNav(date, "diary-shift")}
-    ${card?.node ?? ""}
+    ${shown}
     <div class="row-actions"><button type="button" class="btn" data-go="diary">Im Tagebuch erfassen</button></div>
   </main>`;
   }

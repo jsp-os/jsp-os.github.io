@@ -4406,3 +4406,9 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 
 - Fünf neue Magazine (Titelbilder in `icoach/magazin/`, PDFs über die Website), Band 8 in Ask iCoach.me (`icoach/icoachme-faq-ultima8.json`, ohne PDF – nicht unter Downloads).
 - Magazine des Reiters unten (`app.js` → `magazineSpot`, `icoach.js` → `magazineLinksHtml`, Liste aus `pcdomain.js` → `magazineLinks`).
+
+## Version 1.340.0 (16.12.2026): Built to Move – Übungen, Tests, Obst & Gemüse (wie PC 1.0.402)
+
+- Startpaket: Bibliothek Stand 4 (24 neue Übungen), zehn neue Messgrößen (Schema 119); ältere Daten ergänzt `bodydata.js` (`BTM_TEST_METRIC_ROWS`).
+- Body & Longevity → Auswerten: Karte „Built to Move“ (`btmTiles`, schlechtere Seite, teils „weniger ist besser“).
+- Nutrition → Auswerten → Ballaststoffe: „Obst & Gemüse“ (`veg800CardHtml`, Ziel 800 g, Linie 400 g).

@@ -122,3 +122,30 @@ export function extrasCard(db, date, open) {
     <p class="card__note">Aus den Lebensmitteln deiner Mahlzeiten an ${ex.days} ${ex.days === 1 ? "Tag" : "Tagen"} (ohne Fasttracking). Beim Zucker zählt der gesamte Zucker – auch aus Obst und Milch –, der WHO-Richtwert gilt nur für freie Zucker; die Ampel ist hier also eher streng. Orientierung, keine Ernährungsberatung.</p>
   </section>`;
 }
+
+/**
+ * Obst & Gemüse (1.340.0, wie PC 1.0.402 `Veg800Card`): heute g von 800 g als Ring, letzte 14 Tage als
+ * Balken mit Linien bei 800 g (Ziel) und 400 g (WHO).
+ */
+export function veg800CardHtml(db, date) {
+  const V = D.veg800;
+  const foodOf = (id) => {
+    const f = db.foods?.get(id);
+    return f ? { name: f.name, brand: f.brand ?? null, category: f.category ?? null, notes: f.notes ?? null } : null;
+  };
+  const dayOf = (iso) => V.veg800Day(P.mealDay(db, iso).meals.flatMap((m) => m.items), foodOf);
+  const today = dayOf(date);
+  const hist = Array.from({ length: 14 }, (_, i) => D.trends.shiftDays(date, i - 13)).map((iso) => ({ iso, grams: dayOf(iso).grams }));
+  const max = Math.max(V.VEG800_TARGET_G * 1.2, ...hist.map((h) => h.grams));
+  const r = 34;
+  const len = 2 * Math.PI * r;
+  const bars = hist
+    .map((h) => `<span class="v8__bar${h.grams >= V.VEG800_TARGET_G ? " is-done" : h.grams >= V.VEG800_WHO_G ? " is-who" : ""}" style="height:${((h.grams / max) * 100).toFixed(1)}%" title="${esc(D.formatDateShort(h.iso))}: ${F(h.grams)} g"></span>`)
+    .join("");
+  return `<section class="card card--nutrition v8" id="veg800"><div class="card__head"><h3>Obst &amp; Gemüse${infoMark(V.VEG800_NOTE)}</h3><span class="card__meta">Ziel ${V.VEG800_TARGET_G} g</span></div>
+    <div class="v8__top"><svg class="v8__ring" viewBox="0 0 84 84" role="img" aria-label="${F(today.grams)} von ${V.VEG800_TARGET_G} g"><circle class="v8__track" cx="42" cy="42" r="${r}"/><circle class="v8__value${today.grams >= V.VEG800_TARGET_G ? " is-done" : ""}" cx="42" cy="42" r="${r}" stroke-dasharray="${(len * today.share).toFixed(1)} ${len.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="46" text-anchor="middle" class="v8__txt">${F(today.grams)} g</text></svg>
+      <ul class="v8__items">${today.items.length ? today.items.slice(0, 6).map((x) => `<li><span class="v8__name">${esc(x.name)}</span><span class="v8__g">${F(x.grams)} g</span></li>`).join("") : `<li class="muted small">An diesem Tag noch kein Obst oder Gemüse erfasst.</li>`}</ul></div>
+    <div class="v8__bars" role="img" aria-label="Letzte 14 Tage"><span class="v8__line" style="bottom:${((V.VEG800_TARGET_G / max) * 100).toFixed(1)}%"></span><span class="v8__line v8__line--who" style="bottom:${((V.VEG800_WHO_G / max) * 100).toFixed(1)}%"></span>${bars}</div>
+    <p class="muted small card__note--keep">Letzte 14 Tage · Linie ${V.VEG800_TARGET_G} g (Ziel) und ${V.VEG800_WHO_G} g (WHO). Gemischte Gerichte zählen anteilig.</p>
+  </section>`;
+}

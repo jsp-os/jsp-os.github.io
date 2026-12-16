@@ -48,6 +48,12 @@ function seriesOf(db, metricId) {
   return LG().dailyMeans(rows.filter((r) => typeof r.value === "number").map((r) => ({ date: r.date, value: r.value })));
 }
 
+/** Alle Einzelwerte einer Messgröße (Built to Move wählt den Bestwert je Tag selbst). */
+function rawSeriesOf(db, metricId) {
+  const rows = db.bodyByMetric?.get(metricId) ?? [];
+  return rows.filter((r) => typeof r.value === "number").map((r) => ({ date: r.date, value: r.value }));
+}
+
 /** Bester Wert je Tag (Funktionstests: gewertet wird der beste Versuch). */
 function bestSeriesOf(db, metricId) {
   const rows = db.bodyByMetric?.get(metricId) ?? [];
@@ -262,6 +268,40 @@ function mobilityCheckHtml(db) {
     </section>`;
 }
 
+/** Built to Move (1.340.0, wie PC 1.0.402): sieben Tests, schlechtere Seite zählt, teils „weniger ist besser“. */
+export function btmTiles(db) {
+  const B = D.builtToMove;
+  return B.BTM_TESTS.map((t) => {
+    const series = new Map(t.metrics.map((id) => [id, rawSeriesOf(db, id)]));
+    const st = B.btmState(t, series);
+    const side = (v) => (v === null ? "–" : `${fmt(v, t.decimals)} ${t.unit}`);
+    return {
+      key: `btm-${t.key}`,
+      label: t.label,
+      unit: t.unit,
+      decimals: t.decimals,
+      current: st ? { date: st.date, value: st.value } : null,
+      currentNote: st?.sides ? `links ${side(st.sides.left)} · rechts ${side(st.sides.right)}` : null,
+      series: B.btmLine(t, series),
+      higherIsBetter: t.better === "higher",
+      flat: t.decimals > 0 ? 0.5 : 1,
+      rank: null,
+      assessment: st ? { level: st.level, label: t.practice ? `Übungswert · ${st.label}` : st.label, text: `${t.targetText}. ${t.note}` } : null,
+      source: null,
+      caveat: `${t.targetText}. ${t.note}`,
+      metricId: t.metrics[0],
+    };
+  });
+}
+
+function btmHtml(db) {
+  return `<section class="card lng">
+      <div class="wo-head"><h3>Built to Move</h3><span class="muted small">Tests zu den 10 Vitalparametern</span></div>
+      <p class="muted small card-info">Sieben Tests aus „Built to Move“ – eingetragen unter Body &amp; Longevity → Erfassen. Bei zwei Seiten zählt die schlechtere; bei Absetzern und Sitzstunden ist weniger besser. Atem anhalten ist ein Übungswert ohne Norm.</p>
+      <div class="lng__grid">${btmTiles(db).map(tileHtml).join("")}</div>
+    </section>`;
+}
+
 /** Kacheln und Laborzeilen aus den zusammengeführten Daten (für Ansicht und Tests). */
 export function longevityData(db, analytes, draws, day) {
   const L = LG();
@@ -434,6 +474,7 @@ export function longevityTabHtml() {
       <div class="lng__grid">${tiles.map(tileHtml).join("")}</div>
     </section>
     ${mobilityCheckHtml(db)}
+    ${btmHtml(db)}
     ${areasHtml(areas, consent)}
     ${phenoHtml(course, consent)}
     <section class="card lng-labs">

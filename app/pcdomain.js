@@ -28978,6 +28978,2965 @@ function magazinesFor(area, tab) {
   return ids.filter((id6) => MAGAZINES.some((m) => m.id === id6));
 }
 
+// src/domain/builtToMove.ts
+var builtToMove_exports = {};
+__export(builtToMove_exports, {
+  BTM_TESTS: () => BTM_TESTS,
+  BTM_TEST_METRIC_ROWS: () => BTM_TEST_METRIC_ROWS,
+  btmBand: () => btmBand,
+  btmDailyBest: () => btmDailyBest,
+  btmLine: () => btmLine,
+  btmState: () => btmState,
+  btmTestOfMetric: () => btmTestOfMetric,
+  worseOf: () => worseOf
+});
+var BTM_TEST_METRIC_ROWS = [
+  {
+    id: "00000000-0000-7000-8000-00000000004c",
+    name: "Atem anhalten",
+    unit: "s",
+    category: "fitness",
+    min_value: 0,
+    max_value: 180,
+    decimals: 0,
+    position: 50,
+    builtin: 1,
+    archived: 0,
+    description: "In Ruhe sitzend normal durch die Nase ein- und ausatmen, dann Nase zuhalten. Zeit bis zum ersten deutlichen Atemdrang in Sekunden. \xDCbungswert, kein Gesundheitswert."
+  },
+  {
+    id: "00000000-0000-7000-8000-00000000004d",
+    name: "Couchtest links",
+    unit: "Stufe",
+    category: "fitness",
+    min_value: 0,
+    max_value: 5,
+    decimals: 0,
+    position: 51,
+    builtin: 1,
+    archived: 0,
+    description: "Linkes Knie hinten an Wand oder Sofalehne, Ges\xE4\xDF fest, ruhig atmen. 0 = nicht m\xF6glich, 1 = Sofa, aufrecht, 2 = Sofa, vorderer Fu\xDF auf der Sitzfl\xE4che, 3 = Boden, Oberk\xF6rper vorgeneigt, H\xE4nde am Boden, 4 = Boden, vorderer Fu\xDF aufgestellt, 5 = Boden, Oberk\xF6rper aufrecht an der Wand."
+  },
+  {
+    id: "00000000-0000-7000-8000-00000000004e",
+    name: "Couchtest rechts",
+    unit: "Stufe",
+    category: "fitness",
+    min_value: 0,
+    max_value: 5,
+    decimals: 0,
+    position: 52,
+    builtin: 1,
+    archived: 0,
+    description: "Wie links, mit dem rechten Knie an der Wand. Seitenunterschiede sind h\xE4ufig und ein Hinweis, die steifere Seite \xF6fter zu mobilisieren."
+  },
+  {
+    id: "00000000-0000-7000-8000-00000000004f",
+    name: "Arme heben in Bauchlage",
+    unit: "cm",
+    category: "fitness",
+    min_value: 0,
+    max_value: 40,
+    decimals: 0,
+    position: 53,
+    builtin: 1,
+    archived: 0,
+    description: "Bauchlage, Stirn und Bauch am Boden, gestreckte Arme mit Stab nach vorne, Daumen oben. Stab so weit wie m\xF6glich anheben und f\xFCnf Atemz\xFCge halten. H\xF6he des Stabs \xFCber dem Boden in cm."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000050",
+    name: "Kniebeugetest",
+    unit: "Stufe",
+    category: "fitness",
+    min_value: 0,
+    max_value: 4,
+    decimals: 0,
+    position: 54,
+    builtin: 1,
+    archived: 0,
+    description: "Ohne Last so tief wie m\xF6glich in die Hocke und f\xFCnf Atemz\xFCge halten. 1 = so tief wie m\xF6glich, aber \xFCber Stuhlh\xF6he, 2 = bis Stuhlh\xF6he, 3 = tief mit ausgedrehten F\xFC\xDFen oder Fersen leicht oben, 4 = tief, F\xFC\xDFe gerade, Fersen am Boden."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000051",
+    name: "Einbeinstand Augen zu links",
+    unit: "Absetzer",
+    category: "fitness",
+    min_value: 0,
+    max_value: 20,
+    decimals: 0,
+    position: 55,
+    builtin: 1,
+    archived: 0,
+    description: "Barfu\xDF auf dem linken Bein, Augen geschlossen, 20 Sekunden. Gez\xE4hlt wird, wie oft der andere Fu\xDF den Boden ber\xFChrt. Sicherheit: neben Wand oder Tisch."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000052",
+    name: "Einbeinstand Augen zu rechts",
+    unit: "Absetzer",
+    category: "fitness",
+    min_value: 0,
+    max_value: 20,
+    decimals: 0,
+    position: 56,
+    builtin: 1,
+    archived: 0,
+    description: "Wie links, auf dem rechten Bein."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000053",
+    name: "Socke und Schuh links",
+    unit: "Absetzer",
+    category: "fitness",
+    min_value: 0,
+    max_value: 20,
+    decimals: 0,
+    position: 57,
+    builtin: 1,
+    archived: 0,
+    description: "Auf dem rechten Bein stehend Socke und Schuh vom Boden aufheben, am linken Fu\xDF anziehen und binden. Gez\xE4hlt wird, wie oft der linke Fu\xDF den Boden ber\xFChrt. Nur mit sicherem Stand und Halt in der N\xE4he."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000054",
+    name: "Socke und Schuh rechts",
+    unit: "Absetzer",
+    category: "fitness",
+    min_value: 0,
+    max_value: 20,
+    decimals: 0,
+    position: 58,
+    builtin: 1,
+    archived: 0,
+    description: "Wie links, auf dem linken Bein stehend den rechten Fu\xDF anziehen."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000055",
+    name: "Sitzstunden",
+    unit: "h",
+    category: "fitness",
+    min_value: 0,
+    max_value: 20,
+    decimals: 1,
+    position: 59,
+    builtin: 1,
+    archived: 0,
+    description: "Stunden im Sitzen von Aufstehen bis Schlafengehen (Stuhl, Sofa, Auto). Nicht gez\xE4hlt: Sitzen oder Hocken auf dem Boden und Training im Sitzen."
+  }
+];
+var BTM_TESTS = [
+  {
+    key: "breathHold",
+    label: "Atem anhalten",
+    unit: "s",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-00000000004c"],
+    better: "higher",
+    practice: true,
+    targetText: "\xDCbungswert \u2013 nur der eigene Verlauf z\xE4hlt",
+    note: "\xDCbungswert: Der Test ist kaum wissenschaftlich gepr\xFCft und h\xE4ngt stark von Tageszeit, Stress und Lungengr\xF6\xDFe ab. Keine Normtabelle, nur der eigene Verlauf. Nicht bei Herz- oder Lungenerkrankung, in der Schwangerschaft oder mit Schwindel \xFCben.",
+    bands: [
+      [0, 10, "low", "unter 10 s"],
+      [10, 20, "below", "10\u201320 s"],
+      [20, 30, "average", "20\u201330 s"],
+      [30, 999, "good", "30 s und mehr"]
+    ],
+    vital: 2
+  },
+  {
+    key: "couch",
+    label: "Couchtest",
+    unit: "Stufe",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-00000000004d", "00000000-0000-7000-8000-00000000004e"],
+    better: "higher",
+    practice: false,
+    targetText: "Ziel Stufe 5 je Seite",
+    note: "Schlechtere Seite z\xE4hlt. Stufe 5 = volle H\xFCftstreckung mit aktivem Ges\xE4\xDF.",
+    bands: [
+      [0, 2, "low", "Sofa-Stufen"],
+      [3, 3, "below", "Boden, vorgeneigt"],
+      [4, 4, "average", "Boden, Fu\xDF aufgestellt"],
+      [5, 5, "good", "Boden, aufrecht"]
+    ],
+    vital: 3
+  },
+  {
+    key: "proneArmLift",
+    label: "Arme heben in Bauchlage",
+    unit: "cm",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-00000000004f"],
+    better: "higher",
+    practice: false,
+    targetText: "Ziel \xFCber 5 cm",
+    note: "Mehr als 5 cm mit gestreckten Armen und ruhigem Atmen gilt als freie Schulterbeugung.",
+    bands: [
+      [0, 0.9, "low", "Arme gehen nicht hoch"],
+      [1, 1.9, "below", "kurz und ohne Atmen"],
+      [2, 5, "average", "2\u20135 cm"],
+      [5.1, 99, "good", "\xFCber 5 cm"]
+    ],
+    vital: 5
+  },
+  {
+    key: "squatLevel",
+    label: "Kniebeugetest",
+    unit: "Stufe",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-000000000050"],
+    better: "higher",
+    practice: false,
+    targetText: "Ziel Stufe 4",
+    note: "Stufe 3 (F\xFC\xDFe ausgedreht) ist ein guter Zwischenschritt.",
+    bands: [
+      [0, 1, "low", "\xFCber Stuhlh\xF6he"],
+      [2, 2, "below", "Stuhlh\xF6he"],
+      [3, 3, "average", "tief mit Ausweichen"],
+      [4, 4, "good", "tief, F\xFC\xDFe gerade"]
+    ],
+    vital: 7
+  },
+  {
+    key: "solec",
+    label: "Einbeinstand Augen zu",
+    unit: "Absetzer",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-000000000051", "00000000-0000-7000-8000-000000000052"],
+    better: "lower",
+    practice: false,
+    targetText: "Ziel: kein Absetzen je Seite",
+    note: "Mit Augen zu fallen die Augen als Halt weg; Werte steigen mit dem Alter. Schlechtere Seite z\xE4hlt.",
+    bands: [
+      [0, 0, "good", "kein Absetzen"],
+      [1, 2, "average", "1\u20132\xD7"],
+      [3, 99, "low", "3\xD7 und mehr"]
+    ],
+    vital: 8
+  },
+  {
+    key: "sockShoe",
+    label: "Socke und Schuh",
+    unit: "Absetzer",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-000000000053", "00000000-0000-7000-8000-000000000054"],
+    better: "lower",
+    practice: false,
+    targetText: "Ziel: kein Absetzen je Seite",
+    note: "Alltagstest aus dem Ausdauer-Coaching, nicht wissenschaftlich normiert; gut als \xDCbung.",
+    bands: [
+      [0, 0, "good", "kein Absetzen"],
+      [1, 2, "average", "1\u20132\xD7"],
+      [3, 99, "low", "3\xD7 und mehr"]
+    ],
+    vital: 8
+  },
+  {
+    key: "sittingHours",
+    label: "Sitzstunden",
+    unit: "h",
+    decimals: 1,
+    metrics: ["00000000-0000-7000-8000-000000000055"],
+    better: "lower",
+    practice: false,
+    targetText: "Ziel 6 h oder weniger am Tag",
+    note: "Studien zeigen ein steigendes Risiko vor allem ab etwa 8\u201310 Sitzstunden t\xE4glich, besonders bei wenig Bewegung; 60\u201375 Minuten m\xE4\xDFige Bewegung am Tag gleichen viel davon aus (Ekelund 2016).",
+    bands: [
+      [0, 6, "good", "6 h oder weniger"],
+      [6.1, 9, "average", "7\u20139 h"],
+      [9.1, 12, "below", "10\u201312 h"],
+      [12.1, 24, "low", "\xFCber 12 h"]
+    ],
+    vital: 9
+  }
+];
+function btmDailyBest(test, list3) {
+  const pick3 = test.better === "lower" ? Math.min : Math.max;
+  const byDate3 = /* @__PURE__ */ new Map();
+  for (const v of list3) {
+    const prev = byDate3.get(v.date);
+    byDate3.set(v.date, prev === void 0 ? v.value : pick3(prev, v.value));
+  }
+  return [...byDate3.entries()].sort(([a2], [b]) => a2.localeCompare(b)).map(([date, value3]) => ({ date, value: value3 }));
+}
+function btmBand(test, value3) {
+  for (const [from, to, level, label] of test.bands) {
+    if (value3 >= from && value3 <= to) return { level, label };
+  }
+  const near2 = [...test.bands].sort(
+    (a2, b) => Math.min(Math.abs(value3 - a2[0]), Math.abs(value3 - a2[1])) - Math.min(Math.abs(value3 - b[0]), Math.abs(value3 - b[1]))
+  )[0];
+  return { level: near2[2], label: near2[3] };
+}
+function worseOf(test, values) {
+  return test.better === "lower" ? Math.max(...values) : Math.min(...values);
+}
+function btmState(test, series2) {
+  const last = test.metrics.map((id6) => btmDailyBest(test, series2.get(id6) ?? []).at(-1) ?? null);
+  const present = last.filter((v) => v !== null);
+  if (!present.length) return null;
+  const value3 = worseOf(
+    test,
+    present.map((v) => v.value)
+  );
+  const date = present.map((v) => v.date).sort().at(-1);
+  const band2 = btmBand(test, value3);
+  return {
+    value: value3,
+    date,
+    sides: test.metrics.length === 2 ? { left: last[0]?.value ?? null, right: last[1]?.value ?? null } : null,
+    level: band2.level,
+    label: band2.label
+  };
+}
+function btmLine(test, series2) {
+  const byDate3 = /* @__PURE__ */ new Map();
+  for (const id6 of test.metrics)
+    for (const v of btmDailyBest(test, series2.get(id6) ?? []))
+      byDate3.set(v.date, [...byDate3.get(v.date) ?? [], v.value]);
+  return [...byDate3.entries()].sort(([a2], [b]) => a2.localeCompare(b)).map(([date, values]) => ({ date, value: worseOf(test, values) }));
+}
+function btmTestOfMetric(metricId) {
+  return BTM_TESTS.find((t) => t.metrics.includes(metricId)) ?? null;
+}
+
+// src/domain/veg800.ts
+var veg800_exports = {};
+__export(veg800_exports, {
+  VEG800_NOTE: () => VEG800_NOTE,
+  VEG800_TARGET_G: () => VEG800_TARGET_G,
+  VEG800_WHO_G: () => VEG800_WHO_G,
+  veg800Day: () => veg800Day,
+  vegGramsOf: () => vegGramsOf
+});
+
+// src/domain/microbiome.ts
+var microbiome_exports = {};
+__export(microbiome_exports, {
+  ANTIBIOTICS_HINT_DAYS: () => ANTIBIOTICS_HINT_DAYS,
+  BLOATING_LABELS: () => BLOATING_LABELS,
+  BRISTOL: () => BRISTOL,
+  DEFAULT_SPICE_POINT: () => DEFAULT_SPICE_POINT,
+  FIBER_TARGET_G: () => FIBER_TARGET_G,
+  FLAG_DAYS_TARGET: () => FLAG_DAYS_TARGET,
+  GUT_MAGAZINE_ID: () => GUT_MAGAZINE_ID,
+  GUT_PART_INFO: () => GUT_PART_INFO,
+  INGREDIENTS_HELP: () => INGREDIENTS_HELP,
+  NEW_LOOKBACK_DAYS: () => NEW_LOOKBACK_DAYS,
+  NEW_TARGET: () => NEW_TARGET,
+  PLANTS: () => PLANTS,
+  PLANT_GROUPS: () => PLANT_GROUPS,
+  PLANT_GROUP_LABELS: () => PLANT_GROUP_LABELS,
+  PLANT_TARGET: () => PLANT_TARGET,
+  REGULAR_MIN_PLANTS: () => REGULAR_MIN_PLANTS,
+  SPICE_POINTS: () => SPICE_POINTS,
+  SPICE_POINT_KEY: () => SPICE_POINT_KEY,
+  TRIGGER_METHOD: () => TRIGGER_METHOD,
+  TRIGGER_MIN_DAYS: () => TRIGGER_MIN_DAYS,
+  TRIGGER_NOTABLE_PP: () => TRIGGER_NOTABLE_PP,
+  WINDOW_DAYS: () => WINDOW_DAYS,
+  analyzeDay: () => analyzeDay,
+  analyzeFood: () => analyzeFood,
+  bristolIcon: () => bristolIcon,
+  goodDigestion: () => goodDigestion,
+  gutInputErrors: () => gutInputErrors,
+  gutMonth: () => gutMonth,
+  gutTriggers: () => gutTriggers,
+  gutWeek: () => gutWeek,
+  heatLevel: () => heatLevel,
+  ingredientsOf: () => ingredientsOf,
+  isComplaint: () => isComplaint,
+  matchPlants: () => matchPlants,
+  parseSpicePoint: () => parseSpicePoint,
+  pointsText: () => pointsText,
+  scoreTone: () => scoreTone
+});
+
+// src/domain/microbiomePlants.ts
+var PLANT_GROUPS = [
+  "veg",
+  "fruit",
+  "legume",
+  "grain",
+  "nut",
+  "herb"
+];
+var PLANT_GROUP_LABELS = {
+  veg: "Gem\xFCse",
+  fruit: "Obst",
+  legume: "H\xFClsenfr\xFCchte",
+  grain: "Vollkorn",
+  nut: "N\xFCsse & Samen",
+  herb: "Kr\xE4uter & Gew\xFCrze"
+};
+var RAW = {
+  veg: [
+    [
+      "tomato",
+      "Tomate",
+      "tomate,tomaten,passata,paradeis,pomodor,^sugo,kirschtomate,kirsch tomate,cherrytomate,cocktailtomate,cocktail tomate,datteltomate,dattel tomate,pflaumentomate,pflaumen tomate",
+      "tomato,cherry tomato,plum tomato,grape tomato,date tomato,passata,marinara"
+    ],
+    ["cucumber", "Gurke", "gurke,cornichon", "cucumber,gherkin,cornichon"],
+    ["carrot", "Karotte", "karotte,m\xF6hre,moehre,mohrr\xFCbe,gelbe r\xFCbe,r\xFCbli,r\xFCebli", "carrot"],
+    ["potato", "Kartoffel", "kartoffel,erdapfel,pommes,r\xF6sti,gnocchi", "potato,^fries$,hash brown"],
+    [
+      "sweetpotato",
+      "S\xFC\xDFkartoffel",
+      "s\xFC\xDFkartoffel,suesskartoffel,batate",
+      "sweet potato,sweetpotato"
+    ],
+    ["onion", "Zwiebel", "zwiebel", "onion"],
+    ["shallot", "Schalotte", "schalotte", "shallot"],
+    [
+      "springonion",
+      "Fr\xFChlingszwiebel",
+      "fr\xFChlingszwiebel,lauchzwiebel,jungzwiebel,fr\xFChlingslauch",
+      "spring onion,green onion,scallion"
+    ],
+    ["leek", "Lauch", "lauch,porree", "^leek$"],
+    ["broccoli", "Brokkoli", "brokkoli,broccoli", "broccoli"],
+    ["cauliflower", "Blumenkohl", "blumenkohl,karfiol", "cauliflower"],
+    ["romanesco", "Romanesco", "romanesco", "romanesco,romanesco broccoli"],
+    [
+      "kale",
+      "Gr\xFCnkohl",
+      "gr\xFCnkohl,gruenkohl,schwarzkohl,palmkohl,cavolo nero,federkohl,braunkohl,^kale$",
+      "^kale$,cavolo nero,collard"
+    ],
+    [
+      "brussels",
+      "Rosenkohl",
+      "rosenkohl,kohlsprosse,sprossenkohl",
+      "brussels sprout,brussel sprout"
+    ],
+    [
+      "whitecabbage",
+      "Wei\xDFkohl",
+      "wei\xDFkohl,weisskohl,wei\xDFkraut,weisskraut,sauerkraut,spitzkohl,spitzkraut,kohlroulade,^^kraut,weinkraut,bayrisch kraut",
+      "white cabbage,pointed cabbage,cabbage,sauerkraut"
+    ],
+    ["redcabbage", "Rotkohl", "rotkohl,rotkraut,blaukraut", "red cabbage"],
+    ["savoy", "Wirsing", "wirsing,welschkraut", "savoy cabbage,savoy"],
+    ["kohlrabi", "Kohlrabi", "kohlrabi", "kohlrabi"],
+    [
+      "chinesecabbage",
+      "Chinakohl",
+      "chinakohl,kimchi,japankohl",
+      "chinese cabbage,napa cabbage,chinese leaves,kimchi,chinese white cabbage"
+    ],
+    ["pakchoi", "Pak Choi", "pak choi,pak choy,pok choi,paksoi,senfkohl", "bok choy,pak choi"],
+    ["spinach", "Spinat", "spinat", "spinach"],
+    ["chard", "Mangold", "mangold,krautstiel", "swiss chard,^chard$,silverbeet,leaf beet"],
+    [
+      "lettuce",
+      "Blattsalat",
+      "kopfsalat,eisbergsalat,r\xF6mersalat,romana,lollo,batavia,blattsalat,salatmix,eichblatt,pfl\xFCcksalat,schnittsalat,salatherz,h\xE4uptel,kochsalat,gr\xFCner salat,^lattich,bummerlsalat,gemischter salat,beilagensalat,salatteller,salatbl\xE4tter,^eissalat",
+      "lettuce,romaine,iceberg,mixed salad,green salad,side salad,salad leaves,mixed leaves,salad greens,little gem"
+    ],
+    [
+      "lambslettuce",
+      "Feldsalat (Vogerlsalat)",
+      "feldsalat,vogerlsalat,rapunzel,n\xFCsslisalat,ackersalat",
+      "lamb's lettuce,lambs lettuce,corn salad,m\xE2che"
+    ],
+    [
+      "endive",
+      "Endivie",
+      "endivie,fris\xE9e,frisee,eskariol,escariol",
+      "curly endive,endive,escarole"
+    ],
+    ["rocket", "Rucola", "rucola,rauke,rukola", "arugula,rocket salad,rocket leaves,^rocket$"],
+    [
+      "chicory",
+      "Chicor\xE9e",
+      "chicor\xE9e,chicoree,radicchio,zuckerhut,puntarelle,catalogna,zichorie,zichorienkaffee",
+      "chicory,belgian endive,witloof,radicchio,chicory coffee"
+    ],
+    [
+      "pepper",
+      "Paprika (Gem\xFCse)",
+      "paprikaschote,gem\xFCsepaprika,paprika rot,paprika gelb,paprika gr\xFCn,paprika orange,spitzpaprika,paprika roh,peperoni,rote paprika,gelbe paprika,gr\xFCne paprika,kirschpaprika,tomatenpaprika,snackpaprika,blockpaprika,^paprika$,paprikagem\xFCse,paprikasalat,paprikastreifen,paprikaw\xFCrfel,paprikast\xFCcke",
+      "bell pepper,orange bell pepper,orange pepper,sweet pepper,capsicum,red pepper,green pepper,yellow pepper,peppers,pimiento,pimento"
+    ],
+    ["zucchini", "Zucchini", "zucchini,zucchino,zucchetti", "courgette,zucchini"],
+    ["eggplant", "Aubergine", "aubergine,melanzani", "eggplant,aubergine,brinjal"],
+    [
+      "pumpkin",
+      "K\xFCrbis",
+      "k\xFCrbis,kuerbis,hokkaido,patisson",
+      "pumpkin,winter squash,acorn squash,spaghetti squash,kabocha"
+    ],
+    [
+      "butternut",
+      "Butternut-K\xFCrbis",
+      "butternut,butternuss,muskatk\xFCrbis,moschusk\xFCrbis",
+      "butternut squash,butternut"
+    ],
+    [
+      "mushroom",
+      "Pilze (ohne Angabe)",
+      "pilz,schwammerl,reizker,hallimasch,rotkappe,maronenr\xF6hrling,stockschw\xE4mmchen",
+      "mushroom,orange birch bolete,birch bolete,^bolete$,saffron milk cap,milk cap,honey fungus,boletus"
+    ],
+    [
+      "champignon",
+      "Champignon",
+      "champignon,egerling,portobello",
+      "button mushroom,white mushroom,portobello,portabella,cremini,crimini,chestnut mushroom"
+    ],
+    ["porcini", "Steinpilz", "steinpilz,herrenpilz", "porcini,^cep$,penny bun"],
+    [
+      "chanterelle",
+      "Pfifferling (Eierschwammerl)",
+      "pfifferling,eierschwammerl,eierschwamm",
+      "chanterelle,girolle"
+    ],
+    ["shiitake", "Shiitake", "shiitake,shii take", "shiitake"],
+    ["oyster", "Austernpilz", "austernpilz,austernseitling", "oyster mushroom"],
+    [
+      "kingoyster",
+      "Kr\xE4uterseitling",
+      "kr\xE4uterseitling",
+      "king oyster mushroom,king oyster,king trumpet,eryngii"
+    ],
+    ["morel", "Morchel", "morchel", "^morel$"],
+    [
+      "truffle",
+      "Tr\xFCffel",
+      "tr\xFCffel",
+      "black truffle,white truffle,summer truffle,winter truffle,fresh truffle,truffle mushroom"
+    ],
+    ["enoki", "Enoki", "enoki,samtfu\xDFr\xFCbling", "enoki,enokitake"],
+    ["shimeji", "Shimeji (Buchenpilz)", "shimeji,buchenpilz", "shimeji,beech mushroom"],
+    ["maitake", "Maitake", "maitake,klapperschwamm", "maitake,hen of the woods"],
+    [
+      "woodear",
+      "Mu-Err (Judasohr)",
+      "mu err,judasohr,wolkenohr",
+      "wood ear,black fungus,cloud ear"
+    ],
+    ["reishi", "Reishi", "reishi", "reishi"],
+    [
+      "lionsmane",
+      "Igelstachelbart (Lion's Mane)",
+      "igelstachelbart,hericium",
+      "lion's mane,lions mane"
+    ],
+    ["chaga", "Chaga", "^chaga$", "^chaga$"],
+    ["cordyceps", "Cordyceps", "cordyceps", "cordyceps"],
+    ["asparagus", "Spargel", "spargel", "asparagus"],
+    ["artichoke", "Artischocke", "artischocke", "artichoke"],
+    ["cardoon", "Kardy", "kardy,cardy,kardone,gem\xFCseartischocke", "cardoon"],
+    [
+      "beetroot",
+      "Rote Bete (Rote R\xFCbe)",
+      "rote bete,rote beete,rote r\xFCbe,rote ruebe,^randen,^rohne,^rahne,gelbe bete,ringelbete,^bete$,^beete$",
+      "beetroot,^beet$"
+    ],
+    ["celeriac", "Sellerie (Knolle)", "sellerie,^zeller", "celeriac,celery root"],
+    [
+      "celery",
+      "Staudensellerie",
+      "stangensellerie,staudensellerie,bleichsellerie,selleriestange,stangenzeller",
+      "celery"
+    ],
+    ["fennel", "Fenchel", "fenchel", "fennel"],
+    ["radish", "Radieschen", "radieschen,radiesli", "radish"],
+    ["blackradish", "Rettich", "rettich,^radi$,daikon", "daikon,mooli,white radish,black radish"],
+    ["horseradish", "Meerrettich (Kren)", "meerrettich,^kren,kren$", "horseradish"],
+    ["parsnip", "Pastinake", "pastinake", "parsnip"],
+    [
+      "parsleyroot",
+      "Petersilienwurzel",
+      "petersilienwurzel,wurzelpetersilie",
+      "parsley root,hamburg parsley"
+    ],
+    ["salsify", "Schwarzwurzel", "schwarzwurzel,haferwurzel", "salsify,scorzonera"],
+    ["jerusalem", "Topinambur", "topinambur,erdartischocke", "jerusalem artichoke,sunchoke"],
+    ["yacon", "Yacon", "yacon", "yacon"],
+    ["burdock", "Klettenwurzel (Gobo)", "klettenwurzel,^gobo$", "burdock"],
+    ["crosne", "Knollenziest (Crosne)", "knollenziest,crosne", "crosne,chinese artichoke"],
+    [
+      "turnip",
+      "Speiser\xFCbe",
+      "mair\xFCb,teltower r\xFCbchen,wei\xDFe r\xFCbe,wasserr\xFCbe,herbstr\xFCbe,speiser\xFCbe,navette,stoppelr\xFCbe",
+      "turnip"
+    ],
+    ["swede", "Steckr\xFCbe", "steckr\xFCbe,kohlr\xFCbe,wruke", "^swede$,rutabaga"],
+    [
+      "turniptops",
+      "Stielmus (Cima di Rapa)",
+      "stielmus,r\xFCbstiel,cima di rapa,st\xE4ngelkohl",
+      "turnip greens,turnip tops,rapini,broccoli rabe"
+    ],
+    [
+      "corn",
+      "Mais (Gem\xFCse)",
+      "zuckermais,maiskolben,^mais,maisk\xF6rner,kukuruz,s\xFC\xDFmais",
+      "sweetcorn,sweet corn,corn on the cob,^corn$,baby corn"
+    ],
+    ["okra", "Okra", "^okra", "^okra"],
+    ["avocado", "Avocado", "avocado,guacamole", "avocado,guacamole"],
+    ["olive", "Olive", "olive,oliven", "olive"],
+    [
+      "seaweed",
+      "Algen (ohne Angabe)",
+      "^algen,^alge$,meeresalge,mikroalge,rotalge,braunalge,gr\xFCnalge,seetang,meeresspaghetti,^dulse$,hijiki,^arame$,meeresgem\xFCse",
+      "seaweed,sea vegetable"
+    ],
+    ["nori", "Nori", "^nori", "^nori,sushi nori"],
+    ["wakame", "Wakame", "wakame", "wakame"],
+    ["kombu", "Kombu (Kelp)", "^kombu$", "^kelp$,^kombu$"],
+    ["spirulina", "Spirulina", "spirulina", "spirulina"],
+    ["chlorella", "Chlorella", "chlorella", "chlorella"],
+    ["sprouts", "Sprossen", "sprossen,keimlinge,keimling", "^sprout$,bean sprout,alfalfa"],
+    ["watercress", "Brunnenkresse", "brunnenkresse", "watercress"],
+    ["bamboo", "Bambussprossen", "bambussprosse,bambussch\xF6ssling", "bamboo shoot"],
+    ["capers", "Kapern", "kaper", "caper"],
+    ["dandelion", "L\xF6wenzahn", "l\xF6wenzahn,loewenzahn,r\xF6hrlsalat", "dandelion"],
+    ["purslane", "Portulak", "portulak", "purslane"],
+    [
+      "postelein",
+      "Postelein (Winterportulak)",
+      "postelein,winterportulak,tellerkraut",
+      "miner's lettuce,winter purslane,claytonia"
+    ],
+    [
+      "palmheart",
+      "Palmherzen",
+      "palmherz,palmenherz,palmito",
+      "heart of palm,hearts of palm,palm heart"
+    ],
+    ["chayote", "Chayote", "chayote", "chayote"],
+    ["cassava", "Maniok", "maniok,cassava,kassava,^yuca$", "cassava,manioc,^yuca$"],
+    ["yam", "Yamswurzel", "yamswurzel,^yams", "^yam$"],
+    ["taro", "Taro", "^taro$", "^taro$"],
+    ["waterchestnut", "Wasserkastanie", "wasserkastanie", "water chestnut"],
+    ["lotusroot", "Lotuswurzel", "lotuswurzel,lotoswurzel", "lotus root"],
+    ["bittermelon", "Bittermelone", "bittermelone,bittergurke", "bitter melon,bitter gourd,karela"],
+    ["tomatillo", "Tomatillo", "tomatillo", "tomatillo"],
+    ["plantain", "Kochbanane", "kochbanane,gem\xFCsebanane,mehlbanane", "plantain"],
+    ["nopal", "Nopal (Kaktusblatt)", "nopal,kaktusblatt", "nopal,cactus pad"],
+    ["agretti", "M\xF6nchsbart", "m\xF6nchsbart,barba di frate,agretti", "agretti,saltwort"],
+    [
+      "samphire",
+      "Queller (Salicornia)",
+      "^queller$,salicornia,salicorne,meeresspargel",
+      "samphire,salicornia,sea asparagus,glasswort"
+    ],
+    [
+      "asiagreens",
+      "Asia-Salat (Mizuna, Tatsoi)",
+      "mizuna,tatsoi,komatsuna,asia salat,asiasalat,blattsenf,senfbl\xE4tter,mibuna",
+      "mizuna,tatsoi,mustard greens,komatsuna"
+    ],
+    ["waterspinach", "Wasserspinat", "wasserspinat", "water spinach,kangkong"],
+    ["orache", "Melde (Gartenmelde)", "^melde,gartenmelde", "orache,^orach$"],
+    [
+      "amaranthleaf",
+      "Gem\xFCseamaranth (Blattamaranth)",
+      "gem\xFCseamaranth,blattamaranth,amaranthbl\xE4tter,callaloo",
+      "amaranth leaves,callaloo,chinese spinach"
+    ],
+    [
+      "vegmix",
+      "Gem\xFCse (gemischt, ohne Angabe)",
+      "^gem\xFCse,gem\xFCse$,antipasti,rohkost",
+      "^veggies$,mixed veg,crudit\xE9s,crudites,^vegetables$,vegetable soup,vegetable stew,vegetable curry,vegetable mix,vegetable stir fry,vegetable lasagne,vegetable rice,vegetable salad,vegetable casserole,vegetable pie,vegetable puree"
+    ]
+  ],
+  fruit: [
+    ["apple", "Apfel", "apfel,aepfel", "apple"],
+    ["pear", "Birne", "birne,kletze", "^pear$"],
+    ["nashi", "Nashi", "nashi,nashibirne,nashi birne", "nashi pear,asian pear,nashi"],
+    ["banana", "Banane", "banane", "banana"],
+    ["orange", "Orange", "orange,apfelsine", "orange"],
+    [
+      "bitterorange",
+      "Pomeranze (Bitterorange)",
+      "pomeranze,bitterorange",
+      "bitter orange,seville orange"
+    ],
+    [
+      "mandarin",
+      "Mandarine",
+      "mandarin,clementine,satsuma,tangerine,tangelo,minneola",
+      "mandarin orange,mandarin,clementine,satsuma,tangerine,tangelo"
+    ],
+    ["lemon", "Zitrone", "zitrone,zitronenschale,limone", "lemon"],
+    ["lime", "Limette", "limette", "^lime$,key lime"],
+    ["grapefruit", "Grapefruit", "grapefruit,pampelmuse", "grapefruit"],
+    ["pomelo", "Pomelo", "pomelo", "pomelo"],
+    ["kumquat", "Kumquat", "kumquat", "kumquat"],
+    ["yuzu", "Yuzu", "^yuzu", "^yuzu"],
+    ["calamansi", "Calamansi", "calamansi,kalamansi", "calamansi,calamondin"],
+    ["bergamot", "Bergamotte", "bergamott", "bergamot"],
+    [
+      "citron",
+      "Zedratzitrone (Zitronat)",
+      "zitronat,sukkade,zedratzitrone,zedrat",
+      "candied citron,citron peel,candied lemon peel"
+    ],
+    ["strawberry", "Erdbeere", "erdbeer,ananaserdbeer", "strawberr"],
+    ["raspberry", "Himbeere", "himbeer", "raspberr"],
+    ["blueberry", "Heidelbeere", "heidelbeer,blaubeer,schwarzbeer", "blueberr,bilberr,huckleberr"],
+    ["blackberry", "Brombeere", "brombeer", "blackberr,marionberr"],
+    [
+      "currant",
+      "Johannisbeere (Ribisel)",
+      "johannisbeer,ribisel",
+      "redcurrant,red currant,white currant,whitecurrant"
+    ],
+    [
+      "blackcurrant",
+      "Schwarze Johannisbeere",
+      "schwarze johannisbeer,schwarze ribisel,cassis,johannisbeere schwarz,johannisbeeren schwarz",
+      "blackcurrant,black currant"
+    ],
+    ["gooseberry", "Stachelbeere", "stachelbeer,agrasel", "gooseberr"],
+    ["jostaberry", "Jostabeere", "jostabeer,jochelbeer", "jostaberr"],
+    ["cranberry", "Cranberry", "cranberr,moosbeer,kranbeer", "cranberr"],
+    ["lingonberry", "Preiselbeere", "preiselbeer,^granten", "lingonberr,cowberr"],
+    ["aronia", "Aronia", "aronia,apfelbeere", "aronia,chokeberr"],
+    ["elder", "Holunder", "holunder,^holler,fliederbeer", "elderberr,elderflower"],
+    ["goji", "Goji", "goji,bocksdorn", "goji,wolfberr"],
+    ["cherry", "Kirsche", "kirsch", "cherry,cherries"],
+    [
+      "sourcherry",
+      "Sauerkirsche (Weichsel)",
+      "sauerkirsch,weichsel,schattenmorelle,amarelle,amarena",
+      "sour cherr,tart cherr,morello"
+    ],
+    [
+      "cornelcherry",
+      "Kornelkirsche (Dirndl)",
+      "kornelkirsch,^dirndl,herlitze",
+      "cornelian cherr,cornel cherr"
+    ],
+    ["plum", "Pflaume (Zwetschke)", "pflaume,zwetsch,powidl", "^plum$,^prune$,damson"],
+    [
+      "mirabelle",
+      "Mirabelle (Kriecherl)",
+      "mirabelle,kriecherl,kirschpflaume,myrobalane",
+      "mirabelle,cherry plum,mirabelle plum"
+    ],
+    [
+      "greengage",
+      "Reneklode (Ringlotte)",
+      "reneklode,reineclaude,reneclaude,ringlotte",
+      "greengage"
+    ],
+    ["ume", "Ume (Umeboshi)", "umeboshi,^ume$", "umeboshi,^ume$"],
+    ["apricot", "Aprikose (Marille)", "aprikose,marille", "apricot"],
+    ["peach", "Pfirsich", "pfirsich,nektarine", "peach,nectarine"],
+    [
+      "grape",
+      "Weintraube",
+      "weintraube,trauben,rosine,sultanine,korinthe,weinbeere,zibebe,muskattraube,weinblatt,weinbl\xE4tter,rebbl\xE4tter",
+      "grape,^raisin,sultana,^currant$,vine leaves,vine leaf"
+    ],
+    ["kiwi", "Kiwi", "kiwi", "kiwi"],
+    ["pineapple", "Ananas", "ananas", "pineapple"],
+    ["mango", "Mango", "mango,amchur,amchoor", "mango,amchur,amchoor"],
+    ["papaya", "Papaya", "papaya", "papaya,pawpaw"],
+    [
+      "melon",
+      "Melone",
+      "melone,honigmelone,zuckermelone,cantaloupe,galiamelone,netzmelone,charentais",
+      "melon,honeydew,cantaloupe"
+    ],
+    ["watermelon", "Wassermelone", "wassermelone", "watermelon"],
+    ["fig", "Feige", "feige,feigenkaffee", "^fig$"],
+    ["date", "Dattel", "dattel", "^date$,medjool"],
+    [
+      "jujube",
+      "Jujube (Chinesische Dattel)",
+      "jujube,chinesische dattel,brustbeer",
+      "jujube,red date,chinese date"
+    ],
+    ["pomegranate", "Granatapfel", "granatapfel,anardana", "pomegranate,anardana"],
+    [
+      "passion",
+      "Passionsfrucht (Maracuja)",
+      "passionsfrucht,maracuja,granadilla",
+      "passion fruit,passionfruit"
+    ],
+    ["quince", "Quitte", "quitte", "quince"],
+    ["rhubarb", "Rhabarber", "rhabarber", "rhubarb"],
+    ["coconut", "Kokos", "kokos", "coconut"],
+    ["lychee", "Litschi", "litschi,lychee,litchi", "lychee,litchi"],
+    [
+      "persimmon",
+      "Kaki",
+      "^kaki,sharonfrucht,persimone,kakipflaume,dattelpflaume",
+      "persimmon,sharon fruit"
+    ],
+    ["acai", "A\xE7a\xED", "acai,a\xE7a\xED", "acai"],
+    ["seabuckthorn", "Sanddorn", "sanddorn", "sea buckthorn,seabuckthorn"],
+    ["mulberry", "Maulbeere", "maulbeer", "mulberr"],
+    ["boysenberry", "Boysenbeere", "boysenbeer", "boysenberr"],
+    ["loganberry", "Loganbeere", "loganbeer", "loganberr"],
+    ["tayberry", "Taybeere", "taybeer", "tayberr"],
+    ["cloudberry", "Moltebeere", "moltebeer,multebeer", "cloudberr"],
+    ["sloe", "Schlehe", "schlehe,schlehdorn", "^sloe$,blackthorn"],
+    [
+      "rosehip",
+      "Hagebutte (Hetscherl)",
+      "hagebutte,hetscherl,hetschepetsch,hiffenmark,h\xE4genmark",
+      "rosehip,rose hip"
+    ],
+    ["acerola", "Acerola", "acerola", "acerola,barbados cherr"],
+    ["jackfruit", "Jackfrucht", "jackfrucht,jackfruit", "jackfruit"],
+    ["breadfruit", "Brotfrucht", "brotfrucht", "breadfruit"],
+    [
+      "starfruit",
+      "Sternfrucht (Karambole)",
+      "sternfrucht,karambole",
+      "starfruit,star fruit,carambola"
+    ],
+    ["rowan", "Vogelbeere (Eberesche)", "vogelbeer,eberesche", "rowanberr,rowan berr"],
+    ["elsbeere", "Elsbeere", "elsbeer", "wild service berr"],
+    ["medlar", "Mispel (Asperl)", "mispel,^asperl", "medlar"],
+    ["loquat", "Loquat (Wollmispel)", "wollmispel,loquat,nespoli", "loquat,japanese medlar"],
+    [
+      "cherimoya",
+      "Cherimoya",
+      "cherimoya,zimtapfel,rahmapfel",
+      "cherimoya,custard apple,sugar apple"
+    ],
+    [
+      "soursop",
+      "Guanabana (Stachelannone)",
+      "guanabana,stachelannone,sauersack,graviola",
+      "soursop,guanabana,graviola"
+    ],
+    ["tamarillo", "Tamarillo", "tamarillo,baumtomate", "tamarillo,tree tomato"],
+    ["rambutan", "Rambutan", "rambutan", "rambutan"],
+    ["guava", "Guave", "guave,guava", "guava"],
+    ["lulo", "Lulo (Naranjilla)", "^lulo$,naranjilla", "^lulo$,naranjilla"],
+    [
+      "physalis",
+      "Physalis",
+      "physalis,kapstachelbeer,andenbeer,inkabeer,blasenkirsch,ananaskirsch",
+      "physalis,cape gooseberr,ground cherr,golden berr,goldenberr"
+    ],
+    [
+      "dragonfruit",
+      "Drachenfrucht (Pitahaya)",
+      "drachenfrucht,pitahaya,pitaya",
+      "dragon fruit,dragonfruit,pitaya"
+    ],
+    ["mangosteen", "Mangostan", "mangostan", "mangosteen"],
+    ["longan", "Longan", "longan", "longan"],
+    ["durian", "Durian", "durian", "durian"],
+    ["salak", "Salak (Schlangenfrucht)", "^salak,schlangenfrucht", "^salak,snake fruit"],
+    ["sapodilla", "Sapodilla (Sapote)", "sapodilla,sapote,breiapfel", "sapodilla,sapote,mamey"],
+    ["pitanga", "Pitanga (Surinamkirsche)", "pitanga,surinamkirsch", "pitanga,surinam cherr"],
+    ["jabuticaba", "Jabuticaba", "jabuticaba", "jabuticaba"],
+    ["cupuacu", "Cupua\xE7u", "cupua\xE7u,cupuacu", "cupuacu,cupua\xE7u"],
+    [
+      "pricklypear",
+      "Kaktusfeige",
+      "kaktusfeige,kaktusfrucht,opuntie",
+      "prickly pear,cactus fruit,cactus pear"
+    ],
+    ["baobab", "Baobab", "baobab", "baobab"],
+    ["lucuma", "Lucuma", "lucuma", "lucuma"],
+    ["camucamu", "Camu-Camu", "camu camu", "camu camu"],
+    ["noni", "Noni", "^noni$", "^noni$"],
+    ["feijoa", "Feijoa", "feijoa,ananasguave,ananas guave", "feijoa,pineapple guava"],
+    ["pepino", "Pepino (Melonenbirne)", "^pepino$,melonenbirne", "^pepino$"],
+    ["kiwano", "Kiwano (Hornmelone)", "kiwano,hornmelone,horngurke", "kiwano,horned melon"],
+    ["juneberry", "Felsenbirne", "felsenbirne", "juneberr,serviceberr,saskatoon"],
+    ["haskap", "Maibeere (Haskap)", "maibeer,haskap,honigbeer", "haskap,honeyberr"],
+    ["barberry", "Berberitze", "berberitze,sauerdorn", "barberr"],
+    [
+      "berries",
+      "Beeren (gemischt, ohne Angabe)",
+      "beerenmix,beerenmischung,waldbeer,waldfrucht,waldfr\xFCchte,gemischte beeren,beerenobst,beerenfr\xFCchte,beerencocktail,rote gr\xFCtze",
+      "mixed berries,mixed berry,berry mix,forest fruit,forest berries,summer fruits,summer berries,red fruit jelly"
+    ],
+    [
+      "fruitmix",
+      "Obst (gemischt, ohne Angabe)",
+      "^obst,obst$,backobst,fruchtmischung,fr\xFCchtemischung,fruchtsalat,fruchtcocktail,fr\xFCchtecocktail,fruchtkompott,fruchtgr\xFCtze,fruchtzubereitung,fruchtschnitte,fruchtriegel,fruchtaufstrich,fruchtmus,fruchtp\xFCree,fr\xFCchtebrot,fr\xFCchtequark,fr\xFCchtekuchen,fr\xFCchtem\xFCsli,fr\xFCchtemix,fruchtmix,trockenfrucht,fr\xFCchte$,fr\xFCchten$",
+      "^fruits$,fruit salad,mixed fruit,fruit cocktail,dried fruit,fruit mix,fruit compote,fruitcake,fruit cake,fruit bread,fruit preparation"
+    ]
+  ],
+  legume: [
+    [
+      "lentil",
+      "Linsen",
+      "^dal$,^dhal$,^daal$,^linse,berglinse,tellerlinse,belugalinse,puylinse,alblinse",
+      "lentil,^dal$,^dhal$"
+    ],
+    [
+      "chickpea",
+      "Kichererbsen",
+      "kichererbse,falafel,^besan$",
+      "chickpea,chick pea,garbanzo,gram flour,falafel"
+    ],
+    [
+      "pea",
+      "Erbsen",
+      "erbse,zuckerschote,kaiserschote,^kefe$,erbswurst",
+      "^pea$,sugar snap,mangetout,snow pea,petit pois,petits pois"
+    ],
+    [
+      "kidney",
+      "Kidneybohnen",
+      "kidneybohne,rote bohne,roten bohne,bohnen rot,bohne rot",
+      "kidney bean,red kidney,red bean"
+    ],
+    [
+      "whitebean",
+      "Wei\xDFe Bohnen",
+      "wei\xDFe bohne,wei\xDFen bohne,weisse bohne,weissen bohne,bohnen wei\xDF,bohne wei\xDF,cannellini,baked beans,perlbohne,flageolet",
+      "white bean,navy bean,haricot bean,cannellini,great northern,baked beans"
+    ],
+    [
+      "blackbean",
+      "Schwarze Bohnen",
+      "schwarze bohne,schwarzen bohne,bohnen schwarz",
+      "black bean,black turtle"
+    ],
+    [
+      "greenbean",
+      "Gr\xFCne Bohnen (Fisolen)",
+      "gr\xFCne bohne,gr\xFCnen bohne,gruene bohne,bohne gr\xFCn,bohnen gr\xFCn,brechbohne,fisole,buschbohne,stangenbohne,schnittbohne,prinzessbohne,keniabohne,strankerl,bohnschote",
+      "green bean,string bean,french bean,snap bean,haricots verts,haricot vert,bean green,beans green"
+    ],
+    ["waxbean", "Wachsbohne", "wachsbohne,gelbe bohne,gelben bohne", "wax bean,yellow bean"],
+    [
+      "broadbean",
+      "Dicke Bohnen",
+      "dicke bohne,dicken bohne,bohnen dick,saubohne,favabohne,ackerbohne,puffbohne,pferdebohne",
+      "broad bean,fava bean,faba bean,^fava$"
+    ],
+    ["edamame", "Edamame", "edamame", "edamame"],
+    ["soy", "Soja", "soja,tofu,tempeh,miso,natto", "^soy,tofu,tempeh,miso,natto,bean curd"],
+    [
+      "mung",
+      "Mungbohnen",
+      "mungbohne,mungobohne,mung dal,moong,sojasprosse,mungosprosse,mungbohnensprosse,mungbohnenkeimling",
+      "mung bean,moong,mung bean sprout,soya bean sprout,soy bean sprout,soybean sprout"
+    ],
+    ["lupin", "Lupine", "lupin", "lupin"],
+    ["peanut", "Erdnuss", "erdnuss,aschanti", "peanut,groundnut,monkey nut"],
+    [
+      "borlotti",
+      "Borlottibohnen",
+      "borlotti,wachtelbohne,pintobohne",
+      "borlotti,pinto bean,^pinto$,cranberry bean"
+    ],
+    ["adzuki", "Adzukibohne", "adzuki,azuki,aduki", "adzuki,azuki,aduki,red bean paste"],
+    [
+      "cowpea",
+      "Augenbohne",
+      "augenbohne,schwarzaugenbohne,kuhbohne,kuherbse",
+      "black eyed pea,blackeyed pea,black eyed bean,cowpea"
+    ],
+    ["lima", "Limabohne", "limabohne,mondbohne,butterbohne", "lima bean,butter bean"],
+    [
+      "runnerbean",
+      "Feuerbohne (K\xE4ferbohne)",
+      "k\xE4ferbohne,feuerbohne,prunkbohne,riesenbohne,gigantes",
+      "runner bean,scarlet runner"
+    ],
+    [
+      "pigeonpea",
+      "Straucherbse",
+      "straucherbse,toor dal,tur dal,arhar",
+      "pigeon pea,toor dal,tur dal"
+    ],
+    ["urad", "Urdbohne", "urdbohne,^urad", "^urad,black gram"],
+    [
+      "carob",
+      "Johannisbrot (Carob)",
+      "carob,karob,johannisbrotschote,johannisbrotpulver,johannisbrotmehl",
+      "carob"
+    ],
+    [
+      "bean",
+      "Bohnen (ohne Angabe)",
+      "^bohne,gartenbohne,h\xFClsenfr\xFCchte,h\xFClsenfruchtmix",
+      "^bean$,^legumes$,^pulses$"
+    ]
+  ],
+  grain: [
+    ["oat", "Hafer", "hafer,overnight oats", "^oat$,oatmeal,oatcake,oat porridge"],
+    [
+      "wheatwhole",
+      "Weizen (Vollkorn)",
+      "weizenvollkorn,^weizen vollkorn,vollkornweizen,weizenkleie,weizenkeim,bulgur,couscous,kuskus,freekeh,weizen keim,weizen kleie",
+      "whole wheat,wholewheat,wheat bran,wheat germ,wheat berr,cracked wheat,bulgur,couscous,freekeh,wholemeal wheat,wheat wholemeal"
+    ],
+    ["spelt", "Dinkel", "dinkel,gr\xFCnkern,dinkelkaffee", "^spelt$,spelt wheat"],
+    ["einkorn", "Einkorn", "einkorn", "einkorn,einkorn wheat"],
+    ["emmer", "Emmer", "^emmer", "^emmer,farro,emmer wheat"],
+    ["khorasan", "Khorasan (Kamut)", "kamut,khorasan", "kamut,khorasan,khorasan wheat"],
+    [
+      "rye",
+      "Roggen",
+      "roggen,pumpernickel,schwarzbrot,bauernbrot,roggenkaffee",
+      "^rye$,pumpernickel"
+    ],
+    ["barley", "Gerste", "gerste,graupen,gerstl,malzkaffee,getreidekaffee,gerstenkaffee", "barley"],
+    [
+      "brownrice",
+      "Naturreis",
+      "naturreis,vollkornreis,vollkorn reis,roter reis,schwarzer reis,reis natur,parboiled,reis unpoliert,unpolierter reis",
+      "brown rice,whole grain rice,wholegrain rice,black rice,red rice"
+    ],
+    ["wildrice", "Wildreis", "wildreis,wasserreis", "wild rice"],
+    [
+      "rice",
+      "Reis",
+      "basmati,jasminreis,risotto,^reis,reis$,milchreis,reisnudel,reiswaffel,reisflocken,sushi,langkornreis,rundkornreis,klebreis,paella,pilaw,pilaf",
+      "^rice$,jasmine rice,rice noodle,rice cake,sticky rice,basmati,risotto,sushi,paella,pilaf,pilau"
+    ],
+    ["millet", "Hirse", "hirse", "millet"],
+    ["sorghum", "Sorghum (Mohrenhirse)", "sorghum,mohrenhirse", "sorghum"],
+    [
+      "buckwheat",
+      "Buchweizen",
+      "buchweizen,soba,heidensterz,heidenmehl",
+      "buckwheat,^kasha$,soba,buck wheat"
+    ],
+    ["quinoa", "Quinoa", "quinoa", "quinoa"],
+    ["canihua", "Canihua", "canihua,kaniwa,ca\xF1ihua", "canihua,kaniwa"],
+    ["amaranth", "Amaranth", "amaranth", "amaranth"],
+    ["teff", "Teff", "^teff", "^teff"],
+    ["triticale", "Triticale", "triticale", "triticale"],
+    ["fonio", "Fonio", "^fonio", "^fonio"],
+    [
+      "maize",
+      "Mais (Getreide)",
+      "polenta,maismehl,maisgrie\xDF,popcorn,tortilla",
+      "cornmeal,corn flour,cornbread,corn tortilla,^maize$,^grits$,hominy,polenta,popcorn,tortilla"
+    ],
+    [
+      "wheat",
+      "Weizen",
+      "weizen,grie\xDFbrei,grie\xDFnockerl,grie\xDFpudding,grie\xDFschmarrn,grie\xDFkoch,grie\xDFschnitte,grie\xDFkl\xF6\xDF,grie\xDFkn\xF6del,grie\xDFauflauf",
+      "wheat,durum,semolina porridge,semolina pudding,semolina dumpling,durum wheat"
+    ],
+    [
+      "grainmix",
+      "Vollkorn und Mehrkorn (ohne Angabe)",
+      "mehrkorn,vielkorn,dreikorn,vierkorn,f\xFCnfkorn,sechskorn,siebenkorn,k\xF6rnerbrot,k\xF6rnerbr\xF6tchen,kornspitz,^vollkornbrot,^vollkornbr\xF6tchen,^vollkorngeb\xE4ck,^vollkornsemmel,^vollkornweckerl,^vollkornflocken,^vollkorn$",
+      "multigrain,multi grain,wholegrain,whole grain,seeded bread,granary"
+    ]
+  ],
+  nut: [
+    ["almond", "Mandel", "mandel,marzipan", "almond,marzipan"],
+    ["walnut", "Walnuss", "walnuss,baumnuss", "walnut"],
+    ["hazelnut", "Haselnuss", "haselnuss,nougat,nugat", "hazelnut,filbert,cobnut"],
+    ["cashew", "Cashew", "cashew,kaschu", "cashew"],
+    ["pistachio", "Pistazie", "pistazie", "pistachio"],
+    ["pecan", "Pekannuss", "pekan,pecan", "pecan"],
+    ["brazil", "Paranuss", "paranuss", "brazil nut,brazilnut"],
+    ["macadamia", "Macadamia", "macadamia,queenslandnuss", "macadamia"],
+    [
+      "pine",
+      "Pinienkerne",
+      "pinienkern,zedernuss,zedernkern,pignoli,zirbenkern,zirbelnuss",
+      "pine nut,pine kernel,cedar nut,pignoli,pinoli"
+    ],
+    [
+      "chestnut",
+      "Esskastanie (Maroni)",
+      "esskastanie,maroni,marone,edelkastanie,^kastanie",
+      "chestnut"
+    ],
+    ["beechnut", "Buchecker", "buchecker", "beechnut,beech nut"],
+    ["flax", "Leinsamen", "leinsamen,leinsaat,leinmehl", "flaxseed,flax seed,linseed,^flax$"],
+    ["chia", "Chia", "^chia", "^chia"],
+    ["hemp", "Hanfsamen", "hanfsamen,hanfprotein,hanfnuss,^hanf", "hemp seed,hemp heart,^hemp"],
+    ["pumpkinseed", "K\xFCrbiskerne", "k\xFCrbiskern,kuerbiskern", "pumpkin seed,pepita"],
+    [
+      "sunflower",
+      "Sonnenblumenkerne",
+      "sonnenblumenkern,sonnenblumensaat,sonnenblumenbl\xFCte",
+      "sunflower seed,sunflower kernel,sunflower petal"
+    ],
+    ["sesame", "Sesam", "sesam,tahin,gomasio", "sesame,tahini"],
+    ["psyllium", "Flohsamen", "flohsamen", "psyllium,ispaghula"],
+    [
+      "cocoa",
+      "Kakao",
+      "kakao,zartbitter,edelbitter,bitterschokolade,dunkle schokolade,cacao,halbbitter",
+      "cocoa,cacao,dark chocolate,bittersweet,semisweet chocolate,plain chocolate"
+    ],
+    ["poppy", "Mohn", "mohn", "poppy seed,poppyseed,^poppy"],
+    ["tigernut", "Erdmandel", "erdmandel,tigernuss,chufa", "tiger nut,tigernut,chufa"],
+    ["sachainchi", "Sacha Inchi", "sacha inchi,inkanuss", "sacha inchi"],
+    ["pili", "Pili-Nuss", "pili nuss,pilinuss", "pili nut"],
+    ["lotusseed", "Lotussamen", "lotussamen,lotossamen,makhana", "lotus seed,fox nut,makhana"],
+    ["ginkgonut", "Ginkgonuss", "ginkgonuss,ginkgosamen", "ginkgo nut"],
+    [
+      "candlenut",
+      "Kemirinuss (Lichtnuss)",
+      "kemirinuss,kemiri,lichtnuss,kerzennuss",
+      "candlenut,candle nut"
+    ],
+    [
+      "nut",
+      "N\xFCsse (gemischt, ohne Angabe)",
+      "^nuss,studentenfutter",
+      "^nut$,mixed nuts,nut mix,trail mix"
+    ]
+  ],
+  herb: [
+    ["basil", "Basilikum", "basilikum,zitronenbasilikum", "basil,lemon basil"],
+    [
+      "tulsi",
+      "Tulsi (Heiliges Basilikum)",
+      "tulsi,heiliges basilikum,indisches basilikum",
+      "tulsi,holy basil"
+    ],
+    ["parsley", "Petersilie", "petersil", "parsley"],
+    ["chives", "Schnittlauch", "schnittlauch", "^chive$"],
+    [
+      "garlicchives",
+      "Schnittknoblauch",
+      "schnittknoblauch,knoblauchschnittlauch",
+      "garlic chive,chinese chive"
+    ],
+    ["dill", "Dill", "^dill", "^dill"],
+    ["coriander", "Koriander", "koriander,cilantro", "coriander,cilantro"],
+    [
+      "mint",
+      "Minze",
+      "pfefferminz,minze,minz,apfelminze,orangenminze,ananasminze,erdbeerminze,schokominze,zitronenminze",
+      "peppermint,spearmint,^mint$,apple mint,chocolate mint,pineapple mint"
+    ],
+    ["oregano", "Oregano", "oregano,^dost", "oregano"],
+    ["marjoram", "Majoran", "majoran", "marjoram"],
+    [
+      "thyme",
+      "Thymian",
+      "thymian,quendel,kudelkraut,zitronenthymian,orangenthymian",
+      "thyme,lemon thyme,orange thyme"
+    ],
+    ["rosemary", "Rosmarin", "rosmarin", "rosemary"],
+    ["sage", "Salbei", "salbei,ananassalbei", "^sage$,pineapple sage"],
+    ["tarragon", "Estragon", "estragon", "tarragon"],
+    ["chervil", "Kerbel", "kerbel", "chervil"],
+    ["lovage", "Liebst\xF6ckel", "liebst\xF6ckel,maggikraut,luststock", "lovage"],
+    ["savory", "Bohnenkraut", "bohnenkraut,pfefferkraut", "summer savory,winter savory"],
+    ["bayleaf", "Lorbeer", "lorbeer", "bay leaf,bay leaves,laurel"],
+    ["lemongrass", "Zitronengras", "zitronengras", "lemongrass,lemon grass"],
+    [
+      "wildgarlic",
+      "B\xE4rlauch",
+      "b\xE4rlauch,baerlauch",
+      "wild garlic,ramson,bear's garlic,bears garlic"
+    ],
+    ["garlic", "Knoblauch", "knoblauch,knofel", "garlic"],
+    ["garlicmustard", "Knoblauchsrauke", "knoblauchsrauke,knoblauchrauke", "garlic mustard"],
+    ["ginger", "Ingwer", "ingwer", "ginger"],
+    ["turmeric", "Kurkuma", "kurkuma,curcuma,curcumin,gelbwurz", "turmeric,curcumin"],
+    ["zedoary", "Zitwerwurzel", "zitwer", "zedoary"],
+    ["cinnamon", "Zimt", "zimt,kaneel,cassia,kassia", "cinnamon,cassia"],
+    ["clove", "Gew\xFCrznelke", "gew\xFCrznelke,nelke", "^clove$"],
+    ["nutmeg", "Muskat", "muskat,macis", "nutmeg,^mace$"],
+    ["cardamom", "Kardamom", "kardamom", "cardamom,cardamon"],
+    [
+      "cumin",
+      "Kreuzk\xFCmmel",
+      "kreuzk\xFCmmel,cumin,r\xF6mischer k\xFCmmel,mutterk\xFCmmel,jeera",
+      "cumin,jeera"
+    ],
+    ["caraway", "K\xFCmmel", "k\xFCmmel,kuemmel", "caraway"],
+    [
+      "nigella",
+      "Schwarzk\xFCmmel",
+      "schwarzk\xFCmmel,schwarzer k\xFCmmel,schwarzem k\xFCmmel,nigella",
+      "black cumin,nigella,kalonji,black seed"
+    ],
+    ["ajowan", "Ajowan (K\xF6nigsk\xFCmmel)", "ajowan,ajwain,k\xF6nigsk\xFCmmel", "ajwain,ajowan,^carom$"],
+    ["anise", "Anis", "^anis", "^anis"],
+    ["staranise", "Sternanis", "sternanis", "star anise"],
+    ["fennelseed", "Fenchelsamen", "fenchelsamen,fenchelsaat,fencheltee", "fennel seed"],
+    [
+      "celeryseed",
+      "Selleriesamen",
+      "selleriesamen,selleriesaat,selleriesalz",
+      "celery seed,celery salt"
+    ],
+    ["fenugreek", "Bockshornklee", "bockshornklee,^methi$", "fenugreek,^methi$"],
+    [
+      "bluefenugreek",
+      "Schabzigerklee",
+      "schabzigerklee,schabziegerklee,brotklee,blauklee",
+      "blue fenugreek"
+    ],
+    [
+      "mustard",
+      "Senf",
+      "senfsaat,senfk\xF6rner,senfkorn,senfmehl,^senf,senf$,honigsenf",
+      "mustard,wholegrain mustard,whole grain mustard,mustard wholegrain"
+    ],
+    [
+      "blackpepper",
+      "Pfeffer",
+      "pfeffer",
+      "black pepper,white pepper,green peppercorn,peppercorn,^pepper$"
+    ],
+    [
+      "longpepper",
+      "Langer Pfeffer",
+      "langer pfeffer,langpfeffer,stangenpfeffer",
+      "long pepper,pippali"
+    ],
+    ["cubeb", "Kubebenpfeffer", "kubebenpfeffer,kubeben", "cubeb"],
+    [
+      "pinkpepper",
+      "Rosa Pfeffer (Rosa Beeren)",
+      "rosa pfeffer,rosa beeren,rosa pfefferbeeren,schinus",
+      "pink pepper,pink peppercorn,pink berr"
+    ],
+    [
+      "grainsofparadise",
+      "Paradiesk\xF6rner",
+      "paradiesk\xF6rner,paradieskorn,guineapfeffer,meleguetapfeffer,melegueta",
+      "grains of paradise,melegueta"
+    ],
+    [
+      "tasmanianpepper",
+      "Tasmanischer Pfeffer",
+      "tasmanischer pfeffer,bergpfeffer",
+      "tasmanian pepper,mountain pepper,pepperberr"
+    ],
+    [
+      "sichuan",
+      "Szechuanpfeffer",
+      "szechuanpfeffer,sichuanpfeffer,sansho,hua jiao,timut,japanischer pfeffer,andaliman",
+      "szechuan pepper,sichuan pepper,szechuan peppercorn,sichuan peppercorn,timut,sansho"
+    ],
+    [
+      "allspice",
+      "Piment (Neugew\xFCrz)",
+      "piment,nelkenpfeffer,jamaikapfeffer,neugew\xFCrz",
+      "allspice,jamaica pepper"
+    ],
+    ["chasteberry", "M\xF6nchspfeffer", "m\xF6nchspfeffer,keuschlamm", "chasteberr,chaste tree,vitex"],
+    ["juniper", "Wacholder", "wacholder,kranewitt", "juniper"],
+    [
+      "chili",
+      "Chili",
+      "chili,chilli,cayenne,cayennepfeffer,jalape\xF1o,jalapeno,habanero,pul biber,urfa biber,isot biber,aleppo pfeffer,pfefferoni,piment d'espelette,peperoncin,chipotle,sambal,harissa,sriracha,tabasco,gochujang,gochugaru,piri piri,peri peri,pfefferschote",
+      "chili,chilli,chili pepper,red pepper flakes,crushed red pepper,cayenne pepper,hot pepper,aleppo pepper,bird's eye,birdseye,scotch bonnet,chilli pepper"
+    ],
+    [
+      "paprikaspice",
+      "Paprikapulver",
+      "paprikapulver,paprika edels\xFC\xDF,paprika rosenscharf,paprika ger\xE4uchert,piment\xF3n,paprika,paprika gemahlen,paprika s\xFC\xDF,paprika scharf,paprika delikatess,rosenpaprika",
+      "paprika,smoked paprika,paprika powder"
+    ],
+    ["vanilla", "Vanille", "vanille", "vanilla"],
+    ["saffron", "Safran", "safran", "saffron"],
+    ["sumac", "Sumach", "sumac,sumak", "sumac"],
+    ["galangal", "Galgant", "galgant", "galangal"],
+    ["curryleaf", "Currybl\xE4tter", "curryblatt,currybl\xE4tter", "curry leaf,curry leaves"],
+    ["curryplant", "Currykraut", "currykraut", "curry plant"],
+    ["asafoetida", "Asant", "^asant,asafoetida,^hing$,teufelsdreck", "asafoetida,asafetida,^hing$"],
+    ["licorice", "S\xFC\xDFholz", "s\xFC\xDFholz,lakritz", "licorice,liquorice"],
+    ["hibiscus", "Hibiskus", "hibiskus,karkade", "hibiscus"],
+    ["chamomile", "Kamille", "kamille", "chamomile,camomile"],
+    ["rooibos", "Rooibos", "rooibos,rotbusch", "rooibos"],
+    ["honeybush", "Honeybush (Honigbusch)", "honeybush,honigbusch", "honeybush"],
+    [
+      "greentea",
+      "Gr\xFCner Tee",
+      "gr\xFCner tee,gruener tee,gr\xFCntee,matcha,sencha,wei\xDFer tee,jasmintee,bancha,genmaicha,gyokuro",
+      "green tea,white tea,jasmine tea,matcha,sencha"
+    ],
+    [
+      "blacktea",
+      "Schwarzer Tee",
+      "schwarzer tee,schwarztee,earl grey,^assam,darjeeling,^chai,oolong,pu erh,ceylon tee,ceylontee,english breakfast",
+      "black tea,oolong,earl grey,darjeeling,english breakfast"
+    ],
+    ["mate", "Mate", "matetee,mate tee,yerba mate,^mate$,guayusa", "yerba mate,guayusa"],
+    [
+      "coffee",
+      "Kaffee",
+      "kaffee,espresso,cappuccino,latte macchiato,macchiato,flat white,americano,cold brew,kaffeebohne,bohnenkaffee,cascara,kaffeekirsche,mokka,kleiner brauner,gro\xDFer brauner,verl\xE4ngerter,wiener melange",
+      "coffee,coffee bean,macchiato,mocha,caffe latte,caf\xE9 latte,espresso,cappuccino,americano,flat white,cold brew"
+    ],
+    [
+      "loomi",
+      "Getrocknete Limette",
+      "loomi,getrocknete limette,schwarze limette",
+      "dried lime,black lime,loomi"
+    ],
+    ["orangepeel", "Orangenschale", "orangenschale", "orange peel,orange zest"],
+    ["lavender", "Lavendel", "lavendel", "lavender"],
+    ["lemonbalm", "Zitronenmelisse", "zitronenmelisse,melisse", "lemon balm,melissa"],
+    [
+      "lemonverbena",
+      "Zitronenverbene (Eisenkraut)",
+      "zitronenverbene,verbene,eisenkraut,zitronenstrauch",
+      "lemon verbena,verbena,vervain"
+    ],
+    ["lemonmyrtle", "Zitronenmyrte", "zitronenmyrte", "lemon myrtle"],
+    ["nettle", "Brennnessel", "brennnessel,brennessel", "stinging nettle,^nettle$"],
+    ["sorrel", "Sauerampfer", "sauerampfer", "^sorrel$"],
+    ["groundelder", "Giersch", "giersch", "ground elder,goutweed"],
+    ["chickweed", "Vogelmiere", "vogelmiere", "chickweed"],
+    ["groundivy", "Gundermann", "gundermann,gundelrebe", "ground ivy"],
+    ["borage", "Borretsch", "borretsch,gurkenkraut", "borage"],
+    ["burnet", "Pimpinelle", "pimpinelle,bibernelle", "salad burnet,burnet"],
+    ["hyssop", "Ysop", "^ysop", "hyssop"],
+    ["mugwort", "Beifu\xDF", "beifu\xDF,beifuss", "mugwort"],
+    ["woodruff", "Waldmeister", "waldmeister", "woodruff"],
+    ["cress", "Kresse", "^kresse,gartenkresse", "garden cress,^cress$"],
+    ["nasturtium", "Kapuzinerkresse", "kapuzinerkresse", "nasturtium"],
+    ["shiso", "Shiso (Perilla)", "shiso,perilla", "shiso,perilla"],
+    ["pandan", "Pandan", "pandan", "pandan"],
+    [
+      "makrut",
+      "Kaffirlimette",
+      "kaffirlimette,kaffir limette,limettenbl\xE4tter,limettenblatt,makrut",
+      "kaffir lime,makrut,lime leaf,lime leaves"
+    ],
+    ["epazote", "Epazote", "epazote", "epazote"],
+    ["wasabi", "Wasabi", "wasabi", "wasabi,japanese horseradish"],
+    ["tamarind", "Tamarinde", "tamarind", "tamarind"],
+    ["tonka", "Tonkabohne", "tonkabohne,tonka", "tonka bean,tonka"],
+    ["mahlab", "Mahlab (Felsenkirsche)", "mahlab,mahleb,felsenkirsch", "mahlab,mahleb"],
+    ["annatto", "Annatto", "annatto,achiote", "annatto,achiote"],
+    ["mastic", "Mastix", "mastix", "mastic"],
+    ["cornflower", "Kornblume", "kornblume", "cornflower"],
+    ["marigold", "Ringelblume", "ringelblume,calendula", "marigold,calendula"],
+    ["tagetes", "Tagetes (Studentenblume)", "tagetes,studentenblume", "tagetes"],
+    ["rose", "Rosenbl\xFCten", "rosenbl\xFCte,rosenbl\xE4tter,rosenknospe", "rose petal,rosebud,rose bud"],
+    ["jasmine", "Jasminbl\xFCten", "jasminbl\xFCte", "jasmine flower,jasmine blossom"],
+    ["mallow", "Malve (K\xE4sepappel)", "malve,k\xE4sepappel", "^mallow$"],
+    ["safflower", "Saflor (F\xE4rberdistel)", "saflor,f\xE4rberdistel", "safflower"],
+    ["linden", "Lindenbl\xFCten", "lindenbl\xFCte", "^linden$,lime blossom,lime flower"],
+    ["valerian", "Baldrian", "baldrian", "valerian"],
+    ["stjohnswort", "Johanniskraut", "johanniskraut", "st john's wort,st johns wort"],
+    ["yarrow", "Schafgarbe", "schafgarbe", "yarrow"],
+    ["ribwort", "Spitzwegerich", "spitzwegerich,wegerich", "ribwort plantain,ribwort"],
+    ["ladysmantle", "Frauenmantel", "frauenmantel", "lady's mantle,ladys mantle"],
+    ["horsetail", "Zinnkraut (Schachtelhalm)", "zinnkraut,schachtelhalm", "horsetail"],
+    ["marshmallowroot", "Eibisch", "eibisch", "marshmallow root,althaea"],
+    ["mullein", "K\xF6nigskerze", "k\xF6nigskerze,wollblume", "mullein"],
+    ["meadowsweet", "M\xE4des\xFC\xDF", "m\xE4des\xFC\xDF,maedesuess", "meadowsweet"],
+    ["goldenrod", "Goldrute", "goldrute", "goldenrod"],
+    ["birch", "Birkenbl\xE4tter", "birkenbl\xE4tter,birkenblatt", "birch leaf,birch leaves"],
+    ["hawthorn", "Wei\xDFdorn", "wei\xDFdorn,weissdorn", "hawthorn"],
+    ["passionflower", "Passionsblume", "passionsblume", "passion flower,passionflower"],
+    ["ginkgo", "Ginkgo", "ginkgo", "ginkgo"],
+    ["mountaintea", "Griechischer Bergtee", "bergtee,sideritis", "mountain tea,sideritis"],
+    ["cistus", "Zistrose", "zistrose,cistus", "cistus,rock rose"],
+    ["lapacho", "Lapacho", "lapacho", "lapacho,pau d'arco"],
+    ["hops", "Hopfen", "hopfen", "^hop$"],
+    ["milkthistle", "Mariendistel", "mariendistel", "milk thistle"],
+    ["ginseng", "Ginseng", "ginseng", "ginseng"],
+    ["ashwagandha", "Ashwagandha", "ashwagandha,schlafbeere", "ashwagandha"],
+    ["maca", "Maca", "^maca$", "^maca$"],
+    ["moringa", "Moringa", "moringa", "moringa"],
+    ["guarana", "Guarana", "guarana", "guarana"],
+    ["kolanut", "Kolanuss", "kolanuss", "kola nut"],
+    ["bertram", "Bertram", "bertram", "pellitory"],
+    ["baldmoney", "B\xE4rwurz", "b\xE4rwurz,baerwurz", "baldmoney,spignel"],
+    [
+      "culantro",
+      "Culantro (Langer Koriander)",
+      "culantro,langer koriander",
+      "culantro,sawtooth coriander"
+    ],
+    ["southernwood", "Eberraute", "eberraute", "southernwood"],
+    ["angelica", "Engelwurz (Angelika)", "engelwurz,angelika", "angelica"],
+    ["stonecrop", "Fetthenne (Tripmadam)", "fetthenne,mauerpfeffer,tripmadam", "stonecrop,sedum"],
+    ["gale", "Gagel", "^gagel", "sweet gale,bog myrtle"],
+    ["daisy", "G\xE4nsebl\xFCmchen", "g\xE4nsebl\xFCmchen", "common daisy,bellis perennis"],
+    ["coltsfoot", "Huflattich", "huflattich", "coltsfoot"],
+    ["calamus", "Kalmus", "kalmus", "calamus,sweet flag"],
+    ["scurvygrass", "L\xF6ffelkraut", "l\xF6ffelkraut", "scurvy grass,scurvygrass"],
+    ["mitsuba", "Mitsuba", "mitsuba", "mitsuba,japanese parsley"],
+    ["sassafras", "Sassafras", "sassafras", "sassafras"],
+    [
+      "stevia",
+      "Stevia (S\xFC\xDFkraut)",
+      "^stevia$,steviabl\xE4tter,steviakraut,s\xFC\xDFkraut",
+      "stevia leaf,stevia leaves"
+    ],
+    ["sweetcicely", "S\xFC\xDFdolde", "s\xFC\xDFdolde,myrrhenkerbel", "sweet cicely"],
+    ["fireweed", "Weidenr\xF6schen", "weidenr\xF6schen", "fireweed,willowherb"],
+    ["rue", "Weinraute", "weinraute", "garden rue,common rue"],
+    [
+      "herbs",
+      "Kr\xE4uter (gemischt, ohne Angabe)",
+      "^kr\xE4uter,^kraeuter,wildkr\xE4uter,gartenkr\xE4uter,k\xFCchenkr\xE4uter",
+      "mixed herbs,^herbs$,herbal tea,herbal infusion,fresh herbs,herb butter,herb salt,herb sauce,herb spread,herb quark,herb cheese,herb mix,herb tea,herb dip"
+    ],
+    [
+      "spices",
+      "Gew\xFCrze (gemischt, ohne Angabe)",
+      "gew\xFCrz$,gew\xFCrze$,gew\xFCrzen$,gew\xFCrzmischung,gew\xFCrzzubereitung,gew\xFCrzsalz,w\xFCrzmischung",
+      "^spices$,mixed spice,spice mix,spice blend,^seasoning$"
+    ]
+  ]
+};
+function terms(list3) {
+  const out = [];
+  for (const raw of list3.split(",")) {
+    const k = raw.trim().toLocaleLowerCase("de-DE").replace(/-/g, " ").replace(/\s+/g, " ");
+    if (k !== "" && !out.includes(k)) out.push(k);
+  }
+  return out;
+}
+var PLANTS = PLANT_GROUPS.flatMap(
+  (group) => RAW[group].map(([id6, name, de4, en]) => {
+    const d = terms(de4);
+    const e = terms(en);
+    return { id: id6, name, group, de: d, en: e, keys: [...d, ...e.filter((k) => !d.includes(k))] };
+  })
+);
+var PLANT_BY_ID = new Map(PLANTS.map((p) => [p.id, p]));
+var GENERIC_MEMBERS = {
+  mushroom: [
+    "champignon",
+    "porcini",
+    "chanterelle",
+    "shiitake",
+    "oyster",
+    "kingoyster",
+    "morel",
+    "truffle",
+    "enoki",
+    "shimeji",
+    "maitake",
+    "woodear",
+    "reishi",
+    "lionsmane",
+    "chaga",
+    "cordyceps"
+  ],
+  seaweed: ["nori", "wakame", "kombu", "spirulina", "chlorella"],
+  bean: [
+    "kidney",
+    "whitebean",
+    "blackbean",
+    "greenbean",
+    "waxbean",
+    "broadbean",
+    "edamame",
+    "soy",
+    "mung",
+    "borlotti",
+    "adzuki",
+    "cowpea",
+    "lima",
+    "runnerbean",
+    "urad",
+    "lentil",
+    "chickpea",
+    "pea",
+    "lupin",
+    "pigeonpea",
+    "coffee",
+    "cocoa",
+    "vanilla",
+    "tonka"
+  ],
+  nut: [
+    "almond",
+    "walnut",
+    "hazelnut",
+    "cashew",
+    "pistachio",
+    "pecan",
+    "brazil",
+    "macadamia",
+    "pine",
+    "chestnut",
+    "beechnut",
+    "peanut",
+    "coconut",
+    "nutmeg",
+    "tigernut",
+    "kolanut",
+    "pili",
+    "ginkgonut",
+    "sachainchi",
+    "candlenut",
+    "butternut"
+  ],
+  berries: [
+    "strawberry",
+    "raspberry",
+    "blueberry",
+    "blackberry",
+    "currant",
+    "blackcurrant",
+    "gooseberry",
+    "jostaberry",
+    "cranberry",
+    "lingonberry",
+    "aronia",
+    "elder",
+    "mulberry",
+    "boysenberry",
+    "loganberry",
+    "tayberry",
+    "cloudberry",
+    "haskap",
+    "juneberry"
+  ],
+  vegmix: "veg",
+  fruitmix: "fruit",
+  grainmix: "grain",
+  herbs: "herb",
+  spices: "herb"
+};
+var MIX_RAW = [
+  ["suppengr\xFCn,suppenkraut,suppengem\xFCse,wurzelwerk,soup greens", "carrot,leek,celeriac,parsley"],
+  ["kaisergem\xFCse", "broccoli,cauliflower,carrot"],
+  ["leipziger allerlei", "pea,carrot,asparagus"],
+  ["buttergem\xFCse", "pea,carrot"],
+  ["mexiko gem\xFCse,mexikanisches gem\xFCse,mexikogem\xFCse,mexican vegetables", "corn,kidney,pepper"],
+  ["ratatouille", "zucchini,eggplant,pepper,tomato,onion"],
+  ["letscho,lecs\xF3,lecso", "pepper,tomato,onion"],
+  ["ajvar", "pepper,eggplant"],
+  ["gazpacho", "tomato,cucumber,pepper"],
+  ["shakshuka,schakschuka", "tomato,pepper,onion"],
+  ["caponata", "eggplant,tomato"],
+  ["arrabbiata,arrabiata", "tomato,chili"],
+  ["puttanesca", "tomato,olive,capers"],
+  [
+    "bolognese$,bolognesesauce,bologneseso\xDFe,bolognese sauce,bologneser sauce,bologneser so\xDFe",
+    "tomato"
+  ],
+  ["chili con carne,chili sin carne,chilli con carne,chilli sin carne", "kidney,chili,tomato"],
+  ["pesto rosso", "tomato"],
+  [
+    "pesto genovese,pesto alla genovese,pesto verde,basilikumpesto,basil pesto,^pesto$",
+    "basil,pine"
+  ],
+  ["tzatziki,zaziki,tsatsiki,cacik", "cucumber,garlic"],
+  ["aioli,alioli,aglio e olio", "garlic"],
+  ["hummus,humus,houmous,hommus", "chickpea,sesame"],
+  ["baba ganoush,baba ghanoush,baba ganousch,mutabal", "eggplant,sesame"],
+  ["tabouleh,taboul\xE9,tabbouleh,taboule", "wheatwhole,parsley,tomato,mint"],
+  ["coleslaw", "whitecabbage,carrot"],
+  ["waldorfsalat,waldorf salat,waldorf salad", "celeriac,apple,walnut"],
+  ["tapenade", "olive,capers"],
+  ["muhammara", "pepper,walnut"],
+  ["chimichurri", "parsley,garlic,oregano"],
+  ["gremolata,persillade", "parsley,garlic"],
+  ["mirepoix,soffritto,sofrito", "onion,carrot,celery"],
+  [
+    "gr\xFCne so\xDFe,gr\xFCne sosse,gruene sosse,gr\xFCne sauce",
+    "parsley,chives,chervil,cress,sorrel,borage,burnet"
+  ],
+  ["bircherm\xFCsli,bircher m\xFCsli,bircher muesli,bircher", "oat,apple"],
+  ["fr\xFCchtetee,fruit tea", "hibiscus,rosehip"],
+  ["currypulver,curry powder,^curry,curry$,curried", "turmeric,coriander,cumin,fenugreek"],
+  ["garam masala", "cumin,coriander,cardamom,blackpepper,cinnamon,clove"],
+  ["ras el hanout", "cumin,coriander,turmeric,ginger,cinnamon"],
+  ["baharat", "blackpepper,cumin,coriander,cinnamon,clove"],
+  ["berbere", "chili,fenugreek,coriander"],
+  ["za'atar,zaatar,zatar", "thyme,sesame,sumac"],
+  ["dukkah,dukka", "hazelnut,sesame,coriander,cumin"],
+  ["kr\xE4uter der provence,herbes de provence", "thyme,rosemary,oregano,savory"],
+  ["italienische kr\xE4uter,italian herbs,italian seasoning", "oregano,basil,thyme,rosemary"],
+  ["fines herbes", "parsley,chives,tarragon,chervil"],
+  ["bouquet garni", "thyme,bayleaf,parsley"],
+  ["f\xFCnf gew\xFCrze,5 gew\xFCrze,f\xFCnfgew\xFCrz,five spice", "staranise,clove,cinnamon,sichuan,fennelseed"],
+  ["lebkuchengew\xFCrz,gingerbread spice", "cinnamon,clove,allspice,coriander"],
+  ["spekulatiusgew\xFCrz", "cinnamon,clove,cardamom,nutmeg"],
+  ["gl\xFChweingew\xFCrz,mulling spice,mulled wine spice", "cinnamon,clove,staranise,orangepeel"],
+  ["pumpkin spice,pumpkin pie spice", "cinnamon,ginger,nutmeg,clove"],
+  ["cajun,creole,creola", "paprikaspice,garlic,onion,blackpepper,chili,oregano,thyme"],
+  ["kebsa,kabsa", "blackpepper,clove,cardamom,cinnamon,loomi,nutmeg"],
+  ["mitmita", "chili,cardamom,clove"],
+  ["m\xE1l\xE0,^mala$", "sichuan,chili"],
+  ["panch phoron,panch puran", "fenugreek,nigella,cumin,mustard,fennelseed"],
+  ["pisto napoletano", "cinnamon,blackpepper,nutmeg,clove,coriander,staranise"],
+  ["shichimi,togarashi", "chili,sichuan,orangepeel,sesame,nori,ginger,hemp"],
+  ["^tabel$,^tabil$", "coriander,caraway,garlic,chili"],
+  ["taklia", "garlic,coriander"],
+  ["tandoori,tanduri", "cumin,coriander,ginger,garlic,chili"],
+  ["tschubritza,chubritsa,scharena sol", "savory,paprikaspice,fenugreek"],
+  ["rouille", "garlic,chili,saffron"],
+  ["gado gado", "peanut"],
+  ["mostarda", "mustard"],
+  [
+    "weizenmischbrot,weizenmischbr\xF6tchen,roggenmischbrot,roggenmischbr\xF6tchen,mischbrot,graubrot",
+    "rye,wheat"
+  ],
+  // „Porridge“ und „Müsli“ ohne Angabe sind Hafer – außer es steht ein anderes Getreide dabei („Hirseporridge“)
+  ["porridge,m\xFCsli,muesli,granola", "oat", "grain"],
+  // „Vollkornnudeln“ ohne Angabe sind Weizen – „Dinkelvollkornnudeln“ nicht
+  [
+    "vollkornmehl,vollkornnudel,vollkornpasta,vollkornspaghetti,vollkornteigwaren,vollkorntoast,wholemeal flour,wholemeal bread,wholemeal pasta",
+    "wheatwhole",
+    "grain"
+  ]
+];
+var MIXES = MIX_RAW.map(([keys, ids, unless]) => ({
+  unless,
+  keys: terms(keys),
+  plants: ids.split(",").map((id6) => {
+    const p = PLANT_BY_ID.get(id6.trim());
+    if (!p) throw new Error(`Mischung: unbekannte Pflanze ${id6}`);
+    return p;
+  })
+}));
+var SUGGESTIONS = {
+  veg: [
+    "artichoke",
+    "jerusalem",
+    "fennel",
+    "leek",
+    "kale",
+    "beetroot",
+    "asparagus",
+    "chicory",
+    "parsnip",
+    "redcabbage",
+    "champignon",
+    "brussels"
+  ],
+  fruit: [
+    "blueberry",
+    "raspberry",
+    "pomegranate",
+    "kiwi",
+    "pear",
+    "aronia",
+    "blackberry",
+    "apple",
+    "cherry",
+    "plum"
+  ],
+  legume: [
+    "lentil",
+    "chickpea",
+    "blackbean",
+    "edamame",
+    "whitebean",
+    "kidney",
+    "pea",
+    "lupin",
+    "runnerbean"
+  ],
+  grain: ["oat", "barley", "buckwheat", "rye", "quinoa", "millet", "spelt", "brownrice"],
+  nut: [
+    "walnut",
+    "flax",
+    "chia",
+    "almond",
+    "pumpkinseed",
+    "hazelnut",
+    "sesame",
+    "psyllium",
+    "cocoa"
+  ],
+  herb: [
+    "turmeric",
+    "ginger",
+    "cinnamon",
+    "oregano",
+    "rosemary",
+    "cumin",
+    "garlic",
+    "parsley",
+    "greentea",
+    "clove"
+  ]
+};
+
+// src/domain/microbiome.ts
+var SPICE_POINT_KEY = "ui.microbiome_spice";
+var SPICE_POINTS = [0.25, 0.5, 1];
+var DEFAULT_SPICE_POINT = 0.25;
+function parseSpicePoint(raw) {
+  const n3 = Number(raw);
+  return SPICE_POINTS.includes(n3) ? n3 : DEFAULT_SPICE_POINT;
+}
+var PLANT_TARGET = 30;
+var FIBER_TARGET_G = 30;
+var FLAG_DAYS_TARGET = 5;
+var NEW_TARGET = 3;
+var REGULAR_MIN_PLANTS = 5;
+var WINDOW_DAYS = 7;
+var NEW_LOOKBACK_DAYS = 28;
+var ANTIBIOTICS_HINT_DAYS = 30;
+var SPICE_CATEGORIES = new Set(
+  [
+    "Gew\xFCrze",
+    "Kr\xE4uter",
+    "Gew\xFCrzmischungen",
+    "Salz & Pfeffer",
+    "W\xFCrzmittel",
+    // Rubriken der Gewürz-Pakete (Ankerkraut, Bremer Gewürzhandel, 1.0.338)
+    "Salz",
+    "Pfeffer",
+    "Chili",
+    "Curry",
+    "Einzelgew\xFCrze",
+    "Kr\xE4utermischungen",
+    "BBQ-Rubs",
+    "Grill-Rubs",
+    "Grillgew\xFCrze",
+    "Dip-Mischungen",
+    "Dips & Pestos",
+    "Suppengew\xFCrze",
+    "Backgew\xFCrze",
+    "S\xFC\xDFe Gew\xFCrze & Backen",
+    "Getr\xE4nke-Gew\xFCrze",
+    "Gew\xFCrze & Kr\xE4uter",
+    "Tee"
+  ].map((c) => c.toLocaleLowerCase("de-DE"))
+);
+var NO_PLANT_CATEGORIES = new Set(
+  ["\xD6le", "Essige", "Crema di Aceto"].map((c) => c.toLocaleLowerCase("de-DE"))
+);
+var FERMENTED = [
+  "joghurt",
+  "jogurt",
+  "yoghurt",
+  "yogurt",
+  "kefir",
+  "skyr",
+  "ayran",
+  "lassi",
+  "buttermilch",
+  "buttermilk",
+  "sauermilch",
+  "dickmilch",
+  "sauerkraut",
+  "kimchi",
+  "miso",
+  "tempeh",
+  "natto",
+  "kombucha",
+  "kwas",
+  "kvass",
+  "sauerteig",
+  "sourdough",
+  "milchsauer",
+  "fermentiert",
+  "fermented"
+];
+var PREBIOTIC_PLANTS = /* @__PURE__ */ new Set([
+  "onion",
+  "shallot",
+  "springonion",
+  "leek",
+  "garlic",
+  "wildgarlic",
+  "asparagus",
+  "jerusalem",
+  "yacon",
+  "burdock",
+  "chicory",
+  "salsify",
+  "artichoke",
+  "parsnip",
+  "banana",
+  "plantain",
+  "oat",
+  "barley",
+  "rye",
+  "lentil",
+  "chickpea",
+  "pea",
+  "kidney",
+  "whitebean",
+  "blackbean",
+  "broadbean",
+  "borlotti",
+  "mung",
+  "adzuki",
+  "cowpea",
+  "lima",
+  "runnerbean",
+  "pigeonpea",
+  "urad",
+  "bean",
+  "flax",
+  "psyllium",
+  "dandelion"
+]);
+var PREBIOTIC_WORDS = [
+  "inulin",
+  "haferkleie",
+  "oat bran",
+  "flohsamen",
+  "resistente st\xE4rke",
+  "resistant starch",
+  "oligofructose"
+];
+var POLYPHENOL_PLANTS = /* @__PURE__ */ new Set([
+  "blueberry",
+  "raspberry",
+  "blackberry",
+  "strawberry",
+  "currant",
+  "blackcurrant",
+  "jostaberry",
+  "aronia",
+  "cranberry",
+  "lingonberry",
+  "elder",
+  "mulberry",
+  "boysenberry",
+  "loganberry",
+  "tayberry",
+  "cloudberry",
+  "haskap",
+  "juneberry",
+  "barberry",
+  "rowan",
+  "sloe",
+  "rosehip",
+  "acai",
+  "berries",
+  "cherry",
+  "sourcherry",
+  "cornelcherry",
+  "plum",
+  "mirabelle",
+  "greengage",
+  "grape",
+  "pomegranate",
+  "apple",
+  "carob",
+  "cocoa",
+  "greentea",
+  "blacktea",
+  "mate",
+  "coffee",
+  "hibiscus",
+  "olive",
+  "walnut",
+  "pecan",
+  "hazelnut",
+  "almond",
+  "flax",
+  "soy",
+  "redcabbage",
+  "beetroot",
+  "artichoke",
+  "spinach",
+  "clove",
+  "cinnamon",
+  "oregano",
+  "thyme",
+  "rosemary",
+  "sage",
+  "mint",
+  "lemonbalm",
+  "sumac",
+  "turmeric",
+  "ginger",
+  "capers",
+  "staranise",
+  "kale"
+]);
+var POLYPHENOL_WORDS = ["oliven\xF6l", "olivenoel", "olive oil", "polyphenol"];
+var UPF_WORDS = [
+  "chips",
+  "crisps",
+  "limonade",
+  "energy drink",
+  "energydrink",
+  "eistee",
+  "gummib\xE4r",
+  "fruchtgummi",
+  "s\xFC\xDFigkeit",
+  "schokoriegel",
+  "keks",
+  "cookie",
+  "biscuit",
+  "candy",
+  "candies",
+  "donut",
+  "doughnut",
+  "croissant",
+  "toastbrot",
+  "nugget",
+  "salami",
+  "w\xFCrstchen",
+  "leberk\xE4se",
+  "fleischk\xE4se",
+  "bratwurst",
+  "fertiggericht",
+  "fertigpizza",
+  "tiefk\xFChlpizza",
+  "instantnudel",
+  "instant nudel",
+  "nudelsnack",
+  "ketchup",
+  "mayonnaise",
+  "milchschnitte",
+  "cornflakes",
+  "fr\xFChst\xFCcksflocken",
+  "erdnussflips"
+];
+var UPF_CATEGORIES = /* @__PURE__ */ new Set(["s\xFC\xDFes & backen"]);
+var L = "a-z\xDF-\xF6\xF8-\xFF";
+var UPF_SAUSAGE_COLA = new RegExp(
+  `(^|[^${L}])cola(?!da)|wiener(?![${L}])(?! (schnitzel|melange|art|saftgulasch|backhendl|tafelspitz|kaffee|apfelstrudel|mischung|boden|masse|eiskaffee|zuckerl|schmarrn|gulasch|k\xFCche))|(^|[^${L}])frankfurter(?![${L}])(?! (gr\xFCne|gruene|kranz|rippchen|brenten|bethm\xE4nnchen))`
+);
+var UPF_EXACT = new RegExp(
+  `(^|[^${L}])(fanta|sprite|almdudler|red bull|spezi|mezzo mix|capri sun|capri sonne|frucade|dr pepper|coke|iced tea|ice tea|soft drink|hot dogs?|jelly beans?|corn flakes|ginger ale|ginger beer|root beer|instant noodles?)(?![${L}])`
+);
+var CANDY_BRANDS = /* @__PURE__ */ new Set([
+  "haribo",
+  "hitschies",
+  "maoam",
+  "trolli",
+  "katjes",
+  "nimm2",
+  "mentos",
+  "skittles",
+  "chupa chups",
+  "tic tac"
+]);
+var CHOCOLATE_BRANDS = /* @__PURE__ */ new Set([
+  "lindt",
+  "lindt & spr\xFCngli",
+  "l\xE4derach",
+  "milka",
+  "manner",
+  "ritter sport",
+  "ferrero",
+  "kinder",
+  "toblerone",
+  "zotter",
+  "hachez",
+  "merci",
+  "niederegger",
+  "sarotti",
+  "halloren",
+  "favorina",
+  "choceur",
+  "fin carr\xE9",
+  "moser roth",
+  "mister choc",
+  "feodora",
+  "reber",
+  "heilemann",
+  "schogetten",
+  "m&m's"
+]);
+var SPIRITS = new RegExp(
+  [
+    "weinbrand",
+    "weinschorle",
+    "biermix",
+    "biermisch",
+    `(^|[^${L}])sekt`,
+    "prosecco",
+    "champagn",
+    "schnaps",
+    "lik\xF6r",
+    "liqueur",
+    "whisk",
+    "wodka",
+    "vodka",
+    `(^|[^${L}])gin(?![${L}])`,
+    `(^|[^${L}])rum(?![${L}])`,
+    "cocktail",
+    "aperol",
+    `spritzer(?![${L}])`,
+    `(^|[^${L}])spritz(?![${L}])`,
+    "radler",
+    "cider",
+    "cidre",
+    "brandy",
+    "cognac",
+    "tequila",
+    "sherry",
+    "wermut",
+    "vermouth",
+    "grappa",
+    "obstler",
+    `[${L}]brand(?![${L}])`,
+    `[${L}]geist(?![${L}])`,
+    "kirschwasser",
+    "zwetsch[gk]enwasser",
+    "calvados",
+    "amaretto",
+    "ouzo",
+    "mojito",
+    "caipirinha",
+    "sangria",
+    "pale ale",
+    "chianti",
+    "merlot",
+    "riesling",
+    "veltliner",
+    "zweigelt",
+    "chardonnay",
+    "sauvignon",
+    "pinot",
+    "rioja",
+    "primitivo",
+    "lambrusco",
+    "traminer",
+    "muskateller",
+    "blaufr\xE4nkisch",
+    "uhudler",
+    "federwei\xDFer",
+    `(^|[^${L}])sturm(?![${L}])`,
+    `(^|[^${L}])most(?![${L}])`,
+    "(apfel|birnen|birn|obst)most"
+  ].join("|")
+);
+var WINE = new RegExp(
+  `weine?(?![${L}])|biere?(?![${L}])|(^|[^${L}])wines?(?![${L}])|(^|[^${L}])beers?(?![${L}])`
+);
+var ALCOHOL_FREE = /alkoholfrei|ohne alkohol|alcohol[- ]free|non[- ]alcoholic|0[,.]0 ?%/;
+var NOT_ALCOHOL = new RegExp(
+  [
+    `cocktail[- ]?(tomate|sauce|so\xDFe|sosse|dressing|w\xFCrstchen|kirsche|zwiebel|gurke)[${L}]*`,
+    "(frucht|fr\xFCchte|obst|krabben|shrimps|garnelen|hummer|fruit|prawn|shrimp|seafood|crab)[- ]?cocktail",
+    "cider[- ]?(vinegar|essig)",
+    "ginger[- ]beer|root[- ]beer|malzbier|karamalz|ingwerbier|kinderbier",
+    "rum[- ]?aroma",
+    "(wein|bier) (essig|sauce|so\xDFe|sosse|senf|jus|butter|gelee|teig|brot|k\xE4se)",
+    "(wine|beer) (vinegar|sauce|gravy|jus|reduction|gums?|batter|bread|cheese|mustard)"
+  ].join("|"),
+  "g"
+);
+var NO_DRINK = new RegExp(
+  `essig|vinegar|sirup|syrup|geschmack|aroma|flavou?r|drops|pulver|powder|virgin|riegel|(^|[^${L}])bars?(?![${L}])|protein|bonbon|gummi|pralin|tr\xFCffel|truffle|schokolade|chocolate|tafel|torte|kuchen|creme|pudding|joghurt|yogh?urt|(^|[^${L}])eis(?![${L}])|ice cream|konfit\xFCre|marmelade`
+);
+var DRINK = new RegExp(
+  `wasser|soda|mineral|saft|sirup|cola|limo|tonic|eistee|tee(?![${L}])|kaffee|water|juice`
+);
+function isAlcohol(raw) {
+  let t = lower(raw).replace(/\s+/g, " ");
+  if (ALCOHOL_FREE.test(t) || NO_DRINK.test(t) || SUPPLEMENT.test(t)) return false;
+  t = t.replace(/schwein/g, "schw").replace(/(wein|bier)-(?=[a-zäöüß])/g, "$1").replace(NOT_ALCOHOL, " ");
+  if (SPIRITS.test(t)) return true;
+  const m = /\s(?:mit|in|im|an|auf|zu|with)\s/.exec(t);
+  const head3 = m ? t.slice(0, m.index) : t;
+  if (WINE.test(head3)) return true;
+  return m !== null && WINE.test(t.slice(m.index)) && DRINK.test(head3);
+}
+var LETTER = new RegExp(`[${L}]`);
+var isLetter = (c) => !!c && LETTER.test(c);
+var MASK = "\0";
+var lower = (s) => s.toLocaleLowerCase("de-DE").replace(/[’‘`´]/g, "'").replace(/nüsse/g, "nuss").replace(/äpfel/g, "apfel");
+var squash = (s) => s.replace(/[-‐‑–—]/g, " ").replace(/\s+/g, " ").trim();
+var norm5 = (s) => squash(lower(s));
+var keyRef = (plants, raw, mix = false, unless) => {
+  const start = raw.startsWith("^^") ? 2 : raw.startsWith("^") ? 1 : 0;
+  const end = raw.endsWith("$");
+  return { plants, mix, unless, start, end, key: raw.slice(start, end ? -1 : void 0) };
+};
+var KEYS2 = [
+  ...PLANTS.flatMap((plant) => plant.keys.map((k) => keyRef([plant], k))),
+  ...MIXES.flatMap((mix) => mix.keys.map((k) => keyRef(mix.plants, k, true, mix.unless)))
+].sort((a2, b) => b.key.length - a2.key.length);
+var GROUP_WIDE = new Set(
+  Object.entries(GENERIC_MEMBERS).filter(([, members]) => typeof members === "string").map(([id6]) => id6)
+);
+var wordEnd = (t, j) => !isLetter(t[j]) || t[j] === "s" && !isLetter(t[j + 1]) || t[j] === "e" && t[j + 1] === "s" && !isLetter(t[j + 2]);
+function scan(text3, mixes = true) {
+  let t = text3;
+  const found = /* @__PURE__ */ new Map();
+  const soft = [];
+  for (const k of KEYS2) {
+    let i = t.indexOf(k.key);
+    while (i >= 0) {
+      const before = t[i - 1];
+      const startOk = k.start === 0 || !isLetter(before) && (k.start === 1 || before !== MASK);
+      if (startOk && (!k.end || wordEnd(t, i + k.key.length))) {
+        if (k.unless) soft.push(k);
+        else if (mixes || !k.mix) for (const p of k.plants) found.set(p.id, p);
+        t = t.slice(0, i) + MASK.repeat(k.key.length) + t.slice(i + k.key.length);
+      }
+      i = t.indexOf(k.key, i + 1);
+    }
+  }
+  if (mixes)
+    for (const k of soft) {
+      if ([...found.values()].some((p) => p.group === k.unless && !GROUP_WIDE.has(p.id))) continue;
+      for (const p of k.plants) found.set(p.id, p);
+    }
+  return found;
+}
+function dropGenerics(found) {
+  for (const [id6, members] of Object.entries(GENERIC_MEMBERS)) {
+    if (!found.has(id6)) continue;
+    const hit2 = typeof members === "string" ? [...found.values()].some((p) => p.group === members && !GROUP_WIDE.has(p.id)) : members.some((m) => found.has(m));
+    if (hit2) found.delete(id6);
+  }
+}
+var FRIENDS = [
+  /haferl|hafermast|hefeweizen|kristallweizen|weizenbock|weizen alkoholfrei|alkoholfreies weizen/g,
+  /nussig/g,
+  /mais[- ]?(hähnchen|hendl|huhn|poularde)|corn[- ]?fed/g,
+  /pfefferkuchen|pfeffernuss/g,
+  /muskateller/g,
+  /kaffee[- ]?(sahne|obers|weißer|weisser|milch|löffel)|coffee[- ]?(creamer|whitener|mate)|eichelkaffee/g,
+  /feigling|nussschinken|schokolinse/g,
+  /(schoko|schokoladen|chocoladen|champagner|rum|nougat|sahne)[- ]?trüffel/g,
+  /trüffel[- ]?(praline|füll|masse|kugel|torte|schokolade|konfekt|creme|mayo)/g,
+  /lemon sole|sea cucumber|seegurke/g,
+  /applewood|apfelholz|kirschholz|kirschlorbeer/g,
+  // Tellicherry-Pfeffer (Indien) ist keine Kirsche
+  /tellicherry/g,
+  /(orangen|rosen)?blütenwasser|rosenwasser|rose ?water|blossom water|flower water/g,
+  /gemüse[- ]?(bouillon|brühe|fond|brühwürfel)|für gemüse|vegetable (stock|broth|bouillon|protein)/g,
+  /meeresfr[uü]chte?|fruchtfleisch/g,
+  /edelpilz|schimmelpilz|hefepilz|kefirpilz|teepilz|pilzkultur/g,
+  /backerbse|gingerbread(?! spice)|rübenkraut|apfelkraut|birnenkraut|weizen[- ]radler/g,
+  /(meat|beef|veal|pork) (for )?olives?|coffee cream|coffee milk/g,
+  // Eiweiß-Isolate sind keine ganze Pflanze (Hanf- und Kürbiskernprotein schon: gemahlener Presskuchen)
+  /(erbsen|reis|soja|weizen|kartoffel|ackerbohnen|favabohnen|mungbohnen|kichererbsen)[- ]?(protein|eiweiß)/g,
+  /(pea|rice|soy|soya|wheat|potato|faba|fava|chickpea) protein/g
+];
+var SWEET_TRUFFLE = /vollmilch|zartbitter|schoko|chocolat|pralin|marzipan|nougat|nugat|marc de|champagner|cognac|likör|trüffel[- ]?ei/;
+var MEAT_NUT = new RegExp(
+  `((?:schwein|kalb|rind|lamm|hammel|hirsch|reh|pute)[^,;]*?)nuss(?![${L}])`,
+  "g"
+);
+var DE_HEADS = [
+  { re: /dicksaft$/, cls: "refined", back: 3, conj: true },
+  {
+    re: /(saft|saftes|säfte|nektar)(schorle|getränk|getränke|konzentrat|konzentrate)?$/,
+    cls: "juice",
+    back: 3,
+    conj: true
+  },
+  {
+    re: /(sirup|limonade|limo|schorle|brause|likör|schnaps)$/,
+    cls: "refined",
+    back: 3,
+    conj: true
+  },
+  {
+    re: /(öl|oel|öle|essig|wein|weine|bier|biere|geist|extrakt|extrakte|essenz)$/,
+    cls: "refined",
+    back: 3
+  },
+  // „Mais Stärke“, „Soja Lecithin“: das Wort davor gehört dazu
+  {
+    re: /(stärke|lecithin|lezithin|säure|isolat|faser|fasern|pektin)$/,
+    cls: "refined",
+    back: 1
+  },
+  {
+    re: /(zucker|honig|fett|bonbon|bonbons|gummi|lutscher|drops|pastillen?)$/,
+    cls: "refined",
+    back: 0
+  },
+  { re: /(geschmack|geschmacksrichtung)$/, cls: "flavour", back: 2 },
+  { re: /(aroma|aromen|aromastoff|aromastoffe)$/, cls: "flavour", back: 1 }
+];
+var DE_EXACT = /* @__PURE__ */ new Set([
+  "kakaobutter",
+  "sheabutter",
+  "johannisbrotkernmehl",
+  "guarkernmehl",
+  "tarakernmehl"
+]);
+var DE_MOST = /^(süß|obst|frucht|apfel|birnen|birn|trauben|quitten|beeren)?most$/;
+var enHead = (cls, back, conj = false, forward = false) => ({
+  cls,
+  back,
+  conj,
+  forward,
+  generic: true
+});
+var EN_HEADS = /* @__PURE__ */ new Map([
+  ["juice", enHead("juice", 3, true)],
+  ["juices", enHead("juice", 3, true)],
+  ["nectar", enHead("juice", 2, true)],
+  ["syrup", enHead("refined", 2, true)],
+  ["cordial", enHead("refined", 2, true)],
+  ["lemonade", enHead("refined", 2, true)],
+  ["liqueur", enHead("refined", 2, true)],
+  ["soda", enHead("refined", 1)],
+  ["oil", enHead("refined", 3)],
+  ["oils", enHead("refined", 3)],
+  ["vinegar", enHead("refined", 3)],
+  ["wine", enHead("refined", 2)],
+  ["wines", enHead("refined", 2)],
+  ["beer", enHead("refined", 2)],
+  ["beers", enHead("refined", 2)],
+  ["extract", enHead("refined", 2)],
+  ["extracts", enHead("refined", 2)],
+  ["essence", enHead("refined", 1)],
+  ["sugar", enHead("refined", 2)],
+  ["sugars", enHead("refined", 2)],
+  ["honey", enHead("refined", 2)],
+  ["starch", enHead("refined", 2)],
+  ["lecithin", enHead("refined", 2)],
+  ["gum", enHead("refined", 2)],
+  ["isolate", enHead("refined", 3)],
+  ["fibre", enHead("refined", 1)],
+  ["fiber", enHead("refined", 1)],
+  ["pectin", enHead("refined", 1)],
+  ["candy", enHead("refined", 1)],
+  ["candies", enHead("refined", 1)],
+  ["lozenge", enHead("refined", 1)],
+  ["lozenges", enHead("refined", 1)],
+  ["free", enHead("refined", 1)],
+  ["flavour", enHead("flavour", 3, false, true)],
+  ["flavor", enHead("flavour", 3, false, true)],
+  ["flavours", enHead("flavour", 3, false, true)],
+  ["flavors", enHead("flavour", 3, false, true)],
+  ["flavoured", enHead("flavour", 3)],
+  ["flavored", enHead("flavour", 3)],
+  ["flavouring", enHead("flavour", 3)],
+  ["flavoring", enHead("flavour", 3)],
+  ["flavourings", enHead("flavour", 3)],
+  ["flavorings", enHead("flavour", 3)]
+]);
+var EN_PAIRS = {
+  butter: { cls: "refined", words: /* @__PURE__ */ new Set(["cocoa", "cacao", "shea"]) },
+  water: { cls: "juice", words: /* @__PURE__ */ new Set(["coconut"]) },
+  fat: { cls: "refined", words: /* @__PURE__ */ new Set(["coconut", "palm", "cocoa", "vegetable"]) },
+  fats: { cls: "refined", words: /* @__PURE__ */ new Set(["vegetable"]) }
+};
+var SUGAR_PLANTS = /* @__PURE__ */ new Set([
+  "snap",
+  "snaps",
+  "apple",
+  "apples",
+  "pea",
+  "peas",
+  "beet",
+  "beets",
+  "kelp",
+  "reduced",
+  "free"
+]);
+var STOP = new Set(
+  "mit ohne in im aus auf an am von vom zu zum zur f\xFCr bei nach \xE0 with without of from on for no".split(
+    " "
+  )
+);
+var CONJ = /* @__PURE__ */ new Set(["und", "oder", "sowie", "and", "or", "&", "plus"]);
+var NEG = /* @__PURE__ */ new Set(["ohne", "without", "kein", "keine", "keinen", "no"]);
+var FROM = /* @__PURE__ */ new Set(["aus", "von", "vom", "of", "from"]);
+function tokenize(t) {
+  const out = [];
+  let gapStart = 0;
+  const sepOf = (gap) => out.length === 0 ? "start" : /^\s+$/.test(gap) ? "space" : /^[-‐‑]+$/.test(gap) ? "hyphen" : /^\s*:\s*$/.test(gap) ? "colon" : /^\s*,\s*$/.test(gap) ? "comma" : /^\s*-?\/-?\s*$/.test(gap) ? "slash" : "punct";
+  let i = 0;
+  while (i < t.length) {
+    const c = t[i];
+    if (isLetter(c)) {
+      let j = i + 1;
+      while (j < t.length && (isLetter(t[j]) || t[j] === "'" && isLetter(t[j + 1]))) j++;
+      out.push({ s: i, e: j, w: t.slice(i, j), sep: sepOf(t.slice(gapStart, i)) });
+      gapStart = j;
+      i = j;
+    } else if (c === "&" || c === "+") {
+      out.push({ s: i, e: i + 1, w: "&", sep: sepOf(t.slice(gapStart, i)) });
+      gapStart = i + 1;
+      i += 1;
+    } else i += 1;
+  }
+  return out;
+}
+var hasSpecific = (text3) => text3 !== "" && [...scan(text3).keys()].some((id6) => !(id6 in GENERIC_MEMBERS));
+function headOf(toks, idx) {
+  const w = toks[idx].w;
+  const prev = toks[idx - 1]?.w;
+  const next = toks[idx + 1]?.w;
+  const en = EN_HEADS.get(w);
+  if (en) {
+    if ((w === "sugar" || w === "sugars") && next !== void 0 && SUGAR_PLANTS.has(next))
+      return null;
+    if (w === "honey" && (next === "melon" || next === "melons")) return null;
+    return en;
+  }
+  const pair = EN_PAIRS[w];
+  if (pair && prev !== void 0 && pair.words.has(prev))
+    return { cls: pair.cls, back: 1, conj: false, forward: false, generic: true };
+  if (DE_EXACT.has(w))
+    return { cls: "refined", back: 0, conj: false, forward: false, generic: false };
+  if (w === "kokoswasser")
+    return { cls: "juice", back: 0, conj: false, forward: false, generic: false };
+  if (DE_MOST.test(w))
+    return { cls: "juice", back: 3, conj: true, forward: false, generic: w === "most" };
+  if (/schweine?$/.test(w)) return null;
+  if (/[^f]frei$/.test(w))
+    return { cls: "refined", back: 0, conj: false, forward: false, generic: false };
+  for (const d of DE_HEADS) {
+    const m = d.re.exec(w);
+    if (!m) continue;
+    const prefix = w.slice(0, w.length - m[0].length);
+    return {
+      cls: d.cls,
+      back: d.back,
+      conj: d.conj === true,
+      forward: d.cls === "flavour",
+      // „Käsegeschmack“ nennt seine Sorte selbst; „Fruchtsaft“ meint das Wort davor („Apfel Fruchtsaft“)
+      generic: prefix === "" || d.cls !== "flavour" && !hasSpecific(prefix)
+    };
+  }
+  if (/geschmack|aroma|flavo/.test(w))
+    return { cls: "flavour", back: 0, conj: false, forward: false, generic: false };
+  return null;
+}
+function maskRefined(t, juices) {
+  const toks = tokenize(t);
+  const masked = /* @__PURE__ */ new Set();
+  const forward = (from, max, loose, colonAt = -1) => {
+    let n3 = 0;
+    for (let k = from; k < toks.length && n3 < max; k++) {
+      const link = toks[k].sep;
+      const ok = link === "space" || link === "hyphen" || loose && link === "slash" || (link === "colon" || link === "comma") && k === colonAt;
+      if (!ok) break;
+      const w = toks[k].w;
+      if (STOP.has(w)) break;
+      if (CONJ.has(w)) continue;
+      masked.add(k);
+      n3 += 1;
+    }
+  };
+  for (let idx = 0; idx < toks.length; idx++) {
+    if (NEG.has(toks[idx].w)) {
+      forward(idx + 1, 3, false);
+      continue;
+    }
+    const h = headOf(toks, idx);
+    if (!h || h.cls === "juice" && !juices) continue;
+    masked.add(idx);
+    let first = idx;
+    const last = toks[idx + 1]?.sep !== "hyphen";
+    while (last && first > 0 && toks[first].sep === "hyphen") {
+      first -= 1;
+      masked.add(first);
+    }
+    const next = toks[idx + 1];
+    const from = next !== void 0 && next.sep === "space" && FROM.has(next.w);
+    if (from) forward(idx + 2, 5, true);
+    if (!h.generic || first < idx) continue;
+    const back = [];
+    let conjAt = -1;
+    let atStart = true;
+    let counted = 0;
+    for (let k = first - 1; k >= 0 && back.length < 8; k--) {
+      const link = toks[k + 1].sep;
+      if (link !== "space" && link !== "hyphen" && link !== "slash") break;
+      const w = toks[k].w;
+      if (STOP.has(w) || link !== "slash" && counted >= h.back) {
+        atStart = false;
+        break;
+      }
+      if (CONJ.has(w)) {
+        if (!h.conj) break;
+        if (conjAt < 0) conjAt = back.length;
+        continue;
+      }
+      back.push(k);
+      if (link !== "slash") counted += 1;
+    }
+    if (!atStart && conjAt >= 0) back.length = conjAt;
+    for (const k of back) masked.add(k);
+    const drink2 = h.conj && back.length === 0;
+    if (from || !h.forward && !drink2) continue;
+    if (hasSpecific(back.map((k) => toks[k].w).join(" "))) continue;
+    forward(idx + 1, h.forward ? 3 : 2, false, idx + 1);
+  }
+  if (masked.size === 0) return t;
+  let out = t;
+  for (const idx of masked) {
+    const tok = toks[idx];
+    out = out.slice(0, tok.s) + MASK.repeat(tok.e - tok.s) + out.slice(tok.e);
+  }
+  return out;
+}
+function prepare(text3, juices) {
+  let t = lower(text3).replace(MEAT_NUT, (_m, before) => before + MASK.repeat(4)).replace(
+    /paprika, (?=edelsüß|rosenscharf|geräuchert|gemahlen|scharf|süß|delikatess)/g,
+    "paprika  "
+  );
+  if (SWEET_TRUFFLE.test(t)) t = t.replace(/trüffel/g, MASK.repeat(7));
+  for (const re of FRIENDS) t = t.replace(re, (m) => MASK.repeat(m.length));
+  return squash(maskRefined(t, juices));
+}
+function matchPlants(text3) {
+  const found = scan(prepare(text3, true));
+  dropGenerics(found);
+  return [...found.values()];
+}
+var INGREDIENTS_HELP = "So legst du die Zutaten an: eine eigene Zeile, die mit \u201EZutaten:\u201C beginnt. Die Zutaten durch Komma trennen und die Liste mit einem Punkt abschlie\xDFen. Prozente und Klammern sind erlaubt, z. B. \u201EZutaten: 93 % Wei\xDFkraut, 3 % Gurken, Gew\xFCrze (Senfsaat, Dill), Salz.\u201C Die ganze Liste steht in einer Zeile \u2013 ein Zeilenumbruch oder ein Punkt mit Leerzeichen beendet sie. G\xE4ngige Abk\xFCrzungen (\u201Eu.\u201C, \u201Eca.\u201C, \u201Ebzw.\u201C, \u201Ez. B.\u201C) beenden sie nicht; andere Abk\xFCrzungen mit Punkt besser ausschreiben. Alles andere (z. B. \u201EAbtropfgewicht 345 g\u201C) in eine neue Zeile. Aus der Liste erkennt JSP OS die Pflanzen f\xFCrs Mikrobiom (Health \u2192 Mikrobiom); bei Gew\xFCrzen z\xE4hlt nur die Liste.";
+function ingredientsOf(notes) {
+  const text3 = notes ?? "";
+  const re = /zutaten[^:\n]{0,80}:\s*([^\n]+)/gi;
+  let m;
+  while ((m = re.exec(text3)) !== null) {
+    if (/\b(laut|aus den|aus der|in den|nach)\s*$/i.test(
+      text3.slice(Math.max(0, m.index - 12), m.index)
+    )) {
+      re.lastIndex = m.index + 7;
+      continue;
+    }
+    const list3 = listEnd(m[1] ?? "").trim();
+    return list3 === "" ? null : list3;
+  }
+  return null;
+}
+var LIST_ABBREVIATIONS = /* @__PURE__ */ new Set([
+  "u",
+  "bzw",
+  "ca",
+  "evtl",
+  "ggf",
+  "ggfs",
+  "inkl",
+  "mind",
+  "max",
+  "min",
+  "getr",
+  "gem",
+  "gemahl",
+  "geh",
+  "bspw",
+  "usw",
+  "vgl",
+  "nr",
+  "z",
+  "b",
+  "o",
+  "v",
+  "d",
+  "h",
+  "zb"
+]);
+function listEnd(text3) {
+  const re = /\.(\s|$)/g;
+  let m;
+  while ((m = re.exec(text3)) !== null) {
+    const word = /([A-Za-zÄÖÜäöüß]+)$/.exec(text3.slice(0, m.index))?.[1] ?? "";
+    if (m[1] !== "" && LIST_ABBREVIATIONS.has(word.toLowerCase())) continue;
+    return text3.slice(0, m.index);
+  }
+  return text3;
+}
+var hasAny = (text3, words3) => words3.some((w) => text3.includes(w));
+var TEA = new RegExp(`tee(?![${L}])|(^|[^${L}])(teas?|infusion|aufguss)(?![${L}])`);
+var SUPPLEMENT = new RegExp(
+  `whey|casein|kasein|isolat|(^|[^${L}])(eaa|bcaa)(?![${L}])|creatin|kreatin|gainer|booster|pre[- ]?workout|kollagen|collagen|eiwei\xDFpulver|proteinpulver|protein powder|eiwei\xDFshake|proteinshake|protein shake|mahlzeitenersatz|meal replacement|elektrolyt|electrolyte|isoton|flavou?r ?drops|geschmackspulver|aromapulver|flavou?r powder|zerup|protein ?\\d\\d|100 ?% [${L} ]{0,20}protein`
+);
+var VARIANT_REAL = new RegExp(
+  `m\xFCsli|muesli|granola|nuss|nuts|(^|[^${L}])nut(?![${L}])|veggie|gem\xFCse|frucht|fr\xFCchte|(^|[^${L}])fruits?(?![${L}])|obst|smoothie|(^|[^${L}])bowl|salat|salad|suppe|soup|eintopf|gericht|tee(?![${L}])|(^|[^${L}])teas?(?![${L}])|gew\xFCrz|kr\xE4uter`
+);
+var VARIANT_FLAVOUR = new RegExp(
+  `protein|eiwei\xDF|riegel|(^|[^${L}])bars?(?![${L}])|pulver|powder|shake|drink|sirup|syrup|drops|sauce|dressing|topping|creme|cream|aufstrich|spread`
+);
+var SHOP_NOTES = /^\s*(angaben|nährwerte|werte)\b[^.;]{0,40}\blaut\b/i;
+function plantName(food) {
+  const dash = /\s[–—-]\s/.exec(food.name);
+  if (!dash || (food.brand ?? "").trim() === "") return food.name;
+  const head3 = lower(food.name.slice(0, dash.index));
+  if (/^\s*(nr\.?|no\.?)?\s*\d+\s*$/.test(head3)) return food.name;
+  const flavour = VARIANT_FLAVOUR.test(head3);
+  const shop = SHOP_NOTES.test(food.notes ?? "");
+  const variant = shop ? !(VARIANT_REAL.test(head3) && !flavour) : flavour;
+  return variant ? food.name.slice(0, dash.index) : food.name;
+}
+function analyzeFood(food, spicePoint = DEFAULT_SPICE_POINT) {
+  const name = norm5(food.name);
+  const category = (food.category ?? "").toLocaleLowerCase("de-DE").replace(/\s+/g, " ").trim();
+  const brands = (food.brand ?? "").toLocaleLowerCase("de-DE").split(",").map((b) => b.trim()).filter((b) => b !== "");
+  const ingredients = ingredientsOf(food.notes);
+  const all = `${name} ${norm5(ingredients ?? "")}`;
+  const alcohol = isAlcohol(food.name) && !SPICE_CATEGORIES.has(category);
+  const main = name.split(/ (?:mit|in|im|auf|with) /)[0] ?? name;
+  const nameUpf = !SPICE_CATEGORIES.has(category) && (hasAny(main, UPF_WORDS) || UPF_EXACT.test(main) || UPF_SAUSAGE_COLA.test(main));
+  const upf = UPF_CATEGORIES.has(category) || nameUpf || brands.some((b) => CANDY_BRANDS.has(b));
+  const noPlants = NO_PLANT_CATEGORIES.has(category) || alcohol || upf;
+  const spiceFood = SPICE_CATEGORIES.has(category) || TEA.test(name);
+  const named = plantName(food);
+  const supplement = SUPPLEMENT.test(lower(food.name));
+  const chocolate = brands.some((b) => CHOCOLATE_BRANDS.has(b));
+  const listOnly = SPICE_CATEGORIES.has(category) && ingredients !== null;
+  const found = /* @__PURE__ */ new Map();
+  if (!noPlants) {
+    for (const p of scan(prepare(named, true), ingredients === null).values())
+      if ((!supplement || p.group === "grain") && (!chocolate || p.group === "nut") && (!listOnly || p.group === "herb"))
+        found.set(p.id, p);
+    if (ingredients) for (const p of scan(prepare(ingredients, true)).values()) found.set(p.id, p);
+    const spicePaprika = PLANT_BY_ID.get("paprikaspice");
+    if (SPICE_CATEGORIES.has(category) && found.has("pepper") && spicePaprika && all.includes("paprika")) {
+      found.delete("pepper");
+      found.set(spicePaprika.id, spicePaprika);
+    }
+    dropGenerics(found);
+  }
+  const plants = [...found.values()].map((plant) => ({
+    plant,
+    weight: spiceFood || plant.group === "herb" ? spicePoint : 1
+  }));
+  const juicy = alcohol || upf || supplement || chocolate || listOnly ? [] : [...scan(prepare(named, false)).keys()];
+  return {
+    plants,
+    fermented: hasAny(all.replace(/annatto/g, ""), FERMENTED) && !/geschmack|gummi|bonbon|drops|chips/.test(name),
+    prebiotic: [...found.keys()].some((id6) => PREBIOTIC_PLANTS.has(id6)) || hasAny(all, PREBIOTIC_WORDS),
+    polyphenol: [...found.keys(), ...juicy].some((id6) => POLYPHENOL_PLANTS.has(id6)) || hasAny(all, POLYPHENOL_WORDS),
+    upf,
+    alcohol
+  };
+}
+var pushOnce = (list3, v) => {
+  if (!list3.includes(v)) list3.push(v);
+};
+function analyzeDay(day2, spicePoint = DEFAULT_SPICE_POINT, cache = /* @__PURE__ */ new Map()) {
+  const out = {
+    date: day2.date,
+    plants: /* @__PURE__ */ new Map(),
+    fiberG: 0,
+    hasFood: false,
+    fermented: [],
+    prebiotic: [],
+    polyphenol: [],
+    upf: [],
+    alcohol: (day2.alcoholG ?? 0) > 0
+  };
+  for (const it of day2.items) {
+    if (!(it.amount > 0)) continue;
+    out.hasFood = true;
+    out.fiberG += it.fiberG ?? 0;
+    const key = `${it.food.name}${it.food.category ?? ""}${it.food.notes ?? ""}`;
+    let g2 = cache.get(key);
+    if (!g2) {
+      g2 = analyzeFood(it.food, spicePoint);
+      cache.set(key, g2);
+    }
+    for (const fp of g2.plants) {
+      const old = out.plants.get(fp.plant.id);
+      if (!old || old.weight < fp.weight) out.plants.set(fp.plant.id, fp);
+    }
+    const label = it.food.name;
+    if (g2.fermented) pushOnce(out.fermented, label);
+    if (g2.prebiotic) pushOnce(out.prebiotic, label);
+    if (g2.polyphenol) pushOnce(out.polyphenol, label);
+    if (g2.upf) pushOnce(out.upf, label);
+    if (g2.alcohol) out.alcohol = true;
+  }
+  return out;
+}
+var addDays5 = (iso3, n3) => {
+  const d = /* @__PURE__ */ new Date(`${iso3}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n3);
+  return d.toISOString().slice(0, 10);
+};
+var BRISTOL = [
+  { type: 1, label: "Harte Kl\xFCmpchen", hint: "einzelne, harte K\xFCgelchen \u2013 Verstopfung" },
+  { type: 2, label: "Wurst, klumpig", hint: "wurstf\xF6rmig, aber klumpig \u2013 eher Verstopfung" },
+  { type: 3, label: "Wurst mit Rissen", hint: "normal" },
+  { type: 4, label: "Glatt und weich", hint: "normal \u2013 ideal" },
+  { type: 5, label: "Weiche St\xFCcke", hint: "normal bis weich" },
+  { type: 6, label: "Breiig", hint: "flockig, breiig \u2013 eher Durchfall" },
+  { type: 7, label: "Fl\xFCssig", hint: "w\xE4ssrig \u2013 Durchfall" }
+];
+var BLOATING_LABELS = ["keine", "leicht", "mittel", "stark"];
+function goodDigestion(e) {
+  const formOk = e.bristol === null || e.bristol >= 3 && e.bristol <= 5;
+  const bloatOk = e.bloating === null || e.bloating <= 1;
+  return formOk && bloatOk && !e.pain;
+}
+function gutInputErrors(i) {
+  const errors = {};
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(i.date)) errors.date = "Bitte ein Datum w\xE4hlen.";
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(i.time))
+    errors.time = "Bitte eine Uhrzeit (hh:mm) angeben.";
+  if (i.bristol !== null && !(Number.isInteger(i.bristol) && i.bristol >= 1 && i.bristol <= 7))
+    errors.bristol = "Bristol-Typ 1 bis 7.";
+  if (i.bloating !== null && !(Number.isInteger(i.bloating) && i.bloating >= 0 && i.bloating <= 3))
+    errors.bloating = "Bl\xE4hungen 0 bis 3.";
+  if ((i.notes ?? "").length > 2e3) errors.notes = "H\xF6chstens 2000 Zeichen.";
+  if ((i.lab ?? "").length > 100) errors.lab = "H\xF6chstens 100 Zeichen.";
+  if (i.kind === "digestion" && i.bristol === null && i.bloating === null && !i.pain && !i.urgency && !i.incomplete && !i.antibiotics && !(i.notes ?? "").trim())
+    errors.bristol = "Bitte mindestens Stuhlform, Bl\xE4hungen, eine Beschwerde oder eine Notiz angeben.";
+  return errors;
+}
+var fmt3 = (n3, d = 0) => n3.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+var pointsText = (n3) => n3.toLocaleString("de-DE", { maximumFractionDigits: 2 });
+function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT) {
+  const from = addDays5(date, -(WINDOW_DAYS - 1));
+  const lookFrom = addDays5(from, -NEW_LOOKBACK_DAYS);
+  const cache = /* @__PURE__ */ new Map();
+  const analyzed = days3.filter((d) => d.date >= lookFrom && d.date <= date).map((d) => analyzeDay(d, spicePoint, cache));
+  const week = analyzed.filter((d) => d.date >= from);
+  const before = new Set(
+    analyzed.filter((d) => d.date < from).flatMap((d) => [...d.plants.keys()])
+  );
+  const byPlant = /* @__PURE__ */ new Map();
+  for (const d of week)
+    for (const fp of d.plants.values()) {
+      const wp = byPlant.get(fp.plant.id);
+      if (wp) {
+        wp.days += 1;
+        wp.weight = Math.max(wp.weight, fp.weight);
+      } else
+        byPlant.set(fp.plant.id, {
+          plant: fp.plant,
+          weight: fp.weight,
+          days: 1,
+          isNew: !before.has(fp.plant.id)
+        });
+    }
+  const order = (a2, b) => b.days - a2.days || a2.plant.name.localeCompare(b.plant.name, "de");
+  const plants = [...byPlant.values()].sort(order);
+  const plantPoints = plants.reduce((a2, p) => a2 + p.weight, 0);
+  const groups = PLANT_GROUPS.map((group) => ({
+    group,
+    label: PLANT_GROUP_LABELS[group],
+    plants: plants.filter((p) => p.plant.group === group)
+  }));
+  const groupsHit = groups.filter((g2) => g2.plants.length > 0).length;
+  const fed = week.filter((d) => d.hasFood);
+  const fiberAvgG = fed.length ? fed.reduce((a2, d) => a2 + d.fiberG, 0) / fed.length : null;
+  const count2 = (f) => week.filter(f).length;
+  const fermentedDays = count2((d) => d.fermented.length > 0);
+  const prebioticDays = count2((d) => d.prebiotic.length > 0);
+  const polyphenolDays = count2((d) => d.polyphenol.length > 0);
+  const regularDays = count2((d) => d.plants.size >= REGULAR_MIN_PLANTS);
+  const alcoholDays = count2((d) => d.alcohol);
+  const upfDays = count2((d) => d.upf.length > 0);
+  const hadBefore = analyzed.some((d) => d.date < from && d.hasFood);
+  const newPlants = hadBefore ? plants.filter((p) => p.isNew) : [];
+  if (!hadBefore) for (const p of plants) p.isNew = false;
+  const dig = entries.filter(
+    (e) => e.kind === "digestion" && e.date >= from && e.date <= date && (e.bristol !== null || e.bloating !== null || e.pain)
+  );
+  const digestion = dig.length ? { entries: dig.length, good: dig.filter(goodDigestion).length } : null;
+  const abFrom = addDays5(date, -(ANTIBIOTICS_HINT_DAYS - 1));
+  const antibiotics = entries.some((e) => e.antibiotics && e.date >= abFrom && e.date <= date);
+  const clamp2 = (x) => Math.max(0, Math.min(1, x));
+  const part = (key, label, max, share2, value3, target) => ({
+    key,
+    label,
+    max,
+    share: clamp2(share2),
+    points: max * clamp2(share2),
+    value: value3,
+    target
+  });
+  const parts2 = [
+    part(
+      "variety",
+      "Pflanzenvielfalt",
+      25,
+      plantPoints / PLANT_TARGET,
+      `${pointsText(plantPoints)} Punkte`,
+      `${PLANT_TARGET} Pflanzenpunkte`
+    ),
+    part(
+      "breadth",
+      "Breite \xFCber 6 Gruppen",
+      10,
+      groupsHit / PLANT_GROUPS.length,
+      `${groupsHit} von 6`,
+      "jede Gruppe 1\xD7"
+    ),
+    part(
+      "fiber",
+      "Ballaststoffe",
+      20,
+      fiberAvgG === null ? 0 : fiberAvgG / FIBER_TARGET_G,
+      fiberAvgG === null ? "keine Eintr\xE4ge" : `\xD8 ${fmt3(fiberAvgG)} g/Tag`,
+      `\xD8 ${FIBER_TARGET_G} g/Tag`
+    ),
+    part(
+      "fermented",
+      "Fermentiert",
+      10,
+      fermentedDays / FLAG_DAYS_TARGET,
+      `${fermentedDays} von 7 Tagen`,
+      `an ${FLAG_DAYS_TARGET} Tagen`
+    ),
+    part(
+      "prebiotic",
+      "Pr\xE4biotika",
+      10,
+      prebioticDays / FLAG_DAYS_TARGET,
+      `${prebioticDays} von 7 Tagen`,
+      `an ${FLAG_DAYS_TARGET} Tagen`
+    ),
+    part(
+      "polyphenol",
+      "Polyphenole",
+      10,
+      polyphenolDays / FLAG_DAYS_TARGET,
+      `${polyphenolDays} von 7 Tagen`,
+      `an ${FLAG_DAYS_TARGET} Tagen`
+    ),
+    part(
+      "new",
+      "Neue Pflanzen",
+      5,
+      newPlants.length / NEW_TARGET,
+      `${newPlants.length} neu`,
+      `${NEW_TARGET} neue/Woche`
+    ),
+    part(
+      "regular",
+      "Regelm\xE4\xDFigkeit",
+      5,
+      regularDays / WINDOW_DAYS,
+      `${regularDays} von 7 Tagen`,
+      `7 Tage mit \u2265 ${REGULAR_MIN_PLANTS} Pflanzen`
+    ),
+    part(
+      "digestion",
+      "Verdauung",
+      5,
+      digestion ? digestion.good / digestion.entries : 0,
+      digestion ? `${digestion.good} von ${digestion.entries} gut` : "kein Tagebuch",
+      "Bristol 3\u20135, wenig Bl\xE4hungen"
+    )
+  ];
+  const digestionCounted = digestion !== null;
+  const raw = parts2.reduce(
+    (a2, p) => a2 + (p.key === "digestion" && !digestionCounted ? 0 : p.points),
+    0
+  );
+  const base = digestionCounted ? raw : raw * 100 / 95;
+  const penalty = Math.min(5, alcoholDays) + Math.min(5, upfDays);
+  const score2 = Math.round(Math.max(0, Math.min(100, base - penalty)));
+  const seen = /* @__PURE__ */ new Set([...before, ...byPlant.keys()]);
+  const byFew = [...groups].sort((a2, b) => a2.plants.length - b.plants.length);
+  const suggestions = [];
+  for (let round20 = 0; round20 < 3 && suggestions.length < 6; round20++)
+    for (const g2 of byFew) {
+      const next = SUGGESTIONS[g2.group].map((id6) => PLANT_BY_ID.get(id6)).filter((p) => !!p && !seen.has(p.id) && !suggestions.includes(p))[0];
+      if (next && suggestions.length < 6) suggestions.push(next);
+    }
+  const tips2 = [];
+  if (fermentedDays < FLAG_DAYS_TARGET) tips2.push("Kefir", "Sauerkraut");
+  if (polyphenolDays < FLAG_DAYS_TARGET) tips2.push("Kakao (\u2265 85 %)");
+  if (prebioticDays < FLAG_DAYS_TARGET) tips2.push("Haferflocken");
+  const last = week.find((d) => d.date === date);
+  return {
+    from,
+    to: date,
+    score: score2,
+    digestionCounted,
+    parts: parts2,
+    penalty,
+    plantPoints,
+    plants,
+    groups,
+    fiberAvgG,
+    daysWithFood: fed.length,
+    fermentedDays,
+    prebioticDays,
+    polyphenolDays,
+    newPlants,
+    regularDays,
+    digestion,
+    alcoholDays,
+    upfDays,
+    antibiotics,
+    suggestions,
+    tips: tips2,
+    today: todayOf(analyzed, date, last)
+  };
+}
+function todayOf(analyzed, date, last) {
+  const earlier = analyzed.filter((d) => d.date < date);
+  const seen = new Set(earlier.flatMap((d) => [...d.plants.keys()]));
+  const hadEarlier = earlier.some((d) => d.hasFood);
+  const plants = [...last?.plants.values() ?? []].map((fp) => ({
+    plant: fp.plant,
+    weight: fp.weight,
+    isNew: hadEarlier && !seen.has(fp.plant.id)
+  })).sort((a2, b) => b.weight - a2.weight || a2.plant.name.localeCompare(b.plant.name, "de"));
+  return {
+    date,
+    plants: plants.length,
+    points: plants.reduce((a2, p) => a2 + p.weight, 0),
+    fiberG: last?.fiberG ?? 0,
+    hasFood: last?.hasFood ?? false,
+    groups: PLANT_GROUPS.map((group) => ({
+      group,
+      label: PLANT_GROUP_LABELS[group],
+      plants: plants.filter((p) => p.plant.group === group)
+    })),
+    fermented: last?.fermented ?? [],
+    prebiotic: last?.prebiotic ?? [],
+    polyphenol: last?.polyphenol ?? []
+  };
+}
+function gutMonth(days3, month, today, spicePoint = DEFAULT_SPICE_POINT) {
+  const cache = /* @__PURE__ */ new Map();
+  const first = `${month}-01`;
+  const wd = ((/* @__PURE__ */ new Date(`${first}T12:00:00Z`)).getUTCDay() + 6) % 7;
+  let cur = addDays5(first, -wd);
+  const byDate3 = new Map(days3.map((d) => [d.date, d]));
+  const weeks = [];
+  const all = /* @__PURE__ */ new Set();
+  let best = null;
+  while (cur.slice(0, 7) <= month) {
+    const week = [];
+    for (let i = 0; i < 7; i++) {
+      const inMonth = cur.slice(0, 7) === month;
+      const src3 = byDate3.get(cur);
+      const a2 = src3 && inMonth && cur <= today ? analyzeDay(src3, spicePoint, cache) : null;
+      const day2 = {
+        date: cur,
+        plants: a2?.plants.size ?? 0,
+        points: a2 ? [...a2.plants.values()].reduce((s, p) => s + p.weight, 0) : 0,
+        hasFood: a2?.hasFood ?? false,
+        inMonth
+      };
+      if (a2) for (const id6 of a2.plants.keys()) all.add(id6);
+      if (day2.inMonth && (!best || day2.plants > best.plants)) best = day2.plants > 0 ? day2 : best;
+      week.push(day2);
+      cur = addDays5(cur, 1);
+    }
+    weeks.push(week);
+  }
+  return { weeks, distinct: all.size, best };
+}
+function heatLevel(plants) {
+  if (plants <= 0) return 0;
+  if (plants < 4) return 1;
+  if (plants < 8) return 2;
+  if (plants < 12) return 3;
+  return 4;
+}
+function scoreTone(score2) {
+  return score2 >= 70 ? "good" : score2 >= 40 ? "mid" : "low";
+}
+function bristolIcon(type) {
+  const shapes = {
+    1: '<circle cx="7" cy="12" r="3"/><circle cx="15" cy="9" r="3"/><circle cx="23" cy="13" r="3"/><circle cx="31" cy="10" r="3"/>',
+    2: '<circle cx="9" cy="12" r="5"/><circle cx="16" cy="11" r="5.5"/><circle cx="23" cy="12" r="5"/><circle cx="30" cy="11.5" r="4.5"/>',
+    3: '<rect x="4" y="7" width="30" height="10" rx="5"/><path d="M12 7v4M19 17v-4M26 7v4" stroke="var(--c-surface)" stroke-width="1.4"/>',
+    4: '<rect x="3" y="8" width="32" height="8" rx="4"/>',
+    5: '<ellipse cx="9" cy="12" rx="5" ry="3.5"/><ellipse cx="20" cy="10" rx="5" ry="3.5"/><ellipse cx="30" cy="13" rx="5" ry="3.5"/>',
+    6: '<path d="M4 14c2-5 6-6 9-4 2-4 7-4 9-1 3-3 8-2 9 2 2 2 1 5-2 5H7c-3 0-4-1-3-2z"/>',
+    7: '<path d="M3 15c4-3 8 3 12 0s8 3 12 0 6 2 8 1v3H3z"/>'
+  };
+  return `<svg viewBox="0 0 38 22" width="38" height="22" fill="currentColor" aria-hidden="true">${shapes[type] ?? ""}</svg>`;
+}
+var TRIGGER_MIN_DAYS = 4;
+var TRIGGER_NOTABLE_PP = 20;
+var TRIGGER_METHOD = "Je Tag mit Eintrag im Verdauungstagebuch: Beschwerden (Bl\xE4hungen ab mittel, Schmerz, Drang oder Stuhlform 1\u20132 bzw. 6\u20137) gegen das Essen des Vortags. Verglichen wird der Anteil der Tage mit Beschwerden nach Tagen mit dem Merkmal gegen Tage ohne \u2013 je Gruppe mindestens 4 Tage, auff\xE4llig ab 20 Prozentpunkten. Beobachtung, keine Ursache.";
+function isComplaint(e) {
+  if (e.kind !== "digestion") return false;
+  return (e.bloating ?? 0) >= 2 || e.pain || e.urgency || e.bristol !== null && (e.bristol <= 2 || e.bristol >= 6);
+}
+function gutTriggers(days3, entries, spicePoint = DEFAULT_SPICE_POINT) {
+  const cache = /* @__PURE__ */ new Map();
+  const byDate3 = new Map(days3.map((d) => [d.date, analyzeDay(d, spicePoint, cache)]));
+  const foodsOf = new Map(
+    days3.map((d) => [d.date, new Set(d.items.filter((i) => i.amount > 0).map((i) => i.food.name))])
+  );
+  const logged = /* @__PURE__ */ new Map();
+  for (const e of entries) {
+    if (e.kind !== "digestion") continue;
+    logged.set(e.date, (logged.get(e.date) ?? false) || isComplaint(e));
+  }
+  const obs = [];
+  for (const [date, complaint] of logged) {
+    const prevDate = addDays5(date, -1);
+    const prev = byDate3.get(prevDate);
+    if (!prev?.hasFood) continue;
+    obs.push({ complaint, prev, foods: foodsOf.get(prevDate) ?? /* @__PURE__ */ new Set() });
+  }
+  const row2 = (key, label, has3) => {
+    const w = obs.filter(has3);
+    const wo = obs.filter((o) => !has3(o));
+    const wc = w.filter((o) => o.complaint).length;
+    const woc = wo.filter((o) => o.complaint).length;
+    const withPct = w.length ? wc / w.length * 100 : 0;
+    const withoutPct = wo.length ? woc / wo.length * 100 : 0;
+    const enough = w.length >= TRIGGER_MIN_DAYS && wo.length >= TRIGGER_MIN_DAYS;
+    return {
+      key,
+      label,
+      withDays: w.length,
+      withComplaints: wc,
+      withoutDays: wo.length,
+      withoutComplaints: woc,
+      withPct,
+      withoutPct,
+      notable: enough && withPct - withoutPct >= TRIGGER_NOTABLE_PP,
+      enough
+    };
+  };
+  const strip = (r2) => ({
+    key: r2.key,
+    label: r2.label,
+    withDays: r2.withDays,
+    withComplaints: r2.withComplaints,
+    withoutDays: r2.withoutDays,
+    withoutComplaints: r2.withoutComplaints,
+    withPct: r2.withPct,
+    withoutPct: r2.withoutPct,
+    notable: r2.notable
+  });
+  const factors = [
+    row2("alcohol", "Alkohol am Vortag", (o) => o.prev.alcohol),
+    row2("upf", "Stark Verarbeitetes am Vortag", (o) => o.prev.upf.length > 0),
+    row2("fiber-low", "Ballaststoffe unter 15 g", (o) => o.prev.fiberG < 15),
+    row2("fiber-high", "Ballaststoffe ab 30 g", (o) => o.prev.fiberG >= 30),
+    row2("fermented", "Fermentiertes am Vortag", (o) => o.prev.fermented.length > 0)
+  ].filter((r2) => r2.enough).map(strip);
+  const counts = /* @__PURE__ */ new Map();
+  for (const o of obs) for (const f of o.foods) counts.set(f, (counts.get(f) ?? 0) + 1);
+  const foods = [...counts].filter(([, n3]) => n3 >= TRIGGER_MIN_DAYS).map(([name]) => row2(`food:${name}`, name, (o) => o.foods.has(name))).filter((r2) => r2.enough && r2.withPct > r2.withoutPct).sort((a2, b) => b.withPct - b.withoutPct - (a2.withPct - a2.withoutPct)).slice(0, 5).map(strip);
+  return {
+    days: obs.length,
+    complaintDays: obs.filter((o) => o.complaint).length,
+    factors,
+    foods
+  };
+}
+var GUT_PART_INFO = {
+  variety: `Wie viele verschiedene Pflanzen du in 7 Tagen gegessen hast (Gem\xFCse, Obst, Getreide, H\xFClsenfr\xFCchte, N\xFCsse und Samen, Kr\xE4uter und Gew\xFCrze). Jede Pflanze f\xFCttert andere Darmbakterien \u2013 Ziel sind ${PLANT_TARGET} Pflanzenpunkte pro Woche.`,
+  breadth: "Ob alle sechs Pflanzengruppen mindestens einmal in der Woche vorkommen. Breite schl\xE4gt Menge: Jede Gruppe liefert andere Fasern und Pflanzenstoffe.",
+  fiber: `Ballaststoffe im Schnitt der letzten 7 Tage aus deinem Tagebuch. Sie sind das Hauptfutter der Darmbakterien, die daraus kurzkettige Fetts\xE4uren f\xFCr die Darmwand bilden. Ziel: \xD8 ${FIBER_TARGET_G} g pro Tag.`,
+  fermented: `An wie vielen Tagen du fermentierte Lebensmittel gegessen hast (z. B. Joghurt, Kefir, Sauerkraut, Kimchi). Sie bringen lebende Kulturen mit. Ziel: an ${FLAG_DAYS_TARGET} von 7 Tagen.`,
+  prebiotic: `An wie vielen Tagen pr\xE4biotische Lebensmittel dabei waren (z. B. Zwiebel, Lauch, Knoblauch, Chicor\xE9e, Haferflocken, abgek\xFChlte Kartoffeln). Sie f\xFCttern gezielt n\xFCtzliche Bakterien. Ziel: an ${FLAG_DAYS_TARGET} von 7 Tagen.`,
+  polyphenol: `An wie vielen Tagen polyphenolreiche Lebensmittel dabei waren (z. B. Beeren, Kakao, gr\xFCner Tee, Oliven\xF6l, Kr\xE4uter). Darmbakterien verwerten sie und profitieren davon. Ziel: an ${FLAG_DAYS_TARGET} von 7 Tagen.`,
+  new: `Pflanzen, die du in den 4 Wochen davor nicht gegessen hast. Neues bringt neue Bakterienarten ins Spiel. Ziel: ${NEW_TARGET} neue Pflanzen pro Woche.`,
+  regular: `An wie vielen der 7 Tage du mindestens ${REGULAR_MIN_PLANTS} verschiedene Pflanzen gegessen hast. Gleichm\xE4\xDFig jeden Tag wirkt besser als viel an einem Tag.`,
+  digestion: "Aus dem Verdauungstagebuch: Anteil der Eintr\xE4ge mit Stuhlform Bristol 3\u20135 und wenig Bl\xE4hungen. Ohne Eintr\xE4ge z\xE4hlt der Wert nicht."
+};
+var GUT_MAGAZINE_ID = "darm-mikrobiom";
+
+// src/domain/veg800.ts
+var VEG800_TARGET_G = 800;
+var VEG800_WHO_G = 400;
+var VEG800_NOTE = "Das Buch \u201EBuilt to Move\u201C z\xE4hlt 800 g Obst und Gem\xFCse am Tag. Die WHO empfiehlt mindestens 400 g; eine gro\xDFe Auswertung fand das geringste Krankheits- und Sterblichkeitsrisiko bei etwa 800 g (Aune 2017). Es z\xE4hlen frisches, gegartes, tiefgek\xFChltes und eingemachtes Obst und Gem\xFCse, H\xFClsenfr\xFCchte, Tofu und Kartoffeln \u2013 nicht Getrocknetes, S\xE4fte, Pflanzendrinks, Marmelade, Frittiertes, Mehl, Nudeln, N\xFCsse und Popcorn.";
+var COUNTS = /* @__PURE__ */ new Set(["veg", "fruit", "legume"]);
+var EXCLUDE = /getrocknet|trocken|dörr|rosine|dattel|saft|juice|nektar|drink|milch|marmelade|konfitüre|gelee|frittiert|pommes|chips|tempura|mehl|nudel|pasta|spaghetti|popcorn|sirup/i;
+function vegGramsOf(item2, food) {
+  if (!(item2.amount > 0)) return 0;
+  const name = food?.name ?? item2.foodName;
+  if (EXCLUDE.test(name) || EXCLUDE.test(food?.category ?? "")) return 0;
+  const plants = analyzeFood({ ...food ?? {}, name }).plants.filter(
+    (p) => p.plant.group !== "herb"
+  );
+  if (plants.length === 0) return 0;
+  const counted = plants.filter((p) => COUNTS.has(p.plant.group)).length;
+  return item2.amount * counted / plants.length;
+}
+function veg800Day(items, foodOf = () => null) {
+  const byName3 = /* @__PURE__ */ new Map();
+  for (const it of items) {
+    const g2 = vegGramsOf(it, it.foodId ? foodOf(it.foodId) : null);
+    if (g2 > 0) byName3.set(it.foodName, (byName3.get(it.foodName) ?? 0) + g2);
+  }
+  const list3 = [...byName3.entries()].map(([name, grams2]) => ({ name, grams: grams2 })).sort((a2, b) => b.grams - a2.grams);
+  const grams = list3.reduce((s, x) => s + x.grams, 0);
+  return { grams, items: list3, share: Math.min(1, grams / VEG800_TARGET_G) };
+}
+
 // src/domain/trainingReview.ts
 var trainingReview_exports = {};
 __export(trainingReview_exports, {
@@ -31758,7 +34717,7 @@ function relatedGroups(groups) {
   }
   return [...out];
 }
-function prepare(o) {
+function prepare2(o) {
   const label = normalizeSearch2(o.label);
   const exact = (o.exact ?? []).map(normalizeSearch2);
   const hay = `${label} ${normalizeSearch2(o.detail ?? "")} ${normalizeSearch2((o.keywords ?? []).join(" "))}`;
@@ -31775,7 +34734,7 @@ var KIND_ORDER2 = { exact: 0, synonym: 1, related: 2, typo: 3 };
 function smartFilter(options, query, limit = 8) {
   const words3 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
   const q = compactSearch(query);
-  const prepared = options.map(prepare);
+  const prepared = options.map(prepare2);
   const kinds = /* @__PURE__ */ new Map();
   let synonyms = [];
   if (words3.length === 0) {
@@ -32029,14 +34988,14 @@ var EMPTY_FILTER = {
   category: "",
   muscle: ""
 };
-var norm5 = (s) => s.toLocaleLowerCase("de").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
+var norm6 = (s) => s.toLocaleLowerCase("de").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
 function machineKeywords(m) {
   return [...m.tags ?? [], ...m.features, m.category, m.machineType, m.notes ?? ""].filter(
     (x) => x.trim() !== ""
   );
 }
 function haystack(m) {
-  return norm5(
+  return norm6(
     [
       ...m.tags ?? [],
       m.displayName,
@@ -32059,7 +35018,7 @@ function canonicalManufacturer(name) {
   return MANUFACTURER_ALIASES[name.trim().toLowerCase()] ?? name;
 }
 function filterMachines(list3, f) {
-  const words3 = norm5(f.query).split(/\s+/).filter(Boolean);
+  const words3 = norm6(f.query).split(/\s+/).filter(Boolean);
   const synonyms = synonymTerms(f.query);
   return list3.filter((m) => {
     if (f.manufacturer && m.manufacturer !== f.manufacturer) return false;
@@ -39685,13 +42644,13 @@ var DRINK_WORDS = {
   "green-tea": ["gr\xFCner tee", "gr\xFCntee"],
   "pre-workout": ["pre-workout", "preworkout", "pre workout"]
 };
-var norm6 = (t) => t.trim().toLowerCase().replace(/\s+/g, " ");
+var norm7 = (t) => t.trim().toLowerCase().replace(/\s+/g, " ");
 var numberIn = (t) => {
   const m = /(\d+(?:[.,]\d+)?)/.exec(t);
   return m ? Number(m[1].replace(",", ".")) : null;
 };
 function parseOneInput(text3, ctx) {
-  const t = norm6(text3);
+  const t = norm7(text3);
   if (t === "") return { ok: false, error: `Beispiele: ${ONE_INPUT_EXAMPLES}` };
   const num14 = numberIn(t);
   if (/\bkg\b/.test(t) || /^gewicht\b/.test(t) || /^\d+(?:[.,]\d+)?$/.test(t)) {
@@ -39700,7 +42659,7 @@ function parseOneInput(text3, ctx) {
     return w.ok ? { ok: true, intent: { kind: "weight", kg: w.kg } } : { ok: false, error: w.error };
   }
   for (const d of ctx.drinks ?? CAFFEINE_DRINKS) {
-    const words3 = DRINK_WORDS[d.id] ?? [norm6(d.label)];
+    const words3 = DRINK_WORDS[d.id] ?? [norm7(d.label)];
     if (!words3.some((w) => t.includes(w))) continue;
     const free = d.portionMl === null;
     const amount = num14 ?? (free ? d.portionMg : d.portionMl);
@@ -39722,7 +42681,7 @@ function parseOneInput(text3, ctx) {
   if (num14 !== null) {
     const words3 = t.replace(/(\d+(?:[.,]\d+)?)\s*(g|mg|µg|kcal)?/g, " ").trim();
     const hit2 = ctx.nutrients.find((n3) => {
-      const l = norm6(n3.label);
+      const l = norm7(n3.label);
       return words3.length >= 3 && (l === words3 || l.startsWith(words3) || words3.startsWith(l));
     });
     if (hit2 && num14 > 0)
@@ -39731,7 +42690,7 @@ function parseOneInput(text3, ctx) {
         intent: { kind: "fast", key: hit2.key, label: hit2.label, unit: hit2.unit, amount: num14 }
       };
   }
-  const stacks = ctx.stacks.filter((s) => norm6(s.name).includes(t) || t.includes(norm6(s.name)));
+  const stacks = ctx.stacks.filter((s) => norm7(s.name).includes(t) || t.includes(norm7(s.name)));
   if (stacks.length === 1) {
     const s = stacks[0];
     return { ok: true, intent: { kind: "stack", stackId: s.stackId, name: s.name } };
@@ -39982,7 +42941,7 @@ var NUMBER_WORDS = {
 function normText(s) {
   return s.toLocaleLowerCase("de-DE").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "");
 }
-var STOP = /* @__PURE__ */ new Set([
+var STOP2 = /* @__PURE__ */ new Set([
   "mit",
   "von",
   "und",
@@ -40013,7 +42972,7 @@ function stem(word) {
   return word.replace(/(en|er|n|e|s)$/, "");
 }
 function wordsOf2(text3) {
-  return normText(text3).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOP.has(w));
+  return normText(text3).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOP2.has(w));
 }
 function wordMatches(query, hay) {
   const q = stem(query);
@@ -43810,7 +46769,7 @@ var PATTERNS = [
   "Sonstiges"
 ];
 var low = (s) => (s ?? "").toLocaleLowerCase("de-DE");
-var hasAny = (text3, words3) => words3.some((w) => text3.includes(w));
+var hasAny2 = (text3, words3) => words3.some((w) => text3.includes(w));
 var nameOf2 = (m) => low(m.name?.trim() || m.displayName);
 function machineKind(m) {
   return low(m.category) === "cardio" || low(m.machineType) === "cardio" ? "cardio" : "strength";
@@ -43859,13 +46818,13 @@ function machineBuild(m) {
   const cat = low(m.category);
   const type = low(m.machineType);
   const name = nameOf2(m);
-  if (hasAny(name, CABLE)) return "Kabelzug";
+  if (hasAny2(name, CABLE)) return "Kabelzug";
   if (cat === "weight stack" || type === "selektorisiert") return "Steckgewicht";
   if (cat === "plate loaded" || type === "scheibengeladen") return "Scheibengewicht";
   if (cat === "elektronisch" || type.startsWith("elektronisch")) return "Elektronischer Widerstand";
   if (cat === "outdoor" || type === "outdoor") return "Outdoor";
-  if (hasAny(name, BODYWEIGHT)) return "K\xF6rpergewicht";
-  if (hasAny(name, BENCH_RACK)) return "B\xE4nke & Racks";
+  if (hasAny2(name, BODYWEIGHT)) return "K\xF6rpergewicht";
+  if (hasAny2(name, BENCH_RACK)) return "B\xE4nke & Racks";
   return "Funktional / Sonstiges";
 }
 var SQUAT = [
@@ -43984,21 +46943,21 @@ var PULL = [
 function movementPattern(m) {
   if (machineKind(m) === "cardio") return "Cardio";
   const name = ` ${nameOf2(m)} `;
-  if (hasAny(name, ["abdukt", "addukt", "abduct", "adduct"])) return "Isolation";
-  if (hasAny(name, ["kick", "glute", "gluteus", "hip thrust", "hip press"])) return "H\xFCftstreckung";
-  if (hasAny(name, SQUAT)) return "Kniebeuge / Beinpresse";
-  if (hasAny(name, HIP)) return "H\xFCftstreckung";
+  if (hasAny2(name, ["abdukt", "addukt", "abduct", "adduct"])) return "Isolation";
+  if (hasAny2(name, ["kick", "glute", "gluteus", "hip thrust", "hip press"])) return "H\xFCftstreckung";
+  if (hasAny2(name, SQUAT)) return "Kniebeuge / Beinpresse";
+  if (hasAny2(name, HIP)) return "H\xFCftstreckung";
   if (name.includes("dip")) return "Dr\xFCcken";
-  if (hasAny(name, ISOLATION)) return "Isolation";
-  if (hasAny(name, PUSH)) return "Dr\xFCcken";
-  if (hasAny(name, PULL)) return "Ziehen";
-  if (hasAny(name, PUSH_WEAK)) return "Dr\xFCcken";
-  if (machineBuild(m) === "B\xE4nke & Racks" || hasAny(name, ["station", "multi-gym", "multigym", "home gym", "rack", "rig", "turm"]))
+  if (hasAny2(name, ISOLATION)) return "Isolation";
+  if (hasAny2(name, PUSH)) return "Dr\xFCcken";
+  if (hasAny2(name, PULL)) return "Ziehen";
+  if (hasAny2(name, PUSH_WEAK)) return "Dr\xFCcken";
+  if (machineBuild(m) === "B\xE4nke & Racks" || hasAny2(name, ["station", "multi-gym", "multigym", "home gym", "rack", "rig", "turm"]))
     return "Sonstiges";
   const muscles = low(m.muscleGroups.join(" "));
-  if (hasAny(muscles, ["brust", "chest", "schulter", "trizeps"])) return "Dr\xFCcken";
-  if (hasAny(muscles, ["r\xFCcken", "latissimus", "trapez"])) return "Ziehen";
-  if (hasAny(muscles, ["gluteus", "ges\xE4\xDF"])) return "H\xFCftstreckung";
+  if (hasAny2(muscles, ["brust", "chest", "schulter", "trizeps"])) return "Dr\xFCcken";
+  if (hasAny2(muscles, ["r\xFCcken", "latissimus", "trapez"])) return "Ziehen";
+  if (hasAny2(muscles, ["gluteus", "ges\xE4\xDF"])) return "H\xFCftstreckung";
   return "Sonstiges";
 }
 var MUSCLE_RUBRICS = [
@@ -46674,7 +49633,7 @@ var hhmm2 = (minute) => {
   const m = (minute % 1440 + 1440) % 1440;
   return `${pad4(Math.floor(m / 60))}:${pad4(m % 60)}`;
 };
-function addDays5(date, days3) {
+function addDays6(date, days3) {
   const t = /* @__PURE__ */ new Date(`${date}T00:00:00Z`);
   t.setUTCDate(t.getUTCDate() + days3);
   return t.toISOString().slice(0, 10);
@@ -46683,7 +49642,7 @@ function nightOf(ts) {
   const d = datePart(ts);
   const s = clockSeconds(ts);
   if (d === null || s === null) return null;
-  return s < 12 * 3600 ? d : addDays5(d, 1);
+  return s < 12 * 3600 ? d : addDays6(d, 1);
 }
 function minuteOfDay2(t) {
   const p = t.trim().split(":");
@@ -50862,7 +53821,7 @@ function parseWebDetection(text3) {
   const images = [...list3("fullMatchingImages"), ...list3("visuallySimilarImages")].map((i) => str3(i.url)).filter((u) => /^https?:\/\//.test(u));
   return { bestGuess, entities, pages, images: [...new Set(images)].slice(0, 12) };
 }
-var STOP2 = /* @__PURE__ */ new Set([
+var STOP3 = /* @__PURE__ */ new Set([
   "machine",
   "maschine",
   "gym",
@@ -50891,7 +53850,7 @@ var STOP2 = /* @__PURE__ */ new Set([
   "price"
 ]);
 function words2(text3) {
-  return text3.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9äöüß]+/g, " ").split(" ").filter((w) => w.length >= 2 && !STOP2.has(w));
+  return text3.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9äöüß]+/g, " ").split(" ").filter((w) => w.length >= 2 && !STOP3.has(w));
 }
 function sources(det) {
   const out = [];
@@ -51381,7 +54340,7 @@ var REPORT_AREAS = [
 ];
 var areaLabel = (a2) => REPORT_AREAS.find((x) => x.key === a2)?.label ?? a2;
 var MIN_DAILY_FOR_CHANGE = 4;
-var fmt3 = (v, d = 0) => formatNumber(v, d);
+var fmt4 = (v, d = 0) => formatNumber(v, d);
 var round7 = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
 function daysBetween6(from, to) {
   const out = [];
@@ -51454,7 +54413,7 @@ function formatChange(c) {
   return `${formatSigned(c.change, c.series.decimals)}${unit}${pct3}`;
 }
 var unitSuffix = (unit) => unit === "" ? "" : unit.startsWith("/") ? unit : ` ${unit}`;
-var formatValue = (s, v) => `${fmt3(v, s.decimals)}${unitSuffix(s.unit)}`;
+var formatValue = (s, v) => `${fmt4(v, s.decimals)}${unitSuffix(s.unit)}`;
 function series(area, key, label, unit, decimals, kind, points2, group) {
   return { area, key, label, unit, decimals, kind, points: points2, ...group ? { group } : {} };
 }
@@ -51488,14 +54447,14 @@ function buildReport(data, wanted) {
       add(
         n3.date,
         "nutrition",
-        `${fmt3(n3.energyKcal)} kcal \xB7 Protein ${fmt3(n3.proteinG)} g \xB7 KH ${fmt3(n3.carbsG)} g \xB7 Fett ${fmt3(n3.fatG)} g` + (n3.mealCount > 0 ? ` (${n3.mealCount} ${n3.mealCount === 1 ? "Mahlzeit" : "Mahlzeiten"})` : "") + (n3.fasttracking ? " \xB7 Fasttracking" : "")
+        `${fmt4(n3.energyKcal)} kcal \xB7 Protein ${fmt4(n3.proteinG)} g \xB7 KH ${fmt4(n3.carbsG)} g \xB7 Fett ${fmt4(n3.fatG)} g` + (n3.mealCount > 0 ? ` (${n3.mealCount} ${n3.mealCount === 1 ? "Mahlzeit" : "Mahlzeiten"})` : "") + (n3.fasttracking ? " \xB7 Fasttracking" : "")
       );
     }
     for (const w of data.water) {
       add(
         w.date,
         "nutrition",
-        `Wasser ${fmt3(w.ml / 1e3, 2)} l (${w.glasses} ${w.glasses === 1 ? "Glas" : "Gl\xE4ser"})`
+        `Wasser ${fmt4(w.ml / 1e3, 2)} l (${w.glasses} ${w.glasses === 1 ? "Glas" : "Gl\xE4ser"})`
       );
     }
     for (const s of data.supplements)
@@ -51566,7 +54525,7 @@ function buildReport(data, wanted) {
     for (const w of data.workouts) {
       const parts2 = [
         `${w.setCount} ${w.setCount === 1 ? "Arbeitssatz" : "Arbeitss\xE4tze"}`,
-        w.volumeKg > 0 ? `${fmt3(w.volumeKg)} kg Volumen` : null,
+        w.volumeKg > 0 ? `${fmt4(w.volumeKg)} kg Volumen` : null,
         w.durationMin !== null ? formatDuration(w.durationMin) : null,
         w.perceivedExertion !== null ? `Anstrengung ${w.perceivedExertion}/10` : null
       ].filter(Boolean);
@@ -51589,7 +54548,7 @@ function buildReport(data, wanted) {
     }
     for (const n3 of data.neat ?? []) {
       const p = [
-        n3.steps !== null ? `${fmt3(n3.steps)} Schritte` : null,
+        n3.steps !== null ? `${fmt4(n3.steps)} Schritte` : null,
         n3.totalMin > 0 ? `${formatDuration(n3.totalMin)} Alltagsbewegung` : null
       ].filter(Boolean);
       if (p.length > 0) add(n3.date, "training", `NEAT: ${p.join(" \xB7 ")}`);
@@ -51645,7 +54604,7 @@ function buildReport(data, wanted) {
     const totalVolume = data.workouts.reduce((s, w) => s + w.volumeKg, 0);
     facts.push(
       { area: "training", label: "Trainingseinheiten", value: String(data.workouts.length) },
-      { area: "training", label: "Volumen", value: `${fmt3(totalVolume)} kg` },
+      { area: "training", label: "Volumen", value: `${fmt4(totalVolume)} kg` },
       {
         area: "training",
         label: "Restdays",
@@ -51793,7 +54752,7 @@ function buildReport(data, wanted) {
       const cat = categoryOf2.get(m.metricId) ?? "other";
       const day2 = dayParts.get(m.date) ?? /* @__PURE__ */ new Map();
       const parts2 = day2.get(cat) ?? [];
-      parts2.push(`${m.metricName} ${fmt3(m.value, m.decimals)}${unitSuffix(m.unit)}`);
+      parts2.push(`${m.metricName} ${fmt4(m.value, m.decimals)}${unitSuffix(m.unit)}`);
       day2.set(cat, parts2);
       dayParts.set(m.date, day2);
     }
@@ -51824,7 +54783,7 @@ function buildReport(data, wanted) {
       add(
         g2.date,
         "body",
-        `Griffkraft links ${fmt3(g2.leftKg, 1)} kg \xB7 rechts ${fmt3(g2.rightKg, 1)} kg (\xD8 ${fmt3((g2.leftKg + g2.rightKg) / 2, 1)} kg)` + (g2.method ? ` \xB7 ${g2.method}` : "")
+        `Griffkraft links ${fmt4(g2.leftKg, 1)} kg \xB7 rechts ${fmt4(g2.rightKg, 1)} kg (\xD8 ${fmt4((g2.leftKg + g2.rightKg) / 2, 1)} kg)` + (g2.method ? ` \xB7 ${g2.method}` : "")
       );
     }
     if (data.grip.length > 0) {
@@ -51879,7 +54838,7 @@ function buildReport(data, wanted) {
       add(
         e.date,
         "superhuman",
-        `${e.substanceName} ${fmt3(e.amount, e.amount % 1 === 0 ? 0 : 2)} ${e.unit}${extra ? ` (${extra})` : ""}${e.time ? ` um ${e.time}` : ""}`
+        `${e.substanceName} ${fmt4(e.amount, e.amount % 1 === 0 ? 0 : 2)} ${e.unit}${extra ? ` (${extra})` : ""}${e.time ? ` um ${e.time}` : ""}`
       );
       const s = bySubstance.get(e.substanceName) ?? {
         unit: e.unit,
@@ -55066,7 +58025,7 @@ var SYNONYMS2 = [
   ["problem", "fehler", "geht nicht", "funktioniert nicht", "kaputt", "hilfe"],
   ["finden", "suchen", "suche", "wo"]
 ];
-var STOP3 = new Set(
+var STOP4 = new Set(
   "wie wo was wann warum kann ich man mein meine meinen meiner mich mir ein eine einen einem einer der die das den dem des und oder mit in im am an auf aus bei f\xFCr zu zum zur von vom ist sind wird werden es sich ob bitte gibt geht l\xE4sst lassen soll muss will dann nicht noch auch nur hier dort da so".split(
     " "
   )
@@ -55095,7 +58054,7 @@ function has2(f, alt) {
   return alt.length < 4 ? f.words.includes(alt) : f.words.some((w) => w.startsWith(alt));
 }
 function searchFaq2(query, items = APP_FAQ, limit = 10) {
-  const words3 = foldFaq(query).split(" ").filter((w) => w.length > 1 && !STOP3.has(w));
+  const words3 = foldFaq(query).split(" ").filter((w) => w.length > 1 && !STOP4.has(w));
   if (words3.length === 0) return [];
   const expanded = words3.map(expandWord);
   const hits = [];
@@ -55512,7 +58471,7 @@ __export(blsMatch_exports, {
   nameWords: () => nameWords,
   withBlsLink: () => withBlsLink
 });
-var STOP4 = /* @__PURE__ */ new Set([
+var STOP5 = /* @__PURE__ */ new Set([
   "bio",
   "zart",
   "extra",
@@ -55541,7 +58500,7 @@ var STOP4 = /* @__PURE__ */ new Set([
   "sorte"
 ]);
 function nameWords(name) {
-  const words3 = normalizeSearch2(name).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP4.has(w) && !/^\d+$/.test(w));
+  const words3 = normalizeSearch2(name).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP5.has(w) && !/^\d+$/.test(w));
   return [...new Set(words3)];
 }
 var sameWord = (a2, b) => a2.startsWith(b) || b.startsWith(a2);
@@ -56116,7 +59075,7 @@ __export(machineMatch_exports, {
 });
 var MERGE_THRESHOLD = 90;
 var MIN_SCORE = 50;
-var STOP5 = /* @__PURE__ */ new Set([
+var STOP6 = /* @__PURE__ */ new Set([
   "machine",
   "maschine",
   "the",
@@ -56141,7 +59100,7 @@ function nameText(m) {
 }
 function nameTokens(m) {
   const text3 = nameText(m);
-  const words3 = text3.split(/[^a-z0-9]+/).filter((w) => w && !STOP5.has(w));
+  const words3 = text3.split(/[^a-z0-9]+/).filter((w) => w && !STOP6.has(w));
   const compact = compactSearch(text3);
   const groups = [];
   COMPACT_GROUPS2.forEach((terms2, i) => {
@@ -56871,7 +59830,7 @@ function outerChild(card2, el) {
   while (cur.parentElement && cur.parentElement !== card2) cur = cur.parentElement;
   return cur.parentElement === card2 ? cur : el;
 }
-function headOf(card2) {
+function headOf2(card2) {
   const own = card2.querySelector(HEAD2);
   if (own && own.closest(".card") === card2) return outerChild(card2, own);
   const h = card2.querySelector("h2, h3");
@@ -56887,7 +59846,7 @@ function collectCollapsible(root) {
   );
   const raw = [];
   for (const card2 of cards) {
-    const head3 = headOf(card2);
+    const head3 = headOf2(card2);
     const title = titleOf2(card2);
     if (!head3 || !title) continue;
     raw.push({ card: card2, head: head3, title });
@@ -60089,11 +63048,11 @@ var BUILTIN_NAMES = {
   [id3(149)]: "calcium",
   [id3(152)]: "omega-3-index"
 };
-var norm7 = (name) => name.trim().toLowerCase().replace(/\s+/g, " ");
+var norm8 = (name) => name.trim().toLowerCase().replace(/\s+/g, " ");
 function linkFor(analyteId, analyteName) {
   const byId = LAB_NUTRIENT_LINKS.find((l) => l.analyteId === analyteId);
   if (byId) return byId;
-  const n3 = norm7(analyteName);
+  const n3 = norm8(analyteName);
   return LAB_NUTRIENT_LINKS.find(
     (l) => BUILTIN_NAMES[l.analyteId] === n3 || (l.names ?? []).includes(n3)
   ) ?? null;
@@ -60458,16 +63417,16 @@ __export(todayStart_exports, {
   todayStart: () => todayStart
 });
 var ROTATION_DAYS = 28;
-var norm8 = (t) => t.trim().toLowerCase();
+var norm9 = (t) => t.trim().toLowerCase();
 var usableDays = (plan) => plan.days.filter((d) => d.exercises.length > 0);
 function dayLabel3(plans, plan, day2) {
   const many = plans.filter((p) => usableDays(p).length > 0).length > 1;
-  return many && !norm8(day2.name).includes(norm8(plan.name)) ? `${plan.name} \u2013 ${day2.name}` : day2.name;
+  return many && !norm9(day2.name).includes(norm9(plan.name)) ? `${plan.name} \u2013 ${day2.name}` : day2.name;
 }
 function titleMatches(plan, day2, title) {
-  const t = norm8(title).replace(/\s*\(leicht\)$/, "");
-  const d = norm8(day2.name);
-  const p = norm8(plan.name);
+  const t = norm9(title).replace(/\s*\(leicht\)$/, "");
+  const d = norm9(day2.name);
+  const p = norm9(plan.name);
   return t !== "" && (t === d || t === `${p} \u2013 ${d}` || t === `${p} - ${d}` || t === `${p} ${d}`);
 }
 var when = (w) => `${w.date}T${w.startTime ?? ""}`;
@@ -63755,7 +66714,7 @@ function phenoAge(values, age) {
   const result = 141.50225 + Math.log(-553e-5 * Math.log(1 - mortality)) / 0.09165;
   return Number.isFinite(result) ? { xb, mortality, phenoAge: result } : null;
 }
-var lower = (s) => s.trim().toLowerCase();
+var lower2 = (s) => s.trim().toLowerCase();
 function phenoAgeOfDraw(draw, age) {
   const inputs = [];
   const missing = [];
@@ -63763,10 +66722,10 @@ function phenoAgeOfDraw(draw, age) {
   for (const def of PHENO_INPUTS) {
     const byId = def.ids.flatMap((i) => draw.results.filter((r3) => r3.analyteId === i));
     const byName3 = draw.results.filter(
-      (r3) => !def.ids.includes(r3.analyteId) && def.names.includes(lower(r3.analyteName))
+      (r3) => !def.ids.includes(r3.analyteId) && def.names.includes(lower2(r3.analyteName))
     );
     byName3.sort(
-      (a2, b) => def.names.indexOf(lower(a2.analyteName)) - def.names.indexOf(lower(b.analyteName))
+      (a2, b) => def.names.indexOf(lower2(a2.analyteName)) - def.names.indexOf(lower2(b.analyteName))
     );
     const candidates = [...byId, ...byName3];
     const hit2 = candidates.map((r3) => ({ r: r3, converted: toFormulaUnit(def, r3.value, r3.unit) })).find((c) => c.converted !== null);
@@ -65827,7 +68786,7 @@ function isUntouchedAuto(w) {
 function isAutoWorkout(w) {
   return Boolean(w.notes?.startsWith(AUTO_NOTE));
 }
-var fmt4 = (n3) => String(Math.round(n3));
+var fmt5 = (n3) => String(Math.round(n3));
 function watchFacts(t) {
   const parts2 = [];
   if (t.start) parts2.push(`${t.start} Uhr`);
@@ -65838,11 +68797,11 @@ function watchFacts(t) {
   if (t.hrAvg !== null || t.hrMax !== null)
     parts2.push(
       [
-        t.hrAvg !== null ? `\xD8 ${fmt4(t.hrAvg)}` : null,
-        t.hrMax !== null ? `max ${fmt4(t.hrMax)}` : null
+        t.hrAvg !== null ? `\xD8 ${fmt5(t.hrAvg)}` : null,
+        t.hrMax !== null ? `max ${fmt5(t.hrMax)}` : null
       ].filter(Boolean).join(" / ") + " bpm"
     );
-  if (t.calories !== null && t.calories > 0) parts2.push(`${fmt4(t.calories)} kcal`);
+  if (t.calories !== null && t.calories > 0) parts2.push(`${fmt5(t.calories)} kcal`);
   return parts2.join(" \xB7 ");
 }
 function watchChoiceLabel(t) {
@@ -70059,7 +73018,7 @@ __export(trainingScheme_exports, {
   KEEP_PAST_DAYS: () => KEEP_PAST_DAYS,
   PLANNED_REST_SETTING: () => PLANNED_REST_SETTING,
   SCHEME_DAYS: () => SCHEME_DAYS,
-  addDays: () => addDays6,
+  addDays: () => addDays7,
   addPlannedRest: () => addPlannedRest,
   describeEntry: () => describeEntry,
   describeRhythm: () => describeRhythm,
@@ -70075,7 +73034,7 @@ var KEEP_PAST_DAYS = 60;
 var SCHEME_DAYS = 30;
 var HISTORY_DAYS = 56;
 var ISO7 = /^\d{4}-\d{2}-\d{2}$/;
-function addDays6(iso3, n3) {
+function addDays7(iso3, n3) {
   const [y, m, d] = iso3.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + n3));
   return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
@@ -70166,7 +73125,7 @@ function detectScheme(history, planDays, start, {
   const hist = history.map((d) => ({ ...d, keys: d.keys.filter(known) }));
   const first = hist.findIndex((d) => d.keys.length > 0);
   const seq = (first < 0 ? [] : hist.slice(first)).map(tokenOf);
-  const dates = Array.from({ length: days3 }, (_, i) => addDays6(start, i));
+  const dates = Array.from({ length: days3 }, (_, i) => addDays7(start, i));
   const free = dates.filter((d) => !occupied.has(d));
   const p = bestPeriod(seq, same2, (a2) => a2.t === "unknown", 28, 0.8);
   if (p !== null && seq.some((x) => x.t === "train")) {
@@ -70718,7 +73677,7 @@ function nutrientOf(name, list3) {
   return best && bestD <= allowed2 ? best.def : null;
 }
 var round32 = (v) => Math.round(v * 1e3) / 1e3;
-function fmt5(v) {
+function fmt6(v) {
   return String(round32(v)).replace(".", ",");
 }
 function readNutritionRows(rows3, catalog) {
@@ -70775,7 +73734,7 @@ function readNutritionRows(rows3, catalog) {
       continue;
     }
     value3 = round32(converted);
-    const note = unsure ? `als \u201E${parts2.amount} g\u201C gelesen \u2013 vermutlich \xB5g, bitte pr\xFCfen` : parts2.less ? `\u201E< ${parts2.amount} ${parts2.unit ?? def.unit}\u201C \u2192 ${fmt5(value3)} ${def.unit}` : unit !== def.unit ? `${parts2.amount} ${unit} umgerechnet` : void 0;
+    const note = unsure ? `als \u201E${parts2.amount} g\u201C gelesen \u2013 vermutlich \xB5g, bitte pr\xFCfen` : parts2.less ? `\u201E< ${parts2.amount} ${parts2.unit ?? def.unit}\u201C \u2192 ${fmt6(value3)} ${def.unit}` : unit !== def.unit ? `${parts2.amount} ${unit} umgerechnet` : void 0;
     lines.set(def.key, {
       key: def.key,
       label: def.label,
@@ -70825,7 +73784,7 @@ function checkPlausible(lines) {
       if (ok.length === 1) {
         line.value = ok[0];
         line.ok = true;
-        line.note = `unterschiedlich gelesen (${line.alts.map(fmt5).join(" / ")}), passend zur Energie gew\xE4hlt`;
+        line.note = `unterschiedlich gelesen (${line.alts.map(fmt6).join(" / ")}), passend zur Energie gew\xE4hlt`;
       }
     }
     if (!fits(values(), 0.3)) {
@@ -70838,7 +73797,7 @@ function checkPlausible(lines) {
         const was = line.value;
         line.value = round32(was / 10);
         line.ok = false;
-        line.note = `als \u201E${fmt5(was)}\u201C gelesen \u2013 Komma erg\xE4nzt, damit die Energie passt; bitte pr\xFCfen`;
+        line.note = `als \u201E${fmt6(was)}\u201C gelesen \u2013 Komma erg\xE4nzt, damit die Energie passt; bitte pr\xFCfen`;
       }
     }
   }
@@ -70851,7 +73810,7 @@ function checkPlausible(lines) {
     line.ok = false;
     if (Number.isInteger(was) && was / 10 <= parent + 1e-3) {
       line.value = round32(was / 10);
-      line.note = `als \u201E${fmt5(was)}\u201C gelesen \u2013 Komma erg\xE4nzt (sonst mehr als ${byKey.get(parentKey)?.label ?? parentKey}); bitte pr\xFCfen`;
+      line.note = `als \u201E${fmt6(was)}\u201C gelesen \u2013 Komma erg\xE4nzt (sonst mehr als ${byKey.get(parentKey)?.label ?? parentKey}); bitte pr\xFCfen`;
     } else line.note = `mehr als ${byKey.get(parentKey)?.label ?? parentKey} \u2013 bitte pr\xFCfen`;
   }
   for (const l of out) delete l.alts;
@@ -70876,7 +73835,7 @@ function mergeReadings(readings, catalog) {
       lines.push({
         ...base,
         ok: false,
-        note: `unterschiedlich gelesen (${counts.map((c) => fmt5(c.v ?? 0)).join(" / ")}) \u2013 bitte pr\xFCfen`,
+        note: `unterschiedlich gelesen (${counts.map((c) => fmt6(c.v ?? 0)).join(" / ")}) \u2013 bitte pr\xFCfen`,
         alts: counts.map((c) => c.v ?? 0)
       });
     } else lines.push(base);
@@ -71145,7 +74104,7 @@ function parseCMap(text3) {
   }
   return { map, bytes: bytes2 };
 }
-function tokenize(src3) {
+function tokenize2(src3) {
   const out = [];
   const stack = [out];
   const push = (t) => stack[stack.length - 1].push(t);
@@ -71254,7 +74213,7 @@ function decodeBytes(bytes2, cmap) {
   return s;
 }
 function pageText(content, fonts) {
-  const toks = tokenize(content);
+  const toks = tokenize2(content);
   const lines = [];
   let line = "";
   let font;
@@ -72039,2607 +74998,6 @@ var ALCOHOL_EFFECTS = [
 ];
 var ALCOHOL_SOURCES = "Quellen: Gardiner u. a. 2025 (Sleep Med Rev, Meta-Analyse Alkohol und Schlaf); Ebrahim u. a. 2013 (Alcohol Clin Exp Res); Pietil\xE4 u. a. 2018 (JMIR Ment Health, 4.098 Personen); PLOS Digital Health 2026 (20.968 Personen, Wearables); Parr u. a. 2014 (PLoS One); Haugvad u. a. 2014 (Med Sci Sports Exerc); Burke u. a. 2003 (J Appl Physiol); Suter u. a. 1992 (N Engl J Med); Hobson und Maughan 2010 (Alcohol Alcohol); Wijnen u. a. 2016 (Front Nutr); AHA/Hypertension 2023 (Blutdruck); WHO 2023 (Lancet Public Health). Watson u. a. 1980 (K\xF6rperwasser).";
 
-// src/domain/microbiome.ts
-var microbiome_exports = {};
-__export(microbiome_exports, {
-  ANTIBIOTICS_HINT_DAYS: () => ANTIBIOTICS_HINT_DAYS,
-  BLOATING_LABELS: () => BLOATING_LABELS,
-  BRISTOL: () => BRISTOL,
-  DEFAULT_SPICE_POINT: () => DEFAULT_SPICE_POINT,
-  FIBER_TARGET_G: () => FIBER_TARGET_G,
-  FLAG_DAYS_TARGET: () => FLAG_DAYS_TARGET,
-  GUT_MAGAZINE_ID: () => GUT_MAGAZINE_ID,
-  GUT_PART_INFO: () => GUT_PART_INFO,
-  INGREDIENTS_HELP: () => INGREDIENTS_HELP,
-  NEW_LOOKBACK_DAYS: () => NEW_LOOKBACK_DAYS,
-  NEW_TARGET: () => NEW_TARGET,
-  PLANTS: () => PLANTS,
-  PLANT_GROUPS: () => PLANT_GROUPS,
-  PLANT_GROUP_LABELS: () => PLANT_GROUP_LABELS,
-  PLANT_TARGET: () => PLANT_TARGET,
-  REGULAR_MIN_PLANTS: () => REGULAR_MIN_PLANTS,
-  SPICE_POINTS: () => SPICE_POINTS,
-  SPICE_POINT_KEY: () => SPICE_POINT_KEY,
-  TRIGGER_METHOD: () => TRIGGER_METHOD,
-  TRIGGER_MIN_DAYS: () => TRIGGER_MIN_DAYS,
-  TRIGGER_NOTABLE_PP: () => TRIGGER_NOTABLE_PP,
-  WINDOW_DAYS: () => WINDOW_DAYS,
-  analyzeDay: () => analyzeDay,
-  analyzeFood: () => analyzeFood,
-  bristolIcon: () => bristolIcon,
-  goodDigestion: () => goodDigestion,
-  gutInputErrors: () => gutInputErrors,
-  gutMonth: () => gutMonth,
-  gutTriggers: () => gutTriggers,
-  gutWeek: () => gutWeek,
-  heatLevel: () => heatLevel,
-  ingredientsOf: () => ingredientsOf,
-  isComplaint: () => isComplaint,
-  matchPlants: () => matchPlants,
-  parseSpicePoint: () => parseSpicePoint,
-  pointsText: () => pointsText,
-  scoreTone: () => scoreTone
-});
-
-// src/domain/microbiomePlants.ts
-var PLANT_GROUPS = [
-  "veg",
-  "fruit",
-  "legume",
-  "grain",
-  "nut",
-  "herb"
-];
-var PLANT_GROUP_LABELS = {
-  veg: "Gem\xFCse",
-  fruit: "Obst",
-  legume: "H\xFClsenfr\xFCchte",
-  grain: "Vollkorn",
-  nut: "N\xFCsse & Samen",
-  herb: "Kr\xE4uter & Gew\xFCrze"
-};
-var RAW = {
-  veg: [
-    [
-      "tomato",
-      "Tomate",
-      "tomate,tomaten,passata,paradeis,pomodor,^sugo,kirschtomate,kirsch tomate,cherrytomate,cocktailtomate,cocktail tomate,datteltomate,dattel tomate,pflaumentomate,pflaumen tomate",
-      "tomato,cherry tomato,plum tomato,grape tomato,date tomato,passata,marinara"
-    ],
-    ["cucumber", "Gurke", "gurke,cornichon", "cucumber,gherkin,cornichon"],
-    ["carrot", "Karotte", "karotte,m\xF6hre,moehre,mohrr\xFCbe,gelbe r\xFCbe,r\xFCbli,r\xFCebli", "carrot"],
-    ["potato", "Kartoffel", "kartoffel,erdapfel,pommes,r\xF6sti,gnocchi", "potato,^fries$,hash brown"],
-    [
-      "sweetpotato",
-      "S\xFC\xDFkartoffel",
-      "s\xFC\xDFkartoffel,suesskartoffel,batate",
-      "sweet potato,sweetpotato"
-    ],
-    ["onion", "Zwiebel", "zwiebel", "onion"],
-    ["shallot", "Schalotte", "schalotte", "shallot"],
-    [
-      "springonion",
-      "Fr\xFChlingszwiebel",
-      "fr\xFChlingszwiebel,lauchzwiebel,jungzwiebel,fr\xFChlingslauch",
-      "spring onion,green onion,scallion"
-    ],
-    ["leek", "Lauch", "lauch,porree", "^leek$"],
-    ["broccoli", "Brokkoli", "brokkoli,broccoli", "broccoli"],
-    ["cauliflower", "Blumenkohl", "blumenkohl,karfiol", "cauliflower"],
-    ["romanesco", "Romanesco", "romanesco", "romanesco,romanesco broccoli"],
-    [
-      "kale",
-      "Gr\xFCnkohl",
-      "gr\xFCnkohl,gruenkohl,schwarzkohl,palmkohl,cavolo nero,federkohl,braunkohl,^kale$",
-      "^kale$,cavolo nero,collard"
-    ],
-    [
-      "brussels",
-      "Rosenkohl",
-      "rosenkohl,kohlsprosse,sprossenkohl",
-      "brussels sprout,brussel sprout"
-    ],
-    [
-      "whitecabbage",
-      "Wei\xDFkohl",
-      "wei\xDFkohl,weisskohl,wei\xDFkraut,weisskraut,sauerkraut,spitzkohl,spitzkraut,kohlroulade,^^kraut,weinkraut,bayrisch kraut",
-      "white cabbage,pointed cabbage,cabbage,sauerkraut"
-    ],
-    ["redcabbage", "Rotkohl", "rotkohl,rotkraut,blaukraut", "red cabbage"],
-    ["savoy", "Wirsing", "wirsing,welschkraut", "savoy cabbage,savoy"],
-    ["kohlrabi", "Kohlrabi", "kohlrabi", "kohlrabi"],
-    [
-      "chinesecabbage",
-      "Chinakohl",
-      "chinakohl,kimchi,japankohl",
-      "chinese cabbage,napa cabbage,chinese leaves,kimchi,chinese white cabbage"
-    ],
-    ["pakchoi", "Pak Choi", "pak choi,pak choy,pok choi,paksoi,senfkohl", "bok choy,pak choi"],
-    ["spinach", "Spinat", "spinat", "spinach"],
-    ["chard", "Mangold", "mangold,krautstiel", "swiss chard,^chard$,silverbeet,leaf beet"],
-    [
-      "lettuce",
-      "Blattsalat",
-      "kopfsalat,eisbergsalat,r\xF6mersalat,romana,lollo,batavia,blattsalat,salatmix,eichblatt,pfl\xFCcksalat,schnittsalat,salatherz,h\xE4uptel,kochsalat,gr\xFCner salat,^lattich,bummerlsalat,gemischter salat,beilagensalat,salatteller,salatbl\xE4tter,^eissalat",
-      "lettuce,romaine,iceberg,mixed salad,green salad,side salad,salad leaves,mixed leaves,salad greens,little gem"
-    ],
-    [
-      "lambslettuce",
-      "Feldsalat (Vogerlsalat)",
-      "feldsalat,vogerlsalat,rapunzel,n\xFCsslisalat,ackersalat",
-      "lamb's lettuce,lambs lettuce,corn salad,m\xE2che"
-    ],
-    [
-      "endive",
-      "Endivie",
-      "endivie,fris\xE9e,frisee,eskariol,escariol",
-      "curly endive,endive,escarole"
-    ],
-    ["rocket", "Rucola", "rucola,rauke,rukola", "arugula,rocket salad,rocket leaves,^rocket$"],
-    [
-      "chicory",
-      "Chicor\xE9e",
-      "chicor\xE9e,chicoree,radicchio,zuckerhut,puntarelle,catalogna,zichorie,zichorienkaffee",
-      "chicory,belgian endive,witloof,radicchio,chicory coffee"
-    ],
-    [
-      "pepper",
-      "Paprika (Gem\xFCse)",
-      "paprikaschote,gem\xFCsepaprika,paprika rot,paprika gelb,paprika gr\xFCn,paprika orange,spitzpaprika,paprika roh,peperoni,rote paprika,gelbe paprika,gr\xFCne paprika,kirschpaprika,tomatenpaprika,snackpaprika,blockpaprika,^paprika$,paprikagem\xFCse,paprikasalat,paprikastreifen,paprikaw\xFCrfel,paprikast\xFCcke",
-      "bell pepper,orange bell pepper,orange pepper,sweet pepper,capsicum,red pepper,green pepper,yellow pepper,peppers,pimiento,pimento"
-    ],
-    ["zucchini", "Zucchini", "zucchini,zucchino,zucchetti", "courgette,zucchini"],
-    ["eggplant", "Aubergine", "aubergine,melanzani", "eggplant,aubergine,brinjal"],
-    [
-      "pumpkin",
-      "K\xFCrbis",
-      "k\xFCrbis,kuerbis,hokkaido,patisson",
-      "pumpkin,winter squash,acorn squash,spaghetti squash,kabocha"
-    ],
-    [
-      "butternut",
-      "Butternut-K\xFCrbis",
-      "butternut,butternuss,muskatk\xFCrbis,moschusk\xFCrbis",
-      "butternut squash,butternut"
-    ],
-    [
-      "mushroom",
-      "Pilze (ohne Angabe)",
-      "pilz,schwammerl,reizker,hallimasch,rotkappe,maronenr\xF6hrling,stockschw\xE4mmchen",
-      "mushroom,orange birch bolete,birch bolete,^bolete$,saffron milk cap,milk cap,honey fungus,boletus"
-    ],
-    [
-      "champignon",
-      "Champignon",
-      "champignon,egerling,portobello",
-      "button mushroom,white mushroom,portobello,portabella,cremini,crimini,chestnut mushroom"
-    ],
-    ["porcini", "Steinpilz", "steinpilz,herrenpilz", "porcini,^cep$,penny bun"],
-    [
-      "chanterelle",
-      "Pfifferling (Eierschwammerl)",
-      "pfifferling,eierschwammerl,eierschwamm",
-      "chanterelle,girolle"
-    ],
-    ["shiitake", "Shiitake", "shiitake,shii take", "shiitake"],
-    ["oyster", "Austernpilz", "austernpilz,austernseitling", "oyster mushroom"],
-    [
-      "kingoyster",
-      "Kr\xE4uterseitling",
-      "kr\xE4uterseitling",
-      "king oyster mushroom,king oyster,king trumpet,eryngii"
-    ],
-    ["morel", "Morchel", "morchel", "^morel$"],
-    [
-      "truffle",
-      "Tr\xFCffel",
-      "tr\xFCffel",
-      "black truffle,white truffle,summer truffle,winter truffle,fresh truffle,truffle mushroom"
-    ],
-    ["enoki", "Enoki", "enoki,samtfu\xDFr\xFCbling", "enoki,enokitake"],
-    ["shimeji", "Shimeji (Buchenpilz)", "shimeji,buchenpilz", "shimeji,beech mushroom"],
-    ["maitake", "Maitake", "maitake,klapperschwamm", "maitake,hen of the woods"],
-    [
-      "woodear",
-      "Mu-Err (Judasohr)",
-      "mu err,judasohr,wolkenohr",
-      "wood ear,black fungus,cloud ear"
-    ],
-    ["reishi", "Reishi", "reishi", "reishi"],
-    [
-      "lionsmane",
-      "Igelstachelbart (Lion's Mane)",
-      "igelstachelbart,hericium",
-      "lion's mane,lions mane"
-    ],
-    ["chaga", "Chaga", "^chaga$", "^chaga$"],
-    ["cordyceps", "Cordyceps", "cordyceps", "cordyceps"],
-    ["asparagus", "Spargel", "spargel", "asparagus"],
-    ["artichoke", "Artischocke", "artischocke", "artichoke"],
-    ["cardoon", "Kardy", "kardy,cardy,kardone,gem\xFCseartischocke", "cardoon"],
-    [
-      "beetroot",
-      "Rote Bete (Rote R\xFCbe)",
-      "rote bete,rote beete,rote r\xFCbe,rote ruebe,^randen,^rohne,^rahne,gelbe bete,ringelbete,^bete$,^beete$",
-      "beetroot,^beet$"
-    ],
-    ["celeriac", "Sellerie (Knolle)", "sellerie,^zeller", "celeriac,celery root"],
-    [
-      "celery",
-      "Staudensellerie",
-      "stangensellerie,staudensellerie,bleichsellerie,selleriestange,stangenzeller",
-      "celery"
-    ],
-    ["fennel", "Fenchel", "fenchel", "fennel"],
-    ["radish", "Radieschen", "radieschen,radiesli", "radish"],
-    ["blackradish", "Rettich", "rettich,^radi$,daikon", "daikon,mooli,white radish,black radish"],
-    ["horseradish", "Meerrettich (Kren)", "meerrettich,^kren,kren$", "horseradish"],
-    ["parsnip", "Pastinake", "pastinake", "parsnip"],
-    [
-      "parsleyroot",
-      "Petersilienwurzel",
-      "petersilienwurzel,wurzelpetersilie",
-      "parsley root,hamburg parsley"
-    ],
-    ["salsify", "Schwarzwurzel", "schwarzwurzel,haferwurzel", "salsify,scorzonera"],
-    ["jerusalem", "Topinambur", "topinambur,erdartischocke", "jerusalem artichoke,sunchoke"],
-    ["yacon", "Yacon", "yacon", "yacon"],
-    ["burdock", "Klettenwurzel (Gobo)", "klettenwurzel,^gobo$", "burdock"],
-    ["crosne", "Knollenziest (Crosne)", "knollenziest,crosne", "crosne,chinese artichoke"],
-    [
-      "turnip",
-      "Speiser\xFCbe",
-      "mair\xFCb,teltower r\xFCbchen,wei\xDFe r\xFCbe,wasserr\xFCbe,herbstr\xFCbe,speiser\xFCbe,navette,stoppelr\xFCbe",
-      "turnip"
-    ],
-    ["swede", "Steckr\xFCbe", "steckr\xFCbe,kohlr\xFCbe,wruke", "^swede$,rutabaga"],
-    [
-      "turniptops",
-      "Stielmus (Cima di Rapa)",
-      "stielmus,r\xFCbstiel,cima di rapa,st\xE4ngelkohl",
-      "turnip greens,turnip tops,rapini,broccoli rabe"
-    ],
-    [
-      "corn",
-      "Mais (Gem\xFCse)",
-      "zuckermais,maiskolben,^mais,maisk\xF6rner,kukuruz,s\xFC\xDFmais",
-      "sweetcorn,sweet corn,corn on the cob,^corn$,baby corn"
-    ],
-    ["okra", "Okra", "^okra", "^okra"],
-    ["avocado", "Avocado", "avocado,guacamole", "avocado,guacamole"],
-    ["olive", "Olive", "olive,oliven", "olive"],
-    [
-      "seaweed",
-      "Algen (ohne Angabe)",
-      "^algen,^alge$,meeresalge,mikroalge,rotalge,braunalge,gr\xFCnalge,seetang,meeresspaghetti,^dulse$,hijiki,^arame$,meeresgem\xFCse",
-      "seaweed,sea vegetable"
-    ],
-    ["nori", "Nori", "^nori", "^nori,sushi nori"],
-    ["wakame", "Wakame", "wakame", "wakame"],
-    ["kombu", "Kombu (Kelp)", "^kombu$", "^kelp$,^kombu$"],
-    ["spirulina", "Spirulina", "spirulina", "spirulina"],
-    ["chlorella", "Chlorella", "chlorella", "chlorella"],
-    ["sprouts", "Sprossen", "sprossen,keimlinge,keimling", "^sprout$,bean sprout,alfalfa"],
-    ["watercress", "Brunnenkresse", "brunnenkresse", "watercress"],
-    ["bamboo", "Bambussprossen", "bambussprosse,bambussch\xF6ssling", "bamboo shoot"],
-    ["capers", "Kapern", "kaper", "caper"],
-    ["dandelion", "L\xF6wenzahn", "l\xF6wenzahn,loewenzahn,r\xF6hrlsalat", "dandelion"],
-    ["purslane", "Portulak", "portulak", "purslane"],
-    [
-      "postelein",
-      "Postelein (Winterportulak)",
-      "postelein,winterportulak,tellerkraut",
-      "miner's lettuce,winter purslane,claytonia"
-    ],
-    [
-      "palmheart",
-      "Palmherzen",
-      "palmherz,palmenherz,palmito",
-      "heart of palm,hearts of palm,palm heart"
-    ],
-    ["chayote", "Chayote", "chayote", "chayote"],
-    ["cassava", "Maniok", "maniok,cassava,kassava,^yuca$", "cassava,manioc,^yuca$"],
-    ["yam", "Yamswurzel", "yamswurzel,^yams", "^yam$"],
-    ["taro", "Taro", "^taro$", "^taro$"],
-    ["waterchestnut", "Wasserkastanie", "wasserkastanie", "water chestnut"],
-    ["lotusroot", "Lotuswurzel", "lotuswurzel,lotoswurzel", "lotus root"],
-    ["bittermelon", "Bittermelone", "bittermelone,bittergurke", "bitter melon,bitter gourd,karela"],
-    ["tomatillo", "Tomatillo", "tomatillo", "tomatillo"],
-    ["plantain", "Kochbanane", "kochbanane,gem\xFCsebanane,mehlbanane", "plantain"],
-    ["nopal", "Nopal (Kaktusblatt)", "nopal,kaktusblatt", "nopal,cactus pad"],
-    ["agretti", "M\xF6nchsbart", "m\xF6nchsbart,barba di frate,agretti", "agretti,saltwort"],
-    [
-      "samphire",
-      "Queller (Salicornia)",
-      "^queller$,salicornia,salicorne,meeresspargel",
-      "samphire,salicornia,sea asparagus,glasswort"
-    ],
-    [
-      "asiagreens",
-      "Asia-Salat (Mizuna, Tatsoi)",
-      "mizuna,tatsoi,komatsuna,asia salat,asiasalat,blattsenf,senfbl\xE4tter,mibuna",
-      "mizuna,tatsoi,mustard greens,komatsuna"
-    ],
-    ["waterspinach", "Wasserspinat", "wasserspinat", "water spinach,kangkong"],
-    ["orache", "Melde (Gartenmelde)", "^melde,gartenmelde", "orache,^orach$"],
-    [
-      "amaranthleaf",
-      "Gem\xFCseamaranth (Blattamaranth)",
-      "gem\xFCseamaranth,blattamaranth,amaranthbl\xE4tter,callaloo",
-      "amaranth leaves,callaloo,chinese spinach"
-    ],
-    [
-      "vegmix",
-      "Gem\xFCse (gemischt, ohne Angabe)",
-      "^gem\xFCse,gem\xFCse$,antipasti,rohkost",
-      "^veggies$,mixed veg,crudit\xE9s,crudites,^vegetables$,vegetable soup,vegetable stew,vegetable curry,vegetable mix,vegetable stir fry,vegetable lasagne,vegetable rice,vegetable salad,vegetable casserole,vegetable pie,vegetable puree"
-    ]
-  ],
-  fruit: [
-    ["apple", "Apfel", "apfel,aepfel", "apple"],
-    ["pear", "Birne", "birne,kletze", "^pear$"],
-    ["nashi", "Nashi", "nashi,nashibirne,nashi birne", "nashi pear,asian pear,nashi"],
-    ["banana", "Banane", "banane", "banana"],
-    ["orange", "Orange", "orange,apfelsine", "orange"],
-    [
-      "bitterorange",
-      "Pomeranze (Bitterorange)",
-      "pomeranze,bitterorange",
-      "bitter orange,seville orange"
-    ],
-    [
-      "mandarin",
-      "Mandarine",
-      "mandarin,clementine,satsuma,tangerine,tangelo,minneola",
-      "mandarin orange,mandarin,clementine,satsuma,tangerine,tangelo"
-    ],
-    ["lemon", "Zitrone", "zitrone,zitronenschale,limone", "lemon"],
-    ["lime", "Limette", "limette", "^lime$,key lime"],
-    ["grapefruit", "Grapefruit", "grapefruit,pampelmuse", "grapefruit"],
-    ["pomelo", "Pomelo", "pomelo", "pomelo"],
-    ["kumquat", "Kumquat", "kumquat", "kumquat"],
-    ["yuzu", "Yuzu", "^yuzu", "^yuzu"],
-    ["calamansi", "Calamansi", "calamansi,kalamansi", "calamansi,calamondin"],
-    ["bergamot", "Bergamotte", "bergamott", "bergamot"],
-    [
-      "citron",
-      "Zedratzitrone (Zitronat)",
-      "zitronat,sukkade,zedratzitrone,zedrat",
-      "candied citron,citron peel,candied lemon peel"
-    ],
-    ["strawberry", "Erdbeere", "erdbeer,ananaserdbeer", "strawberr"],
-    ["raspberry", "Himbeere", "himbeer", "raspberr"],
-    ["blueberry", "Heidelbeere", "heidelbeer,blaubeer,schwarzbeer", "blueberr,bilberr,huckleberr"],
-    ["blackberry", "Brombeere", "brombeer", "blackberr,marionberr"],
-    [
-      "currant",
-      "Johannisbeere (Ribisel)",
-      "johannisbeer,ribisel",
-      "redcurrant,red currant,white currant,whitecurrant"
-    ],
-    [
-      "blackcurrant",
-      "Schwarze Johannisbeere",
-      "schwarze johannisbeer,schwarze ribisel,cassis,johannisbeere schwarz,johannisbeeren schwarz",
-      "blackcurrant,black currant"
-    ],
-    ["gooseberry", "Stachelbeere", "stachelbeer,agrasel", "gooseberr"],
-    ["jostaberry", "Jostabeere", "jostabeer,jochelbeer", "jostaberr"],
-    ["cranberry", "Cranberry", "cranberr,moosbeer,kranbeer", "cranberr"],
-    ["lingonberry", "Preiselbeere", "preiselbeer,^granten", "lingonberr,cowberr"],
-    ["aronia", "Aronia", "aronia,apfelbeere", "aronia,chokeberr"],
-    ["elder", "Holunder", "holunder,^holler,fliederbeer", "elderberr,elderflower"],
-    ["goji", "Goji", "goji,bocksdorn", "goji,wolfberr"],
-    ["cherry", "Kirsche", "kirsch", "cherry,cherries"],
-    [
-      "sourcherry",
-      "Sauerkirsche (Weichsel)",
-      "sauerkirsch,weichsel,schattenmorelle,amarelle,amarena",
-      "sour cherr,tart cherr,morello"
-    ],
-    [
-      "cornelcherry",
-      "Kornelkirsche (Dirndl)",
-      "kornelkirsch,^dirndl,herlitze",
-      "cornelian cherr,cornel cherr"
-    ],
-    ["plum", "Pflaume (Zwetschke)", "pflaume,zwetsch,powidl", "^plum$,^prune$,damson"],
-    [
-      "mirabelle",
-      "Mirabelle (Kriecherl)",
-      "mirabelle,kriecherl,kirschpflaume,myrobalane",
-      "mirabelle,cherry plum,mirabelle plum"
-    ],
-    [
-      "greengage",
-      "Reneklode (Ringlotte)",
-      "reneklode,reineclaude,reneclaude,ringlotte",
-      "greengage"
-    ],
-    ["ume", "Ume (Umeboshi)", "umeboshi,^ume$", "umeboshi,^ume$"],
-    ["apricot", "Aprikose (Marille)", "aprikose,marille", "apricot"],
-    ["peach", "Pfirsich", "pfirsich,nektarine", "peach,nectarine"],
-    [
-      "grape",
-      "Weintraube",
-      "weintraube,trauben,rosine,sultanine,korinthe,weinbeere,zibebe,muskattraube,weinblatt,weinbl\xE4tter,rebbl\xE4tter",
-      "grape,^raisin,sultana,^currant$,vine leaves,vine leaf"
-    ],
-    ["kiwi", "Kiwi", "kiwi", "kiwi"],
-    ["pineapple", "Ananas", "ananas", "pineapple"],
-    ["mango", "Mango", "mango,amchur,amchoor", "mango,amchur,amchoor"],
-    ["papaya", "Papaya", "papaya", "papaya,pawpaw"],
-    [
-      "melon",
-      "Melone",
-      "melone,honigmelone,zuckermelone,cantaloupe,galiamelone,netzmelone,charentais",
-      "melon,honeydew,cantaloupe"
-    ],
-    ["watermelon", "Wassermelone", "wassermelone", "watermelon"],
-    ["fig", "Feige", "feige,feigenkaffee", "^fig$"],
-    ["date", "Dattel", "dattel", "^date$,medjool"],
-    [
-      "jujube",
-      "Jujube (Chinesische Dattel)",
-      "jujube,chinesische dattel,brustbeer",
-      "jujube,red date,chinese date"
-    ],
-    ["pomegranate", "Granatapfel", "granatapfel,anardana", "pomegranate,anardana"],
-    [
-      "passion",
-      "Passionsfrucht (Maracuja)",
-      "passionsfrucht,maracuja,granadilla",
-      "passion fruit,passionfruit"
-    ],
-    ["quince", "Quitte", "quitte", "quince"],
-    ["rhubarb", "Rhabarber", "rhabarber", "rhubarb"],
-    ["coconut", "Kokos", "kokos", "coconut"],
-    ["lychee", "Litschi", "litschi,lychee,litchi", "lychee,litchi"],
-    [
-      "persimmon",
-      "Kaki",
-      "^kaki,sharonfrucht,persimone,kakipflaume,dattelpflaume",
-      "persimmon,sharon fruit"
-    ],
-    ["acai", "A\xE7a\xED", "acai,a\xE7a\xED", "acai"],
-    ["seabuckthorn", "Sanddorn", "sanddorn", "sea buckthorn,seabuckthorn"],
-    ["mulberry", "Maulbeere", "maulbeer", "mulberr"],
-    ["boysenberry", "Boysenbeere", "boysenbeer", "boysenberr"],
-    ["loganberry", "Loganbeere", "loganbeer", "loganberr"],
-    ["tayberry", "Taybeere", "taybeer", "tayberr"],
-    ["cloudberry", "Moltebeere", "moltebeer,multebeer", "cloudberr"],
-    ["sloe", "Schlehe", "schlehe,schlehdorn", "^sloe$,blackthorn"],
-    [
-      "rosehip",
-      "Hagebutte (Hetscherl)",
-      "hagebutte,hetscherl,hetschepetsch,hiffenmark,h\xE4genmark",
-      "rosehip,rose hip"
-    ],
-    ["acerola", "Acerola", "acerola", "acerola,barbados cherr"],
-    ["jackfruit", "Jackfrucht", "jackfrucht,jackfruit", "jackfruit"],
-    ["breadfruit", "Brotfrucht", "brotfrucht", "breadfruit"],
-    [
-      "starfruit",
-      "Sternfrucht (Karambole)",
-      "sternfrucht,karambole",
-      "starfruit,star fruit,carambola"
-    ],
-    ["rowan", "Vogelbeere (Eberesche)", "vogelbeer,eberesche", "rowanberr,rowan berr"],
-    ["elsbeere", "Elsbeere", "elsbeer", "wild service berr"],
-    ["medlar", "Mispel (Asperl)", "mispel,^asperl", "medlar"],
-    ["loquat", "Loquat (Wollmispel)", "wollmispel,loquat,nespoli", "loquat,japanese medlar"],
-    [
-      "cherimoya",
-      "Cherimoya",
-      "cherimoya,zimtapfel,rahmapfel",
-      "cherimoya,custard apple,sugar apple"
-    ],
-    [
-      "soursop",
-      "Guanabana (Stachelannone)",
-      "guanabana,stachelannone,sauersack,graviola",
-      "soursop,guanabana,graviola"
-    ],
-    ["tamarillo", "Tamarillo", "tamarillo,baumtomate", "tamarillo,tree tomato"],
-    ["rambutan", "Rambutan", "rambutan", "rambutan"],
-    ["guava", "Guave", "guave,guava", "guava"],
-    ["lulo", "Lulo (Naranjilla)", "^lulo$,naranjilla", "^lulo$,naranjilla"],
-    [
-      "physalis",
-      "Physalis",
-      "physalis,kapstachelbeer,andenbeer,inkabeer,blasenkirsch,ananaskirsch",
-      "physalis,cape gooseberr,ground cherr,golden berr,goldenberr"
-    ],
-    [
-      "dragonfruit",
-      "Drachenfrucht (Pitahaya)",
-      "drachenfrucht,pitahaya,pitaya",
-      "dragon fruit,dragonfruit,pitaya"
-    ],
-    ["mangosteen", "Mangostan", "mangostan", "mangosteen"],
-    ["longan", "Longan", "longan", "longan"],
-    ["durian", "Durian", "durian", "durian"],
-    ["salak", "Salak (Schlangenfrucht)", "^salak,schlangenfrucht", "^salak,snake fruit"],
-    ["sapodilla", "Sapodilla (Sapote)", "sapodilla,sapote,breiapfel", "sapodilla,sapote,mamey"],
-    ["pitanga", "Pitanga (Surinamkirsche)", "pitanga,surinamkirsch", "pitanga,surinam cherr"],
-    ["jabuticaba", "Jabuticaba", "jabuticaba", "jabuticaba"],
-    ["cupuacu", "Cupua\xE7u", "cupua\xE7u,cupuacu", "cupuacu,cupua\xE7u"],
-    [
-      "pricklypear",
-      "Kaktusfeige",
-      "kaktusfeige,kaktusfrucht,opuntie",
-      "prickly pear,cactus fruit,cactus pear"
-    ],
-    ["baobab", "Baobab", "baobab", "baobab"],
-    ["lucuma", "Lucuma", "lucuma", "lucuma"],
-    ["camucamu", "Camu-Camu", "camu camu", "camu camu"],
-    ["noni", "Noni", "^noni$", "^noni$"],
-    ["feijoa", "Feijoa", "feijoa,ananasguave,ananas guave", "feijoa,pineapple guava"],
-    ["pepino", "Pepino (Melonenbirne)", "^pepino$,melonenbirne", "^pepino$"],
-    ["kiwano", "Kiwano (Hornmelone)", "kiwano,hornmelone,horngurke", "kiwano,horned melon"],
-    ["juneberry", "Felsenbirne", "felsenbirne", "juneberr,serviceberr,saskatoon"],
-    ["haskap", "Maibeere (Haskap)", "maibeer,haskap,honigbeer", "haskap,honeyberr"],
-    ["barberry", "Berberitze", "berberitze,sauerdorn", "barberr"],
-    [
-      "berries",
-      "Beeren (gemischt, ohne Angabe)",
-      "beerenmix,beerenmischung,waldbeer,waldfrucht,waldfr\xFCchte,gemischte beeren,beerenobst,beerenfr\xFCchte,beerencocktail,rote gr\xFCtze",
-      "mixed berries,mixed berry,berry mix,forest fruit,forest berries,summer fruits,summer berries,red fruit jelly"
-    ],
-    [
-      "fruitmix",
-      "Obst (gemischt, ohne Angabe)",
-      "^obst,obst$,backobst,fruchtmischung,fr\xFCchtemischung,fruchtsalat,fruchtcocktail,fr\xFCchtecocktail,fruchtkompott,fruchtgr\xFCtze,fruchtzubereitung,fruchtschnitte,fruchtriegel,fruchtaufstrich,fruchtmus,fruchtp\xFCree,fr\xFCchtebrot,fr\xFCchtequark,fr\xFCchtekuchen,fr\xFCchtem\xFCsli,fr\xFCchtemix,fruchtmix,trockenfrucht,fr\xFCchte$,fr\xFCchten$",
-      "^fruits$,fruit salad,mixed fruit,fruit cocktail,dried fruit,fruit mix,fruit compote,fruitcake,fruit cake,fruit bread,fruit preparation"
-    ]
-  ],
-  legume: [
-    [
-      "lentil",
-      "Linsen",
-      "^dal$,^dhal$,^daal$,^linse,berglinse,tellerlinse,belugalinse,puylinse,alblinse",
-      "lentil,^dal$,^dhal$"
-    ],
-    [
-      "chickpea",
-      "Kichererbsen",
-      "kichererbse,falafel,^besan$",
-      "chickpea,chick pea,garbanzo,gram flour,falafel"
-    ],
-    [
-      "pea",
-      "Erbsen",
-      "erbse,zuckerschote,kaiserschote,^kefe$,erbswurst",
-      "^pea$,sugar snap,mangetout,snow pea,petit pois,petits pois"
-    ],
-    [
-      "kidney",
-      "Kidneybohnen",
-      "kidneybohne,rote bohne,roten bohne,bohnen rot,bohne rot",
-      "kidney bean,red kidney,red bean"
-    ],
-    [
-      "whitebean",
-      "Wei\xDFe Bohnen",
-      "wei\xDFe bohne,wei\xDFen bohne,weisse bohne,weissen bohne,bohnen wei\xDF,bohne wei\xDF,cannellini,baked beans,perlbohne,flageolet",
-      "white bean,navy bean,haricot bean,cannellini,great northern,baked beans"
-    ],
-    [
-      "blackbean",
-      "Schwarze Bohnen",
-      "schwarze bohne,schwarzen bohne,bohnen schwarz",
-      "black bean,black turtle"
-    ],
-    [
-      "greenbean",
-      "Gr\xFCne Bohnen (Fisolen)",
-      "gr\xFCne bohne,gr\xFCnen bohne,gruene bohne,bohne gr\xFCn,bohnen gr\xFCn,brechbohne,fisole,buschbohne,stangenbohne,schnittbohne,prinzessbohne,keniabohne,strankerl,bohnschote",
-      "green bean,string bean,french bean,snap bean,haricots verts,haricot vert,bean green,beans green"
-    ],
-    ["waxbean", "Wachsbohne", "wachsbohne,gelbe bohne,gelben bohne", "wax bean,yellow bean"],
-    [
-      "broadbean",
-      "Dicke Bohnen",
-      "dicke bohne,dicken bohne,bohnen dick,saubohne,favabohne,ackerbohne,puffbohne,pferdebohne",
-      "broad bean,fava bean,faba bean,^fava$"
-    ],
-    ["edamame", "Edamame", "edamame", "edamame"],
-    ["soy", "Soja", "soja,tofu,tempeh,miso,natto", "^soy,tofu,tempeh,miso,natto,bean curd"],
-    [
-      "mung",
-      "Mungbohnen",
-      "mungbohne,mungobohne,mung dal,moong,sojasprosse,mungosprosse,mungbohnensprosse,mungbohnenkeimling",
-      "mung bean,moong,mung bean sprout,soya bean sprout,soy bean sprout,soybean sprout"
-    ],
-    ["lupin", "Lupine", "lupin", "lupin"],
-    ["peanut", "Erdnuss", "erdnuss,aschanti", "peanut,groundnut,monkey nut"],
-    [
-      "borlotti",
-      "Borlottibohnen",
-      "borlotti,wachtelbohne,pintobohne",
-      "borlotti,pinto bean,^pinto$,cranberry bean"
-    ],
-    ["adzuki", "Adzukibohne", "adzuki,azuki,aduki", "adzuki,azuki,aduki,red bean paste"],
-    [
-      "cowpea",
-      "Augenbohne",
-      "augenbohne,schwarzaugenbohne,kuhbohne,kuherbse",
-      "black eyed pea,blackeyed pea,black eyed bean,cowpea"
-    ],
-    ["lima", "Limabohne", "limabohne,mondbohne,butterbohne", "lima bean,butter bean"],
-    [
-      "runnerbean",
-      "Feuerbohne (K\xE4ferbohne)",
-      "k\xE4ferbohne,feuerbohne,prunkbohne,riesenbohne,gigantes",
-      "runner bean,scarlet runner"
-    ],
-    [
-      "pigeonpea",
-      "Straucherbse",
-      "straucherbse,toor dal,tur dal,arhar",
-      "pigeon pea,toor dal,tur dal"
-    ],
-    ["urad", "Urdbohne", "urdbohne,^urad", "^urad,black gram"],
-    [
-      "carob",
-      "Johannisbrot (Carob)",
-      "carob,karob,johannisbrotschote,johannisbrotpulver,johannisbrotmehl",
-      "carob"
-    ],
-    [
-      "bean",
-      "Bohnen (ohne Angabe)",
-      "^bohne,gartenbohne,h\xFClsenfr\xFCchte,h\xFClsenfruchtmix",
-      "^bean$,^legumes$,^pulses$"
-    ]
-  ],
-  grain: [
-    ["oat", "Hafer", "hafer,overnight oats", "^oat$,oatmeal,oatcake,oat porridge"],
-    [
-      "wheatwhole",
-      "Weizen (Vollkorn)",
-      "weizenvollkorn,^weizen vollkorn,vollkornweizen,weizenkleie,weizenkeim,bulgur,couscous,kuskus,freekeh,weizen keim,weizen kleie",
-      "whole wheat,wholewheat,wheat bran,wheat germ,wheat berr,cracked wheat,bulgur,couscous,freekeh,wholemeal wheat,wheat wholemeal"
-    ],
-    ["spelt", "Dinkel", "dinkel,gr\xFCnkern,dinkelkaffee", "^spelt$,spelt wheat"],
-    ["einkorn", "Einkorn", "einkorn", "einkorn,einkorn wheat"],
-    ["emmer", "Emmer", "^emmer", "^emmer,farro,emmer wheat"],
-    ["khorasan", "Khorasan (Kamut)", "kamut,khorasan", "kamut,khorasan,khorasan wheat"],
-    [
-      "rye",
-      "Roggen",
-      "roggen,pumpernickel,schwarzbrot,bauernbrot,roggenkaffee",
-      "^rye$,pumpernickel"
-    ],
-    ["barley", "Gerste", "gerste,graupen,gerstl,malzkaffee,getreidekaffee,gerstenkaffee", "barley"],
-    [
-      "brownrice",
-      "Naturreis",
-      "naturreis,vollkornreis,vollkorn reis,roter reis,schwarzer reis,reis natur,parboiled,reis unpoliert,unpolierter reis",
-      "brown rice,whole grain rice,wholegrain rice,black rice,red rice"
-    ],
-    ["wildrice", "Wildreis", "wildreis,wasserreis", "wild rice"],
-    [
-      "rice",
-      "Reis",
-      "basmati,jasminreis,risotto,^reis,reis$,milchreis,reisnudel,reiswaffel,reisflocken,sushi,langkornreis,rundkornreis,klebreis,paella,pilaw,pilaf",
-      "^rice$,jasmine rice,rice noodle,rice cake,sticky rice,basmati,risotto,sushi,paella,pilaf,pilau"
-    ],
-    ["millet", "Hirse", "hirse", "millet"],
-    ["sorghum", "Sorghum (Mohrenhirse)", "sorghum,mohrenhirse", "sorghum"],
-    [
-      "buckwheat",
-      "Buchweizen",
-      "buchweizen,soba,heidensterz,heidenmehl",
-      "buckwheat,^kasha$,soba,buck wheat"
-    ],
-    ["quinoa", "Quinoa", "quinoa", "quinoa"],
-    ["canihua", "Canihua", "canihua,kaniwa,ca\xF1ihua", "canihua,kaniwa"],
-    ["amaranth", "Amaranth", "amaranth", "amaranth"],
-    ["teff", "Teff", "^teff", "^teff"],
-    ["triticale", "Triticale", "triticale", "triticale"],
-    ["fonio", "Fonio", "^fonio", "^fonio"],
-    [
-      "maize",
-      "Mais (Getreide)",
-      "polenta,maismehl,maisgrie\xDF,popcorn,tortilla",
-      "cornmeal,corn flour,cornbread,corn tortilla,^maize$,^grits$,hominy,polenta,popcorn,tortilla"
-    ],
-    [
-      "wheat",
-      "Weizen",
-      "weizen,grie\xDFbrei,grie\xDFnockerl,grie\xDFpudding,grie\xDFschmarrn,grie\xDFkoch,grie\xDFschnitte,grie\xDFkl\xF6\xDF,grie\xDFkn\xF6del,grie\xDFauflauf",
-      "wheat,durum,semolina porridge,semolina pudding,semolina dumpling,durum wheat"
-    ],
-    [
-      "grainmix",
-      "Vollkorn und Mehrkorn (ohne Angabe)",
-      "mehrkorn,vielkorn,dreikorn,vierkorn,f\xFCnfkorn,sechskorn,siebenkorn,k\xF6rnerbrot,k\xF6rnerbr\xF6tchen,kornspitz,^vollkornbrot,^vollkornbr\xF6tchen,^vollkorngeb\xE4ck,^vollkornsemmel,^vollkornweckerl,^vollkornflocken,^vollkorn$",
-      "multigrain,multi grain,wholegrain,whole grain,seeded bread,granary"
-    ]
-  ],
-  nut: [
-    ["almond", "Mandel", "mandel,marzipan", "almond,marzipan"],
-    ["walnut", "Walnuss", "walnuss,baumnuss", "walnut"],
-    ["hazelnut", "Haselnuss", "haselnuss,nougat,nugat", "hazelnut,filbert,cobnut"],
-    ["cashew", "Cashew", "cashew,kaschu", "cashew"],
-    ["pistachio", "Pistazie", "pistazie", "pistachio"],
-    ["pecan", "Pekannuss", "pekan,pecan", "pecan"],
-    ["brazil", "Paranuss", "paranuss", "brazil nut,brazilnut"],
-    ["macadamia", "Macadamia", "macadamia,queenslandnuss", "macadamia"],
-    [
-      "pine",
-      "Pinienkerne",
-      "pinienkern,zedernuss,zedernkern,pignoli,zirbenkern,zirbelnuss",
-      "pine nut,pine kernel,cedar nut,pignoli,pinoli"
-    ],
-    [
-      "chestnut",
-      "Esskastanie (Maroni)",
-      "esskastanie,maroni,marone,edelkastanie,^kastanie",
-      "chestnut"
-    ],
-    ["beechnut", "Buchecker", "buchecker", "beechnut,beech nut"],
-    ["flax", "Leinsamen", "leinsamen,leinsaat,leinmehl", "flaxseed,flax seed,linseed,^flax$"],
-    ["chia", "Chia", "^chia", "^chia"],
-    ["hemp", "Hanfsamen", "hanfsamen,hanfprotein,hanfnuss,^hanf", "hemp seed,hemp heart,^hemp"],
-    ["pumpkinseed", "K\xFCrbiskerne", "k\xFCrbiskern,kuerbiskern", "pumpkin seed,pepita"],
-    [
-      "sunflower",
-      "Sonnenblumenkerne",
-      "sonnenblumenkern,sonnenblumensaat,sonnenblumenbl\xFCte",
-      "sunflower seed,sunflower kernel,sunflower petal"
-    ],
-    ["sesame", "Sesam", "sesam,tahin,gomasio", "sesame,tahini"],
-    ["psyllium", "Flohsamen", "flohsamen", "psyllium,ispaghula"],
-    [
-      "cocoa",
-      "Kakao",
-      "kakao,zartbitter,edelbitter,bitterschokolade,dunkle schokolade,cacao,halbbitter",
-      "cocoa,cacao,dark chocolate,bittersweet,semisweet chocolate,plain chocolate"
-    ],
-    ["poppy", "Mohn", "mohn", "poppy seed,poppyseed,^poppy"],
-    ["tigernut", "Erdmandel", "erdmandel,tigernuss,chufa", "tiger nut,tigernut,chufa"],
-    ["sachainchi", "Sacha Inchi", "sacha inchi,inkanuss", "sacha inchi"],
-    ["pili", "Pili-Nuss", "pili nuss,pilinuss", "pili nut"],
-    ["lotusseed", "Lotussamen", "lotussamen,lotossamen,makhana", "lotus seed,fox nut,makhana"],
-    ["ginkgonut", "Ginkgonuss", "ginkgonuss,ginkgosamen", "ginkgo nut"],
-    [
-      "candlenut",
-      "Kemirinuss (Lichtnuss)",
-      "kemirinuss,kemiri,lichtnuss,kerzennuss",
-      "candlenut,candle nut"
-    ],
-    [
-      "nut",
-      "N\xFCsse (gemischt, ohne Angabe)",
-      "^nuss,studentenfutter",
-      "^nut$,mixed nuts,nut mix,trail mix"
-    ]
-  ],
-  herb: [
-    ["basil", "Basilikum", "basilikum,zitronenbasilikum", "basil,lemon basil"],
-    [
-      "tulsi",
-      "Tulsi (Heiliges Basilikum)",
-      "tulsi,heiliges basilikum,indisches basilikum",
-      "tulsi,holy basil"
-    ],
-    ["parsley", "Petersilie", "petersil", "parsley"],
-    ["chives", "Schnittlauch", "schnittlauch", "^chive$"],
-    [
-      "garlicchives",
-      "Schnittknoblauch",
-      "schnittknoblauch,knoblauchschnittlauch",
-      "garlic chive,chinese chive"
-    ],
-    ["dill", "Dill", "^dill", "^dill"],
-    ["coriander", "Koriander", "koriander,cilantro", "coriander,cilantro"],
-    [
-      "mint",
-      "Minze",
-      "pfefferminz,minze,minz,apfelminze,orangenminze,ananasminze,erdbeerminze,schokominze,zitronenminze",
-      "peppermint,spearmint,^mint$,apple mint,chocolate mint,pineapple mint"
-    ],
-    ["oregano", "Oregano", "oregano,^dost", "oregano"],
-    ["marjoram", "Majoran", "majoran", "marjoram"],
-    [
-      "thyme",
-      "Thymian",
-      "thymian,quendel,kudelkraut,zitronenthymian,orangenthymian",
-      "thyme,lemon thyme,orange thyme"
-    ],
-    ["rosemary", "Rosmarin", "rosmarin", "rosemary"],
-    ["sage", "Salbei", "salbei,ananassalbei", "^sage$,pineapple sage"],
-    ["tarragon", "Estragon", "estragon", "tarragon"],
-    ["chervil", "Kerbel", "kerbel", "chervil"],
-    ["lovage", "Liebst\xF6ckel", "liebst\xF6ckel,maggikraut,luststock", "lovage"],
-    ["savory", "Bohnenkraut", "bohnenkraut,pfefferkraut", "summer savory,winter savory"],
-    ["bayleaf", "Lorbeer", "lorbeer", "bay leaf,bay leaves,laurel"],
-    ["lemongrass", "Zitronengras", "zitronengras", "lemongrass,lemon grass"],
-    [
-      "wildgarlic",
-      "B\xE4rlauch",
-      "b\xE4rlauch,baerlauch",
-      "wild garlic,ramson,bear's garlic,bears garlic"
-    ],
-    ["garlic", "Knoblauch", "knoblauch,knofel", "garlic"],
-    ["garlicmustard", "Knoblauchsrauke", "knoblauchsrauke,knoblauchrauke", "garlic mustard"],
-    ["ginger", "Ingwer", "ingwer", "ginger"],
-    ["turmeric", "Kurkuma", "kurkuma,curcuma,curcumin,gelbwurz", "turmeric,curcumin"],
-    ["zedoary", "Zitwerwurzel", "zitwer", "zedoary"],
-    ["cinnamon", "Zimt", "zimt,kaneel,cassia,kassia", "cinnamon,cassia"],
-    ["clove", "Gew\xFCrznelke", "gew\xFCrznelke,nelke", "^clove$"],
-    ["nutmeg", "Muskat", "muskat,macis", "nutmeg,^mace$"],
-    ["cardamom", "Kardamom", "kardamom", "cardamom,cardamon"],
-    [
-      "cumin",
-      "Kreuzk\xFCmmel",
-      "kreuzk\xFCmmel,cumin,r\xF6mischer k\xFCmmel,mutterk\xFCmmel,jeera",
-      "cumin,jeera"
-    ],
-    ["caraway", "K\xFCmmel", "k\xFCmmel,kuemmel", "caraway"],
-    [
-      "nigella",
-      "Schwarzk\xFCmmel",
-      "schwarzk\xFCmmel,schwarzer k\xFCmmel,schwarzem k\xFCmmel,nigella",
-      "black cumin,nigella,kalonji,black seed"
-    ],
-    ["ajowan", "Ajowan (K\xF6nigsk\xFCmmel)", "ajowan,ajwain,k\xF6nigsk\xFCmmel", "ajwain,ajowan,^carom$"],
-    ["anise", "Anis", "^anis", "^anis"],
-    ["staranise", "Sternanis", "sternanis", "star anise"],
-    ["fennelseed", "Fenchelsamen", "fenchelsamen,fenchelsaat,fencheltee", "fennel seed"],
-    [
-      "celeryseed",
-      "Selleriesamen",
-      "selleriesamen,selleriesaat,selleriesalz",
-      "celery seed,celery salt"
-    ],
-    ["fenugreek", "Bockshornklee", "bockshornklee,^methi$", "fenugreek,^methi$"],
-    [
-      "bluefenugreek",
-      "Schabzigerklee",
-      "schabzigerklee,schabziegerklee,brotklee,blauklee",
-      "blue fenugreek"
-    ],
-    [
-      "mustard",
-      "Senf",
-      "senfsaat,senfk\xF6rner,senfkorn,senfmehl,^senf,senf$,honigsenf",
-      "mustard,wholegrain mustard,whole grain mustard,mustard wholegrain"
-    ],
-    [
-      "blackpepper",
-      "Pfeffer",
-      "pfeffer",
-      "black pepper,white pepper,green peppercorn,peppercorn,^pepper$"
-    ],
-    [
-      "longpepper",
-      "Langer Pfeffer",
-      "langer pfeffer,langpfeffer,stangenpfeffer",
-      "long pepper,pippali"
-    ],
-    ["cubeb", "Kubebenpfeffer", "kubebenpfeffer,kubeben", "cubeb"],
-    [
-      "pinkpepper",
-      "Rosa Pfeffer (Rosa Beeren)",
-      "rosa pfeffer,rosa beeren,rosa pfefferbeeren,schinus",
-      "pink pepper,pink peppercorn,pink berr"
-    ],
-    [
-      "grainsofparadise",
-      "Paradiesk\xF6rner",
-      "paradiesk\xF6rner,paradieskorn,guineapfeffer,meleguetapfeffer,melegueta",
-      "grains of paradise,melegueta"
-    ],
-    [
-      "tasmanianpepper",
-      "Tasmanischer Pfeffer",
-      "tasmanischer pfeffer,bergpfeffer",
-      "tasmanian pepper,mountain pepper,pepperberr"
-    ],
-    [
-      "sichuan",
-      "Szechuanpfeffer",
-      "szechuanpfeffer,sichuanpfeffer,sansho,hua jiao,timut,japanischer pfeffer,andaliman",
-      "szechuan pepper,sichuan pepper,szechuan peppercorn,sichuan peppercorn,timut,sansho"
-    ],
-    [
-      "allspice",
-      "Piment (Neugew\xFCrz)",
-      "piment,nelkenpfeffer,jamaikapfeffer,neugew\xFCrz",
-      "allspice,jamaica pepper"
-    ],
-    ["chasteberry", "M\xF6nchspfeffer", "m\xF6nchspfeffer,keuschlamm", "chasteberr,chaste tree,vitex"],
-    ["juniper", "Wacholder", "wacholder,kranewitt", "juniper"],
-    [
-      "chili",
-      "Chili",
-      "chili,chilli,cayenne,cayennepfeffer,jalape\xF1o,jalapeno,habanero,pul biber,urfa biber,isot biber,aleppo pfeffer,pfefferoni,piment d'espelette,peperoncin,chipotle,sambal,harissa,sriracha,tabasco,gochujang,gochugaru,piri piri,peri peri,pfefferschote",
-      "chili,chilli,chili pepper,red pepper flakes,crushed red pepper,cayenne pepper,hot pepper,aleppo pepper,bird's eye,birdseye,scotch bonnet,chilli pepper"
-    ],
-    [
-      "paprikaspice",
-      "Paprikapulver",
-      "paprikapulver,paprika edels\xFC\xDF,paprika rosenscharf,paprika ger\xE4uchert,piment\xF3n,paprika,paprika gemahlen,paprika s\xFC\xDF,paprika scharf,paprika delikatess,rosenpaprika",
-      "paprika,smoked paprika,paprika powder"
-    ],
-    ["vanilla", "Vanille", "vanille", "vanilla"],
-    ["saffron", "Safran", "safran", "saffron"],
-    ["sumac", "Sumach", "sumac,sumak", "sumac"],
-    ["galangal", "Galgant", "galgant", "galangal"],
-    ["curryleaf", "Currybl\xE4tter", "curryblatt,currybl\xE4tter", "curry leaf,curry leaves"],
-    ["curryplant", "Currykraut", "currykraut", "curry plant"],
-    ["asafoetida", "Asant", "^asant,asafoetida,^hing$,teufelsdreck", "asafoetida,asafetida,^hing$"],
-    ["licorice", "S\xFC\xDFholz", "s\xFC\xDFholz,lakritz", "licorice,liquorice"],
-    ["hibiscus", "Hibiskus", "hibiskus,karkade", "hibiscus"],
-    ["chamomile", "Kamille", "kamille", "chamomile,camomile"],
-    ["rooibos", "Rooibos", "rooibos,rotbusch", "rooibos"],
-    ["honeybush", "Honeybush (Honigbusch)", "honeybush,honigbusch", "honeybush"],
-    [
-      "greentea",
-      "Gr\xFCner Tee",
-      "gr\xFCner tee,gruener tee,gr\xFCntee,matcha,sencha,wei\xDFer tee,jasmintee,bancha,genmaicha,gyokuro",
-      "green tea,white tea,jasmine tea,matcha,sencha"
-    ],
-    [
-      "blacktea",
-      "Schwarzer Tee",
-      "schwarzer tee,schwarztee,earl grey,^assam,darjeeling,^chai,oolong,pu erh,ceylon tee,ceylontee,english breakfast",
-      "black tea,oolong,earl grey,darjeeling,english breakfast"
-    ],
-    ["mate", "Mate", "matetee,mate tee,yerba mate,^mate$,guayusa", "yerba mate,guayusa"],
-    [
-      "coffee",
-      "Kaffee",
-      "kaffee,espresso,cappuccino,latte macchiato,macchiato,flat white,americano,cold brew,kaffeebohne,bohnenkaffee,cascara,kaffeekirsche,mokka,kleiner brauner,gro\xDFer brauner,verl\xE4ngerter,wiener melange",
-      "coffee,coffee bean,macchiato,mocha,caffe latte,caf\xE9 latte,espresso,cappuccino,americano,flat white,cold brew"
-    ],
-    [
-      "loomi",
-      "Getrocknete Limette",
-      "loomi,getrocknete limette,schwarze limette",
-      "dried lime,black lime,loomi"
-    ],
-    ["orangepeel", "Orangenschale", "orangenschale", "orange peel,orange zest"],
-    ["lavender", "Lavendel", "lavendel", "lavender"],
-    ["lemonbalm", "Zitronenmelisse", "zitronenmelisse,melisse", "lemon balm,melissa"],
-    [
-      "lemonverbena",
-      "Zitronenverbene (Eisenkraut)",
-      "zitronenverbene,verbene,eisenkraut,zitronenstrauch",
-      "lemon verbena,verbena,vervain"
-    ],
-    ["lemonmyrtle", "Zitronenmyrte", "zitronenmyrte", "lemon myrtle"],
-    ["nettle", "Brennnessel", "brennnessel,brennessel", "stinging nettle,^nettle$"],
-    ["sorrel", "Sauerampfer", "sauerampfer", "^sorrel$"],
-    ["groundelder", "Giersch", "giersch", "ground elder,goutweed"],
-    ["chickweed", "Vogelmiere", "vogelmiere", "chickweed"],
-    ["groundivy", "Gundermann", "gundermann,gundelrebe", "ground ivy"],
-    ["borage", "Borretsch", "borretsch,gurkenkraut", "borage"],
-    ["burnet", "Pimpinelle", "pimpinelle,bibernelle", "salad burnet,burnet"],
-    ["hyssop", "Ysop", "^ysop", "hyssop"],
-    ["mugwort", "Beifu\xDF", "beifu\xDF,beifuss", "mugwort"],
-    ["woodruff", "Waldmeister", "waldmeister", "woodruff"],
-    ["cress", "Kresse", "^kresse,gartenkresse", "garden cress,^cress$"],
-    ["nasturtium", "Kapuzinerkresse", "kapuzinerkresse", "nasturtium"],
-    ["shiso", "Shiso (Perilla)", "shiso,perilla", "shiso,perilla"],
-    ["pandan", "Pandan", "pandan", "pandan"],
-    [
-      "makrut",
-      "Kaffirlimette",
-      "kaffirlimette,kaffir limette,limettenbl\xE4tter,limettenblatt,makrut",
-      "kaffir lime,makrut,lime leaf,lime leaves"
-    ],
-    ["epazote", "Epazote", "epazote", "epazote"],
-    ["wasabi", "Wasabi", "wasabi", "wasabi,japanese horseradish"],
-    ["tamarind", "Tamarinde", "tamarind", "tamarind"],
-    ["tonka", "Tonkabohne", "tonkabohne,tonka", "tonka bean,tonka"],
-    ["mahlab", "Mahlab (Felsenkirsche)", "mahlab,mahleb,felsenkirsch", "mahlab,mahleb"],
-    ["annatto", "Annatto", "annatto,achiote", "annatto,achiote"],
-    ["mastic", "Mastix", "mastix", "mastic"],
-    ["cornflower", "Kornblume", "kornblume", "cornflower"],
-    ["marigold", "Ringelblume", "ringelblume,calendula", "marigold,calendula"],
-    ["tagetes", "Tagetes (Studentenblume)", "tagetes,studentenblume", "tagetes"],
-    ["rose", "Rosenbl\xFCten", "rosenbl\xFCte,rosenbl\xE4tter,rosenknospe", "rose petal,rosebud,rose bud"],
-    ["jasmine", "Jasminbl\xFCten", "jasminbl\xFCte", "jasmine flower,jasmine blossom"],
-    ["mallow", "Malve (K\xE4sepappel)", "malve,k\xE4sepappel", "^mallow$"],
-    ["safflower", "Saflor (F\xE4rberdistel)", "saflor,f\xE4rberdistel", "safflower"],
-    ["linden", "Lindenbl\xFCten", "lindenbl\xFCte", "^linden$,lime blossom,lime flower"],
-    ["valerian", "Baldrian", "baldrian", "valerian"],
-    ["stjohnswort", "Johanniskraut", "johanniskraut", "st john's wort,st johns wort"],
-    ["yarrow", "Schafgarbe", "schafgarbe", "yarrow"],
-    ["ribwort", "Spitzwegerich", "spitzwegerich,wegerich", "ribwort plantain,ribwort"],
-    ["ladysmantle", "Frauenmantel", "frauenmantel", "lady's mantle,ladys mantle"],
-    ["horsetail", "Zinnkraut (Schachtelhalm)", "zinnkraut,schachtelhalm", "horsetail"],
-    ["marshmallowroot", "Eibisch", "eibisch", "marshmallow root,althaea"],
-    ["mullein", "K\xF6nigskerze", "k\xF6nigskerze,wollblume", "mullein"],
-    ["meadowsweet", "M\xE4des\xFC\xDF", "m\xE4des\xFC\xDF,maedesuess", "meadowsweet"],
-    ["goldenrod", "Goldrute", "goldrute", "goldenrod"],
-    ["birch", "Birkenbl\xE4tter", "birkenbl\xE4tter,birkenblatt", "birch leaf,birch leaves"],
-    ["hawthorn", "Wei\xDFdorn", "wei\xDFdorn,weissdorn", "hawthorn"],
-    ["passionflower", "Passionsblume", "passionsblume", "passion flower,passionflower"],
-    ["ginkgo", "Ginkgo", "ginkgo", "ginkgo"],
-    ["mountaintea", "Griechischer Bergtee", "bergtee,sideritis", "mountain tea,sideritis"],
-    ["cistus", "Zistrose", "zistrose,cistus", "cistus,rock rose"],
-    ["lapacho", "Lapacho", "lapacho", "lapacho,pau d'arco"],
-    ["hops", "Hopfen", "hopfen", "^hop$"],
-    ["milkthistle", "Mariendistel", "mariendistel", "milk thistle"],
-    ["ginseng", "Ginseng", "ginseng", "ginseng"],
-    ["ashwagandha", "Ashwagandha", "ashwagandha,schlafbeere", "ashwagandha"],
-    ["maca", "Maca", "^maca$", "^maca$"],
-    ["moringa", "Moringa", "moringa", "moringa"],
-    ["guarana", "Guarana", "guarana", "guarana"],
-    ["kolanut", "Kolanuss", "kolanuss", "kola nut"],
-    ["bertram", "Bertram", "bertram", "pellitory"],
-    ["baldmoney", "B\xE4rwurz", "b\xE4rwurz,baerwurz", "baldmoney,spignel"],
-    [
-      "culantro",
-      "Culantro (Langer Koriander)",
-      "culantro,langer koriander",
-      "culantro,sawtooth coriander"
-    ],
-    ["southernwood", "Eberraute", "eberraute", "southernwood"],
-    ["angelica", "Engelwurz (Angelika)", "engelwurz,angelika", "angelica"],
-    ["stonecrop", "Fetthenne (Tripmadam)", "fetthenne,mauerpfeffer,tripmadam", "stonecrop,sedum"],
-    ["gale", "Gagel", "^gagel", "sweet gale,bog myrtle"],
-    ["daisy", "G\xE4nsebl\xFCmchen", "g\xE4nsebl\xFCmchen", "common daisy,bellis perennis"],
-    ["coltsfoot", "Huflattich", "huflattich", "coltsfoot"],
-    ["calamus", "Kalmus", "kalmus", "calamus,sweet flag"],
-    ["scurvygrass", "L\xF6ffelkraut", "l\xF6ffelkraut", "scurvy grass,scurvygrass"],
-    ["mitsuba", "Mitsuba", "mitsuba", "mitsuba,japanese parsley"],
-    ["sassafras", "Sassafras", "sassafras", "sassafras"],
-    [
-      "stevia",
-      "Stevia (S\xFC\xDFkraut)",
-      "^stevia$,steviabl\xE4tter,steviakraut,s\xFC\xDFkraut",
-      "stevia leaf,stevia leaves"
-    ],
-    ["sweetcicely", "S\xFC\xDFdolde", "s\xFC\xDFdolde,myrrhenkerbel", "sweet cicely"],
-    ["fireweed", "Weidenr\xF6schen", "weidenr\xF6schen", "fireweed,willowherb"],
-    ["rue", "Weinraute", "weinraute", "garden rue,common rue"],
-    [
-      "herbs",
-      "Kr\xE4uter (gemischt, ohne Angabe)",
-      "^kr\xE4uter,^kraeuter,wildkr\xE4uter,gartenkr\xE4uter,k\xFCchenkr\xE4uter",
-      "mixed herbs,^herbs$,herbal tea,herbal infusion,fresh herbs,herb butter,herb salt,herb sauce,herb spread,herb quark,herb cheese,herb mix,herb tea,herb dip"
-    ],
-    [
-      "spices",
-      "Gew\xFCrze (gemischt, ohne Angabe)",
-      "gew\xFCrz$,gew\xFCrze$,gew\xFCrzen$,gew\xFCrzmischung,gew\xFCrzzubereitung,gew\xFCrzsalz,w\xFCrzmischung",
-      "^spices$,mixed spice,spice mix,spice blend,^seasoning$"
-    ]
-  ]
-};
-function terms(list3) {
-  const out = [];
-  for (const raw of list3.split(",")) {
-    const k = raw.trim().toLocaleLowerCase("de-DE").replace(/-/g, " ").replace(/\s+/g, " ");
-    if (k !== "" && !out.includes(k)) out.push(k);
-  }
-  return out;
-}
-var PLANTS = PLANT_GROUPS.flatMap(
-  (group) => RAW[group].map(([id6, name, de4, en]) => {
-    const d = terms(de4);
-    const e = terms(en);
-    return { id: id6, name, group, de: d, en: e, keys: [...d, ...e.filter((k) => !d.includes(k))] };
-  })
-);
-var PLANT_BY_ID = new Map(PLANTS.map((p) => [p.id, p]));
-var GENERIC_MEMBERS = {
-  mushroom: [
-    "champignon",
-    "porcini",
-    "chanterelle",
-    "shiitake",
-    "oyster",
-    "kingoyster",
-    "morel",
-    "truffle",
-    "enoki",
-    "shimeji",
-    "maitake",
-    "woodear",
-    "reishi",
-    "lionsmane",
-    "chaga",
-    "cordyceps"
-  ],
-  seaweed: ["nori", "wakame", "kombu", "spirulina", "chlorella"],
-  bean: [
-    "kidney",
-    "whitebean",
-    "blackbean",
-    "greenbean",
-    "waxbean",
-    "broadbean",
-    "edamame",
-    "soy",
-    "mung",
-    "borlotti",
-    "adzuki",
-    "cowpea",
-    "lima",
-    "runnerbean",
-    "urad",
-    "lentil",
-    "chickpea",
-    "pea",
-    "lupin",
-    "pigeonpea",
-    "coffee",
-    "cocoa",
-    "vanilla",
-    "tonka"
-  ],
-  nut: [
-    "almond",
-    "walnut",
-    "hazelnut",
-    "cashew",
-    "pistachio",
-    "pecan",
-    "brazil",
-    "macadamia",
-    "pine",
-    "chestnut",
-    "beechnut",
-    "peanut",
-    "coconut",
-    "nutmeg",
-    "tigernut",
-    "kolanut",
-    "pili",
-    "ginkgonut",
-    "sachainchi",
-    "candlenut",
-    "butternut"
-  ],
-  berries: [
-    "strawberry",
-    "raspberry",
-    "blueberry",
-    "blackberry",
-    "currant",
-    "blackcurrant",
-    "gooseberry",
-    "jostaberry",
-    "cranberry",
-    "lingonberry",
-    "aronia",
-    "elder",
-    "mulberry",
-    "boysenberry",
-    "loganberry",
-    "tayberry",
-    "cloudberry",
-    "haskap",
-    "juneberry"
-  ],
-  vegmix: "veg",
-  fruitmix: "fruit",
-  grainmix: "grain",
-  herbs: "herb",
-  spices: "herb"
-};
-var MIX_RAW = [
-  ["suppengr\xFCn,suppenkraut,suppengem\xFCse,wurzelwerk,soup greens", "carrot,leek,celeriac,parsley"],
-  ["kaisergem\xFCse", "broccoli,cauliflower,carrot"],
-  ["leipziger allerlei", "pea,carrot,asparagus"],
-  ["buttergem\xFCse", "pea,carrot"],
-  ["mexiko gem\xFCse,mexikanisches gem\xFCse,mexikogem\xFCse,mexican vegetables", "corn,kidney,pepper"],
-  ["ratatouille", "zucchini,eggplant,pepper,tomato,onion"],
-  ["letscho,lecs\xF3,lecso", "pepper,tomato,onion"],
-  ["ajvar", "pepper,eggplant"],
-  ["gazpacho", "tomato,cucumber,pepper"],
-  ["shakshuka,schakschuka", "tomato,pepper,onion"],
-  ["caponata", "eggplant,tomato"],
-  ["arrabbiata,arrabiata", "tomato,chili"],
-  ["puttanesca", "tomato,olive,capers"],
-  [
-    "bolognese$,bolognesesauce,bologneseso\xDFe,bolognese sauce,bologneser sauce,bologneser so\xDFe",
-    "tomato"
-  ],
-  ["chili con carne,chili sin carne,chilli con carne,chilli sin carne", "kidney,chili,tomato"],
-  ["pesto rosso", "tomato"],
-  [
-    "pesto genovese,pesto alla genovese,pesto verde,basilikumpesto,basil pesto,^pesto$",
-    "basil,pine"
-  ],
-  ["tzatziki,zaziki,tsatsiki,cacik", "cucumber,garlic"],
-  ["aioli,alioli,aglio e olio", "garlic"],
-  ["hummus,humus,houmous,hommus", "chickpea,sesame"],
-  ["baba ganoush,baba ghanoush,baba ganousch,mutabal", "eggplant,sesame"],
-  ["tabouleh,taboul\xE9,tabbouleh,taboule", "wheatwhole,parsley,tomato,mint"],
-  ["coleslaw", "whitecabbage,carrot"],
-  ["waldorfsalat,waldorf salat,waldorf salad", "celeriac,apple,walnut"],
-  ["tapenade", "olive,capers"],
-  ["muhammara", "pepper,walnut"],
-  ["chimichurri", "parsley,garlic,oregano"],
-  ["gremolata,persillade", "parsley,garlic"],
-  ["mirepoix,soffritto,sofrito", "onion,carrot,celery"],
-  [
-    "gr\xFCne so\xDFe,gr\xFCne sosse,gruene sosse,gr\xFCne sauce",
-    "parsley,chives,chervil,cress,sorrel,borage,burnet"
-  ],
-  ["bircherm\xFCsli,bircher m\xFCsli,bircher muesli,bircher", "oat,apple"],
-  ["fr\xFCchtetee,fruit tea", "hibiscus,rosehip"],
-  ["currypulver,curry powder,^curry,curry$,curried", "turmeric,coriander,cumin,fenugreek"],
-  ["garam masala", "cumin,coriander,cardamom,blackpepper,cinnamon,clove"],
-  ["ras el hanout", "cumin,coriander,turmeric,ginger,cinnamon"],
-  ["baharat", "blackpepper,cumin,coriander,cinnamon,clove"],
-  ["berbere", "chili,fenugreek,coriander"],
-  ["za'atar,zaatar,zatar", "thyme,sesame,sumac"],
-  ["dukkah,dukka", "hazelnut,sesame,coriander,cumin"],
-  ["kr\xE4uter der provence,herbes de provence", "thyme,rosemary,oregano,savory"],
-  ["italienische kr\xE4uter,italian herbs,italian seasoning", "oregano,basil,thyme,rosemary"],
-  ["fines herbes", "parsley,chives,tarragon,chervil"],
-  ["bouquet garni", "thyme,bayleaf,parsley"],
-  ["f\xFCnf gew\xFCrze,5 gew\xFCrze,f\xFCnfgew\xFCrz,five spice", "staranise,clove,cinnamon,sichuan,fennelseed"],
-  ["lebkuchengew\xFCrz,gingerbread spice", "cinnamon,clove,allspice,coriander"],
-  ["spekulatiusgew\xFCrz", "cinnamon,clove,cardamom,nutmeg"],
-  ["gl\xFChweingew\xFCrz,mulling spice,mulled wine spice", "cinnamon,clove,staranise,orangepeel"],
-  ["pumpkin spice,pumpkin pie spice", "cinnamon,ginger,nutmeg,clove"],
-  ["cajun,creole,creola", "paprikaspice,garlic,onion,blackpepper,chili,oregano,thyme"],
-  ["kebsa,kabsa", "blackpepper,clove,cardamom,cinnamon,loomi,nutmeg"],
-  ["mitmita", "chili,cardamom,clove"],
-  ["m\xE1l\xE0,^mala$", "sichuan,chili"],
-  ["panch phoron,panch puran", "fenugreek,nigella,cumin,mustard,fennelseed"],
-  ["pisto napoletano", "cinnamon,blackpepper,nutmeg,clove,coriander,staranise"],
-  ["shichimi,togarashi", "chili,sichuan,orangepeel,sesame,nori,ginger,hemp"],
-  ["^tabel$,^tabil$", "coriander,caraway,garlic,chili"],
-  ["taklia", "garlic,coriander"],
-  ["tandoori,tanduri", "cumin,coriander,ginger,garlic,chili"],
-  ["tschubritza,chubritsa,scharena sol", "savory,paprikaspice,fenugreek"],
-  ["rouille", "garlic,chili,saffron"],
-  ["gado gado", "peanut"],
-  ["mostarda", "mustard"],
-  [
-    "weizenmischbrot,weizenmischbr\xF6tchen,roggenmischbrot,roggenmischbr\xF6tchen,mischbrot,graubrot",
-    "rye,wheat"
-  ],
-  // „Porridge“ und „Müsli“ ohne Angabe sind Hafer – außer es steht ein anderes Getreide dabei („Hirseporridge“)
-  ["porridge,m\xFCsli,muesli,granola", "oat", "grain"],
-  // „Vollkornnudeln“ ohne Angabe sind Weizen – „Dinkelvollkornnudeln“ nicht
-  [
-    "vollkornmehl,vollkornnudel,vollkornpasta,vollkornspaghetti,vollkornteigwaren,vollkorntoast,wholemeal flour,wholemeal bread,wholemeal pasta",
-    "wheatwhole",
-    "grain"
-  ]
-];
-var MIXES = MIX_RAW.map(([keys, ids, unless]) => ({
-  unless,
-  keys: terms(keys),
-  plants: ids.split(",").map((id6) => {
-    const p = PLANT_BY_ID.get(id6.trim());
-    if (!p) throw new Error(`Mischung: unbekannte Pflanze ${id6}`);
-    return p;
-  })
-}));
-var SUGGESTIONS = {
-  veg: [
-    "artichoke",
-    "jerusalem",
-    "fennel",
-    "leek",
-    "kale",
-    "beetroot",
-    "asparagus",
-    "chicory",
-    "parsnip",
-    "redcabbage",
-    "champignon",
-    "brussels"
-  ],
-  fruit: [
-    "blueberry",
-    "raspberry",
-    "pomegranate",
-    "kiwi",
-    "pear",
-    "aronia",
-    "blackberry",
-    "apple",
-    "cherry",
-    "plum"
-  ],
-  legume: [
-    "lentil",
-    "chickpea",
-    "blackbean",
-    "edamame",
-    "whitebean",
-    "kidney",
-    "pea",
-    "lupin",
-    "runnerbean"
-  ],
-  grain: ["oat", "barley", "buckwheat", "rye", "quinoa", "millet", "spelt", "brownrice"],
-  nut: [
-    "walnut",
-    "flax",
-    "chia",
-    "almond",
-    "pumpkinseed",
-    "hazelnut",
-    "sesame",
-    "psyllium",
-    "cocoa"
-  ],
-  herb: [
-    "turmeric",
-    "ginger",
-    "cinnamon",
-    "oregano",
-    "rosemary",
-    "cumin",
-    "garlic",
-    "parsley",
-    "greentea",
-    "clove"
-  ]
-};
-
-// src/domain/microbiome.ts
-var SPICE_POINT_KEY = "ui.microbiome_spice";
-var SPICE_POINTS = [0.25, 0.5, 1];
-var DEFAULT_SPICE_POINT = 0.25;
-function parseSpicePoint(raw) {
-  const n3 = Number(raw);
-  return SPICE_POINTS.includes(n3) ? n3 : DEFAULT_SPICE_POINT;
-}
-var PLANT_TARGET = 30;
-var FIBER_TARGET_G = 30;
-var FLAG_DAYS_TARGET = 5;
-var NEW_TARGET = 3;
-var REGULAR_MIN_PLANTS = 5;
-var WINDOW_DAYS = 7;
-var NEW_LOOKBACK_DAYS = 28;
-var ANTIBIOTICS_HINT_DAYS = 30;
-var SPICE_CATEGORIES = new Set(
-  [
-    "Gew\xFCrze",
-    "Kr\xE4uter",
-    "Gew\xFCrzmischungen",
-    "Salz & Pfeffer",
-    "W\xFCrzmittel",
-    // Rubriken der Gewürz-Pakete (Ankerkraut, Bremer Gewürzhandel, 1.0.338)
-    "Salz",
-    "Pfeffer",
-    "Chili",
-    "Curry",
-    "Einzelgew\xFCrze",
-    "Kr\xE4utermischungen",
-    "BBQ-Rubs",
-    "Grill-Rubs",
-    "Grillgew\xFCrze",
-    "Dip-Mischungen",
-    "Dips & Pestos",
-    "Suppengew\xFCrze",
-    "Backgew\xFCrze",
-    "S\xFC\xDFe Gew\xFCrze & Backen",
-    "Getr\xE4nke-Gew\xFCrze",
-    "Gew\xFCrze & Kr\xE4uter",
-    "Tee"
-  ].map((c) => c.toLocaleLowerCase("de-DE"))
-);
-var NO_PLANT_CATEGORIES = new Set(
-  ["\xD6le", "Essige", "Crema di Aceto"].map((c) => c.toLocaleLowerCase("de-DE"))
-);
-var FERMENTED = [
-  "joghurt",
-  "jogurt",
-  "yoghurt",
-  "yogurt",
-  "kefir",
-  "skyr",
-  "ayran",
-  "lassi",
-  "buttermilch",
-  "buttermilk",
-  "sauermilch",
-  "dickmilch",
-  "sauerkraut",
-  "kimchi",
-  "miso",
-  "tempeh",
-  "natto",
-  "kombucha",
-  "kwas",
-  "kvass",
-  "sauerteig",
-  "sourdough",
-  "milchsauer",
-  "fermentiert",
-  "fermented"
-];
-var PREBIOTIC_PLANTS = /* @__PURE__ */ new Set([
-  "onion",
-  "shallot",
-  "springonion",
-  "leek",
-  "garlic",
-  "wildgarlic",
-  "asparagus",
-  "jerusalem",
-  "yacon",
-  "burdock",
-  "chicory",
-  "salsify",
-  "artichoke",
-  "parsnip",
-  "banana",
-  "plantain",
-  "oat",
-  "barley",
-  "rye",
-  "lentil",
-  "chickpea",
-  "pea",
-  "kidney",
-  "whitebean",
-  "blackbean",
-  "broadbean",
-  "borlotti",
-  "mung",
-  "adzuki",
-  "cowpea",
-  "lima",
-  "runnerbean",
-  "pigeonpea",
-  "urad",
-  "bean",
-  "flax",
-  "psyllium",
-  "dandelion"
-]);
-var PREBIOTIC_WORDS = [
-  "inulin",
-  "haferkleie",
-  "oat bran",
-  "flohsamen",
-  "resistente st\xE4rke",
-  "resistant starch",
-  "oligofructose"
-];
-var POLYPHENOL_PLANTS = /* @__PURE__ */ new Set([
-  "blueberry",
-  "raspberry",
-  "blackberry",
-  "strawberry",
-  "currant",
-  "blackcurrant",
-  "jostaberry",
-  "aronia",
-  "cranberry",
-  "lingonberry",
-  "elder",
-  "mulberry",
-  "boysenberry",
-  "loganberry",
-  "tayberry",
-  "cloudberry",
-  "haskap",
-  "juneberry",
-  "barberry",
-  "rowan",
-  "sloe",
-  "rosehip",
-  "acai",
-  "berries",
-  "cherry",
-  "sourcherry",
-  "cornelcherry",
-  "plum",
-  "mirabelle",
-  "greengage",
-  "grape",
-  "pomegranate",
-  "apple",
-  "carob",
-  "cocoa",
-  "greentea",
-  "blacktea",
-  "mate",
-  "coffee",
-  "hibiscus",
-  "olive",
-  "walnut",
-  "pecan",
-  "hazelnut",
-  "almond",
-  "flax",
-  "soy",
-  "redcabbage",
-  "beetroot",
-  "artichoke",
-  "spinach",
-  "clove",
-  "cinnamon",
-  "oregano",
-  "thyme",
-  "rosemary",
-  "sage",
-  "mint",
-  "lemonbalm",
-  "sumac",
-  "turmeric",
-  "ginger",
-  "capers",
-  "staranise",
-  "kale"
-]);
-var POLYPHENOL_WORDS = ["oliven\xF6l", "olivenoel", "olive oil", "polyphenol"];
-var UPF_WORDS = [
-  "chips",
-  "crisps",
-  "limonade",
-  "energy drink",
-  "energydrink",
-  "eistee",
-  "gummib\xE4r",
-  "fruchtgummi",
-  "s\xFC\xDFigkeit",
-  "schokoriegel",
-  "keks",
-  "cookie",
-  "biscuit",
-  "candy",
-  "candies",
-  "donut",
-  "doughnut",
-  "croissant",
-  "toastbrot",
-  "nugget",
-  "salami",
-  "w\xFCrstchen",
-  "leberk\xE4se",
-  "fleischk\xE4se",
-  "bratwurst",
-  "fertiggericht",
-  "fertigpizza",
-  "tiefk\xFChlpizza",
-  "instantnudel",
-  "instant nudel",
-  "nudelsnack",
-  "ketchup",
-  "mayonnaise",
-  "milchschnitte",
-  "cornflakes",
-  "fr\xFChst\xFCcksflocken",
-  "erdnussflips"
-];
-var UPF_CATEGORIES = /* @__PURE__ */ new Set(["s\xFC\xDFes & backen"]);
-var L = "a-z\xDF-\xF6\xF8-\xFF";
-var UPF_SAUSAGE_COLA = new RegExp(
-  `(^|[^${L}])cola(?!da)|wiener(?![${L}])(?! (schnitzel|melange|art|saftgulasch|backhendl|tafelspitz|kaffee|apfelstrudel|mischung|boden|masse|eiskaffee|zuckerl|schmarrn|gulasch|k\xFCche))|(^|[^${L}])frankfurter(?![${L}])(?! (gr\xFCne|gruene|kranz|rippchen|brenten|bethm\xE4nnchen))`
-);
-var UPF_EXACT = new RegExp(
-  `(^|[^${L}])(fanta|sprite|almdudler|red bull|spezi|mezzo mix|capri sun|capri sonne|frucade|dr pepper|coke|iced tea|ice tea|soft drink|hot dogs?|jelly beans?|corn flakes|ginger ale|ginger beer|root beer|instant noodles?)(?![${L}])`
-);
-var CANDY_BRANDS = /* @__PURE__ */ new Set([
-  "haribo",
-  "hitschies",
-  "maoam",
-  "trolli",
-  "katjes",
-  "nimm2",
-  "mentos",
-  "skittles",
-  "chupa chups",
-  "tic tac"
-]);
-var CHOCOLATE_BRANDS = /* @__PURE__ */ new Set([
-  "lindt",
-  "lindt & spr\xFCngli",
-  "l\xE4derach",
-  "milka",
-  "manner",
-  "ritter sport",
-  "ferrero",
-  "kinder",
-  "toblerone",
-  "zotter",
-  "hachez",
-  "merci",
-  "niederegger",
-  "sarotti",
-  "halloren",
-  "favorina",
-  "choceur",
-  "fin carr\xE9",
-  "moser roth",
-  "mister choc",
-  "feodora",
-  "reber",
-  "heilemann",
-  "schogetten",
-  "m&m's"
-]);
-var SPIRITS = new RegExp(
-  [
-    "weinbrand",
-    "weinschorle",
-    "biermix",
-    "biermisch",
-    `(^|[^${L}])sekt`,
-    "prosecco",
-    "champagn",
-    "schnaps",
-    "lik\xF6r",
-    "liqueur",
-    "whisk",
-    "wodka",
-    "vodka",
-    `(^|[^${L}])gin(?![${L}])`,
-    `(^|[^${L}])rum(?![${L}])`,
-    "cocktail",
-    "aperol",
-    `spritzer(?![${L}])`,
-    `(^|[^${L}])spritz(?![${L}])`,
-    "radler",
-    "cider",
-    "cidre",
-    "brandy",
-    "cognac",
-    "tequila",
-    "sherry",
-    "wermut",
-    "vermouth",
-    "grappa",
-    "obstler",
-    `[${L}]brand(?![${L}])`,
-    `[${L}]geist(?![${L}])`,
-    "kirschwasser",
-    "zwetsch[gk]enwasser",
-    "calvados",
-    "amaretto",
-    "ouzo",
-    "mojito",
-    "caipirinha",
-    "sangria",
-    "pale ale",
-    "chianti",
-    "merlot",
-    "riesling",
-    "veltliner",
-    "zweigelt",
-    "chardonnay",
-    "sauvignon",
-    "pinot",
-    "rioja",
-    "primitivo",
-    "lambrusco",
-    "traminer",
-    "muskateller",
-    "blaufr\xE4nkisch",
-    "uhudler",
-    "federwei\xDFer",
-    `(^|[^${L}])sturm(?![${L}])`,
-    `(^|[^${L}])most(?![${L}])`,
-    "(apfel|birnen|birn|obst)most"
-  ].join("|")
-);
-var WINE = new RegExp(
-  `weine?(?![${L}])|biere?(?![${L}])|(^|[^${L}])wines?(?![${L}])|(^|[^${L}])beers?(?![${L}])`
-);
-var ALCOHOL_FREE = /alkoholfrei|ohne alkohol|alcohol[- ]free|non[- ]alcoholic|0[,.]0 ?%/;
-var NOT_ALCOHOL = new RegExp(
-  [
-    `cocktail[- ]?(tomate|sauce|so\xDFe|sosse|dressing|w\xFCrstchen|kirsche|zwiebel|gurke)[${L}]*`,
-    "(frucht|fr\xFCchte|obst|krabben|shrimps|garnelen|hummer|fruit|prawn|shrimp|seafood|crab)[- ]?cocktail",
-    "cider[- ]?(vinegar|essig)",
-    "ginger[- ]beer|root[- ]beer|malzbier|karamalz|ingwerbier|kinderbier",
-    "rum[- ]?aroma",
-    "(wein|bier) (essig|sauce|so\xDFe|sosse|senf|jus|butter|gelee|teig|brot|k\xE4se)",
-    "(wine|beer) (vinegar|sauce|gravy|jus|reduction|gums?|batter|bread|cheese|mustard)"
-  ].join("|"),
-  "g"
-);
-var NO_DRINK = new RegExp(
-  `essig|vinegar|sirup|syrup|geschmack|aroma|flavou?r|drops|pulver|powder|virgin|riegel|(^|[^${L}])bars?(?![${L}])|protein|bonbon|gummi|pralin|tr\xFCffel|truffle|schokolade|chocolate|tafel|torte|kuchen|creme|pudding|joghurt|yogh?urt|(^|[^${L}])eis(?![${L}])|ice cream|konfit\xFCre|marmelade`
-);
-var DRINK = new RegExp(
-  `wasser|soda|mineral|saft|sirup|cola|limo|tonic|eistee|tee(?![${L}])|kaffee|water|juice`
-);
-function isAlcohol(raw) {
-  let t = lower2(raw).replace(/\s+/g, " ");
-  if (ALCOHOL_FREE.test(t) || NO_DRINK.test(t) || SUPPLEMENT.test(t)) return false;
-  t = t.replace(/schwein/g, "schw").replace(/(wein|bier)-(?=[a-zäöüß])/g, "$1").replace(NOT_ALCOHOL, " ");
-  if (SPIRITS.test(t)) return true;
-  const m = /\s(?:mit|in|im|an|auf|zu|with)\s/.exec(t);
-  const head3 = m ? t.slice(0, m.index) : t;
-  if (WINE.test(head3)) return true;
-  return m !== null && WINE.test(t.slice(m.index)) && DRINK.test(head3);
-}
-var LETTER = new RegExp(`[${L}]`);
-var isLetter = (c) => !!c && LETTER.test(c);
-var MASK = "\0";
-var lower2 = (s) => s.toLocaleLowerCase("de-DE").replace(/[’‘`´]/g, "'").replace(/nüsse/g, "nuss").replace(/äpfel/g, "apfel");
-var squash = (s) => s.replace(/[-‐‑–—]/g, " ").replace(/\s+/g, " ").trim();
-var norm9 = (s) => squash(lower2(s));
-var keyRef = (plants, raw, mix = false, unless) => {
-  const start = raw.startsWith("^^") ? 2 : raw.startsWith("^") ? 1 : 0;
-  const end = raw.endsWith("$");
-  return { plants, mix, unless, start, end, key: raw.slice(start, end ? -1 : void 0) };
-};
-var KEYS2 = [
-  ...PLANTS.flatMap((plant) => plant.keys.map((k) => keyRef([plant], k))),
-  ...MIXES.flatMap((mix) => mix.keys.map((k) => keyRef(mix.plants, k, true, mix.unless)))
-].sort((a2, b) => b.key.length - a2.key.length);
-var GROUP_WIDE = new Set(
-  Object.entries(GENERIC_MEMBERS).filter(([, members]) => typeof members === "string").map(([id6]) => id6)
-);
-var wordEnd = (t, j) => !isLetter(t[j]) || t[j] === "s" && !isLetter(t[j + 1]) || t[j] === "e" && t[j + 1] === "s" && !isLetter(t[j + 2]);
-function scan(text3, mixes = true) {
-  let t = text3;
-  const found = /* @__PURE__ */ new Map();
-  const soft = [];
-  for (const k of KEYS2) {
-    let i = t.indexOf(k.key);
-    while (i >= 0) {
-      const before = t[i - 1];
-      const startOk = k.start === 0 || !isLetter(before) && (k.start === 1 || before !== MASK);
-      if (startOk && (!k.end || wordEnd(t, i + k.key.length))) {
-        if (k.unless) soft.push(k);
-        else if (mixes || !k.mix) for (const p of k.plants) found.set(p.id, p);
-        t = t.slice(0, i) + MASK.repeat(k.key.length) + t.slice(i + k.key.length);
-      }
-      i = t.indexOf(k.key, i + 1);
-    }
-  }
-  if (mixes)
-    for (const k of soft) {
-      if ([...found.values()].some((p) => p.group === k.unless && !GROUP_WIDE.has(p.id))) continue;
-      for (const p of k.plants) found.set(p.id, p);
-    }
-  return found;
-}
-function dropGenerics(found) {
-  for (const [id6, members] of Object.entries(GENERIC_MEMBERS)) {
-    if (!found.has(id6)) continue;
-    const hit2 = typeof members === "string" ? [...found.values()].some((p) => p.group === members && !GROUP_WIDE.has(p.id)) : members.some((m) => found.has(m));
-    if (hit2) found.delete(id6);
-  }
-}
-var FRIENDS = [
-  /haferl|hafermast|hefeweizen|kristallweizen|weizenbock|weizen alkoholfrei|alkoholfreies weizen/g,
-  /nussig/g,
-  /mais[- ]?(hähnchen|hendl|huhn|poularde)|corn[- ]?fed/g,
-  /pfefferkuchen|pfeffernuss/g,
-  /muskateller/g,
-  /kaffee[- ]?(sahne|obers|weißer|weisser|milch|löffel)|coffee[- ]?(creamer|whitener|mate)|eichelkaffee/g,
-  /feigling|nussschinken|schokolinse/g,
-  /(schoko|schokoladen|chocoladen|champagner|rum|nougat|sahne)[- ]?trüffel/g,
-  /trüffel[- ]?(praline|füll|masse|kugel|torte|schokolade|konfekt|creme|mayo)/g,
-  /lemon sole|sea cucumber|seegurke/g,
-  /applewood|apfelholz|kirschholz|kirschlorbeer/g,
-  // Tellicherry-Pfeffer (Indien) ist keine Kirsche
-  /tellicherry/g,
-  /(orangen|rosen)?blütenwasser|rosenwasser|rose ?water|blossom water|flower water/g,
-  /gemüse[- ]?(bouillon|brühe|fond|brühwürfel)|für gemüse|vegetable (stock|broth|bouillon|protein)/g,
-  /meeresfr[uü]chte?|fruchtfleisch/g,
-  /edelpilz|schimmelpilz|hefepilz|kefirpilz|teepilz|pilzkultur/g,
-  /backerbse|gingerbread(?! spice)|rübenkraut|apfelkraut|birnenkraut|weizen[- ]radler/g,
-  /(meat|beef|veal|pork) (for )?olives?|coffee cream|coffee milk/g,
-  // Eiweiß-Isolate sind keine ganze Pflanze (Hanf- und Kürbiskernprotein schon: gemahlener Presskuchen)
-  /(erbsen|reis|soja|weizen|kartoffel|ackerbohnen|favabohnen|mungbohnen|kichererbsen)[- ]?(protein|eiweiß)/g,
-  /(pea|rice|soy|soya|wheat|potato|faba|fava|chickpea) protein/g
-];
-var SWEET_TRUFFLE = /vollmilch|zartbitter|schoko|chocolat|pralin|marzipan|nougat|nugat|marc de|champagner|cognac|likör|trüffel[- ]?ei/;
-var MEAT_NUT = new RegExp(
-  `((?:schwein|kalb|rind|lamm|hammel|hirsch|reh|pute)[^,;]*?)nuss(?![${L}])`,
-  "g"
-);
-var DE_HEADS = [
-  { re: /dicksaft$/, cls: "refined", back: 3, conj: true },
-  {
-    re: /(saft|saftes|säfte|nektar)(schorle|getränk|getränke|konzentrat|konzentrate)?$/,
-    cls: "juice",
-    back: 3,
-    conj: true
-  },
-  {
-    re: /(sirup|limonade|limo|schorle|brause|likör|schnaps)$/,
-    cls: "refined",
-    back: 3,
-    conj: true
-  },
-  {
-    re: /(öl|oel|öle|essig|wein|weine|bier|biere|geist|extrakt|extrakte|essenz)$/,
-    cls: "refined",
-    back: 3
-  },
-  // „Mais Stärke“, „Soja Lecithin“: das Wort davor gehört dazu
-  {
-    re: /(stärke|lecithin|lezithin|säure|isolat|faser|fasern|pektin)$/,
-    cls: "refined",
-    back: 1
-  },
-  {
-    re: /(zucker|honig|fett|bonbon|bonbons|gummi|lutscher|drops|pastillen?)$/,
-    cls: "refined",
-    back: 0
-  },
-  { re: /(geschmack|geschmacksrichtung)$/, cls: "flavour", back: 2 },
-  { re: /(aroma|aromen|aromastoff|aromastoffe)$/, cls: "flavour", back: 1 }
-];
-var DE_EXACT = /* @__PURE__ */ new Set([
-  "kakaobutter",
-  "sheabutter",
-  "johannisbrotkernmehl",
-  "guarkernmehl",
-  "tarakernmehl"
-]);
-var DE_MOST = /^(süß|obst|frucht|apfel|birnen|birn|trauben|quitten|beeren)?most$/;
-var enHead = (cls, back, conj = false, forward = false) => ({
-  cls,
-  back,
-  conj,
-  forward,
-  generic: true
-});
-var EN_HEADS = /* @__PURE__ */ new Map([
-  ["juice", enHead("juice", 3, true)],
-  ["juices", enHead("juice", 3, true)],
-  ["nectar", enHead("juice", 2, true)],
-  ["syrup", enHead("refined", 2, true)],
-  ["cordial", enHead("refined", 2, true)],
-  ["lemonade", enHead("refined", 2, true)],
-  ["liqueur", enHead("refined", 2, true)],
-  ["soda", enHead("refined", 1)],
-  ["oil", enHead("refined", 3)],
-  ["oils", enHead("refined", 3)],
-  ["vinegar", enHead("refined", 3)],
-  ["wine", enHead("refined", 2)],
-  ["wines", enHead("refined", 2)],
-  ["beer", enHead("refined", 2)],
-  ["beers", enHead("refined", 2)],
-  ["extract", enHead("refined", 2)],
-  ["extracts", enHead("refined", 2)],
-  ["essence", enHead("refined", 1)],
-  ["sugar", enHead("refined", 2)],
-  ["sugars", enHead("refined", 2)],
-  ["honey", enHead("refined", 2)],
-  ["starch", enHead("refined", 2)],
-  ["lecithin", enHead("refined", 2)],
-  ["gum", enHead("refined", 2)],
-  ["isolate", enHead("refined", 3)],
-  ["fibre", enHead("refined", 1)],
-  ["fiber", enHead("refined", 1)],
-  ["pectin", enHead("refined", 1)],
-  ["candy", enHead("refined", 1)],
-  ["candies", enHead("refined", 1)],
-  ["lozenge", enHead("refined", 1)],
-  ["lozenges", enHead("refined", 1)],
-  ["free", enHead("refined", 1)],
-  ["flavour", enHead("flavour", 3, false, true)],
-  ["flavor", enHead("flavour", 3, false, true)],
-  ["flavours", enHead("flavour", 3, false, true)],
-  ["flavors", enHead("flavour", 3, false, true)],
-  ["flavoured", enHead("flavour", 3)],
-  ["flavored", enHead("flavour", 3)],
-  ["flavouring", enHead("flavour", 3)],
-  ["flavoring", enHead("flavour", 3)],
-  ["flavourings", enHead("flavour", 3)],
-  ["flavorings", enHead("flavour", 3)]
-]);
-var EN_PAIRS = {
-  butter: { cls: "refined", words: /* @__PURE__ */ new Set(["cocoa", "cacao", "shea"]) },
-  water: { cls: "juice", words: /* @__PURE__ */ new Set(["coconut"]) },
-  fat: { cls: "refined", words: /* @__PURE__ */ new Set(["coconut", "palm", "cocoa", "vegetable"]) },
-  fats: { cls: "refined", words: /* @__PURE__ */ new Set(["vegetable"]) }
-};
-var SUGAR_PLANTS = /* @__PURE__ */ new Set([
-  "snap",
-  "snaps",
-  "apple",
-  "apples",
-  "pea",
-  "peas",
-  "beet",
-  "beets",
-  "kelp",
-  "reduced",
-  "free"
-]);
-var STOP6 = new Set(
-  "mit ohne in im aus auf an am von vom zu zum zur f\xFCr bei nach \xE0 with without of from on for no".split(
-    " "
-  )
-);
-var CONJ = /* @__PURE__ */ new Set(["und", "oder", "sowie", "and", "or", "&", "plus"]);
-var NEG = /* @__PURE__ */ new Set(["ohne", "without", "kein", "keine", "keinen", "no"]);
-var FROM = /* @__PURE__ */ new Set(["aus", "von", "vom", "of", "from"]);
-function tokenize2(t) {
-  const out = [];
-  let gapStart = 0;
-  const sepOf = (gap) => out.length === 0 ? "start" : /^\s+$/.test(gap) ? "space" : /^[-‐‑]+$/.test(gap) ? "hyphen" : /^\s*:\s*$/.test(gap) ? "colon" : /^\s*,\s*$/.test(gap) ? "comma" : /^\s*-?\/-?\s*$/.test(gap) ? "slash" : "punct";
-  let i = 0;
-  while (i < t.length) {
-    const c = t[i];
-    if (isLetter(c)) {
-      let j = i + 1;
-      while (j < t.length && (isLetter(t[j]) || t[j] === "'" && isLetter(t[j + 1]))) j++;
-      out.push({ s: i, e: j, w: t.slice(i, j), sep: sepOf(t.slice(gapStart, i)) });
-      gapStart = j;
-      i = j;
-    } else if (c === "&" || c === "+") {
-      out.push({ s: i, e: i + 1, w: "&", sep: sepOf(t.slice(gapStart, i)) });
-      gapStart = i + 1;
-      i += 1;
-    } else i += 1;
-  }
-  return out;
-}
-var hasSpecific = (text3) => text3 !== "" && [...scan(text3).keys()].some((id6) => !(id6 in GENERIC_MEMBERS));
-function headOf2(toks, idx) {
-  const w = toks[idx].w;
-  const prev = toks[idx - 1]?.w;
-  const next = toks[idx + 1]?.w;
-  const en = EN_HEADS.get(w);
-  if (en) {
-    if ((w === "sugar" || w === "sugars") && next !== void 0 && SUGAR_PLANTS.has(next))
-      return null;
-    if (w === "honey" && (next === "melon" || next === "melons")) return null;
-    return en;
-  }
-  const pair = EN_PAIRS[w];
-  if (pair && prev !== void 0 && pair.words.has(prev))
-    return { cls: pair.cls, back: 1, conj: false, forward: false, generic: true };
-  if (DE_EXACT.has(w))
-    return { cls: "refined", back: 0, conj: false, forward: false, generic: false };
-  if (w === "kokoswasser")
-    return { cls: "juice", back: 0, conj: false, forward: false, generic: false };
-  if (DE_MOST.test(w))
-    return { cls: "juice", back: 3, conj: true, forward: false, generic: w === "most" };
-  if (/schweine?$/.test(w)) return null;
-  if (/[^f]frei$/.test(w))
-    return { cls: "refined", back: 0, conj: false, forward: false, generic: false };
-  for (const d of DE_HEADS) {
-    const m = d.re.exec(w);
-    if (!m) continue;
-    const prefix = w.slice(0, w.length - m[0].length);
-    return {
-      cls: d.cls,
-      back: d.back,
-      conj: d.conj === true,
-      forward: d.cls === "flavour",
-      // „Käsegeschmack“ nennt seine Sorte selbst; „Fruchtsaft“ meint das Wort davor („Apfel Fruchtsaft“)
-      generic: prefix === "" || d.cls !== "flavour" && !hasSpecific(prefix)
-    };
-  }
-  if (/geschmack|aroma|flavo/.test(w))
-    return { cls: "flavour", back: 0, conj: false, forward: false, generic: false };
-  return null;
-}
-function maskRefined(t, juices) {
-  const toks = tokenize2(t);
-  const masked = /* @__PURE__ */ new Set();
-  const forward = (from, max, loose, colonAt = -1) => {
-    let n3 = 0;
-    for (let k = from; k < toks.length && n3 < max; k++) {
-      const link = toks[k].sep;
-      const ok = link === "space" || link === "hyphen" || loose && link === "slash" || (link === "colon" || link === "comma") && k === colonAt;
-      if (!ok) break;
-      const w = toks[k].w;
-      if (STOP6.has(w)) break;
-      if (CONJ.has(w)) continue;
-      masked.add(k);
-      n3 += 1;
-    }
-  };
-  for (let idx = 0; idx < toks.length; idx++) {
-    if (NEG.has(toks[idx].w)) {
-      forward(idx + 1, 3, false);
-      continue;
-    }
-    const h = headOf2(toks, idx);
-    if (!h || h.cls === "juice" && !juices) continue;
-    masked.add(idx);
-    let first = idx;
-    const last = toks[idx + 1]?.sep !== "hyphen";
-    while (last && first > 0 && toks[first].sep === "hyphen") {
-      first -= 1;
-      masked.add(first);
-    }
-    const next = toks[idx + 1];
-    const from = next !== void 0 && next.sep === "space" && FROM.has(next.w);
-    if (from) forward(idx + 2, 5, true);
-    if (!h.generic || first < idx) continue;
-    const back = [];
-    let conjAt = -1;
-    let atStart = true;
-    let counted = 0;
-    for (let k = first - 1; k >= 0 && back.length < 8; k--) {
-      const link = toks[k + 1].sep;
-      if (link !== "space" && link !== "hyphen" && link !== "slash") break;
-      const w = toks[k].w;
-      if (STOP6.has(w) || link !== "slash" && counted >= h.back) {
-        atStart = false;
-        break;
-      }
-      if (CONJ.has(w)) {
-        if (!h.conj) break;
-        if (conjAt < 0) conjAt = back.length;
-        continue;
-      }
-      back.push(k);
-      if (link !== "slash") counted += 1;
-    }
-    if (!atStart && conjAt >= 0) back.length = conjAt;
-    for (const k of back) masked.add(k);
-    const drink2 = h.conj && back.length === 0;
-    if (from || !h.forward && !drink2) continue;
-    if (hasSpecific(back.map((k) => toks[k].w).join(" "))) continue;
-    forward(idx + 1, h.forward ? 3 : 2, false, idx + 1);
-  }
-  if (masked.size === 0) return t;
-  let out = t;
-  for (const idx of masked) {
-    const tok = toks[idx];
-    out = out.slice(0, tok.s) + MASK.repeat(tok.e - tok.s) + out.slice(tok.e);
-  }
-  return out;
-}
-function prepare2(text3, juices) {
-  let t = lower2(text3).replace(MEAT_NUT, (_m, before) => before + MASK.repeat(4)).replace(
-    /paprika, (?=edelsüß|rosenscharf|geräuchert|gemahlen|scharf|süß|delikatess)/g,
-    "paprika  "
-  );
-  if (SWEET_TRUFFLE.test(t)) t = t.replace(/trüffel/g, MASK.repeat(7));
-  for (const re of FRIENDS) t = t.replace(re, (m) => MASK.repeat(m.length));
-  return squash(maskRefined(t, juices));
-}
-function matchPlants(text3) {
-  const found = scan(prepare2(text3, true));
-  dropGenerics(found);
-  return [...found.values()];
-}
-var INGREDIENTS_HELP = "So legst du die Zutaten an: eine eigene Zeile, die mit \u201EZutaten:\u201C beginnt. Die Zutaten durch Komma trennen und die Liste mit einem Punkt abschlie\xDFen. Prozente und Klammern sind erlaubt, z. B. \u201EZutaten: 93 % Wei\xDFkraut, 3 % Gurken, Gew\xFCrze (Senfsaat, Dill), Salz.\u201C Die ganze Liste steht in einer Zeile \u2013 ein Zeilenumbruch oder ein Punkt mit Leerzeichen beendet sie. G\xE4ngige Abk\xFCrzungen (\u201Eu.\u201C, \u201Eca.\u201C, \u201Ebzw.\u201C, \u201Ez. B.\u201C) beenden sie nicht; andere Abk\xFCrzungen mit Punkt besser ausschreiben. Alles andere (z. B. \u201EAbtropfgewicht 345 g\u201C) in eine neue Zeile. Aus der Liste erkennt JSP OS die Pflanzen f\xFCrs Mikrobiom (Health \u2192 Mikrobiom); bei Gew\xFCrzen z\xE4hlt nur die Liste.";
-function ingredientsOf(notes) {
-  const text3 = notes ?? "";
-  const re = /zutaten[^:\n]{0,80}:\s*([^\n]+)/gi;
-  let m;
-  while ((m = re.exec(text3)) !== null) {
-    if (/\b(laut|aus den|aus der|in den|nach)\s*$/i.test(
-      text3.slice(Math.max(0, m.index - 12), m.index)
-    )) {
-      re.lastIndex = m.index + 7;
-      continue;
-    }
-    const list3 = listEnd(m[1] ?? "").trim();
-    return list3 === "" ? null : list3;
-  }
-  return null;
-}
-var LIST_ABBREVIATIONS = /* @__PURE__ */ new Set([
-  "u",
-  "bzw",
-  "ca",
-  "evtl",
-  "ggf",
-  "ggfs",
-  "inkl",
-  "mind",
-  "max",
-  "min",
-  "getr",
-  "gem",
-  "gemahl",
-  "geh",
-  "bspw",
-  "usw",
-  "vgl",
-  "nr",
-  "z",
-  "b",
-  "o",
-  "v",
-  "d",
-  "h",
-  "zb"
-]);
-function listEnd(text3) {
-  const re = /\.(\s|$)/g;
-  let m;
-  while ((m = re.exec(text3)) !== null) {
-    const word = /([A-Za-zÄÖÜäöüß]+)$/.exec(text3.slice(0, m.index))?.[1] ?? "";
-    if (m[1] !== "" && LIST_ABBREVIATIONS.has(word.toLowerCase())) continue;
-    return text3.slice(0, m.index);
-  }
-  return text3;
-}
-var hasAny2 = (text3, words3) => words3.some((w) => text3.includes(w));
-var TEA = new RegExp(`tee(?![${L}])|(^|[^${L}])(teas?|infusion|aufguss)(?![${L}])`);
-var SUPPLEMENT = new RegExp(
-  `whey|casein|kasein|isolat|(^|[^${L}])(eaa|bcaa)(?![${L}])|creatin|kreatin|gainer|booster|pre[- ]?workout|kollagen|collagen|eiwei\xDFpulver|proteinpulver|protein powder|eiwei\xDFshake|proteinshake|protein shake|mahlzeitenersatz|meal replacement|elektrolyt|electrolyte|isoton|flavou?r ?drops|geschmackspulver|aromapulver|flavou?r powder|zerup|protein ?\\d\\d|100 ?% [${L} ]{0,20}protein`
-);
-var VARIANT_REAL = new RegExp(
-  `m\xFCsli|muesli|granola|nuss|nuts|(^|[^${L}])nut(?![${L}])|veggie|gem\xFCse|frucht|fr\xFCchte|(^|[^${L}])fruits?(?![${L}])|obst|smoothie|(^|[^${L}])bowl|salat|salad|suppe|soup|eintopf|gericht|tee(?![${L}])|(^|[^${L}])teas?(?![${L}])|gew\xFCrz|kr\xE4uter`
-);
-var VARIANT_FLAVOUR = new RegExp(
-  `protein|eiwei\xDF|riegel|(^|[^${L}])bars?(?![${L}])|pulver|powder|shake|drink|sirup|syrup|drops|sauce|dressing|topping|creme|cream|aufstrich|spread`
-);
-var SHOP_NOTES = /^\s*(angaben|nährwerte|werte)\b[^.;]{0,40}\blaut\b/i;
-function plantName(food) {
-  const dash = /\s[–—-]\s/.exec(food.name);
-  if (!dash || (food.brand ?? "").trim() === "") return food.name;
-  const head3 = lower2(food.name.slice(0, dash.index));
-  if (/^\s*(nr\.?|no\.?)?\s*\d+\s*$/.test(head3)) return food.name;
-  const flavour = VARIANT_FLAVOUR.test(head3);
-  const shop = SHOP_NOTES.test(food.notes ?? "");
-  const variant = shop ? !(VARIANT_REAL.test(head3) && !flavour) : flavour;
-  return variant ? food.name.slice(0, dash.index) : food.name;
-}
-function analyzeFood(food, spicePoint = DEFAULT_SPICE_POINT) {
-  const name = norm9(food.name);
-  const category = (food.category ?? "").toLocaleLowerCase("de-DE").replace(/\s+/g, " ").trim();
-  const brands = (food.brand ?? "").toLocaleLowerCase("de-DE").split(",").map((b) => b.trim()).filter((b) => b !== "");
-  const ingredients = ingredientsOf(food.notes);
-  const all = `${name} ${norm9(ingredients ?? "")}`;
-  const alcohol = isAlcohol(food.name) && !SPICE_CATEGORIES.has(category);
-  const main = name.split(/ (?:mit|in|im|auf|with) /)[0] ?? name;
-  const nameUpf = !SPICE_CATEGORIES.has(category) && (hasAny2(main, UPF_WORDS) || UPF_EXACT.test(main) || UPF_SAUSAGE_COLA.test(main));
-  const upf = UPF_CATEGORIES.has(category) || nameUpf || brands.some((b) => CANDY_BRANDS.has(b));
-  const noPlants = NO_PLANT_CATEGORIES.has(category) || alcohol || upf;
-  const spiceFood = SPICE_CATEGORIES.has(category) || TEA.test(name);
-  const named = plantName(food);
-  const supplement = SUPPLEMENT.test(lower2(food.name));
-  const chocolate = brands.some((b) => CHOCOLATE_BRANDS.has(b));
-  const listOnly = SPICE_CATEGORIES.has(category) && ingredients !== null;
-  const found = /* @__PURE__ */ new Map();
-  if (!noPlants) {
-    for (const p of scan(prepare2(named, true), ingredients === null).values())
-      if ((!supplement || p.group === "grain") && (!chocolate || p.group === "nut") && (!listOnly || p.group === "herb"))
-        found.set(p.id, p);
-    if (ingredients) for (const p of scan(prepare2(ingredients, true)).values()) found.set(p.id, p);
-    const spicePaprika = PLANT_BY_ID.get("paprikaspice");
-    if (SPICE_CATEGORIES.has(category) && found.has("pepper") && spicePaprika && all.includes("paprika")) {
-      found.delete("pepper");
-      found.set(spicePaprika.id, spicePaprika);
-    }
-    dropGenerics(found);
-  }
-  const plants = [...found.values()].map((plant) => ({
-    plant,
-    weight: spiceFood || plant.group === "herb" ? spicePoint : 1
-  }));
-  const juicy = alcohol || upf || supplement || chocolate || listOnly ? [] : [...scan(prepare2(named, false)).keys()];
-  return {
-    plants,
-    fermented: hasAny2(all.replace(/annatto/g, ""), FERMENTED) && !/geschmack|gummi|bonbon|drops|chips/.test(name),
-    prebiotic: [...found.keys()].some((id6) => PREBIOTIC_PLANTS.has(id6)) || hasAny2(all, PREBIOTIC_WORDS),
-    polyphenol: [...found.keys(), ...juicy].some((id6) => POLYPHENOL_PLANTS.has(id6)) || hasAny2(all, POLYPHENOL_WORDS),
-    upf,
-    alcohol
-  };
-}
-var pushOnce = (list3, v) => {
-  if (!list3.includes(v)) list3.push(v);
-};
-function analyzeDay(day2, spicePoint = DEFAULT_SPICE_POINT, cache = /* @__PURE__ */ new Map()) {
-  const out = {
-    date: day2.date,
-    plants: /* @__PURE__ */ new Map(),
-    fiberG: 0,
-    hasFood: false,
-    fermented: [],
-    prebiotic: [],
-    polyphenol: [],
-    upf: [],
-    alcohol: (day2.alcoholG ?? 0) > 0
-  };
-  for (const it of day2.items) {
-    if (!(it.amount > 0)) continue;
-    out.hasFood = true;
-    out.fiberG += it.fiberG ?? 0;
-    const key = `${it.food.name}${it.food.category ?? ""}${it.food.notes ?? ""}`;
-    let g2 = cache.get(key);
-    if (!g2) {
-      g2 = analyzeFood(it.food, spicePoint);
-      cache.set(key, g2);
-    }
-    for (const fp of g2.plants) {
-      const old = out.plants.get(fp.plant.id);
-      if (!old || old.weight < fp.weight) out.plants.set(fp.plant.id, fp);
-    }
-    const label = it.food.name;
-    if (g2.fermented) pushOnce(out.fermented, label);
-    if (g2.prebiotic) pushOnce(out.prebiotic, label);
-    if (g2.polyphenol) pushOnce(out.polyphenol, label);
-    if (g2.upf) pushOnce(out.upf, label);
-    if (g2.alcohol) out.alcohol = true;
-  }
-  return out;
-}
-var addDays7 = (iso3, n3) => {
-  const d = /* @__PURE__ */ new Date(`${iso3}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + n3);
-  return d.toISOString().slice(0, 10);
-};
-var BRISTOL = [
-  { type: 1, label: "Harte Kl\xFCmpchen", hint: "einzelne, harte K\xFCgelchen \u2013 Verstopfung" },
-  { type: 2, label: "Wurst, klumpig", hint: "wurstf\xF6rmig, aber klumpig \u2013 eher Verstopfung" },
-  { type: 3, label: "Wurst mit Rissen", hint: "normal" },
-  { type: 4, label: "Glatt und weich", hint: "normal \u2013 ideal" },
-  { type: 5, label: "Weiche St\xFCcke", hint: "normal bis weich" },
-  { type: 6, label: "Breiig", hint: "flockig, breiig \u2013 eher Durchfall" },
-  { type: 7, label: "Fl\xFCssig", hint: "w\xE4ssrig \u2013 Durchfall" }
-];
-var BLOATING_LABELS = ["keine", "leicht", "mittel", "stark"];
-function goodDigestion(e) {
-  const formOk = e.bristol === null || e.bristol >= 3 && e.bristol <= 5;
-  const bloatOk = e.bloating === null || e.bloating <= 1;
-  return formOk && bloatOk && !e.pain;
-}
-function gutInputErrors(i) {
-  const errors = {};
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(i.date)) errors.date = "Bitte ein Datum w\xE4hlen.";
-  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(i.time))
-    errors.time = "Bitte eine Uhrzeit (hh:mm) angeben.";
-  if (i.bristol !== null && !(Number.isInteger(i.bristol) && i.bristol >= 1 && i.bristol <= 7))
-    errors.bristol = "Bristol-Typ 1 bis 7.";
-  if (i.bloating !== null && !(Number.isInteger(i.bloating) && i.bloating >= 0 && i.bloating <= 3))
-    errors.bloating = "Bl\xE4hungen 0 bis 3.";
-  if ((i.notes ?? "").length > 2e3) errors.notes = "H\xF6chstens 2000 Zeichen.";
-  if ((i.lab ?? "").length > 100) errors.lab = "H\xF6chstens 100 Zeichen.";
-  if (i.kind === "digestion" && i.bristol === null && i.bloating === null && !i.pain && !i.urgency && !i.incomplete && !i.antibiotics && !(i.notes ?? "").trim())
-    errors.bristol = "Bitte mindestens Stuhlform, Bl\xE4hungen, eine Beschwerde oder eine Notiz angeben.";
-  return errors;
-}
-var fmt6 = (n3, d = 0) => n3.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
-var pointsText = (n3) => n3.toLocaleString("de-DE", { maximumFractionDigits: 2 });
-function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT) {
-  const from = addDays7(date, -(WINDOW_DAYS - 1));
-  const lookFrom = addDays7(from, -NEW_LOOKBACK_DAYS);
-  const cache = /* @__PURE__ */ new Map();
-  const analyzed = days3.filter((d) => d.date >= lookFrom && d.date <= date).map((d) => analyzeDay(d, spicePoint, cache));
-  const week = analyzed.filter((d) => d.date >= from);
-  const before = new Set(
-    analyzed.filter((d) => d.date < from).flatMap((d) => [...d.plants.keys()])
-  );
-  const byPlant = /* @__PURE__ */ new Map();
-  for (const d of week)
-    for (const fp of d.plants.values()) {
-      const wp = byPlant.get(fp.plant.id);
-      if (wp) {
-        wp.days += 1;
-        wp.weight = Math.max(wp.weight, fp.weight);
-      } else
-        byPlant.set(fp.plant.id, {
-          plant: fp.plant,
-          weight: fp.weight,
-          days: 1,
-          isNew: !before.has(fp.plant.id)
-        });
-    }
-  const order = (a2, b) => b.days - a2.days || a2.plant.name.localeCompare(b.plant.name, "de");
-  const plants = [...byPlant.values()].sort(order);
-  const plantPoints = plants.reduce((a2, p) => a2 + p.weight, 0);
-  const groups = PLANT_GROUPS.map((group) => ({
-    group,
-    label: PLANT_GROUP_LABELS[group],
-    plants: plants.filter((p) => p.plant.group === group)
-  }));
-  const groupsHit = groups.filter((g2) => g2.plants.length > 0).length;
-  const fed = week.filter((d) => d.hasFood);
-  const fiberAvgG = fed.length ? fed.reduce((a2, d) => a2 + d.fiberG, 0) / fed.length : null;
-  const count2 = (f) => week.filter(f).length;
-  const fermentedDays = count2((d) => d.fermented.length > 0);
-  const prebioticDays = count2((d) => d.prebiotic.length > 0);
-  const polyphenolDays = count2((d) => d.polyphenol.length > 0);
-  const regularDays = count2((d) => d.plants.size >= REGULAR_MIN_PLANTS);
-  const alcoholDays = count2((d) => d.alcohol);
-  const upfDays = count2((d) => d.upf.length > 0);
-  const hadBefore = analyzed.some((d) => d.date < from && d.hasFood);
-  const newPlants = hadBefore ? plants.filter((p) => p.isNew) : [];
-  if (!hadBefore) for (const p of plants) p.isNew = false;
-  const dig = entries.filter(
-    (e) => e.kind === "digestion" && e.date >= from && e.date <= date && (e.bristol !== null || e.bloating !== null || e.pain)
-  );
-  const digestion = dig.length ? { entries: dig.length, good: dig.filter(goodDigestion).length } : null;
-  const abFrom = addDays7(date, -(ANTIBIOTICS_HINT_DAYS - 1));
-  const antibiotics = entries.some((e) => e.antibiotics && e.date >= abFrom && e.date <= date);
-  const clamp2 = (x) => Math.max(0, Math.min(1, x));
-  const part = (key, label, max, share2, value3, target) => ({
-    key,
-    label,
-    max,
-    share: clamp2(share2),
-    points: max * clamp2(share2),
-    value: value3,
-    target
-  });
-  const parts2 = [
-    part(
-      "variety",
-      "Pflanzenvielfalt",
-      25,
-      plantPoints / PLANT_TARGET,
-      `${pointsText(plantPoints)} Punkte`,
-      `${PLANT_TARGET} Pflanzenpunkte`
-    ),
-    part(
-      "breadth",
-      "Breite \xFCber 6 Gruppen",
-      10,
-      groupsHit / PLANT_GROUPS.length,
-      `${groupsHit} von 6`,
-      "jede Gruppe 1\xD7"
-    ),
-    part(
-      "fiber",
-      "Ballaststoffe",
-      20,
-      fiberAvgG === null ? 0 : fiberAvgG / FIBER_TARGET_G,
-      fiberAvgG === null ? "keine Eintr\xE4ge" : `\xD8 ${fmt6(fiberAvgG)} g/Tag`,
-      `\xD8 ${FIBER_TARGET_G} g/Tag`
-    ),
-    part(
-      "fermented",
-      "Fermentiert",
-      10,
-      fermentedDays / FLAG_DAYS_TARGET,
-      `${fermentedDays} von 7 Tagen`,
-      `an ${FLAG_DAYS_TARGET} Tagen`
-    ),
-    part(
-      "prebiotic",
-      "Pr\xE4biotika",
-      10,
-      prebioticDays / FLAG_DAYS_TARGET,
-      `${prebioticDays} von 7 Tagen`,
-      `an ${FLAG_DAYS_TARGET} Tagen`
-    ),
-    part(
-      "polyphenol",
-      "Polyphenole",
-      10,
-      polyphenolDays / FLAG_DAYS_TARGET,
-      `${polyphenolDays} von 7 Tagen`,
-      `an ${FLAG_DAYS_TARGET} Tagen`
-    ),
-    part(
-      "new",
-      "Neue Pflanzen",
-      5,
-      newPlants.length / NEW_TARGET,
-      `${newPlants.length} neu`,
-      `${NEW_TARGET} neue/Woche`
-    ),
-    part(
-      "regular",
-      "Regelm\xE4\xDFigkeit",
-      5,
-      regularDays / WINDOW_DAYS,
-      `${regularDays} von 7 Tagen`,
-      `7 Tage mit \u2265 ${REGULAR_MIN_PLANTS} Pflanzen`
-    ),
-    part(
-      "digestion",
-      "Verdauung",
-      5,
-      digestion ? digestion.good / digestion.entries : 0,
-      digestion ? `${digestion.good} von ${digestion.entries} gut` : "kein Tagebuch",
-      "Bristol 3\u20135, wenig Bl\xE4hungen"
-    )
-  ];
-  const digestionCounted = digestion !== null;
-  const raw = parts2.reduce(
-    (a2, p) => a2 + (p.key === "digestion" && !digestionCounted ? 0 : p.points),
-    0
-  );
-  const base = digestionCounted ? raw : raw * 100 / 95;
-  const penalty = Math.min(5, alcoholDays) + Math.min(5, upfDays);
-  const score2 = Math.round(Math.max(0, Math.min(100, base - penalty)));
-  const seen = /* @__PURE__ */ new Set([...before, ...byPlant.keys()]);
-  const byFew = [...groups].sort((a2, b) => a2.plants.length - b.plants.length);
-  const suggestions = [];
-  for (let round20 = 0; round20 < 3 && suggestions.length < 6; round20++)
-    for (const g2 of byFew) {
-      const next = SUGGESTIONS[g2.group].map((id6) => PLANT_BY_ID.get(id6)).filter((p) => !!p && !seen.has(p.id) && !suggestions.includes(p))[0];
-      if (next && suggestions.length < 6) suggestions.push(next);
-    }
-  const tips2 = [];
-  if (fermentedDays < FLAG_DAYS_TARGET) tips2.push("Kefir", "Sauerkraut");
-  if (polyphenolDays < FLAG_DAYS_TARGET) tips2.push("Kakao (\u2265 85 %)");
-  if (prebioticDays < FLAG_DAYS_TARGET) tips2.push("Haferflocken");
-  const last = week.find((d) => d.date === date);
-  return {
-    from,
-    to: date,
-    score: score2,
-    digestionCounted,
-    parts: parts2,
-    penalty,
-    plantPoints,
-    plants,
-    groups,
-    fiberAvgG,
-    daysWithFood: fed.length,
-    fermentedDays,
-    prebioticDays,
-    polyphenolDays,
-    newPlants,
-    regularDays,
-    digestion,
-    alcoholDays,
-    upfDays,
-    antibiotics,
-    suggestions,
-    tips: tips2,
-    today: todayOf(analyzed, date, last)
-  };
-}
-function todayOf(analyzed, date, last) {
-  const earlier = analyzed.filter((d) => d.date < date);
-  const seen = new Set(earlier.flatMap((d) => [...d.plants.keys()]));
-  const hadEarlier = earlier.some((d) => d.hasFood);
-  const plants = [...last?.plants.values() ?? []].map((fp) => ({
-    plant: fp.plant,
-    weight: fp.weight,
-    isNew: hadEarlier && !seen.has(fp.plant.id)
-  })).sort((a2, b) => b.weight - a2.weight || a2.plant.name.localeCompare(b.plant.name, "de"));
-  return {
-    date,
-    plants: plants.length,
-    points: plants.reduce((a2, p) => a2 + p.weight, 0),
-    fiberG: last?.fiberG ?? 0,
-    hasFood: last?.hasFood ?? false,
-    groups: PLANT_GROUPS.map((group) => ({
-      group,
-      label: PLANT_GROUP_LABELS[group],
-      plants: plants.filter((p) => p.plant.group === group)
-    })),
-    fermented: last?.fermented ?? [],
-    prebiotic: last?.prebiotic ?? [],
-    polyphenol: last?.polyphenol ?? []
-  };
-}
-function gutMonth(days3, month, today, spicePoint = DEFAULT_SPICE_POINT) {
-  const cache = /* @__PURE__ */ new Map();
-  const first = `${month}-01`;
-  const wd = ((/* @__PURE__ */ new Date(`${first}T12:00:00Z`)).getUTCDay() + 6) % 7;
-  let cur = addDays7(first, -wd);
-  const byDate3 = new Map(days3.map((d) => [d.date, d]));
-  const weeks = [];
-  const all = /* @__PURE__ */ new Set();
-  let best = null;
-  while (cur.slice(0, 7) <= month) {
-    const week = [];
-    for (let i = 0; i < 7; i++) {
-      const inMonth = cur.slice(0, 7) === month;
-      const src3 = byDate3.get(cur);
-      const a2 = src3 && inMonth && cur <= today ? analyzeDay(src3, spicePoint, cache) : null;
-      const day2 = {
-        date: cur,
-        plants: a2?.plants.size ?? 0,
-        points: a2 ? [...a2.plants.values()].reduce((s, p) => s + p.weight, 0) : 0,
-        hasFood: a2?.hasFood ?? false,
-        inMonth
-      };
-      if (a2) for (const id6 of a2.plants.keys()) all.add(id6);
-      if (day2.inMonth && (!best || day2.plants > best.plants)) best = day2.plants > 0 ? day2 : best;
-      week.push(day2);
-      cur = addDays7(cur, 1);
-    }
-    weeks.push(week);
-  }
-  return { weeks, distinct: all.size, best };
-}
-function heatLevel(plants) {
-  if (plants <= 0) return 0;
-  if (plants < 4) return 1;
-  if (plants < 8) return 2;
-  if (plants < 12) return 3;
-  return 4;
-}
-function scoreTone(score2) {
-  return score2 >= 70 ? "good" : score2 >= 40 ? "mid" : "low";
-}
-function bristolIcon(type) {
-  const shapes = {
-    1: '<circle cx="7" cy="12" r="3"/><circle cx="15" cy="9" r="3"/><circle cx="23" cy="13" r="3"/><circle cx="31" cy="10" r="3"/>',
-    2: '<circle cx="9" cy="12" r="5"/><circle cx="16" cy="11" r="5.5"/><circle cx="23" cy="12" r="5"/><circle cx="30" cy="11.5" r="4.5"/>',
-    3: '<rect x="4" y="7" width="30" height="10" rx="5"/><path d="M12 7v4M19 17v-4M26 7v4" stroke="var(--c-surface)" stroke-width="1.4"/>',
-    4: '<rect x="3" y="8" width="32" height="8" rx="4"/>',
-    5: '<ellipse cx="9" cy="12" rx="5" ry="3.5"/><ellipse cx="20" cy="10" rx="5" ry="3.5"/><ellipse cx="30" cy="13" rx="5" ry="3.5"/>',
-    6: '<path d="M4 14c2-5 6-6 9-4 2-4 7-4 9-1 3-3 8-2 9 2 2 2 1 5-2 5H7c-3 0-4-1-3-2z"/>',
-    7: '<path d="M3 15c4-3 8 3 12 0s8 3 12 0 6 2 8 1v3H3z"/>'
-  };
-  return `<svg viewBox="0 0 38 22" width="38" height="22" fill="currentColor" aria-hidden="true">${shapes[type] ?? ""}</svg>`;
-}
-var TRIGGER_MIN_DAYS = 4;
-var TRIGGER_NOTABLE_PP = 20;
-var TRIGGER_METHOD = "Je Tag mit Eintrag im Verdauungstagebuch: Beschwerden (Bl\xE4hungen ab mittel, Schmerz, Drang oder Stuhlform 1\u20132 bzw. 6\u20137) gegen das Essen des Vortags. Verglichen wird der Anteil der Tage mit Beschwerden nach Tagen mit dem Merkmal gegen Tage ohne \u2013 je Gruppe mindestens 4 Tage, auff\xE4llig ab 20 Prozentpunkten. Beobachtung, keine Ursache.";
-function isComplaint(e) {
-  if (e.kind !== "digestion") return false;
-  return (e.bloating ?? 0) >= 2 || e.pain || e.urgency || e.bristol !== null && (e.bristol <= 2 || e.bristol >= 6);
-}
-function gutTriggers(days3, entries, spicePoint = DEFAULT_SPICE_POINT) {
-  const cache = /* @__PURE__ */ new Map();
-  const byDate3 = new Map(days3.map((d) => [d.date, analyzeDay(d, spicePoint, cache)]));
-  const foodsOf = new Map(
-    days3.map((d) => [d.date, new Set(d.items.filter((i) => i.amount > 0).map((i) => i.food.name))])
-  );
-  const logged = /* @__PURE__ */ new Map();
-  for (const e of entries) {
-    if (e.kind !== "digestion") continue;
-    logged.set(e.date, (logged.get(e.date) ?? false) || isComplaint(e));
-  }
-  const obs = [];
-  for (const [date, complaint] of logged) {
-    const prevDate = addDays7(date, -1);
-    const prev = byDate3.get(prevDate);
-    if (!prev?.hasFood) continue;
-    obs.push({ complaint, prev, foods: foodsOf.get(prevDate) ?? /* @__PURE__ */ new Set() });
-  }
-  const row2 = (key, label, has3) => {
-    const w = obs.filter(has3);
-    const wo = obs.filter((o) => !has3(o));
-    const wc = w.filter((o) => o.complaint).length;
-    const woc = wo.filter((o) => o.complaint).length;
-    const withPct = w.length ? wc / w.length * 100 : 0;
-    const withoutPct = wo.length ? woc / wo.length * 100 : 0;
-    const enough = w.length >= TRIGGER_MIN_DAYS && wo.length >= TRIGGER_MIN_DAYS;
-    return {
-      key,
-      label,
-      withDays: w.length,
-      withComplaints: wc,
-      withoutDays: wo.length,
-      withoutComplaints: woc,
-      withPct,
-      withoutPct,
-      notable: enough && withPct - withoutPct >= TRIGGER_NOTABLE_PP,
-      enough
-    };
-  };
-  const strip = (r2) => ({
-    key: r2.key,
-    label: r2.label,
-    withDays: r2.withDays,
-    withComplaints: r2.withComplaints,
-    withoutDays: r2.withoutDays,
-    withoutComplaints: r2.withoutComplaints,
-    withPct: r2.withPct,
-    withoutPct: r2.withoutPct,
-    notable: r2.notable
-  });
-  const factors = [
-    row2("alcohol", "Alkohol am Vortag", (o) => o.prev.alcohol),
-    row2("upf", "Stark Verarbeitetes am Vortag", (o) => o.prev.upf.length > 0),
-    row2("fiber-low", "Ballaststoffe unter 15 g", (o) => o.prev.fiberG < 15),
-    row2("fiber-high", "Ballaststoffe ab 30 g", (o) => o.prev.fiberG >= 30),
-    row2("fermented", "Fermentiertes am Vortag", (o) => o.prev.fermented.length > 0)
-  ].filter((r2) => r2.enough).map(strip);
-  const counts = /* @__PURE__ */ new Map();
-  for (const o of obs) for (const f of o.foods) counts.set(f, (counts.get(f) ?? 0) + 1);
-  const foods = [...counts].filter(([, n3]) => n3 >= TRIGGER_MIN_DAYS).map(([name]) => row2(`food:${name}`, name, (o) => o.foods.has(name))).filter((r2) => r2.enough && r2.withPct > r2.withoutPct).sort((a2, b) => b.withPct - b.withoutPct - (a2.withPct - a2.withoutPct)).slice(0, 5).map(strip);
-  return {
-    days: obs.length,
-    complaintDays: obs.filter((o) => o.complaint).length,
-    factors,
-    foods
-  };
-}
-var GUT_PART_INFO = {
-  variety: `Wie viele verschiedene Pflanzen du in 7 Tagen gegessen hast (Gem\xFCse, Obst, Getreide, H\xFClsenfr\xFCchte, N\xFCsse und Samen, Kr\xE4uter und Gew\xFCrze). Jede Pflanze f\xFCttert andere Darmbakterien \u2013 Ziel sind ${PLANT_TARGET} Pflanzenpunkte pro Woche.`,
-  breadth: "Ob alle sechs Pflanzengruppen mindestens einmal in der Woche vorkommen. Breite schl\xE4gt Menge: Jede Gruppe liefert andere Fasern und Pflanzenstoffe.",
-  fiber: `Ballaststoffe im Schnitt der letzten 7 Tage aus deinem Tagebuch. Sie sind das Hauptfutter der Darmbakterien, die daraus kurzkettige Fetts\xE4uren f\xFCr die Darmwand bilden. Ziel: \xD8 ${FIBER_TARGET_G} g pro Tag.`,
-  fermented: `An wie vielen Tagen du fermentierte Lebensmittel gegessen hast (z. B. Joghurt, Kefir, Sauerkraut, Kimchi). Sie bringen lebende Kulturen mit. Ziel: an ${FLAG_DAYS_TARGET} von 7 Tagen.`,
-  prebiotic: `An wie vielen Tagen pr\xE4biotische Lebensmittel dabei waren (z. B. Zwiebel, Lauch, Knoblauch, Chicor\xE9e, Haferflocken, abgek\xFChlte Kartoffeln). Sie f\xFCttern gezielt n\xFCtzliche Bakterien. Ziel: an ${FLAG_DAYS_TARGET} von 7 Tagen.`,
-  polyphenol: `An wie vielen Tagen polyphenolreiche Lebensmittel dabei waren (z. B. Beeren, Kakao, gr\xFCner Tee, Oliven\xF6l, Kr\xE4uter). Darmbakterien verwerten sie und profitieren davon. Ziel: an ${FLAG_DAYS_TARGET} von 7 Tagen.`,
-  new: `Pflanzen, die du in den 4 Wochen davor nicht gegessen hast. Neues bringt neue Bakterienarten ins Spiel. Ziel: ${NEW_TARGET} neue Pflanzen pro Woche.`,
-  regular: `An wie vielen der 7 Tage du mindestens ${REGULAR_MIN_PLANTS} verschiedene Pflanzen gegessen hast. Gleichm\xE4\xDFig jeden Tag wirkt besser als viel an einem Tag.`,
-  digestion: "Aus dem Verdauungstagebuch: Anteil der Eintr\xE4ge mit Stuhlform Bristol 3\u20135 und wenig Bl\xE4hungen. Ohne Eintr\xE4ge z\xE4hlt der Wert nicht."
-};
-var GUT_MAGAZINE_ID = "darm-mikrobiom";
-
 // src/domain/restShift.ts
 var restShift_exports = {};
 __export(restShift_exports, {
@@ -74694,7 +75052,7 @@ function shiftPlannedFrom(input) {
       (day2.slots ?? []).forEach((slot, i) => {
         const kept = keep.has(`${plan.id}:${day2.id}:${i}`);
         if (slot.weekday === null && slot.date !== null && slot.date >= date && !kept) {
-          slots.push({ ...slot, date: addDays6(slot.date, 1) });
+          slots.push({ ...slot, date: addDays7(slot.date, 1) });
           movedKeys.add(`${day2.id}@${slot.date}`);
           changed = true;
           moved += 1;
@@ -74709,7 +75067,7 @@ function shiftPlannedFrom(input) {
         });
         if (!hits.length) continue;
         skips.push(skipKey(day2.id, slot, date));
-        slots.push({ weekday: null, date: addDays6(date, 1), time: slot.time });
+        slots.push({ weekday: null, date: addDays7(date, 1), time: slot.time });
         movedKeys.add(`${day2.id}@${date}`);
         changed = true;
         moved += 1;
@@ -74725,10 +75083,10 @@ function shiftPlannedFrom(input) {
   for (const [k, v] of Object.entries(input.durations)) {
     if (!movedKeys.has(k)) continue;
     const [dayId, at] = k.split("@");
-    durations[`${dayId}@${addDays6(at ?? date, 1)}`] = v;
+    durations[`${dayId}@${addDays7(at ?? date, 1)}`] = v;
   }
   const plannedRest = [
-    ...new Set(input.plannedRest.map((d) => d > date ? addDays6(d, 1) : d))
+    ...new Set(input.plannedRest.map((d) => d > date ? addDays7(d, 1) : d))
   ].sort();
   return { moved, plans, plannedRest, durations, skips };
 }
@@ -77492,7 +77850,10 @@ var mobility_guide_default = {
       ],
       dose: "2 min",
       sides: "bilateral",
-      id: "d900c646-5767-5b98-b5bb-5a458be7e8a5"
+      id: "d900c646-5767-5b98-b5bb-5a458be7e8a5",
+      aliases: [
+        "Mobilisierung der Brustwirbels\xE4ule 1"
+      ]
     },
     {
       key: "bws-ueberkopf",
@@ -77648,7 +78009,10 @@ var mobility_guide_default = {
       ],
       dose: "2 min",
       sides: "unilateral",
-      id: "a4f9c099-3116-5cf7-b0f4-3f008f6fc77c"
+      id: "a4f9c099-3116-5cf7-b0f4-3f008f6fc77c",
+      aliases: [
+        "Mobilisierung der Rotatorenmanschette"
+      ]
     },
     {
       key: "kapsel-kettlebell",
@@ -78249,7 +78613,10 @@ var mobility_guide_default = {
       dose: "2 min",
       sides: "bilateral",
       caution: "Nicht direkt vor schwerem Training. Nach Operationen nur nach \xE4rztlicher Freigabe; nicht in der Schwangerschaft.",
-      id: "f280f636-3d64-5393-b8da-95b75183e8b9"
+      id: "f280f636-3d64-5393-b8da-95b75183e8b9",
+      aliases: [
+        "Rumpfmobilisierung"
+      ]
     },
     {
       key: "gesaess-ball",
@@ -78319,7 +78686,10 @@ var mobility_guide_default = {
       ],
       dose: "2 min",
       sides: "unilateral",
-      id: "175349a1-d0de-5284-bdc3-010875f90e79"
+      id: "175349a1-d0de-5284-bdc3-010875f90e79",
+      aliases: [
+        "H\xFCft\xF6ffner"
+      ]
     },
     {
       key: "hueft-aussen-kasten",
@@ -78516,7 +78886,10 @@ var mobility_guide_default = {
       ],
       dose: "2 min",
       sides: "unilateral",
-      id: "a50f956d-9dfe-5c2b-a6f6-97f4ae268ee8"
+      id: "a50f956d-9dfe-5c2b-a6f6-97f4ae268ee8",
+      aliases: [
+        "Quadrizepsmobilisierung"
+      ]
     },
     {
       key: "knie-oben-smash",
@@ -78585,7 +78958,10 @@ var mobility_guide_default = {
       dose: "2 min",
       sides: "unilateral",
       caution: "Knie gut polstern. F\xE4ngt es im Knie an zu schmerzen, weiter weg von der Wand beginnen.",
-      id: "9c63ce1c-ad23-514b-b446-03a559f10a3b"
+      id: "9c63ce1c-ad23-514b-b446-03a559f10a3b",
+      aliases: [
+        "Couchdehnung"
+      ]
     },
     {
       key: "rueckwaerts-ballerina",
@@ -78884,6 +79260,450 @@ var mobility_guide_default = {
       dose: "1\u20132 min",
       sides: "unilateral",
       id: "aa2c1c75-8e15-53c5-b7e8-65243d2cd7f7"
+    },
+    {
+      key: "bodensitz-schneider",
+      name: "Schneidersitz am Boden",
+      zone: 6,
+      methods: [
+        "pendel"
+      ],
+      tools: "Boden, optional Kissen",
+      improves: [
+        "Aufstehen vom Boden",
+        "H\xFCfte und unterer R\xFCcken"
+      ],
+      steps: [
+        "Auf den Boden setzen, Beine beugen und kreuzen, Fersen unter die Unterschenkel.",
+        "Oberk\xF6rper aufrecht oder leicht nach vorne, bei Bedarf ein Kissen unter das Ges\xE4\xDF.",
+        "Ab und zu das vordere Bein wechseln und ruhig durch die Nase atmen."
+      ],
+      dose: "5\u201310 min, \xFCber den Tag 30 min Bodensitzen",
+      sides: "bilateral",
+      caution: "Bei Knieschmerz ein Kissen unter das Ges\xE4\xDF legen oder in den Langsitz wechseln.",
+      id: "ae7eedf9-a9b9-5bb4-9b4c-dfa3d8757470",
+      aliases: [
+        "Schneidersitz"
+      ]
+    },
+    {
+      key: "bodensitz-9090",
+      name: "90/90-Sitz",
+      zone: 6,
+      methods: [
+        "pendel",
+        "contract-relax"
+      ],
+      tools: "Boden",
+      improves: [
+        "H\xFCft-Innen- und Au\xDFendrehung",
+        "Aufstehen vom Boden"
+      ],
+      steps: [
+        "Sitzen, vorderes Bein im rechten Winkel vor dem K\xF6rper ablegen, Knie zeigt zur Seite.",
+        "Hinteres Bein ebenfalls im rechten Winkel nach hinten ablegen, Gewicht leicht auf die vordere Ges\xE4\xDFseite.",
+        "Aufrecht sitzen, atmen, nach einigen Minuten die Seite wechseln."
+      ],
+      dose: "2\u20135 min je Seite",
+      sides: "unilateral",
+      caution: "Nicht in einen stechenden Knieschmerz hineinsitzen; H\xE4nde hinter dem K\xF6rper abst\xFCtzen.",
+      id: "a649dd55-d606-519d-89ca-1355d6ec7918",
+      aliases: [
+        "90/90-Sitz (Z-Sitz)"
+      ]
+    },
+    {
+      key: "bodensitz-lang",
+      name: "Langsitz am Boden",
+      zone: 9,
+      methods: [
+        "pendel"
+      ],
+      tools: "Boden, optional Wand im R\xFCcken",
+      improves: [
+        "Beinbeuger und Waden",
+        "Vorbeugen"
+      ],
+      steps: [
+        "Mit gestreckten Beinen auf den Boden setzen.",
+        "Oberk\xF6rper aufrecht oder leicht nach vorne, bei Bedarf an eine Wand lehnen.",
+        "Zehen locker, ruhig atmen."
+      ],
+      dose: "5 min",
+      sides: "bilateral",
+      caution: "Bei Ziehen bis in den Fu\xDF oder Kribbeln Knie leicht beugen.",
+      id: "8b42a3b7-b2bd-5bcf-9231-f1a61c4a19e6",
+      aliases: [
+        "Langsitz"
+      ]
+    },
+    {
+      key: "bodensitz-lang-einbein",
+      name: "Einbeiniger Langsitz",
+      zone: 9,
+      methods: [
+        "pendel"
+      ],
+      tools: "Boden",
+      improves: [
+        "Beinbeuger",
+        "H\xFCftbeugung"
+      ],
+      steps: [
+        "Langsitz, dann ein Bein anwinkeln und den Fu\xDF aufstellen.",
+        "Mit beiden H\xE4nden das gebeugte Knie umfassen und aufrecht sitzen.",
+        "Nach etwa f\xFCnf Minuten die Seite wechseln."
+      ],
+      dose: "5 min je Seite",
+      sides: "unilateral",
+      id: "f84e8027-4892-58d7-8ac5-5a02dfcd26ac"
+    },
+    {
+      key: "beinbeuger-sitzend-ball",
+      name: "Beinbeuger-Smash im Sitzen",
+      zone: 9,
+      methods: [
+        "smash",
+        "floss"
+      ],
+      tools: "Ball oder Rolle, Tisch oder Bank",
+      improves: [
+        "Beinbeuger",
+        "Sitzen ohne Druck"
+      ],
+      steps: [
+        "Auf eine feste Bank oder einen Tisch setzen, ein Bein gestreckt nach vorne.",
+        "Ball unter den Oberschenkel knapp unter das Ges\xE4\xDF legen.",
+        "Knie langsam beugen und strecken, den Ball St\xFCck f\xFCr St\xFCck Richtung Knie versetzen."
+      ],
+      dose: "2\u20134 min je Seite",
+      sides: "unilateral",
+      caution: "Kniekehle aussparen.",
+      id: "2a240c2f-bb34-55df-a424-7b96cedad9b4",
+      aliases: [
+        "Beinbeugermobilisierung im Sitzen"
+      ]
+    },
+    {
+      key: "beinbeuger-lockout",
+      name: "Beinbeuger-Lockout mit Band",
+      zone: 9,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Band, G\xFCrtel oder Gurt",
+      improves: [
+        "Beinbeuger",
+        "Kreuzheben und Vorbeugen"
+      ],
+      steps: [
+        "R\xFCckenlage, Band um die Fu\xDFsohle, Bein senkrecht anheben.",
+        "Vorderen Oberschenkel fest anspannen und das Knie ganz durchstrecken, dabei ausatmen.",
+        "Locker lassen, Bein mit dem Band etwas n\xE4her holen, wiederholen."
+      ],
+      dose: "2\u20133 min je Seite",
+      sides: "unilateral",
+      caution: "Kein Ziehen bis in den Fu\xDF; dann Bein tiefer nehmen.",
+      id: "24170466-9545-5c77-9b6d-031faffed696",
+      aliases: [
+        "Beinbeuger-Lockout"
+      ]
+    },
+    {
+      key: "erhoehte-taube",
+      name: "Erh\xF6hte Taube",
+      zone: 6,
+      methods: [
+        "contract-relax",
+        "pendel"
+      ],
+      tools: "Bank, Tisch oder Bett",
+      improves: [
+        "H\xFCft-Au\xDFendrehung",
+        "Ges\xE4\xDF"
+      ],
+      steps: [
+        "Unterschenkel quer auf eine Bank legen, Knie zeigt zur Seite.",
+        "Standbein gestreckt etwas nach hinten, H\xE4nde auf die Bank.",
+        "Oberk\xF6rper mit langem R\xFCcken nach vorne neigen, atmen, Ges\xE4\xDF kurz gegen die Bank anspannen und wieder l\xF6sen."
+      ],
+      dose: "2\u20133 min je Seite",
+      sides: "unilateral",
+      caution: "Knieschmerz: Unterschenkel n\xE4her an den K\xF6rper ziehen oder H\xF6he verringern.",
+      id: "c056e26d-ce03-5b1f-9f30-e9c7b7a4ada0"
+    },
+    {
+      key: "morgen-atmung",
+      name: "Morgen-Atmung",
+      zone: 5,
+      methods: [
+        "pendel"
+      ],
+      tools: "Stuhl oder Boden, Uhr",
+      improves: [
+        "Atmung",
+        "Ruhe vor dem Tag"
+      ],
+      steps: [
+        "Aufrecht sitzen, Timer auf zwei Minuten stellen.",
+        "Langsam durch die Nase einatmen und Bauch, Flanken und R\xFCcken weiten.",
+        "Etwas l\xE4nger durch die Nase ausatmen; ruhig und ohne Druck weiter."
+      ],
+      dose: "2 min",
+      sides: "bilateral",
+      caution: "Bei Schwindel normal weiteratmen.",
+      id: "24147ce5-b3f6-5810-9a99-2a074eaa8a0b",
+      aliases: [
+        "Morgen-Spin-up"
+      ]
+    },
+    {
+      key: "obere-bws-ball-arm",
+      name: "Oberer R\xFCcken: Ball und Arm \xFCber Kopf",
+      zone: 1,
+      methods: [
+        "smash",
+        "floss"
+      ],
+      tools: "Ball",
+      improves: [
+        "Arme \xFCber Kopf",
+        "Brustwirbels\xE4ule"
+      ],
+      steps: [
+        "R\xFCckenlage, F\xFC\xDFe aufgestellt, Ball neben die Wirbels\xE4ule knapp \xFCber das Schulterblatt legen.",
+        "Becken etwas anheben, um Druck aufzubauen.",
+        "Den Arm dieser Seite langsam \xFCber Kopf zum Boden f\xFChren und zur\xFCck, Ball St\xFCck f\xFCr St\xFCck versetzen."
+      ],
+      dose: "2 min je Seite",
+      sides: "unilateral",
+      caution: "Nicht direkt auf die Wirbel und nicht auf den Hals.",
+      id: "613fc944-57ea-5ec4-b0a1-44bb83b51449",
+      aliases: [
+        "Mobilisierung der Brustwirbels\xE4ule 2"
+      ]
+    },
+    {
+      key: "wandstuetz",
+      name: "Wandst\xFCtz",
+      zone: 2,
+      methods: [
+        "pendel",
+        "contract-relax"
+      ],
+      tools: "Wand, Tisch oder Arbeitsplatte",
+      improves: [
+        "Arme \xFCber Kopf",
+        "Latissimus und Brustwirbels\xE4ule"
+      ],
+      steps: [
+        "Etwa einen Meter vor einer Wand stehen, aus der H\xFCfte nach vorne beugen und die H\xE4nde schulterbreit an die Wand legen.",
+        "Brust Richtung Boden sinken lassen, Arme gestreckt, Daumen leicht nach au\xDFen drehen.",
+        "Ruhig atmen, Rippen unten lassen; zwischendurch H\xE4nde kurz gegen die Wand dr\xFCcken und l\xF6sen."
+      ],
+      dose: "1\u20132 min",
+      sides: "bilateral",
+      caution: "Kein Hohlkreuz erzwingen.",
+      id: "78d4c74f-d55e-5fbc-91e1-cfb794168636"
+    },
+    {
+      key: "iso-knien",
+      name: "H\xFCftstreckung isometrisch im Knien",
+      zone: 7,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Matte",
+      improves: [
+        "H\xFCftstreckung",
+        "Ges\xE4\xDFkraft"
+      ],
+      steps: [
+        "Halbknien: hinteres Knie unter der H\xFCfte, vorderer Fu\xDF aufgestellt, Oberk\xF6rper aufrecht.",
+        "Ges\xE4\xDF der hinteren Seite fest anspannen, bis vorne in der Leiste Zug entsteht.",
+        "F\xFCnf Sekunden halten und einatmen, f\xFCnf Sekunden l\xF6sen und ausatmen."
+      ],
+      dose: "5 \xD7 5 s je Seite",
+      sides: "unilateral",
+      caution: "Kein Hohlkreuz: Rippen unten, Bauch leicht fest.",
+      id: "1a931743-f82a-5b7f-92eb-0cb81a678a74",
+      aliases: [
+        "Isometrische Kontraktion im Knien"
+      ]
+    },
+    {
+      key: "iso-stehend",
+      name: "H\xFCftstreckung isometrisch im Stehen",
+      zone: 7,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "keine",
+      improves: [
+        "H\xFCftstreckung",
+        "im Alltag"
+      ],
+      steps: [
+        "Kleiner Ausfallschritt, hinteres Bein gestreckt.",
+        "Ges\xE4\xDF der hinteren Seite fest anspannen, bis vorne in der H\xFCfte Zug entsteht.",
+        "F\xFCnf Sekunden halten, f\xFCnf Sekunden l\xF6sen."
+      ],
+      dose: "5 \xD7 5 s je Seite",
+      sides: "unilateral",
+      id: "0cfaf585-9f90-5c96-a719-cb7fb0aa98a6",
+      aliases: [
+        "Isometrische Kontraktion im Stehen"
+      ]
+    },
+    {
+      key: "iso-sofa",
+      name: "H\xFCftstreckung isometrisch am Sofa",
+      zone: 7,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Sofa oder Bank",
+      improves: [
+        "H\xFCftstreckung",
+        "Quadrizeps"
+      ],
+      steps: [
+        "R\xFCcken zum Sofa, hinteren Fu\xDFr\xFCcken auf die Lehne oder Sitzfl\xE4che legen.",
+        "Vorne in einen kleinen Ausfallschritt gehen, Oberk\xF6rper aufrecht.",
+        "Ges\xE4\xDF hinten f\xFCnf Sekunden anspannen, f\xFCnf Sekunden l\xF6sen."
+      ],
+      dose: "5 \xD7 5 s je Seite",
+      sides: "unilateral",
+      caution: "Halt in der N\xE4he, falls das Gleichgewicht wackelt.",
+      id: "8c7190f6-40ea-5a7f-af34-d9f20a9833ac",
+      aliases: [
+        "Isometrische Kontraktion auf der Couch"
+      ]
+    },
+    {
+      key: "knochensaege",
+      name: "Waden-S\xE4ge mit dem Schienbein",
+      zone: 12,
+      methods: [
+        "smash",
+        "pressure-wave"
+      ],
+      tools: "Matte oder Polster",
+      improves: [
+        "Wade und Achillessehne",
+        "Sprunggelenk"
+      ],
+      steps: [
+        "Vierf\xFC\xDFlerstand mit den Schienbeinen auf einem Polster.",
+        "Ein Schienbein quer auf die Wade des anderen Beins legen.",
+        "Gewicht nach hinten verlagern und das Schienbein langsam quer \xFCber die Wade bewegen."
+      ],
+      dose: "2 min je Seite",
+      sides: "unilateral",
+      caution: "Nicht auf Krampfadern; Druck dosieren.",
+      id: "773138d9-6f4f-5276-b0dd-050bec835275",
+      aliases: [
+        "Knochens\xE4ge"
+      ]
+    },
+    {
+      key: "waden-dehnung-gekreuzt",
+      name: "Wadendehnung \xFCberkreuzt",
+      zone: 12,
+      methods: [
+        "contract-relax"
+      ],
+      tools: "Stufe oder Treppe",
+      improves: [
+        "Wade",
+        "Sprunggelenk"
+      ],
+      steps: [
+        "Mit dem Ballen auf eine Stufe stellen, eine Ferse nach unten sinken lassen.",
+        "Das andere Bein quer vor das Standbein stellen und das Ges\xE4\xDF anspannen.",
+        "Ruhig atmen; zwischendurch kurz auf die Zehen dr\xFCcken und wieder sinken."
+      ],
+      dose: "1\u20132 min je Seite",
+      sides: "unilateral",
+      caution: "Halt am Gel\xE4nder.",
+      id: "2eb79729-46f0-521d-90a1-c52e1cd5c594",
+      aliases: [
+        "\xDCberkreuzte Wadendehnung"
+      ]
+    },
+    {
+      key: "fuss-massage",
+      name: "F\xFC\xDFe l\xF6sen mit den H\xE4nden",
+      zone: 13,
+      methods: [
+        "smash"
+      ],
+      tools: "keine",
+      improves: [
+        "F\xFC\xDFe",
+        "Gleichgewicht"
+      ],
+      steps: [
+        "Sitzend einen Fu\xDF greifen und Ferse, Gew\xF6lbe, Ballen und Fu\xDFr\xFCcken durchkneten.",
+        "Die Finger zwischen die Zehen schieben und die Zehen spreizen.",
+        "Fu\xDFgelenk in alle Richtungen kreisen, dann Seite wechseln."
+      ],
+      dose: "2 min je Fu\xDF",
+      sides: "unilateral",
+      id: "258a2995-c2b1-5b14-b63d-32ad9b4d471f",
+      aliases: [
+        "Fu\xDFspielerei"
+      ]
+    },
+    {
+      key: "y-balance",
+      name: "Y-Balance",
+      zone: 13,
+      methods: [
+        "pendel"
+      ],
+      tools: "keine",
+      improves: [
+        "Gleichgewicht",
+        "Sprunggelenk und H\xFCfte"
+      ],
+      steps: [
+        "Barfu\xDF auf einem Bein in der Mitte eines gedachten Y stehen.",
+        "Mit dem freien Fu\xDF nach vorne, dann schr\xE4g nach hinten links und rechts so weit wie m\xF6glich tippen.",
+        "Standbein leicht gebeugt, kurz zur\xFCck in die Mitte, dann Seite wechseln."
+      ],
+      dose: "3 Runden je Seite",
+      sides: "unilateral",
+      caution: "Neben Wand oder Stuhl \xFCben.",
+      id: "5057b2d2-0b4c-56e4-9041-abe94d6d9079",
+      aliases: [
+        "Y-Balance-Mobilisierung"
+      ]
+    },
+    {
+      key: "sitzbein-rolle",
+      name: "Sitzbein l\xF6sen auf der Rolle",
+      zone: 9,
+      methods: [
+        "smash",
+        "pendel"
+      ],
+      tools: "Faszienrolle, Stuhl ohne Armlehne",
+      improves: [
+        "Sitzen ohne Druck",
+        "Beinbeuger-Ansatz"
+      ],
+      steps: [
+        "Auf einem Stuhl die Rolle unter eine Ges\xE4\xDFseite legen, sodass der Sitzbeinknochen darauf liegt.",
+        "Langsam vor und zur\xFCck und seitlich rollen.",
+        "Bei empfindlichen Stellen bleiben, ausatmen, dann weiter."
+      ],
+      dose: "2 min je Seite",
+      sides: "unilateral",
+      id: "33bea710-25d2-57f3-af70-e58f9d653d75",
+      aliases: [
+        "Schmerzlinderung nach langem Sitzen"
+      ]
     }
   ],
   techniques: [
@@ -79901,7 +80721,11 @@ var MOBILISATIONS = GUIDE.mobilisations;
 var TECHNIQUES = GUIDE.techniques;
 var TECHNIQUE_CATEGORIES = GUIDE.categories;
 var lower3 = (s) => s.toLocaleLowerCase("de-DE").trim();
-var BY_NAME2 = new Map(MOBILISATIONS.map((m) => [lower3(m.name), m]));
+var BY_NAME2 = new Map(
+  MOBILISATIONS.flatMap(
+    (m) => [m.name, ...m.aliases ?? []].map((n3) => [lower3(n3), m])
+  )
+);
 var BY_ID = new Map(MOBILISATIONS.map((m) => [m.id, m]));
 function zoneOf(id6) {
   return MOBILITY_ZONES.find((z) => z.id === id6) ?? null;
@@ -81346,6 +82170,7 @@ export {
   buildBiomechanicsIndex,
   buildFocusIndex,
   buildLibrary,
+  builtToMove_exports as builtToMove,
   caffeine_exports as caffeine,
   carbCycle_exports as carbCycle,
   cardArrange_exports as cardArrange,
@@ -81707,6 +82532,7 @@ export {
   unpackZipEntry,
   validTime,
   validateProfile,
+  veg800_exports as veg800,
   videoAnalysis_exports as videoAnalysis,
   vitalsEstimate_exports as vitalsEstimate,
   watchLink_exports as watchLink,
