@@ -8,6 +8,7 @@
 import { pageView, primeSubList, primeTabList, viewHasTab } from "./primemode.js";
 import * as D from "./pcdomain.js";
 import { stepsDayHtml } from "./parity.js";
+import { stepsConfirmHtml } from "./stepsconfirm.js";
 import * as P from "./pcdb.js";
 import * as O from "./pcoverview.js";
 import * as TR from "./trainingdata.js";
@@ -711,6 +712,7 @@ export function neatTab() {
     <section class="card card--training" id="neat-title" ${autoAttrs("neat")}>
       <div class="wo-head"><h3>Alltagsbewegung am ${fmtDate(date)}</h3><span class="tag">Non-Exercise Activity (NEAT)</span></div>
       <p class="card__note">Jede Bewegung, die kein geplantes Training ist. Gehen in Schritten, alles andere in Minuten. Leere Felder gelten als nicht erfasst.</p>
+      ${stepsConfirmHtml(date, row?.steps ?? null)}
       <fieldset class="fast-group"><legend>Gehen</legend>
         ${field("steps", "Schritte am Tag", "steps", "steps")}
         <p class="muted small">Gesamtzahl des Tages, z. B. vom Handy oder der Uhr</p>

@@ -11,6 +11,7 @@ import * as D from "./pcdomain.js";
 import { barTrendSvg, COLOR, dayChartHtml, esc, trendSvg } from "./pcview.js";
 import { REGIONS } from "./musclemap/regions.js";
 import { stepsDayHtml } from "./heart.js";
+import { stepsConfirmHtml } from "./stepsconfirm.js";
 import { overviewCaffeine } from "./icoach.js";
 import { alcoholDayBody } from "./alcoholview.js";
 import { overviewGutBody } from "./microbiome.js";
@@ -994,7 +995,7 @@ function liveCards(data, week, widgets, isToday) {
     "Alltagsbewegung (NEAT)",
     dayMeta,
     neat
-      ? `<div class="neat-overview"><div>${neatStepsHtml(neat.steps, stepGoal, data)}
+      ? `<div class="neat-overview"><div>${stepsConfirmHtml(data.date, neat.steps)}${neatStepsHtml(neat.steps, stepGoal, data)}
           ${
             minutes.length
               ? `${keepNote(`Weitere Alltagsbewegung: ${dur(neat.totalMin)}`)}<ul class="neat-bars" aria-label="Minuten je Tätigkeit">${minutes

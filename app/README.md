@@ -4180,6 +4180,10 @@ Wünsche des Nutzers vom 08.12.2026 07:59, PC und Handy gleich:
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.326.0 (16.12.2026): Schritte der Uhr nur nach Bestätigung (wie PC 1.0.388)
+
+- Meldet Polar (über den PC) für einen Tag andere Schritte als deine Eingabe, fragt die App unter Overview und Training → Cardio & NEAT: „Übernehmen“ oder „Meine behalten“. Behältst du deine, bleiben sie stehen; erst ein neuer Wert der Uhr fragt wieder.
+
 ## Version 1.325.0 (15.12.2026): Once in a Lifetime nach Ausfüllstand (wie PC 1.0.387)
 
 - Health → Once in a Lifetime: Unter „Erfassen“ stehen nur noch die offenen Bereiche. Jeder ausgefüllte Bereich wandert unter „Auswerten“ (dort weiter bearbeitbar). Ist nichts mehr offen, verschwindet der Reiter aus „Erfassen“.

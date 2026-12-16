@@ -160,6 +160,9 @@ textarea { min-height: 80px; resize: vertical; }
 .sens-bars span.slow { background: var(--orange); }
 .sens-btns { display: flex; gap: 6px; margin-top: 8px; }
 .sens-btns .btn { flex: 1; }
+/* Schritte der Uhr bestätigen (1.326.0, wie PC 1.0.388) */
+.steps-confirm { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--orange); border-radius: 12px; background: var(--surface); }
+.steps-confirm__text { margin: 0 0 8px; color: var(--fg); }
 /* Unilateral mit Sensor (1.324.0): Seitenwechsel und Seite 2 */
 .side-run { margin: 6px 14px 10px; padding: 10px 12px; border: 2px dashed var(--blue); border-radius: 14px; background: var(--surface); }
 .side-run__head { margin: 0 0 4px; font-weight: 700; color: var(--fg); }

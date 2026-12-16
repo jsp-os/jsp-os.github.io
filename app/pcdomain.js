@@ -76119,6 +76119,45 @@ function nextOpenSet(exercises, fromId, fromIndex = 0) {
   return null;
 }
 
+// src/domain/stepsConfirm.ts
+var stepsConfirm_exports = {};
+__export(stepsConfirm_exports, {
+  STEPS_KEPT_KEY: () => STEPS_KEPT_KEY,
+  STEPS_KEPT_MAX: () => STEPS_KEPT_MAX,
+  keepSteps: () => keepSteps,
+  parseKeptSteps: () => parseKeptSteps,
+  stepsToConfirm: () => stepsToConfirm
+});
+var STEPS_KEPT_KEY = "polar.stepsKept";
+var STEPS_KEPT_MAX = 60;
+function parseKeptSteps(raw) {
+  if (!raw) return {};
+  try {
+    const v = JSON.parse(raw);
+    if (!v || typeof v !== "object" || Array.isArray(v)) return {};
+    const out = {};
+    for (const [date, n3] of Object.entries(v)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(date) && typeof n3 === "number" && Number.isInteger(n3)) {
+        out[date] = n3;
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+function keepSteps(kept, date, watch) {
+  const next = { ...kept, [date]: watch };
+  const dates = Object.keys(next).sort();
+  for (const d of dates.slice(0, Math.max(0, dates.length - STEPS_KEPT_MAX))) delete next[d];
+  return next;
+}
+function stepsToConfirm(date, own, watch, kept) {
+  if (watch === null || watch <= 0 || own === null) return null;
+  if (watch === own || kept[date] === watch) return null;
+  return watch;
+}
+
 // src/domain/workoutAnalysis.ts
 var workoutAnalysis_exports = {};
 __export(workoutAnalysis_exports, {
@@ -77049,6 +77088,7 @@ export {
   stats_exports as stats,
   stepEquivalent_exports as stepEquivalent,
   stepsByTime_exports as stepsByTime,
+  stepsConfirm_exports as stepsConfirm,
   sumNutrients,
   sumOptional,
   superhumanTimeline_exports as superhumanTimeline,

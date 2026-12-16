@@ -11,6 +11,9 @@ import { planCalActions, shiftState, showShiftAsk } from "./plancalendar.js";
 import { adoptWorkout, applyDay, failed, fmtDate, groupOfTab, neatActDrafts, neatActListed, neatDraftNow, persistTrain, setNotice, TRAINING_GROUPS, updateNeatLive, X } from "./training.js";
 import { addPlanExercise, isCardioCheck, planPickerResults, syncPlanInputs } from "./trainingplans.js";
 import { autosaveNow } from "./autosave.js";
+import { keepWatchSteps } from "./stepsconfirm.js";
+import { saveSoon } from "./appbase.js";
+import { buildDb } from "./diary.js";
 import { onBridgeSaved, sessionsOn } from "./recsessview.js";
 
 // ------------------------------------------------------------------ Aktionen
@@ -326,6 +329,33 @@ export const trainingActions = {
       // Sofort speichern (1.131.0): Meldung kommt oben mit „Rückgängig“
       if (S.autosaving) X.toast(`Alltagsbewegung für ${fmtDate(d.date)} gespeichert`);
       else setNotice("ok", `Alltagsbewegung für ${fmtDate(d.date)} gespeichert.`);
+    } catch (e) {
+      failed(e);
+    }
+    X.rerender();
+  },
+  // Schritte der Uhr bestätigen (1.326.0, wie PC 1.0.388): übernehmen bzw. eigene behalten
+  "steps-keep": (el) => {
+    keepWatchSteps(el.dataset.arg, Number(el.dataset.steps));
+    saveSoon();
+    X.toast("Deine Schritte bleiben stehen.");
+    X.rerender();
+  },
+  "steps-adopt": async (el) => {
+    const S = X.S;
+    const date = el.dataset.arg;
+    const steps = Number(el.dataset.steps);
+    if (!date || !Number.isInteger(steps)) return;
+    const row = buildDb().neatByDate.get(date) ?? null;
+    const draft = row ? D.neat.neatToDraft(TR.neatDayOf(row)) : D.neat.emptyNeatDraft(date);
+    const hasActivities = TR.neatActivitiesOf(S.catalogRaw, S.train, date).length > 0;
+    const r = D.neat.neatDraftToInput({ ...draft, steps: String(steps) }, hasActivities);
+    if (!r.ok) return X.toast("Die Schritte ließen sich nicht übernehmen.", true);
+    try {
+      TR.saveNeat(S.catalogRaw, S.train, r.input, { uuid: X.uuid, now: new Date(), hasActivities });
+      await persistTrain();
+      if (S.trainNeatDraft?.date === date) S.trainNeatDraft = null;
+      X.toast(`${D.formatNumber(steps, 0)} Schritte der Uhr übernommen.`);
     } catch (e) {
       failed(e);
     }
