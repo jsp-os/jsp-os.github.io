@@ -61,6 +61,7 @@ import { adjustRest, restHooks, startRest, stopRest, wakeLock } from "./resttime
 import { mountInfo, sensorOn, sensorState, startSensor, stopSensor } from "./repsensor.js";
 import { sensitivityOf, sensorikActions, setOnSensitivity } from "./sensorik.js";
 import { videoActions } from "./videorec.js";
+import { analysisActions, setAnalysisRerender } from "./videoanalysis.js";
 import { accountName, createAccount, switchAccount } from "./accounts.js";
 import { addExercise, applyDivisionWeights, exComplete, findSet, findWe, focusExId, isOpen, pcWorkout, planDayMatchOf, setFocus, startWorkout } from "./workoutview.js";
 import { backupActions, exportAccount, markSent, sendFile, transferRowActions } from "./transferview.js";
@@ -70,6 +71,8 @@ export const actions = {
   ...sensorikActions(() => rerenderKeepScroll()),
   // Videoaufnahme der Übung (1.335.0)
   ...videoActions((id) => findWe(id), () => rerenderKeepScroll()),
+  // Videoauswertung (1.336.0, Entwurf A)
+  ...analysisActions((id) => findWe(id), () => saveSoon(), () => rerenderKeepScroll()),
   ...backupActions,
   ...transferRowActions,
   ...alcoholActions,
@@ -874,6 +877,9 @@ function sensorOpts(we) {
   const m = mountInfo(we?.exerciseId);
   return { mount: m.mount, concentric: m.concentric, sensitivity: sensitivityOf(we?.exerciseId) };
 }
+
+// Videoauswertung (1.336.0): Karte nach dem Auswerten neu zeichnen
+setAnalysisRerender(() => rerenderKeepScroll());
 
 // Empfindlichkeit geändert (1.334.0): eine laufende Messung der Übung startet mit dem neuen Wert neu
 setOnSensitivity((exerciseId) => {

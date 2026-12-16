@@ -80239,6 +80239,382 @@ function recordingClock(ms) {
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${sec2}` : `${m}:${sec2}`;
 }
 
+// src/domain/videoAnalysis.ts
+var videoAnalysis_exports = {};
+__export(videoAnalysis_exports, {
+  BASIC_EXERCISES: () => BASIC_EXERCISES,
+  JOINT_LABEL: () => JOINT_LABEL,
+  LM: () => LM,
+  analysisTimings: () => analysisTimings,
+  analyzeAngles: () => analyzeAngles,
+  analyzeVideo: () => analyzeVideo,
+  angleAt: () => angleAt,
+  angleSeries: () => angleSeries,
+  basicExerciseOf: () => basicExerciseOf,
+  sampleTimes: () => sampleTimes,
+  smoothSeries: () => smoothSeries,
+  targetSetIndex: () => targetSetIndex,
+  videoTempoText: () => videoTempoText
+});
+var LM = {
+  leftShoulder: 11,
+  rightShoulder: 12,
+  leftElbow: 13,
+  rightElbow: 14,
+  leftWrist: 15,
+  rightWrist: 16,
+  leftHip: 23,
+  rightHip: 24,
+  leftKnee: 25,
+  rightKnee: 26,
+  leftAnkle: 27,
+  rightAnkle: 28,
+  leftFootIndex: 31,
+  rightFootIndex: 32
+};
+var JOINTS = {
+  knee: {
+    left: [LM.leftHip, LM.leftKnee, LM.leftAnkle],
+    right: [LM.rightHip, LM.rightKnee, LM.rightAnkle]
+  },
+  hip: {
+    left: [LM.leftShoulder, LM.leftHip, LM.leftKnee],
+    right: [LM.rightShoulder, LM.rightHip, LM.rightKnee]
+  },
+  elbow: {
+    left: [LM.leftShoulder, LM.leftElbow, LM.leftWrist],
+    right: [LM.rightShoulder, LM.rightElbow, LM.rightWrist]
+  },
+  shoulder: {
+    left: [LM.leftHip, LM.leftShoulder, LM.leftElbow],
+    right: [LM.rightHip, LM.rightShoulder, LM.rightElbow]
+  },
+  ankle: {
+    left: [LM.leftKnee, LM.leftAnkle, LM.leftFootIndex],
+    right: [LM.rightKnee, LM.rightAnkle, LM.rightFootIndex]
+  }
+};
+var JOINT_LABEL = {
+  knee: "Knie",
+  hip: "H\xFCfte",
+  elbow: "Ellbogen",
+  shoulder: "Schulter",
+  ankle: "Sprunggelenk"
+};
+var BASIC_EXERCISES = [
+  {
+    key: "squat",
+    label: "Kniebeuge",
+    joint: "knee",
+    concentric: "opens",
+    start: "max",
+    match: /kniebeuge|squat|hackenschmidt|hack ?squat/i
+  },
+  {
+    key: "legpress",
+    label: "Beinpresse",
+    joint: "knee",
+    concentric: "opens",
+    start: "max",
+    match: /beinpresse|leg ?press/i
+  },
+  {
+    key: "lunge",
+    label: "Ausfallschritt",
+    joint: "knee",
+    concentric: "opens",
+    start: "max",
+    match: /ausfallschritt|lunge|split ?squat/i
+  },
+  {
+    key: "legext",
+    label: "Beinstrecker",
+    joint: "knee",
+    concentric: "opens",
+    start: "min",
+    match: /beinstreck|leg ?extension/i
+  },
+  {
+    key: "legcurl",
+    label: "Beinbeuger",
+    joint: "knee",
+    concentric: "closes",
+    start: "max",
+    match: /beinbeug|leg ?curl/i
+  },
+  {
+    key: "deadlift",
+    label: "Kreuzheben",
+    joint: "hip",
+    concentric: "opens",
+    start: "min",
+    match: /kreuzheben|deadlift|rdl|rumänisch/i
+  },
+  {
+    key: "hipthrust",
+    label: "Hip Thrust",
+    joint: "hip",
+    concentric: "opens",
+    start: "min",
+    match: /hip ?thrust|glute ?bridge|beckenheben/i
+  },
+  {
+    key: "bench",
+    label: "Bankdr\xFCcken",
+    joint: "elbow",
+    concentric: "opens",
+    start: "max",
+    match: /bankdr[üu]ck|bench ?press|brustpresse|chest ?press/i
+  },
+  {
+    key: "pushup",
+    label: "Liegest\xFCtz",
+    joint: "elbow",
+    concentric: "opens",
+    start: "max",
+    match: /liegest[üu]tz|push ?up/i
+  },
+  {
+    key: "ohp",
+    label: "Schulterdr\xFCcken",
+    joint: "elbow",
+    concentric: "opens",
+    start: "min",
+    match: /schulterdr[üu]ck|shoulder ?press|overhead|military/i
+  },
+  {
+    key: "dip",
+    label: "Dips / Trizeps",
+    joint: "elbow",
+    concentric: "opens",
+    start: "max",
+    match: /\bdips?\b|trizeps|triceps|push ?down/i
+  },
+  {
+    key: "curl",
+    label: "Bizepscurl",
+    joint: "elbow",
+    concentric: "closes",
+    start: "max",
+    match: /curl|bizeps|biceps/i
+  },
+  {
+    key: "row",
+    label: "Rudern",
+    joint: "elbow",
+    concentric: "closes",
+    start: "max",
+    match: /rudern|\brow\b/i
+  },
+  {
+    key: "pulldown",
+    label: "Latzug / Klimmzug",
+    joint: "shoulder",
+    concentric: "closes",
+    start: "max",
+    match: /latzug|klimmzug|pull ?down|pull ?up|chin ?up/i
+  },
+  {
+    key: "calf",
+    label: "Wadenheben",
+    joint: "ankle",
+    concentric: "opens",
+    start: "min",
+    match: /wade|calf/i
+  }
+];
+function basicExerciseOf(name) {
+  const n3 = name ?? "";
+  const order = [
+    "legcurl",
+    "legext",
+    "hipthrust",
+    "deadlift",
+    "legpress",
+    "lunge",
+    "squat",
+    "pulldown",
+    "row",
+    "bench",
+    "pushup",
+    "ohp",
+    "dip",
+    "curl",
+    "calf"
+  ];
+  for (const k of order) {
+    const ex = BASIC_EXERCISES.find((x) => x.key === k);
+    if (ex.match.test(n3)) return ex;
+  }
+  return null;
+}
+var MIN_VIS = 0.5;
+function angleAt(a2, b, c) {
+  const v1x = a2.x - b.x;
+  const v1y = a2.y - b.y;
+  const v2x = c.x - b.x;
+  const v2y = c.y - b.y;
+  const d = Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y);
+  if (d === 0) return NaN;
+  const cos = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / d));
+  return Math.acos(cos) * 180 / Math.PI;
+}
+function sideAngle(points2, idx) {
+  const p = idx.map((i) => points2[i]);
+  if (p.some((x) => !x)) return null;
+  const vis = Math.min(...p.map((x) => x.visibility ?? 1));
+  if (vis < MIN_VIS) return null;
+  const a2 = angleAt(p[0], p[1], p[2]);
+  return Number.isFinite(a2) ? { angle: a2, vis } : null;
+}
+function angleSeries(frames, joint) {
+  const j = JOINTS[joint];
+  let visL = 0;
+  let visR = 0;
+  for (const f of frames) {
+    visL += sideAngle(f.points, j.left)?.vis ?? 0;
+    visR += sideAngle(f.points, j.right)?.vis ?? 0;
+  }
+  const idx = visL >= visR ? j.left : j.right;
+  const out = [];
+  for (const f of frames) {
+    const s = sideAngle(f.points, idx);
+    if (s) out.push({ t: f.t, a: s.angle });
+  }
+  return out;
+}
+function smoothSeries(s, halfS = 0.12) {
+  const out = [];
+  let lo = 0;
+  let hi = 0;
+  let sum = 0;
+  for (let i = 0; i < s.length; i += 1) {
+    const t = s[i].t;
+    while (hi < s.length && s[hi].t <= t + halfS) sum += s[hi++].a;
+    while (s[lo].t < t - halfS) sum -= s[lo++].a;
+    out.push({ t, a: sum / (hi - lo) });
+  }
+  return out;
+}
+var MIN_ROM_DEG = 25;
+var HOLD_BAND_DEG = 4;
+function analyzeAngles(series2, ex) {
+  const s = smoothSeries(series2);
+  if (s.length < 3) return [];
+  const turns = [];
+  let dir = 0;
+  let hiI = 0;
+  let loI = 0;
+  for (let i = 1; i < s.length; i += 1) {
+    const a2 = s[i].a;
+    if (dir === 0) {
+      if (a2 > s[hiI].a) hiI = i;
+      if (a2 < s[loI].a) loI = i;
+      if (s[hiI].a - a2 >= MIN_ROM_DEG && hiI < i) {
+        turns.push({ i: hiI, kind: "max" });
+        dir = -1;
+        loI = i;
+      } else if (a2 - s[loI].a >= MIN_ROM_DEG && loI < i) {
+        turns.push({ i: loI, kind: "min" });
+        dir = 1;
+        hiI = i;
+      }
+    } else if (dir === -1) {
+      if (a2 < s[loI].a) loI = i;
+      else if (a2 - s[loI].a >= MIN_ROM_DEG) {
+        turns.push({ i: loI, kind: "min" });
+        dir = 1;
+        hiI = i;
+      }
+    } else {
+      if (a2 > s[hiI].a) hiI = i;
+      else if (s[hiI].a - a2 >= MIN_ROM_DEG) {
+        turns.push({ i: hiI, kind: "max" });
+        dir = -1;
+        loI = i;
+      }
+    }
+  }
+  const last = turns[turns.length - 1];
+  if (last && dir === 1 && s[hiI].a - s[last.i].a >= MIN_ROM_DEG)
+    turns.push({ i: hiI, kind: "max" });
+  if (last && dir === -1 && s[last.i].a - s[loI].a >= MIN_ROM_DEG)
+    turns.push({ i: loI, kind: "min" });
+  const start = ex.start;
+  const firstIsConcentric = start === "min" === (ex.concentric === "opens");
+  const reps = [];
+  for (let k = 0; k + 2 < turns.length; k += 1) {
+    const a0 = turns[k];
+    const mid = turns[k + 1];
+    const a1 = turns[k + 2];
+    if (!a0 || !mid || !a1 || a0.kind !== start || mid.kind === start || a1.kind !== start)
+      continue;
+    const top0 = s[a0.i];
+    const bottom = s[mid.i];
+    const top1 = s[a1.i];
+    let h0 = mid.i;
+    while (h0 > a0.i && Math.abs(s[h0 - 1].a - bottom.a) <= HOLD_BAND_DEG) h0 -= 1;
+    let h1 = mid.i;
+    while (h1 < a1.i && Math.abs(s[h1 + 1].a - bottom.a) <= HOLD_BAND_DEG) h1 += 1;
+    let m0 = a0.i;
+    while (m0 < mid.i && Math.abs(s[m0 + 1].a - top0.a) <= HOLD_BAND_DEG) m0 += 1;
+    let m1 = a1.i;
+    while (m1 > mid.i && Math.abs(s[m1 - 1].a - top1.a) <= HOLD_BAND_DEG) m1 -= 1;
+    const hi = Math.max(top0.a, top1.a, bottom.a);
+    const lo = Math.min(top0.a, top1.a, bottom.a);
+    const first = Math.max(0, s[h0].t - s[m0].t);
+    const hold = Math.max(0, s[h1].t - s[h0].t);
+    const second = Math.max(0, s[m1].t - s[h1].t);
+    const r13 = (x) => Math.round(x * 10) / 10;
+    reps.push({
+      eccentricS: r13(firstIsConcentric ? second : first),
+      holdS: r13(hold),
+      concentricS: r13(firstIsConcentric ? first : second),
+      minAngle: Math.round(lo),
+      maxAngle: Math.round(hi),
+      romDeg: Math.round(hi - lo),
+      start: r13(s[m0].t),
+      end: r13(s[m1].t)
+    });
+    k += 1;
+  }
+  return reps;
+}
+function analyzeVideo(frames, ex) {
+  const series2 = angleSeries(frames, ex.joint);
+  const coverage2 = frames.length ? series2.length / frames.length : 0;
+  const reps = analyzeAngles(series2, ex);
+  const romDeg = reps.length ? Math.round(reps.reduce((n3, r2) => n3 + r2.romDeg, 0) / reps.length) : null;
+  const note = coverage2 < 0.6 ? "Die Person war oft nicht gut zu sehen \u2013 Werte bitte pr\xFCfen (ganzer K\xF6rper seitlich im Bild hilft)." : reps.length === 0 ? "Keine Wiederholung erkannt \u2013 war das Hauptgelenk seitlich gut im Bild?" : null;
+  return {
+    exercise: ex,
+    side: "auto",
+    reps,
+    coverage: Math.round(coverage2 * 100) / 100,
+    romDeg,
+    note
+  };
+}
+function videoTempoText(reps) {
+  if (!reps.length) return "\u2013";
+  const avg3 = (k) => (reps.reduce((n3, r2) => n3 + r2[k], 0) / reps.length).toFixed(1).replace(".", ",");
+  return `${avg3("eccentricS")} \xB7 ${avg3("holdS")} \xB7 ${avg3("concentricS")} s`;
+}
+function analysisTimings(reps) {
+  return reps.map((r2) => ({ downS: r2.eccentricS, holdS: r2.holdS, upS: r2.concentricS }));
+}
+function targetSetIndex(sets2) {
+  const open = sets2.findIndex((s) => !s.isDone);
+  return open >= 0 ? open : sets2.length - 1;
+}
+function sampleTimes(durationS, fps = 12) {
+  if (!Number.isFinite(durationS) || durationS <= 0) return [];
+  const n3 = Math.min(Math.floor(durationS * fps), 20 * 60 * fps);
+  return Array.from({ length: n3 + 1 }, (_, i) => Math.round(i / fps * 1e3) / 1e3).filter(
+    (t) => t <= durationS
+  );
+}
+
 // src/domain/mobilityPrograms.ts
 var mobilityPrograms_exports = {};
 __export(mobilityPrograms_exports, {
@@ -81149,6 +81525,7 @@ export {
   unpackZipEntry,
   validTime,
   validateProfile,
+  videoAnalysis_exports as videoAnalysis,
   vitalsEstimate_exports as vitalsEstimate,
   watchLink_exports as watchLink,
   watchUnitSpaces,

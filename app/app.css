@@ -5560,3 +5560,18 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .vrec__done { display: grid; min-width: 0; }
 .vrec__done .small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vrec__actions { display: flex; gap: 6px; }
+
+/* Videoauswertung in der Übung (1.336.0, Entwurf A) */
+.vrec-line { flex-direction: column; align-items: stretch; }
+.vrec-line > .chip { align-self: flex-start; }
+.vana { display: grid; gap: 8px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.vana__title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .92rem; }
+.vana__progress { width: 100%; accent-color: var(--orange); }
+.vana__kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.vana__kpi { display: grid; min-width: 0; padding: 6px 4px; border-radius: 10px; background: var(--surface-2); text-align: center; }
+.vana__kpi b { font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vana__kpi span { font-size: .72rem; line-height: 1.2; color: var(--muted); overflow-wrap: anywhere; }
+.vana__bars { display: flex; align-items: flex-end; gap: 3px; height: 36px; }
+.vana__bar { flex: 1; max-width: 20px; border-radius: 2px 2px 0 0; background: var(--blue); }
+.vana__note { margin: 0; }
+.vana__actions { display: flex; flex-wrap: wrap; gap: 6px; }

@@ -4177,6 +4177,11 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Checklisten: Über „Heute“ steht der Gedanke des Tages (`bodyparity.dailyThoughtHtml`, nur für den heutigen Tag).
   Die Flamme legt – wie unter Body & Longevity → Lebensstil – nur die Notiz unter „Gewohnheiten & Lebensstil“ an.
 
+## Version 1.336.0 (16.12.2026): Videoauswertung nach der Aufnahme (wie PC 1.0.398, Entwurf A)
+
+- Nach dem Beenden einer Videoaufnahme erkennt die App die Körperpunkte im Video (MediaPipe Pose, Ordner `pose/`, Apache 2.0, ~12 MB; erst bei der ersten Auswertung geladen, eigener Speicher `lifespan-pose-…` im Service Worker, beim Versionswechsel behalten) und rechnet für 15 Grundübungen Wiederholungen, Tempo und Bewegungsumfang aus (`videoanalysis.js`, Regeln `pcdomain.js` → `videoAnalysis`).
+- Karte in der Übung: Fortschritt, Kennzahlen, Balken je Wiederholung; „In Satz übernehmen“ setzt Wdh. und Tempo-Notiz im nächsten offenen Satz.
+
 ## Version 1.335.0 (16.12.2026): Videoaufnahme im Training (wie PC 1.0.397)
 
 - Ist für eine Übung die Kamera an (Reiter „Sensorik“), steht in der Übung „● Video“ (`videorec.js`). Während der Aufnahme kleines Vorschaubild unten rechts: Kachel, Kreis oder Punkt (Settings → Sensorik, `sensorik.defaults.preview`). MediaRecorder (MP4 bevorzugt, sonst WebM), Bildschirm bleibt an.

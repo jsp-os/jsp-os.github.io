@@ -1,0 +1,6 @@
+MediaPipe Pose (npm-Paket @mediapipe/pose 0.5.1675469404), Copyright Google LLC.
+Lizenz: Apache License 2.0 – https://www.apache.org/licenses/LICENSE-2.0
+
+Verwendet von JSP OS für die lokale Videoauswertung (Körperpunkte, ab 1.0.398). Die Erkennung
+läuft vollständig auf dem Gerät; es werden keine Bilder oder Daten übertragen.
+Enthalten sind nur die Dateien für das leichte Modell („lite“) und die WebAssembly-Fassung mit SIMD.

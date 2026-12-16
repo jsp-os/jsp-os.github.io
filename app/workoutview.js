@@ -6,11 +6,16 @@ import * as PDOM from "./pcdomain.js";
 import { barsHtml, mountInfo, moveText, sensorOn, sensorState, sensorSubText } from "./repsensor.js";
 import { exercisePanelHtml, SENSORIK_ICON, sensorikOf } from "./sensorik.js";
 import { videoButtonHtml } from "./videorec.js";
+import { analysisCardHtml } from "./videoanalysis.js";
 
-/** Videoaufnahme der Übung (1.335.0): Knopf nur mit eingeschalteter Kamera (Reiter „Sensorik“). */
+/**
+ * Videoaufnahme der Übung (1.335.0): Knopf nur mit eingeschalteter Kamera (Reiter „Sensorik“);
+ * darunter die Karte der Videoauswertung (1.336.0).
+ */
 function videoLineHtml(we, name) {
   const b = videoButtonHtml(we, name);
-  return b ? `<div class="vrec-line">${b}</div>` : "";
+  const card = analysisCardHtml(we);
+  return b || card ? `<div class="vrec-line">${b}${card}</div>` : "";
 }
 import { buildDb, today as todayIso } from "./diary.js";
 import { trainingHintsHtml } from "./trainingadvice.js";

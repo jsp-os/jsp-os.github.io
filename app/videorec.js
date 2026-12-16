@@ -9,6 +9,7 @@ import * as PDOM from "./pcdomain.js";
 import { esc, S, toast } from "./appbase.js";
 import { wakeLock } from "./resttimer.js";
 import { sensorikOf, stopCam } from "./sensorik.js";
+import { analyzeRecording } from "./videoanalysis.js";
 
 const K = () => PDOM.sensorik;
 
@@ -141,6 +142,8 @@ export function stopRecording(rerender) {
       if (!done) toast("Die Aufnahme ist leer.", true);
       paintFloat();
       rerender?.();
+      // Videoauswertung (1.336.0, Entwurf A): Karte in der Übung
+      if (done) void analyzeRecording(r.weId, r.exName, blob, done.ms / 1000);
       resolve();
     };
     try {
