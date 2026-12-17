@@ -3005,13 +3005,13 @@ function volumeBreakdown(sets2) {
   }
   return result;
 }
-function formatKg(kg4) {
-  const rounded = Math.round(kg4 * 100) / 100;
+function formatKg(kg5) {
+  const rounded = Math.round(kg5 * 100) / 100;
   const decimals = Math.min(2, neededDecimals(rounded));
   return `${formatNumber(rounded, decimals)} kg`;
 }
-function formatVolume(kg4) {
-  return `${formatNumber(kg4, Number.isInteger(kg4) || kg4 >= 1e3 ? 0 : 1)} kg`;
+function formatVolume(kg5) {
+  return `${formatNumber(kg5, Number.isInteger(kg5) || kg5 >= 1e3 ? 0 : 1)} kg`;
 }
 function volumeFormula(sets2) {
   const b = volumeBreakdown(sets2);
@@ -3203,13 +3203,13 @@ function profileRecords(log) {
   for (const key of PROFILE_KEYS) {
     let best = null;
     for (const s of log) {
-      const kg4 = profileWeight(s, key);
-      if (s.isWarmup || kg4 === null || kg4 <= 0 || s.reps === null || s.reps <= 0) continue;
-      if (best === null || kg4 > best.value || kg4 === best.value && s.reps > best.reps) {
+      const kg5 = profileWeight(s, key);
+      if (s.isWarmup || kg5 === null || kg5 <= 0 || s.reps === null || s.reps <= 0) continue;
+      if (best === null || kg5 > best.value || kg5 === best.value && s.reps > best.reps) {
         best = {
-          value: kg4,
+          value: kg5,
           reps: s.reps,
-          display: `${formatKg(kg4)} \xD7 ${s.reps}`,
+          display: `${formatKg(kg5)} \xD7 ${s.reps}`,
           date: s.date,
           workoutId: s.workoutId
         };
@@ -24271,12 +24271,12 @@ function parseSpiroText(text3) {
     const loadNum = () => nums.find((n3) => n3.unit === "w" || n3.unit === "watt" || n3.unit === "km/h");
     const pctNum = () => nums.find((n3) => n3.unit === "%")?.v;
     if (/(v'?\.?o2|vo₂)\s*-?\s*(max|peak|spitze)|maximale sauerstoffaufnahme/.test(l)) {
-      const kg4 = nums.find(
+      const kg5 = nums.find(
         (n3) => n3.unit.startsWith("ml/kg") || n3.unit.includes("/kg") || n3.unit.includes("(kg")
       );
       const lmin = nums.find((n3) => n3.unit === "l/min");
       const mlmin = nums.find((n3) => n3.unit === "ml/min");
-      if (kg4) set("vo2maxMlKg", kg4.v, line);
+      if (kg5) set("vo2maxMlKg", kg5.v, line);
       if (lmin) set("vo2maxL", lmin.v, line);
       else if (mlmin) set("vo2maxL", round4(mlmin.v / 1e3, 2), line);
       continue;
@@ -25348,11 +25348,14 @@ function latin12(bytes2) {
   return s;
 }
 var PdfPage = class {
-  constructor() {
+  /** Seitengröße in Punkt; Standard A4 hoch, für Querformat (1.0.405) A4_H × A4_W. */
+  constructor(width = A4_W, height = A4_H) {
+    __publicField(this, "width", width);
+    __publicField(this, "height", height);
     __publicField(this, "ops", []);
   }
   y(v) {
-    return A4_H - v;
+    return this.height - v;
   }
   text(x, y, value3, style = {}) {
     const size = style.size ?? 10;
@@ -25440,8 +25443,9 @@ var PdfDoc = class {
     this.images.push(img);
     return `Im${this.images.length}`;
   }
-  addPage() {
-    const p = new PdfPage();
+  /** `landscape` (1.0.405): diese Seite im A4-Querformat. */
+  addPage(landscape = false) {
+    const p = landscape ? new PdfPage(A4_H, A4_W) : new PdfPage();
     this.pages.push(p);
     return p;
   }
@@ -25476,7 +25480,7 @@ endstream`;
     this.pages.forEach((p, i) => {
       const id6 = 6 + i * 2;
       const content = p.ops.join("\n");
-      objects[id6] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${num7(A4_W)} ${num7(A4_H)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xobjects} >> /Contents ${id6 + 1} 0 R >>`;
+      objects[id6] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${num7(p.width)} ${num7(p.height)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xobjects} >> /Contents ${id6 + 1} 0 R >>`;
       objects[id6 + 1] = `<< /Length ${content.length} >>
 stream
 ${content}
@@ -25518,7 +25522,7 @@ function mergePdfDocs(first, second) {
   for (const img of second.images) out.images.push(img);
   for (const p of first.pages) out.pages.push(p);
   for (const p of second.pages) {
-    const copy = new PdfPage();
+    const copy = new PdfPage(p.width, p.height);
     for (const op of p.ops) {
       copy.ops.push(op.replace(/\/Im(\d+) Do/g, (_, n3) => `/Im${Number(n3) + offset} Do`));
     }
@@ -50713,9 +50717,9 @@ function parsePolarExportEntry(name, content) {
     case "calendar":
       for (const w of arr(obj(v).weights)) {
         const date = datePart(obj(w).date);
-        const kg4 = obj(w).weight;
-        if (date && typeof kg4 === "number" && Number.isFinite(kg4))
-          out.weights.push({ date, kg: round16(kg4) });
+        const kg5 = obj(w).weight;
+        if (date && typeof kg5 === "number" && Number.isFinite(kg5))
+          out.weights.push({ date, kg: round16(kg5) });
       }
       break;
   }
@@ -61735,16 +61739,16 @@ function muscleRecovery(log, exercises, machines, workouts, now, focus = NO_FOCU
   const sore = opts.soreParts ?? /* @__PURE__ */ new Set();
   return MUSCLE_GROUPS.map((g2) => {
     const load2 = Math.max(0, ...g2.parts.map(openAt));
-    const fit4 = load2 <= FIT_REST_SETS;
+    const fit5 = load2 <= FIT_REST_SETS;
     const soreBlocked = g2.parts.some((p) => sore.has(p));
-    const pct3 = fit4 ? 100 : Math.round(clamp(100 * (1 - load2 / MUSCLE_FULL_LOAD), 0, 99));
+    const pct3 = fit5 ? 100 : Math.round(clamp(100 * (1 - load2 / MUSCLE_FULL_LOAD), 0, 99));
     return {
       id: g2.id,
       label: g2.label,
       pct: pct3,
       load: Math.round(load2 * 10) / 10,
-      readyAt: fit4 ? null : now + (load2 - FIT_REST_SETS) / rate * DAY_MS5,
-      ready: fit4 && !soreBlocked,
+      readyAt: fit5 ? null : now + (load2 - FIT_REST_SETS) / rate * DAY_MS5,
+      ready: fit5 && !soreBlocked,
       soreBlocked
     };
   });
@@ -62123,8 +62127,8 @@ function restHits(m) {
         )
       );
   }
-  const r3 = approvedRule("TR-PA-003");
-  if (r3) {
+  const r32 = approvedRule("TR-PA-003");
+  if (r32) {
     const items = [];
     for (const e of m.exercises.values()) {
       const drops = e.sessions.slice(0, A.restSessions).map(
@@ -62139,7 +62143,7 @@ function restHits(m) {
     if (items.length)
       m.out.push(
         hit(
-          r3,
+          r32,
           `In jeder der letzten ${A.restSessions} Einheiten der \xDCbung fielen die Wiederholungen bei gleichem Gewicht von einem Satz zum n\xE4chsten um mehr als ${A.repDrop}.`,
           items.sort((a2, b) => a2.localeCompare(b, "de"))
         )
@@ -62175,8 +62179,8 @@ function progressionHits(m, stalled) {
         stalled.map((s) => s.text)
       )
     );
-  const r3 = approvedRule("TR-PR-003");
-  if (r3) {
+  const r32 = approvedRule("TR-PR-003");
+  if (r32) {
     const items2 = [];
     const from = shiftDays(m.today, -(A.earlyDays - 1));
     for (const e of m.exercises.values()) {
@@ -62207,7 +62211,7 @@ function progressionHits(m, stalled) {
     if (items2.length)
       m.out.push(
         hit(
-          r3,
+          r32,
           `Weniger als ${A.earlyHours} Stunden nach einer harten Einheit f\xFCr denselben Muskel war der erste Arbeitssatz schw\xE4cher als in der Einheit davor.`,
           items2.sort((a2, b) => a2.localeCompare(b, "de"))
         )
@@ -62364,11 +62368,11 @@ function planHits(m) {
         )
       );
   }
-  const r3 = approvedRule("TR-PL-003");
-  if (r3 && hasModel(c, "BB"))
+  const r32 = approvedRule("TR-PL-003");
+  if (r32 && hasModel(c, "BB"))
     m.out.push(
       hit(
-        r3,
+        r32,
         `Erkannt wurde ein 5er-Split, bei dem ein Muskel in einer Einheit mehr als 11 S\xE4tze bekommt.`
       )
     );
@@ -62451,8 +62455,8 @@ function cardioHits(m, blocks) {
         )
       );
   }
-  const r3 = approvedRule("TR-CA-003");
-  if (r3 && !hasLimitation(c.inp.profile, m.today, ["herz", "kreislauf", "blutdruck"])) {
+  const r32 = approvedRule("TR-CA-003");
+  if (r32 && !hasLimitation(c.inp.profile, m.today, ["herz", "kreislauf", "blutdruck"])) {
     const weeks = completeWeeks(m.today, A.intervalWeeks);
     const from = weeks.at(-1)?.start ?? "";
     const to = weeks[0]?.end ?? "";
@@ -62461,7 +62465,7 @@ function cardioHits(m, blocks) {
     if (known.length > 0 && !known.some((b) => b.zone >= A.intenseZone))
       m.out.push(
         hit(
-          r3,
+          r32,
           `In den letzten ${A.intervalWeeks} vollen Wochen lag kein Cardio-Block in Zone 4\u20135 (${known.length} von ${list4.length} Bl\xF6cken mit Puls oder RPE, zusammen ${F2(
             known.reduce((a2, b) => a2 + b.minutes, 0),
             0
@@ -62587,8 +62591,8 @@ function painHits(m) {
       )
     );
   }
-  const r3 = approvedRule("TR-VE-003");
-  if (r3) {
+  const r32 = approvedRule("TR-VE-003");
+  if (r32) {
     const items = [];
     const rest = recent.filter((p) => p.atRest);
     for (const p of rest) items.push(`Schmerz in Ruhe bzw. nachts: ${painText(p)}`);
@@ -62612,7 +62616,7 @@ function painHits(m) {
     if (items.length)
       m.out.push(
         hit(
-          r3,
+          r32,
           `Die Notizen zeigen Schmerz in Ruhe bzw. nachts oder \xFCber mindestens ${A.painPersistDays / 7} Wochen ohne Besserung.`,
           items
         )
@@ -62661,15 +62665,15 @@ function fatLossHits(m, stalled, blocks) {
         )
       );
   }
-  const r3 = approvedRule("TR-FA-003");
-  if (r3 && stalled.length >= A.deloadExercises) {
+  const r32 = approvedRule("TR-FA-003");
+  if (r32 && stalled.length >= A.deloadExercises) {
     const weeks = cardioMinutesByWeek(m, blocks, 4);
     const recent = mean13(weeks.slice(0, 2).map((w) => w.total)) ?? 0;
     const before = mean13(weeks.slice(2).map((w) => w.total)) ?? 0;
     if (recent - before >= A.cardioUpMinutes)
       m.out.push(
         hit(
-          r3,
+          r32,
           `${why}; Cardio stieg von \xD8 ${F2(before, 0)} auf \xD8 ${F2(recent, 0)} min je Woche (je 2 volle Wochen), und ${stalled.length} Kraft\xFCbungen zeigen keine Steigerung.`,
           stalled.map((s) => s.name)
         )
@@ -63300,8 +63304,8 @@ function intensityHits(c) {
         )
       );
   }
-  const r3 = approvedRule("TR-IN-003");
-  if (r3) {
+  const r32 = approvedRule("TR-IN-003");
+  if (r32) {
     const items = [...exercises.values()].filter((e) => {
       const last = e.sessions.slice(0, A.allFailSessions);
       return last.length >= A.allFailSessions && last.every((sets2) => sets2.length >= A.allFailSets && sets2.every((x) => x.isFailure));
@@ -63309,7 +63313,7 @@ function intensityHits(c) {
     if (items.length)
       out.push(
         hit(
-          r3,
+          r32,
           `In den letzten ${A.allFailSessions} Einheiten der \xDCbung ging jeder von mindestens ${A.allFailSets} Arbeitss\xE4tzen bis \u201EFail\u201C.`,
           items
         )
@@ -63455,11 +63459,11 @@ function modelHits(c) {
         )
       );
   }
-  const r3 = approvedRule("TR-MO-003");
-  if (r3 && hasModel(c, "KA") && hasGoal(c, "muscle"))
+  const r32 = approvedRule("TR-MO-003");
+  if (r32 && hasModel(c, "KA") && hasGoal(c, "muscle"))
     out.push(
       hit(
-        r3,
+        r32,
         `In den letzten ${A.modelDays} Tagen lagen die meisten Arbeitss\xE4tze bei mindestens ${A.enduranceReps} Wiederholungen mit kurzen Pausen \u2013 dein Ziel ist Muskelaufbau.`
       )
     );
@@ -64603,15 +64607,15 @@ function weightJump(inp) {
       value: `${F4(mean18, 1)} kg`,
       note: `${prior.length} Wiegungen`
     });
-  const M7 = JUMP_METRICS;
+  const M8 = JUMP_METRICS;
   const comp = (id6, flat) => compValue(inp, id6, last.date, flat);
-  const icw = comp(M7.icw, 0.2);
-  const ecw = comp(M7.ecw, 0.2);
-  const waterPct = comp(M7.waterPct, 0.3);
-  const fatMass = comp(M7.fatMass, 0.2);
-  const fatPct = comp(M7.fatPct, 0.3);
-  const muscle = comp(M7.muscleMass, 0.2);
-  const lean = comp(M7.leanMass, 0.2);
+  const icw = comp(M8.icw, 0.2);
+  const ecw = comp(M8.ecw, 0.2);
+  const waterPct = comp(M8.waterPct, 0.3);
+  const fatMass = comp(M8.fatMass, 0.2);
+  const fatPct = comp(M8.fatPct, 0.3);
+  const muscle = comp(M8.muscleMass, 0.2);
+  const lean = comp(M8.leanMass, 0.2);
   const compRow = (label, c, unit) => {
     if (!c) return;
     rows3.push({
@@ -64854,14 +64858,14 @@ function dietState(inp) {
   });
   const balanceKcal = balances.length >= 5 ? avg(balances) : null;
   const protein = days3.length >= 5 ? avg(days3.map((d) => d.proteinG)) : null;
-  const kg4 = weightNow ?? weights.at(-1)?.value ?? null;
+  const kg5 = weightNow ?? weights.at(-1)?.value ?? null;
   return {
     weightNow,
     weightBefore,
     lossPctWeek,
     balanceKcal,
     balanceDays: balances.length,
-    proteinPerKg: protein !== null && kg4 ? protein / kg4 : null,
+    proteinPerKg: protein !== null && kg5 ? protein / kg5 : null,
     inDiet: lossPctWeek !== null && lossPctWeek >= DIET_LIMITS.dietLossPctWeek || balanceKcal !== null && balanceKcal <= DIET_LIMITS.dietBalanceKcal
   };
 }
@@ -65114,8 +65118,8 @@ function stepsInDiet(inp) {
   const mBefore = avg(before) ?? 0;
   const diff = mNow - mBefore;
   const s = dietState(inp);
-  const kg4 = s.weightNow ?? metricByDay(inp.measurements, WEIGHT_METRIC_ID).at(-1)?.value ?? null;
-  const kcal3 = kg4 ? diff * kg4 * KCAL_PER_STEP_AND_KG : null;
+  const kg5 = s.weightNow ?? metricByDay(inp.measurements, WEIGHT_METRIC_ID).at(-1)?.value ?? null;
+  const kcal3 = kg5 ? diff * kg5 * KCAL_PER_STEP_AND_KG : null;
   const rows3 = [
     { label: "Schritte (\xD8 letzte 14 Tage)", value: F5(mNow), note: `${now.length} Tage` },
     { label: "Schritte (\xD8 14 Tage davor)", value: F5(mBefore), note: `${before.length} Tage` },
@@ -65123,7 +65127,7 @@ function stepsInDiet(inp) {
       {
         label: "Unterschied im Verbrauch",
         value: `${formatSigned(kcal3, 0)} kcal je Tag`,
-        note: `bei ${F5(kg4 ?? 0, 1)} kg`
+        note: `bei ${F5(kg5 ?? 0, 1)} kg`
       }
     ] : [],
     ...dietRows(s)
@@ -65173,13 +65177,13 @@ function energyAvailability(inp) {
   );
   const fat2 = fats.at(-1);
   const kgs = valuesIn(weights, shiftDays(t, -6), t);
-  const kg4 = kgs.length ? avg(kgs) : weights.at(-1)?.value ?? null;
-  if (!fat2 || !kg4)
+  const kg5 = kgs.length ? avg(kgs) : weights.at(-1)?.value ?? null;
+  if (!fat2 || !kg5)
     return noData(
       base,
       "F\xFCr die fettfreie Masse fehlen Gewicht und ein K\xF6rperfett-Wert der letzten 60 Tage."
     );
-  const ffm = kg4 * (1 - fat2.value / 100);
+  const ffm = kg5 * (1 - fat2.value / 100);
   const energy = new Map(inp.energy.map((e) => [e.date, e]));
   const from = shiftDays(t, -EA_LIMITS.days);
   const days3 = completeDays(inp, from, shiftDays(t, -1)).flatMap((d) => {
@@ -65207,7 +65211,7 @@ function energyAvailability(inp) {
     {
       label: "Fettfreie Masse",
       value: `${F5(ffm, 1)} kg`,
-      note: `${F5(kg4, 1)} kg bei ${F5(fat2.value, 1)} % K\xF6rperfett (${formatDate(fat2.date)})`
+      note: `${F5(kg5, 1)} kg bei ${F5(fat2.value, 1)} % K\xF6rperfett (${formatDate(fat2.date)})`
     }
   ];
   const summary = `Energieverf\xFCgbarkeit ${F5(ea)} kcal je kg fettfreier Masse und Tag (Mittel aus ${days3.length} Tagen).`;
@@ -65903,8 +65907,8 @@ function plateau(inp) {
     const balance2 = balances.length >= 5 ? avg(balances) : null;
     if (balance2 !== null)
       add(balance2 <= PLATEAU.deficitKcal, `Bilanz ${formatSigned(balance2, 0)} kcal`, "kcal");
-    const kg4 = avg(valuesIn(weights, from, t)) ?? weights.at(-1)?.value ?? null;
-    const protein = days3.length >= 5 && kg4 ? (avg(days3.map((d) => d.proteinG)) ?? 0) / kg4 : null;
+    const kg5 = avg(valuesIn(weights, from, t)) ?? weights.at(-1)?.value ?? null;
+    const protein = days3.length >= 5 && kg5 ? (avg(days3.map((d) => d.proteinG)) ?? 0) / kg5 : null;
     if (protein !== null)
       add(protein < DIET_LIMITS.proteinMinPerKg, `Eiwei\xDF ${F8(protein, 1)} g/kg`, "protein");
     const nights = inp.sleep.filter((s) => s.date >= from && s.date <= t).map((s) => s.sleepMin);
@@ -67008,12 +67012,12 @@ function scaleStory(measurements, today) {
   if (w && f) {
     const fatKg = (w.now * f.now - w.before * f.before) / 100;
     const leanKg = w.diff - fatKg;
-    const kg4 = (v) => `${formatNumber(Math.abs(v), 1)} kg`;
+    const kg5 = (v) => `${formatNumber(Math.abs(v), 1)} kg`;
     const dir = (v, up, down) => v > 0 ? up : down;
     if (Math.abs(w.diff) < 0.3 && Math.abs(fatKg) < 0.3)
       verdict = "Dein K\xF6rper ist in den letzten Wochen stabil \u2013 Gewicht und Fettmasse haben sich kaum ver\xE4ndert.";
     else
-      verdict = `Rechnerisch hast du ${kg4(fatKg)} Fett ${dir(fatKg, "zugelegt", "verloren")} und ${kg4(leanKg)} fettfreie Masse (Muskeln, Wasser, Glykogen) ${dir(leanKg, "zugelegt", "verloren")}.${w.diff < 0 && leanKg < 0 && Math.abs(leanKg) > Math.abs(fatKg) ? " Mehr als die H\xE4lfte der Abnahme ist fettfrei \u2013 oft Wasser, aber achte auf Eiwei\xDF und Krafttraining." : w.diff > 0 && fatKg > leanKg ? " Die Zunahme ist \xFCberwiegend Fett." : ""}`;
+      verdict = `Rechnerisch hast du ${kg5(fatKg)} Fett ${dir(fatKg, "zugelegt", "verloren")} und ${kg5(leanKg)} fettfreie Masse (Muskeln, Wasser, Glykogen) ${dir(leanKg, "zugelegt", "verloren")}.${w.diff < 0 && leanKg < 0 && Math.abs(leanKg) > Math.abs(fatKg) ? " Mehr als die H\xE4lfte der Abnahme ist fettfrei \u2013 oft Wasser, aber achte auf Eiwei\xDF und Krafttraining." : w.diff > 0 && fatKg > leanKg ? " Die Zunahme ist \xFCberwiegend Fett." : ""}`;
   }
   return {
     changes,
@@ -67399,15 +67403,15 @@ function phenoAgeOfDraw(draw, age) {
   const missing = [];
   const notes = [];
   for (const def of PHENO_INPUTS) {
-    const byId = def.ids.flatMap((i) => draw.results.filter((r3) => r3.analyteId === i));
+    const byId = def.ids.flatMap((i) => draw.results.filter((r4) => r4.analyteId === i));
     const byName3 = draw.results.filter(
-      (r3) => !def.ids.includes(r3.analyteId) && def.names.includes(lower2(r3.analyteName))
+      (r4) => !def.ids.includes(r4.analyteId) && def.names.includes(lower2(r4.analyteName))
     );
     byName3.sort(
       (a2, b) => def.names.indexOf(lower2(a2.analyteName)) - def.names.indexOf(lower2(b.analyteName))
     );
     const candidates = [...byId, ...byName3];
-    const hit2 = candidates.map((r3) => ({ r: r3, converted: toFormulaUnit(def, r3.value, r3.unit) })).find((c) => c.converted !== null);
+    const hit2 = candidates.map((r4) => ({ r: r4, converted: toFormulaUnit(def, r4.value, r4.unit) })).find((c) => c.converted !== null);
     if (!hit2 || hit2.converted === null) {
       missing.push(def.label);
       const first = candidates[0];
@@ -67618,9 +67622,9 @@ function latestAreaLabs(draws) {
   const out = {};
   for (const def of AREA_LABS) {
     for (const d of sorted) {
-      const byId = def.ids.flatMap((i) => d.results.filter((r3) => r3.analyteId === i));
+      const byId = def.ids.flatMap((i) => d.results.filter((r4) => r4.analyteId === i));
       const byName3 = d.results.filter(
-        (r3) => def.names.includes(r3.analyteName.trim().toLowerCase())
+        (r4) => def.names.includes(r4.analyteName.trim().toLowerCase())
       );
       const r2 = byId[0] ?? byName3[0];
       if (r2) {
@@ -70154,10 +70158,10 @@ var DayCollector = class {
     if (count2 === null || count2 < 0) return;
     this.steps.set(date, Math.max(this.steps.get(date) ?? 0, Math.round(count2)));
   }
-  addWeight(date, kg4, at = 0) {
-    if (kg4 === null || kg4 <= 0) return;
+  addWeight(date, kg5, at = 0) {
+    if (kg5 === null || kg5 <= 0) return;
     const prev = this.weight.get(date);
-    if (!prev || at >= prev.at) this.weight.set(date, { at, kg: kg4 });
+    if (!prev || at >= prev.at) this.weight.set(date, { at, kg: kg5 });
   }
   get size() {
     return this.days().length;
@@ -70337,8 +70341,8 @@ async function parseApple(file, onProgress) {
       case "HKQuantityTypeIdentifierBodyMass": {
         const v = num11(a2.value);
         if (v === null) return;
-        const kg4 = a2.unit === "lb" ? v * 0.45359237 : a2.unit === "g" ? v / 1e3 : v;
-        c.addWeight(localDate(start), kg4, start.getTime());
+        const kg5 = a2.unit === "lb" ? v * 0.45359237 : a2.unit === "g" ? v / 1e3 : v;
+        c.addWeight(localDate(start), kg5, start.getTime());
         return;
       }
     }
@@ -71022,11 +71026,11 @@ async function parseWithings(files) {
       const date = localDate(at);
       const time2 = localTime2(at);
       if (kind === "weight") {
-        const kg4 = num11(col(r2, "weight"));
-        c.addWeight(date, kg4, at.getTime());
+        const kg5 = num11(col(r2, "weight"));
+        c.addWeight(date, kg5, at.getTime());
         const fat2 = num11(col(r2, "fat mass"));
-        if (kg4 && fat2 && fat2 > 0 && fat2 < kg4) {
-          keep({ date, time: time2, metric: "fatPct", value: Math.round(fat2 / kg4 * 1e3) / 10 });
+        if (kg5 && fat2 && fat2 > 0 && fat2 < kg5) {
+          keep({ date, time: time2, metric: "fatPct", value: Math.round(fat2 / kg5 * 1e3) / 10 });
         }
       } else {
         const sys = num11(col(r2, "systolic"));
@@ -73884,13 +73888,13 @@ function detectScheme(history, planDays, start, {
     phase = 0;
     let bestFit = -1;
     for (let s = 0; s < pattern.length; s++) {
-      let fit4 = 0;
+      let fit5 = 0;
       for (let i = 0; i < Math.min(pattern.length, recent.length); i++) {
         const want = pattern[(s + recent.length - 1 - i + pattern.length * 20) % pattern.length];
-        if (recent[recent.length - 1 - i] === want) fit4 += 1;
+        if (recent[recent.length - 1 - i] === want) fit5 += 1;
       }
-      if (fit4 > bestFit) {
-        bestFit = fit4;
+      if (fit5 > bestFit) {
+        bestFit = fit5;
         phase = (s + recent.length) % pattern.length;
       }
     }
@@ -75466,15 +75470,15 @@ function watsonTbw(weightKg, heightCm, ageYears, sex) {
 function distribution(body) {
   const w = body.weightKg !== null && body.weightKg >= 30 && body.weightKg <= 300 ? body.weightKg : null;
   if (w === null) {
-    const r3 = body.sex === "male" ? 0.68 : body.sex === "female" ? 0.55 : 0.62;
-    return { r: r3, weightKg: 75, method: "default" };
+    const r4 = body.sex === "male" ? 0.68 : body.sex === "female" ? 0.55 : 0.62;
+    return { r: r4, weightKg: 75, method: "default" };
   }
   const h = body.heightCm !== null && body.heightCm >= 120 && body.heightCm <= 230 ? body.heightCm : null;
   const a2 = body.ageYears !== null && body.ageYears >= 14 && body.ageYears <= 110 ? body.ageYears : null;
   if (h !== null && a2 !== null) {
     const tbw = watsonTbw(w, h, a2, body.sex);
-    const r3 = 1.055 * tbw / (0.8 * w);
-    if (r3 > 0.3 && r3 < 1.1) return { r: r3, weightKg: w, method: "watson" };
+    const r4 = 1.055 * tbw / (0.8 * w);
+    if (r4 > 0.3 && r4 < 1.1) return { r: r4, weightKg: w, method: "watson" };
   }
   const r2 = body.sex === "male" ? 0.68 : body.sex === "female" ? 0.55 : 0.62;
   return { r: r2, weightKg: w, method: "widmark" };
@@ -77296,13 +77300,13 @@ var RepCounter = class {
     const dt = Math.min(0.1, Math.max(0, (s.t - this.lastT) / 1e3));
     this.lastT = s.t;
     if (dt === 0) return this.state();
-    const kg4 = dt / (GRAVITY_S + dt);
+    const kg5 = dt / (GRAVITY_S + dt);
     const g2 = norm10([s.gx, s.gy, s.gz]);
     const u = this.up ?? g2;
     this.up = norm10([
-      u[0] + kg4 * (g2[0] - u[0]),
-      u[1] + kg4 * (g2[1] - u[1]),
-      u[2] + kg4 * (g2[2] - u[2])
+      u[0] + kg5 * (g2[0] - u[0]),
+      u[1] + kg5 * (g2[1] - u[1]),
+      u[2] + kg5 * (g2[2] - u[2])
     ]);
     const raw = s.ax * this.up[0] + s.ay * this.up[1] + s.az * this.up[2];
     const kq = dt / (QUIET_S + dt);
@@ -82072,6 +82076,302 @@ function recordingClock(ms2) {
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${sec2}` : `${m}:${sec2}`;
 }
 
+// src/domain/sensorDiag.ts
+var sensorDiag_exports = {};
+__export(sensorDiag_exports, {
+  DIAG_MAX_SAMPLES: () => DIAG_MAX_SAMPLES,
+  DIAG_MAX_SETS: () => DIAG_MAX_SETS,
+  addDiagSet: () => addDiagSet,
+  compactSample: () => compactSample,
+  diagBytes: () => diagBytes,
+  diagExport: () => diagExport,
+  parseDiagSets: () => parseDiagSets,
+  sampleRate: () => sampleRate,
+  setTrueReps: () => setTrueReps
+});
+var DIAG_MAX_SAMPLES = 9e4;
+var DIAG_MAX_SETS = 40;
+var r3 = (x) => Math.round(x * 1e3) / 1e3;
+function compactSample(t0, s) {
+  const row2 = [Math.round(s.t - t0), r3(s.ax), r3(s.ay), r3(s.az), r3(s.gx), r3(s.gy), r3(s.gz)];
+  if (s.rx !== void 0) row2.push(r3(s.rx), r3(s.ry ?? 0), r3(s.rz ?? 0));
+  return row2;
+}
+function sampleRate(samples) {
+  if (samples.length < 2) return 0;
+  const span3 = (samples.at(-1)[0] - samples[0][0]) / 1e3;
+  return span3 > 0 ? Math.round((samples.length - 1) / span3) : 0;
+}
+function addDiagSet(list4, set, max = DIAG_MAX_SETS) {
+  return [set, ...list4.filter((x) => x.id !== set.id)].slice(0, max);
+}
+function setTrueReps(list4, id6, reps) {
+  const v = reps === null || !Number.isFinite(reps) || reps < 0 ? null : Math.round(reps);
+  return list4.map((x) => x.id === id6 ? { ...x, trueReps: v } : x);
+}
+function parseDiagSets(v) {
+  if (!Array.isArray(v)) return [];
+  return v.filter(
+    (x) => !!x && typeof x === "object" && typeof x.id === "string" && typeof x.at === "string" && Array.isArray(x.samples)
+  );
+}
+function diagBytes(list4) {
+  return list4.reduce((n3, s) => n3 + 80 * s.samples.length + 400, 0);
+}
+function diagExport(list4, now, appVersion, repsOf) {
+  const pad14 = (n3) => String(n3).padStart(2, "0");
+  const stamp3 = `${now.getFullYear()}-${pad14(now.getMonth() + 1)}-${pad14(now.getDate())} ${pad14(now.getHours())}${pad14(now.getMinutes())}`;
+  const doc = {
+    format: "jsp-os-sensor-diagnose",
+    version: 1,
+    app: appVersion,
+    createdAt: now.toISOString(),
+    columns: ["t_ms", "ax", "ay", "az", "gx", "gy", "gz", "rx", "ry", "rz"],
+    sets: list4.map((s) => ({ ...s, trueReps: s.trueReps ?? repsOf(s.setId) }))
+  };
+  return { name: `JSP OS Sensor-Diagnose ${stamp3}.json`, json: JSON.stringify(doc) };
+}
+
+// src/domain/planAdopt.ts
+var planAdopt_exports = {};
+__export(planAdopt_exports, {
+  ADOPT_NOTE: () => ADOPT_NOTE,
+  adoptMessage: () => adoptMessage,
+  adoptOptions: () => adoptOptions,
+  isAdoptChoice: () => isAdoptChoice
+});
+function adoptOptions(dayName) {
+  const day2 = dayName.trim() ? `\u201E${dayName.trim()}\u201C` : "den Trainingstag";
+  return [
+    {
+      key: "only",
+      label: "Nur diese Einheit",
+      hint: "Plan bleibt unver\xE4ndert \u2013 z. B. Volumen- oder Intensit\xE4tstag"
+    },
+    {
+      key: "values",
+      label: `Werte in ${day2} \xFCbernehmen`,
+      hint: "Gewicht und Wiederholungen werden neue Richtwerte \u2013 nur f\xFCr diesen Trainingstag"
+    },
+    {
+      key: "full",
+      label: `Alles in ${day2} \xFCbernehmen`,
+      hint: "Auch \xDCbungen, Reihenfolge, Satzzahl, Einstellungen und Notizen"
+    }
+  ];
+}
+var ADOPT_NOTE = "Andere Trainingstage mit denselben \xDCbungen bleiben immer unver\xE4ndert.";
+function isAdoptChoice(v) {
+  return v === "only" || v === "values" || v === "full";
+}
+function adoptMessage(r2, choice) {
+  const where = `Plan \u201E${r2.planName}\u201C, Tag \u201E${r2.dayName}\u201C`;
+  if (choice === "full") {
+    const parts2 = [];
+    if (r2.updated > 0)
+      parts2.push(`${r2.updated} ${r2.updated === 1 ? "\xDCbung" : "\xDCbungen"} aktualisiert`);
+    if (r2.added?.length) parts2.push(`neu: ${r2.added.join(", ")}`);
+    if (r2.removed?.length) parts2.push(`entfernt: ${r2.removed.join(", ")}`);
+    return parts2.length ? `${where}: ${parts2.join(" \xB7 ")}. Andere Trainingstage bleiben unver\xE4ndert.` : `${where}: nichts ge\xE4ndert.`;
+  }
+  return r2.updated > 0 ? `${where}: ${r2.updated} ${r2.updated === 1 ? "\xDCbung hat" : "\xDCbungen haben"} neue Richtwerte.${r2.notInPlan.length > 0 ? ` Nicht im Plan (unver\xE4ndert): ${r2.notInPlan.join(", ")}.` : ""}` : "Keine \xDCbung dieser Einheit steht im Trainingstag \u2013 der Plan bleibt unver\xE4ndert.";
+}
+
+// src/domain/planPdf.ts
+var planPdf_exports = {};
+__export(planPdf_exports, {
+  DEFAULT_PLAN_PDF_OPTIONS: () => DEFAULT_PLAN_PDF_OPTIONS,
+  PLAN_PDF_MAX_WEEKS: () => PLAN_PDF_MAX_WEEKS,
+  planPdfDays: () => planPdfDays,
+  planPdfFileName: () => planPdfFileName,
+  planToPdf: () => planToPdf,
+  targetText: () => targetText
+});
+var DEFAULT_PLAN_PDF_OPTIONS = {
+  dayIds: [],
+  targets: true,
+  settings: true,
+  notes: false,
+  weeks: 4,
+  landscape: false
+};
+var PLAN_PDF_MAX_WEEKS = 8;
+var kg4 = (v) => `${formatNumber(v, v % 1 ? 1 : 0)} kg`;
+function targetText(e) {
+  const sets2 = (e.sets ?? []).filter((s) => !s.isWarmup);
+  if (sets2.length) {
+    const reps2 = sets2.map((s) => s.reps);
+    const weights = sets2.map((s) => s.weightKg);
+    const dur = sets2.map((s) => s.durationSeconds);
+    const same3 = (xs) => xs.every((x) => x === xs[0]);
+    let main2 = "";
+    if (reps2.some((r2) => r2 !== null))
+      main2 = same3(reps2) ? `${sets2.length} \xD7 ${reps2[0]}` : reps2.map((r2) => r2 ?? "\u2013").join("/");
+    else if (dur.some((d) => d !== null))
+      main2 = same3(dur) ? `${sets2.length} \xD7 ${dur[0]} s` : dur.map((d) => d === null ? "\u2013" : `${d} s`).join("/");
+    else main2 = `${sets2.length} ${sets2.length === 1 ? "Satz" : "S\xE4tze"}`;
+    const w = weights.filter((x) => x !== null && x > 0);
+    const wText = w.length ? same3(weights) ? kg4(w[0]) : `${formatNumber(Math.min(...w), 1).replace(/,0$/, "")}\u2013${kg4(Math.max(...w))}` : "";
+    return [main2, wText].filter(Boolean).join(" \xB7 ");
+  }
+  const n3 = e.targetSets;
+  const lo = e.targetRepsMin;
+  const hi = e.targetRepsMax;
+  const reps = lo !== null && hi !== null && lo !== hi ? `${lo}\u2013${hi}` : lo ?? hi;
+  const main = n3 !== null ? reps !== null ? `${n3} \xD7 ${reps}` : `${n3} S\xE4tze` : reps !== null ? `${reps} Wdh.` : "";
+  return [main, e.targetWeightKg ? kg4(e.targetWeightKg) : ""].filter(Boolean).join(" \xB7 ");
+}
+function planPdfDays(plan, o) {
+  return o.dayIds.length ? plan.days.filter((d) => o.dayIds.includes(d.id)) : [...plan.days];
+}
+function planPdfFileName(planName, date) {
+  const clean2 = planName.replace(/[\\/:*?"<>|#&']/g, " ").replace(/\s+/g, " ").trim() || "Plan";
+  return `Trainingsplan ${clean2} ${date}.pdf`;
+}
+var M7 = 36;
+var INK6 = hex("#0B1F3A");
+var MUTED6 = hex("#55657C");
+var LINE7 = hex("#B9C3D0");
+var HEAD3 = hex("#EEF1F5");
+var ORANGE3 = hex("#F39A1F");
+var SIZE = 9;
+var LH = SIZE * 1.3;
+var PAD = 4;
+function planToPdf(plan, o, createdAt) {
+  const doc = new PdfDoc();
+  const W = o.landscape ? A4_H : A4_W;
+  const H2 = o.landscape ? A4_W : A4_H;
+  const inner = W - 2 * M7;
+  const weeks = Math.max(0, Math.min(PLAN_PDF_MAX_WEEKS, Math.round(o.weeks)));
+  const weekW = weeks ? Math.min(58, inner * (o.landscape ? 0.5 : 0.4) / weeks) : 0;
+  const fixed2 = [];
+  if (o.targets) fixed2.push({ label: "Soll", w: 84, cell: targetText });
+  if (o.settings)
+    fixed2.push({ label: "Einstellung", w: 76, cell: (e) => describeSettings(e.settings ?? null) });
+  const rest = inner - weeks * weekW;
+  const nameW = rest - fixed2.reduce((n4, c) => n4 + c.w, 0);
+  const cols = [{ label: "\xDCbung", w: nameW, cell: (e) => e.exerciseName }, ...fixed2];
+  for (let i = 1; i <= weeks; i++) cols.push({ label: `W${i}`, w: weekW, cell: () => "" });
+  let page = doc.addPage(o.landscape);
+  let y = M7;
+  const newPage = () => {
+    page = doc.addPage(o.landscape);
+    y = M7;
+  };
+  page.rect(M7, y, inner, 3, { fill: ORANGE3 });
+  y += 20;
+  page.text(M7, y, fit4(plan.name, inner, 16, true), { size: 16, bold: true, color: INK6 });
+  y += 14;
+  const sub = [
+    `${planPdfDays(plan, o).length} Trainingstage`,
+    `erstellt ${createdAt}`,
+    "JSP OS"
+  ].join(" \xB7 ");
+  page.text(M7, y, sub, { size: 8.5, color: MUTED6 });
+  y += 10;
+  if (plan.description?.trim()) {
+    for (const l of wrapToWidth(plan.description.trim(), inner, 8.5).slice(0, 3)) {
+      y += 11;
+      page.text(M7, y, l, { size: 8.5, color: MUTED6 });
+    }
+  }
+  y += 14;
+  const header3 = () => {
+    let x = M7;
+    const h = LH + 2 * PAD;
+    page.rect(M7, y, inner, h, { fill: HEAD3 });
+    for (const c of cols) {
+      page.text(x + PAD, y + PAD + SIZE, fit4(c.label, c.w - 2 * PAD, SIZE, true), {
+        size: SIZE,
+        bold: true,
+        color: INK6
+      });
+      x += c.w;
+    }
+    grid(y, h);
+    y += h;
+  };
+  const grid = (top, h) => {
+    let x = M7;
+    page.line(M7, top, M7 + inner, top, LINE7);
+    page.line(M7, top + h, M7 + inner, top + h, LINE7);
+    for (const c of cols) {
+      page.line(x, top, x, top + h, LINE7);
+      x += c.w;
+    }
+    page.line(M7 + inner, top, M7 + inner, top + h, LINE7);
+  };
+  for (const day2 of planPdfDays(plan, o)) {
+    const titleH = 26 + (o.notes && day2.notes ? 12 : 0);
+    if (y + titleH + 3 * (LH + 2 * PAD) > H2 - M7 - 16) newPage();
+    y += 6;
+    page.text(M7, y + 12, fit4(day2.name, inner, 12, true), { size: 12, bold: true, color: INK6 });
+    y += 18;
+    if (o.notes && day2.notes) {
+      page.text(M7, y + 8, fit4(day2.notes, inner, 8.5), { size: 8.5, color: MUTED6 });
+      y += 12;
+    }
+    header3();
+    if (weeks) {
+      const h = LH + 2 * PAD;
+      page.text(M7 + PAD, y + PAD + SIZE, "Datum", { size: SIZE, color: MUTED6 });
+      grid(y, h);
+      y += h;
+    }
+    if (!day2.exercises.length) {
+      page.text(M7, y + 14, "Keine \xDCbungen an diesem Tag.", { size: SIZE, color: MUTED6 });
+      y += 22;
+      continue;
+    }
+    for (const e of day2.exercises) {
+      const lines = cols.map(
+        (c, i) => c.w > 2 * PAD ? wrapToWidth(c.cell(e), c.w - 2 * PAD, SIZE, i === 0) : []
+      );
+      const note = o.notes && e.notes?.trim() ? wrapToWidth(e.notes.trim(), nameW - 2 * PAD, SIZE - 1) : [];
+      const n4 = Math.max(1, lines[0].length + note.length, ...lines.slice(1).map((l) => l.length));
+      const h = Math.max(n4 * LH + 2 * PAD, weeks ? 24 : 0);
+      if (y + h > H2 - M7 - 16) {
+        newPage();
+        page.text(M7, y + 10, fit4(`${day2.name} (Fortsetzung)`, inner, 10, true), {
+          size: 10,
+          bold: true,
+          color: INK6
+        });
+        y += 16;
+        header3();
+      }
+      let x = M7;
+      cols.forEach((c, i) => {
+        lines[i].forEach(
+          (t, k) => page.text(x + PAD, y + PAD + SIZE + k * LH, t, { size: SIZE, bold: i === 0, color: INK6 })
+        );
+        x += c.w;
+      });
+      note.forEach(
+        (t, k) => page.text(M7 + PAD, y + PAD + SIZE + (lines[0].length + k) * LH, t, {
+          size: SIZE - 1,
+          color: MUTED6
+        })
+      );
+      grid(y, h);
+      y += h;
+    }
+    y += 10;
+  }
+  const n3 = doc.pages.length;
+  doc.pages.forEach((p, i) => {
+    p.text(W - M7, H2 - 18, `Seite ${i + 1} von ${n3}`, { size: 7.5, color: MUTED6, align: "right" });
+    p.text(M7, H2 - 18, fit4(plan.name, W / 2, 7.5), { size: 7.5, color: MUTED6 });
+  });
+  return doc.toBytes(`Trainingsplan ${plan.name}`);
+}
+function fit4(text3, maxW, size, bold = false) {
+  if (textWidth(text3, size, bold) <= maxW) return text3;
+  let t = text3;
+  while (t.length > 1 && textWidth(`${t}\u2026`, size, bold) > maxW) t = t.slice(0, -1);
+  return `${t.trimEnd()}\u2026`;
+}
+
 // src/domain/videoAnalysis.ts
 var videoAnalysis_exports = {};
 __export(videoAnalysis_exports, {
@@ -83259,11 +83559,13 @@ export {
   periodReview_exports as periodReview,
   periodReviewPdf_exports as periodReviewPdf,
   phenoAge_exports as phenoAge,
+  planAdopt_exports as planAdopt,
   planDayMatch_exports as planDayMatch,
   planDraft_exports as planDraft,
   planIconKey,
   planIconLabel,
   planIconSvg,
+  planPdf_exports as planPdf,
   planPrefix,
   planSchedule_exports as planSchedule,
   planTodos,
@@ -83311,6 +83613,7 @@ export {
   searchFaq,
   searchInfo_exports as searchInfo,
   searchTerms,
+  sensorDiag_exports as sensorDiag,
   sensorik_exports as sensorik,
   setMealList,
   setMealNames,

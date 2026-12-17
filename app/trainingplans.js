@@ -9,6 +9,7 @@ import { autoAttrs, autoSaveHtml } from "./autosave.js";
 import { buildDb, today } from "./diary.js";
 import { trainingHintsHtml } from "./trainingadvice.js";
 import { mobilityProgramsHtml } from "./mobprograms.js";
+import { planPdfCardHtml } from "./planpdf.js";
 
 /** Hinweise aus den Trainingsregeln für die Planung (1.186.0); ohne Treffer leer */
 function planningHints() {
@@ -55,7 +56,8 @@ export function plansTab() {
       .map(
         (plan) => `<section class="card card--training">
         <div class="wo-head"><h3 class="plan-title"><span class="plan-icon" title="${esc(D.planIconLabel(D.planIconKey(plan)))}">${D.planIconSvg(D.planIconKey(plan), 30)}</span>${esc(plan.name)} ${plan.archived ? '<span class="pill">Archiviert</span>' : ""}</h3></div>
-        <div class="row-actions icon-actions">${actionBtn("plan-edit", plan.id, "edit", `Plan „${plan.name}“ bearbeiten`)}${actionBtn("plan-copy", plan.id, "copy", `Plan „${plan.name}“ kopieren`)}${actionBtn("plan-delete", plan.id, "trash", `Plan „${plan.name}“ löschen`, "danger")}</div>
+        <div class="row-actions icon-actions">${actionBtn("plan-edit", plan.id, "edit", `Plan „${plan.name}“ bearbeiten`)}${actionBtn("plan-copy", plan.id, "copy", `Plan „${plan.name}“ kopieren`)}${actionBtn("plan-pdf", plan.id, "pdf", `Plan „${plan.name}“ als PDF`)}${actionBtn("plan-delete", plan.id, "trash", `Plan „${plan.name}“ löschen`, "danger")}</div>
+        ${planPdfCardHtml(plan.id)}
         ${plan.description ? `<p class="muted small">${esc(plan.description)}</p>` : ""}
         ${plan.gymId && planGymNames.get(plan.gymId) ? `<p class="muted small">Gym: ${esc(planGymNames.get(plan.gymId))}</p>` : ""}
         ${plan.days

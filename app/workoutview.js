@@ -29,6 +29,7 @@ import { rpeInfoHtml, rpeZoneText } from "./rpeinfo.js";
 import { effectiveKind } from "./pcdb.js";
 import { cardioExtraFields } from "./cardiofields.js";
 import { viewHome } from "./homeview.js";
+import { planDayNameOf } from "./training.js";
 import { watchLinkedListHtml, watchLinkedTo, watchLinkHtml } from "./watchlink.js";
 import { cardioLiveHtml, cardioLiveOfferHtml, cardioPickHtml } from "./cardiolive.js";
 import * as MG from "./mobguide.js";
@@ -946,6 +947,20 @@ export function viewMachine() {
   </main>`;
 }
 
+/** Frage beim Abschließen einer Einheit aus dem Plan (1.343.0, wie PC 1.0.405, Entwurf A). */
+function adoptChoiceHtml(w) {
+  const A = PDOM.planAdopt;
+  const choice = A.isAdoptChoice(S.finishAdopt) ? S.finishAdopt : "only";
+  return `<section class="card adopt-choice"><h3>Wie sollen die Werte von heute gespeichert werden?</h3>
+    <div role="radiogroup" aria-label="Werte speichern">${A.adoptOptions(planDayNameOf(w.planDayId))
+      .map(
+        (o) => `<button type="button" class="adopt-choice__opt${o.key === choice ? " is-on" : ""}" role="radio" aria-checked="${o.key === choice}" data-act="finish-adopt" data-arg="${o.key}">
+        <span class="adopt-choice__dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><span class="muted small adopt-choice__hint">${esc(o.hint)}</span></span></button>`,
+      )
+      .join("")}</div>
+    <p class="muted small">${esc(A.ADOPT_NOTE)}</p></section>`;
+}
+
 export function viewFinish() {
   const w = S.active;
   if (!w) return viewHome();
@@ -989,6 +1004,7 @@ export function viewFinish() {
            <label class="toggle"><input id="keep-unticked" type="checkbox" ${S.prefs.keepUnticked ? "checked" : ""}> Nicht abgehakte Sätze trotzdem speichern</label></section>`
         : ""
     }
+    ${!edit && w.planDayId ? adoptChoiceHtml(w) : ""}
     ${errors.length ? `<div class="errors">${errors.map((e) => `<p>${esc(e)}</p>`).join("")}</div>` : ""}
   </main>
   <div class="bottom"><div class="inner"><button class="btn primary" data-act="finish" ${errors.length ? "disabled" : ""}>Speichern</button></div></div>`;

@@ -24,6 +24,7 @@ import { openTabsOf } from "./openitems.js";
 import { startOpenJump } from "./openjump.js";
 import { hydraChange, viewWaterReview } from "./waterreview.js";
 import { afterRenderSensorik, sensorikChange, sensorikInput } from "./sensorik.js";
+import { planPdfChange } from "./planpdf.js";
 import { stopRecordingIfLeft } from "./videorec.js";
 import { setNutritionMarks, diaryCaffeineChange, diaryChange, diaryInput, initDiary, initTimelineDrag, timelineChange, today as todayIso, viewDiary, viewFastEntry, viewFoodFiber, viewFoodMicros, viewFoodTotals, viewNutritionHistory, viewSuppIntake } from "./diary.js";
 import * as FT from "./fastdata.js";
@@ -469,6 +470,7 @@ app.addEventListener("change", async (ev) => {
     return;
   }
   if (sensorikChange(el, rerenderKeepScroll)) return;
+  if (planPdfChange(el, rerenderKeepScroll)) return;
   if (vendorChange(el)) return;
   if (MI.machineImageChange(el)) return;
   if (catalogChange(el)) return;

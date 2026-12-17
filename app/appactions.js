@@ -47,7 +47,7 @@ import { superActions } from "./super.js";
 import { ackHrtAlarms } from "./openitems.js";
 import { icoachActions } from "./icoach.js";
 import { layoutActions, settingsActions } from "./settingsview.js";
-import { trainingActions } from "./training.js";
+import { adoptWorkout, persistTrain, trainingActions } from "./training.js";
 import * as TR from "./trainingdata.js";
 import * as PD from "./pending.js";
 import * as N from "./nutrition.js";
@@ -60,6 +60,7 @@ import { quickGo, renderNav, rerenderKeepScroll, setMenu } from "./navshell.js";
 import { adjustRest, restHooks, startRest, stopRest, wakeLock } from "./resttimer.js";
 import { mountInfo, sensorOn, sensorState, startSensor, stopSensor } from "./repsensor.js";
 import { sensitivityOf, sensorikActions, setOnSensitivity } from "./sensorik.js";
+import { planPdfActions } from "./planpdf.js";
 import { videoActions } from "./videorec.js";
 import { analysisActions, setAnalysisRerender } from "./videoanalysis.js";
 import { accountName, createAccount, switchAccount } from "./accounts.js";
@@ -69,6 +70,7 @@ import { backupActions, exportAccount, markSent, sendFile, transferRowActions } 
 export const actions = {
   // Sensorik je Übung und Vorgaben (1.334.0)
   ...sensorikActions(() => rerenderKeepScroll()),
+  ...planPdfActions(() => rerenderKeepScroll()),
   // Videoaufnahme der Übung (1.335.0)
   ...videoActions((id) => findWe(id), () => rerenderKeepScroll()),
   // Videoauswertung (1.336.0, Entwurf A)
@@ -501,6 +503,11 @@ export const actions = {
     if (editOf && (S.workouts.some((w) => w.id === editOf) || pcWorkout(editOf))) go("detail", editOf);
     else go("training");
   },
+  // Frage beim Abschließen (1.343.0, Entwurf A)
+  "finish-adopt": (el) => {
+    S.finishAdopt = el.dataset.arg;
+    rerenderKeepScroll();
+  },
   exertion: (el) => {
     const n = Number(el.dataset.arg);
     S.active.perceivedExertion = S.active.perceivedExertion === n ? null : n;
@@ -542,14 +549,27 @@ export const actions = {
     const { watchLink, ...activeRest } = S.active;
     const done = C.finishWorkout(activeRest, new Date(), opts);
     S.workouts.push(done);
-    // Aus einem Plan: Angebot, die Werte als Richtwerte in den Trainingstag zu übernehmen (wie am PC)
-    S.trainAdopt = done.planDayId && TR.hasTable(S.catalogRaw, "training_plan") ? { id: done.id, title: done.title } : null;
+    // Aus einem Plan (1.343.0, wie PC 1.0.405, Entwurf A): wie in der Frage beim Abschließen gewählt
+    const choice = done.planDayId && TR.hasTable(S.catalogRaw, "training_plan") && D.planAdopt.isAdoptChoice(S.finishAdopt) ? S.finishAdopt : "only";
+    S.finishAdopt = null;
+    S.trainAdopt = null;
     S.active = null;
     stopRest();
     wakeLock(false);
     await saveNow();
+    let adoptText = "";
+    if (choice !== "only") {
+      try {
+        const r = adoptWorkout(done, choice === "full");
+        await persistTrain();
+        refreshCatalog();
+        adoptText = ` ${D.planAdopt.adoptMessage(r, choice)}`;
+      } catch (e) {
+        adoptText = ` ${e.message}`;
+      }
+    }
     const linkText = await applyPendingWatch(watchLink, done.id);
-    toast(`Training gespeichert${linkText ? `. ${linkText}` : ""}`);
+    toast(`Training gespeichert${linkText ? `. ${linkText}` : ""}.${adoptText}`);
     go("detail", done.id);
   },
   send: (el) => {
@@ -875,7 +895,8 @@ function applySensor(s) {
 /** Messort und konzentrische Richtung der Übung für den Zähler. */
 function sensorOpts(we) {
   const m = mountInfo(we?.exerciseId);
-  return { mount: m.mount, concentric: m.concentric, sensitivity: sensitivityOf(we?.exerciseId) };
+  const ex = we ? exById().get(we.exerciseId) : null;
+  return { mount: m.mount, concentric: m.concentric, sensitivity: sensitivityOf(we?.exerciseId), exerciseId: we?.exerciseId ?? null, exerciseName: ex?.name ?? null };
 }
 
 // Videoauswertung (1.336.0): Karte nach dem Auswerten neu zeichnen

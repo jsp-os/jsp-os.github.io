@@ -594,52 +594,100 @@ export async function applyDay(date, kind) {
 
 /**
  * Richtwerte aus einer abgeschlossenen Einheit in ihren Trainingstag übernehmen wie
- * `plan::adopt_workout`: je Übung in der Reihenfolge des Plans; Übungen ohne Gegenstück bleiben.
+ * `plan::adopt_workout_mode`: je Übung in der Reihenfolge des Plans; Übungen ohne Gegenstück bleiben.
+ * Mit `full` (1.343.0, wie PC 1.0.405, Entwurf A „Alles übernehmen“) wird der Trainingstag nach der
+ * Einheit neu aufgebaut: Übungen und Reihenfolge wie in der Einheit, dazu Sätze, Einstellungen,
+ * Pausen und Notizen; passende Planübungen behalten ihre ID. Andere Trainingstage bleiben unverändert.
  */
-export function adoptWorkout(w) {
+export function adoptWorkout(w, full = false) {
   const S = X.S;
   const raw = S.catalogRaw;
-  const plans = TR.plansOf(raw, S.train, S.catalog.exercises);
+  const all = [...S.catalog.exercises, ...(S.localExercises ?? [])];
+  const plans = TR.plansOf(raw, S.train, all);
+  const exName = (id) => all.find((e) => e.id === id)?.name ?? "Übung";
+  const setsOf = (we) =>
+    (we.sets ?? []).slice(0, 50).map((s) => ({
+      reps: s.reps ?? null,
+      weightKg: s.weightKg ?? null,
+      durationSeconds: s.durationSeconds ?? null,
+      distanceM: s.distanceM ?? null,
+      rpe: s.rpe ?? null,
+      isWarmup: !!s.isWarmup,
+      isUnilateral: !!s.isUnilateral,
+      ...X.C.profileWeights(s.rp),
+    }));
+  const apply = (pe, we) => {
+    pe.restSeconds = we.restSeconds ?? pe.restSeconds;
+    pe.settings = { ...(pe.settings ?? {}), ...Object.fromEntries(Object.entries(we.settings ?? {}).map(([k, v]) => [k, v ?? null])) };
+    const sets = setsOf(we);
+    if (sets.length) {
+      pe.sets = sets;
+      pe.targetSets = sets.length;
+      pe.targetRepsMin = null;
+      pe.targetRepsMax = null;
+      pe.targetWeightKg = null;
+    }
+  };
   for (const p of plans) {
     const day = p.days.find((d) => d.id === w.planDayId);
     if (!day) continue;
     const used = new Set();
     let updated = 0;
     const notInPlan = [];
-    const exName = (id) => S.catalog.exercises.find((e) => e.id === id)?.name ?? "Übung";
+    const added = [];
+    const removed = [];
     const nextFor = (exerciseId) => day.exercises.findIndex((e, i) => !used.has(i) && e.exerciseId === exerciseId);
-    for (const we of w.exercises) {
-      const i = nextFor(we.exerciseId);
-      if (i < 0) {
-        notInPlan.push(exName(we.exerciseId));
-        continue;
+    if (full) {
+      const out = [];
+      for (const we of w.exercises) {
+        const i = nextFor(we.exerciseId);
+        let pe;
+        if (i >= 0) {
+          used.add(i);
+          pe = { ...day.exercises[i] };
+          updated += 1;
+        } else {
+          added.push(exName(we.exerciseId));
+          pe = { id: null, exerciseId: we.exerciseId, targetSets: null, targetRepsMin: null, targetRepsMax: null, targetWeightKg: null, restSeconds: null, notes: null, settings: {}, sets: [] };
+          // Übungen, die nur am Handy angelegt wurden, gehen mit dem Plan an den PC
+          const local = (S.localExercises ?? []).find((e) => e.id === we.exerciseId);
+          if (local) TR.addExerciseRow(raw, S.train, local);
+        }
+        apply(pe, we);
+        if (we.notes) pe.notes = String(we.notes).slice(0, 500);
+        out.push(pe);
       }
-      used.add(i);
-      const pe = day.exercises[i];
-      pe.restSeconds = we.restSeconds ?? pe.restSeconds;
-      pe.settings = { ...(pe.settings ?? {}), ...Object.fromEntries(Object.entries(we.settings ?? {}).map(([k, v]) => [k, v ?? null])) };
-      pe.sets = we.sets.map((s) => ({
-        reps: s.reps ?? null,
-        weightKg: s.weightKg ?? null,
-        durationSeconds: s.durationSeconds ?? null,
-        distanceM: s.distanceM ?? null,
-        rpe: s.rpe ?? null,
-        isWarmup: !!s.isWarmup,
-        isUnilateral: !!s.isUnilateral,
-        ...X.C.profileWeights(s.rp),
-      }));
-      pe.targetSets = pe.sets.length || null;
-      pe.targetRepsMin = null;
-      pe.targetRepsMax = null;
-      pe.targetWeightKg = null;
-      updated += 1;
+      day.exercises.forEach((e, i) => {
+        if (!used.has(i)) removed.push(e.exerciseName ?? exName(e.exerciseId));
+      });
+      day.exercises = out;
+    } else {
+      for (const we of w.exercises) {
+        const i = nextFor(we.exerciseId);
+        if (i < 0) {
+          notInPlan.push(exName(we.exerciseId));
+          continue;
+        }
+        used.add(i);
+        apply(day.exercises[i], we);
+        updated += 1;
+      }
     }
-    if (updated > 0) {
-      TR.savePlan(raw, S.train, { ...p, days: p.days.map((d) => ({ ...d, exercises: d.exercises.map((e) => ({ ...e })) })) }, { uuid: X.uuid, now: new Date(), exercises: S.catalog.exercises });
+    if (updated > 0 || added.length || removed.length) {
+      TR.savePlan(raw, S.train, { ...p, days: p.days.map((d) => ({ ...d, exercises: d.exercises.map((e) => ({ ...e })) })) }, { uuid: X.uuid, now: new Date(), exercises: all });
     }
-    return { planName: p.name, dayName: day.name, updated, notInPlan };
+    return { planName: p.name, dayName: day.name, updated, notInPlan, added, removed };
   }
   throw new Error("Der Trainingstag dieser Einheit ist nicht mehr im Plan.");
+}
+
+/** Name des Trainingstags einer Einheit (für die Frage beim Abschließen). */
+export function planDayNameOf(dayId) {
+  for (const p of X.S.catalog?.plans ?? []) {
+    const d = (p.days ?? []).find((x) => (x.row?.id ?? x.id) === dayId);
+    if (d) return d.row?.name ?? d.name ?? "";
+  }
+  return "";
 }
 
 // ------------------------------------------------------------------ NEAT (NeatTab.tsx)

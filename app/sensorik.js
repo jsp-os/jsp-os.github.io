@@ -7,6 +7,7 @@
 
 import * as PDOM from "./pcdomain.js";
 import { esc, S, saveSoon, toast } from "./appbase.js";
+import { diagActions, diagChange, diagSectionHtml } from "./sensordiag.js";
 
 /** Symbol „Sensorik“: abgerundetes Quadrat mit zwei Lücken, Linse aus drei Ringen (Vorlage des Nutzers). */
 export const SENSORIK_ICON =
@@ -240,6 +241,8 @@ export function sensorikSettingsCard() {
       ${probeHtml("def", "body", d.sensitivity)}
     </section>
     <hr class="snk-divider">
+    ${diagSectionHtml()}
+    <hr class="snk-divider">
     <section class="snk-sec" aria-label="Kamera">
       <h5 class="snk-head">Kamera</h5>
       <label class="toggle"><input type="checkbox" data-snk-def="camera" ${d.camera ? "checked" : ""}> Kamera bei Kraftübungen vorschlagen</label>
@@ -279,6 +282,7 @@ export function sensorikInput(el) {
 
 /** Änderungen speichern; liefert true, wenn das Feld zur Sensorik gehört. `rerender` zeichnet neu. */
 export function sensorikChange(el, rerender) {
+  if (diagChange(el, rerender)) return true;
   const R = PDOM.repSensor;
   if (el.dataset?.snk === "sens") {
     const level = R.sensitivityLevel(Number(el.value));
@@ -320,6 +324,7 @@ export const setOnSensitivity = (fn) => {
 
 /** Knöpfe des Reiters und der Settings-Karte. */
 export const sensorikActions = (rerender) => ({
+  ...diagActions(rerender),
   "snk-probe": (el) => {
     const key = el.dataset.arg;
     if (probeOn(key)) {

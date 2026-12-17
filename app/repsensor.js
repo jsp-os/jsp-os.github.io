@@ -34,7 +34,7 @@ export const sensorAvailable = () => typeof window !== "undefined" && "DeviceMot
  * dann einmal nach „Bewegung und Ausrichtung“.
  * @returns Promise<string|null> Fehlertext oder null
  */
-export function startSensor(weId, setId, onStart, { ask: askUser = true, mount = "body", concentric = "up", sensitivity = 3 } = {}) {
+export function startSensor(weId, setId, onStart, { ask: askUser = true, mount = "body", concentric = "up", sensitivity = 3, exerciseId = null, exerciseName = null } = {}) {
   stopSensor();
   if (!sensorAvailable()) return Promise.resolve("Dieses Gerät hat keinen Bewegungssensor.");
   // Nach dem ersten Start (Erlaubnis erteilt) startet die App den nächsten Satz selbst – ohne
@@ -46,13 +46,15 @@ export function startSensor(weId, setId, onStart, { ask: askUser = true, mount =
       if (answer !== "granted") return "Ohne Zugriff auf „Bewegung und Ausrichtung“ kann die App nicht zählen. Das iPhone merkt sich die Antwort, bis die App ganz geschlossen wird: App schließen (aus der App-Übersicht wegwischen), wieder öffnen, auf „≋ Sensor“ tippen und „Erlauben“ wählen.";
       const counter = new PDOM.repSensor.RepCounter({ mount, concentric, sensitivity });
       const run = { weId, setId, counter, state: counter.state(), samples: 0, painted: 0, handler: null, check: 0 };
+      // Diagnosemodus (1.343.0): Rohdaten des Satzes mitschreiben
+      if (diagOn()) run.diag = { raw: [], t0: null, meta: { mount, concentric, sensitivity, exerciseId, exerciseName } };
       run.handler = (e) => {
         const a = e.acceleration;
         const g = e.accelerationIncludingGravity;
         const r = e.rotationRate;
         if (!g || g.x === null) return;
         run.samples += 1;
-        run.state = counter.push({
+        const sample = {
           t: e.timeStamp,
           ax: a?.x ?? 0,
           ay: a?.y ?? 0,
@@ -62,7 +64,12 @@ export function startSensor(weId, setId, onStart, { ask: askUser = true, mount =
           gz: g.z,
           // Drehrate (°/s) für die Ruhe-Erkennung im Halten (1.320.0)
           ...(r && r.alpha !== null ? { rx: r.alpha ?? 0, ry: r.beta ?? 0, rz: r.gamma ?? 0 } : {}),
-        });
+        };
+        run.state = counter.push(sample);
+        if (run.diag && run.diag.raw.length < PDOM.sensorDiag.DIAG_MAX_SAMPLES) {
+          if (run.diag.t0 === null) run.diag.t0 = sample.t;
+          run.diag.raw.push(PDOM.sensorDiag.compactSample(run.diag.t0, sample));
+        }
         if (e.timeStamp - run.painted > 100) {
           run.painted = e.timeStamp;
           paint(run.state);
@@ -100,9 +107,29 @@ export function stopSensor() {
   window.removeEventListener("devicemotion", live.handler);
   window.clearTimeout(live.check);
   const st = live.counter.finish();
+  const run = live;
   live = null;
+  if (run.diag && run.diag.raw.length > 0) {
+    try {
+      onDiag?.({ ...run.diag.meta, workoutExerciseId: run.weId, setId: run.setId, appReps: st.reps, timings: st.timings ?? [], samples: run.diag.raw });
+    } catch {
+      // Diagnose darf die Messung nie stören
+    }
+  }
   return st;
 }
+
+// ------------------------------------------------------------------ Diagnosemodus (1.343.0)
+
+let diagOn = () => false;
+let onDiag = null;
+/** Diagnose anschließen: `isOn` fragt den Schalter ab, `save` bekommt die Daten eines Satzes. */
+export function setDiagnosis(isOn, save) {
+  diagOn = isOn;
+  onDiag = save;
+}
+/** Läuft gerade eine Messung mit Diagnose? */
+export const diagRunning = () => !!live?.diag;
 
 /** Live-Anzeige ohne neu zu zeichnen (Zähler, Bewegung/Ruhe, Balken). */
 function paint(st) {

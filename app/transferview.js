@@ -96,7 +96,7 @@ export function viewTransfer() {
       <p class="muted small card-info">„Maschinen aktualisieren“ holt die aktuelle Maschinendatenbank von der Website (bei jedem Release neu). Mit „Maschinen-Datei importieren“ liest du eine eigene maschinen_master.json wie am PC ein (fehlende Maschinen werden archiviert). Eigene Nummern, Notizen, Schlagworte und Fotos bleiben erhalten.</p>`
           : ""
       }
-      <p class="muted small card-info">Am PC unter Import/Export entweder <b>„Datei erstellen“</b> in der Zeile Handy-App (kleiner, lädt schneller – keine Sicherung) oder den vollständigen Export wählen. Beide Dateien lassen sich hier laden.</p>`,
+      <p class="muted small card-info">Am PC unter Import/Export <b>„Exportieren“</b> wählen – eine Datei mit allem. Ältere Handy-Dateien vom PC lassen sich hier weiter laden.</p>`,
     },
     c.startpaket
       ? {

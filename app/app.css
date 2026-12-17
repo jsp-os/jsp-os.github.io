@@ -5648,3 +5648,26 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .gut-steps__gain { flex: none; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--ok) 16%, var(--surface)); color: var(--ok); font-size: 13px; font-variant-numeric: tabular-nums; }
 .gut-steps__status { margin: 4px 0 0; }
 .gut-steps__todo { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+
+/* Sensor-Diagnose (1.343.0) */
+.snk-diag-list { display: grid; gap: 6px; margin: 6px 0; padding: 0; list-style: none; }
+.snk-diag-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.snk-diag-what { min-width: 0; overflow-wrap: anywhere; }
+.snk-diag-true { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.snk-diag-true input { width: 64px; }
+.snk-diag-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+/* Frage beim Abschließen aus dem Plan (1.343.0, wie PC 1.0.405) */
+.adopt-choice__opt { display: flex; align-items: flex-start; gap: 10px; width: 100%; margin: 6px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); font: inherit; text-align: left; }
+.adopt-choice__opt.is-on { border: 2px solid var(--orange); background: color-mix(in srgb, var(--orange) 8%, var(--surface)); }
+.adopt-choice__opt b { display: block; font-weight: 600; }
+.adopt-choice__hint { display: block; }
+.adopt-choice__dot { flex: none; width: 16px; height: 16px; margin-top: 2px; border: 2px solid var(--muted); border-radius: 50%; }
+.adopt-choice__opt.is-on .adopt-choice__dot { border: 5px solid var(--orange-text); }
+
+/* Trainingsplan als PDF (1.343.0, wie PC 1.0.405) */
+.plan-pdf { margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.plan-pdf__group { display: grid; gap: 6px; margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.plan-pdf__group legend { padding: 0 4px; font-size: 13px; color: var(--muted); }
+.plan-pdf__sel { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+.plan-pdf__sel select { width: auto; max-width: 55%; }

@@ -4422,3 +4422,10 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 
 - An den PC senden: nur noch „Alles senden“ – eine Datei „JSP OS Handy-Daten …“ mit Trainings, Ernährung, Körperwerten und allem Übrigen (`transferview.js` → `sendFile("all")`, `core.js` → `dedupeTables`: gleiche Einträge aus mehreren Teilen werden zusammengeführt). „Alles erneut senden“ statt drei Knöpfen. Der PC importiert die Datei wie bisher mit „Abgleichen“.
 - Health → Mikrobiom: Karte „So holst du mehr Punkte“ in Erfassen und Auswerten (`microbiome.js` → `stepsCardHtml`, Logik `pcdomain.js` → `microbiomeSteps.gutNextSteps`).
+
+## Version 1.343.0 (17.12.2026): Sensor-Diagnose, Frage beim Abschließen, Plan als PDF (wie PC 1.0.405)
+
+- Settings → Sensorik → Diagnose: Schalter „Diagnosemodus“. Bei jedem gemessenen Satz speichert die App die echten Sensordaten (`repsensor.js` → `setDiagnosis`, `sensordiag.js`, Speicher-Schlüssel `sensorDiag`, höchstens 40 Sätze) mit Messort, Empfindlichkeit, gezählten und eingetragenen Wiederholungen; „Als Datei teilen“ erzeugt „JSP OS Sensor-Diagnose ….json“.
+- Training beenden aus einem Plan: Frage „Wie sollen die Werte von heute gespeichert werden?“ (Entwurf A): nur diese Einheit, Werte in den Trainingstag oder alles (Übungen, Reihenfolge, Satzzahl, Einstellungen, Notizen) – `workoutview.js` → `adoptChoiceHtml`, `training.js` → `adoptWorkout(w, full)`. Andere Trainingstage bleiben unverändert.
+- Training → Pläne: Knopf „Als PDF“ (Layout A, Tabelle zum Mitschreiben) mit Auswahl der Tage, Richtwerte, Einstellungen, Notizen, leere Spalten und Format (`planpdf.js`, Rechnung `pcdomain.js` → `planPdf`).
+- Import/Export: Hinweis auf den einen Export am PC.
