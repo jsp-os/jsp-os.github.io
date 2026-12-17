@@ -4467,3 +4467,13 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Selbst abgehakt werden jetzt auch Schritte-Zielband, 800 g Obst und Gemüse, Proteinziel, Schlafregeln und Arbeiten im Stehen (`protocolsview.js` → `habitsFor`).
 - „▶ Als Einheit starten“ unter den Mobilisationen des Tages startet eine Einheit mit diesen Übungen (über `X.startWorkout`, kein zyklischer Import von `workoutview.js`).
 - Vorher-nachher ab Tag 21 mit Schritten, Obst und Gemüse, Protein und Schlaf (Woche 1 gegen Woche 3); Quick Fill fragt während der Challenge abends die Sitzstunden ab.
+
+## Version 1.351.0 (17.12.2026): 50 Tage Happy Life (wie PC 1.0.413)
+
+- Neue Karte „50 Tage Happy Life“ unter Body & Longevity → Protocols (`protocolsview.js` → `happyHtml`, Logik `D.happyLife`): starten mit Datum, pausieren, beenden, Tageskarte mit Gedanke, Übung, Abendfrage, Stimmung, Lieblingsgedanke und WHO-5 an Tag 1/25/50, Kalender, Stimmungskurve, Rückblick an Tag 50.
+- To-do „Happy Life – Tag N: Frage“ in den Checklisten (`todos.js`), Antippen öffnet den Tag.
+- Fünf Mind-Hefte im Magazin; „Zum Heft“ und „Begleitheft“ öffnen das PDF auf der Website (`media/icoach/magazin/`).
+- Happy Life: Kennzahlen heißen Etappe, Glücksgedanken, Leuchtspur und Stimmungsbarometer.
+- `ui.protocols` wird je Teil zusammengeführt (Zeitstempel je Tag, `MERGE_KEYS` in `pcsettings.js`): Haken an PC und Handy am selben Tag bleiben beide.
+- Wasser als Zutat: „Wasser“ (ab „was“) steht in der Lebensmittelsuche ganz oben und zählt zum Wasserhaushalt.
+- Altes Angebot „Richtwerte übernehmen“ (`trainAdopt`) entfernt – wurde nicht mehr ausgelöst.

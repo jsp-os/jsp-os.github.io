@@ -185,25 +185,6 @@ export const trainingActions = {
     X.S.trainDialog = null;
     X.rerender();
   },
-  "train-adopt": async () => {
-    const S = X.S;
-    const w = S.workouts.find((x) => x.id === S.trainAdopt?.id);
-    try {
-      if (!w) throw new Error("Die Einheit gibt es nicht mehr.");
-      // seit 1.345.0 wie Wahl 2 „Alles in den Trainingstag“ (wie PC 1.0.407)
-      const r = adoptWorkout(w, true);
-      await persistTrain();
-      setNotice("ok", D.planAdopt.adoptMessage(r, "full"));
-      S.trainAdopt = null;
-    } catch (e) {
-      setNotice("error", e.message);
-    }
-    X.rerender();
-  },
-  "train-adopt-no": () => {
-    X.S.trainAdopt = null;
-    X.rerender();
-  },
   // NEAT
   "train-neat-day": (el) => {
     const S = X.S;

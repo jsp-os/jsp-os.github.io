@@ -9,7 +9,7 @@
 //   profile:  { row, sent } oder null
 
 import { localYields, pcAtLeast, pcNewer } from "./syncrule.js";
-import { validateProfile as pcValidateProfile } from "./pcdomain.js";
+import { validateProfile as pcValidateProfile, protocolMerge } from "./pcdomain.js";
 
 /** Schlüssel, die das Handy ändern darf (alles andere bleibt Sache des PCs). */
 export const MEAL_NAME_PREFIX = "meal_name.";
@@ -127,8 +127,22 @@ export function setProfile(local, row, now = new Date()) {
 /** Gültiger Wert einer Einstellung: am Handy geändert (auch gelöscht) vor dem Stand vom PC. */
 export function effective(catalog, local, key) {
   const own = normSync(local).settings[key];
-  if (own) return own.value;
-  return (catalog?.pc?.settings ?? []).find((s) => s.key === key)?.value ?? null;
+  const pc = (catalog?.pc?.settings ?? []).find((s) => s.key === key);
+  if (own) return own.value !== null && pc && MERGE_KEYS.has(key) ? mergeWithPc(pc, own) : own.value;
+  return pc?.value ?? null;
+}
+
+/**
+ * Einstellungen, die je Teil zusammengeführt werden statt als Ganzes (1.351.0, wie PC 1.0.413):
+ * `ui.protocols` trägt Zeitstempel je Tag (`protocolMerge.ts`), damit Haken an PC und Handy am
+ * selben Tag beide erhalten bleiben.
+ */
+export const MERGE_KEYS = new Set(["ui.protocols"]);
+
+/** Stand vom PC und eigener Stand zusammengeführt; Grundlage ist der neuere der beiden. */
+function mergeWithPc(pcRow, own) {
+  const M = protocolMerge.mergeProtocolRaw;
+  return pcNewer(pcRow.updated_at, own.at) ? M(pcRow.value, own.value) : M(own.value, pcRow.value);
 }
 
 /** Teil für `makeDb`: geänderte und gelöschte Schlüssel, Profil. */
@@ -180,7 +194,14 @@ export function pruneSync(catalog, local) {
     const row = pc.get(key);
     // Grundsatz 12.12.2026: nicht Übertragenes weicht nur einem echt neueren Stand vom PC
     if (!e.sent) {
-      if (row && pcNewer(row.updated_at, e.at)) delete l.settings[key];
+      if (row && pcNewer(row.updated_at, e.at)) {
+        // je Teil zusammenführen: eigene neuere Teile bleiben und gehen beim nächsten Senden mit
+        if (MERGE_KEYS.has(key) && e.value !== null && row.value !== null) {
+          const merged = mergeWithPc(row, e);
+          if (merged === row.value) delete l.settings[key];
+          else l.settings[key] = { ...e, value: merged };
+        } else delete l.settings[key];
+      }
       continue;
     }
     if (e.value === null ? !row || pcNewer(row.updated_at, e.at) : row && (row.value === e.value || pcAtLeast(row.updated_at, e.at))) {

@@ -36,7 +36,8 @@ async function writeState(next) {
   const S = X.S;
   const key = P().PROTOCOLS_SETTING;
   const current = PS.effective(S.catalog, S.pcsettings, key);
-  const changed = PS.setSetting(S.pcsettings, key, P().serializeProtocolState(next, today()), current);
+  // Zeitstempel je geändertem Teil (1.351.0, wie PC 1.0.413): Zusammenführen PC ↔ Handy je Tag
+  const changed = PS.setSetting(S.pcsettings, key, P().serializeProtocolState(next, today(), P().parseProtocolState(current)), current);
   if (changed) {
     try {
       await X.store.set("pcsettings", S.pcsettings);
@@ -251,6 +252,128 @@ function challengeHtml(state) {
   </section>`;
 }
 
+// 50 Tage Happy Life (1.351.0, wie PC 1.0.413 `HappyLifeCard.tsx`, Ansicht A1 einspaltig): Tageskarte
+// mit Gedanke, Übung, Abendfrage, Stimmung, Stern und WHO-5 an Tag 1/25/50, dazu Kalender, Kennzahlen,
+// Stimmungskurve und Rückblick an Tag 50. Logik: `src/domain/happyLife.ts` (D.happyLife).
+const HL = () => D.happyLife;
+const HL_FACES = ["😞", "🙁", "😐", "🙂", "😄"];
+const HL_MEDIA = "../media/icoach/magazin/";
+const hlMag = (id, label) => `<a class="linkbtn hl-mag" href="${esc(HL_MEDIA + encodeURIComponent(id) + ".pdf")}" target="_blank" rel="noopener">📖 ${esc(label)} →</a>`;
+
+function hlCurve(s) {
+  const pts = HL().moodSeries(s);
+  if (pts.length < 2) return `<p class="muted small">Die Kurve erscheint ab zwei Tagen mit Stimmung.</p>`;
+  const W = 340;
+  const H = 120;
+  const last = Math.max(...pts.map((p) => p.day), 7);
+  const x = (d) => 20 + ((d - 1) / Math.max(1, last - 1)) * (W - 30);
+  const y = (m) => 8 + ((5 - m) / 4) * (H - 20);
+  const grid = [1, 2, 3, 4, 5].map((m) => `<line class="hl-curve__grid" x1="20" x2="${W - 10}" y1="${y(m)}" y2="${y(m)}"/><text class="hl-curve__axis" x="6" y="${y(m) + 4}">${m}</text>`).join("");
+  return `<svg class="hl-curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Stimmung je Tag">${grid}<polyline class="hl-curve__line" points="${pts.map((p) => `${x(p.day)},${y(p.mood)}`).join(" ")}"/>${pts
+    .map((p) => `<circle class="hl-curve__dot" cx="${x(p.day)}" cy="${y(p.mood)}" r="3.5"><title>Tag ${p.day}</title></circle>`)
+    .join("")}</svg>`;
+}
+
+function hlWho5Form(s, day) {
+  const L = HL();
+  const saved = L.dayEntry(s, day).who5;
+  const draft = X.S.hlWho5?.day === day ? X.S.hlWho5.values : null;
+  const values = draft ?? saved ?? L.WHO5.items.map(() => -1);
+  const pct = L.who5Percent(values.every((v) => v >= 0) ? values : null);
+  const hint = L.who5Hint(pct);
+  return `<div class="hl-who5"><p class="small"><strong>WHO-5:</strong> ${esc(L.WHO5.stem)}</p>${L.WHO5.items
+    .map(
+      (item, i) =>
+        `<label class="hl-who5__row"><span class="small">${esc(item)}</span><select data-hl-who5="${day}" data-idx="${i}"><option value="" disabled ${values[i] >= 0 ? "" : "selected"}>bitte wählen</option>${L.WHO5.answers
+          .map(([label, v]) => `<option value="${v}" ${values[i] === v ? "selected" : ""}>${esc(label)}</option>`)
+          .join("")}</select></label>`,
+    )
+    .join("")}${pct === null ? "" : `<p class="small">Ergebnis: <strong>${pct} von 100</strong>${hint ? ` <span class="hl-who5__hint">${esc(hint)}</span>` : ""}</p>`}</div>`;
+}
+
+function hlFinale(s, steps) {
+  const r = HL().happyReview(s);
+  return `<div class="hl-finale"><p class="prot-tier">Rückblick</p>${list(steps)}<p class="small">WHO-5: Tag 1 <strong>${r.who5First ?? "–"}</strong> → Tag 50 <strong>${r.who5Last ?? "–"}</strong></p>${
+    r.favorites.length ? `<p class="prot-tier">Lieblingsgedanken</p><ul class="prot-ul">${r.favorites.map((f) => `<li><b>Tag ${f.day}:</b> ${esc(f.thought)}</li>`).join("")}</ul>` : ""
+  }${r.notes.length ? `<p class="prot-tier">Deine Notizen</p><ul class="prot-ul">${r.notes.map((n) => `<li><b>Tag ${n.day} · ${esc(n.question)}</b> ${esc(n.note)}</li>`).join("")}</ul>` : ""}</div>`;
+}
+
+function happyHtml(state) {
+  const L = HL();
+  const t = today();
+  const s = state.happyLife;
+  if (!s) {
+    return `<section class="card hl-card" id="happy-life">
+      <div class="wo-head"><h3>50 Tage Happy Life</h3></div>
+      <p class="muted small card-info">${esc(L.HAPPY_LIFE.subtitle)}. Sieben Themenwochen nach Charles Pépins „Wie also glücklich sein?“, dazu Stimmung und an Tag 1, 25 und 50 der WHO-5-Fragebogen.</p>
+      <ul class="prot-ul small">${L.HAPPY_LIFE.weeks.map((w) => `<li><b>Woche ${w.week}:</b> ${esc(w.title)}</li>`).join("")}<li><b>Tag 50:</b> Abschluss mit Rückblick</li></ul>
+      <p class="hl-safety small">${esc(L.SAFETY_TEXT)}</p>
+      <div class="btm-start"><label class="small">Start am <input type="date" data-hl="start" value="${t}" max="${t}"></label>
+      <button class="btn primary" data-act="hl-start">▶ Protokoll starten</button></div>
+      ${hlMag("happy-life-50-tage", "Begleitheft lesen")}</section>`;
+  }
+  const cur = L.happyCurrentDay(s, t);
+  const finished = L.happyFinished(s, t);
+  const sel = Math.min(L.HAPPY_DAYS, X.S.hlDay ?? Math.min(cur, L.HAPPY_DAYS));
+  const k = L.happyKpis(s, t);
+  const d = L.happyDay(sel);
+  const e = L.dayEntry(s, sel);
+  const week = L.happyWeek(sel);
+  const todayDef = L.happyDay(Math.min(cur, L.HAPPY_DAYS));
+  const badge = s.pausedAt ? `pausiert seit ${fmtDay(s.pausedAt)}` : finished ? "abgeschlossen" : `läuft seit ${fmtDay(s.start)}`;
+  const weeks = [...L.HAPPY_LIFE.weeks.map((w) => ({ label: `Woche ${w.week} · ${w.title}`, days: w.days })), { label: "Abschluss", days: [L.HAPPY_DAYS] }];
+  const cal = weeks
+    .map(
+      (w) =>
+        `<p class="hl-cal__label">${esc(w.label)}</p><div class="hl-cal__days">${w.days
+          .map((n) => `<button class="hl-cal__day is-${L.happyStatus(s, n, t)}${n === sel ? " is-selected" : ""}" data-act="hl-day" data-arg="${n}" aria-pressed="${n === sel}">${n}</button>`)
+          .join("")}</div>`,
+    )
+    .join("");
+  const who5 = L.who5Results(s)
+    .map((r) => `<div class="hl-who5bars__col"><span class="hl-who5bars__val">${r.percent ?? "–"}</span><span class="hl-who5bars__bar${r.percent === null ? " is-empty" : ""}"${r.percent === null ? "" : ` style="height:${Math.max(6, Math.round(r.percent * 0.8))}px"`}></span><span class="muted small">Tag ${r.day}</span></div>`)
+    .join("");
+  const mood = k.mood7 === null ? "–" : num(k.mood7, 1);
+  const delta = k.moodDelta === null ? "noch kein Vergleich" : `${k.moodDelta >= 0 ? "▲ +" : "▼ "}${num(k.moodDelta, 1)} ${k.moodDelta >= 0 ? "heller" : "trüber"}`;
+  return `<section class="card hl-card" id="happy-life">
+    <div class="wo-head"><h3>50 Tage Happy Life</h3></div>
+    <div class="btm-actions"><span class="hl-badge">${esc(badge)}</span>${
+      finished ? "" : s.pausedAt ? `<button class="btn sm" data-act="hl-resume">▶ Weiter</button>` : `<button class="btn sm" data-act="hl-pause">Pausieren</button>`
+    }<button class="btn sm" data-act="hl-end">Beenden</button></div>
+    ${s.safetySeen ? "" : `<div class="hl-safety"><p class="small">${esc(L.SAFETY_TEXT)}</p><button class="btn sm" data-act="hl-safety">Verstanden</button></div>`}
+    <div class="hl-kpis">
+      <div class="hl-kpi"><span class="muted small">Etappe</span><b>${Math.min(k.day, L.HAPPY_DAYS)} / ${L.HAPPY_DAYS}</b></div>
+      <div class="hl-kpi"><span class="muted small">Glücksgedanken</span><b>${k.done}</b><span class="muted small">${k.missed ? `${k.missed} nachholbar` : "alles eingesammelt"}</span></div>
+      <div class="hl-kpi"><span class="muted small">Leuchtspur</span><b>${k.streak} ${k.streak === 1 ? "Tag" : "Tage"}</b><span class="muted small">längste Spur: ${k.longest}</span></div>
+      <div class="hl-kpi"><span class="muted small">Stimmungsbarometer</span><b>${mood}</b><span class="muted small">${esc(delta)}</span></div>
+    </div>
+    ${!finished && !s.pausedAt && todayDef ? `<p class="small hl-reminder"><b>Nächste Etappe:</b> Happy Life – Tag ${cur}: ${esc(todayDef.question)}</p>` : ""}
+    <div class="hl-day">
+      <div class="hl-day__tags"><span class="hl-pill hl-pill--day">Tag ${sel}</span><span class="hl-pill">${week ? `Woche ${week.week} · ${esc(week.title)}` : "Abschluss"}</span>${sel < cur && !e.exerciseDone ? `<span class="hl-pill hl-pill--late">nachholen</span>` : ""}</div>
+      ${d.sensitive && d.sensitiveNote ? `<p class="hl-sensitive small">${esc(d.sensitiveNote)}</p>` : ""}
+      <h4 class="hl-day__q">${esc(d.question)}</h4>
+      <p class="muted small">Gedanke ${d.bookChapter} im Buch</p>
+      <p class="prot-tier">① Gedanke</p><p class="small">${esc(d.thought)}</p>
+      <p class="prot-tier">② Übung</p><label class="prot-check"><input type="checkbox" data-hl-ex="${sel}" ${e.exerciseDone ? "checked" : ""}><span>${esc(d.exercise)}</span></label>
+      <p class="prot-tier">③ Abendfrage</p><p class="small hl-evening">${esc(d.eveningQuestion)}</p>
+      <textarea class="hl-note" data-hl-note="${sel}" rows="3" maxlength="${L.NOTE_MAX}" placeholder="Deine Notiz …" aria-label="Notiz zu Tag ${sel}">${esc(e.note)}</textarea>
+      ${d.who5 ? hlWho5Form(s, sel) : ""}
+      ${d.finale ? hlFinale(s, d.finale.steps) : ""}
+      <div class="hl-day__foot"><span class="muted small">Stimmung</span><span class="hl-moods">${HL_FACES.map(
+        (f, i) => `<button class="hl-mood${e.mood === i + 1 ? " is-active" : ""}" data-act="hl-mood" data-arg="${i + 1}" data-day="${sel}" aria-pressed="${e.mood === i + 1}" aria-label="${esc(L.MOOD_LABELS[i])}">${f}</button>`,
+      ).join("")}</span></div>
+      <div class="hl-day__foot"><button class="btn sm hl-fav${e.favorite ? " is-active" : ""}" data-act="hl-fav" data-arg="${sel}" aria-pressed="${e.favorite}">${e.favorite ? "★" : "☆"} Lieblingsgedanke</button>${hlMag(d.magazine, "Zum Heft")}</div>
+    </div>
+    <p class="prot-tier">Alle 50 Tage</p>
+    <div class="hl-cal">${cal}</div>
+    <p class="small muted hl-legend"><span class="hl-sw is-done"></span> erledigt <span class="hl-sw is-today"></span> heute <span class="hl-sw is-missed"></span> nachholbar</p>
+    <p class="prot-tier">Stimmung je Tag</p>${hlCurve(s)}
+    <p class="prot-tier">Wohlbefinden WHO-5</p><div class="hl-who5bars">${who5}</div>
+    ${finished ? "" : `<label class="small btm-startedit">Startdatum <input type="date" data-hl="restart" value="${s.start}" max="${t}"></label>`}
+    ${hlMag("happy-life-50-tage", "Begleitheft")}
+  </section>`;
+}
+
 function detailHtml(p, state) {
   const L = P();
   const done = new Set(state.done[p.id] ?? []);
@@ -314,6 +437,7 @@ export function protocolsTabHtml() {
       }).join("")}</div>
     </section>
     ${challengeHtml(state)}
+    ${happyHtml(state)}
     ${detailHtml(active, state)}
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Gemeinsamer Nenner</h3></summary>${list(L.COMMON_GROUND)}</details>
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Wo sich die Protokolle widersprechen</h3></summary>
@@ -324,6 +448,11 @@ export function protocolsTabHtml() {
 }
 
 const setChallenge = (c) => writeState({ ...readState(), challenge: c });
+const setHappy = (h) => writeState({ ...readState(), happyLife: h });
+const hlPatch = (day, patch) => {
+  const s = readState().happyLife;
+  if (s) void setHappy(HL().updateHappyDay(s, day, patch));
+};
 
 export const protocolsActions = {
   "btm-start": () => {
@@ -419,6 +548,53 @@ export const protocolsActions = {
     X.go("body");
     setTimeout(() => document.getElementById("btm-challenge")?.scrollIntoView({ block: "start" }), 80);
   },
+  "hl-go": (el) => {
+    X.S.hlDay = Number(el.dataset.arg);
+    X.S.hlWho5 = null;
+    X.S.bodyTab = "protocols";
+    X.S.pageView = D.pageView.viewOfTab("body", "protocols");
+    X.go("body");
+    setTimeout(() => document.getElementById("happy-life")?.scrollIntoView({ block: "start" }), 80);
+  },
+  "hl-start": () => {
+    const v = document.querySelector('[data-hl="start"]')?.value || today();
+    X.S.hlDay = null;
+    void setHappy(HL().startHappy(v > today() ? today() : v));
+  },
+  "hl-day": (el) => {
+    X.S.hlDay = Number(el.dataset.arg);
+    X.S.hlWho5 = null;
+    X.rerender();
+  },
+  "hl-pause": () => {
+    const s = readState().happyLife;
+    if (s) void setHappy(HL().pauseHappy(s, today()));
+  },
+  "hl-resume": () => {
+    const s = readState().happyLife;
+    if (s) void setHappy(HL().resumeHappy(s, today()));
+  },
+  "hl-end": (el) => {
+    if (!X.confirmTwice(el, "Wirklich beenden?")) return;
+    X.S.hlDay = null;
+    void setHappy(null);
+  },
+  "hl-safety": () => {
+    const s = readState().happyLife;
+    if (s) void setHappy({ ...s, safetySeen: true });
+  },
+  "hl-mood": (el) => {
+    const day = Number(el.dataset.day);
+    const s = readState().happyLife;
+    if (!s) return;
+    const m = Number(el.dataset.arg);
+    hlPatch(day, { mood: HL().dayEntry(s, day).mood === m ? null : m });
+  },
+  "hl-fav": (el) => {
+    const day = Number(el.dataset.arg);
+    const s = readState().happyLife;
+    if (s) hlPatch(day, { favorite: !HL().dayEntry(s, day).favorite });
+  },
   "prot-pick": (el) => {
     const s = readState();
     void writeState({ ...s, active: el.dataset.arg });
@@ -434,6 +610,32 @@ export const protocolsActions = {
 
 /** Häkchen im 7-Wochen-Start. true = behandelt. */
 export function protocolsChange(el) {
+  const ds = el.dataset ?? {};
+  if (ds.hlEx) {
+    hlPatch(Number(ds.hlEx), { exerciseDone: el.checked });
+    return true;
+  }
+  if (ds.hlNote) {
+    hlPatch(Number(ds.hlNote), { note: el.value });
+    return true;
+  }
+  if (ds.hlWho5) {
+    const day = Number(ds.hlWho5);
+    const s = readState().happyLife;
+    if (!s) return true;
+    const base = X.S.hlWho5?.day === day ? X.S.hlWho5.values : (HL().dayEntry(s, day).who5 ?? HL().WHO5.items.map(() => -1));
+    const values = base.map((v, i) => (i === Number(ds.idx) ? Number(el.value) : v));
+    if (values.every((v) => v >= 0)) {
+      X.S.hlWho5 = null;
+      hlPatch(day, { who5: values });
+    } else X.S.hlWho5 = { day, values };
+    return true;
+  }
+  if (ds.hl === "restart") {
+    const s = readState().happyLife;
+    if (s && el.value) void setHappy(HL().setHappyStart(s, el.value > today() ? today() : el.value));
+    return true;
+  }
   const day = el.dataset?.btmCheck;
   if (day) {
     const s = readState().challenge;

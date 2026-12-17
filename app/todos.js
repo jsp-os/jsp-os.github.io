@@ -157,6 +157,22 @@ function challengeTodoFor(date) {
   return item ? [item] : [];
 }
 
+/** „Happy Life – Tag N: Frage“ (1.351.0, wie PC 1.0.413), solange das Protokoll läuft. */
+function happyTodoFor(date) {
+  const raw = PS.effective(X.S.catalog, X.S.pcsettings, D.protocols.PROTOCOLS_SETTING);
+  const item = D.happyLife.happyTodo(D.protocols.parseProtocolState(raw).happyLife, date);
+  return item ? [item] : [];
+}
+
+const happyTodoRows = (items) =>
+  items
+    .map(
+      (c) => `<li class="todo-item todo-item--hrt ${c.done ? "is-done" : ""}">
+        <span class="todo-check ${c.done ? "is-done" : ""}" aria-label="${c.done ? "erledigt" : "offen"}">${c.done ? "✓" : ""}</span>
+        <button class="linkbtn todo-item__text" data-act="hl-go" data-arg="${c.day}">${esc(c.title)}</button></li>`,
+    )
+    .join("");
+
 /** Erinnerungen aus Health → Allergien (1.349.0, wie PC 1.0.411): Notfall-Pen, Hyposensibilisierung. */
 function allergyTodosFor(date) {
   try {
@@ -217,9 +233,11 @@ function todosCard(date) {
   const planned = plannedTodosFor(date);
   // „Built to Move – Tag N“ während der 21-Tage-Challenge (1.341.0, wie PC 1.0.403)
   const btm = challengeTodoFor(date);
+  const happy = happyTodoFor(date);
   const allergy = allergyTodosFor(date);
-  const total = list.length + hrt.length + planned.length + btm.length;
-  const open = list.filter((t) => !Number(t.done)).length + hrt.filter((h) => !h.done).length + planned.filter((p) => !p.done).length + btm.filter((c) => !c.done).length;
+  const total = list.length + hrt.length + planned.length + btm.length + happy.length;
+  const open =
+    list.filter((t) => !Number(t.done)).length + hrt.filter((h) => !h.done).length + planned.filter((p) => !p.done).length + btm.filter((c) => !c.done).length + happy.filter((c) => !c.done).length;
   const add = S.todoAdd ?? { text: "", when: "day", end: "" };
   const repeating = add.when === "daily" || add.when === "weekly" || add.when === "monthly";
   const doneN = total - open;
@@ -248,7 +266,7 @@ function todosCard(date) {
       <button class="btn primary block" data-act="todo-add">Hinzufügen</button>
     </div>
     ${openList.length ? `<p class="todo-section">Offen · ${openList.length}</p><ul class="todo-list">${todoRows(openList)}</ul>` : ""}
-    ${hrt.length || planned.length || btm.length || allergy.length ? `<p class="todo-section">Automatisch aus der App</p><ul class="todo-list">${plannedTodoRows(planned)}${hrtTodoRows(hrt)}${challengeTodoRows(btm)}${allergyTodoRows(allergy)}</ul>` : ""}
+    ${hrt.length || planned.length || btm.length || happy.length || allergy.length ? `<p class="todo-section">Automatisch aus der App</p><ul class="todo-list">${plannedTodoRows(planned)}${hrtTodoRows(hrt)}${challengeTodoRows(btm)}${happyTodoRows(happy)}${allergyTodoRows(allergy)}</ul>` : ""}
     ${total && !open ? `<p class="todo-all-done">Alles erledigt.</p>` : ""}
     ${!total ? `<p class="muted">Für diesen Tag sind keine To-dos eingetragen.</p>` : ""}
     ${doneList.length ? `<details class="todo-done"><summary class="todo-section">Erledigt · ${doneList.length}</summary><ul class="todo-list">${todoRows(doneList)}</ul></details>` : ""}

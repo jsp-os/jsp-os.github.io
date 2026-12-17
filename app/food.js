@@ -1,6 +1,7 @@
 // Jumyō Stark Prinzip Mobil – Oberfläche „Ernährung“: Etikett scannen, Lebensmittel speichern und
 // tracken, Gerichte zusammenstellen. Logik in nutrition.js und label.js, Texterkennung in ocr.js.
 import { applyBlsLink, blsLinkHtml, blsResultsHtml } from "./blsui.js";
+import { isWaterQuery } from "./bls.js";
 import { offReady, offResultsHtml, openOffForm, takeOff } from "./offui.js";
 import * as OFF from "./off.js";
 import * as N from "./nutrition.js";
@@ -271,6 +272,14 @@ export function foodResults(query, act) {
   const bls = blsResultsHtml(query, act) + offResultsHtml(query, act);
   // Gerichte, Supplemente, Stacks und Koffein in derselben Suche (1.125.0)
   const extra = act === "plt-add" ? extraResultsHtml(query) : "";
+  // Wasser als Zutat (1.351.0, wie PC 1.0.413): „Wasser“ steht ganz oben – eigenes Trinkwasser zuerst,
+  // sonst der BLS-Eintrag vor allen anderen Treffern
+  if (isWaterQuery(query)) {
+    const isWater = (f) => String(f.name ?? "").toLocaleLowerCase("de-DE").startsWith("trinkwasser");
+    const own = [...N.allFoods(X.S.catalog, F().local).values()].filter((f) => isWater(f) && !Number(f.archived)).slice(0, 1);
+    if (own.length) return [...own, ...list.filter((f) => !isWater(f))].map((f) => foodItem(f, act, query)).join("") + extra + bls;
+    if (bls) return bls + list.map((f) => foodItem(f, act, query)).join("") + extra;
+  }
   if (!list.length) {
     if (extra) return extra + bls;
     return query.trim()

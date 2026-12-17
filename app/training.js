@@ -497,7 +497,6 @@ export function workoutsTab() {
       ${banner}
       ${activeBanner}
       ${notice()}
-      ${S.trainAdopt ? adoptOffer() : ""}
       ${list}
     </section>
     <section class="card card--training" id="workouts-calendar">
@@ -566,12 +565,6 @@ function calendarHtml(summaries, statuses, blocked) {
   return `<div class="tcal"><div class="tcal__head"><button class="btn sm ghost" data-act="train-cal-month" data-arg="-1" aria-label="Vorheriger Monat">‹</button><b>${MONTHS[ym.month - 1]} ${ym.year}</b><button class="btn sm ghost" data-act="train-cal-month" data-arg="1" aria-label="Nächster Monat">›</button><span class="muted small">${count} ${count === 1 ? "Einheit" : "Einheiten"}</span></div>
     <div class="tcal__grid">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((d) => `<span class="tcal__wd">${d}</span>`).join("")}${cells}</div>
     <p class="muted small pcal-legend">${["strength", "cardio", "sport", "mobility"].map((k) => `<span><i class="pcal-dot is-done pcal--${k}"></i> ${esc(D.trainingKind.TRAINING_KIND_LABELS[k])}</span>`).join("")}<span><i class="pcal-rest"></i> Restday</span></p>${detail}</div>`;
-}
-
-export function adoptOffer() {
-  const a = X.S.trainAdopt;
-  return `<div class="adopt-offer" role="group" aria-label="Richtwerte übernehmen"><span class="small">Sätze, Gewichte und Einstellungen von „${esc(a.title)}“ als neue Richtwerte in den Trainingstag übernehmen? Beim nächsten Start sind die Sätze damit vorbelegt.</span>
-    <div class="row-actions"><button class="btn sm primary" data-act="train-adopt">In den Plan übernehmen</button><button class="btn sm" data-act="train-adopt-no">Nein danke</button></div></div>`;
 }
 
 /** Restday/Krankheit für einen Tag setzen oder entfernen, mit den Meldungen wie am PC. */

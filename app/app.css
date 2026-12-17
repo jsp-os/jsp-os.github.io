@@ -966,11 +966,10 @@ input[type="date"]::-webkit-date-and-time-value, input[type="time"]::-webkit-dat
 .day-pill--sick { background: rgba(180, 35, 24, .12); color: var(--c-danger); }
 .status-pill { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: .74rem; font-weight: 650; background: rgba(242, 138, 26, .15); color: var(--orange-text); }
 .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 650; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
-.day-status-banner, .active-banner, .adopt-offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; padding: 10px 12px; border-radius: 12px; font-size: .9rem; }
+.day-status-banner, .active-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; padding: 10px 12px; border-radius: 12px; font-size: .9rem; }
 .day-status-banner--rest { background: #E7EDFB; color: #1d3f8f; }
 .day-status-banner--sick { background: rgba(180, 35, 24, .1); color: var(--c-danger); }
 .active-banner { background: rgba(242, 138, 26, .12); }
-.adopt-offer { background: var(--surface-2); border: 1px solid var(--line); flex-direction: column; align-items: stretch; }
 .dialog-card { border: 2px solid var(--orange); }
 .empty-state { padding: 10px 0; }
 .empty-state p { margin: 4px 0; }
@@ -5732,3 +5731,52 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 /* 21-Tage-Challenge: „Als Einheit starten“ (1.350.0, wie PC 1.0.412) */
 .btm-unit { margin-left: auto; white-space: nowrap; }
 .btm-unit-error { margin: 4px 0 0; color: var(--danger); }
+
+/* 50 Tage Happy Life (1.351.0, wie PC 1.0.413) */
+.hl-badge { align-self: center; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--orange-text); font-size: .75rem; white-space: nowrap; }
+.hl-safety { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--orange); border-radius: 8px; background: var(--surface-2); }
+.hl-safety p { margin: 0 0 6px; }
+.hl-mag { display: inline-block; margin-top: 8px; color: var(--blue); white-space: nowrap; }
+.hl-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+.hl-kpi { display: flex; flex-direction: column; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; }
+.hl-kpi b { font-size: 1.05rem; white-space: nowrap; }
+.hl-kpi .small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl-reminder { margin: 6px 0 10px; }
+.hl-day { padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.hl-day__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.hl-pill { padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: .75rem; white-space: nowrap; }
+.hl-pill--day { border-color: var(--orange); color: var(--orange-text); font-weight: 600; }
+.hl-pill--late { border-color: var(--danger); color: var(--danger); }
+.hl-sensitive { margin: 8px 0 0; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); }
+.hl-day__q { margin: 10px 0 2px; font-size: 1.05rem; }
+.hl-evening { font-style: italic; }
+.hl-note { box-sizing: border-box; width: 100%; resize: vertical; }
+.hl-who5 { margin-top: 8px; }
+.hl-who5__row { display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+.hl-who5__hint { color: var(--orange-text); }
+.hl-day__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.hl-day__foot .hl-mag { margin-top: 0; }
+.hl-moods { display: inline-flex; gap: 4px; }
+.hl-mood { min-width: 38px; min-height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 1.2rem; }
+.hl-mood.is-active { border-color: var(--orange); background: var(--surface-2); }
+.hl-fav.is-active { border-color: var(--orange); color: var(--orange-text); }
+.hl-finale { margin-top: 8px; }
+.hl-cal__label { margin: 6px 0 2px; overflow: hidden; color: var(--muted); font-size: .75rem; text-overflow: ellipsis; white-space: nowrap; }
+.hl-cal__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.hl-cal__day { min-width: 0; min-height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: .8rem; }
+.hl-cal__day.is-done, .hl-sw.is-done { border-color: var(--ok); background: var(--ok); color: var(--surface); }
+.hl-cal__day.is-today, .hl-sw.is-today { border: 2px solid var(--orange); color: var(--fg); font-weight: 600; }
+.hl-cal__day.is-missed, .hl-sw.is-missed { border-color: var(--orange); background: var(--surface-2); color: var(--orange-text); }
+.hl-cal__day.is-selected { outline: 2px solid var(--blue); outline-offset: 1px; }
+.hl-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 8px 0 0; }
+.hl-sw { display: inline-block; width: 10px; height: 10px; border: 1px solid var(--line); border-radius: 3px; }
+.hl-curve { display: block; width: 100%; height: auto; }
+.hl-curve__grid { stroke: var(--line); }
+.hl-curve__axis { fill: var(--muted); font-size: 9px; }
+.hl-curve__line { fill: none; stroke: var(--orange); stroke-width: 2; }
+.hl-curve__dot { fill: var(--orange); }
+.hl-who5bars { display: flex; justify-content: space-around; align-items: flex-end; height: 110px; }
+.hl-who5bars__col { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hl-who5bars__val { font-weight: 600; }
+.hl-who5bars__bar { display: block; width: 30px; border-radius: 6px 6px 0 0; background: var(--orange); }
+.hl-who5bars__bar.is-empty { height: 6px; background: var(--line); }

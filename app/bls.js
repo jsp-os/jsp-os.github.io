@@ -77,7 +77,15 @@ const ALIASES = [
   { start: "speisesalz/", words: ["salz", "kochsalz", "tafelsalz", "speisesalz"] },
   { start: "speisesalz jodiert", words: ["jodsalz", "salz jodiert"] },
   { start: "meersalz", words: ["meersalz", "salz"] },
+  // Wasser als Zutat (1.351.0, wie PC 1.0.413): schon ab „was“ steht Trinkwasser ganz oben
+  { start: "trinkwasser", words: ["was", "wass", "wasse", "wasser", "trinkwasser", "leitungswasser", "water"] },
 ];
+
+/** Sucht jemand Wasser? (Trinkwasser steht dann vor allen anderen Treffern) */
+export function isWaterQuery(query) {
+  const w = String(query ?? "").trim().toLocaleLowerCase("de-DE");
+  return exactWords("Trinkwasser").includes(w);
+}
 export function exactWords(name) {
   const n = String(name ?? "").trim().toLocaleLowerCase("de-DE");
   return ALIASES.filter((a) => n.startsWith(a.start)).flatMap((a) => a.words);
@@ -98,6 +106,11 @@ export function searchBls(b, query, limit = 25) {
   // Kurzname genau getroffen („Salz“ → Speisesalz) steht vor allem anderen (1.305.0)
   const words = String(query ?? "").trim().toLocaleLowerCase("de-DE").split(/\s+/).filter(Boolean);
   const exact = (h) => (words.some((w) => exactWords(b.data.foods[h.i][1]).includes(w)) ? 0 : 1);
+  // „was“ trifft Trinkwasser nicht als Wortanfang – bei einer Wasser-Suche immer mit dabei (1.351.0)
+  if (isWaterQuery(query)) {
+    const i = b.data.foods.findIndex((f) => String(f[1]).toLocaleLowerCase("de-DE") === "trinkwasser");
+    if (i >= 0 && !hits.some((h) => h.i === i)) hits.unshift({ i, tier: 0, len: 11 });
+  }
   return hits
     .sort((a, b2) => exact(a) - exact(b2) || a.tier - b2.tier || a.len - b2.len)
     .slice(0, limit)

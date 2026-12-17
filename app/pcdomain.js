@@ -67,12 +67,12 @@ function parseInteger(input) {
 function formatForInput(value3) {
   return Number.isInteger(value3) ? String(value3) : formatNumber(value3, 1);
 }
-function formatDateShort(iso4) {
-  const m = ISO_DATE.exec(iso4);
-  return m ? `${m[3]}.${m[2]}.` : iso4;
+function formatDateShort(iso5) {
+  const m = ISO_DATE.exec(iso5);
+  return m ? `${m[3]}.${m[2]}.` : iso5;
 }
-function addDaysIso(iso4, days3) {
-  const date = parseIsoDate(iso4);
+function addDaysIso(iso5, days3) {
+  const date = parseIsoDate(iso5);
   date.setDate(date.getDate() + days3);
   return toIsoDate(date);
 }
@@ -105,11 +105,11 @@ var WEEKDAY_NAMES = [
   "Freitag",
   "Samstag"
 ];
-function weekdayName(iso4) {
-  return WEEKDAY_NAMES[parseIsoDate(iso4).getDay()] ?? "";
+function weekdayName(iso5) {
+  return WEEKDAY_NAMES[parseIsoDate(iso5).getDay()] ?? "";
 }
-function formatWeekdayDate(iso4) {
-  return `${weekdayName(iso4)}, ${formatDate(iso4)}`;
+function formatWeekdayDate(iso5) {
+  return `${weekdayName(iso5)}, ${formatDate(iso5)}`;
 }
 function formatSigned(value3, fractionDigits = 1) {
   if (!Number.isFinite(value3)) return "\u2013";
@@ -532,42 +532,42 @@ var MONTHS = [
   "Nov.",
   "Dez."
 ];
-function utcDay(iso4) {
-  const m = ISO.exec(iso4);
-  if (!m) throw new Error(`Ung\xFCltiges Datum: "${iso4}" (erwartet JJJJ-MM-TT)`);
+function utcDay(iso5) {
+  const m = ISO.exec(iso5);
+  if (!m) throw new Error(`Ung\xFCltiges Datum: "${iso5}" (erwartet JJJJ-MM-TT)`);
   const d = /* @__PURE__ */ new Date(0);
   d.setUTCFullYear(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   if (d.getUTCDate() !== Number(m[3]) || d.getUTCMonth() !== Number(m[2]) - 1) {
-    throw new Error(`Ung\xFCltiges Datum: "${iso4}"`);
+    throw new Error(`Ung\xFCltiges Datum: "${iso5}"`);
   }
   return d.getTime();
 }
 function isoFromUtc(t) {
   return new Date(t).toISOString().slice(0, 10);
 }
-function shiftDays(iso4, days3) {
-  return isoFromUtc(utcDay(iso4) + days3 * DAY_MS);
+function shiftDays(iso5, days3) {
+  return isoFromUtc(utcDay(iso5) + days3 * DAY_MS);
 }
 function daysBetween(from, to) {
   return Math.round((utcDay(to) - utcDay(from)) / DAY_MS) + 1;
 }
-function weekStart(iso4) {
-  const t = utcDay(iso4);
+function weekStart(iso5) {
+  const t = utcDay(iso5);
   const weekday3 = (new Date(t).getUTCDay() + 6) % 7;
   return isoFromUtc(t - weekday3 * DAY_MS);
 }
-function isoWeek(iso4) {
-  const monday = utcDay(weekStart(iso4));
+function isoWeek(iso5) {
+  const monday = utcDay(weekStart(iso5));
   const thursday = new Date(monday + 3 * DAY_MS);
   const year = thursday.getUTCFullYear();
   const jan1 = Date.UTC(year, 0, 1);
   const week = Math.floor((thursday.getTime() - jan1) / DAY_MS / 7) + 1;
   return { year, week };
 }
-function periodOf(iso4, period) {
+function periodOf(iso5, period) {
   if (period === "week") {
-    const start2 = weekStart(iso4);
-    const { year, week } = isoWeek(iso4);
+    const start2 = weekStart(iso5);
+    const { year, week } = isoWeek(iso5);
     return {
       key: `${year}-W${String(week).padStart(2, "0")}`,
       start: start2,
@@ -575,7 +575,7 @@ function periodOf(iso4, period) {
       label: `KW ${week}`
     };
   }
-  const [y, m] = iso4.split("-").map(Number);
+  const [y, m] = iso5.split("-").map(Number);
   const start = `${y}-${String(m).padStart(2, "0")}-01`;
   const end = isoFromUtc(Date.UTC(y, m, 0));
   return { key: start.slice(0, 7), start, end, label: `${MONTHS[m - 1]} ${y}` };
@@ -1828,21 +1828,21 @@ var WEEKDAY_SHORT = {
   7: "So"
 };
 var pad = (n3) => String(n3).padStart(2, "0");
-function isoWeekday(iso4) {
-  const [y, m, d] = iso4.split("-").map(Number);
+function isoWeekday(iso5) {
+  const [y, m, d] = iso5.split("-").map(Number);
   const day2 = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1)).getUTCDay();
   return day2 === 0 ? 7 : day2;
 }
-function germanDate(iso4) {
-  const [y, m, d] = iso4.split("-");
+function germanDate(iso5) {
+  const [y, m, d] = iso5.split("-");
   return `${d}.${m}.${y}`;
 }
 function daysBetween2(a2, b) {
-  const ms3 = (iso4) => {
-    const [y, m, d] = iso4.split("-").map(Number);
+  const ms4 = (iso5) => {
+    const [y, m, d] = iso5.split("-").map(Number);
     return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1);
   };
-  return Math.round((ms3(b) - ms3(a2)) / 864e5);
+  return Math.round((ms4(b) - ms4(a2)) / 864e5);
 }
 function describeSlot(slot) {
   const time2 = slot.time ? ` um ${slot.time} Uhr` : "";
@@ -1935,9 +1935,9 @@ var minuteOf = (t) => {
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
 var axis = (m, dayStart) => m < dayStart ? m + DAY : m;
-function localMinute(iso4) {
-  if (!iso4) return null;
-  const d = new Date(iso4);
+function localMinute(iso5) {
+  if (!iso5) return null;
+  const d = new Date(iso5);
   return Number.isNaN(d.getTime()) ? null : d.getHours() * 60 + d.getMinutes();
 }
 var INTENSE_WORDS = /hiit|intervall|interval|sprint|tempo|schwelle|threshold|hyrox|vo2|crossfit/i;
@@ -2319,8 +2319,8 @@ function changedSlots(slots, index, date, time2, scope) {
   list4[index] = { ...slot, time: time2 };
   return { slots: list4, skip: false };
 }
-var addDay = (iso4, n3) => {
-  const [y, m, d] = iso4.split("-").map(Number);
+var addDay = (iso5, n3) => {
+  const [y, m, d] = iso5.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + n3));
   return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
 };
@@ -4093,8 +4093,8 @@ function weeklyTotals(workouts, today, weeks) {
   for (let i = weeks - 1; i >= 0; i -= 1) {
     const [y, m, d] = current2.split("-").map(Number);
     const start = new Date(y ?? 1970, (m ?? 1) - 1, (d ?? 1) - i * 7);
-    const iso4 = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
-    result.push({ date: iso4, value: 0, workouts: 0 });
+    const iso5 = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
+    result.push({ date: iso5, value: 0, workouts: 0 });
   }
   for (const w of workouts) {
     const bucket = result.find((r2) => r2.date === weekStart2(w.date));
@@ -4292,7 +4292,7 @@ __export(stackReminder_exports, {
   stackDueOn: () => stackDueOn,
   stackReminderKey: () => stackReminderKey
 });
-var dayNo = (iso4) => Math.round(Date.UTC(+iso4.slice(0, 4), +iso4.slice(5, 7) - 1, +iso4.slice(8, 10)) / 864e5);
+var dayNo = (iso5) => Math.round(Date.UTC(+iso5.slice(0, 4), +iso5.slice(5, 7) - 1, +iso5.slice(8, 10)) / 864e5);
 function stackDueOn(s, date) {
   const every2 = s.everyDays ?? 1;
   if (every2 <= 1 || !s.startDate) return true;
@@ -4850,7 +4850,7 @@ function weeklyMuscleSets(log, exercises, today, count2 = 4) {
 
 // src/domain/backup.ts
 var EXPORT_REMINDER_DAYS = 7;
-var dayNumber = (iso4) => Date.UTC(+iso4.slice(0, 4), +iso4.slice(5, 7) - 1, +iso4.slice(8, 10)) / 864e5;
+var dayNumber = (iso5) => Date.UTC(+iso5.slice(0, 4), +iso5.slice(5, 7) - 1, +iso5.slice(8, 10)) / 864e5;
 function exportReminderState(r2, today) {
   const daysSince2 = r2.lastExportAt ? Math.max(0, Math.round(dayNumber(today) - dayNumber(r2.lastExportAt))) : null;
   const old = daysSince2 === null || daysSince2 >= EXPORT_REMINDER_DAYS;
@@ -15155,9 +15155,9 @@ var DEFAULT_DASHBOARD_RANGE = "90";
 var parseDashRange = (v) => DASHBOARD_RANGES.some((r2) => r2.value === v) ? v : DEFAULT_DASHBOARD_RANGE;
 var STALE_DAYS = 60;
 var dayMs = 864e5;
-var toDay = (iso4) => Date.UTC(Number(iso4.slice(0, 4)), Number(iso4.slice(5, 7)) - 1, Number(iso4.slice(8, 10)));
-function addDays(iso4, days3) {
-  return new Date(toDay(iso4) + days3 * dayMs).toISOString().slice(0, 10);
+var toDay = (iso5) => Date.UTC(Number(iso5.slice(0, 4)), Number(iso5.slice(5, 7)) - 1, Number(iso5.slice(8, 10)));
+function addDays(iso5, days3) {
+  return new Date(toDay(iso5) + days3 * dayMs).toISOString().slice(0, 10);
 }
 var rangeStart = (range, today) => range === "all" ? null : addDays(today, -(Number(range) - 1));
 var round = (v, decimals) => {
@@ -15972,12 +15972,12 @@ function afterTrainingComparison(loads, values) {
   for (const v of values) {
     (trained.has(shiftDays(v.date, -1)) ? after : notAfter).push(v.value);
   }
-  const avg4 = (xs) => xs.length > 0 ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+  const avg5 = (xs) => xs.length > 0 ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
   return {
     withCount: after.length,
     withoutCount: notAfter.length,
-    withMean: avg4(after),
-    withoutMean: avg4(notAfter)
+    withMean: avg5(after),
+    withoutMean: avg5(notAfter)
   };
 }
 var inRange = (date, from, to) => date >= from && date <= to;
@@ -17864,12 +17864,12 @@ function weeklyGoals(input) {
   const sleepGoal = own.sleepMin ?? data.goal?.sleepMin ?? null;
   const nights = data.sleep.filter((s) => inWeek2(s.date));
   if (sleepGoal) {
-    const avg4 = nights.length > 0 ? mean3(nights.map((s) => s.sleepMin)) : 0;
+    const avg5 = nights.length > 0 ? mean3(nights.map((s) => s.sleepMin)) : 0;
     out.push({
       key: "sleep",
       label: "Schlaf",
-      share: Math.min(1, avg4 / sleepGoal),
-      value: nights.length > 0 ? `\xD8 ${formatDuration(Math.round(avg4))}` : "noch keine Nacht",
+      share: Math.min(1, avg5 / sleepGoal),
+      value: nights.length > 0 ? `\xD8 ${formatDuration(Math.round(avg5))}` : "noch keine Nacht",
       note: `${own.sleepMin !== null ? "Eigenes Ziel" : "Ziel"} ${formatDuration(sleepGoal)} \xB7 ${nights.length} ${nights.length === 1 ? "Nacht" : "N\xE4chte"}`
     });
   }
@@ -18084,8 +18084,8 @@ function formatClock3(minutes5) {
   return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }
 function sd(values) {
-  const avg4 = mean3(values);
-  return Math.sqrt(mean3(values.map((v) => (v - avg4) ** 2)));
+  const avg5 = mean3(values);
+  return Math.sqrt(mean3(values.map((v) => (v - avg5) ** 2)));
 }
 function sleepRegularity(sleep2, today, days3 = 14) {
   const from = shiftDays(today, -(days3 - 1));
@@ -18161,13 +18161,13 @@ function extrasCheck(extras) {
   const days3 = extras.filter((d) => d.items > 0);
   if (days3.length < MIN_EXTRA_DAYS) return { days: days3.length, checks: [] };
   const items = days3.reduce((a2, d) => a2 + d.items, 0);
-  const avg4 = (f) => mean3(days3.map(f));
-  const kcal3 = avg4((d) => d.energyKcal);
+  const avg5 = (f) => mean3(days3.map(f));
+  const kcal3 = avg5((d) => d.energyKcal);
   const share2 = (missing) => days3.reduce((a2, d) => a2 + missing(d), 0) / items;
-  const fiber = avg4((d) => d.fiberG);
-  const salt = avg4((d) => d.saltG);
-  const sugarPct = kcal3 > 0 ? avg4((d) => d.sugarG) * 4 / kcal3 * 100 : 0;
-  const satPct = kcal3 > 0 ? avg4((d) => d.saturatedFatG) * 9 / kcal3 * 100 : 0;
+  const fiber = avg5((d) => d.fiberG);
+  const salt = avg5((d) => d.saltG);
+  const sugarPct = kcal3 > 0 ? avg5((d) => d.sugarG) * 4 / kcal3 * 100 : 0;
+  const satPct = kcal3 > 0 ? avg5((d) => d.saturatedFatG) * 9 / kcal3 * 100 : 0;
   return {
     days: days3.length,
     checks: [
@@ -18184,7 +18184,7 @@ function extrasCheck(extras) {
         label: "Zucker",
         level: sugarPct <= 10 ? "good" : sugarPct <= 15 ? "caution" : "low",
         value: `\xD8 ${formatNumber(
-          avg4((d) => d.sugarG),
+          avg5((d) => d.sugarG),
           0
         )} g \xB7 ${formatNumber(sugarPct, 0)} % der Energie`,
         reference: "unter 10 % der Energie (WHO, freie Zucker)",
@@ -18195,7 +18195,7 @@ function extrasCheck(extras) {
         label: "Ges\xE4ttigte Fetts\xE4uren",
         level: satPct <= 10 ? "good" : satPct <= 13 ? "caution" : "low",
         value: `\xD8 ${formatNumber(
-          avg4((d) => d.saturatedFatG),
+          avg5((d) => d.saturatedFatG),
           0
         )} g \xB7 ${formatNumber(satPct, 0)} % der Energie`,
         reference: "unter 10 % der Energie (WHO)",
@@ -18315,8 +18315,8 @@ function bedMinute(s) {
 }
 function spread(values) {
   if (values.length < 3) return null;
-  const avg4 = values.reduce((a2, b) => a2 + b, 0) / values.length;
-  const variance = values.reduce((a2, b) => a2 + (b - avg4) ** 2, 0) / (values.length - 1);
+  const avg5 = values.reduce((a2, b) => a2 + b, 0) / values.length;
+  const variance = values.reduce((a2, b) => a2 + (b - avg5) ** 2, 0) / (values.length - 1);
   return Math.sqrt(variance);
 }
 
@@ -18350,10 +18350,10 @@ function phaseAverage(sleep2) {
     (s) => s.deepS != null && s.lightS != null && s.remS != null
   );
   if (nights.length === 0) return null;
-  const avg4 = (pick3) => nights.reduce((a2, s) => a2 + pick3(s), 0) / nights.length;
-  const deep = avg4((s) => sec(s.deepS));
-  const light = avg4((s) => sec(s.lightS));
-  const rem = avg4((s) => sec(s.remS));
+  const avg5 = (pick3) => nights.reduce((a2, s) => a2 + pick3(s), 0) / nights.length;
+  const deep = avg5((s) => sec(s.deepS));
+  const light = avg5((s) => sec(s.lightS));
+  const rem = avg5((s) => sec(s.remS));
   const total = deep + light + rem;
   if (total <= 0) return null;
   const pct3 = (x) => Math.round(x / total * 1e3) / 10;
@@ -18362,7 +18362,7 @@ function phaseAverage(sleep2) {
     deepMin: Math.round(deep),
     lightMin: Math.round(light),
     remMin: Math.round(rem),
-    wakeMin: Math.round(avg4((s) => sec(s.interruptionS))),
+    wakeMin: Math.round(avg5((s) => sec(s.interruptionS))),
     deepPct: pct3(deep),
     lightPct: pct3(light),
     remPct: pct3(rem)
@@ -18475,8 +18475,8 @@ function caffeineSleepSplit(nights, context, contextFrom, from = LATE_CAFFEINE) 
   const difference = late.count >= MIN_GROUP && rest.count >= MIN_GROUP && late.meanMin !== null && rest.meanMin !== null ? late.meanMin - rest.meanMin : null;
   return { nights: out, late, rest, difference };
 }
-function shiftIso(iso4, days3) {
-  const d = new Date(Date.UTC(+iso4.slice(0, 4), +iso4.slice(5, 7) - 1, +iso4.slice(8, 10) + days3));
+function shiftIso(iso5, days3) {
+  const d = new Date(Date.UTC(+iso5.slice(0, 4), +iso5.slice(5, 7) - 1, +iso5.slice(8, 10) + days3));
   return d.toISOString().slice(0, 10);
 }
 function niceRange(values, step2, minSpan = step2) {
@@ -22366,8 +22366,8 @@ function summarize(entries) {
     total: Math.round(s.total * 1e3) / 1e3
   })).sort((a2, b) => a2.name.localeCompare(b.name, "de"));
 }
-function weekStart3(iso4) {
-  const [y, m, d] = iso4.split("-").map(Number);
+function weekStart3(iso5) {
+  const [y, m, d] = iso5.split("-").map(Number);
   const date = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1));
   const day2 = (date.getUTCDay() + 6) % 7;
   date.setUTCDate(date.getUTCDate() - day2);
@@ -23028,8 +23028,8 @@ function parseIntervalInput(text3) {
   }
   return { ok: true, days: days3 };
 }
-var shift = (iso4, days3) => {
-  const d = /* @__PURE__ */ new Date(`${iso4}T00:00:00Z`);
+var shift = (iso5, days3) => {
+  const d = /* @__PURE__ */ new Date(`${iso5}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days3);
   return d.toISOString().slice(0, 10);
 };
@@ -23088,7 +23088,7 @@ function alarmText(s) {
 }
 var HRT_ITEM_TITLE = "HRT";
 var HRT_PREVIEW_DAYS = 60;
-var dm = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
+var dm = (iso5) => `${iso5.slice(8, 10)}.${iso5.slice(5, 7)}.`;
 var every = (days3) => `alle ${days3} ${days3 === 1 ? "Tag" : "Tage"}`;
 function hrtDayItems(entries, intervals, days3, today) {
   const inRange9 = new Set(days3);
@@ -24479,7 +24479,7 @@ function gutAvoid(s) {
 }
 var MED_WARN_DAYS = 30;
 var dayDiff = (a2, b) => Math.round((Date.parse(`${a2}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / 864e5);
-var de4 = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.${iso4.slice(0, 4)}`;
+var de4 = (iso5) => `${iso5.slice(8, 10)}.${iso5.slice(5, 7)}.${iso5.slice(0, 4)}`;
 function allergyTodos(s, date) {
   const out = [];
   for (const e of s.entries) {
@@ -25247,8 +25247,8 @@ function parseSpiroText(text3) {
     }
     if (summary.date === void 0) {
       const d = /\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/.exec(line) ?? null;
-      const iso4 = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(line);
-      if (iso4) summary.date = `${iso4[1]}-${iso4[2]}-${iso4[3]}`;
+      const iso5 = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(line);
+      if (iso5) summary.date = `${iso5[1]}-${iso5[2]}-${iso5[3]}`;
       else if (d && /(test|datum|date|untersuchung)/.test(l))
         summary.date = `${d[3]}-${d[2].padStart(2, "0")}-${d[1].padStart(2, "0")}`;
     }
@@ -27037,8 +27037,8 @@ function parseDateCell(text3) {
   if (/^\d{5}(\.\d+)?$/.test(t)) {
     const serial = Number(t);
     if (serial < 2e4 || serial > 8e4) return null;
-    const ms3 = Math.round((serial - 25569) * 864e5);
-    const dt = new Date(ms3);
+    const ms4 = Math.round((serial - 25569) * 864e5);
+    const dt = new Date(ms4);
     const date = `${dt.getUTCFullYear()}-${pad14(dt.getUTCMonth() + 1)}-${pad14(dt.getUTCDate())}`;
     const minutes5 = dt.getUTCHours() * 60 + dt.getUTCMinutes();
     return {
@@ -28430,8 +28430,8 @@ function hrtDueToday(entries, today) {
     (d) => d.next <= today && !takenToday.has(d.hormone.toLowerCase())
   );
 }
-function formatShort(iso4) {
-  return `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
+function formatShort(iso5) {
+  return `${iso5.slice(8, 10)}.${iso5.slice(5, 7)}.`;
 }
 
 // src/domain/checklistExport.ts
@@ -29228,7 +29228,8 @@ var MAGAZINE_CATEGORY_LABELS = {
   ernaehrung: "Ern\xE4hrung",
   supplements: "Supplements",
   gesundheit: "Gesundheit & Werte",
-  longevity: "Longevity"
+  longevity: "Longevity",
+  mind: "Mind"
 };
 var MAGAZINE_CATEGORY_ORDER = [
   "ausgabe",
@@ -29236,9 +29237,91 @@ var MAGAZINE_CATEGORY_ORDER = [
   "ernaehrung",
   "supplements",
   "gesundheit",
-  "longevity"
+  "longevity",
+  "mind"
 ];
 var MAGAZINES = [
+  // 50 Tage Happy Life (1.0.413): Begleitheft und vier Themenhefte, Reihe „Mind“
+  {
+    id: "happy-life-50-tage",
+    title: "50 Tage Happy Life",
+    series: "iCoach.Me Magazin \xB7 Mind",
+    category: "mind",
+    pages: 12,
+    issued: "Dezember 2026",
+    summary: "Das Begleitheft zum Protokoll: 50 Fragen aus Charles P\xE9pins \u201EWie also gl\xFCcklich sein?\u201C in sieben Themenwochen, mit Tagesablauf, WHO-5-Messung und dem, was die Gl\xFCcksforschung \xFCber kleine \xDCbungen wei\xDF.",
+    learn: [
+      "So funktioniert ein Tag in vier Schritten",
+      "Was Studien zu Dankbarkeit, Freundlichkeit, Bewegung und Natur zeigen",
+      "Alle 50 Fragen und die sieben Wochen",
+      "Dranbleiben und wann professionelle Hilfe wichtig ist"
+    ],
+    bytes: 348604
+  },
+  {
+    id: "vertrauen-und-mut",
+    title: "Vertrauen und Mut",
+    series: "iCoach.Me Magazin \xB7 Mind",
+    category: "mind",
+    pages: 9,
+    issued: "Dezember 2026",
+    summary: "Woher Kraft kommt, warum Vertrauen im Tun w\xE4chst und wie man ohne volle Sicherheit entscheidet \u2013 Woche 1 des Protokolls, vertieft mit \xDCbungen und Studien.",
+    learn: [
+      "Selbstwirksamkeit statt Gr\xFCbeln",
+      "Warum Selbstwert eher dem Handeln folgt",
+      "Wollen und Loslassen",
+      "Gut genug entscheiden statt perfekt"
+    ],
+    bytes: 268565
+  },
+  {
+    id: "glueck-im-koerper",
+    title: "Gl\xFCck im K\xF6rper",
+    series: "iCoach.Me Magazin \xB7 Mind",
+    category: "mind",
+    pages: 9,
+    issued: "Dezember 2026",
+    summary: "Radfahren, Tanzen, Musik, Staunen und Stille: wie K\xF6rper und Sinne Gl\xFCck sp\xFCren lassen \u2013 Woche 2 des Protokolls plus der Gedanke vom Zuhause.",
+    learn: [
+      "Bewegung und Tanz gegen Niedergeschlagenheit",
+      "Musik und Stress",
+      "120 Minuten Natur pro Woche",
+      "Warum L\xE4cheln auf Kommando kaum wirkt"
+    ],
+    bytes: 270794
+  },
+  {
+    id: "gut-scheitern",
+    title: "Gut scheitern",
+    series: "iCoach.Me Magazin \xB7 Mind",
+    category: "mind",
+    pages: 10,
+    issued: "Dezember 2026",
+    summary: "Erinnerungen, Muster, Routinen, Vors\xE4tze, Perfektionismus und Fehler \u2013 die Wochen 3 und 4 des Protokolls \xFCber einen ehrlichen und freundlichen Umgang mit dem Unfertigen.",
+    learn: [
+      "Bewusst an Sch\xF6nes erinnern",
+      "Gewohnheiten und Wenn-dann-Pl\xE4ne",
+      "F\xFCnf Bedingungen f\xFCr gutes Scheitern",
+      "Selbstmitgef\xFChl statt Perfektionismus"
+    ],
+    bytes: 303332
+  },
+  {
+    id: "mit-anderen-und-gefuehlen",
+    title: "Mit anderen und Gef\xFChlen",
+    series: "iCoach.Me Magazin \xB7 Mind",
+    category: "mind",
+    pages: 11,
+    issued: "Dezember 2026",
+    summary: "Liebe, Freundschaft, Hilfe und Anerkennung, aber auch Zorn, Emp\xF6rung, Hass und Rache \u2013 die Wochen 5 und 6 des Protokolls \xFCber Beziehungen und schwierige Gef\xFChle.",
+    learn: [
+      "Warum Beziehungen so gesund sind",
+      "Helfen, ohne klein zu machen",
+      "Warum Dampf ablassen \xC4rger eher verst\xE4rkt",
+      "Was Vergebung bewirkt"
+    ],
+    bytes: 306709
+  },
   // Built to Move (1.0.401): fünf Hefte im dunklen Stil, Pro als Erzähler
   {
     id: "zehn-vitalparameter",
@@ -29891,6 +29974,8 @@ var MAGAZINE_LINKS = {
   "health:draws": ["blutwerte"],
   "health:heart": ["herz-hrv", "sauerstoff", "blutdruck"],
   "body:entry": ["zehn-vitalparameter", "blutdruck", "griffkraft"],
+  // 50 Tage Happy Life (1.0.413): Begleitheft zum Protokoll
+  "body:protocols": ["happy-life-50-tage"],
   "training:exercises": [
     "zehn-vitalparameter",
     "hueftstreckung",
@@ -30753,7 +30838,7 @@ function btmTestOfMetric(metricId) {
 var SITTING_HOURS_METRIC = "00000000-0000-7000-8000-000000000055";
 var SITTING_FILL_TIME = "21:00";
 var CHALLENGE_LENGTH = 21;
-var ms = (iso4) => Date.parse(`${iso4}T12:00:00Z`);
+var ms = (iso5) => Date.parse(`${iso5}T12:00:00Z`);
 function challengeRunning(s, today) {
   if (!s || s.pausedAt || today < s.start) return false;
   const day2 = Math.round((ms(today) - ms(s.start)) / 864e5) + 1;
@@ -30773,7 +30858,7 @@ var CHALLENGE_TODO_TITLE = "Built to Move";
 var MOBILISATION_ITEM = "Mindestens eine Mobilisation (10 Minuten reichen)";
 var ISO4 = /^\d{4}-\d{2}-\d{2}$/;
 var DAY_MS3 = 864e5;
-var ms2 = (iso4) => Date.parse(`${iso4}T12:00:00Z`);
+var ms2 = (iso5) => Date.parse(`${iso5}T12:00:00Z`);
 var iso2 = (t) => new Date(t).toISOString().slice(0, 10);
 function daysBetween5(a2, b) {
   return Math.round((ms2(b) - ms2(a2)) / DAY_MS3);
@@ -30924,8 +31009,8 @@ function sleepRulesKept(sleep2, date, sleepGoalMin) {
   const b = bedMin(night.bedTime);
   const w = clockMin(night.wakeTime);
   if (beds.length >= 3 && wakes.length >= 3 && b !== null && w !== null) {
-    const avg4 = (xs) => xs.reduce((a2, x) => a2 + x, 0) / xs.length;
-    return Math.abs(b - avg4(beds)) <= SLEEP_RULE_TOLERANCE_MIN && Math.abs(w - avg4(wakes)) <= SLEEP_RULE_TOLERANCE_MIN;
+    const avg5 = (xs) => xs.reduce((a2, x) => a2 + x, 0) / xs.length;
+    return Math.abs(b - avg5(beds)) <= SLEEP_RULE_TOLERANCE_MIN && Math.abs(w - avg5(wakes)) <= SLEEP_RULE_TOLERANCE_MIN;
   }
   return sleepGoalMin !== null && sleepGoalMin > 0 && night.sleepMin >= sleepGoalMin;
 }
@@ -31122,13 +31207,13 @@ function challengeHabitRows(start, days3) {
   const week = (from) => Array.from({ length: 7 }, (_, i) => shift2(start, from + i));
   const w1 = week(0);
   const w3 = week(14);
-  const avg4 = (dates, f) => {
+  const avg5 = (dates, f) => {
     const xs = dates.map((d) => days3.get(d)).map((h) => h ? f(h) : null).filter((v) => v !== null && Number.isFinite(v) && v > 0);
     return xs.length >= HABIT_MIN_DAYS ? xs.reduce((a2, x) => a2 + x, 0) / xs.length : null;
   };
   const row2 = (key, label, unit, decimals, f) => {
-    const b = avg4(w1, f);
-    const a2 = avg4(w3, f);
+    const b = avg5(w1, f);
+    const a2 = avg5(w3, f);
     return {
       key,
       label,
@@ -31165,6 +31250,1111 @@ function challengeUnitExercises(mobilisations, exercises, normalize2) {
   return { ids, missing };
 }
 var challengeUnitTitle = (day2) => `Built to Move \u2013 Tag ${day2}`;
+
+// src/domain/happyLife.ts
+var happyLife_exports = {};
+__export(happyLife_exports, {
+  HAPPY_DAYS: () => HAPPY_DAYS,
+  HAPPY_ID: () => HAPPY_ID,
+  HAPPY_LIFE: () => HAPPY_LIFE,
+  HAPPY_TODO_TITLE: () => HAPPY_TODO_TITLE,
+  MOOD_LABELS: () => MOOD_LABELS,
+  NOTE_MAX: () => NOTE_MAX,
+  SAFETY_TEXT: () => SAFETY_TEXT,
+  WHO5: () => WHO5,
+  dayEntry: () => dayEntry,
+  emptyHappyDay: () => emptyHappyDay,
+  happyCurrentDay: () => happyCurrentDay,
+  happyDateOfDay: () => happyDateOfDay,
+  happyDay: () => happyDay,
+  happyFinished: () => happyFinished,
+  happyKpis: () => happyKpis,
+  happyReview: () => happyReview,
+  happyStatus: () => happyStatus,
+  happyTodo: () => happyTodo,
+  happyWeek: () => happyWeek,
+  moodSeries: () => moodSeries,
+  parseHappyState: () => parseHappyState,
+  pauseHappy: () => pauseHappy,
+  resumeHappy: () => resumeHappy,
+  setHappyStart: () => setHappyStart,
+  startHappy: () => startHappy,
+  updateHappyDay: () => updateHappyDay,
+  who5Hint: () => who5Hint,
+  who5Percent: () => who5Percent,
+  who5Results: () => who5Results
+});
+
+// src/data/happy-life-50.json
+var happy_life_50_default = {
+  id: "happy-life-50",
+  title: "50 Tage Happy Life",
+  subtitle: "Jeden Tag eine Frage, ein Gedanke, eine \xDCbung, eine Abendfrage",
+  area: "Body & Longevity \u2192 Erfassen \u2192 Protocols",
+  durationDays: 50,
+  source: "Charles P\xE9pin: Wie also gl\xFCcklich sein? Carl Hanser Verlag, M\xFCnchen 2026. Fragen = Kapitel\xFCberschriften; Gedanken und \xDCbungen in eigenen Worten.",
+  weeks: [
+    {
+      week: 1,
+      title: "Kraft und Vertrauen",
+      subtitle: "Woher Kraft kommt und wie Vertrauen im Tun w\xE4chst.",
+      days: [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      week: 2,
+      title: "K\xF6rper und Sinne",
+      subtitle: "Gl\xFCck, das man sp\xFCrt, bevor man es denkt.",
+      days: [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      week: 3,
+      title: "Vergangenheit und Gewohnheit",
+      subtitle: "Wie wir mit Erinnerungen, Mustern und Routinen umgehen.",
+      days: [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      week: 4,
+      title: "Scheitern und Unvollkommenheit",
+      subtitle: "Fehler, Niederlagen und der Mut zum Unfertigen.",
+      days: [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      week: 5,
+      title: "Beziehungen",
+      subtitle: "Wir sind Beziehungswesen \u2013 und das ist gut so.",
+      days: [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      week: 6,
+      title: "Schwierige Gef\xFChle",
+      subtitle: "Zorn, Emp\xF6rung, Hass, Rache: was sie zeigen und was wir daraus machen.",
+      days: [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      week: 7,
+      title: "Freiheit und Sinn",
+      subtitle: "Wann wir frei sind und wie das Leben Sinn bekommt.",
+      days: [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    }
+  ],
+  finalDay: 50,
+  perDay: {
+    exerciseCheck: true,
+    eveningNote: {
+      optional: true,
+      maxLength: 1e3
+    },
+    mood: {
+      scale: [
+        1,
+        5
+      ],
+      labels: [
+        "sehr schlecht",
+        "schlecht",
+        "mittel",
+        "gut",
+        "sehr gut"
+      ]
+    },
+    favorite: true
+  },
+  who5: {
+    days: [
+      1,
+      25,
+      50
+    ],
+    stem: "In den letzten zwei Wochen \u2026",
+    items: [
+      "\u2026 war ich froh und guter Laune.",
+      "\u2026 habe ich mich ruhig und entspannt gef\xFChlt.",
+      "\u2026 habe ich mich energisch und aktiv gef\xFChlt.",
+      "\u2026 habe ich mich beim Aufwachen frisch und ausgeruht gef\xFChlt.",
+      "\u2026 war mein Alltag voller Dinge, die mich interessieren."
+    ],
+    answers: [
+      [
+        "Die ganze Zeit",
+        5
+      ],
+      [
+        "Meistens",
+        4
+      ],
+      [
+        "Etwas mehr als die H\xE4lfte der Zeit",
+        3
+      ],
+      [
+        "Etwas weniger als die H\xE4lfte der Zeit",
+        2
+      ],
+      [
+        "Ab und zu",
+        1
+      ],
+      [
+        "Zu keinem Zeitpunkt",
+        0
+      ]
+    ],
+    score: "Summe 0\u201325 \xD7 4 = 0\u2013100 %",
+    hints: [
+      {
+        maxPercent: 28,
+        text: "Dein Wert ist sehr niedrig. Bitte sprich mit deiner \xC4rztin oder deinem Arzt. Hilfe sofort: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
+      },
+      {
+        maxPercent: 50,
+        text: "Dein Wohlbefinden ist eher niedrig. Wenn das l\xE4nger als zwei Wochen anh\xE4lt, lass es \xE4rztlich abkl\xE4ren."
+      }
+    ],
+    reference: "Topp CW et al. Psychother Psychosom 2015;84(3):167\u2013176"
+  },
+  reminder: {
+    checklist: true,
+    text: "Happy Life \u2013 Tag {day}: {question}",
+    link: "protocols/happy-life-50/day/{day}",
+    missedDays: "Protokoll l\xE4uft nach Kalender; verpasste Tage nachholen oder \xFCberspringen"
+  },
+  view: {
+    chosen: "A1 (Zeilen)",
+    layout: [
+      "Kopfleiste: Titel, Woche N \xB7 Thema, Schaltfl\xE4chen Pausieren/Beenden",
+      "KPI-Leiste: Tag N/50 \xB7 Erledigt \xB7 Serie \xB7 Stimmung \xD8",
+      "Erinnerungszeile (wie in der Checkliste)",
+      "links: Tageskarte mit Zeilen \u2460 Gedanke \u2461 \xDCbung (Abhaken) \u2462 Abendfrage (Notiz) + Stimmung 1\u20135 + Stern",
+      "rechts (270 px): Kalender 50 Tage, 7 Zeilen \xE0 7 + Tag 50, Farbe nach Status (erledigt/heute/verpasst/offen)",
+      "darunter: Stimmungskurve (alle Tage) und WHO-5 (Tag 1/25/50)"
+    ],
+    mockup: "ansicht-a-strukturiert.html (Variante A1)"
+  },
+  safety: "Kein Therapieersatz. Hinweis am Start und auf Tag 17, 39, 41, 48, 50.",
+  magazines: [
+    "happy-life-50-tage",
+    "vertrauen-und-mut",
+    "glueck-im-koerper",
+    "gut-scheitern",
+    "mit-anderen-und-gefuehlen"
+  ],
+  days: [
+    {
+      day: 1,
+      week: 1,
+      bookChapter: 1,
+      question: "Woher nehmen wir unsere Kraft?",
+      thought: "Kraft kommt nicht nur aus uns selbst. Sie kommt auch aus der Welt und von anderen Menschen \u2013 gerade wenn wir schwach sind, \xF6ffnen wir uns daf\xFCr.",
+      exercise: "Schreib drei Quellen auf, aus denen du in schweren Zeiten Kraft gesch\xF6pft hast: ein Mensch, ein Ort, eine T\xE4tigkeit. Nutze heute eine davon bewusst.",
+      eveningQuestion: "Was hat mir heute Kraft gegeben, das nicht aus mir selbst kam?",
+      who5: true,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 2,
+      week: 1,
+      bookChapter: 9,
+      question: "Wie k\xF6nnen wir uns selbst vertrauen?",
+      thought: "Selbstvertrauen ist kein Vertrauen in ein fertiges Ich, sondern Vertrauen in das, was zwischen mir und der Welt passiert, wenn ich handle.",
+      exercise: "Tu heute eine Sache, die du schon l\xE4nger aufschiebst \u2013 klein genug, dass sie heute fertig wird.",
+      eveningQuestion: "Wobei habe ich heute gemerkt, dass ich mehr kann, als ich dachte?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 3,
+      week: 1,
+      bookChapter: 10,
+      question: "Was ist der Unterschied zwischen Selbstwertgef\xFChl und Selbstvertrauen?",
+      thought: "Selbstwert ist die Meinung \xFCber sich selbst, Selbstvertrauen die Kraft, trotz Unsicherheit loszulegen. Wer handelt, bekommt den Selbstwert oft als Zugabe.",
+      exercise: "Notiere eine Sache, die du dir zutraust, obwohl du dich darin nicht f\xFCr \u201Egut\u201C h\xE4ltst \u2013 und mach den ersten Schritt.",
+      eveningQuestion: "Habe ich heute gehandelt oder nur \xFCber mich geurteilt?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 4,
+      week: 1,
+      bookChapter: 45,
+      question: "Was bedeutet es, mutig zu sein?",
+      thought: "Mut ist keine Eigenschaft, mit der man geboren wird. Er zeigt sich in einer Situation \u2013 und vor allem darin, einem Anfang treu zu bleiben.",
+      exercise: "W\xE4hle einen kleinen mutigen Schritt: ein ehrliches Wort, eine Frage, ein Nein. Geh ihn heute.",
+      eveningQuestion: "Wo war ich heute mutig \u2013 auch nur ein bisschen?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 5,
+      week: 1,
+      bookChapter: 26,
+      question: "M\xFCssen wir nur wollen, um zu k\xF6nnen?",
+      thought: "Der Wille ist stark und w\xE4chst am Widerstand. Aber wer nur auf Willen setzt, verpasst, was das Leben schenkt, wenn wir loslassen.",
+      exercise: "Such dir eine Sache, bei der du heute nicht dr\xFCckst, sondern geschehen l\xE4sst \u2013 ein Gespr\xE4ch, eine Pause, eine Idee.",
+      eveningQuestion: "Was ist heute leichter geworden, als ich aufgeh\xF6rt habe zu dr\xE4ngen?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 6,
+      week: 1,
+      bookChapter: 25,
+      question: "Ist es klug, Risiken einzugehen?",
+      thought: "Klugheit senkt Risiken, aber sie kann sie nicht abschaffen. Gro\xDFe Entscheidungen verlangen, das Restrisiko bewusst anzunehmen.",
+      exercise: "Denk an eine Entscheidung, die du vor dir herschiebst. Schreib auf: Was ist das schlimmste realistische Ergebnis \u2013 und k\xF6nnte ich damit leben?",
+      eveningQuestion: "Welches Risiko lohnt sich f\xFCr mich \u2013 und welches nicht?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 7,
+      week: 1,
+      bookChapter: 16,
+      question: "Wie werden wir entscheidungsf\xE4hig?",
+      thought: "W\xE4hlen hei\xDFt: erst wissen, dann handeln. Entscheiden hei\xDFt: handeln, ohne alles zu wissen \u2013 manchmal, um es erst dadurch zu erfahren.",
+      exercise: "Triff heute eine kleine offene Entscheidung, ohne weitere Informationen zu sammeln. Setz dir daf\xFCr 10 Minuten.",
+      eveningQuestion: "Wie hat es sich angef\xFChlt, zu entscheiden, ohne sicher zu sein?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 8,
+      week: 2,
+      bookChapter: 6,
+      question: "Warum macht uns Radfahren gl\xFCcklich?",
+      thought: "Gl\xFCck ist oft ein K\xF6rpergef\xFChl: sich lebendig sp\xFCren, Wind und Kraft der eigenen Beine, ein Teil der Welt sein.",
+      exercise: "Leg heute einen Weg aus eigener Kraft zur\xFCck \u2013 Rad, zu Fu\xDF, Treppe \u2013 und achte dabei bewusst auf Luft, Himmel und Atem.",
+      eveningQuestion: "In welchem Moment habe ich mich heute im K\xF6rper lebendig gef\xFChlt?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 9,
+      week: 2,
+      bookChapter: 19,
+      question: "Warum tanzen wir so gern?",
+      thought: "Beim Tanzen sp\xFCren wir die Kraft des Lebens in den Muskeln, der Kopf wird still, und oft sind wir dabei mit anderen verbunden.",
+      exercise: "Tanz heute zu einem Lied, das du liebst \u2013 allein in der K\xFCche z\xE4hlt.",
+      eveningQuestion: "Was hat sich in mir ver\xE4ndert, als ich mich zur Musik bewegt habe?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 10,
+      week: 2,
+      bookChapter: 39,
+      question: "Warum r\xFChrt uns Musik so sehr?",
+      thought: "Wenn uns etwas sch\xF6n ber\xFChrt, vertrauen wir endlich unserem eigenen Empfinden. Musik \xF6ffnet diese T\xFCr ohne Vorwissen.",
+      exercise: "H\xF6r heute ein Musikst\xFCck ganz \u2013 ohne nebenher etwas zu tun, Augen geschlossen.",
+      eveningQuestion: "Welches Gef\xFChl hat die Musik in mir geweckt?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 11,
+      week: 2,
+      bookChapter: 29,
+      question: "Ist Empfindsamkeit eine Schw\xE4che?",
+      thought: "Empfindsamkeit ist keine Schw\xE4che des Verstandes. Oft ist sie selbst eine Form des Verstehens.",
+      exercise: "Nimm dir drei Minuten f\xFCr etwas Sch\xF6nes in deiner N\xE4he \u2013 ein Baum, ein Bild, ein Gesicht \u2013 und beschreib es dir innerlich genau.",
+      eveningQuestion: "Wo hat mein Gef\xFChl heute etwas erkannt, bevor mein Kopf es verstand?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 12,
+      week: 2,
+      bookChapter: 20,
+      question: "Warum tut uns Bewunderung so gut?",
+      thought: "Wer wirklich bewundert, vergleicht sich nicht mehr. Er vergisst sich kurz \u2013 und kommt dann mit Lust auf die eigene Einzigartigkeit zur\xFCck.",
+      exercise: "Sag oder schreib heute einem Menschen, was du an ihm bewunderst.",
+      eveningQuestion: "Wen habe ich heute bewundert \u2013 und was weckt das in mir?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 13,
+      week: 2,
+      bookChapter: 42,
+      question: "Was ist eine mystische Erfahrung?",
+      thought: "Manchmal sp\xFCren wir, dass es etwas Gr\xF6\xDFeres gibt, das uns umgibt und durchdringt. Dann wird das Ich leicht \u2013 ohne Worte, ohne Vermittler.",
+      exercise: "Such heute zehn Minuten Stille: Himmel, Wasser, Wald oder ein ruhiger Raum. Kein Handy.",
+      eveningQuestion: "Gab es heute einen Moment, in dem ich mich als Teil von etwas Gr\xF6\xDFerem gef\xFChlt habe?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 14,
+      week: 2,
+      bookChapter: 40,
+      question: "M\xFCssen wir uns nur ein wenig anstrengen, um gl\xFCcklich zu sein?",
+      thought: "Gl\xFCck l\xE4sst sich nicht erzwingen, schon gar nicht mit einem aufgesetzten L\xE4cheln. Oft kommt es, wenn wir die Augen f\xFCr die Welt \xF6ffnen und es nicht suchen.",
+      exercise: "Heute kein Ziel f\xFCrs Gl\xFCcklichsein. Schau stattdessen dreimal bewusst hin: Licht, spielende Kinder, ein freundliches Gesicht.",
+      eveningQuestion: "Was hat mich heute ganz ohne Anstrengung froh gemacht?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 15,
+      week: 3,
+      bookChapter: 3,
+      question: "M\xFCssen wir vergessen, um gl\xFCcklich zu sein?",
+      thought: "Erinnern kann gl\xFCcklicher machen als Vergessen: an Fehler, um zu lernen, an Erfolge, um sie zu feiern, an Gl\xFCcksmomente, um sich daran zu w\xE4rmen.",
+      exercise: "Schreib einen gl\xFCcklichen Moment aus deinem Leben so genau auf, dass du ihn wieder sp\xFCrst.",
+      eveningQuestion: "Welche Erinnerung m\xF6chte ich \xF6fter besuchen?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 16,
+      week: 3,
+      bookChapter: 14,
+      question: "Ist unsere Vergangenheit wirklich \xBBvergangen\xAB?",
+      thought: "Die Vergangenheit lebt in Erinnerungen, Gewohnheiten und Reaktionen weiter. Unser Gl\xFCck h\xE4ngt an einer guten Beziehung zu ihr.",
+      exercise: "Nimm eine Gewohnheit, die du von fr\xFCher mitbringst. Frag dich: Hilft sie mir heute noch?",
+      eveningQuestion: "Was aus meiner Vergangenheit tr\xE4gt mich \u2013 und was h\xE4lt mich fest?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 17,
+      week: 3,
+      bookChapter: 34,
+      question: "K\xF6nnen wir als Erwachsene die Verletzungen der Kindheit heilen?",
+      thought: "Meist ja. Das Kind von damals lebt im Erwachsenen weiter \u2013 das ist schmerzhaft, aber auch eine Chance: Wir k\xF6nnen ihm heute geben, was fehlte.",
+      exercise: "Schreib deinem j\xFCngeren Ich ein paar freundliche S\xE4tze. Was h\xE4tte es damals h\xF6ren sollen?",
+      eveningQuestion: "Wie kann ich heute gut zu dem Kind sein, das ich war?",
+      who5: false,
+      magazine: "gut-scheitern",
+      sensitive: true,
+      sensitiveTopic: "Kindheit",
+      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
+    },
+    {
+      day: 18,
+      week: 3,
+      bookChapter: 5,
+      question: "Warum wiederholen wir die gleichen Fehler?",
+      thought: "Wir kehren oft zum Bekannten zur\xFCck, selbst wenn es uns schadet. Erst wer die Wiederholung erkennt, kann aus ihr aussteigen.",
+      exercise: "Notiere ein Muster, das sich in deinem Leben wiederholt. Nur bemerken, noch nichts \xE4ndern.",
+      eveningQuestion: "Wo habe ich heute ein altes Muster wiedererkannt?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 19,
+      week: 3,
+      bookChapter: 4,
+      question: "M\xFCssen wir Angst vor Routine haben?",
+      thought: "Routine ist nicht nur Langeweile. Wie im Training kann Wiederholung Sicherheit geben \u2013 und den Boden f\xFCr etwas Neues bereiten.",
+      exercise: "Mach eine Alltagsroutine heute ganz bewusst, als w\xE4re es Training: Kaffee kochen, Weg zur Arbeit, Z\xE4hneputzen.",
+      eveningQuestion: "Welche Routine tut mir gut \u2013 und welche ist nur noch Trott?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 20,
+      week: 3,
+      bookChapter: 24,
+      question: "Sollten wir manchmal das bew\xE4hrte Rezept \xE4ndern?",
+      thought: "Das Leben erfindet sich st\xE4ndig neu. Wer nur wiederholt, was einmal funktioniert hat, bleibt stehen. Weisheit hei\xDFt, sich anzupassen.",
+      exercise: "\xC4ndere heute bewusst eine Kleinigkeit an einem bew\xE4hrten Ablauf \u2013 anderer Weg, andere Reihenfolge, neues Rezept.",
+      eveningQuestion: "Was hat die kleine Ver\xE4nderung heute in mir ausgel\xF6st?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 21,
+      week: 3,
+      bookChapter: 33,
+      question: "Wozu sind gute Vors\xE4tze gut?",
+      thought: "Vors\xE4tze richten uns auf die Zukunft aus. Auch wenn wir sie nicht immer halten, setzen sie etwas in Bewegung.",
+      exercise: "Formuliere einen Vorsatz f\xFCr die n\xE4chsten 30 Tage \u2013 so konkret, dass du heute schon damit anfangen kannst.",
+      eveningQuestion: "Was ist der kleinste Schritt, mit dem mein Vorsatz morgen weitergeht?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 22,
+      week: 4,
+      bookChapter: 13,
+      question: "Kann Scheitern ein Gewinn sein?",
+      thought: "Nicht jedes Scheitern ist ein Gewinn. Es wird eher einer, wenn wir es nicht leugnen, uns nicht damit gleichsetzen, nichts \xFCberst\xFCrzen, offen bleiben und nicht schwarz-wei\xDF denken.",
+      exercise: "Denk an ein Scheitern. Pr\xFCf die f\xFCnf Punkte: Habe ich es anerkannt? Bin ich nicht nur das Scheitern? Was hat es mich gelehrt?",
+      eveningQuestion: "Was nehme ich aus einem Misserfolg mit, ohne ihn sch\xF6nzureden?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 23,
+      week: 4,
+      bookChapter: 47,
+      question: "Was ist eine Niederlage?",
+      thought: "Die Welt besteht nicht nur aus Sieg und Niederlage. Wer fair verliert und daraus lernt, gewinnt etwas; wer in Entweder-oder denkt, verliert schon im Kopf.",
+      exercise: "Such heute eine Situation, die du als \u201Everloren\u201C abgelegt hast, und finde darin etwas, das gelungen ist.",
+      eveningQuestion: "Wo habe ich heute einer Schwarz-Wei\xDF-Sicht widerstanden?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 24,
+      week: 4,
+      bookChapter: 21,
+      question: "Ist Perfektionismus eine Tugend oder ein Laster?",
+      thought: "Wer erst gl\xFCcklich sein will, wenn alles perfekt ist, wartet lange. Hinter Perfektionismus steckt oft die Angst, sonst nicht geliebt zu werden.",
+      exercise: "Mach heute eine Aufgabe bewusst nur \u201Egut genug\u201C und gib sie ab.",
+      eveningQuestion: "Was ist passiert, als ich etwas unperfekt gelassen habe?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 25,
+      week: 4,
+      bookChapter: 22,
+      question: "Was tun, wenn wir uns schlecht verhalten haben?",
+      thought: "Zuerst ehrlich einsehen, ohne Ausreden. Dann, wenn m\xF6glich, wiedergutmachen. So kann ein Fehler zum Wegweiser werden.",
+      exercise: "Gibt es etwas, wof\xFCr du dich entschuldigen m\xF6chtest? Tu es heute \u2013 oder schreib zumindest auf, was du sagen w\xFCrdest.",
+      eveningQuestion: "Wof\xFCr \xFCbernehme ich heute Verantwortung, ohne mich selbst niederzumachen?",
+      who5: true,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 26,
+      week: 4,
+      bookChapter: 31,
+      question: "Was hei\xDFt Nachdenken?",
+      thought: "Nachdenken ist nicht, die eigene Meinung zu wiederholen. Es ist ein stilles, vorsichtiges Vorantasten \u2013 und oft eine Freude, auch ohne fertige Antwort.",
+      exercise: "Nimm dir 15 Minuten f\xFCr eine Frage, die dich besch\xE4ftigt. Schreib Gedanken auf, ohne sie zu bewerten.",
+      eveningQuestion: "Welche Frage m\xF6chte ich offen halten, statt sie schnell zu beantworten?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 27,
+      week: 4,
+      bookChapter: 12,
+      question: "Sollten wir unsere Zunge im Zaum halten?",
+      thought: "Sprechen ist eine Form des Denkens: Erst in Worten wird ein Gedanke klar. Mut zum Wort und Zuh\xF6ren geh\xF6ren zusammen.",
+      exercise: "Sprich heute einen Gedanken aus, den du sonst f\xFCr dich behalten w\xFCrdest \u2013 und h\xF6r danach genauso lange zu.",
+      eveningQuestion: "Was ist mir klarer geworden, als ich es ausgesprochen habe?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 28,
+      week: 4,
+      bookChapter: 8,
+      question: "K\xF6nnen Ideen die Welt ver\xE4ndern?",
+      thought: "Ideen k\xF6nnen Leben ver\xE4ndern \u2013 auch das eigene. Daf\xFCr braucht es die Bereitschaft, zu zweifeln und Neues zuzulassen.",
+      exercise: "Lies, h\xF6r oder sieh heute etwas zu einem Thema, bei dem du anderer Meinung bist. Such darin einen guten Gedanken.",
+      eveningQuestion: "Welche Idee hat mich heute bewegt?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 29,
+      week: 5,
+      bookChapter: 2,
+      question: "Ist Unabh\xE4ngigkeit wirklich m\xF6glich?",
+      thought: "V\xF6llige Unabh\xE4ngigkeit ist weder m\xF6glich noch w\xFCnschenswert. Menschlich ist, abh\xE4ngig zu sein und trotzdem selbst zu denken und zu entscheiden.",
+      exercise: "Schreib f\xFCnf Menschen auf, von denen du gut abh\xE4ngig bist. Danke heute einem davon.",
+      eveningQuestion: "Wo tut mir Abh\xE4ngigkeit gut \u2013 und wo m\xF6chte ich freier werden?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 30,
+      week: 5,
+      bookChapter: 23,
+      question: "Warum brauchen wir die Liebe anderer?",
+      thought: "Wir sind Beziehungswesen. Im Blick der anderen erfahren wir, dass wir existieren und wertvoll sind \u2013 und durch Liebe sehen wir die Welt mit neuen Augen.",
+      exercise: "Zeig heute einem Menschen deutlich, dass er dir wichtig ist \u2013 mit einem Satz, einer Geste, Zeit.",
+      eveningQuestion: "Wo habe ich mich heute gesehen gef\xFChlt \u2013 und wen habe ich gesehen?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 31,
+      week: 5,
+      bookChapter: 27,
+      question: "Warum sind Freunde so wichtig?",
+      thought: "Freunde machen uns besser, und sie lassen uns sein, wie wir sind. In ihrer Gegenwart werden wir einzigartig.",
+      exercise: "Melde dich heute bei einem Freund oder einer Freundin, von dem oder der du lange nichts geh\xF6rt hast.",
+      eveningQuestion: "Was bringt meine beste Freundschaft in mir zum Vorschein?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 32,
+      week: 5,
+      bookChapter: 28,
+      question: "Ist Eifersucht ein Liebesbeweis?",
+      thought: "Eifersucht zeigt eher Besitzdenken als Liebe. Liebe w\xE4chst, wenn der andere sein Geheimnis behalten darf.",
+      exercise: "Beobachte heute ohne Urteil, wo du dich mit anderen vergleichst oder besitzen willst.",
+      eveningQuestion: "Wie kann ich lieben, ohne festzuhalten?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 33,
+      week: 5,
+      bookChapter: 15,
+      question: "K\xF6nnen wir Menschen \xE4ndern?",
+      thought: "Menschen sind keine Knetmasse. \xC4ndern k\xF6nnen wir vor allem die Beziehung \u2013 unsere Art zu sprechen und zuzuh\xF6ren.",
+      exercise: "Denk an jemanden, den du gern \xE4ndern w\xFCrdest. \xC4ndere heute eine Kleinigkeit an deinem eigenen Verhalten ihm gegen\xFCber.",
+      eveningQuestion: "Was hat sich ver\xE4ndert, als ich bei mir angefangen habe?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 34,
+      week: 5,
+      bookChapter: 46,
+      question: "Wie weit sollten wir gehen, um anderen zu helfen?",
+      thought: "Hilfe kann zu weit gehen, wenn sie den anderen klein und abh\xE4ngig h\xE4lt. Gute Hilfe st\xE4rkt die Selbstst\xE4ndigkeit.",
+      exercise: "Frag dich bei einer Hilfe, die du gibst: St\xE4rkt sie den anderen \u2013 oder mich? Hilf heute einmal so, dass der andere w\xE4chst.",
+      eveningQuestion: "Habe ich heute geholfen oder ersetzt?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 35,
+      week: 5,
+      bookChapter: 32,
+      question: "Warum brauchen wir Anerkennung?",
+      thought: "Wir wollen nicht nur sein, was wir sind, sondern es auch in den Augen anderer sein. In Momenten der Versenkung und Freude brauchen wir sie kurz nicht.",
+      exercise: "Erkenne heute die Arbeit eines anderen ausdr\xFCcklich an. Und schreib eine Sache auf, die du f\xFCr dich gut gemacht hast.",
+      eveningQuestion: "Wann habe ich heute keine Anerkennung gebraucht, weil ich ganz bei der Sache war?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 36,
+      week: 6,
+      bookChapter: 30,
+      question: "Wozu ist Zorn gut?",
+      thought: "Zorn hat einen schlechten Ruf. Aber er zeigt uns und anderen, was uns wirklich wichtig ist und wo unsere Grenze liegt.",
+      exercise: "Erinnere dich an deinen letzten \xC4rger. Welche Wertvorstellung stand dahinter? Schreib sie auf.",
+      eveningQuestion: "Was hat mein \xC4rger mir \xFCber mich verraten?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 37,
+      week: 6,
+      bookChapter: 17,
+      question: "Welchen Nutzen hat unsere Emp\xF6rung?",
+      thought: "Emp\xF6rung zeigt ein moralisches Gewissen. Moralisch wird sie erst, wenn wir etwas daraus machen.",
+      exercise: "W\xE4hle ein Thema, \xFCber das du dich emp\xF6rst, und tu heute eine konkrete kleine Sache daf\xFCr: spenden, schreiben, helfen.",
+      eveningQuestion: "Habe ich mich heute nur emp\xF6rt \u2013 oder etwas getan?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 38,
+      week: 6,
+      bookChapter: 36,
+      question: "Warum gibt es so viel Hass?",
+      thought: "Hass ist verdr\xE4ngte Aggression, die nicht losgelassen wird. Sie l\xE4sst sich verwandeln: in Kunst, Sport, Denken, fairen Wettbewerb.",
+      exercise: "Gib heute einer Anspannung ein Ventil: Sport, Musik, Schreiben, Gartenarbeit.",
+      eveningQuestion: "Wohin kann meine Energie flie\xDFen, wenn ich w\xFCtend bin?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 39,
+      week: 6,
+      bookChapter: 37,
+      question: "Warum \xFCben wir Rache?",
+      thought: "Rache schaukelt sich hoch, bis alle verlieren. Drei Auswege: das Recht, die Vergebung und das innere Loslassen.",
+      exercise: "Denk an eine alte Kr\xE4nkung. Welcher der drei Wege passt am ehesten? Schreib einen Satz, der dich ein St\xFCck l\xF6st.",
+      eveningQuestion: "Was m\xF6chte ich nicht l\xE4nger mit mir herumtragen?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen",
+      sensitive: true,
+      sensitiveTopic: "Rache",
+      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
+    },
+    {
+      day: 40,
+      week: 6,
+      bookChapter: 18,
+      question: "K\xF6nnen wir in einer ungerechten Welt gl\xFCcklich sein?",
+      thought: "Ja. Freude macht die Welt nicht ungerechter, und sie hindert nicht daran, im n\xE4chsten Moment f\xFCr eine bessere Welt einzutreten.",
+      exercise: "Erlaube dir heute eine Freude ohne schlechtes Gewissen \u2013 und tu danach eine kleine gute Tat.",
+      eveningQuestion: "Wo durfte ich heute froh sein, obwohl nicht alles gut ist?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 41,
+      week: 6,
+      bookChapter: 43,
+      question: "Kann man das B\xF6se denken?",
+      thought: "Angesichts des B\xF6sen fehlen uns die Worte. Doch wer die Umst\xE4nde verstehen will, die es m\xF6glich machen, widersteht seiner Faszination.",
+      exercise: "Heute bewusst weniger Nachrichten. Wenn du liest, dann einen Hintergrundbericht statt Schlagzeilen.",
+      eveningQuestion: "Was hilft mir, angesichts von Schlimmem handlungsf\xE4hig zu bleiben?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen",
+      sensitive: true,
+      sensitiveTopic: "Das B\xF6se",
+      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
+    },
+    {
+      day: 42,
+      week: 6,
+      bookChapter: 11,
+      question: "Muss man boshaft sein, um erfolgreich zu sein?",
+      thought: "Nein. Erfolg braucht eher Talent und die F\xE4higkeit, andere wachsen zu lassen \u2013 eine erwachsene Form von Freundlichkeit, die Ehrgeiz nicht ausschlie\xDFt.",
+      exercise: "Sei heute bei der Arbeit gro\xDFz\xFCgig: Lass jemand anderem Raum, eine Idee oder Anerkennung.",
+      eveningQuestion: "Wo war Freundlichkeit heute meine St\xE4rke?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 43,
+      week: 7,
+      bookChapter: 7,
+      question: "Wann sind wir wirklich frei?",
+      thought: "Wir sind frei, wenn unser Handeln unserer ganzen Pers\xF6nlichkeit entspricht \u2013 wenn das, was wir tun, uns \xE4hnlich sieht.",
+      exercise: "Schreib drei Dinge auf, die du heute getan hast. Welches davon war am meisten \u201Edu\u201C?",
+      eveningQuestion: "Wann habe ich heute meinen eigenen Ton getroffen?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 44,
+      week: 7,
+      bookChapter: 35,
+      question: "Wie k\xF6nnen wir wissen, ob unser Beruf zu uns passt?",
+      thought: "Nicht durch endloses Gr\xFCbeln, sondern durch Tun und gutes Hinh\xF6ren: Komme ich weiter, \xF6ffne ich mich f\xFCr andere, sp\xFCre ich Freude?",
+      exercise: "Notiere nach der Arbeit: Was hat mir heute Energie gegeben, was hat sie genommen?",
+      eveningQuestion: "Was davon m\xF6chte ich \xF6fter in meiner Arbeit haben?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 45,
+      week: 7,
+      bookChapter: 38,
+      question: "Warum ist es \xFCberall sch\xF6ner als zu Hause?",
+      thought: "Wir vergleichen ein ertr\xE4umtes Anderswo mit einem echten Zuhause \u2013 das Echte verliert immer. Doch das Wirkliche ist das best\xE4ndigere Wunder.",
+      exercise: "Schau dein Zuhause heute an wie ein Gast: Was ist hier sch\xF6n? Mach eine Ecke noch ein bisschen sch\xF6ner.",
+      eveningQuestion: "Was an meinem echten Alltag ist besser als jeder Traum?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 46,
+      week: 7,
+      bookChapter: 44,
+      question: "Haben wir eine feste Identit\xE4t?",
+      thought: "Wir werden mehr, als dass wir sind: Zellen, Gedanken und Gef\xFChle ver\xE4ndern sich. Trotzdem tut es gut, an einen Wert in uns zu glauben.",
+      exercise: "Schreib einen Satz \xFCber dich vor zehn Jahren und einen \xFCber dich heute. Was ist geblieben, was neu?",
+      eveningQuestion: "Wer m\xF6chte ich in einem Jahr werden?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 47,
+      week: 7,
+      bookChapter: 48,
+      question: "H\xE4lt uns die Hoffnung am Leben?",
+      thought: "Hoffnung hilft, schwere Zeiten zu tragen. Das Leben auch jetzt zu bejahen, schlie\xDFt Hoffnung nicht aus \u2013 beides w\xE4rmt.",
+      exercise: "Schreib auf, worauf du dich in den n\xE4chsten Wochen freust. Plane eine Sache davon fest ein.",
+      eveningQuestion: "Was bejahe ich heute, so wie es ist?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 48,
+      week: 7,
+      bookChapter: 41,
+      question: "Kann uns die Philosophie auf den Tod vorbereiten?",
+      thought: "Ein wenig. Werte wie Liebe und Freiheit \xFCberdauern uns, und gelebtes Leben d\xE4mpft die Angst. Zu wenig und zu viel Angst vor dem Tod hindern beide am Leben.",
+      exercise: "Schreib auf, was du anderen einmal mitgeben m\xF6chtest. Ein Satz gen\xFCgt.",
+      eveningQuestion: "Was macht mein Leben jetzt schon lebenswert?",
+      who5: false,
+      magazine: "happy-life-50-tage",
+      sensitive: true,
+      sensitiveTopic: "Tod",
+      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
+    },
+    {
+      day: 49,
+      week: 7,
+      bookChapter: 49,
+      question: "Hat das Leben einen Sinn?",
+      thought: "Drei Antworten sind m\xF6glich: Es hat einen; es hat keinen, aber wir geben ihm einen; es hat keinen. Liebe, Tun, Freiheit, Kunst und Denken sind Wege, ihm Sinn zu geben.",
+      exercise: "Schreib drei Dinge auf, die deinem Leben Sinn geben. Tu heute etwas f\xFCr eines davon.",
+      eveningQuestion: "Wo habe ich heute Sinn gesp\xFCrt?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 50,
+      week: null,
+      bookChapter: 50,
+      question: "Ist Liebe st\xE4rker als der Tod?",
+      thought: "Die Liebe eines Menschen kann uns \xFCber seinen Tod hinaus tragen. Vielleicht l\xE4sst uns die Liebe vor allem das Leben st\xE4rker lieben \u2013 so sehr, dass die Angst kleiner wird.",
+      exercise: "Schreib einem Menschen, den du liebst, einen kurzen Brief oder eine Nachricht. Lies danach deine Notizen der 50 Tage und mach den Abschluss-Check.",
+      eveningQuestion: "Was nehme ich aus diesen 50 Tagen mit?",
+      who5: true,
+      magazine: "happy-life-50-tage",
+      sensitive: true,
+      sensitiveTopic: "Tod",
+      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144.",
+      finale: {
+        title: "R\xFCckblick",
+        steps: [
+          "Notizen der 50 Tage und Lieblingsgedanken lesen",
+          "WHO-5 ein drittes Mal ausf\xFCllen",
+          "Drei Fragen: Welche drei Gedanken nehme ich mit? Welche \xDCbung behalte ich als Gewohnheit? Was hat mich \xFCberrascht?"
+        ]
+      }
+    }
+  ]
+};
+
+// src/domain/happyLife.ts
+var HAPPY_LIFE = happy_life_50_default;
+var HAPPY_ID = "happy-life-50";
+var HAPPY_DAYS = HAPPY_LIFE.days.length;
+var NOTE_MAX = HAPPY_LIFE.perDay.eveningNote.maxLength;
+var MOOD_LABELS = HAPPY_LIFE.perDay.mood.labels;
+var WHO5 = HAPPY_LIFE.who5;
+var SAFETY_TEXT = "Kein Therapieersatz: Das Protokoll ist eine Anregung zum Nachdenken. Wenn es dir l\xE4nger schlecht geht, sprich mit deiner \xC4rztin oder deinem Arzt. Hilfe sofort: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144.";
+var HAPPY_TODO_TITLE = "Happy Life";
+var ISO5 = /^\d{4}-\d{2}-\d{2}$/;
+var DAY_MS5 = 864e5;
+var ms3 = (iso5) => Date.parse(`${iso5}T12:00:00Z`);
+var iso3 = (t) => new Date(t).toISOString().slice(0, 10);
+var daysBetween6 = (a2, b) => Math.round((ms3(b) - ms3(a2)) / DAY_MS5);
+var emptyHappyDay = () => ({
+  exerciseDone: false,
+  note: "",
+  mood: null,
+  favorite: false,
+  who5: null
+});
+function happyDay(n3) {
+  return HAPPY_LIFE.days.find((d) => d.day === n3) ?? null;
+}
+function happyWeek(n3) {
+  return HAPPY_LIFE.weeks.find((w) => w.days.includes(n3)) ?? null;
+}
+var isWho5 = (v) => Array.isArray(v) && v.length === WHO5.items.length && v.every((x) => Number.isInteger(x) && x >= 0 && x <= 5);
+function parseHappyState(v) {
+  if (!v || typeof v !== "object") return null;
+  const o = v;
+  if (typeof o.start !== "string" || !ISO5.test(o.start)) return null;
+  const pausedAt = typeof o.pausedAt === "string" && ISO5.test(o.pausedAt) ? o.pausedAt : null;
+  const days3 = {};
+  if (o.days && typeof o.days === "object") {
+    for (const [k, raw] of Object.entries(o.days)) {
+      const d = happyDay(Number(k));
+      if (!d || !raw || typeof raw !== "object") continue;
+      const r2 = raw;
+      const day2 = {
+        exerciseDone: r2.exerciseDone === true,
+        note: typeof r2.note === "string" ? r2.note.slice(0, NOTE_MAX) : "",
+        mood: typeof r2.mood === "number" && Number.isInteger(r2.mood) && r2.mood >= 1 && r2.mood <= 5 ? r2.mood : null,
+        favorite: r2.favorite === true,
+        who5: d.who5 && isWho5(r2.who5) ? [...r2.who5] : null
+      };
+      if (day2.exerciseDone || day2.note || day2.mood !== null || day2.favorite || day2.who5)
+        days3[String(d.day)] = day2;
+    }
+  }
+  return { start: o.start, pausedAt, safetySeen: o.safetySeen === true, days: days3 };
+}
+function startHappy(start) {
+  return { start, pausedAt: null, safetySeen: false, days: {} };
+}
+function setHappyStart(s, start) {
+  return ISO5.test(start) ? { ...s, start } : s;
+}
+function happyCurrentDay(s, today) {
+  return Math.max(1, daysBetween6(s.start, s.pausedAt ?? today) + 1);
+}
+var happyFinished = (s, today) => happyCurrentDay(s, today) > HAPPY_DAYS;
+function pauseHappy(s, today) {
+  return s.pausedAt ? s : { ...s, pausedAt: today };
+}
+function resumeHappy(s, today) {
+  if (!s.pausedAt) return s;
+  const gap = Math.max(0, daysBetween6(s.pausedAt, today));
+  return { ...s, start: iso3(ms3(s.start) + gap * DAY_MS5), pausedAt: null };
+}
+var happyDateOfDay = (s, day2) => iso3(ms3(s.start) + (day2 - 1) * DAY_MS5);
+var dayEntry = (s, day2) => s.days[String(day2)] ?? emptyHappyDay();
+function updateHappyDay(s, day2, patch) {
+  const d = happyDay(day2);
+  if (!d) return s;
+  const next = { ...dayEntry(s, day2), ...patch };
+  next.note = next.note.slice(0, NOTE_MAX);
+  if (!d.who5) next.who5 = null;
+  const days3 = { ...s.days };
+  if (next.exerciseDone || next.note || next.mood !== null || next.favorite || next.who5)
+    days3[String(day2)] = next;
+  else delete days3[String(day2)];
+  return { ...s, days: days3 };
+}
+function happyStatus(s, day2, today) {
+  if (dayEntry(s, day2).exerciseDone) return "done";
+  const cur = happyCurrentDay(s, today);
+  if (day2 === cur) return "today";
+  return day2 < cur ? "missed" : "open";
+}
+var avg2 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+function happyKpis(s, today) {
+  const cur = Math.min(HAPPY_DAYS, happyCurrentDay(s, today));
+  const isDone = (n3) => dayEntry(s, n3).exerciseDone;
+  let streak = 0;
+  for (let n3 = isDone(cur) ? cur : cur - 1; n3 >= 1 && isDone(n3); n3--) streak++;
+  let longest = 0;
+  let run = 0;
+  for (let n3 = 1; n3 <= cur; n3++) {
+    run = isDone(n3) ? run + 1 : 0;
+    longest = Math.max(longest, run);
+  }
+  const moods = (from, to) => {
+    const out = [];
+    for (let n3 = Math.max(1, from); n3 <= to; n3++) {
+      const m = dayEntry(s, n3).mood;
+      if (m !== null) out.push(m);
+    }
+    return out;
+  };
+  const now = avg2(moods(cur - 6, cur));
+  const before = avg2(moods(cur - 13, cur - 7));
+  let missed = 0;
+  for (let n3 = 1; n3 < cur; n3++) if (!isDone(n3)) missed++;
+  return {
+    day: happyCurrentDay(s, today),
+    done: Object.values(s.days).filter((d) => d.exerciseDone).length,
+    missed,
+    streak,
+    longest,
+    mood7: now,
+    moodDelta: now !== null && before !== null ? now - before : null
+  };
+}
+function moodSeries(s) {
+  return Object.entries(s.days).filter(([, d]) => d.mood !== null).map(([k, d]) => ({ day: Number(k), mood: d.mood })).sort((a2, b) => a2.day - b.day);
+}
+function who5Percent(values) {
+  if (!values || values.length !== WHO5.items.length) return null;
+  return values.reduce((a2, b) => a2 + b, 0) * 4;
+}
+function who5Hint(percent) {
+  if (percent === null) return null;
+  const hit2 = [...WHO5.hints].sort((a2, b) => a2.maxPercent - b.maxPercent).find((h) => percent <= h.maxPercent);
+  return hit2?.text ?? null;
+}
+function who5Results(s) {
+  return WHO5.days.map((day2) => ({ day: day2, percent: who5Percent(dayEntry(s, day2).who5) }));
+}
+function happyTodo(s, date) {
+  if (!s || s.pausedAt) return null;
+  const day2 = daysBetween6(s.start, date) + 1;
+  const d = happyDay(day2);
+  if (!d) return null;
+  return {
+    day: day2,
+    title: `${HAPPY_TODO_TITLE} \u2013 Tag ${day2}: ${d.question}`,
+    done: dayEntry(s, day2).exerciseDone
+  };
+}
+function happyReview(s) {
+  const notes = [];
+  const favorites = [];
+  for (const d of HAPPY_LIFE.days) {
+    const e = dayEntry(s, d.day);
+    if (e.note)
+      notes.push({ day: d.day, question: d.question, note: e.note, favorite: e.favorite });
+    if (e.favorite) favorites.push({ day: d.day, question: d.question, thought: d.thought });
+  }
+  return {
+    notes,
+    favorites,
+    who5First: who5Percent(dayEntry(s, 1).who5),
+    who5Last: who5Percent(dayEntry(s, HAPPY_DAYS).who5)
+  };
+}
+
+// src/domain/protocolMerge.ts
+var protocolMerge_exports = {};
+__export(protocolMerge_exports, {
+  mergeProtocolRaw: () => mergeProtocolRaw,
+  protocolParts: () => protocolParts,
+  stampChanges: () => stampChanges
+});
+var isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+function protocolParts(raw) {
+  const out = /* @__PURE__ */ new Map();
+  const o = isObj(raw) ? raw : {};
+  out.set("active", JSON.stringify(o.active ?? null));
+  for (const key of ["done", "dozen"]) {
+    const m = o[key];
+    if (isObj(m)) for (const [k, v] of Object.entries(m)) out.set(`${key}/${k}`, JSON.stringify(v));
+  }
+  const nested = [
+    ["challenge", ["start", "pausedAt"], "done"],
+    ["happyLife", ["start", "pausedAt", "safetySeen"], "days"]
+  ];
+  for (const [top, fields, list4] of nested) {
+    const c = o[top];
+    out.set(top, isObj(c) ? "set" : "null");
+    if (!isObj(c)) continue;
+    for (const f of fields) out.set(`${top}/${f}`, JSON.stringify(c[f] ?? null));
+    const days3 = c[list4];
+    if (isObj(days3))
+      for (const [k, v] of Object.entries(days3)) out.set(`${top}/${list4}/${k}`, JSON.stringify(v));
+  }
+  return out;
+}
+function readStamps(o) {
+  const out = {};
+  const s = o.stamps;
+  if (isObj(s)) {
+    for (const [k, v] of Object.entries(s)) if (typeof v === "string" && v) out[k] = v;
+  }
+  return out;
+}
+function stampChanges(prev, next, now, old = isObj(prev) ? readStamps(prev) : {}) {
+  const a2 = protocolParts(prev);
+  const b = protocolParts(next);
+  const out = { ...old };
+  for (const p of /* @__PURE__ */ new Set([...a2.keys(), ...b.keys()])) if (a2.get(p) !== b.get(p)) out[p] = now;
+  return out;
+}
+var related = (p, q) => p === q || p.startsWith(`${q}/`) || q.startsWith(`${p}/`);
+function eff(stamps, p) {
+  let best = "";
+  for (const [q, t] of Object.entries(stamps)) if (related(p, q) && newer(t, best)) best = t;
+  return best;
+}
+function newer(a2, b) {
+  if (!b) return !!a2;
+  const x = Date.parse(a2);
+  const y = Date.parse(b);
+  if (Number.isFinite(x) && Number.isFinite(y)) return x > y;
+  return a2 > b;
+}
+function getPath(o, path) {
+  let cur = o;
+  for (const k of path) {
+    if (!isObj(cur)) return void 0;
+    cur = cur[k];
+  }
+  return cur;
+}
+function setPath(o, path, value3, src3) {
+  let cur = o;
+  for (let i = 0; i < path.length - 1; i++) {
+    const k = path[i] ?? "";
+    if (!isObj(cur[k])) {
+      const from = getPath(src3, path.slice(0, i + 1));
+      cur[k] = isObj(from) ? structuredClone(from) : {};
+      if (isObj(from)) return;
+    }
+    cur = cur[k];
+  }
+  const last = path[path.length - 1] ?? "";
+  if (value3 === void 0) delete cur[last];
+  else cur[last] = structuredClone(value3);
+}
+function mergeProtocolRaw(base, other) {
+  const parse = (s) => {
+    if (!s) return null;
+    try {
+      const v = JSON.parse(s);
+      return isObj(v) ? v : null;
+    } catch {
+      return null;
+    }
+  };
+  const a2 = parse(base);
+  const b = parse(other);
+  if (!a2) return b ? other : base;
+  if (!b) return base;
+  const sa = readStamps(a2);
+  const sb = readStamps(b);
+  const out = structuredClone(a2);
+  const stamps = { ...sa };
+  let changed = false;
+  const paths = Object.keys(sb).sort((x, y) => x.split("/").length - y.split("/").length);
+  for (const p of paths) {
+    const t = sb[p] ?? "";
+    if (!newer(t, eff(stamps, p))) continue;
+    changed = true;
+    const path = p.split("/");
+    const val = p === "challenge" || p === "happyLife" ? b[p] ?? null : getPath(b, path);
+    if (p === "challenge" || p === "happyLife") out[p] = structuredClone(val);
+    else setPath(out, path, val, b);
+    for (const q of Object.keys(stamps)) if (q.startsWith(`${p}/`)) delete stamps[q];
+    for (const [q, tq] of Object.entries(sb)) if (q === p || q.startsWith(`${p}/`)) stamps[q] = tq;
+  }
+  if (!changed) return base;
+  out.stamps = stamps;
+  return JSON.stringify(out);
+}
 
 // src/domain/veg800.ts
 var veg800_exports = {};
@@ -33395,8 +34585,8 @@ function analyzeDay(day2, spicePoint = DEFAULT_SPICE_POINT, cache = /* @__PURE__
   }
   return out;
 }
-var addDays5 = (iso4, n3) => {
-  const d = /* @__PURE__ */ new Date(`${iso4}T12:00:00Z`);
+var addDays5 = (iso5, n3) => {
+  const d = /* @__PURE__ */ new Date(`${iso5}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n3);
   return d.toISOString().slice(0, 10);
 };
@@ -34475,19 +35665,19 @@ function analyzeCardio(input) {
   if (idx.length === 0) return null;
   const blocks = idx.map((i) => {
     const s = sessions2[i];
-    const eff = efficiencyOf(s);
+    const eff2 = efficiencyOf(s);
     let prev = null;
     let prevEff = null;
     for (let j = i - 1; j >= 0; j--) {
       const p = sessions2[j];
       if (p.workoutId === input.workoutId || p.kind !== s.kind || p.date > input.date) continue;
       const pe = efficiencyOf(p);
-      if (eff && pe && pe.unit === eff.unit) {
+      if (eff2 && pe && pe.unit === eff2.unit) {
         prev = p;
         prevEff = pe;
         break;
       }
-      if (!eff && !prev) prev = p;
+      if (!eff2 && !prev) prev = p;
     }
     const speedKmh = s.distanceM > 0 && s.durationSeconds > 0 ? round12(s.distanceM / 1e3 / (s.durationSeconds / 3600)) : null;
     return {
@@ -34500,11 +35690,11 @@ function analyzeCardio(input) {
       hrMax: s.hrMax,
       powerAvg: s.powerAvg === null ? null : Math.round(s.powerAvg),
       speedKmh,
-      efficiency: eff ? Math.round(eff.value * 100) / 100 : null,
-      unit: eff?.unit ?? null,
+      efficiency: eff2 ? Math.round(eff2.value * 100) / 100 : null,
+      unit: eff2?.unit ?? null,
       prevDate: prev?.date ?? null,
       prevEfficiency: prevEff ? Math.round(prevEff.value * 100) / 100 : null,
-      efficiencyDeltaPct: eff && prevEff && prevEff.value > 0 ? round12((eff.value / prevEff.value - 1) * 100) : null
+      efficiencyDeltaPct: eff2 && prevEff && prevEff.value > 0 ? round12((eff2.value / prevEff.value - 1) * 100) : null
     };
   });
   const cardioSeconds = blocks.reduce((a2, b) => a2 + b.durationSeconds, 0);
@@ -36651,12 +37841,12 @@ function smartFilter(options, query, limit = 8) {
     const groups = matchingGroups(query);
     const terms2 = (idx) => idx.flatMap((i) => COMPACT_GROUPS[i]);
     synonyms = terms2(groups);
-    const related = terms2(relatedGroups(groups));
+    const related2 = terms2(relatedGroups(groups));
     const has3 = (p, t) => t.length >= 4 ? p.compact.includes(t) : p.words.includes(t);
     for (const p of prepared) {
       if (kinds.has(p)) continue;
       if (synonyms.some((t) => has3(p, t))) kinds.set(p, "synonym");
-      else if (related.some((t) => has3(p, t))) kinds.set(p, "related");
+      else if (related2.some((t) => has3(p, t))) kinds.set(p, "related");
     }
     const found = [...kinds.values()].some((k) => k === "exact" || k === "synonym");
     if (!found) {
@@ -37378,7 +38568,7 @@ var WR_AREAS = [
 function weekDays(from, count2 = 7) {
   return Array.from({ length: count2 }, (_, i) => shiftDays(from, i));
 }
-var dayMonth = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
+var dayMonth = (iso5) => `${iso5.slice(8, 10)}.${iso5.slice(5, 7)}.`;
 var rangeText2 = (from, to) => `${dayMonth(from)} \u2013 ${formatDate(to)}`;
 var planPrefix = (kw) => `Plan KW ${kw}: `;
 var TODO_MAX = 300;
@@ -38976,7 +40166,7 @@ var DEFAULT_WITH_MEASUREMENT = new Set(
   [24, 27, 30, 31, 33, 34, 35, 40, 41].map(builtinMetricId)
 );
 var RHYTHMS = FILL_RHYTHMS;
-var dayNumber3 = (iso4) => Math.round(Date.parse(`${iso4}T00:00:00Z`) / 864e5);
+var dayNumber3 = (iso5) => Math.round(Date.parse(`${iso5}T00:00:00Z`) / 864e5);
 var START_RHYTHM = new Map([
   [builtinMetricId(1), { rhythm: "daily", time: "07:30" }],
   ...[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(
@@ -39386,7 +40576,7 @@ function storeDayRules(rules) {
   );
 }
 var daySkipId = (key) => `day:${key}`;
-var dayNumber4 = (iso4) => Math.round(Date.parse(`${iso4}T00:00:00Z`) / 864e5);
+var dayNumber4 = (iso5) => Math.round(Date.parse(`${iso5}T00:00:00Z`) / 864e5);
 var minutes2 = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 function missingDayValues(input) {
   const out = [];
@@ -39603,8 +40793,8 @@ function decodeAt(runs, i, digitsPerSide) {
   if (before < module * 3 || after < module * 3) return null;
   const bars = [runs[i], runs[i + 2], runs[mid + 1], runs[mid + 3], runs[end], runs[end + 2]];
   const gaps = [runs[i + 1], runs[mid], runs[mid + 2], runs[mid + 4], runs[end + 1]];
-  const avg4 = (a2) => a2.reduce((x, y) => x + y, 0) / a2.length;
-  const spread2 = (avg4(bars) - avg4(gaps)) / 2;
+  const avg5 = (a2) => a2.reduce((x, y) => x + y, 0) / a2.length;
+  const spread2 = (avg5(bars) - avg5(gaps)) / 2;
   const fix = (at, barFirst) => runs.slice(at, at + 4).map((r2, k) => Math.max(0.1, k % 2 === 0 === barFirst ? r2 - spread2 : r2 + spread2));
   const left = [];
   let parity = "";
@@ -46228,14 +47418,14 @@ var isLeap = (y) => y % 4 === 0 && y % 100 !== 0 || y % 400 === 0;
 function daysInYear(year) {
   return isLeap(year) ? 366 : 365;
 }
-function dayOfYear(iso4) {
-  const [y, m, d] = iso4.split("-").map(Number);
+function dayOfYear(iso5) {
+  const [y, m, d] = iso5.split("-").map(Number);
   const start = Date.UTC(y ?? 1970, 0, 1);
   const day2 = Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1);
   return Math.round((day2 - start) / 864e5) + 1;
 }
-function sameDayPreviousYear(iso4) {
-  const [y, m, d] = iso4.split("-").map(Number);
+function sameDayPreviousYear(iso5) {
+  const [y, m, d] = iso5.split("-").map(Number);
   const year = (y ?? 1970) - 1;
   const month2 = m ?? 1;
   const day2 = month2 === 2 && (d ?? 1) === 29 && !isLeap(year) ? 28 : d ?? 1;
@@ -46601,12 +47791,12 @@ function rankText(result, sex) {
   if (result.clamped && b <= 5) return `besser als unter ${Math.max(b, 1)} % ${group}`;
   return `besser als ${b} % ${group}`;
 }
-var daysBetween6 = (a2, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a2}T12:00:00Z`)) / 864e5);
+var daysBetween7 = (a2, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a2}T12:00:00Z`)) / 864e5);
 function trendOf(values, higherIsBetter, { days: days3 = 90, flat = 0 } = {}) {
   const sorted = [...values].sort((a2, b) => a2.date.localeCompare(b.date));
   const latest = sorted.at(-1);
   if (!latest) return null;
-  const before = sorted.filter((v) => daysBetween6(v.date, latest.date) >= days3).at(-1) ?? null;
+  const before = sorted.filter((v) => daysBetween7(v.date, latest.date) >= days3).at(-1) ?? null;
   if (!before) return { latest, previous: null, delta: null, direction: null };
   const delta = latest.value - before.value;
   const direction = Math.abs(delta) <= flat ? "flat" : delta > 0 === higherIsBetter ? "better" : "worse";
@@ -46616,7 +47806,7 @@ function recentValues(values, days3 = 365) {
   const sorted = [...values].sort((a2, b) => a2.date.localeCompare(b.date));
   const last = sorted.at(-1);
   if (!last) return [];
-  return sorted.filter((v) => daysBetween6(v.date, last.date) <= days3);
+  return sorted.filter((v) => daysBetween7(v.date, last.date) <= days3);
 }
 function dailyMeans(values) {
   const byDay2 = /* @__PURE__ */ new Map();
@@ -54409,9 +55599,11 @@ var emptyProtocolState = () => ({
   active: null,
   done: {},
   dozen: {},
-  challenge: null
+  challenge: null,
+  happyLife: null,
+  stamps: {}
 });
-var ISO5 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO6 = /^\d{4}-\d{2}-\d{2}$/;
 function parseProtocolState(raw) {
   const out = emptyProtocolState();
   if (!raw) return out;
@@ -54438,7 +55630,7 @@ function parseProtocolState(raw) {
   }
   if (o.dozen && typeof o.dozen === "object") {
     for (const [day2, counts] of Object.entries(o.dozen)) {
-      if (!ISO5.test(day2) || !counts || typeof counts !== "object") continue;
+      if (!ISO6.test(day2) || !counts || typeof counts !== "object") continue;
       const row2 = {};
       for (const d of DAILY_DOZEN) {
         const n3 = counts[d.key];
@@ -54449,6 +55641,11 @@ function parseProtocolState(raw) {
     }
   }
   out.challenge = parseChallengeState(o.challenge);
+  out.happyLife = parseHappyState(o.happyLife);
+  if (o.stamps && typeof o.stamps === "object") {
+    for (const [k, t] of Object.entries(o.stamps))
+      if (typeof t === "string" && t && k.length <= 80) out.stamps[k] = t;
+  }
   return out;
 }
 function pruneDozen(dozen, today, keep = DOZEN_KEEP_DAYS) {
@@ -54460,13 +55657,27 @@ function pruneDozen(dozen, today, keep = DOZEN_KEEP_DAYS) {
   }
   return out;
 }
-function serializeProtocolState(s, today) {
-  return JSON.stringify({
+function protocolBody(s, today) {
+  return {
     active: s.active,
     done: s.done,
     dozen: pruneDozen(s.dozen, today),
-    ...s.challenge ? { challenge: s.challenge } : {}
-  });
+    ...s.challenge ? { challenge: s.challenge } : {},
+    ...s.happyLife ? { happyLife: s.happyLife } : {}
+  };
+}
+function serializeProtocolState(s, today, prev, now = (/* @__PURE__ */ new Date()).toISOString()) {
+  const body = protocolBody(s, today);
+  let stamps = s.stamps ?? {};
+  if (prev) stamps = stampChanges(protocolBody(prev, today), body, now, prev.stamps ?? {});
+  const kept = {};
+  for (const [k, t] of Object.entries(stamps)) {
+    const day2 = k.startsWith("dozen/") ? k.slice(6) : null;
+    if (day2 && !(day2 in body.dozen) && Object.keys(pruneDozen({ [day2]: {} }, today)).length === 0)
+      continue;
+    kept[k] = t;
+  }
+  return JSON.stringify(Object.keys(kept).length ? { ...body, stamps: kept } : body);
 }
 function toggleStartItem(s, protocolId, itemId) {
   const cur = new Set(s.done[protocolId] ?? []);
@@ -54485,7 +55696,7 @@ function startProgress(p, s) {
 }
 function setDozen(s, day2, key, count2) {
   const def = DAILY_DOZEN.find((d) => d.key === key);
-  if (!def || !ISO5.test(day2)) return s;
+  if (!def || !ISO6.test(day2)) return s;
   const n3 = Math.max(0, Math.min(def.servings, Math.round(count2)));
   const row2 = { ...s.dozen[day2] ?? {} };
   if (n3) row2[key] = n3;
@@ -54681,13 +55892,13 @@ function superhumanTimeline(input) {
   const lab = draws.flatMap(
     (d) => d.results.filter((r2) => r2.analyteId === input.analyteId).map((r2) => ({ date: d.date, value: r2.value }))
   ).sort((a2, b) => a2.date.localeCompare(b.date));
-  const ms3 = input.measurements.filter((m) => inRange9(m.date));
+  const ms4 = input.measurements.filter((m) => inRange9(m.date));
   const metrics = /* @__PURE__ */ new Map();
-  for (const m of ms3)
+  for (const m of ms4)
     if (!metrics.has(m.metricId))
       metrics.set(m.metricId, { id: m.metricId, name: m.metricName, unit: m.unit });
   const byDay2 = /* @__PURE__ */ new Map();
-  for (const m of [...ms3].filter((x) => x.metricId === input.metricId).sort((a2, b) => `${a2.date} ${a2.time ?? ""}`.localeCompare(`${b.date} ${b.time ?? ""}`)))
+  for (const m of [...ms4].filter((x) => x.metricId === input.metricId).sort((a2, b) => `${a2.date} ${a2.time ?? ""}`.localeCompare(`${b.date} ${b.time ?? ""}`)))
     byDay2.set(m.date, m.value);
   const body = [...byDay2.entries()].map(([date, value3]) => ({ date, value: value3 })).sort((a2, b) => a2.date.localeCompare(b.date));
   const byName3 = (a2, b) => a2.name.localeCompare(b.name);
@@ -54816,10 +56027,10 @@ __export(trainingNutrition_exports, {
 var BEFORE_MIN = 180;
 var AFTER_MIN = 120;
 var PROTEIN_AFTER_G = 20;
-var DAY_MS5 = 864e5;
+var DAY_MS6 = 864e5;
 function stamp2(date, minutes5) {
   const [y, m, d] = date.split("-").map(Number);
-  return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / DAY_MS5 * 1440 + minutes5;
+  return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / DAY_MS6 * 1440 + minutes5;
 }
 var empty2 = () => ({ proteinG: 0, carbsG: 0, energyKcal: 0, meals: 0 });
 function trainingNutrition(workouts, meals) {
@@ -54888,8 +56099,8 @@ function minutesOf4(measuredAt, date) {
   if (t === null) return null;
   const d = measuredAt.slice(0, 10);
   if (d === date) return t;
-  const ms3 = Date.parse(`${d}T00:00:00Z`) - Date.parse(`${date}T00:00:00Z`);
-  return t + Math.round(ms3 / 6e4 / DAY_MIN3) * DAY_MIN3;
+  const ms4 = Date.parse(`${d}T00:00:00Z`) - Date.parse(`${date}T00:00:00Z`);
+  return t + Math.round(ms4 / 6e4 / DAY_MIN3) * DAY_MIN3;
 }
 function mealGlucose(date, time2, readings) {
   const start = minutesOfDay(time2);
@@ -55143,8 +56354,8 @@ function totals3(i, from, to) {
     stepDays: steps.length
   };
 }
-function valueAt(ms3, metricId, date, side) {
-  const list4 = ms3.filter((m) => m.metricId === metricId).sort((a2, b) => `${a2.date}${a2.time ?? ""}`.localeCompare(`${b.date}${b.time ?? ""}`));
+function valueAt(ms4, metricId, date, side) {
+  const list4 = ms4.filter((m) => m.metricId === metricId).sort((a2, b) => `${a2.date}${a2.time ?? ""}`.localeCompare(`${b.date}${b.time ?? ""}`));
   if (side === "before") return [...list4].reverse().find((m) => m.date <= date) ?? null;
   return list4.find((m) => m.date >= date) ?? null;
 }
@@ -55601,8 +56812,8 @@ function parseDayQuery(query, today) {
   if (q === "heute") return today;
   if (q === "gestern") return shift3(today, -1);
   if (q === "vorgestern") return shift3(today, -2);
-  const iso4 = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(q);
-  if (iso4) return valid(Number(iso4[1]), Number(iso4[2]), Number(iso4[3]));
+  const iso5 = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(q);
+  if (iso5) return valid(Number(iso5[1]), Number(iso5[2]), Number(iso5[3]));
   const de5 = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})?$/.exec(q);
   if (!de5) return null;
   const d = Number(de5[1]);
@@ -55920,9 +57131,9 @@ function fmtNum(v, decimals = 2) {
   const r2 = Number(v.toFixed(Math.max(0, Math.min(6, decimals))));
   return String(r2).replace(".", ",");
 }
-function fmtDay(iso4) {
-  const [y, m, d] = iso4.slice(0, 10).split("-");
-  return y && m && d ? `${d}.${m}.${y}` : iso4;
+function fmtDay(iso5) {
+  const [y, m, d] = iso5.slice(0, 10).split("-");
+  return y && m && d ? `${d}.${m}.${y}` : iso5;
 }
 var withUnit = (v, unit) => unit.trim() ? `${v} ${unit.trim()}` : v;
 function rangeText3(low3, high, unit) {
@@ -56582,11 +57793,11 @@ var RANGE_OPTIONS = [
   { value: "365", label: "Letzte 12 Monate" },
   { value: "custom", label: "Eigener Zeitraum \u2026" }
 ];
-var ISO6 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO7 = /^\d{4}-\d{2}-\d{2}$/;
 function rangeFor2(preset, today, from, to) {
   if (preset === "all") return { from: null, to: null };
   if (preset === "custom") {
-    return { from: ISO6.test(from) ? from : null, to: ISO6.test(to) ? to : null };
+    return { from: ISO7.test(from) ? from : null, to: ISO7.test(to) ? to : null };
   }
   return { from: addDaysIso(today, -(Number(preset) - 1)), to: today };
 }
@@ -56634,7 +57845,7 @@ __export(report_exports, {
   buildReport: () => buildReport,
   changeOf: () => changeOf,
   dayLabel: () => dayLabel2,
-  daysBetween: () => daysBetween7,
+  daysBetween: () => daysBetween8,
   formatChange: () => formatChange,
   formatValue: () => formatValue,
   unitSuffix: () => unitSuffix
@@ -56656,7 +57867,7 @@ var areaLabel = (a2) => REPORT_AREAS.find((x) => x.key === a2)?.label ?? a2;
 var MIN_DAILY_FOR_CHANGE = 4;
 var fmt4 = (v, d = 0) => formatNumber(v, d);
 var round7 = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
-function daysBetween7(from, to) {
+function daysBetween8(from, to) {
   const out = [];
   const d = /* @__PURE__ */ new Date(`${from}T12:00:00Z`);
   const end = /* @__PURE__ */ new Date(`${to}T12:00:00Z`);
@@ -57188,7 +58399,7 @@ function buildReport(data, wanted) {
     from: data.from,
     to: data.to,
     areas,
-    dayCount: daysBetween7(data.from, data.to).length,
+    dayCount: daysBetween8(data.from, data.to).length,
     days: days3,
     series: used,
     changes: used.flatMap((s) => {
@@ -57581,8 +58792,8 @@ function withValue(t, value3) {
   return { ...t, value: (t.value ?? 0) + value3 };
 }
 function exportDates(from, to) {
-  const iso4 = /^\d{4}-\d{2}-\d{2}$/;
-  if (!iso4.test(from) || !iso4.test(to))
+  const iso5 = /^\d{4}-\d{2}-\d{2}$/;
+  if (!iso5.test(from) || !iso5.test(to))
     return { ok: false, error: "Bitte zwei g\xFCltige Daten w\xE4hlen." };
   if (from > to) return { ok: false, error: "Das Startdatum liegt nach dem Enddatum." };
   const dates = [];
@@ -58002,7 +59213,7 @@ function overview(l, days3) {
     );
   }
   const sums = periodSums(days3);
-  const avg4 = averageTotals(days3);
+  const avg5 = averageTotals(days3);
   const avgNeed = averageNeed(days3);
   const dayCount2 = (n3) => `${n3} ${n3 === 1 ? "Tag" : "Tage"}`;
   if (sums) {
@@ -58022,17 +59233,17 @@ function overview(l, days3) {
       { bold: true, fill: tint3(NAVY5, 0.92), colors: balanceColors(sums.balance) }
     );
   }
-  if (avg4) {
+  if (avg5) {
     const avgBalance = sums && sums.balance !== null ? sums.balance / sums.needDays : null;
     row2(
       [
-        `\xD8 (${dayCount2(avg4.days)})`,
-        formatKcal(avg4.energyKcal),
+        `\xD8 (${dayCount2(avg5.days)})`,
+        formatKcal(avg5.energyKcal),
         avgNeed ? formatKcal(avgNeed.need) : "\u2013",
         avgBalance === null ? "\u2013" : balanceText(avgBalance),
-        formatGrams(avg4.proteinG),
-        formatGrams(avg4.carbsG),
-        formatGrams(avg4.fatG),
+        formatGrams(avg5.proteinG),
+        formatGrams(avg5.carbsG),
+        formatGrams(avg5.fatG),
         "",
         "",
         ""
@@ -60610,12 +61821,12 @@ function extraSources(day2, key) {
 function extraHistory(daysIn, date, key, days3 = EXTRA_HISTORY_DAYS) {
   const byDate3 = new Map(daysIn.map((d) => [d.date, dayExtrasOf(d)]));
   return Array.from({ length: days3 }, (_, i) => {
-    const iso4 = shiftDays(date, i - (days3 - 1));
-    const d = byDate3.get(iso4);
-    if (!d || d.items === 0) return { date: iso4, grams: null, limit: null, level: null };
+    const iso5 = shiftDays(date, i - (days3 - 1));
+    const d = byDate3.get(iso5);
+    if (!d || d.items === 0) return { date: iso5, grams: null, limit: null, level: null };
     const grams = gramsOf(d, key);
     return {
-      date: iso4,
+      date: iso5,
       grams,
       limit: limitGrams(key, d.energyKcal),
       level: extraLevel(key, grams, d.energyKcal)
@@ -61144,11 +62355,11 @@ var TDEE_MIN_FOOD_DAYS = 10;
 var TDEE_MIN_WEIGHINS = 8;
 var KCAL_PER_KG = 7700;
 var COMPLETE_DAY_KCAL = 1e3;
-var dayNo2 = (iso4) => Math.round(Date.parse(`${iso4}T12:00:00Z`) / 864e5);
+var dayNo2 = (iso5) => Math.round(Date.parse(`${iso5}T12:00:00Z`) / 864e5);
 var isCompleteDay = (d) => d.energyKcal >= COMPLETE_DAY_KCAL && (d.mealCount >= 2 || d.fasttracking === true);
 function adaptiveTdee(days3, weights, today, windowDays = TDEE_WINDOW_DAYS) {
   const from = dayNo2(today) - (windowDays - 1);
-  const inWin = (iso4) => dayNo2(iso4) >= from && dayNo2(iso4) <= dayNo2(today);
+  const inWin = (iso5) => dayNo2(iso5) >= from && dayNo2(iso5) <= dayNo2(today);
   const food = days3.filter((d) => inWin(d.date) && isCompleteDay(d));
   const byDay2 = /* @__PURE__ */ new Map();
   for (const w of weights) if (inWin(w.date)) byDay2.set(w.date, w.value);
@@ -61208,8 +62419,8 @@ var LAB_PANEL = [
   { label: "PSA", match: /\bpsa\b|prostataspezifisch/i },
   { label: "Lipide", match: /ldl|hdl|triglycerid|cholesterin/i }
 ];
-var monthsLater = (iso4, months) => {
-  const d = /* @__PURE__ */ new Date(`${iso4}T12:00:00Z`);
+var monthsLater = (iso5, months) => {
+  const d = /* @__PURE__ */ new Date(`${iso5}T12:00:00Z`);
   d.setUTCMonth(d.getUTCMonth() + months);
   return d.toISOString().slice(0, 10);
 };
@@ -62926,7 +64137,7 @@ var PROFILE_LIMITS = {
   textMax: 200,
   listMax: 40
 };
-var ISO7 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO8 = /^\d{4}-\d{2}-\d{2}$/;
 var oneOf2 = (list4, v) => list4.some((x) => x.id === v) ? v : null;
 var intIn = (v, min2, max) => typeof v === "number" && Number.isInteger(v) && v >= min2 && v <= max ? v : null;
 var text2 = (v, max) => typeof v === "string" ? v.trim().slice(0, max) : "";
@@ -62961,14 +64172,14 @@ function parseTrainingProfile(raw) {
     const x = p ?? {};
     const region = text2(x.region, 60);
     if (!region) return [];
-    const date = (v) => typeof v === "string" && ISO7.test(v) ? v : null;
+    const date = (v) => typeof v === "string" && ISO8.test(v) ? v : null;
     return [{ region, text: text2(x.text, L2.textMax), from: date(x.from), to: date(x.to) }];
   }).slice(0, L2.listMax);
   const phase = oneOf2(TRAINING_PHASES, o.phase);
   return {
     goal: oneOf2(TRAINING_GOALS, o.goal),
     phase,
-    phaseSince: phase && typeof o.phaseSince === "string" && ISO7.test(o.phaseSince) ? o.phaseSince : null,
+    phaseSince: phase && typeof o.phaseSince === "string" && ISO8.test(o.phaseSince) ? o.phaseSince : null,
     experience: oneOf2(TRAINING_EXPERIENCE, o.experience),
     daysPerWeek: intIn(o.daysPerWeek, L2.daysMin, L2.daysMax),
     minutesPerSession: intIn(o.minutesPerSession, L2.minutesMin, L2.minutesMax),
@@ -63067,7 +64278,7 @@ function profileFromInput(i) {
       errors[`limitation.${row2}`] = "Bitte die K\xF6rperregion w\xE4hlen.";
       return;
     }
-    if (l.from && !ISO7.test(l.from) || l.to && !ISO7.test(l.to)) {
+    if (l.from && !ISO8.test(l.from) || l.to && !ISO8.test(l.to)) {
       errors[`limitation.${row2}`] = "Bitte ein g\xFCltiges Datum eingeben.";
       return;
     }
@@ -63221,16 +64432,16 @@ function recoveryDays(inp, from, to) {
     const hb = baselineBefore(hrv2, d);
     const rb = baselineBefore(rhr, d);
     const log = sleepLogs.get(d);
-    const ms3 = measured.get(d);
-    const msMin = ms3 && (ms3.lightS ?? 0) + (ms3.deepS ?? 0) + (ms3.remS ?? 0) > 0 ? Math.round(((ms3.lightS ?? 0) + (ms3.deepS ?? 0) + (ms3.remS ?? 0)) / 60) : null;
+    const ms4 = measured.get(d);
+    const msMin = ms4 && (ms4.lightS ?? 0) + (ms4.deepS ?? 0) + (ms4.remS ?? 0) > 0 ? Math.round(((ms4.lightS ?? 0) + (ms4.deepS ?? 0) + (ms4.remS ?? 0)) / 60) : null;
     const sleepMin = log ? log.sleepMin : msMin;
     let phases = null;
-    if (ms3 && msMin !== null) {
+    if (ms4 && msMin !== null) {
       phases = {
-        deep: Math.round((ms3.deepS ?? 0) / 60),
-        light: Math.round((ms3.lightS ?? 0) / 60),
-        rem: Math.round((ms3.remS ?? 0) / 60),
-        awake: Math.round((ms3.interruptionS ?? 0) / 60)
+        deep: Math.round((ms4.deepS ?? 0) / 60),
+        light: Math.round((ms4.lightS ?? 0) / 60),
+        rem: Math.round((ms4.remS ?? 0) / 60),
+        awake: Math.round((ms4.interruptionS ?? 0) / 60)
       };
     } else if (log && (log.deepMin !== null || log.lightMin !== null || log.remMin !== null)) {
       phases = {
@@ -63313,7 +64524,7 @@ function sessionTime(date, time2) {
   const [hh, mm] = (time2 ?? "12:00").split(":").map(Number);
   return new Date(y ?? 2e3, (m ?? 1) - 1, d ?? 1, hh ?? 12, mm ?? 0).getTime();
 }
-var DAY_MS6 = 864e5;
+var DAY_MS7 = 864e5;
 function setsPerDayOf(v) {
   return typeof v === "number" && Number.isFinite(v) && v >= SETS_PER_DAY_LIMITS.min && v <= SETS_PER_DAY_LIMITS.max ? v : DEFAULT_SETS_PER_DAY;
 }
@@ -63359,13 +64570,13 @@ function muscleRecovery(log, exercises, machines, workouts, now, focus = NO_FOCU
       const v = (add[p] ?? 0) + (cardio[p] ?? 0);
       if (v <= 0) continue;
       const prev = balance2.get(p);
-      const rest = prev ? Math.max(0, prev.value - rate * (x.at - prev.at) / DAY_MS6) : 0;
+      const rest = prev ? Math.max(0, prev.value - rate * (x.at - prev.at) / DAY_MS7) : 0;
       balance2.set(p, { value: rest + v, at: x.at });
     }
   }
   const openAt = (part) => {
     const b = balance2.get(part);
-    return b ? Math.max(0, b.value - rate * (now - b.at) / DAY_MS6) : 0;
+    return b ? Math.max(0, b.value - rate * (now - b.at) / DAY_MS7) : 0;
   };
   const sore = opts.soreParts ?? /* @__PURE__ */ new Set();
   return MUSCLE_GROUPS.map((g2) => {
@@ -63378,7 +64589,7 @@ function muscleRecovery(log, exercises, machines, workouts, now, focus = NO_FOCU
       label: g2.label,
       pct: pct3,
       load: Math.round(load2 * 10) / 10,
-      readyAt: fit5 ? null : now + (load2 - FIT_REST_SETS) / rate * DAY_MS6,
+      readyAt: fit5 ? null : now + (load2 - FIT_REST_SETS) / rate * DAY_MS7,
       ready: fit5 && !soreBlocked,
       soreBlocked
     };
@@ -63431,8 +64642,8 @@ var minutesOf5 = (hhmm4) => {
   const m = /^(\d{1,2}):(\d{2})/.exec(hhmm4.length > 5 ? hhmm4.slice(11, 16) || hhmm4 : hhmm4);
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
-function sleepStartMin(ms3, log) {
-  const t = minutesOf5(ms3?.sleepStart ?? log?.bedTime ?? null);
+function sleepStartMin(ms4, log) {
+  const t = minutesOf5(ms4?.sleepStart ?? log?.bedTime ?? null);
   if (t === null) return null;
   return t < 12 * 60 ? t + 24 * 60 : t;
 }
@@ -63713,8 +64924,8 @@ function sleepMean(m, days3, minNights) {
   const nights = (m.c.inp.sleep ?? []).filter(
     (s) => s.date >= from && s.date <= m.today && s.minutes > 0
   );
-  const avg4 = mean13(nights.map((s) => s.minutes));
-  return avg4 === null || nights.length < minNights ? null : { hours: avg4 / 60, n: nights.length };
+  const avg5 = mean13(nights.map((s) => s.minutes));
+  return avg5 === null || nights.length < minNights ? null : { hours: avg5 / 60, n: nights.length };
 }
 var inDietOrFatLoss = (c) => c.inDiet || hasGoal(c, "fat_loss");
 function restHits(m) {
@@ -63958,12 +65169,12 @@ function planHits(m) {
     const found = c.sessions.map((s) => {
       const order = [...new Map(s.sets.map((x) => [x.exerciseId, x])).values()];
       for (let i = 0; i < order.length; i += 1) {
-        const iso4 = order[i];
-        if (!iso4.pattern || !ISOLATION2.has(iso4.pattern)) continue;
-        const group = m.mainGroup(iso4);
+        const iso5 = order[i];
+        if (!iso5.pattern || !ISOLATION2.has(iso5.pattern)) continue;
+        const group = m.mainGroup(iso5);
         const comp = order.slice(i + 1).find((x) => x.pattern && COMPOUND.has(x.pattern) && m.mainGroup(x) === group);
         if (comp)
-          return `${formatDate(s.date)}: ${iso4.exerciseName} vor ${comp.exerciseName} (${groupLabel(group)})`;
+          return `${formatDate(s.date)}: ${iso5.exerciseName} vor ${comp.exerciseName} (${groupLabel(group)})`;
       }
       const both = order.some(
         (x) => x.pattern && ISOLATION2.has(x.pattern) && order.some(
@@ -64110,12 +65321,12 @@ function cardioHits(m, blocks) {
     const days3 = (c.inp.steps ?? []).filter(
       (s) => s.date >= from && s.date <= m.today && s.steps > 0
     );
-    const avg4 = mean13(days3.map((s) => s.steps));
-    if (avg4 !== null && days3.length >= A.stepsMinDays && avg4 < A.stepsMin)
+    const avg5 = mean13(days3.map((s) => s.steps));
+    if (avg5 !== null && days3.length >= A.stepsMinDays && avg5 < A.stepsMin)
       m.out.push(
         hit(
           r4,
-          `Mittel der letzten ${A.stepsDays} Tage: ${F2(avg4, 0)} Schritte (${days3.length} Tage mit Werten).`
+          `Mittel der letzten ${A.stepsDays} Tage: ${F2(avg5, 0)} Schritte (${days3.length} Tage mit Werten).`
         )
       );
   }
@@ -65615,22 +66826,22 @@ function parseTcx(text3) {
       kcal3 += c;
       hasKcal = true;
     }
-    const avg4 = num10(/<AverageHeartRateBpm>\s*<Value>([^<]+)</i.exec(b)?.[1]);
-    if (avg4 !== null && t > 0) {
-      hrWeighted += avg4 * t;
+    const avg5 = num10(/<AverageHeartRateBpm>\s*<Value>([^<]+)</i.exec(b)?.[1]);
+    if (avg5 !== null && t > 0) {
+      hrWeighted += avg5 * t;
       hrTime += t;
     }
     const mx = num10(/<MaximumHeartRateBpm>\s*<Value>([^<]+)</i.exec(b)?.[1]);
     if (mx !== null) hrMax = Math.max(hrMax ?? 0, mx);
   }
   const start = firstStart ?? id6 ?? null;
-  const ms3 = start ? Date.parse(start) : NaN;
-  if (!Number.isFinite(ms3) || time2 <= 0) return null;
+  const ms4 = start ? Date.parse(start) : NaN;
+  if (!Number.isFinite(ms4) || time2 <= 0) return null;
   return {
     format: "tcx",
     sport,
     kind: kindOfSport(sport),
-    start: new Date(ms3).toISOString(),
+    start: new Date(ms4).toISOString(),
     durationSeconds: Math.round(time2),
     distanceM: hasDist ? Math.round(dist) : null,
     hrAvg: hrTime > 0 ? Math.round(hrWeighted / hrTime) : null,
@@ -65664,8 +66875,8 @@ function cardioExerciseFor(exercises, kind) {
   return cardio.find((e) => e.cardioKind === kind) ?? cardio.find((e) => e.cardioKind === "other") ?? cardio[0] ?? null;
 }
 var pad8 = (n3) => String(n3).padStart(2, "0");
-function localStart(iso4) {
-  const d = new Date(iso4);
+function localStart(iso5) {
+  const d = new Date(iso5);
   return {
     date: `${d.getFullYear()}-${pad8(d.getMonth() + 1)}-${pad8(d.getDate())}`,
     time: `${pad8(d.getHours())}:${pad8(d.getMinutes())}`
@@ -65874,7 +67085,7 @@ __export(connections_exports, {
   FINDING_STATUS_LABELS: () => FINDING_STATUS_LABELS,
   MICRO_MIN_COVERAGE: () => MICRO_MIN_COVERAGE,
   allFindings: () => allFindings,
-  avg: () => avg2,
+  avg: () => avg3,
   clockOf: () => clockOf,
   daysOf: () => daysOf,
   findingsFor: () => findingsFor,
@@ -66043,7 +67254,7 @@ var CONN_SOURCES = {
     [234]
   )
 };
-var avg2 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+var avg3 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
 function med(xs) {
   if (!xs.length) return null;
   const s = [...xs].sort((a2, b) => a2 - b);
@@ -66175,7 +67386,7 @@ function compValue(inp, metricId, date, flat) {
   const today = points2.find((p) => p.date === date);
   if (!today) return null;
   const prior = valuesIn(points2, shiftDays(date, -7), shiftDays(date, -1));
-  const mean18 = prior.length >= JUMP_LIMITS.compMinValues ? avg2(prior) : null;
+  const mean18 = prior.length >= JUMP_LIMITS.compMinValues ? avg3(prior) : null;
   if (mean18 === null) return null;
   return {
     today: today.value,
@@ -66198,7 +67409,7 @@ function weightJump(inp) {
   if (!last || daysBetween(last.date, inp.today) - 1 > 1)
     return noData(base, "Keine Wiegung von heute oder gestern.");
   const prior = valuesIn(weights, shiftDays(last.date, -7), shiftDays(last.date, -1));
-  const mean18 = prior.length >= lim.meanMinWeighIns ? avg2(prior) : null;
+  const mean18 = prior.length >= lim.meanMinWeighIns ? avg3(prior) : null;
   const { trend, found } = trendBefore(weights, last.date);
   if (mean18 === null && trend === null)
     return noData(
@@ -66315,7 +67526,7 @@ function weightJump(inp) {
     if (check(
       "Kohlenhydrate",
       day2.carbsG,
-      avg2(usual.map((d) => d.carbsG)),
+      avg3(usual.map((d) => d.carbsG)),
       lim.carbsG,
       lim.share,
       "g"
@@ -66325,18 +67536,18 @@ function weightJump(inp) {
     if (check(
       "Salz",
       day2.saltG,
-      salts.length >= 5 ? avg2(salts) : null,
+      salts.length >= 5 ? avg3(salts) : null,
       lim.saltG,
       lim.share,
       "g",
       1
     ) && sign > 0)
       top("Gr\xF6\xDFte Salzquellen", day2.top?.salt, "g", 1);
-    if (check("Essensmenge", day2.massG, avg2(usual.map((d) => d.massG)), 0, lim.massShare, "g") && sign > 0)
+    if (check("Essensmenge", day2.massG, avg3(usual.map((d) => d.massG)), 0, lim.massShare, "g") && sign > 0)
       top("Gr\xF6\xDFte Mengen", day2.top?.mass, "g");
     const drank = usual.filter((d) => d.waterMl > 0).map((d) => d.waterMl);
     if (day2.waterMl > 0 && drank.length >= 5)
-      check("Trinkmenge", day2.waterMl, avg2(drank), lim.waterMl, lim.share, "ml");
+      check("Trinkmenge", day2.waterMl, avg3(drank), lim.waterMl, lim.share, "ml");
     const lastMeals = usual.flatMap((d) => d.lastMealMin === null ? [] : [d.lastMealMin]);
     const usualLast = lastMeals.length >= 5 ? med(lastMeals) : null;
     if (day2.lastMealMin !== null) {
@@ -66365,7 +67576,7 @@ function weightJump(inp) {
     }
     const timed = usual.filter((d) => d.waterTimed);
     if (day2.waterTimed && timed.length >= 5) {
-      const usualLate = avg2(timed.map((d) => d.waterLateMl)) ?? 0;
+      const usualLate = avg3(timed.map((d) => d.waterLateMl)) ?? 0;
       const hit2 = sign > 0 && day2.waterLateMl - usualLate >= lim.lateWaterMl;
       rows3.push({
         label: "Trinken ab 20 Uhr am Vortag",
@@ -66487,8 +67698,8 @@ function dietState(inp) {
     const total = energy.get(d.date);
     return total ? [d.energyKcal - total] : [];
   });
-  const balanceKcal = balances.length >= 5 ? avg2(balances) : null;
-  const protein = days3.length >= 5 ? avg2(days3.map((d) => d.proteinG)) : null;
+  const balanceKcal = balances.length >= 5 ? avg3(balances) : null;
+  const protein = days3.length >= 5 ? avg3(days3.map((d) => d.proteinG)) : null;
   const kg5 = weightNow ?? weights.at(-1)?.value ?? null;
   return {
     weightNow,
@@ -66639,8 +67850,8 @@ var WEEK_PATTERN = {
   /** Ab diesem Unterschied der erfassten Anteile (Prozentpunkte) wird die Erfassung genannt */
   coverageGap: 25
 };
-var isWeekend = (iso4) => {
-  const d = (/* @__PURE__ */ new Date(`${iso4}T12:00:00`)).getDay();
+var isWeekend = (iso5) => {
+  const d = (/* @__PURE__ */ new Date(`${iso5}T12:00:00`)).getDay();
   return d === 0 || d === 6;
 };
 function weekPattern(inp) {
@@ -66662,8 +67873,8 @@ function weekPattern(inp) {
       base,
       `Es braucht mindestens ${WEEK_PATTERN.minWeekdays} erfasste Wochentage und ${WEEK_PATTERN.minWeekendDays} erfasste Wochenendtage in 28 Tagen (bisher ${wd.length} und ${we.length}).`
     );
-  const mWd = avg2(wd.map((d) => d.energyKcal)) ?? 0;
-  const mWe = avg2(we.map((d) => d.energyKcal)) ?? 0;
+  const mWd = avg3(wd.map((d) => d.energyKcal)) ?? 0;
+  const mWe = avg3(we.map((d) => d.energyKcal)) ?? 0;
   const diff = mWe - mWd;
   let allWd = 0;
   let allWe = 0;
@@ -66691,12 +67902,12 @@ function weekPattern(inp) {
     rows3.push(
       {
         label: "Trainingstage",
-        value: `${F5(avg2(tr.map((d) => d.energyKcal)) ?? 0)} kcal`,
+        value: `${F5(avg3(tr.map((d) => d.energyKcal)) ?? 0)} kcal`,
         note: `${tr.length} Tage`
       },
       {
         label: "Ruhetage",
-        value: `${F5(avg2(rest.map((d) => d.energyKcal)) ?? 0)} kcal`,
+        value: `${F5(avg3(rest.map((d) => d.energyKcal)) ?? 0)} kcal`,
         note: `${rest.length} Tage`
       }
     );
@@ -66745,8 +67956,8 @@ function stepsInDiet(inp) {
       base,
       `Es braucht Schritte an mindestens ${STEP_LIMITS.minDays} Tagen in beiden 14-Tage-Zeitr\xE4umen (bisher ${now.length} und ${before.length}).`
     );
-  const mNow = avg2(now) ?? 0;
-  const mBefore = avg2(before) ?? 0;
+  const mNow = avg3(now) ?? 0;
+  const mBefore = avg3(before) ?? 0;
   const diff = mNow - mBefore;
   const s = dietState(inp);
   const kg5 = s.weightNow ?? metricByDay(inp.measurements, WEIGHT_METRIC_ID).at(-1)?.value ?? null;
@@ -66808,7 +68019,7 @@ function energyAvailability(inp) {
   );
   const fat2 = fats.at(-1);
   const kgs = valuesIn(weights, shiftDays(t, -6), t);
-  const kg5 = kgs.length ? avg2(kgs) : weights.at(-1)?.value ?? null;
+  const kg5 = kgs.length ? avg3(kgs) : weights.at(-1)?.value ?? null;
   if (!fat2 || !kg5)
     return noData(
       base,
@@ -66828,8 +68039,8 @@ function energyAvailability(inp) {
       base,
       `Es braucht mindestens ${EA_LIMITS.minDays} vollst\xE4ndig erfasste Tage mit berechnetem Verbrauch in den letzten 7 Tagen (bisher ${days3.length}).`
     );
-  const intake = avg2(days3.map((d) => d.intake)) ?? 0;
-  const training2 = avg2(days3.map((d) => d.training)) ?? 0;
+  const intake = avg3(days3.map((d) => d.intake)) ?? 0;
+  const training2 = avg3(days3.map((d) => d.training)) ?? 0;
   const ea = (intake - training2) / ffm;
   const rows3 = [
     {
@@ -66920,8 +68131,8 @@ function bloodPressure(inp) {
       base,
       `Es braucht Blutdruck-Werte an mindestens ${BP.minDays} der letzten 14 Tage (bisher ${recentSys.length}). Eintragen unter Body & Longevity \u2192 Werte erfassen.`
     );
-  const mSys = avg2(recentSys) ?? 0;
-  const mDia = recentDia.length ? avg2(recentDia) ?? 0 : null;
+  const mSys = avg3(recentSys) ?? 0;
+  const mDia = recentDia.length ? avg3(recentDia) ?? 0 : null;
   const rows3 = [
     {
       label: "Blutdruck (\xD8 14 Tage)",
@@ -66942,10 +68153,10 @@ function bloodPressure(inp) {
   }
   let saltDiff = null;
   if (high.length >= BP.minDays && low3.length >= BP.minDays) {
-    saltDiff = (avg2(high) ?? 0) - (avg2(low3) ?? 0);
+    saltDiff = (avg3(high) ?? 0) - (avg3(low3) ?? 0);
     rows3.push({
       label: `Systolisch nach Tagen ab ${BP.saltG} g Salz`,
-      value: `${F6(avg2(high) ?? 0)} gegen ${F6(avg2(low3) ?? 0)} mmHg`,
+      value: `${F6(avg3(high) ?? 0)} gegen ${F6(avg3(low3) ?? 0)} mmHg`,
       note: `${high.length} und ${low3.length} Tage \xB7 ${formatSigned(saltDiff, 0)} mmHg`
     });
     if (Math.abs(saltDiff) >= BP.diffMmHg)
@@ -66978,7 +68189,7 @@ function bloodPressure(inp) {
     );
     const values = days3.map((d) => d.values.potassium ?? 0);
     if (values.length >= BP.minDays) {
-      potassium = avg2(values);
+      potassium = avg3(values);
       rows3.push({
         label: "Kalium (\xD8 erfasste Tage)",
         value: `${F6(potassium ?? 0)} mg`,
@@ -67028,7 +68239,7 @@ function microGapList(inp) {
   const group = referenceGroup(inp.profile ?? null, t);
   const gaps = [];
   for (const [key, info] of Object.entries(inp.nutrients)) {
-    const mean18 = avg2(days3.map((d) => d.values[key] ?? 0)) ?? 0;
+    const mean18 = avg3(days3.map((d) => d.values[key] ?? 0)) ?? 0;
     const pct3 = nutrientPercents(key, mean18, info.unit, group).reference.percent;
     if (pct3 === null || pct3 >= MICRO_GAPS.share) continue;
     const foods = (inp.ownFoods ?? []).flatMap((f) => {
@@ -67115,8 +68326,8 @@ function compare(label, outcome, nights) {
   const a2 = nights.flatMap((n3) => n3.has && n3.value !== null ? [n3.value] : []);
   const b = nights.flatMap((n3) => !n3.has && n3.value !== null ? [n3.value] : []);
   const ok = a2.length >= SLEEP_LEVERS.minNights && b.length >= SLEEP_LEVERS.minNights;
-  const ma = avg2(a2);
-  const mb = avg2(b);
+  const ma = avg3(a2);
+  const mb = avg3(b);
   return {
     label,
     outcome,
@@ -67190,7 +68401,7 @@ function sleepLevers(inp) {
     compare("Training endet unter 2 h vor dem Zubettgehen", "Einschlafdauer", trainLatency)
   ];
   const recent = withAwake.filter((n3) => n3.date >= shiftDays(t, -13)).map((n3) => n3.awake);
-  const awake14 = recent.length >= 4 ? avg2(recent) : null;
+  const awake14 = recent.length >= 4 ? avg3(recent) : null;
   const rows3 = [
     ...awake14 !== null ? [
       {
@@ -67281,8 +68492,8 @@ function alcoholNights(inp) {
   const parts2 = [];
   const add = (label, a2, b, unit) => {
     if (a2.length < ALCOHOL.minNights || b.length < ALCOHOL.minNights) return;
-    const ma = avg2(a2) ?? 0;
-    const mb = avg2(b) ?? 0;
+    const ma = avg3(a2) ?? 0;
+    const mb = avg3(b) ?? 0;
     rows3.push({
       label,
       value: `${F7(ma)} gegen ${F7(mb)} ${unit}`,
@@ -67514,7 +68725,7 @@ function plateau(inp) {
       levers.add(lever);
     };
     const sets2 = weeks.rows.find((r2) => r2.id === weeks.mainGroup.get(p.exerciseId));
-    const perWeek = sets2 ? avg2(sets2.sets) ?? 0 : null;
+    const perWeek = sets2 ? avg3(sets2.sets) ?? 0 : null;
     if (sets2 && perWeek !== null) {
       const group = sets2.label;
       add(perWeek < PLATEAU.setsMin, `${group} nur ${F8(perWeek, 1)} S\xE4tze je Woche`, "volume-low");
@@ -67526,7 +68737,7 @@ function plateau(inp) {
     const rpes = workSets(inp.setLog, from, t).flatMap(
       (s) => s.exerciseId === p.exerciseId && s.rpe !== null ? [s.rpe] : []
     );
-    const rpe = rpes.length >= 3 ? avg2(rpes) : null;
+    const rpe = rpes.length >= 3 ? avg3(rpes) : null;
     if (rpe !== null) add(rpe < PLATEAU.rpeMin, `RPE im Mittel ${F8(rpe, 1)}`, "rpe");
     const days3 = inp.nutrition.filter(
       (d) => d.date >= from && d.date <= t && d.energyKcal >= COMPLETE_DAY_KCAL
@@ -67535,15 +68746,15 @@ function plateau(inp) {
       const total = energy.get(d.date);
       return total ? [d.energyKcal - total] : [];
     });
-    const balance2 = balances.length >= 5 ? avg2(balances) : null;
+    const balance2 = balances.length >= 5 ? avg3(balances) : null;
     if (balance2 !== null)
       add(balance2 <= PLATEAU.deficitKcal, `Bilanz ${formatSigned(balance2, 0)} kcal`, "kcal");
-    const kg5 = avg2(valuesIn(weights, from, t)) ?? weights.at(-1)?.value ?? null;
-    const protein = days3.length >= 5 && kg5 ? (avg2(days3.map((d) => d.proteinG)) ?? 0) / kg5 : null;
+    const kg5 = avg3(valuesIn(weights, from, t)) ?? weights.at(-1)?.value ?? null;
+    const protein = days3.length >= 5 && kg5 ? (avg3(days3.map((d) => d.proteinG)) ?? 0) / kg5 : null;
     if (protein !== null)
       add(protein < DIET_LIMITS.proteinMinPerKg, `Eiwei\xDF ${F8(protein, 1)} g/kg`, "protein");
     const nights = inp.sleep.filter((s) => s.date >= from && s.date <= t).map((s) => s.sleepMin);
-    const sleep2 = nights.length >= 5 ? avg2(nights) : null;
+    const sleep2 = nights.length >= 5 ? avg3(nights) : null;
     if (sleep2 !== null)
       add(
         sleep2 < PLATEAU.sleepMinMin,
@@ -67609,7 +68820,7 @@ function restEffect(inp) {
     );
   const buckets = REST_BUCKETS.map((b) => {
     const list4 = pairs.filter((p) => p.restSeconds >= b.from && p.restSeconds < b.to);
-    return { ...b, n: list4.length, drop: avg2(list4.map((p) => p.reps - p.nextReps)) };
+    return { ...b, n: list4.length, drop: avg3(list4.map((p) => p.reps - p.nextReps)) };
   });
   const rows3 = buckets.filter((b) => b.n > 0).map((b) => ({
     label: `Pause ${b.label}`,
@@ -67622,14 +68833,14 @@ function restEffect(inp) {
     if (list4.length < REST_EFFECT.minBucket) continue;
     rows3.push({
       label: name,
-      value: `${formatSigned(-(avg2(list4.map((p) => p.reps - p.nextReps)) ?? 0), 1)} Wdh.`,
+      value: `${formatSigned(-(avg3(list4.map((p) => p.reps - p.nextReps)) ?? 0), 1)} Wdh.`,
       note: `Pause im Median ${clock8(med(list4.map((p) => p.restSeconds)) ?? 0)}, ${list4.length} Satzpaare`
     });
   }
   const rated = buckets.filter((b) => b.n >= REST_EFFECT.minBucket && b.drop !== null);
   const most = [...rated].sort((a2, b) => b.n - a2.n)[0];
   const enough = rated.find((b) => (b.drop ?? 99) <= REST_EFFECT.okDrop);
-  const all = avg2(pairs.map((p) => p.reps - p.nextReps)) ?? 0;
+  const all = avg3(pairs.map((p) => p.reps - p.nextReps)) ?? 0;
   const summary = `Im Mittel ${formatSigned(-all, 1)} Wiederholungen von Satz zu Satz bei gleichem Gewicht (${pairs.length} Satzpaare, Pause im Median ${clock8(med(pairs.map((p) => p.restSeconds)) ?? 0)}).`;
   if (most && (most.drop ?? 0) > REST_EFFECT.highDrop)
     return {
@@ -67683,8 +68894,8 @@ function fatigueMarkers(inp) {
   const rNow = rpe(recentFrom, t);
   const rBase = rpe(baseFrom, baseTo);
   if (rNow.length >= 6 && rBase.length >= 6) {
-    const a2 = avg2(rNow) ?? 0;
-    const b = avg2(rBase) ?? 0;
+    const a2 = avg3(rNow) ?? 0;
+    const b = avg3(rBase) ?? 0;
     mark("Anstrengung (RPE)", F8(a2, 1), `davor ${F8(b, 1)}`, a2 - b >= FATIGUE.rpeRise);
   } else {
     const ex = (from, to) => inp.workouts.flatMap(
@@ -67695,17 +68906,17 @@ function fatigueMarkers(inp) {
     if (a2.length >= 2 && b.length >= 4)
       mark(
         "Anstrengung der Einheiten",
-        F8(avg2(a2) ?? 0, 1),
-        `davor ${F8(avg2(b) ?? 0, 1)}`,
-        (avg2(a2) ?? 0) - (avg2(b) ?? 0) >= 1
+        F8(avg3(a2) ?? 0, 1),
+        `davor ${F8(avg3(b) ?? 0, 1)}`,
+        (avg3(a2) ?? 0) - (avg3(b) ?? 0) >= 1
       );
   }
   const hrv2 = metricByDay(inp.measurements, HRV_METRIC_ID);
   const hNow = valuesIn(hrv2, recentFrom, t);
   const hBase = valuesIn(hrv2, baseFrom, baseTo);
   if (hNow.length >= 4 && hBase.length >= 8) {
-    const a2 = avg2(hNow) ?? 0;
-    const b = avg2(hBase) ?? 0;
+    const a2 = avg3(hNow) ?? 0;
+    const b = avg3(hBase) ?? 0;
     mark(
       "HRV",
       `${F8(a2)} ms`,
@@ -67722,8 +68933,8 @@ function fatigueMarkers(inp) {
   const gNow = valuesIn(grip, shiftDays(t, -13), t);
   const gBase = valuesIn(grip, shiftDays(t, -104), shiftDays(t, -14));
   if (gNow.length >= 1 && gBase.length >= 2) {
-    const a2 = avg2(gNow) ?? 0;
-    const b = avg2(gBase) ?? 0;
+    const a2 = avg3(gNow) ?? 0;
+    const b = avg3(gBase) ?? 0;
     mark(
       "Griffkraft",
       `${F8(a2, 1)} kg`,
@@ -67735,8 +68946,8 @@ function fatigueMarkers(inp) {
   const sNow = sleep2(recentFrom, t);
   const sBase = sleep2(baseFrom, baseTo);
   if (sNow.length >= 4 && sBase.length >= 8) {
-    const a2 = avg2(sNow) ?? 0;
-    const b = avg2(sBase) ?? 0;
+    const a2 = avg3(sNow) ?? 0;
+    const b = avg3(sBase) ?? 0;
     mark(
       "Schlaf",
       formatDuration(Math.round(a2)),
@@ -67750,8 +68961,8 @@ function fatigueMarkers(inp) {
   if (pNow.length >= 4 && pBase.length >= 8)
     rows3.push({
       label: "Ruhepuls (z\xE4hlt nicht mit)",
-      value: `${F8(avg2(pNow) ?? 0)} bpm`,
-      note: `davor ${F8(avg2(pBase) ?? 0)} bpm`
+      value: `${F8(avg3(pNow) ?? 0)} bpm`,
+      note: `davor ${F8(avg3(pBase) ?? 0)} bpm`
     });
   if (evaluated < 2)
     return noData(
@@ -67869,7 +69080,7 @@ function sessionPerformance(inp, from) {
     e.sessions.forEach((s, i) => {
       if (i < 2 || s.date < from) return;
       const prev = e.sessions.slice(Math.max(0, i - 3), i);
-      const ref2 = avg2(prev.map((p) => p.value));
+      const ref2 = avg3(prev.map((p) => p.value));
       if (!ref2) return;
       const w = perWorkout.get(s.workoutId) ?? { date: s.date, ratios: [] };
       w.ratios.push((s.value / ref2 - 1) * 100);
@@ -67878,7 +69089,7 @@ function sessionPerformance(inp, from) {
   }
   return [...perWorkout].flatMap(([workoutId, w]) => {
     const startMin = start.get(workoutId);
-    const pct3 = avg2(w.ratios);
+    const pct3 = avg3(w.ratios);
     return startMin === void 0 || pct3 === null ? [] : [{ workoutId, date: w.date, startMin, pct: pct3 }];
   });
 }
@@ -67899,7 +69110,7 @@ function trainingTiming(inp) {
     );
   const rows3 = [];
   const group = (label, list4) => {
-    const m = list4.length >= TIMING.minSessions ? avg2(list4.map((s) => s.pct)) : null;
+    const m = list4.length >= TIMING.minSessions ? avg3(list4.map((s) => s.pct)) : null;
     rows3.push({
       label,
       value: m === null ? "zu wenige Einheiten" : `${formatSigned(m, 1)} %`,
@@ -67996,7 +69207,7 @@ function doseResponse(inp) {
     const perWeek = r2.sets.slice(firstWeek).reduce((a2, b) => a2 + b, 0) / counted;
     if (perWeek < 0.5) continue;
     const changes = trends.filter((x) => weeks.mainGroup.get(x.exerciseId) === r2.id).map((x) => x.changePct);
-    const change2 = avg2(changes);
+    const change2 = avg3(changes);
     rows3.push({
       label: r2.label,
       value: `${F8(perWeek, 1)} S\xE4tze je Woche`,
@@ -68286,8 +69497,8 @@ function influenceMatrix(inp, extra = {}) {
         if (v === void 0 || has3 === null || has3 === void 0) return;
         (has3 ? a2 : b).push(v);
       });
-      const ma = avg2(a2);
-      const mb = avg2(b);
+      const ma = avg3(a2);
+      const mb = avg3(b);
       const ok = a2.length >= MATRIX.minNights && b.length >= MATRIX.minNights;
       const diff = ok && ma !== null && mb !== null ? ma - mb : null;
       const notable = diff !== null && Math.abs(diff) >= o.notable;
@@ -69725,7 +70936,7 @@ __export(primeView_exports, {
   primeLabFlags: () => primeLabFlags,
   primeSleep: () => primeSleep
 });
-var avg3 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+var avg4 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
 function primeSleep(logs, today) {
   const past = logs.filter((l) => l.date <= today && l.sleepMin > 0);
   const sorted = [...past].sort((a2, b) => b.date.localeCompare(a2.date));
@@ -69741,7 +70952,7 @@ function primeSleep(logs, today) {
       wakeTime: top.wakeTime,
       quality: top.quality
     } : null,
-    week: { nights: week.length, avgMin: avg3(week.map((l) => l.sleepMin)), avgQuality: avg3(q) }
+    week: { nights: week.length, avgMin: avg4(week.map((l) => l.sleepMin)), avgQuality: avg4(q) }
   };
 }
 function primeLabFlags(draws, analytes) {
@@ -69845,7 +71056,7 @@ var BP_DIA_METRIC_ID = "00000000-0000-7000-8000-000000000015";
 var BP_VALID_DAYS = 7;
 var CORE_TOTAL = 10;
 var OPEN = "offen";
-function daysBetween8(from, to) {
+function daysBetween9(from, to) {
   const a2 = Date.parse(`${from}T00:00:00Z`);
   const b = Date.parse(`${to}T00:00:00Z`);
   if (Number.isNaN(a2) || Number.isNaN(b)) return Number.POSITIVE_INFINITY;
@@ -69936,7 +71147,7 @@ function coreValues(i) {
     edit: null,
     link: { section: "training" }
   });
-  const bpAge = i.bp ? daysBetween8(i.bp.date, i.date) : Number.POSITIVE_INFINITY;
+  const bpAge = i.bp ? daysBetween9(i.bp.date, i.date) : Number.POSITIVE_INFINITY;
   const bpOk = bpAge >= 0 && bpAge < BP_VALID_DAYS;
   add({
     key: "bp",
@@ -70316,7 +71527,7 @@ function vo2Reserve(vo2, age) {
 var FUNCTION_TEST_INTERVAL_DAYS = 14;
 var DUE_SOON_DAYS = 3;
 var REMINDER_KEYS = ["grip", "srt", "stance", "sitReach"];
-var dayNumber7 = (iso4) => Math.round(Date.parse(`${iso4}T00:00:00Z`) / 864e5);
+var dayNumber7 = (iso5) => Math.round(Date.parse(`${iso5}T00:00:00Z`) / 864e5);
 function testsDue(lastDates, today, intervalDays = FUNCTION_TEST_INTERVAL_DAYS) {
   const t = dayNumber7(today);
   const due = [];
@@ -70835,7 +72046,7 @@ var DAILY_THOUGHTS = [
 
 // src/domain/dailyThought.ts
 var EPOCH_MS = Date.UTC(2026, 11, 12);
-var DAY_MS7 = 864e5;
+var DAY_MS8 = 864e5;
 var DAILY_THOUGHT_PREFIX = "Gedanke des Tages: ";
 var DAILY_THOUGHT_CATEGORY = "other";
 function mulberry32(seed) {
@@ -70866,7 +72077,7 @@ function roundOrder(round20, count2 = DAILY_THOUGHTS.length) {
 }
 function dayNumber8(isoDate) {
   const [y = 1970, m = 1, d = 1] = isoDate.split("-").map(Number);
-  return Math.floor((Date.UTC(y, (m || 1) - 1, d || 1) - EPOCH_MS) / DAY_MS7);
+  return Math.floor((Date.UTC(y, (m || 1) - 1, d || 1) - EPOCH_MS) / DAY_MS8);
 }
 function thoughtIndexForDate(isoDate, count2 = DAILY_THOUGHTS.length) {
   const n3 = dayNumber8(isoDate);
@@ -71451,7 +72662,7 @@ function parseHolidaySettings(raw) {
   }
 }
 var pad9 = (n3) => String(n3).padStart(2, "0");
-var iso3 = (y, m, d) => `${y}-${pad9(m)}-${pad9(d)}`;
+var iso4 = (y, m, d) => `${y}-${pad9(m)}-${pad9(d)}`;
 function easterSunday(year) {
   const a2 = year % 19;
   const b = Math.floor(year / 100);
@@ -71467,7 +72678,7 @@ function easterSunday(year) {
   const m = Math.floor((a2 + 11 * h + 22 * l) / 451);
   const month2 = Math.floor((h + l - 7 * m + 114) / 31);
   const day2 = (h + l - 7 * m + 114) % 31 + 1;
-  return iso3(year, month2, day2);
+  return iso4(year, month2, day2);
 }
 function shift4(date, days3) {
   const d = /* @__PURE__ */ new Date(`${date}T12:00:00Z`);
@@ -71477,9 +72688,9 @@ function shift4(date, days3) {
 function repentanceDay(year) {
   const nov23 = new Date(Date.UTC(year, 10, 23, 12));
   const back = (nov23.getUTCDay() - 3 + 7) % 7 || 7;
-  return shift4(iso3(year, 11, 23), -back);
+  return shift4(iso4(year, 11, 23), -back);
 }
-var fixed = (m, d) => (y) => iso3(y, m, d);
+var fixed = (m, d) => (y) => iso4(y, m, d);
 var fromEaster = (days3) => (_y, e) => shift4(e, days3);
 var RULES5 = [
   // Österreich (bundesweit)
@@ -71828,7 +73039,7 @@ function nightFromTotals(start, end, m, date) {
   const staged = (light ?? 0) + (deep ?? 0) + (rem ?? 0) > 0;
   const awake = r2(m.awake);
   const asleep = staged ? (light ?? 0) + (deep ?? 0) + (rem ?? 0) : Math.round(span3) - (awake ?? 0);
-  const eff = r2(m.efficiency);
+  const eff2 = r2(m.efficiency);
   return {
     date: date ?? localDate(end),
     bedTime: localTime2(start),
@@ -71837,7 +73048,7 @@ function nightFromTotals(start, end, m, date) {
     lightMin: staged ? light : null,
     deepMin: staged ? deep : null,
     remMin: staged ? rem : null,
-    efficiencyPct: eff !== null && eff >= 1 && eff <= 100 ? eff : null,
+    efficiencyPct: eff2 !== null && eff2 >= 1 && eff2 <= 100 ? eff2 : null,
     asleepMin: asleep,
     staged
   };
@@ -71861,9 +73072,9 @@ var DayCollector = class {
     if (bpm === null || bpm <= 0) return;
     this.rhr.set(date, [...this.rhr.get(date) ?? [], bpm]);
   }
-  addHrv(date, ms3) {
-    if (ms3 === null || ms3 <= 0) return;
-    this.hrv.set(date, [...this.hrv.get(date) ?? [], ms3]);
+  addHrv(date, ms4) {
+    if (ms4 === null || ms4 <= 0) return;
+    this.hrv.set(date, [...this.hrv.get(date) ?? [], ms4]);
   }
   /** Tageswert der Schritte (bei mehreren Quellen zählt der höchste) */
   addSteps(date, count2) {
@@ -72328,8 +73539,8 @@ function fitbitDay(v) {
     const y = us[3].length === 2 ? `20${us[3]}` : us[3];
     return `${y}-${us[1]}-${us[2]}`;
   }
-  const iso4 = /^(\d{4}-\d{2}-\d{2})/.exec(v.trim());
-  return iso4 ? iso4[1] : null;
+  const iso5 = /^(\d{4}-\d{2}-\d{2})/.exec(v.trim());
+  return iso5 ? iso5[1] : null;
 }
 async function parseFitbit(files) {
   const c = new DayCollector();
@@ -74877,11 +76088,11 @@ function partsKind(parts2) {
   return parts2.length === 1 ? parts2[0] ?? "strength" : "mixed";
 }
 var WEEKDAYS2 = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-function mondayOf(iso4) {
-  const [y, m, d] = iso4.split("-").map(Number);
+function mondayOf(iso5) {
+  const [y, m, d] = iso5.split("-").map(Number);
   const date = new Date(y ?? 2e3, (m ?? 1) - 1, d ?? 1);
   const back = (date.getDay() + 6) % 7;
-  return addDaysIso(iso4, -back);
+  return addDaysIso(iso5, -back);
 }
 function summarizeWeek(monday, workouts, cardio, statuses, recovery2 = []) {
   const dates = WEEKDAYS2.map((_, i) => addDaysIso(monday, i));
@@ -74998,7 +76209,7 @@ function summarizeWeek(monday, workouts, cardio, statuses, recovery2 = []) {
 }
 function weekLabel(monday) {
   const end = addDaysIso(monday, 6);
-  const short = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
+  const short = (iso5) => `${iso5.slice(8, 10)}.${iso5.slice(5, 7)}.`;
   return `${short(monday)}\u2013${short(end)}`;
 }
 var WEEK_KIND_LABELS = {
@@ -75037,7 +76248,7 @@ __export(plannedTodos_exports, {
 });
 var PLANNED_CHECKS_SETTING = "ui.training_checked";
 var PLANNED_CHECKS_KEEP_DAYS = 120;
-var ISO8 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO9 = /^\d{4}-\d{2}-\d{2}$/;
 function parsePlannedChecks(raw) {
   if (!raw) return {};
   try {
@@ -75045,7 +76256,7 @@ function parsePlannedChecks(raw) {
     if (!v || typeof v !== "object" || Array.isArray(v)) return {};
     const out = {};
     for (const [date, keys] of Object.entries(v)) {
-      if (!ISO8.test(date) || !Array.isArray(keys)) continue;
+      if (!ISO9.test(date) || !Array.isArray(keys)) continue;
       const list4 = keys.filter((k) => typeof k === "string" && k.length > 0);
       if (list4.length) out[date] = [...new Set(list4)];
     }
@@ -75054,8 +76265,8 @@ function parsePlannedChecks(raw) {
     return {};
   }
 }
-function shift5(iso4, days3) {
-  const d = /* @__PURE__ */ new Date(`${iso4}T12:00:00Z`);
+function shift5(iso5, days3) {
+  const d = /* @__PURE__ */ new Date(`${iso5}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days3);
   return d.toISOString().slice(0, 10);
 }
@@ -75216,9 +76427,9 @@ var PLANNED_REST_SETTING = "ui.training_planned_rest";
 var KEEP_PAST_DAYS = 60;
 var SCHEME_DAYS = 30;
 var HISTORY_DAYS = 56;
-var ISO9 = /^\d{4}-\d{2}-\d{2}$/;
-function addDays7(iso4, n3) {
-  const [y, m, d] = iso4.split("-").map(Number);
+var ISO10 = /^\d{4}-\d{2}-\d{2}$/;
+function addDays7(iso5, n3) {
+  const [y, m, d] = iso5.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + n3));
   return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
 }
@@ -75227,7 +76438,7 @@ function parsePlannedRest(json2) {
   try {
     const v = JSON.parse(json2);
     if (!Array.isArray(v)) return [];
-    return [...new Set(v.filter((x) => typeof x === "string" && ISO9.test(x)))].sort();
+    return [...new Set(v.filter((x) => typeof x === "string" && ISO10.test(x)))].sort();
   } catch {
     return [];
   }
@@ -75282,7 +76493,7 @@ function bestPeriod(seq, eq, skip, maxP, minShare) {
   }
   return best?.p ?? null;
 }
-var fmtShort = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
+var fmtShort = (iso5) => `${iso5.slice(8, 10)}.${iso5.slice(5, 7)}.`;
 function describeRhythm(pattern) {
   const parts2 = [];
   for (const m of pattern.match(/T+|R+/g) ?? []) {
@@ -75540,13 +76751,13 @@ function neatPeriod(key) {
 function periodFrom(today, period) {
   return addDaysIso(today, -(period.days - 1));
 }
-function monthStart(iso4) {
-  return `${iso4.slice(0, 7)}-01`;
+function monthStart(iso5) {
+  return `${iso5.slice(0, 7)}-01`;
 }
-function bucketStart(iso4, bucket) {
-  if (bucket === "week") return weekStart2(iso4);
-  if (bucket === "month") return monthStart(iso4);
-  return iso4;
+function bucketStart(iso5, bucket) {
+  if (bucket === "week") return weekStart2(iso5);
+  if (bucket === "month") return monthStart(iso5);
+  return iso5;
 }
 function bucketStarts(today, period, bucket) {
   const from = periodFrom(today, period);
@@ -76849,8 +78060,8 @@ __export(workoutDayGroups_exports, {
   workoutLine: () => workoutLine
 });
 var SHORT_DAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
-function shortDayLabel(iso4) {
-  const [y, m, d] = iso4.split("-").map(Number);
+function shortDayLabel(iso5) {
+  const [y, m, d] = iso5.split("-").map(Number);
   const wd = SHORT_DAYS[new Date(y ?? 2e3, (m ?? 1) - 1, d ?? 1).getDay()] ?? "";
   return `${wd} ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.`;
 }
@@ -77864,13 +79075,13 @@ function detailText(s, gymName) {
   return parts2.join(" \xB7 ");
 }
 var pad11 = (n3) => String(n3).padStart(2, "0");
-function addDays8(iso4, n3) {
-  const [y, m, d] = iso4.split("-").map(Number);
+function addDays8(iso5, n3) {
+  const [y, m, d] = iso5.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + n3));
   return `${t.getUTCFullYear()}-${pad11(t.getUTCMonth() + 1)}-${pad11(t.getUTCDate())}`;
 }
-function weekday2(iso4) {
-  const [y, m, d] = iso4.split("-").map(Number);
+function weekday2(iso5) {
+  const [y, m, d] = iso5.split("-").map(Number);
   const w = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1)).getUTCDay();
   return w === 0 ? 7 : w;
 }
@@ -78670,7 +79881,7 @@ var repSensor_exports = {};
 __export(repSensor_exports, {
   DEFAULT_SENSITIVITY: () => DEFAULT_SENSITIVITY,
   MIN_TRAVEL_M: () => MIN_TRAVEL_M,
-  NOTE_MAX: () => NOTE_MAX,
+  NOTE_MAX: () => NOTE_MAX2,
   PHASE_LABEL: () => PHASE_LABEL,
   RepCounter: () => RepCounter,
   SENSITIVITY_LEVELS: () => SENSITIVITY_LEVELS,
@@ -79106,13 +80317,13 @@ function tempoDropPercent(timings) {
   return first > 0 ? Math.round((last - first) / first * 100) : null;
 }
 var NOTE_RE = /\s*(?:·\s*)?Tempo \d+-\d+-\d+ · TUT \d+ s\s*(?:·\s*)?/u;
-var NOTE_MAX = 200;
+var NOTE_MAX2 = 200;
 function sensorNote(notes, timings) {
   const rest = (notes ?? "").replace(NOTE_RE, " ").trim();
   if (!timings.length) return rest;
   const tag = `Tempo ${tempoText(timings)} \xB7 TUT ${tutSeconds(timings)} s`;
   const out = rest ? `${tag} \xB7 ${rest}` : tag;
-  return [...out].slice(0, NOTE_MAX).join("");
+  return [...out].slice(0, NOTE_MAX2).join("");
 }
 function tempoOfNote(notes) {
   const m = /Tempo (\d+-\d+-\d+)/u.exec(notes ?? "");
@@ -79438,12 +80649,12 @@ function fingerprintOf(parts2) {
   return (h >>> 0).toString(36);
 }
 var relevantSore = (r2) => r2.kind !== "doms" || r2.value >= SORENESS_RULES.reduce;
-var DAY_MS8 = 864e5;
-var daysBetween9 = (a2, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a2}T00:00:00Z`)) / DAY_MS8);
+var DAY_MS9 = 864e5;
+var daysBetween10 = (a2, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a2}T00:00:00Z`)) / DAY_MS9);
 function soreGroupsOf(soreness, groups) {
   if (!soreness) return [];
   const entries = soreness.entries.filter((e) => e.regions.length > 0).filter((e) => {
-    const d = daysBetween9(e.date, soreness.today);
+    const d = daysBetween10(e.date, soreness.today);
     return d >= 0 && d <= 7;
   }).sort((a2, b) => b.date.localeCompare(a2.date));
   const todayEntry = entries.find((e) => e.date === soreness.today);
@@ -79471,7 +80682,7 @@ function soreGroupsOf(soreness, groups) {
   }
   return out;
 }
-var shortDate2 = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.`;
+var shortDate2 = (iso5) => `${iso5.slice(8, 10)}.${iso5.slice(5, 7)}.`;
 var soreText = (r2) => `${SORENESS_KIND_LABELS[r2.kind]} ${r2.value}${r2.side ? ` ${SORENESS_SIDE_LABELS[r2.side]}` : ""}`;
 function analyzeWorkout(input) {
   const { workout: w, log } = input;
@@ -79738,9 +80949,9 @@ function fazitOf(a2) {
   if (recov.length >= 3) {
     const first = recov.slice(0, Math.ceil(recov.length / 2));
     const last = recov.slice(Math.ceil(recov.length / 2));
-    const avg4 = (l2) => l2.reduce((x, y) => x + y, 0) / l2.length;
-    const f = avg4(first);
-    const l = avg4(last);
+    const avg5 = (l2) => l2.reduce((x, y) => x + y, 0) / l2.length;
+    const f = avg5(first);
+    const l = avg5(last);
     if (l < f * 0.75)
       out.push({
         tone: "warn",
@@ -79749,7 +80960,7 @@ function fazitOf(a2) {
     else
       out.push({
         tone: "good",
-        text: `Gleichm\xE4\xDFige Erholung in den Pausen (\xD8 \u2212${Math.round(avg4(recov))} /min in 60 s).`
+        text: `Gleichm\xE4\xDFige Erholung in den Pausen (\xD8 \u2212${Math.round(avg5(recov))} /min in 60 s).`
       });
   }
   const soreIds = new Set(a2.sore.map((g2) => g2.id));
@@ -83201,8 +84412,8 @@ function clockOf2(rel, dayStart) {
   const m = ((Math.round(rel) + (clockMin3(dayStart) ?? 0)) % 1440 + 1440) % 1440;
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
-var addDays9 = (iso4, n3) => {
-  const d = /* @__PURE__ */ new Date(`${iso4}T00:00:00Z`);
+var addDays9 = (iso5, n3) => {
+  const d = /* @__PURE__ */ new Date(`${iso5}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n3);
   return d.toISOString().slice(0, 10);
 };
@@ -83577,8 +84788,8 @@ function recordingName(start, exerciseName, mime) {
   const clean2 = exerciseName.replace(/[^\p{L}\p{N}_]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "") || "Training";
   return { date, time: time2, fileName: `${date}_${time2}_${clean2}.${recordingExt(mime)}` };
 }
-function recordingClock(ms3) {
-  const s = Math.max(0, Math.floor(ms3 / 1e3));
+function recordingClock(ms4) {
+  const s = Math.max(0, Math.floor(ms4 / 1e3));
   const h = Math.floor(s / 3600);
   const m = Math.floor(s % 3600 / 60);
   const sec2 = String(s % 60).padStart(2, "0");
@@ -84448,8 +85659,8 @@ function analyzeVideo(frames, ex) {
 }
 function videoTempoText(reps) {
   if (!reps.length) return "\u2013";
-  const avg4 = (k) => (reps.reduce((n3, r2) => n3 + r2[k], 0) / reps.length).toFixed(1).replace(".", ",");
-  return `${avg4("eccentricS")} \xB7 ${avg4("holdS")} \xB7 ${avg4("concentricS")} s`;
+  const avg5 = (k) => (reps.reduce((n3, r2) => n3 + r2[k], 0) / reps.length).toFixed(1).replace(".", ",");
+  return `${avg5("eccentricS")} \xB7 ${avg5("holdS")} \xB7 ${avg5("concentricS")} s`;
 }
 function analysisTimings(reps) {
   return reps.map((r2) => ({ downS: r2.eccentricS, holdS: r2.holdS, upS: r2.concentricS }));
@@ -84861,8 +86072,8 @@ function missingItems(p, names) {
   return p.items.filter((i) => !names.has(i.name)).map((i) => i.name);
 }
 var DAY4 = 864e5;
-var isoDay2 = (ms3) => new Date(ms3).toISOString().slice(0, 10);
-var dayMs2 = (iso4) => Date.parse(`${iso4}T00:00:00Z`);
+var isoDay2 = (ms4) => new Date(ms4).toISOString().slice(0, 10);
+var dayMs2 = (iso5) => Date.parse(`${iso5}T00:00:00Z`);
 function weekBars(p, startDate, doneDates, today) {
   const start = dayMs2(startDate);
   const now = dayMs2(today);
@@ -85161,6 +86372,7 @@ export {
   gymMachinePick_exports as gymMachinePick,
   gymPreselect_exports as gymPreselect,
   gymShare_exports as gymShare,
+  happyLife_exports as happyLife,
   heart_exports as heart,
   heartDiscipline_exports as heartDiscipline,
   highlight,
@@ -85302,6 +86514,7 @@ export {
   profileToDraft2 as profileToDraft,
   progressText,
   protocol_exports as protocol,
+  protocolMerge_exports as protocolMerge,
   protocols_exports as protocols,
   quickEntry_exports as quickEntry,
   quickFill_exports as quickFill,

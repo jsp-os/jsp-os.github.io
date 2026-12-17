@@ -1031,15 +1031,8 @@ export function viewDetail() {
   if (!w) return viewHome();
   const exs = exById();
   const machines = machineById();
-  const adopt = S.trainAdopt?.id === w.id;
   return `${header(w.title, { back: "training", sub: `${fmtDate(w.date)}${w.startTime ? ` · ${w.startTime} Uhr` : ""}` })}<main class="wrap">
     ${S.trainNotice ? `<p class="${S.trainNotice.tone === "error" ? "warn" : "ok-note"}" role="status">${esc(S.trainNotice.text)}</p>` : ""}
-    ${
-      adopt
-        ? `<div class="adopt-offer" role="group" aria-label="Richtwerte übernehmen"><span class="small">Sätze, Gewichte und Einstellungen von „${esc(w.title)}“ als neue Richtwerte in den Trainingstag übernehmen? Beim nächsten Start sind die Sätze damit vorbelegt.</span>
-          <div class="row-actions"><button class="btn sm primary" data-act="train-adopt">In den Plan übernehmen</button><button class="btn sm" data-act="train-adopt-no">Nein danke</button></div></div>`
-        : ""
-    }
     <section class="card"><div class="stat">
       <div><b>${w.durationMin ?? "–"}</b><span>Minuten</span></div>
       <div><b>${w.perceivedExertion ?? "–"}</b><span>Anstrengung</span></div>

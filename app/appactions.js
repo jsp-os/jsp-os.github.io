@@ -552,7 +552,6 @@ export const actions = {
     // Aus einem Plan (1.343.0, wie PC 1.0.405, Entwurf A): wie in der Frage beim Abschließen gewählt
     const choice = done.planDayId && TR.hasTable(S.catalogRaw, "training_plan") && D.planAdopt.isAdoptChoice(S.finishAdopt) ? S.finishAdopt : "only";
     S.finishAdopt = null;
-    S.trainAdopt = null;
     S.active = null;
     stopRest();
     wakeLock(false);
