@@ -5684,3 +5684,4 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .btm-chip.is-open { border-color: var(--orange); background: color-mix(in srgb, var(--orange) 14%, transparent); }
 .btm-guide { display: grid; gap: 8px; margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
 .btm-guide__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.transfer-tools { display: flex; justify-content: flex-end; margin: 0 0 8px; }

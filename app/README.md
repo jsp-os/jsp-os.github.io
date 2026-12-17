@@ -4435,3 +4435,8 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - 21-Tage-Challenge: je Punkt „So geht’s“ und Link (`protocolsview.js` → `helpHtml`, `btm-link`); „Test eintragen“ öffnet „Werte erfassen“ mit dem Feld des Tests (`body.js` → `bodyOpenEntry(metricId)`); Mobilisationen klappen mit Anleitung auf (`btm-mob`, `mobguide.js` → `mobHtml`); „‹ Zurück zur 21-Tage-Challenge“ unter dem Kopf (`appbase.js`, `btm-back`). Protocols auch in Prime.
 - Trainingsplan als PDF: Kompakt-Karten ohne leere Spalten, Protokoll quer mit Spalten; Bilder der Maschinen per Häkchen (`planpdf.js`, `gymsui.js` → `jpegPdfImage`).
 - Mikrobiom: „Zur Karte →“ zu „Mögliche Auslöser“ (`gut-triggers`), „+ Blähungen“ im Verdauungstagebuch (Kurzform ohne Stuhlform).
+
+## Version 1.345.0 (17.12.2026): Plan-Übernahme mit „übertragen“, Reihenfolge auf Import/Export (wie PC 1.0.407)
+
+- Training beenden aus einem Plan: nur diese Einheit · alles in den Trainingstag · alles übernehmen und übertragen (`training.js` → `adoptWorkoutSpread`, `spreadValues`).
+- Import/Export: „↕ Reihenfolge ändern“ öffnet die Anordnung der Zeilen (`transferview.js`, `layout-edit`).

@@ -82252,30 +82252,33 @@ function adoptOptions(dayName) {
       hint: "Plan bleibt unver\xE4ndert \u2013 z. B. Volumen- oder Intensit\xE4tstag"
     },
     {
-      key: "values",
-      label: `Werte in ${day2} \xFCbernehmen`,
-      hint: "Gewicht und Wiederholungen werden neue Richtwerte \u2013 nur f\xFCr diesen Trainingstag"
-    },
-    {
       key: "full",
       label: `Alles in ${day2} \xFCbernehmen`,
-      hint: "Auch \xDCbungen, Reihenfolge, Satzzahl, Einstellungen und Notizen"
+      hint: "\xDCbungen, Reihenfolge, Satzzahl, Einstellungen, Gewichte, Wiederholungen, Pausen und Notizen \u2013 nur dieser Trainingstag"
+    },
+    {
+      key: "spread",
+      label: `Alles in ${day2} \xFCbernehmen und \xFCbertragen`,
+      hint: "Zus\xE4tzlich Gewichte, Wiederholungen und Einstellungen in allen Pl\xE4nen mit denselben \xDCbungen \u2013 dort bleiben \xDCbungen und Satzzahl"
     }
   ];
 }
-var ADOPT_NOTE = "Andere Trainingstage mit denselben \xDCbungen bleiben immer unver\xE4ndert.";
+var ADOPT_NOTE = "Ohne \u201E\xFCbertragen\u201C bleiben andere Trainingstage mit denselben \xDCbungen unver\xE4ndert.";
 function isAdoptChoice(v) {
-  return v === "only" || v === "values" || v === "full";
+  return v === "only" || v === "full" || v === "spread";
 }
 function adoptMessage(r2, choice) {
   const where = `Plan \u201E${r2.planName}\u201C, Tag \u201E${r2.dayName}\u201C`;
-  if (choice === "full") {
+  if (choice === "full" || choice === "spread") {
     const parts2 = [];
     if (r2.updated > 0)
       parts2.push(`${r2.updated} ${r2.updated === 1 ? "\xDCbung" : "\xDCbungen"} aktualisiert`);
     if (r2.added?.length) parts2.push(`neu: ${r2.added.join(", ")}`);
     if (r2.removed?.length) parts2.push(`entfernt: ${r2.removed.join(", ")}`);
-    return parts2.length ? `${where}: ${parts2.join(" \xB7 ")}. Andere Trainingstage bleiben unver\xE4ndert.` : `${where}: nichts ge\xE4ndert.`;
+    const head3 = parts2.length ? `${where}: ${parts2.join(" \xB7 ")}.` : `${where}: nichts ge\xE4ndert.`;
+    if (choice === "full") return `${head3} Andere Trainingstage bleiben unver\xE4ndert.`;
+    const n3 = r2.spreadDays ?? 0;
+    return n3 > 0 ? `${head3} \xDCbertragen auf ${n3} ${n3 === 1 ? "weiteren Trainingstag" : "weitere Trainingstage"} (${(r2.spreadPlans ?? []).join(", ")}).` : `${head3} Kein anderer Plan enth\xE4lt diese \xDCbungen mit anderen Werten.`;
   }
   return r2.updated > 0 ? `${where}: ${r2.updated} ${r2.updated === 1 ? "\xDCbung hat" : "\xDCbungen haben"} neue Richtwerte.${r2.notInPlan.length > 0 ? ` Nicht im Plan (unver\xE4ndert): ${r2.notInPlan.join(", ")}.` : ""}` : "Keine \xDCbung dieser Einheit steht im Trainingstag \u2013 der Plan bleibt unver\xE4ndert.";
 }

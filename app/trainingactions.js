@@ -190,14 +190,10 @@ export const trainingActions = {
     const w = S.workouts.find((x) => x.id === S.trainAdopt?.id);
     try {
       if (!w) throw new Error("Die Einheit gibt es nicht mehr.");
-      const r = adoptWorkout(w);
+      // seit 1.345.0 wie Wahl 2 „Alles in den Trainingstag“ (wie PC 1.0.407)
+      const r = adoptWorkout(w, true);
       await persistTrain();
-      setNotice(
-        "ok",
-        r.updated > 0
-          ? `Plan „${r.planName}“, Tag „${r.dayName}“: ${r.updated} ${r.updated === 1 ? "Übung hat" : "Übungen haben"} neue Richtwerte.${r.notInPlan.length ? ` Nicht im Plan (unverändert): ${r.notInPlan.join(", ")}.` : ""}`
-          : "Keine Übung dieser Einheit steht im Trainingstag – der Plan bleibt unverändert.",
-      );
+      setNotice("ok", D.planAdopt.adoptMessage(r, "full"));
       S.trainAdopt = null;
     } catch (e) {
       setNotice("error", e.message);

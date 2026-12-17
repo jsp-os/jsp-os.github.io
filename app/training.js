@@ -599,6 +599,78 @@ export async function applyDay(date, kind) {
  * Einheit neu aufgebaut: Übungen und Reihenfolge wie in der Einheit, dazu Sätze, Einstellungen,
  * Pausen und Notizen; passende Planübungen behalten ihre ID. Andere Trainingstage bleiben unverändert.
  */
+/** Werte auf eine Planübung eines anderen Tags übertragen (1.345.0, wie PC `plan::spread_values`). */
+function spreadValues(pe, we) {
+  const work = (we.sets ?? []).filter((s) => !s.isWarmup);
+  let changed = false;
+  if (work.length) {
+    if (!(pe.sets ?? []).length) {
+      const ws = work.map((s) => s.weightKg).filter((v) => v !== null && v !== undefined);
+      const reps = work.map((s) => s.reps).filter((v) => v !== null && v !== undefined);
+      const top = ws.length ? Math.max(...ws) : null;
+      if (top !== null && pe.targetWeightKg !== top) {
+        pe.targetWeightKg = top;
+        changed = true;
+      }
+      if (reps.length && (pe.targetRepsMin !== Math.min(...reps) || pe.targetRepsMax !== Math.max(...reps))) {
+        pe.targetRepsMin = Math.min(...reps);
+        pe.targetRepsMax = Math.max(...reps);
+        changed = true;
+      }
+    } else {
+      let k = 0;
+      pe.sets = pe.sets.map((ps) => {
+        if (ps.isWarmup) return ps;
+        const src = work[Math.min(k, work.length - 1)];
+        k += 1;
+        const next = { reps: src.reps ?? null, weightKg: src.weightKg ?? null, durationSeconds: src.durationSeconds ?? null, distanceM: src.distanceM ?? null };
+        if (ps.reps === next.reps && ps.weightKg === next.weightKg && ps.durationSeconds === next.durationSeconds && ps.distanceM === next.distanceM) return ps;
+        changed = true;
+        return { ...ps, ...next };
+      });
+    }
+  }
+  const set = Object.fromEntries(Object.entries(we.settings ?? {}).filter(([, v]) => v !== null && v !== undefined && v !== ""));
+  if (Object.keys(set).length) {
+    const before = JSON.stringify(pe.settings ?? {});
+    pe.settings = { ...Object.fromEntries(Object.keys(pe.settings ?? {}).map((k) => [k, null])), ...set };
+    if (JSON.stringify(pe.settings) !== before) changed = true;
+  }
+  return changed;
+}
+
+/**
+ * „Übertragen“ (1.345.0, wie PC 1.0.407 `adopt_workout_spread`): erst alles in den Trainingstag,
+ * dann die Werte in alle anderen Tage aller Pläne mit derselben Übung.
+ */
+export function adoptWorkoutSpread(w) {
+  const r = adoptWorkout(w, true);
+  const S = X.S;
+  const all = [...S.catalog.exercises, ...(S.localExercises ?? [])];
+  let spreadDays = 0;
+  const spreadPlans = [];
+  for (const p of TR.plansOf(S.catalogRaw, S.train, all)) {
+    let changed = false;
+    for (const d of p.days) {
+      if (d.id === w.planDayId) continue;
+      let dayChanged = false;
+      for (const pe of d.exercises) {
+        const we = w.exercises.find((x) => x.exerciseId === pe.exerciseId);
+        if (we && spreadValues(pe, we)) dayChanged = true;
+      }
+      if (dayChanged) {
+        spreadDays += 1;
+        changed = true;
+      }
+    }
+    if (changed) {
+      TR.savePlan(S.catalogRaw, S.train, p, { uuid: X.uuid, now: new Date(), exercises: all });
+      spreadPlans.push(p.name);
+    }
+  }
+  return { ...r, spreadDays, spreadPlans };
+}
+
 export function adoptWorkout(w, full = false) {
   const S = X.S;
   const raw = S.catalogRaw;

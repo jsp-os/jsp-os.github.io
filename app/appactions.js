@@ -47,7 +47,7 @@ import { superActions } from "./super.js";
 import { ackHrtAlarms } from "./openitems.js";
 import { icoachActions } from "./icoach.js";
 import { layoutActions, settingsActions } from "./settingsview.js";
-import { adoptWorkout, persistTrain, trainingActions } from "./training.js";
+import { adoptWorkout, adoptWorkoutSpread, persistTrain, trainingActions } from "./training.js";
 import * as TR from "./trainingdata.js";
 import * as PD from "./pending.js";
 import * as N from "./nutrition.js";
@@ -560,7 +560,7 @@ export const actions = {
     let adoptText = "";
     if (choice !== "only") {
       try {
-        const r = adoptWorkout(done, choice === "full");
+        const r = choice === "spread" ? adoptWorkoutSpread(done) : adoptWorkout(done, true);
         await persistTrain();
         refreshCatalog();
         adoptText = ` ${D.planAdopt.adoptMessage(r, choice)}`;

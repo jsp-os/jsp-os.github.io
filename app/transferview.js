@@ -157,7 +157,9 @@ export function viewTransfer() {
   ];
   // Seite anpassen: der Editor ersetzt die Zeilen
   if (arranged[0]?.id === "__layout") return `${header("Import/Export")}<main class="wrap transfer-page">${arranged[0].node}</main>`;
+  // Reihenfolge ändern (1.345.0, wie PC 1.0.407 Entwurf A)
   return `${header("Import/Export")}<main class="wrap transfer-page">
+    <div class="transfer-tools"><button class="btn sm ghost" data-act="layout-edit" data-arg="ui.transfer_layout|transfer">↕ Reihenfolge ändern</button></div>
     ${statusBar}
     <section class="xrows" aria-label="Aufgaben von Import/Export">${[...arranged, ...more].map(xrow).join("")}</section>
   </main>`;
