@@ -82,6 +82,8 @@ export const SYNC_KEYS = [
   "ui.lab_schedule",
   // Superhuman → Zyklus: Verhütung, Lebensphase, Diagnosen (1.213.0, wie PC 1.0.280)
   "ui.cycle_profile",
+  // Health → Allergien (1.349.0, wie PC 1.0.411)
+  "ui.allergies",
   // Body & Longevity → Erfassen → Vitalwerte: maximale Herzfrequenz und Trainingszonen (1.145.0)
   "heart.max",
   "heart.zones",

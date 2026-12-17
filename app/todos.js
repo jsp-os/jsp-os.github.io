@@ -7,6 +7,7 @@
 // mit der Datei „Körperwerte“ an den PC.
 
 import * as PS from "./pcsettings.js";
+import { allergyState } from "./allergydata.js";
 import * as T from "./todosdata.js";
 import * as O from "./pcoverview.js";
 import * as P from "./pcdb.js";
@@ -156,6 +157,24 @@ function challengeTodoFor(date) {
   return item ? [item] : [];
 }
 
+/** Erinnerungen aus Health → Allergien (1.349.0, wie PC 1.0.411): Notfall-Pen, Hyposensibilisierung. */
+function allergyTodosFor(date) {
+  try {
+    return D.allergyProfile.allergyTodos(allergyState(), date);
+  } catch {
+    return [];
+  }
+}
+
+const allergyTodoRows = (items) =>
+  items
+    .map(
+      (t) => `<li class="todo-item todo-item--hrt">
+        <span class="todo-check" aria-label="offen"></span>
+        <button class="linkbtn todo-item__text" data-act="menu-go" data-arg="health" data-tab="allergies">${esc(t.title)} <span class="muted small">· ${esc(t.detail)}</span></button></li>`,
+    )
+    .join("");
+
 /** Zeile „Built to Move – Tag N“: Haken zeigt nur den Stand, Antippen öffnet die Tageskachel. */
 const challengeTodoRows = (items) =>
   items
@@ -198,6 +217,7 @@ function todosCard(date) {
   const planned = plannedTodosFor(date);
   // „Built to Move – Tag N“ während der 21-Tage-Challenge (1.341.0, wie PC 1.0.403)
   const btm = challengeTodoFor(date);
+  const allergy = allergyTodosFor(date);
   const total = list.length + hrt.length + planned.length + btm.length;
   const open = list.filter((t) => !Number(t.done)).length + hrt.filter((h) => !h.done).length + planned.filter((p) => !p.done).length + btm.filter((c) => !c.done).length;
   const add = S.todoAdd ?? { text: "", when: "day", end: "" };
@@ -228,7 +248,7 @@ function todosCard(date) {
       <button class="btn primary block" data-act="todo-add">Hinzufügen</button>
     </div>
     ${openList.length ? `<p class="todo-section">Offen · ${openList.length}</p><ul class="todo-list">${todoRows(openList)}</ul>` : ""}
-    ${hrt.length || planned.length || btm.length ? `<p class="todo-section">Automatisch aus der App</p><ul class="todo-list">${plannedTodoRows(planned)}${hrtTodoRows(hrt)}${challengeTodoRows(btm)}</ul>` : ""}
+    ${hrt.length || planned.length || btm.length || allergy.length ? `<p class="todo-section">Automatisch aus der App</p><ul class="todo-list">${plannedTodoRows(planned)}${hrtTodoRows(hrt)}${challengeTodoRows(btm)}${allergyTodoRows(allergy)}</ul>` : ""}
     ${total && !open ? `<p class="todo-all-done">Alles erledigt.</p>` : ""}
     ${!total ? `<p class="muted">Für diesen Tag sind keine To-dos eingetragen.</p>` : ""}
     ${doneList.length ? `<details class="todo-done"><summary class="todo-section">Erledigt · ${doneList.length}</summary><ul class="todo-list">${todoRows(doneList)}</ul></details>` : ""}

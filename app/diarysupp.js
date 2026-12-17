@@ -6,6 +6,7 @@ import * as SP from "./supplements.js";
 import * as FT from "./fastdata.js";
 import { buildDb, esc, nutrientCatalog, nutritionTabs, today, viewDiary, WEEKDAYS, X } from "./diary.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
+import { supplementAllergyLabels } from "./allergydata.js";
 
 // ---------------- Supplements (am Handy erfassbar seit 1.26.0)
 
@@ -103,7 +104,9 @@ export function viewSuppIntake() {
           ? `<ul class="supp-items">${d.items
               .map((it, i) => {
                 const s = db.supplements.get(it.supplementId);
-                return `<li><span class="supp-items__name">${esc(s ? suppLabel(s) : "Unbekanntes Supplement")}</span>
+                // Allergie- und Medikamenten-Hinweis (1.349.0, wie PC 1.0.411)
+                const al = supplementAllergyLabels(s);
+                return `<li><span class="supp-items__name">${esc(s ? suppLabel(s) : "Unbekanntes Supplement")}${al.length ? ` <span class="tag tag--allergy" title="Laut Health → Allergien">Allergie: ${esc(al.join(", "))}</span>` : ""}</span>
                   <span class="supp-items__amount"><input type="text" inputmode="decimal" aria-label="${esc(`Menge von ${s?.name ?? "Eintrag"}`)}" data-diary="supp-amt" data-arg="${i}" value="${esc(it.amount)}">
                   <span class="muted small">${esc(s?.unit ?? "")}</span></span>
                   <button class="btn sm ghost danger" data-act="supp-item-del" data-autosave-click data-arg="${i}" aria-label="${esc(`${s?.name ?? "Eintrag"} entfernen`)}">✕</button></li>`;

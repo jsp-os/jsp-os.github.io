@@ -4456,3 +4456,8 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 ## Version 1.348.0 (17.12.2026): Kalender – heute deutlicher, Vergangenes blasser (wie PC 1.0.410)
 
 - Trainingskalender: heute mit dickerem orangem Rahmen, vergangene Tage blasser (`plancalendar.js` → `is-past`).
+
+## Version 1.349.0 (17.12.2026): Health → Allergien (wie PC 1.0.411)
+
+- Neuer Reiter „Allergien“ (`allergyview.js`): „Das meidet JSP OS für dich“, Einträge mit Sorte oder ganzer Gruppe (Nussregel), Kreuzallergien zum Nachfragen, Notfallkarte als PDF (Teilen), Pollenzeit gegen HRV/Schlaf, IgE-Wert aus dem Labor. Gespeichert in `ui.allergies` (geht mit den Einstellungen an den PC).
+- Hinweise bei Lebensmitteln und Supplements (`allergydata.js`), Mikrobiom ohne Gemiedenes und mit Ersatz-Tipps, „vielleicht eintragen?“ unter „Mögliche Auslöser“, To-dos für Notfall-Pen und Hypo-Termin, Allergien im Arztbericht, Suche „Allergie“ öffnet einen neuen Eintrag.

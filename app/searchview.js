@@ -6,6 +6,7 @@
 // und Maschinen – mit Infokarte (`domain/searchInfo.ts`) und Direktlink zum Eintragen.
 
 import { newGutDraft } from "./microbiome.js";
+import { newAllergy } from "./allergyview.js";
 import * as D from "./pcdomain.js";
 import * as N from "./nutrition.js";
 import * as SP from "./supplements.js";
@@ -39,6 +40,7 @@ const HEALTH_TABS = [
   ["heart", "Heart"],
   ["microbiome", "Mikrobiom"],
   ["glucose", "Blutzucker"],
+  ["allergies", "Allergien"],
   ["lifetime", "Once in a Lifetime"],
 ];
 
@@ -433,6 +435,13 @@ function openField(id) {
     S.gutEdit = newGutDraft("digestion");
     X.go("health");
     return focusLater("#gf-time");
+  }
+  if (id === "allergy") {
+    // Allergie (1.349.0, wie PC 1.0.411): Health → Allergien mit neuem Eintrag
+    S.healthTab = "allergies";
+    newAllergy();
+    X.go("health");
+    return focusLater("#al-trigger");
   }
   if (id === "grip") {
     S.bodyTab = "entry";

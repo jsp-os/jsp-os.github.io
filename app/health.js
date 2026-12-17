@@ -21,11 +21,14 @@ import { appointmentsHtml } from "./extras.js";
 import * as W from "./wearabledata.js";
 import * as GLD from "./glucosedata.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
+import { allergiesTabHtml, allergyActions, allergyInput, initAllergies } from "./allergyview.js";
+import { allergyState } from "./allergydata.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
 
 export function initHealth(ctx) {
   X = ctx;
+  initAllergies(ctx);
 }
 
 const esc = (v) => X.esc(v);
@@ -50,6 +53,8 @@ export const HEALTH_GROUPS = [
   ["glucose", "Blutzucker", [["glucose", "Blutzucker"]]],
   // Zyklus (seit 1.270.0 hier statt unter Superhuman, wie PC 1.0.334): nur bei „weiblich“ bzw. eingeschaltet
   ["cycle", "Zyklus", [["cycle", "Zyklus"]]],
+  // Allergien (1.349.0, wie PC 1.0.411, Entwurf B)
+  ["allergies", "Allergien", [["allergies", "Allergien"]]],
   ["lifetime", "Once in a Lifetime", [["lifetime", "Once in a Lifetime"]]],
 ];
 /** Gruppe eines Unterreiters (unbekannt = Blutabnahmen). */
@@ -177,6 +182,13 @@ export function viewHealth() {
     return `${X.header("Health", { intro: "Darm-Score aus deiner Ernährung: Pflanzenvielfalt, Ballaststoffe, Fermentiertes, Präbiotika und Polyphenole, dazu dein Verdauungstagebuch." })}<main class="wrap">
     ${nav("microbiome")}
     ${microbiomeTabHtml()}
+  </main>`;
+  }
+  // Allergien (1.349.0, wie PC 1.0.411): was JSP OS meidet, Einträge, Kreuzallergien, Notfallkarte
+  if (S.healthTab === "allergies") {
+    return `${X.header("Health", { intro: "Allergien und Unverträglichkeiten: JSP OS warnt beim Erfassen und Scannen, passt die Mikrobiom-Vorschläge an und erstellt eine Notfallkarte." })}<main class="wrap">
+    ${nav("allergies")}
+    ${allergiesTabHtml()}
   </main>`;
   }
   // Termine (1.54.0, wie am PC unter Health → Labor → Termine) – nur Ansicht, angelegt wird am PC
@@ -632,7 +644,7 @@ function buildReport(analytes, draws) {
   const lifetime = safe(() => H.lifetimeOf(X.S.catalog, X.S.health));
   const gut = safe(() => H.gutOf(X.S.catalog, X.S.health));
   const cycleDays = cycleVisible() ? safe(() => SD.cycleDaysOf(X.S.catalog, X.S.super)) : [];
-  return D.doctorReport.buildDoctorReport({ from: r.from, to: r.to, data, draws, analytes, hrt, profile: profileOf(), today: today(), wearable, spiro, lifetime, gut, cycleDays });
+  return D.doctorReport.buildDoctorReport({ from: r.from, to: r.to, data, draws, analytes, hrt, profile: profileOf(), today: today(), wearable, spiro, lifetime, gut, cycleDays, allergies: allergyState() });
 }
 
 function reportTab({ analytes, draws }) {
@@ -666,6 +678,7 @@ function reportTab({ analytes, draws }) {
         ${rep.spiro ? `<li>Spiroergometrie vom ${esc(D.formatDate(rep.spiro.date))}: VO2max ${rep.spiro.vo2maxMlKg !== null ? D.formatNumber(rep.spiro.vo2maxMlKg, 1) : "–"} ml/kg/min</li>` : ""}
         <li>Training: ${rep.training.sessions} Einheiten (${esc(D.formatNumber(rep.training.perWeek, 1))} je Woche) · Schlaf: ${rep.sleep.meanMinutes === null ? "keine Einträge" : `Ø ${esc(D.formatDuration(Math.round(rep.sleep.meanMinutes)))}`}</li>
         ${rep.supplements?.length || rep.lifetime?.length ? `<li>${rep.supplements.length} Supplemente mit Einnahmen · ${rep.lifetime.length} einmalige Befunde</li>` : ""}
+        ${rep.allergies?.length ? `<li>Allergien: ${esc(rep.allergies.map((a) => `${a.label} (${a.severity})`).join(", "))}</li>` : ""}
         ${rep.gut ? `<li>Verdauung: ${rep.gut.entries} Einträge, ${rep.gut.complaintDays} ${rep.gut.complaintDays === 1 ? "Tag" : "Tage"} mit Beschwerden</li>` : ""}
         ${rep.cycle ? `<li>Zyklus: ${rep.cycle.periods} ${rep.cycle.periods === 1 ? "Periode" : "Perioden"} im Zeitraum${rep.cycle.meanCycleDays !== null ? `, Ø ${esc(D.formatNumber(rep.cycle.meanCycleDays, 1))} Tage Zykluslänge` : ""}</li>` : ""}
         ${rep.hrt ? `<li>Hormontherapie: ${rep.hrt.rows.length} ${rep.hrt.rows.length === 1 ? "Präparat" : "Präparate"} mit Gaben im Zeitraum</li>` : ""}
@@ -926,6 +939,7 @@ function analytesTab({ analytes, draws }) {
 }
 
 export const healthActions = {
+  ...allergyActions,
   "glucose-add": () =>
     saveGlucose(() => {
       const at = document.getElementById("gl-at")?.value ?? "";
@@ -949,6 +963,7 @@ export const healthActions = {
     if (healthGroupOf(el.dataset.arg)[0] === "lab") X.S.healthLabSub = el.dataset.arg;
     X.S.lifeEdit = null;
     X.S.gutEdit = null;
+    X.S.allergyEdit = null;
     X.rerender();
   },
 
@@ -1185,6 +1200,7 @@ export const healthActions = {
 /** Eingaben (ohne neu zu zeichnen); true = behandelt. */
 export function healthInput(el) {
   const S = X.S;
+  if (allergyInput(el)) return true;
   if (el.dataset?.lab && S.labEdit && el.dataset.lab !== "group") {
     S.labEdit.draft[el.dataset.lab] = el.value;
     return true;

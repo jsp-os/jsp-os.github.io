@@ -13,6 +13,7 @@ import { buildDb, today } from "./diary.js";
 import { pageView } from "./primemode.js";
 import { infoMark } from "./pcview.js";
 import { magazineLinkHtml } from "./icoach.js";
+import { allergyState } from "./allergydata.js";
 
 let X = null; // { S, esc, toast, store, uuid, rerender, confirmTwice }
 export function initMicrobiome(ctx) {
@@ -341,8 +342,10 @@ export function microbiomeTabHtml() {
   const days = gutDays(db, S.catalog, S.alcohol, datesFor(v.date, v.month));
   const entries = gutEntries();
   if (!S.gutFiles && entries.some((e) => e.fileName)) void loadGutFiles().then(() => X.rerender());
-  const week = M().gutWeek(days, entries, v.date, spice);
-  const previous = M().gutWeek(days, entries, D.addDaysIso(v.date, -7), spice);
+  // Health → Allergien (1.349.0, wie PC 1.0.411): Gemiedenes nicht vorschlagen, Tipps ersetzen
+  const avoid = D.allergyProfile.gutAvoid(allergyState());
+  const week = M().gutWeek(days, entries, v.date, spice, avoid);
+  const previous = M().gutWeek(days, entries, D.addDaysIso(v.date, -7), spice, avoid);
   // Erfassen (1.330.0, wie PC 1.0.392): Verdauungstagebuch, „Neu ausprobieren“, Zusammensetzung des Scores
   if (pageView() === "entry") {
     return `${stepsCardHtml(week)}
@@ -363,8 +366,16 @@ export function microbiomeTabHtml() {
 
 /** Mögliche Auslöser (wie PC 1.0.374, `MicrobiomeTab.TriggersCard`) */
 function triggersCardHtml(days, entries, spice) {
-  const t = M().gutTriggers(days, entries, spice);
+  // Eingetragene Allergene gezielt prüfen; Auffälliges als „vielleicht eintragen?“ (1.349.0, wie PC 1.0.411)
+  const allergies = allergyState();
+  const t = M().gutTriggers(days, entries, spice, D.allergyProfile.profileAllergens(allergies));
   const rows = [...t.factors, ...t.foods];
+  const suspects = D.allergyProfile.suspectSuggestions(allergies, t.foods);
+  const suspectHtml = suspects.length
+    ? `<ul class="allergy-cross__list gut-trig__suspects">${suspects
+        .map((x) => `<li><span>${esc(x.label)} <span class="muted small">· vielleicht eintragen?</span></span><span class="allergy-cross__btns"><button class="btn sm" data-act="al-suspect-add" data-label="${esc(x.label)}">Eintragen</button><button class="btn sm ghost" data-act="al-suspect-no" data-arg="${esc(x.key)}">Nein</button></span></li>`)
+        .join("")}</ul>`
+    : "";
   const pct = (n, of) => (of ? `${n} von ${of} (${Math.round((n / of) * 100)} %)` : "–");
   const body =
     t.complaintDays === 0 || rows.length === 0
@@ -372,7 +383,7 @@ function triggersCardHtml(days, entries, spice) {
       : `<ul class="plain-list gut-trig">${rows
           .map((r) => `<li class="${r.notable ? "is-notable" : ""}"><strong>${esc(r.label)}</strong><span class="muted small">danach Beschwerden: ${pct(r.withComplaints, r.withDays)} · ohne: ${pct(r.withoutComplaints, r.withoutDays)}</span></li>`)
           .join("")}</ul>`;
-  return `<section class="card" id="gut-triggers"><h3>Mögliche Auslöser</h3><p class="muted small">${t.days} Tage mit Eintrag · ${t.complaintDays} mit Beschwerden</p>${body}
+  return `<section class="card" id="gut-triggers"><h3>Mögliche Auslöser</h3><p class="muted small">${t.days} Tage mit Eintrag · ${t.complaintDays} mit Beschwerden</p>${body}${suspectHtml}
     <details class="info-more"><summary>ⓘ So wird verglichen</summary><p class="small">${esc(M().TRIGGER_METHOD)}</p></details></section>`;
 }
 

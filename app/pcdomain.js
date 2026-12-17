@@ -15,11 +15,11 @@ function parseIsoDate(value3) {
     throw new Error(`Ung\xFCltiges Datum: "${value3}" (erwartet JJJJ-MM-TT)`);
   }
   const year = Number(match[1]);
-  const month = Number(match[2]);
+  const month2 = Number(match[2]);
   const day2 = Number(match[3]);
-  const date = new Date(2e3, month - 1, day2);
-  date.setFullYear(year, month - 1, day2);
-  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day2) {
+  const date = new Date(2e3, month2 - 1, day2);
+  date.setFullYear(year, month2 - 1, day2);
+  if (date.getFullYear() !== year || date.getMonth() !== month2 - 1 || date.getDate() !== day2) {
     throw new Error(`Ung\xFCltiges Datum: "${value3}"`);
   }
   return date;
@@ -15972,12 +15972,12 @@ function afterTrainingComparison(loads, values) {
   for (const v of values) {
     (trained.has(shiftDays(v.date, -1)) ? after : notAfter).push(v.value);
   }
-  const avg3 = (xs) => xs.length > 0 ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+  const avg4 = (xs) => xs.length > 0 ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
   return {
     withCount: after.length,
     withoutCount: notAfter.length,
-    withMean: avg3(after),
-    withoutMean: avg3(notAfter)
+    withMean: avg4(after),
+    withoutMean: avg4(notAfter)
   };
 }
 var inRange = (date, from, to) => date >= from && date <= to;
@@ -17279,17 +17279,17 @@ var iso = (y, m, d) => `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0
 function parts(date) {
   return [Number(date.slice(0, 4)), Number(date.slice(5, 7)), Number(date.slice(8, 10))];
 }
-function daysInMonth(year, month) {
-  return new Date(Date.UTC(year, month, 0)).getUTCDate();
+function daysInMonth(year, month2) {
+  return new Date(Date.UTC(year, month2, 0)).getUTCDate();
 }
 function addDays2(date, days3) {
   const [y, m, d] = parts(date);
   const t = new Date(Date.UTC(y, m - 1, d + days3));
   return iso(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate());
 }
-function shiftMonth(month, n3) {
-  const y = Number(month.slice(0, 4));
-  const m = Number(month.slice(5, 7)) - 1 + n3;
+function shiftMonth(month2, n3) {
+  const y = Number(month2.slice(0, 4));
+  const m = Number(month2.slice(5, 7)) - 1 + n3;
   const year = y + Math.floor(m / 12);
   const mm = (m % 12 + 12) % 12;
   return `${String(year).padStart(4, "0")}-${String(mm + 1).padStart(2, "0")}`;
@@ -17308,8 +17308,8 @@ var MONTHS2 = [
   "November",
   "Dezember"
 ];
-function monthLabel(month) {
-  return `${MONTHS2[Number(month.slice(5, 7)) - 1] ?? ""} ${month.slice(0, 4)}`;
+function monthLabel(month2) {
+  return `${MONTHS2[Number(month2.slice(5, 7)) - 1] ?? ""} ${month2.slice(0, 4)}`;
 }
 function repeatDates(start, end, repeat) {
   if (end < start) return [];
@@ -17317,9 +17317,9 @@ function repeatDates(start, end, repeat) {
   if (repeat === "monthly") {
     const [y, m, d] = parts(start);
     for (let i = 0; out.length < MAX_DATES + 1; i++) {
-      const month = shiftMonth(iso(y, m, 1).slice(0, 7), i);
-      const yy = Number(month.slice(0, 4));
-      const mm = Number(month.slice(5, 7));
+      const month2 = shiftMonth(iso(y, m, 1).slice(0, 7), i);
+      const yy = Number(month2.slice(0, 4));
+      const mm = Number(month2.slice(5, 7));
       const date = iso(yy, mm, Math.min(d, daysInMonth(yy, mm)));
       if (date > end) break;
       out.push(date);
@@ -17335,9 +17335,9 @@ function repeatDates(start, end, repeat) {
 function defaultRepeatEnd(start, repeat) {
   const [y, m, d] = parts(start);
   const months = repeat === "daily" ? 1 : repeat === "weekly" ? 3 : 12;
-  const month = shiftMonth(iso(y, m, 1).slice(0, 7), months);
-  const yy = Number(month.slice(0, 4));
-  const mm = Number(month.slice(5, 7));
+  const month2 = shiftMonth(iso(y, m, 1).slice(0, 7), months);
+  const yy = Number(month2.slice(0, 4));
+  const mm = Number(month2.slice(5, 7));
   return addDays2(iso(yy, mm, Math.min(d, daysInMonth(yy, mm))), -1);
 }
 
@@ -17864,12 +17864,12 @@ function weeklyGoals(input) {
   const sleepGoal = own.sleepMin ?? data.goal?.sleepMin ?? null;
   const nights = data.sleep.filter((s) => inWeek2(s.date));
   if (sleepGoal) {
-    const avg3 = nights.length > 0 ? mean3(nights.map((s) => s.sleepMin)) : 0;
+    const avg4 = nights.length > 0 ? mean3(nights.map((s) => s.sleepMin)) : 0;
     out.push({
       key: "sleep",
       label: "Schlaf",
-      share: Math.min(1, avg3 / sleepGoal),
-      value: nights.length > 0 ? `\xD8 ${formatDuration(Math.round(avg3))}` : "noch keine Nacht",
+      share: Math.min(1, avg4 / sleepGoal),
+      value: nights.length > 0 ? `\xD8 ${formatDuration(Math.round(avg4))}` : "noch keine Nacht",
       note: `${own.sleepMin !== null ? "Eigenes Ziel" : "Ziel"} ${formatDuration(sleepGoal)} \xB7 ${nights.length} ${nights.length === 1 ? "Nacht" : "N\xE4chte"}`
     });
   }
@@ -18084,8 +18084,8 @@ function formatClock3(minutes5) {
   return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }
 function sd(values) {
-  const avg3 = mean3(values);
-  return Math.sqrt(mean3(values.map((v) => (v - avg3) ** 2)));
+  const avg4 = mean3(values);
+  return Math.sqrt(mean3(values.map((v) => (v - avg4) ** 2)));
 }
 function sleepRegularity(sleep2, today, days3 = 14) {
   const from = shiftDays(today, -(days3 - 1));
@@ -18161,13 +18161,13 @@ function extrasCheck(extras) {
   const days3 = extras.filter((d) => d.items > 0);
   if (days3.length < MIN_EXTRA_DAYS) return { days: days3.length, checks: [] };
   const items = days3.reduce((a2, d) => a2 + d.items, 0);
-  const avg3 = (f) => mean3(days3.map(f));
-  const kcal3 = avg3((d) => d.energyKcal);
+  const avg4 = (f) => mean3(days3.map(f));
+  const kcal3 = avg4((d) => d.energyKcal);
   const share2 = (missing) => days3.reduce((a2, d) => a2 + missing(d), 0) / items;
-  const fiber = avg3((d) => d.fiberG);
-  const salt = avg3((d) => d.saltG);
-  const sugarPct = kcal3 > 0 ? avg3((d) => d.sugarG) * 4 / kcal3 * 100 : 0;
-  const satPct = kcal3 > 0 ? avg3((d) => d.saturatedFatG) * 9 / kcal3 * 100 : 0;
+  const fiber = avg4((d) => d.fiberG);
+  const salt = avg4((d) => d.saltG);
+  const sugarPct = kcal3 > 0 ? avg4((d) => d.sugarG) * 4 / kcal3 * 100 : 0;
+  const satPct = kcal3 > 0 ? avg4((d) => d.saturatedFatG) * 9 / kcal3 * 100 : 0;
   return {
     days: days3.length,
     checks: [
@@ -18184,7 +18184,7 @@ function extrasCheck(extras) {
         label: "Zucker",
         level: sugarPct <= 10 ? "good" : sugarPct <= 15 ? "caution" : "low",
         value: `\xD8 ${formatNumber(
-          avg3((d) => d.sugarG),
+          avg4((d) => d.sugarG),
           0
         )} g \xB7 ${formatNumber(sugarPct, 0)} % der Energie`,
         reference: "unter 10 % der Energie (WHO, freie Zucker)",
@@ -18195,7 +18195,7 @@ function extrasCheck(extras) {
         label: "Ges\xE4ttigte Fetts\xE4uren",
         level: satPct <= 10 ? "good" : satPct <= 13 ? "caution" : "low",
         value: `\xD8 ${formatNumber(
-          avg3((d) => d.saturatedFatG),
+          avg4((d) => d.saturatedFatG),
           0
         )} g \xB7 ${formatNumber(satPct, 0)} % der Energie`,
         reference: "unter 10 % der Energie (WHO)",
@@ -18315,8 +18315,8 @@ function bedMinute(s) {
 }
 function spread(values) {
   if (values.length < 3) return null;
-  const avg3 = values.reduce((a2, b) => a2 + b, 0) / values.length;
-  const variance = values.reduce((a2, b) => a2 + (b - avg3) ** 2, 0) / (values.length - 1);
+  const avg4 = values.reduce((a2, b) => a2 + b, 0) / values.length;
+  const variance = values.reduce((a2, b) => a2 + (b - avg4) ** 2, 0) / (values.length - 1);
   return Math.sqrt(variance);
 }
 
@@ -18350,10 +18350,10 @@ function phaseAverage(sleep2) {
     (s) => s.deepS != null && s.lightS != null && s.remS != null
   );
   if (nights.length === 0) return null;
-  const avg3 = (pick3) => nights.reduce((a2, s) => a2 + pick3(s), 0) / nights.length;
-  const deep = avg3((s) => sec(s.deepS));
-  const light = avg3((s) => sec(s.lightS));
-  const rem = avg3((s) => sec(s.remS));
+  const avg4 = (pick3) => nights.reduce((a2, s) => a2 + pick3(s), 0) / nights.length;
+  const deep = avg4((s) => sec(s.deepS));
+  const light = avg4((s) => sec(s.lightS));
+  const rem = avg4((s) => sec(s.remS));
   const total = deep + light + rem;
   if (total <= 0) return null;
   const pct3 = (x) => Math.round(x / total * 1e3) / 10;
@@ -18362,7 +18362,7 @@ function phaseAverage(sleep2) {
     deepMin: Math.round(deep),
     lightMin: Math.round(light),
     remMin: Math.round(rem),
-    wakeMin: Math.round(avg3((s) => sec(s.interruptionS))),
+    wakeMin: Math.round(avg4((s) => sec(s.interruptionS))),
     deepPct: pct3(deep),
     lightPct: pct3(light),
     remPct: pct3(rem)
@@ -19802,14 +19802,14 @@ function parseCycleProfile(raw) {
   try {
     const p = JSON.parse(raw);
     const num15 = (v, min2, max) => typeof v === "number" && Number.isFinite(v) && v >= min2 && v <= max ? Math.round(v) : null;
-    const str6 = (v) => typeof v === "string" ? v : "";
+    const str7 = (v) => typeof v === "string" ? v : "";
     const date = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "";
     return {
       show: p.show === "on" || p.show === "off" ? p.show : "auto",
-      lifeStage: str6(p.lifeStage) in LIFE_STAGE_LABELS ? p.lifeStage : "",
-      contraception: str6(p.contraception) in CONTRACEPTION_LABELS ? p.contraception : "",
+      lifeStage: str7(p.lifeStage) in LIFE_STAGE_LABELS ? p.lifeStage : "",
+      contraception: str7(p.contraception) in CONTRACEPTION_LABELS ? p.contraception : "",
       packStart: date(p.packStart),
-      scheme: str6(p.scheme) in SCHEME_LABELS ? p.scheme : "",
+      scheme: str7(p.scheme) in SCHEME_LABELS ? p.scheme : "",
       lastChange: date(p.lastChange),
       changeDue: date(p.changeDue),
       diagnoses: Array.isArray(p.diagnoses) ? p.diagnoses.filter((d) => DIAGNOSES.some((x) => x.key === d)) : [],
@@ -23772,6 +23772,820 @@ function glucoseStats(readings) {
   };
 }
 
+// src/domain/allergyProfile.ts
+var allergyProfile_exports = {};
+__export(allergyProfile_exports, {
+  ALLERGIES_SETTING: () => ALLERGIES_SETTING,
+  GROUP_LABELS: () => GROUP_LABELS2,
+  KIND_LABELS: () => KIND_LABELS,
+  MED_WARN_DAYS: () => MED_WARN_DAYS,
+  MONTHS: () => MONTHS3,
+  POLLEN_MIN_DAYS: () => POLLEN_MIN_DAYS,
+  POLLEN_SEASON: () => POLLEN_SEASON,
+  PROOF_LABELS: () => PROOF_LABELS,
+  SEVERITY_LABELS: () => SEVERITY_LABELS,
+  TRIGGERS: () => TRIGGERS,
+  allergyEntryErrors: () => allergyEntryErrors,
+  allergyTodos: () => allergyTodos,
+  avoidSummary: () => avoidSummary,
+  crossSuggestions: () => crossSuggestions,
+  dismissSuggestion: () => dismissSuggestion,
+  emergencyOrder: () => emergencyOrder,
+  emptyAllergyEntry: () => emptyAllergyEntry,
+  emptyAllergyState: () => emptyAllergyState,
+  entryFood: () => entryFood,
+  entryFromSuggestion: () => entryFromSuggestion,
+  entryLabel: () => entryLabel,
+  formatDe: () => formatDe,
+  gutAvoid: () => gutAvoid,
+  igeAnalytes: () => igeAnalytes,
+  latestLab: () => latestLab,
+  parseAllergyState: () => parseAllergyState,
+  pollenCompare: () => pollenCompare,
+  pollenMonths: () => pollenMonths,
+  profileAllergens: () => profileAllergens,
+  removeAllergy: () => removeAllergy,
+  serializeAllergyState: () => serializeAllergyState,
+  supplementAllergens: () => supplementAllergens,
+  suspectSuggestions: () => suspectSuggestions,
+  triggerDef: () => triggerDef,
+  upsertAllergy: () => upsertAllergy
+});
+
+// src/domain/allergy.ts
+var allergy_exports = {};
+__export(allergy_exports, {
+  ALLERGEN_FOOD: () => ALLERGEN_FOOD,
+  activeAllergens: () => activeAllergens,
+  allergyHits: () => allergyHits,
+  mergeAllergens: () => mergeAllergens
+});
+var ALLERGENS = [
+  { key: "peanut", label: "Erdnuss", test: /erdnuss|peanut/, food: /erdnuss|peanut/ },
+  {
+    key: "nut",
+    label: "Schalenfr\xFCchte",
+    test: /haselnuss|walnuss|mandel|cashew|pistazie|pekan|paranuss|macadamia|schalenfr/,
+    food: /haselnuss|walnuss|mandel|cashew|pistazie|pekan|paranuss|macadamia|nougat|marzipan|nutella/
+  },
+  {
+    key: "milk",
+    label: "Milch",
+    test: /kuhmilch|milcheiweiß|milcheiweiss|casein|kasein|\bmilch|laktoglobulin|lactoglobulin/,
+    food: /milch|käse|kaese|joghurt|quark|sahne|butter|molke|whey|casein|skyr|kefir|mozzarella|parmesan/
+  },
+  {
+    key: "egg",
+    label: "Ei",
+    test: /hühnerei|huehnerei|eiweiß|eigelb|ovalbumin|\bei\b/,
+    food: /\bei\b|eier|eiweiß|eigelb|mayonnaise|omelett/
+  },
+  {
+    key: "gluten",
+    label: "Gluten",
+    test: /weizen|gluten|roggen|gerste|dinkel|gliadin/,
+    food: /weizen|gluten|roggen|gerste|dinkel|grünkern|brot|brötchen|nudel|pasta|couscous|bulgur|seitan/
+  },
+  { key: "soy", label: "Soja", test: /soja|soy/, food: /soja|soy|tofu|tempeh|edamame|miso/ },
+  {
+    key: "fish",
+    label: "Fisch",
+    test: /(?<![a-zäöüß])fisch|kabeljau|dorsch|lachs|thunfisch|parvalbumin/,
+    food: /fisch|lachs|thunfisch|kabeljau|hering|makrele|forelle|sardine|seelachs|sardelle/
+  },
+  {
+    key: "crustacean",
+    label: "Krebstiere",
+    test: /krebstier|garnele|shrimp|krabbe|hummer|tropomyosin/,
+    food: /garnele|shrimp|krabbe|hummer|languste|scampi|krebs/
+  },
+  {
+    key: "mollusc",
+    label: "Weichtiere",
+    test: /weichtier|muschel|tintenfisch|schnecke/,
+    food: /muschel|tintenfisch|calamar|oktopus|schnecke/
+  },
+  { key: "celery", label: "Sellerie", test: /sellerie/, food: /sellerie/ },
+  { key: "mustard", label: "Senf", test: /senf/, food: /senf/ },
+  { key: "sesame", label: "Sesam", test: /sesam/, food: /sesam|tahin/ },
+  { key: "lupin", label: "Lupine", test: /lupine/, food: /lupine/ },
+  { key: "kiwi", label: "Kiwi", test: /kiwi/, food: /kiwi/ },
+  { key: "apple", label: "Apfel", test: /apfel|mal d 1/, food: /apfel|äpfel/ }
+];
+var ALLERGEN_FOOD = Object.fromEntries(
+  ALLERGENS.map((a2) => [a2.key, a2.food])
+);
+function mergeAllergens(...lists) {
+  const out = /* @__PURE__ */ new Map();
+  for (const list4 of lists)
+    for (const a2 of list4) if (!out.has(a2.label.toLowerCase())) out.set(a2.label.toLowerCase(), a2);
+  return [...out.values()];
+}
+var NEGATIVE = /negativ|nicht nachweisbar|keine|klasse 0|kl\. ?0|unauffällig|< ?0[,.]35/;
+function activeAllergens(records) {
+  const out = /* @__PURE__ */ new Map();
+  for (const r2 of records) {
+    if (r2.category !== "allergy") continue;
+    for (const part of `${r2.name}
+${r2.value}`.toLowerCase().split(/[\n,;]+/)) {
+      if (NEGATIVE.test(part)) continue;
+      for (const a2 of ALLERGENS)
+        if (a2.test.test(part) && !out.has(a2.key))
+          out.set(a2.key, { key: a2.key, label: a2.label, food: a2.food });
+    }
+  }
+  return [...out.values()];
+}
+function allergyHits(text3, allergens) {
+  if (!allergens.length) return [];
+  const t = text3.toLowerCase();
+  return allergens.filter((a2) => a2.food.test(t) && !a2.except?.test(t)).map((a2) => a2.label);
+}
+
+// src/domain/allergyProfile.ts
+var ALLERGIES_SETTING = "ui.allergies";
+var KIND_LABELS = {
+  allergy: "Allergie",
+  intolerance: "Unvertr\xE4glichkeit"
+};
+var SEVERITY_LABELS = {
+  mild: "leicht",
+  moderate: "mittel",
+  severe: "schwer",
+  anaphylaxis: "Anaphylaxie"
+};
+var PROOF_LABELS = {
+  doctor: "\xE4rztlich best\xE4tigt",
+  prick: "Pricktest",
+  ige: "IgE im Blut",
+  h2: "H2-Atemtest",
+  suspected: "vermutet"
+};
+var GROUP_LABELS2 = {
+  eu: "14 Hauptallergene (EU)",
+  intolerance: "Unvertr\xE4glichkeiten",
+  env: "Umwelt",
+  drug: "Medikamente und Kontakt",
+  other: "Weitere"
+};
+var T = (d) => d;
+var TRIGGERS = [
+  T({
+    key: "gluten",
+    label: "Glutenhaltiges Getreide",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.gluten,
+    except: /glutenfrei|gluten-free|ohne gluten/,
+    chips: ["Weizen", "Roggen", "Gerste", "Dinkel", "Brot und Nudeln aus Weizen"],
+    allowed: ["Reis", "Hirse", "Buchweizen", "Quinoa", "Mais"],
+    sorts: ["Weizen", "Roggen", "Gerste", "Dinkel", "Hafer"]
+  }),
+  T({
+    key: "crustacean",
+    label: "Krebstiere",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.crustacean,
+    chips: ["Garnelen", "Krabben", "Hummer", "Scampi"]
+  }),
+  T({
+    key: "egg",
+    label: "Ei",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.egg,
+    chips: ["Eier", "Mayonnaise", "Eiernudeln"]
+  }),
+  T({
+    key: "fish",
+    label: "Fisch",
+    group: "eu",
+    kind: "allergy",
+    food: /fisch|lachs|thunfisch|kabeljau|hering|makrele|forelle|sardine|seelachs|sardelle|omega-3 aus fisch/,
+    chips: ["Fisch", "Fisch\xF6l", "Worcestersauce"],
+    sorts: ["Lachs", "Thunfisch", "Kabeljau", "Hering", "Makrele", "Forelle", "Sardine"]
+  }),
+  T({
+    key: "peanut",
+    label: "Erdnuss",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.peanut,
+    chips: ["Erdn\xFCsse", "Erdnussbutter", "Erdnuss\xF6l"]
+  }),
+  T({
+    key: "soy",
+    label: "Soja",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.soy,
+    chips: ["Soja", "Tofu", "Tempeh", "Edamame", "Sojasauce"]
+  }),
+  T({
+    key: "milk",
+    label: "Milch (Milcheiwei\xDF)",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.milk,
+    except: /kakaobutter|erdnussbutter|mandelmilch|hafermilch|sojamilch|kokosmilch|reismilch|pflanzlich|vegan/,
+    chips: ["Milch", "K\xE4se", "Joghurt", "Quark", "Sahne", "Butter", "Molke"],
+    allowed: ["Haferdrink", "Mandeldrink", "pflanzlicher Joghurt mit Kulturen"]
+  }),
+  T({
+    key: "nut",
+    label: "Schalenfr\xFCchte (N\xFCsse)",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.nut,
+    chips: ["alle N\xFCsse", "Nougat", "Marzipan"],
+    sorts: [
+      "Mandel",
+      "Haselnuss",
+      "Walnuss",
+      "Cashew",
+      "Pekannuss",
+      "Paranuss",
+      "Pistazie",
+      "Macadamia"
+    ],
+    note: "Nur eine Sorte? Dann \u201Enur diese Sorte\u201C w\xE4hlen \u2013 die Vorschl\xE4ge nehmen andere N\xFCsse."
+  }),
+  T({
+    key: "celery",
+    label: "Sellerie",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.celery,
+    chips: ["Sellerie", "Gem\xFCsebr\xFChe mit Sellerie"]
+  }),
+  T({
+    key: "mustard",
+    label: "Senf",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.mustard,
+    chips: ["Senf", "Senfsaat"]
+  }),
+  T({
+    key: "sesame",
+    label: "Sesam",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.sesame,
+    chips: ["Sesam", "Tahin", "Hummus"]
+  }),
+  T({
+    key: "sulphite",
+    label: "Sulfite (Schwefeldioxid)",
+    group: "eu",
+    kind: "intolerance",
+    food: /sulfit|schwefel|e ?22[0-8]\b|wein|sekt|trockenobst|getrocknete/,
+    chips: ["Wein", "Trockenobst (geschwefelt)", "E 220\u2013228"],
+    allowed: ["ungeschwefeltes Trockenobst"]
+  }),
+  T({
+    key: "lupin",
+    label: "Lupine",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.lupin,
+    chips: ["Lupinenmehl", "Lupinenprotein"]
+  }),
+  T({
+    key: "mollusc",
+    label: "Weichtiere",
+    group: "eu",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.mollusc,
+    chips: ["Muscheln", "Tintenfisch", "Schnecken"]
+  }),
+  T({
+    key: "lactose",
+    label: "Laktose",
+    group: "intolerance",
+    kind: "intolerance",
+    food: /\bmilch|vollmilch|sahne|quark|joghurt|frischkäse|mozzarella|ricotta|molke|kondensmilch|laktose|lactose|pudding|milchreis/,
+    except: /laktosefrei|lactosefrei|lactose-free|ohne laktose|hartkäse|parmesan|emmentaler|bergkäse|kefir/,
+    chips: ["Milch", "Sahne", "Quark", "Joghurt", "Frischk\xE4se", "Molke"],
+    allowed: [
+      "Kefir",
+      "Hartk\xE4se (Parmesan, Emmentaler)",
+      "laktosefreie Milch",
+      "pflanzliche Fermente"
+    ]
+  }),
+  T({
+    key: "fructose",
+    label: "Fruktose",
+    group: "intolerance",
+    kind: "intolerance",
+    food: /apfel|äpfel|birne|mango|honig|agave|trockenobst|dattel|rosine|feige|fruchtsaft|wassermelone/,
+    chips: ["Apfel", "Birne", "Mango", "Honig", "Agavendicksaft", "Trockenobst", "Fruchtsaft"],
+    allowed: ["Beeren", "Zitrusfr\xFCchte", "Kiwi", "Haferflocken", "Leinsamen"]
+  }),
+  T({
+    key: "histamine",
+    label: "Histamin",
+    group: "intolerance",
+    kind: "intolerance",
+    food: /sauerkraut|kimchi|kombucha|kefir|lebenden kulturen|miso|tempeh|rotwein|sekt|salami|rohschinken|parmesan|gereift|thunfisch|makrele|sardine|sardelle|tomate|spinat|aubergine|avocado|essig|sojasauce|hefeextrakt/,
+    chips: [
+      "Sauerkraut und Fermentiertes",
+      "Rotwein",
+      "Salami",
+      "gereifter K\xE4se",
+      "Thunfisch",
+      "Tomate",
+      "Spinat"
+    ],
+    allowed: ["frisches Fleisch und Fisch", "junger K\xE4se", "Reis", "Kartoffeln", "frisches Gem\xFCse"],
+    note: "Keine fermentierten Tipps im Mikrobiom \u2013 daf\xFCr Pr\xE4biotika wie Haferflocken oder Chicor\xE9e."
+  }),
+  T({
+    key: "coeliac",
+    label: "Gluten / Z\xF6liakie",
+    group: "intolerance",
+    kind: "intolerance",
+    food: ALLERGEN_FOOD.gluten,
+    except: /glutenfrei|gluten-free|ohne gluten/,
+    chips: ["Weizen", "Roggen", "Gerste", "Dinkel", "Gr\xFCnkern"],
+    allowed: ["Reis", "Hirse", "Buchweizen", "Quinoa", "Mais", "glutenfreier Hafer"]
+  }),
+  T({
+    key: "sorbitol",
+    label: "Sorbit",
+    group: "intolerance",
+    kind: "intolerance",
+    food: /sorbit|e ?420\b|pflaume|zwetschge|birne|kirsche|aprikose|pfirsich|kaugummi|zuckerfrei/,
+    chips: ["Pflaumen", "Birnen", "Kirschen", "Aprikosen", "zuckerfreie S\xFC\xDFwaren"],
+    allowed: ["Beeren", "Zitrusfr\xFCchte", "Banane"]
+  }),
+  T({
+    key: "pollen",
+    label: "Pollen",
+    group: "env",
+    kind: "allergy",
+    chips: [],
+    sorts: ["Birke", "Erle", "Hasel", "Esche", "Gr\xE4ser", "Roggen", "Beifu\xDF", "Ambrosia", "Olive"],
+    note: "Kreuzallergien mit Lebensmitteln schl\xE4gt JSP OS vor; die Pollenzeit vergleicht Erholung und Schlaf."
+  }),
+  T({
+    key: "mites",
+    label: "Hausstaubmilben",
+    group: "env",
+    kind: "allergy",
+    chips: []
+  }),
+  T({
+    key: "animals",
+    label: "Tierhaare",
+    group: "env",
+    kind: "allergy",
+    chips: [],
+    sorts: ["Katze", "Hund", "Pferd", "Meerschweinchen"]
+  }),
+  T({
+    key: "drug",
+    label: "Medikament",
+    group: "drug",
+    kind: "allergy",
+    chips: [],
+    free: "Wirkstoff, z. B. Penicillin",
+    note: "Erscheint als Warnung bei Supplements und Einnahmen mit diesem Wirkstoff."
+  }),
+  T({
+    key: "nickel",
+    label: "Nickel",
+    group: "drug",
+    kind: "allergy",
+    chips: [],
+    note: "Kontaktallergie; nickelreiche Lebensmittel (Kakao, N\xFCsse, H\xFClsenfr\xFCchte) nur bei \xE4rztlichem Rat meiden."
+  }),
+  T({ key: "latex", label: "Latex", group: "drug", kind: "allergy", chips: [] }),
+  T({
+    key: "kiwi",
+    label: "Kiwi",
+    group: "other",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.kiwi,
+    chips: ["Kiwi"]
+  }),
+  T({
+    key: "apple",
+    label: "Apfel (roh)",
+    group: "other",
+    kind: "allergy",
+    food: ALLERGEN_FOOD.apple,
+    except: /apfelmus|gekocht|gebacken|apfelessig/,
+    chips: ["roher Apfel"],
+    allowed: ["gekochter Apfel, Apfelmus"]
+  }),
+  T({
+    key: "custom",
+    label: "Anderes (frei)",
+    group: "other",
+    kind: "allergy",
+    chips: [],
+    free: "Ausl\xF6ser, z. B. Karotte"
+  })
+];
+var BY_KEY = new Map(TRIGGERS.map((t) => [t.key, t]));
+var triggerDef = (key) => BY_KEY.get(key) ?? BY_KEY.get("custom");
+var POLLEN_SEASON = {
+  Hasel: [1, 3],
+  Erle: [2, 4],
+  Birke: [3, 5],
+  Esche: [3, 5],
+  Gr\u00E4ser: [5, 8],
+  Roggen: [5, 7],
+  Olive: [5, 6],
+  Beifu\u00DF: [7, 9],
+  Ambrosia: [8, 10]
+};
+var emptyAllergyState = () => ({ entries: [], dismissed: [] });
+function emptyAllergyEntry(id6, trigger = "nut") {
+  const def = triggerDef(trigger);
+  return {
+    id: id6,
+    trigger: def.key,
+    item: "",
+    scope: def.free ? "item" : "group",
+    kind: def.kind,
+    severity: "moderate",
+    proof: "doctor",
+    finding: "",
+    lifetimeId: "",
+    labAnalyteId: "",
+    tolerated: "",
+    since: "",
+    med: "",
+    medExpiry: "",
+    hypoNext: "",
+    seasonFrom: 0,
+    seasonTo: 0
+  };
+}
+var ISO3 = /^\d{4}-\d{2}-\d{2}$/;
+var str2 = (v, max = 300) => typeof v === "string" ? v.trim().slice(0, max) : "";
+var oneOf = (v, keys, d) => typeof v === "string" && v in keys ? v : d;
+var month = (v) => typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= 12 ? v : 0;
+function parseAllergyState(raw) {
+  const out = emptyAllergyState();
+  if (!raw) return out;
+  let v;
+  try {
+    v = JSON.parse(raw);
+  } catch {
+    return out;
+  }
+  if (!v || typeof v !== "object") return out;
+  const o = v;
+  const seen = /* @__PURE__ */ new Set();
+  for (const e of Array.isArray(o.entries) ? o.entries : []) {
+    if (!e || typeof e !== "object") continue;
+    const r2 = e;
+    const id6 = str2(r2.id, 64);
+    if (!id6 || seen.has(id6) || typeof r2.trigger !== "string" || !BY_KEY.has(r2.trigger)) continue;
+    seen.add(id6);
+    const def = triggerDef(r2.trigger);
+    const item2 = str2(r2.item, 80);
+    out.entries.push({
+      id: id6,
+      trigger: def.key,
+      item: item2,
+      scope: r2.scope === "item" && item2 ? "item" : "group",
+      kind: oneOf(r2.kind, KIND_LABELS, def.kind),
+      severity: oneOf(r2.severity, SEVERITY_LABELS, "moderate"),
+      proof: oneOf(r2.proof, PROOF_LABELS, "suspected"),
+      finding: str2(r2.finding, 1e3),
+      lifetimeId: str2(r2.lifetimeId, 64),
+      labAnalyteId: str2(r2.labAnalyteId, 64),
+      tolerated: str2(r2.tolerated, 120),
+      since: str2(r2.since, 10),
+      med: str2(r2.med, 120),
+      medExpiry: ISO3.test(str2(r2.medExpiry)) ? str2(r2.medExpiry) : "",
+      hypoNext: ISO3.test(str2(r2.hypoNext)) ? str2(r2.hypoNext) : "",
+      seasonFrom: month(r2.seasonFrom),
+      seasonTo: month(r2.seasonTo)
+    });
+  }
+  if (Array.isArray(o.dismissed))
+    out.dismissed = [...new Set(o.dismissed.filter((d) => typeof d === "string"))].map((d) => d.slice(0, 120)).slice(-200);
+  return out;
+}
+var serializeAllergyState = (s) => JSON.stringify({ entries: s.entries, dismissed: s.dismissed });
+function allergyEntryErrors(e) {
+  const err = {};
+  const def = triggerDef(e.trigger);
+  if ((def.free || e.scope === "item") && !e.item.trim())
+    err.item = def.free ? `Bitte angeben: ${def.free}.` : "Bitte die Sorte w\xE4hlen.";
+  if (e.medExpiry && !ISO3.test(e.medExpiry)) err.medExpiry = "Datum als TT.MM.JJJJ.";
+  if (e.hypoNext && !ISO3.test(e.hypoNext)) err.hypoNext = "Datum als TT.MM.JJJJ.";
+  if (e.seasonFrom === 0 !== (e.seasonTo === 0))
+    err.seasonFrom = "Bitte beide Monate w\xE4hlen oder keinen.";
+  return err;
+}
+function upsertAllergy(s, e) {
+  const i = s.entries.findIndex((x) => x.id === e.id);
+  const entries = [...s.entries];
+  if (i >= 0) entries[i] = e;
+  else entries.push(e);
+  return { ...s, entries };
+}
+var removeAllergy = (s, id6) => ({
+  ...s,
+  entries: s.entries.filter((e) => e.id !== id6)
+});
+var dismissSuggestion = (s, key) => ({
+  ...s,
+  dismissed: [.../* @__PURE__ */ new Set([...s.dismissed, key])]
+});
+function entryLabel(e) {
+  const def = triggerDef(e.trigger);
+  if (def.free) return e.item || def.label;
+  if (e.scope !== "item" || !e.item) return def.label;
+  if (def.group === "env") return `${def.label}: ${e.item}`;
+  return e.item;
+}
+function itemPattern(item2) {
+  const t = item2.toLowerCase().trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (t.length < 3) return null;
+  const stem2 = t.replace(/nuss$/, "n[u\xFC]ss").replace(/^apfel/, "[a\xE4]pfel").replace(/e$/, "");
+  return new RegExp(stem2);
+}
+function entryFood(e) {
+  const def = triggerDef(e.trigger);
+  if (def.group === "env" || def.key === "drug" || def.key === "nickel" || def.key === "latex")
+    return null;
+  if (def.key === "custom") return itemPattern(e.item);
+  if (e.scope === "item" && e.item) return itemPattern(e.item);
+  return def.food ?? null;
+}
+function profileAllergens(s) {
+  return s.entries.flatMap((e) => {
+    const food = entryFood(e);
+    if (!food) return [];
+    const def = triggerDef(e.trigger);
+    return [{ key: `profile:${e.id}`, label: entryLabel(e), food, except: def.except }];
+  });
+}
+function supplementAllergens(s) {
+  const drugs = s.entries.flatMap((e) => {
+    if (e.trigger !== "drug") return [];
+    const food = itemPattern(e.item);
+    return food ? [{ key: `profile:${e.id}`, label: entryLabel(e), food }] : [];
+  });
+  return [...profileAllergens(s), ...drugs];
+}
+var BIRCH = [
+  ["Apfel (roh)", "apple", ""],
+  ["Haselnuss", "nut", "Haselnuss"],
+  ["Karotte (roh)", "custom", "Karotte"],
+  ["Sellerie", "celery", ""],
+  ["Kiwi", "kiwi", ""],
+  ["Pfirsich", "custom", "Pfirsich"],
+  ["Kirsche", "custom", "Kirsche"],
+  ["Mandel", "nut", "Mandel"]
+];
+var MUGWORT = [
+  ["Sellerie", "celery", ""],
+  ["Karotte (roh)", "custom", "Karotte"],
+  ["Senf", "mustard", ""],
+  ["Fenchel", "custom", "Fenchel"],
+  ["Petersilie", "custom", "Petersilie"]
+];
+var CROSS = {
+  "pollen:Birke": BIRCH,
+  "pollen:Erle": BIRCH,
+  "pollen:Hasel": BIRCH,
+  "pollen:Beifu\xDF": MUGWORT,
+  "pollen:Ambrosia": [
+    ["Melone", "custom", "Melone"],
+    ["Banane", "custom", "Banane"]
+  ],
+  "pollen:Gr\xE4ser": [
+    ["Tomate", "custom", "Tomate"],
+    ["Erdnuss", "peanut", ""]
+  ],
+  latex: [
+    ["Banane", "custom", "Banane"],
+    ["Avocado", "custom", "Avocado"],
+    ["Kiwi", "kiwi", ""],
+    ["Esskastanie", "custom", "Esskastanie"]
+  ],
+  mites: [
+    ["Krebstiere", "crustacean", ""],
+    ["Weichtiere", "mollusc", ""]
+  ],
+  peanut: [
+    ["Lupine", "lupin", ""],
+    ["Soja", "soy", ""]
+  ],
+  milk: [["Ziegen- und Schafsmilch", "custom", "Ziegenmilch"]]
+};
+function covered(s, trigger, item2) {
+  return s.entries.some((e) => {
+    if (e.trigger !== trigger) return false;
+    if (e.scope === "group" && !triggerDef(trigger).free) return true;
+    return !item2 || e.item.toLowerCase() === item2.toLowerCase();
+  });
+}
+function crossSuggestions(s) {
+  const out = /* @__PURE__ */ new Map();
+  for (const e of s.entries) {
+    const list4 = CROSS[`${e.trigger}:${e.item}`] ?? (e.trigger === "pollen" && e.scope === "group" ? BIRCH : CROSS[e.trigger]) ?? [];
+    for (const [label, trigger, item2] of list4) {
+      const key = `cross:${trigger}:${item2.toLowerCase()}`;
+      if (out.has(key) || s.dismissed.includes(key) || covered(s, trigger, item2)) continue;
+      out.set(key, {
+        key,
+        label,
+        because: entryLabel(e),
+        trigger,
+        item: item2,
+        scope: item2 ? "item" : "group"
+      });
+    }
+  }
+  return [...out.values()];
+}
+function entryFromSuggestion(id6, sug, kind) {
+  const e = emptyAllergyEntry(id6, sug.trigger);
+  return {
+    ...e,
+    item: sug.item,
+    scope: sug.scope,
+    kind: kind ?? e.kind,
+    severity: "mild",
+    proof: "suspected"
+  };
+}
+function avoidSummary(s) {
+  const avoid = [];
+  const other = [];
+  const allowed2 = /* @__PURE__ */ new Set();
+  for (const e of s.entries) {
+    const def = triggerDef(e.trigger);
+    const base = {
+      entryId: e.id,
+      severity: e.severity,
+      kind: e.kind,
+      suspected: e.proof === "suspected"
+    };
+    if (!entryFood(e)) {
+      other.push({ ...base, label: entryLabel(e) });
+      continue;
+    }
+    const labels2 = e.scope === "item" || def.free ? [entryLabel(e)] : def.chips;
+    for (const label of labels2.length ? labels2 : [entryLabel(e)])
+      if (!avoid.some((a2) => a2.label === label)) avoid.push({ ...base, label });
+    if (e.scope !== "item") for (const a2 of def.allowed ?? []) allowed2.add(a2);
+  }
+  const blocked = gutAvoid(s);
+  return {
+    avoid,
+    allowed: [...allowed2].filter((a2) => !blocked?.blocks(a2)),
+    other
+  };
+}
+var TIP_SWAPS = {
+  Kefir: [
+    "pflanzlicher Joghurt mit lebenden Kulturen",
+    "Sauerkraut",
+    "Haferflocken",
+    "Chicor\xE9e (Inulin)"
+  ],
+  Sauerkraut: ["Kimchi", "pflanzlicher Joghurt mit lebenden Kulturen", "Chicor\xE9e (Inulin)"],
+  "Kakao (\u2265 85 %)": ["Beeren", "gr\xFCner Tee"],
+  Haferflocken: ["glutenfreie Haferflocken", "Leinsamen", "Chicor\xE9e (Inulin)"]
+};
+function gutAvoid(s) {
+  const list4 = profileAllergens(s);
+  const coeliac = s.entries.some((e) => e.trigger === "coeliac");
+  if (!list4.length && !coeliac) return null;
+  const blocks = (text3) => {
+    const t = text3.toLowerCase();
+    if (coeliac && /hafer/.test(t) && !/glutenfrei/.test(t)) return true;
+    return list4.some((a2) => a2.food.test(t) && !a2.except?.test(t));
+  };
+  return {
+    blocks,
+    swap: (tip2) => {
+      if (!blocks(tip2)) return tip2;
+      return (TIP_SWAPS[tip2] ?? []).find((alt) => !blocks(alt)) ?? null;
+    }
+  };
+}
+var MED_WARN_DAYS = 30;
+var dayDiff = (a2, b) => Math.round((Date.parse(`${a2}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / 864e5);
+var de4 = (iso4) => `${iso4.slice(8, 10)}.${iso4.slice(5, 7)}.${iso4.slice(0, 4)}`;
+function allergyTodos(s, date) {
+  const out = [];
+  for (const e of s.entries) {
+    if (e.med && e.medExpiry) {
+      const left = dayDiff(e.medExpiry, date);
+      if (left <= MED_WARN_DAYS)
+        out.push({
+          key: `med:${e.id}`,
+          title: `Notfallmedikament erneuern: ${e.med}`,
+          detail: left < 0 ? `abgelaufen seit ${de4(e.medExpiry)}` : left === 0 ? "l\xE4uft heute ab" : `l\xE4uft am ${de4(e.medExpiry)} ab`,
+          entryId: e.id
+        });
+    }
+    if (e.hypoNext) {
+      const left = dayDiff(e.hypoNext, date);
+      if (left === 0 || left === 1)
+        out.push({
+          key: `hypo:${e.id}`,
+          title: `Hyposensibilisierung ${entryLabel(e)}`,
+          detail: left === 0 ? "Termin heute" : `Termin morgen (${de4(e.hypoNext)})`,
+          entryId: e.id
+        });
+    }
+  }
+  return out;
+}
+var POLLEN_MIN_DAYS = 5;
+function pollenMonths(e) {
+  if (e.trigger !== "pollen") return null;
+  if (e.seasonFrom && e.seasonTo) return [e.seasonFrom, e.seasonTo];
+  return POLLEN_SEASON[e.item] ?? null;
+}
+var inMonths = (date, [from, to]) => {
+  const m = Number(date.slice(5, 7));
+  return from <= to ? m >= from && m <= to : m >= from || m <= to;
+};
+var avg = (xs) => xs.length >= POLLEN_MIN_DAYS ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+function pollenCompare(s, hrv2, sleepMin, today) {
+  const from = new Date(Date.parse(`${today}T00:00:00Z`) - 364 * 864e5).toISOString().slice(0, 10);
+  const recent = (xs) => xs.filter((x) => x.date >= from && x.date <= today);
+  const h = recent(hrv2);
+  const sl = recent(sleepMin);
+  return s.entries.flatMap((e) => {
+    const months = pollenMonths(e);
+    if (!months) return [];
+    const hin = h.filter((x) => inMonths(x.date, months)).map((x) => x.value);
+    const hout = h.filter((x) => !inMonths(x.date, months)).map((x) => x.value);
+    const sin = sl.filter((x) => inMonths(x.date, months)).map((x) => x.value / 60);
+    const sout = sl.filter((x) => !inMonths(x.date, months)).map((x) => x.value / 60);
+    const dates = new Set([...h, ...sl].map((x) => x.date));
+    const inDays = [...dates].filter((d) => inMonths(d, months)).length;
+    return [
+      {
+        label: entryLabel(e),
+        from: months[0],
+        to: months[1],
+        inDays,
+        outDays: dates.size - inDays,
+        hrvIn: avg(hin),
+        hrvOut: avg(hout),
+        sleepIn: avg(sin),
+        sleepOut: avg(sout)
+      }
+    ];
+  });
+}
+var MONTHS3 = [
+  "Januar",
+  "Februar",
+  "M\xE4rz",
+  "April",
+  "Mai",
+  "Juni",
+  "Juli",
+  "August",
+  "September",
+  "Oktober",
+  "November",
+  "Dezember"
+];
+function igeAnalytes(analytes) {
+  return analytes.filter((a2) => /ige|igg4|tryptase|rast|spezifisch|eosinophil/i.test(a2.name));
+}
+function latestLab(draws, analyteId) {
+  let best = null;
+  for (const d of draws)
+    for (const r2 of d.results)
+      if (r2.analyteId === analyteId && (!best || d.date > best.date))
+        best = { date: d.date, value: r2.value, unit: r2.unit };
+  return best;
+}
+function suspectSuggestions(s, foods) {
+  const known = profileAllergens(s);
+  return foods.filter((f) => f.notable).filter((f) => !known.some((a2) => a2.food.test(f.label.toLowerCase()))).map((f) => ({ key: `suspect:${f.label.toLowerCase()}`, label: f.label })).filter((x) => !s.dismissed.includes(x.key));
+}
+function emergencyOrder(s) {
+  const rank = {
+    anaphylaxis: 0,
+    severe: 1,
+    moderate: 2,
+    mild: 3
+  };
+  return [...s.entries].sort((a2, b) => rank[a2.severity] - rank[b.severity]);
+}
+var formatDe = de4;
+
 // src/domain/spiro.ts
 var spiro_exports = {};
 __export(spiro_exports, {
@@ -24165,11 +24979,11 @@ function cellNumber(raw) {
   return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : null;
 }
 function splitTable(text3) {
-  const lines = text3.replace(/^\uFEFF/, "").split(/\r?\n/);
-  const sample = lines.slice(0, 20).join("\n");
+  const lines2 = text3.replace(/^\uFEFF/, "").split(/\r?\n/);
+  const sample = lines2.slice(0, 20).join("\n");
   const count2 = (c) => sample.split(c).length - 1;
   const delim = count2("	") >= count2(";") && count2("	") >= count2(",") && count2("	") > 0 ? "	" : count2(";") >= count2(",") ? ";" : ",";
-  return lines.map((line) => {
+  return lines2.map((line) => {
     const out = [];
     let cur = "";
     let quoted = false;
@@ -24342,7 +25156,7 @@ var isHrUnit = (u) => ["1/min", "/min", "bpm", "spm", "s/min"].includes(u);
 function parseSpiroText(text3) {
   const summary = {};
   const notes = [];
-  const lines = text3.split(/\r?\n/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const lines2 = text3.split(/\r?\n/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
   const set = (k, v, line) => {
     if (v === null || v === void 0 || summary[k] !== void 0) return;
     const [lo, hi] = SPIRO_LIMITS[k];
@@ -24350,7 +25164,7 @@ function parseSpiroText(text3) {
     summary[k] = INT_FIELDS.has(k) ? Math.round(v) : v;
     notes.push(`${SPIRO_FIELD_LABELS[k]}: \u201E${line.slice(0, 80)}\u201C`);
   };
-  for (const line of lines) {
+  for (const line of lines2) {
     const l = line.toLowerCase();
     const nums = numbersWithUnits(line);
     const hrNum = () => nums.find((n3) => isHrUnit(n3.unit))?.v ?? (/\b(hf|hr|puls|herzfrequenz|heart rate)\b/.test(l) ? nums.find((n3) => !n3.unit && n3.v >= 40 && n3.v <= 250)?.v : void 0);
@@ -24690,6 +25504,13 @@ function buildDoctorReport(input) {
     })).sort(
       (a2, b) => a2.category.localeCompare(b.category, "de") || a2.name.localeCompare(b.name, "de")
     ),
+    allergies: input.allergies ? emergencyOrder(input.allergies).map((e) => ({
+      label: entryLabel(e),
+      kind: KIND_LABELS[e.kind],
+      severity: SEVERITY_LABELS[e.severity],
+      proof: PROOF_LABELS[e.proof],
+      med: e.med ? `${e.med}${e.medExpiry ? ` (bis ${formatDe(e.medExpiry)})` : ""}` : ""
+    })) : [],
     gut: gutSummary(input.gut ?? [], from, to),
     cycle: cycleSummary(input.cycleDays ?? [], from, to)
   };
@@ -24798,26 +25619,26 @@ function pdfText(text3) {
 }
 function wrapText(text3, width = WRAP_CHARS) {
   const words3 = text3.replace(/\s+/g, " ").trim().split(" ");
-  const lines = [];
+  const lines2 = [];
   let line = "";
   for (let word of words3) {
     while ([...word].length > width) {
       if (line) {
-        lines.push(line);
+        lines2.push(line);
         line = "";
       }
-      lines.push([...word].slice(0, width).join(""));
+      lines2.push([...word].slice(0, width).join(""));
       word = [...word].slice(width).join("");
     }
     if (!line) line = word;
     else if ([...line].length + 1 + [...word].length <= width) line += ` ${word}`;
     else {
-      lines.push(line);
+      lines2.push(line);
       line = word;
     }
   }
-  if (line || lines.length === 0) lines.push(line);
-  return lines;
+  if (line || lines2.length === 0) lines2.push(line);
+  return lines2;
 }
 var n = (v) => (Math.round(v * 100) / 100).toString();
 function checklistPdf(doc) {
@@ -24858,8 +25679,8 @@ function checklistPdf(doc) {
     text3(MARGIN, y, "F1", ITEM_SIZE, "Keine Punkte.", 0.4);
   }
   for (const item2 of doc.items) {
-    const lines = wrapText(item2.text);
-    const height = lines.length * LINE + 5;
+    const lines2 = wrapText(item2.text);
+    const height = lines2.length * LINE + 5;
     if (y - height < MARGIN + 20) newPage();
     y -= LINE;
     const bx = MARGIN;
@@ -24870,7 +25691,7 @@ function checklistPdf(doc) {
         `0.1 0.45 0.25 RG 1.4 w ${n(bx + 2)} ${n(by + 5)} m ${n(bx + 4.3)} ${n(by + 2.4)} l ${n(bx + 8.4)} ${n(by + 8.2)} l S 0 G`
       );
     }
-    lines.forEach((line, i) => {
+    lines2.forEach((line, i) => {
       if (i > 0) y -= LINE;
       text3(MARGIN + 18, y, "F1", ITEM_SIZE, line, item2.done ? 0.45 : 0);
     });
@@ -25402,7 +26223,7 @@ function textWidth(text3, size, bold = false) {
 }
 function wrapToWidth(text3, maxWidth, size, bold = false) {
   const words3 = text3.replace(/\s+/g, " ").trim().split(" ");
-  const lines = [];
+  const lines2 = [];
   let line = "";
   const fits = (t) => textWidth(t, size, bold) <= maxWidth;
   for (let word of words3) {
@@ -25410,21 +26231,21 @@ function wrapToWidth(text3, maxWidth, size, bold = false) {
       let cut = [...word].length - 1;
       while (cut > 1 && !fits([...word].slice(0, cut).join(""))) cut--;
       if (line) {
-        lines.push(line);
+        lines2.push(line);
         line = "";
       }
-      lines.push([...word].slice(0, cut).join(""));
+      lines2.push([...word].slice(0, cut).join(""));
       word = [...word].slice(cut).join("");
     }
     const next = line ? `${line} ${word}` : word;
     if (fits(next)) line = next;
     else {
-      if (line) lines.push(line);
+      if (line) lines2.push(line);
       line = word;
     }
   }
-  if (line || lines.length === 0) lines.push(line);
-  return lines;
+  if (line || lines2.length === 0) lines2.push(line);
+  return lines2;
 }
 function latin12(bytes2) {
   let s = "";
@@ -26120,10 +26941,31 @@ function lifetimeSection(l, r2) {
     ])
   );
 }
+function allergySection(l, r2) {
+  if (!r2.allergies.length) return;
+  l.heading("Allergien und Unvertr\xE4glichkeiten");
+  l.table(
+    [
+      { label: "Ausl\xF6ser", width: 130 },
+      { label: "Art", width: 95 },
+      { label: "St\xE4rke", width: 70 },
+      { label: "Nachweis", width: 90 },
+      { label: "Notfallmedikament", width: 130 }
+    ],
+    r2.allergies.map((a2) => [
+      { text: a2.label, bold: true },
+      { text: a2.kind },
+      { text: a2.severity },
+      { text: a2.proof },
+      { text: a2.med || "\u2013" }
+    ])
+  );
+}
 function doctorReportToPdf(r2, createdAt) {
   const l = new Layout(`${TITLE} \xB7 ${formatDate(r2.from)} \u2013 ${formatDate(r2.to)}`);
   header(l, r2, createdAt);
   glance(l, r2);
+  allergySection(l, r2);
   labSections(l, r2);
   statSection(l, "Vitalwerte", r2.vitals, "Keine Vitalwerte im Zeitraum.");
   statSection(l, "Gewicht und K\xF6rper", r2.body, "Keine K\xF6rperwerte im Zeitraum.");
@@ -26721,8 +27563,8 @@ function clip(text3, notes) {
 }
 function parseChecklistText(text3, fallbackName) {
   const notes = [];
-  const lines = text3.replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/\u00a0/g, " ").trim()).filter((l) => l !== "");
-  const parsed = lines.map((line) => {
+  const lines2 = text3.replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/\u00a0/g, " ").trim()).filter((l) => l !== "");
+  const parsed = lines2.map((line) => {
     const heading = /^#{1,6}\s+(.*)$/.exec(line);
     if (heading) return { text: heading[1].trim(), done: false, marked: false, heading: true };
     let m = DONE_MARK.exec(line);
@@ -29905,7 +30747,7 @@ var BTM_CHALLENGE = btm_challenge_default;
 var CHALLENGE_DAYS = BTM_CHALLENGE.days.length;
 var CHALLENGE_TODO_TITLE = "Built to Move";
 var MOBILISATION_ITEM = "Mindestens eine Mobilisation (10 Minuten reichen)";
-var ISO3 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO4 = /^\d{4}-\d{2}-\d{2}$/;
 var DAY_MS3 = 864e5;
 var ms = (iso4) => Date.parse(`${iso4}T12:00:00Z`);
 var iso2 = (t) => new Date(t).toISOString().slice(0, 10);
@@ -30063,8 +30905,8 @@ function dayItems(d) {
 function parseChallengeState(v) {
   if (!v || typeof v !== "object") return null;
   const o = v;
-  if (typeof o.start !== "string" || !ISO3.test(o.start)) return null;
-  const pausedAt = typeof o.pausedAt === "string" && ISO3.test(o.pausedAt) ? o.pausedAt : null;
+  if (typeof o.start !== "string" || !ISO4.test(o.start)) return null;
+  const pausedAt = typeof o.pausedAt === "string" && ISO4.test(o.pausedAt) ? o.pausedAt : null;
   const done = {};
   if (o.done && typeof o.done === "object") {
     for (const [k, list4] of Object.entries(o.done)) {
@@ -30083,7 +30925,7 @@ function startChallenge(today) {
   return { start: today, pausedAt: null, done: {} };
 }
 function setChallengeStart(s, start) {
-  return ISO3.test(start) ? { ...s, start } : s;
+  return ISO4.test(start) ? { ...s, start } : s;
 }
 function currentDay(s, today) {
   const ref2 = s.pausedAt ?? today;
@@ -31267,8 +32109,8 @@ function terms(list4) {
   return out;
 }
 var PLANTS = PLANT_GROUPS.flatMap(
-  (group) => RAW[group].map(([id6, name, de4, en]) => {
-    const d = terms(de4);
+  (group) => RAW[group].map(([id6, name, de5, en]) => {
+    const d = terms(de5);
     const e = terms(en);
     return { id: id6, name, group, de: d, en: e, keys: [...d, ...e.filter((k) => !d.includes(k))] };
   })
@@ -32447,7 +33289,7 @@ function gutInputErrors(i) {
 }
 var fmt3 = (n3, d = 0) => n3.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
 var pointsText = (n3) => n3.toLocaleString("de-DE", { maximumFractionDigits: 2 });
-function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT) {
+function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT, avoid = null) {
   const from = addDays5(date, -(WINDOW_DAYS - 1));
   const lookFrom = addDays5(from, -NEW_LOOKBACK_DAYS);
   const cache = /* @__PURE__ */ new Map();
@@ -32595,13 +33437,16 @@ function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT) {
   const suggestions = [];
   for (let round20 = 0; round20 < 3 && suggestions.length < 6; round20++)
     for (const g2 of byFew) {
-      const next = SUGGESTIONS[g2.group].map((id6) => PLANT_BY_ID.get(id6)).filter((p) => !!p && !seen.has(p.id) && !suggestions.includes(p))[0];
+      const next = SUGGESTIONS[g2.group].map((id6) => PLANT_BY_ID.get(id6)).filter(
+        (p) => !!p && !seen.has(p.id) && !suggestions.includes(p) && !avoid?.blocks(`${p.name} ${p.de.join(" ")}`)
+      )[0];
       if (next && suggestions.length < 6) suggestions.push(next);
     }
   const tips2 = [];
   if (fermentedDays < FLAG_DAYS_TARGET) tips2.push("Kefir", "Sauerkraut");
   if (polyphenolDays < FLAG_DAYS_TARGET) tips2.push("Kakao (\u2265 85 %)");
   if (prebioticDays < FLAG_DAYS_TARGET) tips2.push("Haferflocken");
+  const shownTips = avoid ? [...new Set(tips2.map((t) => avoid.swap(t)).filter((t) => !!t))] : tips2;
   const last = week.find((d) => d.date === date);
   return {
     from,
@@ -32625,7 +33470,7 @@ function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT) {
     upfDays,
     antibiotics,
     suggestions,
-    tips: tips2,
+    tips: shownTips,
     today: todayOf(analyzed, date, last)
   };
 }
@@ -32654,19 +33499,19 @@ function todayOf(analyzed, date, last) {
     polyphenol: last?.polyphenol ?? []
   };
 }
-function gutMonth(days3, month, today, spicePoint = DEFAULT_SPICE_POINT) {
+function gutMonth(days3, month2, today, spicePoint = DEFAULT_SPICE_POINT) {
   const cache = /* @__PURE__ */ new Map();
-  const first = `${month}-01`;
+  const first = `${month2}-01`;
   const wd = ((/* @__PURE__ */ new Date(`${first}T12:00:00Z`)).getUTCDay() + 6) % 7;
   let cur = addDays5(first, -wd);
   const byDate3 = new Map(days3.map((d) => [d.date, d]));
   const weeks = [];
   const all = /* @__PURE__ */ new Set();
   let best = null;
-  while (cur.slice(0, 7) <= month) {
+  while (cur.slice(0, 7) <= month2) {
     const week = [];
     for (let i = 0; i < 7; i++) {
-      const inMonth = cur.slice(0, 7) === month;
+      const inMonth = cur.slice(0, 7) === month2;
       const src3 = byDate3.get(cur);
       const a2 = src3 && inMonth && cur <= today ? analyzeDay(src3, spicePoint, cache) : null;
       const day2 = {
@@ -32714,11 +33559,17 @@ function isComplaint(e) {
   if (e.kind !== "digestion") return false;
   return (e.bloating ?? 0) >= 2 || e.pain || e.urgency || e.bristol !== null && (e.bristol <= 2 || e.bristol >= 6);
 }
-function gutTriggers(days3, entries, spicePoint = DEFAULT_SPICE_POINT) {
+function gutTriggers(days3, entries, spicePoint = DEFAULT_SPICE_POINT, allergens = []) {
   const cache = /* @__PURE__ */ new Map();
   const byDate3 = new Map(days3.map((d) => [d.date, analyzeDay(d, spicePoint, cache)]));
   const foodsOf = new Map(
     days3.map((d) => [d.date, new Set(d.items.filter((i) => i.amount > 0).map((i) => i.food.name))])
+  );
+  const textOf = new Map(
+    days3.map((d) => [
+      d.date,
+      d.items.filter((i) => i.amount > 0).map((i) => `${i.food.name} ${i.food.brand ?? ""} ${i.food.notes ?? ""}`.toLowerCase())
+    ])
   );
   const logged = /* @__PURE__ */ new Map();
   for (const e of entries) {
@@ -32730,7 +33581,12 @@ function gutTriggers(days3, entries, spicePoint = DEFAULT_SPICE_POINT) {
     const prevDate = addDays5(date, -1);
     const prev = byDate3.get(prevDate);
     if (!prev?.hasFood) continue;
-    obs.push({ complaint, prev, foods: foodsOf.get(prevDate) ?? /* @__PURE__ */ new Set() });
+    obs.push({
+      complaint,
+      prev,
+      foods: foodsOf.get(prevDate) ?? /* @__PURE__ */ new Set(),
+      texts: textOf.get(prevDate) ?? []
+    });
   }
   const row2 = (key, label, has3) => {
     const w = obs.filter(has3);
@@ -32769,7 +33625,14 @@ function gutTriggers(days3, entries, spicePoint = DEFAULT_SPICE_POINT) {
     row2("upf", "Stark Verarbeitetes am Vortag", (o) => o.prev.upf.length > 0),
     row2("fiber-low", "Ballaststoffe unter 15 g", (o) => o.prev.fiberG < 15),
     row2("fiber-high", "Ballaststoffe ab 30 g", (o) => o.prev.fiberG >= 30),
-    row2("fermented", "Fermentiertes am Vortag", (o) => o.prev.fermented.length > 0)
+    row2("fermented", "Fermentiertes am Vortag", (o) => o.prev.fermented.length > 0),
+    ...allergens.map(
+      (a2) => row2(
+        `allergen:${a2.key}`,
+        `Allergen: ${a2.label}`,
+        (o) => o.texts.some((t) => a2.food.test(t) && !a2.except?.test(t))
+      )
+    )
   ].filter((r2) => r2.enough).map(strip);
   const counts = /* @__PURE__ */ new Map();
   for (const o of obs) for (const f of o.foods) counts.set(f, (counts.get(f) ?? 0) + 1);
@@ -36281,34 +37144,34 @@ var DATED_NOTE_TABLES = [
 ];
 function noteSourcesFromTables(tables, from, to) {
   const out = [];
-  const str6 = (v) => typeof v === "string" ? v : "";
+  const str7 = (v) => typeof v === "string" ? v : "";
   const rows3 = (name) => tables[name] ?? [];
   const add = (date, source, text3, more = {}) => {
     const t = text3.trim();
     if (t && date >= from && date <= to) out.push({ date, source, text: t, ...more });
   };
   for (const [table2, column, label, atRest] of DATED_NOTE_TABLES)
-    for (const r2 of rows3(table2)) add(str6(r2.date), label, str6(r2[column]), atRest ? { atRest } : {});
-  const metrics = new Map(rows3("body_metric").map((m) => [str6(m.id), str6(m.name)]));
+    for (const r2 of rows3(table2)) add(str7(r2.date), label, str7(r2[column]), atRest ? { atRest } : {});
+  const metrics = new Map(rows3("body_metric").map((m) => [str7(m.id), str7(m.name)]));
   for (const r2 of rows3("body_measurement"))
-    add(str6(r2.date), `K\xF6rperwert: ${metrics.get(str6(r2.metric_id)) ?? ""}`.trim(), str6(r2.notes));
-  const draws = new Map(rows3("lab_draw").map((d) => [str6(d.id), str6(d.date)]));
-  for (const r2 of rows3("lab_result")) add(draws.get(str6(r2.draw_id)) ?? "", "Labor", str6(r2.notes));
-  const workouts = new Map(rows3("workout").map((w) => [str6(w.id), w]));
-  for (const w of workouts.values()) add(str6(w.date), `Training: ${str6(w.title)}`, str6(w.notes));
-  const exercises = new Map(rows3("exercise").map((e) => [str6(e.id), e]));
-  const wex = new Map(rows3("workout_exercise").map((x) => [str6(x.id), x]));
+    add(str7(r2.date), `K\xF6rperwert: ${metrics.get(str7(r2.metric_id)) ?? ""}`.trim(), str7(r2.notes));
+  const draws = new Map(rows3("lab_draw").map((d) => [str7(d.id), str7(d.date)]));
+  for (const r2 of rows3("lab_result")) add(draws.get(str7(r2.draw_id)) ?? "", "Labor", str7(r2.notes));
+  const workouts = new Map(rows3("workout").map((w) => [str7(w.id), w]));
+  for (const w of workouts.values()) add(str7(w.date), `Training: ${str7(w.title)}`, str7(w.notes));
+  const exercises = new Map(rows3("exercise").map((e) => [str7(e.id), e]));
+  const wex = new Map(rows3("workout_exercise").map((x) => [str7(x.id), x]));
   const exerciseNote = (x, text3) => {
-    const w = x ? workouts.get(str6(x.workout_id)) : void 0;
-    const e = x ? exercises.get(str6(x.exercise_id)) : void 0;
+    const w = x ? workouts.get(str7(x.workout_id)) : void 0;
+    const e = x ? exercises.get(str7(x.exercise_id)) : void 0;
     if (!w || !e) return;
-    const name = str6(e.name);
-    const kind = str6(e.category) === "cardio" ? "Cardio" : "Training";
-    add(str6(w.date), `${kind}: ${name}`, text3, { exercise: name });
+    const name = str7(e.name);
+    const kind = str7(e.category) === "cardio" ? "Cardio" : "Training";
+    add(str7(w.date), `${kind}: ${name}`, text3, { exercise: name });
   };
-  for (const x of wex.values()) exerciseNote(x, str6(x.notes));
+  for (const x of wex.values()) exerciseNote(x, str7(x.notes));
   for (const s of rows3("workout_set"))
-    exerciseNote(wex.get(str6(s.workout_exercise_id)), str6(s.notes));
+    exerciseNote(wex.get(str7(s.workout_exercise_id)), str7(s.notes));
   return out.sort((a2, b) => a2.date.localeCompare(b.date) || a2.source.localeCompare(b.source));
 }
 function painSourcesOf(inp) {
@@ -36593,13 +37456,13 @@ function weeklyNutritionDetail(days3, foods, bls) {
     const mean18 = e.protein.reduce((a2, b) => a2 + b, 0) / count2;
     const min2 = Math.min(...e.protein);
     const max = Math.max(...e.protein);
-    const covered = e.leuTotal > 0 ? e.leuKnown / e.leuTotal : 0;
+    const covered2 = e.leuTotal > 0 ? e.leuKnown / e.leuTotal : 0;
     return {
       label,
       count: count2,
       protein: g(mean18),
       leucine: e.leuKnown > 0 ? g(e.leucine / count2) : "\u2013",
-      sub: `${count2 === 1 ? "1 Mahlzeit" : `${count2} Mahlzeiten`}${count2 > 1 ? `, Eiwei\xDF ${g(min2)}\u2013${g(max)}` : ""} \xB7 Leucin-Angabe f\xFCr ${pct(covered)} des Eiwei\xDFes`
+      sub: `${count2 === 1 ? "1 Mahlzeit" : `${count2} Mahlzeiten`}${count2 > 1 ? `, Eiwei\xDF ${g(min2)}\u2013${g(max)}` : ""} \xB7 Leucin-Angabe f\xFCr ${pct(covered2)} des Eiwei\xDFes`
     };
   });
   return { days: n3, rows: rows3, meals };
@@ -37279,13 +38142,13 @@ var Writer = class {
     const lh = 11.2;
     let cy = y;
     items.forEach((item2, i) => {
-      const lines = this.linesOf(item2, w - 14, size);
+      const lines2 = this.linesOf(item2, w - 14, size);
       if (draw) {
         if (numbered) this.page.text(x, cy + 8, `${i + 1}.`, { size, bold: true, color: C.ink });
         else this.page.circle(x + 3, cy + 5.2, 2.6, dot);
-        lines.forEach((l, j) => this.page.text(x + 13, cy + 8 + j * lh, l, { size, color: C.ink }));
+        lines2.forEach((l, j) => this.page.text(x + 13, cy + 8 + j * lh, l, { size, color: C.ink }));
       }
-      cy += lines.length * lh + 4;
+      cy += lines2.length * lh + 4;
     });
     return cy - y;
   }
@@ -37440,7 +38303,7 @@ var Writer = class {
       }
       if (ri % 2 === 1) this.page.rect(x0, this.y, w, h, { fill: C.card });
       let x = x0;
-      cells.forEach((lines, i) => {
+      cells.forEach((lines2, i) => {
         if (opts.badgeCol === i) {
           const t = row2[i] ?? "";
           const open = t === "offen";
@@ -37463,7 +38326,7 @@ var Writer = class {
                 width: 0.8,
                 radius: 1.5
               });
-          lines.forEach(
+          lines2.forEach(
             (l, j) => this.page.text(x + 4 + indent, this.y + 11 + j * lh, l, {
               size,
               bold: opts.firstBold === true && i === 0,
@@ -37479,9 +38342,9 @@ var Writer = class {
     this.y += 12;
   }
   paragraph(text3, size = 8, color = C.muted) {
-    const lines = this.linesOf(text3, CW, size);
-    this.ensure(lines.length * (size + 3) + 6);
-    lines.forEach((l) => {
+    const lines2 = this.linesOf(text3, CW, size);
+    this.ensure(lines2.length * (size + 3) + 6);
+    lines2.forEach((l) => {
       this.page.text(M3, this.y + size, l, { size, color });
       this.y += size + 3;
     });
@@ -38588,8 +39451,8 @@ function decodeAt(runs, i, digitsPerSide) {
   if (before < module * 3 || after < module * 3) return null;
   const bars = [runs[i], runs[i + 2], runs[mid + 1], runs[mid + 3], runs[end], runs[end + 2]];
   const gaps = [runs[i + 1], runs[mid], runs[mid + 2], runs[mid + 4], runs[end + 1]];
-  const avg3 = (a2) => a2.reduce((x, y) => x + y, 0) / a2.length;
-  const spread2 = (avg3(bars) - avg3(gaps)) / 2;
+  const avg4 = (a2) => a2.reduce((x, y) => x + y, 0) / a2.length;
+  const spread2 = (avg4(bars) - avg4(gaps)) / 2;
   const fix = (at, barFirst) => runs.slice(at, at + 4).map((r2, k) => Math.max(0.1, k % 2 === 0 === barFirst ? r2 - spread2 : r2 + spread2));
   const left = [];
   let parity = "";
@@ -38668,22 +39531,22 @@ function decodeLine(values) {
   }
   return null;
 }
-function decodeBarcode(luma, width, height, lines = 15) {
+function decodeBarcode(luma, width, height, lines2 = 15) {
   const votes = /* @__PURE__ */ new Map();
   const vote = (code) => {
     if (code) votes.set(code, (votes.get(code) ?? 0) + 1);
   };
   const row2 = new Array(width);
-  for (let k = 0; k < lines; k += 1) {
-    const y = Math.round(height * (0.2 + 0.6 * k / Math.max(1, lines - 1)));
+  for (let k = 0; k < lines2; k += 1) {
+    const y = Math.round(height * (0.2 + 0.6 * k / Math.max(1, lines2 - 1)));
     if (y < 0 || y >= height) continue;
     for (let x = 0; x < width; x += 1) row2[x] = luma[y * width + x];
     vote(decodeLine(row2));
   }
   if (votes.size === 0) {
     const col4 = new Array(height);
-    for (let k = 0; k < lines; k += 1) {
-      const x = Math.round(width * (0.2 + 0.6 * k / Math.max(1, lines - 1)));
+    for (let k = 0; k < lines2; k += 1) {
+      const x = Math.round(width * (0.2 + 0.6 * k / Math.max(1, lines2 - 1)));
       if (x < 0 || x >= width) continue;
       for (let y = 0; y < height; y += 1) col4[y] = luma[y * width + x];
       vote(decodeLine(col4));
@@ -38745,11 +39608,11 @@ function validQuickEan(code) {
   return eanCheckDigit(code.slice(0, -1)) === Number(code.slice(-1));
 }
 function withIngredients(notes, ingredients) {
-  const lines = (notes ?? "").split(/\r?\n/).filter((l) => !/^\s*Zutaten\s*(\([^)]*\))?\s*:/i.test(l));
+  const lines2 = (notes ?? "").split(/\r?\n/).filter((l) => !/^\s*Zutaten\s*(\([^)]*\))?\s*:/i.test(l));
   let list4 = ingredients.replace(/\s+/g, " ").trim().replace(/^Zutaten\s*:\s*/i, "");
   if (list4 && !/[.!]$/.test(list4)) list4 += ".";
-  if (list4) lines.push(`Zutaten: ${list4}`);
-  const text3 = lines.join("\n").trim();
+  if (list4) lines2.push(`Zutaten: ${list4}`);
+  const text3 = lines2.join("\n").trim();
   return text3 || null;
 }
 function quickFoodInput(d) {
@@ -39524,7 +40387,7 @@ var RULES = {
   gapMinDays: 1
 };
 var inRange5 = (date, from, to) => date >= from && date <= to;
-function dayDiff(a2, b) {
+function dayDiff2(a2, b) {
   const t = (d) => {
     const [y, m, day2] = d.split("-").map(Number);
     return Date.UTC(y ?? 1970, (m ?? 1) - 1, day2 ?? 1);
@@ -39654,7 +40517,7 @@ function bodyIssues(measurements, from, to) {
       const cur = list4[i];
       const prev = list4[i - 1];
       if (!inRange5(cur.date, from, to)) continue;
-      const days3 = Math.max(1, dayDiff(prev.date, cur.date));
+      const days3 = Math.max(1, dayDiff2(prev.date, cur.date));
       const delta = cur.value - prev.value;
       if (Math.abs(delta) / days3 <= limit.perDay) continue;
       const fmt7 = (v) => `${formatNumber(v, cur.decimals)} ${cur.unit}`;
@@ -44387,14 +45250,14 @@ function matchShared(label, foods, rank) {
   return matchFood(b ? `${b[1]} ${b[2]}` : label, foods, rank);
 }
 function parseSharedLines(recipes, foods, rank) {
-  const lines = [];
+  const lines2 = [];
   for (const r2 of recipes) {
     const per = r2.portions > 1 ? `1 Portion von ${formatPortions(r2.portions)} (\u201E${r2.name}\u201C).` : null;
     for (const it of r2.items) {
       const m = matchShared(it.label, foods, rank);
       const amount = roundAmountText(it.amount / r2.portions);
       const valid2 = amount > 0 && amount <= MAX_AMOUNT;
-      lines.push({
+      lines2.push({
         text: `${it.label} \u2013 ${it.amount.toLocaleString("de-DE")} ${it.unit}`,
         foodId: m.foodId,
         candidates: m.candidates,
@@ -44405,7 +45268,7 @@ function parseSharedLines(recipes, foods, rank) {
     }
     for (const name of r2.supplements) {
       const m = matchShared(name, foods, rank);
-      lines.push({
+      lines2.push({
         text: `Supplement: ${name}`,
         foodId: m.foodId,
         candidates: m.candidates,
@@ -44415,7 +45278,7 @@ function parseSharedLines(recipes, foods, rank) {
       });
     }
   }
-  return lines;
+  return lines2;
 }
 var formatPortions = (n3) => String(Math.round(n3 * 10) / 10).replace(".", ",");
 function parseFreeText(text3, foods, rank = /* @__PURE__ */ new Map()) {
@@ -45075,7 +45938,7 @@ var PLAN_ICONS = [
   }
 ];
 var DEFAULT_PLAN_ICON = "strength";
-var BY_KEY = new Map(PLAN_ICONS.map((i) => [i.key, i]));
+var BY_KEY2 = new Map(PLAN_ICONS.map((i) => [i.key, i]));
 function tokens(text3) {
   return normalizeSearch2(text3).replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
 }
@@ -45105,14 +45968,14 @@ function detectPlanIcon(name, description = "") {
 }
 function planIconKey(plan) {
   const chosen = plan.icon?.trim();
-  if (chosen && chosen !== AUTO_ICON && BY_KEY.has(chosen)) return chosen;
+  if (chosen && chosen !== AUTO_ICON && BY_KEY2.has(chosen)) return chosen;
   return detectPlanIcon(plan.name, plan.description ?? "");
 }
 function planIconLabel(key) {
-  return BY_KEY.get(key)?.label ?? BY_KEY.get(DEFAULT_PLAN_ICON).label;
+  return BY_KEY2.get(key)?.label ?? BY_KEY2.get(DEFAULT_PLAN_ICON).label;
 }
 function planIconSvg(key, size = 28) {
-  const icon = BY_KEY.get(key) ?? BY_KEY.get(DEFAULT_PLAN_ICON);
+  const icon = BY_KEY2.get(key) ?? BY_KEY2.get(DEFAULT_PLAN_ICON);
   return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" fill="currentColor" aria-hidden="true" focusable="false">${icon.body}</svg>`;
 }
 
@@ -45222,9 +46085,9 @@ function dayOfYear(iso4) {
 function sameDayPreviousYear(iso4) {
   const [y, m, d] = iso4.split("-").map(Number);
   const year = (y ?? 1970) - 1;
-  const month = m ?? 1;
-  const day2 = month === 2 && (d ?? 1) === 29 && !isLeap(year) ? 28 : d ?? 1;
-  return `${year}-${String(month).padStart(2, "0")}-${String(day2).padStart(2, "0")}`;
+  const month2 = m ?? 1;
+  const day2 = month2 === 2 && (d ?? 1) === 29 && !isLeap(year) ? 28 : d ?? 1;
+  return `${year}-${String(month2).padStart(2, "0")}-${String(day2).padStart(2, "0")}`;
 }
 function totals2(workouts, statuses, from, to) {
   const done = workouts.filter((w) => w.status === "done" && w.date >= from && w.date <= to);
@@ -47993,7 +48856,7 @@ var LEVEL_BOUNDS_MATCH = CATEGORY_BOUNDS.every(
 var gymMachinePick_exports = {};
 __export(gymMachinePick_exports, {
   BUILDS: () => BUILDS,
-  KIND_LABELS: () => KIND_LABELS,
+  KIND_LABELS: () => KIND_LABELS2,
   MUSCLE_RUBRICS: () => MUSCLE_RUBRICS,
   PATTERNS: () => PATTERNS,
   hasFilter: () => hasFilter,
@@ -48006,7 +48869,7 @@ __export(gymMachinePick_exports, {
   pickChoices: () => pickChoices,
   pickList: () => pickList
 });
-var KIND_LABELS = {
+var KIND_LABELS2 = {
   cardio: "Cardio",
   strength: "Kraft"
 };
@@ -48711,9 +49574,9 @@ var Layout2 = class {
   entry(e) {
     const f = fieldsOf(this.input);
     const textX = f.image ? TEXT_X : M4;
-    const lines = entryLines(e, f, A4_W - M4 - textX);
-    if (lines.length === 0 && !f.image) return;
-    const textH = lines.reduce((h2, l) => h2 + lineHeight(l), 0);
+    const lines2 = entryLines(e, f, A4_W - M4 - textX);
+    if (lines2.length === 0 && !f.image) return;
+    const textH = lines2.reduce((h2, l) => h2 + lineHeight(l), 0);
     const h = Math.max(f.image ? IMG : 0, textH) + 14;
     this.ensure(h);
     const p = this.page;
@@ -48733,7 +49596,7 @@ var Layout2 = class {
       });
     }
     let y = top;
-    for (const l of lines) {
+    for (const l of lines2) {
       y += lineHeight(l);
       p.text(textX, y - l.size * 0.3, l.text, {
         size: l.size,
@@ -50817,7 +51680,7 @@ __export(polarExportRows_exports, {
 var POLAR_SOURCE = "Polar";
 var obj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
 var arr = (v) => Array.isArray(v) ? v : [];
-var str2 = (v) => typeof v === "string" ? v : null;
+var str3 = (v) => typeof v === "string" ? v : null;
 function num9(v) {
   if (typeof v === "number") return Number.isFinite(v) ? v : null;
   if (typeof v === "string" && v.trim() !== "") {
@@ -50841,7 +51704,7 @@ function field(v, key) {
   return k === void 0 ? null : o[k];
 }
 function isoDuration(v) {
-  const s = str2(v)?.trim();
+  const s = str3(v)?.trim();
   if (!s || !s.startsWith("P")) return null;
   const rest = s.slice(1);
   if (rest === "" || rest === "T") return null;
@@ -50875,7 +51738,7 @@ function validDate(d) {
   return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 10) === d;
 }
 function datePart(s) {
-  const t = str2(s);
+  const t = str3(s);
   if (!t || t.length < 10) return null;
   const d = t.slice(0, 10);
   return validDate(d) ? d : null;
@@ -50960,7 +51823,7 @@ var empty = (kind) => ({
 function hrFile(v, out) {
   for (const day2 of arr(obj(v).deviceDays)) {
     const d = obj(day2);
-    const date = str2(d.date);
+    const date = str3(d.date);
     if (!date || !validDate(date)) continue;
     const minutes5 = /* @__PURE__ */ new Map();
     for (const s of arr(d.samples)) {
@@ -50984,7 +51847,7 @@ function hrFile(v, out) {
 function steps5min(samples) {
   const buckets = /* @__PURE__ */ new Map();
   for (const s of arr(samples)) {
-    const t = str2(obj(s).localTime);
+    const t = str3(obj(s).localTime);
     const m = t ? minuteOfDay2(t.slice(0, 5)) : null;
     const v = obj(s).value;
     if (m === null || typeof v !== "number" || !Number.isInteger(v) || v <= 0) continue;
@@ -51004,7 +51867,7 @@ function activity(v, out) {
   const s = obj(obj(v).summary);
   const levels = obj(v).summary && Array.isArray(s.activityLevels) ? s.activityLevels : null;
   const activeS = levels ? levels.filter((l) => {
-    const n3 = str2(obj(l).level) ?? "";
+    const n3 = str3(obj(l).level) ?? "";
     return n3.includes("MODERATE") || n3.includes("VIGOROUS") || n3 === "LIGHT";
   }).map((l) => isoDuration(obj(l).duration)).reduce((a2, b) => a2 + (b ?? 0), 0) : null;
   const dist = within(s.stepsDistance, 0, 1e6);
@@ -51054,14 +51917,14 @@ function sleepResult(v, out) {
     if (!date) continue;
     const h = obj(obj(night.sleepResult).hypnogram);
     const e = obj(night.evaluation);
-    const start = str2(h.sleepStart);
-    const end = str2(h.sleepEnd);
+    const start = str3(h.sleepStart);
+    const end = str3(h.sleepEnd);
     const hyp = {};
     const base = start ? clockSeconds(start) : null;
     if (base !== null) {
       for (const c of arr(h.sleepStateChanges)) {
         const off = isoDuration(obj(c).offsetFromStart);
-        const state = str2(obj(c).state);
+        const state = str3(obj(c).state);
         if (off !== null && state !== null)
           hyp[hhmm2(Math.floor((base + off) / 60))] = stageCode(state);
       }
@@ -51074,7 +51937,7 @@ function sleepResult(v, out) {
     const intr = obj(e.interruptions);
     const analysis = obj(e.analysis);
     const [ic, il, is] = interruptionCounts(intr);
-    const dev = str2(h.deviceId);
+    const dev = str3(h.deviceId);
     const sorted = Object.keys(hyp).sort();
     out.sleep.push({
       date,
@@ -51092,7 +51955,7 @@ function sleepResult(v, out) {
       short_interruption_s: secs(intr.shortDuration),
       long_interruption_s: secs(intr.longDuration),
       sleep_goal_s: secs(h.sleepGoal),
-      sleep_rating: rating(str2(h.rating)),
+      sleep_rating: rating(str3(h.rating)),
       continuity_class: intWithin(analysis.continuityClass, 1, 5),
       device_id: dev !== null && [...dev].length <= 100 ? dev : null,
       interruption_count: ic,
@@ -51158,7 +52021,7 @@ function recovery(v, out) {
 }
 function seriesClock(series2, digits) {
   const s = obj(arr(series2)[0]);
-  const t = str2(s.startTime);
+  const t = str3(s.startTime);
   const start = t ? clockSeconds(t) : null;
   const iv = num9(s.samplingIntervalInMillis);
   if (start === null || iv === null || iv <= 0) return null;
@@ -51178,7 +52041,7 @@ function seriesClock(series2, digits) {
 function recoveryBlob(v, out) {
   for (const n3 of arr(v)) {
     const o = obj(n3);
-    const start = str2(obj(arr(o.hrvData)[0]).startTime) ?? str2(obj(arr(o.breathingRateData)[0]).startTime);
+    const start = str3(obj(arr(o.hrvData)[0]).startTime) ?? str3(obj(arr(o.breathingRateData)[0]).startTime);
     const date = start ? nightOf(start) : null;
     if (!date) continue;
     out.recovery.push({
@@ -51191,14 +52054,14 @@ function recoveryBlob(v, out) {
 }
 function training(v, out) {
   const o = obj(v);
-  const start = str2(o.startTime);
+  const start = str3(o.startTime);
   if (!start) {
     out.warnings.push("Training ohne Startzeit");
     return;
   }
   const date = datePart(start);
   if (!date) return;
-  const idRaw = str2(obj(o.identifier).id);
+  const idRaw = str3(obj(o.identifier).id);
   const id6 = idRaw && idRaw.trim() && [...idRaw].length <= 100 ? idRaw : `export-${start}`;
   const ex = obj(arr(o.exercises)[0]);
   let zones = null;
@@ -51238,8 +52101,8 @@ function training(v, out) {
   const load2 = obj(o.trainingLoadReport);
   const durMs = intWithin(o.durationMillis, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER);
   const dur = durMs === null ? null : Math.trunc(durMs / 1e3);
-  const sport = str2(obj(o.sport).id);
-  const model = str2(obj(o.product).modelName);
+  const sport = str3(obj(o.sport).id);
+  const model = str3(obj(o.product).modelName);
   const nr = (x, lo, hi) => typeof x === "number" && x >= lo && x <= hi ? x : null;
   out.exercises.push({
     source: POLAR_SOURCE,
@@ -51357,8 +52220,8 @@ function secondsBetween(from, to) {
   return Number.isFinite(a2) && Number.isFinite(b) ? Math.round((b - a2) / 1e3) : null;
 }
 function sleepEfficiency(s) {
-  const start = str2(s.sleep_start);
-  const end = str2(s.sleep_end);
+  const start = str3(s.sleep_start);
+  const end = str3(s.sleep_end);
   if (!start || !end) return null;
   const span3 = secondsBetween(start, end);
   const parts2 = [s.light_s, s.deep_s, s.rem_s, s.unrecognized_s].filter(
@@ -51375,10 +52238,10 @@ function wakeCounts(s) {
     if (all >= 0 && all <= MAX_WAKE_COUNT && long >= 0 && long <= all) return [all, long, "polar"];
     if (all > MAX_WAKE_COUNT) return null;
   }
-  const sc = clock4(str2(s.sleep_start));
+  const sc = clock4(str3(s.sleep_start));
   const start = sc === null ? null : minuteOfDay2(sc);
   if (start === null) return null;
-  const ec = clock4(str2(s.sleep_end));
+  const ec = clock4(str3(s.sleep_end));
   const endM = ec === null ? null : minuteOfDay2(ec);
   const span3 = endM === null ? null : ((endM - start) % 1440 + 1440) % 1440;
   let hyp;
@@ -51415,8 +52278,8 @@ function wakeCounts(s) {
   return [total, longCount, "hypnogram"];
 }
 function sleepLogEntry(s) {
-  const bed = clock4(str2(s.sleep_start));
-  const wake = clock4(str2(s.sleep_end));
+  const bed = clock4(str3(s.sleep_start));
+  const wake = clock4(str3(s.sleep_end));
   if (bed === null || wake === null) return null;
   const w = wakeCounts(s);
   const r2 = typeof s.sleep_rating === "number" && s.sleep_rating >= 1 && s.sleep_rating <= 5 ? s.sleep_rating * 2 : null;
@@ -53396,7 +54259,7 @@ var emptyProtocolState = () => ({
   dozen: {},
   challenge: null
 });
-var ISO4 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO5 = /^\d{4}-\d{2}-\d{2}$/;
 function parseProtocolState(raw) {
   const out = emptyProtocolState();
   if (!raw) return out;
@@ -53423,7 +54286,7 @@ function parseProtocolState(raw) {
   }
   if (o.dozen && typeof o.dozen === "object") {
     for (const [day2, counts] of Object.entries(o.dozen)) {
-      if (!ISO4.test(day2) || !counts || typeof counts !== "object") continue;
+      if (!ISO5.test(day2) || !counts || typeof counts !== "object") continue;
       const row2 = {};
       for (const d of DAILY_DOZEN) {
         const n3 = counts[d.key];
@@ -53470,7 +54333,7 @@ function startProgress(p, s) {
 }
 function setDozen(s, day2, key, count2) {
   const def = DAILY_DOZEN.find((d) => d.key === key);
-  if (!def || !ISO4.test(day2)) return s;
+  if (!def || !ISO5.test(day2)) return s;
   const n3 = Math.max(0, Math.min(def.servings, Math.round(count2)));
   const row2 = { ...s.dozen[day2] ?? {} };
   if (n3) row2[key] = n3;
@@ -54073,8 +54936,8 @@ function regularity(nights) {
 
 // src/domain/periodReview.ts
 var pad6 = (n3) => String(n3).padStart(2, "0");
-function lastDayOfMonth(year, month) {
-  return new Date(Date.UTC(year, month, 0)).getUTCDate();
+function lastDayOfMonth(year, month2) {
+  return new Date(Date.UTC(year, month2, 0)).getUTCDate();
 }
 function reviewRange(kind, key) {
   const year = Number(key.slice(0, 4));
@@ -54089,13 +54952,13 @@ function reviewRange(kind, key) {
       prevLabel: String(year - 1)
     };
   }
-  const month = Number(key.slice(5, 7));
-  const prevYear = month === 1 ? year - 1 : year;
-  const prevMonth = month === 1 ? 12 : month - 1;
+  const month2 = Number(key.slice(5, 7));
+  const prevYear = month2 === 1 ? year - 1 : year;
+  const prevMonth = month2 === 1 ? 12 : month2 - 1;
   return {
     kind,
-    from: `${year}-${pad6(month)}-01`,
-    to: `${year}-${pad6(month)}-${pad6(lastDayOfMonth(year, month))}`,
+    from: `${year}-${pad6(month2)}-01`,
+    to: `${year}-${pad6(month2)}-${pad6(lastDayOfMonth(year, month2))}`,
     prevFrom: `${prevYear}-${pad6(prevMonth)}-01`,
     prevTo: `${prevYear}-${pad6(prevMonth)}-${pad6(lastDayOfMonth(prevYear, prevMonth))}`,
     title: `Monatsr\xFCckblick ${monthLabel(key.slice(0, 7))}`,
@@ -54401,9 +55264,9 @@ function periodReviewToPdf(r2, opts) {
   }
   for (const e of r2.records.slice(0, 40)) {
     const line = `${formatDate(e.date)} \xB7 ${e.exerciseName} \u2013 ${e.label}: ${e.display} (vorher ${e.previousDisplay})`;
-    const lines = wrapToWidth(line, CW2 - 12, 9);
-    w.ensure(lines.length * 12 + 4);
-    lines.forEach((l, k) => {
+    const lines2 = wrapToWidth(line, CW2 - 12, 9);
+    w.ensure(lines2.length * 12 + 4);
+    lines2.forEach((l, k) => {
       if (k === 0) w.page.circle(M5 + 3, w.y + 5.5, 2, ORANGE2);
       w.page.text(M5 + 12, w.y + 9, l, { size: 9, color: INK3 });
       w.y += 12;
@@ -54588,12 +55451,12 @@ function parseDayQuery(query, today) {
   if (q === "vorgestern") return shift2(today, -2);
   const iso4 = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(q);
   if (iso4) return valid(Number(iso4[1]), Number(iso4[2]), Number(iso4[3]));
-  const de4 = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})?$/.exec(q);
-  if (!de4) return null;
-  const d = Number(de4[1]);
-  const m = Number(de4[2]);
-  if (de4[3]) {
-    const y = de4[3].length === 2 ? 2e3 + Number(de4[3]) : Number(de4[3]);
+  const de5 = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})?$/.exec(q);
+  if (!de5) return null;
+  const d = Number(de5[1]);
+  const m = Number(de5[2]);
+  if (de5[3]) {
+    const y = de5[3].length === 2 ? 2e3 + Number(de5[3]) : Number(de5[3]);
     return valid(y, m, d);
   }
   const year = Number(today.slice(0, 4));
@@ -54812,6 +55675,32 @@ var ENTRY_FIELDS = [
       tab: "microbiome",
       anchor: "gut-date-neu",
       params: { neu: "verdauung" }
+    }
+  },
+  {
+    id: "allergy",
+    label: "Allergie oder Unvertr\xE4glichkeit",
+    where: "Health \u2192 Allergien",
+    detail: "Ausl\xF6ser, Art, St\xE4rke, Nachweis und Notfallmedikament",
+    keywords: [
+      "Allergie",
+      "Unvertr\xE4glichkeit",
+      "Intoleranz",
+      "Laktose",
+      "Histamin",
+      "Fruktose",
+      "Z\xF6liakie",
+      "Nussallergie",
+      "Pollen",
+      "Heuschnupfen",
+      "Notfallpen",
+      "Adrenalin"
+    ],
+    pc: {
+      section: "health",
+      tab: "allergies",
+      anchor: "allergy-trigger",
+      params: { neu: "allergie" }
     }
   },
   {
@@ -55075,7 +55964,7 @@ var IMAGE_QUALITY = 0.85;
 var VISION_PRIVACY = "Das Foto wird an Google (Cloud Vision) gesendet und dort ausgewertet. Es geht nur dieses Foto hinaus \u2013 keine weiteren Daten aus Jumy\u014D Stark Prinzip.";
 var VISION_COST = "Die ersten 1.000 Suchen im Monat sind bei Google kostenlos, danach kosten 1.000 Suchen 3,50 USD (Stand Preisseite 01.12.2026).";
 var VISION_URL = "https://vision.googleapis.com/v1/images:annotate";
-var str3 = (v) => typeof v === "string" ? v.trim() : "";
+var str4 = (v) => typeof v === "string" ? v.trim() : "";
 var plain = (s) => s.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
 function parseWebDetection(text3) {
   let doc;
@@ -55088,10 +55977,10 @@ function parseWebDetection(text3) {
   if (res?.error) throw new Error(`Google: ${res.error.message ?? "Fehler"}`);
   const wd = res?.webDetection ?? {};
   const list4 = (k) => Array.isArray(wd[k]) ? wd[k] : [];
-  const bestGuess = list4("bestGuessLabels").map((l) => str3(l.label)).filter(Boolean);
-  const entities = list4("webEntities").map((e) => ({ description: str3(e.description), score: Number(e.score) || 0 })).filter((e) => e.description).sort((a2, b) => b.score - a2.score);
-  const pages = list4("pagesWithMatchingImages").map((p) => ({ url: str3(p.url), title: plain(str3(p.pageTitle)) })).filter((p) => /^https?:\/\//.test(p.url));
-  const images = [...list4("fullMatchingImages"), ...list4("visuallySimilarImages")].map((i) => str3(i.url)).filter((u) => /^https?:\/\//.test(u));
+  const bestGuess = list4("bestGuessLabels").map((l) => str4(l.label)).filter(Boolean);
+  const entities = list4("webEntities").map((e) => ({ description: str4(e.description), score: Number(e.score) || 0 })).filter((e) => e.description).sort((a2, b) => b.score - a2.score);
+  const pages = list4("pagesWithMatchingImages").map((p) => ({ url: str4(p.url), title: plain(str4(p.pageTitle)) })).filter((p) => /^https?:\/\//.test(p.url));
+  const images = [...list4("fullMatchingImages"), ...list4("visuallySimilarImages")].map((i) => str4(i.url)).filter((u) => /^https?:\/\//.test(u));
   return { bestGuess, entities, pages, images: [...new Set(images)].slice(0, 12) };
 }
 var STOP3 = /* @__PURE__ */ new Set([
@@ -55318,20 +56207,20 @@ var GEMINI_PROMPT = [
   '{"manufacturer": string, "series": string, "model": string, "article_number": string, "names": [alternative names of this exact machine, in English and German], "movement": string (e.g. "chest press", "leg curl"), "muscles": [main muscles in German], "summary": "one German sentence describing the machine", "confidence": number between 0 and 1}.',
   'Use "" or [] when unknown. If it is not a gym machine, set "model" to "" and explain in "summary".'
 ].join("\n");
-var str4 = (v) => typeof v === "string" ? v.trim() : "";
-var strList = (v) => Array.isArray(v) ? [...new Set(v.map(str4).filter(Boolean))].slice(0, 12) : [];
+var str5 = (v) => typeof v === "string" ? v.trim() : "";
+var strList = (v) => Array.isArray(v) ? [...new Set(v.map(str5).filter(Boolean))].slice(0, 12) : [];
 function textAndPages(doc) {
   const parts2 = [];
   const pages = [];
   const addPage = (url, title) => {
-    const u = str4(url);
+    const u = str5(url);
     if (/^https?:\/\//.test(u) && !pages.some((p) => p.url === u))
-      pages.push({ url: u, title: str4(title) });
+      pages.push({ url: u, title: str5(title) });
   };
   const readContent = (content) => {
     if (!Array.isArray(content)) return;
     for (const c of content) {
-      if (c?.type === "text" || typeof c?.text === "string") parts2.push(str4(c.text));
+      if (c?.type === "text" || typeof c?.text === "string") parts2.push(str5(c.text));
       for (const a2 of Array.isArray(c?.annotations) ? c.annotations : [])
         addPage(a2?.url, a2?.title);
     }
@@ -55343,7 +56232,7 @@ function textAndPages(doc) {
   const cand = Array.isArray(doc.candidates) ? doc.candidates[0] : null;
   if (cand) {
     const content = cand.content;
-    for (const p of content?.parts ?? []) parts2.push(str4(p.text));
+    for (const p of content?.parts ?? []) parts2.push(str5(p.text));
     const chunks = cand.groundingMetadata?.groundingChunks;
     for (const ch of Array.isArray(chunks) ? chunks : [])
       addPage(ch.web?.uri, ch.web?.title);
@@ -55377,15 +56266,15 @@ function parseGemini(text3) {
   const j = firstJson(answer) ?? {};
   const conf = typeof j.confidence === "number" && Number.isFinite(j.confidence) ? j.confidence : null;
   const machine = {
-    manufacturer: str4(j.manufacturer),
-    series: str4(j.series),
-    model: str4(j.model),
-    articleNumber: str4(j.article_number),
+    manufacturer: str5(j.manufacturer),
+    series: str5(j.series),
+    model: str5(j.model),
+    articleNumber: str5(j.article_number),
     names: strList(j.names),
-    movement: str4(j.movement),
+    movement: str5(j.movement),
     muscles: strList(j.muscles),
     // ohne JSON: der Text selbst als Beschreibung
-    summary: str4(j.summary) || (Object.keys(j).length ? "" : answer.slice(0, 400)),
+    summary: str5(j.summary) || (Object.keys(j).length ? "" : answer.slice(0, 400)),
     confidence: conf === null ? null : Math.max(0, Math.min(1, conf))
   };
   const label = labelOf2(machine);
@@ -55541,11 +56430,11 @@ var RANGE_OPTIONS = [
   { value: "365", label: "Letzte 12 Monate" },
   { value: "custom", label: "Eigener Zeitraum \u2026" }
 ];
-var ISO5 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO6 = /^\d{4}-\d{2}-\d{2}$/;
 function rangeFor2(preset, today, from, to) {
   if (preset === "all") return { from: null, to: null };
   if (preset === "custom") {
-    return { from: ISO5.test(from) ? from : null, to: ISO5.test(to) ? to : null };
+    return { from: ISO6.test(from) ? from : null, to: ISO6.test(to) ? to : null };
   }
   return { from: addDaysIso(today, -(Number(preset) - 1)), to: today };
 }
@@ -55703,14 +56592,14 @@ function buildReport(data, wanted) {
     (k) => wanted.includes(k) && (k !== "superhuman" || data.protocolEnabled)
   );
   const has3 = (a2) => areas.includes(a2);
-  const lines = /* @__PURE__ */ new Map();
+  const lines2 = /* @__PURE__ */ new Map();
   const add = (date, area, line) => {
     if (date < data.from || date > data.to) return;
-    const day2 = lines.get(date) ?? /* @__PURE__ */ new Map();
+    const day2 = lines2.get(date) ?? /* @__PURE__ */ new Map();
     const list4 = day2.get(area) ?? [];
     list4.push(line);
     day2.set(area, list4);
-    lines.set(date, day2);
+    lines2.set(date, day2);
   };
   const all = [];
   const facts = [];
@@ -56132,11 +57021,11 @@ function buildReport(data, wanted) {
   }
   const used = all.filter((s) => s.points.length > 0);
   for (const a2 of areas) {
-    if (a2 !== "health" && !used.some((s) => s.area === a2) && ![...lines.values()].some((d) => d.has(a2))) {
+    if (a2 !== "health" && !used.some((s) => s.area === a2) && ![...lines2.values()].some((d) => d.has(a2))) {
       notes[a2] = `Keine Eintr\xE4ge in ${areaLabel(a2)} im gew\xE4hlten Zeitraum.`;
     }
   }
-  const days3 = [...lines.entries()].sort(([a2], [b]) => a2.localeCompare(b)).map(([date, m]) => ({
+  const days3 = [...lines2.entries()].sort(([a2], [b]) => a2.localeCompare(b)).map(([date, m]) => ({
     date,
     entries: areas.flatMap((a2) => {
       const l = m.get(a2);
@@ -56961,7 +57850,7 @@ function overview(l, days3) {
     );
   }
   const sums = periodSums(days3);
-  const avg3 = averageTotals(days3);
+  const avg4 = averageTotals(days3);
   const avgNeed = averageNeed(days3);
   const dayCount2 = (n3) => `${n3} ${n3 === 1 ? "Tag" : "Tage"}`;
   if (sums) {
@@ -56981,17 +57870,17 @@ function overview(l, days3) {
       { bold: true, fill: tint3(NAVY5, 0.92), colors: balanceColors(sums.balance) }
     );
   }
-  if (avg3) {
+  if (avg4) {
     const avgBalance = sums && sums.balance !== null ? sums.balance / sums.needDays : null;
     row2(
       [
-        `\xD8 (${dayCount2(avg3.days)})`,
-        formatKcal(avg3.energyKcal),
+        `\xD8 (${dayCount2(avg4.days)})`,
+        formatKcal(avg4.energyKcal),
         avgNeed ? formatKcal(avgNeed.need) : "\u2013",
         avgBalance === null ? "\u2013" : balanceText(avgBalance),
-        formatGrams(avg3.proteinG),
-        formatGrams(avg3.carbsG),
-        formatGrams(avg3.fatG),
+        formatGrams(avg4.proteinG),
+        formatGrams(avg4.carbsG),
+        formatGrams(avg4.fatG),
         "",
         "",
         ""
@@ -61885,8 +62774,8 @@ var PROFILE_LIMITS = {
   textMax: 200,
   listMax: 40
 };
-var ISO6 = /^\d{4}-\d{2}-\d{2}$/;
-var oneOf = (list4, v) => list4.some((x) => x.id === v) ? v : null;
+var ISO7 = /^\d{4}-\d{2}-\d{2}$/;
+var oneOf2 = (list4, v) => list4.some((x) => x.id === v) ? v : null;
 var intIn = (v, min2, max) => typeof v === "number" && Number.isInteger(v) && v >= min2 && v <= max ? v : null;
 var text2 = (v, max) => typeof v === "string" ? v.trim().slice(0, max) : "";
 function parseTrainingProfile(raw) {
@@ -61920,15 +62809,15 @@ function parseTrainingProfile(raw) {
     const x = p ?? {};
     const region = text2(x.region, 60);
     if (!region) return [];
-    const date = (v) => typeof v === "string" && ISO6.test(v) ? v : null;
+    const date = (v) => typeof v === "string" && ISO7.test(v) ? v : null;
     return [{ region, text: text2(x.text, L2.textMax), from: date(x.from), to: date(x.to) }];
   }).slice(0, L2.listMax);
-  const phase = oneOf(TRAINING_PHASES, o.phase);
+  const phase = oneOf2(TRAINING_PHASES, o.phase);
   return {
-    goal: oneOf(TRAINING_GOALS, o.goal),
+    goal: oneOf2(TRAINING_GOALS, o.goal),
     phase,
-    phaseSince: phase && typeof o.phaseSince === "string" && ISO6.test(o.phaseSince) ? o.phaseSince : null,
-    experience: oneOf(TRAINING_EXPERIENCE, o.experience),
+    phaseSince: phase && typeof o.phaseSince === "string" && ISO7.test(o.phaseSince) ? o.phaseSince : null,
+    experience: oneOf2(TRAINING_EXPERIENCE, o.experience),
     daysPerWeek: intIn(o.daysPerWeek, L2.daysMin, L2.daysMax),
     minutesPerSession: intIn(o.minutesPerSession, L2.minutesMin, L2.minutesMax),
     priorities,
@@ -62026,7 +62915,7 @@ function profileFromInput(i) {
       errors[`limitation.${row2}`] = "Bitte die K\xF6rperregion w\xE4hlen.";
       return;
     }
-    if (l.from && !ISO6.test(l.from) || l.to && !ISO6.test(l.to)) {
+    if (l.from && !ISO7.test(l.from) || l.to && !ISO7.test(l.to)) {
       errors[`limitation.${row2}`] = "Bitte ein g\xFCltiges Datum eingeben.";
       return;
     }
@@ -62672,8 +63561,8 @@ function sleepMean(m, days3, minNights) {
   const nights = (m.c.inp.sleep ?? []).filter(
     (s) => s.date >= from && s.date <= m.today && s.minutes > 0
   );
-  const avg3 = mean13(nights.map((s) => s.minutes));
-  return avg3 === null || nights.length < minNights ? null : { hours: avg3 / 60, n: nights.length };
+  const avg4 = mean13(nights.map((s) => s.minutes));
+  return avg4 === null || nights.length < minNights ? null : { hours: avg4 / 60, n: nights.length };
 }
 var inDietOrFatLoss = (c) => c.inDiet || hasGoal(c, "fat_loss");
 function restHits(m) {
@@ -63069,12 +63958,12 @@ function cardioHits(m, blocks) {
     const days3 = (c.inp.steps ?? []).filter(
       (s) => s.date >= from && s.date <= m.today && s.steps > 0
     );
-    const avg3 = mean13(days3.map((s) => s.steps));
-    if (avg3 !== null && days3.length >= A.stepsMinDays && avg3 < A.stepsMin)
+    const avg4 = mean13(days3.map((s) => s.steps));
+    if (avg4 !== null && days3.length >= A.stepsMinDays && avg4 < A.stepsMin)
       m.out.push(
         hit(
           r4,
-          `Mittel der letzten ${A.stepsDays} Tage: ${F2(avg3, 0)} Schritte (${days3.length} Tage mit Werten).`
+          `Mittel der letzten ${A.stepsDays} Tage: ${F2(avg4, 0)} Schritte (${days3.length} Tage mit Werten).`
         )
       );
   }
@@ -63661,7 +64550,7 @@ function curlHit(c) {
     [...new Set(names)].sort((a2, b) => a2.localeCompare(b, "de"))
   );
 }
-function stretchHits(c, covered) {
+function stretchHits(c, covered2) {
   const rule = approvedRule("TR-UE-015");
   if (!rule || !hasGoal(c, "muscle")) return [];
   const families = /* @__PURE__ */ new Map();
@@ -63675,7 +64564,7 @@ function stretchHits(c, covered) {
   }
   const out = [];
   for (const [family, f] of families) {
-    if (!f.stretch.length || f.stretch.some((p) => covered.has(p))) continue;
+    if (!f.stretch.length || f.stretch.some((p) => covered2.has(p))) continue;
     const can = f.stretch.filter(c.possible);
     if (!can.length) continue;
     const list4 = lastWith(c, f.all, ADVISOR.varietySessions);
@@ -64127,8 +65016,8 @@ function detectSplit(c) {
     const counts = /* @__PURE__ */ new Map();
     for (const k of kinds) counts.set(k.kind, (counts.get(k.kind) ?? 0) + 1);
     const recurring = [...counts.values()].filter((v) => v >= 2);
-    const covered = recurring.reduce((a2, v) => a2 + v, 0) / kinds.length;
-    if (covered >= 0.8 && recurring.length >= 2 && recurring.length <= 5)
+    const covered2 = recurring.reduce((a2, v) => a2 + v, 0) / kinds.length;
+    if (covered2 >= 0.8 && recurring.length >= 2 && recurring.length <= 5)
       id6 = recurring.length === 5 ? "S5" : `S${recurring.length}`;
   }
   return id6 ? approvedSplit(id6) : null;
@@ -64574,9 +65463,9 @@ function parseTcx(text3) {
       kcal3 += c;
       hasKcal = true;
     }
-    const avg3 = num10(/<AverageHeartRateBpm>\s*<Value>([^<]+)</i.exec(b)?.[1]);
-    if (avg3 !== null && t > 0) {
-      hrWeighted += avg3 * t;
+    const avg4 = num10(/<AverageHeartRateBpm>\s*<Value>([^<]+)</i.exec(b)?.[1]);
+    if (avg4 !== null && t > 0) {
+      hrWeighted += avg4 * t;
       hrTime += t;
     }
     const mx = num10(/<MaximumHeartRateBpm>\s*<Value>([^<]+)</i.exec(b)?.[1]);
@@ -64833,7 +65722,7 @@ __export(connections_exports, {
   FINDING_STATUS_LABELS: () => FINDING_STATUS_LABELS,
   MICRO_MIN_COVERAGE: () => MICRO_MIN_COVERAGE,
   allFindings: () => allFindings,
-  avg: () => avg,
+  avg: () => avg2,
   clockOf: () => clockOf,
   daysOf: () => daysOf,
   findingsFor: () => findingsFor,
@@ -65002,7 +65891,7 @@ var CONN_SOURCES = {
     [234]
   )
 };
-var avg = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+var avg2 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
 function med(xs) {
   if (!xs.length) return null;
   const s = [...xs].sort((a2, b) => a2 - b);
@@ -65134,7 +66023,7 @@ function compValue(inp, metricId, date, flat) {
   const today = points2.find((p) => p.date === date);
   if (!today) return null;
   const prior = valuesIn(points2, shiftDays(date, -7), shiftDays(date, -1));
-  const mean18 = prior.length >= JUMP_LIMITS.compMinValues ? avg(prior) : null;
+  const mean18 = prior.length >= JUMP_LIMITS.compMinValues ? avg2(prior) : null;
   if (mean18 === null) return null;
   return {
     today: today.value,
@@ -65157,7 +66046,7 @@ function weightJump(inp) {
   if (!last || daysBetween(last.date, inp.today) - 1 > 1)
     return noData(base, "Keine Wiegung von heute oder gestern.");
   const prior = valuesIn(weights, shiftDays(last.date, -7), shiftDays(last.date, -1));
-  const mean18 = prior.length >= lim.meanMinWeighIns ? avg(prior) : null;
+  const mean18 = prior.length >= lim.meanMinWeighIns ? avg2(prior) : null;
   const { trend, found } = trendBefore(weights, last.date);
   if (mean18 === null && trend === null)
     return noData(
@@ -65197,15 +66086,15 @@ function weightJump(inp) {
       value: `${F4(mean18, 1)} kg`,
       note: `${prior.length} Wiegungen`
     });
-  const M9 = JUMP_METRICS;
+  const M10 = JUMP_METRICS;
   const comp = (id6, flat) => compValue(inp, id6, last.date, flat);
-  const icw = comp(M9.icw, 0.2);
-  const ecw = comp(M9.ecw, 0.2);
-  const waterPct = comp(M9.waterPct, 0.3);
-  const fatMass = comp(M9.fatMass, 0.2);
-  const fatPct = comp(M9.fatPct, 0.3);
-  const muscle = comp(M9.muscleMass, 0.2);
-  const lean = comp(M9.leanMass, 0.2);
+  const icw = comp(M10.icw, 0.2);
+  const ecw = comp(M10.ecw, 0.2);
+  const waterPct = comp(M10.waterPct, 0.3);
+  const fatMass = comp(M10.fatMass, 0.2);
+  const fatPct = comp(M10.fatPct, 0.3);
+  const muscle = comp(M10.muscleMass, 0.2);
+  const lean = comp(M10.leanMass, 0.2);
   const compRow = (label, c, unit) => {
     if (!c) return;
     rows3.push({
@@ -65274,7 +66163,7 @@ function weightJump(inp) {
     if (check(
       "Kohlenhydrate",
       day2.carbsG,
-      avg(usual.map((d) => d.carbsG)),
+      avg2(usual.map((d) => d.carbsG)),
       lim.carbsG,
       lim.share,
       "g"
@@ -65284,18 +66173,18 @@ function weightJump(inp) {
     if (check(
       "Salz",
       day2.saltG,
-      salts.length >= 5 ? avg(salts) : null,
+      salts.length >= 5 ? avg2(salts) : null,
       lim.saltG,
       lim.share,
       "g",
       1
     ) && sign > 0)
       top("Gr\xF6\xDFte Salzquellen", day2.top?.salt, "g", 1);
-    if (check("Essensmenge", day2.massG, avg(usual.map((d) => d.massG)), 0, lim.massShare, "g") && sign > 0)
+    if (check("Essensmenge", day2.massG, avg2(usual.map((d) => d.massG)), 0, lim.massShare, "g") && sign > 0)
       top("Gr\xF6\xDFte Mengen", day2.top?.mass, "g");
     const drank = usual.filter((d) => d.waterMl > 0).map((d) => d.waterMl);
     if (day2.waterMl > 0 && drank.length >= 5)
-      check("Trinkmenge", day2.waterMl, avg(drank), lim.waterMl, lim.share, "ml");
+      check("Trinkmenge", day2.waterMl, avg2(drank), lim.waterMl, lim.share, "ml");
     const lastMeals = usual.flatMap((d) => d.lastMealMin === null ? [] : [d.lastMealMin]);
     const usualLast = lastMeals.length >= 5 ? med(lastMeals) : null;
     if (day2.lastMealMin !== null) {
@@ -65324,7 +66213,7 @@ function weightJump(inp) {
     }
     const timed = usual.filter((d) => d.waterTimed);
     if (day2.waterTimed && timed.length >= 5) {
-      const usualLate = avg(timed.map((d) => d.waterLateMl)) ?? 0;
+      const usualLate = avg2(timed.map((d) => d.waterLateMl)) ?? 0;
       const hit2 = sign > 0 && day2.waterLateMl - usualLate >= lim.lateWaterMl;
       rows3.push({
         label: "Trinken ab 20 Uhr am Vortag",
@@ -65446,8 +66335,8 @@ function dietState(inp) {
     const total = energy.get(d.date);
     return total ? [d.energyKcal - total] : [];
   });
-  const balanceKcal = balances.length >= 5 ? avg(balances) : null;
-  const protein = days3.length >= 5 ? avg(days3.map((d) => d.proteinG)) : null;
+  const balanceKcal = balances.length >= 5 ? avg2(balances) : null;
+  const protein = days3.length >= 5 ? avg2(days3.map((d) => d.proteinG)) : null;
   const kg5 = weightNow ?? weights.at(-1)?.value ?? null;
   return {
     weightNow,
@@ -65621,8 +66510,8 @@ function weekPattern(inp) {
       base,
       `Es braucht mindestens ${WEEK_PATTERN.minWeekdays} erfasste Wochentage und ${WEEK_PATTERN.minWeekendDays} erfasste Wochenendtage in 28 Tagen (bisher ${wd.length} und ${we.length}).`
     );
-  const mWd = avg(wd.map((d) => d.energyKcal)) ?? 0;
-  const mWe = avg(we.map((d) => d.energyKcal)) ?? 0;
+  const mWd = avg2(wd.map((d) => d.energyKcal)) ?? 0;
+  const mWe = avg2(we.map((d) => d.energyKcal)) ?? 0;
   const diff = mWe - mWd;
   let allWd = 0;
   let allWe = 0;
@@ -65650,12 +66539,12 @@ function weekPattern(inp) {
     rows3.push(
       {
         label: "Trainingstage",
-        value: `${F5(avg(tr.map((d) => d.energyKcal)) ?? 0)} kcal`,
+        value: `${F5(avg2(tr.map((d) => d.energyKcal)) ?? 0)} kcal`,
         note: `${tr.length} Tage`
       },
       {
         label: "Ruhetage",
-        value: `${F5(avg(rest.map((d) => d.energyKcal)) ?? 0)} kcal`,
+        value: `${F5(avg2(rest.map((d) => d.energyKcal)) ?? 0)} kcal`,
         note: `${rest.length} Tage`
       }
     );
@@ -65704,8 +66593,8 @@ function stepsInDiet(inp) {
       base,
       `Es braucht Schritte an mindestens ${STEP_LIMITS.minDays} Tagen in beiden 14-Tage-Zeitr\xE4umen (bisher ${now.length} und ${before.length}).`
     );
-  const mNow = avg(now) ?? 0;
-  const mBefore = avg(before) ?? 0;
+  const mNow = avg2(now) ?? 0;
+  const mBefore = avg2(before) ?? 0;
   const diff = mNow - mBefore;
   const s = dietState(inp);
   const kg5 = s.weightNow ?? metricByDay(inp.measurements, WEIGHT_METRIC_ID).at(-1)?.value ?? null;
@@ -65767,7 +66656,7 @@ function energyAvailability(inp) {
   );
   const fat2 = fats.at(-1);
   const kgs = valuesIn(weights, shiftDays(t, -6), t);
-  const kg5 = kgs.length ? avg(kgs) : weights.at(-1)?.value ?? null;
+  const kg5 = kgs.length ? avg2(kgs) : weights.at(-1)?.value ?? null;
   if (!fat2 || !kg5)
     return noData(
       base,
@@ -65787,8 +66676,8 @@ function energyAvailability(inp) {
       base,
       `Es braucht mindestens ${EA_LIMITS.minDays} vollst\xE4ndig erfasste Tage mit berechnetem Verbrauch in den letzten 7 Tagen (bisher ${days3.length}).`
     );
-  const intake = avg(days3.map((d) => d.intake)) ?? 0;
-  const training2 = avg(days3.map((d) => d.training)) ?? 0;
+  const intake = avg2(days3.map((d) => d.intake)) ?? 0;
+  const training2 = avg2(days3.map((d) => d.training)) ?? 0;
   const ea = (intake - training2) / ffm;
   const rows3 = [
     {
@@ -65879,8 +66768,8 @@ function bloodPressure(inp) {
       base,
       `Es braucht Blutdruck-Werte an mindestens ${BP.minDays} der letzten 14 Tage (bisher ${recentSys.length}). Eintragen unter Body & Longevity \u2192 Werte erfassen.`
     );
-  const mSys = avg(recentSys) ?? 0;
-  const mDia = recentDia.length ? avg(recentDia) ?? 0 : null;
+  const mSys = avg2(recentSys) ?? 0;
+  const mDia = recentDia.length ? avg2(recentDia) ?? 0 : null;
   const rows3 = [
     {
       label: "Blutdruck (\xD8 14 Tage)",
@@ -65901,10 +66790,10 @@ function bloodPressure(inp) {
   }
   let saltDiff = null;
   if (high.length >= BP.minDays && low3.length >= BP.minDays) {
-    saltDiff = (avg(high) ?? 0) - (avg(low3) ?? 0);
+    saltDiff = (avg2(high) ?? 0) - (avg2(low3) ?? 0);
     rows3.push({
       label: `Systolisch nach Tagen ab ${BP.saltG} g Salz`,
-      value: `${F6(avg(high) ?? 0)} gegen ${F6(avg(low3) ?? 0)} mmHg`,
+      value: `${F6(avg2(high) ?? 0)} gegen ${F6(avg2(low3) ?? 0)} mmHg`,
       note: `${high.length} und ${low3.length} Tage \xB7 ${formatSigned(saltDiff, 0)} mmHg`
     });
     if (Math.abs(saltDiff) >= BP.diffMmHg)
@@ -65937,7 +66826,7 @@ function bloodPressure(inp) {
     );
     const values = days3.map((d) => d.values.potassium ?? 0);
     if (values.length >= BP.minDays) {
-      potassium = avg(values);
+      potassium = avg2(values);
       rows3.push({
         label: "Kalium (\xD8 erfasste Tage)",
         value: `${F6(potassium ?? 0)} mg`,
@@ -65987,7 +66876,7 @@ function microGapList(inp) {
   const group = referenceGroup(inp.profile ?? null, t);
   const gaps = [];
   for (const [key, info] of Object.entries(inp.nutrients)) {
-    const mean18 = avg(days3.map((d) => d.values[key] ?? 0)) ?? 0;
+    const mean18 = avg2(days3.map((d) => d.values[key] ?? 0)) ?? 0;
     const pct3 = nutrientPercents(key, mean18, info.unit, group).reference.percent;
     if (pct3 === null || pct3 >= MICRO_GAPS.share) continue;
     const foods = (inp.ownFoods ?? []).flatMap((f) => {
@@ -66074,8 +66963,8 @@ function compare(label, outcome, nights) {
   const a2 = nights.flatMap((n3) => n3.has && n3.value !== null ? [n3.value] : []);
   const b = nights.flatMap((n3) => !n3.has && n3.value !== null ? [n3.value] : []);
   const ok = a2.length >= SLEEP_LEVERS.minNights && b.length >= SLEEP_LEVERS.minNights;
-  const ma = avg(a2);
-  const mb = avg(b);
+  const ma = avg2(a2);
+  const mb = avg2(b);
   return {
     label,
     outcome,
@@ -66149,7 +67038,7 @@ function sleepLevers(inp) {
     compare("Training endet unter 2 h vor dem Zubettgehen", "Einschlafdauer", trainLatency)
   ];
   const recent = withAwake.filter((n3) => n3.date >= shiftDays(t, -13)).map((n3) => n3.awake);
-  const awake14 = recent.length >= 4 ? avg(recent) : null;
+  const awake14 = recent.length >= 4 ? avg2(recent) : null;
   const rows3 = [
     ...awake14 !== null ? [
       {
@@ -66240,8 +67129,8 @@ function alcoholNights(inp) {
   const parts2 = [];
   const add = (label, a2, b, unit) => {
     if (a2.length < ALCOHOL.minNights || b.length < ALCOHOL.minNights) return;
-    const ma = avg(a2) ?? 0;
-    const mb = avg(b) ?? 0;
+    const ma = avg2(a2) ?? 0;
+    const mb = avg2(b) ?? 0;
     rows3.push({
       label,
       value: `${F7(ma)} gegen ${F7(mb)} ${unit}`,
@@ -66473,7 +67362,7 @@ function plateau(inp) {
       levers.add(lever);
     };
     const sets2 = weeks.rows.find((r2) => r2.id === weeks.mainGroup.get(p.exerciseId));
-    const perWeek = sets2 ? avg(sets2.sets) ?? 0 : null;
+    const perWeek = sets2 ? avg2(sets2.sets) ?? 0 : null;
     if (sets2 && perWeek !== null) {
       const group = sets2.label;
       add(perWeek < PLATEAU.setsMin, `${group} nur ${F8(perWeek, 1)} S\xE4tze je Woche`, "volume-low");
@@ -66485,7 +67374,7 @@ function plateau(inp) {
     const rpes = workSets(inp.setLog, from, t).flatMap(
       (s) => s.exerciseId === p.exerciseId && s.rpe !== null ? [s.rpe] : []
     );
-    const rpe = rpes.length >= 3 ? avg(rpes) : null;
+    const rpe = rpes.length >= 3 ? avg2(rpes) : null;
     if (rpe !== null) add(rpe < PLATEAU.rpeMin, `RPE im Mittel ${F8(rpe, 1)}`, "rpe");
     const days3 = inp.nutrition.filter(
       (d) => d.date >= from && d.date <= t && d.energyKcal >= COMPLETE_DAY_KCAL
@@ -66494,15 +67383,15 @@ function plateau(inp) {
       const total = energy.get(d.date);
       return total ? [d.energyKcal - total] : [];
     });
-    const balance2 = balances.length >= 5 ? avg(balances) : null;
+    const balance2 = balances.length >= 5 ? avg2(balances) : null;
     if (balance2 !== null)
       add(balance2 <= PLATEAU.deficitKcal, `Bilanz ${formatSigned(balance2, 0)} kcal`, "kcal");
-    const kg5 = avg(valuesIn(weights, from, t)) ?? weights.at(-1)?.value ?? null;
-    const protein = days3.length >= 5 && kg5 ? (avg(days3.map((d) => d.proteinG)) ?? 0) / kg5 : null;
+    const kg5 = avg2(valuesIn(weights, from, t)) ?? weights.at(-1)?.value ?? null;
+    const protein = days3.length >= 5 && kg5 ? (avg2(days3.map((d) => d.proteinG)) ?? 0) / kg5 : null;
     if (protein !== null)
       add(protein < DIET_LIMITS.proteinMinPerKg, `Eiwei\xDF ${F8(protein, 1)} g/kg`, "protein");
     const nights = inp.sleep.filter((s) => s.date >= from && s.date <= t).map((s) => s.sleepMin);
-    const sleep2 = nights.length >= 5 ? avg(nights) : null;
+    const sleep2 = nights.length >= 5 ? avg2(nights) : null;
     if (sleep2 !== null)
       add(
         sleep2 < PLATEAU.sleepMinMin,
@@ -66568,7 +67457,7 @@ function restEffect(inp) {
     );
   const buckets = REST_BUCKETS.map((b) => {
     const list4 = pairs.filter((p) => p.restSeconds >= b.from && p.restSeconds < b.to);
-    return { ...b, n: list4.length, drop: avg(list4.map((p) => p.reps - p.nextReps)) };
+    return { ...b, n: list4.length, drop: avg2(list4.map((p) => p.reps - p.nextReps)) };
   });
   const rows3 = buckets.filter((b) => b.n > 0).map((b) => ({
     label: `Pause ${b.label}`,
@@ -66581,14 +67470,14 @@ function restEffect(inp) {
     if (list4.length < REST_EFFECT.minBucket) continue;
     rows3.push({
       label: name,
-      value: `${formatSigned(-(avg(list4.map((p) => p.reps - p.nextReps)) ?? 0), 1)} Wdh.`,
+      value: `${formatSigned(-(avg2(list4.map((p) => p.reps - p.nextReps)) ?? 0), 1)} Wdh.`,
       note: `Pause im Median ${clock8(med(list4.map((p) => p.restSeconds)) ?? 0)}, ${list4.length} Satzpaare`
     });
   }
   const rated = buckets.filter((b) => b.n >= REST_EFFECT.minBucket && b.drop !== null);
   const most = [...rated].sort((a2, b) => b.n - a2.n)[0];
   const enough = rated.find((b) => (b.drop ?? 99) <= REST_EFFECT.okDrop);
-  const all = avg(pairs.map((p) => p.reps - p.nextReps)) ?? 0;
+  const all = avg2(pairs.map((p) => p.reps - p.nextReps)) ?? 0;
   const summary = `Im Mittel ${formatSigned(-all, 1)} Wiederholungen von Satz zu Satz bei gleichem Gewicht (${pairs.length} Satzpaare, Pause im Median ${clock8(med(pairs.map((p) => p.restSeconds)) ?? 0)}).`;
   if (most && (most.drop ?? 0) > REST_EFFECT.highDrop)
     return {
@@ -66642,8 +67531,8 @@ function fatigueMarkers(inp) {
   const rNow = rpe(recentFrom, t);
   const rBase = rpe(baseFrom, baseTo);
   if (rNow.length >= 6 && rBase.length >= 6) {
-    const a2 = avg(rNow) ?? 0;
-    const b = avg(rBase) ?? 0;
+    const a2 = avg2(rNow) ?? 0;
+    const b = avg2(rBase) ?? 0;
     mark("Anstrengung (RPE)", F8(a2, 1), `davor ${F8(b, 1)}`, a2 - b >= FATIGUE.rpeRise);
   } else {
     const ex = (from, to) => inp.workouts.flatMap(
@@ -66654,17 +67543,17 @@ function fatigueMarkers(inp) {
     if (a2.length >= 2 && b.length >= 4)
       mark(
         "Anstrengung der Einheiten",
-        F8(avg(a2) ?? 0, 1),
-        `davor ${F8(avg(b) ?? 0, 1)}`,
-        (avg(a2) ?? 0) - (avg(b) ?? 0) >= 1
+        F8(avg2(a2) ?? 0, 1),
+        `davor ${F8(avg2(b) ?? 0, 1)}`,
+        (avg2(a2) ?? 0) - (avg2(b) ?? 0) >= 1
       );
   }
   const hrv2 = metricByDay(inp.measurements, HRV_METRIC_ID);
   const hNow = valuesIn(hrv2, recentFrom, t);
   const hBase = valuesIn(hrv2, baseFrom, baseTo);
   if (hNow.length >= 4 && hBase.length >= 8) {
-    const a2 = avg(hNow) ?? 0;
-    const b = avg(hBase) ?? 0;
+    const a2 = avg2(hNow) ?? 0;
+    const b = avg2(hBase) ?? 0;
     mark(
       "HRV",
       `${F8(a2)} ms`,
@@ -66681,8 +67570,8 @@ function fatigueMarkers(inp) {
   const gNow = valuesIn(grip, shiftDays(t, -13), t);
   const gBase = valuesIn(grip, shiftDays(t, -104), shiftDays(t, -14));
   if (gNow.length >= 1 && gBase.length >= 2) {
-    const a2 = avg(gNow) ?? 0;
-    const b = avg(gBase) ?? 0;
+    const a2 = avg2(gNow) ?? 0;
+    const b = avg2(gBase) ?? 0;
     mark(
       "Griffkraft",
       `${F8(a2, 1)} kg`,
@@ -66694,8 +67583,8 @@ function fatigueMarkers(inp) {
   const sNow = sleep2(recentFrom, t);
   const sBase = sleep2(baseFrom, baseTo);
   if (sNow.length >= 4 && sBase.length >= 8) {
-    const a2 = avg(sNow) ?? 0;
-    const b = avg(sBase) ?? 0;
+    const a2 = avg2(sNow) ?? 0;
+    const b = avg2(sBase) ?? 0;
     mark(
       "Schlaf",
       formatDuration(Math.round(a2)),
@@ -66709,8 +67598,8 @@ function fatigueMarkers(inp) {
   if (pNow.length >= 4 && pBase.length >= 8)
     rows3.push({
       label: "Ruhepuls (z\xE4hlt nicht mit)",
-      value: `${F8(avg(pNow) ?? 0)} bpm`,
-      note: `davor ${F8(avg(pBase) ?? 0)} bpm`
+      value: `${F8(avg2(pNow) ?? 0)} bpm`,
+      note: `davor ${F8(avg2(pBase) ?? 0)} bpm`
     });
   if (evaluated < 2)
     return noData(
@@ -66828,7 +67717,7 @@ function sessionPerformance(inp, from) {
     e.sessions.forEach((s, i) => {
       if (i < 2 || s.date < from) return;
       const prev = e.sessions.slice(Math.max(0, i - 3), i);
-      const ref2 = avg(prev.map((p) => p.value));
+      const ref2 = avg2(prev.map((p) => p.value));
       if (!ref2) return;
       const w = perWorkout.get(s.workoutId) ?? { date: s.date, ratios: [] };
       w.ratios.push((s.value / ref2 - 1) * 100);
@@ -66837,7 +67726,7 @@ function sessionPerformance(inp, from) {
   }
   return [...perWorkout].flatMap(([workoutId, w]) => {
     const startMin = start.get(workoutId);
-    const pct3 = avg(w.ratios);
+    const pct3 = avg2(w.ratios);
     return startMin === void 0 || pct3 === null ? [] : [{ workoutId, date: w.date, startMin, pct: pct3 }];
   });
 }
@@ -66858,7 +67747,7 @@ function trainingTiming(inp) {
     );
   const rows3 = [];
   const group = (label, list4) => {
-    const m = list4.length >= TIMING.minSessions ? avg(list4.map((s) => s.pct)) : null;
+    const m = list4.length >= TIMING.minSessions ? avg2(list4.map((s) => s.pct)) : null;
     rows3.push({
       label,
       value: m === null ? "zu wenige Einheiten" : `${formatSigned(m, 1)} %`,
@@ -66955,7 +67844,7 @@ function doseResponse(inp) {
     const perWeek = r2.sets.slice(firstWeek).reduce((a2, b) => a2 + b, 0) / counted;
     if (perWeek < 0.5) continue;
     const changes = trends.filter((x) => weeks.mainGroup.get(x.exerciseId) === r2.id).map((x) => x.changePct);
-    const change2 = avg(changes);
+    const change2 = avg2(changes);
     rows3.push({
       label: r2.label,
       value: `${F8(perWeek, 1)} S\xE4tze je Woche`,
@@ -67245,8 +68134,8 @@ function influenceMatrix(inp, extra = {}) {
         if (v === void 0 || has3 === null || has3 === void 0) return;
         (has3 ? a2 : b).push(v);
       });
-      const ma = avg(a2);
-      const mb = avg(b);
+      const ma = avg2(a2);
+      const mb = avg2(b);
       const ok = a2.length >= MATRIX.minNights && b.length >= MATRIX.minNights;
       const diff = ok && ma !== null && mb !== null ? ma - mb : null;
       const notable = diff !== null && Math.abs(diff) >= o.notable;
@@ -67484,84 +68373,163 @@ function portionText(factor) {
   return `${String(factor).replace(".", ",")} Portionen`;
 }
 
-// src/domain/allergy.ts
-var allergy_exports = {};
-__export(allergy_exports, {
-  activeAllergens: () => activeAllergens,
-  allergyHits: () => allergyHits
-});
-var ALLERGENS = [
-  { key: "peanut", label: "Erdnuss", test: /erdnuss|peanut/, food: /erdnuss|peanut/ },
-  {
-    key: "nut",
-    label: "Schalenfr\xFCchte",
-    test: /haselnuss|walnuss|mandel|cashew|pistazie|pekan|paranuss|macadamia|schalenfr/,
-    food: /haselnuss|walnuss|mandel|cashew|pistazie|pekan|paranuss|macadamia|nougat|marzipan|nutella/
-  },
-  {
-    key: "milk",
-    label: "Milch",
-    test: /kuhmilch|milcheiweiß|milcheiweiss|casein|kasein|\bmilch|laktoglobulin|lactoglobulin/,
-    food: /milch|käse|kaese|joghurt|quark|sahne|butter|molke|whey|casein|skyr|kefir|mozzarella|parmesan/
-  },
-  {
-    key: "egg",
-    label: "Ei",
-    test: /hühnerei|huehnerei|eiweiß|eigelb|ovalbumin|\bei\b/,
-    food: /\bei\b|eier|eiweiß|eigelb|mayonnaise|omelett/
-  },
-  {
-    key: "gluten",
-    label: "Gluten",
-    test: /weizen|gluten|roggen|gerste|dinkel|gliadin/,
-    food: /weizen|gluten|roggen|gerste|dinkel|grünkern|brot|brötchen|nudel|pasta|couscous|bulgur|seitan/
-  },
-  { key: "soy", label: "Soja", test: /soja|soy/, food: /soja|soy|tofu|tempeh|edamame|miso/ },
-  {
-    key: "fish",
-    label: "Fisch",
-    test: /(?<![a-zäöüß])fisch|kabeljau|dorsch|lachs|thunfisch|parvalbumin/,
-    food: /fisch|lachs|thunfisch|kabeljau|hering|makrele|forelle|sardine|seelachs|sardelle/
-  },
-  {
-    key: "crustacean",
-    label: "Krebstiere",
-    test: /krebstier|garnele|shrimp|krabbe|hummer|tropomyosin/,
-    food: /garnele|shrimp|krabbe|hummer|languste|scampi|krebs/
-  },
-  {
-    key: "mollusc",
-    label: "Weichtiere",
-    test: /weichtier|muschel|tintenfisch|schnecke/,
-    food: /muschel|tintenfisch|calamar|oktopus|schnecke/
-  },
-  { key: "celery", label: "Sellerie", test: /sellerie/, food: /sellerie/ },
-  { key: "mustard", label: "Senf", test: /senf/, food: /senf/ },
-  { key: "sesame", label: "Sesam", test: /sesam/, food: /sesam|tahin/ },
-  { key: "lupin", label: "Lupine", test: /lupine/, food: /lupine/ },
-  { key: "kiwi", label: "Kiwi", test: /kiwi/, food: /kiwi/ },
-  { key: "apple", label: "Apfel", test: /apfel|mal d 1/, food: /apfel|äpfel/ }
-];
-var NEGATIVE = /negativ|nicht nachweisbar|keine|klasse 0|kl\. ?0|unauffällig|< ?0[,.]35/;
-function activeAllergens(records) {
-  const out = /* @__PURE__ */ new Map();
-  for (const r2 of records) {
-    if (r2.category !== "allergy") continue;
-    for (const part of `${r2.name}
-${r2.value}`.toLowerCase().split(/[\n,;]+/)) {
-      if (NEGATIVE.test(part)) continue;
-      for (const a2 of ALLERGENS)
-        if (a2.test.test(part) && !out.has(a2.key))
-          out.set(a2.key, { key: a2.key, label: a2.label, food: a2.food });
-    }
+// src/domain/allergyCardPdf.ts
+var M8 = 40;
+var NAVY6 = hex("#0B1F3A");
+var INK6 = hex("#14233B");
+var MUTED6 = hex("#55657C");
+var LINE7 = hex("#DCE3EC");
+var DANGER2 = hex("#B42318");
+var ORANGE3 = hex("#F28C28");
+var WHITE5 = [1, 1, 1];
+var CARD_W = 242.6;
+var CARD_H = 153;
+function lines(page, x, y, text3, w, size, max, color = INK6, bold = false) {
+  const ls = wrapToWidth(text3, w, size, bold).slice(0, max);
+  ls.forEach((l, i) => page.text(x, y + i * (size + 2.5), l, { size, color, bold }));
+  return y + ls.length * (size + 2.5);
+}
+function cutFrame(page, x, y) {
+  page.rect(x, y, CARD_W, CARD_H, { stroke: LINE7, width: 0.6, radius: 8 });
+}
+function allergyCardToPdf(input) {
+  const doc = new PdfDoc();
+  const page = doc.addPage();
+  const entries = emergencyOrder(input.state);
+  const severe = entries.some((e) => e.severity === "anaphylaxis" || e.severity === "severe");
+  page.rect(0, 0, A4_W, 56, { fill: NAVY6 });
+  page.rect(0, 56, A4_W, 3, { fill: ORANGE3 });
+  page.text(M8, 34, "ALLERGIE-NOTFALLKARTE", { size: 18, bold: true, color: WHITE5 });
+  page.text(A4_W - M8, 33, `JSP OS \xB7 ${input.createdAt}`, { size: 8, color: WHITE5, align: "right" });
+  page.text(
+    M8,
+    80,
+    "Ausschneiden, falten und in die Brieftasche stecken \u2013 oder die Karte fotografieren und als Sperrbildschirm nutzen.",
+    { size: 8, color: MUTED6 }
+  );
+  const y0 = 94;
+  const x1 = M8;
+  const x2 = M8 + CARD_W + 18;
+  cutFrame(page, x1, y0);
+  page.rect(x1, y0, CARD_W, 26, { fill: severe ? DANGER2 : NAVY6, radius: 8 });
+  page.rect(x1, y0 + 16, CARD_W, 10, { fill: severe ? DANGER2 : NAVY6 });
+  page.text(
+    x1 + 10,
+    y0 + 17,
+    severe ? "ACHTUNG: SCHWERE ALLERGIE" : "ALLERGIEN / UNVERTR\xC4GLICHKEITEN",
+    { size: 9, bold: true, color: WHITE5 }
+  );
+  page.text(x1 + 10, y0 + 42, input.name ? input.name : "Name: ______________________", {
+    size: 10,
+    bold: true,
+    color: INK6
+  });
+  let y = y0 + 58;
+  for (const e of entries.slice(0, 6)) {
+    const hard = e.severity === "anaphylaxis" || e.severity === "severe";
+    const text3 = `${entryLabel(e)} \u2013 ${SEVERITY_LABELS[e.severity]}`;
+    y = lines(page, x1 + 10, y, text3, CARD_W - 20, 8.5, 1, hard ? DANGER2 : INK6, hard);
   }
-  return [...out.values()];
+  if (entries.length > 6)
+    page.text(x1 + 10, y, `+ ${entries.length - 6} weitere (R\xFCckseite / Liste)`, {
+      size: 7,
+      color: MUTED6
+    });
+  page.text(x1 + 10, y0 + CARD_H - 9, "Notruf 112 \xB7 Rettung \xD6sterreich 144", {
+    size: 7,
+    color: MUTED6
+  });
+  cutFrame(page, x2, y0);
+  page.text(x2 + 10, y0 + 18, "IM NOTFALL", { size: 9, bold: true, color: INK6 });
+  y = y0 + 32;
+  const meds = entries.filter((e) => e.med);
+  if (meds.length)
+    for (const e of meds.slice(0, 3))
+      y = lines(
+        page,
+        x2 + 10,
+        y,
+        `${e.med}${e.medExpiry ? ` (g\xFCltig bis ${formatDe(e.medExpiry)})` : ""} \u2013 bei ${entryLabel(e)}`,
+        CARD_W - 20,
+        8,
+        2
+      );
+  else y = lines(page, x2 + 10, y, "Kein Notfallmedikament eingetragen.", CARD_W - 20, 8, 1, MUTED6);
+  if (severe)
+    y = lines(
+      page,
+      x2 + 10,
+      y + 3,
+      "Bei Atemnot, Schwellung im Gesicht oder Kreislaufproblemen: Adrenalin-Autoinjektor in den Oberschenkel, dann sofort Notruf.",
+      CARD_W - 20,
+      7.5,
+      3,
+      DANGER2
+    );
+  page.text(x2 + 10, y0 + CARD_H - 24, "Notfallkontakt: ____________________", {
+    size: 8,
+    color: INK6
+  });
+  page.text(x2 + 10, y0 + CARD_H - 10, "Telefon: __________________________", {
+    size: 8,
+    color: INK6
+  });
+  y = y0 + CARD_H + 34;
+  page.text(M8, y, "Alle Eintr\xE4ge", { size: 12, bold: true, color: INK6 });
+  y += 10;
+  const cols = [
+    { label: "Ausl\xF6ser", w: 140 },
+    { label: "Art", w: 95 },
+    { label: "St\xE4rke", w: 70 },
+    { label: "Nachweis", w: 90 },
+    { label: "Vertr\xE4glich / Notfallmedikament", w: A4_W - 2 * M8 - 395 }
+  ];
+  const row2 = (cells, bold, color) => {
+    let x = M8;
+    let h = 0;
+    cells.forEach((c, i) => {
+      const w = cols[i]?.w ?? 60;
+      const ls = wrapToWidth(c, w - 6, 8, bold).slice(0, 3);
+      ls.forEach((l, k) => page.text(x, y + 12 + k * 10, l, { size: 8, bold, color }));
+      h = Math.max(h, ls.length);
+      x += w;
+    });
+    y += 6 + h * 10;
+    page.line(M8, y, A4_W - M8, y, LINE7);
+  };
+  row2(
+    cols.map((c) => c.label),
+    true,
+    MUTED6
+  );
+  for (const e of entries) {
+    if (y > 790) break;
+    row2(
+      [
+        entryLabel(e),
+        KIND_LABELS[e.kind],
+        SEVERITY_LABELS[e.severity],
+        PROOF_LABELS[e.proof],
+        [
+          e.tolerated && `vertr\xE4glich: ${e.tolerated}`,
+          e.med && `${e.med}${e.medExpiry ? ` bis ${formatDe(e.medExpiry)}` : ""}`
+        ].filter(Boolean).join(" \xB7 ") || "\u2013"
+      ],
+      false,
+      e.severity === "anaphylaxis" ? DANGER2 : INK6
+    );
+  }
+  if (!entries.length)
+    page.text(M8, y + 14, "Noch keine Allergien eingetragen.", { size: 9, color: MUTED6 });
+  page.text(
+    M8,
+    822,
+    "Angaben aus Health > Allergien in JSP OS. Ersetzt keinen \xE4rztlichen Allergiepass.",
+    { size: 7, color: MUTED6 }
+  );
+  return doc.toBytes("Allergie-Notfallkarte");
 }
-function allergyHits(text3, allergens) {
-  if (!allergens.length) return [];
-  const t = text3.toLowerCase();
-  return allergens.filter((a2) => a2.food.test(t)).map((a2) => a2.label);
-}
+var ALLERGY_CARD_FILE = "Allergie-Notfallkarte";
 
 // src/domain/scaleStory.ts
 var scaleStory_exports = {};
@@ -68605,7 +69573,7 @@ __export(primeView_exports, {
   primeLabFlags: () => primeLabFlags,
   primeSleep: () => primeSleep
 });
-var avg2 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+var avg3 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
 function primeSleep(logs, today) {
   const past = logs.filter((l) => l.date <= today && l.sleepMin > 0);
   const sorted = [...past].sort((a2, b) => b.date.localeCompare(a2.date));
@@ -68621,7 +69589,7 @@ function primeSleep(logs, today) {
       wakeTime: top.wakeTime,
       quality: top.quality
     } : null,
-    week: { nights: week.length, avgMin: avg2(week.map((l) => l.sleepMin)), avgQuality: avg2(q) }
+    week: { nights: week.length, avgMin: avg3(week.map((l) => l.sleepMin)), avgQuality: avg3(q) }
   };
 }
 function primeLabFlags(draws, analytes) {
@@ -70345,9 +71313,9 @@ function easterSunday(year) {
   const k = c % 4;
   const l = (32 + 2 * e + 2 * i - h - k) % 7;
   const m = Math.floor((a2 + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const month2 = Math.floor((h + l - 7 * m + 114) / 31);
   const day2 = (h + l - 7 * m + 114) % 31 + 1;
-  return iso3(year, month, day2);
+  return iso3(year, month2, day2);
 }
 function shift3(date, days3) {
   const d = /* @__PURE__ */ new Date(`${date}T12:00:00Z`);
@@ -70460,8 +71428,8 @@ function holidayTomorrow(today, s) {
 }
 function holidaySettingsText(s) {
   const state = GERMAN_STATES.find(([c]) => c === s.state)?.[1];
-  const de4 = s.de ? `Deutschland${state ? ` (mit ${state})` : ""}` : null;
-  const parts2 = [s.at ? "\xD6sterreich" : null, de4].filter(Boolean);
+  const de5 = s.de ? `Deutschland${state ? ` (mit ${state})` : ""}` : null;
+  const parts2 = [s.at ? "\xD6sterreich" : null, de5].filter(Boolean);
   return parts2.length ? parts2.join(" und ") : "keine";
 }
 
@@ -71138,8 +72106,8 @@ function looksLikeGenericCsv(head3) {
 function isoDay(v) {
   const t = v.trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
-  const de4 = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t);
-  return de4 ? `${de4[3]}-${de4[2].padStart(2, "0")}-${de4[1].padStart(2, "0")}` : null;
+  const de5 = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t);
+  return de5 ? `${de5[3]}-${de5[2].padStart(2, "0")}-${de5[1].padStart(2, "0")}` : null;
 }
 function hhmm3(v) {
   const m = /^(\d{1,2}):(\d{2})/.exec(v.trim());
@@ -73650,7 +74618,7 @@ var MEAL_PROMPT = [
   '{"items": [{"name": "German name as in a German food database, e.g. \\"Reis gekocht\\", \\"H\xE4hnchenbrust gebraten\\"", "amount": number (grams, or millilitres for drinks), "unit": "g" or "ml", "kcal_100": number, "protein_100": number, "carbs_100": number, "fat_100": number, "confidence": number between 0 and 1}], "summary": "one German sentence"}.',
   "Per-100 values are typical values for that food as prepared. Split mixed dishes into their main components when visible. Use [] if no food is visible."
 ].join("\n");
-var str5 = (v) => typeof v === "string" ? v.trim() : "";
+var str6 = (v) => typeof v === "string" ? v.trim() : "";
 var num13 = (v, max) => {
   const n3 = typeof v === "number" ? v : typeof v === "string" ? Number(v.replace(",", ".")) : NaN;
   return Number.isFinite(n3) && n3 >= 0 && n3 <= max ? n3 : null;
@@ -73682,13 +74650,13 @@ function parseGeminiMeal(reply) {
   const list4 = Array.isArray(j.items) ? j.items : [];
   const items = [];
   for (const it of list4.slice(0, 20)) {
-    const name = str5(it?.name).slice(0, 80);
+    const name = str6(it?.name).slice(0, 80);
     if (!name) continue;
     const conf = num13(it.confidence, 1);
     items.push({
       name,
       amount: num13(it.amount, 5e3),
-      unit: str5(it.unit).toLowerCase() === "ml" ? "ml" : "g",
+      unit: str6(it.unit).toLowerCase() === "ml" ? "ml" : "g",
       kcal100: num13(it.kcal_100, 900),
       protein100: num13(it.protein_100, 100),
       carbs100: num13(it.carbs_100, 100),
@@ -73696,7 +74664,7 @@ function parseGeminiMeal(reply) {
       confidence: conf
     });
   }
-  return { items, summary: str5(j.summary).slice(0, 300) };
+  return { items, summary: str6(j.summary).slice(0, 300) };
 }
 function matchGuess(guess, foods, rank = /* @__PURE__ */ new Map()) {
   const m = matchFood(guess.name, foods, rank);
@@ -73917,7 +74885,7 @@ __export(plannedTodos_exports, {
 });
 var PLANNED_CHECKS_SETTING = "ui.training_checked";
 var PLANNED_CHECKS_KEEP_DAYS = 120;
-var ISO7 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO8 = /^\d{4}-\d{2}-\d{2}$/;
 function parsePlannedChecks(raw) {
   if (!raw) return {};
   try {
@@ -73925,7 +74893,7 @@ function parsePlannedChecks(raw) {
     if (!v || typeof v !== "object" || Array.isArray(v)) return {};
     const out = {};
     for (const [date, keys] of Object.entries(v)) {
-      if (!ISO7.test(date) || !Array.isArray(keys)) continue;
+      if (!ISO8.test(date) || !Array.isArray(keys)) continue;
       const list4 = keys.filter((k) => typeof k === "string" && k.length > 0);
       if (list4.length) out[date] = [...new Set(list4)];
     }
@@ -74096,7 +75064,7 @@ var PLANNED_REST_SETTING = "ui.training_planned_rest";
 var KEEP_PAST_DAYS = 60;
 var SCHEME_DAYS = 30;
 var HISTORY_DAYS = 56;
-var ISO8 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO9 = /^\d{4}-\d{2}-\d{2}$/;
 function addDays7(iso4, n3) {
   const [y, m, d] = iso4.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + n3));
@@ -74107,7 +75075,7 @@ function parsePlannedRest(json2) {
   try {
     const v = JSON.parse(json2);
     if (!Array.isArray(v)) return [];
-    return [...new Set(v.filter((x) => typeof x === "string" && ISO8.test(x)))].sort();
+    return [...new Set(v.filter((x) => typeof x === "string" && ISO9.test(x)))].sort();
   } catch {
     return [];
   }
@@ -74745,7 +75713,7 @@ function fmt6(v) {
 }
 function readNutritionRows(rows3, catalog) {
   const list4 = matchers(catalog);
-  const lines = /* @__PURE__ */ new Map();
+  const lines2 = /* @__PURE__ */ new Map();
   const unknown = [];
   let day2 = false;
   let pending = null;
@@ -74772,9 +75740,9 @@ function readNutritionRows(rows3, catalog) {
       pending = { def, seen };
       continue;
     }
-    if (lines.has(def.key)) continue;
+    if (lines2.has(def.key)) continue;
     if (parts2.dash || parts2.amount === null) {
-      lines.set(def.key, {
+      lines2.set(def.key, {
         key: def.key,
         label: def.label,
         unit: def.unit,
@@ -74798,7 +75766,7 @@ function readNutritionRows(rows3, catalog) {
     }
     value3 = round32(converted);
     const note = unsure ? `als \u201E${parts2.amount} g\u201C gelesen \u2013 vermutlich \xB5g, bitte pr\xFCfen` : parts2.less ? `\u201E< ${parts2.amount} ${parts2.unit ?? def.unit}\u201C \u2192 ${fmt6(value3)} ${def.unit}` : unit !== def.unit ? `${parts2.amount} ${unit} umgerechnet` : void 0;
-    lines.set(def.key, {
+    lines2.set(def.key, {
       key: def.key,
       label: def.label,
       unit: def.unit,
@@ -74810,7 +75778,7 @@ function readNutritionRows(rows3, catalog) {
   }
   const order = new Map(catalog.map((n3, i) => [n3.key, i]));
   return {
-    lines: [...lines.values()].sort((a2, b) => (order.get(a2.key) ?? 0) - (order.get(b.key) ?? 0)),
+    lines: [...lines2.values()].sort((a2, b) => (order.get(a2.key) ?? 0) - (order.get(b.key) ?? 0)),
     day: day2,
     unknown
   };
@@ -74830,8 +75798,8 @@ function macroEnergy(v) {
   if (p === void 0 || c === void 0 || f === void 0) return null;
   return 4 * p + 4 * c + 9 * f + 2 * (v.get("fiber") ?? 0) + 7 * (v.get("alcohol") ?? 0);
 }
-function checkPlausible(lines) {
-  const out = lines.map((l) => ({ ...l }));
+function checkPlausible(lines2) {
+  const out = lines2.map((l) => ({ ...l }));
   const byKey = new Map(out.map((l) => [l.key, l]));
   const values = () => new Map(out.filter((l) => l.value !== null).map((l) => [l.key, l.value]));
   const energy = byKey.get("energy")?.value ?? null;
@@ -74882,11 +75850,11 @@ function checkPlausible(lines) {
 function mergeReadings(readings, catalog) {
   const all = /* @__PURE__ */ new Map();
   for (const r2 of readings) for (const l of r2.lines) all.set(l.key, [...all.get(l.key) ?? [], l]);
-  const lines = [];
+  const lines2 = [];
   for (const list4 of all.values()) {
     const withValue2 = list4.filter((l) => l.value !== null);
     if (withValue2.length === 0) {
-      lines.push(list4[0]);
+      lines2.push(list4[0]);
       continue;
     }
     const counts = [...new Set(withValue2.map((l) => l.value))].map((v) => ({ v, list: withValue2.filter((l) => l.value === v) })).sort((a2, b) => b.list.length - a2.list.length);
@@ -74895,27 +75863,27 @@ function mergeReadings(readings, catalog) {
     if (!top) continue;
     const base = top.list[0];
     if (second && second.list.length === top.list.length) {
-      lines.push({
+      lines2.push({
         ...base,
         ok: false,
         note: `unterschiedlich gelesen (${counts.map((c) => fmt6(c.v ?? 0)).join(" / ")}) \u2013 bitte pr\xFCfen`,
         alts: counts.map((c) => c.v ?? 0)
       });
-    } else lines.push(base);
+    } else lines2.push(base);
   }
   const order = new Map(catalog.map((n3, i) => [n3.key, i]));
-  const known = new Set(lines.map((l) => l.key));
+  const known = new Set(lines2.map((l) => l.key));
   return {
-    lines: checkPlausible(lines).sort((a2, b) => (order.get(a2.key) ?? 0) - (order.get(b.key) ?? 0)),
+    lines: checkPlausible(lines2).sort((a2, b) => (order.get(a2.key) ?? 0) - (order.get(b.key) ?? 0)),
     day: readings.some((r2) => r2.day),
     unknown: [...new Set(readings.flatMap((r2) => r2.unknown))].filter(
       (u) => !known.has(nutrientOf(splitRow(u).name, matchers(catalog))?.key ?? "")
     )
   };
 }
-function importValues(lines) {
+function importValues(lines2) {
   const out = {};
-  for (const l of lines) if (l.ok && l.value !== null && l.value >= 0) out[l.key] = l.value;
+  for (const l of lines2) if (l.ok && l.value !== null && l.value >= 0) out[l.key] = l.value;
   return out;
 }
 function balanceDay(imported, existing) {
@@ -75277,13 +76245,13 @@ function decodeBytes(bytes2, cmap) {
 }
 function pageText(content, fonts) {
   const toks = tokenize2(content);
-  const lines = [];
+  const lines2 = [];
   let line = "";
   let font;
   let lastY = null;
   const args = [];
   const newline = () => {
-    if (line.trim()) lines.push(line.replace(/\s+/g, " ").trim());
+    if (line.trim()) lines2.push(line.replace(/\s+/g, " ").trim());
     line = "";
   };
   for (const tok of toks) {
@@ -75339,7 +76307,7 @@ function pageText(content, fonts) {
     args.length = 0;
   }
   newline();
-  return lines.join("\n");
+  return lines2.join("\n");
 }
 async function fontsOf(f, page) {
   const out = /* @__PURE__ */ new Map();
@@ -76531,25 +77499,25 @@ var INFO_FORM = "Erfasse Sauna, K\xE4lte, Kontrastb\xE4der, Atem\xFCbungen, Lich
 var INFO_WEEK = "Montag bis Sonntag. Saunabesuche gegen das Wochenziel (einstellbar, Standard 3 \u2013 in Beobachtungsstudien 2\u20133 Besuche je Woche, Laukkanen 2015/2018), Minuten Sauna, K\xE4lte, Atmung und Zeit in der Natur (Ziel 120 min je Woche, White 2019). Die Balken zeigen die Minuten je Tag nach Kategorie.";
 function sessionFromRow(r2) {
   const num15 = (v) => v === null || v === void 0 || v === "" ? null : Number(v);
-  const str6 = (v) => v === null || v === void 0 || v === "" ? null : String(v);
+  const str7 = (v) => v === null || v === void 0 || v === "" ? null : String(v);
   return {
     id: String(r2.id),
     date: String(r2.date),
     category: String(r2.category),
     kind: String(r2.kind),
-    startTime: str6(r2.start_time),
-    endTime: str6(r2.end_time),
+    startTime: str7(r2.start_time),
+    endTime: str7(r2.end_time),
     durationSeconds: Number(r2.duration_seconds) || 0,
     temperatureC: num15(r2.temperature_c),
     rounds: num15(r2.rounds),
     minutesPerRound: num15(r2.minutes_per_round),
-    cooldownKind: str6(r2.cooldown_kind),
+    cooldownKind: str7(r2.cooldown_kind),
     cooldownSeconds: num15(r2.cooldown_seconds),
     feeling: num15(r2.feeling),
-    gymId: str6(r2.gym_id),
-    notes: str6(r2.notes),
-    createdAt: str6(r2.created_at) ?? void 0,
-    updatedAt: str6(r2.updated_at) ?? void 0
+    gymId: str7(r2.gym_id),
+    notes: str7(r2.notes),
+    createdAt: str7(r2.created_at) ?? void 0,
+    updatedAt: str7(r2.updated_at) ?? void 0
   };
 }
 function emptyDraft(date, category = "heat") {
@@ -77094,10 +78062,10 @@ function sessionAsActivity(s) {
   };
 }
 function withRecovery(activities, sessions2) {
-  const covered = new Set(sessions2.map((s) => `${s.date}|${s.category}`));
+  const covered2 = new Set(sessions2.map((s) => `${s.date}|${s.category}`));
   const own = activities.filter((a2) => {
     const k = recoveryKindForLabel(a2.label);
-    return !(k && covered.has(`${a2.date}|${k.category}`));
+    return !(k && covered2.has(`${a2.date}|${k.category}`));
   });
   return [...own, ...sessions2.filter((s) => s.durationSeconds > 0).map(sessionAsActivity)];
 }
@@ -78050,7 +79018,8 @@ var ENTRY_TABS = {
   ],
   // Nutrition: alles außer „Verlauf“ (Tage, Wochen, Nährstoffe im Verlauf)
   nutrition: ["diary", "scanner", "recipes", "plan", "foods", "bls", "off", "supplements"],
-  // Health: Auswerten = Laborverlauf, Arztbericht und Heart; Mikrobiom (seit 1.0.392) und Once in
+  // Health: Auswerten = Laborverlauf, Arztbericht und Heart; Allergien (1.0.411) unter Erfassen;
+  // Mikrobiom (seit 1.0.392) und Once in
   // a Lifetime stehen in beiden Ansichten (siehe BOTH_TABS)
   health: [
     "draws",
@@ -78060,6 +79029,7 @@ var ENTRY_TABS = {
     "glucose",
     "cycle",
     "microbiome",
+    "allergies",
     "lifetime"
   ]
 };
@@ -78616,9 +79586,9 @@ function fazitOf(a2) {
   if (recov.length >= 3) {
     const first = recov.slice(0, Math.ceil(recov.length / 2));
     const last = recov.slice(Math.ceil(recov.length / 2));
-    const avg3 = (l2) => l2.reduce((x, y) => x + y, 0) / l2.length;
-    const f = avg3(first);
-    const l = avg3(last);
+    const avg4 = (l2) => l2.reduce((x, y) => x + y, 0) / l2.length;
+    const f = avg4(first);
+    const l = avg4(last);
     if (l < f * 0.75)
       out.push({
         tone: "warn",
@@ -78627,7 +79597,7 @@ function fazitOf(a2) {
     else
       out.push({
         tone: "good",
-        text: `Gleichm\xE4\xDFige Erholung in den Pausen (\xD8 \u2212${Math.round(avg3(recov))} /min in 60 s).`
+        text: `Gleichm\xE4\xDFige Erholung in den Pausen (\xD8 \u2212${Math.round(avg4(recov))} /min in 60 s).`
       });
   }
   const soreIds = new Set(a2.sore.map((g2) => g2.id));
@@ -82646,17 +83616,17 @@ var SHORT = [
 function shortSettings(text3) {
   return SHORT.reduce((t, [re, to]) => t.replace(re, to), text3).replace(/\s+/g, " ").trim();
 }
-var M8 = 34;
-var NAVY6 = hex("#16233F");
-var INK6 = hex("#1B2540");
-var MUTED6 = hex("#6B7488");
-var LINE7 = hex("#D5DAE3");
+var M9 = 34;
+var NAVY7 = hex("#16233F");
+var INK7 = hex("#1B2540");
+var MUTED7 = hex("#6B7488");
+var LINE8 = hex("#D5DAE3");
 var ROW2 = hex("#E6E9EF");
-var ORANGE3 = hex("#E39B3B");
+var ORANGE4 = hex("#E39B3B");
 var SOLL = hex("#B4691C");
 var HEAD_SUB = hex("#C9D2E6");
 var LIGHT_ORANGE = hex("#F0B464");
-var WHITE5 = hex("#FFFFFF");
+var WHITE6 = hex("#FFFFFF");
 var HEAD_H = 46;
 var FOOT = 26;
 function planToPdf(plan, o, createdAt, images = /* @__PURE__ */ new Map()) {
@@ -82681,26 +83651,26 @@ function planToPdf(plan, o, createdAt, images = /* @__PURE__ */ new Map()) {
   else cardsLayout(ctx, days3);
   const n3 = doc.pages.length;
   doc.pages.forEach((p, i) => {
-    p.text(W - M8, H2 - 14, `Seite ${i + 1} von ${n3}`, { size: 7.5, color: MUTED6, align: "right" });
-    p.text(M8, H2 - 14, fit4(plan.name, W / 2, 7.5), { size: 7.5, color: MUTED6 });
+    p.text(W - M9, H2 - 14, `Seite ${i + 1} von ${n3}`, { size: 7.5, color: MUTED7, align: "right" });
+    p.text(M9, H2 - 14, fit4(plan.name, W / 2, 7.5), { size: 7.5, color: MUTED7 });
   });
   return doc.toBytes(`Trainingsplan ${plan.name}`);
 }
 function pageHead(page, c, title, withDescription) {
-  page.rect(0, 0, c.W, HEAD_H, { fill: NAVY6 });
-  page.rect(0, HEAD_H, c.W, 3, { fill: ORANGE3 });
+  page.rect(0, 0, c.W, HEAD_H, { fill: NAVY7 });
+  page.rect(0, HEAD_H, c.W, 3, { fill: ORANGE4 });
   const subW = textWidth(c.sub, 8);
-  page.text(M8, 30, fit4(title.toUpperCase(), c.W - 2 * M8 - subW - 16, 18, true), {
+  page.text(M9, 30, fit4(title.toUpperCase(), c.W - 2 * M9 - subW - 16, 18, true), {
     size: 18,
     bold: true,
     italic: true,
-    color: WHITE5
+    color: WHITE6
   });
-  page.text(c.W - M8, 29, c.sub, { size: 8, color: HEAD_SUB, align: "right" });
+  page.text(c.W - M9, 29, c.sub, { size: 8, color: HEAD_SUB, align: "right" });
   let y = HEAD_H + 3 + 14;
   if (withDescription && c.plan.description?.trim()) {
-    for (const l of wrapToWidth(c.plan.description.trim(), c.W - 2 * M8, 8).slice(0, 2)) {
-      page.text(M8, y, l, { size: 8, color: MUTED6 });
+    for (const l of wrapToWidth(c.plan.description.trim(), c.W - 2 * M9, 8).slice(0, 2)) {
+      page.text(M9, y, l, { size: 8, color: MUTED7 });
       y += 10;
     }
     y += 4;
@@ -82732,7 +83702,7 @@ function cardRows(c, day2, colW) {
 }
 function cardsLayout(c, days3) {
   const gap = 10;
-  const inner = c.W - 2 * M8;
+  const inner = c.W - 2 * M9;
   const colW = (inner - gap) / 2;
   const bottom = c.H - FOOT;
   let page = c.doc.addPage(false);
@@ -82758,17 +83728,17 @@ function cardsLayout(c, days3) {
       }
     }
     let y = cols[col4];
-    let x = M8 + col4 * (colW + gap);
+    let x = M9 + col4 * (colW + gap);
     let start = y;
     const head3 = (cont) => {
-      page.rect(x, y, colW, CARD_HEAD, { fill: NAVY6 });
+      page.rect(x, y, colW, CARD_HEAD, { fill: NAVY7 });
       const count2 = `${day2.exercises.length} ${day2.exercises.length === 1 ? "\xDCbung" : "\xDCbungen"}`;
       const cw = textWidth(count2, 7.5);
       page.text(
         x + CPAD,
         y + 11.8,
         fit4(cont ? `${day2.name} (Fortsetzung)` : day2.name, colW - 3 * CPAD - cw, 9, true),
-        { size: 9, bold: true, color: WHITE5 }
+        { size: 9, bold: true, color: WHITE6 }
       );
       page.text(x + colW - CPAD, y + 11.5, count2, {
         size: 7.5,
@@ -82779,17 +83749,17 @@ function cardsLayout(c, days3) {
       if (!cont && dayNote.length) {
         y += 3;
         for (const l of dayNote) {
-          page.text(x + CPAD, y + 7, l, { size: CS2, color: MUTED6 });
+          page.text(x + CPAD, y + 7, l, { size: CS2, color: MUTED7 });
           y += CLH2;
         }
         y += 3;
         page.line(x, y, x + colW, y, ROW2);
       }
     };
-    const frame = () => page.rect(x, start, colW, y - start, { stroke: LINE7, width: 0.6 });
+    const frame = () => page.rect(x, start, colW, y - start, { stroke: LINE8, width: 0.6 });
     head3(false);
     if (!rows3.length) {
-      page.text(x + CPAD, y + 14, "Keine \xDCbungen an diesem Tag.", { size: CS2, color: MUTED6 });
+      page.text(x + CPAD, y + 14, "Keine \xDCbungen an diesem Tag.", { size: CS2, color: MUTED7 });
       y += 22;
     }
     rows3.forEach((r2, i) => {
@@ -82802,7 +83772,7 @@ function cardsLayout(c, days3) {
           col4 = 0;
         }
         y = cols[col4];
-        x = M8 + col4 * (colW + gap);
+        x = M9 + col4 * (colW + gap);
         start = y;
         head3(true);
       }
@@ -82815,11 +83785,11 @@ function cardsLayout(c, days3) {
       }
       let ty = y + CPAD + CS - 1;
       for (const l of r2.name) {
-        page.text(tx, ty, l, { size: CS, bold: true, color: INK6 });
+        page.text(tx, ty, l, { size: CS, bold: true, color: INK7 });
         ty += CLH;
       }
       for (const l of [...r2.detail, ...r2.note]) {
-        page.text(tx, ty - 1, l, { size: CS2, color: MUTED6 });
+        page.text(tx, ty - 1, l, { size: CS2, color: MUTED7 });
         ty += CLH2;
       }
       r2.soll.forEach(
@@ -82843,7 +83813,7 @@ var PLH2 = 9.4;
 var PPAD = 5;
 var PTHUMB = 26;
 function protocolLayout(c, days3) {
-  const inner = c.W - 2 * M8;
+  const inner = c.W - 2 * M9;
   const weeks = Math.max(1, Math.min(PLAN_PDF_MAX_WEEKS, Math.round(c.o.weeks)));
   const sollW = c.o.targets ? 92 : 0;
   const weekW = Math.min(70, (inner - 230 - sollW) / weeks);
@@ -82855,38 +83825,38 @@ function protocolLayout(c, days3) {
     page = c.doc.addPage(true);
     y = pageHead(page, c, c.plan.name, false);
   };
-  const colX = (i) => M8 + nameW + sollW + i * weekW;
+  const colX = (i) => M9 + nameW + sollW + i * weekW;
   const vlines = (top, h) => {
-    if (sollW) page.line(M8 + nameW, top, M8 + nameW, top + h, ROW2);
+    if (sollW) page.line(M9 + nameW, top, M9 + nameW, top + h, ROW2);
     for (let i = 0; i < weeks; i++) page.line(colX(i), top, colX(i), top + h, ROW2);
   };
   const tableHead = (day2, cont) => {
-    page.rect(M8, y, inner, 18, { fill: NAVY6 });
+    page.rect(M9, y, inner, 18, { fill: NAVY7 });
     page.text(
-      M8 + PPAD,
+      M9 + PPAD,
       y + 12.5,
       fit4(cont ? `${day2.name} (Fortsetzung)` : day2.name, nameW, 10, true),
       {
         size: 10,
         bold: true,
-        color: WHITE5
+        color: WHITE6
       }
     );
-    page.text(M8 + inner - PPAD, y + 12, `W1\u2013W${weeks} zum Eintragen`, {
+    page.text(M9 + inner - PPAD, y + 12, `W1\u2013W${weeks} zum Eintragen`, {
       size: 7.5,
       color: LIGHT_ORANGE,
       align: "right"
     });
     y += 18;
     const h = 14;
-    page.text(M8 + PPAD, y + 10, c.o.settings ? "\xDCbung \xB7 Einstellung" : "\xDCbung", {
+    page.text(M9 + PPAD, y + 10, c.o.settings ? "\xDCbung \xB7 Einstellung" : "\xDCbung", {
       size: PS2,
-      color: MUTED6
+      color: MUTED7
     });
-    if (sollW) page.text(M8 + nameW + PPAD, y + 10, "Soll", { size: PS2, color: MUTED6 });
+    if (sollW) page.text(M9 + nameW + PPAD, y + 10, "Soll", { size: PS2, color: MUTED7 });
     for (let i = 0; i < weeks; i++)
-      page.text(colX(i) + PPAD, y + 10, `W${i + 1}`, { size: PS2, color: MUTED6 });
-    page.line(M8, y + h, M8 + inner, y + h, NAVY6, 0.9);
+      page.text(colX(i) + PPAD, y + 10, `W${i + 1}`, { size: PS2, color: MUTED7 });
+    page.line(M9, y + h, M9 + inner, y + h, NAVY7, 0.9);
     y += h;
   };
   for (const day2 of days3) {
@@ -82915,11 +83885,11 @@ function protocolLayout(c, days3) {
     y += 4;
     tableHead(day2, false);
     for (const l of dayNote) {
-      page.text(M8 + PPAD, y + 8, l, { size: PS2, color: MUTED6 });
+      page.text(M9 + PPAD, y + 8, l, { size: PS2, color: MUTED7 });
       y += PLH2;
     }
     if (!rows3.length) {
-      page.text(M8 + PPAD, y + 14, "Keine \xDCbungen an diesem Tag.", { size: PS2, color: MUTED6 });
+      page.text(M9 + PPAD, y + 14, "Keine \xDCbungen an diesem Tag.", { size: PS2, color: MUTED7 });
       y += 22;
     }
     for (const r2 of rows3) {
@@ -82927,37 +83897,37 @@ function protocolLayout(c, days3) {
         newPage();
         tableHead(day2, true);
       }
-      let tx = M8 + PPAD;
+      let tx = M9 + PPAD;
       if (r2.img) {
         page.image(r2.img, tx, y + PPAD - 1, PTHUMB, PTHUMB);
         tx += PTHUMB + 5;
       }
       let ty = y + PPAD + PS - 1;
       for (const l of r2.name) {
-        page.text(tx, ty, l, { size: PS, bold: true, color: INK6 });
+        page.text(tx, ty, l, { size: PS, bold: true, color: INK7 });
         ty += PLH;
       }
       for (const l of r2.detail) {
-        page.text(tx, ty - 1, l, { size: PS2, color: MUTED6 });
+        page.text(tx, ty - 1, l, { size: PS2, color: MUTED7 });
         ty += PLH2;
       }
       r2.soll.forEach(
-        (l, k) => page.text(M8 + nameW + PPAD, y + PPAD + PS - 1 + k * PLH2, l, {
+        (l, k) => page.text(M9 + nameW + PPAD, y + PPAD + PS - 1 + k * PLH2, l, {
           size: PS2 + 0.5,
           bold: true,
           color: SOLL
         })
       );
       vlines(y, r2.h);
-      page.line(M8, y + r2.h, M8 + inner, y + r2.h, ROW2);
+      page.line(M9, y + r2.h, M9 + inner, y + r2.h, ROW2);
       y += r2.h;
     }
     const dh = 18;
-    page.text(M8 + PPAD, y + 12, "Datum", { size: PS2, color: MUTED6 });
+    page.text(M9 + PPAD, y + 12, "Datum", { size: PS2, color: MUTED7 });
     for (let i = 0; i < weeks; i++)
-      page.text(colX(i) + PPAD, y + 12, "___.___", { size: PS2, color: MUTED6 });
+      page.text(colX(i) + PPAD, y + 12, "___.___", { size: PS2, color: MUTED7 });
     vlines(y, dh);
-    page.line(M8, y + dh, M8 + inner, y + dh, LINE7);
+    page.line(M9, y + dh, M9 + inner, y + dh, LINE8);
     y += dh + 14;
   }
 }
@@ -83326,8 +84296,8 @@ function analyzeVideo(frames, ex) {
 }
 function videoTempoText(reps) {
   if (!reps.length) return "\u2013";
-  const avg3 = (k) => (reps.reduce((n3, r2) => n3 + r2[k], 0) / reps.length).toFixed(1).replace(".", ",");
-  return `${avg3("eccentricS")} \xB7 ${avg3("holdS")} \xB7 ${avg3("concentricS")} s`;
+  const avg4 = (k) => (reps.reduce((n3, r2) => n3 + r2[k], 0) / reps.length).toFixed(1).replace(".", ",");
+  return `${avg4("eccentricS")} \xB7 ${avg4("holdS")} \xB7 ${avg4("concentricS")} s`;
 }
 function analysisTimings(reps) {
   return reps.map((r2) => ({ downS: r2.eccentricS, holdS: r2.holdS, upS: r2.concentricS }));
@@ -83815,6 +84785,7 @@ function whatWorks(exercises) {
 }
 export {
   AKH_REFERENCES,
+  ALLERGY_CARD_FILE,
   ANS_INFO,
   ANS_MAX,
   ANS_MIN,
@@ -83878,6 +84849,8 @@ export {
   ageOn,
   alcohol_exports as alcohol,
   allergy_exports as allergy,
+  allergyCardToPdf,
+  allergyProfile_exports as allergyProfile,
   amountFromPortions,
   ansPercent,
   appFaq_exports as appFaq,
