@@ -15,6 +15,9 @@ import * as MG from "./mobguide.js";
 import { neatActDrafts, neatActListed } from "./training.js";
 import { buildDb, today } from "./diary.js";
 import * as TR from "./trainingdata.js";
+import * as PDB from "./pcdb.js";
+import * as O from "./pcoverview.js";
+import * as Core from "./core.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
 
@@ -70,6 +73,28 @@ const C = () => D.btmChallenge;
 const fmtDay = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
 const num = (v, dec) => v.toLocaleString("de-DE", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
+/**
+ * Gewohnheiten der Challenge-Tage (1.350.0, wie PC 1.0.412 `btmChallengeHabits.ts`): Schritte-Zielband,
+ * 800 g Obst und Gemüse, Proteinziel, Schlafregeln, Arbeiten im Stehen.
+ */
+function habitsFor(db, start, dates) {
+  const t = today();
+  try {
+    const foodOf = (id) => {
+      const f = db.foods?.get(id);
+      return f ? { name: f.name, brand: f.brand ?? null, category: f.category ?? null, notes: f.notes ?? null } : null;
+    };
+    const vegByDate = new Map(dates.map((iso) => [iso, D.veg800.veg800Day(PDB.mealDay(db, iso).meals.flatMap((m) => m.items), foodOf).grams]));
+    const weight = PDB.latestMeasurement(db, PDB.WEIGHT_METRIC_ID, t);
+    return D.btmChallengeHabits.habitDays({ insights: O.insightsFor(db, start, t), vegByDate, weightKg: weight?.value ?? null, today: t }, dates);
+  } catch {
+    return new Map();
+  }
+}
+
+const habitEvidence = (h) =>
+  h ? { stepsReached: h.stepsReached, vegGrams: h.vegGrams ?? 0, proteinReached: h.proteinReached, sleepRegular: h.sleepRegular, standingMinutes: h.standingMinutes } : {};
+
 /** Vorher-nachher ab Tag 21 aus den erfassten Messwerten (wie PC `ChallengeCard`). */
 function beforeAfterHtml(start) {
   const L = C();
@@ -77,18 +102,21 @@ function beforeAfterHtml(start) {
   const list = (id) => (db.bodyByMetric?.get(id) ?? []).filter((r) => typeof r.value === "number").map((r) => ({ date: r.date, value: r.value }));
   const ids = D.builtToMove.BTM_TESTS.flatMap((t) => t.metrics);
   const series = new Map(ids.map((id) => [id, list(id)]));
-  const rows = L.challengeBeforeAfter(start, series, list(D.functionTests.FUNCTION_TEST_METRICS.srt));
+  // Gewohnheiten (1.350.0, wie PC 1.0.412): Woche 1 gegen Woche 3
+  const dates = Array.from({ length: L.CHALLENGE_DAYS }, (_, i) => D.trends.shiftDays(start, i)).filter((d) => d <= today());
+  const rows = [...L.challengeBeforeAfter(start, series, list(D.functionTests.FUNCTION_TEST_METRICS.srt)), ...D.btmChallengeHabits.challengeHabitRows(start, habitsFor(db, start, dates))];
   const val = (r, v) => (v ? `${num(v.value, r.decimals)}${r.unit ? ` ${esc(r.unit)}` : ""}` : "–");
   return `<div class="btm-ba"><p class="prot-tier">Vorher – nachher</p><ul class="btm-ba__list">${rows
     .map((r) => {
       const w = L.changeWord(r);
       return `<li><span>${esc(r.label)}</span><span class="btm-ba__val">${val(r, r.before)} → ${val(r, r.after)}</span><span class="btm-ba__word ${w ? `is-${w}` : ""}">${w ?? "noch offen"}</span></li>`;
     })
-    .join("")}</ul><p class="muted small">Erster Wert ab dem Start gegen den letzten. Bei Sitzstunden, Einbeinstand und Socke und Schuh ist weniger besser; bei zwei Seiten zählt die schlechtere.</p></div>`;
+    .join("")}</ul><p class="muted small">Tests: erster Wert ab dem Start gegen den letzten. Bei Sitzstunden, Einbeinstand und Socke und Schuh ist weniger besser; bei zwei Seiten zählt die schlechtere. Schritte, Obst und Gemüse, Protein und Schlaf: Mittel der ersten gegen die dritte Woche (je ab 3 Tagen).</p></div>`;
 }
 
 /**
- * Selbst abhaken (1.346.0, wie PC 1.0.408): Test eingetragen, Bodensitzen ab 30 min, Mobilisation.
+ * Selbst abhaken (1.346.0, wie PC 1.0.408): Test eingetragen, Bodensitzen ab 30 min, Mobilisation;
+ * seit 1.350.0 (wie PC 1.0.412) auch Schritte, 800 g, Protein, Schlafregeln und Arbeiten im Stehen.
  * Gibt den ergänzten Zustand zurück oder `null`.
  */
 function autoChecked(s) {
@@ -104,6 +132,9 @@ function autoChecked(s) {
   };
   let next = s;
   let changed = false;
+  // Gewohnheiten (1.350.0, wie PC 1.0.412)
+  const dates = Array.from({ length: Math.max(0, last) }, (_, i) => L.dateOfDay(s, i + 1));
+  const habits = habitsFor(db, s.start, dates);
   for (let n = 1; n <= last; n++) {
     const d = L.challengeDay(n);
     if (!d) continue;
@@ -119,6 +150,7 @@ function autoChecked(s) {
       testEntered: Boolean(metric && (db.bodyByMetric?.get(metric) ?? []).some((r) => r.date === date && typeof r.value === "number")),
       floorSitMinutes: acts.filter((a) => L.isFloorSitting(a.label ?? "")).reduce((sum, a) => sum + (Number(a.minutes) || 0), 0),
       mobility: (X.S.workouts ?? []).some((w) => w.date === date && (w.exercises ?? []).some((we) => isMob(we.exerciseId) && (we.sets ?? []).some((x) => x.isDone))),
+      ...habitEvidence(habits.get(date)),
     };
     const merged = L.mergeAutoDone(next, n, L.autoDoneItems(d, ev));
     if (merged) {
@@ -207,7 +239,8 @@ function challengeHtml(state) {
             ? `<button class="btm-chip${X.S.btmMob === m ? " is-open" : ""}" data-act="btm-mob" data-arg="${esc(m)}" aria-expanded="${X.S.btmMob === m}">${esc(m)}</button>`
             : `<button class="btm-chip" data-act="btm-ex" data-arg="${esc(m)}">${esc(m)}</button>`,
         )
-        .join("")}</div>
+        .join("")}<button class="btn sm btm-unit" data-act="btm-unit" data-arg="${sel}">▶ Als Einheit starten</button></div>
+      ${X.S.btmUnitError ? `<p class="small btm-unit-error">${esc(X.S.btmUnitError)}</p>` : ""}
       ${mobGuideHtml()}
       ${d.extras.length ? `<p class="small"><span class="muted">Extra, wenn du magst:</span> ${esc(d.extras.join(" · "))}</p>` : ""}
     </div>
@@ -346,6 +379,24 @@ export const protocolsActions = {
     X.S.pageView = "entry";
     const sec = SECTIONS.find((x) => x.id === arg);
     return X.go(sec?.view ?? "home");
+  },
+  // „Als Einheit starten“ (1.350.0, wie PC 1.0.412): Mobilisationen des Tages als laufende Einheit
+  "btm-unit": (el) => {
+    const L = C();
+    const day = Number(el.dataset.arg);
+    const d = L.challengeDay(day);
+    if (!d) return;
+    const exercises = Core.allExercises(X.S.catalog, X.S.localExercises);
+    const H = D.btmChallengeHabits;
+    const { ids, missing } = H.challengeUnitExercises(d.mobilisations, exercises, D.normalizeSearch);
+    if (!ids.length) {
+      X.S.btmUnitError = "Keine Mobilisation dieses Tages ist in der Übungsdatenbank. Bitte unter Training → Datenbank ergänzen.";
+      return X.rerender();
+    }
+    X.S.btmUnitError = null;
+    if (missing.length) X.toast(`Nicht in der Übungsdatenbank: ${missing.join(", ")}`);
+    const title = H.challengeUnitTitle(day);
+    void X.startWorkout(title, { row: { id: null, name: title }, exercises: ids.map((exerciseId) => ({ exerciseId })) });
   },
   "btm-mob": (el) => {
     X.S.btmMob = X.S.btmMob === el.dataset.arg ? null : el.dataset.arg;

@@ -1430,20 +1430,20 @@ function withDayMacros(goal, macros) {
 var MACRO_SHORT = { protein: "Protein", carbs: "KH", fat: "Fett" };
 function describeMacroGoals(m) {
   const parts2 = [];
-  const shift5 = (r2) => r2.key === "carbs" ? m.carbCycle?.carbs ?? 0 : r2.key === "fat" ? m.carbCycle?.fat ?? 0 : 0;
+  const shift6 = (r2) => r2.key === "carbs" ? m.carbCycle?.carbs ?? 0 : r2.key === "fat" ? m.carbCycle?.fat ?? 0 : 0;
   const pct3 = m.rows.filter((r2) => r2.unit === "pct" && r2.grams !== null);
   if (pct3.length > 0 && m.needKcal !== null) {
     parts2.push(
-      `${pct3.map((r2) => `${MACRO_SHORT[r2.key]} ${formatNumber(r2.set, r2.set % 1 === 0 ? 0 : 1)} % = ${formatNumber(r2.grams - shift5(r2), 0)} g`).join(" \xB7 ")} (vom Tagesbedarf ${kcal(m.needKcal)})`
+      `${pct3.map((r2) => `${MACRO_SHORT[r2.key]} ${formatNumber(r2.set, r2.set % 1 === 0 ? 0 : 1)} % = ${formatNumber(r2.grams - shift6(r2), 0)} g`).join(" \xB7 ")} (vom Tagesbedarf ${kcal(m.needKcal)})`
     );
   }
   const grown = m.rows.filter(
-    (r2) => r2.unit === "g" && r2.grams !== null && r2.grams - shift5(r2) !== r2.set
+    (r2) => r2.unit === "g" && r2.grams !== null && r2.grams - shift6(r2) !== r2.set
   );
   if (grown.length > 0 && m.baseKcal !== null && m.needKcal !== null) {
     const plus = Math.round((m.factor - 1) * 100);
     parts2.push(
-      `${grown.map((r2) => `${MACRO_SHORT[r2.key]} ${formatNumber(r2.set, 0)} \u2192 ${formatNumber(r2.grams - shift5(r2), 0)} g`).join(" \xB7 ")} (+${plus} % Mehrverbrauch: ${kcal(m.needKcal)} statt ${kcal(m.baseKcal)})`
+      `${grown.map((r2) => `${MACRO_SHORT[r2.key]} ${formatNumber(r2.set, 0)} \u2192 ${formatNumber(r2.grams - shift6(r2), 0)} g`).join(" \xB7 ")} (+${plus} % Mehrverbrauch: ${kcal(m.needKcal)} statt ${kcal(m.baseKcal)})`
     );
   }
   const rest = m.rows.find((r2) => r2.unit === "rest");
@@ -1838,11 +1838,11 @@ function germanDate(iso4) {
   return `${d}.${m}.${y}`;
 }
 function daysBetween2(a2, b) {
-  const ms2 = (iso4) => {
+  const ms3 = (iso4) => {
     const [y, m, d] = iso4.split("-").map(Number);
     return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1);
   };
-  return Math.round((ms2(b) - ms2(a2)) / 864e5);
+  return Math.round((ms3(b) - ms3(a2)) / 864e5);
 }
 function describeSlot(slot) {
   const time2 = slot.time ? ` um ${slot.time} Uhr` : "";
@@ -27037,8 +27037,8 @@ function parseDateCell(text3) {
   if (/^\d{5}(\.\d+)?$/.test(t)) {
     const serial = Number(t);
     if (serial < 2e4 || serial > 8e4) return null;
-    const ms2 = Math.round((serial - 25569) * 864e5);
-    const dt = new Date(ms2);
+    const ms3 = Math.round((serial - 25569) * 864e5);
+    const dt = new Date(ms3);
     const date = `${dt.getUTCFullYear()}-${pad14(dt.getUTCMonth() + 1)}-${pad14(dt.getUTCDate())}`;
     const minutes5 = dt.getUTCHours() * 60 + dt.getUTCMinutes();
     return {
@@ -29919,10 +29919,14 @@ __export(btmChallenge_exports, {
   CHALLENGE_TODO_TITLE: () => CHALLENGE_TODO_TITLE,
   FLOOR_SIT_MIN: () => FLOOR_SIT_MIN,
   MOBILISATION_ITEM: () => MOBILISATION_ITEM,
+  SITTING_FILL_TIME: () => SITTING_FILL_TIME,
+  SITTING_HOURS_METRIC: () => SITTING_HOURS_METRIC,
+  SLEEP_RULE_TOLERANCE_MIN: () => SLEEP_RULE_TOLERANCE_MIN,
   TEST_TARGET: () => TEST_TARGET,
   autoDoneItems: () => autoDoneItems,
   challengeBeforeAfter: () => challengeBeforeAfter,
   challengeDay: () => challengeDay,
+  challengeRunning: () => challengeRunning,
   challengeTodo: () => challengeTodo,
   changeWord: () => changeWord,
   currentDay: () => currentDay,
@@ -29936,12 +29940,15 @@ __export(btmChallenge_exports, {
   itemHelp: () => itemHelp,
   mergeAutoDone: () => mergeAutoDone,
   parseChallengeState: () => parseChallengeState,
+  parseTaskMinutes: () => parseTaskMinutes,
   pauseChallenge: () => pauseChallenge,
   resumeChallenge: () => resumeChallenge,
   setChallengeStart: () => setChallengeStart,
+  sleepRulesKept: () => sleepRulesKept,
   startChallenge: () => startChallenge,
   tileLabel: () => tileLabel,
-  toggleDayItem: () => toggleDayItem
+  toggleDayItem: () => toggleDayItem,
+  withChallengeFillRules: () => withChallengeFillRules
 });
 
 // src/data/btm-challenge.json
@@ -30742,6 +30749,23 @@ function btmTestOfMetric(metricId) {
   return BTM_TESTS.find((t) => t.metrics.includes(metricId)) ?? null;
 }
 
+// src/domain/challengeFill.ts
+var SITTING_HOURS_METRIC = "00000000-0000-7000-8000-000000000055";
+var SITTING_FILL_TIME = "21:00";
+var CHALLENGE_LENGTH = 21;
+var ms = (iso4) => Date.parse(`${iso4}T12:00:00Z`);
+function challengeRunning(s, today) {
+  if (!s || s.pausedAt || today < s.start) return false;
+  const day2 = Math.round((ms(today) - ms(s.start)) / 864e5) + 1;
+  return day2 <= CHALLENGE_LENGTH;
+}
+function withChallengeFillRules(rules, s, today) {
+  if (!challengeRunning(s, today)) return [...rules];
+  return rules.map(
+    (r2) => r2.metricId === SITTING_HOURS_METRIC && r2.rhythm === "off" ? { ...r2, rhythm: "daily", time: SITTING_FILL_TIME, preset: false } : r2
+  );
+}
+
 // src/domain/btmChallenge.ts
 var BTM_CHALLENGE = btm_challenge_default;
 var CHALLENGE_DAYS = BTM_CHALLENGE.days.length;
@@ -30749,10 +30773,10 @@ var CHALLENGE_TODO_TITLE = "Built to Move";
 var MOBILISATION_ITEM = "Mindestens eine Mobilisation (10 Minuten reichen)";
 var ISO4 = /^\d{4}-\d{2}-\d{2}$/;
 var DAY_MS3 = 864e5;
-var ms = (iso4) => Date.parse(`${iso4}T12:00:00Z`);
+var ms2 = (iso4) => Date.parse(`${iso4}T12:00:00Z`);
 var iso2 = (t) => new Date(t).toISOString().slice(0, 10);
 function daysBetween5(a2, b) {
-  return Math.round((ms(b) - ms(a2)) / DAY_MS3);
+  return Math.round((ms2(b) - ms2(a2)) / DAY_MS3);
 }
 function challengeDay(n3) {
   return BTM_CHALLENGE.days.find((d) => d.day === n3) ?? null;
@@ -30875,15 +30899,54 @@ function itemHelp(d, text3) {
   const h = HELP.find((x) => x.re.test(text3));
   return { info: h?.info ?? null, link: h?.link ?? null, exercise: h?.exercise ?? null };
 }
+function parseTaskMinutes(text3) {
+  const h = /(\d+)\s*h\b/.exec(text3);
+  const m = /(\d+)\s*(?:min|Minuten)\b/.exec(text3);
+  if (!h && !m) return null;
+  return (h ? Number(h[1]) * 60 : 0) + (m ? Number(m[1]) : 0);
+}
+var SLEEP_RULE_TOLERANCE_MIN = 30;
+var clockMin = (t) => {
+  const m = /^(\d{1,2}):(\d{2})/.exec(t ?? "");
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+};
+var bedMin = (t) => {
+  const v = clockMin(t);
+  return v === null ? null : v < 12 * 60 ? v + 1440 : v;
+};
+function sleepRulesKept(sleep2, date, sleepGoalMin) {
+  const night = sleep2.find((s) => s.date === date);
+  if (!night) return false;
+  const from = iso2(ms2(date) - 14 * DAY_MS3);
+  const prev = sleep2.filter((s) => s.date >= from && s.date < date);
+  const beds = prev.map((s) => bedMin(s.bedTime)).filter((v) => v !== null);
+  const wakes = prev.map((s) => clockMin(s.wakeTime)).filter((v) => v !== null);
+  const b = bedMin(night.bedTime);
+  const w = clockMin(night.wakeTime);
+  if (beds.length >= 3 && wakes.length >= 3 && b !== null && w !== null) {
+    const avg4 = (xs) => xs.reduce((a2, x) => a2 + x, 0) / xs.length;
+    return Math.abs(b - avg4(beds)) <= SLEEP_RULE_TOLERANCE_MIN && Math.abs(w - avg4(wakes)) <= SLEEP_RULE_TOLERANCE_MIN;
+  }
+  return sleepGoalMin !== null && sleepGoalMin > 0 && night.sleepMin >= sleepGoalMin;
+}
 var FLOOR_SIT_MIN = 30;
 var isFloorSitting = (label) => /boden\s*sitz|bodensitz|floor sitting/i.test(label);
 function autoDoneItems(d, ev) {
   const out = [];
   dayItems(d).forEach((text3, i) => {
-    if (text3.startsWith("Test:") && ev.testEntered && TEST_TARGET[d.test ?? ""]?.metric)
-      out.push(i);
-    else if (/auf dem Boden/.test(text3) && ev.floorSitMinutes >= FLOOR_SIT_MIN) out.push(i);
+    if (text3.startsWith("Test:")) {
+      if (ev.testEntered && TEST_TARGET[d.test ?? ""]?.metric) out.push(i);
+    } else if (/auf dem Boden/.test(text3) && ev.floorSitMinutes >= FLOOR_SIT_MIN) out.push(i);
     else if (text3 === MOBILISATION_ITEM && ev.mobility) out.push(i);
+    else if (/Schritte-Zielband/.test(text3) && !/Atme|bewusst/.test(text3) && ev.stepsReached)
+      out.push(i);
+    else if (/800 g Obst/.test(text3) && (ev.vegGrams ?? 0) >= 800) out.push(i);
+    else if (/Proteinziel/.test(text3) && ev.proteinReached) out.push(i);
+    else if (/Schlafregeln/.test(text3) && ev.sleepRegular) out.push(i);
+    else if (/im Stehen oder bewegt im Sitzen/.test(text3)) {
+      const need = parseTaskMinutes(text3);
+      if (need !== null && (ev.standingMinutes ?? 0) >= need) out.push(i);
+    }
   });
   return out;
 }
@@ -30940,7 +31003,7 @@ function pauseChallenge(s, today) {
 function resumeChallenge(s, today) {
   if (!s.pausedAt) return s;
   const gap = Math.max(0, daysBetween5(s.pausedAt, today));
-  return { ...s, start: iso2(ms(s.start) + gap * DAY_MS3), pausedAt: null };
+  return { ...s, start: iso2(ms2(s.start) + gap * DAY_MS3), pausedAt: null };
 }
 function toggleDayItem(s, day2, index) {
   const d = challengeDay(day2);
@@ -30963,7 +31026,7 @@ function dayComplete(s, day2) {
   return p.total > 0 && p.done >= p.total;
 }
 function dateOfDay(s, day2) {
-  return iso2(ms(s.start) + (day2 - 1) * DAY_MS3);
+  return iso2(ms2(s.start) + (day2 - 1) * DAY_MS3);
 }
 function challengeTodo(s, date) {
   if (!s || s.pausedAt) return null;
@@ -31013,6 +31076,95 @@ function changeWord(r2) {
   if (Math.abs(d) < 1e-9) return "gleich";
   return d > 0 === (r2.better === "higher") ? "besser" : "schlechter";
 }
+
+// src/domain/btmChallengeHabits.ts
+var btmChallengeHabits_exports = {};
+__export(btmChallengeHabits_exports, {
+  HABIT_MIN_DAYS: () => HABIT_MIN_DAYS,
+  challengeHabitRows: () => challengeHabitRows,
+  challengeUnitExercises: () => challengeUnitExercises,
+  challengeUnitTitle: () => challengeUnitTitle,
+  habitDays: () => habitDays
+});
+function habitDays(input, dates) {
+  const { insights, today } = input;
+  const goal = insights.goal;
+  const neat2 = new Map((insights.neat ?? []).map((n3) => [n3.date, n3]));
+  const food = new Map(insights.nutrition.map((n3) => [n3.date, n3]));
+  const night = new Map(insights.sleep.map((s) => [s.date, s]));
+  const targetOf = proteinTargetsFor(goal, input.weightKg, insights.energy, today);
+  const stepGoal = goal?.steps ?? null;
+  const out = /* @__PURE__ */ new Map();
+  for (const date of dates) {
+    const n3 = neat2.get(date);
+    const f = food.get(date);
+    const t = targetOf(date);
+    const steps = n3?.steps ?? null;
+    const proteinG = f && f.mealCount > 0 ? f.proteinG : null;
+    out.set(date, {
+      date,
+      steps,
+      vegGrams: input.vegByDate.get(date) ?? null,
+      proteinG,
+      sleepMin: night.get(date)?.sleepMin ?? null,
+      stepsReached: stepGoal !== null && stepGoal > 0 && (steps ?? 0) >= stepGoal,
+      proteinReached: t !== null && proteinG !== null && proteinG >= t.target - 0.05,
+      sleepRegular: sleepRulesKept(insights.sleep, date, goal?.sleepMin ?? null),
+      standingMinutes: (n3?.standingMin ?? 0) + (n3?.fidgetingMin ?? 0)
+    });
+  }
+  return out;
+}
+var HABIT_MIN_DAYS = 3;
+var DAY_MS4 = 864e5;
+var shift2 = (date, n3) => new Date(Date.parse(`${date}T12:00:00Z`) + n3 * DAY_MS4).toISOString().slice(0, 10);
+function challengeHabitRows(start, days3) {
+  const week = (from) => Array.from({ length: 7 }, (_, i) => shift2(start, from + i));
+  const w1 = week(0);
+  const w3 = week(14);
+  const avg4 = (dates, f) => {
+    const xs = dates.map((d) => days3.get(d)).map((h) => h ? f(h) : null).filter((v) => v !== null && Number.isFinite(v) && v > 0);
+    return xs.length >= HABIT_MIN_DAYS ? xs.reduce((a2, x) => a2 + x, 0) / xs.length : null;
+  };
+  const row2 = (key, label, unit, decimals, f) => {
+    const b = avg4(w1, f);
+    const a2 = avg4(w3, f);
+    return {
+      key,
+      label,
+      unit,
+      decimals,
+      better: "higher",
+      before: b === null ? null : { date: start, value: b },
+      after: a2 === null || b === null ? null : { date: shift2(start, 14), value: a2 }
+    };
+  };
+  return [
+    row2("habitSteps", "Schritte (\xD8 Woche 1 \u2192 3)", "Schritte", 0, (h) => h.steps),
+    row2("habitVeg", "Obst und Gem\xFCse (\xD8 Woche 1 \u2192 3)", "g", 0, (h) => h.vegGrams),
+    row2("habitProtein", "Protein (\xD8 Woche 1 \u2192 3)", "g", 0, (h) => h.proteinG),
+    row2(
+      "habitSleep",
+      "Schlaf (\xD8 Woche 1 \u2192 3)",
+      "Std.",
+      1,
+      (h) => h.sleepMin === null ? null : h.sleepMin / 60
+    )
+  ];
+}
+function challengeUnitExercises(mobilisations, exercises, normalize2) {
+  const byName3 = /* @__PURE__ */ new Map();
+  for (const e of exercises) if (!e.archived) byName3.set(normalize2(e.name), e.id);
+  const ids = [];
+  const missing = [];
+  for (const m of mobilisations) {
+    const id6 = byName3.get(normalize2(m));
+    if (id6 && !ids.includes(id6)) ids.push(id6);
+    else if (!id6) missing.push(m);
+  }
+  return { ids, missing };
+}
+var challengeUnitTitle = (day2) => `Built to Move \u2013 Tag ${day2}`;
 
 // src/domain/veg800.ts
 var veg800_exports = {};
@@ -40140,14 +40292,14 @@ function sleepAdvice(input, inside) {
   }
   return { ...base, status: "ok", text: "Du schl\xE4fst im Schnitt mindestens 7 Stunden.", basis };
 }
-var clockMin = (t) => {
+var clockMin2 = (t) => {
   const m = /^(\d{1,2}):(\d{2})/.exec(t ?? "");
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
 function wakeAdvice(input, inside) {
   const goals = pick(input.goals, ["sleep", "recovery", "longevity"]);
   if (!goals.length) return null;
-  const times = sleepNights(input, inside).map((s) => clockMin(s.wakeTime)).filter((t) => t !== null).sort((a2, b) => a2 - b);
+  const times = sleepNights(input, inside).map((s) => clockMin2(s.wakeTime)).filter((t) => t !== null).sort((a2, b) => a2 - b);
   const base = { id: "wake_time", goals, title: "Feste Aufstehzeit", source: SOURCES.wakeTime };
   if (times.length < MIN_DAYS) {
     return {
@@ -54529,13 +54681,13 @@ function superhumanTimeline(input) {
   const lab = draws.flatMap(
     (d) => d.results.filter((r2) => r2.analyteId === input.analyteId).map((r2) => ({ date: d.date, value: r2.value }))
   ).sort((a2, b) => a2.date.localeCompare(b.date));
-  const ms2 = input.measurements.filter((m) => inRange9(m.date));
+  const ms3 = input.measurements.filter((m) => inRange9(m.date));
   const metrics = /* @__PURE__ */ new Map();
-  for (const m of ms2)
+  for (const m of ms3)
     if (!metrics.has(m.metricId))
       metrics.set(m.metricId, { id: m.metricId, name: m.metricName, unit: m.unit });
   const byDay2 = /* @__PURE__ */ new Map();
-  for (const m of [...ms2].filter((x) => x.metricId === input.metricId).sort((a2, b) => `${a2.date} ${a2.time ?? ""}`.localeCompare(`${b.date} ${b.time ?? ""}`)))
+  for (const m of [...ms3].filter((x) => x.metricId === input.metricId).sort((a2, b) => `${a2.date} ${a2.time ?? ""}`.localeCompare(`${b.date} ${b.time ?? ""}`)))
     byDay2.set(m.date, m.value);
   const body = [...byDay2.entries()].map(([date, value3]) => ({ date, value: value3 })).sort((a2, b) => a2.date.localeCompare(b.date));
   const byName3 = (a2, b) => a2.name.localeCompare(b.name);
@@ -54664,10 +54816,10 @@ __export(trainingNutrition_exports, {
 var BEFORE_MIN = 180;
 var AFTER_MIN = 120;
 var PROTEIN_AFTER_G = 20;
-var DAY_MS4 = 864e5;
+var DAY_MS5 = 864e5;
 function stamp2(date, minutes5) {
   const [y, m, d] = date.split("-").map(Number);
-  return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / DAY_MS4 * 1440 + minutes5;
+  return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / DAY_MS5 * 1440 + minutes5;
 }
 var empty2 = () => ({ proteinG: 0, carbsG: 0, energyKcal: 0, meals: 0 });
 function trainingNutrition(workouts, meals) {
@@ -54736,8 +54888,8 @@ function minutesOf4(measuredAt, date) {
   if (t === null) return null;
   const d = measuredAt.slice(0, 10);
   if (d === date) return t;
-  const ms2 = Date.parse(`${d}T00:00:00Z`) - Date.parse(`${date}T00:00:00Z`);
-  return t + Math.round(ms2 / 6e4 / DAY_MIN3) * DAY_MIN3;
+  const ms3 = Date.parse(`${d}T00:00:00Z`) - Date.parse(`${date}T00:00:00Z`);
+  return t + Math.round(ms3 / 6e4 / DAY_MIN3) * DAY_MIN3;
 }
 function mealGlucose(date, time2, readings) {
   const start = minutesOfDay(time2);
@@ -54991,8 +55143,8 @@ function totals3(i, from, to) {
     stepDays: steps.length
   };
 }
-function valueAt(ms2, metricId, date, side) {
-  const list4 = ms2.filter((m) => m.metricId === metricId).sort((a2, b) => `${a2.date}${a2.time ?? ""}`.localeCompare(`${b.date}${b.time ?? ""}`));
+function valueAt(ms3, metricId, date, side) {
+  const list4 = ms3.filter((m) => m.metricId === metricId).sort((a2, b) => `${a2.date}${a2.time ?? ""}`.localeCompare(`${b.date}${b.time ?? ""}`));
   if (side === "before") return [...list4].reverse().find((m) => m.date <= date) ?? null;
   return list4.find((m) => m.date >= date) ?? null;
 }
@@ -55433,7 +55585,7 @@ function primaryHref(hit2) {
   return hit2.actions?.[0]?.href ?? hit2.href;
 }
 var pad7 = (n3) => String(n3).padStart(2, "0");
-function shift2(date, days3) {
+function shift3(date, days3) {
   const [y, m, d] = date.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + days3));
   return `${t.getUTCFullYear()}-${pad7(t.getUTCMonth() + 1)}-${pad7(t.getUTCDate())}`;
@@ -55447,8 +55599,8 @@ function valid(y, m, d) {
 function parseDayQuery(query, today) {
   const q = normalizeSearch2(query);
   if (q === "heute") return today;
-  if (q === "gestern") return shift2(today, -1);
-  if (q === "vorgestern") return shift2(today, -2);
+  if (q === "gestern") return shift3(today, -1);
+  if (q === "vorgestern") return shift3(today, -2);
   const iso4 = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(q);
   if (iso4) return valid(Number(iso4[1]), Number(iso4[2]), Number(iso4[3]));
   const de5 = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})?$/.exec(q);
@@ -62301,10 +62453,10 @@ function startTabOrder(o) {
     for (let i = 0; i < drag.list.length; i++) {
       const other = drag.list[i];
       if (!other || i === drag.from) continue;
-      let shift5 = 0;
-      if (to > drag.from && i > drag.from && i <= to) shift5 = -drag.step;
-      if (to < drag.from && i >= to && i < drag.from) shift5 = drag.step;
-      const want = shift5 === 0 ? "" : `${Math.round(shift5)}px 0`;
+      let shift6 = 0;
+      if (to > drag.from && i > drag.from && i <= to) shift6 = -drag.step;
+      if (to < drag.from && i >= to && i < drag.from) shift6 = drag.step;
+      const want = shift6 === 0 ? "" : `${Math.round(shift6)}px 0`;
       if (other.el.style.translate !== want) other.el.style.translate = want;
     }
   }
@@ -63069,16 +63221,16 @@ function recoveryDays(inp, from, to) {
     const hb = baselineBefore(hrv2, d);
     const rb = baselineBefore(rhr, d);
     const log = sleepLogs.get(d);
-    const ms2 = measured.get(d);
-    const msMin = ms2 && (ms2.lightS ?? 0) + (ms2.deepS ?? 0) + (ms2.remS ?? 0) > 0 ? Math.round(((ms2.lightS ?? 0) + (ms2.deepS ?? 0) + (ms2.remS ?? 0)) / 60) : null;
+    const ms3 = measured.get(d);
+    const msMin = ms3 && (ms3.lightS ?? 0) + (ms3.deepS ?? 0) + (ms3.remS ?? 0) > 0 ? Math.round(((ms3.lightS ?? 0) + (ms3.deepS ?? 0) + (ms3.remS ?? 0)) / 60) : null;
     const sleepMin = log ? log.sleepMin : msMin;
     let phases = null;
-    if (ms2 && msMin !== null) {
+    if (ms3 && msMin !== null) {
       phases = {
-        deep: Math.round((ms2.deepS ?? 0) / 60),
-        light: Math.round((ms2.lightS ?? 0) / 60),
-        rem: Math.round((ms2.remS ?? 0) / 60),
-        awake: Math.round((ms2.interruptionS ?? 0) / 60)
+        deep: Math.round((ms3.deepS ?? 0) / 60),
+        light: Math.round((ms3.lightS ?? 0) / 60),
+        rem: Math.round((ms3.remS ?? 0) / 60),
+        awake: Math.round((ms3.interruptionS ?? 0) / 60)
       };
     } else if (log && (log.deepMin !== null || log.lightMin !== null || log.remMin !== null)) {
       phases = {
@@ -63161,7 +63313,7 @@ function sessionTime(date, time2) {
   const [hh, mm] = (time2 ?? "12:00").split(":").map(Number);
   return new Date(y ?? 2e3, (m ?? 1) - 1, d ?? 1, hh ?? 12, mm ?? 0).getTime();
 }
-var DAY_MS5 = 864e5;
+var DAY_MS6 = 864e5;
 function setsPerDayOf(v) {
   return typeof v === "number" && Number.isFinite(v) && v >= SETS_PER_DAY_LIMITS.min && v <= SETS_PER_DAY_LIMITS.max ? v : DEFAULT_SETS_PER_DAY;
 }
@@ -63207,13 +63359,13 @@ function muscleRecovery(log, exercises, machines, workouts, now, focus = NO_FOCU
       const v = (add[p] ?? 0) + (cardio[p] ?? 0);
       if (v <= 0) continue;
       const prev = balance2.get(p);
-      const rest = prev ? Math.max(0, prev.value - rate * (x.at - prev.at) / DAY_MS5) : 0;
+      const rest = prev ? Math.max(0, prev.value - rate * (x.at - prev.at) / DAY_MS6) : 0;
       balance2.set(p, { value: rest + v, at: x.at });
     }
   }
   const openAt = (part) => {
     const b = balance2.get(part);
-    return b ? Math.max(0, b.value - rate * (now - b.at) / DAY_MS5) : 0;
+    return b ? Math.max(0, b.value - rate * (now - b.at) / DAY_MS6) : 0;
   };
   const sore = opts.soreParts ?? /* @__PURE__ */ new Set();
   return MUSCLE_GROUPS.map((g2) => {
@@ -63226,7 +63378,7 @@ function muscleRecovery(log, exercises, machines, workouts, now, focus = NO_FOCU
       label: g2.label,
       pct: pct3,
       load: Math.round(load2 * 10) / 10,
-      readyAt: fit5 ? null : now + (load2 - FIT_REST_SETS) / rate * DAY_MS5,
+      readyAt: fit5 ? null : now + (load2 - FIT_REST_SETS) / rate * DAY_MS6,
       ready: fit5 && !soreBlocked,
       soreBlocked
     };
@@ -63279,8 +63431,8 @@ var minutesOf5 = (hhmm4) => {
   const m = /^(\d{1,2}):(\d{2})/.exec(hhmm4.length > 5 ? hhmm4.slice(11, 16) || hhmm4 : hhmm4);
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
-function sleepStartMin(ms2, log) {
-  const t = minutesOf5(ms2?.sleepStart ?? log?.bedTime ?? null);
+function sleepStartMin(ms3, log) {
+  const t = minutesOf5(ms3?.sleepStart ?? log?.bedTime ?? null);
   if (t === null) return null;
   return t < 12 * 60 ? t + 24 * 60 : t;
 }
@@ -63347,15 +63499,15 @@ var FORECAST_LABELS = {
 };
 function hrvForecast(base, effects, chosen) {
   if (!base) return null;
-  let shift5 = 0;
+  let shift6 = 0;
   for (const e of effects) {
     const yes = chosen[e.key];
     if (yes === void 0 || e.pct === null || e.meanWith === null || e.meanWithout === null)
       continue;
     const mid = (e.meanWith + e.meanWithout) / 2;
-    shift5 += ((yes ? e.meanWith : e.meanWithout) - mid) * 0.5;
+    shift6 += ((yes ? e.meanWith : e.meanWithout) - mid) * 0.5;
   }
-  const expected = base.mean + shift5;
+  const expected = base.mean + shift6;
   return { expected, low: expected - base.sd / 2, high: expected + base.sd / 2, base };
 }
 function hrvBaselineUntil(inp, today) {
@@ -65472,13 +65624,13 @@ function parseTcx(text3) {
     if (mx !== null) hrMax = Math.max(hrMax ?? 0, mx);
   }
   const start = firstStart ?? id6 ?? null;
-  const ms2 = start ? Date.parse(start) : NaN;
-  if (!Number.isFinite(ms2) || time2 <= 0) return null;
+  const ms3 = start ? Date.parse(start) : NaN;
+  if (!Number.isFinite(ms3) || time2 <= 0) return null;
   return {
     format: "tcx",
     sport,
     kind: kindOfSport(sport),
-    start: new Date(ms2).toISOString(),
+    start: new Date(ms3).toISOString(),
     durationSeconds: Math.round(time2),
     distanceM: hasDist ? Math.round(dist) : null,
     hrAvg: hrTime > 0 ? Math.round(hrWeighted / hrTime) : null,
@@ -70683,7 +70835,7 @@ var DAILY_THOUGHTS = [
 
 // src/domain/dailyThought.ts
 var EPOCH_MS = Date.UTC(2026, 11, 12);
-var DAY_MS6 = 864e5;
+var DAY_MS7 = 864e5;
 var DAILY_THOUGHT_PREFIX = "Gedanke des Tages: ";
 var DAILY_THOUGHT_CATEGORY = "other";
 function mulberry32(seed) {
@@ -70714,7 +70866,7 @@ function roundOrder(round20, count2 = DAILY_THOUGHTS.length) {
 }
 function dayNumber8(isoDate) {
   const [y = 1970, m = 1, d = 1] = isoDate.split("-").map(Number);
-  return Math.floor((Date.UTC(y, (m || 1) - 1, d || 1) - EPOCH_MS) / DAY_MS6);
+  return Math.floor((Date.UTC(y, (m || 1) - 1, d || 1) - EPOCH_MS) / DAY_MS7);
 }
 function thoughtIndexForDate(isoDate, count2 = DAILY_THOUGHTS.length) {
   const n3 = dayNumber8(isoDate);
@@ -71317,7 +71469,7 @@ function easterSunday(year) {
   const day2 = (h + l - 7 * m + 114) % 31 + 1;
   return iso3(year, month2, day2);
 }
-function shift3(date, days3) {
+function shift4(date, days3) {
   const d = /* @__PURE__ */ new Date(`${date}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days3);
   return d.toISOString().slice(0, 10);
@@ -71325,10 +71477,10 @@ function shift3(date, days3) {
 function repentanceDay(year) {
   const nov23 = new Date(Date.UTC(year, 10, 23, 12));
   const back = (nov23.getUTCDay() - 3 + 7) % 7 || 7;
-  return shift3(iso3(year, 11, 23), -back);
+  return shift4(iso3(year, 11, 23), -back);
 }
 var fixed = (m, d) => (y) => iso3(y, m, d);
-var fromEaster = (days3) => (_y, e) => shift3(e, days3);
+var fromEaster = (days3) => (_y, e) => shift4(e, days3);
 var RULES5 = [
   // Österreich (bundesweit)
   { country: "AT", name: "Neujahr", date: fixed(1, 1) },
@@ -71424,7 +71576,7 @@ function holidayLabel(h) {
   return h.parts.map((p) => `${p.name} (${p.country}${p.note ? `, ${p.note}` : ""})`).join(" \xB7 ");
 }
 function holidayTomorrow(today, s) {
-  return holidayOn(shift3(today, 1), s);
+  return holidayOn(shift4(today, 1), s);
 }
 function holidaySettingsText(s) {
   const state = GERMAN_STATES.find(([c]) => c === s.state)?.[1];
@@ -71709,9 +71861,9 @@ var DayCollector = class {
     if (bpm === null || bpm <= 0) return;
     this.rhr.set(date, [...this.rhr.get(date) ?? [], bpm]);
   }
-  addHrv(date, ms2) {
-    if (ms2 === null || ms2 <= 0) return;
-    this.hrv.set(date, [...this.hrv.get(date) ?? [], ms2]);
+  addHrv(date, ms3) {
+    if (ms3 === null || ms3 <= 0) return;
+    this.hrv.set(date, [...this.hrv.get(date) ?? [], ms3]);
   }
   /** Tageswert der Schritte (bei mehreren Quellen zählt der höchste) */
   addSteps(date, count2) {
@@ -74902,13 +75054,13 @@ function parsePlannedChecks(raw) {
     return {};
   }
 }
-function shift4(iso4, days3) {
+function shift5(iso4, days3) {
   const d = /* @__PURE__ */ new Date(`${iso4}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days3);
   return d.toISOString().slice(0, 10);
 }
 function togglePlannedCheck(checks, date, key, on, today) {
-  const keep = shift4(today, -PLANNED_CHECKS_KEEP_DAYS);
+  const keep = shift5(today, -PLANNED_CHECKS_KEEP_DAYS);
   const out = {};
   for (const [d, keys] of Object.entries(checks)) if (d >= keep) out[d] = [...keys];
   const cur = new Set(out[date] ?? []);
@@ -76411,12 +76563,12 @@ function energyCurve(input) {
   const pr = Math.min(1, Math.max(0, (input.proteinPct ?? 0) / 100));
   if (input.spiro) {
     const a2 = analyzeSpiro(input.spiro);
-    const shift5 = input.spiroHrShift ?? 0;
+    const shift6 = input.spiroHrShift ?? 0;
     const vo2Fit = vo2AtHrFit(a2);
-    const share0 = fatShareAtHr(a2, mins[0].bpm + shift5);
+    const share0 = fatShareAtHr(a2, mins[0].bpm + shift6);
     if (share0 !== null) {
       const rows3 = mins.map((m) => {
-        const h = m.bpm + shift5;
+        const h = m.bpm + shift6;
         const f = fatShareAtHr(a2, h) ?? 0;
         const vo2 = vo2Fit ? vo2Fit(h) : null;
         return { ...m, f, vo2 };
@@ -76443,7 +76595,7 @@ function energyCurve(input) {
         minutes6,
         "spiro",
         null,
-        a2.crossover?.hr ? a2.crossover.hr - shift5 : null,
+        a2.crossover?.hr ? a2.crossover.hr - shift6 : null,
         false,
         input.kcal
       );
@@ -76592,12 +76744,12 @@ function exerciseCurve(e, ctx) {
   const tests = [...ctx.spiro].filter((t) => t.date <= e.date).sort((a2, b) => b.date.localeCompare(a2.date));
   const test = tests[0] ?? null;
   if (test) {
-    const shift5 = disciplineShift(
+    const shift6 = disciplineShift(
       isBikeSport(e.sport, e.detailedSport),
       test.protocol,
       ctx.disciplineOffset
     );
-    const c2 = energyCurve({ ...input, spiro: test, spiroHrShift: shift5 });
+    const c2 = energyCurve({ ...input, spiro: test, spiroHrShift: shift6 });
     if (c2 && c2.source === "spiro") return { ...c2, spiroDate: test.date, assumed };
   }
   let history = [];
@@ -78481,9 +78633,9 @@ function layoutDay(events, opts = {}) {
   const endMin = Math.min(24 * 60, Math.ceil((last + 1) / 60) * 60);
   const stretch = [];
   const yOf = (m) => {
-    let shift5 = 0;
-    for (const s of stretch) if (s.at <= m) shift5 = s.shift;
-    return (m - startMin) * px + shift5;
+    let shift6 = 0;
+    for (const s of stretch) if (s.at <= m) shift6 = s.shift;
+    return (m - startMin) * px + shift6;
   };
   let bottom = -Infinity;
   const tops = [];
@@ -79286,8 +79438,8 @@ function fingerprintOf(parts2) {
   return (h >>> 0).toString(36);
 }
 var relevantSore = (r2) => r2.kind !== "doms" || r2.value >= SORENESS_RULES.reduce;
-var DAY_MS7 = 864e5;
-var daysBetween9 = (a2, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a2}T00:00:00Z`)) / DAY_MS7);
+var DAY_MS8 = 864e5;
+var daysBetween9 = (a2, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a2}T00:00:00Z`)) / DAY_MS8);
 function soreGroupsOf(soreness, groups) {
   if (!soreness) return [];
   const entries = soreness.entries.filter((e) => e.regions.length > 0).filter((e) => {
@@ -82999,7 +83151,7 @@ __export(hydration_exports, {
   WINDOW_HOURS: () => WINDOW_HOURS,
   bedtimeFor: () => bedtimeFor,
   bodyWater: () => bodyWater,
-  clockMin: () => clockMin2,
+  clockMin: () => clockMin3,
   clockOf: () => clockOf2,
   dailyLast: () => dailyLast,
   dayStatus: () => dayStatus2,
@@ -83036,17 +83188,17 @@ var TRAINING_MIN = 20;
 var RANGE_DAYS = [7, 30, 90];
 var RHYTHM_MAX_ROWS = 30;
 var TIME8 = /^([01]\d|2[0-3]):([0-5]\d)/;
-function clockMin2(time2) {
+function clockMin3(time2) {
   const m = TIME8.exec((time2 ?? "").trim());
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 }
 function relMin(time2, dayStart) {
-  const t = clockMin2(time2);
+  const t = clockMin3(time2);
   if (t === null) return null;
-  return (t - (clockMin2(dayStart) ?? 0) + 1440) % 1440;
+  return (t - (clockMin3(dayStart) ?? 0) + 1440) % 1440;
 }
 function clockOf2(rel, dayStart) {
-  const m = ((Math.round(rel) + (clockMin2(dayStart) ?? 0)) % 1440 + 1440) % 1440;
+  const m = ((Math.round(rel) + (clockMin3(dayStart) ?? 0)) % 1440 + 1440) % 1440;
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
 var addDays9 = (iso4, n3) => {
@@ -83089,14 +83241,14 @@ function bedtimeFor(date, nights, dayStart, sleepGoalMin) {
       source: "average"
     };
   }
-  const ds = clockMin2(dayStart) ?? 0;
+  const ds = clockMin3(dayStart) ?? 0;
   const wake = ds >= 180 ? ds : 420;
   const bed = wake - (sleepGoalMin && sleepGoalMin > 0 ? sleepGoalMin : DEFAULT_SLEEP_MIN);
   return { min: (bed - ds + 2880) % 1440, source: "goal" };
 }
-function lateMl(sips, bedMin, hours) {
-  const from = bedMin - hours * 60;
-  return sips.reduce((sum, s) => sum + (s.min >= from && s.min < bedMin ? s.ml : 0), 0);
+function lateMl(sips, bedMin2, hours) {
+  const from = bedMin2 - hours * 60;
+  return sips.reduce((sum, s) => sum + (s.min >= from && s.min < bedMin2 ? s.ml : 0), 0);
 }
 var mean17 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
 function hydrationKpis(days3, nights, dayStart, sleepGoalMin, hours) {
@@ -83105,7 +83257,7 @@ function hydrationKpis(days3, nights, dayStart, sleepGoalMin, hours) {
   let timed = 0;
   let late = 0;
   let morning = 0;
-  const noon = (720 - (clockMin2(dayStart) ?? 0) + 1440) % 1440;
+  const noon = (720 - (clockMin3(dayStart) ?? 0) + 1440) % 1440;
   for (const d of logged) {
     const bed = bedtimeFor(d.date, nights, dayStart, sleepGoalMin).min;
     for (const s of d.sips) {
@@ -83425,8 +83577,8 @@ function recordingName(start, exerciseName, mime) {
   const clean2 = exerciseName.replace(/[^\p{L}\p{N}_]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "") || "Training";
   return { date, time: time2, fileName: `${date}_${time2}_${clean2}.${recordingExt(mime)}` };
 }
-function recordingClock(ms2) {
-  const s = Math.max(0, Math.floor(ms2 / 1e3));
+function recordingClock(ms3) {
+  const s = Math.max(0, Math.floor(ms3 / 1e3));
   const h = Math.floor(s / 3600);
   const m = Math.floor(s % 3600 / 60);
   const sec2 = String(s % 60).padStart(2, "0");
@@ -84709,7 +84861,7 @@ function missingItems(p, names) {
   return p.items.filter((i) => !names.has(i.name)).map((i) => i.name);
 }
 var DAY4 = 864e5;
-var isoDay2 = (ms2) => new Date(ms2).toISOString().slice(0, 10);
+var isoDay2 = (ms3) => new Date(ms3).toISOString().slice(0, 10);
 var dayMs2 = (iso4) => Date.parse(`${iso4}T00:00:00Z`);
 function weekBars(p, startDate, doneDates, today) {
   const start = dayMs2(startDate);
@@ -84868,6 +85020,7 @@ export {
   bookOf,
   browserInflateRaw,
   btmChallenge_exports as btmChallenge,
+  btmChallengeHabits_exports as btmChallengeHabits,
   buildBiomechanicsIndex,
   buildFocusIndex,
   buildLibrary,
@@ -85093,6 +85246,7 @@ export {
   nextHrtDoses,
   normalRange_exports as normalRange,
   normalizeEan,
+  normalizeSearch,
   nutrientPercents,
   nutrientSources_exports as nutrientSources,
   nutrientsFor,

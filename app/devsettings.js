@@ -144,7 +144,11 @@ export function fillRemindersDue() {
   const sleepRule = Q.parseSleepRule(raw);
   const gripRule = Q.parseGripRule(raw);
   const stored = Q.parseFillRules(raw);
+  // Während der 21-Tage-Challenge die Sitzstunden um 21 Uhr (1.350.0, wie PC 1.0.412)
+  const BC = D.btmChallenge;
+  const running = BC.challengeRunning(D.protocols.parseProtocolState(PS.effective(S.catalog, S.pcsettings, D.protocols.PROTOCOLS_SETTING)).challenge, t);
   const timeOf = (id) => {
+    if (running && id === BC.SITTING_HOURS_METRIC && !stored?.some((x) => x.metricId === id && x.rhythm !== "off")) return BC.SITTING_FILL_TIME;
     const r = stored ? stored.find((x) => x.metricId === id) : Q.defaultRule(id);
     return r?.time ?? Q.DEFAULT_FILL_TIME;
   };

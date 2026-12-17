@@ -627,6 +627,8 @@ const moduleCtx = {
   get S() {
     return S;
   },
+  // „Als Einheit starten“ der 21-Tage-Challenge (1.350.0): Einheit mit vorgegebenen Übungen
+  startWorkout: (title, planDay = null) => startWorkout(title, planDay),
   esc,
   header,
   toast,

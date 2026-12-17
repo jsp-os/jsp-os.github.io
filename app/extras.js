@@ -79,7 +79,9 @@ export function missingAll(db = buildDb()) {
   const metrics = metricsWithLatest(db, measurements);
   const raw = db.settings.get(Q().QUICK_FILL_KEY) ?? null;
   const skips = [...Q().parseSkips(db.settings.get(Q().QUICK_FILL_SKIP_KEY) ?? null), ...Q().parseSkips(JSON.stringify(readLocal(SKIP_KEY)))];
-  const rules = Q().effectiveRules(Q().parseFillRules(raw), metrics);
+  // Während der 21-Tage-Challenge abends die Sitzstunden (1.350.0, wie PC 1.0.412)
+  const challenge = D.protocols.parseProtocolState(PS.effective(X.S.catalog, X.S.pcsettings, D.protocols.PROTOCOLS_SETTING)).challenge;
+  const rules = D.btmChallenge.withChallengeFillRules(Q().effectiveRules(Q().parseFillRules(raw), metrics), challenge, t);
   const values = Q().missingValues({ metrics, measurements: measurements.filter((m) => m.date >= D.trends.shiftDays(t, -31)), rules, skips, today: t });
   const from = D.trends.shiftDays(t, -1);
   const sleepRows = (db.sleep ?? []).filter((r) => r.date >= from && r.date <= t);

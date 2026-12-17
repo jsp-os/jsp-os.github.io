@@ -5728,3 +5728,7 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .allergy-sev--mild, .allergy-sev--moderate { color: var(--fg); }
 .allergy-pollen li { display: flex; flex-direction: column; gap: 2px; }
 .allergy-editor h3 { margin-top: 0; }
+
+/* 21-Tage-Challenge: „Als Einheit starten“ (1.350.0, wie PC 1.0.412) */
+.btm-unit { margin-left: auto; white-space: nowrap; }
+.btm-unit-error { margin: 4px 0 0; color: var(--danger); }
