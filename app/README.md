@@ -4429,3 +4429,9 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Training beenden aus einem Plan: Frage „Wie sollen die Werte von heute gespeichert werden?“ (Entwurf A): nur diese Einheit, Werte in den Trainingstag oder alles (Übungen, Reihenfolge, Satzzahl, Einstellungen, Notizen) – `workoutview.js` → `adoptChoiceHtml`, `training.js` → `adoptWorkout(w, full)`. Andere Trainingstage bleiben unverändert.
 - Training → Pläne: Knopf „Als PDF“ (Layout A, Tabelle zum Mitschreiben) mit Auswahl der Tage, Richtwerte, Einstellungen, Notizen, leere Spalten und Format (`planpdf.js`, Rechnung `pcdomain.js` → `planPdf`).
 - Import/Export: Hinweis auf den einen Export am PC.
+
+## Version 1.344.0 (17.12.2026): Challenge mit Erklärungen und Links, Plan-PDF neu, „+ Blähungen“ (wie PC 1.0.406)
+
+- 21-Tage-Challenge: je Punkt „So geht’s“ und Link (`protocolsview.js` → `helpHtml`, `btm-link`); „Test eintragen“ öffnet „Werte erfassen“ mit dem Feld des Tests (`body.js` → `bodyOpenEntry(metricId)`); Mobilisationen klappen mit Anleitung auf (`btm-mob`, `mobguide.js` → `mobHtml`); „‹ Zurück zur 21-Tage-Challenge“ unter dem Kopf (`appbase.js`, `btm-back`). Protocols auch in Prime.
+- Trainingsplan als PDF: Kompakt-Karten ohne leere Spalten, Protokoll quer mit Spalten; Bilder der Maschinen per Häkchen (`planpdf.js`, `gymsui.js` → `jpegPdfImage`).
+- Mikrobiom: „Zur Karte →“ zu „Mögliche Auslöser“ (`gut-triggers`), „+ Blähungen“ im Verdauungstagebuch (Kurzform ohne Stuhlform).

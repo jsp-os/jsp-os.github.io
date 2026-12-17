@@ -167,7 +167,7 @@ function exerciseRows(shown, total) {
       (e) => `<li class="train-row"><span class="train-row__main"><strong>${esc(e.name)}</strong>${e.archived ? ' <span class="pill">Archiviert</span>' : ""}
         <span class="muted small">${esc([e.muscleGroup ?? "–", e.discipline ?? "–", D.labelsAll.exerciseCategoryLabel(e.category), e.equipment ?? "–"].join(" · "))} · ${e.usageCount} ${e.usageCount === 1 ? "Einheit" : "Einheiten"}</span>
         ${e.resistanceProfiles.length ? `<span class="muted small">Profil: ${esc(e.resistanceProfiles.filter((k) => PROFILE_KEYS.includes(k)).map((k) => D.resistance.PROFILE_SHORT[k]).join(", "))}</span>` : ""}
-        ${MG.guideFoldHtml(e, true)}</span>
+        ${MG.guideFoldHtml(e, true, norm(e.name) === norm(X.S.trainExQuery ?? ""))}</span>
         <span class="row-actions"><button class="linkbtn" data-act="train-ex-edit" data-arg="${esc(e.id)}">Bearbeiten</button><button class="linkbtn danger" data-act="train-ex-delete" data-arg="${esc(e.id)}">Löschen</button></span></li>`,
     )
     .join("")}</ul>${shown.length > limit ? `<button class="btn sm" data-act="train-db-more" data-arg="trainExLimit">Weitere anzeigen (${shown.length - limit})</button>` : ""}`;

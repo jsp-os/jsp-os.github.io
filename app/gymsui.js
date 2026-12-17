@@ -751,7 +751,7 @@ function gymPdfHtml(g, count) {
 }
 
 /** Bild (Objekt-URL) als JPEG fürs PDF, höchstens 360 px; null, wenn es nicht geht. */
-async function jpegPdfImage(url, max = 360) {
+export async function jpegPdfImage(url, max = 360) {
   try {
     const blob = await (await fetch(url)).blob();
     const bmp = await createImageBitmap(blob);

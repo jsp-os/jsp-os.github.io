@@ -73,10 +73,10 @@ export function techHtml(t, clickable = false) {
  * Aufklappbare Anleitung unter einer Übung (Übungsdatenbank und laufendes Training); leer, wenn es
  * weder Mobilisation noch Technik gibt.
  */
-export function guideFoldHtml(ex, clickable = false) {
+export function guideFoldHtml(ex, clickable = false, open = false) {
   const { mob, tech } = guideOf(ex);
   if (!mob && !tech) return "";
-  return `<details class="exercise-guide"><summary>${mob ? "Anleitung" : "Technik und Fehlerbilder"}</summary>${mob ? mobHtml(mob, clickable) : techHtml(tech, clickable)}</details>`;
+  return `<details class="exercise-guide"${open ? " open" : ""}><summary>${mob ? "Anleitung" : "Technik und Fehlerbilder"}</summary>${mob ? mobHtml(mob, clickable) : techHtml(tech, clickable)}</details>`;
 }
 
 /** Filter der Übungsdatenbank im Bereich Mobility (Zone, Methode, Hilfsmittel) */

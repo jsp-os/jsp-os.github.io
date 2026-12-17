@@ -87,6 +87,17 @@ if (typeof document !== "undefined") {
 /** Zuklappbare Karte anderer Seiten (1.74.0, Training → Datenbank): gleicher Speicher wie die Overview. */
 export const cardOpen = (id) => !collapsedCards().has(id);
 
+/** Zuklappbare Karte aufklappen (1.344.0, z. B. Übungsdatenbank für eine Übung aus der Challenge) */
+export function openCard(id) {
+  const set = collapsedCards();
+  if (!set.delete(id)) return;
+  try {
+    localStorage.setItem(COLLAPSED_KEY, JSON.stringify([...set]));
+  } catch {
+    // ohne Speicher bleibt der Zustand nur bis zum Neuladen
+  }
+}
+
 /**
  * Overview „Reduziert“ (1.118.0, wie PC 1.0.194): Karten zugeklappt, im Kopf eine Kennzahl statt der
  * Beschriftung. Wird beim Zeichnen gesetzt (`overviewCardsHtml`).

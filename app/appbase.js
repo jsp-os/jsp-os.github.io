@@ -173,7 +173,7 @@ export function header(title, { back = null, sub = "", intro = "" } = {}) {
     ${menuButton()}
     ${back ? `<button class="back back--icon" data-go="${back}" aria-label="Zurück">‹</button>` : ""}
     <h1${title.length > 11 ? ' class="h1--long"' : ""}>${esc(title)}${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</h1>
-  </div>${proButton(title, { intro })}${introPanel(title, intro)}</header>`;
+  </div>${S.btmReturn ? `<div class="wrap top__return"><button class="top__return-btn" data-act="btm-back">‹ Zurück zur 21-Tage-Challenge</button></div>` : ""}${proButton(title, { intro })}${introPanel(title, intro)}</header>`;
 }
 
 export function brandHeader(hero = "") {

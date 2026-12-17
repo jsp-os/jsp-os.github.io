@@ -77,7 +77,16 @@ function autoSave() {
 export function bodyOpenEntry(category = null) {
   if (!S().day || S().day.date !== today() || !S().day.dirty) S().day = B.dayForm(X.S.catalog, S().local, today());
   X.go("body-entry");
-  if (category) requestAnimationFrame(() => document.getElementById(`be-${category}`)?.scrollIntoView({ block: "start" }));
+  // Messgröße direkt (1.344.0, z. B. „Test eintragen“ aus der 21-Tage-Challenge): Feld zeigen und fokussieren
+  if (category && /^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(category)) {
+    requestAnimationFrame(() => {
+      const f = document.querySelector(`input[data-bd="value"][data-id="${category}"]`);
+      if (!f) return;
+      f.closest("details")?.setAttribute("open", "");
+      f.scrollIntoView({ block: "center" });
+      f.focus({ preventScroll: true });
+    });
+  } else if (category) requestAnimationFrame(() => document.getElementById(`be-${category}`)?.scrollIntoView({ block: "start" }));
 }
 
 /** Aufruf beim Verlassen der Ansicht „Werte erfassen“: Geändertes sichern. */
@@ -209,6 +218,8 @@ export function viewBody() {
   // Erfassen | Auswerten (1.323.0, wie PC 1.0.385): Reiter der anderen Ansicht → erster Reiter dieser
   // („Erfassen“ öffnet zuerst)
   const tab = BODY_TAB_IDS.has(X.S.bodyTab) && viewHasTab("body", X.S.bodyTab) ? X.S.bodyTab : viewTabList("body", BODY_TABS)[0][0];
+  // Zurück an der Challenge angekommen: Hinweis „Zurück zur Challenge“ ausblenden (1.344.0)
+  if (tab === "protocols") X.S.btmReturn = null;
   const head = X.header("Body & Longevity", { back: "home" });
   const nav = bodyTabsHtml(tab);
   if (tab === "overview" || tab === "protocols") {

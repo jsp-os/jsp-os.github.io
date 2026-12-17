@@ -8,6 +8,10 @@
 
 import * as D from "./pcdomain.js";
 import * as PS from "./pcsettings.js";
+import { SECTIONS } from "./nav.js";
+import { bodyOpenEntry } from "./body.js";
+import { openCard } from "./overview.js";
+import * as MG from "./mobguide.js";
 import { buildDb, today } from "./diary.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
@@ -81,6 +85,28 @@ function beforeAfterHtml(start) {
     .join("")}</ul><p class="muted small">Erster Wert ab dem Start gegen den letzten. Bei Sitzstunden, Einbeinstand und Socke und Schuh ist weniger besser; bei zwei Seiten zählt die schlechtere.</p></div>`;
 }
 
+/** Aufgeklappte Mobilisation (1.344.0, wie PC 1.0.406): Anleitung direkt in der Challenge */
+function mobGuideHtml() {
+  const m = X.S.btmMob ? D.mobilityGuide.mobilisationFor(X.S.btmMob) : null;
+  if (!m) return "";
+  return `<div class="btm-guide"><div class="btm-guide__head"><strong>${esc(m.name)}</strong><button class="linkbtn btm-go" data-act="btm-ex" data-arg="${esc(m.name)}">In der Übungsdatenbank →</button></div>${MG.mobHtml(m)}</div>`;
+}
+
+/** Link einer Challenge-Zeile (wie PC: Test → Feld im Erfassen, sonst Bereich und Reiter). */
+function linkBtn(l) {
+  const tab = l.metric ? `entry:${l.metric}` : l.tab;
+  return `<button class="linkbtn btm-go" data-act="btm-link" data-arg="${esc(l.section)}"${tab ? ` data-tab="${esc(tab)}"` : ""}>${esc(l.label)} →</button>`;
+}
+
+/** Erklärung und Link je Punkt (1.344.0, wie PC 1.0.406 `itemHelp`) */
+function helpHtml(d, text) {
+  const h = C().itemHelp(d, text);
+  if (!h.info && !h.link && !h.exercise) return "";
+  return `<div class="btm-help">${h.info ? `<details class="btm-info"><summary>So geht’s</summary><p class="small">${esc(h.info)}</p></details>` : ""}${h.link ? linkBtn(h.link) : ""}${
+    h.exercise ? `<button class="linkbtn btm-go" data-act="btm-mob" data-arg="${esc(h.exercise)}">Übung zeigen →</button>` : ""
+  }</div>`;
+}
+
 /** 21-Tage-Built-to-Move-Challenge (1.341.0, wie PC 1.0.403, Entwurf A „Kalender-Raster“). */
 function challengeHtml(state) {
   const L = C();
@@ -108,7 +134,6 @@ function challengeHtml(state) {
   const d = L.challengeDay(sel);
   const done = new Set(s.done[String(sel)] ?? []);
   const pr = L.dayProgress(s, sel);
-  const target = d.test ? L.TEST_TARGET[d.test] : null;
   const meta = finished
     ? `geschafft · seit ${fmtDay(s.start)}`
     : `Tag ${now} von ${L.CHALLENGE_DAYS} · seit ${fmtDay(s.start)}${s.pausedAt ? " · pausiert" : ""}`;
@@ -125,13 +150,17 @@ function challengeHtml(state) {
     <div class="btm-day">
       <div class="wo-head"><h4>Tag ${sel} · ${esc(d.testLabel ?? "Üben und Alltag")}</h4><span class="muted small">${pr.done} von ${pr.total}</span></div>
       ${L.dayItems(d)
-        .map((text, i) => `<label class="prot-check"><input type="checkbox" data-btm-check="${sel}" value="${i}" ${done.has(i) ? "checked" : ""}><span>${esc(text)}</span></label>`)
+        .map((text, i) => `<label class="prot-check"><input type="checkbox" data-btm-check="${sel}" value="${i}" ${done.has(i) ? "checked" : ""}><span>${esc(text)}</span></label>${helpHtml(d, text)}`)
         .join("")}
       <div class="btm-mobs"><span class="muted small">Mobilisationen:</span>${d.mobilisations
-        .map((m) => `<button class="btm-chip" data-act="btm-ex" data-arg="${esc(m)}">${esc(m)}</button>`)
+        .map((m) =>
+          D.mobilityGuide.mobilisationFor(m)
+            ? `<button class="btm-chip${X.S.btmMob === m ? " is-open" : ""}" data-act="btm-mob" data-arg="${esc(m)}" aria-expanded="${X.S.btmMob === m}">${esc(m)}</button>`
+            : `<button class="btm-chip" data-act="btm-ex" data-arg="${esc(m)}">${esc(m)}</button>`,
+        )
         .join("")}</div>
+      ${mobGuideHtml()}
       ${d.extras.length ? `<p class="small"><span class="muted">Extra, wenn du magst:</span> ${esc(d.extras.join(" · "))}</p>` : ""}
-      ${target ? `<button class="btn block" data-act="menu-go" data-arg="${esc(target.section)}"${target.tab ? ` data-tab="${esc(target.tab)}"` : ""}>${esc(target.label)}</button>` : ""}
     </div>
     ${!s.pausedAt && now > 1 ? `<p class="muted small">Verpasste Tage holst du einfach nach oder überspringst sie – die Challenge läuft nach Kalender weiter.</p>` : ""}
     ${now >= L.CHALLENGE_DAYS ? beforeAfterHtml(s.start) : ""}
@@ -221,6 +250,7 @@ export const protocolsActions = {
   },
   "btm-day": (el) => {
     X.S.btmDay = Number(el.dataset.arg);
+    X.S.btmMob = null;
     X.rerender();
   },
   "btm-pause": () => {
@@ -237,10 +267,39 @@ export const protocolsActions = {
     void setChallenge(null);
   },
   // Übung in der Übungsdatenbank suchen
+  // Mobilisation bzw. Übung direkt öffnen (1.344.0): Übungsdatenbank aufklappen, genau diese Übung
+  // zeigen; „Zurück zur Challenge“ steht dann über der Karte
   "btm-ex": (el) => {
     X.S.trainTab = "exercises";
     X.S.trainExQuery = el.dataset.arg;
+    X.S.trainExDisc = "";
+    X.S.btmReturn = { day: X.S.btmDay ?? null };
+    openCard("db-exercises");
     X.go("training");
+    setTimeout(() => document.getElementById("exercises-title")?.scrollIntoView({ block: "start" }), 80);
+  },
+  // Link aus einer Zeile (Test eintragen, Schritte, Ernährung, Schlaf)
+  "btm-link": (el) => {
+    X.S.btmReturn = { day: X.S.btmDay ?? null };
+    const { arg, tab } = el.dataset;
+    if (arg === "body" && tab?.startsWith("entry")) return bodyOpenEntry(tab.split(":")[1] ?? null);
+    if (arg === "training" && tab) X.S.trainTab = tab;
+    X.S.pageView = "entry";
+    const sec = SECTIONS.find((x) => x.id === arg);
+    return X.go(sec?.view ?? "home");
+  },
+  "btm-mob": (el) => {
+    X.S.btmMob = X.S.btmMob === el.dataset.arg ? null : el.dataset.arg;
+    X.rerender();
+  },
+  "btm-back": () => {
+    const r = X.S.btmReturn;
+    X.S.btmReturn = null;
+    X.S.btmDay = r?.day ?? X.S.btmDay;
+    X.S.bodyTab = "protocols";
+    X.S.pageView = D.pageView.viewOfTab("body", "protocols");
+    X.go("body");
+    setTimeout(() => document.getElementById("btm-challenge")?.scrollIntoView({ block: "start" }), 80);
   },
   // Aus den To-dos: Tageskachel öffnen
   "btm-go": (el) => {

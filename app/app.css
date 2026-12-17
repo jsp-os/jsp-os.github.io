@@ -5671,3 +5671,16 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .plan-pdf__group legend { padding: 0 4px; font-size: 13px; color: var(--muted); }
 .plan-pdf__sel { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
 .plan-pdf__sel select { width: auto; max-width: 55%; }
+
+/* 21-Tage-Challenge (1.344.0): Erklärung und Link je Punkt, Rückweg aus Übung und Erfassen */
+.btm-help { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin: -2px 0 6px 30px; font-size: .85rem; }
+.btm-info summary { color: var(--muted); cursor: pointer; }
+.btm-info[open] { flex-basis: 100%; }
+.btm-info p { margin: 2px 0 0; color: var(--muted); }
+.btm-go { font-weight: 600; color: var(--orange-text); }
+.top__return { padding-top: 0; padding-bottom: 6px; }
+.top__return-btn { min-height: 34px; padding: 4px 12px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 17px; background: transparent; color: #fff; font: inherit; font-size: .85rem; font-weight: 600; }
+.gut-steps__go { white-space: nowrap; color: var(--orange-text); text-decoration: none; }
+.btm-chip.is-open { border-color: var(--orange); background: color-mix(in srgb, var(--orange) 14%, transparent); }
+.btm-guide { display: grid; gap: 8px; margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.btm-guide__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }

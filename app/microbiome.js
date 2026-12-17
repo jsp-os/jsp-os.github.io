@@ -170,7 +170,7 @@ function stepsCardHtml(week) {
             .map(
               (s, i) => `<li><details${i < 3 ? " open" : ""}><summary class="gut-steps__head"><span class="gut-steps__label">${esc(s.label)}</span>${s.gain ? `<span class="gut-steps__gain">+${num(s.gain)}</span>` : ""}</summary>
               <p class="muted small gut-steps__status">${esc(s.status)}</p>
-              ${s.steps.length ? `<ul class="gut-steps__todo">${s.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</details></li>`,
+              ${s.steps.length ? `<ul class="gut-steps__todo">${s.steps.map((t) => `<li>${esc(t)}${t === D.microbiomeSteps.TRIGGERS_STEP ? ` <button class="linkbtn gut-steps__go" data-act="gut-triggers">Zur Karte →</button>` : ""}</li>`).join("")}</ul>` : ""}</details></li>`,
             )
             .join("")}</ul>`
         : `<p class="muted">Alle Bausteine sind voll – halte die Woche so.</p>`
@@ -213,16 +213,20 @@ function formHtml(f) {
   const e = f.errors ?? {};
   const digestion = f.kind === "digestion";
   const err = (k) => (e[k] ? `<p class="field-error">${esc(e[k])}</p>` : "");
-  const bristol = digestion
+  const bloatSeg = `<div class="field"><span class="field-label">Blähungen</span><div class="segmented" role="radiogroup" aria-label="Blähungen">${M()
+    .BLOATING_LABELS.map((l, i) => `<button type="button" role="radio" aria-checked="${f.bloating === i}" class="${f.bloating === i ? "is-active" : ""}" data-act="gut-bloat" data-arg="${i}">${esc(l)}</button>`)
+    .join("")}</div>${err("bloating")}</div>`;
+  // „+ Blähungen“ (1.344.0, wie PC 1.0.406): Kurzform ohne Stuhlform
+  const bristol = digestion && f.bloatOnly
+    ? `${bloatSeg}<div class="field gut-form__checks"><span class="field-label">Beschwerden</span><label class="gut-check"><input type="checkbox" data-gf="pain" ${f.pain ? "checked" : ""}> Bauchschmerz</label></div>`
+    : digestion
     ? `<fieldset class="gut-bristol"><legend>Stuhlform (Bristol)</legend><div class="gut-bristol__list">${M()
         .BRISTOL.map(
           (b) =>
             `<button type="button" class="gut-bristol__btn${f.bristol === b.type ? " is-active" : ""}" aria-pressed="${f.bristol === b.type}" data-act="gut-bristol" data-arg="${b.type}" title="${esc(b.hint)}"><span class="gut-bristol__img">${M().bristolIcon(b.type)}</span><span class="gut-bristol__type">Typ ${b.type}</span><span class="gut-bristol__label">${esc(b.label)}</span></button>`,
         )
         .join("")}</div>${err("bristol")}</fieldset>
-      <div class="field"><span class="field-label">Blähungen</span><div class="segmented" role="radiogroup" aria-label="Blähungen">${M()
-        .BLOATING_LABELS.map((l, i) => `<button type="button" role="radio" aria-checked="${f.bloating === i}" class="${f.bloating === i ? "is-active" : ""}" data-act="gut-bloat" data-arg="${i}">${esc(l)}</button>`)
-        .join("")}</div></div>
+      ${bloatSeg}
       <div class="field gut-form__checks"><span class="field-label">Beschwerden</span>${[
         ["pain", "Bauchschmerz"],
         ["urgency", "Drang"],
@@ -259,7 +263,7 @@ function diaryCardHtml(entries, date) {
       const more = [issues, e.notes].filter(Boolean).join(" · ");
       return `<li class="gut-entry${M().goodDigestion(e) ? "" : " is-flag"}">
         <div class="gut-entry__main"><strong>${SHORT_DAY[new Date(`${e.date}T12:00:00`).getDay()]} ${esc(D.formatDateShort(e.date))}</strong> <span class="muted">${esc(e.time)}</span>
-          <span class="gut-entry__form">${b ? `Typ ${b.type} · ${esc(b.label)}` : "ohne Stuhlform"}${e.bloating !== null ? ` · Blähungen ${esc(M().BLOATING_LABELS[e.bloating])}` : ""}</span>
+          <span class="gut-entry__form">${b ? `Typ ${b.type} · ${esc(b.label)}` : M().isBloatingOnly(e) ? "nur Blähungen" : "ohne Stuhlform"}${e.bloating !== null ? ` · Blähungen ${esc(M().BLOATING_LABELS[e.bloating])}` : ""}</span>
           ${more ? `<span class="muted small">${esc(more)}</span>` : ""}</div>
         <div class="gut-entry__act"><button class="btn sm ghost" data-act="gut-edit" data-arg="${esc(e.id)}">Bearbeiten</button><button class="btn sm ghost danger" data-act="gut-del" data-arg="${esc(e.id)}">Löschen</button></div>
       </li>`;
@@ -278,7 +282,7 @@ function diaryCardHtml(entries, date) {
     })
     .join("");
   return `<section class="card gut-diary" id="gut-diary"><h3>Verdauungstagebuch</h3>
-      ${f ? "" : `<div class="gut-tools"><button class="btn sm" data-act="gut-new" data-arg="digestion">+ Eintrag</button><button class="btn sm ghost" data-act="gut-new" data-arg="stool_test">+ Stuhltest</button></div>`}
+      ${f ? "" : `<div class="gut-tools"><button class="btn sm" data-act="gut-new" data-arg="digestion">+ Eintrag</button><button class="btn sm ghost" data-act="gut-new" data-arg="bloating">+ Blähungen</button><button class="btn sm ghost" data-act="gut-new" data-arg="stool_test">+ Stuhltest</button></div>`}
     ${f ? formHtml(f) : ""}
     ${rows ? `<ul class="gut-entries">${rows}</ul>` : `<p class="muted">Noch keine Einträge${S.gutAll ? "" : " in den letzten 30 Tagen"}.</p>`}
     ${digestion.some((e) => e.date < from30) ? `<button class="linkbtn" data-act="gut-all">${S.gutAll ? "Nur die letzten 30 Tage" : "Ältere Einträge zeigen"}</button>` : ""}
@@ -368,7 +372,7 @@ function triggersCardHtml(days, entries, spice) {
       : `<ul class="plain-list gut-trig">${rows
           .map((r) => `<li class="${r.notable ? "is-notable" : ""}"><strong>${esc(r.label)}</strong><span class="muted small">danach Beschwerden: ${pct(r.withComplaints, r.withDays)} · ohne: ${pct(r.withoutComplaints, r.withoutDays)}</span></li>`)
           .join("")}</ul>`;
-  return `<section class="card"><h3>Mögliche Auslöser</h3><p class="muted small">${t.days} Tage mit Eintrag · ${t.complaintDays} mit Beschwerden</p>${body}
+  return `<section class="card" id="gut-triggers"><h3>Mögliche Auslöser</h3><p class="muted small">${t.days} Tage mit Eintrag · ${t.complaintDays} mit Beschwerden</p>${body}
     <details class="info-more"><summary>ⓘ So wird verglichen</summary><p class="small">${esc(M().TRIGGER_METHOD)}</p></details></section>`;
 }
 
@@ -448,6 +452,21 @@ export function microbiomeChange(el) {
 }
 
 export const microbiomeActions = {
+  // „Zur Karte →“ in „So holst du mehr Punkte“ (1.344.0, wie PC 1.0.406): Auswerten, Karte zeigen
+  "gut-triggers": () => {
+    X.S.healthTab = "microbiome";
+    X.S.pageView = "analysis";
+    X.rerender();
+    setTimeout(() => {
+      const el = document.getElementById("gut-triggers");
+      if (!el) return;
+      el.scrollIntoView({ block: "start", behavior: "smooth" });
+      el.classList.remove("open-jump");
+      void el.offsetWidth;
+      el.classList.add("open-jump");
+      setTimeout(() => el.classList.remove("open-jump"), 1600);
+    }, 80);
+  },
   "gut-date": (el) => {
     const v = view();
     const next = D.addDaysIso(v.date, Number(el.dataset.arg));
@@ -463,14 +482,17 @@ export const microbiomeActions = {
     X.rerender();
   },
   "gut-new": (el) => {
-    X.S.gutEdit = newGutDraft(el.dataset.arg === "stool_test" ? "stool_test" : "digestion", view().date);
+    const bloatOnly = el.dataset.arg === "bloating";
+    const draft = newGutDraft(el.dataset.arg === "stool_test" ? "stool_test" : "digestion", view().date);
+    // „+ Blähungen“: ohne Stuhlform und ohne vorgewählte Stärke
+    X.S.gutEdit = bloatOnly ? { ...draft, bristol: null, bloating: null, bloatOnly } : { ...draft, bloatOnly };
     X.rerender();
     requestAnimationFrame(() => document.getElementById("gut-form")?.scrollIntoView({ block: "start" }));
   },
   "gut-edit": (el) => {
     const e = gutEntries().find((x) => x.id === el.dataset.arg);
     if (!e) return;
-    X.S.gutEdit = { ...e, errors: null, message: null };
+    X.S.gutEdit = { ...e, errors: null, message: null, bloatOnly: M().isBloatingOnly(e) };
     X.rerender();
     requestAnimationFrame(() => document.getElementById("gut-form")?.scrollIntoView({ block: "start" }));
   },
@@ -500,7 +522,7 @@ export const microbiomeActions = {
     const f = S.gutEdit;
     if (!f) return;
     const input = { id: f.id, date: f.date, time: f.time, kind: f.kind, bristol: f.bristol, bloating: f.bloating, pain: !!f.pain, urgency: !!f.urgency, incomplete: !!f.incomplete, antibiotics: !!f.antibiotics, lab: f.lab ?? null, notes: f.notes ?? null };
-    const errors = M().gutInputErrors(input);
+    const errors = f.bloatOnly ? M().bloatingInputErrors(input) : M().gutInputErrors(input);
     if (Object.keys(errors).length) {
       f.errors = errors;
       X.rerender();

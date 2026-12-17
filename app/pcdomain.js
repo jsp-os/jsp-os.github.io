@@ -451,8 +451,8 @@ function foodMicro(items, foods, bls) {
     const food = foods.get(it.foodId);
     if (!food) continue;
     const code = blsCodeOf(food);
-    const entry2 = code ? bls.get(code) : void 0;
-    if (!entry2) {
+    const entry3 = code ? bls.get(code) : void 0;
+    if (!entry3) {
       if (!seenWithout.has(it.foodId)) {
         seenWithout.add(it.foodId);
         out.without.push(food.name);
@@ -464,7 +464,7 @@ function foodMicro(items, foods, bls) {
       out.withData += 1;
     }
     const share2 = it.amount / 100;
-    for (const v of entry2.values) {
+    for (const v of entry3.values) {
       if (BLS_FOOD_COLUMNS.has(v.code)) continue;
       const map = BLS_TO_CATALOG[v.code];
       const amount = v.amount !== null ? v.amount : v.flag ? 0 : null;
@@ -774,8 +774,8 @@ var nameOf = (i) => i.foodBrand ? `${i.foodName} (${i.foodBrand})` : i.foodName;
 function blsValue(i, code, foods, bls) {
   const food = foods.get(i.foodId);
   const c = food ? blsCodeOf(food) : null;
-  const entry2 = c ? bls.get(c) : void 0;
-  const v = entry2?.values.find((x) => x.code === code);
+  const entry3 = c ? bls.get(c) : void 0;
+  const v = entry3?.values.find((x) => x.code === code);
   if (!v) return null;
   const amount = v.amount !== null ? v.amount : v.flag ? 0 : null;
   return amount === null ? null : amount * i.amount / 100;
@@ -1666,10 +1666,10 @@ var OPTIONAL_KEYS = {
 function emptyFastDraft(date) {
   return { date, exists: false, notes: "", values: {} };
 }
-function fastToDraft(entry2) {
+function fastToDraft(entry3) {
   const values = {};
-  for (const [key, v] of Object.entries(entry2.values)) values[key] = numberToInput(v, 3);
-  return { date: entry2.date, exists: true, notes: entry2.notes ?? "", values };
+  for (const [key, v] of Object.entries(entry3.values)) values[key] = numberToInput(v, 3);
+  return { date: entry3.date, exists: true, notes: entry3.notes ?? "", values };
 }
 function fastDraftToInput(d) {
   const p = new FormParser();
@@ -1683,8 +1683,8 @@ function fastDraftToInput(d) {
   }
   return p.ok ? { ok: true, input: { date: d.date, notes: textOrNull(d.notes), values } } : { ok: false, errors: p.errors };
 }
-function fastNutrients(entry2) {
-  const v = (key) => entry2?.values[key] ?? 0;
+function fastNutrients(entry3) {
+  const v = (key) => entry3?.values[key] ?? 0;
   return {
     energyKcal: v(MACRO_KEYS.energyKcal),
     proteinG: v(MACRO_KEYS.proteinG),
@@ -1696,11 +1696,11 @@ function formatNutrient(value3, unit) {
   const rounded = Math.round(value3 * 1e3) / 1e3;
   return `${formatNumber(rounded, neededDecimals(rounded))} ${unit}`;
 }
-function groupedValues(catalog, entry2) {
+function groupedValues(catalog, entry3) {
   return catalog.groups.map((g2) => ({
     key: g2.key,
     label: g2.label,
-    items: catalog.nutrients.filter((n3) => n3.group === g2.key && entry2.values[n3.key] !== void 0).map((def) => ({ def, value: entry2.values[def.key] }))
+    items: catalog.nutrients.filter((n3) => n3.group === g2.key && entry3.values[n3.key] !== void 0).map((def) => ({ def, value: entry3.values[def.key] }))
   })).filter((g2) => g2.items.length > 0);
 }
 function normalizeSearch(text3) {
@@ -2728,11 +2728,11 @@ function setSeconds(set, parts2, t) {
   return sec2;
 }
 function addBlockText(repsInput, weightInput, kind, t) {
-  const entry2 = readSetEntry(repsInput, weightInput);
-  const reps = Number(entry2.reps.replace(",", "."));
-  const weight = entry2.weight.trim() === "" ? null : Number(entry2.weight.replace(",", "."));
+  const entry3 = readSetEntry(repsInput, weightInput);
+  const reps = Number(entry3.reps.replace(",", "."));
+  const weight = entry3.weight.trim() === "" ? null : Number(entry3.weight.replace(",", "."));
   const next = addBlock(
-    entry2.parts,
+    entry3.parts,
     kind,
     Number.isFinite(reps) ? reps : null,
     weight !== null && Number.isFinite(weight) ? weight : null,
@@ -3195,7 +3195,7 @@ function personalRecords(log, category) {
     ["longestDistance", longestDistance],
     ["longestDuration", longestDuration]
   ];
-  const base = order.filter((entry2) => entry2[1] !== null).map(([kind, c]) => ({ id: kind, kind, label: LABELS2[kind], ...c }));
+  const base = order.filter((entry3) => entry3[1] !== null).map(([kind, c]) => ({ id: kind, kind, label: LABELS2[kind], ...c }));
   return category === "cardio" || category === "mobility" ? base : [...base, ...profileRecords(log)];
 }
 function profileRecords(log) {
@@ -3978,15 +3978,15 @@ function draftToInput(d, defaults = noDefaults) {
         const f = (name) => `exercises.${i}.sets.${j}.${name}`;
         const profile = parseProfile(p, f, s.rp);
         const computed = activeProfiles(e, defaults).length > 0;
-        const entry2 = readSetEntry(s.reps, s.weightKg, s.kind ?? null);
-        if (entry2.hint) p.error(f("reps"), entry2.hint);
-        const weightKg = computed ? profileTotal(profile) : parseSetWeight(p, f("weightKg"), entry2.weight);
+        const entry3 = readSetEntry(s.reps, s.weightKg, s.kind ?? null);
+        if (entry3.hint) p.error(f("reps"), entry3.hint);
+        const weightKg = computed ? profileTotal(profile) : parseSetWeight(p, f("weightKg"), entry3.weight);
         if (!profileSumMatches(weightKg, profile)) p.error(f("weightKg"), SUM_MESSAGE);
         return {
           id: s.id,
-          reps: p.integer(f("reps"), entry2.reps),
+          reps: p.integer(f("reps"), entry3.reps),
           weightKg,
-          parts: entry2.hint ? null : partsToJson(entry2.parts),
+          parts: entry3.hint ? null : partsToJson(entry3.parts),
           durationSeconds: parseDurationField(p, f("durationSeconds"), s.duration),
           distanceM: p.kmToMeters(f("distanceM"), s.distance),
           rpe: enforceRange(
@@ -4661,9 +4661,9 @@ function fmt(n3) {
   return String(n3).replace(".", ",");
 }
 function dgeReference(key, group, age = null) {
-  const entry2 = DGE[key];
-  if (!entry2) return null;
-  let value3 = isGroupValues(entry2.value) ? entry2.value[group] : entry2.value;
+  const entry3 = DGE[key];
+  if (!entry3) return null;
+  let value3 = isGroupValues(entry3.value) ? entry3.value[group] : entry3.value;
   const notes = [];
   const isPhase = group.startsWith("pregnant") || group === "lactating";
   if (isPhase && age !== null && age < 19) {
@@ -4671,7 +4671,7 @@ function dgeReference(key, group, age = null) {
     if (key === "phosphorus") value3 = 660;
     if (key === "calcium" || key === "phosphorus") notes.push("Wert f\xFCr unter 19-J\xE4hrige");
   }
-  if (entry2.note) notes.push(entry2.note);
+  if (entry3.note) notes.push(entry3.note);
   if (key === "zinc") {
     const [low3, , high] = ZINC_BY_PHYTATE[group];
     notes.push(`bei mittlerer Phytatzufuhr; niedrige ${fmt(low3)} mg, hohe ${fmt(high)} mg`);
@@ -4680,20 +4680,20 @@ function dgeReference(key, group, age = null) {
     notes.push("vor der Menopause; nach der Menopause 14 mg");
   }
   const base = isRange(value3) ? value3.min : value3;
-  const shown = isRange(value3) ? `${fmt(value3.min)}\u2013${fmt(value3.max)} ${entry2.unit}` : `${fmt(value3)} ${entry2.unit}`;
+  const shown = isRange(value3) ? `${fmt(value3.min)}\u2013${fmt(value3.max)} ${entry3.unit}` : `${fmt(value3)} ${entry3.unit}`;
   const range = isRange(value3) ? `; Prozent bezogen auf den unteren Wert` : "";
-  const title = `DGE ${entry2.type}, ${GROUP_LABELS[group]}: ${shown} pro Tag${notes.length ? ` (${notes.join("; ")})` : ""}${range}`;
-  return isRange(value3) ? { base, unit: entry2.unit, range: value3, title } : { base, unit: entry2.unit, title };
+  const title = `DGE ${entry3.type}, ${GROUP_LABELS[group]}: ${shown} pro Tag${notes.length ? ` (${notes.join("; ")})` : ""}${range}`;
+  return isRange(value3) ? { base, unit: entry3.unit, range: value3, title } : { base, unit: entry3.unit, title };
 }
 function efsaLimit(key, group) {
-  const entry2 = EFSA[key];
-  if (!entry2) return null;
-  const value3 = group.startsWith("pregnant") ? entry2.pregnancy : group === "lactating" ? entry2.lactation : entry2.adult;
+  const entry3 = EFSA[key];
+  if (!entry3) return null;
+  const value3 = group.startsWith("pregnant") ? entry3.pregnancy : group === "lactating" ? entry3.lactation : entry3.adult;
   if (value3 === null) return null;
   const phase = group.startsWith("pregnant") ? "Schwangerschaft" : group === "lactating" ? "Stillzeit" : "Erwachsene";
-  const kind = entry2.kind === "UL" ? "tolerierbare H\xF6chstmenge (UL)" : "sichere Aufnahmemenge (safe level, kein UL abgeleitet)";
-  const title = `EFSA ${kind}, ${phase}: ${fmt(value3)} ${entry2.unit} pro Tag${entry2.note ? ` \u2013 ${entry2.note}` : ""}`;
-  return { base: value3, unit: entry2.unit, title };
+  const kind = entry3.kind === "UL" ? "tolerierbare H\xF6chstmenge (UL)" : "sichere Aufnahmemenge (safe level, kein UL abgeleitet)";
+  const title = `EFSA ${kind}, ${phase}: ${fmt(value3)} ${entry3.unit} pro Tag${entry3.note ? ` \u2013 ${entry3.note}` : ""}`;
+  return { base: value3, unit: entry3.unit, title };
 }
 var DASH = { percent: null, title: "Kein Referenzwert vorhanden" };
 function cell(value3, unit, ref2) {
@@ -15679,19 +15679,19 @@ function sessions(setLog) {
   const index = /* @__PURE__ */ new Map();
   for (const s of setLog) {
     const k = `${s.workoutId}|${s.exerciseId}`;
-    let entry2 = index.get(k);
-    if (!entry2) {
-      entry2 = {
+    let entry3 = index.get(k);
+    if (!entry3) {
+      entry3 = {
         workoutId: s.workoutId,
         date: s.date,
         exerciseId: s.exerciseId,
         exerciseName: s.exerciseName,
         sets: []
       };
-      index.set(k, entry2);
-      out.push(entry2);
+      index.set(k, entry3);
+      out.push(entry3);
     }
-    entry2.sets.push(s);
+    entry3.sets.push(s);
   }
   for (const e of out) e.sets.sort((a2, b) => a2.setIndex - b.setIndex);
   return out;
@@ -21013,35 +21013,35 @@ var IGNORE_LABELS = {
 function dosesFromHrt(entries, options = {}) {
   const events = [];
   const ignored = [];
-  for (const entry2 of entries) {
-    if (entry2.status !== "taken") {
-      ignored.push({ entry: entry2, reason: "missed" });
+  for (const entry3 of entries) {
+    if (entry3.status !== "taken") {
+      ignored.push({ entry: entry3, reason: "missed" });
       continue;
     }
-    const s = findSubstance(entry2.hormone);
+    const s = findSubstance(entry3.hormone);
     if (!s) {
-      ignored.push({ entry: entry2, reason: "unknown" });
+      ignored.push({ entry: entry3, reason: "unknown" });
       continue;
     }
     if (!s.shown && !options.includeHidden) {
-      ignored.push({ entry: entry2, reason: "hidden" });
+      ignored.push({ entry: entry3, reason: "hidden" });
       continue;
     }
-    if (entry2.unit !== s.unit || !(entry2.amount > 0)) {
-      ignored.push({ entry: entry2, reason: "unit" });
+    if (entry3.unit !== s.unit || !(entry3.amount > 0)) {
+      ignored.push({ entry: entry3, reason: "unit" });
       continue;
     }
-    const wearDays = s.delivery === "patch" ? options.wearDaysFor?.(entry2) ?? null : null;
+    const wearDays = s.delivery === "patch" ? options.wearDaysFor?.(entry3) ?? null : null;
     if (s.delivery === "patch" && !(wearDays !== null && wearDays > 0)) {
-      ignored.push({ entry: entry2, reason: "unit" });
+      ignored.push({ entry: entry3, reason: "unit" });
       continue;
     }
     events.push({
-      entryId: entry2.id,
+      entryId: entry3.id,
       substanceId: s.id,
       measurand: s.measurand,
-      atMs: wallClockMs(entry2.date, entry2.time),
-      effective: entry2.amount * s.esterFraction * s.bioavailability,
+      atMs: wallClockMs(entry3.date, entry3.time),
+      effective: entry3.amount * s.esterFraction * s.bioavailability,
       wearDays
     });
   }
@@ -21877,9 +21877,9 @@ var OTHER_REFERENCES = {
 function akhRange(analyte, person) {
   return entryRange(AKH_REFERENCES[analyte.id], analyte, person);
 }
-function entryRange(entry2, analyte, person) {
-  if (!entry2 || entry2.unit !== analyte.unit) return null;
-  const row2 = entry2.rows.find((r2) => {
+function entryRange(entry3, analyte, person) {
+  if (!entry3 || entry3.unit !== analyte.unit) return null;
+  const row2 = entry3.rows.find((r2) => {
     if (r2.sex && r2.sex !== person.sex) return false;
     const needsAge = r2.ageMin !== void 0 || r2.ageMax !== void 0 && r2.ageMax !== null;
     if (needsAge && person.age === null) return false;
@@ -21889,7 +21889,7 @@ function entryRange(entry2, analyte, person) {
     }
     return true;
   });
-  return row2 ? { low: row2.low, high: row2.high, note: entry2.note ?? null } : null;
+  return row2 ? { low: row2.low, high: row2.high, note: entry3.note ?? null } : null;
 }
 function withDefaultRanges(analytes, person) {
   return analytes.map((a2) => {
@@ -25362,8 +25362,9 @@ var PdfPage = class {
     const font = style.bold ? "F2" : "F1";
     const w = textWidth(value3, size, style.bold);
     const left = style.align === "right" ? x - w : style.align === "center" ? x - w / 2 : x;
+    const pos = style.italic ? `1 0 0.21 1 ${num7(left)} ${num7(this.y(y))} Tm` : `${num7(left)} ${num7(this.y(y))} Td`;
     this.ops.push(
-      `${rgb(style.color ?? [0, 0, 0])} rg BT /${font} ${num7(size)} Tf ${num7(left)} ${num7(this.y(y))} Td (${pdfText(value3)}) Tj ET`
+      `${rgb(style.color ?? [0, 0, 0])} rg BT /${font} ${num7(size)} Tf ${pos} (${pdfText(value3)}) Tj ET`
     );
   }
   /** Rechteck (optional mit runden Ecken), gefüllt und/oder umrandet. */
@@ -26592,9 +26593,9 @@ function intlRange(analyte, person) {
   return entryRange(INTL_REFERENCES[analyte.id], analyte, person);
 }
 function intlMissingText(analyte) {
-  const entry2 = INTL_REFERENCES[analyte.id];
-  if (entry2 && entry2.unit !== analyte.unit) return `nur f\xFCr ${entry2.unit}`;
-  if (entry2) return entry2.note ?? "f\xFCr Profil (Geschlecht/Alter) nicht angegeben";
+  const entry3 = INTL_REFERENCES[analyte.id];
+  if (entry3 && entry3.unit !== analyte.unit) return `nur f\xFCr ${entry3.unit}`;
+  if (entry3) return entry3.note ?? "f\xFCr Profil (Geschlecht/Alter) nicht angegeben";
   return INTL_NO_RANGE[analyte.id] ?? "\u2013";
 }
 var BAR_RANGE_START = 20;
@@ -28054,13 +28055,13 @@ function searchCatalog(catalog, query, limit = 50) {
   const out = [];
   for (const module of catalog.modules) {
     const entries = entriesOf(module);
-    for (const entry2 of entries) {
-      const units = module.units.slice(entry2.start, entry2.start + entry2.frames);
+    for (const entry3 of entries) {
+      const units = module.units.slice(entry3.start, entry3.start + entry3.frames);
       const text3 = norm4(
-        [entry2.nr, entry2.title, entry2.type, ...units.map((u) => u.answer ?? "")].join(" ")
+        [entry3.nr, entry3.title, entry3.type, ...units.map((u) => u.answer ?? "")].join(" ")
       );
       if (terms2.every((t) => text3.includes(t))) {
-        out.push({ module, entry: entry2 });
+        out.push({ module, entry: entry3 });
         if (out.length >= limit) return out;
       }
     }
@@ -29001,6 +29002,7 @@ __export(btmChallenge_exports, {
   dayProgress: () => dayProgress,
   daysBetween: () => daysBetween5,
   isFinished: () => isFinished,
+  itemHelp: () => itemHelp,
   parseChallengeState: () => parseChallengeState,
   pauseChallenge: () => pauseChallenge,
   resumeChallenge: () => resumeChallenge,
@@ -29839,19 +29841,101 @@ var TILE_LABEL = {
 function tileLabel(d) {
   return d.test && TILE_LABEL[d.test] || "\xDCben";
 }
+var M2 = {
+  srt: "00000000-0000-7000-8000-000000000044",
+  breathHold: "00000000-0000-7000-8000-00000000004c",
+  couch: "00000000-0000-7000-8000-00000000004d",
+  shoulder: "00000000-0000-7000-8000-00000000004f",
+  squatLevel: "00000000-0000-7000-8000-000000000050",
+  balance: "00000000-0000-7000-8000-000000000051",
+  sittingHours: "00000000-0000-7000-8000-000000000055"
+};
+var entry = (metric, label = "Test eintragen") => ({
+  section: "body",
+  tab: "entry",
+  anchor: `body-${metric}`,
+  metric,
+  label
+});
 var TEST_TARGET = {
-  sitRise: { section: "body", tab: "entry", label: "Test eintragen" },
-  breathHold: { section: "body", tab: "entry", label: "Test eintragen" },
-  couch: { section: "body", tab: "entry", label: "Test eintragen" },
-  shoulder: { section: "body", tab: "entry", label: "Test eintragen" },
-  squatLevel: { section: "body", tab: "entry", label: "Test eintragen" },
-  balance: { section: "body", tab: "entry", label: "Test eintragen" },
-  sittingHours: { section: "body", tab: "entry", label: "Sitzstunden eintragen" },
-  retest: { section: "body", tab: "entry", label: "Werte eintragen" },
+  sitRise: entry(M2.srt),
+  breathHold: entry(M2.breathHold),
+  couch: entry(M2.couch),
+  shoulder: entry(M2.shoulder),
+  squatLevel: entry(M2.squatLevel),
+  balance: entry(M2.balance),
+  sittingHours: entry(M2.sittingHours, "Sitzstunden eintragen"),
+  retest: entry(M2.srt, "Werte eintragen"),
   steps3d: { section: "training", tab: "neat", label: "Zu den Schritten" },
   nutrition: { section: "nutrition", label: "Zur Ern\xE4hrung" },
   sleep3n: { section: "sleep", label: "Zum Schlaf" }
 };
+var HELP = [
+  {
+    re: /auf dem Boden/,
+    info: "Wechsle zwischen Schneidersitz, Langsitz, 90/90 und Knien \u2013 etwa beim Lesen, Fernsehen oder Telefonieren. Die Minuten z\xE4hlen zusammen; jede Position, die dich fordert, z\xE4hlt."
+  },
+  {
+    re: /Sit-Stand/,
+    info: "Arme nach vorne, langsam bis zur Stuhlkante absenken, kurz ber\xFChren und im gleichen Tempo wieder aufstehen \u2013 Gewicht \xFCber dem ganzen Fu\xDF. Die Zahl sind die Wiederholungen des Tages, gern \xFCber den Tag verteilt."
+  },
+  {
+    re: /Nase/,
+    info: "Mund locker geschlossen, ruhig durch die Nase ein- und ausatmen. Wird es beim Gehen zu anstrengend, nimm das Tempo heraus statt den Mund zu \xF6ffnen."
+  },
+  {
+    re: /Schritte-Zielband/,
+    info: "Dein Zielband steht unter Training \u2192 NEAT. Spazierg\xE4nge nach dem Essen senken zus\xE4tzlich den Blutzucker.",
+    link: { section: "training", tab: "neat", label: "Zu den Schritten" }
+  },
+  {
+    re: /barfuß/,
+    info: "Auf sicherem Untergrund (Rasen, Sand, Wohnung) ein paar Minuten ohne Schuhe gehen \u2013 das fordert F\xFC\xDFe und Gleichgewicht."
+  },
+  {
+    re: /800 g Obst und Gemüse/,
+    info: "Obst und Gem\xFCse z\xE4hlen frisch, tiefgek\xFChlt oder gegart, H\xFClsenfr\xFCchte auch. Grob: eine Handvoll sind etwa 80\u2013100 g.",
+    link: { section: "nutrition", label: "Zur Ern\xE4hrung" }
+  },
+  {
+    re: /Proteinziel/,
+    info: "Dein Tagesziel steht in der Ern\xE4hrung. Verteilt auf die Mahlzeiten (je 30\u201350 g) ist es am leichtesten.",
+    link: { section: "nutrition", label: "Zur Ern\xE4hrung" }
+  },
+  {
+    re: /Y-Balance/,
+    info: "Auf einem Bein stehen und mit dem anderen Fu\xDF nach vorne, seitlich hinten und hinten tippen \u2013 kontrolliert, ohne abzusetzen.",
+    exercise: "Y-Balance"
+  },
+  {
+    re: /Gleichgewicht/,
+    info: "Kleine Gelegenheiten nutzen: beim Z\xE4hneputzen, an der Kasse oder beim Kochen auf einem Bein stehen, Seite wechseln."
+  },
+  {
+    re: /Socken und Schuhe/,
+    info: "Auf einem Bein stehend Socke und Schuh anziehen, ohne dich abzust\xFCtzen oder hinzusetzen \u2013 beide Seiten."
+  },
+  {
+    re: /Schlafregeln/,
+    info: "Feste Zeiten, dunkel und k\xFChl, eine Stunde vor dem Schlafen kein Bildschirm.",
+    link: { section: "sleep", label: "Zum Schlaf" }
+  },
+  {
+    re: /im Stehen oder bewegt im Sitzen/,
+    info: "Stehpult, Telefonate im Stehen oder Gehen, aktives Sitzen auf Ball oder Hocker \u2013 die Minuten z\xE4hlen zusammen."
+  },
+  {
+    re: /Mobilisation/,
+    info: "Tippe unten auf eine Mobilisation \u2013 sie \xF6ffnet sich direkt mit Anleitung."
+  }
+];
+function itemHelp(d, text3) {
+  if (text3.startsWith("Test:") && d.test) {
+    return { info: null, link: TEST_TARGET[d.test] ?? null, exercise: null };
+  }
+  const h = HELP.find((x) => x.re.test(text3));
+  return { info: h?.info ?? null, link: h?.link ?? null, exercise: h?.exercise ?? null };
+}
 function dayItems(d) {
   const items = [];
   if (d.testLabel) items.push(`Test: ${d.testLabel}`);
@@ -30007,6 +30091,7 @@ __export(microbiome_exports, {
   WINDOW_DAYS: () => WINDOW_DAYS,
   analyzeDay: () => analyzeDay,
   analyzeFood: () => analyzeFood,
+  bloatingInputErrors: () => bloatingInputErrors,
   bristolIcon: () => bristolIcon,
   goodDigestion: () => goodDigestion,
   gutInputErrors: () => gutInputErrors,
@@ -30015,6 +30100,7 @@ __export(microbiome_exports, {
   gutWeek: () => gutWeek,
   heatLevel: () => heatLevel,
   ingredientsOf: () => ingredientsOf,
+  isBloatingOnly: () => isBloatingOnly,
   isComplaint: () => isComplaint,
   matchPlants: () => matchPlants,
   parseSpicePoint: () => parseSpicePoint,
@@ -32217,6 +32303,15 @@ function goodDigestion(e) {
   const bloatOk = e.bloating === null || e.bloating <= 1;
   return formOk && bloatOk && !e.pain;
 }
+function isBloatingOnly(e) {
+  return e.kind === "digestion" && e.bristol === null && e.bloating !== null && !e.urgency && !e.incomplete;
+}
+function bloatingInputErrors(i) {
+  const errors = gutInputErrors(i);
+  if (i.bloating === null) errors.bloating = "Bitte die St\xE4rke der Bl\xE4hungen w\xE4hlen.";
+  delete errors.bristol;
+  return errors;
+}
 function gutInputErrors(i) {
   const errors = {};
   if (!/^\d{4}-\d{2}-\d{2}$/.test(i.date)) errors.date = "Bitte ein Datum w\xE4hlen.";
@@ -32893,7 +32988,7 @@ function underTargetMuscles(log, exercises, machines, targets, today, focus = NO
     const weekly = maps.map((m, i) => Math.round((m.sets[id6] + (extra[i]?.[id6] ?? 0)) * 10) / 10);
     if (!weekly.every((v) => v < target)) continue;
     const average = weekly.reduce((a2, b) => a2 + b, 0) / weekly.length;
-    const entry2 = {
+    const entry3 = {
       id: id6,
       label: MUSCLE_LABELS[id6],
       group: groupLabel2.get(id6) ?? MUSCLE_LABELS[id6],
@@ -32901,7 +32996,7 @@ function underTargetMuscles(log, exercises, machines, targets, today, focus = NO
       average,
       target
     };
-    (weekly.every((v) => v === 0) ? untrained : below).push(entry2);
+    (weekly.every((v) => v === 0) ? untrained : below).push(entry3);
   }
   below.sort(
     (a2, b) => b.target - b.average - (a2.target - a2.average) || a2.label.localeCompare(b.label, "de")
@@ -36902,8 +36997,8 @@ var PAINT = {
   carbs: C.blueSoft,
   fat: C.orange
 };
-var M2 = 40;
-var CW = A4_W - 2 * M2;
+var M3 = 40;
+var CW = A4_W - 2 * M3;
 var TOP = 70;
 var BOTTOM2 = A4_H - 52;
 var safe = (t) => t.replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/→/g, "\xBB").replace(/\u202f/g, " ");
@@ -36938,15 +37033,15 @@ var Writer = class {
     p.rect(0, bandY, A4_W, A4_H - bandY, { fill: C.navy });
     this.gradient(0, bandY, A4_W, 3);
     let y = bandY + 50;
-    p.text(M2 + 10, y, safe(`WOCHENBERICHT \xB7 KW ${r2.week}`), {
+    p.text(M3 + 10, y, safe(`WOCHENBERICHT \xB7 KW ${r2.week}`), {
       size: 8.5,
       bold: true,
       color: C.orange
     });
     y += 34;
-    p.text(M2 + 10, y, "Fitness \xB7 Ern\xE4hrung \xB7 Schlaf", { size: 26, bold: true, color: C.white });
+    p.text(M3 + 10, y, "Fitness \xB7 Ern\xE4hrung \xB7 Schlaf", { size: 26, bold: true, color: C.white });
     y += 30;
-    p.text(M2 + 10, y, "& Erholung", { size: 26, bold: true, color: C.white });
+    p.text(M3 + 10, y, "& Erholung", { size: 26, bold: true, color: C.white });
     y += 24;
     const next = isoWeek(shiftDays(r2.weekStart, 7)).week;
     for (const line of wrapToWidth(
@@ -36956,7 +37051,7 @@ var Writer = class {
       CW - 120,
       10.5
     )) {
-      p.text(M2 + 10, y, line, { size: 10.5, color: C.white });
+      p.text(M3 + 10, y, line, { size: 10.5, color: C.white });
       y += 15;
     }
     y += 30;
@@ -36968,20 +37063,20 @@ var Writer = class {
     ];
     const colW = (CW - 20) / 4;
     stats2.forEach(([label, value3, unit], i) => {
-      const x = M2 + 10 + i * colW;
+      const x = M3 + 10 + i * colW;
       p.line(x, y, x + colW - 12, y, hex("#3A5680"), 0.6);
       p.text(x, y + 14, label, { size: 6.5, color: hex("#A9C1DD") });
       p.text(x, y + 34, value3, { size: 16, bold: true, color: C.white });
       p.text(x + textWidth(value3, 16, true) + 4, y + 34, unit, { size: 8, color: hex("#C9DCEB") });
     });
     const footY = A4_H - 45;
-    p.line(M2 + 10, footY - 16, A4_W - M2 - 10, footY - 16, hex("#3A5680"), 0.6);
+    p.line(M3 + 10, footY - 16, A4_W - M3 - 10, footY - 16, hex("#3A5680"), 0.6);
     if (r2.person) {
       const who = `Erstellt f\xFCr ${r2.person.name}${r2.person.age !== null ? ` \xB7 ${r2.person.age} Jahre` : ""}${r2.person.heightCm ? ` \xB7 ${formatNumber(r2.person.heightCm, 0)} cm` : ""}`;
-      p.text(M2 + 10, footY, safe(who), { size: 7.5, color: hex("#C9DCEB") });
+      p.text(M3 + 10, footY, safe(who), { size: 7.5, color: hex("#C9DCEB") });
     }
     p.text(
-      A4_W - M2 - 10,
+      A4_W - M3 - 10,
       footY,
       safe(
         `Datenbasis ${rangeText2(r2.weekStart, r2.weekEnd)} \xB7 Vergleich ${rangeText2(r2.prevStart, r2.prevEnd)}`
@@ -36992,13 +37087,13 @@ var Writer = class {
   newPage() {
     this.page = this.doc.addPage();
     const p = this.page;
-    this.logo(M2, 16, 30);
-    p.text(M2 + (this.logoName ? 36 : 0), 36, "Jumy\u014D Stark Prinzip", {
+    this.logo(M3, 16, 30);
+    p.text(M3 + (this.logoName ? 36 : 0), 36, "Jumy\u014D Stark Prinzip", {
       size: 9,
       bold: true,
       color: C.navy
     });
-    p.text(A4_W - M2, 36, safe(weeklyReportTitle(this.r)), {
+    p.text(A4_W - M3, 36, safe(weeklyReportTitle(this.r)), {
       size: 7.5,
       color: C.muted,
       align: "right"
@@ -37024,11 +37119,11 @@ var Writer = class {
       const save = this.page;
       this.page = p;
       this.gradient(0, A4_H - 38, A4_W, 2);
-      p.text(M2, A4_H - 22, "Jumy\u014D Stark Prinzip \xB7 Power to the People", {
+      p.text(M3, A4_H - 22, "Jumy\u014D Stark Prinzip \xB7 Power to the People", {
         size: 7.5,
         color: C.muted
       });
-      p.text(A4_W - M2, A4_H - 22, `${i + 1}`, {
+      p.text(A4_W - M3, A4_H - 22, `${i + 1}`, {
         size: 8,
         bold: true,
         color: C.navy,
@@ -37045,14 +37140,14 @@ var Writer = class {
   section(num14, title, sub) {
     this.newPage();
     const p = this.page;
-    p.text(M2, this.y + 30, num14, { size: 32, bold: true, color: C.orange });
-    p.text(M2 + 56, this.y + 16, safe(title), { size: 18, bold: true, color: C.navy });
-    p.text(M2 + 56, this.y + 30, safe(sub), { size: 8.5, color: C.muted });
+    p.text(M3, this.y + 30, num14, { size: 32, bold: true, color: C.orange });
+    p.text(M3 + 56, this.y + 16, safe(title), { size: 18, bold: true, color: C.navy });
+    p.text(M3 + 56, this.y + 30, safe(sub), { size: 8.5, color: C.muted });
     this.y += 50;
   }
   sub(title) {
     this.ensure(30);
-    this.page.text(M2, this.y + 12, safe(title), { size: 10.5, bold: true, color: C.navy });
+    this.page.text(M3, this.y + 12, safe(title), { size: 10.5, bold: true, color: C.navy });
     this.y += 22;
   }
   /** Höhe eines Textblocks. */
@@ -37109,9 +37204,9 @@ var Writer = class {
       this.boxHeight(right.items, w, right.numbered)
     );
     this.ensure(h + 10);
-    this.box(M2, this.y, w, h, left.title, left.items, left.kind, left.numbered, left.empty);
+    this.box(M3, this.y, w, h, left.title, left.items, left.kind, left.numbered, left.empty);
     this.box(
-      M2 + w + 12,
+      M3 + w + 12,
       this.y,
       w,
       h,
@@ -37124,7 +37219,7 @@ var Writer = class {
     this.y += h + 14;
   }
   /** Diagramm in einer Karte; `x`/`w` für halbe Breite. */
-  chartCard(title, chart, note, x = M2, w = CW, sideBySide = false) {
+  chartCard(title, chart, note, x = M3, w = CW, sideBySide = false) {
     const inner = w - 24;
     const scale2 = inner / chart.w;
     const noteLines = note ? this.linesOf(note, inner, 7.3) : [];
@@ -37183,7 +37278,7 @@ var Writer = class {
   }
   /** Tabelle mit Kopfzeile; `widths` als Anteile von `w`. */
   table(cols, rows3, widths, opts = {}) {
-    const x0 = opts.x ?? M2;
+    const x0 = opts.x ?? M3;
     const w = opts.w ?? CW;
     const size = 7.8;
     const lh = 10;
@@ -37268,7 +37363,7 @@ var Writer = class {
     const lines = this.linesOf(text3, CW, size);
     this.ensure(lines.length * (size + 3) + 6);
     lines.forEach((l) => {
-      this.page.text(M2, this.y + size, l, { size, color });
+      this.page.text(M3, this.y + size, l, { size, color });
       this.y += size + 3;
     });
     this.y += 6;
@@ -37295,7 +37390,7 @@ function weeklyReportDoc(r2, opts) {
     r2.kpis.forEach((k, i) => {
       const col4 = i % 4;
       const row2 = Math.floor(i / 4);
-      const x = M2 + col4 * (cw + gap);
+      const x = M3 + col4 * (cw + gap);
       const y = w.y + row2 * (ch + gap);
       const p2 = w.page;
       p2.rect(x, y, cw, ch, { stroke: C.line, width: 0.6, radius: 6, fill: C.white });
@@ -37311,10 +37406,10 @@ function weeklyReportDoc(r2, opts) {
     });
     w.y += Math.ceil(r2.kpis.length / 4) * (ch + gap) + 2;
     const p = w.page;
-    p.circle(M2 + 3, w.y + 4, 3, C.green);
-    p.text(M2 + 10, w.y + 6.5, "eigenes Ziel erreicht", { size: 7, color: C.muted });
-    p.circle(M2 + 95, w.y + 4, 3, C.orange);
-    p.text(M2 + 102, w.y + 6.5, "eigenes Ziel nicht erreicht \xB7 ohne Punkt: kein Ziel hinterlegt", {
+    p.circle(M3 + 3, w.y + 4, 3, C.green);
+    p.text(M3 + 10, w.y + 6.5, "eigenes Ziel erreicht", { size: 7, color: C.muted });
+    p.circle(M3 + 95, w.y + 4, 3, C.orange);
+    p.text(M3 + 102, w.y + 6.5, "eigenes Ziel nicht erreicht \xB7 ohne Punkt: kein Ziel hinterlegt", {
       size: 7,
       color: C.muted
     });
@@ -37327,7 +37422,7 @@ function weeklyReportDoc(r2, opts) {
     const h = Math.max(w.boxHeight(better2, bw), w.boxHeight(attention, bw));
     w.ensure(h + 10);
     w.box(
-      M2,
+      M3,
       w.y,
       bw,
       h,
@@ -37337,9 +37432,9 @@ function weeklyReportDoc(r2, opts) {
       false,
       better2.length ? "" : "Kein Vergleich mit Fortschritt m\xF6glich."
     );
-    if (better2.length) w.bullets(better2, M2 + 12, w.y + 28, bw - 24, C.green, true);
+    if (better2.length) w.bullets(better2, M3 + 12, w.y + 28, bw - 24, C.green, true);
     w.box(
-      M2 + bw + 12,
+      M3 + bw + 12,
       w.y,
       bw,
       h,
@@ -37349,7 +37444,7 @@ function weeklyReportDoc(r2, opts) {
       false,
       attention.length ? "" : "Keine Regel ausgel\xF6st."
     );
-    if (attention.length) w.bullets(attention, M2 + bw + 24, w.y + 28, bw - 24, C.orange, true);
+    if (attention.length) w.bullets(attention, M3 + bw + 24, w.y + 28, bw - 24, C.orange, true);
     w.y += h + 16;
   }
   if (r2.plan) {
@@ -37359,7 +37454,7 @@ function weeklyReportDoc(r2, opts) {
     const h = w.boxHeight(items, CW);
     w.ensure(h + 8);
     w.box(
-      M2,
+      M3,
       w.y,
       CW,
       h,
@@ -37373,7 +37468,7 @@ function weeklyReportDoc(r2, opts) {
     const items = r2.appointments.map(appointmentLine);
     const h = w.boxHeight(items, CW);
     w.ensure(h + 8);
-    w.box(M2, w.y, CW, h, `Termine in KW ${next}`, items, "insight");
+    w.box(M3, w.y, CW, h, `Termine in KW ${next}`, items, "insight");
     w.y += h + 14;
   }
   const levers = r2.hints.slice(0, 4);
@@ -37388,7 +37483,7 @@ function weeklyReportDoc(r2, opts) {
       w.ensure(lh + 10);
       for (let j = i; j < Math.min(i + 2, levers.length); j++) {
         const h = levers[j];
-        const x = M2 + (j - i) * (lw + 12);
+        const x = M3 + (j - i) * (lw + 12);
         const p = w.page;
         p.rect(x, w.y, lw, lh, { stroke: C.line, width: 0.6, radius: 6, fill: C.white });
         p.circle(x + 24, w.y + lh / 2, 13, C.navy);
@@ -37436,8 +37531,8 @@ function weeklyReportDoc(r2, opts) {
     const c1 = trainingChart(r2.training.days);
     const c2 = gripChart(r2.training.grip, r2.weekStart);
     const y0 = w.y;
-    const h1 = w.chartCard("Trainingsminuten je Tag", c1, r2.training.note, M2, hw, true);
-    const h2 = w.chartCard(`Griffkraft (hell: ${kw})`, c2, "", M2 + hw + 12, hw, true);
+    const h1 = w.chartCard("Trainingsminuten je Tag", c1, r2.training.note, M3, hw, true);
+    const h2 = w.chartCard(`Griffkraft (hell: ${kw})`, c2, "", M3 + hw + 12, hw, true);
     w.y = y0 + Math.max(h1, h2) + 14;
   }
   if (r2.training.topSets.length) {
@@ -37467,8 +37562,8 @@ function weeklyReportDoc(r2, opts) {
   {
     const hw = (CW - 12) / 2;
     const y0 = w.y;
-    const h1 = w.chartCard("Makros je Tag (kcal)", macroChart(r2.nutrition.macros), "", M2, hw, true);
-    const x = M2 + hw + 12;
+    const h1 = w.chartCard("Makros je Tag (kcal)", macroChart(r2.nutrition.macros), "", M3, hw, true);
+    const x = M3 + hw + 12;
     const p = w.page;
     const rows3 = r2.nutrition.body;
     const th = 30 + 20 + rows3.length * 18 + (rows3.length ? 6 : 20);
@@ -37564,7 +37659,7 @@ function weeklyReportDoc(r2, opts) {
       const items = r2.supplements.length ? r2.supplements : ["Keine Einnahmen erfasst."];
       const h = w.boxHeight(items, CW);
       w.ensure(h + 8);
-      w.box(M2, w.y, CW, h, "Supplemente", items, "plain");
+      w.box(M3, w.y, CW, h, "Supplemente", items, "plain");
       w.y += h + 14;
     } else {
       const first = left.length ? { title: "Gesundheitswerte", items: left, kind: "plain" } : right.length ? { title: "Superhuman", items: right, kind: "plain" } : {
@@ -37594,7 +37689,7 @@ function weeklyReportDoc(r2, opts) {
     if (fixes.length) {
       const h = w.boxHeight(fixes, CW, true);
       w.ensure(h + 8);
-      w.box(M2, w.y, CW, h, "So korrigierst du die offenen Punkte", fixes, "tip", true);
+      w.box(M3, w.y, CW, h, "So korrigierst du die offenen Punkte", fixes, "tip", true);
       w.y += h + 12;
     }
   } else w.paragraph("Keine Auff\xE4lligkeiten.");
@@ -37625,7 +37720,7 @@ function weeklyReportDoc(r2, opts) {
     const hw = (CW - (n3 - 1) * 10) / n3;
     w.ensure(74);
     r2.highlights.forEach((h, i) => {
-      const x = M2 + i * (hw + 10);
+      const x = M3 + i * (hw + 10);
       const p = w.page;
       p.rect(x, w.y, hw, 66, { stroke: C.line, width: 0.6, radius: 6, fill: C.white });
       p.text(x + 10, w.y + 15, safe(h.label.toUpperCase()), {
@@ -37639,7 +37734,7 @@ function weeklyReportDoc(r2, opts) {
     });
     w.y += 80;
   }
-  w.page.line(M2, w.y, M2 + CW, w.y, C.line, 0.6);
+  w.page.line(M3, w.y, M3 + CW, w.y, C.line, 0.6);
   w.y += 8;
   w.paragraph(`Hinweis zur Datenbasis. ${r2.basis}`, 7.5, C.ink);
   w.footers();
@@ -43277,8 +43372,8 @@ function fastOtherGroups(catalog) {
     (g2) => g2.nutrients.every((n3) => n3.group !== MACRO_GROUP)
   );
 }
-function addFastValues(entry2, date, amounts) {
-  const values = { ...entry2?.values ?? {} };
+function addFastValues(entry3, date, amounts) {
+  const values = { ...entry3?.values ?? {} };
   const totals4 = {};
   for (const [key, amount] of Object.entries(amounts)) {
     if (key === "") return { ok: false, error: "Bitte einen N\xE4hrwert w\xE4hlen." };
@@ -43293,14 +43388,14 @@ function addFastValues(entry2, date, amounts) {
   if (Object.keys(totals4).length === 0) {
     return { ok: false, error: "Bitte mindestens eine Menge eingeben." };
   }
-  return { ok: true, totals: totals4, input: { date, notes: entry2?.notes ?? null, values } };
+  return { ok: true, totals: totals4, input: { date, notes: entry3?.notes ?? null, values } };
 }
-function addFastValue(entry2, date, key, amount) {
+function addFastValue(entry3, date, key, amount) {
   if (key === "") return { ok: false, error: "Bitte einen N\xE4hrwert w\xE4hlen." };
   if (!Number.isFinite(amount) || amount <= 0) {
     return { ok: false, error: "Bitte eine Menge gr\xF6\xDFer als 0 eingeben." };
   }
-  const r2 = addFastValues(entry2, date, { [key]: amount });
+  const r2 = addFastValues(entry3, date, { [key]: amount });
   return r2.ok ? { ok: true, input: r2.input, total: r2.totals[key] ?? amount } : r2;
 }
 
@@ -43382,8 +43477,8 @@ __export(mealPlan_exports, {
   shoppingList: () => shoppingList
 });
 var PLAN_SLOTS = ["Fr\xFChst\xFCck", "Mittagessen", "Abendessen", "Snack"];
-function share(entry2, recipe) {
-  return recipe.servings > 0 ? entry2.servings / recipe.servings : 0;
+function share(entry3, recipe) {
+  return recipe.servings > 0 ? entry3.servings / recipe.servings : 0;
 }
 function plannedDays(days3, entries, recipes) {
   return days3.map((date) => {
@@ -48018,11 +48113,11 @@ function gymPdfFileName(gymName, dateIso) {
   return `Maschinenliste ${clean2 || "Gym"} ${dateIso}`;
 }
 var gymPdfTitle = (gymName) => `Maschinenliste ${gymName}`;
-var M3 = 40;
+var M4 = 40;
 var BOTTOM3 = A4_H - 48;
 var IMG = 92;
-var TEXT_X = M3 + IMG + 14;
-var TEXT_W = A4_W - M3 - TEXT_X;
+var TEXT_X = M4 + IMG + 14;
+var TEXT_W = A4_W - M4 - TEXT_X;
 var INK2 = hex("#14233B");
 var MUTED2 = hex("#55657C");
 var LINE3 = hex("#DCE3EC");
@@ -48071,8 +48166,8 @@ var Layout2 = class {
       const p = this.page;
       p.rect(0, 0, A4_W, 92, { fill: NAVY2 });
       p.rect(0, 92, A4_W, 3, { fill: ORANGE });
-      p.text(M3, 40, "MASCHINENLISTE", { size: 9, bold: true, color: ORANGE });
-      p.text(M3, 62, this.fit(this.input.gymName, A4_W - 2 * M3, 20, true), {
+      p.text(M4, 40, "MASCHINENLISTE", { size: 9, bold: true, color: ORANGE });
+      p.text(M4, 62, this.fit(this.input.gymName, A4_W - 2 * M4, 20, true), {
         size: 20,
         bold: true,
         color: [1, 1, 1]
@@ -48083,15 +48178,15 @@ var Layout2 = class {
         `${count2} ${count2 === 1 ? "Maschine" : "Maschinen"}`,
         `erstellt ${this.input.createdAt}`
       ].filter(Boolean).join(" \xB7 ");
-      p.text(M3, 80, this.fit(sub, A4_W - 2 * M3, 9), { size: 9, color: [0.85, 0.88, 0.93] });
+      p.text(M4, 80, this.fit(sub, A4_W - 2 * M4, 9), { size: 9, color: [0.85, 0.88, 0.93] });
       this.y = 118;
     } else {
-      this.page.text(M3, 30, this.fit(gymPdfTitle(this.input.gymName), A4_W - 2 * M3, 9, true), {
+      this.page.text(M4, 30, this.fit(gymPdfTitle(this.input.gymName), A4_W - 2 * M4, 9, true), {
         size: 9,
         bold: true,
         color: MUTED2
       });
-      this.page.line(M3, 38, A4_W - M3, 38, LINE3);
+      this.page.line(M4, 38, A4_W - M4, 38, LINE3);
       this.y = 54;
     }
   }
@@ -48106,8 +48201,8 @@ var Layout2 = class {
   }
   group(label, count2) {
     this.ensure(28 + IMG);
-    this.page.rect(M3, this.y, A4_W - 2 * M3, 20, { fill: SOFT2, radius: 4 });
-    this.page.text(M3 + 8, this.y + 14, `${label} (${count2})`, { size: 10, bold: true, color: INK2 });
+    this.page.rect(M4, this.y, A4_W - 2 * M4, 20, { fill: SOFT2, radius: 4 });
+    this.page.text(M4 + 8, this.y + 14, `${label} (${count2})`, { size: 10, bold: true, color: INK2 });
     this.y += 28;
   }
   imageName(img) {
@@ -48120,23 +48215,23 @@ var Layout2 = class {
   }
   entry(e) {
     const f = fieldsOf(this.input);
-    const textX = f.image ? TEXT_X : M3;
-    const lines = entryLines(e, f, A4_W - M3 - textX);
+    const textX = f.image ? TEXT_X : M4;
+    const lines = entryLines(e, f, A4_W - M4 - textX);
     if (lines.length === 0 && !f.image) return;
     const textH = lines.reduce((h2, l) => h2 + lineHeight(l), 0);
     const h = Math.max(f.image ? IMG : 0, textH) + 14;
     this.ensure(h);
     const p = this.page;
     const top = this.y;
-    if (f.image) p.rect(M3, top, IMG, IMG, { fill: SOFT2, stroke: LINE3, radius: 6 });
+    if (f.image) p.rect(M4, top, IMG, IMG, { fill: SOFT2, stroke: LINE3, radius: 6 });
     if (!f.image) {
     } else if (e.image && e.image.width > 0 && e.image.height > 0) {
       const scale2 = Math.min((IMG - 6) / e.image.width, (IMG - 6) / e.image.height);
       const w = e.image.width * scale2;
       const ih = e.image.height * scale2;
-      p.image(this.imageName(e.image), M3 + (IMG - w) / 2, top + (IMG - ih) / 2, w, ih);
+      p.image(this.imageName(e.image), M4 + (IMG - w) / 2, top + (IMG - ih) / 2, w, ih);
     } else {
-      p.text(M3 + IMG / 2, top + IMG / 2 + 3, "kein Bild", {
+      p.text(M4 + IMG / 2, top + IMG / 2 + 3, "kein Bild", {
         size: 8,
         color: MUTED2,
         align: "center"
@@ -48152,19 +48247,19 @@ var Layout2 = class {
       });
     }
     this.y = top + h;
-    p.line(M3, this.y - 7, A4_W - M3, this.y - 7, LINE3);
+    p.line(M4, this.y - 7, A4_W - M4, this.y - 7, LINE3);
   }
   footers() {
     const n3 = this.doc.pages.length;
     this.doc.pages.forEach(
-      (p, i) => p.text(A4_W - M3, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
+      (p, i) => p.text(A4_W - M4, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
         size: 8,
         color: MUTED2,
         align: "right"
       })
     );
     this.doc.pages.forEach(
-      (p) => p.text(M3, A4_H - 24, "Jumy\u014D Stark Prinzip \xB7 nur deine eigenen Eintr\xE4ge", {
+      (p) => p.text(M4, A4_H - 24, "Jumy\u014D Stark Prinzip \xB7 nur deine eigenen Eintr\xE4ge", {
         size: 8,
         color: MUTED2
       })
@@ -48175,7 +48270,7 @@ function gymMachinesDoc(input) {
   const l = new Layout2(input);
   const total = input.groups.reduce((n3, g2) => n3 + g2.entries.length, 0);
   if (total === 0) {
-    l.page.text(M3, l.y + 10, "In diesem Gym sind noch keine Maschinen eingetragen.", {
+    l.page.text(M4, l.y + 10, "In diesem Gym sind noch keine Maschinen eingetragen.", {
       size: 11,
       color: MUTED2
     });
@@ -53675,8 +53770,8 @@ __export(periodReviewPdf_exports, {
   periodReviewFileName: () => periodReviewFileName,
   periodReviewToPdf: () => periodReviewToPdf
 });
-var M4 = 40;
-var CW2 = A4_W - 2 * M4;
+var M5 = 40;
+var CW2 = A4_W - 2 * M5;
 var BOTTOM4 = A4_H - 48;
 var INK3 = hex("#14233B");
 var MUTED3 = hex("#55657C");
@@ -53704,15 +53799,15 @@ var Writer2 = class {
     if (this.y + h <= BOTTOM4) return;
     this.page = this.doc.addPage();
     this.page.rect(0, 0, A4_W, 28, { fill: NAVY3 });
-    this.page.text(M4, 18, "Jumy\u014D Stark Prinzip", { size: 8, bold: true, color: WHITE2 });
-    this.page.text(A4_W - M4, 18, this.title, { size: 8, color: LIGHT, align: "right" });
+    this.page.text(M5, 18, "Jumy\u014D Stark Prinzip", { size: 8, bold: true, color: WHITE2 });
+    this.page.text(A4_W - M5, 18, this.title, { size: 8, color: LIGHT, align: "right" });
     this.y = 48;
   }
   heading(text3) {
     this.ensure(44);
     this.y += 10;
-    this.page.rect(M4, this.y, 4, 18, { fill: ORANGE2, radius: 2 });
-    this.page.text(M4 + 12, this.y + 14, text3, { size: 14, bold: true, color: INK3 });
+    this.page.rect(M5, this.y, 4, 18, { fill: ORANGE2, radius: 2 });
+    this.page.text(M5 + 12, this.y + 14, text3, { size: 14, bold: true, color: INK3 });
     this.y += 30;
   }
 };
@@ -53721,15 +53816,15 @@ function periodReviewToPdf(r2, opts) {
   const p = w.page;
   p.rect(0, 0, A4_W, 120, { fill: NAVY3 });
   p.rect(0, 116, A4_W, 4, { fill: ORANGE2 });
-  p.text(M4, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: LIGHT });
-  p.text(M4, 68, r2.range.title, { size: 26, bold: true, color: WHITE2 });
+  p.text(M5, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: LIGHT });
+  p.text(M5, 68, r2.range.title, { size: 26, bold: true, color: WHITE2 });
   p.text(
-    M4,
+    M5,
     92,
     `${formatDate(r2.range.from)} \u2013 ${formatDate(r2.range.to)} \xB7 Vergleich mit ${r2.range.prevLabel}`,
     { size: 11, color: LIGHT }
   );
-  p.text(M4, 108, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
+  p.text(M5, 108, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
     size: 8.5,
     color: LIGHT
   });
@@ -53740,7 +53835,7 @@ function periodReviewToPdf(r2, opts) {
   for (let i = 0; i < r2.kpis.length; i += 2) {
     w.ensure(th + gap);
     r2.kpis.slice(i, i + 2).forEach((k, j) => {
-      const x = M4 + j * (tw + gap);
+      const x = M5 + j * (tw + gap);
       w.page.rect(x, w.y, tw, th, { fill: SOFT3, radius: 8 });
       w.page.text(x + 12, w.y + 17, k.label, { size: 9, bold: true, color: MUTED3 });
       w.page.text(x + 12, w.y + 37, k.value, { size: 16, bold: true, color: INK3 });
@@ -53765,23 +53860,23 @@ function periodReviewToPdf(r2, opts) {
     { label: "Gewicht", w: 0.14, align: "right" }
   ];
   const xs = [];
-  let acc = M4;
+  let acc = M5;
   for (const c of cols) {
     xs.push(acc);
     acc += c.w * CW2;
   }
   const cell2 = (i, y, text3, bold = false, color = INK3) => {
     const c = cols[i];
-    const x = c.align === "right" ? (xs[i] ?? M4) + c.w * CW2 - 6 : (xs[i] ?? M4) + 6;
+    const x = c.align === "right" ? (xs[i] ?? M5) + c.w * CW2 - 6 : (xs[i] ?? M5) + 6;
     w.page.text(x, y, text3, { size: 8.5, bold, color, align: c.align });
   };
   w.ensure(22);
-  w.page.rect(M4, w.y, CW2, 20, { fill: NAVY3, radius: 4 });
+  w.page.rect(M5, w.y, CW2, 20, { fill: NAVY3, radius: 4 });
   cols.forEach((c, i) => cell2(i, w.y + 13.5, c.label, true, WHITE2));
   w.y += 22;
   r2.rows.forEach((row2, n3) => {
     w.ensure(18);
-    if (n3 % 2 === 1) w.page.rect(M4, w.y, CW2, 18, { fill: SOFT3 });
+    if (n3 % 2 === 1) w.page.rect(M5, w.y, CW2, 18, { fill: SOFT3 });
     const y = w.y + 12.5;
     cell2(0, y, row2.label, true);
     cell2(1, y, row2.trainings ? String(row2.trainings) : "\u2013");
@@ -53792,10 +53887,10 @@ function periodReviewToPdf(r2, opts) {
     cell2(6, y, row2.weight === null ? "\u2013" : `${formatNumber(row2.weight, 1)} kg`);
     w.y += 18;
   });
-  w.page.line(M4, w.y, M4 + CW2, w.y, LINE4);
+  w.page.line(M5, w.y, M5 + CW2, w.y, LINE4);
   w.y += 6;
   w.page.text(
-    M4,
+    M5,
     w.y + 8,
     "Mittelwerte \xFCber die Tage mit Eintr\xE4gen; Gewicht = letzter Messwert im Abschnitt.",
     { size: 7.5, color: MUTED3 }
@@ -53803,7 +53898,7 @@ function periodReviewToPdf(r2, opts) {
   w.y += 14;
   w.heading(`Neue Rekorde (${r2.records.length})`);
   if (r2.records.length === 0) {
-    w.page.text(M4, w.y + 4, "Keine neuen Bestleistungen in diesem Zeitraum.", {
+    w.page.text(M5, w.y + 4, "Keine neuen Bestleistungen in diesem Zeitraum.", {
       size: 9.5,
       color: MUTED3
     });
@@ -53814,14 +53909,14 @@ function periodReviewToPdf(r2, opts) {
     const lines = wrapToWidth(line, CW2 - 12, 9);
     w.ensure(lines.length * 12 + 4);
     lines.forEach((l, k) => {
-      if (k === 0) w.page.circle(M4 + 3, w.y + 5.5, 2, ORANGE2);
-      w.page.text(M4 + 12, w.y + 9, l, { size: 9, color: INK3 });
+      if (k === 0) w.page.circle(M5 + 3, w.y + 5.5, 2, ORANGE2);
+      w.page.text(M5 + 12, w.y + 9, l, { size: 9, color: INK3 });
       w.y += 12;
     });
     w.y += 2;
   }
   if (r2.records.length > 40) {
-    w.page.text(M4 + 12, w.y + 9, `\u2026 und ${r2.records.length - 40} weitere`, {
+    w.page.text(M5 + 12, w.y + 9, `\u2026 und ${r2.records.length - 40} weitere`, {
       size: 9,
       color: MUTED3
     });
@@ -53834,7 +53929,7 @@ function periodReviewToPdf(r2, opts) {
   ]) {
     for (const l of wrapToWidth(c, CW2 - 12, 9)) {
       w.ensure(13);
-      w.page.text(M4 + 12, w.y + 9, l, { size: 9, color: MUTED3 });
+      w.page.text(M5 + 12, w.y + 9, l, { size: 9, color: MUTED3 });
       w.y += 12;
     }
   }
@@ -53922,7 +54017,7 @@ __export(globalSearch_exports, {
   HIT_KIND_LABELS: () => HIT_KIND_LABELS,
   coreQuery: () => coreQuery,
   dayEntries: () => dayEntries,
-  entry: () => entry,
+  entry: () => entry2,
   matchTier: () => matchTier2,
   parseDayQuery: () => parseDayQuery,
   primaryHref: () => primaryHref,
@@ -53962,7 +54057,7 @@ var KIND_PRIORITY = {
   workout: 12,
   note: 13
 };
-function entry(kind, id6, label, href, detail, usage, extra) {
+function entry2(kind, id6, label, href, detail, usage, extra) {
   return {
     kind,
     id: `${kind}:${id6}`,
@@ -54015,10 +54110,10 @@ function dayEntries(date) {
   const [y, m, d] = date.split("-");
   const label = `${d}.${m}.${y}`;
   return [
-    entry("day", `${date}:nutrition`, `${label} \u2013 Ern\xE4hrung`, `#/nutrition?date=${date}`),
-    entry("day", `${date}:sleep`, `${label} \u2013 Schlaf (Nacht zum ${label})`, `#/sleep?date=${date}`),
-    entry("day", `${date}:body`, `${label} \u2013 K\xF6rperwerte`, `#/body?tab=entry&date=${date}`),
-    entry("day", `${date}:neat`, `${label} \u2013 Alltagsbewegung`, `#/training?tab=neat&date=${date}`)
+    entry2("day", `${date}:nutrition`, `${label} \u2013 Ern\xE4hrung`, `#/nutrition?date=${date}`),
+    entry2("day", `${date}:sleep`, `${label} \u2013 Schlaf (Nacht zum ${label})`, `#/sleep?date=${date}`),
+    entry2("day", `${date}:body`, `${label} \u2013 K\xF6rperwerte`, `#/body?tab=entry&date=${date}`),
+    entry2("day", `${date}:neat`, `${label} \u2013 Alltagsbewegung`, `#/training?tab=neat&date=${date}`)
   ];
 }
 function matchTier2(label, query) {
@@ -55576,8 +55671,8 @@ __export(reportPdf_exports, {
   reportFileName: () => reportFileName,
   reportToPdf: () => reportToPdf
 });
-var M5 = 40;
-var CONTENT_W2 = A4_W - 2 * M5;
+var M6 = 40;
+var CONTENT_W2 = A4_W - 2 * M6;
 var BOTTOM5 = A4_H - 52;
 var INK4 = hex("#14233B");
 var MUTED4 = hex("#55657C");
@@ -55608,11 +55703,11 @@ var Layout3 = class {
   newPage(first = false) {
     this.page = this.doc.addPage();
     if (first) {
-      this.y = M5;
+      this.y = M6;
     } else {
       this.page.rect(0, 0, A4_W, 28, { fill: NAVY4 });
-      this.page.text(M5, 18, "Jumy\u014D Stark Prinzip", { size: 8, bold: true, color: WHITE3 });
-      this.page.text(A4_W - M5, 18, this.title, { size: 8, color: tint2(NAVY4, 0.7), align: "right" });
+      this.page.text(M6, 18, "Jumy\u014D Stark Prinzip", { size: 8, bold: true, color: WHITE3 });
+      this.page.text(A4_W - M6, 18, this.title, { size: 8, color: tint2(NAVY4, 0.7), align: "right" });
       this.y = 48;
     }
   }
@@ -55627,8 +55722,8 @@ var Layout3 = class {
   heading(text3, color = INK4) {
     this.ensure(40);
     this.y += 8;
-    this.page.rect(M5, this.y, 4, 18, { fill: color, radius: 2 });
-    this.page.text(M5 + 12, this.y + 14, text3, { size: 15, bold: true, color: INK4 });
+    this.page.rect(M6, this.y, 4, 18, { fill: color, radius: 2 });
+    this.page.text(M6 + 12, this.y + 14, text3, { size: 15, bold: true, color: INK4 });
     this.y += 30;
   }
 };
@@ -55643,19 +55738,19 @@ function header2(l, report, opts) {
   p.rect(0, 0, A4_W, 132, { fill: NAVY4 });
   const w = A4_W / Math.max(1, report.areas.length);
   report.areas.forEach((a2, i) => p.rect(i * w, 128, w, 4, { fill: areaColor(a2) }));
-  p.text(M5, 38, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint2(NAVY4, 0.6) });
-  p.text(M5, 70, "Datenauszug", { size: 28, bold: true, color: WHITE3 });
+  p.text(M6, 38, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint2(NAVY4, 0.6) });
+  p.text(M6, 70, "Datenauszug", { size: 28, bold: true, color: WHITE3 });
   p.text(
-    M5,
+    M6,
     94,
     `${formatDate(report.from)} \u2013 ${formatDate(report.to)} \xB7 ${report.dayCount} ${report.dayCount === 1 ? "Tag" : "Tage"}, davon ${report.days.length} mit Eintr\xE4gen`,
     { size: 11, color: tint2(NAVY4, 0.85) }
   );
-  p.text(M5, 112, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
+  p.text(M6, 112, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
     size: 9,
     color: tint2(NAVY4, 0.6)
   });
-  p.text(A4_W - M5, 112, report.areas.map(areaLabel).join(" \xB7 "), {
+  p.text(A4_W - M6, 112, report.areas.map(areaLabel).join(" \xB7 "), {
     size: 8,
     color: tint2(NAVY4, 0.6),
     align: "right"
@@ -55674,7 +55769,7 @@ function header2(l, report, opts) {
     const th = 30 + rows3 * 15;
     l.ensure(th + gap);
     row2.forEach((t, j) => {
-      const x = M5 + j * (tw + gap);
+      const x = M6 + j * (tw + gap);
       const c = areaColor(t.area);
       l.page.rect(x, l.y, tw, th, { fill: tint2(c, 0.92), radius: 8 });
       l.page.rect(x, l.y, 4, th, { fill: c, radius: 2 });
@@ -55699,7 +55794,7 @@ function dailySection(l, report) {
   l.heading("Tageswerte", NAVY4);
   if (report.days.length === 0) {
     l.page.text(
-      M5,
+      M6,
       l.y + 4,
       "Im gew\xE4hlten Zeitraum gibt es keine Eintr\xE4ge in den gew\xE4hlten Bereichen.",
       {
@@ -55712,7 +55807,7 @@ function dailySection(l, report) {
   }
   const dateW = 92;
   const labelW = 92;
-  const textX = M5 + dateW + labelW;
+  const textX = M6 + dateW + labelW;
   const textW = CONTENT_W2 - dateW - labelW;
   const size = 8.5;
   const lh = 11.5;
@@ -55723,30 +55818,30 @@ function dailySection(l, report) {
     }));
     const height = blocks.reduce((s, b) => s + b.lines.length * lh + 4, 0) + 10;
     if (l.ensure(Math.min(height, BOTTOM5 - 60))) {
-      l.page.text(M5, l.y + 2, "Tageswerte (Fortsetzung)", { size: 9, bold: true, color: MUTED4 });
+      l.page.text(M6, l.y + 2, "Tageswerte (Fortsetzung)", { size: 9, bold: true, color: MUTED4 });
       l.y += 14;
     }
     const top = l.y;
     if (i % 2 === 0)
-      l.page.rect(M5 - 6, top - 2, CONTENT_W2 + 12, Math.min(height, BOTTOM5 - top), {
+      l.page.rect(M6 - 6, top - 2, CONTENT_W2 + 12, Math.min(height, BOTTOM5 - top), {
         fill: SOFT4,
         radius: 6
       });
-    l.page.text(M5, top + 11, dayLabel2(day2.date), { size: 9, bold: true, color: INK4 });
+    l.page.text(M6, top + 11, dayLabel2(day2.date), { size: 9, bold: true, color: INK4 });
     let y = top + 11;
     for (const b of blocks) {
       if (y + lh > BOTTOM5) {
         l.newPage();
         y = l.y + 11;
-        l.page.text(M5, y, `${dayLabel2(day2.date)} (Fortsetzung)`, {
+        l.page.text(M6, y, `${dayLabel2(day2.date)} (Fortsetzung)`, {
           size: 9,
           bold: true,
           color: INK4
         });
       }
       const c = areaColor(b.area);
-      l.page.circle(M5 + dateW + 3, y - 3, 2.6, c);
-      l.page.text(M5 + dateW + 10, y, areaLabel(b.area), { size, bold: true, color: c });
+      l.page.circle(M6 + dateW + 3, y - 3, 2.6, c);
+      l.page.text(M6 + dateW + 10, y, areaLabel(b.area), { size, bold: true, color: c });
       b.lines.forEach((line, k) => {
         if (k > 0 && y + lh > BOTTOM5) {
           l.newPage();
@@ -55847,7 +55942,7 @@ function changesSection(l, report) {
   l.newPage();
   l.heading("Ver\xE4nderungen im Zeitraum", NAVY4);
   l.page.text(
-    M5 + 12,
+    M6 + 12,
     l.y - 2,
     "Messwerte: letzter gegen\xFCber erstem Wert. Tagessummen: Mittel der zweiten gegen\xFCber der ersten H\xE4lfte der Tage mit Wert.",
     { size: 7.5, color: MUTED4 }
@@ -55861,11 +55956,11 @@ function changesSection(l, report) {
     const color = areaColor(area);
     l.ensure(40 + (list4.length > 0 ? ch : 20));
     l.y += 6;
-    l.page.rect(M5, l.y, 4, 14, { fill: color, radius: 2 });
-    l.page.text(M5 + 12, l.y + 11, areaLabel(area), { size: 12, bold: true, color });
+    l.page.rect(M6, l.y, 4, 14, { fill: color, radius: 2 });
+    l.page.text(M6 + 12, l.y + 11, areaLabel(area), { size: 12, bold: true, color });
     l.y += 24;
     if (list4.length === 0) {
-      l.page.text(M5 + 12, l.y + 2, report.notes[area] ?? "Keine Verl\xE4ufe im Zeitraum.", {
+      l.page.text(M6 + 12, l.y + 2, report.notes[area] ?? "Keine Verl\xE4ufe im Zeitraum.", {
         size: 9,
         color: MUTED4
       });
@@ -55874,8 +55969,8 @@ function changesSection(l, report) {
     }
     for (let i = 0; i < list4.length; i += 2) {
       l.ensure(ch + gap);
-      changeCard(l, list4[i], report, M5, l.y, cw, ch);
-      if (list4[i + 1]) changeCard(l, list4[i + 1], report, M5 + cw + gap, l.y, cw, ch);
+      changeCard(l, list4[i], report, M6, l.y, cw, ch);
+      if (list4[i + 1]) changeCard(l, list4[i + 1], report, M6 + cw + gap, l.y, cw, ch);
       l.y += ch + gap;
     }
   }
@@ -55883,12 +55978,12 @@ function changesSection(l, report) {
 function footers2(doc, title) {
   const n3 = doc.pages.length;
   doc.pages.forEach((p, i) => {
-    p.line(M5, A4_H - 36, A4_W - M5, A4_H - 36, LINE5, 0.5);
-    p.text(M5, A4_H - 24, `Jumy\u014D Stark Prinzip \xB7 ${title} \xB7 nur eigene Eintr\xE4ge, keine Diagnose`, {
+    p.line(M6, A4_H - 36, A4_W - M6, A4_H - 36, LINE5, 0.5);
+    p.text(M6, A4_H - 24, `Jumy\u014D Stark Prinzip \xB7 ${title} \xB7 nur eigene Eintr\xE4ge, keine Diagnose`, {
       size: 7,
       color: SUBTLE2
     });
-    p.text(A4_W - M5, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
+    p.text(A4_W - M6, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
       size: 7,
       color: SUBTLE2,
       align: "right"
@@ -56199,8 +56294,8 @@ __export(nutritionExportPdf_exports, {
   nutritionExportDoc: () => nutritionExportDoc,
   nutritionExportPdf: () => nutritionExportPdf
 });
-var M6 = 40;
-var CONTENT_W3 = A4_W - 2 * M6;
+var M7 = 40;
+var CONTENT_W3 = A4_W - 2 * M7;
 var BOTTOM6 = A4_H - 50;
 var INK5 = hex("#14233B");
 var MUTED5 = hex("#55657C");
@@ -56237,18 +56332,18 @@ var Layout4 = class {
     /** Laufender Seitentitel (Datum des Tages) für Folgeseiten */
     __publicField(this, "running", "");
     this.page = this.doc.addPage();
-    this.y = M6;
+    this.y = M7;
   }
   newPage() {
     this.page = this.doc.addPage();
     this.page.rect(0, 0, A4_W, 26, { fill: NAVY5 });
-    this.page.text(M6, 17, "Jumy\u014D Stark Prinzip \xB7 Ern\xE4hrungstagebuch", {
+    this.page.text(M7, 17, "Jumy\u014D Stark Prinzip \xB7 Ern\xE4hrungstagebuch", {
       size: 8,
       bold: true,
       color: WHITE4
     });
     if (this.running) {
-      this.page.text(A4_W - M6, 17, this.running, {
+      this.page.text(A4_W - M7, 17, this.running, {
         size: 8,
         color: tint3(NAVY5, 0.7),
         align: "right"
@@ -56263,14 +56358,14 @@ var Layout4 = class {
   section(title, color = ACCENT2, keep = 72) {
     this.ensure(keep);
     this.y += 10;
-    this.page.rect(M6, this.y, 3, 14, { fill: color, radius: 1.5 });
-    this.page.text(M6 + 10, this.y + 11.5, title, { size: 11.5, bold: true, color: INK5 });
+    this.page.rect(M7, this.y, 3, 14, { fill: color, radius: 1.5 });
+    this.page.text(M7 + 10, this.y + 11.5, title, { size: 11.5, bold: true, color: INK5 });
     this.y += 24;
   }
   muted(text3) {
     for (const line of wrapToWidth(text3, CONTENT_W3, 9)) {
       this.ensure(14);
-      this.page.text(M6, this.y + 9, line, { size: 9, color: MUTED5 });
+      this.page.text(M7, this.y + 9, line, { size: 9, color: MUTED5 });
       this.y += 13;
     }
   }
@@ -56279,17 +56374,17 @@ function cover(l, days3, opts) {
   const p = l.page;
   p.rect(0, 0, A4_W, 124, { fill: NAVY5 });
   p.rect(0, 120, A4_W, 4, { fill: ACCENT2 });
-  p.text(M6, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint3(NAVY5, 0.6) });
-  p.text(M6, 68, "Ern\xE4hrungstagebuch", { size: 26, bold: true, color: WHITE4 });
+  p.text(M7, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint3(NAVY5, 0.6) });
+  p.text(M7, 68, "Ern\xE4hrungstagebuch", { size: 26, bold: true, color: WHITE4 });
   const used = days3.filter((d) => d.hasEntries).length;
   const range = opts.from === opts.to ? formatDate(opts.from) : `${formatDate(opts.from)} \u2013 ${formatDate(opts.to)}`;
   p.text(
-    M6,
+    M7,
     90,
     `${range} \xB7 ${days3.length} ${days3.length === 1 ? "Tag" : "Tage"}, davon ${used} mit Eintr\xE4gen`,
     { size: 11, color: tint3(NAVY5, 0.85) }
   );
-  p.text(M6, 108, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
+  p.text(M7, 108, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
     size: 9,
     color: tint3(NAVY5, 0.6)
   });
@@ -56312,8 +56407,8 @@ function overview(l, days3) {
   l.section("\xDCbersicht");
   const cols = OVERVIEW_COLUMNS;
   const head3 = () => {
-    l.page.rect(M6, l.y, CONTENT_W3, 18, { fill: SOFT5, radius: 3 });
-    let x = M6 + ROW_PAD;
+    l.page.rect(M7, l.y, CONTENT_W3, 18, { fill: SOFT5, radius: 3 });
+    let x = M7 + ROW_PAD;
     for (const c of cols) {
       const tx = c.align === "right" ? x + c.w : x;
       l.page.text(tx, l.y + 12.5, c.label, { size: 8, bold: true, color: MUTED5, align: c.align });
@@ -56327,8 +56422,8 @@ function overview(l, days3) {
       l.newPage();
       head3();
     }
-    if (opts.fill) l.page.rect(M6, l.y - 1, CONTENT_W3, 16, { fill: opts.fill, radius: 3 });
-    let x = M6 + ROW_PAD;
+    if (opts.fill) l.page.rect(M7, l.y - 1, CONTENT_W3, 16, { fill: opts.fill, radius: 3 });
+    let x = M7 + ROW_PAD;
     cells.forEach((cell2, i) => {
       const c = cols[i];
       const span3 = opts.span && i === 1;
@@ -56342,7 +56437,7 @@ function overview(l, days3) {
       x += c.w;
     });
     l.y += 16;
-    l.page.line(M6, l.y - 1, M6 + CONTENT_W3, l.y - 1, LINE6, 0.4);
+    l.page.line(M7, l.y - 1, M7 + CONTENT_W3, l.y - 1, LINE6, 0.4);
   };
   const balanceColor = (v) => v === null || Math.round(v) === 0 ? null : v > 0 ? ACCENT2 : NAVY5;
   const balanceColors = (v) => cols.map((_, i) => i === 3 ? balanceColor(v) : null);
@@ -56422,11 +56517,11 @@ function overview(l, days3) {
 function dayHeader(l, d) {
   l.running = exportDayTitle(d.date);
   l.newPage();
-  l.page.rect(M6, l.y, CONTENT_W3, 34, { fill: tint3(ACCENT2, 0.9), radius: 6 });
-  l.page.rect(M6, l.y, 5, 34, { fill: ACCENT2, radius: 2.5 });
-  l.page.text(M6 + 16, l.y + 22, l.running, { size: 15, bold: true, color: INK5 });
+  l.page.rect(M7, l.y, CONTENT_W3, 34, { fill: tint3(ACCENT2, 0.9), radius: 6 });
+  l.page.rect(M7, l.y, 5, 34, { fill: ACCENT2, radius: 2.5 });
+  l.page.text(M7 + 16, l.y + 22, l.running, { size: 15, bold: true, color: INK5 });
   if (d.sources.length > 0) {
-    l.page.text(M6 + CONTENT_W3 - 12, l.y + 21, `Enth\xE4lt: ${d.sources.join(", ")}`, {
+    l.page.text(M7 + CONTENT_W3 - 12, l.y + 21, `Enth\xE4lt: ${d.sources.join(", ")}`, {
       size: 8.5,
       color: MUTED5,
       align: "right"
@@ -56441,7 +56536,7 @@ function totalsTiles(l, d) {
   const th = 62;
   l.ensure(th + 6);
   d.macros.forEach((m, i) => {
-    const x = M6 + i * (tw + gap);
+    const x = M7 + i * (tw + gap);
     l.page.rect(x, l.y, tw, th, { fill: SOFT5, radius: 6 });
     l.page.text(x + 10, l.y + 16, m.label, { size: 8.5, bold: true, color: MUTED5 });
     l.page.text(x + 10, l.y + 36, m.text, { size: 15, bold: true, color: INK5 });
@@ -56464,13 +56559,13 @@ function needBlock(l, d) {
   l.y += 10;
   const top = l.y;
   const p = l.page;
-  p.rect(M6, top, CONTENT_W3, h, { fill: tint3(NAVY5, 0.94), radius: 6 });
-  p.text(M6 + 12, top + 18, `${n3.label} und Tagessumme`, { size: 10.5, bold: true, color: INK5 });
+  p.rect(M7, top, CONTENT_W3, h, { fill: tint3(NAVY5, 0.94), radius: 6 });
+  p.text(M7 + 12, top + 18, `${n3.label} und Tagessumme`, { size: 10.5, bold: true, color: INK5 });
   const status = n3.diff > 0 ? `noch ${formatKcal(n3.diff)} bis zum Bedarf` : n3.diff < 0 ? `\xDCberschuss: ${formatKcal(-n3.diff)} \xFCber dem Bedarf` : "Bedarf genau erreicht";
   const statusColor = n3.diff < 0 ? ACCENT2 : NAVY5;
   const sw = textWidth(status, 8.5, true) + 16;
-  p.rect(M6 + CONTENT_W3 - 12 - sw, top + 7, sw, 16, { fill: tint3(statusColor, 0.85), radius: 8 });
-  p.text(M6 + CONTENT_W3 - 12 - sw / 2, top + 18.5, status, {
+  p.rect(M7 + CONTENT_W3 - 12 - sw, top + 7, sw, 16, { fill: tint3(statusColor, 0.85), radius: 8 });
+  p.text(M7 + CONTENT_W3 - 12 - sw / 2, top + 18.5, status, {
     size: 8.5,
     bold: true,
     color: statusColor,
@@ -56478,25 +56573,25 @@ function needBlock(l, d) {
   });
   const labelW = 74;
   const valueW = 112;
-  const barX = M6 + 12 + labelW;
+  const barX = M7 + 12 + labelW;
   const barW = CONTENT_W3 - 24 - labelW - valueW;
   const barH = 13;
   const scale2 = (pct3) => barW * pct3 / 100;
   const needY = top + 34;
   const intakeY = top + 56;
-  p.text(M6 + 12, needY + 9.5, n3.label, { size: 8.5, bold: true, color: MUTED5 });
+  p.text(M7 + 12, needY + 9.5, n3.label, { size: 8.5, bold: true, color: MUTED5 });
   p.rect(barX, needY, barW, barH, { fill: WHITE4, radius: 3 });
   p.rect(barX, needY, Math.max(6, scale2(n3.markerPercent)), barH, {
     fill: tint3(NAVY5, 0.45),
     radius: 3
   });
-  p.text(M6 + CONTENT_W3 - 12, needY + 10, formatKcal(n3.kcal), {
+  p.text(M7 + CONTENT_W3 - 12, needY + 10, formatKcal(n3.kcal), {
     size: 10,
     bold: true,
     color: INK5,
     align: "right"
   });
-  p.text(M6 + 12, intakeY + 9.5, "Aufgenommen", { size: 8.5, bold: true, color: MUTED5 });
+  p.text(M7 + 12, intakeY + 9.5, "Aufgenommen", { size: 8.5, bold: true, color: MUTED5 });
   p.rect(barX, intakeY, barW, barH, { fill: WHITE4, radius: 3 });
   let x = barX;
   for (const seg of n3.segments) {
@@ -56506,7 +56601,7 @@ function needBlock(l, d) {
     x += w;
   }
   p.text(
-    M6 + CONTENT_W3 - 12,
+    M7 + CONTENT_W3 - 12,
     intakeY + 10,
     `${formatKcal(n3.consumed)} \xB7 ${percentText2(n3.percent)}`,
     {
@@ -56528,7 +56623,7 @@ function needBlock(l, d) {
   }
   p.line(lx, ly - 7, lx, ly + 1, INK5, 1, 2);
   p.text(lx + 5, ly, n3.label, { size: 7.5, color: MUTED5 });
-  p.text(M6 + 12, top + h - 9, fit3(n3.detail, CONTENT_W3 - 24, 8), { size: 8, color: MUTED5 });
+  p.text(M7 + 12, top + h - 9, fit3(n3.detail, CONTENT_W3 - 24, 8), { size: 8, color: MUTED5 });
   l.y = top + h + 2;
 }
 function optionalAndWater(l, d) {
@@ -56543,16 +56638,16 @@ function optionalAndWater(l, d) {
   l.ensure(h + 20);
   l.y += 10;
   const top = l.y;
-  l.page.text(M6, top + 10, "Weitere N\xE4hrwerte", { size: 10.5, bold: true, color: INK5 });
+  l.page.text(M7, top + 10, "Weitere N\xE4hrwerte", { size: 10.5, bold: true, color: INK5 });
   let yy = top + 28;
   for (const o of wrapped) {
-    l.page.text(M6, yy, o.label, { size: 8.5, color: MUTED5 });
+    l.page.text(M7, yy, o.label, { size: 8.5, color: MUTED5 });
     o.lines.forEach((line, i) => {
-      l.page.text(M6 + colW, yy + i * 11, line, { size: 8.5, color: INK5, align: "right" });
+      l.page.text(M7 + colW, yy + i * 11, line, { size: 8.5, color: INK5, align: "right" });
     });
     yy += o.lines.length * 11 + 3;
   }
-  const x = M6 + colW + 16;
+  const x = M7 + colW + 16;
   l.page.rect(x, top, colW, h - 8, { fill: tint3(WATER, 0.92), radius: 6 });
   l.page.text(x + 12, top + 16, "Wasserhaushalt", { size: 10.5, bold: true, color: WATER });
   l.page.text(x + 12, top + 36, d.water.text, { size: 12, bold: true, color: INK5 });
@@ -56581,7 +56676,7 @@ function valueColumns(l, items) {
     for (let c = 0; c < 2; c++) {
       const it = items[r2 + c * rows3];
       if (!it) continue;
-      const x = M6 + c * (colW + 24);
+      const x = M7 + c * (colW + 24);
       l.page.text(x, l.y + 9, fit3(it.label, colW - 80, 8.5), { size: 8.5, color: MUTED5 });
       l.page.text(x + colW, l.y + 9, it.value, {
         size: 8.5,
@@ -56590,7 +56685,7 @@ function valueColumns(l, items) {
         align: "right"
       });
     }
-    l.page.line(M6, l.y + 12.5, M6 + CONTENT_W3, l.y + 12.5, tint3(LINE6, 0.4), 0.3);
+    l.page.line(M7, l.y + 12.5, M7 + CONTENT_W3, l.y + 12.5, tint3(LINE6, 0.4), 0.3);
     l.y += 14;
   }
 }
@@ -56599,12 +56694,12 @@ function microTable(l, items) {
   const amountW = 90;
   const nameW = CONTENT_W3 - amountW - 2 * pctW;
   const xs = {
-    amount: M6 + nameW + amountW,
-    reference: M6 + nameW + amountW + pctW,
-    limit: M6 + CONTENT_W3
+    amount: M7 + nameW + amountW,
+    reference: M7 + nameW + amountW + pctW,
+    limit: M7 + CONTENT_W3
   };
   const head3 = () => {
-    l.page.text(M6, l.y + 9, "Stoff", { size: 7.5, bold: true, color: MUTED5 });
+    l.page.text(M7, l.y + 9, "Stoff", { size: 7.5, bold: true, color: MUTED5 });
     l.page.text(xs.amount, l.y + 9, "Menge", {
       size: 7.5,
       bold: true,
@@ -56631,7 +56726,7 @@ function microTable(l, items) {
       l.newPage();
       head3();
     }
-    l.page.text(M6, l.y + 9, fit3(it.label, nameW - 10, 8.5), { size: 8.5, color: MUTED5 });
+    l.page.text(M7, l.y + 9, fit3(it.label, nameW - 10, 8.5), { size: 8.5, color: MUTED5 });
     l.page.text(xs.amount, l.y + 9, it.value, {
       size: 8.5,
       bold: true,
@@ -56640,7 +56735,7 @@ function microTable(l, items) {
     });
     l.page.text(xs.reference, l.y + 9, it.reference, { size: 8.5, color: INK5, align: "right" });
     l.page.text(xs.limit, l.y + 9, it.limit, { size: 8.5, color: INK5, align: "right" });
-    l.page.line(M6, l.y + 12.5, M6 + CONTENT_W3, l.y + 12.5, tint3(LINE6, 0.4), 0.3);
+    l.page.line(M7, l.y + 12.5, M7 + CONTENT_W3, l.y + 12.5, tint3(LINE6, 0.4), 0.3);
     l.y += 14;
   }
 }
@@ -56654,7 +56749,7 @@ function microBlock(l, d) {
   }
   for (const g2 of d.micro) {
     l.ensure(46);
-    l.page.text(M6, l.y + 9, g2.label, { size: 9, bold: true, color: ACCENT2 });
+    l.page.text(M7, l.y + 9, g2.label, { size: 9, bold: true, color: ACCENT2 });
     l.y += 14;
     microTable(l, g2.items);
     l.y += 6;
@@ -56683,7 +56778,7 @@ function mealsBlock(l, d) {
     { w: CONTENT_W3 - 442, align: "right", label: "Fett" }
   ];
   const tableHead = () => {
-    let x = M6 + 8;
+    let x = M7 + 8;
     for (const c of cols) {
       l.page.text(c.align === "right" ? x + c.w - 10 : x, l.y + 9, c.label, {
         size: 7.5,
@@ -56697,14 +56792,14 @@ function mealsBlock(l, d) {
   };
   for (const m of d.meals) {
     l.ensure(40 + Math.min(m.items.length, 3) * 14);
-    l.page.rect(M6, l.y, CONTENT_W3, 22, { fill: SOFT5, radius: 5 });
+    l.page.rect(M7, l.y, CONTENT_W3, 22, { fill: SOFT5, radius: 5 });
     const title = m.time ? `${m.title} \xB7 ${m.time} Uhr` : m.title;
-    l.page.text(M6 + 8, l.y + 15, fit3(title, CONTENT_W3 * 0.45, 10, true), {
+    l.page.text(M7 + 8, l.y + 15, fit3(title, CONTENT_W3 * 0.45, 10, true), {
       size: 10,
       bold: true,
       color: INK5
     });
-    l.page.text(M6 + CONTENT_W3 - 8, l.y + 15, m.summary, {
+    l.page.text(M7 + CONTENT_W3 - 8, l.y + 15, m.summary, {
       size: 8.5,
       color: MUTED5,
       align: "right"
@@ -56719,7 +56814,7 @@ function mealsBlock(l, d) {
         }
         const name = it.brand ? `${it.name} (${it.brand})` : it.name;
         const cells = [name, it.amount, it.energy, it.protein, it.carbs, it.fat];
-        let x = M6 + 8;
+        let x = M7 + 8;
         cells.forEach((cell2, i) => {
           const c = cols[i];
           l.page.text(c.align === "right" ? x + c.w - 10 : x, l.y + 9, fit3(cell2, c.w - 10, 8.5), {
@@ -56729,7 +56824,7 @@ function mealsBlock(l, d) {
           });
           x += c.w;
         });
-        l.page.line(M6 + 8, l.y + 12.5, M6 + CONTENT_W3 - 8, l.y + 12.5, tint3(LINE6, 0.4), 0.3);
+        l.page.line(M7 + 8, l.y + 12.5, M7 + CONTENT_W3 - 8, l.y + 12.5, tint3(LINE6, 0.4), 0.3);
         l.y += 14;
       }
     }
@@ -56737,14 +56832,14 @@ function mealsBlock(l, d) {
       const text3 = `Fasttracking: ${m.direct.map((v) => `${v.label} ${v.value}`).join(" \xB7 ")}`;
       for (const line of wrapToWidth(text3, CONTENT_W3 - 16, 8)) {
         l.ensure(12);
-        l.page.text(M6 + 8, l.y + 9, line, { size: 8, color: MUTED5 });
+        l.page.text(M7 + 8, l.y + 9, line, { size: 8, color: MUTED5 });
         l.y += 11;
       }
     }
     if (m.notes) {
       for (const line of wrapToWidth(`Notiz: ${m.notes}`, CONTENT_W3 - 16, 8)) {
         l.ensure(12);
-        l.page.text(M6 + 8, l.y + 9, line, { size: 8, color: MUTED5 });
+        l.page.text(M7 + 8, l.y + 9, line, { size: 8, color: MUTED5 });
         l.y += 11;
       }
     }
@@ -56756,7 +56851,7 @@ function fastBlock(l, d) {
   l.section("Fasttracking (ganzer Tag)");
   for (const g2 of d.fast.groups) {
     l.ensure(30);
-    l.page.text(M6, l.y + 9, g2.label, { size: 9, bold: true, color: ACCENT2 });
+    l.page.text(M7, l.y + 9, g2.label, { size: 9, bold: true, color: ACCENT2 });
     l.y += 14;
     valueColumns(l, g2.items);
     l.y += 4;
@@ -56771,13 +56866,13 @@ function supplementsBlock(l, d) {
   }
   for (const g2 of d.supplements) {
     l.ensure(34);
-    l.page.text(M6, l.y + 9, `Einnahme ${g2.label}`, { size: 9, bold: true, color: ACCENT2 });
+    l.page.text(M7, l.y + 9, `Einnahme ${g2.label}`, { size: 9, bold: true, color: ACCENT2 });
     l.y += 15;
     for (const it of g2.items) {
       l.ensure(14);
-      l.page.circle(M6 + 4, l.y + 6, 1.6, MUTED5);
-      l.page.text(M6 + 12, l.y + 9, fit3(it.name, 250, 8.5), { size: 8.5, color: INK5 });
-      l.page.text(M6 + 330, l.y + 9, it.amount, {
+      l.page.circle(M7 + 4, l.y + 6, 1.6, MUTED5);
+      l.page.text(M7 + 12, l.y + 9, fit3(it.name, 250, 8.5), { size: 8.5, color: INK5 });
+      l.page.text(M7 + 330, l.y + 9, it.amount, {
         size: 8.5,
         bold: true,
         color: INK5,
@@ -56785,7 +56880,7 @@ function supplementsBlock(l, d) {
       });
       const extra = [it.time ? `${it.time} Uhr` : "", it.stack ? `Stack \u201E${it.stack}\u201C` : ""].filter(Boolean).join(" \xB7 ");
       if (extra)
-        l.page.text(M6 + 344, l.y + 9, fit3(extra, CONTENT_W3 - 344, 8), { size: 8, color: MUTED5 });
+        l.page.text(M7 + 344, l.y + 9, fit3(extra, CONTENT_W3 - 344, 8), { size: 8, color: MUTED5 });
       l.y += 14;
     }
     for (const note of g2.notes) l.muted(`Notiz: ${note}`);
@@ -56812,9 +56907,9 @@ function nutritionExportDoc(days3, opts) {
   }
   const total = l.doc.pages.length;
   l.doc.pages.forEach((p, i) => {
-    p.line(M6, A4_H - 34, A4_W - M6, A4_H - 34, LINE6, 0.4);
+    p.line(M7, A4_H - 34, A4_W - M7, A4_H - 34, LINE6, 0.4);
     p.text(
-      M6,
+      M7,
       A4_H - 22,
       "Jumy\u014D Stark Prinzip \xB7 Ern\xE4hrungstagebuch \xB7 Werte wie eingetragen, keine Bewertung",
       {
@@ -56822,7 +56917,7 @@ function nutritionExportDoc(days3, opts) {
         color: MUTED5
       }
     );
-    p.text(A4_W - M6, A4_H - 22, `Seite ${i + 1} von ${total}`, {
+    p.text(A4_W - M7, A4_H - 22, `Seite ${i + 1} von ${total}`, {
       size: 7.5,
       color: MUTED5,
       align: "right"
@@ -59195,13 +59290,13 @@ function blsSuggestions(food, index, limit = 3) {
   const own = nameWords(food.name);
   if (own.length === 0) return [];
   const out = [];
-  for (const entry2 of index) {
-    const theirs = nameWords(entry2.name);
+  for (const entry3 of index) {
+    const theirs = nameWords(entry3.name);
     const words3 = own.filter((w) => theirs.some((t) => sameWord(w, t))).length;
     if (words3 === 0) continue;
-    const gap = macroGap(food, entry2);
+    const gap = macroGap(food, entry3);
     if (gap > 40) continue;
-    out.push({ entry: entry2, words: words3, gap });
+    out.push({ entry: entry3, words: words3, gap });
   }
   out.sort(
     (a2, b) => b.words - a2.words || a2.gap - b.gap || a2.entry.name.length - b.entry.name.length
@@ -59980,17 +60075,17 @@ function parseArrange(json2) {
     for (const [page, v] of Object.entries(raw).slice(0, MAX_PAGES)) {
       if (!v || typeof v !== "object") continue;
       const e = v;
-      const entry2 = { order: strList2(e.order), hidden: strList2(e.hidden) };
-      if (entry2.order.length || entry2.hidden.length) out[page] = entry2;
+      const entry3 = { order: strList2(e.order), hidden: strList2(e.hidden) };
+      if (entry3.order.length || entry3.hidden.length) out[page] = entry3;
     }
     return out;
   } catch {
     return {};
   }
 }
-function arrangedIds(natural, entry2) {
-  if (!entry2 || entry2.order.length === 0) return [...natural];
-  const result = entry2.order.filter((id6) => natural.includes(id6));
+function arrangedIds(natural, entry3) {
+  if (!entry3 || entry3.order.length === 0) return [...natural];
+  const result = entry3.order.filter((id6) => natural.includes(id6));
   natural.forEach((id6, i) => {
     if (result.includes(id6)) return;
     const before = natural.slice(0, i).reverse().find((x) => result.includes(x));
@@ -59998,8 +60093,8 @@ function arrangedIds(natural, entry2) {
   });
   return result;
 }
-function moveCard(entry2, natural, id6, target, after) {
-  const base = entry2 ?? { order: [], hidden: [] };
+function moveCard(entry3, natural, id6, target, after) {
+  const base = entry3 ?? { order: [], hidden: [] };
   if (id6 === target) return base;
   const list4 = arrangedIds(natural, base).filter((x) => x !== id6);
   const at = list4.indexOf(target);
@@ -60008,18 +60103,18 @@ function moveCard(entry2, natural, id6, target, after) {
   const others = base.order.filter((x) => !natural.includes(x));
   return { order: [...others, ...list4], hidden: base.hidden };
 }
-function toggleCardHidden(entry2, id6) {
-  const base = entry2 ?? { order: [], hidden: [] };
+function toggleCardHidden(entry3, id6) {
+  const base = entry3 ?? { order: [], hidden: [] };
   return {
     order: base.order,
     hidden: base.hidden.includes(id6) ? base.hidden.filter((x) => x !== id6) : [...base.hidden, id6]
   };
 }
-function withPage(state, page, entry2) {
+function withPage(state, page, entry3) {
   const next = { ...state };
-  if (!entry2 || entry2.order.length === 0 && entry2.hidden.length === 0) delete next[page];
+  if (!entry3 || entry3.order.length === 0 && entry3.hidden.length === 0) delete next[page];
   else
-    next[page] = { order: entry2.order.slice(0, MAX_IDS), hidden: entry2.hidden.slice(0, MAX_IDS) };
+    next[page] = { order: entry3.order.slice(0, MAX_IDS), hidden: entry3.hidden.slice(0, MAX_IDS) };
   return next;
 }
 function pageKey(route, tabs) {
@@ -60106,7 +60201,7 @@ function startArranger(o) {
   let bar = null;
   let layer = null;
   const page = () => pageKey(o.route(), o.tabs());
-  const entry2 = () => cache.get(page());
+  const entry3 = () => cache.get(page());
   const setEntry = (e, store) => {
     const p = page();
     const clean2 = withPage({}, p, e)[p];
@@ -60122,7 +60217,7 @@ function startArranger(o) {
         schedule();
       }).catch(() => cache.set(p, void 0));
     }
-    const e = entry2();
+    const e = entry3();
     for (const g2 of collectGroups(o.root)) {
       const natural = g2.units.map((u) => u.id);
       const ordered2 = e && e.order.length ? arrangedIds(natural, e) : natural;
@@ -60185,7 +60280,7 @@ function startArranger(o) {
       const b = ev.target.closest("[data-arrange-eye]");
       if (!b) return;
       const id6 = b.dataset.arrangeEye ?? "";
-      setEntry(toggleCardHidden(entry2(), id6), true);
+      setEntry(toggleCardHidden(entry3(), id6), true);
       apply();
     });
     document.body.append(bar, layer);
@@ -60208,7 +60303,7 @@ function startArranger(o) {
   }
   function placeEyes() {
     if (!layer) return;
-    const e = entry2();
+    const e = entry3();
     const units = collectGroups(o.root).flatMap((g2) => g2.units);
     const have = new Map(
       Array.from(layer.children).map((b) => [
@@ -60309,8 +60404,8 @@ function startArranger(o) {
     if (key === drag.last) return;
     drag.last = key;
     const natural = group.units.map((u) => u.id);
-    const next = moveCard(entry2(), natural, drag.unit.id, target.id, after);
-    const before = arrangedIds(natural, entry2()).join(",");
+    const next = moveCard(entry3(), natural, drag.unit.id, target.id, after);
+    const before = arrangedIds(natural, entry3()).join(",");
     if (arrangedIds(natural, next).join(",") === before) return;
     setEntry(next, false);
     apply();
@@ -60350,7 +60445,7 @@ function startArranger(o) {
     }
     drag = null;
     if (saveNow) {
-      const e = entry2();
+      const e = entry3();
       o.save(page(), e ?? null);
     }
     apply();
@@ -61194,11 +61289,11 @@ function trainingRuleHits(log, today, rules = TRAINING_RULES, minSessions = RULE
     if (s.isWarmup || s.date > today) continue;
     const p = patternOfSet(s);
     if (!p) continue;
-    const entry2 = sessions2.get(s.workoutId) ?? { date: s.date, patterns: /* @__PURE__ */ new Map() };
-    const names = entry2.patterns.get(p) ?? /* @__PURE__ */ new Set();
+    const entry3 = sessions2.get(s.workoutId) ?? { date: s.date, patterns: /* @__PURE__ */ new Map() };
+    const names = entry3.patterns.get(p) ?? /* @__PURE__ */ new Set();
     names.add(s.exerciseName);
-    entry2.patterns.set(p, names);
-    sessions2.set(s.workoutId, entry2);
+    entry3.patterns.set(p, names);
+    sessions2.set(s.workoutId, entry3);
   }
   const ordered2 = [...sessions2.entries()].sort(
     (a2, b) => b[1].date.localeCompare(a2[1].date) || b[0].localeCompare(a2[0])
@@ -64607,15 +64702,15 @@ function weightJump(inp) {
       value: `${F4(mean18, 1)} kg`,
       note: `${prior.length} Wiegungen`
     });
-  const M8 = JUMP_METRICS;
+  const M9 = JUMP_METRICS;
   const comp = (id6, flat) => compValue(inp, id6, last.date, flat);
-  const icw = comp(M8.icw, 0.2);
-  const ecw = comp(M8.ecw, 0.2);
-  const waterPct = comp(M8.waterPct, 0.3);
-  const fatMass = comp(M8.fatMass, 0.2);
-  const fatPct = comp(M8.fatPct, 0.3);
-  const muscle = comp(M8.muscleMass, 0.2);
-  const lean = comp(M8.leanMass, 0.2);
+  const icw = comp(M9.icw, 0.2);
+  const ecw = comp(M9.ecw, 0.2);
+  const waterPct = comp(M9.waterPct, 0.3);
+  const fatMass = comp(M9.fatMass, 0.2);
+  const fatPct = comp(M9.fatPct, 0.3);
+  const muscle = comp(M9.muscleMass, 0.2);
+  const lean = comp(M9.leanMass, 0.2);
   const compRow = (label, c, unit) => {
     if (!c) return;
     rows3.push({
@@ -67936,7 +68031,8 @@ var PRIME_OWN_VIEW = /* @__PURE__ */ new Set(["overview", "insights"]);
 var PRIME_HIDDEN_TABS = {
   training: ["cardio", "database", "stage"],
   nutrition: ["history"],
-  body: ["dashboard", "protocols", "lifestyle", "metrics"],
+  // Protocols bleibt seit 1.0.406 auch in Prime (Wunsch des Nutzers 17.12.2026: Challenge am Handy starten)
+  body: ["dashboard", "lifestyle", "metrics"],
   // seit 1.0.334 gruppiert: Labor bleibt (nur „Termine“), Mikrobiom bleibt (Darm-Score)
   // Arztbericht seit 1.0.372 eigener Reiter (vorher Unterreiter von Labor, dort ebenfalls ausgeblendet)
   health: ["heart", "glucose", "lifetime", "report"]
@@ -71271,19 +71367,19 @@ async function listZip2(blob) {
   }
   return entries;
 }
-async function entryStream(blob, entry2) {
-  if (entry2.encrypted) throw new Error(`\u201E${entry2.name}\u201C ist verschl\xFCsselt.`);
-  const head3 = await bytes(blob, entry2.localOffset, entry2.localOffset + 30);
-  if (head3.getUint32(0, true) !== LOCAL) throw new Error(`\u201E${entry2.name}\u201C ist besch\xE4digt.`);
-  const start = entry2.localOffset + 30 + head3.getUint16(26, true) + head3.getUint16(28, true);
-  const raw = blob.slice(start, start + entry2.compressedSize).stream();
-  if (entry2.method === 0) return raw;
-  if (entry2.method === 8) {
+async function entryStream(blob, entry3) {
+  if (entry3.encrypted) throw new Error(`\u201E${entry3.name}\u201C ist verschl\xFCsselt.`);
+  const head3 = await bytes(blob, entry3.localOffset, entry3.localOffset + 30);
+  if (head3.getUint32(0, true) !== LOCAL) throw new Error(`\u201E${entry3.name}\u201C ist besch\xE4digt.`);
+  const start = entry3.localOffset + 30 + head3.getUint16(26, true) + head3.getUint16(28, true);
+  const raw = blob.slice(start, start + entry3.compressedSize).stream();
+  if (entry3.method === 0) return raw;
+  if (entry3.method === 8) {
     return raw.pipeThrough(
       new DecompressionStream("deflate-raw")
     );
   }
-  throw new Error(`\u201E${entry2.name}\u201C nutzt ein nicht unterst\xFCtztes Packverfahren.`);
+  throw new Error(`\u201E${entry3.name}\u201C nutzt ein nicht unterst\xFCtztes Packverfahren.`);
 }
 async function* textChunks(stream) {
   const reader = stream.pipeThrough(new TextDecoderStream()).getReader();
@@ -71306,13 +71402,13 @@ function fileSource(name, blob) {
     text: () => collect(textChunks(blob.stream()))
   };
 }
-function zipSource(blob, entry2) {
+function zipSource(blob, entry3) {
   const chunks = () => ({
     async *[Symbol.asyncIterator]() {
-      yield* textChunks(await entryStream(blob, entry2));
+      yield* textChunks(await entryStream(blob, entry3));
     }
   });
-  return { name: entry2.name, size: entry2.size, chunks, text: () => collect(chunks()) };
+  return { name: entry3.name, size: entry3.size, chunks, text: () => collect(chunks()) };
 }
 
 // src/domain/wearables/types.ts
@@ -75684,8 +75780,12 @@ var ALCOHOL_SOURCES = "Quellen: Gardiner u. a. 2025 (Sleep Med Rev, Meta-Analyse
 // src/domain/microbiomeSteps.ts
 var microbiomeSteps_exports = {};
 __export(microbiomeSteps_exports, {
+  TRIGGERS_ANCHOR: () => TRIGGERS_ANCHOR,
+  TRIGGERS_STEP: () => TRIGGERS_STEP,
   gutNextSteps: () => gutNextSteps
 });
+var TRIGGERS_STEP = "Ausl\xF6ser pr\xFCfen: Die Karte \u201EM\xF6gliche Ausl\xF6ser\u201C zeigt, was vor schlechten Tagen gegessen wurde.";
+var TRIGGERS_ANCHOR = "gut-triggers";
 var round19 = (x) => Math.round(x * 2) / 2;
 var tage = (n3) => `${n3} ${n3 === 1 ? "Tag" : "Tagen"}`;
 var list3 = (xs) => xs.length <= 1 ? xs[0] ?? "" : `${xs.slice(0, -1).join(", ")} und ${xs.at(-1)}`;
@@ -75726,7 +75826,7 @@ function gutNextSteps(w) {
           status: `${p.value}.`,
           steps: [
             "Ballaststoffe langsam steigern und genug trinken (etwa 30\u201335 ml je kg K\xF6rpergewicht).",
-            "Ausl\xF6ser pr\xFCfen: Die Karte \u201EM\xF6gliche Ausl\xF6ser\u201C zeigt, was vor schlechten Tagen gegessen wurde."
+            TRIGGERS_STEP
           ]
         });
       }
@@ -76915,7 +77015,10 @@ var ANCHOR_ROWS = {
   export: "export",
   "polar-title": "polar",
   "polar-export-title": "polar",
-  "phone-export-title": "phone",
+  // seit 1.0.405 ein Export für alles (Zeile „Handy-App“ entfällt)
+  "phone-export-title": "export",
+  "phone-export": "export",
+  phone: "export",
   "exchange-title": "exchange",
   "import-title": "import",
   "geraete-import": "wearable",
@@ -77684,32 +77787,32 @@ function counterpartTab(area, tabId2) {
   return inBoth(area, tabId2) ? tabId2 : null;
 }
 function viewOfTab(area, tabId2) {
-  const entry2 = ENTRY_TABS[area];
-  if (!entry2 || inBoth(area, tabId2)) return null;
-  return entry2.includes(tabId2) ? "entry" : "analysis";
+  const entry3 = ENTRY_TABS[area];
+  if (!entry3 || inBoth(area, tabId2)) return null;
+  return entry3.includes(tabId2) ? "entry" : "analysis";
 }
 function viewShowsCard(view, page, cardId) {
-  const entry2 = ENTRY_CARDS[page];
-  if (!entry2) return true;
-  return entry2.includes(cardId) === (view === "entry");
+  const entry3 = ENTRY_CARDS[page];
+  if (!entry3) return true;
+  return entry3.includes(cardId) === (view === "entry");
 }
 function viewCards(view, page, cards) {
   return cards.filter((c) => viewShowsCard(view, page, c.id));
 }
 function viewTabs(view, area, tabs) {
-  const entry2 = ENTRY_TABS[area];
-  if (!entry2) return [...tabs];
+  const entry3 = ENTRY_TABS[area];
+  if (!entry3) return [...tabs];
   if (view === "entry") {
-    return entry2.map((id6) => tabs.find((t) => t.id === id6)).filter((t) => t !== void 0);
+    return entry3.map((id6) => tabs.find((t) => t.id === id6)).filter((t) => t !== void 0);
   }
-  return tabs.filter((t) => !entry2.includes(t.id) || inBoth(area, t.id));
+  return tabs.filter((t) => !entry3.includes(t.id) || inBoth(area, t.id));
 }
 function viewGroups(view, area, groups) {
-  const entry2 = ENTRY_TABS[area];
-  if (!entry2) return [...groups];
+  const entry3 = ENTRY_TABS[area];
+  if (!entry3) return [...groups];
   return groups.map((g2) => ({
     ...g2,
-    subs: g2.subs.filter((sub) => entry2.includes(sub) === (view === "entry") || inBoth(area, sub))
+    subs: g2.subs.filter((sub) => entry3.includes(sub) === (view === "entry") || inBoth(area, sub))
   })).filter((g2) => g2.subs.length > 0);
 }
 function firstViewTab(view, area, tabs) {
@@ -82184,7 +82287,9 @@ __export(planPdf_exports, {
   PLAN_PDF_MAX_WEEKS: () => PLAN_PDF_MAX_WEEKS,
   planPdfDays: () => planPdfDays,
   planPdfFileName: () => planPdfFileName,
+  planPdfLayout: () => planPdfLayout,
   planToPdf: () => planToPdf,
+  shortSettings: () => shortSettings,
   targetText: () => targetText
 });
 var DEFAULT_PLAN_PDF_OPTIONS = {
@@ -82193,7 +82298,8 @@ var DEFAULT_PLAN_PDF_OPTIONS = {
   settings: true,
   notes: false,
   weeks: 4,
-  landscape: false
+  landscape: false,
+  images: false
 };
 var PLAN_PDF_MAX_WEEKS = 8;
 var kg4 = (v) => `${formatNumber(v, v % 1 ? 1 : 0)} kg`;
@@ -82218,7 +82324,7 @@ function targetText(e) {
   const lo = e.targetRepsMin;
   const hi = e.targetRepsMax;
   const reps = lo !== null && hi !== null && lo !== hi ? `${lo}\u2013${hi}` : lo ?? hi;
-  const main = n3 !== null ? reps !== null ? `${n3} \xD7 ${reps}` : `${n3} S\xE4tze` : reps !== null ? `${reps} Wdh.` : "";
+  const main = n3 !== null ? reps !== null ? `${n3} \xD7 ${reps}` : `${n3} ${n3 === 1 ? "Satz" : "S\xE4tze"}` : reps !== null ? `${reps} Wdh.` : "";
   return [main, e.targetWeightKg ? kg4(e.targetWeightKg) : ""].filter(Boolean).join(" \xB7 ");
 }
 function planPdfDays(plan, o) {
@@ -82228,142 +82334,345 @@ function planPdfFileName(planName, date) {
   const clean2 = planName.replace(/[\\/:*?"<>|#&']/g, " ").replace(/\s+/g, " ").trim() || "Plan";
   return `Trainingsplan ${clean2} ${date}.pdf`;
 }
-var M7 = 36;
-var INK6 = hex("#0B1F3A");
-var MUTED6 = hex("#55657C");
-var LINE7 = hex("#B9C3D0");
-var HEAD3 = hex("#EEF1F5");
-var ORANGE3 = hex("#F39A1F");
-var SIZE = 9;
-var LH = SIZE * 1.3;
-var PAD = 4;
-function planToPdf(plan, o, createdAt) {
+function sollLines(text3, w, size) {
+  if (!text3) return [];
+  if (textWidth(text3, size, true) <= w) return [text3];
+  return text3.split(" \xB7 ").flatMap((part) => wrapToWidth(part, w, size, true));
+}
+function planPdfLayout(o) {
+  return Math.round(o.weeks) > 0 ? "protocol" : "cards";
+}
+var SHORT = [
+  [/Brustpolster Winkel/g, "Polsterwinkel"],
+  [/Brustpolster/g, "Polster"],
+  [/Griffbreite\/Fußstellung/g, "Griff/Fu\xDF"],
+  [/Griffstellung supiniert/g, "Griff sup."],
+  [/Griffstellung proniert/g, "Griff pron."],
+  [/Griffstellung neutral/g, "Griff neutral"],
+  [/Griffstellung/g, "Griff"],
+  [/Sitzhöhe/g, "Sitz"],
+  [/Rückenlehne/g, "Lehne"],
+  [/Fußstütze/g, "Fu\xDF"],
+  [/Resistanceband Anzahl/g, "Band \xD7"],
+  [/Resistanceband Widerstand\/Farbe/g, "Band"]
+];
+function shortSettings(text3) {
+  return SHORT.reduce((t, [re, to]) => t.replace(re, to), text3).replace(/\s+/g, " ").trim();
+}
+var M8 = 34;
+var NAVY6 = hex("#16233F");
+var INK6 = hex("#1B2540");
+var MUTED6 = hex("#6B7488");
+var LINE7 = hex("#D5DAE3");
+var ROW2 = hex("#E6E9EF");
+var ORANGE3 = hex("#E39B3B");
+var SOLL = hex("#B4691C");
+var HEAD_SUB = hex("#C9D2E6");
+var LIGHT_ORANGE = hex("#F0B464");
+var WHITE5 = hex("#FFFFFF");
+var HEAD_H = 46;
+var FOOT = 26;
+function planToPdf(plan, o, createdAt, images = /* @__PURE__ */ new Map()) {
   const doc = new PdfDoc();
-  const W = o.landscape ? A4_H : A4_W;
-  const H2 = o.landscape ? A4_W : A4_H;
-  const inner = W - 2 * M7;
-  const weeks = Math.max(0, Math.min(PLAN_PDF_MAX_WEEKS, Math.round(o.weeks)));
-  const weekW = weeks ? Math.min(58, inner * (o.landscape ? 0.5 : 0.4) / weeks) : 0;
-  const fixed2 = [];
-  if (o.targets) fixed2.push({ label: "Soll", w: 84, cell: targetText });
-  if (o.settings)
-    fixed2.push({ label: "Einstellung", w: 76, cell: (e) => describeSettings(e.settings ?? null) });
-  const rest = inner - weeks * weekW;
-  const nameW = rest - fixed2.reduce((n4, c) => n4 + c.w, 0);
-  const cols = [{ label: "\xDCbung", w: nameW, cell: (e) => e.exerciseName }, ...fixed2];
-  for (let i = 1; i <= weeks; i++) cols.push({ label: `W${i}`, w: weekW, cell: () => "" });
-  let page = doc.addPage(o.landscape);
-  let y = M7;
-  const newPage = () => {
-    page = doc.addPage(o.landscape);
-    y = M7;
+  const names = /* @__PURE__ */ new Map();
+  const imageOf = (e) => {
+    if (!o.images || !e.imageKey) return null;
+    if (names.has(e.imageKey)) return names.get(e.imageKey);
+    const img = images.get(e.imageKey);
+    if (!img) return null;
+    const n4 = doc.addImage(img);
+    names.set(e.imageKey, n4);
+    return n4;
   };
-  page.rect(M7, y, inner, 3, { fill: ORANGE3 });
-  y += 20;
-  page.text(M7, y, fit4(plan.name, inner, 16, true), { size: 16, bold: true, color: INK6 });
-  y += 14;
-  const sub = [
-    `${planPdfDays(plan, o).length} Trainingstage`,
-    `erstellt ${createdAt}`,
-    "JSP OS"
-  ].join(" \xB7 ");
-  page.text(M7, y, sub, { size: 8.5, color: MUTED6 });
-  y += 10;
-  if (plan.description?.trim()) {
-    for (const l of wrapToWidth(plan.description.trim(), inner, 8.5).slice(0, 3)) {
-      y += 11;
-      page.text(M7, y, l, { size: 8.5, color: MUTED6 });
-    }
-  }
-  y += 14;
-  const header3 = () => {
-    let x = M7;
-    const h = LH + 2 * PAD;
-    page.rect(M7, y, inner, h, { fill: HEAD3 });
-    for (const c of cols) {
-      page.text(x + PAD, y + PAD + SIZE, fit4(c.label, c.w - 2 * PAD, SIZE, true), {
-        size: SIZE,
-        bold: true,
-        color: INK6
-      });
-      x += c.w;
-    }
-    grid(y, h);
-    y += h;
-  };
-  const grid = (top, h) => {
-    let x = M7;
-    page.line(M7, top, M7 + inner, top, LINE7);
-    page.line(M7, top + h, M7 + inner, top + h, LINE7);
-    for (const c of cols) {
-      page.line(x, top, x, top + h, LINE7);
-      x += c.w;
-    }
-    page.line(M7 + inner, top, M7 + inner, top + h, LINE7);
-  };
-  for (const day2 of planPdfDays(plan, o)) {
-    const titleH = 26 + (o.notes && day2.notes ? 12 : 0);
-    if (y + titleH + 3 * (LH + 2 * PAD) > H2 - M7 - 16) newPage();
-    y += 6;
-    page.text(M7, y + 12, fit4(day2.name, inner, 12, true), { size: 12, bold: true, color: INK6 });
-    y += 18;
-    if (o.notes && day2.notes) {
-      page.text(M7, y + 8, fit4(day2.notes, inner, 8.5), { size: 8.5, color: MUTED6 });
-      y += 12;
-    }
-    header3();
-    if (weeks) {
-      const h = LH + 2 * PAD;
-      page.text(M7 + PAD, y + PAD + SIZE, "Datum", { size: SIZE, color: MUTED6 });
-      grid(y, h);
-      y += h;
-    }
-    if (!day2.exercises.length) {
-      page.text(M7, y + 14, "Keine \xDCbungen an diesem Tag.", { size: SIZE, color: MUTED6 });
-      y += 22;
-      continue;
-    }
-    for (const e of day2.exercises) {
-      const lines = cols.map(
-        (c, i) => c.w > 2 * PAD ? wrapToWidth(c.cell(e), c.w - 2 * PAD, SIZE, i === 0) : []
-      );
-      const note = o.notes && e.notes?.trim() ? wrapToWidth(e.notes.trim(), nameW - 2 * PAD, SIZE - 1) : [];
-      const n4 = Math.max(1, lines[0].length + note.length, ...lines.slice(1).map((l) => l.length));
-      const h = Math.max(n4 * LH + 2 * PAD, weeks ? 24 : 0);
-      if (y + h > H2 - M7 - 16) {
-        newPage();
-        page.text(M7, y + 10, fit4(`${day2.name} (Fortsetzung)`, inner, 10, true), {
-          size: 10,
-          bold: true,
-          color: INK6
-        });
-        y += 16;
-        header3();
-      }
-      let x = M7;
-      cols.forEach((c, i) => {
-        lines[i].forEach(
-          (t, k) => page.text(x + PAD, y + PAD + SIZE + k * LH, t, { size: SIZE, bold: i === 0, color: INK6 })
-        );
-        x += c.w;
-      });
-      note.forEach(
-        (t, k) => page.text(M7 + PAD, y + PAD + SIZE + (lines[0].length + k) * LH, t, {
-          size: SIZE - 1,
-          color: MUTED6
-        })
-      );
-      grid(y, h);
-      y += h;
-    }
-    y += 10;
-  }
+  const days3 = planPdfDays(plan, o);
+  const landscape = planPdfLayout(o) === "protocol";
+  const W = landscape ? A4_H : A4_W;
+  const H2 = landscape ? A4_W : A4_H;
+  const sub = [`${days3.length} Trainingstage`, `erstellt ${createdAt}`, "JSP OS"].join(" \xB7 ");
+  const ctx = { doc, W, H: H2, plan, sub, o, imageOf };
+  if (landscape) protocolLayout(ctx, days3);
+  else cardsLayout(ctx, days3);
   const n3 = doc.pages.length;
   doc.pages.forEach((p, i) => {
-    p.text(W - M7, H2 - 18, `Seite ${i + 1} von ${n3}`, { size: 7.5, color: MUTED6, align: "right" });
-    p.text(M7, H2 - 18, fit4(plan.name, W / 2, 7.5), { size: 7.5, color: MUTED6 });
+    p.text(W - M8, H2 - 14, `Seite ${i + 1} von ${n3}`, { size: 7.5, color: MUTED6, align: "right" });
+    p.text(M8, H2 - 14, fit4(plan.name, W / 2, 7.5), { size: 7.5, color: MUTED6 });
   });
   return doc.toBytes(`Trainingsplan ${plan.name}`);
+}
+function pageHead(page, c, title, withDescription) {
+  page.rect(0, 0, c.W, HEAD_H, { fill: NAVY6 });
+  page.rect(0, HEAD_H, c.W, 3, { fill: ORANGE3 });
+  const subW = textWidth(c.sub, 8);
+  page.text(M8, 30, fit4(title.toUpperCase(), c.W - 2 * M8 - subW - 16, 18, true), {
+    size: 18,
+    bold: true,
+    italic: true,
+    color: WHITE5
+  });
+  page.text(c.W - M8, 29, c.sub, { size: 8, color: HEAD_SUB, align: "right" });
+  let y = HEAD_H + 3 + 14;
+  if (withDescription && c.plan.description?.trim()) {
+    for (const l of wrapToWidth(c.plan.description.trim(), c.W - 2 * M8, 8).slice(0, 2)) {
+      page.text(M8, y, l, { size: 8, color: MUTED6 });
+      y += 10;
+    }
+    y += 4;
+  }
+  return y;
+}
+var CS = 8.5;
+var CS2 = 7.5;
+var CLH = 10.5;
+var CLH2 = 9.2;
+var CPAD = 5;
+var CARD_HEAD = 17;
+var THUMB = 24;
+function cardRows(c, day2, colW) {
+  const sollW = c.o.targets ? 72 : 0;
+  return day2.exercises.map((e) => {
+    const img = c.imageOf(e);
+    const textW = colW - 2 * CPAD - (sollW ? sollW + 6 : 0) - (img ? THUMB + 5 : 0);
+    const name = wrapToWidth(e.exerciseName, textW, CS, true);
+    const set = c.o.settings ? shortSettings(describeSettings(e.settings ?? null)) : "";
+    const detail = set ? wrapToWidth(set, textW, CS2) : [];
+    const note = c.o.notes && e.notes?.trim() ? wrapToWidth(e.notes.trim(), textW, CS2) : [];
+    const t = c.o.targets ? targetText(e) : "";
+    const soll = sollLines(t, sollW, CS2 + 0.5);
+    const textH = name.length * CLH + (detail.length + note.length) * CLH2;
+    const h = Math.max(textH, soll.length * CLH2, img ? THUMB : 0) + 2 * CPAD - 2;
+    return { e, name, detail, note, soll, img, h };
+  });
+}
+function cardsLayout(c, days3) {
+  const gap = 10;
+  const inner = c.W - 2 * M8;
+  const colW = (inner - gap) / 2;
+  const bottom = c.H - FOOT;
+  let page = c.doc.addPage(false);
+  let top = pageHead(page, c, c.plan.name, true);
+  let cols = [top, top];
+  let col4 = 0;
+  const newPage = () => {
+    page = c.doc.addPage(false);
+    top = pageHead(page, c, c.plan.name, false);
+    cols = [top, top];
+  };
+  for (const day2 of days3) {
+    const rows3 = cardRows(c, day2, colW);
+    const dayNote = c.o.notes && day2.notes?.trim() ? wrapToWidth(day2.notes.trim(), colW - 2 * CPAD, CS2) : [];
+    const headH = CARD_HEAD + (dayNote.length ? dayNote.length * CLH2 + 6 : 0);
+    const bodyH = rows3.length ? rows3.reduce((n3, r2) => n3 + r2.h, 0) : 22;
+    const full = headH + bodyH;
+    if (cols[col4] + full > bottom && full <= bottom - top) {
+      if (col4 === 0) col4 = 1;
+      else {
+        newPage();
+        col4 = 0;
+      }
+    }
+    let y = cols[col4];
+    let x = M8 + col4 * (colW + gap);
+    let start = y;
+    const head3 = (cont) => {
+      page.rect(x, y, colW, CARD_HEAD, { fill: NAVY6 });
+      const count2 = `${day2.exercises.length} ${day2.exercises.length === 1 ? "\xDCbung" : "\xDCbungen"}`;
+      const cw = textWidth(count2, 7.5);
+      page.text(
+        x + CPAD,
+        y + 11.8,
+        fit4(cont ? `${day2.name} (Fortsetzung)` : day2.name, colW - 3 * CPAD - cw, 9, true),
+        { size: 9, bold: true, color: WHITE5 }
+      );
+      page.text(x + colW - CPAD, y + 11.5, count2, {
+        size: 7.5,
+        color: LIGHT_ORANGE,
+        align: "right"
+      });
+      y += CARD_HEAD;
+      if (!cont && dayNote.length) {
+        y += 3;
+        for (const l of dayNote) {
+          page.text(x + CPAD, y + 7, l, { size: CS2, color: MUTED6 });
+          y += CLH2;
+        }
+        y += 3;
+        page.line(x, y, x + colW, y, ROW2);
+      }
+    };
+    const frame = () => page.rect(x, start, colW, y - start, { stroke: LINE7, width: 0.6 });
+    head3(false);
+    if (!rows3.length) {
+      page.text(x + CPAD, y + 14, "Keine \xDCbungen an diesem Tag.", { size: CS2, color: MUTED6 });
+      y += 22;
+    }
+    rows3.forEach((r2, i) => {
+      if (y + r2.h > bottom) {
+        frame();
+        cols[col4] = y + gap;
+        if (col4 === 0) col4 = 1;
+        else {
+          newPage();
+          col4 = 0;
+        }
+        y = cols[col4];
+        x = M8 + col4 * (colW + gap);
+        start = y;
+        head3(true);
+      }
+      const rx = x;
+      if (i > 0) page.line(rx, y, rx + colW, y, ROW2);
+      let tx = rx + CPAD;
+      if (r2.img) {
+        page.image(r2.img, tx, y + CPAD - 1, THUMB, THUMB);
+        tx += THUMB + 5;
+      }
+      let ty = y + CPAD + CS - 1;
+      for (const l of r2.name) {
+        page.text(tx, ty, l, { size: CS, bold: true, color: INK6 });
+        ty += CLH;
+      }
+      for (const l of [...r2.detail, ...r2.note]) {
+        page.text(tx, ty - 1, l, { size: CS2, color: MUTED6 });
+        ty += CLH2;
+      }
+      r2.soll.forEach(
+        (l, k) => page.text(rx + colW - CPAD, y + CPAD + CS - 1 + k * CLH2, l, {
+          size: CS2 + 0.5,
+          bold: true,
+          color: SOLL,
+          align: "right"
+        })
+      );
+      y += r2.h;
+    });
+    frame();
+    cols[col4] = y + gap;
+  }
+}
+var PS = 9;
+var PS2 = 7.5;
+var PLH = 11.5;
+var PLH2 = 9.4;
+var PPAD = 5;
+var PTHUMB = 26;
+function protocolLayout(c, days3) {
+  const inner = c.W - 2 * M8;
+  const weeks = Math.max(1, Math.min(PLAN_PDF_MAX_WEEKS, Math.round(c.o.weeks)));
+  const sollW = c.o.targets ? 92 : 0;
+  const weekW = Math.min(70, (inner - 230 - sollW) / weeks);
+  const nameW = inner - sollW - weeks * weekW;
+  const bottom = c.H - FOOT;
+  let page = c.doc.addPage(true);
+  let y = pageHead(page, c, c.plan.name, true);
+  const newPage = () => {
+    page = c.doc.addPage(true);
+    y = pageHead(page, c, c.plan.name, false);
+  };
+  const colX = (i) => M8 + nameW + sollW + i * weekW;
+  const vlines = (top, h) => {
+    if (sollW) page.line(M8 + nameW, top, M8 + nameW, top + h, ROW2);
+    for (let i = 0; i < weeks; i++) page.line(colX(i), top, colX(i), top + h, ROW2);
+  };
+  const tableHead = (day2, cont) => {
+    page.rect(M8, y, inner, 18, { fill: NAVY6 });
+    page.text(
+      M8 + PPAD,
+      y + 12.5,
+      fit4(cont ? `${day2.name} (Fortsetzung)` : day2.name, nameW, 10, true),
+      {
+        size: 10,
+        bold: true,
+        color: WHITE5
+      }
+    );
+    page.text(M8 + inner - PPAD, y + 12, `W1\u2013W${weeks} zum Eintragen`, {
+      size: 7.5,
+      color: LIGHT_ORANGE,
+      align: "right"
+    });
+    y += 18;
+    const h = 14;
+    page.text(M8 + PPAD, y + 10, c.o.settings ? "\xDCbung \xB7 Einstellung" : "\xDCbung", {
+      size: PS2,
+      color: MUTED6
+    });
+    if (sollW) page.text(M8 + nameW + PPAD, y + 10, "Soll", { size: PS2, color: MUTED6 });
+    for (let i = 0; i < weeks; i++)
+      page.text(colX(i) + PPAD, y + 10, `W${i + 1}`, { size: PS2, color: MUTED6 });
+    page.line(M8, y + h, M8 + inner, y + h, NAVY6, 0.9);
+    y += h;
+  };
+  for (const day2 of days3) {
+    const rows3 = day2.exercises.map((e) => {
+      const img = c.imageOf(e);
+      const tw = nameW - 2 * PPAD - (img ? PTHUMB + 5 : 0);
+      const name = wrapToWidth(e.exerciseName, tw, PS, true);
+      const set = c.o.settings ? shortSettings(describeSettings(e.settings ?? null)) : "";
+      const detail = [
+        ...set ? wrapToWidth(set, tw, PS2) : [],
+        ...c.o.notes && e.notes?.trim() ? wrapToWidth(e.notes.trim(), tw, PS2) : []
+      ];
+      const soll = sollW ? sollLines(targetText(e), sollW - 2 * PPAD, PS2 + 0.5) : [];
+      const h = Math.max(
+        name.length * PLH + detail.length * PLH2,
+        soll.length * PLH2,
+        img ? PTHUMB : 0,
+        16
+      ) + 2 * PPAD - 2;
+      return { name, detail, soll, img, h };
+    });
+    const dayNote = c.o.notes && day2.notes?.trim() ? wrapToWidth(day2.notes.trim(), inner, PS2).slice(0, 2) : [];
+    const headH = 32 + dayNote.length * PLH2;
+    const firstH = headH + (rows3[0]?.h ?? 20) + 22;
+    if (y + firstH > bottom) newPage();
+    y += 4;
+    tableHead(day2, false);
+    for (const l of dayNote) {
+      page.text(M8 + PPAD, y + 8, l, { size: PS2, color: MUTED6 });
+      y += PLH2;
+    }
+    if (!rows3.length) {
+      page.text(M8 + PPAD, y + 14, "Keine \xDCbungen an diesem Tag.", { size: PS2, color: MUTED6 });
+      y += 22;
+    }
+    for (const r2 of rows3) {
+      if (y + r2.h + 20 > bottom) {
+        newPage();
+        tableHead(day2, true);
+      }
+      let tx = M8 + PPAD;
+      if (r2.img) {
+        page.image(r2.img, tx, y + PPAD - 1, PTHUMB, PTHUMB);
+        tx += PTHUMB + 5;
+      }
+      let ty = y + PPAD + PS - 1;
+      for (const l of r2.name) {
+        page.text(tx, ty, l, { size: PS, bold: true, color: INK6 });
+        ty += PLH;
+      }
+      for (const l of r2.detail) {
+        page.text(tx, ty - 1, l, { size: PS2, color: MUTED6 });
+        ty += PLH2;
+      }
+      r2.soll.forEach(
+        (l, k) => page.text(M8 + nameW + PPAD, y + PPAD + PS - 1 + k * PLH2, l, {
+          size: PS2 + 0.5,
+          bold: true,
+          color: SOLL
+        })
+      );
+      vlines(y, r2.h);
+      page.line(M8, y + r2.h, M8 + inner, y + r2.h, ROW2);
+      y += r2.h;
+    }
+    const dh = 18;
+    page.text(M8 + PPAD, y + 12, "Datum", { size: PS2, color: MUTED6 });
+    for (let i = 0; i < weeks; i++)
+      page.text(colX(i) + PPAD, y + 12, "___.___", { size: PS2, color: MUTED6 });
+    vlines(y, dh);
+    page.line(M8, y + dh, M8 + inner, y + dh, LINE7);
+    y += dh + 14;
+  }
 }
 function fit4(text3, maxW, size, bold = false) {
   if (textWidth(text3, size, bold) <= maxW) return text3;
