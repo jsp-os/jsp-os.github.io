@@ -459,7 +459,7 @@ export function waterCard(db, date, goal, food = null) {
       .join("")}</ul>
     <button type="button" class="btn sm ghost extras-card__toggle water-card__toggle" data-act="water-details-toggle" aria-expanded="${detailsOpen}">Details <span class="extras-card__chev" aria-hidden="true">▾</span></button>
     ${detailsOpen ? `<div class="water-card__details">${detailsHtml}</div>` : ""}
-    ${unsent ? `<p class="muted small">${unsent} ${unsent === 1 ? "Änderung geht" : "Änderungen gehen"} mit „Lebensmittel senden“ an den PC.</p>` : ""}
+    ${unsent ? `<p class="muted small">${unsent} ${unsent === 1 ? "Änderung geht" : "Änderungen gehen"} mit „Alles senden“ an den PC.</p>` : ""}
   </section>`;
 }
 
@@ -491,7 +491,7 @@ export function actFormHtml(a, count) {
     ${
       a.kind === "dish"
         ? `<div class="field"><label for="meal-act-name">Name des Gerichts</label><input id="meal-act-name" type="text" data-diary="act-name" value="${esc(a.name)}" maxlength="80" placeholder="z. B. Skyr-Bowl" autocomplete="off"></div>
-           <p class="muted small card__note">Wird als Vorlage gespeichert (Mengen wie eingetragen) und geht mit „Lebensmittel senden“ an den PC – dort unter „Aus Vorlage einfügen“.</p>`
+           <p class="muted small card__note">Wird als Vorlage gespeichert (Mengen wie eingetragen) und geht mit „Alles senden“ an den PC – dort unter „Aus Vorlage einfügen“.</p>`
         : `<div class="meal-act__row"><div class="field"><label for="meal-act-date">Tag</label><input id="meal-act-date" type="date" data-diary="act-date" value="${esc(a.date)}"></div>
            <div class="field"><label for="meal-act-meal">Mahlzeit</label><select id="meal-act-meal" data-diary="act-meal">${N.MEAL_TYPES.map(
              (t) => `<option value="${t.value}" ${t.value === a.mealType ? "selected" : ""}>${esc(D.mealTypeLabel(t.value))}</option>`,

@@ -37,7 +37,7 @@ export function supplementsCard(intakes, suppMacros, hasSuppMacros) {
         ? `<button class="btn block" data-act="supp-new">Supplements eintragen</button>`
         : `<p class="card__note">Noch keine Supplements vorhanden. Sie kommen mit der Supplement-Datenbank (neue Exportdatei vom PC bzw. Grunddaten des Kontos).</p>`
     }
-    ${unsent ? `<p class="card__note">${unsent} ${unsent === 1 ? "Änderung geht" : "Änderungen gehen"} mit „Lebensmittel senden“ an den PC.</p>` : ""}
+    ${unsent ? `<p class="card__note">${unsent} ${unsent === 1 ? "Änderung geht" : "Änderungen gehen"} mit „Alles senden“ an den PC.</p>` : ""}
   </section>`;
 }
 
@@ -264,7 +264,7 @@ export function viewFastEntry() {
       ${autoSaveHtml("fast-save")}
       ${st.exists ? `<button class="btn ghost danger block" data-act="fast-clear">Alle Werte entfernen</button>` : ""}
       <button class="btn ghost block" data-act="fast-cancel">Fertig</button>
-      <p class="card__note">Gespeichert werden alle Werte dieses Ziels. Geht mit „Lebensmittel senden“ an den PC.</p>
+      <p class="card__note">Gespeichert werden alle Werte dieses Ziels. Geht mit „Alles senden“ an den PC.</p>
     </section>
   </main>`;
 }

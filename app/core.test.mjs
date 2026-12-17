@@ -504,3 +504,15 @@ test("Geräteeinstellungen (1.154.0): Fußstütze Winkel, Drehachsen, Resistance
   assert.equal("pivot_axis_2" in old, false);
   assert.equal(old.seat_height, "5");
 });
+
+test("eine Datei mit allem (1.342.0): Name und Zusammenführen gleicher Einträge", () => {
+  assert.match(C.returnFileName(new Date("2026-12-17T10:05:00"), "all"), /^JSP OS Handy-Daten 2026-12-17 1005\.json$/);
+  const t = C.dedupeTables({
+    training_plan: [{ id: "p1", name: "alt", notes: "x" }, { id: "p1", name: "neu" }],
+    settings: [{ key: "ui.a", value: "1" }, { key: "ui.a", value: "2" }],
+    gym: [{ id: "g1" }],
+  });
+  assert.deepEqual(t.training_plan, [{ id: "p1", name: "neu", notes: "x" }]);
+  assert.deepEqual(t.settings, [{ key: "ui.a", value: "2" }]);
+  assert.equal(t.gym.length, 1);
+});

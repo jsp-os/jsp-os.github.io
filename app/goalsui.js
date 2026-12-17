@@ -156,7 +156,7 @@ export function viewGoals() {
               .join("")}</ul>`
           : `<p class="muted small">Noch keine Tagesziele.</p>`
       }
-      ${GL.unsentGoals(own) ? `<p class="card__note">Änderungen gehen mit „Körperwerte … senden“ an den PC.</p>` : ""}
+      ${GL.unsentGoals(own) ? `<p class="card__note">Änderungen gehen mit „Alles senden“ an den PC.</p>` : ""}
     </section>
   </main>`;
 }

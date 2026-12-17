@@ -159,6 +159,25 @@ function plantsCardHtml(week) {
   </section>`;
 }
 
+/** So holst du mehr Punkte (1.342.0, wie PC 1.0.404 `MicrobiomeTab.StepsCard`) */
+function stepsCardHtml(week) {
+  const steps = D.microbiomeSteps.gutNextSteps(week);
+  const num = (n) => n.toLocaleString("de-DE", { maximumFractionDigits: 1 });
+  return `<section class="card gut-steps"><h3>So holst du mehr Punkte</h3>
+    ${
+      steps.length
+        ? `<ul class="gut-steps__list">${steps
+            .map(
+              (s, i) => `<li><details${i < 3 ? " open" : ""}><summary class="gut-steps__head"><span class="gut-steps__label">${esc(s.label)}</span>${s.gain ? `<span class="gut-steps__gain">+${num(s.gain)}</span>` : ""}</summary>
+              <p class="muted small gut-steps__status">${esc(s.status)}</p>
+              ${s.steps.length ? `<ul class="gut-steps__todo">${s.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</details></li>`,
+            )
+            .join("")}</ul>`
+        : `<p class="muted">Alle Bausteine sind voll – halte die Woche so.</p>`
+    }
+  </section>`;
+}
+
 function tryCardHtml(week) {
   const items = [...week.suggestions.map((p) => p.name), ...week.tips];
   return `<section class="card gut-try"><h3>Neu ausprobieren</h3>
@@ -322,11 +341,13 @@ export function microbiomeTabHtml() {
   const previous = M().gutWeek(days, entries, D.addDaysIso(v.date, -7), spice);
   // Erfassen (1.330.0, wie PC 1.0.392): Verdauungstagebuch, „Neu ausprobieren“, Zusammensetzung des Scores
   if (pageView() === "entry") {
-    return `${diaryCardHtml(entries, v.date)}
+    return `${stepsCardHtml(week)}
+    ${diaryCardHtml(entries, v.date)}
     ${tryCardHtml(week)}
     ${tableCardHtml(week, spice)}`;
   }
   return `${scoreCardHtml(week, previous, v.date)}
+    ${stepsCardHtml(week)}
     ${todayCardHtml(week.today)}
     ${plantsCardHtml(week)}
     ${tryCardHtml(week)}

@@ -48,7 +48,7 @@ function ownHtml(catalog, local, state) {
         ? `<ul class="list">${manual.map((r) => `<li class="meal-item"><span><b>${esc(D.formatDate(r.date))}, ${esc(r.measured_at.slice(11))}</b><br><span class="muted small">${esc(r.source)}</span></span><span><strong>${num(Number(r.mg_dl))}</strong> <button class="linkbtn" data-act="glucose-del" data-arg="${esc(r.id)}">Löschen</button></span></li>`).join("")}</ul>`
         : ""
     }
-    <p class="muted small">${fromFiles ? `${num(fromFiles)} Werte aus Dateien am Handy. ` : ""}${GLD.unsentGlucose(local) ? `${num(GLD.unsentGlucose(local))} noch nicht an den PC gesendet – mit „Körperwerte … senden“.` : "Alles am Handy Erfasste ist beim PC."}</p>
+    <p class="muted small">${fromFiles ? `${num(fromFiles)} Werte aus Dateien am Handy. ` : ""}${GLD.unsentGlucose(local) ? `${num(GLD.unsentGlucose(local))} noch nicht an den PC gesendet – mit „Alles senden“.` : "Alles am Handy Erfasste ist beim PC."}</p>
   </section>`;
 }
 

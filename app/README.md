@@ -4417,3 +4417,8 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 
 - Body & Longevity → Protocols: Karte „21-Tage-Built-to-Move-Challenge“ (`protocolsview.js` → `challengeHtml`, Entwurf A „Kalender-Raster“): starten (Startdatum wählbar), 21 Tageskacheln, Tagesansicht zum Abhaken, Mobilisationen öffnen die Übungsdatenbank, ab Tag 21 Vorher-nachher. Fortschritt im Feld `challenge` von `ui.protocols` (`pcdomain.js` → `btmChallenge`).
 - To-dos: „Built to Move – Tag N“ unter „Automatisch aus der App“ (`todos.js` → `challengeTodoRows`), Antippen öffnet die Tageskachel.
+
+## Version 1.342.0 (17.12.2026): eine Datei an den PC, Mikrobiom „So holst du mehr Punkte“ (wie PC 1.0.404)
+
+- An den PC senden: nur noch „Alles senden“ – eine Datei „JSP OS Handy-Daten …“ mit Trainings, Ernährung, Körperwerten und allem Übrigen (`transferview.js` → `sendFile("all")`, `core.js` → `dedupeTables`: gleiche Einträge aus mehreren Teilen werden zusammengeführt). „Alles erneut senden“ statt drei Knöpfen. Der PC importiert die Datei wie bisher mit „Abgleichen“.
+- Health → Mikrobiom: Karte „So holst du mehr Punkte“ in Erfassen und Auswerten (`microbiome.js` → `stepsCardHtml`, Logik `pcdomain.js` → `microbiomeSteps.gutNextSteps`).

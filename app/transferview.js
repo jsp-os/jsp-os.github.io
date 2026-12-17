@@ -78,7 +78,7 @@ export function viewTransfer() {
       label: "An den PC senden",
       status: total ? `${total} offen` : "keine offenen Daten",
       action: `<button class="btn primary xrow__action" data-go="send">An den PC senden</button>`,
-      body: `<p class="muted small card-info">Trainings, Lebensmittel und Körperwerte als Dateien für den Import am PC (Import/Export → Daten importieren → „Abgleichen“).</p>
+      body: `<p class="muted small card-info">Alles in einer Datei für den Import am PC (Import/Export → Daten importieren → „Abgleichen“).</p>
       <button class="btn block" data-go="pending" ${total ? "" : "disabled"}>${total ? "Offene Daten ansehen und bearbeiten" : "Keine offenen Daten"}</button>`,
     },
     {
@@ -407,24 +407,20 @@ export function viewSend() {
       <h3>${ready.length ? `${ready.join(" und ")} bereit` : "Alles übertragen"}</h3>
       ${ready.length ? `<button class="btn block" data-go="pending">Vorher offene Daten ansehen und bearbeiten</button>` : ""}
       <ol class="steps small">
-        <li>Auf <b>„Trainings senden“</b> bzw. <b>„Lebensmittel senden“</b> tippen und die Datei in <b>Google Drive</b> sichern („In Drive sichern“ bzw. „In Dateien sichern“ → Google Drive).</li>
+        <li>Auf <b>„Alles senden“</b> tippen und die Datei in <b>Google Drive</b> sichern („In Drive sichern“ bzw. „In Dateien sichern“ → Google Drive).</li>
         <li>Am PC in Jumyō Stark Prinzip: <b>Import/Export → Daten importieren → Exportdatei auswählen …</b> und die Datei aus Google Drive wählen.</li>
         <li>Als Art <b>„Abgleichen (zweites Gerät)“</b> wählen und bestätigen.</li>
       </ol>
       <p class="warn">Bitte nie „Ersetzen“ wählen: Dann würden am PC alle anderen Daten gelöscht. „Abgleichen“ ist sicher, vorher legt die App automatisch ein Backup an.</p>
-      <p class="muted small card__note">Trainings, Ernährung und Körperwerte kommen in getrennte Dateien: „JSP OS Smartphone-Training …“, „JSP OS Lebensmittel …“ und „JSP OS Körperwerte …“ (mit Schlaf, Nickerchen, Regeneration, To-dos, Health, Superhuman und den Änderungen im Training wie Plänen, NEAT, Übungen und Check-Ins). Am PC alle gleich importieren.</p>
-      <button class="btn primary block" data-act="send" data-arg="training" ${open.length ? "" : "disabled"}>${open.length ? `Trainings senden (${open.length})` : "Keine offenen Trainings"}</button>
-      <button class="btn primary block" data-act="send" data-arg="food" ${food ? "" : "disabled"}>${food ? `Lebensmittel senden (${food} Einträge)` : "Keine offenen Ernährungseinträge"}</button>
+      <p class="muted small card__note">Alles kommt in eine Datei „JSP OS Handy-Daten …“: Trainings, Ernährung, Körperwerte, Schlaf, Nickerchen, Regeneration, To-dos, Health, Superhuman und die Änderungen im Training wie Pläne, NEAT, Übungen und Check-Ins.</p>
+      <button class="btn primary block" data-act="send" data-arg="all" ${ready.length ? "" : "disabled"}>${ready.length ? "Alles senden" : "Nichts Neues zu senden"}</button>
       ${food ? `<button class="btn block" data-go="food-review">Vorher Ernährungseinträge prüfen und bearbeiten</button>` : ""}
-      ${body ? `<button class="btn primary block" data-act="send" data-arg="body">Körperwerte, Schlaf, Regeneration, To-dos, Training, Health, Superhuman &amp; Tagesziele senden (${things.length || body})</button>` : ""}
     </section>
     ${
       all.length || Object.keys(S.food?.local.meals ?? {}).length || Object.keys(S.food?.local.foods ?? {}).length || Object.keys(S.body?.local.entries ?? {}).length || Object.keys(LG.logTables(S.logs, { all: true })).length || Object.keys(TD.todoTables(S.todos, { all: true })).length || Object.keys(HD.healthTables(S.health, { all: true })).length || Object.keys(SD.superTables(S.super, { all: true })).length || Object.keys(CD.checklistTables(S.checklists, { all: true })).length || (Object.keys(CF.caffeineTables(S.caffeine, { all: true })).length || Object.keys(AL.alcoholTables(S.alcohol, { all: true })).length || Object.keys(GLD.glucoseTables(S.glucose, { all: true })).length || Object.keys(TR.trainTables(S.train, { all: true })).length || Object.keys(GD.gymTables(S.gyms, { all: true })).length)
         ? `<section class="card"><h3>Alles vom Handy</h3>
-            <p class="muted small">Falls eine Datei verloren ging: Du kannst alle ${all.length} Trainings und die Ernährungseinträge noch einmal senden. Am PC entstehen dabei keine doppelten Einträge.</p>
-            ${all.length ? `<button class="btn block" data-act="send" data-arg="training|all">Alle Trainings erneut senden</button>` : ""}
-            ${Object.keys(S.food?.local.meals ?? {}).length || Object.keys(S.food?.local.foods ?? {}).length ? `<button class="btn block" data-act="send" data-arg="food|all">Alle Ernährungseinträge erneut senden</button>` : ""}
-            ${Object.keys(S.body?.local.entries ?? {}).length || Object.keys(LG.logTables(S.logs, { all: true })).length || Object.keys(TD.todoTables(S.todos, { all: true })).length || Object.keys(HD.healthTables(S.health, { all: true })).length || Object.keys(SD.superTables(S.super, { all: true })).length || Object.keys(CD.checklistTables(S.checklists, { all: true })).length || (Object.keys(CF.caffeineTables(S.caffeine, { all: true })).length || Object.keys(AL.alcoholTables(S.alcohol, { all: true })).length || Object.keys(GLD.glucoseTables(S.glucose, { all: true })).length || Object.keys(TR.trainTables(S.train, { all: true })).length || Object.keys(GD.gymTables(S.gyms, { all: true })).length) ? `<button class="btn block" data-act="send" data-arg="body|all">Alle Körperwerte, Schlaf, Regeneration, To-dos, Checklisten, Health, Superhuman &amp; Koffein erneut senden</button>` : ""}</section>`
+            <p class="muted small">Falls eine Datei verloren ging: Du kannst alles noch einmal senden – alle ${all.length} Trainings, die Ernährung und die übrigen Einträge in einer Datei. Am PC entstehen dabei keine doppelten Einträge.</p>
+            <button class="btn block" data-act="send" data-arg="all|all">Alles erneut senden</button></section>`
         : ""
     }
     <div id="send-result"></div>
@@ -621,9 +617,9 @@ export async function markSent(arg) {
   const [kind, idList = ""] = arg.split("|");
   const ids = idList.split(",");
   // „all“ (ganzes Konto, 1.29.0): alle Trainings und alle Bereiche
-  if (kind === "training") for (const w of S.workouts) if (ids.includes(w.id)) w.exported = true;
+  if (kind === "training" || kind === "sent-all") for (const w of S.workouts) if (ids.includes(w.id)) w.exported = true;
   if (kind === "all") for (const w of S.workouts) if (w.status === "done") w.exported = true;
-  if ((kind === "body" || kind === "all") && S.body) {
+  if ((kind === "body" || kind === "all" || kind === "sent-all") && S.body) {
     BD.markBodySent(S.body.local);
     await store.set("body", S.body.local);
     LG.markLogsSent(S.logs);
@@ -653,7 +649,7 @@ export async function markSent(arg) {
     PR.markParitySent(S.parity);
     await store.set("parity", S.parity);
   }
-  if ((kind === "food" || kind === "all") && S.food) {
+  if ((kind === "food" || kind === "all" || kind === "sent-all") && S.food) {
     N.markNutritionSent(S.food.local);
     await store.set("nutrition", S.food.local);
     P.markWaterSent(S.water);
@@ -672,28 +668,34 @@ export async function markSent(arg) {
  * `all` = auch schon gesendete.
  */
 export async function sendFile(kind, all) {
-  const list = kind === "training" ? S.workouts.filter((w) => w.status === "done" && (all || !w.exported)) : [];
+  // 1.342.0: „all“ = eine Datei mit Trainings, Ernährung, Körperwerten und allem Übrigen
+  const withTraining = kind === "training" || kind === "all";
+  const list = withTraining ? S.workouts.filter((w) => w.status === "done" && (all || !w.exported)) : [];
   let doc;
   try {
     const food =
-      kind === "food" && S.food
-        ? foodTables(all)
-        : kind === "body" && S.body
-          ? bodyPartTables(all)
-          : {};
+      kind === "all"
+        ? mergeTables(S.food ? foodTables(all) : {}, S.body ? bodyPartTables(all) : {})
+        : kind === "food" && S.food
+          ? foodTables(all)
+          : kind === "body" && S.body
+            ? bodyPartTables(all)
+            : {};
+    if (kind === "all" && !list.length && !Object.keys(food).length) return toast("Es gibt nichts Neues zu senden.", true);
     if (kind === "food" && !Object.keys(food).length) return toast("Keine Ernährungseinträge zum Senden.", true);
     if (kind === "body" && !Object.keys(food).length) return toast("Keine Körperwerte, Schlaf-, Regenerations-, To-do-, Training-, Health- oder Superhuman-Einträge zum Senden.", true);
     if (kind === "training" && !list.length) return toast("Keine Trainings zum Senden.", true);
     // Gyms, auf die die Trainings verweisen, gehen mit (der PC braucht sie für die Zuordnung, 1.65.0)
-    if (kind === "training") food.gym = GD.gymRowsFor(S.catalog, S.gyms, list.map((w) => w.gymId));
+    if (withTraining && list.length) food.gym = [...(food.gym ?? []), ...GD.gymRowsFor(S.catalog, S.gyms, list.map((w) => w.gymId))];
     doc = C.buildReturnFile(S.catalog, S.localExercises, list, new Date(), food);
+    if (kind === "all") doc.tables = C.dedupeTables(doc.tables);
   } catch (e) {
     return toast(e.message, true);
   }
   const name = C.returnFileName(new Date(), kind);
   const blob = new Blob([JSON.stringify(doc)], { type: "application/json" });
   const file = new File([blob], name, { type: "application/json" });
-  const arg = kind === "training" ? `training|${list.map((w) => w.id).join(",")}` : kind;
+  const arg = kind === "training" ? `training|${list.map((w) => w.id).join(",")}` : kind === "all" ? `sent-all|${list.map((w) => w.id).join(",")}` : kind;
   const result = document.getElementById("send-result");
   result.innerHTML = "";
   let shared = false;

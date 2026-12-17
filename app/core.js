@@ -11,7 +11,7 @@ import { appDay } from "./appday.js";
 
 export const FORMAT_NAME = "performance-os-export";
 export const FORMAT_VERSION = 2;
-export const MOBILE_VERSION = "1.341.0";
+export const MOBILE_VERSION = "1.342.0";
 
 // ------------------------------------------------------------------ IDs und Zeit
 
@@ -1250,8 +1250,29 @@ export function buildReturnFile(catalog, localExercises, workouts, now = new Dat
  * Ernährung „JSP OS Lebensmittel 2026-11-12 1810.json“.
  */
 export function returnFileName(now = new Date(), kind = "training") {
-  const label = kind === "food" ? "Lebensmittel" : kind === "body" ? "Körperwerte" : "Smartphone-Training";
+  // 1.342.0: eine Datei mit allem („Handy-Daten“); die getrennten Namen bleiben für alte Abläufe
+  const label = kind === "all" ? "Handy-Daten" : kind === "food" ? "Lebensmittel" : kind === "body" ? "Körperwerte" : "Smartphone-Training";
   return `JSP OS ${label} ${localDate(now)} ${localTime(now).replace(":", "")}.json`;
+}
+
+/**
+ * Zeilen gleicher Tabelle und gleicher ID zusammenführen (1.342.0, eine Datei mit allem): Ein Eintrag
+ * kann aus mehreren Teilen kommen (z. B. ein Plan aus den Trainings und aus den Änderungen am Handy);
+ * der spätere Teil gewinnt, Felder werden ergänzt. `settings` hat als Schlüssel `key`.
+ */
+export function dedupeTables(tables) {
+  const out = {};
+  for (const [name, rows] of Object.entries(tables)) {
+    const byKey = new Map();
+    const loose = [];
+    for (const r of rows) {
+      const k = name === "settings" ? r.key : r.id;
+      if (k === undefined || k === null) loose.push(r);
+      else byKey.set(k, { ...(byKey.get(k) ?? {}), ...r });
+    }
+    out[name] = [...byKey.values(), ...loose];
+  }
+  return out;
 }
 
 /** Beim Laden neuer Daten: Handy-Übungen behalten, die noch von offenen Trainings gebraucht werden. */

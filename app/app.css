@@ -5638,3 +5638,13 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .btm-startedit { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; }
 .btm-more { margin-top: 10px; }
 @media (max-width: 480px) { .btm-tile__label { display: none; } }
+
+/* Mikrobiom: So holst du mehr Punkte (1.342.0, wie PC 1.0.404) */
+.gut-steps__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gut-steps__list > li { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.gut-steps__list > li:last-child { border-bottom: 0; }
+.gut-steps__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; cursor: pointer; }
+.gut-steps__label { font-weight: 600; overflow-wrap: anywhere; }
+.gut-steps__gain { flex: none; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--ok) 16%, var(--surface)); color: var(--ok); font-size: 13px; font-variant-numeric: tabular-nums; }
+.gut-steps__status { margin: 4px 0 0; }
+.gut-steps__todo { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }

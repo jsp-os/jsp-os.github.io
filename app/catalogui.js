@@ -67,7 +67,7 @@ export function catalogCard() {
     </div>`;
   return `<section class="card">
     <h3>Lebensmittel- und Supplementdatenbank</h3>
-    <p class="muted small card-info">Alle Lebensmittel bzw. Supplements als Datei – im gleichen Format wie am PC (Nutrition → Datenbanken). Beim Import kommen neue Einträge dazu; vorhandene lassen sich wie am PC mit den Werten der Datei überschreiben. Alles geht mit „Lebensmittel senden“ an den PC.</p>
+    <p class="muted small card-info">Alle Lebensmittel bzw. Supplements als Datei – im gleichen Format wie am PC (Nutrition → Datenbanken). Beim Import kommen neue Einträge dazu; vorhandene lassen sich wie am PC mit den Werten der Datei überschreiben. Alles geht mit „Alles senden“ an den PC.</p>
     ${block("foods")}
     ${block("supplements")}
   </section>`;
