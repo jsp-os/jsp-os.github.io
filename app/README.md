@@ -4440,3 +4440,10 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 
 - Training beenden aus einem Plan: nur diese Einheit · alles in den Trainingstag · alles übernehmen und übertragen (`training.js` → `adoptWorkoutSpread`, `spreadValues`).
 - Import/Export: „↕ Reihenfolge ändern“ öffnet die Anordnung der Zeilen (`transferview.js`, `layout-edit`).
+
+## Version 1.346.0 (17.12.2026): Challenge hakt selbst ab, MET-Minuten, Quick Fill Stuhlgang und Blähungen (wie PC 1.0.408)
+
+- 21-Tage-Challenge: Test, 30 Minuten Bodensitzen (NEAT) und Mobilisation werden selbst abgehakt (`protocolsview.js` → `autoChecked`); „Sitzzeit eintragen“ füllt die Tätigkeit „Bodensitzen, Positionen wechseln“ (MET 1,8) unter NEAT vor.
+- Cardio-Block: Feld „MET-min“ (`cardiofields.js`, Spalte `device_met_min`); Kalorien daraus, wenn weder Leistung, Tempo noch Puls da sind (`pcdb.js` → `blockEnergy`); Cardio-Liste zeigt MET-min.
+- Wochenziel „Ausdauer“ in MET-Minuten (600, Stufe 1200) mit Haken „Kraft an 2 Tagen“; Settings → Wochenziele: Minuten moderat × 4.
+- Quick Fill: „Stuhlgang (Bristol-Typ)“ und „Blähungen“ direkt auswählen, gespeichert im Verdauungstagebuch (`extras.js`).

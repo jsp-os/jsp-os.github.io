@@ -769,6 +769,8 @@ export function blockEnergy(kind, set, sessionRpe, person) {
     const met = keytel(person.sex, set.hr_avg, kg, person.age) / (kg / 60);
     if (met > 1) return fromMet("heartRate", met, min);
   }
+  // MET-Minuten laut Gerät (1.346.0, wie PC 1.0.408)
+  if (set.device_met_min > 0) return fromMet("deviceMet", set.device_met_min / min, min);
   if (distance !== null) {
     if (kind === "cycle") return fromMet("speed", cycleSpeedMet((distance / min) * 0.06), min);
     if (kind === "swim") return fromMet("speed", swimSpeedMet(distance / min), min);

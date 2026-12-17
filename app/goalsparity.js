@@ -287,7 +287,7 @@ export function weekGoalsCard(db) {
     <p class="muted small card-info">Alle Ziele der Karte „Wochenziele“ in der Overview (Woche ab Montag). Leer lassen = Ziel aus deinem aktuellen Trainingsplan bzw. ${Db.DEFAULT_WEEK_TRAININGS} Einheiten, für Cardio der WHO-Richtwert von ${Db.CARDIO_WEEK_MINUTES} Minuten moderater Ausdauer je Woche, für Protein jeder Tag der Woche und für Schlaf das Schlafziel aus den Tageszielen.</p>
     <div class="srows">
       ${row("trainings", "protein", "Einheiten je Woche", "Einheiten", `aus Plan bzw. ${Db.DEFAULT_WEEK_TRAININGS}`, field("trainings", "Einheiten je Woche", `Plan bzw. ${Db.DEFAULT_WEEK_TRAININGS}`))}
-      ${row("cardioMin", "heart", "Cardio je Woche", "min", `${Db.CARDIO_WEEK_MINUTES} min (WHO)`, field("cardioMin", "Cardio je Woche", String(Db.CARDIO_WEEK_MINUTES), "numeric", "min"))}
+      ${row("cardioMin", "heart", "Ausdauer: Minuten moderat je Woche", "min (× 4 = MET-min)", `${Db.CARDIO_WEEK_MINUTES} min = 600 MET-min (WHO)`, field("cardioMin", "Ausdauer: Minuten moderat je Woche (Ziel in MET-min = Minuten × 4)", String(Db.CARDIO_WEEK_MINUTES), "numeric", "min"))}
       ${row("proteinDays", "flame", "Protein-Tage je Woche", "Tage", "jeder Tag", field("proteinDays", "Protein-Tage je Woche", "jeder Tag"))}
       ${row("sleepHours", "moon", "Schlaf: Ø je Nacht", "h", "aus Tageszielen", field("sleepHours", "Schlaf: Ø je Nacht", "aus Tageszielen", "decimal", "h"))}
     </div>

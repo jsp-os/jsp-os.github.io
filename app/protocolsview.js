@@ -12,7 +12,9 @@ import { SECTIONS } from "./nav.js";
 import { bodyOpenEntry } from "./body.js";
 import { openCard } from "./overview.js";
 import * as MG from "./mobguide.js";
+import { neatActDrafts, neatActListed } from "./training.js";
 import { buildDb, today } from "./diary.js";
+import * as TR from "./trainingdata.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
 
@@ -85,6 +87,48 @@ function beforeAfterHtml(start) {
     .join("")}</ul><p class="muted small">Erster Wert ab dem Start gegen den letzten. Bei Sitzstunden, Einbeinstand und Socke und Schuh ist weniger besser; bei zwei Seiten zählt die schlechtere.</p></div>`;
 }
 
+/**
+ * Selbst abhaken (1.346.0, wie PC 1.0.408): Test eingetragen, Bodensitzen ab 30 min, Mobilisation.
+ * Gibt den ergänzten Zustand zurück oder `null`.
+ */
+function autoChecked(s) {
+  const L = C();
+  if (!s || s.pausedAt) return null;
+  const db = buildDb();
+  const t = today();
+  const last = Math.min(L.CHALLENGE_DAYS, L.currentDay({ start: s.start, pausedAt: null, done: {} }, t));
+  const exById = new Map([...(X.S.catalog?.exercises ?? []), ...(X.S.localExercises ?? [])].map((e) => [e.id, e]));
+  const isMob = (id) => {
+    const e = exById.get(id);
+    return e && (e.category === "mobility" || e.discipline === "Mobility");
+  };
+  let next = s;
+  let changed = false;
+  for (let n = 1; n <= last; n++) {
+    const d = L.challengeDay(n);
+    if (!d) continue;
+    const date = L.dateOfDay(next, n);
+    const metric = L.TEST_TARGET[d.test ?? ""]?.metric;
+    let acts = [];
+    try {
+      acts = TR.neatActivitiesOf(X.S.catalogRaw, X.S.train, date);
+    } catch {
+      acts = [];
+    }
+    const ev = {
+      testEntered: Boolean(metric && (db.bodyByMetric?.get(metric) ?? []).some((r) => r.date === date && typeof r.value === "number")),
+      floorSitMinutes: acts.filter((a) => L.isFloorSitting(a.label ?? "")).reduce((sum, a) => sum + (Number(a.minutes) || 0), 0),
+      mobility: (X.S.workouts ?? []).some((w) => w.date === date && (w.exercises ?? []).some((we) => isMob(we.exerciseId) && (we.sets ?? []).some((x) => x.isDone))),
+    };
+    const merged = L.mergeAutoDone(next, n, L.autoDoneItems(d, ev));
+    if (merged) {
+      next = merged;
+      changed = true;
+    }
+  }
+  return changed ? next : null;
+}
+
 /** Aufgeklappte Mobilisation (1.344.0, wie PC 1.0.406): Anleitung direkt in der Challenge */
 function mobGuideHtml() {
   const m = X.S.btmMob ? D.mobilityGuide.mobilisationFor(X.S.btmMob) : null;
@@ -95,7 +139,7 @@ function mobGuideHtml() {
 /** Link einer Challenge-Zeile (wie PC: Test → Feld im Erfassen, sonst Bereich und Reiter). */
 function linkBtn(l) {
   const tab = l.metric ? `entry:${l.metric}` : l.tab;
-  return `<button class="linkbtn btm-go" data-act="btm-link" data-arg="${esc(l.section)}"${tab ? ` data-tab="${esc(tab)}"` : ""}>${esc(l.label)} →</button>`;
+  return `<button class="linkbtn btm-go" data-act="btm-link" data-arg="${esc(l.section)}"${tab ? ` data-tab="${esc(tab)}"` : ""}${l.activity ? ` data-activity="${esc(l.activity)}"` : ""}>${esc(l.label)} →</button>`;
 }
 
 /** Erklärung und Link je Punkt (1.344.0, wie PC 1.0.406 `itemHelp`) */
@@ -109,6 +153,11 @@ function helpHtml(d, text) {
 
 /** 21-Tage-Built-to-Move-Challenge (1.341.0, wie PC 1.0.403, Entwurf A „Kalender-Raster“). */
 function challengeHtml(state) {
+  const auto = autoChecked(state.challenge);
+  if (auto) {
+    state = { ...state, challenge: auto };
+    void writeState(state);
+  }
   const L = C();
   const ch = L.BTM_CHALLENGE;
   const s = state.challenge;
@@ -284,6 +333,16 @@ export const protocolsActions = {
     const { arg, tab } = el.dataset;
     if (arg === "body" && tab?.startsWith("entry")) return bodyOpenEntry(tab.split(":")[1] ?? null);
     if (arg === "training" && tab) X.S.trainTab = tab;
+    // NEAT-Tätigkeit vorausfüllen (1.346.0, z. B. Bodensitzen)
+    if (el.dataset.activity) {
+      const date = today();
+      X.S.trainNeatDate = null;
+      const items = neatActDrafts(date).map((a) => ({ ...a }));
+      const listed = neatActListed(date);
+      items[listed] = D.neatActivities.withActivityLabel(items[listed] ?? D.neatActivities.emptyActivityDraft(), el.dataset.activity);
+      X.S.trainNeatActs = { date, items, listed };
+      setTimeout(() => document.getElementById("neat-acts")?.scrollIntoView({ block: "start" }), 120);
+    }
     X.S.pageView = "entry";
     const sec = SECTIONS.find((x) => x.id === arg);
     return X.go(sec?.view ?? "home");

@@ -3489,7 +3489,8 @@ var CARDIO_FIELD_INFO = {
   hrAvg: "\xD8 Puls in Schl\xE4gen je Minute (z. B. von der Uhr). Ab 90/min f\xFCr die Kalorien nutzbar.",
   hrMax: "H\xF6chster Puls im Block.",
   deviceKcal: "kcal brutto: der Gesamtverbrauch im Block laut Ger\xE4t oder Uhr, also inklusive Grundumsatz (was du auch in Ruhe verbraucht h\xE4ttest). Meist der gro\xDFe Wert auf dem Display, z. B. \u201EKalorien\u201C oder \u201EGesamt-kcal\u201C. Nur zum Vergleich \u2013 die App rechnet selbst.",
-  deviceKcalNet: "kcal netto: nur der Mehrverbrauch durch die Bewegung, ohne Grundumsatz. Steht oft als \u201Eaktive kcal\u201C, \u201EAktivkalorien\u201C oder \u201ENetto\u201C auf Ger\xE4t bzw. Uhr. Liegt immer unter brutto. Nur zum Vergleich \u2013 die App z\xE4hlt ebenfalls nur den Mehrverbrauch."
+  deviceKcalNet: "kcal netto: nur der Mehrverbrauch durch die Bewegung, ohne Grundumsatz. Steht oft als \u201Eaktive kcal\u201C, \u201EAktivkalorien\u201C oder \u201ENetto\u201C auf Ger\xE4t bzw. Uhr. Liegt immer unter brutto. Nur zum Vergleich \u2013 die App z\xE4hlt ebenfalls nur den Mehrverbrauch.",
+  deviceMetMin: "MET-Minuten laut Ger\xE4t (z. B. Technogym \u201EMET-min\u201C): Intensit\xE4t in MET \xD7 Minuten. Ohne Leistung, Tempo oder Puls rechnet die App die Kalorien daraus (MET = MET-min \xF7 Minuten), und f\xFCr das Wochenziel \u201EAusdauer\u201C z\xE4hlt der Ger\xE4tewert vor der Sch\xE4tzung (WHO: 600 MET-min je Woche)."
 };
 function formatDuration2(seconds2) {
   if (seconds2 === null || seconds2 === void 0 || !Number.isFinite(seconds2)) return "";
@@ -3542,11 +3543,13 @@ function cardioMethodLabel(method) {
       return "aus dem Puls";
     case "speed":
       return "aus der Geschwindigkeit";
+    case "deviceMet":
+      return "aus den MET-Minuten des Ger\xE4ts";
     default:
       return "aus Art und Anstrengung";
   }
 }
-var CARDIO_KCAL_INFO = "Kalorien je Block mit der genauesten Methode, f\xFCr die Werte da sind: 1. Leistung in Watt (Rudern/SkiErg auch aus Strecke und Dauer), 2. bei Laufen/Gehen Tempo und Steigung, 3. \xD8 Puls (mit Geschlecht und Alter aus dem Profil), 4. Geschwindigkeit (Rad, Schwimmen), 5. Art und Anstrengung (RPE). Gez\xE4hlt wird nur der Mehrverbrauch \xFCber Ruhe \u2013 der Grundbedarf steckt schon im Tagesbedarf.";
+var CARDIO_KCAL_INFO = "Kalorien je Block mit der genauesten Methode, f\xFCr die Werte da sind: 1. Leistung in Watt (Rudern/SkiErg auch aus Strecke und Dauer), 2. bei Laufen/Gehen Tempo und Steigung, 3. \xD8 Puls (mit Geschlecht und Alter aus dem Profil), 4. MET-Minuten laut Ger\xE4t, 5. Geschwindigkeit (Rad, Schwimmen), 6. Art und Anstrengung (RPE). Gez\xE4hlt wird nur der Mehrverbrauch \xFCber Ruhe \u2013 der Grundbedarf steckt schon im Tagesbedarf.";
 var MACHINE_KIND_WORDS = [
   ["row", ["ruder", "rowing", "rower", "skillrow", " row"]],
   ["ski", ["skierg", "ski-erg", "ski erg", "langlauf"]],
@@ -3606,7 +3609,8 @@ var SET_LIMITS = {
   hrAvg: { min: 1, max: 220, unit: "bpm" },
   hrMax: { min: 1, max: 220, unit: "bpm" },
   deviceKcal: { min: 1, max: 2e4, unit: "kcal" },
-  deviceKcalNet: { min: 1, max: 2e4, unit: "kcal" }
+  deviceKcalNet: { min: 1, max: 2e4, unit: "kcal" },
+  deviceMetMin: { min: 1, max: 1e4, unit: "MET-min" }
 };
 var EXERTION_LIMIT = { min: 1, max: 10 };
 var num3 = (v) => formatNumber(v, Number.isInteger(v) ? 0 : v * 10 === Math.round(v * 10) ? 1 : 2);
@@ -3637,6 +3641,7 @@ function emptyCardioDraft() {
     level: "",
     deviceKcal: "",
     deviceKcalNet: "",
+    deviceMetMin: "",
     powerMaxW: "",
     cadenceMax: ""
   };
@@ -3652,6 +3657,7 @@ function cardioToDraft(s) {
     level: numberToInput(s.level ?? null, 1),
     deviceKcal: numberToInput(s.deviceKcal ?? null, 0),
     deviceKcalNet: numberToInput(s.deviceKcalNet ?? null, 0),
+    deviceMetMin: numberToInput(s.deviceMetMin ?? null, 1),
     powerMaxW: numberToInput(s.powerMaxW ?? null, 1),
     cadenceMax: numberToInput(s.cadenceMax ?? null, 0)
   };
@@ -3735,6 +3741,7 @@ function copySet(previous) {
       hrMax: "",
       deviceKcal: "",
       deviceKcalNet: "",
+      deviceMetMin: "",
       powerMaxW: "",
       cadenceMax: ""
     }
@@ -3937,6 +3944,7 @@ function parseCardio(p, f, c) {
     level: lim("level", p.decimal(f("level"), c.level)),
     deviceKcal: lim("deviceKcal", p.integer(f("deviceKcal"), c.deviceKcal)),
     deviceKcalNet: lim("deviceKcalNet", p.integer(f("deviceKcalNet"), c.deviceKcalNet)),
+    deviceMetMin: lim("deviceMetMin", p.decimal(f("deviceMetMin"), c.deviceMetMin)),
     powerMaxW: lim("powerMaxW", p.decimal(f("powerMaxW"), c.powerMaxW)),
     cadenceMax: lim("cadenceMax", p.integer(f("cadenceMax"), c.cadenceMax))
   };
@@ -17503,16 +17511,22 @@ __export(dashboard_exports, {
   MIN_EXTRA_DAYS: () => MIN_EXTRA_DAYS,
   MIN_OPEN_PROTEIN: () => MIN_OPEN_PROTEIN,
   MIN_REGULARITY_NIGHTS: () => MIN_REGULARITY_NIGHTS,
+  MODERATE_MET_VALUE: () => MODERATE_MET_VALUE,
   NO_WEEK_GOALS: () => NO_WEEK_GOALS,
   RECENT_VITAL_DAYS: () => RECENT_VITAL_DAYS,
   REMINDER_RULES: () => REMINDER_RULES,
+  VIGOROUS_MET_VALUE: () => VIGOROUS_MET_VALUE,
   WEEK_CARDIO_MAX_MIN: () => WEEK_CARDIO_MAX_MIN,
   WEEK_GOALS_KEY: () => WEEK_GOALS_KEY,
+  WEEK_MET_MINUTES: () => WEEK_MET_MINUTES,
+  WEEK_MET_MINUTES_HIGH: () => WEEK_MET_MINUTES_HIGH,
   WEEK_PROTEIN_DAYS_MAX: () => WEEK_PROTEIN_DAYS_MAX,
   WEEK_SLEEP_MAX_MIN: () => WEEK_SLEEP_MAX_MIN,
   WEEK_SLEEP_MIN_MIN: () => WEEK_SLEEP_MIN_MIN,
+  WEEK_STRENGTH_DAYS: () => WEEK_STRENGTH_DAYS,
   WEEK_TRAININGS_MAX: () => WEEK_TRAININGS_MAX,
   dueReminders: () => dueReminders,
+  enduranceGoal: () => enduranceGoal,
   exerciseProgress: () => exerciseProgress,
   extrasCheck: () => extrasCheck,
   gripFactor: () => gripFactor,
@@ -17527,6 +17541,7 @@ __export(dashboard_exports, {
   streakOf: () => streakOf,
   streaks: () => streaks,
   weekGoalsFromInput: () => weekGoalsFromInput,
+  weekMetMinutes: () => weekMetMinutes,
   weeklyGoals: () => weeklyGoals
 });
 var BASELINE_DAYS = 28;
@@ -17657,6 +17672,56 @@ function readiness(data, today, sleepGoalMin, grip = []) {
   return { level, headline: HEADLINES[level], factors, missing };
 }
 var CARDIO_WEEK_MINUTES = 150;
+var WEEK_MET_MINUTES = 600;
+var WEEK_MET_MINUTES_HIGH = 1200;
+var MODERATE_MET_VALUE = 4;
+var VIGOROUS_MET_VALUE = 8;
+var WEEK_STRENGTH_DAYS = 2;
+function weekMetMinutes(sessions2) {
+  let total = 0;
+  let device = 0;
+  let estimated = false;
+  for (const s of sessions2) {
+    if (s.metMinutes !== null && s.metMinutes !== void 0) {
+      total += s.metMinutes;
+      device += s.metMinutesDevice ?? 0;
+    } else if (s.durationSeconds > 0) {
+      total += s.durationSeconds / 60 * MODERATE_MET_VALUE;
+      estimated = true;
+    }
+  }
+  return { total, device, estimated };
+}
+function enduranceGoal(week, ownMinutes, strengthDays) {
+  const { total, device } = weekMetMinutes(week);
+  const reached = Math.round(total);
+  const target = ownMinutes !== null ? ownMinutes * MODERATE_MET_VALUE : WEEK_MET_MINUTES;
+  const rest = Math.max(0, target - reached);
+  const parts2 = [];
+  if (rest > 0) {
+    parts2.push(
+      `noch etwa ${Math.ceil(rest / MODERATE_MET_VALUE)} min moderat oder ${Math.ceil(rest / VIGOROUS_MET_VALUE)} min intensiv`
+    );
+  } else if (reached >= WEEK_MET_MINUTES_HIGH) {
+    parts2.push(`Stufe 2 erreicht (${WEEK_MET_MINUTES_HIGH} MET-min)`);
+  } else {
+    parts2.push(`Ziel erreicht \xB7 Stufe 2: ${WEEK_MET_MINUTES_HIGH} MET-min`);
+  }
+  parts2.push(
+    strengthDays >= WEEK_STRENGTH_DAYS ? `\u2713 Kraft an ${WEEK_STRENGTH_DAYS} Tagen` : `Kraft: ${strengthDays} von ${WEEK_STRENGTH_DAYS} Tagen`
+  );
+  if (device > 0) parts2.push(`${Math.round(device)} MET-min laut Ger\xE4t`);
+  parts2.push(
+    ownMinutes !== null ? `Eigenes Ziel: ${ownMinutes} min moderat = ${target} MET-min je Woche` : `WHO: ${WEEK_MET_MINUTES} MET-min \u2248 ${CARDIO_WEEK_MINUTES} min moderat oder ${CARDIO_WEEK_MINUTES / 2} min intensiv`
+  );
+  return {
+    key: "cardio",
+    label: "Ausdauer",
+    share: Math.min(1, reached / target),
+    value: `${reached} von ${target} MET-min`,
+    note: parts2.join(" \xB7 ")
+  };
+}
 var DEFAULT_WEEK_TRAININGS = 3;
 var WEEK_GOALS_KEY = "ui.week_goals";
 var WEEK_TRAININGS_MAX = 14;
@@ -17746,6 +17811,14 @@ function weeklyGoals(input) {
   const done = new Set(
     data.workouts.filter((w) => w.status === "done" && inWeek2(w.date)).map((w) => w.id)
   ).size;
+  const cardioBlocks2 = /* @__PURE__ */ new Map();
+  for (const c of input.cardio)
+    cardioBlocks2.set(c.workoutId, (cardioBlocks2.get(c.workoutId) ?? 0) + c.blocks);
+  const strengthDays = new Set(
+    data.workouts.filter(
+      (w) => w.status === "done" && inWeek2(w.date) && ((w.volumeKg ?? 0) > 0 || (w.setCount ?? 0) - (w.mobilitySets ?? 0) - (cardioBlocks2.get(w.id) ?? 0) > 0)
+    ).map((w) => w.date)
+  ).size;
   out.push({
     key: "trainings",
     label: "Einheiten",
@@ -17753,17 +17826,13 @@ function weeklyGoals(input) {
     value: `${done} von ${target}`,
     note: own.trainings !== null ? `Eigenes Ziel: ${target} ${target === 1 ? "Einheit" : "Einheiten"} je Woche` : fromPlan ? `Ziel: ${target} Tage deines Plans \u201E${input.planName ?? ""}\u201C` : `Ziel: ${target} Einheiten (ohne Plan)`
   });
-  const minutes5 = Math.round(
-    input.cardio.filter((s) => inWeek2(s.date)).reduce((a2, s) => a2 + s.durationSeconds, 0) / 60
+  out.push(
+    enduranceGoal(
+      input.cardio.filter((s) => inWeek2(s.date)),
+      own.cardioMin,
+      strengthDays
+    )
   );
-  const cardioTarget = own.cardioMin ?? CARDIO_WEEK_MINUTES;
-  out.push({
-    key: "cardio",
-    label: "Cardio",
-    share: Math.min(1, minutes5 / cardioTarget),
-    value: `${minutes5} von ${cardioTarget} min`,
-    note: own.cardioMin !== null ? `Eigenes Ziel: ${cardioTarget} min je Woche (WHO: mindestens ${CARDIO_WEEK_MINUTES} min)` : `WHO-Empfehlung: mindestens ${CARDIO_WEEK_MINUTES} Minuten je Woche`
-  });
   const targetOf = proteinTargetsFor(
     data.goal,
     input.weightKg,
@@ -19005,6 +19074,23 @@ var MET_ACTIVITIES = [
     steps: false,
     group: "Ruhige Freizeit",
     synonyms: ["liegen", "nickerchen", "mittagsschlaf", "doesen", "nap", "lying down", "resting"]
+  },
+  {
+    // 1.0.408 (21-Tage-Challenge „Sitze heute auf dem Boden“): Schätzung zwischen ruhigem Sitzen
+    // (1,3) und leichtem Dehnen (2,3) – Positionswechsel und Aufstehen vom Boden
+    label: "Bodensitzen, Positionen wechseln",
+    met: 1.8,
+    steps: false,
+    group: "Ruhige Freizeit",
+    synonyms: [
+      "bodensitzen",
+      "am boden sitzen",
+      "auf dem boden sitzen",
+      "boden sitzen",
+      "sitzen am boden",
+      "floor sitting",
+      "sitting on the floor"
+    ]
   },
   {
     label: "Sitzen, lesen, fernsehen",
@@ -28989,8 +29075,10 @@ __export(btmChallenge_exports, {
   BTM_CHALLENGE: () => BTM_CHALLENGE,
   CHALLENGE_DAYS: () => CHALLENGE_DAYS,
   CHALLENGE_TODO_TITLE: () => CHALLENGE_TODO_TITLE,
+  FLOOR_SIT_MIN: () => FLOOR_SIT_MIN,
   MOBILISATION_ITEM: () => MOBILISATION_ITEM,
   TEST_TARGET: () => TEST_TARGET,
+  autoDoneItems: () => autoDoneItems,
   challengeBeforeAfter: () => challengeBeforeAfter,
   challengeDay: () => challengeDay,
   challengeTodo: () => challengeTodo,
@@ -29002,7 +29090,9 @@ __export(btmChallenge_exports, {
   dayProgress: () => dayProgress,
   daysBetween: () => daysBetween5,
   isFinished: () => isFinished,
+  isFloorSitting: () => isFloorSitting,
   itemHelp: () => itemHelp,
+  mergeAutoDone: () => mergeAutoDone,
   parseChallengeState: () => parseChallengeState,
   pauseChallenge: () => pauseChallenge,
   resumeChallenge: () => resumeChallenge,
@@ -29873,6 +29963,13 @@ var TEST_TARGET = {
 var HELP = [
   {
     re: /auf dem Boden/,
+    link: {
+      section: "training",
+      tab: "neat",
+      anchor: "neat-act-new",
+      activity: "Bodensitzen, Positionen wechseln",
+      label: "Sitzzeit eintragen"
+    },
     info: "Wechsle zwischen Schneidersitz, Langsitz, 90/90 und Knien \u2013 etwa beim Lesen, Fernsehen oder Telefonieren. Die Minuten z\xE4hlen zusammen; jede Position, die dich fordert, z\xE4hlt."
   },
   {
@@ -29935,6 +30032,27 @@ function itemHelp(d, text3) {
   }
   const h = HELP.find((x) => x.re.test(text3));
   return { info: h?.info ?? null, link: h?.link ?? null, exercise: h?.exercise ?? null };
+}
+var FLOOR_SIT_MIN = 30;
+var isFloorSitting = (label) => /boden\s*sitz|bodensitz|floor sitting/i.test(label);
+function autoDoneItems(d, ev) {
+  const out = [];
+  dayItems(d).forEach((text3, i) => {
+    if (text3.startsWith("Test:") && ev.testEntered && TEST_TARGET[d.test ?? ""]?.metric)
+      out.push(i);
+    else if (/auf dem Boden/.test(text3) && ev.floorSitMinutes >= FLOOR_SIT_MIN) out.push(i);
+    else if (text3 === MOBILISATION_ITEM && ev.mobility) out.push(i);
+  });
+  return out;
+}
+function mergeAutoDone(s, day2, items) {
+  const have = new Set(s.done[String(day2)] ?? []);
+  const add = items.filter((i) => !have.has(i));
+  if (!add.length) return null;
+  return {
+    ...s,
+    done: { ...s.done, [String(day2)]: [...have, ...add].sort((a2, b) => a2 - b) }
+  };
 }
 function dayItems(d) {
   const items = [];
@@ -34420,6 +34538,7 @@ function checkPlanDay(day2, defaults = () => []) {
         level: s.level ?? null,
         deviceKcal: s.deviceKcal ?? null,
         deviceKcalNet: s.deviceKcalNet ?? null,
+        deviceMetMin: s.deviceMetMin ?? null,
         powerMaxW: s.powerMaxW ?? null,
         cadenceMax: s.cadenceMax ?? null
       }));
@@ -38163,9 +38282,12 @@ __export(quickFillDay_exports, {
   fillNoticeKey: () => fillNoticeKey,
   fillNotices: () => fillNotices,
   fillSlotsUpTo: () => fillSlotsUpTo,
+  gutFillInput: () => gutFillInput,
+  gutLastDays: () => gutLastDays,
   inQuiet: () => inQuiet,
   missingDayValues: () => missingDayValues,
   parseDayRules: () => parseDayRules,
+  parseGutChoice: () => parseGutChoice,
   slotTime: () => slotTime,
   snoozeTime: () => snoozeTime,
   storeDayRules: () => storeDayRules
@@ -38194,8 +38316,15 @@ var DAY_FILL_VALUES = [
   },
   {
     key: "gut",
-    label: "Darm (Bristol-Typ)",
-    note: "Eintrag im Verdauungstagebuch",
+    label: "Stuhlgang (Bristol-Typ)",
+    note: "direkt in Quick Fill w\xE4hlen, gespeichert im Verdauungstagebuch",
+    rhythm: "daily",
+    time: EVENING_FILL_TIME
+  },
+  {
+    key: "bloating",
+    label: "Bl\xE4hungen",
+    note: "St\xE4rke heute, auch ohne Stuhlgang \u2013 gespeichert im Verdauungstagebuch",
     rhythm: "daily",
     time: EVENING_FILL_TIME
   },
@@ -38322,6 +38451,39 @@ function fillSlotsUpTo(items, now, quiet) {
 function snoozeTime(now, minutesLater = 60) {
   const m = Math.min(minutes2(now) + minutesLater, 23 * 60 + 59);
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+function gutLastDays(entries, today) {
+  let gut = null;
+  let bloating = null;
+  for (const e of entries) {
+    if (e.kind !== "digestion" || e.date > today) continue;
+    if (e.bristol !== null && (gut === null || e.date > gut)) gut = e.date;
+    if (e.bloating !== null && (bloating === null || e.date > bloating)) bloating = e.date;
+  }
+  return { gut, bloating };
+}
+function parseGutChoice(text3, max, min2 = 0) {
+  const t = (text3 ?? "").trim();
+  if (t === "") return null;
+  const n3 = Number(t);
+  return Number.isInteger(n3) && n3 >= min2 && n3 <= max ? n3 : Number.NaN;
+}
+function gutFillInput(input) {
+  if (input.bristol === null && input.bloating === null) return null;
+  return {
+    id: null,
+    date: input.date,
+    time: input.time,
+    kind: "digestion",
+    bristol: input.bristol,
+    bloating: input.bloating,
+    pain: false,
+    urgency: false,
+    incomplete: false,
+    antibiotics: false,
+    lab: null,
+    notes: null
+  };
 }
 
 // src/domain/goalAdvice.ts
@@ -58538,7 +58700,7 @@ var APP_FAQ = [
     area: "Insights & Ziele",
     device: "beide",
     question: "Was sind Wochenziele und Hauptziele?",
-    answer: "Wochenziele (Settings \u2192 Wochenziele) z\xE4hlen z. B. Einheiten, Cardio-Minuten, Protein-Tage oder Schlaf pro Woche. Hauptziele (Settings \u2192 Hauptziele) wie Fettabbau oder Muskelaufbau steuern die Empfehlungen in Insights \u2013 nur mit deiner Einwilligung.",
+    answer: "Wochenziele (Settings \u2192 Wochenziele) z\xE4hlen z. B. Einheiten, Ausdauer in MET-Minuten (WHO: 600 MET-min \u2248 150 min moderat, MET-min laut Ger\xE4t gehen vor der Sch\xE4tzung; dazu der Haken \u201EKraft an 2 Tagen\u201C), Protein-Tage oder Schlaf pro Woche. Hauptziele (Settings \u2192 Hauptziele) wie Fettabbau oder Muskelaufbau steuern die Empfehlungen in Insights \u2013 nur mit deiner Einwilligung.",
     keywords: ["wochenziel", "hauptziel", "empfehlung", "fettabbau", "muskelaufbau"]
   },
   {
@@ -68786,6 +68948,7 @@ function basisOf(methods) {
   if (methods?.includes("power")) return "Leistung";
   if (methods?.includes("heartRate")) return "Puls";
   if (methods?.some((m) => m === "pace" || m === "speed" || m === "distance")) return "Tempo";
+  if (methods?.includes("deviceMet")) return "MET laut Ger\xE4t";
   return "MET der Art";
 }
 function stepEquivalents(blocks, weightKg) {

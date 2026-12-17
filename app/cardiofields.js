@@ -1,7 +1,7 @@
 // Jumyō Stark Prinzip Mobil – Felder eines Cardio-Blocks wie am PC (1.253.0, Wunsch des Nutzers vom 07.12.2026:
 // „Die Eingabemaske ist auf dem Handy stark reduziert. Hier sollen die gleichen Felder einzutragen
 // sein“). Reihenfolge und Beschriftung wie `CardioSets.tsx`: Felder der Cardio-Art (ohne Strecke, die
-// steht neben den Minuten), dann Ø Puls, Max. Puls, kcal brutto und kcal netto.
+// steht neben den Minuten), dann Ø Puls, Max. Puls, kcal brutto, kcal netto und MET-min (1.346.0).
 // Gespeichert werden die Werte in den Spalten von `workout_set` (im Satz unter `extra`), so gehen sie
 // unverändert an den PC und zählen in der Körperkarte.
 
@@ -18,6 +18,7 @@ export const CARDIO_COLUMNS = {
   hrMax: "hr_max",
   deviceKcal: "device_kcal",
   deviceKcalNet: "device_kcal_net",
+  deviceMetMin: "device_met_min",
 };
 
 /** Ganzzahlige Felder (Tastatur ohne Komma) */
@@ -35,6 +36,7 @@ export function cardioExtraFields(cardio, kind) {
     ["hrMax", "Max. Puls"],
     ["deviceKcal", "kcal brutto"],
     ["deviceKcalNet", "kcal netto"],
+    ["deviceMetMin", "MET-min"],
   ];
   return [...own.map((f) => [f, label(f)]), ...fixed]
     .filter(([f]) => CARDIO_COLUMNS[f])

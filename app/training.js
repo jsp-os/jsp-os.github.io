@@ -967,7 +967,7 @@ export function neatActsHtml(acts, errors, listed = acts.length) {
   const list = acts.slice(0, listed);
   return (
     `<datalist id="neat-act-arten">${options}</datalist>` +
-    `<div class="neat-act neat-act--new">${neatActFields(fresh, listed, errors)}${recoveryOfferHtml(fresh, listed, date)}
+    `<div class="neat-act neat-act--new" id="neat-acts">${neatActFields(fresh, listed, errors)}${recoveryOfferHtml(fresh, listed, date)}
       <div class="row-actions"><button class="btn sm primary" data-act="train-act-add" ${canAdd ? "" : "disabled"}>＋ Tätigkeit hinzufügen</button></div></div>` +
     (list.length
       ? `<ul class="neat-acts">${list

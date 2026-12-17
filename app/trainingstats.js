@@ -692,7 +692,7 @@ export function cardioSessionsFull(db) {
       // Zonen der Disziplin (1.254.0, wie PC 1.0.316): Rad und Schwimmen tiefer als Laufen
       const own = D.heartDiscipline ? D.heartDiscipline.zonesForKind(ex.cardioKind, runZones, discipline) : runZones;
       const zones = own.every((z) => z) ? own : null;
-      const s = { workoutId: w.id, date: w.date, title: w.title, exerciseId: ex.exerciseId, exerciseName: ex.exerciseName, kind: ex.cardioKind, blocks: ex.sets.length, durationSeconds: 0, distanceM: 0, hrAvg: null, hrMax: null, powerAvg: null, powerMax: null, kcal: null, methods: [], deviceKcal: null, deviceKcalNet: null, zoneSeconds: [0, 0, 0, 0, 0], belowZoneSeconds: 0, withoutZoneSeconds: 0 };
+      const s = { workoutId: w.id, date: w.date, title: w.title, exerciseId: ex.exerciseId, exerciseName: ex.exerciseName, kind: ex.cardioKind, blocks: ex.sets.length, durationSeconds: 0, distanceM: 0, hrAvg: null, hrMax: null, powerAvg: null, powerMax: null, kcal: null, methods: [], deviceKcal: null, deviceKcalNet: null, metMinutes: null, metMinutesDevice: 0, zoneSeconds: [0, 0, 0, 0, 0], belowZoneSeconds: 0, withoutZoneSeconds: 0 };
       let hrSum = 0;
       let hrTime = 0;
       let pSum = 0;
@@ -722,12 +722,19 @@ export function cardioSessionsFull(db) {
           if (z === null) s.belowZoneSeconds += sec;
           else s.zoneSeconds[z] += sec;
         } else s.withoutZoneSeconds += sec;
+        // MET-Minuten ab 3 MET (1.346.0, wie PC 1.0.408): Gerät vor Berechnung
+        const deviceMm = set.device_met_min > 0 && sec > 0 ? set.device_met_min : null;
+        if (deviceMm !== null && deviceMm / (sec / 60) >= 3) {
+          s.metMinutes = (s.metMinutes ?? 0) + deviceMm;
+          s.metMinutesDevice += deviceMm;
+        }
         if (person) {
           const e = P.blockEnergy(ex.cardioKind, set, sessionRpe, person);
           if (e) {
             kcal += e.kcal;
             anyKcal = true;
             if (!s.methods.includes(e.method)) s.methods.push(e.method);
+            if (deviceMm === null && sec > 0 && e.met >= 3) s.metMinutes = (s.metMinutes ?? 0) + e.met * (sec / 60);
           }
         }
       }
@@ -849,7 +856,7 @@ export function viewCardioTab() {
               .map(
                 (s) => `<li class="train-row"><span class="train-row__date">${fmtDate(s.date)}</span><span class="train-row__main"><strong>${esc(s.exerciseName)}</strong> <span class="muted small">· ${esc(label(s.kind))}</span>
                   <span class="small">${esc(D.cardio.formatDuration(s.durationSeconds) || "–")} · ${s.distanceM > 0 ? `${F(s.distanceM / 1000, 2)} km` : "–"} · ${esc(D.cardio.cardioPace(s.kind, s.durationSeconds, s.distanceM) ?? "–")}</span>
-                  <span class="muted small">Ø Puls ${s.hrAvg !== null ? F(s.hrAvg) : "–"} · Ø Watt ${s.powerAvg !== null ? F(s.powerAvg) : "–"} · ${s.kcal !== null ? `${F(s.kcal)} kcal` : "– kcal"}${s.deviceKcal !== null || s.deviceKcalNet !== null ? ` (Gerät ${[s.deviceKcal !== null ? `${F(s.deviceKcal)} brutto` : "", s.deviceKcalNet !== null ? `${F(s.deviceKcalNet)} netto` : ""].filter(Boolean).join(" / ")})` : ""}</span>
+                  <span class="muted small">Ø Puls ${s.hrAvg !== null ? F(s.hrAvg) : "–"} · Ø Watt ${s.powerAvg !== null ? F(s.powerAvg) : "–"} · ${s.kcal !== null ? `${F(s.kcal)} kcal` : "– kcal"}${s.deviceKcal !== null || s.deviceKcalNet !== null ? ` (Gerät ${[s.deviceKcal !== null ? `${F(s.deviceKcal)} brutto` : "", s.deviceKcalNet !== null ? `${F(s.deviceKcalNet)} netto` : ""].filter(Boolean).join(" / ")})` : ""}${s.metMinutes !== null && s.metMinutes !== undefined ? ` · ${F(s.metMinutes)} MET-min${s.metMinutesDevice > 0 ? " (Gerät)" : ""}` : ""}</span>
                   <span class="muted small">${esc(s.methods.map(D.cardio.cardioMethodLabel).join(", ") || "–")}</span></span><span class="train-row__acts"><button class="linkbtn" data-act="edit-workout" data-arg="${esc(s.workoutId)}" aria-label="${esc(s.exerciseName)} vom ${fmtDate(s.date)} bearbeiten">Bearbeiten</button></span></li>`,
               )
               .join("")}</ul>`

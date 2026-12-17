@@ -131,7 +131,8 @@ function dayLast(db, t, raw) {
       recovery: maxDate((db.recovery ?? []).map((r) => r.date), t),
       daystatus: status.length || workoutsToday.length ? t : null,
       steps: db.neatByDate?.get(t)?.steps != null ? t : null,
-      gut: maxDate(gut.map((g) => g.date), t),
+      // Stuhlgang und Blähungen getrennt (1.346.0, wie PC 1.0.408)
+      ...QD().gutLastDays(gut, t),
       cycle: maxDate(cycleDays.map((c) => c.date), t),
       checkin: maxDate((db.pc?.checkin_date ?? []).map((c) => c.date), t),
     },
@@ -149,9 +150,9 @@ export function openDayValue(key) {
   const S = X.S;
   if (key === "steps") S.trainTab = "neat";
   if (key === "checkin") S.trainTab = "checkins";
-  if (key === "gut") S.healthTab = "microbiome";
+  if (key === "gut" || key === "bloating") S.healthTab = "microbiome";
   if (key === "cycle") S.healthTab = "cycle";
-  const view = { recovery: "recovery", daystatus: "todos", steps: "training", checkin: "training", gut: "health", cycle: "health" }[key];
+  const view = { recovery: "recovery", daystatus: "todos", steps: "training", checkin: "training", gut: "health", bloating: "health", cycle: "health" }[key];
   X.go(view ?? "home");
 }
 
@@ -275,9 +276,18 @@ export function viewQuickFill() {
     ? `<section class="card qf-day"><div class="wo-head"><h3>Tageswerte</h3><button class="linkbtn" data-act="qf-skip-day" data-arg="${esc(day.map((d) => d.key).join(","))}">alle überspringen</button></div>
       ${day
         .map(
-          (d) => `<div class="qf-row qf-row--day"><div class="qf-head"><strong class="qf-name">${esc(d.label)}</strong><span class="qf-rhythm muted small">${esc(Q().RHYTHM_LABELS[d.rhythm])}</span></div>
+          (d) => `<div class="qf-row qf-row--day${d.key === "gut" || d.key === "bloating" ? " qf-row--gut" : ""}"><div class="qf-head"><strong class="qf-name">${esc(d.label)}</strong><span class="qf-rhythm muted small">${esc(Q().RHYTHM_LABELS[d.rhythm])}</span></div>
           <div class="qf-info muted small"><span>${d.lastDate ? `zuletzt am ${esc(D.formatDate(d.lastDate))}` : "noch kein Eintrag"}</span></div>
-          <div class="qf-day__actions"><button class="btn sm" data-act="qf-day-open" data-arg="${esc(d.key)}">Eintragen</button><button class="linkbtn" data-act="qf-skip-day" data-arg="${esc(d.key)}">überspringen</button></div></div>`,
+          <div class="qf-day__actions">${
+            d.key === "gut" || d.key === "bloating"
+              ? `<select class="qf-input qf-gut" id="qf-day-${esc(d.key)}" data-qf="day|${esc(d.key)}" aria-label="${esc(d.label)}"><option value="">– wählen –</option>${(d.key === "gut"
+                  ? D.microbiome.BRISTOL.map((b) => [b.type, `Typ ${b.type} · ${b.label}`])
+                  : D.microbiome.BLOATING_LABELS.map((l, i) => [i, l])
+                )
+                  .map(([v, l]) => `<option value="${v}" ${String(f.inputs[`day|${d.key}`] ?? "") === String(v) ? "selected" : ""}>${esc(l)}</option>`)
+                  .join("")}</select>`
+              : `<button class="btn sm" data-act="qf-day-open" data-arg="${esc(d.key)}">Eintragen</button>`
+          }<button class="linkbtn" data-act="qf-skip-day" data-arg="${esc(d.key)}">überspringen</button></div>${err(`day|${d.key}`)}</div>`,
         )
         .join("")}</section>`
     : "";
@@ -425,7 +435,7 @@ export const extrasActions = {
     const S = X.S;
     const f = (S.qf ??= { inputs: {}, errors: {} });
     const db = buildDb();
-    const { values, sleep, sleepRows, grip } = missingAll(db);
+    const { values, sleep, sleepRows, grip, day } = missingAll(db);
     const errors = {};
     const bodyItems = [];
     for (const m of values) {
@@ -493,12 +503,19 @@ export const extrasActions = {
         else gripDraft = { date: grip.date, time, leftKg: left, rightKg: right };
       }
     }
+    // Stuhlgang und Blähungen (1.346.0, wie PC 1.0.408): ein Eintrag im Verdauungstagebuch für heute
+    const bristol = day.some((d) => d.key === "gut") ? QD().parseGutChoice(f.inputs["day|gut"], 7, 1) : null;
+    const bloating = day.some((d) => d.key === "bloating") ? QD().parseGutChoice(f.inputs["day|bloating"], 3) : null;
+    if (Number.isNaN(bristol)) errors["day|gut"] = "Bitte einen Bristol-Typ von 1 bis 7 wählen.";
+    if (Number.isNaN(bloating)) errors["day|bloating"] = "Bitte eine Stärke wählen.";
+    const gutInput = Number.isNaN(bristol) || Number.isNaN(bloating) ? null : QD().gutFillInput({ bristol, bloating, date: today(), time: nowClock() });
     f.errors = errors;
     if (Object.keys(errors).length) {
       X.rerender();
       return X.toast("Bitte die markierten Felder prüfen.", true);
     }
-    const total = bodyItems.length + nights.length + patches.size + (gripDraft ? 1 : 0);
+    const gutCount = gutInput ? (gutInput.bristol !== null && gutInput.bloating !== null ? 2 : 1) : 0;
+    const total = bodyItems.length + nights.length + patches.size + (gripDraft ? 1 : 0) + gutCount;
     if (!total) return S.autosaving ? undefined : X.toast("Noch kein Wert eingetragen.", true);
     try {
       for (const { m, v } of bodyItems) {
@@ -511,6 +528,11 @@ export const extrasActions = {
       if (gripDraft) {
         const res = L.saveGrip(db, S.logs, gripDraft, { uuid: X.uuid, now: new Date() });
         if (res.errors) throw new Error(Object.values(res.errors)[0]);
+      }
+      if (gutInput) {
+        S.health ??= HD.emptyHealthLocal();
+        HD.saveGut(S.catalog, S.health, gutInput, { uuid: X.uuid, now: new Date() });
+        await X.store.set("health", S.health);
       }
       if (bodyItems.length) await X.store.set("body", S.body.local);
       if (nights.length || patches.size || gripDraft) await X.store.set("logs", S.logs);
@@ -528,6 +550,7 @@ export const extrasActions = {
         if (m) for (const s of ["bed", "wake"]) delete f.inputs[`${sleepKey(m)}|${s}`];
       }
       if (gripDraft) for (const k of ["grip|left", "grip|right", "grip|time"]) delete f.inputs[k];
+      if (gutInput) for (const k of ["day|gut", "day|bloating"]) delete f.inputs[k];
       S.qf = { ...f, errors: {}, extra: (f.extra ?? []).filter((x) => !(x.use && done.has(`extra|${x.metricId}`))) };
     } else S.qf = { inputs: {}, errors: {} };
     X.toast(total === 1 ? "1 Wert gespeichert – mit „An den PC senden“ übertragen." : `${total} Werte gespeichert – mit „An den PC senden“ übertragen.`);

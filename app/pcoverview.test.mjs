@@ -128,7 +128,7 @@ test("Cardio, Satzprotokoll, Lebensmittel und Rechenregeln vom PC", () => {
   assert.equal(foods[0].usageCount, 1);
   const ins = O.insightsFor(db, "2026-10-01", "2026-11-10");
   const goals = D.dashboard.weeklyGoals({ today: "2026-11-10", data: ins, cardio, weightKg: 80, planDays: 2, planName: "Ganzkörper", settings: D.dashboard.parseWeekGoals(null) });
-  assert.equal(goals.find((g) => g.key === "cardio").value, "30 von 150 min");
+  assert.equal(goals.find((g) => g.key === "cardio").value, "120 von 600 MET-min");
   const muscles = D.weeklyMuscleSets(log, O.exercisesOf(db), "2026-11-10", 2);
   assert.deepEqual(muscles.rows.map((r) => [r.group, r.sets]), [["Brust", [2, 0]]]);
 });
