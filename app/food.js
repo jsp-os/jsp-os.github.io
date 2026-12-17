@@ -546,6 +546,23 @@ function ytrackCardHtml() {
     </section>`;
 }
 
+/**
+ * Hinweis „Produktdaten vervollständigen“ (1.347.0, wie PC 1.0.409): Lebensmittel ohne Nährwerte aus
+ * der Kurzmaske, je mit Knopf direkt in die Bearbeitung. Unter Nutrition → Erfassen und in der Overview.
+ */
+export function incompleteFoodsHtml() {
+  const s = F();
+  if (!s?.local) return "";
+  const list = N.incompleteFoodRows(X.S.catalog, s.local);
+  if (!list.length) return "";
+  const shown = list.slice(0, 4);
+  return `<section class="card qf-banner incomplete-foods"><div><strong>Produktdaten vervollständigen</strong>
+    <span class="muted small">${esc(D.quickFood.incompleteText(list.length))}</span>
+    <div class="incomplete-foods__list">${shown
+      .map((f) => `<button class="linkbtn" data-act="rv-food-edit" data-arg="${esc(f.id)}">${esc(f.name)}${f.brand ? ` (${esc(f.brand)})` : ""} bearbeiten →</button>`)
+      .join("")}${list.length > shown.length ? `<span class="muted small">und ${list.length - shown.length} weitere</span>` : ""}</div></div></section>`;
+}
+
 export function viewFood() {
   const s = F();
   const tool = s.tool ?? "ytrack";
@@ -553,6 +570,7 @@ export function viewFood() {
   const oldExport = !X.S.catalog.nutrition;
   return `${X.header("Nutrition")}<main class="wrap">
     ${nutritionTabs("food")}
+    ${incompleteFoodsHtml()}
     ${s.planAt ? `<p class="warn small">Wird geplant: ${esc(N.mealLabel(s.mealType))} um ${esc(s.planAt)} Uhr${s.trackDate && s.trackDate !== today() ? ` (${esc(trackDayLabel())})` : ""} – zählt erst nach „Gegessen“. <button class="btn sm ghost" data-act="food-plan-cancel">Doch jetzt eintragen</button></p>` : ""}
     ${!s.planAt && s.trackDate && s.trackDate !== today() ? `<p class="warn small">Einträge gehen in den ${esc(trackDayLabel())} (aus dem Tagebuch). <button class="btn sm ghost" data-act="food-track-today">Lieber heute</button></p>` : ""}
     ${oldExport ? `<p class="warn">Deine Lebensmittel vom PC fehlen noch: Bitte am PC neu exportieren und hier „Neue Exportdatei laden“. Scannen und Tracken geht trotzdem.</p>` : ""}

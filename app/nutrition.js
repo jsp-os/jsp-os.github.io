@@ -274,6 +274,10 @@ export function scanToForm(scan, text) {
 export function foodToForm(food, barcode = "") {
   const f = emptyForm();
   for (const k of LABEL_KEYS) f.values[k] = num(food[COLUMN[k]]);
+  // unvollständig (1.347.0, wie PC 1.0.409): fehlende Grundwerte (als 0 gespeichert) leer zeigen
+  if (food.incomplete === 1 || food.incomplete === true) {
+    for (const k of ["energyKcal", "proteinG", "carbsG", "fatG"]) if (Number(food[COLUMN[k]]) === 0) f.values[k] = "";
+  }
   return {
     ...f,
     id: food.id,
@@ -410,6 +414,8 @@ export function saveFood(catalog, local, form, { uuid, now = new Date() }) {
     ...(checked.values.is_drink === undefined && existing?.is_drink !== null && existing?.is_drink !== undefined ? { is_drink: null } : {}),
     // beim Bearbeiten bleibt „archiviert“ erhalten (1.147.0)
     archived: form.id && existing?.archived ? 1 : 0,
+    // Kurzmaske ohne Werte (1.347.0, wie PC 1.0.409): unvollständig; volles Formular: vollständig
+    ...(form.incomplete ? { incomplete: 1 } : existing?.incomplete ? { incomplete: 0 } : {}),
     created_at: existing?.created_at ?? iso,
     updated_at: iso,
   };
@@ -1268,3 +1274,32 @@ export function confirmPlanned(catalog, local, id, { time = null, uuid, now = ne
 
 /** „Heute“ für die Ernährung: mit dem Tageswechsel wie am PC (1.48.0). */
 export const nutritionDate = () => appDay();
+
+/** Lebensmittel mit fehlenden Nährwerten (Kurzmaske, 1.347.0 wie PC 1.0.409), neueste zuerst. */
+export function incompleteFoodRows(catalog, local) {
+  return [...allFoods(catalog, local).values()]
+    .filter((f) => (f.incomplete === 1 || f.incomplete === true) && !f.archived)
+    .sort((a, b) => String(b.created_at ?? "").localeCompare(String(a.created_at ?? "")));
+}
+
+/**
+ * Kurzmaske „Neues Lebensmittel“ → Formular für `saveFood` (1.347.0, wie PC 1.0.409). `draft` wie
+ * `quickFood.emptyQuickFood`, `QF` = `pcdomain.quickFood`; Rückgabe { ok, form } oder { ok: false, errors }.
+ */
+export function quickFoodForm(draft, QF) {
+  const r = QF.quickFoodInput(draft);
+  if (!r.ok) return r;
+  const i = r.input;
+  const f = emptyForm();
+  const s = (v) => (v === null || v === undefined ? "" : String(v).replace(".", ","));
+  f.name = i.name;
+  f.brand = i.brand ?? "";
+  f.basis = i.basisUnit;
+  f.values = { energyKcal: s(i.energyKcal), fatG: s(i.fatG), saturatedFatG: s(i.saturatedFatG), carbsG: s(i.carbsG), sugarG: s(i.sugarG), fiberG: s(i.fiberG), proteinG: s(i.proteinG), saltG: s(i.saltG) };
+  f.portionName = i.portionName ?? "";
+  f.portionAmount = s(i.portionAmount);
+  f.barcode = r.ean ?? "";
+  f.notes = i.notes ?? "";
+  f.incomplete = r.incomplete;
+  return { ok: true, form: f, incomplete: r.incomplete };
+}

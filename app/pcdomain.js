@@ -19801,7 +19801,7 @@ function parseCycleProfile(raw) {
   if (!raw) return { ...EMPTY_PROFILE };
   try {
     const p = JSON.parse(raw);
-    const num14 = (v, min2, max) => typeof v === "number" && Number.isFinite(v) && v >= min2 && v <= max ? Math.round(v) : null;
+    const num15 = (v, min2, max) => typeof v === "number" && Number.isFinite(v) && v >= min2 && v <= max ? Math.round(v) : null;
     const str6 = (v) => typeof v === "string" ? v : "";
     const date = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "";
     return {
@@ -19813,8 +19813,8 @@ function parseCycleProfile(raw) {
       lastChange: date(p.lastChange),
       changeDue: date(p.changeDue),
       diagnoses: Array.isArray(p.diagnoses) ? p.diagnoses.filter((d) => DIAGNOSES.some((x) => x.key === d)) : [],
-      typicalCycle: num14(p.typicalCycle, 15, 90),
-      typicalPeriod: num14(p.typicalPeriod, 1, 15)
+      typicalCycle: num15(p.typicalCycle, 15, 90),
+      typicalPeriod: num15(p.typicalPeriod, 1, 15)
     };
   } catch {
     return { ...EMPTY_PROFILE };
@@ -23614,10 +23614,10 @@ function findPdfImage(bytes2) {
   const re = /<<((?:(?!>>\s*stream)[\s\S])*?\/Subtype\s*\/Image[\s\S]*?)>>\s*stream\r?\n/g;
   for (let m = re.exec(text3); m; m = re.exec(text3)) {
     const dict = m[1] ?? "";
-    const num14 = (key) => Number(new RegExp(`/${key}\\s+(\\d+)`).exec(dict)?.[1] ?? NaN);
-    const width = num14("Width");
-    const height = num14("Height");
-    const bitsPerComponent = num14("BitsPerComponent");
+    const num15 = (key) => Number(new RegExp(`/${key}\\s+(\\d+)`).exec(dict)?.[1] ?? NaN);
+    const width = num15("Width");
+    const height = num15("Height");
+    const bitsPerComponent = num15("BitsPerComponent");
     const filter = /\/Filter\s*\/(\w+)/.exec(dict)?.[1];
     if (!Number.isFinite(width) || !Number.isFinite(height)) continue;
     if (filter !== "DCTDecode" && filter !== "FlateDecode") continue;
@@ -35108,11 +35108,11 @@ function variantsOf(word) {
 var FILTER_RE = /([a-zäöüß]+)\s*(<=|>=|=<|=>|<|>|=)\s*(\d+(?:[.,]\d+)?)\s*(?:g|kcal|mg)?(?![a-z0-9])/gi;
 function parseFoodQuery(raw) {
   const filters = [];
-  const rest = raw.replace(FILTER_RE, (all, name, op, num14) => {
+  const rest = raw.replace(FILTER_RE, (all, name, op, num15) => {
     const key = FILTER_NAMES[fold(name).replace(/ /g, "")];
     if (!key) return all;
     const o = op === "=<" ? "<=" : op === "=>" ? ">=" : op;
-    filters.push({ key, op: o, value: Number(num14.replace(",", ".")) });
+    filters.push({ key, op: o, value: Number(num15.replace(",", ".")) });
     return " ";
   });
   let text3 = ` ${fold(rest)} `;
@@ -36916,7 +36916,7 @@ function chartSvg(chart, label) {
 var list = (items, cls = "wr-list") => items.length ? `<ul class="${cls}">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : "";
 var box = (title, body, kind = "") => `<div class="wr-box${kind ? ` wr-box--${kind}` : ""}"><h4>${esc(title)}</h4>${body}</div>`;
 var card = (title, body, note = "") => `<div class="wr-card"><h4>${esc(title)}</h4>${body}${note ? `<p class="wr-note">${esc(note)}</p>` : ""}</div>`;
-var head = (num14, title, sub) => `<div class="wr-head"><span class="wr-head__num">${num14}</span><div><h3>${esc(title)}</h3><p>${esc(sub)}</p></div></div>`;
+var head = (num15, title, sub) => `<div class="wr-head"><span class="wr-head__num">${num15}</span><div><h3>${esc(title)}</h3><p>${esc(sub)}</p></div></div>`;
 var table = (cols, rows3, cls = "") => `<table class="wr-table${cls ? ` ${cls}` : ""}"><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows3.map((r2) => `<tr>${r2.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 function nutritionDetailHtml(r2) {
   const d = r2.nutrition.detail;
@@ -37256,10 +37256,10 @@ var Writer = class {
     if (this.y + h > BOTTOM2) this.newPage();
   }
   // ------------------------------------------------------------ Bausteine
-  section(num14, title, sub) {
+  section(num15, title, sub) {
     this.newPage();
     const p = this.page;
-    p.text(M3, this.y + 30, num14, { size: 32, bold: true, color: C.orange });
+    p.text(M3, this.y + 30, num15, { size: 32, bold: true, color: C.orange });
     p.text(M3 + 56, this.y + 16, safe(title), { size: 18, bold: true, color: C.navy });
     p.text(M3 + 56, this.y + 30, safe(sub), { size: 8.5, color: C.muted });
     this.y += 50;
@@ -38484,6 +38484,339 @@ function gutFillInput(input) {
     lab: null,
     notes: null
   };
+}
+
+// src/domain/quickFood.ts
+var quickFood_exports = {};
+__export(quickFood_exports, {
+  QUICK_FOOD_VALUES: () => QUICK_FOOD_VALUES,
+  QUICK_INGREDIENTS_MAX: () => QUICK_INGREDIENTS_MAX,
+  emptyQuickFood: () => emptyQuickFood,
+  incompleteFoods: () => incompleteFoods,
+  incompleteText: () => incompleteText,
+  quickFoodInput: () => quickFoodInput,
+  validQuickEan: () => validQuickEan,
+  withIngredients: () => withIngredients
+});
+
+// src/domain/barcode.ts
+var L_WIDTHS = [
+  [3, 2, 1, 1],
+  [2, 2, 2, 1],
+  [2, 1, 2, 2],
+  [1, 4, 1, 1],
+  [1, 1, 3, 2],
+  [1, 2, 3, 1],
+  [1, 1, 1, 4],
+  [1, 3, 1, 2],
+  [1, 2, 1, 3],
+  [3, 1, 1, 2]
+];
+var G_WIDTHS = L_WIDTHS.map((w) => [w[3], w[2], w[1], w[0]]);
+var PARITY = [
+  "LLLLLL",
+  "LLGLGG",
+  "LLGGLG",
+  "LLGGGL",
+  "LGLLGG",
+  "LGGLLG",
+  "LGGGLL",
+  "LGLGLG",
+  "LGLGGL",
+  "LGGLGL"
+];
+function eanCheckDigit(body) {
+  let sum = 0;
+  for (let i = 0; i < body.length; i += 1) {
+    const d = Number(body[body.length - 1 - i]);
+    sum += i % 2 === 0 ? d * 3 : d;
+  }
+  return (10 - sum % 10) % 10;
+}
+function isValidEan(code) {
+  if (!/^(\d{8}|\d{12}|\d{13})$/.test(code)) return false;
+  return eanCheckDigit(code.slice(0, -1)) === Number(code.slice(-1));
+}
+function normalizeEan(code) {
+  const c = code.replace(/\D/g, "");
+  return c.length === 12 ? `0${c}` : c;
+}
+function matchDigit(runs, table2) {
+  const total = runs[0] + runs[1] + runs[2] + runs[3];
+  if (total <= 0) return null;
+  const scaled = runs.map((r2) => r2 * 7 / total);
+  let best = -1;
+  let bestErr = Infinity;
+  let second = Infinity;
+  for (let d = 0; d < 10; d += 1) {
+    const w = table2[d];
+    let err = 0;
+    for (let i = 0; i < 3; i += 1) err += Math.abs(scaled[i] + scaled[i + 1] - w[i] - w[i + 1]);
+    for (let i = 0; i < 4; i += 1) err += 0.35 * Math.abs(scaled[i] - w[i]);
+    if (err < bestErr) {
+      second = bestErr;
+      bestErr = err;
+      best = d;
+    } else if (err < second) second = err;
+  }
+  if (bestErr > 2.2 || second - bestErr < 0.25) return null;
+  return { digit: best, error: bestErr };
+}
+function matchLeft(runs) {
+  const l = matchDigit(runs, L_WIDTHS);
+  const g2 = matchDigit(runs, G_WIDTHS);
+  if (l && (!g2 || l.error <= g2.error)) return { digit: l.digit, set: "L" };
+  if (g2) return { digit: g2.digit, set: "G" };
+  return null;
+}
+var near = (run, module, tol = 0.6) => Math.abs(run - module) <= module * tol;
+function decodeAt(runs, i, digitsPerSide) {
+  const count2 = 3 + digitsPerSide * 4 + 5 + digitsPerSide * 4 + 3;
+  if (i + count2 > runs.length) return null;
+  const modules = 3 + digitsPerSide * 7 + 5 + digitsPerSide * 7 + 3;
+  let width = 0;
+  for (let k = 0; k < count2; k += 1) width += runs[i + k];
+  const module = width / modules;
+  if (!near(runs[i], module) || !near(runs[i + 1], module) || !near(runs[i + 2], module))
+    return null;
+  const mid = i + 3 + digitsPerSide * 4;
+  for (let k = 0; k < 5; k += 1) if (!near(runs[mid + k], module)) return null;
+  const end = mid + 5 + digitsPerSide * 4;
+  for (let k = 0; k < 3; k += 1) if (!near(runs[end + k], module)) return null;
+  const before = i > 0 ? runs[i - 1] : 0;
+  const after = end + 3 < runs.length ? runs[end + 3] : 0;
+  if (before < module * 3 || after < module * 3) return null;
+  const bars = [runs[i], runs[i + 2], runs[mid + 1], runs[mid + 3], runs[end], runs[end + 2]];
+  const gaps = [runs[i + 1], runs[mid], runs[mid + 2], runs[mid + 4], runs[end + 1]];
+  const avg3 = (a2) => a2.reduce((x, y) => x + y, 0) / a2.length;
+  const spread2 = (avg3(bars) - avg3(gaps)) / 2;
+  const fix = (at, barFirst) => runs.slice(at, at + 4).map((r2, k) => Math.max(0.1, k % 2 === 0 === barFirst ? r2 - spread2 : r2 + spread2));
+  const left = [];
+  let parity = "";
+  for (let d = 0; d < digitsPerSide; d += 1) {
+    const at = i + 3 + d * 4;
+    const m = matchLeft(fix(at, false));
+    if (!m) return null;
+    if (digitsPerSide === 4 && m.set !== "L") return null;
+    left.push(m.digit);
+    parity += m.set;
+  }
+  const right = [];
+  for (let d = 0; d < digitsPerSide; d += 1) {
+    const at = mid + 5 + d * 4;
+    const m = matchDigit(fix(at, true), L_WIDTHS);
+    if (!m) return null;
+    right.push(m.digit);
+  }
+  let code;
+  if (digitsPerSide === 6) {
+    const first = PARITY.indexOf(parity);
+    if (first < 0) return null;
+    code = `${first}${left.join("")}${right.join("")}`;
+  } else code = `${left.join("")}${right.join("")}`;
+  return isValidEan(code) ? code : null;
+}
+function runsOf(values) {
+  const n3 = values.length;
+  if (n3 === 0) return { runs: [], firstDark: false };
+  const win = Math.max(8, Math.round(n3 / 12));
+  const lo = new Array(n3);
+  const hi = new Array(n3);
+  for (let x = 0; x < n3; x += 1) {
+    let a2 = 255;
+    let b = 0;
+    const from = Math.max(0, x - win);
+    const to = Math.min(n3 - 1, x + win);
+    for (let k = from; k <= to; k += 4) {
+      const v = values[k];
+      if (v < a2) a2 = v;
+      if (v > b) b = v;
+    }
+    lo[x] = a2;
+    hi[x] = b;
+  }
+  const thr = new Array(n3);
+  const dark = new Array(n3);
+  for (let x = 0; x < n3; x += 1) {
+    const contrast = hi[x] - lo[x];
+    thr[x] = (hi[x] + lo[x]) / 2;
+    dark[x] = contrast >= 24 && values[x] < thr[x];
+  }
+  const runs = [];
+  let start = 0;
+  for (let x = 1; x < n3; x += 1) {
+    if (dark[x] === dark[x - 1]) continue;
+    const a2 = values[x - 1];
+    const b = values[x];
+    const t = thr[x];
+    const f = b !== a2 ? Math.min(1, Math.max(0, (t - a2) / (b - a2))) : 0.5;
+    const edge = x - 1 + f;
+    runs.push(edge - start);
+    start = edge;
+  }
+  runs.push(n3 - start);
+  return { runs, firstDark: dark[0] };
+}
+function decodeLine(values) {
+  const forward = Array.from(values);
+  for (const line of [forward, [...forward].reverse()]) {
+    const { runs, firstDark } = runsOf(line);
+    for (let i = firstDark ? 0 : 1; i < runs.length; i += 2) {
+      const code = decodeAt(runs, i, 6) ?? decodeAt(runs, i, 4);
+      if (code) return code;
+    }
+  }
+  return null;
+}
+function decodeBarcode(luma, width, height, lines = 15) {
+  const votes = /* @__PURE__ */ new Map();
+  const vote = (code) => {
+    if (code) votes.set(code, (votes.get(code) ?? 0) + 1);
+  };
+  const row2 = new Array(width);
+  for (let k = 0; k < lines; k += 1) {
+    const y = Math.round(height * (0.2 + 0.6 * k / Math.max(1, lines - 1)));
+    if (y < 0 || y >= height) continue;
+    for (let x = 0; x < width; x += 1) row2[x] = luma[y * width + x];
+    vote(decodeLine(row2));
+  }
+  if (votes.size === 0) {
+    const col4 = new Array(height);
+    for (let k = 0; k < lines; k += 1) {
+      const x = Math.round(width * (0.2 + 0.6 * k / Math.max(1, lines - 1)));
+      if (x < 0 || x >= width) continue;
+      for (let y = 0; y < height; y += 1) col4[y] = luma[y * width + x];
+      vote(decodeLine(col4));
+    }
+  }
+  let best = null;
+  let bestCount = 0;
+  for (const [code, count2] of votes) {
+    if (count2 > bestCount) {
+      best = code;
+      bestCount = count2;
+    }
+  }
+  return best;
+}
+function lumaOf(rgba, width, height) {
+  const out = new Uint8Array(width * height);
+  for (let i = 0, p = 0; i < out.length; i += 1, p += 4) {
+    out[i] = rgba[p] * 77 + rgba[p + 1] * 150 + rgba[p + 2] * 29 >> 8;
+  }
+  return out;
+}
+function parseBarcodeInput(text3) {
+  const c = text3.replace(/[\s-]/g, "");
+  return isValidEan(c) ? normalizeEan(c) : null;
+}
+
+// src/domain/quickFood.ts
+var QUICK_FOOD_VALUES = [
+  { key: "energyKcal", label: "kcal", unit: "kcal", max: 900, core: true },
+  { key: "fatG", label: "Fett", unit: "g", max: 100, core: true },
+  { key: "saturatedFatG", label: "ges. Fetts\xE4uren", unit: "g", max: 100, core: false },
+  { key: "carbsG", label: "Kohlenhydrate", unit: "g", max: 100, core: true },
+  { key: "sugarG", label: "davon Zucker", unit: "g", max: 100, core: false },
+  { key: "fiberG", label: "Ballaststoffe", unit: "g", max: 100, core: false },
+  { key: "proteinG", label: "Eiwei\xDF", unit: "g", max: 100, core: true },
+  { key: "saltG", label: "Salz", unit: "g", max: 100, core: false }
+];
+var QUICK_INGREDIENTS_MAX = 900;
+function emptyQuickFood(name = "") {
+  return {
+    name: name.trim().slice(0, 100),
+    brand: "",
+    ingredients: "",
+    basisUnit: "g",
+    values: Object.fromEntries(QUICK_FOOD_VALUES.map((f) => [f.key, ""])),
+    portionName: "",
+    portionAmount: "",
+    ean: ""
+  };
+}
+function num8(text3) {
+  const t = text3.trim().replace(/\s/g, "").replace(",", ".");
+  if (t === "") return null;
+  return /^\d+(\.\d+)?$/.test(t) ? Number(t) : Number.NaN;
+}
+function validQuickEan(code) {
+  if (!/^(\d{8}|\d{12}|\d{13}|\d{14})$/.test(code)) return false;
+  return eanCheckDigit(code.slice(0, -1)) === Number(code.slice(-1));
+}
+function withIngredients(notes, ingredients) {
+  const lines = (notes ?? "").split(/\r?\n/).filter((l) => !/^\s*Zutaten\s*(\([^)]*\))?\s*:/i.test(l));
+  let list4 = ingredients.replace(/\s+/g, " ").trim().replace(/^Zutaten\s*:\s*/i, "");
+  if (list4 && !/[.!]$/.test(list4)) list4 += ".";
+  if (list4) lines.push(`Zutaten: ${list4}`);
+  const text3 = lines.join("\n").trim();
+  return text3 || null;
+}
+function quickFoodInput(d) {
+  const errors = {};
+  const name = d.name.replace(/\s+/g, " ").trim();
+  const brand = d.brand.replace(/\s+/g, " ").trim();
+  if (!name) errors.name = "Bitte einen Namen angeben.";
+  else if (name.length > 100) errors.name = "H\xF6chstens 100 Zeichen.";
+  if (brand.length > 60) errors.brand = "H\xF6chstens 60 Zeichen.";
+  const v = {};
+  for (const f of QUICK_FOOD_VALUES) {
+    const n3 = num8(d.values[f.key] ?? "");
+    if (Number.isNaN(n3)) errors[f.key] = "Bitte eine Zahl eingeben, z. B. 4,5.";
+    else if (n3 !== null && n3 > f.max) errors[f.key] = `H\xF6chstens ${f.max} je 100.`;
+    v[f.key] = n3 === null || Number.isNaN(n3) ? null : n3;
+  }
+  if (v.sugarG !== null && v.carbsG !== null && v.sugarG > v.carbsG)
+    errors.sugarG = "Zucker kann nicht mehr sein als die Kohlenhydrate.";
+  if (v.saturatedFatG !== null && v.fatG !== null && v.saturatedFatG > v.fatG)
+    errors.saturatedFatG = "Kann nicht mehr sein als das Fett.";
+  if (d.basisUnit === "g" && (v.proteinG ?? 0) + (v.carbsG ?? 0) + (v.fatG ?? 0) > 100.5)
+    errors.proteinG = "Eiwei\xDF, Kohlenhydrate und Fett zusammen h\xF6chstens 100 g je 100 g.";
+  const ingredients = d.ingredients.replace(/\s+/g, " ").trim();
+  if (ingredients.length > QUICK_INGREDIENTS_MAX)
+    errors.ingredients = `H\xF6chstens ${QUICK_INGREDIENTS_MAX} Zeichen.`;
+  const pAmount = num8(d.portionAmount);
+  let pName = d.portionName.replace(/\s+/g, " ").trim();
+  if (Number.isNaN(pAmount) || pAmount !== null && (pAmount < 0.1 || pAmount > 5e3))
+    errors.portionAmount = "Bitte eine Menge zwischen 0,1 und 5000 angeben.";
+  else if (pAmount === null && pName) errors.portionAmount = "Bitte die Menge der Portion angeben.";
+  if (pAmount !== null && !Number.isNaN(pAmount) && !pName) pName = "Portion";
+  if (pName.length > 40) errors.portionName = "H\xF6chstens 40 Zeichen.";
+  const ean = d.ean.replace(/[\s-]/g, "");
+  if (ean && !validQuickEan(ean))
+    errors.ean = "Ung\xFCltiger Strichcode (8, 12, 13 oder 14 Ziffern mit Pr\xFCfziffer).";
+  if (Object.keys(errors).length) return { ok: false, errors };
+  const incomplete = QUICK_FOOD_VALUES.some((f) => f.core && v[f.key] === null);
+  const sub = (x, of) => x !== null && of !== null && x > of ? null : x;
+  const carbs = v.carbsG ?? 0;
+  const fat2 = v.fatG ?? 0;
+  const input = {
+    id: null,
+    name,
+    brand: brand || null,
+    basisUnit: d.basisUnit,
+    energyKcal: v.energyKcal ?? 0,
+    proteinG: v.proteinG ?? 0,
+    carbsG: carbs,
+    fatG: fat2,
+    fiberG: v.fiberG,
+    // bei fehlenden Kohlenhydraten/Fett (0) gelten Zucker bzw. gesättigte Fettsäuren erst später
+    sugarG: sub(v.sugarG, carbs),
+    saturatedFatG: sub(v.saturatedFatG, fat2),
+    saltG: v.saltG,
+    portionName: pAmount !== null ? pName : null,
+    portionAmount: pAmount,
+    notes: withIngredients(null, ingredients),
+    incomplete,
+    archived: false
+  };
+  return { ok: true, input, ean: ean || null, incomplete };
+}
+function incompleteFoods(foods) {
+  return foods.filter((f) => f.incomplete === true && !f.archived).sort((a2, b) => a2.createdAt < b.createdAt ? 1 : a2.createdAt > b.createdAt ? -1 : 0);
+}
+function incompleteText(count2) {
+  return count2 === 1 ? "Bei 1 Lebensmittel fehlen noch die N\xE4hrwerte." : `Bei ${count2} Lebensmitteln fehlen noch die N\xE4hrwerte.`;
 }
 
 // src/domain/goalAdvice.ts
@@ -43581,17 +43914,17 @@ var numberIn = (t) => {
 function parseOneInput(text3, ctx) {
   const t = norm7(text3);
   if (t === "") return { ok: false, error: `Beispiele: ${ONE_INPUT_EXAMPLES}` };
-  const num14 = numberIn(t);
+  const num15 = numberIn(t);
   if (/\bkg\b/.test(t) || /^gewicht\b/.test(t) || /^\d+(?:[.,]\d+)?$/.test(t)) {
-    if (num14 === null) return { ok: false, error: "Bitte ein Gewicht eingeben, z. B. 82,4 kg." };
-    const w = parseWeight(String(num14));
+    if (num15 === null) return { ok: false, error: "Bitte ein Gewicht eingeben, z. B. 82,4 kg." };
+    const w = parseWeight(String(num15));
     return w.ok ? { ok: true, intent: { kind: "weight", kg: w.kg } } : { ok: false, error: w.error };
   }
   for (const d of ctx.drinks ?? CAFFEINE_DRINKS) {
     const words3 = DRINK_WORDS[d.id] ?? [norm7(d.label)];
     if (!words3.some((w) => t.includes(w))) continue;
     const free = d.portionMl === null;
-    const amount = num14 ?? (free ? d.portionMg : d.portionMl);
+    const amount = num15 ?? (free ? d.portionMg : d.portionMl);
     if (amount === null || !(amount > 0))
       return { ok: false, error: `${d.label}: bitte die Menge angeben.` };
     return { ok: true, intent: { kind: "caffeine", drinkId: d.id, label: d.label, amount } };
@@ -43602,21 +43935,21 @@ function parseOneInput(text3, ctx) {
     if (ml) {
       const v = Number(ml[1].replace(",", ".")) * (ml[2] === "l" ? 1e3 : 1);
       glasses = Math.max(1, Math.round(v / Math.max(1, ctx.glassMl)));
-    } else glasses = num14 !== null ? Math.round(num14) : 1;
+    } else glasses = num15 !== null ? Math.round(num15) : 1;
     if (!(glasses >= 1 && glasses <= 20))
       return { ok: false, error: "Wasser: 1 bis 20 Gl\xE4ser auf einmal." };
     return { ok: true, intent: { kind: "water", glasses } };
   }
-  if (num14 !== null) {
+  if (num15 !== null) {
     const words3 = t.replace(/(\d+(?:[.,]\d+)?)\s*(g|mg|µg|kcal)?/g, " ").trim();
     const hit2 = ctx.nutrients.find((n3) => {
       const l = norm7(n3.label);
       return words3.length >= 3 && (l === words3 || l.startsWith(words3) || words3.startsWith(l));
     });
-    if (hit2 && num14 > 0)
+    if (hit2 && num15 > 0)
       return {
         ok: true,
-        intent: { kind: "fast", key: hit2.key, label: hit2.label, unit: hit2.unit, amount: num14 }
+        intent: { kind: "fast", key: hit2.key, label: hit2.label, unit: hit2.unit, amount: num15 }
       };
   }
   const stacks = ctx.stacks.filter((s) => norm7(s.name).includes(t) || t.includes(norm7(s.name)));
@@ -44192,7 +44525,7 @@ function quickIsEmpty(f) {
 var round14 = (x) => Math.round(x * 10) / 10;
 function checkQuick(f, strict = false) {
   const errors = {};
-  const num14 = {};
+  const num15 = {};
   const missing = [];
   for (const d of QUICK_FIELDS) {
     const text3 = f[d.field].trim();
@@ -44207,30 +44540,30 @@ function checkQuick(f, strict = false) {
     if (!Number.isFinite(v)) errors[d.field] = "keine Zahl";
     else if (v < 0) errors[d.field] = "nicht negativ";
     else if (v > QUICK_MAX) errors[d.field] = "zu gro\xDF";
-    else num14[d.field] = v;
+    else num15[d.field] = v;
   }
-  if (num14.saturatedFat !== void 0 && num14.fat !== void 0 && num14.saturatedFat > num14.fat) {
+  if (num15.saturatedFat !== void 0 && num15.fat !== void 0 && num15.saturatedFat > num15.fat) {
     errors.saturatedFat = "mehr als Fett";
   }
-  if (num14.sugar !== void 0 && num14.carbs !== void 0 && num14.sugar > num14.carbs) {
+  if (num15.sugar !== void 0 && num15.carbs !== void 0 && num15.sugar > num15.carbs) {
     errors.sugar = "mehr als KH";
   }
-  let kcal3 = num14.kcal ?? null;
+  let kcal3 = num15.kcal ?? null;
   let kcalDerived = false;
-  if (kcal3 === null && num14.kj !== void 0) {
-    kcal3 = round14(num14.kj / KJ_PER_KCAL);
+  if (kcal3 === null && num15.kj !== void 0) {
+    kcal3 = round14(num15.kj / KJ_PER_KCAL);
     kcalDerived = true;
   }
-  if (kcal3 === null && num14.fat !== void 0 && num14.carbs !== void 0 && num14.protein !== void 0) {
-    kcal3 = Math.round(9 * num14.fat + 4 * num14.carbs + 4 * num14.protein + 2 * (num14.fiber ?? 0));
+  if (kcal3 === null && num15.fat !== void 0 && num15.carbs !== void 0 && num15.protein !== void 0) {
+    kcal3 = Math.round(9 * num15.fat + 4 * num15.carbs + 4 * num15.protein + 2 * (num15.fiber ?? 0));
     kcalDerived = true;
   }
-  const kj = num14.kj ?? (kcal3 !== null ? Math.round(kcal3 * KJ_PER_KCAL) : null);
+  const kj = num15.kj ?? (kcal3 !== null ? Math.round(kcal3 * KJ_PER_KCAL) : null);
   const ok = missing.length === 0 && Object.keys(errors).length === 0;
   const values = {};
   if (ok) {
     for (const d of QUICK_FIELDS) {
-      const v = num14[d.field];
+      const v = num15[d.field];
       if (d.key && d.key !== "energy" && v !== void 0) values[d.key] = v;
     }
     if (kcal3 !== null) values.energy = kcal3;
@@ -50473,7 +50806,7 @@ __export(polarExportRows_exports, {
   minuteOfDay: () => minuteOfDay2,
   nightHr: () => nightHr,
   nightOf: () => nightOf,
-  num: () => num8,
+  num: () => num9,
   parsePolarExportEntry: () => parsePolarExportEntry,
   seriesClock: () => seriesClock,
   sleepEfficiency: () => sleepEfficiency,
@@ -50485,7 +50818,7 @@ var POLAR_SOURCE = "Polar";
 var obj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
 var arr = (v) => Array.isArray(v) ? v : [];
 var str2 = (v) => typeof v === "string" ? v : null;
-function num8(v) {
+function num9(v) {
   if (typeof v === "number") return Number.isFinite(v) ? v : null;
   if (typeof v === "string" && v.trim() !== "") {
     const x = Number(v.trim());
@@ -50494,7 +50827,7 @@ function num8(v) {
   return null;
 }
 var within = (v, lo, hi) => {
-  const x = num8(v);
+  const x = num9(v);
   return x !== null && x >= lo && x <= hi ? x : null;
 };
 var intWithin = (v, lo, hi) => {
@@ -50631,8 +50964,8 @@ function hrFile(v, out) {
     if (!date || !validDate(date)) continue;
     const minutes5 = /* @__PURE__ */ new Map();
     for (const s of arr(d.samples)) {
-      const hr = num8(obj(s).heartRate);
-      const sec2 = num8(obj(s).secondsFromDayStart);
+      const hr = num9(obj(s).heartRate);
+      const sec2 = num9(obj(s).secondsFromDayStart);
       if (hr === null || sec2 === null || hr < 25 || hr > 250 || sec2 < 0 || sec2 >= 86400) continue;
       const m = Math.floor(sec2 / 60);
       const e = minutes5.get(m) ?? [0, 0];
@@ -50703,7 +51036,7 @@ function rating(r2) {
 }
 function interruptionCounts(i) {
   const c = (k) => {
-    const x = num8(field(i, k));
+    const x = num9(field(i, k));
     if (x === null) return null;
     const r2 = Math.round(x);
     return r2 >= 0 && r2 <= 1e3 ? r2 : null;
@@ -50827,7 +51160,7 @@ function seriesClock(series2, digits) {
   const s = obj(arr(series2)[0]);
   const t = str2(s.startTime);
   const start = t ? clockSeconds(t) : null;
-  const iv = num8(s.samplingIntervalInMillis);
+  const iv = num9(s.samplingIntervalInMillis);
   if (start === null || iv === null || iv <= 0) return null;
   const step2 = iv / 1e3;
   const f = 10 ** digits;
@@ -50873,8 +51206,8 @@ function training(v, out) {
   if (hrZones) {
     const rows3 = arr(obj(hrZones).zones).map((z, i) => {
       const zz = obj(z);
-      const lo = num8(zz.lowerLimit);
-      const hi = num8(zz.higherLimit);
+      const lo = num9(zz.lowerLimit);
+      const hi = num9(zz.higherLimit);
       const inZone = typeof zz.inZone === "number" && Number.isInteger(zz.inZone) ? zz.inZone : 0;
       return [
         i + 1,
@@ -50889,11 +51222,11 @@ function training(v, out) {
   const hrSeries = arr(obj(ex.samples).samples).find((s) => obj(s).type === "HEART_RATE");
   if (hrSeries) {
     const s = obj(hrSeries);
-    const iv = num8(s.intervalMillis);
+    const iv = num9(s.intervalMillis);
     const stepMs = iv !== null && iv > 0 ? iv : 1e3;
     const points2 = [];
     arr(s.values).forEach((x, i) => {
-      const bpm = num8(x);
+      const bpm = num9(x);
       if (typeof x === "number" && bpm !== null && bpm >= 25 && bpm <= 250)
         points2.push([Math.trunc(i * stepMs / 1e3), Math.round(bpm)]);
     });
@@ -50966,7 +51299,7 @@ function parsePolarExportEntry(name, content) {
       break;
     case "fitness_test": {
       const date = datePart(obj(v).startTime);
-      const vo2 = num8(obj(obj(v).fitnessTestResult).ownIndex);
+      const vo2 = num9(obj(obj(v).fitnessTestResult).ownIndex);
       if (date && vo2 !== null && typeof obj(obj(v).fitnessTestResult).ownIndex === "number")
         out.vo2max.push({ date, value: vo2 });
       break;
@@ -60103,8 +60436,8 @@ function findCandidates(theirs, mine, {
   theirNumber = null,
   numberOf = () => null
 } = {}) {
-  const num14 = theirNumber?.trim() || null;
-  return mine.filter((m) => !m.archived && m.id !== theirs.id).map((m) => similarity(theirs, m, !!num14 && numberOf(m.id)?.trim() === num14)).filter((c) => c.score >= MIN_SCORE).sort((a2, b) => b.score - a2.score || a2.id.localeCompare(b.id)).slice(0, limit);
+  const num15 = theirNumber?.trim() || null;
+  return mine.filter((m) => !m.archived && m.id !== theirs.id).map((m) => similarity(theirs, m, !!num15 && numberOf(m.id)?.trim() === num15)).filter((c) => c.score >= MIN_SCORE).sort((a2, b) => b.score - a2.score || a2.id.localeCompare(b.id)).slice(0, limit);
 }
 function defaultAction(candidates) {
   const best = candidates[0];
@@ -64204,7 +64537,7 @@ function parseFit(bytes2) {
   }
   return null;
 }
-var num9 = (s) => {
+var num10 = (s) => {
   const x = s === void 0 ? NaN : Number(s);
   return Number.isFinite(x) ? x : null;
 };
@@ -64229,24 +64562,24 @@ function parseTcx(text3) {
     const s = /StartTime="([^"]+)"/i.exec(lap[1] ?? "")?.[1] ?? null;
     if (firstStart === null && s) firstStart = s;
     const b = lap[2] ?? "";
-    const t = num9(/<TotalTimeSeconds>([^<]+)</i.exec(b)?.[1]) ?? 0;
+    const t = num10(/<TotalTimeSeconds>([^<]+)</i.exec(b)?.[1]) ?? 0;
     time2 += t;
-    const d = num9(/<DistanceMeters>([^<]+)</i.exec(b.replace(/<Track>[\s\S]*<\/Track>/i, ""))?.[1]);
+    const d = num10(/<DistanceMeters>([^<]+)</i.exec(b.replace(/<Track>[\s\S]*<\/Track>/i, ""))?.[1]);
     if (d !== null) {
       dist += d;
       hasDist = true;
     }
-    const c = num9(/<Calories>([^<]+)</i.exec(b)?.[1]);
+    const c = num10(/<Calories>([^<]+)</i.exec(b)?.[1]);
     if (c !== null) {
       kcal3 += c;
       hasKcal = true;
     }
-    const avg3 = num9(/<AverageHeartRateBpm>\s*<Value>([^<]+)</i.exec(b)?.[1]);
+    const avg3 = num10(/<AverageHeartRateBpm>\s*<Value>([^<]+)</i.exec(b)?.[1]);
     if (avg3 !== null && t > 0) {
       hrWeighted += avg3 * t;
       hrTime += t;
     }
-    const mx = num9(/<MaximumHeartRateBpm>\s*<Value>([^<]+)</i.exec(b)?.[1]);
+    const mx = num10(/<MaximumHeartRateBpm>\s*<Value>([^<]+)</i.exec(b)?.[1]);
     if (mx !== null) hrMax = Math.max(hrMax ?? 0, mx);
   }
   const start = firstStart ?? id6 ?? null;
@@ -67930,7 +68263,7 @@ function labInUnit(key, value3, unit) {
       return u === "nmol/l" || u === "mg/dl" ? value3 : null;
   }
 }
-var num10 = (v, d) => formatNumber(v, d);
+var num11 = (v, d) => formatNumber(v, d);
 var TILE_AREA = {
   vo2max: "endurance",
   grip: "strength",
@@ -67951,7 +68284,7 @@ function tileMarker(t) {
   return {
     key: t.key,
     label: t.label,
-    valueText: t.current ? `${num10(t.current.value, t.decimals)} ${t.unit}` : null,
+    valueText: t.current ? `${num11(t.current.value, t.decimals)} ${t.unit}` : null,
     date: t.current?.date ?? null,
     facts: t.current ? [t.currentNote, t.rank?.text].filter((s) => !!s) : [],
     norm: t.key === "muscle" ? "Keine vergleichbare Altersnorm f\xFCr Waagenwerte \u2013 entscheidend ist der eigene Verlauf." : "Altersnorm: gr\xFCn ab \u201Ebesser als 40 %\u201C, gelb 20\u201339 %, rot darunter.",
@@ -67968,7 +68301,7 @@ function bpMarker(input) {
   return {
     key: "bp",
     label: "Blutdruck",
-    valueText: sys && dia ? `${num10(sys.value, 0)}/${num10(dia.value, 0)} mmHg` : null,
+    valueText: sys && dia ? `${num11(sys.value, 0)}/${num11(dia.value, 0)} mmHg` : null,
     date: sys && dia ? sys.date > dia.date ? sys.date : dia.date : null,
     facts: sys && dia ? ["Mittel der letzten 7 Messtage"] : [],
     norm: "Selbstmessung: nicht erh\xF6ht unter 120/70, erh\xF6ht 120\u2013134/70\u201384, Bluthochdruck ab 135/85 mmHg (in der Praxis ab 140/90).",
@@ -67985,7 +68318,7 @@ function waistMarkers(input) {
   const waist = {
     key: "waist",
     label: "Taillenumfang",
-    valueText: last ? `${num10(last.value, 1)} cm` : null,
+    valueText: last ? `${num11(last.value, 1)} cm` : null,
     date: last?.date ?? null,
     facts: [],
     norm: norm11,
@@ -68000,9 +68333,9 @@ function waistMarkers(input) {
   const whtr = {
     key: "whtr",
     label: "Taille/Gr\xF6\xDFe",
-    valueText: ratio !== null ? num10(ratio, 2) : null,
+    valueText: ratio !== null ? num11(ratio, 2) : null,
     date: ratio !== null ? last?.date ?? null : null,
-    facts: ratio !== null && last && h ? [`${num10(last.value, 1)} cm Taille \xF7 ${num10(h, 0)} cm Gr\xF6\xDFe`] : last && !h ? ["K\xF6rpergr\xF6\xDFe im Profil fehlt"] : [],
+    facts: ratio !== null && last && h ? [`${num11(last.value, 1)} cm Taille \xF7 ${num11(h, 0)} cm Gr\xF6\xDFe`] : last && !h ? ["K\xF6rpergr\xF6\xDFe im Profil fehlt"] : [],
     norm: "Unter 0,5 g\xFCnstig, 0,5\u20130,59 erh\xF6htes, ab 0,6 deutlich erh\xF6htes Risiko (f\xFCr BMI unter 35).",
     source: AREA_SOURCES.whtr,
     status: r2?.status ?? null,
@@ -68110,7 +68443,7 @@ function labMarker(spec, lab) {
   if (spec.key === "crp" && lab.analyteId === id5(138))
     facts.push("Standard-CRP \u2013 f\xFCr die Einordnung ist hs-CRP genauer");
   if (v !== null && spec.unit && normUnit(lab.unit) !== normUnit(spec.unit))
-    facts.push(`= ${num10(v, spec.decimals)} ${spec.unit}`);
+    facts.push(`= ${num11(v, spec.decimals)} ${spec.unit}`);
   if (v === null) facts.push(`Einheit \u201E${lab.unit}\u201C kann nicht eingeordnet werden`);
   let c = v !== null ? spec.classify(v, lab) : null;
   if (c && lab.comparator === ">" && c.status !== "poor") c = null;
@@ -69774,7 +70107,7 @@ function fillCardioBlock(draft, isCardio, t) {
   if (!target || !first || first.duration.trim() !== "" || first.distance.trim() !== "")
     return draft;
   const v = cardioFromWatch(t);
-  const num14 = (n3) => n3 === null ? "" : String(n3);
+  const num15 = (n3) => n3 === null ? "" : String(n3);
   return {
     ...draft,
     exercises: draft.exercises.map(
@@ -69788,9 +70121,9 @@ function fillCardioBlock(draft, isCardio, t) {
             isDone: true,
             cardio: {
               ...first.cardio,
-              hrAvg: first.cardio.hrAvg || num14(v.hrAvg),
-              hrMax: first.cardio.hrMax || num14(v.hrMax),
-              deviceKcal: first.cardio.deviceKcal || num14(v.kcal)
+              hrAvg: first.cardio.hrAvg || num15(v.hrAvg),
+              hrMax: first.cardio.hrMax || num15(v.hrMax),
+              deviceKcal: first.cardio.deviceKcal || num15(v.kcal)
             }
           },
           ...e.sets.slice(1)
@@ -69803,7 +70136,7 @@ function applyWatchToExercise(draft, exerciseKey, t) {
   const target = draft.exercises.find((e) => e.key === exerciseKey);
   if (!target) return { draft, multi: false };
   const v = cardioFromWatch(t);
-  const num14 = (n3, old) => n3 === null ? old : String(n3);
+  const num15 = (n3, old) => n3 === null ? old : String(n3);
   const multi = target.sets.length > 1;
   const first = target.sets[0] ?? emptySet();
   const block = {
@@ -69815,9 +70148,9 @@ function applyWatchToExercise(draft, exerciseKey, t) {
     },
     cardio: {
       ...first.cardio,
-      hrAvg: num14(v.hrAvg, first.cardio.hrAvg),
-      hrMax: num14(v.hrMax, first.cardio.hrMax),
-      deviceKcal: num14(v.kcal, first.cardio.deviceKcal)
+      hrAvg: num15(v.hrAvg, first.cardio.hrAvg),
+      hrMax: num15(v.hrMax, first.cardio.hrMax),
+      deviceKcal: num15(v.kcal, first.cardio.deviceKcal)
     }
   };
   return {
@@ -70238,7 +70571,7 @@ function localTime2(d) {
 function validDate2(d) {
   return d instanceof Date && !Number.isNaN(d.getTime());
 }
-function num11(v) {
+function num12(v) {
   if (typeof v === "number") return Number.isFinite(v) ? v : null;
   if (typeof v !== "string") return null;
   const t = v.trim().replace(",", ".");
@@ -70533,13 +70866,13 @@ async function parseApple(file, onProgress) {
         return;
       }
       case "HKQuantityTypeIdentifierRestingHeartRate":
-        c.addRestingHr(localDate(start), num11(a2.value));
+        c.addRestingHr(localDate(start), num12(a2.value));
         return;
       case "HKQuantityTypeIdentifierHeartRateVariabilitySDNN":
         sdnn++;
         return;
       case "HKQuantityTypeIdentifierStepCount": {
-        const v = num11(a2.value);
+        const v = num12(a2.value);
         if (v === null) return;
         const day2 = localDate(start);
         const map = stepsBySource.get(source) ?? /* @__PURE__ */ new Map();
@@ -70572,7 +70905,7 @@ async function parseApple(file, onProgress) {
         return;
       }
       case "HKQuantityTypeIdentifierBloodGlucose": {
-        const v = num11(a2.value);
+        const v = num12(a2.value);
         if (v === null) return;
         const mgDl = /mmol/i.test(a2.unit ?? "") ? v * 18.016 : v;
         if (mgDl < 10 || mgDl > 700) return;
@@ -70588,7 +70921,7 @@ async function parseApple(file, onProgress) {
         return;
       }
       case "HKQuantityTypeIdentifierHeartRate": {
-        const v = num11(a2.value);
+        const v = num12(a2.value);
         if (v === null || v < 25 || v > 250) return;
         const ls = localStamp(start);
         const day2 = heart.get(ls.date) ?? /* @__PURE__ */ new Map();
@@ -70598,7 +70931,7 @@ async function parseApple(file, onProgress) {
         return;
       }
       case "HKQuantityTypeIdentifierBodyMass": {
-        const v = num11(a2.value);
+        const v = num12(a2.value);
         if (v === null) return;
         const kg5 = a2.unit === "lb" ? v * 0.45359237 : a2.unit === "g" ? v / 1e3 : v;
         c.addWeight(localDate(start), kg5, start.getTime());
@@ -70711,13 +71044,13 @@ function hrvOf(o) {
   if (Array.isArray(metrics)) {
     for (const m of metrics) {
       if (m && typeof m === "object" && String(m.type ?? "").toUpperCase() === "HRV") {
-        const v = num11(m.value);
+        const v = num12(m.value);
         if (v !== null) return v;
       }
     }
   }
   for (const key of ["lastNightAvg", "hrvValue", "avgOvernightHrv", "overnightHrv"]) {
-    const v = num11(o[key]);
+    const v = num12(o[key]);
     if (v !== null) return v;
   }
   return null;
@@ -70738,7 +71071,7 @@ async function parseGarmin(files) {
     for (const o of list2(json2)) {
       if (kind === "sleep") {
         const s = (k) => {
-          const v = num11(o[k]);
+          const v = num12(o[k]);
           return v === null ? null : v / 60;
         };
         c.addNight(
@@ -70755,21 +71088,21 @@ async function parseGarmin(files) {
           )
         );
         const d = day(o.calendarDate);
-        const h = num11(o.avgOvernightHrv);
+        const h = num12(o.avgOvernightHrv);
         if (d && h !== null) c.addHrv(d, h);
       } else if (kind === "uds") {
         const d = day(o.calendarDate);
         if (!d) continue;
-        const steps = num11(o.totalSteps);
+        const steps = num12(o.totalSteps);
         if (steps !== null && steps > 0) c.addSteps(d, steps);
-        c.addRestingHr(d, num11(o.restingHeartRate));
+        c.addRestingHr(d, num12(o.restingHeartRate));
       } else if (kind === "health") {
         const d = day(o.calendarDate);
         if (d) c.addHrv(d, hrvOf(o));
       } else {
         const meta = o.metaData ?? {};
         const d = day(meta.calendarDate) ?? day(o.calendarDate);
-        const w = num11(o.weight);
+        const w = num12(o.weight);
         if (d && w !== null)
           c.addWeight(d, w > 1e3 ? w / 1e3 : w, toDate(meta.timestampGMT)?.getTime() ?? 0);
       }
@@ -70829,9 +71162,9 @@ async function parseGenericCsv(files) {
       const bed = hhmm3(get("bed"));
       const wake = hhmm3(get("wake"));
       if (bed && wake && bed !== wake) {
-        const deep = num11(get("deep"));
-        const light = num11(get("light"));
-        const rem = num11(get("rem"));
+        const deep = num12(get("deep"));
+        const light = num12(get("light"));
+        const rem = num12(get("rem"));
         const staged = (deep ?? 0) + (light ?? 0) + (rem ?? 0) > 0;
         const [bh, bm] = bed.split(":").map(Number);
         const [wh, wm] = wake.split(":").map(Number);
@@ -70840,7 +71173,7 @@ async function parseGenericCsv(files) {
           date: d,
           bedTime: bed,
           wakeTime: wake,
-          awakeMin: num11(get("awake")),
+          awakeMin: num12(get("awake")),
           deepMin: staged ? deep : null,
           lightMin: staged ? light : null,
           remMin: staged ? rem : null,
@@ -70849,10 +71182,10 @@ async function parseGenericCsv(files) {
         };
         c.addNight(night);
       }
-      c.addRestingHr(d, num11(get("rhr")));
-      c.addHrv(d, num11(get("hrv")));
-      c.addSteps(d, num11(get("steps")));
-      c.addWeight(d, num11(get("weight")));
+      c.addRestingHr(d, num12(get("rhr")));
+      c.addHrv(d, num12(get("hrv")));
+      c.addSteps(d, num12(get("steps")));
+      c.addWeight(d, num12(get("weight")));
     }
   }
   return { vendor: "csv", days: c.days(), files: used, notes: [] };
@@ -70889,7 +71222,7 @@ async function parseFitbit(files) {
     if (kind === "hrv") {
       for (const r2 of csvObjects(parseCsv2(await f.text(), ","))) {
         const d = fitbitDay(r2.timestamp ?? "");
-        if (d) c.addHrv(d, num11(r2.rmssd));
+        if (d) c.addHrv(d, num12(r2.rmssd));
       }
       continue;
     }
@@ -70905,7 +71238,7 @@ async function parseFitbit(files) {
       if (kind === "sleep") {
         if (item2.mainSleep === false) continue;
         const summary = item2.levels?.summary ?? {};
-        const m = (k) => num11(summary[k]?.minutes);
+        const m = (k) => num12(summary[k]?.minutes);
         c.addNight(
           nightFromTotals(
             localText(String(item2.startTime ?? "")),
@@ -70914,8 +71247,8 @@ async function parseFitbit(files) {
               deep: m("deep"),
               light: m("light"),
               rem: m("rem"),
-              awake: m("wake") ?? num11(item2.minutesAwake),
-              efficiency: num11(item2.efficiency)
+              awake: m("wake") ?? num12(item2.minutesAwake),
+              efficiency: num12(item2.efficiency)
             },
             fitbitDay(item2.dateOfSleep) ?? void 0
           )
@@ -70923,17 +71256,17 @@ async function parseFitbit(files) {
       } else if (kind === "rhr") {
         const value3 = item2.value ?? {};
         const d = fitbitDay(value3.date ?? item2.dateTime);
-        if (d) c.addRestingHr(d, num11(value3.value));
+        if (d) c.addRestingHr(d, num12(value3.value));
       } else if (kind === "steps") {
         const d = fitbitDay(item2.dateTime);
-        const n3 = num11(item2.value);
+        const n3 = num12(item2.value);
         if (d && n3 !== null) steps.set(d, (steps.get(d) ?? 0) + n3);
       } else {
         const d = fitbitDay(item2.date);
         if (d)
           c.addWeight(
             d,
-            num11(item2.weight),
+            num12(item2.weight),
             Date.parse(`${d}T${String(item2.time ?? "00:00:00")}`) || 0
           );
       }
@@ -71004,13 +71337,13 @@ async function parseHuawei(files) {
           }
         } else if (r2.type === 10006 || key === "WEIGHT_BODYFAT_BROAD") {
           const v = valueObj(p.value);
-          const w = num11(v?.bodyWeight);
+          const w = num12(v?.bodyWeight);
           if (w !== null) {
             c.addWeight(localDate(start), w, start.getTime());
             any = true;
           }
         } else if (/REST/i.test(key) && /HEART/i.test(key)) {
-          const v = num11(p.value) ?? num11(valueObj(p.value)?.value);
+          const v = num12(p.value) ?? num12(valueObj(p.value)?.value);
           if (v !== null && v >= 25 && v <= 150) {
             c.addRestingHr(localDate(start), v);
             any = true;
@@ -71081,7 +71414,7 @@ async function parseSamsung(files) {
       for (const o of objects) {
         const g2 = getter(o);
         const d = dayOf(g2("day_time"));
-        const count2 = num11(g2("count"));
+        const count2 = num12(g2("count"));
         if (!d || count2 === null) continue;
         const all = g2("source_type").trim() === "-2";
         const prev = best.get(d);
@@ -71096,23 +71429,23 @@ async function parseSamsung(files) {
       if (type === "com.samsung.shealth.sleep") {
         c.addNight(
           nightFromTotals(instant(g2("start_time")), instant(g2("end_time")), {
-            deep: num11(g2("factor_02")),
-            light: num11(g2("total_light_duration")),
-            rem: num11(g2("total_rem_duration")),
-            awake: num11(g2("factor_05")),
-            efficiency: num11(g2("efficiency"))
+            deep: num12(g2("factor_02")),
+            light: num12(g2("total_light_duration")),
+            rem: num12(g2("total_rem_duration")),
+            awake: num12(g2("factor_05")),
+            efficiency: num12(g2("efficiency"))
           })
         );
       } else if (type === "com.samsung.health.weight") {
         const at = instant(g2("start_time"));
-        if (at) c.addWeight(localDate(at), num11(g2("weight")), at.getTime());
+        if (at) c.addWeight(localDate(at), num12(g2("weight")), at.getTime());
       } else {
         const d = dayOf(g2("day_time"));
         if (!d) continue;
-        const shr = num11(g2("shr_value"));
+        const shr = num12(g2("shr_value"));
         if (shr !== null) rhrSeen = true;
         c.addRestingHr(d, shr);
-        if (num11(g2("shrv_value")) !== null) hrvSeen = true;
+        if (num12(g2("shrv_value")) !== null) hrvSeen = true;
       }
     }
   }
@@ -71145,10 +71478,10 @@ function json(v) {
 function addSleepObject(c, o) {
   c.addNight(
     nightFromTotals(toDate(o.bedtime), toDate(o.wake_up_time), {
-      deep: num11(o.sleep_deep_duration),
-      light: num11(o.sleep_light_duration),
-      rem: num11(o.sleep_rem_duration),
-      awake: num11(o.sleep_awake_duration)
+      deep: num12(o.sleep_deep_duration),
+      light: num12(o.sleep_light_duration),
+      rem: num12(o.sleep_rem_duration),
+      awake: num12(o.sleep_awake_duration)
     })
   );
 }
@@ -71170,40 +71503,40 @@ async function parseXiaomi(files) {
         if (key === "sleep") {
           const segs = Array.isArray(v.segment_details) ? v.segment_details : [];
           for (const s of segs) addSleepObject(c, s);
-          if (num11(v.avg_hrv) !== null) hrv2 = true;
+          if (num12(v.avg_hrv) !== null) hrv2 = true;
         } else if (key === "watch_night_sleep") {
           addSleepObject(c, v);
-          if (num11(v.avg_hrv) !== null) hrv2 = true;
+          if (num12(v.avg_hrv) !== null) hrv2 = true;
         } else if (key === "resting_heart_rate") {
           const at = toDate(v.date_time ?? r2.Time);
-          if (at) c.addRestingHr(localDate(at), num11(v.bpm));
+          if (at) c.addRestingHr(localDate(at), num12(v.bpm));
         } else if (key === "steps") {
           const at = toDate(v.time ?? r2.Time);
-          const n3 = num11(v.steps);
+          const n3 = num12(v.steps);
           if (at && n3 !== null) steps.set(localDate(at), (steps.get(localDate(at)) ?? 0) + n3);
         } else if (key === "weight") {
           const at = toDate(r2.Time);
-          if (at) c.addWeight(localDate(at), num11(v.weight), at.getTime());
+          if (at) c.addWeight(localDate(at), num12(v.weight), at.getTime());
         }
       } else if (kind === "zepp-sleep") {
         const fix = (t) => t.trim().replace(" ", "T").replace(/([+-]\d{2})(\d{2})$/, "$1:$2");
         c.addNight(
           nightFromTotals(toDate(fix(r2.start ?? "")), toDate(fix(r2.stop ?? "")), {
-            deep: num11(r2.deepSleepTime),
-            light: num11(r2.shallowSleepTime),
-            rem: num11(r2.REMTime),
-            awake: num11(r2.wakeTime)
+            deep: num12(r2.deepSleepTime),
+            light: num12(r2.shallowSleepTime),
+            rem: num12(r2.REMTime),
+            awake: num12(r2.wakeTime)
           })
         );
       } else if (kind === "zepp-activity") {
         const d = /^\d{4}-\d{2}-\d{2}$/.test((r2.date ?? "").trim()) ? r2.date.trim() : null;
-        const n3 = num11(r2.steps);
+        const n3 = num12(r2.steps);
         if (d && n3 !== null && n3 > 0) c.addSteps(d, n3);
       } else {
         const at = toDate(
           (r2.time ?? "").trim().replace(" ", "T").replace(/([+-]\d{2})(\d{2})$/, "$1:$2")
         );
-        if (at) c.addWeight(localDate(at), num11(r2.weight), at.getTime());
+        if (at) c.addWeight(localDate(at), num12(r2.weight), at.getTime());
       }
     }
   }
@@ -71260,14 +71593,14 @@ async function parseWithings(files) {
     for (const r2 of rows3) {
       if (kind === "steps") {
         const d = /^\d{4}-\d{2}-\d{2}/.exec(col(r2, "date") ?? "")?.[0];
-        if (d) c.addSteps(d, num11(col(r2, "value")));
+        if (d) c.addSteps(d, num12(col(r2, "value")));
         continue;
       }
       if (kind === "sleep") {
         const start = localText(col(r2, "from") ?? "");
         const end = localText(col(r2, "to") ?? "");
         const m = (key) => {
-          const v = num11(col(r2, key));
+          const v = num12(col(r2, key));
           return v === null ? null : v / 60;
         };
         c.addNight(
@@ -71285,15 +71618,15 @@ async function parseWithings(files) {
       const date = localDate(at);
       const time2 = localTime2(at);
       if (kind === "weight") {
-        const kg5 = num11(col(r2, "weight"));
+        const kg5 = num12(col(r2, "weight"));
         c.addWeight(date, kg5, at.getTime());
-        const fat2 = num11(col(r2, "fat mass"));
+        const fat2 = num12(col(r2, "fat mass"));
         if (kg5 && fat2 && fat2 > 0 && fat2 < kg5) {
           keep({ date, time: time2, metric: "fatPct", value: Math.round(fat2 / kg5 * 1e3) / 10 });
         }
       } else {
-        const sys = num11(col(r2, "systolic"));
-        const dia = num11(col(r2, "diastolic"));
+        const sys = num12(col(r2, "systolic"));
+        const dia = num12(col(r2, "diastolic"));
         if (sys && dia && sys > dia && sys <= 300 && dia >= 20) {
           keep({ date, time: time2, metric: "systolic", value: Math.round(sys) });
           keep({ date, time: time2, metric: "diastolic", value: Math.round(dia) });
@@ -71322,7 +71655,7 @@ function looksLikeOura(head3) {
 }
 var arr2 = (v) => Array.isArray(v) ? v.filter((x) => !!x && typeof x === "object") : [];
 var min = (sec2) => {
-  const v = num11(sec2);
+  const v = num12(sec2);
   return v === null ? null : v / 60;
 };
 function addJson(c, json2) {
@@ -71335,17 +71668,17 @@ function addJson(c, json2) {
       deep: min(s.deep_sleep_duration ?? s.deep),
       rem: min(s.rem_sleep_duration ?? s.rem),
       awake: min(s.awake_time ?? s.awake),
-      efficiency: num11(s.efficiency)
+      efficiency: num12(s.efficiency)
     });
     c.addNight(night);
     const date = night?.date ?? day2;
     if (!date) continue;
-    c.addHrv(date, num11(s.average_hrv ?? s.rmssd));
-    c.addRestingHr(date, num11(s.lowest_heart_rate ?? s.hr_lowest));
+    c.addHrv(date, num12(s.average_hrv ?? s.rmssd));
+    c.addRestingHr(date, num12(s.lowest_heart_rate ?? s.hr_lowest));
   }
   for (const a2 of [...arr2(json2.daily_activity), ...arr2(json2.activity)]) {
     const day2 = (typeof a2.day === "string" ? a2.day : null) ?? (typeof a2.summary_date === "string" ? a2.summary_date : null);
-    if (day2 && /^\d{4}-\d{2}-\d{2}$/.test(day2)) c.addSteps(day2, num11(a2.steps));
+    if (day2 && /^\d{4}-\d{2}-\d{2}$/.test(day2)) c.addSteps(day2, num12(a2.steps));
   }
 }
 function col2(row2, key) {
@@ -71359,14 +71692,14 @@ function addCsv(c, text3) {
       deep: min(col2(r2, "deep sleep duration")),
       rem: min(col2(r2, "rem sleep duration")),
       awake: min(col2(r2, "awake time")),
-      efficiency: num11(col2(r2, "sleep efficiency"))
+      efficiency: num12(col2(r2, "sleep efficiency"))
     });
     c.addNight(night);
     const day2 = /^\d{4}-\d{2}-\d{2}/.exec(col2(r2, "date") ?? "")?.[0] ?? night?.date ?? null;
     if (!day2) continue;
-    c.addHrv(night?.date ?? day2, num11(col2(r2, "average hrv")));
-    c.addRestingHr(night?.date ?? day2, num11(col2(r2, "lowest resting heart rate")));
-    c.addSteps(day2, num11(col2(r2, "steps")));
+    c.addHrv(night?.date ?? day2, num12(col2(r2, "average hrv")));
+    c.addRestingHr(night?.date ?? day2, num12(col2(r2, "lowest resting heart rate")));
+    c.addSteps(day2, num12(col2(r2, "steps")));
   }
 }
 async function parseOura(files) {
@@ -71422,18 +71755,18 @@ async function parseWhoop(files) {
       const start = localText(col3(r2, "sleep onset") ?? "");
       const end = localText(col3(r2, "wake onset") ?? "");
       const night = nightFromTotals(start, end, {
-        light: num11(col3(r2, "light sleep duration")),
-        deep: num11(col3(r2, "deep")),
-        rem: num11(col3(r2, "rem duration")),
-        awake: num11(col3(r2, "awake duration")),
-        efficiency: num11(col3(r2, "sleep efficiency"))
+        light: num12(col3(r2, "light sleep duration")),
+        deep: num12(col3(r2, "deep")),
+        rem: num12(col3(r2, "rem duration")),
+        awake: num12(col3(r2, "awake duration")),
+        efficiency: num12(col3(r2, "sleep efficiency"))
       });
       c.addNight(night);
       if (kind === "cycles") {
         const date = night?.date ?? (end ? localDate(end) : null);
         if (!date) continue;
-        c.addRestingHr(date, num11(col3(r2, "resting heart rate")));
-        c.addHrv(date, num11(col3(r2, "heart rate variability")));
+        c.addRestingHr(date, num12(col3(r2, "resting heart rate")));
+        c.addHrv(date, num12(col3(r2, "heart rate variability")));
       }
     }
   }
@@ -73077,218 +73410,6 @@ var biomechanik_maschinen_default = {
   ]
 };
 
-// src/domain/barcode.ts
-var L_WIDTHS = [
-  [3, 2, 1, 1],
-  [2, 2, 2, 1],
-  [2, 1, 2, 2],
-  [1, 4, 1, 1],
-  [1, 1, 3, 2],
-  [1, 2, 3, 1],
-  [1, 1, 1, 4],
-  [1, 3, 1, 2],
-  [1, 2, 1, 3],
-  [3, 1, 1, 2]
-];
-var G_WIDTHS = L_WIDTHS.map((w) => [w[3], w[2], w[1], w[0]]);
-var PARITY = [
-  "LLLLLL",
-  "LLGLGG",
-  "LLGGLG",
-  "LLGGGL",
-  "LGLLGG",
-  "LGGLLG",
-  "LGGGLL",
-  "LGLGLG",
-  "LGLGGL",
-  "LGGLGL"
-];
-function eanCheckDigit(body) {
-  let sum = 0;
-  for (let i = 0; i < body.length; i += 1) {
-    const d = Number(body[body.length - 1 - i]);
-    sum += i % 2 === 0 ? d * 3 : d;
-  }
-  return (10 - sum % 10) % 10;
-}
-function isValidEan(code) {
-  if (!/^(\d{8}|\d{12}|\d{13})$/.test(code)) return false;
-  return eanCheckDigit(code.slice(0, -1)) === Number(code.slice(-1));
-}
-function normalizeEan(code) {
-  const c = code.replace(/\D/g, "");
-  return c.length === 12 ? `0${c}` : c;
-}
-function matchDigit(runs, table2) {
-  const total = runs[0] + runs[1] + runs[2] + runs[3];
-  if (total <= 0) return null;
-  const scaled = runs.map((r2) => r2 * 7 / total);
-  let best = -1;
-  let bestErr = Infinity;
-  let second = Infinity;
-  for (let d = 0; d < 10; d += 1) {
-    const w = table2[d];
-    let err = 0;
-    for (let i = 0; i < 3; i += 1) err += Math.abs(scaled[i] + scaled[i + 1] - w[i] - w[i + 1]);
-    for (let i = 0; i < 4; i += 1) err += 0.35 * Math.abs(scaled[i] - w[i]);
-    if (err < bestErr) {
-      second = bestErr;
-      bestErr = err;
-      best = d;
-    } else if (err < second) second = err;
-  }
-  if (bestErr > 2.2 || second - bestErr < 0.25) return null;
-  return { digit: best, error: bestErr };
-}
-function matchLeft(runs) {
-  const l = matchDigit(runs, L_WIDTHS);
-  const g2 = matchDigit(runs, G_WIDTHS);
-  if (l && (!g2 || l.error <= g2.error)) return { digit: l.digit, set: "L" };
-  if (g2) return { digit: g2.digit, set: "G" };
-  return null;
-}
-var near = (run, module, tol = 0.6) => Math.abs(run - module) <= module * tol;
-function decodeAt(runs, i, digitsPerSide) {
-  const count2 = 3 + digitsPerSide * 4 + 5 + digitsPerSide * 4 + 3;
-  if (i + count2 > runs.length) return null;
-  const modules = 3 + digitsPerSide * 7 + 5 + digitsPerSide * 7 + 3;
-  let width = 0;
-  for (let k = 0; k < count2; k += 1) width += runs[i + k];
-  const module = width / modules;
-  if (!near(runs[i], module) || !near(runs[i + 1], module) || !near(runs[i + 2], module))
-    return null;
-  const mid = i + 3 + digitsPerSide * 4;
-  for (let k = 0; k < 5; k += 1) if (!near(runs[mid + k], module)) return null;
-  const end = mid + 5 + digitsPerSide * 4;
-  for (let k = 0; k < 3; k += 1) if (!near(runs[end + k], module)) return null;
-  const before = i > 0 ? runs[i - 1] : 0;
-  const after = end + 3 < runs.length ? runs[end + 3] : 0;
-  if (before < module * 3 || after < module * 3) return null;
-  const bars = [runs[i], runs[i + 2], runs[mid + 1], runs[mid + 3], runs[end], runs[end + 2]];
-  const gaps = [runs[i + 1], runs[mid], runs[mid + 2], runs[mid + 4], runs[end + 1]];
-  const avg3 = (a2) => a2.reduce((x, y) => x + y, 0) / a2.length;
-  const spread2 = (avg3(bars) - avg3(gaps)) / 2;
-  const fix = (at, barFirst) => runs.slice(at, at + 4).map((r2, k) => Math.max(0.1, k % 2 === 0 === barFirst ? r2 - spread2 : r2 + spread2));
-  const left = [];
-  let parity = "";
-  for (let d = 0; d < digitsPerSide; d += 1) {
-    const at = i + 3 + d * 4;
-    const m = matchLeft(fix(at, false));
-    if (!m) return null;
-    if (digitsPerSide === 4 && m.set !== "L") return null;
-    left.push(m.digit);
-    parity += m.set;
-  }
-  const right = [];
-  for (let d = 0; d < digitsPerSide; d += 1) {
-    const at = mid + 5 + d * 4;
-    const m = matchDigit(fix(at, true), L_WIDTHS);
-    if (!m) return null;
-    right.push(m.digit);
-  }
-  let code;
-  if (digitsPerSide === 6) {
-    const first = PARITY.indexOf(parity);
-    if (first < 0) return null;
-    code = `${first}${left.join("")}${right.join("")}`;
-  } else code = `${left.join("")}${right.join("")}`;
-  return isValidEan(code) ? code : null;
-}
-function runsOf(values) {
-  const n3 = values.length;
-  if (n3 === 0) return { runs: [], firstDark: false };
-  const win = Math.max(8, Math.round(n3 / 12));
-  const lo = new Array(n3);
-  const hi = new Array(n3);
-  for (let x = 0; x < n3; x += 1) {
-    let a2 = 255;
-    let b = 0;
-    const from = Math.max(0, x - win);
-    const to = Math.min(n3 - 1, x + win);
-    for (let k = from; k <= to; k += 4) {
-      const v = values[k];
-      if (v < a2) a2 = v;
-      if (v > b) b = v;
-    }
-    lo[x] = a2;
-    hi[x] = b;
-  }
-  const thr = new Array(n3);
-  const dark = new Array(n3);
-  for (let x = 0; x < n3; x += 1) {
-    const contrast = hi[x] - lo[x];
-    thr[x] = (hi[x] + lo[x]) / 2;
-    dark[x] = contrast >= 24 && values[x] < thr[x];
-  }
-  const runs = [];
-  let start = 0;
-  for (let x = 1; x < n3; x += 1) {
-    if (dark[x] === dark[x - 1]) continue;
-    const a2 = values[x - 1];
-    const b = values[x];
-    const t = thr[x];
-    const f = b !== a2 ? Math.min(1, Math.max(0, (t - a2) / (b - a2))) : 0.5;
-    const edge = x - 1 + f;
-    runs.push(edge - start);
-    start = edge;
-  }
-  runs.push(n3 - start);
-  return { runs, firstDark: dark[0] };
-}
-function decodeLine(values) {
-  const forward = Array.from(values);
-  for (const line of [forward, [...forward].reverse()]) {
-    const { runs, firstDark } = runsOf(line);
-    for (let i = firstDark ? 0 : 1; i < runs.length; i += 2) {
-      const code = decodeAt(runs, i, 6) ?? decodeAt(runs, i, 4);
-      if (code) return code;
-    }
-  }
-  return null;
-}
-function decodeBarcode(luma, width, height, lines = 15) {
-  const votes = /* @__PURE__ */ new Map();
-  const vote = (code) => {
-    if (code) votes.set(code, (votes.get(code) ?? 0) + 1);
-  };
-  const row2 = new Array(width);
-  for (let k = 0; k < lines; k += 1) {
-    const y = Math.round(height * (0.2 + 0.6 * k / Math.max(1, lines - 1)));
-    if (y < 0 || y >= height) continue;
-    for (let x = 0; x < width; x += 1) row2[x] = luma[y * width + x];
-    vote(decodeLine(row2));
-  }
-  if (votes.size === 0) {
-    const col4 = new Array(height);
-    for (let k = 0; k < lines; k += 1) {
-      const x = Math.round(width * (0.2 + 0.6 * k / Math.max(1, lines - 1)));
-      if (x < 0 || x >= width) continue;
-      for (let y = 0; y < height; y += 1) col4[y] = luma[y * width + x];
-      vote(decodeLine(col4));
-    }
-  }
-  let best = null;
-  let bestCount = 0;
-  for (const [code, count2] of votes) {
-    if (count2 > bestCount) {
-      best = code;
-      bestCount = count2;
-    }
-  }
-  return best;
-}
-function lumaOf(rgba, width, height) {
-  const out = new Uint8Array(width * height);
-  for (let i = 0, p = 0; i < out.length; i += 1, p += 4) {
-    out[i] = rgba[p] * 77 + rgba[p + 1] * 150 + rgba[p + 2] * 29 >> 8;
-  }
-  return out;
-}
-function parseBarcodeInput(text3) {
-  const c = text3.replace(/[\s-]/g, "");
-  return isValidEan(c) ? normalizeEan(c) : null;
-}
-
 // src/domain/labelScan.ts
 var NUM2 = String.raw`(\d+(?:[.,]\d+)?)`;
 function fixDigits(row2) {
@@ -73394,8 +73515,8 @@ function findPortion(rawRows) {
     for (const [i, re] of patterns.entries()) {
       const m = re.exec(row2);
       if (!m) continue;
-      const [word, num14, unit] = i === 2 ? [m[3], m[1], m[2]] : [m[1], m[2], m[3]];
-      const amount = toNumber2(num14);
+      const [word, num15, unit] = i === 2 ? [m[3], m[1], m[2]] : [m[1], m[2], m[3]];
+      const amount = toNumber2(num15);
       if (!(amount > 0 && amount <= 2e3) || amount === 100) continue;
       const name = /gr(ö|o)(ß|ss)e|serving size/i.test(word) || /^serving$/i.test(word) ? "Portion" : capital(word);
       return {
@@ -73530,7 +73651,7 @@ var MEAL_PROMPT = [
   "Per-100 values are typical values for that food as prepared. Split mixed dishes into their main components when visible. Use [] if no food is visible."
 ].join("\n");
 var str5 = (v) => typeof v === "string" ? v.trim() : "";
-var num12 = (v, max) => {
+var num13 = (v, max) => {
   const n3 = typeof v === "number" ? v : typeof v === "string" ? Number(v.replace(",", ".")) : NaN;
   return Number.isFinite(n3) && n3 >= 0 && n3 <= max ? n3 : null;
 };
@@ -73563,15 +73684,15 @@ function parseGeminiMeal(reply) {
   for (const it of list4.slice(0, 20)) {
     const name = str5(it?.name).slice(0, 80);
     if (!name) continue;
-    const conf = num12(it.confidence, 1);
+    const conf = num13(it.confidence, 1);
     items.push({
       name,
-      amount: num12(it.amount, 5e3),
+      amount: num13(it.amount, 5e3),
       unit: str5(it.unit).toLowerCase() === "ml" ? "ml" : "g",
-      kcal100: num12(it.kcal_100, 900),
-      protein100: num12(it.protein_100, 100),
-      carbs100: num12(it.carbs_100, 100),
-      fat100: num12(it.fat_100, 100),
+      kcal100: num13(it.kcal_100, 900),
+      protein100: num13(it.protein_100, 100),
+      carbs100: num13(it.carbs_100, 100),
+      fat100: num13(it.fat_100, 100),
       confidence: conf
     });
   }
@@ -74941,7 +75062,7 @@ async function readFile(bytes2, inflateRaw) {
   const re = /(\d+)\s+(\d+)\s+obj\b/g;
   let m;
   while (m = re.exec(raw)) {
-    const num14 = Number(m[1]);
+    const num15 = Number(m[1]);
     const begin = m.index + m[0].length;
     const end = raw.indexOf("endobj", begin);
     if (end < 0) break;
@@ -74953,14 +75074,14 @@ async function readFile(bytes2, inflateRaw) {
       const stop = len ? Math.min(sb.start + Number(len[1]), sb.end) : sb.end;
       const data = await decodeStream(dict, bytes2.subarray(sb.start, stop), inflateRaw);
       body = dict;
-      if (data) streams.set(num14, data);
+      if (data) streams.set(num15, data);
     }
-    objects.set(num14, body);
+    objects.set(num15, body);
     re.lastIndex = end;
   }
-  for (const [num14, body] of [...objects]) {
+  for (const [num15, body] of [...objects]) {
     if (!/\/Type\s*\/ObjStm/.test(body)) continue;
-    const data = streams.get(num14);
+    const data = streams.get(num15);
     if (!data) continue;
     const text3 = latin(data);
     const n3 = Number(/\/N\s+(\d+)/.exec(body)?.[1] ?? 0);
@@ -75235,8 +75356,8 @@ async function fontsOf(f, page) {
 }
 function pagesOf(f) {
   const pages = [];
-  const walk = (num14, depth) => {
-    const o = f.objects.get(num14);
+  const walk = (num15, depth) => {
+    const o = f.objects.get(num15);
     if (!o || depth > 30) return;
     if (/\/Type\s*\/Pages\b/.test(o)) {
       const kids = value2(o, "Kids") ?? "";
@@ -75750,15 +75871,15 @@ function ageOn2(birthDate, date) {
   if (m < bm || m === bm && d < bd) age -= 1;
   return age >= 0 ? age : null;
 }
-var num13 = (t) => Number(String(t).trim().replace(",", "."));
+var num14 = (t) => Number(String(t).trim().replace(",", "."));
 function buildAlcoholIntake(input) {
   const errors = {};
   const drink2 = findAlcoholDrink(input.drinkId);
   if (!drink2) errors.drinkId = "Bitte ein Getr\xE4nk w\xE4hlen.";
   if (parseClock(input.time) === null) errors.time = "Bitte eine Uhrzeit (HH:MM) eingeben.";
-  const ml = num13(input.ml);
+  const ml = num14(input.ml);
   if (!(ml > 0 && ml <= MAX_ML2)) errors.ml = `Menge zwischen 1 und ${formatNumber(MAX_ML2, 0)} ml.`;
-  const abv = num13(input.abv);
+  const abv = num14(input.abv);
   if (!(abv > 0 && abv <= MAX_ABV)) errors.abv = `Alkoholgehalt zwischen 0,1 und ${MAX_ABV} Vol-%.`;
   const label = input.label.trim() || drink2?.label || "";
   if (label.length > 80) errors.label = "H\xF6chstens 80 Zeichen.";
@@ -76409,7 +76530,7 @@ var COLD_AFTER_STRENGTH_TEXT = "kann bei regelm\xE4\xDFiger Anwendung den Muskel
 var INFO_FORM = "Erfasse Sauna, K\xE4lte, Kontrastb\xE4der, Atem\xFCbungen, Licht und Natur sowie Massage oder Mobility mit Zeitraum. Die Felder passen sich der Art an. Mit \u201EAls Favorit\u201C legst du eine Vorlage an, die du sp\xE4ter mit einem Klick \xFCbernimmst.";
 var INFO_WEEK = "Montag bis Sonntag. Saunabesuche gegen das Wochenziel (einstellbar, Standard 3 \u2013 in Beobachtungsstudien 2\u20133 Besuche je Woche, Laukkanen 2015/2018), Minuten Sauna, K\xE4lte, Atmung und Zeit in der Natur (Ziel 120 min je Woche, White 2019). Die Balken zeigen die Minuten je Tag nach Kategorie.";
 function sessionFromRow(r2) {
-  const num14 = (v) => v === null || v === void 0 || v === "" ? null : Number(v);
+  const num15 = (v) => v === null || v === void 0 || v === "" ? null : Number(v);
   const str6 = (v) => v === null || v === void 0 || v === "" ? null : String(v);
   return {
     id: String(r2.id),
@@ -76419,12 +76540,12 @@ function sessionFromRow(r2) {
     startTime: str6(r2.start_time),
     endTime: str6(r2.end_time),
     durationSeconds: Number(r2.duration_seconds) || 0,
-    temperatureC: num14(r2.temperature_c),
-    rounds: num14(r2.rounds),
-    minutesPerRound: num14(r2.minutes_per_round),
+    temperatureC: num15(r2.temperature_c),
+    rounds: num15(r2.rounds),
+    minutesPerRound: num15(r2.minutes_per_round),
     cooldownKind: str6(r2.cooldown_kind),
-    cooldownSeconds: num14(r2.cooldown_seconds),
-    feeling: num14(r2.feeling),
+    cooldownSeconds: num15(r2.cooldown_seconds),
+    feeling: num15(r2.feeling),
     gymId: str6(r2.gym_id),
     notes: str6(r2.notes),
     createdAt: str6(r2.created_at) ?? void 0,
@@ -84058,6 +84179,7 @@ export {
   quickEntry_exports as quickEntry,
   quickFill_exports as quickFill,
   quickFillDay_exports as quickFillDay,
+  quickFood_exports as quickFood,
   readXlsx,
   recordHistory_exports as recordHistory,
   recovery_exports as recovery,

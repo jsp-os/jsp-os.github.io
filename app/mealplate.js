@@ -363,7 +363,8 @@ export function plateCardHtml() {
     : `<div class="plt-tabs" role="group" aria-label="Hinzufügen über"><button type="button" class="${tab === "search" ? "is-active" : ""}" aria-pressed="${tab === "search"}" data-act="plt-tab" data-arg="search">🔍 Suche</button><button type="button" class="${tab === "quick" ? "is-active" : ""}" aria-pressed="${tab === "quick"}" data-act="plt-tab" data-arg="quick">⚡ Schnelleintrag</button></div>`;
   // Suche (1.182.0): Suchfeld mit „Fertig“ und Teller-Zeile in einer Leiste, die im Suchmodus
   // oben unter dem Kopf stehen bleibt; Favoriten nur ohne Suchbegriff.
-  const search = `<div class="plt-searchbar"><div class="plt-searchbar__row"><input id="food-q" type="search" placeholder="${planned ? "Lebensmittel oder Gericht suchen" : "Lebensmittel, Gericht, Supplement, Koffein …"}" value="${esc(s.query)}" autocomplete="off" enterkeyhint="search">${planned ? "" : `<button type="button" class="btn sm plt-scan ${s.scanMenu ? "is-active" : ""}" data-act="plt-scan" aria-expanded="${!!s.scanMenu}" aria-label="Scannen: Strichcode, Mahlzeit-Foto mit KI oder Etikett" title="Scannen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button>`}<button type="button" class="btn sm plt-searchbar__done" data-act="plt-search-done">Fertig</button></div>
+  const search = `<div class="plt-searchbar"><div class="plt-searchbar__row"><input id="food-q" type="search" placeholder="${planned ? "Lebensmittel oder Gericht suchen" : "Lebensmittel, Gericht, Supplement, Koffein …"}" value="${esc(s.query)}" autocomplete="off" enterkeyhint="search"><button type="button" class="btn sm plt-scan plt-newfood ${s.quickFood ? "is-active" : ""}" data-act="pqf-open" aria-expanded="${!!s.quickFood}" aria-label="Neues Lebensmittel anlegen (nicht in der Datenbank)" title="Neues Lebensmittel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></button>${planned ? "" : `<button type="button" class="btn sm plt-scan ${s.scanMenu ? "is-active" : ""}" data-act="plt-scan" aria-expanded="${!!s.scanMenu}" aria-label="Scannen: Strichcode, Mahlzeit-Foto mit KI oder Etikett" title="Scannen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button>`}<button type="button" class="btn sm plt-searchbar__done" data-act="plt-search-done">Fertig</button></div>
+      ${s.quickFood ? quickFoodHtml(s.quickFood) : ""}
       ${!planned && s.scanMenu ? scanMenuHtml() : ""}
       <div id="plt-mini" class="plt-mini">${miniHtml(p)}</div></div>
       ${!planned ? valuesImportHtml(N.parseMealKey(s.mealType).name ?? N.mealLabel(s.mealType)) : ""}
@@ -384,6 +385,31 @@ export function plateCardHtml() {
     <button class="btn primary block" data-act="plt-save" ${plateEmpty(p) ? "disabled" : ""}>${planned ? "Planen" : "Speichern"}</button>
     ${plateEmpty(p) ? "" : `<button class="btn ghost block" data-act="plt-clear">Leeren</button>`}
   </section>`;
+}
+
+/**
+ * Kurzmaske „Neues Lebensmittel“ unter der Suche (1.347.0, wie PC 1.0.409 Entwurf C): Name aus der
+ * Suche, Marke, Werte je 100 g/ml, Zutaten, Portion, EAN. Ohne Werte als unvollständig gespeichert.
+ */
+function quickFoodHtml(q) {
+  const d = q.draft;
+  const e = q.errors ?? {};
+  const err = (k) => (e[k] ? `<p class="err small">${esc(e[k])}</p>` : "");
+  const field = (key, label, value, attrs = "") =>
+    `<div class="field"><label for="pqf-${esc(key.replace(".", "-"))}">${esc(label)}</label><input id="pqf-${esc(key.replace(".", "-"))}" data-pqf="${esc(key)}" value="${esc(value)}" autocomplete="off" ${attrs}>${err(key.startsWith("v.") ? key.slice(2) : key)}</div>`;
+  const values = D.quickFood.QUICK_FOOD_VALUES.map((f) => field(`v.${f.key}`, f.unit === f.label ? f.label : `${f.label} (${f.unit})`, d.values[f.key], 'inputmode="decimal"')).join("");
+  return `<div class="pqf" id="pqf">
+    <div class="pqf__head"><strong>Neues Lebensmittel</strong><button type="button" class="btn sm ghost" data-act="pqf-close" aria-label="Neues Lebensmittel schließen">✕</button></div>
+    <p class="muted small">Werte je 100 ${esc(d.basisUnit)} – ohne Werte wird es zum Vervollständigen gemerkt.</p>
+    <div class="nf-grid">${field("name", "Name", d.name)}${field("brand", "Marke", d.brand)}</div>
+    <div class="plt-tabs pqf__basis" role="group" aria-label="Je 100"><button type="button" class="${d.basisUnit === "g" ? "is-active" : ""}" aria-pressed="${d.basisUnit === "g"}" data-act="pqf-basis" data-arg="g">je 100 g</button><button type="button" class="${d.basisUnit === "ml" ? "is-active" : ""}" aria-pressed="${d.basisUnit === "ml"}" data-act="pqf-basis" data-arg="ml">je 100 ml</button></div>
+    <div class="nf-grid">${values}</div>
+    <div class="field"><label for="pqf-ingredients">Zutaten</label><textarea id="pqf-ingredients" data-pqf="ingredients" rows="2">${esc(d.ingredients)}</textarea>${err("ingredients")}</div>
+    <div class="nf-grid">${field("portionName", "Portion", d.portionName, 'placeholder="1 Riegel"')}${field("portionAmount", `Menge (${d.basisUnit})`, d.portionAmount, 'inputmode="decimal"')}</div>
+    ${field("ean", "EAN (Strichcode)", d.ean, 'inputmode="numeric"')}
+    ${q.message ? `<p class="err small">${esc(q.message)}</p>` : ""}
+    <button type="button" class="btn primary block" data-act="pqf-save">Speichern und auf den Teller</button>
+  </div>`;
 }
 
 /** Kurzzeile „Auf dem Teller“ in der Suchleiste (ohne Neuzeichnen aktualisiert). */
@@ -800,6 +826,45 @@ async function runSplit() {
 
 export const plateActions = {
   ...valuesImportActions,
+  // Neues Lebensmittel aus der Suche (1.347.0, wie PC 1.0.409)
+  "pqf-open": () => {
+    const s = H.F();
+    s.quickFood = s.quickFood ? null : { draft: D.quickFood.emptyQuickFood(String(s.query ?? "")), errors: {}, message: "" };
+    H.X.rerender();
+    if (s.quickFood) requestAnimationFrame(() => document.getElementById("pqf-name")?.focus());
+  },
+  "pqf-close": () => {
+    H.F().quickFood = null;
+    H.X.rerender();
+  },
+  "pqf-basis": (el) => {
+    const q = H.F().quickFood;
+    if (!q) return;
+    q.draft.basisUnit = el.dataset.arg === "ml" ? "ml" : "g";
+    H.X.rerender();
+  },
+  "pqf-save": async () => {
+    const s = H.F();
+    const q = s.quickFood;
+    if (!q) return;
+    const r = N.quickFoodForm(q.draft, D.quickFood);
+    if (!r.ok) {
+      q.errors = r.errors;
+      q.message = "Bitte die markierten Felder prüfen.";
+      return H.X.rerender();
+    }
+    const res = N.saveFood(H.X.S.catalog, s.local, r.form, { uuid: () => H.X.uuid(), now: new Date() });
+    if (!res.ok) {
+      q.errors = res.errors;
+      q.message = "Bitte die markierten Felder prüfen.";
+      return H.X.rerender();
+    }
+    await H.persist();
+    s.quickFood = null;
+    addFood(res.food.id);
+    H.X.toast(r.incomplete ? `„${res.food.name}“ angelegt – die Nährwerte fehlen noch (Hinweis unter Nutrition und in der Overview).` : `„${res.food.name}“ angelegt und auf den Teller gelegt.`);
+    H.X.rerender();
+  },
   "plt-scan": () => {
     const s = H.F();
     s.scanMenu = !s.scanMenu;
@@ -989,6 +1054,15 @@ export const plateActions = {
 
 /** Eingaben der Karte; true = behandelt. */
 export function plateInput(el) {
+  // Kurzmaske „Neues Lebensmittel“ (1.347.0)
+  if (el.dataset.pqf) {
+    const q = H.F()?.quickFood;
+    if (!q) return true;
+    const k = el.dataset.pqf;
+    if (k.startsWith("v.")) q.draft.values[k.slice(2)] = el.value;
+    else q.draft[k] = el.value;
+    return true;
+  }
   const p = H.F()?.plate;
   if (!p) return false;
   if (el.dataset.pltq) {

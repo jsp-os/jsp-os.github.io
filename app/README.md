@@ -4447,3 +4447,8 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Cardio-Block: Feld „MET-min“ (`cardiofields.js`, Spalte `device_met_min`); Kalorien daraus, wenn weder Leistung, Tempo noch Puls da sind (`pcdb.js` → `blockEnergy`); Cardio-Liste zeigt MET-min.
 - Wochenziel „Ausdauer“ in MET-Minuten (600, Stufe 1200) mit Haken „Kraft an 2 Tagen“; Settings → Wochenziele: Minuten moderat × 4.
 - Quick Fill: „Stuhlgang (Bristol-Typ)“ und „Blähungen“ direkt auswählen, gespeichert im Verdauungstagebuch (`extras.js`).
+
+## Version 1.347.0 (17.12.2026): Neues Lebensmittel direkt aus der Suche (wie PC 1.0.409)
+
+- „⊕“ vor dem Scanner in „Mahlzeit erfassen“ öffnet die Kurzmaske: Name aus der Suche, Marke, Werte je 100 g/ml inkl. Salz, Zutaten, Portion, EAN; „Speichern und auf den Teller“ (`mealplate.js`, `nutrition.js` → `quickFoodForm`).
+- Ohne Werte gespeichert = unvollständig (Spalte `incomplete`): Hinweis „Produktdaten vervollständigen“ unter Nutrition und in der Overview, Knopf öffnet direkt die Bearbeitung (`food.js` → `incompleteFoodsHtml`).

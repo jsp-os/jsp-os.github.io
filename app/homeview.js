@@ -5,6 +5,7 @@ import { barChoices, barSlots, pcOnlyHtml, SECTIONS } from "./nav.js";
 import { buildDb, today as todayIso } from "./diary.js";
 import { overviewCardsHtml, overviewHero } from "./overview.js";
 import { quickFillBanner } from "./extras.js";
+import { incompleteFoodsHtml } from "./food.js";
 import { brandHeader, esc, fmtDate, fmtDateTime, fmtSec, header, S } from "./appbase.js";
 import { remindersCardHtml } from "./devsettings.js";
 
@@ -55,7 +56,7 @@ export function viewHome() {
       // Quick Fill (1.54.0): Hinweis, wenn Werte fehlen
       let fill = "";
       try {
-        fill = date === today ? quickFillBanner() : "";
+        fill = date === today ? quickFillBanner() + incompleteFoodsHtml() : "";
       } catch (e) {
         console.error(e);
       }

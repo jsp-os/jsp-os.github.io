@@ -530,3 +530,29 @@ test("Menge in der Liste: Handy-Eintrag direkt, PC-Eintrag als neuerer Stand", (
   assert.throws(() => N.setItemAmount(catalog, local, "pi", 0, now), /Menge/);
   assert.throws(() => N.setItemAmount(catalog, local, "weg", 10, now), /nicht mehr/);
 });
+
+test("Neues Lebensmittel aus der Suche: ohne Werte unvollständig, volles Formular vervollständigt (1.347.0)", async () => {
+  const QF = (await import("./pcdomain.js")).quickFood;
+  const cat = C.parseExport(exportText());
+  const local = N.emptyLocal();
+  const d = QF.emptyQuickFood("Bio Protein Snack");
+  d.ingredients = "Erdnüsse, Salz";
+  d.ean = "4005009101709";
+  const q = N.quickFoodForm(d, QF);
+  assert.equal(q.ok, true);
+  assert.equal(q.incomplete, true);
+  const saved = N.saveFood(cat, local, q.form, { uuid, now });
+  assert.equal(saved.ok, true);
+  assert.equal(saved.food.incomplete, 1);
+  assert.equal(saved.food.notes, "Zutaten: Erdnüsse, Salz.");
+  assert.equal(N.foodByBarcode(cat, local, "4005009101709").id, saved.food.id);
+  assert.deepEqual(N.incompleteFoodRows(cat, local).map((f) => f.id), [saved.food.id]);
+  // Bearbeitung: Grundwerte leer, nach dem Ausfüllen vollständig
+  const form = N.foodToForm(saved.food);
+  assert.equal(form.values.energyKcal, "");
+  Object.assign(form.values, { energyKcal: "407", proteinG: "25", carbsG: "30", fatG: "18" });
+  const done = N.saveFood(cat, local, form, { uuid, now });
+  assert.equal(done.ok, true);
+  assert.equal(done.food.incomplete, 0);
+  assert.deepEqual(N.incompleteFoodRows(cat, local), []);
+});
