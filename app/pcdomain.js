@@ -1430,20 +1430,20 @@ function withDayMacros(goal, macros) {
 var MACRO_SHORT = { protein: "Protein", carbs: "KH", fat: "Fett" };
 function describeMacroGoals(m) {
   const parts2 = [];
-  const shift6 = (r2) => r2.key === "carbs" ? m.carbCycle?.carbs ?? 0 : r2.key === "fat" ? m.carbCycle?.fat ?? 0 : 0;
+  const shift7 = (r2) => r2.key === "carbs" ? m.carbCycle?.carbs ?? 0 : r2.key === "fat" ? m.carbCycle?.fat ?? 0 : 0;
   const pct3 = m.rows.filter((r2) => r2.unit === "pct" && r2.grams !== null);
   if (pct3.length > 0 && m.needKcal !== null) {
     parts2.push(
-      `${pct3.map((r2) => `${MACRO_SHORT[r2.key]} ${formatNumber(r2.set, r2.set % 1 === 0 ? 0 : 1)} % = ${formatNumber(r2.grams - shift6(r2), 0)} g`).join(" \xB7 ")} (vom Tagesbedarf ${kcal(m.needKcal)})`
+      `${pct3.map((r2) => `${MACRO_SHORT[r2.key]} ${formatNumber(r2.set, r2.set % 1 === 0 ? 0 : 1)} % = ${formatNumber(r2.grams - shift7(r2), 0)} g`).join(" \xB7 ")} (vom Tagesbedarf ${kcal(m.needKcal)})`
     );
   }
   const grown = m.rows.filter(
-    (r2) => r2.unit === "g" && r2.grams !== null && r2.grams - shift6(r2) !== r2.set
+    (r2) => r2.unit === "g" && r2.grams !== null && r2.grams - shift7(r2) !== r2.set
   );
   if (grown.length > 0 && m.baseKcal !== null && m.needKcal !== null) {
     const plus = Math.round((m.factor - 1) * 100);
     parts2.push(
-      `${grown.map((r2) => `${MACRO_SHORT[r2.key]} ${formatNumber(r2.set, 0)} \u2192 ${formatNumber(r2.grams - shift6(r2), 0)} g`).join(" \xB7 ")} (+${plus} % Mehrverbrauch: ${kcal(m.needKcal)} statt ${kcal(m.baseKcal)})`
+      `${grown.map((r2) => `${MACRO_SHORT[r2.key]} ${formatNumber(r2.set, 0)} \u2192 ${formatNumber(r2.grams - shift7(r2), 0)} g`).join(" \xB7 ")} (+${plus} % Mehrverbrauch: ${kcal(m.needKcal)} statt ${kcal(m.baseKcal)})`
     );
   }
   const rest = m.rows.find((r2) => r2.unit === "rest");
@@ -31191,6 +31191,7 @@ function habitDays(input, dates) {
       steps,
       vegGrams: input.vegByDate.get(date) ?? null,
       proteinG,
+      proteinTarget: t?.target ?? null,
       sleepMin: night.get(date)?.sleepMin ?? null,
       stepsReached: stepGoal !== null && stepGoal > 0 && (steps ?? 0) >= stepGoal,
       proteinReached: t !== null && proteinG !== null && proteinG >= t.target - 0.05,
@@ -32356,6 +32357,322 @@ function mergeProtocolRaw(base, other) {
   return JSON.stringify(out);
 }
 
+// src/domain/vitalSigns.ts
+var vitalSigns_exports = {};
+__export(vitalSigns_exports, {
+  PROTEIN_BANDS: () => PROTEIN_BANDS,
+  SLEEP_BANDS: () => SLEEP_BANDS,
+  SRT_BANDS: () => SRT_BANDS,
+  VEG_BANDS: () => VEG_BANDS,
+  VITAL_LEVELS: () => VITAL_LEVELS,
+  VITAL_LEVEL_LABELS: () => VITAL_LEVEL_LABELS,
+  VITAL_REFERENCES: () => VITAL_REFERENCES,
+  VITAL_REFERENCE_NOTE: () => VITAL_REFERENCE_NOTE,
+  bandPosition: () => bandPosition,
+  stepBands: () => stepBands,
+  vitalRows: () => vitalRows,
+  vitalSummary: () => vitalSummary
+});
+var VITAL_LEVELS = ["low", "below", "average", "good"];
+var VITAL_LEVEL_LABELS = {
+  low: "ausbauf\xE4hig",
+  below: "darunter",
+  average: "auf dem Weg",
+  good: "gut"
+};
+var VITALS = {
+  1: {
+    name: "Hinsetzen und Aufstehen",
+    practice: "Bodensitzen, H\xFCft- und Beinbeuger-Mobilisationen"
+  },
+  2: { name: "Atmung", practice: "Nasenatmung, Morgen-Atmung, Rumpf- und BWS-Mobilisation" },
+  3: { name: "H\xFCftstreckung", practice: "Couch Stretch, isometrische H\xFCftstreckung" },
+  4: { name: "Gehen", practice: "Spazierg\xE4nge nach dem Essen, barfu\xDF gehen, Rucking" },
+  5: { name: "Schulter und Nacken", practice: "Wandst\xFCtz, oberer R\xFCcken, Rotatoren" },
+  6: { name: "Ern\xE4hrung", practice: "800-g-Challenge, Protein zu jeder Mahlzeit" },
+  7: { name: "Kniebeuge", practice: "Sit-Stand, tiefe Hocke halten" },
+  8: { name: "Gleichgewicht", practice: "Y-Balance, Springen, F\xFC\xDFe und Waden" },
+  9: { name: "Bewegungsfreundliches Umfeld", practice: "Stehen, bewegt sitzen, Pausen" },
+  10: { name: "Schlaf", practice: "Schlafregeln: feste Zeiten, dunkel, k\xFChl, sp\xE4t kein Koffein" }
+};
+var SRT_BANDS = [
+  [0, 3, "low", "0\u20133 Punkte"],
+  [3.5, 5.5, "below", "3,5\u20135,5 Punkte"],
+  [6, 7.5, "average", "6\u20137,5 Punkte"],
+  [8, 10, "good", "8\u201310 Punkte"]
+];
+function stepBands(age) {
+  if (age !== null && age >= 60)
+    return [
+      [0, 3999, "low", "unter 4.000"],
+      [4e3, 5999, "below", "4.000\u20135.999"],
+      [6e3, 1e5, "good", "ab 6.000 (Zielband 6.000\u20138.000)"]
+    ];
+  return [
+    [0, 3999, "low", "unter 4.000"],
+    [4e3, 5999, "below", "4.000\u20135.999"],
+    [6e3, 7999, "average", "6.000\u20137.999"],
+    [8e3, 1e5, "good", "ab 8.000 (Zielband 8.000\u201310.000)"]
+  ];
+}
+var VEG_BANDS = [
+  [0, 199, "low", "unter 200 g"],
+  [200, 399, "below", "200\u2013399 g"],
+  [400, 799, "average", "400\u2013799 g"],
+  [800, 5e3, "good", "ab 800 g"]
+];
+var PROTEIN_BANDS = [
+  [0, 59.9, "low", "unter 60 % des Ziels"],
+  [60, 79.9, "below", "60\u201379 % des Ziels"],
+  [80, 99.9, "average", "80\u201399 % des Ziels"],
+  [100, 1e3, "good", "ab 100 % des Ziels"]
+];
+var SLEEP_BANDS = [
+  [0, 5.99, "low", "unter 6 h"],
+  [6, 6.99, "average", "6\u20136,9 h"],
+  [7, 9, "good", "7\u20139 h"],
+  [9.01, 24, "average", "\xFCber 9 h \u2013 meist mehr als n\xF6tig"]
+];
+function bandOf(bands, v) {
+  const hit2 = bands.find(([a2, b]) => v >= a2 && v <= b);
+  if (hit2) return hit2;
+  return [...bands].sort(
+    (x, y) => Math.min(Math.abs(v - x[0]), Math.abs(v - x[1])) - Math.min(Math.abs(v - y[0]), Math.abs(v - y[1]))
+  )[0];
+}
+function segmentsOf(bands) {
+  return VITAL_LEVELS.filter((l) => bands.some((b) => b[2] === l));
+}
+function bandPosition(bands, v, better2 = "higher") {
+  const segs = segmentsOf(bands);
+  const band2 = bandOf(bands, v);
+  const i = segs.indexOf(band2[2]);
+  const [from, rawTo] = band2;
+  const to = rawTo >= 999 ? Math.max(from * 2, from + 1) : rawTo;
+  let f = to > from ? (Math.min(Math.max(v, from), to) - from) / (to - from) : 0.5;
+  if (better2 === "lower") f = 1 - f;
+  return Math.min(1, Math.max(0, (Math.max(0, i) + f) / segs.length));
+}
+var de5 = (v, d = 0) => v.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+var fmtTest = (t, v) => t.unit === "Stufe" ? `Stufe ${de5(v, t.decimals)}` : `${de5(v, t.decimals)} ${t.unit}`;
+function testRow(t, st, keySuffix = "") {
+  const bands = t.bands;
+  const v = VITALS[t.vital];
+  const base = {
+    key: `btm-${t.key}${keySuffix}`,
+    vital: t.vital,
+    name: v.name,
+    test: t.label,
+    segments: segmentsOf(bands),
+    practice: t.practice,
+    auto: false,
+    practiceText: v.practice
+  };
+  if (!st) {
+    return {
+      ...base,
+      valueText: null,
+      level: null,
+      label: "noch offen",
+      position: null,
+      date: null,
+      detail: null
+    };
+  }
+  const band2 = btmBand(t, st.value);
+  const level = band2.level === "excellent" ? "good" : band2.level;
+  const sides = st.sides && (st.sides.left !== null || st.sides.right !== null) ? `links ${st.sides.left === null ? "\u2013" : fmtTest(t, st.sides.left)} \xB7 rechts ${st.sides.right === null ? "\u2013" : fmtTest(t, st.sides.right)} (schlechtere Seite z\xE4hlt)` : null;
+  return {
+    ...base,
+    valueText: fmtTest(t, st.value),
+    level,
+    label: t.practice ? `\xDCbungswert \xB7 ${band2.label}` : band2.label,
+    position: bandPosition(bands, st.value, t.better),
+    date: st.date,
+    detail: sides
+  };
+}
+function autoRow(key, vital, test, bands, value3, valueText2, date, detail) {
+  const v = VITALS[vital];
+  const band2 = value3 === null ? null : bandOf(bands, value3);
+  return {
+    key,
+    vital,
+    name: v.name,
+    test,
+    valueText: value3 === null ? null : valueText2(value3),
+    level: band2 ? band2[2] : null,
+    label: band2 ? band2[3] : "keine Daten",
+    position: value3 === null ? null : bandPosition(bands, value3),
+    segments: segmentsOf(bands),
+    practice: false,
+    auto: true,
+    date,
+    detail,
+    practiceText: v.practice
+  };
+}
+var DAY_MS6 = 864e5;
+var shift3 = (d, n3) => new Date(Date.parse(`${d}T12:00:00Z`) + n3 * DAY_MS6).toISOString().slice(0, 10);
+function avgDays(habits, last, n3, f) {
+  const dates = new Set(Array.from({ length: n3 }, (_, i) => shift3(last, -i)));
+  const xs = habits.filter((h) => dates.has(h.date)).map(f).filter((x) => x !== null && Number.isFinite(x) && x > 0);
+  return xs.length ? xs.reduce((a2, x) => a2 + x, 0) / xs.length : null;
+}
+function vitalRows(input) {
+  const test = (k) => BTM_TESTS.find((t) => t.key === k);
+  const st = (k) => input.btm.get(k) ?? null;
+  const yesterday = shift3(input.today, -1);
+  const steps = avgDays(input.habits, yesterday, 3, (h) => h.steps);
+  const veg = avgDays(input.habits, yesterday, 3, (h) => h.vegGrams);
+  const protein = avgDays(input.habits, yesterday, 3, (h) => {
+    const t = h.proteinTarget;
+    return h.proteinG !== null && t ? h.proteinG / t * 100 : null;
+  });
+  const sleep2 = avgDays(
+    input.habits,
+    input.today,
+    3,
+    (h) => h.sleepMin === null ? null : h.sleepMin / 60
+  );
+  return [
+    autoRow(
+      "srt",
+      1,
+      "Sitting-Rising-Test",
+      SRT_BANDS,
+      input.srt?.value ?? null,
+      (v) => `${de5(v, v % 1 ? 1 : 0)} Pkt.`,
+      input.srt?.date ?? null,
+      null
+    ),
+    testRow(test("breathHold"), st("breathHold")),
+    testRow(test("couch"), st("couch")),
+    autoRow(
+      "steps",
+      4,
+      "Schritte (\xD8 3 Tage)",
+      stepBands(input.age),
+      steps,
+      (v) => de5(Math.round(v)),
+      steps === null ? null : yesterday,
+      input.age !== null && input.age >= 60 ? "Zielband ab 60 Jahren: 6.000\u20138.000" : "Zielband unter 60 Jahren: 8.000\u201310.000"
+    ),
+    testRow(test("proneArmLift"), st("proneArmLift")),
+    autoRow(
+      "veg800",
+      6,
+      "Obst und Gem\xFCse (\xD8 3 Tage)",
+      VEG_BANDS,
+      veg,
+      (v) => `${de5(Math.round(v))} g`,
+      veg === null ? null : yesterday,
+      "Ziel 800 g am Tag"
+    ),
+    autoRow(
+      "protein",
+      6,
+      "Protein (\xD8 3 Tage)",
+      PROTEIN_BANDS,
+      protein,
+      (v) => `${de5(Math.round(v))} %`,
+      protein === null ? null : yesterday,
+      "Anteil am Proteinziel der App"
+    ),
+    testRow(test("squatLevel"), st("squatLevel")),
+    testRow(test("solec"), st("solec")),
+    testRow(test("sockShoe"), st("sockShoe")),
+    testRow(test("sittingHours"), st("sittingHours")),
+    autoRow(
+      "sleep3n",
+      10,
+      "Schlaf (\xD8 3 N\xE4chte)",
+      SLEEP_BANDS,
+      sleep2,
+      (v) => `${de5(v, 1)} h`,
+      sleep2 === null ? null : input.today,
+      "Ziel 7\u20139 Stunden"
+    )
+  ];
+}
+function vitalSummary(rows3) {
+  const out = { low: 0, below: 0, average: 0, good: 0, open: 0 };
+  for (const r2 of rows3) {
+    if (r2.level === null) out.open++;
+    else if (!r2.practice) out[r2.level]++;
+  }
+  return out;
+}
+var VITAL_REFERENCES = [
+  {
+    vital: "1 Hinsetzen und Aufstehen",
+    test: "Sitting-Rising-Test (0\u201310 Punkte)",
+    bands: "ausbauf\xE4hig 0\u20133 \xB7 darunter 3,5\u20135,5 \xB7 auf dem Weg 6\u20137,5 \xB7 gut 8\u201310",
+    source: "Brito et al., Eur J Prev Cardiol 2014; Ara\xFAjo et al., Eur J Prev Cardiol 2020"
+  },
+  {
+    vital: "2 Atmung",
+    test: "Atem anhalten (Sekunden)",
+    bands: "unter 10 \xB7 10\u201320 \xB7 20\u201330 \xB7 ab 30 s \u2013 \xDCbungswert ohne Norm, grau dargestellt",
+    source: "Starrett & Starrett, Built to Move (2023); kaum wissenschaftlich gepr\xFCft"
+  },
+  {
+    vital: "3 H\xFCftstreckung",
+    test: "Couchtest, Stufe 0\u20135 (schlechtere Seite)",
+    bands: "ausbauf\xE4hig 0\u20132 \xB7 darunter 3 \xB7 auf dem Weg 4 \xB7 gut 5",
+    source: "Starrett & Starrett, Built to Move (2023) \u2013 \xDCbungsziel, keine Normstudie"
+  },
+  {
+    vital: "4 Gehen",
+    test: "Schritte, \xD8 der letzten 3 Tage",
+    bands: "unter 60 J.: unter 4.000 \xB7 4.000\u20135.999 \xB7 6.000\u20137.999 \xB7 ab 8.000; ab 60 J.: unter 4.000 \xB7 4.000\u20135.999 \xB7 ab 6.000",
+    source: "Paluch et al., Lancet Public Health 2022 (Zielband); Unterteilung darunter: eigene Einteilung der App"
+  },
+  {
+    vital: "5 Schulter und Nacken",
+    test: "Arme heben in Bauchlage (cm)",
+    bands: "Arme gehen nicht hoch \xB7 1\u20132 cm kurz \xB7 2\u20135 cm \xB7 \xFCber 5 cm",
+    source: "Starrett & Starrett, Built to Move (2023) \u2013 \xDCbungsziel, keine Normstudie"
+  },
+  {
+    vital: "6 Ern\xE4hrung",
+    test: "Obst und Gem\xFCse, \xD8 3 Tage",
+    bands: "unter 200 g \xB7 200\u2013399 g \xB7 400\u2013799 g \xB7 ab 800 g",
+    source: "Aune et al., Int J Epidemiol 2017 (800 g); WHO (mindestens 400 g); Unterteilung: eigene Einteilung"
+  },
+  {
+    vital: "6 Ern\xE4hrung",
+    test: "Protein, \xD8 3 Tage, in % des Ziels der App",
+    bands: "unter 60 % \xB7 60\u201379 % \xB7 80\u201399 % \xB7 ab 100 %",
+    source: "Morton et al., Br J Sports Med 2018 (1,6 g/kg); Ziel aus den Einstellungen; Unterteilung: eigene Einteilung"
+  },
+  {
+    vital: "7 Kniebeuge",
+    test: "Kniebeugetest, Stufe 1\u20134",
+    bands: "ausbauf\xE4hig 1 \xB7 darunter 2 \xB7 auf dem Weg 3 \xB7 gut 4",
+    source: "Starrett & Starrett, Built to Move (2023) \u2013 \xDCbungsziel, keine Normstudie"
+  },
+  {
+    vital: "8 Gleichgewicht",
+    test: "Einbeinstand Augen zu, Socke und Schuh (Absetzer)",
+    bands: "ab 3\xD7 ausbauf\xE4hig \xB7 1\u20132\xD7 auf dem Weg \xB7 0\xD7 gut",
+    source: "Starrett & Starrett, Built to Move (2023); Werte steigen mit dem Alter"
+  },
+  {
+    vital: "9 Bewegungsfreundliches Umfeld",
+    test: "Sitzstunden am Tag",
+    bands: "\xFCber 12 h \xB7 10\u201312 h \xB7 7\u20139 h \xB7 6 h oder weniger",
+    source: "Ekelund et al., Lancet 2016"
+  },
+  {
+    vital: "10 Schlaf",
+    test: "Schlafdauer, \xD8 der letzten 3 N\xE4chte",
+    bands: "unter 6 h \xB7 6\u20136,9 h \xB7 7\u20139 h; \xFCber 9 h nur als Hinweis",
+    source: "Watson et al., Sleep 2015 (AASM/SRS) und Hirshkowitz et al., Sleep Health 2015 (NSF); Unterteilung: eigene Einteilung"
+  }
+];
+var VITAL_REFERENCE_NOTE = "Das Band zeigt vier Bereiche: ausbauf\xE4hig (rot), darunter (hellrot), auf dem Weg (gelb) und gut (gr\xFCn). Bei Tests mit zwei Seiten z\xE4hlt die schlechtere; bei Absetzern und Sitzstunden ist weniger besser. Die Tests aus dem Buch sind \xDCbungsziele ohne Normtabelle; belegt durch Studien sind der Sitting-Rising-Test, die Sitzstunden, das Schritt-Zielband, 800 g Obst und Gem\xFCse, die Proteinmenge und die Schlafdauer. Wo die Quelle nur ein Ziel nennt, ist die Unterteilung darunter eine eigene Einteilung der App. Keine Diagnose \u2013 bei Beschwerden \xE4rztlich abkl\xE4ren.";
+
 // src/domain/veg800.ts
 var veg800_exports = {};
 __export(veg800_exports, {
@@ -33451,8 +33768,8 @@ function terms(list4) {
   return out;
 }
 var PLANTS = PLANT_GROUPS.flatMap(
-  (group) => RAW[group].map(([id6, name, de5, en]) => {
-    const d = terms(de5);
+  (group) => RAW[group].map(([id6, name, de6, en]) => {
+    const d = terms(de6);
     const e = terms(en);
     return { id: id6, name, group, de: d, en: e, keys: [...d, ...e.filter((k) => !d.includes(k))] };
   })
@@ -56027,10 +56344,10 @@ __export(trainingNutrition_exports, {
 var BEFORE_MIN = 180;
 var AFTER_MIN = 120;
 var PROTEIN_AFTER_G = 20;
-var DAY_MS6 = 864e5;
+var DAY_MS7 = 864e5;
 function stamp2(date, minutes5) {
   const [y, m, d] = date.split("-").map(Number);
-  return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / DAY_MS6 * 1440 + minutes5;
+  return Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / DAY_MS7 * 1440 + minutes5;
 }
 var empty2 = () => ({ proteinG: 0, carbsG: 0, energyKcal: 0, meals: 0 });
 function trainingNutrition(workouts, meals) {
@@ -56796,7 +57113,7 @@ function primaryHref(hit2) {
   return hit2.actions?.[0]?.href ?? hit2.href;
 }
 var pad7 = (n3) => String(n3).padStart(2, "0");
-function shift3(date, days3) {
+function shift4(date, days3) {
   const [y, m, d] = date.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + days3));
   return `${t.getUTCFullYear()}-${pad7(t.getUTCMonth() + 1)}-${pad7(t.getUTCDate())}`;
@@ -56810,16 +57127,16 @@ function valid(y, m, d) {
 function parseDayQuery(query, today) {
   const q = normalizeSearch2(query);
   if (q === "heute") return today;
-  if (q === "gestern") return shift3(today, -1);
-  if (q === "vorgestern") return shift3(today, -2);
+  if (q === "gestern") return shift4(today, -1);
+  if (q === "vorgestern") return shift4(today, -2);
   const iso5 = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(q);
   if (iso5) return valid(Number(iso5[1]), Number(iso5[2]), Number(iso5[3]));
-  const de5 = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})?$/.exec(q);
-  if (!de5) return null;
-  const d = Number(de5[1]);
-  const m = Number(de5[2]);
-  if (de5[3]) {
-    const y = de5[3].length === 2 ? 2e3 + Number(de5[3]) : Number(de5[3]);
+  const de6 = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})?$/.exec(q);
+  if (!de6) return null;
+  const d = Number(de6[1]);
+  const m = Number(de6[2]);
+  if (de6[3]) {
+    const y = de6[3].length === 2 ? 2e3 + Number(de6[3]) : Number(de6[3]);
     return valid(y, m, d);
   }
   const year = Number(today.slice(0, 4));
@@ -63664,10 +63981,10 @@ function startTabOrder(o) {
     for (let i = 0; i < drag.list.length; i++) {
       const other = drag.list[i];
       if (!other || i === drag.from) continue;
-      let shift6 = 0;
-      if (to > drag.from && i > drag.from && i <= to) shift6 = -drag.step;
-      if (to < drag.from && i >= to && i < drag.from) shift6 = drag.step;
-      const want = shift6 === 0 ? "" : `${Math.round(shift6)}px 0`;
+      let shift7 = 0;
+      if (to > drag.from && i > drag.from && i <= to) shift7 = -drag.step;
+      if (to < drag.from && i >= to && i < drag.from) shift7 = drag.step;
+      const want = shift7 === 0 ? "" : `${Math.round(shift7)}px 0`;
       if (other.el.style.translate !== want) other.el.style.translate = want;
     }
   }
@@ -64524,7 +64841,7 @@ function sessionTime(date, time2) {
   const [hh, mm] = (time2 ?? "12:00").split(":").map(Number);
   return new Date(y ?? 2e3, (m ?? 1) - 1, d ?? 1, hh ?? 12, mm ?? 0).getTime();
 }
-var DAY_MS7 = 864e5;
+var DAY_MS8 = 864e5;
 function setsPerDayOf(v) {
   return typeof v === "number" && Number.isFinite(v) && v >= SETS_PER_DAY_LIMITS.min && v <= SETS_PER_DAY_LIMITS.max ? v : DEFAULT_SETS_PER_DAY;
 }
@@ -64570,13 +64887,13 @@ function muscleRecovery(log, exercises, machines, workouts, now, focus = NO_FOCU
       const v = (add[p] ?? 0) + (cardio[p] ?? 0);
       if (v <= 0) continue;
       const prev = balance2.get(p);
-      const rest = prev ? Math.max(0, prev.value - rate * (x.at - prev.at) / DAY_MS7) : 0;
+      const rest = prev ? Math.max(0, prev.value - rate * (x.at - prev.at) / DAY_MS8) : 0;
       balance2.set(p, { value: rest + v, at: x.at });
     }
   }
   const openAt = (part) => {
     const b = balance2.get(part);
-    return b ? Math.max(0, b.value - rate * (now - b.at) / DAY_MS7) : 0;
+    return b ? Math.max(0, b.value - rate * (now - b.at) / DAY_MS8) : 0;
   };
   const sore = opts.soreParts ?? /* @__PURE__ */ new Set();
   return MUSCLE_GROUPS.map((g2) => {
@@ -64589,7 +64906,7 @@ function muscleRecovery(log, exercises, machines, workouts, now, focus = NO_FOCU
       label: g2.label,
       pct: pct3,
       load: Math.round(load2 * 10) / 10,
-      readyAt: fit5 ? null : now + (load2 - FIT_REST_SETS) / rate * DAY_MS7,
+      readyAt: fit5 ? null : now + (load2 - FIT_REST_SETS) / rate * DAY_MS8,
       ready: fit5 && !soreBlocked,
       soreBlocked
     };
@@ -64710,15 +65027,15 @@ var FORECAST_LABELS = {
 };
 function hrvForecast(base, effects, chosen) {
   if (!base) return null;
-  let shift6 = 0;
+  let shift7 = 0;
   for (const e of effects) {
     const yes = chosen[e.key];
     if (yes === void 0 || e.pct === null || e.meanWith === null || e.meanWithout === null)
       continue;
     const mid = (e.meanWith + e.meanWithout) / 2;
-    shift6 += ((yes ? e.meanWith : e.meanWithout) - mid) * 0.5;
+    shift7 += ((yes ? e.meanWith : e.meanWithout) - mid) * 0.5;
   }
-  const expected = base.mean + shift6;
+  const expected = base.mean + shift7;
   return { expected, low: expected - base.sd / 2, high: expected + base.sd / 2, base };
 }
 function hrvBaselineUntil(inp, today) {
@@ -72046,7 +72363,7 @@ var DAILY_THOUGHTS = [
 
 // src/domain/dailyThought.ts
 var EPOCH_MS = Date.UTC(2026, 11, 12);
-var DAY_MS8 = 864e5;
+var DAY_MS9 = 864e5;
 var DAILY_THOUGHT_PREFIX = "Gedanke des Tages: ";
 var DAILY_THOUGHT_CATEGORY = "other";
 function mulberry32(seed) {
@@ -72077,7 +72394,7 @@ function roundOrder(round20, count2 = DAILY_THOUGHTS.length) {
 }
 function dayNumber8(isoDate) {
   const [y = 1970, m = 1, d = 1] = isoDate.split("-").map(Number);
-  return Math.floor((Date.UTC(y, (m || 1) - 1, d || 1) - EPOCH_MS) / DAY_MS8);
+  return Math.floor((Date.UTC(y, (m || 1) - 1, d || 1) - EPOCH_MS) / DAY_MS9);
 }
 function thoughtIndexForDate(isoDate, count2 = DAILY_THOUGHTS.length) {
   const n3 = dayNumber8(isoDate);
@@ -72680,7 +72997,7 @@ function easterSunday(year) {
   const day2 = (h + l - 7 * m + 114) % 31 + 1;
   return iso4(year, month2, day2);
 }
-function shift4(date, days3) {
+function shift5(date, days3) {
   const d = /* @__PURE__ */ new Date(`${date}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days3);
   return d.toISOString().slice(0, 10);
@@ -72688,10 +73005,10 @@ function shift4(date, days3) {
 function repentanceDay(year) {
   const nov23 = new Date(Date.UTC(year, 10, 23, 12));
   const back = (nov23.getUTCDay() - 3 + 7) % 7 || 7;
-  return shift4(iso4(year, 11, 23), -back);
+  return shift5(iso4(year, 11, 23), -back);
 }
 var fixed = (m, d) => (y) => iso4(y, m, d);
-var fromEaster = (days3) => (_y, e) => shift4(e, days3);
+var fromEaster = (days3) => (_y, e) => shift5(e, days3);
 var RULES5 = [
   // Österreich (bundesweit)
   { country: "AT", name: "Neujahr", date: fixed(1, 1) },
@@ -72787,12 +73104,12 @@ function holidayLabel(h) {
   return h.parts.map((p) => `${p.name} (${p.country}${p.note ? `, ${p.note}` : ""})`).join(" \xB7 ");
 }
 function holidayTomorrow(today, s) {
-  return holidayOn(shift4(today, 1), s);
+  return holidayOn(shift5(today, 1), s);
 }
 function holidaySettingsText(s) {
   const state = GERMAN_STATES.find(([c]) => c === s.state)?.[1];
-  const de5 = s.de ? `Deutschland${state ? ` (mit ${state})` : ""}` : null;
-  const parts2 = [s.at ? "\xD6sterreich" : null, de5].filter(Boolean);
+  const de6 = s.de ? `Deutschland${state ? ` (mit ${state})` : ""}` : null;
+  const parts2 = [s.at ? "\xD6sterreich" : null, de6].filter(Boolean);
   return parts2.length ? parts2.join(" und ") : "keine";
 }
 
@@ -73469,8 +73786,8 @@ function looksLikeGenericCsv(head3) {
 function isoDay(v) {
   const t = v.trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
-  const de5 = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t);
-  return de5 ? `${de5[3]}-${de5[2].padStart(2, "0")}-${de5[1].padStart(2, "0")}` : null;
+  const de6 = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t);
+  return de6 ? `${de6[3]}-${de6[2].padStart(2, "0")}-${de6[1].padStart(2, "0")}` : null;
 }
 function hhmm3(v) {
   const m = /^(\d{1,2}):(\d{2})/.exec(v.trim());
@@ -76265,13 +76582,13 @@ function parsePlannedChecks(raw) {
     return {};
   }
 }
-function shift5(iso5, days3) {
+function shift6(iso5, days3) {
   const d = /* @__PURE__ */ new Date(`${iso5}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days3);
   return d.toISOString().slice(0, 10);
 }
 function togglePlannedCheck(checks, date, key, on, today) {
-  const keep = shift5(today, -PLANNED_CHECKS_KEEP_DAYS);
+  const keep = shift6(today, -PLANNED_CHECKS_KEEP_DAYS);
   const out = {};
   for (const [d, keys] of Object.entries(checks)) if (d >= keep) out[d] = [...keys];
   const cur = new Set(out[date] ?? []);
@@ -77774,12 +78091,12 @@ function energyCurve(input) {
   const pr = Math.min(1, Math.max(0, (input.proteinPct ?? 0) / 100));
   if (input.spiro) {
     const a2 = analyzeSpiro(input.spiro);
-    const shift6 = input.spiroHrShift ?? 0;
+    const shift7 = input.spiroHrShift ?? 0;
     const vo2Fit = vo2AtHrFit(a2);
-    const share0 = fatShareAtHr(a2, mins[0].bpm + shift6);
+    const share0 = fatShareAtHr(a2, mins[0].bpm + shift7);
     if (share0 !== null) {
       const rows3 = mins.map((m) => {
-        const h = m.bpm + shift6;
+        const h = m.bpm + shift7;
         const f = fatShareAtHr(a2, h) ?? 0;
         const vo2 = vo2Fit ? vo2Fit(h) : null;
         return { ...m, f, vo2 };
@@ -77806,7 +78123,7 @@ function energyCurve(input) {
         minutes6,
         "spiro",
         null,
-        a2.crossover?.hr ? a2.crossover.hr - shift6 : null,
+        a2.crossover?.hr ? a2.crossover.hr - shift7 : null,
         false,
         input.kcal
       );
@@ -77955,12 +78272,12 @@ function exerciseCurve(e, ctx) {
   const tests = [...ctx.spiro].filter((t) => t.date <= e.date).sort((a2, b) => b.date.localeCompare(a2.date));
   const test = tests[0] ?? null;
   if (test) {
-    const shift6 = disciplineShift(
+    const shift7 = disciplineShift(
       isBikeSport(e.sport, e.detailedSport),
       test.protocol,
       ctx.disciplineOffset
     );
-    const c2 = energyCurve({ ...input, spiro: test, spiroHrShift: shift6 });
+    const c2 = energyCurve({ ...input, spiro: test, spiroHrShift: shift7 });
     if (c2 && c2.source === "spiro") return { ...c2, spiroDate: test.date, assumed };
   }
   let history = [];
@@ -79844,9 +80161,9 @@ function layoutDay(events, opts = {}) {
   const endMin = Math.min(24 * 60, Math.ceil((last + 1) / 60) * 60);
   const stretch = [];
   const yOf = (m) => {
-    let shift6 = 0;
-    for (const s of stretch) if (s.at <= m) shift6 = s.shift;
-    return (m - startMin) * px + shift6;
+    let shift7 = 0;
+    for (const s of stretch) if (s.at <= m) shift7 = s.shift;
+    return (m - startMin) * px + shift7;
   };
   let bottom = -Infinity;
   const tops = [];
@@ -80649,8 +80966,8 @@ function fingerprintOf(parts2) {
   return (h >>> 0).toString(36);
 }
 var relevantSore = (r2) => r2.kind !== "doms" || r2.value >= SORENESS_RULES.reduce;
-var DAY_MS9 = 864e5;
-var daysBetween10 = (a2, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a2}T00:00:00Z`)) / DAY_MS9);
+var DAY_MS10 = 864e5;
+var daysBetween10 = (a2, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a2}T00:00:00Z`)) / DAY_MS10);
 function soreGroupsOf(soreness, groups) {
   if (!soreness) return [];
   const entries = soreness.entries.filter((e) => e.regions.length > 0).filter((e) => {
@@ -86607,6 +86924,7 @@ export {
   validateProfile,
   veg800_exports as veg800,
   videoAnalysis_exports as videoAnalysis,
+  vitalSigns_exports as vitalSigns,
   vitalsEstimate_exports as vitalsEstimate,
   watchLink_exports as watchLink,
   watchUnitSpaces,

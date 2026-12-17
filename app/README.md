@@ -4477,3 +4477,8 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - `ui.protocols` wird je Teil zusammengeführt (Zeitstempel je Tag, `MERGE_KEYS` in `pcsettings.js`): Haken an PC und Handy am selben Tag bleiben beide.
 - Wasser als Zutat: „Wasser“ (ab „was“) steht in der Lebensmittelsuche ganz oben und zählt zum Wasserhaushalt.
 - Altes Angebot „Richtwerte übernehmen“ (`trainAdopt`) entfernt – wurde nicht mehr ausgelöst.
+
+## Version 1.352.0 (17.12.2026): Die 10 Vitalparameter (wie PC 1.0.414)
+
+- Body & Longevity → Überblick: neue Karte „Die 10 Vitalparameter“ als Zeilen mit Band (`longevityview.js` → `vitalsHtml`, Logik `D.vitalSigns`), „üben →“ klappt die Übung auf.
+- Ganz unten: „Vitalparameter: Referenzwerte und Quellen“ mit Einteilung und Quellen.

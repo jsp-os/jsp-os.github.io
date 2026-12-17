@@ -15,6 +15,8 @@ import * as H from "./healthdata.js";
 import { buildDb, today } from "./diary.js";
 import { masterclassLinkHtml } from "./parity.js";
 import { guideButtonHtml } from "./functionguide.js";
+import * as PDB from "./pcdb.js";
+import * as O from "./pcoverview.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
 
@@ -450,6 +452,85 @@ export function phenoHtml(course, consent) {
 }
 
 /** Inhalt des Reiters „Überblick“. */
+// ------------------------------------------------------------------ Die 10 Vitalparameter (1.352.0)
+
+/**
+ * Die 10 Vitalparameter als Zeilen mit Band (1.352.0, wie PC 1.0.414 `VitalSignsCard.tsx`, Ansicht 3):
+ * Wert, Band mit vier Bereichen und Stelle des Werts; „üben →“ klappt die Übung auf. Logik und Grenzen:
+ * `src/domain/vitalSigns.ts` (D.vitalSigns). Referenzwerte und Quellen ganz unten auf der Seite.
+ */
+const VS_DAY_MS = 86_400_000;
+const vsShift = (d, n) => new Date(Date.parse(`${d}T12:00:00Z`) + n * VS_DAY_MS).toISOString().slice(0, 10);
+
+function vitalHabits(db, t) {
+  try {
+    const from = vsShift(t, -3);
+    const dates = [0, 1, 2, 3].map((i) => vsShift(from, i));
+    const foodOf = (id) => {
+      const f = db.foods?.get(id);
+      return f ? { name: f.name, brand: f.brand ?? null, category: f.category ?? null, notes: f.notes ?? null } : null;
+    };
+    const vegByDate = new Map(dates.map((iso) => [iso, D.veg800.veg800Day(PDB.mealDay(db, iso).meals.flatMap((m) => m.items), foodOf).grams]));
+    const weight = PDB.latestMeasurement(db, PDB.WEIGHT_METRIC_ID, t);
+    return [...D.btmChallengeHabits.habitDays({ insights: O.insightsFor(db, from, t), vegByDate, weightKg: weight?.value ?? null, today: t }, dates).values()];
+  } catch {
+    return [];
+  }
+}
+
+export function vitalRowsFor(db, t = today()) {
+  const B = D.builtToMove;
+  const btm = new Map(B.BTM_TESTS.map((x) => [x.key, B.btmState(x, new Map(x.metrics.map((id) => [id, rawSeriesOf(db, id)])))]));
+  const srt = bestSeriesOf(db, D.functionTests.FUNCTION_TEST_METRICS.srt).at(-1) ?? null;
+  return D.vitalSigns.vitalRows({ btm, srt, habits: vitalHabits(db, t), age: ageOn(db.profile ?? null, t), today: t });
+}
+
+function vitalsHtml(db) {
+  const V = D.vitalSigns;
+  const rows = vitalRowsFor(db);
+  const sum = V.vitalSummary(rows);
+  const open = X.S.vitalOpen ?? null;
+  return `<section class="card vital-card" id="vitals">
+      <div class="wo-head"><h3>Die 10 Vitalparameter</h3><span class="muted small">Built to Move</span></div>
+      <p class="muted small card-info">Jede Zeile zeigt deinen Wert auf einem Band: ausbaufähig · darunter · auf dem Weg · gut. Tests trägst du unter Body &amp; Longevity → Erfassen ein; Schritte, Obst und Gemüse, Protein und Schlaf kommen von selbst aus deinen Daten. Referenzwerte und Quellen stehen am Ende der Seite.</p>
+      <ul class="vital-list">${rows
+        .map((r) => {
+          const lvl = r.level ? V.VITAL_LEVEL_LABELS[r.level] : r.label;
+          const act =
+            r.valueText === null && !r.auto
+              ? `<button class="linkbtn" data-act="menu-go" data-arg="body" data-tab="entry">messen →</button>`
+              : `<button class="linkbtn" data-act="vital-open" data-arg="${esc(r.key)}" aria-expanded="${open === r.key}">üben →</button>`;
+          return `<li class="vital-row${r.practice ? " is-practice" : ""}">
+          <span class="vital-row__n">${r.vital}</span>
+          <span class="vital-row__name"><b>${esc(r.name)}</b><span class="muted small">${esc(r.test)}${r.auto ? " · automatisch" : ""}</span></span>
+          <span class="vital-band${r.position === null ? " is-empty" : ""}" role="img" aria-label="${esc(r.level ? `${r.label} – ${lvl}` : r.label)}">${r.segments
+            .map((x) => `<i class="vital-band__seg is-${x}"></i>`)
+            .join("")}${r.position === null ? "" : `<b class="vital-band__mark" style="left:${(r.position * 100).toFixed(1)}%"></b>`}</span>
+          <span class="vital-row__val"><b>${esc(r.valueText ?? "–")}</b><span class="small vital-row__lvl${r.level ? ` is-${r.level}` : ""}">${esc(lvl)}</span></span>
+          <span class="vital-row__act">${act}</span>
+          ${
+            open === r.key
+              ? `<p class="vital-row__more small"><b>Was hilft:</b> ${esc(r.practiceText)}.${r.detail ? ` ${esc(r.detail)}.` : ""} Einordnung: ${esc(r.label)}${r.date ? ` · Stand ${esc(D.formatDate(r.date))}` : "."}</p>`
+              : ""
+          }
+        </li>`;
+        })
+        .join("")}</ul>
+      <p class="vital-sum small"><span><b>${sum.good}</b> gut</span><span><b>${sum.average}</b> auf dem Weg</span><span><b>${sum.below + sum.low}</b> ausbaufähig</span><span><b>${sum.open}</b> offen</span></p>
+    </section>`;
+}
+
+function vitalRefsHtml() {
+  const V = D.vitalSigns;
+  return `<section class="card vital-refs">
+      <div class="wo-head"><h3>Vitalparameter: Referenzwerte und Quellen</h3></div>
+      <p class="muted small">${esc(V.VITAL_REFERENCE_NOTE)}</p>
+      ${V.VITAL_REFERENCES.map(
+        (r) => `<div class="vital-ref"><p class="small"><b>${esc(r.vital)}</b> · ${esc(r.test)}</p><p class="small">${esc(r.bands)}</p><p class="muted small">Quelle: ${esc(r.source)}</p></div>`,
+      ).join("")}
+    </section>`;
+}
+
 export function longevityTabHtml() {
   const S = X.S;
   if (!S.catalog?.body) {
@@ -474,6 +555,7 @@ export function longevityTabHtml() {
       <div class="lng__grid">${tiles.map(tileHtml).join("")}</div>
     </section>
     ${mobilityCheckHtml(db)}
+    ${vitalsHtml(db)}
     ${btmHtml(db)}
     ${areasHtml(areas, consent)}
     ${phenoHtml(course, consent)}
@@ -495,10 +577,15 @@ export function longevityTabHtml() {
           : `<p class="muted">Noch keine dieser Laborwerte eingetragen.</p><button class="btn block" data-act="lng-labs">Zu den Laborwerten</button>`
       }
       ${missing.length ? `<p class="muted small">Noch nicht gemessen: ${esc(missing.map((m) => m.analyte.name).join(", "))}.</p>` : ""}
-    </section>`;
+    </section>
+    ${vitalRefsHtml()}`;
 }
 
 export const longevityActions = {
+  "vital-open": (el) => {
+    X.S.vitalOpen = X.S.vitalOpen === el.dataset.arg ? null : el.dataset.arg;
+    X.rerender();
+  },
   "lng-lab": (el) => {
     X.S.healthTrend = el.dataset.arg;
     X.S.healthTab = "trend";

@@ -5780,3 +5780,32 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .hl-who5bars__val { font-weight: 600; }
 .hl-who5bars__bar { display: block; width: 30px; border-radius: 6px 6px 0 0; background: var(--orange); }
 .hl-who5bars__bar.is-empty { height: 6px; background: var(--line); }
+
+/* Die 10 Vitalparameter – Zeilen mit Band (1.352.0, wie PC 1.0.414) */
+.vital-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.vital-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) 96px; grid-template-areas: "n name val" ". band act" ". more more"; gap: 4px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.vital-row__n { grid-area: n; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.vital-row__name { grid-area: name; display: flex; flex-direction: column; min-width: 0; }
+.vital-row__name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vital-band { grid-area: band; position: relative; display: flex; height: 10px; border-radius: 999px; }
+.vital-band__seg { flex: 1; }
+.vital-band__seg:first-child { border-radius: 999px 0 0 999px; }
+.vital-band__seg:last-child { border-radius: 0 999px 999px 0; }
+.vital-band__seg.is-low { background: color-mix(in srgb, var(--danger) 70%, var(--surface)); }
+.vital-band__seg.is-below { background: color-mix(in srgb, var(--danger) 35%, var(--surface)); }
+.vital-band__seg.is-average { background: color-mix(in srgb, var(--orange) 55%, var(--surface)); }
+.vital-band__seg.is-good { background: color-mix(in srgb, var(--ok) 60%, var(--surface)); }
+.vital-band.is-empty .vital-band__seg, .vital-row.is-practice .vital-band__seg { background: var(--line); }
+.vital-band__mark { position: absolute; top: -4px; width: 4px; height: 18px; margin-left: -2px; border-radius: 3px; background: var(--fg); }
+.vital-row__val { grid-area: val; display: flex; flex-direction: column; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right; }
+.vital-row__val > * { overflow: hidden; text-overflow: ellipsis; }
+.vital-row__lvl { color: var(--muted); }
+.vital-row__lvl.is-low { color: var(--danger); }
+.vital-row__lvl.is-good { color: var(--ok); }
+.vital-row__lvl.is-average, .vital-row__lvl.is-below { color: var(--orange-text); }
+.vital-row.is-practice .vital-row__lvl { color: var(--muted); }
+.vital-row__act { grid-area: act; text-align: right; white-space: nowrap; }
+.vital-row__more { grid-area: more; margin: 0; color: var(--muted); }
+.vital-sum { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; color: var(--muted); }
+.vital-ref { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.vital-ref p { margin: 0 0 2px; }
