@@ -4452,3 +4452,7 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 
 - „⊕“ vor dem Scanner in „Mahlzeit erfassen“ öffnet die Kurzmaske: Name aus der Suche, Marke, Werte je 100 g/ml inkl. Salz, Zutaten, Portion, EAN; „Speichern und auf den Teller“ (`mealplate.js`, `nutrition.js` → `quickFoodForm`).
 - Ohne Werte gespeichert = unvollständig (Spalte `incomplete`): Hinweis „Produktdaten vervollständigen“ unter Nutrition und in der Overview, Knopf öffnet direkt die Bearbeitung (`food.js` → `incompleteFoodsHtml`).
+
+## Version 1.348.0 (17.12.2026): Kalender – heute deutlicher, Vergangenes blasser (wie PC 1.0.410)
+
+- Trainingskalender: heute mit dickerem orangem Rahmen, vergangene Tage blasser (`plancalendar.js` → `is-past`).

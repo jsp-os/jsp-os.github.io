@@ -2511,7 +2511,9 @@ html[data-theme="dark"] .mtl-mark--water { background: #12324a; }
 .tcal__wd { text-align: center; font-size: .7rem; font-weight: 700; color: var(--muted); }
 .tcal__day { display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 46px; padding: 4px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font: inherit; font-size: .85rem; color: var(--fg); }
 .tcal__day.is-outside { opacity: .45; }
-.tcal__day.is-today { border-color: var(--orange); }
+.tcal__day.is-today { border-color: var(--orange); box-shadow: inset 0 0 0 2px var(--orange); }
+/* vergangene Tage blasser (1.348.0, wie PC 1.0.410 Entwurf A) */
+.tcal__day.is-past:not(.is-selected) { opacity: 0.45; }
 .tcal__day.is-selected { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--blue); }
 .tcal__dots { display: flex; gap: 2px; }
 .tcal__dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }

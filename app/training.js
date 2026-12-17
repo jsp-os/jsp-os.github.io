@@ -550,7 +550,7 @@ function calendarHtml(summaries, statuses, blocked) {
       const list = byDate.get(c.date) ?? [];
       const st = statusOf.get(c.date);
       const marks = list.length ? `<span class="tcal__dots">${list.map((w) => `<i class="pcal-dot is-done pcal--${kindOf(w)} ${w.status === "active" ? "is-active" : ""}"></i>`).join("")}</span>` : st ? `<span class="tcal__st">${st.kind === "rest" ? "🛏" : "🌡"}</span>` : "";
-      return `<button type="button" class="tcal__day ${c.inMonth ? "" : "is-outside"} ${c.date === t ? "is-today" : ""} ${c.date === sel ? "is-selected" : ""} ${st && !list.length ? `is-${st.kind}` : ""}" data-act="train-cal-day" data-arg="${c.date}" aria-label="${fmtDate(c.date)}${list.length ? `: ${list.length} ${list.length === 1 ? "Einheit" : "Einheiten"}` : ""}"><span>${c.day}</span>${marks}</button>`;
+      return `<button type="button" class="tcal__day ${c.inMonth ? "" : "is-outside"} ${c.date === t ? "is-today" : ""} ${c.date < t ? "is-past" : ""} ${c.date === sel ? "is-selected" : ""} ${st && !list.length ? `is-${st.kind}` : ""}" data-act="train-cal-day" data-arg="${c.date}" aria-label="${fmtDate(c.date)}${list.length ? `: ${list.length} ${list.length === 1 ? "Einheit" : "Einheiten"}` : ""}"><span>${c.day}</span>${marks}</button>`;
     })
     .join("");
   let detail = "";

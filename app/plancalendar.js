@@ -500,7 +500,7 @@ export function planCalendarHtml() {
       const marks = p.length || w.length ? `<span class="tcal__dots">${p.map((e) => `<i class="pcal-dot pcal--${entryKind(db, list, e)}"></i>`).join("")}${w.map((x) => `<i class="pcal-dot is-done pcal--${workoutKind(db, x)}"></i>`).join("")}</span>` : "";
       const o = off.get(c.date);
       const rp = !o && restPlanned.has(c.date);
-      return `<button type="button" class="tcal__day ${c.inMonth ? "" : "is-outside"} ${c.date === t ? "is-today" : ""} ${c.date === sel ? "is-selected" : ""} ${o ? `is-${o}` : ""} ${rp ? "is-rest-planned" : ""}" data-act="pcal-day" data-arg="${c.date}" data-date="${c.date}" aria-label="${fmtDate(c.date)}${o === "rest" ? ", Restday" : o === "sick" ? ", Krankheit" : rp ? ", Restday geplant" : ""}${p.length ? `: ${p.length} ${p.length === 1 ? "Termin" : "Termine"}` : ""}"><span>${c.day}</span>${marks}</button>`;
+      return `<button type="button" class="tcal__day ${c.inMonth ? "" : "is-outside"} ${c.date === t ? "is-today" : ""} ${c.date < t ? "is-past" : ""} ${c.date === sel ? "is-selected" : ""} ${o ? `is-${o}` : ""} ${rp ? "is-rest-planned" : ""}" data-act="pcal-day" data-arg="${c.date}" data-date="${c.date}" aria-label="${fmtDate(c.date)}${o === "rest" ? ", Restday" : o === "sick" ? ", Krankheit" : rp ? ", Restday geplant" : ""}${p.length ? `: ${p.length} ${p.length === 1 ? "Termin" : "Termine"}` : ""}"><span>${c.day}</span>${marks}</button>`;
     })
     .join("");
   const edit = S.planCalEdit;
