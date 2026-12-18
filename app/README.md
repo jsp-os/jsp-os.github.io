@@ -4482,3 +4482,7 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 
 - Body & Longevity → Überblick: neue Karte „Die 10 Vitalparameter“ als Zeilen mit Band (`longevityview.js` → `vitalsHtml`, Logik `D.vitalSigns`), „üben →“ klappt die Übung auf.
 - Ganz unten: „Vitalparameter: Referenzwerte und Quellen“ mit Einteilung und Quellen.
+
+## Version 1.353.0 (18.12.2026): Zurück an den letzten Ort (wie PC 1.0.415)
+
+- Der Zurück-Knopf im Kopf führt an den zuletzt besuchten Ort samt Reiter und Karte (`navback.js`, letzte zwei Orte, Aktion `nav-back`); ohne gemerkten Ort wie bisher zur festen Seite.

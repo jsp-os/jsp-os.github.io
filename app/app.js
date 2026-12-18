@@ -2,6 +2,7 @@
 // Oberfläche seit 1.74.0 auf Module verteilt (appbase, sheets, navshell, workoutview, transferview, appactions …).
 import { limitRows } from "./scrollrows.js";
 import { isActiveTab, resetTransientState } from "./tabreset.js";
+import * as NB from "./navback.js";
 import { setModeSource, setPageViewSource, viewSwitchHtml } from "./primemode.js";
 import { readActivityFiles } from "./watchparity.js";
 import { readPolarExport, readWearableFiles } from "./wearableui.js";
@@ -247,10 +248,30 @@ function resetToTab() {
   go(S.view, S.arg);
 }
 
+/**
+ * Ort vor einem Klick merken (1.353.0, `navback.js`): Wechselt der Klick Ansicht oder Reiter – sofort
+ * oder kurz danach –, kommt der Ort davor auf den Zurück-Stapel (letzte zwei Orte).
+ */
+function notePlace(el) {
+  if (el.dataset.act === "nav-back") return;
+  const before = NB.snapshot(S);
+  let done = false;
+  const check = () => {
+    if (done || NB.snapshot(S).key === before.key) return;
+    done = true;
+    NB.pushPlace(before);
+    // Zurück-Knopf zeigen, ohne eine Eingabe zu stören
+    if (!document.activeElement?.matches?.("input, textarea, select")) rerenderKeepScroll();
+  };
+  queueMicrotask(check);
+  setTimeout(check, 300);
+}
+
 app.addEventListener("click", (ev) => {
   const el = ev.target.closest("[data-act],[data-go]");
   if (!el || el.disabled) return;
   unlockAudio();
+  notePlace(el);
   // Eintrag im Fach gewählt: Fach schließen
   if (el.dataset.sheetKey) S.tabsOpen = { ...(S.tabsOpen ?? {}), [el.dataset.sheetKey]: false };
   // Regel 1.265.0: schon offener Reiter → alles Offene abbrechen, Reiter neu aufbauen
@@ -266,6 +287,7 @@ app.addEventListener("click", (ev) => {
 sheetRoot.addEventListener("click", (ev) => {
   const el = ev.target.closest("[data-act],[data-go]");
   if (!el || el.disabled) return;
+  notePlace(el);
   if (el.dataset.sheetKey) S.tabsOpen = { ...(S.tabsOpen ?? {}), [el.dataset.sheetKey]: false };
   if (isActiveTab(el)) return resetToTab();
   if (el.dataset.go) return go(el.dataset.go, el.dataset.arg ?? null);
@@ -819,6 +841,7 @@ async function reloadKeys(keys) {
   rerenderKeepScroll();
 }
 initAutosave({ S, actions, store, toast, reload: reloadKeys });
+NB.startNavBack(S);
 // Schmerz in einer Notiz ohne Stufe: Frage nach der Einordnung 1–10 unter dem Feld (1.186.0)
 initPainPrompt();
 

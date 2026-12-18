@@ -1,4 +1,5 @@
 // Jumyō Stark Prinzip Mobil – Aktionen der Knöpfe (`data-act`) der Handy-App (aus app.js, 1.74.0).
+import * as NB from "./navback.js";
 import * as C from "./core.js";
 import * as D from "./pcdomain.js";
 import { bodyParityActions } from "./bodyparity.js";
@@ -814,6 +815,11 @@ export const actions = {
     S.pageView = want;
     if (["diary", "food-history", "water-review", "food-totals", "food-fiber", "food-micros"].includes(S.view)) return go(want === "analysis" ? "food-totals" : "diary");
     go(S.view, S.arg);
+  },
+  // Zurück an den letzten Ort samt Reiter und Karte (1.353.0, navback.js)
+  "nav-back": () => {
+    S.menuOpen = false;
+    void NB.goBackPlace(S, go);
   },
   "menu-go": (el) => {
     S.menuOpen = false;

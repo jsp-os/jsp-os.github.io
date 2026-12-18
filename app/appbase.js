@@ -24,6 +24,7 @@ import * as DP from "./devprefs.js";
 import { introPanel, proButton } from "./infonotes.js";
 import * as TR from "./trainingdata.js";
 import * as GD from "./gymsdata.js";
+import * as NB from "./navback.js";
 
 export const app = document.getElementById("app");
 
@@ -171,14 +172,25 @@ export const menuButton = () =>
 export function header(title, { back = null, sub = "", intro = "" } = {}) {
   return `<header class="top"><div class="wrap">
     ${menuButton()}
-    ${back ? `<button class="back back--icon" data-go="${back}" aria-label="Zurück">‹</button>` : ""}
+    ${backButton(back)}
     <h1${title.length > 11 ? ' class="h1--long"' : ""}>${esc(title)}${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</h1>
   </div>${S.btmReturn ? `<div class="wrap top__return"><button class="top__return-btn" data-act="btm-back">‹ Zurück zur 21-Tage-Challenge</button></div>` : ""}${proButton(title, { intro })}${introPanel(title, intro)}</header>`;
+}
+
+/**
+ * Zurück-Knopf im Kopf (1.353.0, wie PC 1.0.415): führt an den zuletzt besuchten Ort samt Reiter und
+ * Karte (`navback.js`, letzte zwei Orte); ohne gemerkten Ort wie bisher zur festen Seite `back`.
+ */
+function backButton(back) {
+  const p = NB.peekPlace();
+  if (p) return `<button class="back back--icon" data-act="nav-back" aria-label="${esc(`Zurück${p.card?.title ? ` zu ${p.card.title}` : ""}`)}" title="${esc(`Zurück${p.card?.title ? ` zu ${p.card.title}` : ""}`)}">‹</button>`;
+  return back ? `<button class="back back--icon" data-go="${back}" aria-label="Zurück">‹</button>` : "";
 }
 
 export function brandHeader(hero = "") {
   return `<header class="top${hero ? " top--hero" : ""}"><div class="wrap">
     ${menuButton()}
+    ${NB.peekPlace() ? backButton(null) : ""}
     <div class="brand"><img src="icons/icon-192.png" alt=""><div><b>Jumyō Stark Prinzip</b><small class="brand__date">${esc(new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }))}</small></div></div>
     ${S.catalog ? `<button class="top__search" data-act="gs-open" aria-label="Suchen">${icon("search")}</button>` : `<button class="back" data-go="help">Hilfe</button>`}
   </div>${hero ? `<div class="wrap top__hero">${hero}</div>${proButton("Overview", { hero: true })}${introPanel("Overview")}` : ""}</header>`;
