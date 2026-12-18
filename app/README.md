@@ -4498,3 +4498,7 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Import/Export → Polar: Adresse des eigenen Polar-Vermittlers (Cloudflare Worker), „Mit Polar verbinden“ (Kopplung über `/pair`), „Abrufen“, „Trennen“ (`polarrelay.js`, `polarrelaycore.js`, Speicher „polarRelay“, geht nicht an den PC).
 - „Abrufen“ auch unter Training → Einheiten; neue Trainings der Uhr werden wie beim Polar-Datenexport Einheiten.
 - Hilfe: Abschnitt „Polar am Handy (optional)“. Anleitung `docs/POLAR-VERMITTLER.md`.
+
+## Version 1.355.1 (18.12.2026): „Mit Polar verbinden“ öffnet das Fenster sicher
+
+- Das Polar-Fenster öffnet jetzt direkt im Tippen (vorher blockierte Safari es nach einem Speichervorgang ohne Meldung); ist das Fenster gesperrt, öffnet die App die Polar-Seite selbst.

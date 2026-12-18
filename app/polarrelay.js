@@ -188,14 +188,29 @@ export const polarRelayActions = {
     X.toast(url ? "Adresse gespeichert. Jetzt „Mit Polar verbinden“." : "Adresse entfernt.");
     X.rerender();
   },
-  "polar-relay-connect": async () => {
+  "polar-relay-connect": () => {
     const s = relayState();
     if (!s.url) return;
     const pair = newPairId();
-    await save({ pair });
-    // eigenes Fenster (am iPhone: Safari); die App holt den Schlüssel danach selbst ab
-    window.open(`${s.url}/connect?pair=${encodeURIComponent(pair)}`, "_blank", "noopener");
-    X.rerender();
+    const target = `${s.url}/connect?pair=${encodeURIComponent(pair)}`;
+    // 1.355.1: Fenster sofort im Klick öffnen – nach einem `await` blockiert Safari es ohne Meldung.
+    // Kopplung zuerst im Speicher der Seite merken, dann sichern.
+    state = { ...relayState(), pair };
+    const w = window.open(target, "_blank");
+    const done = save({ pair }).catch(() => {});
+    if (w) {
+      try {
+        w.opener = null;
+      } catch {
+        // fremdes Fenster
+      }
+      X.rerender();
+      return;
+    }
+    // Fenster gesperrt: Polar-Seite in der App öffnen (am iPhone mit „Fertig“ zurück in die App)
+    done.then(() => {
+      location.href = target;
+    });
   },
   "polar-relay-finish": () => finishPair(false),
   "polar-relay-check": async () => {
