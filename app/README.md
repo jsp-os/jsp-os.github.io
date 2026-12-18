@@ -4538,3 +4538,14 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Nickerchen speichern die Powernap-Werte (`NAP_EXTRA` in `logsdata.js`; nur gesetzte Felder gehen an den PC). Startpaket auf Schema 122.
 - Tagesaussage mit Powernap-Zeile, Startkarte unter Training mit Hinweis auf Schlafträgheit, Sleep → Auswerten „Nickerchen und die nächste Nacht“.
 - Magazin „Powernap und Recovery“ (Titelbild `icoach/magazin/powernap.jpg`).
+
+## Version 1.359.1 (18.12.2026): „Powernap starten“ unter Sleep (wie PC 1.0.425)
+
+- Sleep → Erfassen: Knopf „Powernap starten“ neben „Nap erfassen“, springt zur Powernap-Kachel unter Recovery (`nap-goto` in `naptile.js`).
+
+## Version 1.359.2 (18.12.2026): Bedienung vereinheitlicht (wie PC 1.0.426)
+
+- Training: Tagesknöpfe mit Symbol über dem Text (`.day-actions__ic`), nichts wird abgeschnitten.
+- Health → Blutabnahmen: „+ Neue Blutabnahme“ als eigener Knopf unter der Überschrift (`.lab-new`).
+- Sleep/Recovery: Hinweis ohne Einträge steht unter den Kacheln.
+- Reihenfolge der Knöpfe wie am PC (Hauptknopf zuerst).

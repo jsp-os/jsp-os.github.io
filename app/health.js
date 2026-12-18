@@ -280,7 +280,8 @@ function drawsTab({ draws, byId }) {
         .join("")}</ul>`
     : `<p class="muted">Noch keine Laborwerte. Trage eine Blutabnahme ein – Referenzbereiche übernimmst du aus dem Befund.</p>`;
   return `${isPrime() ? primeHealthHtml({ draws, byId }) : ""}<section class="card">
-      <div class="wo-head"><h3>Blutabnahmen</h3><button class="btn sm primary" data-act="lab-new">+ Neue Blutabnahme</button></div>
+      <div class="wo-head"><h3>Blutabnahmen</h3></div>
+      <button class="btn primary block lab-new" data-act="lab-new">+ Neue Blutabnahme</button>
       ${list}
     </section>
     ${selected ? drawDetails(selected, byId) : ""}`;

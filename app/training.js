@@ -384,9 +384,9 @@ export function workoutsTab() {
   // 1.358.0 (wie PC 1.0.421): Verschieben, Restday und Krankheit über den Einheiten des Tages
   const dayBar = `<div class="day-actions" role="group" aria-label="Heute">
       <span class="day-actions__label">Heute, ${esc(fmtDate(day0))}</span>
-      <button class="btn day-actions__btn" data-act="train-move" title="Einheiten von heute auf einen späteren Tag verschieben – heute bleibt ein Trainingstag">⇥ Verschieben</button>
-      <button class="btn day-actions__btn${rest ? " is-on" : ""}" data-act="train-day" data-arg="${rest ? "" : "rest"}" aria-pressed="${rest}" title="Heute kein Training – Regeneration; offene Einheiten rücken einen Tag weiter">🛏 Restday</button>
-      <button class="btn day-actions__btn${sick ? " is-on" : ""}" data-act="train-day" data-arg="${sick ? "" : "sick"}" aria-pressed="${sick}" title="Heute kein Training wegen Krankheit; offene Einheiten rücken einen Tag weiter">🌡 Krankheit</button>
+      <button class="btn day-actions__btn" data-act="train-move" title="Einheiten von heute auf einen späteren Tag verschieben – heute bleibt ein Trainingstag"><span class="day-actions__ic" aria-hidden="true">⇥</span><span>Verschieben</span></button>
+      <button class="btn day-actions__btn${rest ? " is-on" : ""}" data-act="train-day" data-arg="${rest ? "" : "rest"}" aria-pressed="${rest}" title="Heute kein Training – Regeneration; offene Einheiten rücken einen Tag weiter"><span class="day-actions__ic" aria-hidden="true">🛏</span><span>Restday</span></button>
+      <button class="btn day-actions__btn${sick ? " is-on" : ""}" data-act="train-day" data-arg="${sick ? "" : "sick"}" aria-pressed="${sick}" title="Heute kein Training wegen Krankheit; offene Einheiten rücken einen Tag weiter"><span class="day-actions__ic" aria-hidden="true">🌡</span><span>Krankheit</span></button>
     </div>`;
   // Alle geplanten Einheiten von heute: die nächste steht groß in der Karte, hier die übrigen
   let todayUnits = [];

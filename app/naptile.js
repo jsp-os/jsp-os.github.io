@@ -241,6 +241,12 @@ export function renderNapBar() {
 if (typeof window !== "undefined") setInterval(renderNapBar, 1000);
 
 export const napActions = {
+  // Aus Sleep (1.359.1): zur Powernap-Kachel unter Recovery → Erfassen springen
+  "nap-goto": () => {
+    X.S.pageView = "entry";
+    X.go("recovery");
+    setTimeout(() => document.getElementById("nap-tile")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+  },
   "nap-min": (el) => {
     ui().minutes = Number(el.dataset.arg);
     X.rerender();

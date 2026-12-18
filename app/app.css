@@ -3262,7 +3262,8 @@ html[data-theme="dark"] .start-card__row select option { color: var(--fg); }
 /* 1.358.0 (wie PC 1.0.421): Verschieben · Restday · Krankheit über den Einheiten des Tages */
 .day-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
 .day-actions__label { grid-column: 1 / -1; font-size: .8rem; font-weight: 700; color: var(--muted); }
-.day-actions__btn { min-height: 44px; min-width: 0; padding: 6px 4px; font-weight: 700; font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-actions__btn { min-height: 52px; min-width: 0; padding: 6px 2px; font-weight: 700; font-size: .8rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.15; white-space: nowrap; }
+.day-actions__ic { font-size: 1rem; line-height: 1; }
 .day-actions__btn.is-on { border-color: var(--orange); color: var(--orange); }
 .day-units { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
 .day-unit { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 4px 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
@@ -5886,3 +5887,4 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .napbar.is-over { background: var(--orange); color: var(--orange-ink); }
 .napbar.is-over .muted { color: var(--orange-ink); }
 .start-card__nap { color: var(--orange-text); }
+.lab-new { margin: 4px 0 10px; }

@@ -231,6 +231,7 @@ export function viewSleep() {
       ${entry ? `<div class="logs-actions">
         <button class="btn primary" data-act="sleep-new">Nacht erfassen</button>
         <button class="btn" data-act="nap-new">Nap erfassen</button>
+        <button class="btn" data-act="nap-goto">Powernap starten</button>
       </div>` : ""}
       ${open ? `<p class="muted small">${open} ${open === 1 ? "Änderung" : "Änderungen"} bei Schlaf/Regeneration noch nicht am PC · <button class="linkbtn" data-go="send">An den PC senden</button></p>` : ""}
     </section>`;
@@ -239,8 +240,10 @@ export function viewSleep() {
   // Prime (1.219.0, wie PC 1.0.285): Kurzfassung „Letzte Nacht und 7 Tage“ ganz oben
   // seit 1.323.0 auch immer unter Erfassen (heutiger Stand, wie PC 1.0.385)
   const cards = [...(isPrime() || entry ? [{ id: "prime-summary", node: primeSleepCard(logs, t, goal?.sleepMin ?? null) }] : []), ...vizCards];
+  // Hinweis ohne Einträge unter den Karten (1.359.2): der heutige Stand steht oben
+  let emptyHint = "";
   if (!logs.length && entry) {
-    out += card("Keine Einträge in diesem Zeitraum", "", `<p class="muted">Erfasse eine Nacht mit „Nacht erfassen“. Als Datum gilt der Tag des Aufwachens.</p>`, "sleep");
+    emptyHint = card("Keine Einträge in diesem Zeitraum", "", `<p class="muted">Erfasse eine Nacht mit „Nacht erfassen“. Als Datum gilt der Tag des Aufwachens.</p>`, "sleep");
   } else {
     cards.push({ id: "duration", node: card(
       "Schlafdauer je Nacht",
@@ -274,7 +277,7 @@ export function viewSleep() {
   if (logs.length) cards.push({ id: "connections-sleep", node: connectionsCard((id, title, meta, body, o = {}) => card(title, meta, body, o.area ?? ""), "sleep", connData(db, t), t) });
   if (logs.length) cards.push({ id: "influence-matrix", node: influenceCard((id, title, meta, body, o = {}) => card(title, meta, body, o.area ?? ""), connData(db, t), t) });
   if (logs.length || naps.length) cards.push({ id: "entries", node: entriesCard(logs, naps, napMin) });
-  out += arranged(db, "ui.sleep_layout", cards, "sleep");
+  out += arranged(db, "ui.sleep_layout", cards, "sleep") + emptyHint;
   return `${out}</main>`;
 }
 
@@ -773,8 +776,9 @@ export function viewRecovery() {
   // Belastung gegen Erholung über 8 Wochen (1.216.0, wie PC 1.0.282)
   cards.push({ id: "rc-load", node: loadRecoveryCard(card, db, t) });
   cards.push(...rc.slice(at + 1));
+  let emptyHint = "";
   if (!logs.length) {
-    if (entry) out += card("Keine Einschätzungen in diesem Zeitraum", "", `<p class="muted card__note">Schätze täglich ein, wie erholt, müde, verkatert oder gestresst du dich fühlst. Es wird nichts berechnet oder bewertet.</p>`, "recovery");
+    if (entry) emptyHint = card("Keine Einschätzungen in diesem Zeitraum", "", `<p class="muted card__note">Schätze täglich ein, wie erholt, müde, verkatert oder gestresst du dich fühlst. Es wird nichts berechnet oder bewertet.</p>`, "recovery");
   } else {
     cards.push({ id: "selfrating", node: card(
       "Selbsteinschätzung",
@@ -791,7 +795,7 @@ export function viewRecovery() {
   // Anwendungen (Sauna, Kälte …) seit 1.323.0 als Karten im selben Raster (vorher eigener Block, über
   // dessen Grenze sich keine Karte verschieben ließ; wie PC 1.0.385)
   cards.push(...recSessionCards());
-  out += arranged(db, "ui.recovery_layout", cards, "recovery");
+  out += arranged(db, "ui.recovery_layout", cards, "recovery") + emptyHint;
   return `${out}</main>`;
 }
 
