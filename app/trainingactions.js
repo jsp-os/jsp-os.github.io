@@ -9,7 +9,8 @@ import { lastWorkoutCoach, statsActions, statsChange } from "./trainingstats.js"
 import { dbActions, dbChange, dbInput } from "./trainingdb.js";
 import { planCalActions, shiftState, showShiftAsk } from "./plancalendar.js";
 import { mobilityProgramActions } from "./mobprograms.js";
-import { adoptWorkout, applyDay, failed, fmtDate, groupOfTab, neatActDrafts, neatActListed, neatDraftNow, persistTrain, setNotice, TRAINING_GROUPS, updateNeatLive, X } from "./training.js";
+import { adoptWorkout, applyDay, failed, fmtDate, groupOfTab, neatActDrafts, neatActListed, neatDraftNow, persistTrain, setNotice, sittingOf, TRAINING_GROUPS, updateNeatLive, X } from "./training.js";
+import * as BD from "./bodydata.js";
 import { addPlanExercise, isCardioCheck, planPickerResults, syncPlanInputs } from "./trainingplans.js";
 import { autosaveNow } from "./autosave.js";
 import { keepWatchSteps } from "./stepsconfirm.js";
@@ -274,6 +275,27 @@ export const trainingActions = {
     const acts = hold ? all.slice(0, listed) : all;
     const filled = acts.filter((a) => !D.neatActivities.isEmptyActivity(a));
     const items = D.neatActivities.activityDraftsToInput(acts);
+    // Sitzstunden (1.356.0): nur wenn das Feld da ist; derselbe Körperwert wie unter Body & Longevity
+    const sit = d.sitting === undefined ? null : D.sittingField.parseSitting(d.sitting);
+    // nur Sitzstunden eingetragen: kein Tageseintrag der Alltagsbewegung, nur der Körperwert
+    const blank = D.sittingField.onlySitting({
+      exists: buildDb().neatByDate.has(d.date),
+      texts: [d.steps ?? "", d.notes ?? "", ...TR.MINUTE_FIELDS.map(([k]) => d[k] ?? "")],
+      activities: filled.length + TR.neatActivitiesOf(S.catalogRaw, S.train, d.date).length + (hold ? 1 : 0),
+    });
+    if (blank && sit?.ok && D.sittingField.sittingChanged(sittingOf(d.date)?.value, sit.value)) {
+      try {
+        await saveSitting(d.date, sit);
+        S.trainErrors = {};
+        S.trainNeatDraft = null;
+        const msg = `Sitzstunden für ${fmtDate(d.date)} gespeichert`;
+        if (S.autosaving) X.toast(msg);
+        else setNotice("ok", `${msg}.`);
+      } catch (e) {
+        failed(e);
+      }
+      return X.rerender();
+    }
     const r = D.neat.neatDraftToInput(
       {
         date: d.date,
@@ -284,8 +306,8 @@ export const trainingActions = {
       },
       filled.length > 0 || Boolean(hold),
     );
-    if (!r.ok || !items.ok) {
-      S.trainErrors = { ...(r.ok ? {} : r.errors), ...(items.ok ? {} : items.errors) };
+    if (!r.ok || !items.ok || (sit && !sit.ok)) {
+      S.trainErrors = { ...(r.ok ? {} : r.errors), ...(items.ok ? {} : items.errors), ...(sit && !sit.ok ? { sitting: sit.error } : {}) };
       setNotice("error", "Bitte die markierten Felder prüfen.");
       return X.rerender();
     }
@@ -294,6 +316,7 @@ export const trainingActions = {
       if (dayHasValues) TR.saveNeat(S.catalogRaw, S.train, r.input, { uuid: X.uuid, now: new Date(), hasActivities: filled.length > 0 });
       TR.saveNeatActivities(S.catalogRaw, S.train, d.date, items.items, { uuid: X.uuid, now: new Date() });
       await persistTrain();
+      await saveSitting(d.date, sit);
       S.trainErrors = {};
       if (hold) {
         // die begonnene Tätigkeit bleibt Entwurf; die Liste trägt jetzt die gespeicherten Einträge (mit Kennung)
@@ -621,6 +644,20 @@ function neatActInput(el, finished) {
       slot.hidden = !k || D.recoveryLink.coveredByRecovery({ date, label: cur.label }, sessionsOn(date));
     }
   }
+}
+
+/** Sitzstunden als Körperwert schreiben bzw. löschen (Notiz, Methode und Uhrzeit bleiben). */
+async function saveSitting(date, sit) {
+  const S = X.S;
+  if (!sit?.ok || !S.body?.local || !S.catalog?.body) return;
+  const stored = sittingOf(date);
+  if (!D.sittingField.sittingChanged(stored?.value, sit.value)) return;
+  const now = new Date();
+  if (sit.value === null) BD.removeValue(S.body.local, stored.id, now, S.catalog);
+  else BD.saveValue(S.catalog, S.body.local, { metricId: D.sittingField.SITTING_HOURS_METRIC, date, value: sit.value, method: stored?.method ?? "", time: stored?.time ?? "", notes: stored?.notes ?? "", editId: null }, { uuid: X.uuid, now });
+  // offenes Tagesformular unter Body & Longevity: Feld mitziehen (übrige Eingaben bleiben)
+  if (S.body.day?.date === date && S.body.day.values) S.body.day.values[D.sittingField.SITTING_HOURS_METRIC] = D.sittingField.sittingToText(sit.value);
+  await X.store.set("body", S.body.local);
 }
 
 export function trainingInput(el) {

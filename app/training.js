@@ -12,6 +12,7 @@ import { stepsConfirmHtml } from "./stepsconfirm.js";
 import * as P from "./pcdb.js";
 import * as O from "./pcoverview.js";
 import * as TR from "./trainingdata.js";
+import * as BD from "./bodydata.js";
 import * as HX from "./hyrox.js";
 import * as CD from "./checklistdata.js";
 import { buildDb, today } from "./diary.js";
@@ -838,6 +839,7 @@ export function neatTab() {
       </fieldset>
       <fieldset class="fast-group"><legend>Weitere Alltagsbewegung (Minuten)</legend>
         ${TR.MINUTE_FIELDS.map(([k, c, label]) => field(k, label, k, c)).join("")}
+        <div class="field"><label for="neat-sitting">Sitzstunden</label><div class="input-unit"><input id="neat-sitting" type="text" inputmode="decimal" data-neat="sitting" value="${esc(draft && draft.sitting !== undefined ? draft.sitting : D.sittingField.sittingToText(sittingOf(date)?.value))}"><span class="unit">h</span></div>${fieldError(errors, "sitting")}<p class="muted small">${esc(D.sittingField.SITTING_HINT)}</p></div>
         <p class="sum-line" id="neat-sum">${minutesNow > 0 ? `Zusammen: ${esc(D.formatDuration(minutesNow))}` : ""}</p>
       </fieldset>
       <fieldset class="fast-group"><legend>Tätigkeiten</legend>
@@ -935,6 +937,17 @@ export function neatActSummary(a) {
 }
 
 /** Minuten der Recovery-Anwendungen eines Tages (belegen Zeit wie Tätigkeiten, 1.278.0) */
+/**
+ * Sitzstunden des Tages (1.356.0, wie PC 1.0.418): derselbe Körperwert wie „Sitzstunden“ unter Body &
+ * Longevity – PC- und Handy-Werte zusammen, der neuere gilt. null ohne Wert.
+ */
+export function sittingOf(date) {
+  const S = X.S;
+  if (!S.body?.local || !S.catalog?.body) return null;
+  const list = BD.allValues(S.catalog, S.body.local).get(D.sittingField.SITTING_HOURS_METRIC) ?? [];
+  return list.find((v) => v.row.date === date)?.row ?? null;
+}
+
 function recoveryMinutes(date) {
   return sessionsOn(date).reduce((a, x) => a + Math.round(x.durationSeconds / 60), 0);
 }

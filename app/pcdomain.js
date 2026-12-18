@@ -54413,6 +54413,43 @@ function relayWindow(today, lastSynced) {
   return { from, to: today };
 }
 
+// src/domain/sittingField.ts
+var sittingField_exports = {};
+__export(sittingField_exports, {
+  SITTING_HINT: () => SITTING_HINT,
+  SITTING_HOURS_METRIC: () => SITTING_HOURS_METRIC,
+  SITTING_MAX: () => SITTING_MAX,
+  SITTING_MIN: () => SITTING_MIN,
+  onlySitting: () => onlySitting,
+  parseSitting: () => parseSitting,
+  sittingChanged: () => sittingChanged,
+  sittingToText: () => sittingToText
+});
+var SITTING_MIN = 0;
+var SITTING_MAX = 24;
+var SITTING_HINT = "Derselbe Wert wie \u201ESitzstunden\u201C unter Body & Longevity \u2013 eine \xC4nderung hier gilt auch dort und umgekehrt. Z\xE4hlt nicht zur Alltagsbewegung.";
+function sittingToText(value3) {
+  if (value3 === null || value3 === void 0 || !Number.isFinite(value3)) return "";
+  return String(Math.round(value3 * 10) / 10).replace(".", ",");
+}
+function parseSitting(text4) {
+  const t = text4.trim().replace(/\s*h$/i, "").replace(",", ".");
+  if (t === "") return { ok: true, value: null };
+  if (!/^\d+(\.\d+)?$/.test(t)) return { ok: false, error: "Bitte eine Zahl eingeben, z. B. 7,5." };
+  const v = Math.round(Number(t) * 10) / 10;
+  if (v < SITTING_MIN || v > SITTING_MAX) {
+    return { ok: false, error: `Erlaubt sind ${SITTING_MIN} bis ${SITTING_MAX} Stunden.` };
+  }
+  return { ok: true, value: v };
+}
+function onlySitting(neat2) {
+  return !neat2.exists && neat2.activities === 0 && neat2.texts.every((t) => t.trim() === "");
+}
+function sittingChanged(stored, next) {
+  const a2 = stored === null || stored === void 0 ? null : Math.round(stored * 10) / 10;
+  return a2 !== next;
+}
+
 // src/domain/gymAmenities.ts
 var gymAmenities_exports = {};
 __export(gymAmenities_exports, {
@@ -87332,6 +87369,7 @@ export {
   setMealNames,
   setSides_exports as setSides,
   setTiming_exports as setTiming,
+  sittingField_exports as sittingField,
   sleep_exports as sleep,
   sleepVisual_exports as sleepVisual,
   smartFilter,

@@ -4502,3 +4502,7 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 ## Version 1.355.1 (18.12.2026): „Mit Polar verbinden“ öffnet das Fenster sicher
 
 - Das Polar-Fenster öffnet jetzt direkt im Tippen (vorher blockierte Safari es nach einem Speichervorgang ohne Meldung); ist das Fenster gesperrt, öffnet die App die Polar-Seite selbst.
+
+## Version 1.356.0 (18.12.2026): Sitzstunden unter Alltagsbewegung (wie PC 1.0.418)
+
+- Training → Alltagsbewegung: Feld „Sitzstunden“ bei „Weitere Alltagsbewegung“; derselbe Körperwert wie unter Body & Longevity (`sittingOf`, `saveSitting`, Logik `sittingField` aus pcdomain). Nur Sitzstunden an einem Tag: nur der Körperwert wird gespeichert.
