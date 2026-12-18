@@ -13,6 +13,7 @@ import { X } from "./diary.js";
 import { wearableOf } from "./heart.js";
 import { focusIndex, machinesOf } from "./overview.js";
 import { verdictBlockHtml, verdictData } from "./connections.js";
+import { napCardHtml } from "./naptile.js";
 import { cardioAvailable, cardioContext } from "./cardiomap.js";
 
 const esc = (v) => X.esc(v);
@@ -359,6 +360,8 @@ export function cockpitCards(db, today) {
   const RCx = RC();
   return [
     { id: "rc-hero", node: heroCard(c, verdict) },
+    // Powernap (1.359.0, wie PC 1.0.424)
+    { id: "rc-nap", node: napCardHtml(db, today, verdict?.nap) },
     { id: "rc-hrv", node: vitalTile("rc-hrv", "HRV (RMSSD)", "ms", c.days, (d) => d.hrv, (d) => d.hrvBase, true) },
     { id: "rc-rhr", node: vitalTile("rc-rhr", "Ruhepuls", "bpm", c.days, (d) => d.restingHr, (d) => d.restingHrBase, false) },
     { id: "rc-sleep", node: sleepTile(c.days) },

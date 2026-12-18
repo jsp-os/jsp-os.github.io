@@ -16,6 +16,12 @@ import { cycleDaysOf, hrtEntriesOf } from "./superdata.js";
 import * as PS from "./pcsettings.js";
 import { sectionHidden } from "./nav.js";
 
+/** Heute geplante Einheiten (für die Powernap-Empfehlung); app.js trägt `shiftState` ein (kein Import: Zyklus) */
+let unitsOn = () => [];
+export function setNapUnits(fn) {
+  unitsOn = fn;
+}
+
 let X = null; // { S, esc, machinesOf, focusIndex }
 
 export function initConnections(ctx) {
@@ -327,9 +333,26 @@ export function verdictData(db = buildDb(), date = today()) {
     )[0] ?? null;
   const advice = consent && goals.length ? G.goalAdvice({ goals, to: date, nutrition: data.nutrition, energy: data.energy ?? [], sleep: data.sleep, measurements: data.measurements, neat: data.neat ?? [], setLog: [] }) : [];
   const grip = gripOf(db).filter((g) => g.date <= date);
+  // Powernap (1.359.0, wie PC 1.0.424): Empfehlung aus Nacht, HRV, Training am Nachmittag und Schlafenszeit
+  let units = [];
+  try {
+    units = unitsOn(date) ?? [];
+  } catch {
+    units = [];
+  }
+  const nap = D.napAdvice.napAdvice({
+    sleepMin: day?.sleepMin ?? null,
+    sleepTargetMin: data.goal?.sleepMin ?? null,
+    hrv: day?.hrv ?? null,
+    hrvBase: day?.hrvBase ?? null,
+    bedTimes: data.sleep.filter((l) => l.date > sh(date, -15) && l.date <= date).map((l) => l.bedTime),
+    units,
+    napsToday: (db.naps ?? []).filter((r) => r.date === date).map(O.sleepNap),
+  });
   return {
-    verdict: D.dayVerdict.dayVerdict({ date, day, readiness: D.dashboard.readiness(data, date, data.goal?.sleepMin ?? null, grip), hrvRule: D.hrvRuleToday(data.measurements, date), advice }),
+    verdict: D.dayVerdict.dayVerdict({ date, day, readiness: D.dashboard.readiness(data, date, data.goal?.sleepMin ?? null, grip), hrvRule: D.hrvRuleToday(data.measurements, date), advice, nap }),
     consent,
+    nap,
   };
 }
 
@@ -344,7 +367,8 @@ export function verdictBlockHtml({ verdict: v, consent }) {
         ${v.band && ok && v.action ? `<p class="verdict__action">${esc(v.action)}</p>` : ""}
         ${v.band ? "" : `<p class="muted small">${esc(v.headline)}</p>`}</div></div>
     ${v.brakes.length ? `<p class="muted small"><strong>Gebremst durch:</strong> ${esc(v.brakes.join("; "))}.</p>` : ""}
-    ${ok && v.ongoing.length ? `<p class="muted small"><strong>Dauerthemen (14 Tage):</strong> ${esc(v.ongoing.map((o) => `${o.title} – ${o.basis}`).join("; "))}.</p>` : ""}</div>`;
+    ${ok && v.ongoing.length ? `<p class="muted small"><strong>Dauerthemen (14 Tage):</strong> ${esc(v.ongoing.map((o) => `${o.title} – ${o.basis}`).join("; "))}.</p>` : ""}
+    ${v.nap ? `<p class="verdict__nap small"><strong>Powernap:</strong> ${esc(v.nap.text)} Anlass: ${esc(v.nap.reasons.join("; "))}. <button type="button" class="linkbtn small" data-act="menu-go" data-arg="recovery">Zum Nap-Wecker</button></p>` : ""}</div>`;
 }
 
 /** Inhalt der Karte „Tagesaussage“ (Overview und Recovery). */

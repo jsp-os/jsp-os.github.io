@@ -15194,7 +15194,7 @@ function dashboardTile(decimals, values, { today, range }) {
     outOfRange: inRange9.length === 0
   };
 }
-function sparkline(points2, width, height, pad14 = 3) {
+function sparkline(points2, width, height, pad15 = 3) {
   const p0 = points2[0];
   const pn = points2[points2.length - 1];
   if (points2.length < 2 || !p0 || !pn) return null;
@@ -15206,12 +15206,12 @@ function sparkline(points2, width, height, pad14 = 3) {
     lo -= 1;
     hi += 1;
   }
-  const x = (d) => pad14 + (t1 === t0 ? 0.5 : (toDay(d) - t0) / (t1 - t0)) * (width - 2 * pad14);
-  const y = (v) => pad14 + (1 - (v - lo) / (hi - lo)) * (height - 2 * pad14);
+  const x = (d) => pad15 + (t1 === t0 ? 0.5 : (toDay(d) - t0) / (t1 - t0)) * (width - 2 * pad15);
+  const y = (v) => pad15 + (1 - (v - lo) / (hi - lo)) * (height - 2 * pad15);
   const f = (n3) => Math.round(n3 * 10) / 10;
   const xy = points2.map((p) => [f(x(p.date)), f(y(p.value))]);
   const line = xy.map(([a2, b], i) => `${i ? "L" : "M"}${a2} ${b}`).join(" ");
-  const base = f(height - pad14);
+  const base = f(height - pad15);
   const [fx] = xy[0] ?? [0, 0];
   const [lx, ly] = xy[xy.length - 1] ?? [0, 0];
   const area = `${line} L${lx} ${base} L${fx} ${base} Z`;
@@ -27034,19 +27034,19 @@ var clean = (s) => s.replace(/\s+/g, " ").trim().replace(/:$/, "");
 function parseDateCell(text4) {
   const t = clean(text4);
   if (t === "") return null;
-  const pad14 = (n3) => String(n3).padStart(2, "0");
+  const pad15 = (n3) => String(n3).padStart(2, "0");
   const make = (y, m2, d) => {
     const dt = new Date(Date.UTC(y, m2 - 1, d));
     if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m2 - 1 || dt.getUTCDate() !== d)
       return null;
-    return `${y}-${pad14(m2)}-${pad14(d)}`;
+    return `${y}-${pad15(m2)}-${pad15(d)}`;
   };
   const timeOf = (rest) => {
     const m2 = /^(\d{1,2}):(\d{2})/.exec((rest ?? "").trim());
     if (!m2) return null;
     const h = Number(m2[1]);
     const min2 = Number(m2[2]);
-    return h < 24 && min2 < 60 ? `${pad14(h)}:${pad14(min2)}` : null;
+    return h < 24 && min2 < 60 ? `${pad15(h)}:${pad15(min2)}` : null;
   };
   let m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](.*))?$/.exec(t);
   if (m) {
@@ -27064,11 +27064,11 @@ function parseDateCell(text4) {
     if (serial < 2e4 || serial > 8e4) return null;
     const ms4 = Math.round((serial - 25569) * 864e5);
     const dt = new Date(ms4);
-    const date = `${dt.getUTCFullYear()}-${pad14(dt.getUTCMonth() + 1)}-${pad14(dt.getUTCDate())}`;
+    const date = `${dt.getUTCFullYear()}-${pad15(dt.getUTCMonth() + 1)}-${pad15(dt.getUTCDate())}`;
     const minutes5 = dt.getUTCHours() * 60 + dt.getUTCMinutes();
     return {
       date,
-      time: minutes5 > 0 ? `${pad14(dt.getUTCHours())}:${pad14(dt.getUTCMinutes())}` : null
+      time: minutes5 > 0 ? `${pad15(dt.getUTCHours())}:${pad15(dt.getUTCMinutes())}` : null
     };
   }
   return null;
@@ -27076,15 +27076,15 @@ function parseDateCell(text4) {
 function parseTimeCell(text4) {
   const t = clean(text4);
   const m = /^(\d{1,2}):(\d{2})/.exec(t);
-  const pad14 = (n3) => String(n3).padStart(2, "0");
+  const pad15 = (n3) => String(n3).padStart(2, "0");
   if (m) {
     const h = Number(m[1]);
     const min2 = Number(m[2]);
-    return h < 24 && min2 < 60 ? `${pad14(h)}:${pad14(min2)}` : null;
+    return h < 24 && min2 < 60 ? `${pad15(h)}:${pad15(min2)}` : null;
   }
   if (/^0?\.\d+$/.test(t)) {
     const minutes5 = Math.round(Number(t) * 1440);
-    return minutes5 > 0 && minutes5 < 1440 ? `${pad14(Math.floor(minutes5 / 60))}:${pad14(minutes5 % 60)}` : null;
+    return minutes5 > 0 && minutes5 < 1440 ? `${pad15(Math.floor(minutes5 / 60))}:${pad15(minutes5 % 60)}` : null;
   }
   return null;
 }
@@ -28013,8 +28013,8 @@ function daysUntil(date, today) {
 function reminderStart(a2) {
   if (a2.remindDays === null) return null;
   const d = new Date((dayNumber2(a2.date) - a2.remindDays) * 864e5);
-  const pad14 = (n3) => String(n3).padStart(2, "0");
-  return `${d.getUTCFullYear()}-${pad14(d.getUTCMonth() + 1)}-${pad14(d.getUTCDate())}`;
+  const pad15 = (n3) => String(n3).padStart(2, "0");
+  return `${d.getUTCFullYear()}-${pad15(d.getUTCMonth() + 1)}-${pad15(d.getUTCDate())}`;
 }
 function dueReminders2(appointments, today) {
   return appointments.filter((a2) => {
@@ -39556,7 +39556,7 @@ ${r2.lifestyle?.length ? card(
     )
   ) : ""}
 ${r2.activity?.length ? card(
-    "Sitzen, Tests und Protokolle",
+    "Sitzen, Nickerchen, Tests und Protokolle",
     table(
       ["Wert", "Vorwoche", kw],
       r2.activity.map((b) => [b.label, b.prev, b.cur])
@@ -40294,7 +40294,7 @@ function weeklyReportDoc(r2, opts) {
     );
   }
   if (r2.activity?.length) {
-    w.sub("Sitzen, Tests und Protokolle");
+    w.sub("Sitzen, Nickerchen, Tests und Protokolle");
     w.table(
       ["Wert", "Vorwoche", kw],
       r2.activity.map((b) => [b.label, b.prev, b.cur]),
@@ -57123,8 +57123,8 @@ function bedAxis(time2) {
 }
 function axisClock(value3) {
   const total = ((Math.round(value3) + NOON) % DAY3 + DAY3) % DAY3;
-  const pad14 = (n3) => String(n3).padStart(2, "0");
-  return `${pad14(Math.floor(total / 60))}:${pad14(total % 60)}`;
+  const pad15 = (n3) => String(n3).padStart(2, "0");
+  return `${pad15(Math.floor(total / 60))}:${pad15(total % 60)}`;
 }
 function mean9(values) {
   return values.reduce((s, v) => s + v, 0) / values.length;
@@ -70894,12 +70894,246 @@ function dayVerdict(inp) {
     brakes,
     missing: r2.missing,
     ongoing,
+    nap: inp.nap && inp.nap.reasons.length > 0 && inp.nap.doneMin < 20 ? { text: inp.nap.text, reasons: inp.nap.reasons.map((r4) => r4.text) } : null,
     sources: VERDICT_SOURCES
   };
 }
 function verdictShort(v) {
   if (!v.band) return v.label;
   return v.score !== null ? `${v.label} (${v.score} von 100)` : v.label;
+}
+
+// src/domain/napAdvice.ts
+var napAdvice_exports = {};
+__export(napAdvice_exports, {
+  DEFAULT_BEDTIME: () => DEFAULT_BEDTIME2,
+  NAP_BEFORE_BED_MIN: () => NAP_BEFORE_BED_MIN,
+  NAP_DURATIONS: () => NAP_DURATIONS,
+  NAP_INERTIA_MIN: () => NAP_INERTIA_MIN,
+  NAP_LONG_MIN: () => NAP_LONG_MIN,
+  NAP_WINDOW_FROM: () => NAP_WINDOW_FROM,
+  NAP_WINDOW_TO: () => NAP_WINDOW_TO,
+  SHORT_NIGHT_MIN: () => SHORT_NIGHT_MIN,
+  VERY_SHORT_NIGHT_MIN: () => VERY_SHORT_NIGHT_MIN,
+  VERY_SHORT_SLEEP_MIN: () => VERY_SHORT_SLEEP_MIN,
+  afternoonTraining: () => afternoonTraining,
+  fromMin: () => fromMin,
+  inertiaLeft: () => inertiaLeft,
+  napAdvice: () => napAdvice,
+  napHrvText: () => napHrvText,
+  napNightCompare: () => napNightCompare,
+  napStartWarnings: () => napStartWarnings,
+  napWeek: () => napWeek,
+  toMin: () => toMin,
+  usualBedMin: () => usualBedMin
+});
+var NAP_DURATIONS = [20, 30, 45, 90];
+var NAP_WINDOW_FROM = "13:00";
+var NAP_WINDOW_TO = "15:00";
+var NAP_BEFORE_BED_MIN = 7 * 60;
+var NAP_INERTIA_MIN = 30;
+var NAP_LONG_MIN = 60;
+var DEFAULT_BEDTIME2 = "23:00";
+var SHORT_NIGHT_MIN = 60;
+var VERY_SHORT_NIGHT_MIN = 120;
+var VERY_SHORT_SLEEP_MIN = 5 * 60;
+var pad9 = (n3) => String(n3).padStart(2, "0");
+function toMin(t) {
+  if (!t) return null;
+  const m = /^(\d{1,2}):(\d{2})/.exec(t);
+  if (!m) return null;
+  const h = Number(m[1]);
+  const min2 = Number(m[2]);
+  if (h > 23 || min2 > 59) return null;
+  return h * 60 + min2;
+}
+function fromMin(v) {
+  const x = (Math.round(v) % 1440 + 1440) % 1440;
+  return `${pad9(Math.floor(x / 60))}:${pad9(x % 60)}`;
+}
+function usualBedMin(bedTimes) {
+  const vals = bedTimes.map(toMin).filter((v) => v !== null).map((v) => v < 12 * 60 ? v + 1440 : v).sort((a2, b) => a2 - b);
+  if (!vals.length) return toMin(DEFAULT_BEDTIME2) ?? 1380;
+  const mid = Math.floor(vals.length / 2);
+  return vals.length % 2 ? vals[mid] ?? 1380 : Math.round(((vals[mid - 1] ?? 0) + (vals[mid] ?? 0)) / 2);
+}
+function afternoonTraining(units) {
+  const open = units.filter((u2) => !u2.done && u2.time && (toMin(u2.time) ?? 0) >= 12 * 60).sort((a2, b) => (toMin(a2.time) ?? 0) - (toMin(b.time) ?? 0));
+  const u = open[0];
+  return u && u.time ? { name: u.name, time: u.time.slice(0, 5) } : null;
+}
+var hText = (min2) => {
+  const h = Math.floor(min2 / 60);
+  const m = Math.round(min2 % 60);
+  return h ? `${h}:${pad9(m)} h` : `${m} min`;
+};
+function napAdvice(inp) {
+  const reasons = [];
+  const target = inp.sleepTargetMin && inp.sleepTargetMin > 0 ? inp.sleepTargetMin : 450;
+  const deficit = inp.sleepMin !== null ? target - inp.sleepMin : 0;
+  const veryShort = inp.sleepMin !== null && (deficit >= VERY_SHORT_NIGHT_MIN || inp.sleepMin < VERY_SHORT_SLEEP_MIN);
+  if (inp.sleepMin !== null && deficit >= SHORT_NIGHT_MIN) {
+    reasons.push({
+      key: "short",
+      text: `Nacht ${hText(inp.sleepMin)} (Ziel ${hText(target)})`
+    });
+  }
+  const b = inp.hrvBase;
+  if (inp.hrv !== null && b && b.count >= 7 && b.sd > 0 && inp.hrv < b.mean - b.sd) {
+    reasons.push({
+      key: "hrv",
+      text: `HRV ${Math.round(inp.hrv)} ms unter deinem Normalbereich (${Math.round(b.mean - b.sd)}\u2013${Math.round(b.mean + b.sd)} ms)`
+    });
+  }
+  const training2 = afternoonTraining(inp.units);
+  if (training2) {
+    reasons.push({
+      key: "training",
+      text: `Training um ${training2.time}: vorher kurz nappen kann helfen`
+    });
+  }
+  const bed = usualBedMin(inp.bedTimes);
+  let latestEnd = bed - NAP_BEFORE_BED_MIN;
+  const tMin = training2 ? toMin(training2.time) : null;
+  if (tMin !== null) latestEnd = Math.min(latestEnd, tMin - NAP_INERTIA_MIN);
+  const from = toMin(NAP_WINDOW_FROM) ?? 780;
+  const windowTo = Math.min(toMin(NAP_WINDOW_TO) ?? 900, latestEnd - 20);
+  const onlyTraining = reasons.length === 1 && reasons[0]?.key === "training";
+  let recommend = onlyTraining ? 20 : 30;
+  if (veryShort && latestEnd - from >= 90) recommend = 90;
+  const doneMin = inp.napsToday.reduce((s, n3) => s + n3.durationMin, 0);
+  const windowText = windowTo >= from ? `am besten ${fromMin(from)}\u2013${fromMin(windowTo)} Uhr, Ende sp\xE4testens ${fromMin(latestEnd)}` : `heute passt kein Nap mehr ins Fenster (Ende sp\xE4testens ${fromMin(latestEnd)})`;
+  let text4;
+  if (doneMin >= 20) text4 = `Heute schon ${doneMin} min genickert.`;
+  else if (!reasons.length)
+    text4 = `Heute kein besonderer Anlass. Wenn du nappst: 20\u201330 min, ${windowText}.`;
+  else
+    text4 = `Powernap ${recommend === 90 ? "bis 90" : recommend} min, ${windowText}${recommend === 90 ? `, danach ${NAP_INERTIA_MIN} min Puffer` : ""}.`;
+  return {
+    reasons,
+    recommendMin: recommend,
+    longOk: veryShort,
+    windowFrom: fromMin(from),
+    windowTo: fromMin(windowTo),
+    latestEnd: fromMin(latestEnd),
+    usualBed: fromMin(bed),
+    training: training2,
+    doneMin,
+    text: text4
+  };
+}
+function napStartWarnings(advice, startMin, durationMin) {
+  const out = [];
+  const end = startMin + durationMin;
+  const latest = toMin(advice.latestEnd) ?? 1440;
+  const t = advice.training ? toMin(advice.training.time) : null;
+  if (t !== null && end > t - NAP_INERTIA_MIN && end <= t + 60) {
+    out.push(
+      `Endet ${fromMin(end)} \u2013 bis zum Training um ${advice.training?.time} bleiben keine ${NAP_INERTIA_MIN} min gegen die Schlaftr\xE4gheit.`
+    );
+  } else if (end > latest) {
+    out.push(`Endet ${fromMin(end)} \u2013 sp\xE4ter als ${advice.latestEnd}, das kann die Nacht st\xF6ren.`);
+  }
+  if (durationMin > NAP_LONG_MIN) {
+    out.push(
+      "\xDCber 60 min: nur nach sehr kurzer Nacht sinnvoll; danach mit Schlaftr\xE4gheit rechnen."
+    );
+  }
+  return out;
+}
+function inertiaLeft(naps, nowMin) {
+  let best = null;
+  for (const n3 of naps) {
+    const end = toMin(n3.endTime);
+    if (end === null) continue;
+    const since = nowMin - end;
+    if (since >= 0 && since < NAP_INERTIA_MIN) {
+      const left = NAP_INERTIA_MIN - since;
+      if (!best || left > best.left) best = { endTime: n3.endTime.slice(0, 5), left };
+    }
+  }
+  return best;
+}
+function napWeek(naps, bedTimes) {
+  if (!naps.length) return null;
+  const bed = usualBedMin(bedTimes);
+  const avg5 = Math.round(naps.reduce((s, n3) => s + n3.durationMin, 0) / naps.length);
+  const hours = /* @__PURE__ */ new Map();
+  for (const n3 of naps) {
+    const h = Math.floor((toMin(n3.startTime) ?? 0) / 60);
+    hours.set(h, (hours.get(h) ?? 0) + 1);
+  }
+  const top = [...hours.entries()].sort((a2, b) => b[1] - a2[1] || a2[0] - b[0])[0];
+  const long = naps.filter((n3) => n3.durationMin > NAP_LONG_MIN).length;
+  const late = naps.filter((n3) => {
+    const end = toMin(n3.endTime);
+    if (end === null) return false;
+    return end > bed - NAP_BEFORE_BED_MIN && end < bed;
+  }).length;
+  const checks = [];
+  if (long >= 2)
+    checks.push(
+      `${long}\xD7 \xFCber 60 min genickert \u2013 lange Naps gehen in Beobachtungsstudien mit h\xF6herem Herz-Kreislauf-Risiko einher (kein Beweis f\xFCr Ursache); 20\u201330 min reichen meist.`
+    );
+  if (late >= 2)
+    checks.push(
+      `${late}\xD7 weniger als 7 h vor der \xFCblichen Schlafenszeit (${fromMin(bed)}) genickert \u2013 sp\xE4te Naps k\xF6nnen die Nacht zerst\xFCckeln.`
+    );
+  return {
+    count: naps.length,
+    avgMin: avg5,
+    typical: top ? `${top[0]} Uhr` : null,
+    long,
+    late,
+    text: `${naps.length}\xD7 \xB7 \xD8 ${avg5} min${top ? ` \xB7 meist um ${top[0]} Uhr` : ""}`,
+    checks
+  };
+}
+function napNightCompare(nights, naps, prevDate) {
+  const byDay2 = /* @__PURE__ */ new Map();
+  for (const n3 of naps) byDay2.set(n3.date, [...byDay2.get(n3.date) ?? [], n3]);
+  const groups = {
+    none: [],
+    early: [],
+    late: []
+  };
+  for (const night of nights) {
+    const day2 = byDay2.get(prevDate(night.date)) ?? [];
+    let bed = toMin(night.bedTime);
+    if (bed === null) continue;
+    if (bed < 12 * 60) bed += 1440;
+    if (!day2.length) {
+      groups.none.push(night);
+      continue;
+    }
+    const lastEnd = Math.max(...day2.map((n3) => toMin(n3.endTime) ?? 0));
+    (bed - lastEnd < NAP_BEFORE_BED_MIN ? groups.late : groups.early).push(night);
+  }
+  const avg5 = (xs) => {
+    const v = xs.filter((x) => x !== null && Number.isFinite(x));
+    return v.length ? Math.round(v.reduce((a2, b) => a2 + b, 0) / v.length) : null;
+  };
+  const labels2 = {
+    none: "Ohne Nap am Vortag",
+    early: "Fr\xFCher Nap (\u2265 7 h vor dem Bett)",
+    late: "Sp\xE4ter Nap (< 7 h vor dem Bett)"
+  };
+  return ["none", "early", "late"].map((kind) => ({
+    kind,
+    label: labels2[kind],
+    nights: groups[kind].length,
+    latencyMin: avg5(groups[kind].map((n3) => n3.sleepLatencyMin)),
+    awakeMin: avg5(groups[kind].map((n3) => n3.awakeMin)),
+    sleepMin: avg5(groups[kind].map((n3) => n3.sleepMin))
+  }));
+}
+function napHrvText(n3) {
+  const parts2 = [];
+  if (n3.rmssdBefore != null && n3.rmssdAfter != null)
+    parts2.push(`RMSSD ${Math.round(n3.rmssdBefore)} \u2192 ${Math.round(n3.rmssdAfter)} ms`);
+  if (n3.pnn50Before != null && n3.pnn50After != null)
+    parts2.push(`pNN50 ${Math.round(n3.pnn50Before)} \u2192 ${Math.round(n3.pnn50After)} %`);
+  return parts2.length ? parts2.join(" \xB7 ") : null;
 }
 
 // src/domain/loadRecovery.ts
@@ -71758,6 +71992,8 @@ var PRIME_CARDS = {
     "rs-week",
     "rs-list",
     "verdict",
+    // Powernap (1.0.424, PC und Handy)
+    "rc-nap",
     // Auswerten: nur das Wichtigste (Wunsch des Nutzers 15.12.2026: 3–4 Karten)
     "rc-hrv",
     "rc-rhr",
@@ -73544,8 +73780,8 @@ function parseHolidaySettings(raw) {
     return { ...DEFAULT_HOLIDAYS };
   }
 }
-var pad9 = (n3) => String(n3).padStart(2, "0");
-var iso4 = (y, m, d) => `${y}-${pad9(m)}-${pad9(d)}`;
+var pad10 = (n3) => String(n3).padStart(2, "0");
+var iso4 = (y, m, d) => `${y}-${pad10(m)}-${pad10(d)}`;
 function easterSunday(year) {
   const a2 = year % 19;
   const b = Math.floor(year / 100);
@@ -73775,12 +74011,12 @@ function nameWithHint(e, hints) {
 }
 
 // src/domain/wearables/collect.ts
-var pad10 = (n3) => String(n3).padStart(2, "0");
+var pad11 = (n3) => String(n3).padStart(2, "0");
 function localDate(d) {
-  return `${d.getFullYear()}-${pad10(d.getMonth() + 1)}-${pad10(d.getDate())}`;
+  return `${d.getFullYear()}-${pad11(d.getMonth() + 1)}-${pad11(d.getDate())}`;
 }
 function localTime2(d) {
-  return `${pad10(d.getHours())}:${pad10(d.getMinutes())}`;
+  return `${pad11(d.getHours())}:${pad11(d.getMinutes())}`;
 }
 function validDate3(d) {
   return d instanceof Date && !Number.isNaN(d.getTime());
@@ -80050,11 +80286,11 @@ function detailText(s, gymName) {
   if (gymName) parts2.push(gymName);
   return parts2.join(" \xB7 ");
 }
-var pad11 = (n3) => String(n3).padStart(2, "0");
+var pad12 = (n3) => String(n3).padStart(2, "0");
 function addDays8(iso5, n3) {
   const [y, m, d] = iso5.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + n3));
-  return `${t.getUTCFullYear()}-${pad11(t.getUTCMonth() + 1)}-${pad11(t.getUTCDate())}`;
+  return `${t.getUTCFullYear()}-${pad12(t.getUTCMonth() + 1)}-${pad12(t.getUTCDate())}`;
 }
 function weekday2(iso5) {
   const [y, m, d] = iso5.split("-").map(Number);
@@ -80118,15 +80354,15 @@ function weekSummary(sessions2, date, saunaGoal = SAUNA_WEEK_GOAL) {
 }
 function coldAfterStrength(sessions2, strength) {
   const out = [];
-  const toMin = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  const toMin2 = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
   for (const s of sessions2) {
     const cold = s.category === "cold" || s.category === "contrast";
     if (!cold || !s.startTime) continue;
     let best = null;
     for (const w of strength) {
       if (w.date !== s.date || !w.startTime) continue;
-      const end = toMin(w.startTime) + (w.durationMin ?? 60);
-      const after = toMin(s.startTime) - end;
+      const end = toMin2(w.startTime) + (w.durationMin ?? 60);
+      const after = toMin2(s.startTime) - end;
       if (after >= -15 && after <= COLD_AFTER_STRENGTH_MIN && (!best || after < best.minutesAfter))
         best = {
           sessionId: s.id,
@@ -80511,7 +80747,7 @@ __export(transferStatus_exports, {
 var BACKUP_FRESH_DAYS = 2;
 var EXPORT_FRESH_DAYS = 7;
 var POLAR_FRESH_HOURS = 24;
-var pad12 = (n3) => String(n3).padStart(2, "0");
+var pad13 = (n3) => String(n3).padStart(2, "0");
 function parseLocal(value3) {
   if (!value3) return null;
   const d = new Date(value3);
@@ -80525,10 +80761,10 @@ function daysAgo(then, now) {
 }
 function relativeStamp(then, now) {
   const days3 = daysAgo(then, now);
-  const time2 = `${pad12(then.getHours())}:${pad12(then.getMinutes())}`;
+  const time2 = `${pad13(then.getHours())}:${pad13(then.getMinutes())}`;
   if (days3 === 0) return `heute ${time2}`;
   if (days3 === 1) return `gestern ${time2}`;
-  const date = `${pad12(then.getDate())}.${pad12(then.getMonth() + 1)}.`;
+  const date = `${pad13(then.getDate())}.${pad13(then.getMonth() + 1)}.`;
   return then.getFullYear() === now.getFullYear() ? date : `${date}${then.getFullYear()}`;
 }
 function agoText2(days3) {
@@ -80794,7 +81030,7 @@ var dayTimelineView_exports = {};
 __export(dayTimelineView_exports, {
   layoutDay: () => layoutDay
 });
-var pad13 = (n3) => String(n3).padStart(2, "0");
+var pad14 = (n3) => String(n3).padStart(2, "0");
 function layoutDay(events, opts = {}) {
   const px = opts.pxPerMin ?? 1;
   const cardH = opts.cardH ?? 48;
@@ -80847,7 +81083,7 @@ function layoutDay(events, opts = {}) {
   });
   const hours = [];
   for (let m = startMin; m <= endMin; m += 60)
-    hours.push({ label: `${pad13(m / 60)}:00`, y: yOf(m) });
+    hours.push({ label: `${pad14(m / 60)}:00`, y: yOf(m) });
   const height = Math.max(yOf(endMin), bottom);
   return { startMin, endMin, height, hours, placed, untimed };
 }
@@ -81325,6 +81561,8 @@ var ENTRY_CARDS = {
     // heutiger Stand
     "rc-hero",
     "rc-self",
+    // Powernap (1.0.424, PC und Handy)
+    "rc-nap",
     "today",
     // Eingaben und Einträge
     "list",
@@ -85815,8 +86053,8 @@ function diagBytes(list4) {
   return list4.reduce((n3, s) => n3 + 80 * s.samples.length + 400, 0);
 }
 function diagExport(list4, now, appVersion, repsOf) {
-  const pad14 = (n3) => String(n3).padStart(2, "0");
-  const stamp3 = `${now.getFullYear()}-${pad14(now.getMonth() + 1)}-${pad14(now.getDate())} ${pad14(now.getHours())}${pad14(now.getMinutes())}`;
+  const pad15 = (n3) => String(n3).padStart(2, "0");
+  const stamp3 = `${now.getFullYear()}-${pad15(now.getMonth() + 1)}-${pad15(now.getDate())} ${pad15(now.getHours())}${pad15(now.getMinutes())}`;
   const doc = {
     format: "jsp-os-sensor-diagnose",
     version: 1,
@@ -87427,6 +87665,7 @@ export {
   muscleMap_exports as muscleMapAll,
   muscleMapForRange,
   nameWithHint,
+  napAdvice_exports as napAdvice,
   neat_exports as neat,
   neatActivities_exports as neatActivities,
   neatChart_exports as neatChart,

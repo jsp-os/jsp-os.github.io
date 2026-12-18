@@ -5848,3 +5848,41 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .meal-share__rows li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); }
 .meal-share__rows li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .meal-share__rows li > span:last-child { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+
+/* Powernap-Kachel und Wecker (1.359.0, wie PC 1.0.424) */
+.nap-tile { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.nap-tile p { margin: 0; }
+.nap-tile__row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.nap-tile__icon { flex: none; font-size: 1.6rem; color: var(--orange-text); line-height: 1; }
+.nap-tile__head { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.nap-tile__head b, .nap-tile__title { font-weight: 700; color: var(--fg); overflow-wrap: anywhere; }
+.nap-tile__start { flex: none; }
+.nap-tile__seg { flex-wrap: wrap; max-width: 100%; }
+.nap-tile__warn { padding: 6px 10px; border-left: 3px solid var(--orange); background: color-mix(in srgb, var(--orange) 12%, transparent); border-radius: 0 8px 8px 0; }
+.nap-tile__measure { align-self: flex-start; }
+.nap-tile__bar { display: block; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.nap-tile__bar > span { display: block; height: 100%; background: var(--orange); }
+.nap-tile__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.nap-tile__result { display: flex; flex-direction: column; gap: 6px; }
+.nap-tile__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.nap-tile__grid > div { display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 10px; background: var(--bg); min-width: 0; }
+.nap-window { display: flex; flex-direction: column; gap: 4px; }
+.nap-window__track { position: relative; height: 18px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+.nap-window__band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--orange) 18%, transparent); border: 1px solid var(--orange); border-radius: 5px; }
+.nap-window__train { position: absolute; top: 3px; bottom: 3px; width: 6%; background: color-mix(in srgb, var(--blue) 18%, transparent); border: 1px solid var(--blue); border-radius: 4px; }
+.nap-window__mark, .nap-window__now { position: absolute; top: 0; bottom: 0; width: 2px; }
+.nap-window__mark--latest { background: var(--orange); }
+.nap-window__mark--bed { background: var(--muted); }
+.nap-window__now { background: var(--fg); }
+.nap-window__legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; color: var(--muted); }
+.nap-window__key::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 2px; vertical-align: -1px; }
+.nap-window__key--band::before { background: color-mix(in srgb, var(--orange) 18%, transparent); border: 1px solid var(--orange); }
+.nap-window__key--train::before { background: color-mix(in srgb, var(--blue) 18%, transparent); border: 1px solid var(--blue); }
+.nap-window__key--bed::before { width: 2px; background: var(--muted); }
+.verdict__nap { margin: 6px 0 0; padding: 6px 10px; border-left: 3px solid var(--blue); background: color-mix(in srgb, var(--blue) 10%, transparent); border-radius: 0 8px 8px 0; }
+.napbar { position: fixed; left: 0; right: 0; z-index: 31; top: calc(8px + env(safe-area-inset-top)); display: flex; align-items: center; gap: 10px; max-width: 640px; margin: 0 auto; padding: 8px 12px; background: var(--surface); color: var(--fg); border: 1px solid var(--orange); border-radius: 14px; box-shadow: 0 10px 24px rgba(15,27,45,.22); }
+.napbar[hidden] { display: none; }
+.napbar__t { flex: 1 1 auto; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 0; }
+.napbar.is-over { background: var(--orange); color: var(--orange-ink); }
+.napbar.is-over .muted { color: var(--orange-ink); }
+.start-card__nap { color: var(--orange-text); }

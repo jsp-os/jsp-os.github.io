@@ -67,6 +67,15 @@ export function sleepNap(r) {
     endTime: r.end_time,
     notes: n(r.notes),
     durationMin: minutesBetween(r.start_time, r.end_time) ?? 0,
+    // Powernap (1.359.0, PC-Schema 122)
+    plannedMin: n(r.planned_min),
+    feel: n(r.feel),
+    rmssdBefore: n(r.rmssd_before),
+    rmssdAfter: n(r.rmssd_after),
+    pnn50Before: n(r.pnn50_before),
+    pnn50After: n(r.pnn50_after),
+    hrBefore: n(r.hr_before),
+    hrAfter: n(r.hr_after),
     createdAt: r.created_at,
     updatedAt: r.updated_at,
   };

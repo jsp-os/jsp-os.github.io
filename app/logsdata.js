@@ -35,6 +35,17 @@ export const SLEEP_COLUMNS = [
   "method",
 ];
 export const NAP_COLUMNS = ["id", "date", "start_time", "end_time", "notes", "created_at", "updated_at"];
+/** Powernap-Felder (PC-Schema 122): [Feld im Entwurf, Spalte, min, max, ganzzahlig] – nur mitschicken, wenn gesetzt */
+export const NAP_EXTRA = [
+  ["plannedMin", "planned_min", 5, 180, true],
+  ["feel", "feel", 1, 5, true],
+  ["rmssdBefore", "rmssd_before", 1, 500, false],
+  ["rmssdAfter", "rmssd_after", 1, 500, false],
+  ["pnn50Before", "pnn50_before", 0, 100, false],
+  ["pnn50After", "pnn50_after", 0, 100, false],
+  ["hrBefore", "hr_before", 25, 220, false],
+  ["hrAfter", "hr_after", 25, 220, false],
+];
 export const RECOVERY_COLUMNS = ["id", "date", "readiness", "fatigue", "soreness", "stress", "notes", "created_at", "updated_at"];
 /** Recovery → Anwendungen (1.276.0, PC-Schema 110) */
 export const SESSION_COLUMNS = ["id", "date", "category", "kind", "start_time", "end_time", "duration_seconds", "temperature_c", "rounds", "minutes_per_round", "cooldown_kind", "cooldown_seconds", "feeling", "gym_id", "notes", "created_at", "updated_at"];
@@ -232,11 +243,20 @@ export function saveNap(db, local, draft, { uuid, now = new Date() }) {
     else if (d > MAX_NAP_MIN) errors.endTime = "Ein Nickerchen darf höchstens 6 Stunden dauern. Längeren Schlaf bitte als Nacht erfassen.";
   }
   const notes = text(errors, "notes", draft.notes, 500);
+  // Powernap (1.359.0, wie PC 1.0.424 / Schema 122): optional, Bereiche wie im Rust-Kern
+  const extra = {};
+  for (const [key, col, min, max, int] of NAP_EXTRA) {
+    const v = draft[key];
+    if (v === null || v === undefined || v === "") continue;
+    const x = Number(v);
+    if (!Number.isFinite(x) || x < min || x > max || (int && !Number.isInteger(x))) errors[key] = `Wert muss zwischen ${min} und ${max} liegen.`;
+    else extra[col] = int ? x : Math.round(x * 10) / 10;
+  }
   if (Object.keys(errors).length) return { errors };
   const iso = now.toISOString();
   const old = draft.id ? listOf(db, "naps").find((s) => s.id === draft.id) : null;
   const id = draft.id ?? uuid();
-  const row = { id, date, start_time: start, end_time: end, notes, created_at: old?.created_at ?? iso, updated_at: iso };
+  const row = { id, date, start_time: start, end_time: end, notes, ...extra, created_at: old?.created_at ?? iso, updated_at: iso };
   local.naps[id] = { row, sent: false };
   delete local.deleted[`sleep_nap:${id}`];
   return { row };
@@ -414,7 +434,14 @@ export function logTables(local, { all = false } = {}) {
       for (const k of OPTIONAL) if (e.row[k] !== null && e.row[k] !== undefined) row[k] = e.row[k];
       return row;
     });
-  const naps = rows("naps", NAP_COLUMNS);
+  // Powernap-Felder nur mitschicken, wenn gesetzt: ältere PCs (vor Schema 122) kennen sie nicht
+  const naps = Object.values(l.naps)
+    .filter((e) => all || !e.sent)
+    .map((e) => {
+      const row = pick(e.row, NAP_COLUMNS);
+      for (const [, col] of NAP_EXTRA) if (e.row[col] !== null && e.row[col] !== undefined) row[col] = e.row[col];
+      return row;
+    });
   // soreness_regions nur mitschicken, wenn gesetzt: ältere PCs (vor Schema 89) kennen das Feld nicht.
   const recovery = Object.values(l.recovery)
     .filter((e) => all || !e.sent)

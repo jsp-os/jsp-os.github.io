@@ -282,3 +282,30 @@ test("Anwendung speichern (1.276.0): Zeile wie recovery_session, Rückgabedatei,
   L.removeEntry(cat, local, "sessions", row.id, new Date("2026-12-10T19:00:00Z"));
   assert.equal(L.logTables(local).deleted_record[0].table_name, "recovery_session");
 });
+
+test("Powernap-Werte (1.359.0, PC-Schema 122): prüfen, speichern, nur gesetzt mitschicken", () => {
+  const cat = catalog();
+  const local = L.emptyLogsLocal();
+  const base = { id: null, date: "2026-11-12", startTime: "13:00", endTime: "13:31", notes: "Powernap" };
+  let r = L.saveNap(db(cat, local), local, { ...base, feel: 6 }, { uuid, now });
+  assert.match(r.errors.feel, /zwischen 1 und 5/);
+  r = L.saveNap(db(cat, local), local, { ...base, pnn50After: 120 }, { uuid, now });
+  assert.match(r.errors.pnn50After, /zwischen 0 und 100/);
+  r = L.saveNap(db(cat, local), local, { ...base, plannedMin: 30, feel: 4, rmssdBefore: 42.46, rmssdAfter: 51, pnn50Before: 18, pnn50After: 24, hrBefore: 62, hrAfter: null }, { uuid, now });
+  assert.equal(r.row.rmssd_before, 42.5);
+  assert.equal(r.row.feel, 4);
+  assert.equal("hr_after" in r.row, false);
+  const n = O.sleepNap(r.row);
+  assert.deepEqual([n.plannedMin, n.feel, n.pnn50After, n.hrAfter], [30, 4, 24, null]);
+  assert.equal(D.napAdvice.napHrvText(n), "RMSSD 43 → 51 ms · pNN50 18 → 24 %");
+  // Ohne Werte bleibt die Zeile wie bisher (ältere PCs)
+  L.saveNap(db(cat, local), local, { ...base, startTime: "15:00", endTime: "15:20" }, { uuid, now });
+  const t = L.logTables(local);
+  const withVals = t.sleep_nap.find((x) => x.start_time === "13:00");
+  const plain = t.sleep_nap.find((x) => x.start_time === "15:00");
+  assert.deepEqual(Object.keys(plain), L.NAP_COLUMNS);
+  assert.deepEqual(
+    Object.keys(withVals).filter((k) => !L.NAP_COLUMNS.includes(k)).sort(),
+    ["feel", "hr_before", "planned_min", "pnn50_after", "pnn50_before", "rmssd_after", "rmssd_before"],
+  );
+});

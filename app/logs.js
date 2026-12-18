@@ -265,6 +265,8 @@ export function viewSleep() {
     // offene Erklärung einer Kachel in „Eine Nacht im Detail“ (1.226.0)
   }, S.nightInfo ?? null) });
   // Koffein vor dem Schlafen (1.45.5, wie SleepCaffeineCard am PC)
+  // Nickerchen und die nächste Nacht (1.359.0, wie PC 1.0.424 NapNightsCard)
+  if (naps.length) cards.push({ id: "nap-nights", node: napNightsCard(logs, naps) });
   cards.push({ id: "caffeine", node: sleepCaffeineHtml(logs, t) });
   // Alkohol vor dem Schlafen (1.266.0, wie SleepAlcoholCard am PC); mit „Ich lebe alkoholfrei“ ausgeblendet
   cards.push({ id: "alcohol", node: sleepAlcoholHtml(logs, t) });
@@ -354,6 +356,23 @@ function trendsCard(db, t, goalMin) {
   );
 }
 
+function napNightsCard(logs, naps) {
+  const groups = D.napAdvice.napNightCompare(logs, naps, (d) => D.trends.shiftDays(d, -1));
+  const min = (v) => (v === null ? "–" : `${F(v)} min`);
+  const measured = naps.filter((n) => n.rmssdBefore != null && n.rmssdAfter != null);
+  const avg = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  return card(
+    "Nickerchen und die nächste Nacht",
+    "",
+    `<table class="data-table insights-table"><thead><tr><th>Vortag</th><th class="num">Nächte</th><th class="num">Einschlafen</th><th class="num">Wach</th><th class="num">Schlaf</th></tr></thead><tbody>${groups
+      .map((g) => `<tr><td>${esc(g.label)}</td><td class="num">${g.nights}</td><td class="num">${min(g.latencyMin)}</td><td class="num">${min(g.awakeMin)}</td><td class="num">${g.sleepMin === null ? "–" : dur(g.sleepMin)}</td></tr>`)
+      .join("")}</tbody></table>
+    ${measured.length ? `<p class="small"><strong>Powernap mit Brustgurt (${measured.length}×):</strong> Ø RMSSD ${F(avg(measured.map((n) => n.rmssdBefore)))} → ${F(avg(measured.map((n) => n.rmssdAfter)))} ms</p>` : ""}
+    ${note("Vergleicht die Nächte nach einem Tag ohne Nickerchen, mit frühem Nap (Ende mindestens 7 h vor dem Zubettgehen) und mit spätem Nap. Ab etwa drei Nächten je Gruppe aussagekräftig – Beobachtung, keine Ursache.")}`,
+    "sleep",
+  );
+}
+
 function entriesCard(logs, naps, napMin) {
   const rows = D.sleep.sleepEntryRows(logs, naps);
   return card(
@@ -366,7 +385,11 @@ function entriesCard(logs, naps, napMin) {
           const st = isLocal("naps", n.id);
           return `<button class="item nap-item" data-act="nap-edit" data-arg="${esc(n.id)}"><span class="main">
             <b>${row.alone ? `${esc(D.formatDate(n.date))} · ` : ""}Nickerchen</b>
-            <span class="muted small">${esc(n.startTime)}–${esc(n.endTime)} Uhr · ${dur(n.durationMin)}${n.notes ? ` · ${esc(n.notes)}` : ""}</span></span>
+            <span class="muted small">${esc(n.startTime)}–${esc(n.endTime)} Uhr · ${dur(n.durationMin)}${n.notes ? ` · ${esc(n.notes)}` : ""}</span>${
+              n.feel || D.napAdvice.napHrvText(n)
+                ? `<span class="muted small">${esc([n.feel ? `Gefühl ${n.feel}/5` : null, D.napAdvice.napHrvText(n)].filter(Boolean).join(" · "))}</span>`
+                : ""
+            }</span>
             ${st ? `<span class="tag">${st}</span>` : `<span class="chev" aria-hidden="true">›</span>`}</button>`;
         }
         const l = row.log;
@@ -928,7 +951,9 @@ export const logsActions = {
   "nap-new": () => openEdit("naps", { id: null, date: today(), startTime: "", endTime: "", notes: "" }, "sleep"),
   "nap-edit": (el) => {
     const r = rowOf("naps", el.dataset.arg);
-    if (r) openEdit("naps", { id: r.id, date: r.date, startTime: r.start_time, endTime: r.end_time, notes: r.notes ?? "" }, "sleep");
+    // Powernap-Werte (1.359.0) bleiben beim Bearbeiten erhalten
+    const keep = r ? Object.fromEntries(L.NAP_EXTRA.map(([k, c]) => [k, r[c] ?? null])) : {};
+    if (r) openEdit("naps", { id: r.id, date: r.date, startTime: r.start_time, endTime: r.end_time, notes: r.notes ?? "", ...keep }, "sleep");
   },
   "rec-today": () => {
     const t = today();

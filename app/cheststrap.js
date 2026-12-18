@@ -14,16 +14,46 @@ let vo2Info = null;
 /** Laufende Verbindung: { device, ch, onValue, onLost, timer, lastNew, wake } */
 let session = null;
 
+/** Grundbelegung (Formular „ANS-Werte erfassen“), zu der `strapFor` nach Übernehmen/Schließen zurückkehrt */
+let base = { adopt: null, vo2Info: null };
+/** VO2max-Schätzung zeigen (1.359.0: die Powernap-Messung schaltet sie ab) */
+let withVo2 = true;
+
 /** `adopt(result)`: übernimmt das Ergebnis in das Formular, das den Baustein zeigt. */
 export function initChestStrap(ctx, adopt, opts = {}) {
   X = ctx;
   onAdopt = adopt;
   vo2Info = opts.vo2Info ?? null;
+  base = { adopt, vo2Info };
+  withVo2 = true;
+}
+
+/**
+ * Messung für einen anderen Baustein öffnen (1.359.0, Powernap-Kachel vorher/nachher): `adopt` erhält das
+ * Ergebnis, danach gilt wieder die Grundbelegung. `opts.vo2 === false` blendet die VO2max-Schätzung aus.
+ */
+export function strapFor(adopt, opts = {}) {
+  onAdopt = adopt;
+  vo2Info = opts.vo2Info ?? null;
+  withVo2 = opts.vo2 !== false;
+  st().open = true;
+}
+
+function restoreBase() {
+  onAdopt = base.adopt;
+  vo2Info = base.vo2Info;
+  withVo2 = true;
+}
+
+/** Ist die Messung gerade offen? */
+export function strapOpen() {
+  return Boolean(X?.S?.strap?.open);
 }
 
 /** VO2max-Schätzung nach Uth zum Ergebnis (1.357.0, wie PC 1.0.419): { est, writable, max } */
 export function strapVo2(r) {
   const V = D.vo2Estimate;
+  if (!withVo2) return { est: null, writable: false, max: null, off: true };
   let info = null;
   try {
     info = vo2Info ? vo2Info() : null;
@@ -98,8 +128,8 @@ function body() {
         ${cell("pNN50", r.pnn50Pct !== null && r.pnn50Pct !== undefined ? `${F(r.pnn50Pct)} %` : "–")}
         ${cell("Ø Schlag-Abstand", r.meanRrMs !== null ? `${F(r.meanRrMs)} ms` : "–")}
         ${cell("Gewertete Schläge", `${F(r.valid)} von ${F(r.beats)}`)}
-        ${cell("VO2max geschätzt (ml/kg/min)", vo2.est ? F(vo2.est.value, 1) : "–")}</dl>
-      <div class="strap__vo2">${
+        ${vo2.off ? "" : cell("VO2max geschätzt (ml/kg/min)", vo2.est ? F(vo2.est.value, 1) : "–")}</dl>
+      ${vo2.off ? "" : `<div class="strap__vo2">${
         vo2.est
           ? `<p class="muted small">${esc(D.vo2Estimate.uthText(vo2.est))}</p><details class="muted small"><summary>Wie genau?</summary>${esc(D.vo2Estimate.UTH_NOTE)}</details>${
               vo2.writable
@@ -107,7 +137,7 @@ function body() {
                 : `<p class="muted small">An diesem Tag steht schon ein gemessener VO2max-Wert – die Schätzung wird nicht gespeichert.</p>`
             }`
           : `<p class="muted small">VO2max-Schätzung nicht möglich: ${vo2.max == null ? "es fehlt die maximale Herzfrequenz (Health → Heart oder Geburtsdatum und Geschlecht im Profil)." : "der Ruhepuls fehlt oder ist nicht plausibel."}</p>`
-      }</div>
+      }</div>`}
       <p class="${usable ? "muted small" : "strap__warn"}" role="status">${esc(r.text)}</p>
       <div class="strap__actions"><button type="button" class="btn primary" data-act="strap-adopt" ${usable ? "" : "disabled"}>Werte übernehmen</button>
         <button type="button" class="btn" data-act="strap-start">Noch einmal messen</button></div>`;
@@ -239,6 +269,7 @@ export const strapActions = {
     s.open = false;
     s.step = "idle";
     s.error = null;
+    restoreBase();
     X.rerender();
   },
   "strap-start": () => void start(),
@@ -258,7 +289,9 @@ export const strapActions = {
     s.open = false;
     s.step = "idle";
     s.result = null;
-    onAdopt?.(r, vo2);
+    const adopt = onAdopt;
+    restoreBase();
+    adopt?.(r, vo2);
   },
   "strap-vo2": (el) => {
     st().saveVo2 = Boolean(el.checked);

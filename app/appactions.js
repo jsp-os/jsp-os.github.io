@@ -18,6 +18,7 @@ import { cardioLiveActions, endLive } from "./cardiolive.js";
 import { polarExportActions, wearableActions } from "./wearableui.js";
 import { polarRelayActions } from "./polarrelay.js";
 import { cockpitActions } from "./recoverycockpit.js";
+import { napActions } from "./naptile.js";
 import { setupActions } from "./setupparity.js";
 import * as store from "./store.js";
 import { foodActions } from "./food.js";
@@ -84,6 +85,7 @@ export const actions = {
   ...polarExportActions,
   ...polarRelayActions,
   ...cockpitActions,
+  ...napActions,
   ...foodActions,
   ...recipeActions,
   ...nutriDbActions,

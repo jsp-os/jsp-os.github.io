@@ -34,6 +34,7 @@ import { dotHtml, openTabsOf } from "./openitems.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
 import { muscleRecoveryOptions } from "./recoverycockpit.js";
 import { polarTrainingHtml } from "./polarrelay.js";
+import { napInertia } from "./naptile.js";
 export { planPickerResults } from "./trainingplans.js";
 export { trainingActions, trainingChange, trainingInput } from "./trainingactions.js";
 
@@ -371,6 +372,11 @@ export function workoutsTab() {
     alcYesterday >= 20
       ? `<p class="start-card__alcohol"><span class="start-chip start-chip--alcohol" title="Alkohol am Vorabend hebt den Nachtpuls, senkt die HRV und verkürzt den REM-Schlaf – die Erholung kann eingeschränkt sein.">Gestern ${esc(D.formatNumber(alcYesterday, 0))} g Alkohol</span></p>`
       : "";
+  // Powernap (1.359.0, wie PC 1.0.424): Nap endete vor weniger als 30 min → Schlafträgheit
+  const inertia = napInertia(db, day0);
+  const napNote = inertia
+    ? `<p class="start-card__note start-card__nap" role="note">Nickerchen bis ${esc(inertia.endTime)} – gib dir noch ${inertia.left} min, bis die Schlafträgheit abklingt.</p>`
+    : "";
   // Entwurf A (1.265.0, wie PC 1.0.328): Startkarte mit dem nächsten Training, Erholung als Chips,
   // Restday und Krankheit in der Karte; darunter vier Kacheln (Plan-Tag, Frei, Nachtragen, Cardio).
   const rest = todayStatus?.kind === "rest";
@@ -446,6 +452,7 @@ export function workoutsTab() {
                <p class="start-card__plan">${esc(start.planName)}</p>
                <p class="start-card__sub">${esc(start.reason)}</p>
                ${alcChip}
+               ${napNote}
                ${chips}
                ${soreInfo ? `<p class="start-card__note" role="note">${esc(soreInfo)}</p>` : ""}
                ${hrvRule ? `<p class="start-card__warn" role="status">${esc(D.hrvRuleText(hrvRule))}</p>` : ""}
@@ -458,6 +465,7 @@ export function workoutsTab() {
                <h3 class="start-card__title">Freies Training</h3>
                <p class="start-card__sub">Kein Plan hinterlegt – starte frei und wähle die Übungen beim Training.</p>
                ${alcChip}
+               ${napNote}
                ${hrvRule ? `<p class="start-card__warn" role="status">${esc(D.hrvRuleText(hrvRule))}</p>` : ""}
                <button class="btn primary block start-hero__main" data-act="start-free">▶ Freies Training starten</button>`
       }

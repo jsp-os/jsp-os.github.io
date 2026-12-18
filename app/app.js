@@ -41,9 +41,10 @@ import { focusIndex, initOverview, machinesOf, minutesSince, overviewChange, shi
 import { initPrimeCore } from "./primecore.js";
 import { initDaySwipe } from "./dayswipe.js";
 import { initLogs, logsChange, logsInput, viewLogEdit, viewRecovery, viewSleep } from "./logs.js";
+import { initNapTile, renderNapBar } from "./naptile.js";
 import * as LG from "./logsdata.js";
 import { initInsights, viewInsights } from "./insightsview.js";
-import { initConnections } from "./connections.js";
+import { initConnections, setNapUnits } from "./connections.js";
 import { initOneInput } from "./oneinput.js";
 import { initWeeklyReports } from "./weeklyreports.js";
 import { initTodos, todoChange, todoInput, viewChecklistEdit, viewTodos } from "./todos.js";
@@ -69,7 +70,7 @@ import { enhanceInfo, initInfoNotes } from "./infonotes.js";
 import { stageChange } from "./stage.js";
 import { failed as trainFailed, initTraining, persistTrain, setNotice as trainSetNotice, trainingChange, trainingInput, viewTrainingSection } from "./training.js";
 import { initTrainingStats } from "./trainingstats.js";
-import { moveChange, promotePlannedRest } from "./plancalendar.js";
+import { moveChange, promotePlannedRest, shiftState } from "./plancalendar.js";
 import { initTrainingDb, machineNeighbor, saveExerciseRow, stepMachine } from "./trainingdb.js";
 import * as TR from "./trainingdata.js";
 import * as HX from "./hyrox.js";
@@ -745,6 +746,9 @@ initDaySwipe(
 );
 
 initLogs(moduleCtx);
+initNapTile(moduleCtx);
+setNapUnits((d) => shiftState(d).units);
+renderNapBar();
 
 initInsights(moduleCtx);
 initConnections(moduleCtx);

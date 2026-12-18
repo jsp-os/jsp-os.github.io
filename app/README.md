@@ -4531,3 +4531,10 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 ## Version 1.358.1 (18.12.2026): „Meal teilen“ linksbündig (wie PC 1.0.422)
 
 - Die Knöpfe im Fenster „Meal teilen“ sind jetzt linksbündig und gleich breit.
+
+## Version 1.359.0 (18.12.2026): Powernap (wie PC 1.0.424)
+
+- Recovery → Erfassen: Kachel „Powernap“ (`naptile.js`) mit Empfehlung, Nap-Fenster auf der Tagesachse, Dauer 20/30/45/90, Brustgurt vorher und nachher (`strapFor` in `cheststrap.js`, ohne VO2max), Wecker-Leiste `#napbar` und Gefühl 1–5. Der Wecker klingelt nur, solange die App offen ist.
+- Nickerchen speichern die Powernap-Werte (`NAP_EXTRA` in `logsdata.js`; nur gesetzte Felder gehen an den PC). Startpaket auf Schema 122.
+- Tagesaussage mit Powernap-Zeile, Startkarte unter Training mit Hinweis auf Schlafträgheit, Sleep → Auswerten „Nickerchen und die nächste Nacht“.
+- Magazin „Powernap und Recovery“ (Titelbild `icoach/magazin/powernap.jpg`).
