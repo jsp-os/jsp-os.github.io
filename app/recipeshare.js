@@ -172,6 +172,53 @@ export function foodForm(f) {
   return form;
 }
 
+/**
+ * „Meal teilen“ (1.358.0, wie PC 1.0.421): angehakte Lebensmittel als eine Vorlage (`kind: "meal"`,
+ * 1 Portion). `rows` = [{ food: Lebensmittelzeile, amount: g/ml }].
+ */
+export function buildMealShare(rows, name, today) {
+  const index = new Map();
+  const foods = [];
+  const items = [];
+  for (const r of rows) {
+    if (!(r.amount > 0)) continue;
+    const key = foodKey(r.food.name, r.food.brand);
+    let platz = index.get(key);
+    if (platz === undefined) {
+      platz = foods.length;
+      index.set(key, platz);
+      foods.push(sharedFoodOf(r.food));
+    }
+    items.push({ food: platz, amount: r.amount });
+  }
+  return { format: SHARE_FORMAT, version: SHARE_VERSION, createdAt: today, foods, recipes: [{ name, kind: "meal", servings: 1, notes: null, items, supplements: [] }] };
+}
+
+/**
+ * Nur die Lebensmittel der Datei übernehmen (fehlende anlegen, vorhandene verknüpfen) – für
+ * „In diese Mahlzeit übernehmen“ (1.358.0). Rückgabe { idOf(platz), newFoods }.
+ */
+export function ensureFoods(catalog, local, payload, { uuid, now = new Date() }) {
+  const foods = N.allFoods(catalog, local);
+  const byKey = new Map();
+  for (const f of foods.values()) if (!byKey.has(foodKey(f.name, f.brand))) byKey.set(foodKey(f.name, f.brand), f.id);
+  const needed = new Set(payload.recipes.flatMap((r) => r.items.map((i) => i.food)));
+  const create = [];
+  for (const platz of needed) {
+    const f = payload.foods[platz];
+    if (byKey.has(foodKey(f.name, f.brand))) continue;
+    const form = foodForm(f);
+    const checked = N.checkForm(form);
+    if (!checked.ok) throw new Error(`Lebensmittel „${f.name}“ hat ungültige Werte: ${Object.values(checked.errors)[0]}`);
+    create.push({ f, form });
+  }
+  for (const { f, form } of create) {
+    const res = N.saveFood(catalog, local, form, { uuid, now });
+    byKey.set(foodKey(f.name, f.brand), res.food.id);
+  }
+  return { idOf: (platz) => byKey.get(foodKey(payload.foods[platz].name, payload.foods[platz].brand)), newFoods: create.length };
+}
+
 /** Gericht aus der Datei prüfen (Regeln wie `checkDraft` in recipes.js); wirft mit Text. */
 function checkRecipe(r, foods) {
   const name = [...String(r.name ?? "").trim()].slice(0, 80).join("").trim();

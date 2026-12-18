@@ -28,7 +28,7 @@ import { activeGymSelectHtml, viewGymsTab } from "./gymsui.js";
 import * as GD from "./gymsdata.js";
 import { icon } from "./nav.js";
 import { plansTab } from "./trainingplans.js";
-import { shiftDialogHtml, workoutKind } from "./plancalendar.js";
+import { moveDialogHtml, shiftState, workoutKind } from "./plancalendar.js";
 import { allSessions, bridgeFormHtml, sessionRowsHtml, sessionsOn } from "./recsessview.js";
 import { dotHtml, openTabsOf } from "./openitems.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
@@ -73,6 +73,24 @@ export const TRAINING_TABS = TRAINING_GROUPS.flatMap(([, , subs]) => subs);
 export const groupOfTab = (tab) => TRAINING_GROUPS.find(([, , subs]) => subs.some(([v]) => v === tab)) ?? TRAINING_GROUPS[0];
 
 export const KIND_LABELS = { rest: "Restday", sick: "Krankheit" };
+
+/** Ältere Tage nachladen, sobald das Listenende beim Scrollen in Sicht kommt (1.358.0, nur auf echtes Scrollen) */
+let moreDaysWatched = false;
+function watchMoreDays() {
+  if (moreDaysWatched || typeof document === "undefined") return;
+  moreDaysWatched = true;
+  document.addEventListener(
+    "scroll",
+    () => {
+      const el = document.querySelector("[data-more-days]");
+      if (!el || el.getBoundingClientRect().top > window.innerHeight + 120) return;
+      el.removeAttribute("data-more-days");
+      X.S.trainDays = (X.S.trainDays ?? 2) + 7;
+      X.rerender();
+    },
+    { capture: true, passive: true },
+  );
+}
 
 /** Meldung oben im Reiter (wie FormMessage am PC). */
 export function notice() {
@@ -357,10 +375,34 @@ export function workoutsTab() {
   // Restday und Krankheit in der Karte; darunter vier Kacheln (Plan-Tag, Frei, Nachtragen, Cardio).
   const rest = todayStatus?.kind === "rest";
   const sick = todayStatus?.kind === "sick";
-  const dayButtons = `<div class="start-card__days">
-      <button class="btn start-card__day${rest ? " is-on" : ""}" data-act="train-day" data-arg="${rest ? "" : "rest"}" aria-pressed="${rest}" title="Heute kein Training – Regeneration">🛏 Restday</button>
-      <button class="btn start-card__day${sick ? " is-on" : ""}" data-act="train-day" data-arg="${sick ? "" : "sick"}" aria-pressed="${sick}" title="Heute kein Training wegen Krankheit">🌡 Krankheit</button>
+  // 1.358.0 (wie PC 1.0.421): Verschieben, Restday und Krankheit über den Einheiten des Tages
+  const dayBar = `<div class="day-actions" role="group" aria-label="Heute">
+      <span class="day-actions__label">Heute, ${esc(fmtDate(day0))}</span>
+      <button class="btn day-actions__btn" data-act="train-move" title="Einheiten von heute auf einen späteren Tag verschieben – heute bleibt ein Trainingstag">⇥ Verschieben</button>
+      <button class="btn day-actions__btn${rest ? " is-on" : ""}" data-act="train-day" data-arg="${rest ? "" : "rest"}" aria-pressed="${rest}" title="Heute kein Training – Regeneration; offene Einheiten rücken einen Tag weiter">🛏 Restday</button>
+      <button class="btn day-actions__btn${sick ? " is-on" : ""}" data-act="train-day" data-arg="${sick ? "" : "sick"}" aria-pressed="${sick}" title="Heute kein Training wegen Krankheit; offene Einheiten rücken einen Tag weiter">🌡 Krankheit</button>
     </div>`;
+  // Alle geplanten Einheiten von heute: die nächste steht groß in der Karte, hier die übrigen
+  let todayUnits = [];
+  try {
+    todayUnits = shiftState(day0).units;
+  } catch {
+    todayUnits = [];
+  }
+  // nur die eine Einheit, die die Startkarte zeigt, auslassen (gleicher Trainingstag mehrmals am Tag möglich)
+  const shownKey = start && !a ? todayUnits.find((u) => !u.done && u.dayId === start.dayId)?.key : null;
+  const otherUnits = todayUnits.filter((u) => u.key !== shownKey);
+  const unitsHtml = otherUnits.length
+    ? `<ul class="day-units" aria-label="Weitere Einheiten heute">${otherUnits
+        .map(
+          (u) => `<li class="day-unit${u.done ? " is-done" : ""}"><span class="day-unit__time">${esc(u.time ?? "–")}</span><span class="day-unit__title"><b>${esc(u.name)}</b><small>${esc(u.planName)}</small></span>${
+            u.done
+              ? `<span class="day-unit__done">erledigt</span>`
+              : `<span class="day-unit__actions"><button class="btn sm" data-act="train-start-today" data-arg="${esc(u.dayId)}" ${blocked ? "disabled" : ""}>▶ Starten</button><button class="btn sm" data-act="train-backfill-plan" data-arg="${esc(u.dayId)}" ${blocked ? "disabled" : ""}>↺ Nachtragen</button></span>`
+          }</li>`,
+        )
+        .join("")}</ul>`
+    : "";
   const more = Boolean(S.trainMore);
   const tiles = `<div class="start-tiles">
       ${
@@ -423,14 +465,15 @@ export function workoutsTab() {
         ${hrvRule && !a ? normalBtn : ""}
         ${activeGymSelectHtml(blocked)}
       </div>
-      ${dayButtons}
       ${
         !a && start
           ? `<button class="btn block start-hero__main start-card__backfill" data-act="train-backfill-plan" data-arg="${esc(start.dayId)}" ${blocked ? "disabled" : ""} title="${esc(`${start.planName} – ${start.dayName} als bereits gemachtes Training eintragen`)}">↺ Training nachtragen</button>`
           : ""
       }
     </div>`;
-  const actions = `${hero}
+  const actions = `${dayBar}
+    ${hero}
+    ${unitsHtml}
     ${tiles}
     ${
       more && dayOptions.length
@@ -457,11 +500,13 @@ export function workoutsTab() {
     : "";
   // Entwurf A (1.265.0, wie PC 1.0.328): nach Tagen gruppiert, ganze Zeile öffnet die Einheit
   const WG = D.workoutDayGroups;
+  // 1.358.0 (wie PC 1.0.421): kein eigener Scrollbereich – erst heute und gestern, ältere Tage beim Weiterscrollen
+  const groups = rows.length ? WG.groupWorkoutDays(rows, day0) : [];
+  const shownDays = S.trainDays ?? 2;
+  watchMoreDays();
   const list = rows.length
-    ? `<div class="train-days" data-limit-rows="${D.workoutList.VISIBLE_WORKOUTS}" data-limit-sel=".train-row">${WG.groupWorkoutDays(
-        rows,
-        day0,
-      )
+    ? `<div class="train-days">${groups
+        .slice(0, shownDays)
         .map(
           (
             g,
@@ -489,24 +534,24 @@ export function workoutsTab() {
             })
             .join("")}</ul></section>`,
         )
-        .join("")}</div>`
+        .join("")}${groups.length > shownDays ? `<div class="train-days__more" data-more-days><button class="linkbtn" data-act="train-more-days">Ältere Einheiten anzeigen</button></div>` : ""}</div>`
     : `<div class="empty-state"><p><strong>Noch keine Einheiten</strong></p><p class="muted small">Starte dein erstes Training mit „Freies Training“${dayOptions.length ? ", starte einen Trainingstag aus deinem Plan" : ""} oder trage eine frühere Einheit mit „Nachtragen“ ein.</p></div>`;
   // Kalender als eigener Bereich unter den Einheiten (1.257.0, wie PC 1.0.321)
   return `<section class="card card--training" id="workouts-title">
       <div class="card__head"><h3>Trainingseinheiten</h3></div>
       ${actions}
       ${polarTrainingHtml()}
-      ${weekOverviewHtml(summaries, statuses, cardio, D.recoverySessions.recoveryMobility(allSessions()))}
       ${banner}
       ${activeBanner}
       ${notice()}
       ${list}
     </section>
+    ${weekOverviewHtml(summaries, statuses, cardio, D.recoverySessions.recoveryMobility(allSessions()))}
     <section class="card card--training" id="workouts-calendar">
       <div class="card__head"><h3>Kalender</h3></div>
       ${calendarHtml(summaries, statuses, blocked)}
     </section>
-    ${shiftDialogHtml()}${S.trainDialog ? `<section class="card dialog-card" role="alertdialog"><h3>${esc(S.trainDialog.title)}</h3><p class="small">${esc(S.trainDialog.message)}</p><button class="btn block" data-act="train-dialog-close">Verstanden</button></section>` : ""}`;
+    ${moveDialogHtml()}${S.trainDialog ? `<section class="card dialog-card" role="alertdialog"><h3>${esc(S.trainDialog.title)}</h3><p class="small">${esc(S.trainDialog.message)}</p><button class="btn block" data-act="train-dialog-close">Verstanden</button></section>` : ""}`;
 }
 
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
@@ -763,6 +808,14 @@ export function planDayNameOf(dayId) {
 export const HISTORY_DAYS = 14;
 
 /** Zeit zum Verteilen seit dem Schlafende (1.212.0, wie PC 1.0.279 `AwakeTimeBar`). */
+/** Sitzstunden des Tages in Minuten: Feld im Entwurf, sonst gespeicherter Wert (1.358.0) */
+function sittingMinFor(date) {
+  const draft = X.S.trainNeatDraft?.date === date ? X.S.trainNeatDraft : null;
+  const text = draft && draft.sitting !== undefined ? draft.sitting : D.sittingField.sittingToText(sittingOf(date)?.value);
+  const sit = D.sittingField.parseSitting(String(text ?? ""));
+  return sit.ok && sit.value !== null ? sit.value * 60 : 0;
+}
+
 function awakeBarHtml(db, date, entered) {
   const T = D.neatTime;
   const own = (db.sleep ?? []).map((n) => ({ date: n.date, bedTime: n.bed_time ?? n.bedTime ?? "", wakeTime: n.wake_time ?? n.wakeTime ?? "" }));
@@ -771,11 +824,13 @@ function awakeBarHtml(db, date, entered) {
   const w = T.awakeWindow({ date, today: today(), nowMin: d.getHours() * 60 + d.getMinutes(), own, watch });
   if (!w) return `<p class="muted small">Zeit zum Verteilen: Für diesen Tag ist kein Schlafende bekannt – <button class="linkbtn small" data-act="menu-go" data-arg="sleep">Nacht unter Sleep erfassen</button> oder Uhrdaten vom PC übernehmen.</p>`;
   const sh = T.awakeShare(entered, w.availableMin);
+  // 1.358.0 (wie PC 1.0.421): Sitzstunden gegen die wache Zeit prüfen
+  const sitWarn = T.sittingAwakeText(sittingMinFor(date), T.awakeSplit(entered, w.availableMin, 0), date === today());
   const dur = (m) => esc(D.formatDuration(m));
   const status = sh.over > 0 ? `<span class="macro-goal__status is-over">${dur(sh.over)} mehr als Zeit seit dem Aufwachen</span>` : `<span class="macro-goal__status">noch ${dur(sh.free)} zu verteilen</span>`;
   return `<div class="neat-steps neat-awake"><div class="macro-goal__head"><span class="macro-goal__label">${dur(sh.entered)} eingetragen</span><span class="muted">von ${dur(sh.available)}</span>${status}</div>
     <div class="goal-bar" role="img" aria-label="${dur(sh.entered)} von ${dur(sh.available)} eingetragen"><span class="goal-bar__fill ${sh.over > 0 ? "is-over" : "is-awake"}" style="width:${Math.min(100, sh.percent).toFixed(1)}%"></span></div>
-    <p class="muted small">Zeit zum Verteilen ${esc(T.awakeWindowText(w))}.</p></div>`;
+    <p class="muted small">Zeit zum Verteilen ${esc(T.awakeWindowText(w))}.</p>${sitWarn ? `<p class="field-warn small" role="status">⚠ ${esc(sitWarn)}</p>` : ""}</div>`;
 }
 
 export function neatTab() {

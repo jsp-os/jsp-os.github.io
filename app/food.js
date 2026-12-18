@@ -12,7 +12,7 @@ import * as PDB from "./pcdb.js";
 import * as L from "./label.js";
 import { buildDb, nutritionTabs } from "./diary.js";
 import * as QM from "./quickmeal.js";
-import { extraResultsHtml, initPlate, plateActions, plateCardHtml, plateChange, plateInput, saveWithoutTime, tagHtml } from "./mealplate.js";
+import { extraResultsHtml, initPlate, plateActions, plateCardHtml, plateChange, plateInput, saveWithoutTime, sharedOpenHtml, tagHtml } from "./mealplate.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
 import { decodeFile, openBarcodeScanner } from "./barcodescan.js";
 import { askMeal, createFromGuess, hasGeminiKey, linesFromGuesses, shrinkPhoto } from "./mealai.js";
@@ -195,7 +195,7 @@ function freeTextCard() {
     <h3>Freitext</h3>
     <div class="field"><label for="qm-text">Freitext – auch per Diktat</label>
       <textarea id="qm-text" rows="2" data-qm="text" placeholder="z. B. 200 g Hähnchen, 150 g Reis, 1 EL Olivenöl">${esc(s.qmText ?? "")}</textarea></div>
-    <button class="btn block" data-act="qm-parse">Erkennen</button>
+    <div class="qm-buttons"><button class="btn block" data-act="qm-parse">Erkennen</button>${sharedOpenHtml()}</div>
     ${parsed ? parsedHtml(parsed, foods) : ""}
   </section>`;
 }

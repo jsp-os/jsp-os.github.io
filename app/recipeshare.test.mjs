@@ -131,3 +131,26 @@ test("Teilen als Text (1.305.0): gleicher Text wie am PC, WhatsApp- und Mail-Lin
   assert.ok(RS.whatsappUrl("a b").startsWith("https://wa.me/?text=a%20b"));
   assert.ok(decodeURIComponent(RS.whatsappUrl("a".repeat(5000)).slice(20)).length <= RS.SHARE_LINK_MAX);
 });
+
+test("Meal teilen (1.358.0): angehakte Zeilen als Vorlage, beim Empfänger nur Lebensmittel anlegen", () => {
+  const waffel = food("w", "Maiswaffeln gesalzen", "BLS 4.0", 390);
+  const nuss = food("n", "Walnuss", null, 720);
+  const p = RS.buildMealShare([{ food: waffel, amount: 29 }, { food: nuss, amount: 15 }, { food: waffel, amount: 0 }], "Snacks 18.12.2026", "2026-12-18");
+  assert.equal(p.recipes.length, 1);
+  assert.equal(p.recipes[0].kind, "meal");
+  assert.deepEqual(p.recipes[0].items, [{ food: 0, amount: 29 }, { food: 1, amount: 15 }]);
+  // gleiche Datei wie am PC: lässt sich prüfen und als Text teilen
+  const back = RS.parseShare(JSON.stringify(p));
+  assert.match(RS.shareText(back), /• Maiswaffeln gesalzen \(BLS 4\.0\) – 29 g/);
+  // Empfänger hat die Walnuss schon, die Waffel nicht
+  const catalog = { nutrition: { foods: [food("pc-n", "walnuss", null, 700)], barcodes: {}, meals: [], recipeNames: [] } };
+  const local = N.emptyLocal();
+  const { idOf, newFoods } = RS.ensureFoods(catalog, local, back, { uuid, now });
+  assert.equal(newFoods, 1);
+  assert.equal(idOf(1), "pc-n");
+  const neu = N.allFoods(catalog, local).get(idOf(0));
+  assert.equal(neu.name, "Maiswaffeln gesalzen");
+  assert.equal(Number(neu.energy_kcal), 390);
+  // keine Vorlage angelegt
+  assert.equal(Object.keys(local.recipes ?? {}).length, 0);
+});

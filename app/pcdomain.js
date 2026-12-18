@@ -19529,11 +19529,14 @@ function activityDraftsToInput(drafts) {
 // src/domain/neatTime.ts
 var neatTime_exports = {};
 __export(neatTime_exports, {
+  SITTING_TOLERANCE_MIN: () => SITTING_TOLERANCE_MIN,
   awakeShare: () => awakeShare,
   awakeSplit: () => awakeSplit,
   awakeWindow: () => awakeWindow,
   awakeWindowText: () => awakeWindowText,
   clockMinutes: () => clockMinutes2,
+  sittingAwakeText: () => sittingAwakeText,
+  sittingOverAwake: () => sittingOverAwake,
   trainingMinutes: () => trainingMinutes
 });
 var DAY2 = 24 * 60;
@@ -19628,6 +19631,19 @@ function awakeWindowText(w) {
   const src3 = w.source === "own" ? "Schlafprotokoll" : "Uhr";
   const end = w.end === "now" ? "bis jetzt" : w.end === "bed" ? `bis ${hhmm(w.endMin)} (Zubettgehen)` : "bis Mitternacht";
   return `seit dem Aufwachen um ${w.start} (${src3}) ${end}`;
+}
+var SITTING_TOLERANCE_MIN = 15;
+function sittingOverAwake(sittingMin, split) {
+  const sit = Math.max(0, Math.round(sittingMin));
+  if (sit === 0) return 0;
+  const over = sit + split.entered + split.training - split.awake;
+  return over > SITTING_TOLERANCE_MIN ? over : 0;
+}
+function sittingAwakeText(sittingMin, split, isToday) {
+  const over = sittingOverAwake(sittingMin, split);
+  if (over === 0) return null;
+  const h = (m) => `${String(Math.round(m / 60 * 10) / 10).replace(".", ",")} h`;
+  return `Sitzen (${h(sittingMin)}), Alltagsbewegung und Training sind zusammen ${h(over)} l\xE4nger als die wache Zeit (${h(split.awake)}${isToday ? " bis jetzt" : ""}) \u2013 bitte pr\xFCfen.`;
 }
 
 // src/domain/cycle.ts
@@ -39539,6 +39555,13 @@ ${r2.lifestyle?.length ? card(
       r2.lifestyle.map((b) => [b.label, b.prev, b.cur])
     )
   ) : ""}
+${r2.activity?.length ? card(
+    "Sitzen, Tests und Protokolle",
+    table(
+      ["Wert", "Vorwoche", kw],
+      r2.activity.map((b) => [b.label, b.prev, b.cur])
+    )
+  ) : ""}
 <div class="wr-cols">${box("Erkenntnisse", list(r2.nutrition.insights), "insight")}${box("Empfehlungen", tips(r2.hints, ["Ern\xE4hrung"]), "tip")}</div>
 </section>`);
   const sh = opts.showSuperhuman ? r2.superhuman : null;
@@ -40270,6 +40293,15 @@ function weeklyReportDoc(r2, opts) {
       { firstBold: true }
     );
   }
+  if (r2.activity?.length) {
+    w.sub("Sitzen, Tests und Protokolle");
+    w.table(
+      ["Wert", "Vorwoche", kw],
+      r2.activity.map((b) => [b.label, b.prev, b.cur]),
+      [0.34, 0.33, 0.33],
+      { firstBold: true }
+    );
+  }
   w.boxes(
     { title: "Erkenntnisse", items: r2.nutrition.insights, kind: "insight" },
     {
@@ -40918,8 +40950,8 @@ function missingDayValues(input) {
     if (ref2 === null && rule.preset) continue;
     if (ref2 !== null && dayNumber4(input.today) - dayNumber4(ref2) < RHYTHM_DAYS[rule.rhythm])
       continue;
-    const short2 = rule.rhythm === "daily" || rule.rhythm === "every2";
-    if (short2 && minutes2(input.now) < minutes2(rule.time)) continue;
+    const short3 = rule.rhythm === "daily" || rule.rhythm === "every2";
+    if (short3 && minutes2(input.now) < minutes2(rule.time)) continue;
     out.push({
       key: def.key,
       label: def.label,
@@ -41796,8 +41828,8 @@ function sleepAdvice(input, inside) {
     };
   }
   const m = mean7(nights.map((s) => s.sleepMin)) ?? 0;
-  const short2 = nights.filter((s) => s.sleepMin < LIMITS.sleepMinMin).length;
-  const basis = `\xD8 ${hm2(m)} in ${nights.length} N\xE4chten, ${short2} davon unter 7 h`;
+  const short3 = nights.filter((s) => s.sleepMin < LIMITS.sleepMinMin).length;
+  const basis = `\xD8 ${hm2(m)} in ${nights.length} N\xE4chten, ${short3} davon unter 7 h`;
   if (m < LIMITS.sleepMinMin) {
     return {
       ...base,
@@ -51337,11 +51369,11 @@ function poseTiles(all) {
   const sorted = chronological(all);
   return POSES.map((p) => {
     const list4 = sorted.filter((c) => c.pose === p.pose);
-    const { number, short: short2 } = splitPoseLabel(p.label);
+    const { number, short: short3 } = splitPoseLabel(p.label);
     return {
       pose: p.pose,
       label: p.label,
-      short: short2,
+      short: short3,
       number,
       extra: p.extra,
       last: list4[list4.length - 1] ?? null,
@@ -62973,9 +63005,9 @@ var CONDITION_INFO = "Unter welchen Umst\xE4nden gemessen wurde. Die Auswertung 
 function isCondition(v) {
   return CONDITIONS.some((c) => c.value === v);
 }
-function conditionLabel(v, short2 = false) {
+function conditionLabel(v, short3 = false) {
   const c = CONDITIONS.find((x) => x.value === v);
-  return c ? short2 ? c.short : c.label : "";
+  return c ? short3 ? c.short : c.label : "";
 }
 function usualCondition(values) {
   const counts = /* @__PURE__ */ new Map();
@@ -65779,7 +65811,7 @@ var inDietOrFatLoss = (c) => c.inDiet || hasGoal(c, "fat_loss");
 function restHits(m) {
   const A = ADVISOR_MORE;
   const { c } = m;
-  const short2 = (kinds, limit) => {
+  const short3 = (kinds, limit) => {
     const items = [];
     for (const e of m.exercises.values()) {
       const pattern = e.sessions[0]?.[0]?.pattern;
@@ -65795,7 +65827,7 @@ function restHits(m) {
   };
   const r13 = approvedRule("TR-PA-001");
   if (r13) {
-    const items = short2(COMPOUND, A.compoundRestSec);
+    const items = short3(COMPOUND, A.compoundRestSec);
     if (items.length)
       m.out.push(
         hit(
@@ -65807,7 +65839,7 @@ function restHits(m) {
   }
   const r2 = approvedRule("TR-PA-002");
   if (r2 && hasGoal(c, "muscle") && !hasModel(c, "KA")) {
-    const items = short2(ISOLATION2, A.isolationRestSec);
+    const items = short3(ISOLATION2, A.isolationRestSec);
     if (items.length)
       m.out.push(
         hit(
@@ -68495,14 +68527,14 @@ function weightJump(inp) {
       rows: rows3
     };
   const more = flagged.length - SHORT_MAX;
-  const short2 = `${formatSigned(diff, 1)} kg zum ${toWhat} (${F4(reference, 1)} kg). ${flagged.length ? `Auff\xE4llig: ${flagged.slice(0, SHORT_MAX).join("; ")}${more > 0 ? ` und ${more} ${more === 1 ? "weiterer Punkt" : "weitere Punkte"}` : ""}.` : !day2 || day2.energyKcal <= 0 ? "F\xFCr den Vortag ist keine Ern\xE4hrung erfasst." : "Am Vortag war nichts Erfasstes auff\xE4llig anders."}`;
+  const short3 = `${formatSigned(diff, 1)} kg zum ${toWhat} (${F4(reference, 1)} kg). ${flagged.length ? `Auff\xE4llig: ${flagged.slice(0, SHORT_MAX).join("; ")}${more > 0 ? ` und ${more} ${more === 1 ? "weiterer Punkt" : "weitere Punkte"}` : ""}.` : !day2 || day2.energyKcal <= 0 ? "F\xFCr den Vortag ist keine Ern\xE4hrung erfasst." : "Am Vortag war nichts Erfasstes auff\xE4llig anders."}`;
   const foodsSentence = foods.length ? ` ${foods.join(". ")}.` : "";
   if (!day2 || day2.energyKcal <= 0)
     return {
       ...base,
       status: "info",
       summary: `${head3}${out}${compText}${flagged.length ? ` Auff\xE4llig: ${flagged.join("; ")}.` : ""} F\xFCr den Vortag ist keine Ern\xE4hrung erfasst.${fastedNote}`,
-      short: short2,
+      short: short3,
       advice: "Einzelne Tageswerte schwanken um 1\u20132 kg durch Wasser und Glykogen. Entscheidend ist das Wochenmittel.",
       rows: rows3
     };
@@ -68510,7 +68542,7 @@ function weightJump(inp) {
     ...base,
     status: "info",
     summary: `${head3}${out}${compText} ${flagged.length ? `Am Vortag bzw. bei der Wiegung anders als \xFCblich: ${flagged.join("; ")}.` : "Am Vortag war nichts Erfasstes auff\xE4llig anders."}${foodsSentence}${fastedNote}`,
-    short: short2,
+    short: short3,
     advice: flagged.length ? sign > 0 ? "Sehr wahrscheinlich Wasser und Glykogen, kein Fett \u2013 kein Grund, die Kalorien zu \xE4ndern. Entscheidend ist das Wochenmittel." : "Sehr wahrscheinlich weniger Wasser und Glykogen, nicht zus\xE4tzlicher Fettverlust. Entscheidend ist das Wochenmittel." : "Einzelne Tageswerte schwanken um 1\u20132 kg durch Wasser und Glykogen. Warte das Wochenmittel ab, bevor du etwas \xE4nderst.",
     rows: rows3
   };
@@ -73066,17 +73098,19 @@ function strapResult(packets, fromMs = STRAP.settleSec * 1e3, toMs = (STRAP.sett
   const valid2 = validIdx.length;
   let sum = 0;
   let pairs = 0;
+  let over50 = 0;
   for (const i of validIdx) {
     const prev = all[i - 1];
     const cur = all[i];
     if (!prev || !cur || !ok[i - 1] || cur.gap || prev.tMs < fromMs) continue;
     sum += (cur.rr - prev.rr) ** 2;
+    if (Math.abs(cur.rr - prev.rr) > 50) over50++;
     pairs++;
   }
   const hasRr = all.length > 0;
   const artifactShare = beats > 0 ? (beats - valid2) / beats : null;
   const base = { beats, valid: valid2, pairs, artifactShare, hasRr };
-  const empty3 = { rmssdMs: null, lnRmssd: null, meanRrMs: null, restingHr: null };
+  const empty3 = { rmssdMs: null, lnRmssd: null, pnn50Pct: null, meanRrMs: null, restingHr: null };
   if (!hasRr) {
     return {
       ...base,
@@ -73098,6 +73132,7 @@ function strapResult(packets, fromMs = STRAP.settleSec * 1e3, toMs = (STRAP.sett
   const values = {
     rmssdMs: round9(rmssd, 1),
     lnRmssd: rmssd > 0 ? round9(Math.log(rmssd), 2) : null,
+    pnn50Pct: Math.round(over50 / pairs * 100),
     meanRrMs: Math.round(meanRr),
     restingHr: Math.round(6e4 / meanRr)
   };
@@ -77057,8 +77092,8 @@ function summarizeWeek(monday, workouts, cardio, statuses, recovery2 = []) {
 }
 function weekLabel(monday) {
   const end = addDaysIso(monday, 6);
-  const short2 = (iso5) => `${iso5.slice(8, 10)}.${iso5.slice(5, 7)}.`;
-  return `${short2(monday)}\u2013${short2(end)}`;
+  const short3 = (iso5) => `${iso5.slice(8, 10)}.${iso5.slice(5, 7)}.`;
+  return `${short3(monday)}\u2013${short3(end)}`;
 }
 var WEEK_KIND_LABELS = {
   strength: "Kraft",
@@ -77888,8 +77923,8 @@ function matchers(catalog) {
   }
   for (const def of catalog) {
     out.push({ key: def.key, norm: normName2(def.label), def });
-    const short2 = def.label.split("(")[0] ?? "";
-    if (short2.trim() !== def.label) out.push({ key: def.key, norm: normName2(short2), def });
+    const short3 = def.label.split("(")[0] ?? "";
+    if (short3.trim() !== def.label) out.push({ key: def.key, norm: normName2(short3), def });
   }
   return out.filter((m) => m.norm.length >= 2);
 }
@@ -78914,10 +78949,10 @@ function shortDayLabel(iso5) {
   return `${wd} ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.`;
 }
 function dayGroupLabel(date, today) {
-  const short2 = shortDayLabel(date);
-  if (date === today) return `Heute \xB7 ${short2}`;
-  if (date === addDaysIso(today, -1)) return `Gestern \xB7 ${short2}`;
-  return date.slice(0, 4) === today.slice(0, 4) ? short2 : `${short2}${date.slice(0, 4)}`;
+  const short3 = shortDayLabel(date);
+  if (date === today) return `Heute \xB7 ${short3}`;
+  if (date === addDaysIso(today, -1)) return `Gestern \xB7 ${short3}`;
+  return date.slice(0, 4) === today.slice(0, 4) ? short3 : `${short3}${date.slice(0, 4)}`;
 }
 function workoutLine(w) {
   const parts2 = [
@@ -79401,11 +79436,16 @@ var restShift_exports = {};
 __export(restShift_exports, {
   SHIFTED_DAYS_SETTING: () => SHIFTED_DAYS_SETTING,
   SHIFT_QUESTION: () => SHIFT_QUESTION,
+  daysBetween: () => daysBetween10,
   markShifted: () => markShifted,
+  moveNotice: () => moveNotice,
+  movePlanned: () => movePlanned,
+  moveTargets: () => moveTargets,
   openPlannedOn: () => openPlannedOn,
   parseShiftedDays: () => parseShiftedDays,
   shiftPlannedFrom: () => shiftPlannedFrom,
   shiftedNotice: () => shiftedNotice,
+  unitKey: () => unitKey,
   wasShifted: () => wasShifted
 });
 var SHIFTED_DAYS_SETTING = "ui.training_shifted_days";
@@ -79487,6 +79527,94 @@ function shiftPlannedFrom(input) {
     ...new Set(input.plannedRest.map((d) => d > date ? addDays7(d, 1) : d))
   ].sort();
   return { moved, plans, plannedRest, durations, skips };
+}
+var dayNumber9 = (iso5) => {
+  const [y, m, d] = iso5.split("-").map(Number);
+  return Math.round(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / 864e5);
+};
+var daysBetween10 = (from, to) => dayNumber9(to) - dayNumber9(from);
+var unitKey = (e) => `${e.planId}:${e.dayId}:${e.slotIndex}`;
+function movePlanned(input) {
+  const { date, target, only, chain } = input;
+  const offset = daysBetween10(date, target);
+  if (offset < 1 || only.size === 0) {
+    return {
+      moved: 0,
+      plans: [],
+      plannedRest: [...input.plannedRest],
+      durations: { ...input.durations },
+      skips: [...input.skips]
+    };
+  }
+  let moved = 0;
+  const skips = [...input.skips];
+  const movedKeys = /* @__PURE__ */ new Map();
+  const plans = [];
+  for (const plan of input.plans) {
+    if (plan.archived) continue;
+    let changed = false;
+    const days3 = plan.days.map((day2) => {
+      const slots = [];
+      (day2.slots ?? []).forEach((slot, i) => {
+        const picked = only.has(`${plan.id}:${day2.id}:${i}`);
+        if (slot.weekday === null && slot.date !== null) {
+          const to = slot.date === date && picked ? target : chain && slot.date > date ? addDays7(slot.date, offset) : null;
+          if (to) {
+            slots.push({ ...slot, date: to });
+            movedKeys.set(`${day2.id}@${slot.date}`, to);
+            changed = true;
+            moved += slot.date === date ? 1 : 0;
+            return;
+          }
+        }
+        slots.push({ ...slot });
+      });
+      for (const [i, slot] of (day2.slots ?? []).entries()) {
+        if (slot.weekday === null || !only.has(`${plan.id}:${day2.id}:${i}`)) continue;
+        const hits = plannedEntries([{ ...plan, days: [{ ...day2, slots: [slot] }] }], date, date, {
+          skips
+        });
+        if (!hits.length) continue;
+        skips.push(skipKey(day2.id, slot, date));
+        slots.push({ weekday: null, date: target, time: slot.time });
+        movedKeys.set(`${day2.id}@${date}`, target);
+        changed = true;
+        moved += 1;
+      }
+      return { ...day2, slots };
+    });
+    if (changed) plans.push({ ...plan, days: days3 });
+  }
+  const durations = {};
+  for (const [k, v] of Object.entries(input.durations)) {
+    const to = movedKeys.get(k);
+    if (to === void 0) durations[k] = v;
+  }
+  for (const [k, v] of Object.entries(input.durations)) {
+    const to = movedKeys.get(k);
+    if (to === void 0) continue;
+    const [dayId] = k.split("@");
+    durations[`${dayId}@${to}`] = v;
+  }
+  const plannedRest = chain ? [...new Set(input.plannedRest.map((d) => d > date ? addDays7(d, offset) : d))].sort() : [...input.plannedRest];
+  return { moved, plans, plannedRest, durations, skips };
+}
+var WD = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+var short2 = (iso5) => {
+  const [y, m, d] = iso5.split("-").map(Number);
+  const wd = WD[new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1)).getUTCDay()] ?? "";
+  return `${wd} ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.`;
+};
+function moveTargets(date) {
+  return Array.from({ length: 7 }, (_, i) => {
+    const v = addDays7(date, i + 1);
+    const lead = i === 0 ? "morgen, " : i === 1 ? "\xFCbermorgen, " : "";
+    return { value: v, label: `${lead}${short2(v)}` };
+  });
+}
+function moveNotice(moved, target, chain) {
+  const n3 = `${moved} ${moved === 1 ? "Einheit" : "Einheiten"}`;
+  return `${n3} auf ${short2(target)} verschoben${chain ? " \u2013 die folgenden Termine r\xFCcken mit" : ""}.`;
 }
 
 // src/domain/recoverySessions.ts
@@ -81498,11 +81626,11 @@ function fingerprintOf(parts2) {
 }
 var relevantSore = (r2) => r2.kind !== "doms" || r2.value >= SORENESS_RULES.reduce;
 var DAY_MS10 = 864e5;
-var daysBetween10 = (a2, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a2}T00:00:00Z`)) / DAY_MS10);
+var daysBetween11 = (a2, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a2}T00:00:00Z`)) / DAY_MS10);
 function soreGroupsOf(soreness, groups) {
   if (!soreness) return [];
   const entries = soreness.entries.filter((e) => e.regions.length > 0).filter((e) => {
-    const d = daysBetween10(e.date, soreness.today);
+    const d = daysBetween11(e.date, soreness.today);
     return d >= 0 && d <= 7;
   }).sort((a2, b) => b.date.localeCompare(a2.date));
   const todayEntry = entries.find((e) => e.date === soreness.today);
@@ -81758,7 +81886,7 @@ function fazitOf(a2) {
   if (rated.length) {
     const ok = rated.filter((p) => p.status === "ok").length;
     const long = rated.filter((p) => p.status === "long");
-    const short2 = rated.filter((p) => p.status === "short");
+    const short3 = rated.filter((p) => p.status === "short");
     if (ok === rated.length)
       out.push({ tone: "good", text: `Alle ${rated.length} Satzpausen lagen im Ziel.` });
     else {
@@ -81767,10 +81895,10 @@ function fazitOf(a2) {
           tone: "warn",
           text: `${long.length} von ${rated.length} ${long.length === 1 ? "Pause war" : "Pausen waren"} zu lang (im Mittel ${mmss(long.reduce((x, p) => x + (p.seconds - (p.target ?? 0)), 0) / long.length)} \xFCber dem Ziel).`
         });
-      if (short2.length)
+      if (short3.length)
         out.push({
           tone: "warn",
-          text: `${short2.length} von ${rated.length} ${short2.length === 1 ? "Pause war" : "Pausen waren"} k\xFCrzer als geplant \u2013 bei schweren S\xE4tzen kostet das Leistung.`
+          text: `${short3.length} von ${rated.length} ${short3.length === 1 ? "Pause war" : "Pausen waren"} k\xFCrzer als geplant \u2013 bei schweren S\xE4tzen kostet das Leistung.`
         });
     }
   }

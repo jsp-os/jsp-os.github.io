@@ -3259,9 +3259,26 @@ html[data-theme="dark"] .start-card__row select option { color: var(--fg); }
 .start-card__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .start-chip { padding: 3px 10px; border-radius: 999px; background: #fde3c2; color: #6b3a06; font-size: .78rem; font-weight: 700; }
 .start-chip--ready { background: #d6f0e2; color: #17553a; }
-.start-card__days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.start-card .start-card__day { min-height: 48px; background: transparent; border: 1px solid #3a5a80; color: #fff; -webkit-text-fill-color: #fff; font-weight: 700; }
-.start-card .start-card__day.is-on { border-color: #f7b65e; color: #f7b65e; -webkit-text-fill-color: #f7b65e; background: rgba(255, 255, 255, .06); }
+/* 1.358.0 (wie PC 1.0.421): Verschieben · Restday · Krankheit über den Einheiten des Tages */
+.day-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+.day-actions__label { grid-column: 1 / -1; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.day-actions__btn { min-height: 44px; min-width: 0; padding: 6px 4px; font-weight: 700; font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-actions__btn.is-on { border-color: var(--orange); color: var(--orange); }
+.day-units { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
+.day-unit { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 4px 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.day-unit.is-done { opacity: .7; }
+.day-unit__time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.day-unit__title { display: grid; min-width: 0; }
+.day-unit__title b, .day-unit__title small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.day-unit__title small, .day-unit__done { color: var(--muted); font-size: .8rem; }
+.day-unit__actions, .day-unit__done { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.train-days__more { display: flex; justify-content: center; padding: 10px 0; }
+.move-dialog__units { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
+.move-dialog__unit { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.move-dialog__unit span { display: grid; min-width: 0; }
+.move-dialog__unit small { color: var(--muted); font-size: .8rem; }
+.move-dialog__unit.is-done { opacity: .6; }
+.move-dialog__chain { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
 /* 1.285.0: Bildlauf läuft am Listenanfang/-ende auf die Seite weiter (kein „contain“) und die Liste ist höchstens
    70 % des Bildschirms hoch – so ist der Kopf „Trainingseinheiten“ durch Hochscrollen immer erreichbar. */
 .train-days.is-limited { overflow-y: auto; overscroll-behavior-y: auto; max-height: min(70vh, 70svh) !important; border-bottom: 1px solid var(--line); }
@@ -4385,6 +4402,8 @@ details.day-status:not([open]) > summary { margin-bottom: 0; }
 .pcal-tiles__group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .pcal-tiles__plan { font-size: .74rem; font-weight: 700; color: var(--muted); }
 .pcal--rest { --kind: var(--kind-rest); }
+.pcal--sick { --kind: var(--kind-sick); }
+.pcal--move { --kind: var(--blue); }
 .pcal-tile { min-height: 36px; padding: 6px 10px; border: 1px solid var(--kind, var(--line)); border-left-width: 4px; border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; font-size: .86rem; font-weight: 600; touch-action: none; user-select: none; -webkit-user-select: none; }
 .pcal-tile.is-picked { box-shadow: inset 0 0 0 2px var(--blue); background: var(--surface-2); }
 .pcal-ghost { position: fixed; z-index: 80; pointer-events: none; opacity: .9; box-shadow: var(--shadow); }
@@ -5818,3 +5837,14 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .polar-pull { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
 .polar-pull > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .polar-pull .btn { flex: none; }
+
+/* 1.358.0 (wie PC 1.0.421): Split Meal halb so breit, daneben „Meal teilen“; geteilte Mahlzeit öffnen */
+.plt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.plt-pair .plt-dish-open { min-width: 0; margin: 0; }
+.qm-buttons { display: grid; gap: 8px; }
+.meal-share__choice { display: grid; gap: 2px; text-align: left; justify-items: start; min-height: 56px; margin-bottom: 8px; }
+.meal-share__choice small { color: var(--muted); font-weight: 400; font-size: .8rem; }
+.meal-share__rows { display: grid; gap: 4px; margin: 10px 0; padding: 0; list-style: none; }
+.meal-share__rows li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.meal-share__rows li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.meal-share__rows li > span:last-child { flex: 0 0 auto; font-variant-numeric: tabular-nums; }

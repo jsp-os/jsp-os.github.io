@@ -7,7 +7,7 @@ import { today } from "./diary.js";
 import { checkBackfill, openBackfill } from "./backfillform.js";
 import { lastWorkoutCoach, statsActions, statsChange } from "./trainingstats.js";
 import { dbActions, dbChange, dbInput } from "./trainingdb.js";
-import { planCalActions, shiftState, showShiftAsk } from "./plancalendar.js";
+import { offShift, openMove, planCalActions } from "./plancalendar.js";
 import { mobilityProgramActions } from "./mobprograms.js";
 import { adoptWorkout, applyDay, failed, fmtDate, groupOfTab, neatActDrafts, neatActListed, neatDraftNow, persistTrain, setNotice, sittingOf, TRAINING_GROUPS, updateNeatLive, X } from "./training.js";
 import * as BD from "./bodydata.js";
@@ -152,6 +152,13 @@ export const trainingActions = {
   // „Cardio erfassen“ (1.257.0, wie PC 1.0.321): Übung und Art in der Einheit wählen
   "train-cardio-pick": () => X.startCardioPick(),
   "train-open": (el) => X.openWorkout(el.dataset.arg),
+  // „Verschieben“ über den Einheiten des Tages (1.358.0, wie PC 1.0.421)
+  "train-move": () => openMove(today()),
+  // Ältere Tage der Liste (1.358.0): erst heute und gestern, dann je 7 Tage mehr
+  "train-more-days": () => {
+    X.S.trainDays = (X.S.trainDays ?? 2) + 7;
+    X.rerender();
+  },
   // Herzfrequenz der Einheit ein-/ausklappen (1.44.0)
   "train-heart": (el) => {
     X.S.trainHeart = X.S.trainHeart === el.dataset.arg ? null : el.dataset.arg;
@@ -161,13 +168,8 @@ export const trainingActions = {
     try {
       const kind = el.dataset.arg || null;
       X.S.shiftUndo = null;
-      // 1.276.0: heute noch Einheiten geplant → Rückfrage, dann rücken sie um einen Tag
-      if (kind && shiftState(today()).open > 0) {
-        X.S.shiftAsk = { kind, date: today() };
-        X.rerender();
-        return showShiftAsk();
-      }
-      await applyDay(today(), kind);
+      // 1.358.0 (wie PC 1.0.421): ohne Rückfrage – offene Einheiten von heute rücken sofort einen Tag weiter
+      if (!kind || !(await offShift(today(), kind))) await applyDay(today(), kind);
     } catch (e) {
       setNotice("error", e.message);
     }

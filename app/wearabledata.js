@@ -26,6 +26,11 @@ function describeSync(r) {
   if (r.stepsNew > 0) added.push(`${r.stepsNew}\xD7 Schritte in der Alltagsbewegung`);
   if (r.stepsUpdated > 0)
     added.push(`${r.stepsUpdated}\xD7 Schritte in der Alltagsbewegung aktualisiert`);
+  const confirm = r.stepsToConfirm ?? 0;
+  if (confirm > 0)
+    added.push(
+      `${confirm}\xD7 andere Schritte als deine Eingabe \u2013 \xDCbernahme unter Overview bzw. Training \u2192 Cardio & NEAT best\xE4tigen`
+    );
   const v4n = r.v4Nights ?? 0;
   const v4r = r.v4Recoveries ?? 0;
   if (v4n + v4r > 0)
@@ -500,7 +505,9 @@ function polarLabel(code) {
   if (!code) return null;
   const known = POLAR_LABELS[code] ?? POLAR_LABELS[code.replace(/^LOAD_STATUS_/, "")];
   if (known) return known;
-  const change = /^([A-Z]+)_(?:[A-Z]+_)?FROM_([A-Z]+)$/.exec(code.toUpperCase().replace(/^LOAD_STATUS_/, ""));
+  const change = /^([A-Z]+)_(?:[A-Z]+_)?FROM_([A-Z]+)$/.exec(
+    code.toUpperCase().replace(/^LOAD_STATUS_/, "")
+  );
   if (change) {
     const now = POLAR_LABELS[change[1]];
     const before = POLAR_LABELS[change[2]];
@@ -658,6 +665,7 @@ function detailSamples(b) {
     return [];
   }
 }
+var OWN_COMPARE_MIN_DAYS = 14;
 var DAY = 864e5;
 var toDay = (iso) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10));
 function compare(key, label, unit, digits, higherIs, points, today) {
@@ -703,12 +711,41 @@ function recoveryToday(r, today) {
   const skin = r.biosensing.flatMap(
     (b) => b.kind === "skin_temp" && b.value !== null ? [{ date: b.date, value: b.value }] : []
   );
+  const pnn50 = r.sleep.flatMap(
+    (s) => s.ppiPnn50Pct === null || s.ppiPnn50Pct === void 0 ? [] : [{ date: s.date, value: s.ppiPnn50Pct }]
+  );
+  const rec = r.recovery.find((x) => x.date === today) ?? null;
+  const band = (mean2, sd) => mean2 !== null && mean2 !== void 0 && mean2 > 0 ? {
+    mean: mean2,
+    low: sd !== null && sd !== void 0 ? mean2 - sd : null,
+    high: sd !== null && sd !== void 0 ? mean2 + sd : null
+  } : null;
+  const breathMs = rec?.baselineBreathMs ?? null;
+  const breathSd = rec?.baselineBreathSdMs ?? null;
+  const rate = (ms) => Math.round(6e4 / ms * 10) / 10;
+  const breathBand = breathMs !== null && breathMs > 0 ? {
+    mean: rate(breathMs),
+    low: breathSd !== null ? rate(breathMs + breathSd) : null,
+    high: breathSd !== null && breathMs - breathSd > 0 ? rate(breathMs - breathSd) : null
+  } : null;
+  const withPolar = (row, polar) => {
+    if (!polar) return row;
+    const own = row.baselineCount >= OWN_COMPARE_MIN_DAYS;
+    return own || row.today === null ? { ...row, polar } : { ...row, polar, difference: row.today - polar.mean, againstPolar: true };
+  };
   const rows = [
-    compare("hrv", "HRV (RMSSD)", "ms", 0, "better", hrv, today),
+    withPolar(
+      compare("hrv", "HRV (RMSSD)", "ms", 0, "better", hrv, today),
+      band(rec?.baselineRmssdMs, rec?.baselineRmssdSdMs)
+    ),
+    compare("pnn50", "pNN50 (Schlaf)", "%", 0, "better", pnn50, today),
     compare("restHr", "\xD8 Herzfrequenz in der Nacht", "/min", 0, "worse", restHr, today),
     compare("lowestHr", "Niedrigste Herzfrequenz", "/min", 0, "worse", lowest, today),
     compare("sleep", "Gemessener Schlaf", "h", 1, "neutral", sleepMin, today),
-    compare("breathing", "Atemfrequenz", "/min", 1, "neutral", breathing, today),
+    withPolar(
+      compare("breathing", "Atemfrequenz", "/min", 1, "neutral", breathing, today),
+      breathBand
+    ),
     compare("skinTemp", "Hauttemperatur im Schlaf", "\xB0C", 1, "neutral", skin, today)
   ];
   return rows.filter((row) => row.today !== null || row.baseline !== null);
@@ -1549,7 +1586,7 @@ var NIGHT_INFO = {
     influence: DISTURBANCES
   },
   hrAvg: {
-    what: "Mittlere Herzfrequenz in etwa den ersten vier Stunden des Schlafs, laut Polar. Jumyō Stark Prinzip tr\xE4gt sie als Ruhepuls ein.",
+    what: "Mittlere Herzfrequenz in etwa den ersten vier Stunden des Schlafs, laut Polar. Jumy\u014D Stark Prinzip tr\xE4gt sie als Ruhepuls ein.",
     means: "Vergleiche mit deinem Normalbereich: niedriger als \xFCblich spricht f\xFCr gute Erholung, ein Anstieg um etwa 3\u20135 Schl\xE4ge je Minute f\xFCr Belastung \u2013 hartes Training, Alkohol, sp\xE4tes Essen, Infekt, W\xE4rme oder Stress.",
     influence: RECOVERY_HABITS
   },
@@ -1631,6 +1668,7 @@ export {
   NIGHT_INFO_HEADS,
   OWN_BASELINE_DAYS,
   OWN_BASELINE_MIN_NIGHTS,
+  OWN_COMPARE_MIN_DAYS,
   RANGES,
   SLEEP_PART_INFO,
   SLEEP_SCORE_PARTS,

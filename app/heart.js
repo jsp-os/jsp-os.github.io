@@ -125,6 +125,8 @@ export function recoveryTodayHtml(w, day) {
   return `<section class="card"><div class="wo-head"><h3>Gemessene Erholung heute</h3></div>
     <ul class="list">${rows_
       .map((r) => {
+        // 1.358.0 (wie PC 1.0.421): Normalbereich laut Polar; unter 14 eigenen Tagen Unterschied gegen das Polar-Mittel
+        const ref = r.againstPolar ? r.polar?.mean : r.baseline;
         const diff =
           r.today === null
             ? ""
@@ -132,12 +134,15 @@ export function recoveryTodayHtml(w, day) {
             ? r.baselineCount < 5
               ? `Vergleich ab 5 Tagen (bisher ${r.baselineCount})`
               : ""
-            : `${signed(r.difference, r.digits)} ${r.unit}${r.baseline ? ` (${signed((r.difference / r.baseline) * 100)} %)` : ""}`;
-        return `<li class="meal-item"><span>${esc(r.label)}<br><span class="muted small">Ø 28 Tage davor: ${r.baseline !== null ? `${num(r.baseline, r.digits)} ${r.unit}` : "–"}${diff ? ` · ${diff}` : ""}</span></span><strong>${r.today !== null ? `${num(r.today, r.digits)} ${r.unit}` : pending ? '<span class="muted small">noch nicht synchronisiert</span>' : "–"}</strong></li>`;
+            : `${signed(r.difference, r.digits)} ${r.unit}${r.againstPolar ? " ggü. Polar" : ""}${ref ? ` (${signed((r.difference / ref) * 100)} %)` : ""}`;
+        const polar = r.polar
+          ? ` · Polar-Normalbereich ${r.polar.low !== null && r.polar.high !== null ? `${num(Math.min(r.polar.low, r.polar.high), r.digits)}–${num(Math.max(r.polar.low, r.polar.high), r.digits)}` : `Ø ${num(r.polar.mean, r.digits)}`} ${r.unit}`
+          : "";
+        return `<li class="meal-item"><span>${esc(r.label)}<br><span class="muted small">Ø 28 Tage davor: ${r.baseline !== null ? `${num(r.baseline, r.digits)} ${r.unit}` : "–"}${polar}${diff ? ` · ${diff}` : ""}</span></span><strong>${r.today !== null ? `${num(r.today, r.digits)} ${r.unit}` : pending ? '<span class="muted small">noch nicht synchronisiert</span>' : "–"}</strong></li>`;
       })
       .join("")}</ul>
     ${labels.length ? `<p class="muted small">${labels.map((l) => `${esc(l.label)}: <strong>${esc(l.value)}</strong>`).join(" · ")}</p>` : ""}
-    ${note("Nur Messwerte deiner Uhr und der Vergleich mit deinem eigenen Durchschnitt – keine Bewertung durch Jumyō Stark Prinzip. Einstufungen in Worten stammen von Polar.")}
+    ${note("Nur Messwerte deiner Uhr und der Vergleich mit deinem eigenen Durchschnitt – keine Bewertung durch Jumyō Stark Prinzip. Einstufungen in Worten und der Normalbereich stammen von Polar; solange es weniger als 14 eigene Vergleichstage gibt, rechnet der Unterschied gegen das Polar-Mittel („ggü. Polar“). pNN50: Anteil aufeinanderfolgender Herzschläge mit mehr als 50 ms Unterschied – wie RMSSD ein Maß für die Erholung.")}
   </section>`;
 }
 

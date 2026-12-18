@@ -154,13 +154,13 @@ function tilesHtml(db, list) {
   const picked = X.S.pcalPick ?? null;
   const tile = (key, label, kind, title) =>
     `<button type="button" class="pcal-tile pcal--${kind}${picked === key ? " is-picked" : ""}" data-act="pcal-pick" data-arg="${esc(key)}" data-tile="${esc(key)}" aria-pressed="${picked === key}" title="${esc(title)}">${esc(label)}</button>`;
-  const label = (key) => (key === "rest" ? "Restday" : list.flatMap((p) => p.days.map((d) => [`${p.id}:${d.id}`, d.name])).find(([k]) => k === key)?.[1] ?? "");
+  const label = (key) => (key === "rest" ? "Restday" : key === "move" ? "Verschieben" : key === "sick" ? "Krankheit" : list.flatMap((p) => p.days.map((d) => [`${p.id}:${d.id}`, d.name])).find(([k]) => k === key)?.[1] ?? "");
   return `<div class="pcal-tiles" aria-label="Trainingstage und Restday zum Einplanen">
     <p class="muted small">${picked ? `„${esc(label(picked))}“ gewählt – jetzt einen Tag antippen (nochmal auf die Kachel = abbrechen).` : "Kachel antippen, dann den Tag – oder auf den Tag ziehen. Mehrere Einheiten an einem Tag sind möglich."}</p>
     ${active
       .map((p) => `<div class="pcal-tiles__group">${active.length > 1 ? `<span class="pcal-tiles__plan">${esc(p.name)}</span>` : ""}${p.days.map((d) => tile(`${p.id}:${d.id}`, d.name, dayKind(db, d), `${p.name} · ${d.name}`)).join("")}</div>`)
       .join("")}
-    <div class="pcal-tiles__group">${tile("rest", "Restday", "rest", "Restday planen")}</div>
+    <div class="pcal-tiles__group">${tile("move", "Verschieben", "move", "Verschieben – auf einen Tag ziehen, dann Einheiten und Zieltag wählen")}${tile("rest", "Restday", "rest", "Restday – offene Einheiten rücken einen Tag weiter")}${tile("sick", "Krankheit", "sick", "Krankheit – heute oder früher; offene Einheiten rücken einen Tag weiter")}</div>
   </div>`;
 }
 
@@ -187,11 +187,13 @@ export function shiftState(date) {
   // 1.286.0 (wie PC 1.0.347): ein Tag wird nur einmal verschoben – auch wenn es schon am PC geschah
   const rawShifted = raw(RS().SHIFTED_DAYS_SETTING);
   const shifted = RS().wasShifted(RS().parseShiftedDays(rawShifted), date);
-  return { date, plans: list, rawRest: raw(TS().PLANNED_REST_SETTING), rawDurations: raw(WT().TRAINING_DURATIONS_SETTING), rawSkips, rawShifted, shifted, keep, open: shifted ? 0 : RS().openPlannedOn(date, list, skips, keep) };
+  // 1.358.0 (wie PC 1.0.421): alle geplanten Einheiten des Tages, erledigte mit `done`
+  const units = entries.map((e) => ({ key: RS().unitKey(e), dayId: e.dayId, name: e.dayName, planName: e.planName, time: e.time, done: keep.has(RS().unitKey(e)) }));
+  return { date, plans: list, rawRest: raw(TS().PLANNED_REST_SETTING), rawDurations: raw(WT().TRAINING_DURATIONS_SETTING), rawSkips, rawShifted, shifted, keep, units, open: shifted ? 0 : RS().openPlannedOn(date, list, skips, keep) };
 }
 
 /** Verschieben und speichern; „Rückgängig“ liegt danach in `S.shiftUndo`. Rückgabe: Anzahl verschobener Termine. */
-export async function applyShift(st, extraRest = null) {
+export async function applyShift(st, extraRest = null, offKind = "rest") {
   const S = X.S;
   if (st.shifted) return 0;
   const r = RS().shiftPlannedFrom({ date: st.date, plans: st.plans, plannedRest: TS().parsePlannedRest(st.rawRest), durations: WT().parseDurations(st.rawDurations), skips: WT().parseSkips(st.rawSkips), keep: st.keep });
@@ -199,9 +201,9 @@ export async function applyShift(st, extraRest = null) {
   for (const p of r.plans) TR.savePlan(S.catalogRaw, S.train, planInput(p, "", []), { uuid: X.uuid, now: new Date(), exercises: allExercises() });
   await persistTrain();
   // Restday heute oder früher: sofort echter Restday (1.277.0), sonst geplant
-  const actual = Boolean(extraRest) && extraRest <= today();
+  const actual = Boolean(extraRest) && (extraRest <= today() || offKind === "sick");
   const rest = extraRest && !actual ? [...new Set([...r.plannedRest, extraRest])].sort() : r.plannedRest;
-  if (actual) await setOff(extraRest, "rest");
+  if (actual) await setOff(extraRest, offKind);
   await putSetting(TS().PLANNED_REST_SETTING, JSON.stringify(rest));
   await putSetting(WT().TRAINING_DURATIONS_SETTING, JSON.stringify(r.durations));
   await putSetting(WT().TRAINING_SKIPS_SETTING, JSON.stringify(r.skips));
@@ -225,17 +227,82 @@ export async function undoShift() {
   if (u.rawShifted !== undefined) await putSetting(RS().SHIFTED_DAYS_SETTING, u.rawShifted);
 }
 
-/** Rückfrage sichtbar machen (1.282.0: sie stand oben über dem Kalender und blieb beim Tippen weiter unten unbemerkt) */
-export function showShiftAsk() {
-  requestAnimationFrame(() => document.getElementById("shift-ask-title")?.closest("section")?.scrollIntoView({ block: "center", behavior: "smooth" }));
+/**
+ * „Verschieben“ (1.358.0, wie PC 1.0.421): ausgewählte Einheiten des Tages auf `target`; mit `chain`
+ * rücken die folgenden Termine um denselben Abstand mit. Der Tag bleibt ein Trainingstag (kein
+ * Restday) und wird nicht als verschoben gemerkt. „Rückgängig“ liegt danach in `S.shiftUndo`.
+ */
+export async function applyMove(st, target, only, chain) {
+  const S = X.S;
+  const r = RS().movePlanned({ date: st.date, target, only: new Set(only), chain, plans: st.plans, plannedRest: TS().parsePlannedRest(st.rawRest), durations: WT().parseDurations(st.rawDurations), skips: WT().parseSkips(st.rawSkips) });
+  if (!r.moved) return 0;
+  const before = st.plans.filter((p) => r.plans.some((x) => x.id === p.id));
+  for (const p of r.plans) TR.savePlan(S.catalogRaw, S.train, planInput(p, "", []), { uuid: X.uuid, now: new Date(), exercises: allExercises() });
+  await persistTrain();
+  await putSetting(TS().PLANNED_REST_SETTING, JSON.stringify(r.plannedRest));
+  await putSetting(WT().TRAINING_DURATIONS_SETTING, JSON.stringify(r.durations));
+  await putSetting(WT().TRAINING_SKIPS_SETTING, JSON.stringify(r.skips));
+  S.shiftUndo = { plans: before, rawRest: st.rawRest, rawDurations: st.rawDurations, rawSkips: st.rawSkips, offDate: null };
+  return r.moved;
 }
 
-/** Rückfrage (nur Bestätigung, Entscheidung 10.12.2026 15:25) */
-export function shiftDialogHtml() {
-  const a = X.S.shiftAsk;
+/** Dialog „Einheiten verschieben“ für einen Tag öffnen (Knopf unter Einheiten, Kachel im Kalender) */
+export function openMove(date) {
+  const S = X.S;
+  S.shiftUndo = null;
+  const st = shiftState(date);
+  S.moveAsk = { date, units: st.units, picked: st.units.filter((u) => !u.done).map((u) => u.key), target: RS().moveTargets(date)[0]?.value ?? date, chain: true };
+  X.rerender();
+  requestAnimationFrame(() => document.getElementById("move-ask-title")?.closest("section")?.scrollIntoView({ block: "center", behavior: "smooth" }));
+}
+
+/** Restday oder Krankheit an einem Tag, offene Einheiten rücken sofort einen Tag weiter (ohne Rückfrage) */
+export async function offShift(date, kind) {
+  const S = X.S;
+  S.shiftUndo = null;
+  const st = shiftState(date);
+  const name = kind === "sick" ? "Krankheit" : "Restday";
+  if (!st.open) return 0;
+  // heute oder früher: echter Tagesstatus mit den üblichen Hinweisen (wie der Knopf bisher), später: geplanter Restday
+  const actual = kind === "sick" || date <= today();
+  if (actual) await applyDay(date, kind);
+  const moved = await applyShift(st, actual ? null : date, kind);
+  if (actual && S.shiftUndo) S.shiftUndo.offDate = date;
+  setNotice("ok", `${name} am ${fmtDate(date)} ${kind === "sick" || date <= today() ? "eingetragen" : "geplant"} – ${moved} ${moved === 1 ? "Einheit" : "Einheiten"} einen Tag später.`);
+  return moved;
+}
+
+/** Dialog „Einheiten verschieben“ (wie PC `MoveDialog`) */
+export function moveDialogHtml() {
+  const a = X.S.moveAsk;
   if (!a) return "";
-  return `<section class="card dialog-card" role="alertdialog" aria-labelledby="shift-ask-title"><h3 id="shift-ask-title">${a.kind === "sick" ? "Krankheit" : "Restday"}</h3><p class="small">${esc(RS().SHIFT_QUESTION)}</p>
-    <div class="row"><button class="btn primary" data-act="shift-yes">Verschieben</button><button class="btn" data-act="shift-no">Abbrechen</button></div></section>`;
+  const open = a.units.filter((u) => !u.done);
+  const n = a.picked.length;
+  const head = `<h3 id="move-ask-title">Einheiten verschieben</h3>`;
+  if (!open.length)
+    return `<section class="card dialog-card move-dialog" role="dialog" aria-labelledby="move-ask-title">${head}<p class="small muted">Am ${esc(fmtDate(a.date))} ist keine offene Einheit geplant.</p><button class="btn block" data-act="move-no">Schließen</button></section>`;
+  return `<section class="card dialog-card move-dialog" role="dialog" aria-labelledby="move-ask-title">${head}
+    <p class="small muted">Welche Einheiten vom ${esc(fmtDate(a.date))} sollen verschoben werden?</p>
+    <ul class="move-dialog__units">${a.units
+      .map(
+        (u) =>
+          `<li><label class="move-dialog__unit${u.done ? " is-done" : ""}"><input type="checkbox" data-act="move-pick" data-arg="${esc(u.key)}" ${!u.done && a.picked.includes(u.key) ? "checked" : ""} ${u.done ? "disabled" : ""}><span><b>${esc(u.name)}</b><small>${esc([u.time ? `${u.time} Uhr` : null, u.planName, u.done ? "erledigt" : null].filter(Boolean).join(" · "))}</small></span></label></li>`,
+      )
+      .join("")}</ul>
+    <div class="field"><label for="move-target">Auf</label><select id="move-target" data-move="target">${RS()
+      .moveTargets(a.date)
+      .map((t) => `<option value="${esc(t.value)}" ${t.value === a.target ? "selected" : ""}>${esc(t.label)}</option>`)
+      .join("")}</select><span class="small muted">gleiche Uhrzeit</span></div>
+    <label class="move-dialog__chain"><input type="checkbox" data-act="move-chain" ${a.chain ? "checked" : ""}> Folgende Einheiten rücken mit</label>
+    <p class="small muted">Der Tag bleibt ein normaler Trainingstag, kein Restday.</p>
+    <div class="row"><button class="btn primary" data-act="move-yes" ${n ? "" : "disabled"}>${n} ${n === 1 ? "Einheit" : "Einheiten"} verschieben</button><button class="btn" data-act="move-no">Abbrechen</button></div></section>`;
+}
+
+/** Zieltag im Dialog gewählt (Change-Ereignis) */
+export function moveChange(el) {
+  if (el?.dataset?.move !== "target" || !X.S.moveAsk) return false;
+  X.S.moveAsk.target = el.value;
+  return true;
 }
 
 /** Kachel auf einem Tag abgelegt (Antippen oder Ziehen) */
@@ -243,20 +310,35 @@ async function drop(key, date) {
   const S = X.S;
   S.pcalPick = null;
   const db = buildDb();
-  if (key === "rest") {
+  // 1.358.0 (wie PC 1.0.421): „Verschieben“ öffnet den Dialog für den Tag
+  if (key === "move") {
+    S.planCalDay = date;
+    return openMove(date);
+  }
+  if (key === "rest" || key === "sick") {
     const list = plannedRestOf(db);
     const off = CD.dayStatusOf(S.catalog, S.checklists, date, date)[0];
     if (off || list.includes(date)) {
-      X.toast(`Am ${fmtDate(date)} steht schon ein Restday.`);
+      X.toast(`Am ${fmtDate(date)} steht schon ${off?.kind === "sick" ? "Krankheit" : "ein Restday"}.`);
+      return X.rerender();
+    }
+    if (key === "sick" && date > today()) {
+      X.toast("Krankheit lässt sich nur für heute oder vergangene Tage eintragen.", true);
       return X.rerender();
     }
     S.shiftUndo = null;
-    // 1.282.0: auch rückwirkend (gestern vergessen) – offene Einheiten des Tages rücken mit
-    if (shiftState(date).open > 0) {
-      S.planCalDay = date;
-      S.shiftAsk = { kind: "plan-rest", date };
-      X.rerender();
-      return showShiftAsk();
+    S.planCalDay = date;
+    // 1.358.0: ohne Rückfrage – offene Einheiten rücken sofort einen Tag weiter, „Rückgängig“ in der Meldung
+    try {
+      if (await offShift(date, key)) return X.rerender();
+      if (key === "sick") {
+        await setOff(date, "sick");
+        X.toast(`Krankheit am ${fmtDate(date)} eingetragen.`);
+        return X.rerender();
+      }
+    } catch (e) {
+      setNotice("error", e.message);
+      return X.rerender();
     }
     S.planCalDay = date;
     if (date <= today()) {
@@ -519,7 +601,7 @@ export function planCalendarHtml() {
       !p.length && !w.length ? `<span class="muted small">Kein Termin an diesem Tag.</span>` : ""
     }${sel >= t ? (edit && edit.kind === "new" && edit.date === sel ? newForm(edit, list) : `<button class="btn sm" data-act="pcal-new" data-arg="${sel}">+ Training planen</button>`) : ""}</div>`;
   }
-  return `${shiftDialogHtml()}<div class="tcal pcal">${tilesHtml(db, list)}<div class="tcal__head"><button class="btn sm ghost" data-act="pcal-month" data-arg="-1" aria-label="Vorheriger Monat">‹</button><b>${MONTHS[ym.month - 1]} ${ym.year}</b><button class="btn sm ghost" data-act="pcal-month" data-arg="1" aria-label="Nächster Monat">›</button><span class="muted small">${count} ${count === 1 ? "Termin" : "Termine"}</span></div>
+  return `${moveDialogHtml()}<div class="tcal pcal">${tilesHtml(db, list)}<div class="tcal__head"><button class="btn sm ghost" data-act="pcal-month" data-arg="-1" aria-label="Vorheriger Monat">‹</button><b>${MONTHS[ym.month - 1]} ${ym.year}</b><button class="btn sm ghost" data-act="pcal-month" data-arg="1" aria-label="Nächster Monat">›</button><span class="muted small">${count} ${count === 1 ? "Termin" : "Termine"}</span></div>
     <div class="tcal__grid">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((d) => `<span class="tcal__wd">${d}</span>`).join("")}${cells}</div>
     <p class="muted small pcal-legend"><span><i class="pcal-dot"></i> geplant</span><span><i class="pcal-dot is-done"></i> erfasst</span>${["strength", "cardio", "sport", "mobility"].map((k) => `<span><i class="pcal-dot is-done pcal--${k}"></i> ${esc(KIND().TRAINING_KIND_LABELS[k])}</span>`).join("")}<span><i class="pcal-rest"></i> Restday</span></p>${detail}
     ${schemeDaysOf(list).length ? `<div class="pcal-foot"><button class="btn sm" data-act="pcal-scheme">✨ Schema übernehmen</button><span class="muted small">Erkennt dein Trainingsschema der letzten Wochen und plant die nächsten ${TS().SCHEME_DAYS} Tage – mit Vorschau, bevor etwas gespeichert wird.</span></div>` : ""}${schemeHtml()}</div>`;
@@ -669,23 +751,37 @@ function openEntry(key, ask) {
 }
 
 export const planCalActions = {
-  "shift-yes": async () => {
+  // Dialog „Einheiten verschieben“ (1.358.0)
+  "move-pick": (el) => {
+    const a = X.S.moveAsk;
+    if (!a) return;
+    const k = el.dataset.arg;
+    a.picked = a.picked.includes(k) ? a.picked.filter((x) => x !== k) : [...a.picked, k];
+    X.rerender();
+  },
+  "move-chain": () => {
+    const a = X.S.moveAsk;
+    if (!a) return;
+    a.chain = !a.chain;
+    X.rerender();
+  },
+  "move-yes": async () => {
     const S = X.S;
-    const a = S.shiftAsk;
-    S.shiftAsk = null;
+    const a = S.moveAsk;
+    S.moveAsk = null;
     if (!a) return X.rerender();
     try {
-      const st = shiftState(a.date);
-      if (a.kind === "rest" || a.kind === "sick") await applyDay(a.date, a.kind);
-      const moved = await applyShift(st, a.kind === "plan-rest" ? a.date : null);
-      setNotice("ok", `${a.kind === "sick" ? "Krankheit eingetragen" : a.kind === "rest" ? "Restday eingetragen" : `Restday am ${fmtDate(a.date)} ${a.date <= today() ? "eingetragen" : "geplant"}`} – ${moved} ${moved === 1 ? "Einheit" : "Einheiten"} einen Tag später.`);
+      const sel = document.getElementById("move-target");
+      const target = sel?.value || a.target;
+      const moved = await applyMove(shiftState(a.date), target, a.picked, a.chain);
+      setNotice("ok", RS().moveNotice(moved, target, a.chain));
     } catch (e) {
       setNotice("error", e.message);
     }
     X.rerender();
   },
-  "shift-no": () => {
-    X.S.shiftAsk = null;
+  "move-no": () => {
+    X.S.moveAsk = null;
     X.rerender();
   },
   "shift-undo": async () => {

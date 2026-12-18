@@ -95,6 +95,7 @@ function body() {
     return `<dl class="strap__result">
         ${cell("Ruhepuls", r.restingHr !== null ? `${F(r.restingHr)} bpm` : "–")}
         ${cell("HRV (RMSSD)", r.rmssdMs !== null ? `${F(r.rmssdMs, 1)} ms` : "–")}
+        ${cell("pNN50", r.pnn50Pct !== null && r.pnn50Pct !== undefined ? `${F(r.pnn50Pct)} %` : "–")}
         ${cell("Ø Schlag-Abstand", r.meanRrMs !== null ? `${F(r.meanRrMs)} ms` : "–")}
         ${cell("Gewertete Schläge", `${F(r.valid)} von ${F(r.beats)}`)}
         ${cell("VO2max geschätzt (ml/kg/min)", vo2.est ? F(vo2.est.value, 1) : "–")}</dl>

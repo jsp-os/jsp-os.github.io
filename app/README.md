@@ -4514,3 +4514,16 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 ## Version 1.357.1 (18.12.2026): Waagen-Karte umbenannt (wie PC 1.0.420)
 
 - Body → Werte erfassen: Karte „Aus Waagen-App übernehmen“, Knopf „Bild oder PDF wählen“ (vorher „Aus Bild übernehmen“ / „PDF einfügen“).
+
+## Version 1.358.0 (18.12.2026): Training verschieben, Meal teilen, Polar-Normalbereich (wie PC 1.0.421)
+
+- Training → Einheiten:
+  - „Verschieben · Restday · Krankheit“ über den Einheiten des Tages, alle geplanten Einheiten von heute.
+  - Liste der letzten zwei Tage, ältere beim Weiterscrollen; „Diese Woche“ darunter.
+  - Dialog „Einheiten verschieben“ (Einheiten wählen, Zieltag, „Folgende Einheiten rücken mit“).
+  - Restday und Krankheit verschieben sofort mit „Rückgängig“.
+  - Code: `openMove`, `applyMove`, `offShift`, `moveDialogHtml`, `moveChange` in `plancalendar.js`.
+- Pläne → Kalender: Kacheln „Verschieben“ und „Krankheit“ neben „Restday“.
+- Nutrition: „Meal teilen“ neben „Split Meal“ (Datei über das Teilen-Menü oder Text) und „Geteilte Mahlzeit öffnen“ beim Freitext (in die Mahlzeit übernehmen oder als Gericht speichern). Code: `mealplate.js` und `recipeshare.js` (`buildMealShare`, `ensureFoods`).
+- Alltagsbewegung: Hinweis, wenn die Sitzstunden mit Bewegung länger sind als die wache Zeit.
+- Gemessene Erholung zeigt den Polar-Normalbereich und pNN50. Der Brustgurt zeigt pNN50. `wearabledata.js` wurde neu gebündelt.

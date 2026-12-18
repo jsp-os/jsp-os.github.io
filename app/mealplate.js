@@ -15,6 +15,7 @@ import * as SP from "./supplements.js";
 import * as FT from "./fastdata.js";
 import * as CF from "./caffeinedata.js";
 import * as QM from "./quickmeal.js";
+import * as RS from "./recipeshare.js";
 import { buildDb, nutrientCatalog } from "./diary.js";
 import { allergyLabels } from "./allergydata.js";
 import { initValuesImport, valuesImportActions, valuesImportHtml } from "./nutriimport.js";
@@ -726,7 +727,9 @@ function splitSummary(p, rows) {
 function splitHtml(p) {
   const rows = chosenRows(p);
   if (!rows.length) return "";
-  if (!p.splitOpen) return `<button class="btn block plt-dish-open" data-act="plt-split-open">✂️ Split Meal</button>`;
+  // 1.358.0 (wie PC 1.0.421): Split Meal halb so breit, daneben „Meal teilen“
+  if (!p.splitOpen)
+    return `<div class="plt-pair"><button class="btn plt-dish-open" data-act="plt-split-open">✂️ Split Meal</button><button class="btn plt-dish-open" data-act="plt-share-open" ${shareRows(p).length ? "" : "disabled"}>↗ Meal teilen</button></div>${shareHtml(p)}`;
   const sh = splitShares(p, rows);
   return `<div class="plt-dish plt-split">
     <div class="plt-split__row plt-split__row--master"><label for="plt-split-master">Anteil fürs Split Meal</label><input id="plt-split-master" type="range" min="0" max="100" step="${SPL().SPLIT_STEP}" value="${p.splitMaster}" data-plts="master"><b id="plt-split-pm">${p.splitMaster} %</b></div>
@@ -740,6 +743,165 @@ function splitHtml(p) {
     <p class="muted small" id="plt-split-sum">${esc(splitSummary(p, rows))}</p>
     <div class="row"><button class="btn sm" data-act="plt-split-cancel">Abbrechen</button><button class="btn sm primary" data-act="plt-split-run">Split Meal anlegen und eintragen</button></div></div>`;
 }
+
+// ------------------------------------------------------------------ Meal teilen / Geteilte Mahlzeit öffnen (1.358.0, wie PC 1.0.421)
+
+/** Angehakte Lebensmittel mit Menge in g/ml */
+function shareRows(p) {
+  const { foods } = H.quickData();
+  return p.items.filter((i) => !i.off).flatMap((i) => {
+    const food = foods.get(i.foodId);
+    const amount = num(i.amount);
+    return food && amount > 0 ? [{ food, amount }] : [];
+  });
+}
+
+const shareName = () => `${N.mealLabel(H.F().mealType)} ${D.formatDate(H.trackDate())}`;
+const sharePayload = (p) => RS.buildMealShare(shareRows(p), shareName(), H.today());
+
+/** Fenster „Meal teilen“: Datei oder Text */
+function shareHtml(p) {
+  if (!p.shareOpen) return "";
+  const n = shareRows(p).length;
+  const skipped = (Object.keys(p.quickValues).length && !p.quickOff ? 1 : 0) + p.extras.filter((x) => !x.off).length;
+  return `<section class="card dialog-card meal-share" role="dialog" aria-labelledby="meal-share-title"><h3 id="meal-share-title">Meal teilen</h3>
+    <p class="small muted">${n === 1 ? "1 Lebensmittel" : `${n} Lebensmittel`} aus „${esc(shareName())}“ mit Mengen und Nährwerten.${skipped ? ` ${skipped === 1 ? "1 angehakte Zeile" : `${skipped} angehakte Zeilen`} (Schnelleintrag, Supplemente oder Koffein) ${skipped === 1 ? "geht" : "gehen"} nicht mit.` : ""}</p>
+    <button class="btn block meal-share__choice" data-act="plt-share-file"><b>Als Datei teilen</b><small>genau: alle Nährwerte gehen mit – für JSP OS</small></button>
+    <button class="btn block meal-share__choice" data-act="plt-share-text"><b>Als Text kopieren</b><small>für jede App – Werte kommen aus der Datenbank des Empfängers</small></button>
+    ${p.shareMsg ? `<p class="ok-note small" role="status">${p.shareMsg}</p>` : ""}
+    <button class="btn block ghost" data-act="plt-share-close">Schließen</button></section>`;
+}
+
+/** Knopf „Geteilte Mahlzeit öffnen“ und die Vorschau (Freitext-Karte) */
+export function sharedOpenHtml() {
+  const o = H.F().sharedMeal;
+  const btn = `<label class="btn block" for="qm-shared-file">⇩ Geteilte Mahlzeit öffnen</label><input id="qm-shared-file" type="file" hidden>`;
+  if (!o) return btn;
+  const rows = o.payload.recipes.flatMap((r) =>
+    r.items.map((i) => {
+      const f = o.payload.foods[i.food];
+      const per = r.kind === "recipe" && r.servings > 0 ? r.servings : 1;
+      return `<li><span>${esc(f.name)}${f.brand ? ` (${esc(f.brand)})` : ""}</span><span class="muted">${r1(i.amount / per)} ${esc(f.basisUnit)} · ${r0((f.energyKcal * i.amount) / 100 / per)} kcal</span></li>`;
+    }),
+  );
+  const plan = o.plan;
+  return `${btn}<section class="card dialog-card meal-share" role="dialog" aria-labelledby="shared-meal-title"><h3 id="shared-meal-title">Geteilte Mahlzeit</h3>
+    <p><strong>${esc(o.payload.recipes.map((r) => r.name).join(", "))}</strong>${o.payload.createdAt ? `<span class="muted small"> · geteilt am ${esc(o.payload.createdAt)}</span>` : ""}</p>
+    <ul class="meal-share__rows">${rows.join("")}</ul>
+    <p class="muted small">${plan.neueLebensmittel.length ? `Neu angelegt mit den mitgeschickten Nährwerten: ${esc(plan.neueLebensmittel.map((f) => f.name).join(", "))}.` : "Alle Lebensmittel sind schon in deiner Datenbank."}${plan.bekannteLebensmittel ? ` ${plan.bekannteLebensmittel} vorhandene ${plan.bekannteLebensmittel === 1 ? "wird" : "werden"} nur verknüpft.` : ""}</p>
+    <button class="btn block primary" data-act="qm-shared-take">In diese Mahlzeit übernehmen</button>
+    <button class="btn block" data-act="qm-shared-recipe">Als Gericht speichern</button>
+    <button class="btn block ghost" data-act="qm-shared-cancel">Abbrechen</button></section>`;
+}
+
+/** Datei gewählt (Change-Ereignis) */
+export function sharedFileChange(el) {
+  if (el.id !== "qm-shared-file") return false;
+  const file = el.files?.[0];
+  el.value = "";
+  if (file) void readSharedMeal(file);
+  return true;
+}
+
+async function readSharedMeal(file) {
+  const s = H.F();
+  try {
+    const payload = RS.parseShare(await file.text());
+    const db = buildDb();
+    const names = [...Object.values(s.local.recipes ?? {}).map((r) => r.row?.name ?? ""), ...(H.X.S.catalog?.nutrition?.recipeNames ?? [])];
+    s.sharedMeal = { payload, plan: RS.planImport(payload, N.allFoods(H.X.S.catalog, s.local).values(), names, (db.supplements ?? new Map()).values()) };
+  } catch (e) {
+    s.sharedMeal = null;
+    H.X.toast(e.message, true);
+  }
+  H.X.rerender();
+  requestAnimationFrame(() => document.getElementById("shared-meal-title")?.closest("section")?.scrollIntoView({ block: "center", behavior: "smooth" }));
+}
+
+const sharedActions = {
+  "plt-share-open": () => {
+    const p = P();
+    p.shareOpen = true;
+    p.shareMsg = "";
+    refreshPlate();
+  },
+  "plt-share-close": () => {
+    P().shareOpen = false;
+    refreshPlate();
+  },
+  "plt-share-text": async () => {
+    const p = P();
+    try {
+      await navigator.clipboard.writeText(RS.shareText(sharePayload(p)));
+      p.shareMsg = "Text kopiert – in jede App einfügen. In JSP OS ins Freitext-Feld einfügen und „Erkennen“.";
+    } catch (e) {
+      p.shareMsg = esc(`Kopieren nicht möglich: ${e.message}`);
+    }
+    refreshPlate();
+  },
+  "plt-share-file": async () => {
+    const p = P();
+    const name = RS.shareFileName([{ name: shareName() }]);
+    const blob = new Blob([JSON.stringify(sharePayload(p), null, 2)], { type: "application/json" });
+    const file = new File([blob], name, { type: "application/json" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: name });
+        p.shareMsg = "Datei weitergegeben. In JSP OS unter Nutrition → „Geteilte Mahlzeit öffnen“.";
+        return refreshPlate();
+      } catch (e) {
+        if (e.name === "AbortError") {
+          p.shareMsg = "Abgebrochen.";
+          return refreshPlate();
+        }
+      }
+    }
+    p.shareMsg = `Die Datei ist bereit – zum Öffnen oder Sichern antippen: <a href="${URL.createObjectURL(blob)}" download="${esc(name)}">${esc(name)}</a>`;
+    refreshPlate();
+  },
+  "qm-shared-cancel": () => {
+    H.F().sharedMeal = null;
+    H.X.rerender();
+  },
+  "qm-shared-take": async () => {
+    const s = H.F();
+    const o = s.sharedMeal;
+    if (!o) return;
+    try {
+      const { idOf, newFoods } = RS.ensureFoods(H.X.S.catalog, s.local, o.payload, { uuid: () => H.X.uuid(), now: new Date() });
+      await H.persist();
+      let n = 0;
+      for (const r of o.payload.recipes) {
+        const per = r.kind === "recipe" && r.servings > 0 ? r.servings : 1;
+        for (const i of r.items) {
+          const id = idOf(i.food);
+          if (!id) throw new Error(`„${o.payload.foods[i.food].name}“ konnte nicht angelegt werden.`);
+          P().items.push({ foodId: id, amount: r1(i.amount / per) });
+          n += 1;
+        }
+      }
+      s.sharedMeal = null;
+      H.X.toast(`${n} Lebensmittel übernommen – Mengen kannst du im Teller anpassen.${newFoods ? ` ${newFoods} neu angelegt.` : ""}`);
+    } catch (e) {
+      H.X.toast(e.message, true);
+    }
+    H.X.rerender();
+  },
+  "qm-shared-recipe": async () => {
+    const s = H.F();
+    const o = s.sharedMeal;
+    if (!o) return;
+    try {
+      const res = RS.importShare(H.X.S.catalog, s.local, o.payload, buildDb().supplements ?? new Map(), { uuid: () => H.X.uuid(), now: new Date() });
+      await H.persist();
+      s.sharedMeal = null;
+      H.X.toast(`„${res.names[0] ?? ""}“ unter Gerichte gespeichert${res.newFoods ? `, ${res.newFoods} Lebensmittel neu angelegt` : ""}.`);
+    } catch (e) {
+      H.X.toast(e.message, true);
+    }
+    H.X.rerender();
+  },
+};
 
 /** Namen der Mahlzeiten eines Tages (Handy und PC) – für die Nummer des nächsten Split Meal. */
 function mealNamesOn(date) {
@@ -825,6 +987,7 @@ async function runSplit() {
 }
 
 export const plateActions = {
+  ...sharedActions,
   ...valuesImportActions,
   // Neues Lebensmittel aus der Suche (1.347.0, wie PC 1.0.409)
   "pqf-open": () => {
@@ -1130,6 +1293,7 @@ export const saveWithoutTime = () => save(true);
 
 /** Änderung abgeschlossen (Feld verlassen): Portionen eines Gerichts → Teller neu zeichnen (1.266.1). */
 export function plateChange(el) {
+  if (sharedFileChange(el)) return true;
   if (!String(el.dataset?.plta ?? "").startsWith("d|")) return false;
   const p = H.F()?.plate;
   if (p) delete p.dishText?.[el.dataset.plta.slice(2)];

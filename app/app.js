@@ -69,7 +69,7 @@ import { enhanceInfo, initInfoNotes } from "./infonotes.js";
 import { stageChange } from "./stage.js";
 import { failed as trainFailed, initTraining, persistTrain, setNotice as trainSetNotice, trainingChange, trainingInput, viewTrainingSection } from "./training.js";
 import { initTrainingStats } from "./trainingstats.js";
-import { promotePlannedRest } from "./plancalendar.js";
+import { moveChange, promotePlannedRest } from "./plancalendar.js";
 import { initTrainingDb, machineNeighbor, saveExerciseRow, stepMachine } from "./trainingdb.js";
 import * as TR from "./trainingdata.js";
 import * as HX from "./hyrox.js";
@@ -478,6 +478,8 @@ app.addEventListener("change", async (ev) => {
   // Nachtragen (1.287.0): Auswahl des Trainingstags neu zeichnen
   if (backfillInput(el)) return void (el.dataset.bf === "dayId" && renderApp());
   if (el.dataset?.qfUpload !== undefined) return void quickFillUpload(el);
+  // Zieltag im Dialog „Einheiten verschieben“ (1.358.0)
+  if (moveChange(el)) return;
   if (imageSearchChange(el)) return;
   if (recipeChange(el)) return;
   if (nutriDbChange(el)) return;
