@@ -9,6 +9,7 @@ import * as B from "./bodydata.js";
 import * as L from "./logsdata.js";
 import { blsEntries, buildDb } from "./diary.js";
 import { esc } from "./pcview.js";
+import { autoAttrs, autoSaveHtml } from "./autosave.js";
 
 let X = null; // { S, store, uuid, toast, rerender, go }
 
@@ -82,9 +83,10 @@ export function primeCoreHtml(db, data, todayInput) {
   };
   let edit = "";
   if (st.open === "weight") {
-    edit = `<div class="prime-core__edit"><label for="pc-weight">Gewicht heute (kg)</label><input id="pc-weight" inputmode="decimal" value="${esc(st.weight ?? "")}"><button class="btn primary" data-act="pc-save-weight">Speichern</button></div>`;
+    // Sofort speichern (1.359.3, wie PC 1.0.427): beim Verlassen des Feldes
+    edit = `<div class="prime-core__edit" ${autoAttrs("pc-weight", "new")}><label for="pc-weight">Gewicht heute (kg)</label><input id="pc-weight" inputmode="decimal" required value="${esc(st.weight ?? "")}">${autoSaveHtml("pc-save-weight", { mode: "new", note: "" })}</div>`;
   } else if (st.open === "bp") {
-    edit = `<div class="prime-core__edit"><label for="pc-sys">Systolisch</label><input id="pc-sys" inputmode="numeric" value="${esc(st.sys ?? "")}"><label for="pc-dia">Diastolisch</label><input id="pc-dia" inputmode="numeric" value="${esc(st.dia ?? "")}"><button class="btn primary" data-act="pc-save-bp">Speichern</button></div>`;
+    edit = `<div class="prime-core__edit" ${autoAttrs("pc-bp", "new")}><label for="pc-sys">Systolisch</label><input id="pc-sys" inputmode="numeric" required value="${esc(st.sys ?? "")}"><label for="pc-dia">Diastolisch</label><input id="pc-dia" inputmode="numeric" required value="${esc(st.dia ?? "")}">${autoSaveHtml("pc-save-bp", { mode: "new", note: "" })}</div>`;
   } else if (st.open === "readiness") {
     const cur = data.recoveryToday?.readiness ?? null;
     edit = `<div class="prime-core__edit" role="group" aria-label="Erholung heute, 1 bis 10"><span class="prime-core__scale-label">Wie erholt fühlst du dich? (1–10)</span><div class="prime-core__scale">${Array.from({ length: 10 }, (_, i) => i + 1)

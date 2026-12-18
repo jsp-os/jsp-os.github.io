@@ -15,6 +15,7 @@ import { workoutKind } from "./plancalendar.js";
 import * as O from "./pcoverview.js";
 import * as P from "./pcdb.js";
 import { cardioSessionsFull } from "./trainingstats.js";
+import { autoAttrs, autoSaveHtml } from "./autosave.js";
 
 const RS = () => D.recoverySessions;
 let X = null;
@@ -138,7 +139,8 @@ function formHtml(db, bridge = null) {
   const f = new Set(def?.fields ?? []);
   const favs = bridge ? [] : favorites(db);
   const opt = (v, label, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`;
-  return `<section class="${bridge ? "neat-rs" : "card card--recovery rs-form"}">
+  // Sofort speichern (1.359.3, wie PC 1.0.427) – nicht in der Brücke aus NEAT
+  return `<section class="${bridge ? "neat-rs" : "card card--recovery rs-form"}" ${bridge ? "" : autoAttrs("rs", d.id ? "edit" : "new")}>
     ${
       bridge
         ? `<p class="neat-rs__head small">„${esc(bridge.label)}“ ist eine Recovery-Anwendung – hier mit den Angaben aus Recovery erfassen. Sie zählt dann von dort in den Verbrauch und steht in den Tagesverläufen.</p>`
@@ -165,7 +167,7 @@ function formHtml(db, bridge = null) {
     ${field("rs-notes", "Notiz", d.notes, `type="text" maxlength="1000" data-rs="notes"`, e.notes)}
     ${S.rsMsg ? `<p class="${S.rsMsg.tone === "error" ? "warn" : "ok-note"}" role="status">${esc(S.rsMsg.text)}</p>` : ""}
     ${bridge ? `<div class="row"><button class="btn primary" data-act="rs-save">In Recovery speichern</button><button class="btn ghost" data-act="nrs-close">Abbrechen</button></div>` : ""}
-    ${bridge ? "" : `<div class="row"><button class="btn primary" data-act="rs-save">${d.id ? "Änderung speichern" : "Speichern"}</button><button class="btn" data-act="rs-fav-add">★ Als Favorit</button>${d.id ? `<button class="btn ghost" data-act="rs-cancel">Abbrechen</button><button class="btn ghost" data-act="rs-del" data-arg="${esc(d.id)}">Löschen</button>` : ""}</div>`}
+    ${bridge ? "" : `${autoSaveHtml("rs-save", { mode: d.id ? "edit" : "new" })}<div class="row">${d.id ? `<button class="btn primary" data-act="rs-cancel">Fertig</button>` : ""}<button class="btn" data-act="rs-fav-add">★ Als Favorit</button>${d.id ? `<button class="btn ghost" data-act="rs-del" data-arg="${esc(d.id)}">Löschen</button>` : ""}</div>`}
   </section>`;
 }
 
@@ -287,13 +289,22 @@ export const recSessionActions = {
     const S = X.S;
     const r = RS().draftToInput(draft());
     if (r.errors) {
+      // Sofort speichern (1.359.3, wie PC 1.0.427): neuer Eintrag still, bis er vollständig ist
+      if (S.autosaving && !draft().id) return;
       S.rsErrors = r.errors;
       S.rsMsg = null;
       return X.rerender();
     }
     const label = RS().kindLabel(r.input.kind);
-    L.saveSession(buildDb(), S.logs, r.input, RS().durationOf(r.input), { uuid: X.uuid, now: new Date() });
+    const saved = L.saveSession(buildDb(), S.logs, r.input, RS().durationOf(r.input), { uuid: X.uuid, now: new Date() });
     await X.store.set("logs", S.logs);
+    if (S.autosaving && !S.rsBridge) {
+      // Eintrag bleibt offen; „Fertig“ leert für den nächsten
+      S.rsDraft = { ...draft(), id: saved.id };
+      S.rsErrors = {};
+      S.rsMsg = null;
+      return X.rerender();
+    }
     if (S.rsBridge) {
       // aus NEAT (1.278.0): Tätigkeit entfernen, Formular schließen
       const b = S.rsBridge;

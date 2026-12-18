@@ -14,6 +14,7 @@ import { pageView } from "./primemode.js";
 import { infoMark } from "./pcview.js";
 import { magazineLinkHtml } from "./icoach.js";
 import { allergyState } from "./allergydata.js";
+import { autoAttrs, autoSaveHtml } from "./autosave.js";
 
 let X = null; // { S, esc, toast, store, uuid, rerender, confirmTwice }
 export function initMicrobiome(ctx) {
@@ -215,7 +216,7 @@ function formHtml(f) {
   const digestion = f.kind === "digestion";
   const err = (k) => (e[k] ? `<p class="field-error">${esc(e[k])}</p>` : "");
   const bloatSeg = `<div class="field"><span class="field-label">Blähungen</span><div class="segmented" role="radiogroup" aria-label="Blähungen">${M()
-    .BLOATING_LABELS.map((l, i) => `<button type="button" role="radio" aria-checked="${f.bloating === i}" class="${f.bloating === i ? "is-active" : ""}" data-act="gut-bloat" data-arg="${i}">${esc(l)}</button>`)
+    .BLOATING_LABELS.map((l, i) => `<button type="button" role="radio" aria-checked="${f.bloating === i}" class="${f.bloating === i ? "is-active" : ""}" data-act="gut-bloat" data-autosave-click data-arg="${i}">${esc(l)}</button>`)
     .join("")}</div>${err("bloating")}</div>`;
   // „+ Blähungen“ (1.344.0, wie PC 1.0.406): Kurzform ohne Stuhlform
   const bristol = digestion && f.bloatOnly
@@ -224,7 +225,7 @@ function formHtml(f) {
     ? `<fieldset class="gut-bristol"><legend>Stuhlform (Bristol)</legend><div class="gut-bristol__list">${M()
         .BRISTOL.map(
           (b) =>
-            `<button type="button" class="gut-bristol__btn${f.bristol === b.type ? " is-active" : ""}" aria-pressed="${f.bristol === b.type}" data-act="gut-bristol" data-arg="${b.type}" title="${esc(b.hint)}"><span class="gut-bristol__img">${M().bristolIcon(b.type)}</span><span class="gut-bristol__type">Typ ${b.type}</span><span class="gut-bristol__label">${esc(b.label)}</span></button>`,
+            `<button type="button" class="gut-bristol__btn${f.bristol === b.type ? " is-active" : ""}" aria-pressed="${f.bristol === b.type}" data-act="gut-bristol" data-autosave-click data-arg="${b.type}" title="${esc(b.hint)}"><span class="gut-bristol__img">${M().bristolIcon(b.type)}</span><span class="gut-bristol__type">Typ ${b.type}</span><span class="gut-bristol__label">${esc(b.label)}</span></button>`,
         )
         .join("")}</div>${err("bristol")}</fieldset>
       ${bloatSeg}
@@ -237,7 +238,8 @@ function formHtml(f) {
         .map(([k, l]) => `<label class="gut-check"><input type="checkbox" data-gf="${k}" ${f[k] ? "checked" : ""}> ${l}</label>`)
         .join("")}</div>`
     : "";
-  return `<div class="gut-form" id="gut-form">
+  const mode = f.id ? "edit" : "new";
+  return `<div class="gut-form" id="gut-form" ${autoAttrs("gut", mode)}>
     <div class="gut-form__row">
       <div class="field"><label for="gf-date">Tag</label><input id="gf-date" type="date" data-gf="date" value="${esc(f.date)}" max="${today()}">${err("date")}</div>
       <div class="field"><label for="gf-time">Uhrzeit</label><input id="gf-time" type="time" data-gf="time" value="${esc(f.time)}">${err("time")}</div>
@@ -246,7 +248,8 @@ function formHtml(f) {
     ${bristol}
     <div class="field"><label for="gf-notes">Notiz</label><textarea id="gf-notes" rows="2" data-gf="notes">${esc(f.notes ?? "")}</textarea>${err("notes")}</div>
     ${f.message ? `<p class="warn">${esc(f.message)}</p>` : ""}
-    <div class="row"><button class="btn primary" data-act="gut-save">Speichern</button><button class="btn ghost" data-act="gut-cancel">Abbrechen</button></div>
+    ${autoSaveHtml("gut-save", { mode })}
+    <div class="row"><button class="btn ghost" data-act="gut-cancel">${f.id ? "Fertig" : "Abbrechen"}</button></div>
   </div>`;
 }
 
@@ -535,18 +538,21 @@ export const microbiomeActions = {
     const input = { id: f.id, date: f.date, time: f.time, kind: f.kind, bristol: f.bristol, bloating: f.bloating, pain: !!f.pain, urgency: !!f.urgency, incomplete: !!f.incomplete, antibiotics: !!f.antibiotics, lab: f.lab ?? null, notes: f.notes ?? null };
     const errors = f.bloatOnly ? M().bloatingInputErrors(input) : M().gutInputErrors(input);
     if (Object.keys(errors).length) {
+      // Sofort speichern (1.359.3, wie PC 1.0.427): neuer Eintrag still, bis er vollständig ist
+      if (S.autosaving && !f.id) return;
       f.errors = errors;
       X.rerender();
       return;
     }
+    let id;
     try {
-      H.saveGut(S.catalog, S.health, input, { uuid: X.uuid });
+      id = H.saveGut(S.catalog, S.health, input, { uuid: X.uuid });
     } catch (e) {
       f.message = e.message;
       X.rerender();
       return;
     }
-    S.gutEdit = null;
+    S.gutEdit = S.autosaving ? { ...f, id, errors: {}, message: null } : null;
     await persist();
     X.toast(input.kind === "digestion" ? "Verdauung gespeichert" : "Stuhltest gespeichert");
     X.rerender();

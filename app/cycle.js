@@ -11,6 +11,7 @@ import * as H from "./healthdata.js";
 import * as PS from "./pcsettings.js";
 import { buildDb, today } from "./diary.js";
 import { X, esc, persist } from "./super.js";
+import { autoAttrs, autoSaveHtml } from "./autosave.js";
 
 const C = () => D.cycle;
 const F = (v, d = 0) => (v === null || v === undefined ? "–" : D.formatNumber(v, d));
@@ -90,7 +91,7 @@ function todayCard(c) {
 
 function seg(name, value, options) {
   return `<div class="segmented cycle-flow" role="group" aria-label="${esc(name)}">${options
-    .map(([v, l]) => `<button type="button" data-act="cycle-set" data-arg="flow" data-val="${esc(v)}" class="${value === v ? "is-active" : ""}" aria-pressed="${value === v}">${esc(l)}</button>`)
+    .map(([v, l]) => `<button type="button" data-act="cycle-set" data-autosave-click data-arg="flow" data-val="${esc(v)}" class="${value === v ? "is-active" : ""}" aria-pressed="${value === v}">${esc(l)}</button>`)
     .join("")}</div>`;
 }
 
@@ -114,7 +115,7 @@ function entryCard(c) {
   const e = S.cycleErrors ?? {};
   const i = info(c, date);
   const groups = [...new Set(C().CYCLE_SYMPTOMS.map((s) => s.group))];
-  return `<section class="card" id="cycle-entry"><div class="wo-head"><h3>Tag erfassen</h3><span class="muted small">${i.cycleDay ? `Zyklustag ${i.cycleDay} · ${esc(phaseLabel(i))}` : ""}</span></div>
+  return `<section class="card" id="cycle-entry" ${autoAttrs("cycle-day", "edit")}><div class="wo-head"><h3>Tag erfassen</h3><span class="muted small">${i.cycleDay ? `Zyklustag ${i.cycleDay} · ${esc(phaseLabel(i))}` : ""}</span></div>
     <div class="date-nav"><button class="btn sm" data-act="cycle-day" data-arg="-1" aria-label="Vorheriger Tag">‹</button>
       <input type="date" id="cy-date" value="${esc(date)}" max="${esc(c.t)}" data-cycle="date">
       <button class="btn sm" data-act="cycle-day" data-arg="1" ${date >= c.t ? "disabled" : ""} aria-label="Nächster Tag">›</button></div>
@@ -132,7 +133,7 @@ function entryCard(c) {
             .CYCLE_SYMPTOMS.filter((s) => s.group === g)
             .map((s) => {
               const lv = d.symptoms[s.key] ?? 0;
-              return `<button type="button" class="chip cycle-chip ${lv ? `is-level-${lv}` : ""}" data-act="cycle-symptom" data-arg="${esc(s.key)}" aria-pressed="${lv > 0}">${esc(s.label)}${lv ? `<span class="cycle-chip__level"> · ${esc(C().SYMPTOM_LEVELS[lv])}</span>` : ""}</button>`;
+              return `<button type="button" class="chip cycle-chip ${lv ? `is-level-${lv}` : ""}" data-act="cycle-symptom" data-autosave-click data-arg="${esc(s.key)}" aria-pressed="${lv > 0}">${esc(s.label)}${lv ? `<span class="cycle-chip__level"> · ${esc(C().SYMPTOM_LEVELS[lv])}</span>` : ""}</button>`;
             })
             .join("")}</div></div>`,
         )
@@ -143,7 +144,8 @@ function entryCard(c) {
       <div class="cycle-grid">${field("bbtC", "Basaltemperatur", d.bbtC, "°C", "decimal", e.bbtC)}${select("mucus", "Zervixschleim", d.mucus, pairs(C().MUCUS_LABELS))}${select("lhTest", "LH-Test", d.lhTest, pairs(C().LH_LABELS))}${select("pregnancyTest", "Schwangerschaftstest", d.pregnancyTest, pairs(C().PREGNANCY_LABELS))}</div>
     </fieldset>
     <div class="field"><label for="cy-notes">Notiz (optional)</label><textarea id="cy-notes" rows="2" data-cycle="notes">${esc(d.notes)}</textarea></div>
-    <div class="row-actions"><button class="btn primary" data-act="cycle-save">Speichern</button>${d.exists ? `<button class="btn danger" data-act="cycle-delete">Eintrag löschen</button>` : ""}</div>
+    ${autoSaveHtml("cycle-save")}
+    <div class="row-actions">${d.exists ? `<button class="btn danger" data-act="cycle-delete">Eintrag löschen</button>` : ""}</div>
   </section>`;
 }
 
@@ -297,7 +299,7 @@ function profileCard() {
   const date = (key, label, value) => `<div class="field"><label for="cyp-${key}">${esc(label)}</label><input id="cyp-${key}" type="date" data-cyclep="${key}" value="${esc(value)}"></div>`;
   const sel = (key, label, value, options) =>
     `<div class="field"><label for="cyp-${key}">${esc(label)}</label><select id="cyp-${key}" data-cyclep="${key}">${options.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(value ?? "") ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>`;
-  return `<section class="card"><div class="wo-head"><h3>Verhütung, Lebensphase und Diagnosen</h3></div>
+  return `<section class="card" ${autoAttrs("cycle-profile", "edit")}><div class="wo-head"><h3>Verhütung, Lebensphase und Diagnosen</h3></div>
     ${sel("lifeStage", "Lebensphase", p.lifeStage, [["", "Keine Angabe"], ...Object.entries(C().LIFE_STAGE_LABELS)])}
     ${sel("contraception", "Verhütung", c, [["", "Keine Angabe"], ...Object.entries(C().CONTRACEPTION_LABELS)])}
     ${c === "pill_combined" ? sel("scheme", "Einnahmeschema", p.scheme, [["", "Bitte wählen"], ...Object.entries(C().SCHEME_LABELS)]) : ""}
@@ -313,7 +315,7 @@ function profileCard() {
       .DIAGNOSES.map((x) => `<label class="cycle-check"><input type="checkbox" data-cyclep="dx" data-arg="${esc(x.key)}" ${p.diagnoses.includes(x.key) ? "checked" : ""}> ${esc(x.label)}</label>`)
       .join("")}</fieldset>
     <p class="muted small card__note">Medikamente trägst du im Protokoll ein, Östradiol und Progesteron als Hormontherapie unter HRT. Schwangerschaft und Stillzeit stehen unter Settings → Profil.</p>
-    <div class="row-actions"><button class="btn primary" data-act="cycle-profile-save">Speichern</button></div>
+    ${autoSaveHtml("cycle-profile-save")}
   </section>`;
 }
 
@@ -376,7 +378,9 @@ export const cycleActions = {
     }
     SD.saveCycleDay(S.catalog, S.super, r.input, { uuid: X.uuid, now: new Date() });
     await persist();
-    S.cycleDraft = null;
+    // Sofort speichern (1.359.3, wie PC 1.0.427): Entwurf bleibt, gilt jetzt als gespeichert
+    S.cycleDraft = S.autosaving ? { ...d, exists: true } : null;
+    S.cycleErrors = null;
     X.toast(`Zyklus-Eintrag für ${fd(d.date)} gespeichert.`);
     X.rerender();
   },

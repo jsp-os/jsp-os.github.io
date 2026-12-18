@@ -15,6 +15,7 @@ import { blsCard, blsSearchHtml } from "./blsui.js";
 import { offCard, offSearchHtml } from "./offui.js";
 import { foodActions } from "./food.js";
 import * as SP from "./supplements.js";
+import { autoAttrs, autoSaveHtml } from "./autosave.js";
 
 const esc = (v) => X.esc(v);
 const F = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v) ? "–" : D.formatNumber(v, d));
@@ -332,7 +333,7 @@ export function viewSuppEdit() {
   const err = (k) => (e[k] ? `<p class="err small">${esc(e[k])}</p>` : "");
   const serving = SB.parseNum(d.servingAmount);
   const per = SB.perServingLabel(serving > 0 ? serving : 1, d.unit);
-  return `${X.header("Nutrition")}<main class="wrap">
+  return `${X.header("Nutrition")}<main class="wrap" ${autoAttrs("sdb", ed.draft.id ? "edit" : "new")}>
     ${nutritionTabs("supp-db-edit")}
     <section class="card" id="sdb-editor">
       <h3>${d.id ? "Supplement bearbeiten" : "Neues Supplement"}</h3>
@@ -347,7 +348,7 @@ export function viewSuppEdit() {
     </section>
     <section class="card">
       <h3>Nährwerte</h3>
-      <div class="field"><label for="sdb-find">Inhaltsstoff suchen</label><input id="sdb-find" type="search" placeholder="z. B. Magnesium, Kreatin" value="${esc(ed.find ?? "")}" autocomplete="off"></div>
+      <div class="field"><label for="sdb-find">Inhaltsstoff suchen</label><input id="sdb-find" type="search" data-autosave-skip placeholder="z. B. Magnesium, Kreatin" value="${esc(ed.find ?? "")}" autocomplete="off"></div>
       <div class="list" id="sdb-find-hits">${findHits(ed, nutrients)}</div>
       <div id="sdb-values">${valueFieldsHtml(ed, nutrients, groups)}</div>
     </section>
@@ -355,7 +356,8 @@ export function viewSuppEdit() {
       <div class="field"><label for="sdb-notes">Notizen (optional)</label><textarea id="sdb-notes" rows="2" maxlength="1000" data-sdbf="notes">${esc(d.notes)}</textarea>${err("notes")}</div>
       ${d.id ? `<label class="goal-check"><input type="checkbox" data-sdbf="archived" ${d.archived ? "checked" : ""}> Archiviert (bei der Auswahl ausblenden)</label>` : ""}
       ${ed.message ? `<p class="warn small" role="alert">${esc(ed.message)}</p>` : ""}
-      <div class="row"><button class="btn primary" data-act="sdb-save">Speichern</button><button class="btn ghost" data-act="sdb-cancel">Abbrechen</button></div>
+      ${autoSaveHtml("sdb-save", { mode: d.id ? "edit" : "new" })}
+      <div class="row"><button class="btn ghost" data-act="sdb-cancel">${d.id ? "Fertig" : "Abbrechen"}</button></div>
       ${ed.deletable ? `<button class="btn ghost danger block" data-act="sdb-delete" data-arg="${esc(d.id)}">Supplement löschen</button>` : ""}
     </section>
   </main>`;
@@ -394,7 +396,7 @@ export function viewStackEdit() {
         <button class="btn sm ghost" data-act="stk-remove" data-arg="${i}" aria-label="Supplement entfernen">✕</button></div>${ie ? `<p class="err small">${esc(ie)}</p>` : ""}</div>`;
     })
     .join("");
-  return `${X.header("Nutrition")}<main class="wrap">
+  return `${X.header("Nutrition")}<main class="wrap" ${autoAttrs("stk", d.id ? "edit" : "new")}>
     ${nutritionTabs("stack-edit")}
     <section class="card" id="stk-editor">
       <h3>${d.id ? "Stack bearbeiten" : "Neuer Supplement-Stack"}</h3>
@@ -411,14 +413,15 @@ export function viewStackEdit() {
       <h3>Supplements</h3>
       ${err("items")}
       ${rows || `<p class="muted small">Noch keine Supplements. Unten suchen und antippen.</p>`}
-      <div class="field"><label for="stk-q">Supplement hinzufügen</label><input id="stk-q" type="search" placeholder="Supplement suchen, z. B. Magnesium" value="${esc(ed.query ?? "")}" autocomplete="off"></div>
+      <div class="field"><label for="stk-q">Supplement hinzufügen</label><input id="stk-q" type="search" data-autosave-skip placeholder="Supplement suchen, z. B. Magnesium" value="${esc(ed.query ?? "")}" autocomplete="off"></div>
       <div class="list" id="stk-hits">${stackSupHits(db, ed.query)}</div>
     </section>
     <section class="card">
       <div class="field"><label for="stk-notes">Notizen (optional)</label><textarea id="stk-notes" rows="2" maxlength="1000" data-stkf="notes">${esc(d.notes)}</textarea>${err("notes")}</div>
       <label class="goal-check"><input type="checkbox" data-stkf="archived" ${d.archived ? "checked" : ""}> Archiviert (beim Hinzufügen im Tagebuch ausblenden)</label>
       ${ed.message ? `<p class="warn small" role="alert">${esc(ed.message)}</p>` : ""}
-      <div class="row"><button class="btn primary" data-act="stk-save">Speichern</button><button class="btn ghost" data-act="stk-cancel">Abbrechen</button></div>
+      ${autoSaveHtml("stk-save", { mode: d.id ? "edit" : "new" })}
+      <div class="row"><button class="btn ghost" data-act="stk-cancel">${d.id ? "Fertig" : "Abbrechen"}</button></div>
       ${d.id ? `<button class="btn ghost danger block" data-act="stk-delete" data-arg="${esc(d.id)}">Stack löschen</button>` : ""}
     </section>
   </main>`;
@@ -574,6 +577,8 @@ export const nutriDbActions = {
     const { db, list } = stackLookup();
     const checked = SB.checkStackDraft(ed.draft, { supplements: db.supplements ?? new Map(), names: list.map((s) => ({ id: s.id, name: s.name })) });
     if (!checked.ok) {
+      // Sofort speichern (1.359.3, wie PC 1.0.427): neuer Eintrag still, bis er vollständig ist
+      if (S.autosaving && !ed.draft.id) return;
       ed.errors = checked.errors;
       ed.message = "Bitte die markierten Felder prüfen.";
       return X.rerender();
@@ -582,6 +587,12 @@ export const nutriDbActions = {
     const onPc = Boolean(ed.draft.id && (S.catalog?.pc?.supplement_stack ?? []).some((s) => s.id === ed.draft.id));
     const row = SB.saveStack(S.supp, checked.value, current, { uuid: () => X.uuid(), now: new Date(), positions: list.map((s) => s.position), onPc });
     await persistSupp();
+    if (S.autosaving) {
+      ed.draft = { ...ed.draft, id: row.id };
+      ed.errors = {};
+      ed.message = null;
+      return X.rerender();
+    }
     S.stackEdit = null;
     S.suppNotice = { tone: "ok", text: `Stack „${row.name}“ gespeichert – geht mit „An den PC senden“ an den PC.` };
     X.go("supp-db");
@@ -656,6 +667,8 @@ export const nutriDbActions = {
     const { nutrients } = nutrientCatalog(db);
     const checked = SB.checkDraft(ed.draft, { nutrients, names: list.map((s) => ({ id: s.id, name: s.name })) });
     if (!checked.ok) {
+      // Sofort speichern (1.359.3, wie PC 1.0.427): neuer Eintrag still, bis er vollständig ist
+      if (S.autosaving && !ed.draft.id) return;
       ed.errors = checked.errors;
       ed.message = "Bitte die markierten Felder prüfen.";
       return X.rerender();
@@ -663,6 +676,12 @@ export const nutriDbActions = {
     const current = ed.draft.id ? list.find((s) => s.id === ed.draft.id) ?? null : null;
     const row = SB.saveSupplement(S.supp, checked.value, current, { uuid: () => X.uuid(), now: new Date(), pcValueIds: current ? pcValueIds(current.id) : {} });
     await persistSupp();
+    if (S.autosaving) {
+      ed.draft = { ...ed.draft, id: row.id };
+      ed.errors = {};
+      ed.message = null;
+      return X.rerender();
+    }
     S.suppEditDb = null;
     S.suppNotice = { tone: "ok", text: `Supplement „${row.name}“ gespeichert – geht mit „An den PC senden“ an den PC.` };
     X.go("supp-db");

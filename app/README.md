@@ -4549,3 +4549,8 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Health → Blutabnahmen: „+ Neue Blutabnahme“ als eigener Knopf unter der Überschrift (`.lab-new`).
 - Sleep/Recovery: Hinweis ohne Einträge steht unter den Kacheln.
 - Reihenfolge der Knöpfe wie am PC (Hauptknopf zuerst).
+
+## Version 1.359.3 (18.12.2026): Sofort speichern, Teil 1 (wie PC 1.0.427)
+
+- Ohne Speichern-Knopf (`autosave.js`): Allergien, Zyklus-Tag und -Profil, Mikrobiom, Supplement-Datenbank, Stacks, Prime-Kacheln Gewicht/Blutdruck, Recovery-Sessions.
+- Powernap-Kachel: speichert gleich nach dem Aufwachen; Gefühl und Nachher-Messung ändern den Nap, „Fertig“ schließt, „Verwerfen“ entfernt ihn wieder.

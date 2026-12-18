@@ -152,7 +152,8 @@ export function napCardHtml(db, t, given) {
       }
       <p class="small">Wie erholt fühlst du dich?</p>
       ${seg("Gefühl nach dem Nap", "nap-feel", [1, 2, 3, 4, 5].map((f) => [String(f), String(f)]), u.feel === null ? "" : String(u.feel))}
-      <div class="nap-tile__actions"><button type="button" class="btn primary" data-act="nap-save">Speichern</button><button type="button" class="btn" data-act="nap-cancel">Verwerfen</button></div>`;
+      <p class="autosave-note muted small">${s.savedId ? "✓ Gespeichert" : ""}</p>
+      <div class="nap-tile__actions"><button type="button" class="btn primary" data-act="nap-save">Fertig</button><button type="button" class="btn" data-act="nap-cancel">Verwerfen</button></div>`;
   }
   const result =
     !s && last
@@ -251,9 +252,11 @@ export const napActions = {
     ui().minutes = Number(el.dataset.arg);
     X.rerender();
   },
-  "nap-feel": (el) => {
+  "nap-feel": async (el) => {
     ui().feel = Number(el.dataset.arg);
     X.rerender();
+    // Sofort speichern (1.359.3, wie PC 1.0.427): gespeicherten Nap gleich ändern
+    if (napSession()?.savedId) await storeNap(false);
   },
   "nap-strap": (el) => {
     const which = el.dataset.arg;
@@ -266,6 +269,7 @@ export const napActions = {
         else {
           const s = napSession();
           if (s) setSession({ ...s, after: valuesOf(r) });
+          if (s?.savedId) void storeNap(false);
         }
         X.rerender();
       },
@@ -291,20 +295,33 @@ export const napActions = {
     u.strap = null;
     X.rerender();
   },
-  "nap-wake": () => {
+  "nap-wake": async () => {
     const s = napSession();
     if (!s) return;
     setSession({ ...s, endedAt: Math.min(Date.now(), due(s)) });
     X.rerender();
+    // Sofort speichern (1.359.3, wie PC 1.0.427): Nap gleich nach dem Aufwachen speichern
+    if (!s.savedId) await storeNap(false);
   },
-  "nap-cancel": () => {
+  "nap-cancel": async () => {
+    const s = napSession();
+    // Verwerfen nach dem Aufwachen: schon gespeicherten Nap wieder entfernen
+    if (s?.savedId) {
+      L.removeEntry(X.S.catalog, X.S.logs, "naps", s.savedId);
+      await persistLogs();
+    }
     setSession(null);
     const u = ui();
     u.strap = null;
     u.feel = null;
     X.rerender();
   },
-  "nap-save": async () => {
+  "nap-save": () => storeNap(true),
+};
+
+/** Nap speichern; `close`: Kachel danach zurücksetzen („Fertig“), sonst ID merken (1.359.3). */
+async function storeNap(close) {
+  {
     const s = napSession();
     if (!s) return;
     const u = ui();
@@ -316,7 +333,7 @@ export const napActions = {
       buildDb(),
       X.S.logs,
       {
-        id: null,
+        id: s.savedId ?? null,
         date: s.date,
         startTime,
         endTime,
@@ -334,12 +351,18 @@ export const napActions = {
     );
     if (res.errors) return X.toast(`Nap nicht gespeichert: ${Object.values(res.errors).join(" ")}`, true);
     await persistLogs();
+    if (!close) {
+      const now = napSession();
+      if (now && now.startedAt === s.startedAt) setSession({ ...now, savedId: res.row.id });
+      X.toast("Nap gespeichert.");
+      return X.rerender();
+    }
     setSession(null);
     X.S.napTile = { minutes: null, before: null, strap: null, feel: null };
     X.toast("Nap gespeichert.");
     X.rerender();
-  },
-};
+  }
+}
 
 /**
  * Schlafträgheit (1.359.0, wie PC `useNapInertia`): Nap endete vor weniger als 30 min → { endTime, left }

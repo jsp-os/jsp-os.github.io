@@ -11,6 +11,7 @@ import * as W from "./wearabledata.js";
 import { wearableOf } from "./heart.js";
 import { buildDb, today } from "./diary.js";
 import { allergyState } from "./allergydata.js";
+import { autoAttrs, autoSaveHtml } from "./autosave.js";
 
 let X = null;
 
@@ -72,7 +73,8 @@ function editorHtml(ed) {
   const tests = lifetimeTests();
   const months = [["0", "nach Sorte"], ...A.MONTHS.map((m, i) => [String(i + 1), m])];
   const season = d.item ? A.POLLEN_SEASON[d.item] : null;
-  return `<section class="card allergy-editor">
+  const mode = ed.isNew ? "new" : "edit";
+  return `<section class="card allergy-editor" ${autoAttrs("al", mode)}>
     <h3>${esc(ed.isNew ? "Neue Allergie" : `${A.entryLabel(d)} bearbeiten`)}</h3>
     <div class="allergy-form">
       <label class="field"><span class="muted small">Auslöser</span><select id="al-trigger" data-al="trigger">${groups}</select></label>
@@ -98,7 +100,8 @@ function editorHtml(ed) {
       <label class="field allergy-form__wide"><span class="muted small">Befund</span><textarea id="al-finding" data-al="finding" rows="3" placeholder="Befundtext oder wo der Befund liegt">${esc(d.finding)}</textarea></label>
     </div>
     <p class="muted small">Gültig bis: Erinnerung in den To-dos ab 30 Tage vor Ablauf. Hypo-Termin: nächster Termin der Hyposensibilisierung, erscheint am Vortag und am Tag in den To-dos.${def.note ? ` ${esc(def.note)}` : ""}</p>
-    <div class="row-actions"><button class="btn primary" data-act="al-save">Speichern</button><button class="btn" data-act="al-cancel">Abbrechen</button>${ed.isNew ? "" : `<button class="btn danger" data-act="al-del">Löschen</button>`}</div>
+    ${autoSaveHtml("al-save", { mode })}
+    <div class="row-actions"><button class="btn" data-act="al-cancel">${ed.isNew ? "Abbrechen" : "Fertig"}</button>${ed.isNew ? "" : `<button class="btn danger" data-act="al-del">Löschen</button>`}</div>
   </section>`;
 }
 
@@ -212,10 +215,15 @@ export const allergyActions = {
     const ed = X.S.allergyEdit;
     if (!ed) return;
     const errors = AP().allergyEntryErrors(ed.draft);
+    // Sofort speichern (1.359.3, wie PC 1.0.427): neuer Eintrag still, bis er vollständig ist
+    if (Object.keys(errors).length && X.S.autosaving && ed.isNew) return;
     ed.errors = errors;
     if (Object.keys(errors).length) return X.rerender();
-    X.S.allergyEdit = null;
-    writeAllergies(AP().upsertAllergy(allergyState(), ed.draft), `„${AP().entryLabel(ed.draft)}“ gespeichert.`);
+    if (X.S.autosaving) {
+      ed.isNew = false;
+      ed.errors = {};
+    } else X.S.allergyEdit = null;
+    return writeAllergies(AP().upsertAllergy(allergyState(), ed.draft), `„${AP().entryLabel(ed.draft)}“ gespeichert.`);
   },
   "al-del": (el) => {
     const ed = X.S.allergyEdit;
