@@ -4527,3 +4527,7 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Nutrition: „Meal teilen“ neben „Split Meal“ (Datei über das Teilen-Menü oder Text) und „Geteilte Mahlzeit öffnen“ beim Freitext (in die Mahlzeit übernehmen oder als Gericht speichern). Code: `mealplate.js` und `recipeshare.js` (`buildMealShare`, `ensureFoods`).
 - Alltagsbewegung: Hinweis, wenn die Sitzstunden mit Bewegung länger sind als die wache Zeit.
 - Gemessene Erholung zeigt den Polar-Normalbereich und pNN50. Der Brustgurt zeigt pNN50. `wearabledata.js` wurde neu gebündelt.
+
+## Version 1.358.1 (18.12.2026): „Meal teilen“ linksbündig (wie PC 1.0.422)
+
+- Die Knöpfe im Fenster „Meal teilen“ sind jetzt linksbündig und gleich breit.

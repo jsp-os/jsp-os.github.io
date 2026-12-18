@@ -5842,7 +5842,7 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .plt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .plt-pair .plt-dish-open { min-width: 0; margin: 0; }
 .qm-buttons { display: grid; gap: 8px; }
-.meal-share__choice { display: grid; gap: 2px; text-align: left; justify-items: start; min-height: 56px; margin-bottom: 8px; }
+.meal-share__choice { display: grid; gap: 2px; text-align: left; justify-items: start; justify-content: stretch; align-content: center; width: 100%; min-height: 56px; margin-bottom: 8px; padding: 8px 14px; }
 .meal-share__choice small { color: var(--muted); font-weight: 400; font-size: .8rem; }
 .meal-share__rows { display: grid; gap: 4px; margin: 10px 0; padding: 0; list-style: none; }
 .meal-share__rows li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); }
