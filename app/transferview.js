@@ -1,6 +1,7 @@
 // Jumyō Stark Prinzip Mobil – Import/Export: Übersicht, Senden an den PC, offene Einträge, Dateien bauen (aus app.js, 1.74.0).
 import { activityImportHtml } from "./watchparity.js";
 import { polarExportHtml, wearableImportHtml } from "./wearableui.js";
+import { polarPullButton, polarRelayHtml, polarRelayReady, polarRelayStatus } from "./polarrelay.js";
 import * as C from "./core.js";
 import * as PR from "./paritydata.js";
 import * as store from "./store.js";
@@ -143,6 +144,8 @@ export function viewTransfer() {
   }
   const more = [
     { id: "wearable", label: "Uhr, Ring oder Waage", status: "Apple Health, Garmin, Oura, Withings …", action: openBtn("wearable", "Datei wählen"), body: wearableImportHtml() },
+    // Polar direkt abrufen über den eigenen Vermittler (1.355.0, wie „Abrufen“ am PC)
+    { id: "polar", label: "Polar", status: polarRelayStatus(), action: polarRelayReady() ? polarPullButton("btn xrow__action") : openBtn("polar", "Einrichten"), body: polarRelayHtml(), forceOpen: Boolean(S.polarRelay?.busy || S.polarRelay?.done) },
     { id: "polarzip", label: "Polar-Datenexport", status: "ZIP aus account.polar.com", action: openBtn("polarzip", "ZIP wählen"), body: polarExportHtml() },
     { id: "activity", label: "Aktivitäten (FIT/TCX)", status: "Trainings aus Dateien", action: openBtn("activity", "Datei wählen"), body: activityImportHtml() },
     {

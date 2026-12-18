@@ -151,7 +151,7 @@ export function viewPlans() {
 export function viewHelp() {
   return `${header("Hilfe", { back: S.catalog ? "home" : "setup" })}<main class="wrap">
     <section class="card"><h3>Wo sind meine Daten?</h3>
-      <p class="small">Nur auf diesem Gerät, im Speicher des Browsers. Es gibt kein Konto und keinen Server. Die App selbst wird einmal von jsp-os.github.io geladen und läuft danach auch offline. Erstelle regelmäßig unter Import/Export eine <b>Datensicherung</b> und lege sie z. B. in iCloud Drive ab – die Overview erinnert dich daran.</p></section>
+      <p class="small">Nur auf diesem Gerät, im Speicher des Browsers. Es gibt kein Konto und keinen Server (einzige Ausnahme, nur wenn du ihn einrichtest: dein eigener Polar-Vermittler, siehe unten). Die App selbst wird einmal von jsp-os.github.io geladen und läuft danach auch offline. Erstelle regelmäßig unter Import/Export eine <b>Datensicherung</b> und lege sie z. B. in iCloud Drive ab – die Overview erinnert dich daran.</p></section>
     <section class="card"><h3>iPhone: unbedingt zum Home-Bildschirm</h3>
       <p class="small">In Safari auf „Teilen“ → „Zum Home-Bildschirm“ tippen und JSP OS danach immer über das Symbol öffnen. Sonst darf Safari die gespeicherten Daten nach längerer Pause löschen.</p></section>
     <section class="card"><h3>Ablauf</h3>
@@ -165,6 +165,15 @@ export function viewHelp() {
         <li>PC → Handy: am PC „Für die Handy-App exportieren“, hier unter Import/Export laden.</li>
         <li>Handy → PC: „An den PC senden“, am PC mit „Abgleichen (zweites Gerät)“ importieren. Es gilt der letzte Stand: Was du am Handy änderst oder löschst, ändert bzw. löscht der PC beim Abgleich.</li>
       </ol></section>
+    <section class="card" id="help-polar"><h3>Polar am Handy (optional)</h3>
+      <p class="small">Polar lässt Abrufe aus einer Browser-App nicht zu. Damit „Abrufen“ auch am Handy geht, richtest du einmal einen kleinen eigenen Dienst bei Cloudflare ein (kostenloser Tarif). Er hält deinen Polar-Zugang und reicht die Daten nur durch, gespeichert werden sie dort nicht.</p>
+      <ol class="steps small">
+        <li>Unter admin.polaraccesslink.com einen zweiten Client „JSP OS Handy“ anlegen (der Client des PCs bleibt unverändert).</li>
+        <li>Bei Cloudflare einen Worker anlegen, den Programmtext des Vermittlers einfügen, einen KV-Speicher „POLAR_KV“ verbinden und Client-ID, Secret und App-Adresse eintragen.</li>
+        <li>Die Adresse des Workers + „/callback“ als Rückleitungsadresse des neuen Polar-Clients eintragen.</li>
+        <li>Hier unter Import/Export → Polar die Adresse des Workers speichern, „Mit Polar verbinden“ tippen, bei Polar anmelden und zurück in die App wechseln.</li>
+      </ol>
+      <p class="small">Danach holst du die Daten mit „Abrufen“ unter Import/Export oder unter Training. Die ausführliche Anleitung mit allen Feldern steht in docs/POLAR-VERMITTLER.md.</p></section>
     <section class="card"><h3>Gut zu wissen</h3>
       <p class="small">Mit der Desktop-App: Neue Pläne oder Maschinen vom PC kommen erst mit einer neuen Exportdatei aufs Handy. Was du am Handy erfasst hast, bleibt beim Laden neuer Daten erhalten.</p>
       <p class="small">Jumyō Stark Prinzip Mobil ${C.MOBILE_VERSION} · ein Non-Profit-Projekt</p></section>

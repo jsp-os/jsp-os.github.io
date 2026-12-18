@@ -5809,3 +5809,8 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .vital-sum { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; color: var(--muted); }
 .vital-ref { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .vital-ref p { margin: 0 0 2px; }
+
+/* Polar abrufen unter Training (1.355.0) */
+.polar-pull { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.polar-pull > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.polar-pull .btn { flex: none; }

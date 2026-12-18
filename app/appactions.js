@@ -16,6 +16,7 @@ import { activityImportActions, watchParityActions } from "./watchparity.js";
 import { applyPendingWatch, watchLinkActions, watchLinkedTo } from "./watchlink.js";
 import { cardioLiveActions, endLive } from "./cardiolive.js";
 import { polarExportActions, wearableActions } from "./wearableui.js";
+import { polarRelayActions } from "./polarrelay.js";
 import { cockpitActions } from "./recoverycockpit.js";
 import { setupActions } from "./setupparity.js";
 import * as store from "./store.js";
@@ -81,6 +82,7 @@ export const actions = {
   ...alcoholActions,
   ...wearableActions,
   ...polarExportActions,
+  ...polarRelayActions,
   ...cockpitActions,
   ...foodActions,
   ...recipeActions,

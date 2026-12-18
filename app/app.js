@@ -106,6 +106,7 @@ import "./mapzoom.js";
 import { initChartFull } from "./chartfull.js";
 import { applyAutoTimes } from "./cardiofields.js";
 import { setBodyMapMode } from "./cardiomap.js";
+import { polarRelayBoot } from "./polarrelay.js";
 
 // Maschinenbilder (1.67.0): Platzhalter <img data-mimg> nach jedem Zeichnen füllen
 new MutationObserver(() => MI.hydrate(app)).observe(app, { childList: true, subtree: true });
@@ -967,6 +968,8 @@ async function boot() {
     S.super = SD.superState(v.super);
     delete S.prefs.topOffset; // Einstellung aus 1.1.7 entfällt
     refreshCatalog();
+    // Polar-Vermittler (1.355.0): Zustand laden, laufende Kopplung abschließen
+    await polarRelayBoot(store);
   } catch (e) {
     app.innerHTML = `<p class="boot">Der Gerätespeicher ist nicht verfügbar (${esc(e.message)}). Im privaten Modus funktioniert Jumyō Stark Prinzip Mobil nicht.</p>`;
     return;

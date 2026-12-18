@@ -32,6 +32,7 @@ import { allSessions, bridgeFormHtml, sessionRowsHtml, sessionsOn } from "./recs
 import { dotHtml, openTabsOf } from "./openitems.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
 import { muscleRecoveryOptions } from "./recoverycockpit.js";
+import { polarTrainingHtml } from "./polarrelay.js";
 export { planPickerResults } from "./trainingplans.js";
 export { trainingActions, trainingChange, trainingInput } from "./trainingactions.js";
 
@@ -493,6 +494,7 @@ export function workoutsTab() {
   return `<section class="card card--training" id="workouts-title">
       <div class="card__head"><h3>Trainingseinheiten</h3></div>
       ${actions}
+      ${polarTrainingHtml()}
       ${weekOverviewHtml(summaries, statuses, cardio, D.recoverySessions.recoveryMobility(allSessions()))}
       ${banner}
       ${activeBanner}

@@ -4492,3 +4492,9 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - 21 Tage Challenge und 50 Tage Happy Life als Kacheln in den Longevity-Protokollen, Inhalt erst nach Klick.
 - Sleep → Auswerten → „Anteile der Phasen“: startet mit der letzten Nacht, Auswahl jeder Nacht oder Durchschnitt (`S.sleepPhase`).
 - Tagebuch: Mahlzeiten direkt über dem Wasserhaushalt (`cardpair.js`).
+
+## Version 1.355.0 (18.12.2026): Polar direkt abrufen (wie PC 1.0.417)
+
+- Import/Export → Polar: Adresse des eigenen Polar-Vermittlers (Cloudflare Worker), „Mit Polar verbinden“ (Kopplung über `/pair`), „Abrufen“, „Trennen“ (`polarrelay.js`, `polarrelaycore.js`, Speicher „polarRelay“, geht nicht an den PC).
+- „Abrufen“ auch unter Training → Einheiten; neue Trainings der Uhr werden wie beim Polar-Datenexport Einheiten.
+- Hilfe: Abschnitt „Polar am Handy (optional)“. Anleitung `docs/POLAR-VERMITTLER.md`.

@@ -1,10 +1,10 @@
 var __defProp = Object.defineProperty;
-var __defNormalProp = (obj2, key, value3) => key in obj2 ? __defProp(obj2, key, { enumerable: true, configurable: true, writable: true, value: value3 }) : obj2[key] = value3;
+var __defNormalProp = (obj3, key, value3) => key in obj3 ? __defProp(obj3, key, { enumerable: true, configurable: true, writable: true, value: value3 }) : obj3[key] = value3;
 var __export = (target, all) => {
   for (var name in all)
     __defProp(target, name, { get: all[name], enumerable: true });
 };
-var __publicField = (obj2, key, value3) => __defNormalProp(obj2, typeof key !== "symbol" ? key + "" : key, value3);
+var __publicField = (obj3, key, value3) => __defNormalProp(obj3, typeof key !== "symbol" ? key + "" : key, value3);
 
 // src/lib/format.ts
 var LOCALE = "de-DE";
@@ -296,9 +296,9 @@ var FormParser = class {
     this.fail(field2, message);
   }
   /** Optionale Kommazahl. */
-  decimal(field2, text3) {
-    if (text3.trim() === "") return null;
-    const value3 = parseDecimal(text3);
+  decimal(field2, text4) {
+    if (text4.trim() === "") return null;
+    const value3 = parseDecimal(text4);
     if (Number.isNaN(value3)) {
       this.fail(field2, "Bitte eine Zahl eingeben, z. B. 80 oder 80,5.");
       return null;
@@ -306,29 +306,29 @@ var FormParser = class {
     return value3;
   }
   /** Pflicht-Kommazahl. */
-  requiredDecimal(field2, text3, label) {
-    if (text3.trim() === "") {
+  requiredDecimal(field2, text4, label) {
+    if (text4.trim() === "") {
       this.fail(field2, `Bitte ${label} eingeben.`);
       return 0;
     }
-    return this.decimal(field2, text3) ?? 0;
+    return this.decimal(field2, text4) ?? 0;
   }
   /** Optionale ganze Zahl. */
-  integer(field2, text3) {
-    if (text3.trim() === "") return null;
-    const value3 = parseInteger(text3);
+  integer(field2, text4) {
+    if (text4.trim() === "") return null;
+    const value3 = parseInteger(text4);
     if (Number.isNaN(value3)) {
       this.fail(field2, "Bitte eine ganze Zahl eingeben.");
       return null;
     }
     return value3;
   }
-  requiredInteger(field2, text3, label) {
-    if (text3.trim() === "") {
+  requiredInteger(field2, text4, label) {
+    if (text4.trim() === "") {
       this.fail(field2, `Bitte ${label} eingeben.`);
       return 0;
     }
-    return this.integer(field2, text3) ?? 0;
+    return this.integer(field2, text4) ?? 0;
   }
   /** Pflichtauswahl (z. B. Übung, Lebensmittel). */
   required(field2, value3, message) {
@@ -336,13 +336,13 @@ var FormParser = class {
     return value3;
   }
   /** Dauer in Minuten (Kommazahl) → Sekunden. */
-  minutesToSeconds(field2, text3) {
-    const minutes5 = this.decimal(field2, text3);
+  minutesToSeconds(field2, text4) {
+    const minutes5 = this.decimal(field2, text4);
     return minutes5 === null ? null : Math.round(minutes5 * 60);
   }
   /** Strecke in km (Kommazahl) → Meter. */
-  kmToMeters(field2, text3) {
-    const km = this.decimal(field2, text3);
+  kmToMeters(field2, text4) {
+    const km = this.decimal(field2, text4);
     return km === null ? null : Math.round(km * 1e3 * 10) / 10;
   }
 };
@@ -1035,12 +1035,12 @@ function foodDrinkLine(drink2) {
 }
 function waterSummary(day2) {
   const n3 = day2.glasses.length;
-  let text3 = `${n3} ${n3 === 1 ? "Glas" : "Gl\xE4ser"}`;
+  let text4 = `${n3} ${n3 === 1 ? "Glas" : "Gl\xE4ser"}`;
   const ml = drinksMl(day2);
-  if (ml > 0) text3 += ` + ${ml} ml aus Koffein-Getr\xE4nken`;
+  if (ml > 0) text4 += ` + ${ml} ml aus Koffein-Getr\xE4nken`;
   const food = foodDrinksMl(day2);
-  if (food > 0) text3 += ` + ${food} ml aus Getr\xE4nken unter Nutrition`;
-  return text3;
+  if (food > 0) text4 += ` + ${food} ml aus Getr\xE4nken unter Nutrition`;
+  return text4;
 }
 var WATER_FOOD_KEY = "ui.water_food_in_goal";
 function parseWaterFoodInGoal(raw) {
@@ -1674,8 +1674,8 @@ function fastToDraft(entry3) {
 function fastDraftToInput(d) {
   const p = new FormParser();
   const values = {};
-  for (const [key, text3] of Object.entries(d.values)) {
-    const v = p.decimal(`values.${key}`, text3);
+  for (const [key, text4] of Object.entries(d.values)) {
+    const v = p.decimal(`values.${key}`, text4);
     if (v !== null) values[key] = v;
   }
   if (p.ok && Object.keys(values).length === 0) {
@@ -1703,8 +1703,8 @@ function groupedValues(catalog, entry3) {
     items: catalog.nutrients.filter((n3) => n3.group === g2.key && entry3.values[n3.key] !== void 0).map((def) => ({ def, value: entry3.values[def.key] }))
   })).filter((g2) => g2.items.length > 0);
 }
-function normalizeSearch(text3) {
-  return text3.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss").replace(/[-–/()]/g, " ").replace(/\s+/g, " ").trim();
+function normalizeSearch(text4) {
+  return text4.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss").replace(/[-–/()]/g, " ").replace(/\s+/g, " ").trim();
 }
 function microValues(catalog, sources2) {
   const macros = new Set(
@@ -2096,10 +2096,10 @@ function parseWorkoutTargets(raw) {
     return out;
   }
   if (!data || typeof data !== "object") return out;
-  const obj2 = data;
-  if (obj2.mode === "perKg" || obj2.mode === "fixed") out.mode = obj2.mode;
+  const obj3 = data;
+  if (obj3.mode === "perKg" || obj3.mode === "fixed") out.mode = obj3.mode;
   for (const k of TARGET_KEYS) {
-    const v = obj2[k];
+    const v = obj3[k];
     const lim = WORKOUT_TARGET_LIMITS[k];
     if (typeof v === "number" && Number.isFinite(v) && v >= lim.min && v <= lim.max) out[k] = v;
   }
@@ -2118,9 +2118,9 @@ function validateWorkoutTargets(draft) {
   const value3 = { ...DEFAULT_WORKOUT_TARGETS, mode: draft.mode };
   for (const k of TARGET_KEYS) {
     const lim = WORKOUT_TARGET_LIMITS[k];
-    const text3 = draft[k].trim().replace(",", ".");
-    const n3 = Number(text3);
-    if (text3 === "" || !Number.isFinite(n3)) {
+    const text4 = draft[k].trim().replace(",", ".");
+    const n3 = Number(text4);
+    if (text4 === "" || !Number.isFinite(n3)) {
       errors[k] = "Bitte eine Zahl eingeben.";
       continue;
     }
@@ -2198,8 +2198,8 @@ function postFuel(bar, entries, r2 = DEFAULT_RESOLVED) {
   let proteinG = 0;
   for (const e of entries) {
     const after = e.minute - bar.to;
-    const inWindow = after >= 0 && after <= r2.windowMin || e.role === "post" && after >= -15;
-    if (!inWindow || !eats(e)) continue;
+    const inWindow2 = after >= 0 && after <= r2.windowMin || e.role === "post" && after >= -15;
+    if (!inWindow2 || !eats(e)) continue;
     meals += 1;
     carbsG += e.carbsG;
     proteinG += e.proteinG;
@@ -2570,11 +2570,11 @@ var KEYS = Object.keys(TIMING_DEFAULTS);
 function parseTimingRaw(json2) {
   if (!json2) return {};
   try {
-    const obj2 = JSON.parse(json2);
-    if (!obj2 || typeof obj2 !== "object") return {};
+    const obj3 = JSON.parse(json2);
+    if (!obj3 || typeof obj3 !== "object") return {};
     const out = {};
     for (const k of KEYS) {
-      const v = obj2[k];
+      const v = obj3[k];
       if (typeof v === "number" && Number.isFinite(v)) {
         const [min2, max] = TIMING_RANGE[k];
         if (v >= min2 && v <= max) out[k] = Math.round(v);
@@ -2633,9 +2633,9 @@ function partsToJson(p) {
   return p ? JSON.stringify({ k: p.k, r: p.r, w: p.w }) : null;
 }
 var num2 = (s) => Number(s.trim().replace(",", "."));
-function splitPlus(text3) {
-  if (!text3.includes("+")) return null;
-  const items = text3.split("+").map((x) => x.trim());
+function splitPlus(text4) {
+  if (!text4.includes("+")) return null;
+  const items = text4.split("+").map((x) => x.trim());
   if (items.length < 2 || items.length > 8 || items[0] === "") return null;
   const values = items.map((x) => x === "" ? 0 : num2(x));
   return values.every((v) => Number.isFinite(v) && v >= 0) ? values : null;
@@ -3057,11 +3057,11 @@ function describeSet(set) {
     parts2.push(`${formatNumber(set.powerW, 0)} W`);
   if (set.hrAvg !== null && set.hrAvg !== void 0) parts2.push(`\xD8 Puls ${set.hrAvg}`);
   const profiles = describeProfiles(set);
-  let text3 = parts2.join(" \xB7 ");
-  if (profiles) text3 = text3 ? `${text3} (${profiles})` : profiles;
-  if (set.isUnilateral === true) text3 = `${text3} \xB7 unilateral`;
-  if (set.isFailure === true) text3 = `${text3} \xB7 Fail`;
-  return set.isWarmup ? `Aufw. ${text3}` : text3;
+  let text4 = parts2.join(" \xB7 ");
+  if (profiles) text4 = text4 ? `${text4} (${profiles})` : profiles;
+  if (set.isUnilateral === true) text4 = `${text4} \xB7 unilateral`;
+  if (set.isFailure === true) text4 = `${text4} \xB7 Fail`;
+  return set.isWarmup ? `Aufw. ${text4}` : text4;
 }
 function describeSets(sets2) {
   return sets2.map(describeSet).join("  |  ");
@@ -3385,8 +3385,8 @@ var HYROX_DIVISIONS = [
 function divisionSex(value3) {
   return HYROX_DIVISIONS.find((d) => d.value === value3)?.sex === "men" ? "men" : "women";
 }
-function parseFinishTime(text3) {
-  const t = text3.trim();
+function parseFinishTime(text4) {
+  const t = text4.trim();
   if (t === "") return null;
   const parts2 = t.split(":");
   if (parts2.length < 2 || parts2.length > 3 || parts2.some((p) => !/^\d{1,2}$/.test(p))) return NaN;
@@ -3500,8 +3500,8 @@ function formatDuration2(seconds2) {
   const rest = String(s % 60).padStart(2, "0");
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${rest}` : `${m}:${rest}`;
 }
-function parseDuration(text3) {
-  const t = text3.trim();
+function parseDuration(text4) {
+  const t = text4.trim();
   if (t === "") return null;
   if (t.includes(":")) {
     const parts2 = t.split(":");
@@ -3585,9 +3585,9 @@ var MACHINE_KIND_WORDS = [
   ["run", ["laufband", "treadmill", "skillmill", "lauf", "run"]]
 ];
 function machineCardioKind(m) {
-  const text3 = ` ${[...m.features ?? [], m.displayName ?? "", m.name].join(" ").toLowerCase()}`;
+  const text4 = ` ${[...m.features ?? [], m.displayName ?? "", m.name].join(" ").toLowerCase()}`;
   for (const [kind, words3] of MACHINE_KIND_WORDS) {
-    if (words3.some((w) => text3.includes(w))) return kind;
+    if (words3.some((w) => text4.includes(w))) return kind;
   }
   return "other";
 }
@@ -3924,8 +3924,8 @@ function parseProfile(p, f, rp) {
   }
   return weights;
 }
-function parseDurationField(p, field2, text3) {
-  const seconds2 = parseDuration(text3);
+function parseDurationField(p, field2, text4) {
+  const seconds2 = parseDuration(text4);
   if (seconds2 !== null && Number.isNaN(seconds2)) {
     p.error(field2, "Bitte Minuten (z. B. 32,5) oder m:ss bzw. h:mm:ss (z. B. 32:30) eingeben.");
     return null;
@@ -3949,8 +3949,8 @@ function parseCardio(p, f, c) {
     cadenceMax: lim("cadenceMax", p.integer(f("cadenceMax"), c.cadenceMax))
   };
 }
-function parseSetWeight(p, field2, text3) {
-  const value3 = p.decimal(field2, text3);
+function parseSetWeight(p, field2, text4) {
+  const value3 = p.decimal(field2, text4);
   return enforceRange(value3, SET_LIMITS.weightKg, (m) => p.error(field2, m));
 }
 var noDefaults = () => [];
@@ -4129,9 +4129,9 @@ function adoptIds(current2, sent, saved) {
 }
 var LIGHT_FACTOR = 0.8;
 function lighterDraft(draft, factor = LIGHT_FACTOR) {
-  const lighter = (text3) => {
-    const v = Number(text3.trim().replace(",", "."));
-    if (text3.trim() === "" || !Number.isFinite(v) || v <= 0) return text3;
+  const lighter = (text4) => {
+    const v = Number(text4.trim().replace(",", "."));
+    if (text4.trim() === "" || !Number.isFinite(v) || v <= 0) return text4;
     const w = Math.round(v * factor * 2) / 2;
     return Number.isInteger(w) ? String(w) : String(w).replace(".", ",");
   };
@@ -4344,8 +4344,8 @@ var SEX_OPTIONS = [
   { value: "female", label: "Weiblich" }
 ];
 var ISO_DATE2 = /^(\d{4})-(\d{2})-(\d{2})$/;
-function isRealDate(text3) {
-  const m = ISO_DATE2.exec(text3);
+function isRealDate(text4) {
+  const m = ISO_DATE2.exec(text4);
   if (!m) return false;
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
   const date = new Date(Date.UTC(y, mo - 1, d));
@@ -4855,8 +4855,8 @@ function exportReminderState(r2, today) {
   const daysSince2 = r2.lastExportAt ? Math.max(0, Math.round(dayNumber(today) - dayNumber(r2.lastExportAt))) : null;
   const old = daysSince2 === null || daysSince2 >= EXPORT_REMINDER_DAYS;
   const snoozed = r2.snoozedUntil !== null && today <= r2.snoozedUntil;
-  const text3 = daysSince2 === null ? "Du hast deine Daten noch nie exportiert." : daysSince2 === 0 ? "Letzter Export: heute." : `Letzter Export vor ${daysSince2} ${daysSince2 === 1 ? "Tag" : "Tagen"}.`;
-  return { due: old && !snoozed, daysSince: daysSince2, text: text3 };
+  const text4 = daysSince2 === null ? "Du hast deine Daten noch nie exportiert." : daysSince2 === 0 ? "Letzter Export: heute." : `Letzter Export vor ${daysSince2} ${daysSince2 === 1 ? "Tag" : "Tagen"}.`;
+  return { due: old && !snoozed, daysSince: daysSince2, text: text4 };
 }
 
 // src/domain/muscleMap.ts
@@ -14372,8 +14372,8 @@ var MACHINE_DEFAULT_WIDTH = /* @__PURE__ */ new Map([
   ["technogym-mn1p", "wide"],
   ["technogym-c94600-anvk", "wide"]
 ]);
-function gripWidthChoice(text3) {
-  const t = (text3 ?? "").trim().toLowerCase();
+function gripWidthChoice(text4) {
+  const t = (text4 ?? "").trim().toLowerCase();
   if (t === "eng") return "narrow";
   if (t === "weit" || t === "breit") return "wide";
   return null;
@@ -14671,9 +14671,9 @@ var LEGACY_MUSCLES = {
   forearms: FOREARMS
 };
 var SECONDARY_FACTOR = 0.5;
-function splitMuscleText(text3) {
-  if (!text3) return [];
-  return text3.split(/[,;/+]|\s+und\s+/i).map((t) => t.trim()).filter((t) => t.length > 0);
+function splitMuscleText(text4) {
+  if (!text4) return [];
+  return text4.split(/[,;/+]|\s+und\s+/i).map((t) => t.trim()).filter((t) => t.length > 0);
 }
 function muscleIdsForTerm(term) {
   return TERMS[term.trim().toLowerCase()] ?? null;
@@ -14732,13 +14732,13 @@ function focusFromInputs(inputs) {
   const entries = [];
   const errors = {};
   for (const m of MUSCLE_IDS) {
-    const text3 = (inputs[m] ?? "").trim();
-    if (text3 === "") continue;
-    if (!/^\d{1,3}$/.test(text3) || Number(text3) > 100) {
+    const text4 = (inputs[m] ?? "").trim();
+    if (text4 === "") continue;
+    if (!/^\d{1,3}$/.test(text4) || Number(text4) > 100) {
       errors[m] = "Ganze Zahl von 0 bis 100";
       continue;
     }
-    const percent = Number(text3);
+    const percent = Number(text4);
     if (percent > 0) entries.push({ muscle: m, percent });
   }
   return Object.keys(errors).length > 0 ? { ok: false, errors } : { ok: true, entries };
@@ -15345,8 +15345,8 @@ function hyphenateWord(word) {
   }
   return out + word.slice(from);
 }
-function softHyphenate(text3) {
-  return text3.replace(/[A-Za-zÄÖÜäöüß]+/g, hyphenateWord);
+function softHyphenate(text4) {
+  return text4.replace(/[A-Za-zÄÖÜäöüß]+/g, hyphenateWord);
 }
 
 // src/domain/methods.ts
@@ -16464,8 +16464,8 @@ function coverageSummary(items) {
   const ok = items.filter((i) => i.ok).length;
   const missing = items.filter((i) => !i.ok).map((i) => i.label);
   const more = missing.length > 3 ? ` und ${missing.length - 3} weitere` : "";
-  const text3 = missing.length === 0 ? `alle ${items.length} Bereiche reichen f\xFCr die Auswertungen` : `${ok} von ${items.length} Bereichen reichen \xB7 noch zu wenig: ${missing.slice(0, 3).join(", ")}${more}`;
-  return { ok, total: items.length, missing, text: text3 };
+  const text4 = missing.length === 0 ? `alle ${items.length} Bereiche reichen f\xFCr die Auswertungen` : `${ok} von ${items.length} Bereichen reichen \xB7 noch zu wenig: ${missing.slice(0, 3).join(", ")}${more}`;
+  return { ok, total: items.length, missing, text: text4 };
 }
 
 // src/domain/insightsDaily.ts
@@ -17080,8 +17080,8 @@ function phaseShares(values) {
 function totalSleepWithNaps(nightMin, napMinutes) {
   return (nightMin ?? 0) + napMinutes.reduce((a2, b) => a2 + b, 0);
 }
-function parseDurationInput(text3) {
-  const t = text3.trim().toLowerCase();
+function parseDurationInput(text4) {
+  const t = text4.trim().toLowerCase();
   if (t === "") return null;
   if (/^\d+$/.test(t)) return Number(t);
   const colon = /^(\d+):([0-5]\d)$/.exec(t);
@@ -17456,10 +17456,10 @@ function describeCardioEnergy(c) {
   const pace = cardioPace(c.kind, c.durationSeconds, c.distanceM);
   if (pace) parts2.push(pace);
   parts2.push(c.methods.map(cardioMethodLabel).join(" bzw. "));
-  let text3 = `${parts2.join(" \xB7 ")}: ${formatNumber(c.kcal, 0)} kcal`;
+  let text4 = `${parts2.join(" \xB7 ")}: ${formatNumber(c.kcal, 0)} kcal`;
   const device = deviceKcalText(c.deviceKcal, c.deviceKcalNet ?? null);
-  if (device) text3 += ` (Ger\xE4t: ${device})`;
-  return text3;
+  if (device) text4 += ` (Ger\xE4t: ${device})`;
+  return text4;
 }
 function deviceKcalText(gross, net) {
   const parts2 = [];
@@ -17755,12 +17755,12 @@ function parseWeekGoals(raw) {
 }
 function weekGoalsFromInput(input) {
   const errors = {};
-  const read = (key, max, text3) => {
+  const read = (key, max, text4) => {
     const t = (input[key] ?? "").trim();
     if (t === "") return null;
     const n3 = Number(t);
     if (!/^\d+$/.test(t) || n3 < 1 || n3 > max) {
-      errors[key] = `Bitte eine ganze Zahl von 1 bis ${max} ${text3} angeben.`;
+      errors[key] = `Bitte eine ganze Zahl von 1 bis ${max} ${text4} angeben.`;
       return null;
     }
     return n3;
@@ -18104,7 +18104,7 @@ function sleepRegularity(sleep2, today, days3 = 14) {
   const wakeSd = sd(wakes);
   const worst = Math.max(bedSd, wakeSd);
   const level = worst <= 30 ? "good" : worst <= 60 ? "caution" : "low";
-  const text3 = level === "good" ? "Regelm\xE4\xDFig \u2013 dein Schlafrhythmus ist stabil." : level === "caution" ? "Mittel \u2013 die Zeiten schwanken sp\xFCrbar." : "Unregelm\xE4\xDFig \u2013 feste Zeiten (auch am Wochenende) helfen oft mehr als l\xE4ngerer Schlaf.";
+  const text4 = level === "good" ? "Regelm\xE4\xDFig \u2013 dein Schlafrhythmus ist stabil." : level === "caution" ? "Mittel \u2013 die Zeiten schwanken sp\xFCrbar." : "Unregelm\xE4\xDFig \u2013 feste Zeiten (auch am Wochenende) helfen oft mehr als l\xE4ngerer Schlaf.";
   return {
     nights: beds.length,
     bedMean: formatClock3(mean3(beds)),
@@ -18112,7 +18112,7 @@ function sleepRegularity(sleep2, today, days3 = 14) {
     bedSd,
     wakeSd,
     level,
-    text: text3
+    text: text4
   };
 }
 function metricChange(measurements, metricId, today, days3 = 30) {
@@ -18277,15 +18277,15 @@ function minuteOf2(clock9) {
 }
 function nightSeries(json2) {
   if (!json2) return [];
-  let obj2;
+  let obj3;
   try {
-    obj2 = JSON.parse(json2);
+    obj3 = JSON.parse(json2);
   } catch {
     return [];
   }
-  if (!obj2 || typeof obj2 !== "object") return [];
+  if (!obj3 || typeof obj3 !== "object") return [];
   const out = [];
-  for (const [k, v] of Object.entries(obj2)) {
+  for (const [k, v] of Object.entries(obj3)) {
     const minute = minuteOf2(k);
     if (minute === null || typeof v !== "number" || !Number.isFinite(v)) continue;
     out.push({ minute, value: v });
@@ -19242,8 +19242,8 @@ function metGroups() {
   for (const a2 of MET_ACTIVITIES) if (!seen.includes(a2.group)) seen.push(a2.group);
   return seen;
 }
-function normalizeActivity(text3) {
-  return text3.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim();
+function normalizeActivity(text4) {
+  return text4.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim();
 }
 var wordsOf = (t) => normalizeActivity(t).split(" ").filter(Boolean);
 function score(query, candidate) {
@@ -19261,8 +19261,8 @@ function score(query, candidate) {
   if (hits.length > 0) return 20 + hits.length;
   return 0;
 }
-function matchActivity(text3) {
-  const label = text3.trim();
+function matchActivity(text4) {
+  const label = text4.trim();
   const fallback = { label, met: DEFAULT_MET, steps: false, estimated: true };
   if (!label) return fallback;
   let best = null;
@@ -19399,8 +19399,8 @@ function emptyActivityDraft() {
   };
 }
 var DAY_MIN2 = 1440;
-function clockMinute2(text3) {
-  const m = /^\s*(\d{1,2}):(\d{2})\s*$/.exec(text3);
+function clockMinute2(text4) {
+  const m = /^\s*(\d{1,2}):(\d{2})\s*$/.exec(text4);
   if (!m) return null;
   const h = Number(m[1]);
   const min2 = Number(m[2]);
@@ -19410,9 +19410,9 @@ function minuteClock(minute) {
   const m = (Math.round(minute) % DAY_MIN2 + DAY_MIN2) % DAY_MIN2;
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
-var wholeMinutes = (text3) => {
-  const v = Number.parseInt(text3, 10);
-  return /^\s*\d+\s*$/.test(text3) && v >= 1 && v <= DAY_MIN2 ? v : null;
+var wholeMinutes = (text4) => {
+  const v = Number.parseInt(text4, 10);
+  return /^\s*\d+\s*$/.test(text4) && v >= 1 && v <= DAY_MIN2 ? v : null;
 };
 var span = (from, to) => to > from ? to - from : to + DAY_MIN2 - from;
 function withActivityStart(draft, start) {
@@ -20505,12 +20505,12 @@ function regionOfPart(part) {
 }
 var TERMS2 = /muskelkater|muskelschmerz\w*|\bschmerz\w*|\bziehen\b|zieht\b|verspann\w*|\bsteif\w*|\bdoms\b|\bsore\w*|\baching\b|\bmuscle ache\w*|courbature\w*|\bagujetas\b|\bindolenziment\w*|\bspierpijn\b|\bdor muscular\b|\bzerrung\w*|\bgezerrt\b/i;
 var NEGATION = /\b(?:kein|keine|keinen|ohne|nicht|no|not|without|pas de|sin|senza|geen)\s+$/i;
-function mentionsSoreness(text3) {
-  if (!text3) return false;
+function mentionsSoreness(text4) {
+  if (!text4) return false;
   const re = new RegExp(TERMS2.source, "gi");
   let m;
-  while (m = re.exec(text3)) {
-    const before = text3.slice(Math.max(0, m.index - 14), m.index);
+  while (m = re.exec(text4)) {
+    const before = text4.slice(Math.max(0, m.index - 14), m.index);
     if (!NEGATION.test(before)) return true;
   }
   return false;
@@ -21023,8 +21023,8 @@ var SUBSTANCES = [
     note: null
   }
 ];
-function normalizeName(text3) {
-  return text3.toLocaleLowerCase("de").replace(/[()[\]{}.,;:/\\_-]+/g, " ").replace(/\s+/g, " ").trim();
+function normalizeName(text4) {
+  return text4.toLocaleLowerCase("de").replace(/[()[\]{}.,;:/\\_-]+/g, " ").replace(/\s+/g, " ").trim();
 }
 var BY_NAME = /* @__PURE__ */ new Map();
 for (const s of SUBSTANCES) {
@@ -21297,8 +21297,8 @@ function formatRange2(range) {
   return "";
 }
 var NUMBER = String.raw`-?\d+(?:[.,]\d+)?`;
-function toNumber(text3) {
-  const t = text3.trim().replace(/\s+/g, "");
+function toNumber(text4) {
+  const t = text4.trim().replace(/\s+/g, "");
   if (!new RegExp(`^${NUMBER}$`).test(t)) {
     if (/^-?\d{1,3}(?:\.\d{3})+,\d+$/.test(t))
       return Number(t.replace(/\./g, "").replace(",", "."));
@@ -21307,15 +21307,15 @@ function toNumber(text3) {
   const n3 = Number(t.replace(",", "."));
   return Number.isFinite(n3) ? n3 : null;
 }
-function parseLabValue(text3) {
-  const t = text3.trim().replace(/≤/g, "<").replace(/≥/g, ">");
+function parseLabValue(text4) {
+  const t = text4.trim().replace(/≤/g, "<").replace(/≥/g, ">");
   const m = /^([<>])\s*=?\s*(.+)$/.exec(t);
   const comparator = m ? m[1] : null;
   const value3 = toNumber(m ? m[2] ?? "" : t);
   return value3 === null ? null : { value: value3, comparator };
 }
-function parseRange(text3) {
-  const t = text3.trim().replace(/[–—]/g, "-").replace(/≤|<=/g, "<").replace(/≥|>=/g, ">");
+function parseRange(text4) {
+  const t = text4.trim().replace(/[–—]/g, "-").replace(/≤|<=/g, "<").replace(/≥|>=/g, ">");
   if (t === "") return { low: null, high: null };
   const both = new RegExp(`^(${NUMBER})\\s*(?:-|bis)\\s*(${NUMBER})$`, "i").exec(t);
   if (both) {
@@ -21476,9 +21476,9 @@ function drawToDraft(draw) {
     }))
   };
 }
-var optNumber = (text3) => {
-  if (text3.trim() === "") return null;
-  const n3 = parseDecimal(text3);
+var optNumber = (text4) => {
+  if (text4.trim() === "") return null;
+  const n3 = parseDecimal(text4);
   return Number.isFinite(n3) ? n3 : "invalid";
 };
 function draftToInput2(draft) {
@@ -22497,9 +22497,9 @@ function hrtToDraft(e) {
     notes: e.notes ?? ""
   };
 }
-function optNumber2(text3) {
-  if (text3.trim() === "") return null;
-  const v = parseDecimal(text3);
+function optNumber2(text4) {
+  if (text4.trim() === "") return null;
+  const v = parseDecimal(text4);
   return Number.isFinite(v) ? v : null;
 }
 function computedAmount(d) {
@@ -22708,9 +22708,9 @@ function roundTo2(value3, decimals) {
   const f = 10 ** decimals;
   return Math.round(value3 * f) / f;
 }
-function positive(text3) {
-  if (text3.trim() === "") return null;
-  const v = parseDecimal(text3);
+function positive(text4) {
+  if (text4.trim() === "") return null;
+  const v = parseDecimal(text4);
   return Number.isFinite(v) && v > 0 ? v : null;
 }
 function totalConcentration(ingredients) {
@@ -22859,7 +22859,7 @@ var TEMPLATE = {
   ]
 };
 function templateItems(section) {
-  return TEMPLATE[section].map((text3, i) => ({ id: `${section}-v${i + 1}`, text: text3, done: false }));
+  return TEMPLATE[section].map((text4, i) => ({ id: `${section}-v${i + 1}`, text: text4, done: false }));
 }
 function defaultChecklist() {
   return {
@@ -22872,7 +22872,7 @@ function defaultChecklist() {
 }
 var TEMPLATE_TEXT = new Map(
   Object.keys(TEMPLATE).flatMap(
-    (section) => TEMPLATE[section].map((text3, i) => [`${section}-v${i + 1}`, text3])
+    (section) => TEMPLATE[section].map((text4, i) => [`${section}-v${i + 1}`, text4])
   )
 );
 function parseItems(value3) {
@@ -22881,9 +22881,9 @@ function parseItems(value3) {
   const seen = /* @__PURE__ */ new Set();
   for (const v of value3) {
     if (!v || typeof v !== "object") continue;
-    const { id: id6, text: text3, t, done, d } = v;
+    const { id: id6, text: text4, t, done, d } = v;
     if (typeof id6 !== "string" || !id6 || seen.has(id6)) continue;
-    const raw = typeof text3 === "string" ? text3 : typeof t === "string" ? t : TEMPLATE_TEXT.get(id6);
+    const raw = typeof text4 === "string" ? text4 : typeof t === "string" ? t : TEMPLATE_TEXT.get(id6);
     if (typeof raw !== "string") continue;
     const clean2 = raw.trim().slice(0, ITEM_MAX_LENGTH);
     if (!clean2) continue;
@@ -22902,9 +22902,9 @@ function parseChecklist(raw) {
     return base;
   }
   if (!data || typeof data !== "object") return base;
-  const obj2 = data;
+  const obj3 = data;
   for (const s of CHECKLIST_SECTIONS) {
-    const items = parseItems(obj2[s.id]);
+    const items = parseItems(obj3[s.id]);
     if (items) base[s.id] = items;
   }
   return base;
@@ -22925,13 +22925,13 @@ var update = (list4, section, items) => ({
   ...list4,
   [section]: items
 });
-function addItem(list4, section, text3, id6) {
-  const clean2 = text3.trim().slice(0, ITEM_MAX_LENGTH);
+function addItem(list4, section, text4, id6) {
+  const clean2 = text4.trim().slice(0, ITEM_MAX_LENGTH);
   if (!clean2 || list4[section].some((i) => i.id === id6)) return list4;
   return update(list4, section, [...list4[section], { id: id6, text: clean2, done: false }]);
 }
-function editItem(list4, section, id6, text3) {
-  const clean2 = text3.trim().slice(0, ITEM_MAX_LENGTH);
+function editItem(list4, section, id6, text4) {
+  const clean2 = text4.trim().slice(0, ITEM_MAX_LENGTH);
   if (!clean2) return list4;
   return update(
     list4,
@@ -23027,8 +23027,8 @@ function withHrtInterval(raw, hormone, days3) {
   else map[key] = days3;
   return JSON.stringify(map);
 }
-function parseIntervalInput(text3) {
-  const t = text3.trim();
+function parseIntervalInput(text4) {
+  const t = text4.trim();
   if (t === "") return { ok: true, days: null };
   if (!/^\d+$/.test(t)) return { ok: false, error: "Bitte ganze Tage angeben, z. B. 7." };
   const days3 = Number(t);
@@ -23241,8 +23241,8 @@ var SCALE_FIELDS = [
   },
   { key: "cellMass", label: "Zellmasse des K\xF6rpers", metricId: builtinMetricId(36) }
 ];
-function normalizeLabel(text3) {
-  return text3.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z]/g, "");
+function normalizeLabel(text4) {
+  return text4.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z]/g, "");
 }
 function editDistance(a2, b) {
   const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -23261,12 +23261,12 @@ function editDistance(a2, b) {
 var NORMALIZED = SCALE_FIELDS.map((f) => ({ field: f, norm: normalizeLabel(f.label) }));
 function fieldOfRow(row2) {
   if (/\d{2,}/.test(row2)) return null;
-  const text3 = normalizeLabel(row2);
-  if (text3.length < 3) return null;
+  const text4 = normalizeLabel(row2);
+  if (text4.length < 3) return null;
   let best = null;
   for (const { field: field2, norm: norm11 } of NORMALIZED) {
-    if (text3.length > norm11.length + 4) continue;
-    const score2 = 1 - editDistance(text3, norm11) / Math.max(text3.length, norm11.length);
+    if (text4.length > norm11.length + 4) continue;
+    const score2 = 1 - editDistance(text4, norm11) / Math.max(text4.length, norm11.length);
     if (!best || score2 > best.score) best = { field: field2, score: score2 };
   }
   return best && best.score >= 0.7 ? best.field : null;
@@ -23366,14 +23366,14 @@ var round2 = (v, decimals) => {
   const f = 10 ** decimals;
   return Math.round(v * f) / f;
 };
-function cutDecimals(text3, decimals) {
-  const m = /^(\d+)(?:[.,](\d+))?$/.exec(text3.trim());
-  if (!m) return Number(text3.replace(",", "."));
+function cutDecimals(text4, decimals) {
+  const m = /^(\d+)(?:[.,](\d+))?$/.exec(text4.trim());
+  if (!m) return Number(text4.replace(",", "."));
   const frac = (m[2] ?? "").slice(0, decimals);
   return Number(frac ? `${m[1]}.${frac}` : m[1]);
 }
-function nearReading(text3, previous, withDecimal) {
-  const digits = text3.replace(/\D/g, "");
+function nearReading(text4, previous, withDecimal) {
+  const digits = text4.replace(/\D/g, "");
   let best = null;
   for (let i = 0; i < digits.length; i++) {
     for (let j = i + 1; j <= digits.length; j++) {
@@ -23486,7 +23486,7 @@ function scaleValues(readings, metrics) {
 var MAX_CHANGE = 0.2;
 var bigChange = (v, before) => Math.abs(v - before) / before > MAX_CHANGE && Math.abs(v - before) > 1;
 function checkConsistency(values) {
-  const get = (key) => values.find((x) => x.field.key === key && x.ok && x.value !== null);
+  const get2 = (key) => values.find((x) => x.field.key === key && x.ok && x.value !== null);
   const flag = (keys, note) => {
     for (const k of keys) {
       const x = values.find((y) => y.field.key === k);
@@ -23496,9 +23496,9 @@ function checkConsistency(values) {
       }
     }
   };
-  const weight = get("weight");
-  const bodyFat = get("bodyFat");
-  const fatMass = get("fatMass");
+  const weight = get2("weight");
+  const bodyFat = get2("bodyFat");
+  const fatMass = get2("fatMass");
   if (weight?.value != null && bodyFat?.value != null && fatMass?.value != null) {
     const expected = weight.value * bodyFat.value / 100;
     if (Math.abs(expected - fatMass.value) > 0.5) {
@@ -23617,11 +23617,11 @@ var latin1 = (bytes2) => {
   return s;
 };
 function findPdfImage(bytes2) {
-  const text3 = latin1(bytes2);
-  if (!text3.startsWith("%PDF")) return null;
+  const text4 = latin1(bytes2);
+  if (!text4.startsWith("%PDF")) return null;
   let best = null;
   const re = /<<((?:(?!>>\s*stream)[\s\S])*?\/Subtype\s*\/Image[\s\S]*?)>>\s*stream\r?\n/g;
-  for (let m = re.exec(text3); m; m = re.exec(text3)) {
+  for (let m = re.exec(text4); m; m = re.exec(text4)) {
     const dict = m[1] ?? "";
     const num15 = (key) => Number(new RegExp(`/${key}\\s+(\\d+)`).exec(dict)?.[1] ?? NaN);
     const width = num15("Width");
@@ -23632,10 +23632,10 @@ function findPdfImage(bytes2) {
     if (filter !== "DCTDecode" && filter !== "FlateDecode") continue;
     if (filter === "FlateDecode" && /\/DecodeParms|\/Predictor/.test(dict)) continue;
     const start = m.index + m[0].length;
-    const end = text3.indexOf("endstream", start);
+    const end = text4.indexOf("endstream", start);
     if (end < 0) continue;
     let stop = end;
-    while (stop > start && (text3[stop - 1] === "\n" || text3[stop - 1] === "\r")) stop--;
+    while (stop > start && (text4[stop - 1] === "\n" || text4[stop - 1] === "\r")) stop--;
     if (!best || width * height > best.width * best.height) {
       best = { width, height, bitsPerComponent, filter, data: bytes2.slice(start, stop) };
     }
@@ -23676,8 +23676,8 @@ var AG_RATIO_ID = builtin(38);
 var SKELETAL_MASS_METRIC_ID = builtin(39);
 var ANDROID_FAT_METRIC_ID = builtin(40);
 var GYNOID_FAT_METRIC_ID = builtin(41);
-var positive2 = (text3) => {
-  const v = parseDecimal(text3 ?? "");
+var positive2 = (text4) => {
+  const v = parseDecimal(text4 ?? "");
   return Number.isFinite(v) && v > 0 ? v : null;
 };
 var round3 = (v, decimals) => {
@@ -23905,9 +23905,9 @@ ${r2.value}`.toLowerCase().split(/[\n,;]+/)) {
   }
   return [...out.values()];
 }
-function allergyHits(text3, allergens) {
+function allergyHits(text4, allergens) {
   if (!allergens.length) return [];
-  const t = text3.toLowerCase();
+  const t = text4.toLowerCase();
   return allergens.filter((a2) => a2.food.test(t) && !a2.except?.test(t)).map((a2) => a2.label);
 }
 
@@ -24473,8 +24473,8 @@ function gutAvoid(s) {
   const list4 = profileAllergens(s);
   const coeliac = s.entries.some((e) => e.trigger === "coeliac");
   if (!list4.length && !coeliac) return null;
-  const blocks = (text3) => {
-    const t = text3.toLowerCase();
+  const blocks = (text4) => {
+    const t = text4.toLowerCase();
     if (coeliac && /hafer/.test(t) && !/glutenfrei/.test(t)) return true;
     return list4.some((a2) => a2.food.test(t) && !a2.except?.test(t));
   };
@@ -24908,7 +24908,7 @@ function spiroDraftToInput(d, today) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) errors.date = "Bitte ein Datum w\xE4hlen.";
   else if (d.date > today) errors.date = "Das Datum liegt in der Zukunft.";
   if (!SPIRO_PROTOCOLS.includes(d.protocol)) errors.protocol = "Bitte ein Protokoll w\xE4hlen.";
-  const text3 = (k, max) => {
+  const text4 = (k, max) => {
     const v = d[k].trim();
     if ([...v].length > max) errors[k] = `H\xF6chstens ${max} Zeichen.`;
     return v || null;
@@ -24955,9 +24955,9 @@ function spiroDraftToInput(d, today) {
   });
   if (values.vt1Hr !== null && values.vt2Hr !== null && values.vt1Hr >= values.vt2Hr && !errors.vt2Hr)
     errors.vt2Hr = "Der Puls an VT2 muss \xFCber dem an VT1 liegen.";
-  const lab = text3("lab", 100);
-  const device = text3("device", 100);
-  const notes = text3("notes", 2e3);
+  const lab = text4("lab", 100);
+  const device = text4("device", 100);
+  const notes = text4("notes", 2e3);
   const hasContent = Object.values(values).some((v) => v !== null) || stages.length > 0;
   if (!hasContent && Object.keys(errors).length === 0)
     errors.vo2maxMlKg = "Bitte mindestens einen Wert oder eine Stufe eintragen.";
@@ -24987,8 +24987,8 @@ function cellNumber(raw) {
   else t = t.replace(",", ".");
   return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : null;
 }
-function splitTable(text3) {
-  const lines2 = text3.replace(/^\uFEFF/, "").split(/\r?\n/);
+function splitTable(text4) {
+  const lines2 = text4.replace(/^\uFEFF/, "").split(/\r?\n/);
   const sample = lines2.slice(0, 20).join("\n");
   const count2 = (c) => sample.split(c).length - 1;
   const delim = count2("	") >= count2(";") && count2("	") >= count2(",") && count2("	") > 0 ? "	" : count2(";") >= count2(",") ? ";" : ",";
@@ -25162,10 +25162,10 @@ function numbersWithUnits(line) {
   return out;
 }
 var isHrUnit = (u) => ["1/min", "/min", "bpm", "spm", "s/min"].includes(u);
-function parseSpiroText(text3) {
+function parseSpiroText(text4) {
   const summary = {};
   const notes = [];
-  const lines2 = text3.split(/\r?\n/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const lines2 = text4.split(/\r?\n/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
   const set = (k, v, line) => {
     if (v === null || v === void 0 || summary[k] !== void 0) return;
     const [lo, hi] = SPIRO_LIMITS[k];
@@ -25618,16 +25618,16 @@ function winAnsiByte(ch) {
   if (base.length === 1 && base !== ch) return winAnsiByte(base);
   return 63;
 }
-function pdfText(text3) {
+function pdfText(text4) {
   let out = "";
-  for (const ch of text3.replace(/\s+/g, " ")) {
+  for (const ch of text4.replace(/\s+/g, " ")) {
     const c = String.fromCharCode(winAnsiByte(ch));
     out += c === "\\" || c === "(" || c === ")" ? `\\${c}` : c;
   }
   return out;
 }
-function wrapText(text3, width = WRAP_CHARS) {
-  const words3 = text3.replace(/\s+/g, " ").trim().split(" ");
+function wrapText(text4, width = WRAP_CHARS) {
+  const words3 = text4.replace(/\s+/g, " ").trim().split(" ");
   const lines2 = [];
   let line = "";
   for (let word of words3) {
@@ -25654,25 +25654,25 @@ function checklistPdf(doc) {
   const pages = [];
   let ops = [];
   let y = PAGE_H - MARGIN;
-  const text3 = (x, yy, font, size, value3, gray = 0) => ops.push(
+  const text4 = (x, yy, font, size, value3, gray = 0) => ops.push(
     `${n(gray)} g BT /${font} ${size} Tf ${n(x)} ${n(yy)} Td (${pdfText(value3)}) Tj ET 0 g`
   );
   const header3 = (first) => {
     if (first) {
       for (const line of wrapText(doc.title, 50)) {
         y -= 18;
-        text3(MARGIN, y, "F2", 16, line);
+        text4(MARGIN, y, "F2", 16, line);
       }
       if (doc.subtitle) {
         y -= 16;
-        text3(MARGIN, y, "F1", 10, doc.subtitle, 0.4);
+        text4(MARGIN, y, "F1", 10, doc.subtitle, 0.4);
       }
       y -= 10;
       ops.push(`0.8 G 0.5 w ${MARGIN} ${n(y)} m ${PAGE_W - MARGIN} ${n(y)} l S 0 G`);
       y -= 8;
     } else {
       y -= 12;
-      text3(MARGIN, y, "F1", 9, doc.title, 0.4);
+      text4(MARGIN, y, "F1", 9, doc.title, 0.4);
       y -= 12;
     }
   };
@@ -25685,7 +25685,7 @@ function checklistPdf(doc) {
   header3(true);
   if (doc.items.length === 0) {
     y -= LINE;
-    text3(MARGIN, y, "F1", ITEM_SIZE, "Keine Punkte.", 0.4);
+    text4(MARGIN, y, "F1", ITEM_SIZE, "Keine Punkte.", 0.4);
   }
   for (const item2 of doc.items) {
     const lines2 = wrapText(item2.text);
@@ -25702,7 +25702,7 @@ function checklistPdf(doc) {
     }
     lines2.forEach((line, i) => {
       if (i > 0) y -= LINE;
-      text3(MARGIN + 18, y, "F1", ITEM_SIZE, line, item2.done ? 0.45 : 0);
+      text4(MARGIN + 18, y, "F1", ITEM_SIZE, line, item2.done ? 0.45 : 0);
     });
     y -= 5;
   }
@@ -26221,17 +26221,17 @@ function hex(color) {
 }
 var num7 = (v) => (Math.round(v * 100) / 100).toString();
 var rgb = (c) => c.map((x) => num7(x)).join(" ");
-function textWidth(text3, size, bold = false) {
+function textWidth(text4, size, bold = false) {
   const table2 = bold ? HELVETICA_BOLD_WIDTHS : HELVETICA_WIDTHS;
   let w = 0;
-  for (const ch of text3.replace(/\s+/g, " ")) {
+  for (const ch of text4.replace(/\s+/g, " ")) {
     const b = winAnsiByte(ch);
     w += table2[b - 32] ?? 556;
   }
   return w * size / 1e3;
 }
-function wrapToWidth(text3, maxWidth, size, bold = false) {
-  const words3 = text3.replace(/\s+/g, " ").trim().split(" ");
+function wrapToWidth(text4, maxWidth, size, bold = false) {
+  const words3 = text4.replace(/\s+/g, " ").trim().split(" ");
   const lines2 = [];
   let line = "";
   const fits = (t) => textWidth(t, size, bold) <= maxWidth;
@@ -26464,9 +26464,9 @@ var WHITE = [1, 1, 1];
 var tint = (c, amount) => [0, 1, 2].map((i) => c[i] + (1 - c[i]) * amount);
 var TITLE = "Bericht f\xFCr den Arzttermin";
 var PDF_MARKS = { low: "\u2013", high: "+", normal: "", none: "" };
-function fit(text3, max, size, bold = false) {
-  if (textWidth(text3, size, bold) <= max) return text3;
-  let t = text3;
+function fit(text4, max, size, bold = false) {
+  if (textWidth(text4, size, bold) <= max) return text4;
+  let t = text4;
   while (t.length > 1 && textWidth(`${t}\u2026`, size, bold) > max) t = t.slice(0, -1);
   return `${t.trimEnd()}\u2026`;
 }
@@ -26495,21 +26495,21 @@ var Layout = class {
     }
     return false;
   }
-  heading(text3, color = ACCENT) {
+  heading(text4, color = ACCENT) {
     this.ensure(48);
     this.y += 10;
     this.page.rect(M, this.y, 4, 16, { fill: color, radius: 2 });
-    this.page.text(M + 12, this.y + 13, text3, { size: 13, bold: true, color: INK });
+    this.page.text(M + 12, this.y + 13, text4, { size: 13, bold: true, color: INK });
     this.y += 26;
   }
-  note(text3) {
+  note(text4) {
     this.ensure(14);
-    this.page.text(M, this.y + 9, fit(text3, CONTENT_W, 8), { size: 8, color: MUTED });
+    this.page.text(M, this.y + 9, fit(text4, CONTENT_W, 8), { size: 8, color: MUTED });
     this.y += 14;
   }
-  subheading(text3) {
+  subheading(text4) {
     this.ensure(30);
-    this.page.text(M, this.y + 12, text3, { size: 9, bold: true, color: MUTED });
+    this.page.text(M, this.y + 12, text4, { size: 9, bold: true, color: MUTED });
     this.y += 18;
   }
   table(columns, rows3) {
@@ -27015,8 +27015,8 @@ var H = {
   lab: /^(labor|lab|praxis|einsender)$/i
 };
 var clean = (s) => s.replace(/\s+/g, " ").trim().replace(/:$/, "");
-function parseDateCell(text3) {
-  const t = clean(text3);
+function parseDateCell(text4) {
+  const t = clean(text4);
   if (t === "") return null;
   const pad14 = (n3) => String(n3).padStart(2, "0");
   const make = (y, m2, d) => {
@@ -27057,8 +27057,8 @@ function parseDateCell(text3) {
   }
   return null;
 }
-function parseTimeCell(text3) {
-  const t = clean(text3);
+function parseTimeCell(text4) {
+  const t = clean(text4);
   const m = /^(\d{1,2}):(\d{2})/.exec(t);
   const pad14 = (n3) => String(n3).padStart(2, "0");
   if (m) {
@@ -27119,7 +27119,7 @@ function parseLabTable(rows3, fallbackDate) {
   const cell2 = (row2, i) => i >= 0 ? clean(row2[i] ?? "") : "";
   const body = rows3.slice(headerIndex + 1);
   let lastDate = null;
-  const dateOf = (row2) => {
+  const dateOf2 = (row2) => {
     const parsed = c.date >= 0 ? parseDateCell(cell2(row2, c.date)) : null;
     if (parsed) {
       lastDate = parsed;
@@ -27135,23 +27135,23 @@ function parseLabTable(rows3, fallbackDate) {
       const name = cell2(row2, c.name);
       const raw = cell2(row2, c.value);
       if (name === "" && raw === "") return;
-      const text3 = `${name} ${raw}`.trim();
+      const text4 = `${name} ${raw}`.trim();
       if (name === "") {
-        result.skipped.push({ line, text: text3, reason: "Parameter fehlt" });
+        result.skipped.push({ line, text: text4, reason: "Parameter fehlt" });
         return;
       }
-      const when2 = dateOf(row2);
+      const when2 = dateOf2(row2);
       if (!when2) {
         result.skipped.push({
           line,
-          text: text3,
+          text: text4,
           reason: "Datum fehlt \u2013 bitte im Import ein Datum w\xE4hlen"
         });
         return;
       }
       const v = parseLabValue(raw);
       if (!v) {
-        result.skipped.push({ line, text: text3, reason: raw === "" ? "Wert fehlt" : "kein Zahlenwert" });
+        result.skipped.push({ line, text: text4, reason: raw === "" ? "Wert fehlt" : "kein Zahlenwert" });
         return;
       }
       let refLow = null;
@@ -27190,7 +27190,7 @@ function parseLabTable(rows3, fallbackDate) {
   body.forEach((row2, i) => {
     const line = headerIndex + i + 2;
     if (row2.every((x) => clean(x) === "")) return;
-    const when2 = dateOf(row2);
+    const when2 = dateOf2(row2);
     if (!when2) {
       result.skipped.push({ line, text: cell2(row2, 0), reason: "Datum fehlt oder ist ung\xFCltig" });
       return;
@@ -27565,14 +27565,14 @@ var SOURCE_LABEL = {
 var DONE_MARK = /^(?:[-*+]\s*)?(?:\[[xX✓✔]\]|☑|☒|✓|✔|✅|✔️)\s*/u;
 var OPEN_MARK = /^(?:[-*+]\s*)?(?:\[\s?\]|☐|◻|□|○|◯|⬜)\s*/u;
 var BULLET = /^(?:[-*+•·◦▪▫‣–—]|\d{1,3}[.)])\s+/u;
-function clip(text3, notes) {
-  if ([...text3].length <= TEXT_MAX) return text3;
+function clip(text4, notes) {
+  if ([...text4].length <= TEXT_MAX) return text4;
   notes.push(`Ein Punkt war l\xE4nger als ${TEXT_MAX} Zeichen und wurde gek\xFCrzt.`);
-  return [...text3].slice(0, TEXT_MAX).join("");
+  return [...text4].slice(0, TEXT_MAX).join("");
 }
-function parseChecklistText(text3, fallbackName) {
+function parseChecklistText(text4, fallbackName) {
   const notes = [];
-  const lines2 = text3.replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/\u00a0/g, " ").trim()).filter((l) => l !== "");
+  const lines2 = text4.replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/\u00a0/g, " ").trim()).filter((l) => l !== "");
   const parsed = lines2.map((line) => {
     const heading = /^#{1,6}\s+(.*)$/.exec(line);
     if (heading) return { text: heading[1].trim(), done: false, marked: false, heading: true };
@@ -27596,8 +27596,8 @@ function parseChecklistText(text3, fallbackName) {
   const items = parsed.filter((p) => p.text !== "" && !p.heading).map((p) => ({ text: clip(p.text, notes), done: p.done }));
   return { name: name || "Importierte Checkliste", items, notes };
 }
-function parseCsv(text3) {
-  const clean2 = text3.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+function parseCsv(text4) {
+  const clean2 = text4.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   const firstLine = clean2.split("\n")[0] ?? "";
   const count2 = (ch) => firstLine.split(ch).length - 1;
   const sep = [";", "	", ","].reduce((best, ch) => count2(ch) > count2(best) ? ch : best, ";");
@@ -27672,10 +27672,10 @@ function rowsToChecklist(rows3, name) {
   if (textCol < 0) return { name, items: [], notes: ["Es wurde keine Spalte mit Text gefunden."] };
   const items = [];
   for (const r2 of body) {
-    const text3 = (r2[textCol] ?? "").trim();
-    if (text3 === "") continue;
+    const text4 = (r2[textCol] ?? "").trim();
+    if (text4 === "") continue;
     items.push({
-      text: clip(text3, notes),
+      text: clip(text4, notes),
       done: doneCol >= 0 && DONE_VALUE.test((r2[doneCol] ?? "").trim())
     });
   }
@@ -27819,15 +27819,15 @@ var ENTITIES = {
   quot: '"',
   apos: "'"
 };
-function decodeXml(text3) {
-  return text3.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (_, e) => {
+function decodeXml(text4) {
+  return text4.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (_, e) => {
     if (e.startsWith("#x")) return String.fromCodePoint(parseInt(e.slice(2), 16));
     if (e.startsWith("#")) return String.fromCodePoint(parseInt(e.slice(1), 10));
     return ENTITIES[e] ?? "";
   });
 }
-function encodeXml(text3) {
-  return text3.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
+function encodeXml(text4) {
+  return text4.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
 }
 function texts(xml) {
   let out = "";
@@ -27861,10 +27861,10 @@ function numberText(v) {
 }
 async function readXlsx(bytes2, inflateRaw) {
   const entries = await readZip(bytes2, inflateRaw);
-  const text3 = new TextDecoder("utf-8");
+  const text4 = new TextDecoder("utf-8");
   const file = (name) => {
     const e = entries.find((x) => x.name.toLowerCase() === name.toLowerCase());
-    return e ? text3.decode(e.data) : null;
+    return e ? text4.decode(e.data) : null;
   };
   const workbook = file("xl/workbook.xml");
   if (!workbook) throw new Error("Die Datei ist keine Excel-Arbeitsmappe (.xlsx).");
@@ -27881,7 +27881,7 @@ async function readXlsx(bytes2, inflateRaw) {
       }
     }
   }
-  const sheetXml = (sheetPath ? file(sheetPath) : null) ?? entries.filter((e) => /^xl\/worksheets\/[^/]+\.xml$/i.test(e.name)).sort((a2, b) => a2.name.localeCompare(b.name, void 0, { numeric: true })).map((e) => text3.decode(e.data))[0] ?? null;
+  const sheetXml = (sheetPath ? file(sheetPath) : null) ?? entries.filter((e) => /^xl\/worksheets\/[^/]+\.xml$/i.test(e.name)).sort((a2, b) => a2.name.localeCompare(b.name, void 0, { numeric: true })).map((e) => text4.decode(e.data))[0] ?? null;
   if (!sheetXml) throw new Error("In der Excel-Datei wurde kein Tabellenblatt gefunden.");
   const shared = [];
   const sst = file("xl/sharedStrings.xml");
@@ -28671,8 +28671,8 @@ function describePages(pages) {
   if (sorted.length === 1) return `Buch S. ${first}`;
   return contiguous ? `Buch S. ${first}\u2013${last}` : `Buch S. ${sorted.join(", ")}`;
 }
-function normalize(text3) {
-  return text3.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "");
+function normalize(text4) {
+  return text4.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 function searchTerms(query) {
   return [
@@ -28707,24 +28707,24 @@ function searchFaq(questions, query) {
 function termPattern(term) {
   return term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ae/g, "(?:ae|\xE4)").replace(/oe/g, "(?:oe|\xF6)").replace(/ue/g, "(?:ue|\xFC)").replace(/ss/g, "(?:ss|\xDF)");
 }
-function highlight(text3, query) {
+function highlight(text4, query) {
   const terms2 = searchTerms(query);
-  if (terms2.length === 0 || text3 === "") return [{ text: text3, hit: false }];
+  if (terms2.length === 0 || text4 === "") return [{ text: text4, hit: false }];
   const re = new RegExp(
     terms2.map(termPattern).sort((a2, b) => b.length - a2.length).join("|"),
     "giu"
   );
   const parts2 = [];
   let last = 0;
-  for (const m of text3.matchAll(re)) {
+  for (const m of text4.matchAll(re)) {
     const start = m.index ?? 0;
     if (m[0] === "") continue;
-    if (start > last) parts2.push({ text: text3.slice(last, start), hit: false });
+    if (start > last) parts2.push({ text: text4.slice(last, start), hit: false });
     parts2.push({ text: m[0], hit: true });
     last = start + m[0].length;
   }
-  if (last < text3.length) parts2.push({ text: text3.slice(last), hit: false });
-  return parts2.length ? parts2 : [{ text: text3, hit: false }];
+  if (last < text4.length) parts2.push({ text: text4.slice(last), hit: false });
+  return parts2.length ? parts2 : [{ text: text4, hit: false }];
 }
 var BOOKS = {
   ultima1: {
@@ -28994,10 +28994,10 @@ function searchCatalog(catalog, query, limit = 50) {
     const entries = entriesOf(module);
     for (const entry3 of entries) {
       const units = module.units.slice(entry3.start, entry3.start + entry3.frames);
-      const text3 = norm4(
+      const text4 = norm4(
         [entry3.nr, entry3.title, entry3.type, ...units.map((u) => u.answer ?? "")].join(" ")
       );
-      if (terms2.every((t) => text3.includes(t))) {
+      if (terms2.every((t) => text4.includes(t))) {
         out.push({ module, entry: entry3 });
         if (out.length >= limit) return out;
       }
@@ -29143,8 +29143,8 @@ function searchQuiz(questions, query, limit = 40) {
   if (!terms2.length) return [];
   const out = [];
   for (const q of questions) {
-    const text3 = norm4(`${q.nr} ${q.question} ${q.answer} ${q.source}`);
-    if (terms2.every((t) => text3.includes(t))) {
+    const text4 = norm4(`${q.nr} ${q.question} ${q.answer} ${q.source}`);
+    if (terms2.every((t) => text4.includes(t))) {
       out.push(q);
       if (out.length >= limit) break;
     }
@@ -30986,16 +30986,16 @@ var HELP = [
     info: "Tippe unten auf eine Mobilisation \u2013 sie \xF6ffnet sich direkt mit Anleitung."
   }
 ];
-function itemHelp(d, text3) {
-  if (text3.startsWith("Test:") && d.test) {
+function itemHelp(d, text4) {
+  if (text4.startsWith("Test:") && d.test) {
     return { info: null, link: TEST_TARGET[d.test] ?? null, exercise: null };
   }
-  const h = HELP.find((x) => x.re.test(text3));
+  const h = HELP.find((x) => x.re.test(text4));
   return { info: h?.info ?? null, link: h?.link ?? null, exercise: h?.exercise ?? null };
 }
-function parseTaskMinutes(text3) {
-  const h = /(\d+)\s*h\b/.exec(text3);
-  const m = /(\d+)\s*(?:min|Minuten)\b/.exec(text3);
+function parseTaskMinutes(text4) {
+  const h = /(\d+)\s*h\b/.exec(text4);
+  const m = /(\d+)\s*(?:min|Minuten)\b/.exec(text4);
   if (!h && !m) return null;
   return (h ? Number(h[1]) * 60 : 0) + (m ? Number(m[1]) : 0);
 }
@@ -31027,18 +31027,18 @@ var FLOOR_SIT_MIN = 30;
 var isFloorSitting = (label) => /boden\s*sitz|bodensitz|floor sitting/i.test(label);
 function autoDoneItems(d, ev) {
   const out = [];
-  dayItems(d).forEach((text3, i) => {
-    if (text3.startsWith("Test:")) {
+  dayItems(d).forEach((text4, i) => {
+    if (text4.startsWith("Test:")) {
       if (ev.testEntered && TEST_TARGET[d.test ?? ""]?.metric) out.push(i);
-    } else if (/auf dem Boden/.test(text3) && ev.floorSitMinutes >= FLOOR_SIT_MIN) out.push(i);
-    else if (text3 === MOBILISATION_ITEM && ev.mobility) out.push(i);
-    else if (/Schritte-Zielband/.test(text3) && !/Atme|bewusst/.test(text3) && ev.stepsReached)
+    } else if (/auf dem Boden/.test(text4) && ev.floorSitMinutes >= FLOOR_SIT_MIN) out.push(i);
+    else if (text4 === MOBILISATION_ITEM && ev.mobility) out.push(i);
+    else if (/Schritte-Zielband/.test(text4) && !/Atme|bewusst/.test(text4) && ev.stepsReached)
       out.push(i);
-    else if (/800 g Obst/.test(text3) && (ev.vegGrams ?? 0) >= 800) out.push(i);
-    else if (/Proteinziel/.test(text3) && ev.proteinReached) out.push(i);
-    else if (/Schlafregeln/.test(text3) && ev.sleepRegular) out.push(i);
-    else if (/im Stehen oder bewegt im Sitzen/.test(text3)) {
-      const need = parseTaskMinutes(text3);
+    else if (/800 g Obst/.test(text4) && (ev.vegGrams ?? 0) >= 800) out.push(i);
+    else if (/Proteinziel/.test(text4) && ev.proteinReached) out.push(i);
+    else if (/Schlafregeln/.test(text4) && ev.sleepRegular) out.push(i);
+    else if (/im Stehen oder bewegt im Sitzen/.test(text4)) {
+      const need = parseTaskMinutes(text4);
       if (need !== null && (ev.standingMinutes ?? 0) >= need) out.push(i);
     }
   });
@@ -34429,8 +34429,8 @@ var GROUP_WIDE = new Set(
   Object.entries(GENERIC_MEMBERS).filter(([, members]) => typeof members === "string").map(([id6]) => id6)
 );
 var wordEnd = (t, j) => !isLetter(t[j]) || t[j] === "s" && !isLetter(t[j + 1]) || t[j] === "e" && t[j + 1] === "s" && !isLetter(t[j + 2]);
-function scan(text3, mixes = true) {
-  let t = text3;
+function scan(text4, mixes = true) {
+  let t = text4;
   const found = /* @__PURE__ */ new Map();
   const soft = [];
   for (const k of KEYS2) {
@@ -34630,7 +34630,7 @@ function tokenize(t) {
   }
   return out;
 }
-var hasSpecific = (text3) => text3 !== "" && [...scan(text3).keys()].some((id6) => !(id6 in GENERIC_MEMBERS));
+var hasSpecific = (text4) => text4 !== "" && [...scan(text4).keys()].some((id6) => !(id6 in GENERIC_MEMBERS));
 function headOf(toks, idx) {
   const w = toks[idx].w;
   const prev = toks[idx - 1]?.w;
@@ -34740,8 +34740,8 @@ function maskRefined(t, juices) {
   }
   return out;
 }
-function prepare(text3, juices) {
-  let t = lower(text3).replace(MEAT_NUT, (_m, before) => before + MASK.repeat(4)).replace(
+function prepare(text4, juices) {
+  let t = lower(text4).replace(MEAT_NUT, (_m, before) => before + MASK.repeat(4)).replace(
     /paprika, (?=edelsüß|rosenscharf|geräuchert|gemahlen|scharf|süß|delikatess)/g,
     "paprika  "
   );
@@ -34749,19 +34749,19 @@ function prepare(text3, juices) {
   for (const re of FRIENDS) t = t.replace(re, (m) => MASK.repeat(m.length));
   return squash(maskRefined(t, juices));
 }
-function matchPlants(text3) {
-  const found = scan(prepare(text3, true));
+function matchPlants(text4) {
+  const found = scan(prepare(text4, true));
   dropGenerics(found);
   return [...found.values()];
 }
 var INGREDIENTS_HELP = "So legst du die Zutaten an: eine eigene Zeile, die mit \u201EZutaten:\u201C beginnt. Die Zutaten durch Komma trennen und die Liste mit einem Punkt abschlie\xDFen. Prozente und Klammern sind erlaubt, z. B. \u201EZutaten: 93 % Wei\xDFkraut, 3 % Gurken, Gew\xFCrze (Senfsaat, Dill), Salz.\u201C Die ganze Liste steht in einer Zeile \u2013 ein Zeilenumbruch oder ein Punkt mit Leerzeichen beendet sie. G\xE4ngige Abk\xFCrzungen (\u201Eu.\u201C, \u201Eca.\u201C, \u201Ebzw.\u201C, \u201Ez. B.\u201C) beenden sie nicht; andere Abk\xFCrzungen mit Punkt besser ausschreiben. Alles andere (z. B. \u201EAbtropfgewicht 345 g\u201C) in eine neue Zeile. Aus der Liste erkennt JSP OS die Pflanzen f\xFCrs Mikrobiom (Health \u2192 Mikrobiom); bei Gew\xFCrzen z\xE4hlt nur die Liste.";
 function ingredientsOf(notes) {
-  const text3 = notes ?? "";
+  const text4 = notes ?? "";
   const re = /zutaten[^:\n]{0,80}:\s*([^\n]+)/gi;
   let m;
-  while ((m = re.exec(text3)) !== null) {
+  while ((m = re.exec(text4)) !== null) {
     if (/\b(laut|aus den|aus der|in den|nach)\s*$/i.test(
-      text3.slice(Math.max(0, m.index - 12), m.index)
+      text4.slice(Math.max(0, m.index - 12), m.index)
     )) {
       re.lastIndex = m.index + 7;
       continue;
@@ -34798,17 +34798,17 @@ var LIST_ABBREVIATIONS = /* @__PURE__ */ new Set([
   "h",
   "zb"
 ]);
-function listEnd(text3) {
+function listEnd(text4) {
   const re = /\.(\s|$)/g;
   let m;
-  while ((m = re.exec(text3)) !== null) {
-    const word = /([A-Za-zÄÖÜäöüß]+)$/.exec(text3.slice(0, m.index))?.[1] ?? "";
+  while ((m = re.exec(text4)) !== null) {
+    const word = /([A-Za-zÄÖÜäöüß]+)$/.exec(text4.slice(0, m.index))?.[1] ?? "";
     if (m[1] !== "" && LIST_ABBREVIATIONS.has(word.toLowerCase())) continue;
-    return text3.slice(0, m.index);
+    return text4.slice(0, m.index);
   }
-  return text3;
+  return text4;
 }
-var hasAny = (text3, words3) => words3.some((w) => text3.includes(w));
+var hasAny = (text4, words3) => words3.some((w) => text4.includes(w));
 var TEA = new RegExp(`tee(?![${L}])|(^|[^${L}])(teas?|infusion|aufguss)(?![${L}])`);
 var SUPPLEMENT = new RegExp(
   `whey|casein|kasein|isolat|(^|[^${L}])(eaa|bcaa)(?![${L}])|creatin|kreatin|gainer|booster|pre[- ]?workout|kollagen|collagen|eiwei\xDFpulver|proteinpulver|protein powder|eiwei\xDFshake|proteinshake|protein shake|mahlzeitenersatz|meal replacement|elektrolyt|electrolyte|isoton|flavou?r ?drops|geschmackspulver|aromapulver|flavou?r powder|zerup|protein ?\\d\\d|100 ?% [${L} ]{0,20}protein`
@@ -36108,8 +36108,8 @@ function karvonen(max, resting) {
 function formatZone(z) {
   return z ? `${z.from}\u2013${z.to}` : "";
 }
-function parseZone(text3) {
-  const t = text3.trim();
+function parseZone(text4) {
+  const t = text4.trim();
   if (t === "") return null;
   const m = /^(\d{2,3})\s*(?:-|–|—|bis)\s*(\d{2,3})$/.exec(t);
   if (!m) return "invalid";
@@ -36136,8 +36136,8 @@ function heartPreview(p, draft) {
 function heartInput(draft) {
   const p = new FormParser();
   const max = p.integer("heartMax", draft.max);
-  const zones = draft.zones.map((text3, i) => {
-    const z = parseZone(text3);
+  const zones = draft.zones.map((text4, i) => {
+    const z = parseZone(text4);
     if (z === "invalid") {
       p.error(`heartZone${i + 1}`, "Bitte als \u201Evon-bis\u201C eingeben, z. B. 120-135.");
       return null;
@@ -37169,17 +37169,17 @@ function describeSetDraft(s) {
   if (s.duration.trim())
     parts2.push(`${s.duration.trim()}${s.duration.includes(":") ? "" : " min"}`);
   if (s.distance.trim()) parts2.push(`${s.distance.trim()} km`);
-  const text3 = parts2.join(" \xB7 ") || "Werte offen";
-  return s.isWarmup ? `${text3} (Warm up)` : text3;
+  const text4 = parts2.join(" \xB7 ") || "Werte offen";
+  return s.isWarmup ? `${text4} (Warm up)` : text4;
 }
 function describePlanSets(sets2) {
   if (sets2.length === 0) return "keine S\xE4tze";
   const groups = [];
   for (const s of sets2) {
-    const text3 = describeSetDraft(s);
+    const text4 = describeSetDraft(s);
     const lastGroup = groups.at(-1);
-    if (lastGroup && lastGroup.text === text3) lastGroup.count += 1;
-    else groups.push({ text: text3, count: 1 });
+    if (lastGroup && lastGroup.text === text4) lastGroup.count += 1;
+    else groups.push({ text: text4, count: 1 });
   }
   return groups.map(
     (g2) => g2.count === 1 ? g2.text : g2.text === "Werte offen" ? `${g2.count} S\xE4tze, Werte offen` : `${g2.count} \xD7 ${g2.text}`
@@ -37565,14 +37565,14 @@ var foodSearchWords_default = {
 };
 
 // src/domain/searchFold.ts
-function normalizeSearch2(text3) {
-  return text3.toLocaleLowerCase("de-DE").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+function normalizeSearch2(text4) {
+  return text4.toLocaleLowerCase("de-DE").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 }
-function foldSearch(text3) {
-  return normalizeSearch2(text3).replace(/[^a-z0-9]+/g, " ").replace(/(\d)([a-z])/g, "$1 $2").replace(/([a-z])(\d)/g, "$1 $2").trim();
+function foldSearch(text4) {
+  return normalizeSearch2(text4).replace(/[^a-z0-9]+/g, " ").replace(/(\d)([a-z])/g, "$1 $2").replace(/([a-z])(\d)/g, "$1 $2").trim();
 }
-function squashSearch(text3) {
-  return foldSearch(text3).replace(/ /g, "").replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
+function squashSearch(text4) {
+  return foldSearch(text4).replace(/ /g, "").replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
 }
 
 // src/domain/foodSearch.ts
@@ -37646,18 +37646,18 @@ function parseFoodQuery(raw) {
     filters.push({ key, op: o, value: Number(num15.replace(",", ".")) });
     return " ";
   });
-  let text3 = ` ${fold(rest)} `;
+  let text4 = ` ${fold(rest)} `;
   const features = [];
   for (const g2 of FEATURES) {
-    const hit2 = g2.find((w) => text3.includes(` ${w} `));
+    const hit2 = g2.find((w) => text4.includes(` ${w} `));
     if (hit2) {
       features.push(g2);
-      text3 = text3.replace(` ${hit2} `, " ");
+      text4 = text4.replace(` ${hit2} `, " ");
     }
   }
-  text3 = text3.trim().replace(/\s+/g, " ");
-  const terms2 = text3.split(" ").filter(Boolean).map((w) => ({ full: w, squashed: squashSearch(w), variants: variantsOf(w) }));
-  return { text: text3, terms: terms2, features, filters };
+  text4 = text4.trim().replace(/\s+/g, " ");
+  const terms2 = text4.split(" ").filter(Boolean).map((w) => ({ full: w, squashed: squashSearch(w), variants: variantsOf(w) }));
+  return { text: text4, terms: terms2, features, filters };
 }
 var isEmptyQuery = (q) => q.terms.length === 0 && q.features.length === 0 && q.filters.length === 0;
 var hayCache = /* @__PURE__ */ new WeakMap();
@@ -37771,10 +37771,10 @@ function typoMap(terms2, vocab) {
   }
   return out;
 }
-function searchFoods(items, query, get, limit = Infinity) {
+function searchFoods(items, query, get2, limit = Infinity) {
   const q = typeof query === "string" ? parseFoodQuery(query) : query;
   if (isEmptyQuery(q)) return items.slice(0, limit).map((item2) => ({ item: item2, tier: TIER.exact }));
-  const likes = items.map(get);
+  const likes = items.map(get2);
   let hits = [];
   likes.forEach((l, i) => {
     const tier = matchTier(l, q);
@@ -37810,11 +37810,11 @@ function foodValues(f) {
     saturatedFatG: f.saturatedFatG
   };
 }
-function foldMap(text3) {
+function foldMap(text4) {
   let folded = "";
   const from = [];
   let i = 0;
-  for (const ch of text3) {
+  for (const ch of text4) {
     const f = foldSearch(ch === " " ? " " : `${ch}`) || " ";
     for (const c of f) {
       folded += c;
@@ -37824,10 +37824,10 @@ function foldMap(text3) {
   }
   return { folded, from };
 }
-function highlightParts(text3, query) {
+function highlightParts(text4, query) {
   const q = typeof query === "string" ? parseFoodQuery(query) : query;
-  if (!q.terms.length || !text3) return [{ text: text3, hit: false }];
-  const { folded, from } = foldMap(text3);
+  if (!q.terms.length || !text4) return [{ text: text4, hit: false }];
+  const { folded, from } = foldMap(text4);
   const words3 = [
     ...new Set(
       q.terms.flatMap(
@@ -37835,22 +37835,22 @@ function highlightParts(text3, query) {
       )
     )
   ].filter((w) => w.length >= 2 || q.terms.some((t) => t.full === w));
-  const mark = new Array(text3.length).fill(false);
+  const mark = new Array(text4.length).fill(false);
   for (const w of words3) {
     let at = folded.indexOf(w);
     while (at >= 0) {
       const start = from[at];
       const endFold = at + w.length - 1;
-      const end = (from[endFold] ?? text3.length - 1) + 1;
+      const end = (from[endFold] ?? text4.length - 1) + 1;
       for (let k = start; k < end; k++) mark[k] = true;
       at = folded.indexOf(w, at + 1);
     }
   }
   const parts2 = [];
-  for (let k = 0; k < text3.length; k++) {
+  for (let k = 0; k < text4.length; k++) {
     const last = parts2[parts2.length - 1];
-    if (last && last.hit === mark[k]) last.text += text3[k];
-    else parts2.push({ text: text3[k], hit: mark[k] });
+    if (last && last.hit === mark[k]) last.text += text4[k];
+    else parts2.push({ text: text4[k], hit: mark[k] });
   }
   return parts2;
 }
@@ -37862,9 +37862,9 @@ function describeQuery(q) {
 }
 
 // src/domain/search.ts
-var searchText = (text3) => ({
-  full: foldSearch(text3),
-  squashed: squashSearch(text3)
+var searchText = (text4) => ({
+  full: foldSearch(text4),
+  squashed: squashSearch(text4)
 });
 var searchTerms2 = (query) => foldSearch(query).split(" ").filter(Boolean).map((w) => ({ full: w, squashed: squashSearch(w) }));
 function matchesTerms(hay, terms2) {
@@ -38071,8 +38071,8 @@ var RELATED = {
   fahrradergometer: ["crosstrainer", "ruderger\xE4t"],
   ruderger\u00E4t: ["fahrradergometer", "rudern"]
 };
-function compactSearch(text3) {
-  return normalizeSearch2(text3).replace(/[^a-z0-9]/g, "");
+function compactSearch(text4) {
+  return normalizeSearch2(text4).replace(/[^a-z0-9]/g, "");
 }
 function editDistance3(a2, b, max = 2) {
   if (Math.abs(a2.length - b.length) > max) return max + 1;
@@ -38289,9 +38289,9 @@ function machineForm(m) {
     archived: m.archived
   };
 }
-function splitList(text3, separators = /[,;\n]/) {
+function splitList(text4, separators = /[,;\n]/) {
   const out = [];
-  for (const part of text3.split(separators)) {
+  for (const part of text4.split(separators)) {
     const v = part.trim();
     if (v && !out.includes(v)) out.push(v);
   }
@@ -38444,11 +38444,11 @@ function filterMachines(list4, f) {
     if (f.muscle === NO_MUSCLE && m.muscleGroups.length > 0) return false;
     if (f.muscle && f.muscle !== NO_MUSCLE && !m.muscleGroups.includes(f.muscle)) return false;
     if (words3.length === 0) return true;
-    const text3 = haystack(m);
-    if (words3.every((w) => text3.includes(w))) return true;
-    const compact = compactSearch(text3);
+    const text4 = haystack(m);
+    if (words3.every((w) => text4.includes(w))) return true;
+    const compact = compactSearch(text4);
     return synonyms.some(
-      (t) => t.length >= 4 ? compact.includes(t) : text3.split(/[^a-z0-9]+/).includes(t)
+      (t) => t.length >= 4 ? compact.includes(t) : text4.split(/[^a-z0-9]+/).includes(t)
     );
   });
 }
@@ -38472,16 +38472,16 @@ function describeImport(r2) {
   if (r2.updated) parts2.push(`${r2.updated} aktualisiert`);
   if (r2.unchanged) parts2.push(`${r2.unchanged} unver\xE4ndert`);
   if (r2.archived) parts2.push(`${r2.archived} nicht mehr enthalten (archiviert)`);
-  let text3 = `Import abgeschlossen: ${parts2.join(", ")}; ${r2.images} Bilder verkn\xFCpft.`;
+  let text4 = `Import abgeschlossen: ${parts2.join(", ")}; ${r2.images} Bilder verkn\xFCpft.`;
   if (r2.missingImages.length) {
     const shown = r2.missingImages.slice(0, 3).join("; ");
-    text3 += ` ${r2.missingImages.length} Bilder fehlen im Ordner (z. B. ${shown}${r2.missingImages.length > 3 ? " \u2026" : ""}).`;
+    text4 += ` ${r2.missingImages.length} Bilder fehlen im Ordner (z. B. ${shown}${r2.missingImages.length > 3 ? " \u2026" : ""}).`;
   }
   if (r2.skipped.length) {
     const shown = r2.skipped.slice(0, 3).join("; ");
-    text3 += ` Nicht \xFCbernommen (${r2.skipped.length}): ${shown}${r2.skipped.length > 3 ? " \u2026" : ""}`;
+    text4 += ` Nicht \xFCbernommen (${r2.skipped.length}): ${shown}${r2.skipped.length > 3 ? " \u2026" : ""}`;
   }
-  return text3;
+  return text4;
 }
 var MACHINE_SORT_LABELS = {
   name: "Maschine",
@@ -38723,11 +38723,11 @@ function sideIn(clause) {
   if (left && right) return "beidseitig";
   return left ? "links" : right ? "rechts" : null;
 }
-var regionIn = (text3) => REGIONS.find((r2) => r2.test.test(text3))?.region ?? null;
-function findPain(text3) {
-  if (!text3) return [];
+var regionIn = (text4) => REGIONS.find((r2) => r2.test.test(text4))?.region ?? null;
+function findPain(text4) {
+  if (!text4) return [];
   const out = [];
-  for (const raw of text3.split(/[.;!?\n]+|\s[–—-]\s|\baber\b|\bbut\b/i)) {
+  for (const raw of text4.split(/[.;!?\n]+|\s[–—-]\s|\baber\b|\bbut\b/i)) {
     const clause = raw.trim();
     if (!clause) continue;
     if (FREE.test(clause)) continue;
@@ -38750,7 +38750,7 @@ function findPain(text3) {
       level,
       strong,
       effective: level ?? (strong ? PAIN_STRONG_MIN : null),
-      region: regionIn(clause) ?? regionIn(text3),
+      region: regionIn(clause) ?? regionIn(text4),
       side: sideIn(clause),
       rest: REST.test(clause),
       clause
@@ -38758,16 +38758,16 @@ function findPain(text3) {
   }
   return out;
 }
-function painPrompt(text3) {
-  const list4 = findPain(text3);
+function painPrompt(text4) {
+  const list4 = findPain(text4);
   const open = list4.find((m) => m.level === null);
   if (!open || list4.some((m) => m.level !== null)) return null;
   return { term: open.term, min: open.strong ? PAIN_STRONG_MIN : PAIN_MIN };
 }
 var painLevelText = (level) => `Schmerz ${level}/10`;
-function withPainLevel(text3, level) {
+function withPainLevel(text4, level) {
   const n3 = Math.min(PAIN_MAX, Math.max(PAIN_MIN, Math.round(level)));
-  const base = text3.trimEnd();
+  const base = text4.trimEnd();
   return base ? `${base} \u2013 ${painLevelText(n3)}` : painLevelText(n3);
 }
 function painEntries(notes) {
@@ -38814,8 +38814,8 @@ function noteSourcesFromTables(tables, from, to) {
   const out = [];
   const str7 = (v) => typeof v === "string" ? v : "";
   const rows3 = (name) => tables[name] ?? [];
-  const add = (date, source, text3, more = {}) => {
-    const t = text3.trim();
+  const add = (date, source, text4, more = {}) => {
+    const t = text4.trim();
     if (t && date >= from && date <= to) out.push({ date, source, text: t, ...more });
   };
   for (const [table2, column, label, atRest] of DATED_NOTE_TABLES)
@@ -38829,13 +38829,13 @@ function noteSourcesFromTables(tables, from, to) {
   for (const w of workouts.values()) add(str7(w.date), `Training: ${str7(w.title)}`, str7(w.notes));
   const exercises = new Map(rows3("exercise").map((e) => [str7(e.id), e]));
   const wex = new Map(rows3("workout_exercise").map((x) => [str7(x.id), x]));
-  const exerciseNote = (x, text3) => {
+  const exerciseNote = (x, text4) => {
     const w = x ? workouts.get(str7(x.workout_id)) : void 0;
     const e = x ? exercises.get(str7(x.exercise_id)) : void 0;
     if (!w || !e) return;
     const name = str7(e.name);
     const kind = str7(e.category) === "cardio" ? "Cardio" : "Training";
-    add(str7(w.date), `${kind}: ${name}`, text3, { exercise: name });
+    add(str7(w.date), `${kind}: ${name}`, text4, { exercise: name });
   };
   for (const x of wex.values()) exerciseNote(x, str7(x.notes));
   for (const s of rows3("workout_set"))
@@ -39801,8 +39801,8 @@ var Writer = class {
     this.y += 22;
   }
   /** Höhe eines Textblocks. */
-  linesOf(text3, width, size, bold = false) {
-    return wrapToWidth(safe(text3), width, size, bold);
+  linesOf(text4, width, size, bold = false) {
+    return wrapToWidth(safe(text4), width, size, bold);
   }
   /** Aufzählung mit Punkten; Rückgabe: Höhe. `draw=false` misst nur. */
   bullets(items, x, y, w, dot, draw, numbered = false) {
@@ -40009,8 +40009,8 @@ var Writer = class {
     });
     this.y += 12;
   }
-  paragraph(text3, size = 8, color = C.muted) {
-    const lines2 = this.linesOf(text3, CW, size);
+  paragraph(text4, size = 8, color = C.muted) {
+    const lines2 = this.linesOf(text4, CW, size);
     this.ensure(lines2.length * (size + 3) + 6);
     lines2.forEach((l) => {
       this.page.text(M3, this.y + size, l, { size, color });
@@ -40672,8 +40672,8 @@ function sleepInputError(value3, field2) {
   if (value3 < def.min || value3 > def.max) return `Erlaubt: ${def.min}\u2013${def.max}`;
   return null;
 }
-function parseClock2(text3) {
-  const t = text3.trim();
+function parseClock2(text4) {
+  const t = text4.trim();
   if (t === "") return null;
   const m = /^(\d{1,2})[:.](\d{2})$/.exec(t);
   if (!m) return void 0;
@@ -40790,8 +40790,8 @@ function missingValues(input) {
     return diff !== 0 ? diff : a2.name.localeCompare(b.name, "de");
   });
 }
-function parseFillInput(text3) {
-  const t = text3.trim().replace(/\s/g, "").replace(",", ".");
+function parseFillInput(text4) {
+  const t = text4.trim().replace(/\s/g, "").replace(",", ".");
   if (t === "") return null;
   return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : Number.NaN;
 }
@@ -40918,8 +40918,8 @@ function missingDayValues(input) {
     if (ref2 === null && rule.preset) continue;
     if (ref2 !== null && dayNumber4(input.today) - dayNumber4(ref2) < RHYTHM_DAYS[rule.rhythm])
       continue;
-    const short = rule.rhythm === "daily" || rule.rhythm === "every2";
-    if (short && minutes2(input.now) < minutes2(rule.time)) continue;
+    const short2 = rule.rhythm === "daily" || rule.rhythm === "every2";
+    if (short2 && minutes2(input.now) < minutes2(rule.time)) continue;
     out.push({
       key: def.key,
       label: def.label,
@@ -40993,8 +40993,8 @@ function gutLastDays(entries, today) {
   }
   return { gut, bloating };
 }
-function parseGutChoice(text3, max, min2 = 0) {
-  const t = (text3 ?? "").trim();
+function parseGutChoice(text4, max, min2 = 0) {
+  const t = (text4 ?? "").trim();
   if (t === "") return null;
   const n3 = Number(t);
   return Number.isInteger(n3) && n3 >= min2 && n3 <= max ? n3 : Number.NaN;
@@ -41237,8 +41237,8 @@ function lumaOf(rgba, width, height) {
   }
   return out;
 }
-function parseBarcodeInput(text3) {
-  const c = text3.replace(/[\s-]/g, "");
+function parseBarcodeInput(text4) {
+  const c = text4.replace(/[\s-]/g, "");
   return isValidEan(c) ? normalizeEan(c) : null;
 }
 
@@ -41266,8 +41266,8 @@ function emptyQuickFood(name = "") {
     ean: ""
   };
 }
-function num8(text3) {
-  const t = text3.trim().replace(/\s/g, "").replace(",", ".");
+function num8(text4) {
+  const t = text4.trim().replace(/\s/g, "").replace(",", ".");
   if (t === "") return null;
   return /^\d+(\.\d+)?$/.test(t) ? Number(t) : Number.NaN;
 }
@@ -41280,8 +41280,8 @@ function withIngredients(notes, ingredients) {
   let list4 = ingredients.replace(/\s+/g, " ").trim().replace(/^Zutaten\s*:\s*/i, "");
   if (list4 && !/[.!]$/.test(list4)) list4 += ".";
   if (list4) lines2.push(`Zutaten: ${list4}`);
-  const text3 = lines2.join("\n").trim();
-  return text3 || null;
+  const text4 = lines2.join("\n").trim();
+  return text4 || null;
 }
 function quickFoodInput(d) {
   const errors = {};
@@ -41796,8 +41796,8 @@ function sleepAdvice(input, inside) {
     };
   }
   const m = mean7(nights.map((s) => s.sleepMin)) ?? 0;
-  const short = nights.filter((s) => s.sleepMin < LIMITS.sleepMinMin).length;
-  const basis = `\xD8 ${hm2(m)} in ${nights.length} N\xE4chten, ${short} davon unter 7 h`;
+  const short2 = nights.filter((s) => s.sleepMin < LIMITS.sleepMinMin).length;
+  const basis = `\xD8 ${hm2(m)} in ${nights.length} N\xE4chten, ${short2} davon unter 7 h`;
   if (m < LIMITS.sleepMinMin) {
     return {
       ...base,
@@ -46359,8 +46359,8 @@ function otherIntakes(stacks, intakes, caffeineIntakeIds = []) {
 var QUICK_CAFFEINE_LINKS = { inWater: true, toSupplements: true };
 var WEIGHT_MIN_KG = 20;
 var WEIGHT_MAX_KG = 400;
-function parseWeight(text3) {
-  const t = text3.trim().replace(",", ".");
+function parseWeight(text4) {
+  const t = text4.trim().replace(",", ".");
   if (t === "") return { ok: false, error: "Bitte ein Gewicht eingeben." };
   const n3 = Number(t);
   if (!Number.isFinite(n3)) return { ok: false, error: "Bitte eine Zahl eingeben, z. B. 82,4." };
@@ -46442,8 +46442,8 @@ var numberIn = (t) => {
   const m = /(\d+(?:[.,]\d+)?)/.exec(t);
   return m ? Number(m[1].replace(",", ".")) : null;
 };
-function parseOneInput(text3, ctx) {
-  const t = norm7(text3);
+function parseOneInput(text4, ctx) {
+  const t = norm7(text4);
   if (t === "") return { ok: false, error: `Beispiele: ${ONE_INPUT_EXAMPLES}` };
   const num15 = numberIn(t);
   if (/\bkg\b/.test(t) || /^gewicht\b/.test(t) || /^\d+(?:[.,]\d+)?$/.test(t)) {
@@ -46764,8 +46764,8 @@ function stem(word) {
   if (word.length < 4) return word;
   return word.replace(/(en|er|n|e|s)$/, "");
 }
-function wordsOf2(text3) {
-  return normText(text3).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOP2.has(w));
+function wordsOf2(text4) {
+  return normText(text4).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOP2.has(w));
 }
 function wordMatches(query, hay) {
   const q = stem(query);
@@ -46795,8 +46795,8 @@ function matchFood(name, foods, rank = /* @__PURE__ */ new Map()) {
     ambiguous
   };
 }
-function splitFreeText(text3) {
-  return text3.split(/\r?\n|;|,(?!\d)|\s\+\s|\s+und\s+/i).map((s) => s.trim()).filter((s) => s.length > 0);
+function splitFreeText(text4) {
+  return text4.split(/\r?\n|;|,(?!\d)|\s\+\s|\s+und\s+/i).map((s) => s.trim()).filter((s) => s.length > 0);
 }
 function splitQuantity(part) {
   const spaced = part.replace(/(\d)([a-zA-ZäöüÄÖÜß])/g, "$1 $2").replace(/\s+/g, " ").trim();
@@ -46865,9 +46865,9 @@ function amountFor(q, food) {
 function germanNumber(t) {
   return Number(t.replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", "."));
 }
-function parseSharedRecipeText(text3) {
-  if (!/Zutaten:/.test(text3) || !text3.includes("\u2022")) return null;
-  const blocks = text3.split(/———/);
+function parseSharedRecipeText(text4) {
+  if (!/Zutaten:/.test(text4) || !text4.includes("\u2022")) return null;
+  const blocks = text4.split(/———/);
   const out = [];
   for (const block of blocks) {
     const z = block.indexOf("Zutaten:");
@@ -46949,11 +46949,11 @@ function parseSharedLines(recipes, foods, rank) {
   return lines2;
 }
 var formatPortions = (n3) => String(Math.round(n3 * 10) / 10).replace(".", ",");
-function parseFreeText(text3, foods, rank = /* @__PURE__ */ new Map()) {
-  const shared = parseSharedRecipeText(text3);
+function parseFreeText(text4, foods, rank = /* @__PURE__ */ new Map()) {
+  const shared = parseSharedRecipeText(text4);
   if (shared) return parseSharedLines(shared, foods, rank);
   const byId = new Map(foods.map((f) => [f.id, f]));
-  return splitFreeText(text3).map((part) => {
+  return splitFreeText(text4).map((part) => {
     const q = splitQuantity(part);
     const m = matchFood(q.name, foods, rank);
     const food = m.foodId ? byId.get(m.foodId) ?? null : null;
@@ -47059,15 +47059,15 @@ function checkQuick(f, strict = false) {
   const num15 = {};
   const missing = [];
   for (const d of QUICK_FIELDS) {
-    const text3 = f[d.field].trim();
-    if (text3 === "") {
+    const text4 = f[d.field].trim();
+    if (text4 === "") {
       if (d.required) {
         missing.push(d.field);
         if (strict) errors[d.field] = "Pflichtfeld";
       }
       continue;
     }
-    const v = parseDecimal(text3);
+    const v = parseDecimal(text4);
     if (!Number.isFinite(v)) errors[d.field] = "keine Zahl";
     else if (v < 0) errors[d.field] = "nicht negativ";
     else if (v > QUICK_MAX) errors[d.field] = "zu gro\xDF";
@@ -47113,10 +47113,10 @@ function addToValues(base, add) {
 function quickFromValues(values) {
   const form = emptyQuickForm();
   const rest = {};
-  for (const [key, text3] of Object.entries(values)) {
+  for (const [key, text4] of Object.entries(values)) {
     const def = QUICK_FIELDS.find((d) => d.key === key);
-    if (def) form[def.field] = text3;
-    else rest[key] = text3;
+    if (def) form[def.field] = text4;
+    else rest[key] = text4;
   }
   return { form, rest };
 }
@@ -47607,8 +47607,8 @@ var PLAN_ICONS = [
 ];
 var DEFAULT_PLAN_ICON = "strength";
 var BY_KEY2 = new Map(PLAN_ICONS.map((i) => [i.key, i]));
-function tokens(text3) {
-  return normalizeSearch2(text3).replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+function tokens(text4) {
+  return normalizeSearch2(text4).replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
 }
 function matchesAt(words3, i, keyword) {
   const parts2 = keyword.split(" ");
@@ -47618,8 +47618,8 @@ function matchesAt(words3, i, keyword) {
   return w === keyword || w.startsWith(keyword);
 }
 function detectPlanIcon(name, description = "") {
-  for (const text3 of [name, description]) {
-    const words3 = tokens(text3);
+  for (const text4 of [name, description]) {
+    const words3 = tokens(text4);
     for (let i = 0; i < words3.length; i++) {
       let best = null;
       for (const icon of PLAN_ICONS) {
@@ -50562,7 +50562,7 @@ var PATTERNS = [
   "Sonstiges"
 ];
 var low = (s) => (s ?? "").toLocaleLowerCase("de-DE");
-var hasAny2 = (text3, words3) => words3.some((w) => text3.includes(w));
+var hasAny2 = (text4, words3) => words3.some((w) => text4.includes(w));
 var nameOf2 = (m) => low(m.name?.trim() || m.displayName);
 function machineKind(m) {
   return low(m.category) === "cardio" || low(m.machineType) === "cardio" ? "cardio" : "strength";
@@ -51053,24 +51053,24 @@ function compareNumber(a2, b) {
   if (!x || !y) return x ? -1 : y ? 1 : 0;
   return x.localeCompare(y, "de", { numeric: true, sensitivity: "base" });
 }
-function orderGymMachines(items, get, sort) {
+function orderGymMachines(items, get2, sort) {
   const list4 = [...items];
   if (sort === "alpha") {
-    list4.sort((a2, b) => byName2(get(a2), get(b)));
+    list4.sort((a2, b) => byName2(get2(a2), get2(b)));
     return list4.length ? [{ label: null, items: list4 }] : [];
   }
   if (sort === "number") {
-    list4.sort((a2, b) => compareNumber(get(a2).number, get(b).number) || byName2(get(a2), get(b)));
+    list4.sort((a2, b) => compareNumber(get2(a2).number, get2(b).number) || byName2(get2(a2), get2(b)));
     return list4.length ? [{ label: null, items: list4 }] : [];
   }
   const groups = /* @__PURE__ */ new Map();
   for (const it of list4) {
-    const label = gymGroupOf(get(it));
+    const label = gymGroupOf(get2(it));
     groups.set(label, [...groups.get(label) ?? [], it]);
   }
   return [...groups.entries()].sort(
     ([a2], [b]) => groupRank(a2) - groupRank(b) || a2.localeCompare(b, "de", { sensitivity: "base" })
-  ).map(([label, its]) => ({ label, items: its.sort((a2, b) => byName2(get(a2), get(b))) }));
+  ).map(([label, its]) => ({ label, items: its.sort((a2, b) => byName2(get2(a2), get2(b))) }));
 }
 
 // src/domain/gymMachinePdf.ts
@@ -51125,8 +51125,8 @@ function machineDetails(exercises, lastOf, logOf) {
   const bests2 = [];
   for (const ex of exercises) {
     const last = lastOf(ex.id);
-    const text3 = last ? describeSettings(last.settings) : "";
-    if (last && text3) settings.push({ exercise: ex.name, date: last.date, text: text3 });
+    const text4 = last ? describeSettings(last.settings) : "";
+    if (last && text4) settings.push({ exercise: ex.name, date: last.date, text: text4 });
     const records = personalRecords(logOf(ex.id), ex.category);
     const main = records.find((r2) => r2.kind === (ex.category === "cardio" ? "longestDistance" : "heaviest")) ?? records[0];
     if (main)
@@ -51152,8 +51152,8 @@ var NAVY2 = hex("#0B1F3A");
 var ORANGE = hex("#F39A1F");
 function entryLines(e, f, width = TEXT_W) {
   const out = [];
-  const add = (text3, size, opts = {}) => {
-    wrapToWidth(text3, width, size, opts.bold).forEach(
+  const add = (text4, size, opts = {}) => {
+    wrapToWidth(text4, width, size, opts.bold).forEach(
       (t, i) => out.push({ text: t, size, ...opts, gap: i === 0 ? opts.gap : 0 })
     );
   };
@@ -51216,9 +51216,9 @@ var Layout2 = class {
       this.y = 54;
     }
   }
-  fit(text3, max, size, bold = false) {
-    if (textWidth(text3, size, bold) <= max) return text3;
-    let t = text3;
+  fit(text4, max, size, bold = false) {
+    if (textWidth(text4, size, bold) <= max) return text4;
+    let t = text4;
     while (t.length > 1 && textWidth(`${t}\u2026`, size, bold) > max) t = t.slice(0, -1);
     return `${t.trimEnd()}\u2026`;
   }
@@ -51337,11 +51337,11 @@ function poseTiles(all) {
   const sorted = chronological(all);
   return POSES.map((p) => {
     const list4 = sorted.filter((c) => c.pose === p.pose);
-    const { number, short } = splitPoseLabel(p.label);
+    const { number, short: short2 } = splitPoseLabel(p.label);
     return {
       pose: p.pose,
       label: p.label,
-      short,
+      short: short2,
       number,
       extra: p.extra,
       last: list4[list4.length - 1] ?? null,
@@ -53964,6 +53964,453 @@ function sleepLogEntry(s) {
     awakeningsLong: w ? w[1] : null,
     awakeningsOrigin: w ? w[2] : null
   };
+}
+
+// src/domain/polarV3Rows.ts
+var polarV3Rows_exports = {};
+__export(polarV3Rows_exports, {
+  activityRow: () => activityRow,
+  cardioLoadRow: () => cardioLoadRow,
+  continuousHr: () => continuousHr,
+  dateOf: () => dateOf,
+  dateRange: () => dateRange,
+  exerciseRow: () => exerciseRow,
+  listOf: () => listOf,
+  minuteOfDay: () => minuteOfDay3,
+  recoveryRow: () => recoveryRow,
+  relayPart: () => relayPart,
+  relayRequests: () => relayRequests,
+  relayWindow: () => relayWindow,
+  rrRmssd: () => rrRmssd,
+  secondOfDay: () => secondOfDay,
+  sleepRow: () => sleepRow,
+  stepSamples: () => stepSamples,
+  zoneSamples: () => zoneSamples
+});
+var obj2 = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+var arr2 = (v) => Array.isArray(v) ? v : [];
+var get = (v, k) => obj2(v)[k] ?? null;
+var within2 = (v, lo, hi) => {
+  const x = num9(v);
+  return x !== null && x >= lo && x <= hi ? x : null;
+};
+var intWithin2 = (v, lo, hi) => {
+  const x = num9(v);
+  if (x === null) return null;
+  const r2 = Math.round(x);
+  return r2 >= lo && r2 <= hi ? r2 : null;
+};
+var text2 = (v) => {
+  if (typeof v !== "string") return null;
+  const t = v.trim();
+  return t ? t : null;
+};
+var short = (v, max) => {
+  const t = text2(v);
+  return t !== null && [...t].length <= max ? t : null;
+};
+function validDate2(d) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  const t = /* @__PURE__ */ new Date(`${d}T00:00:00Z`);
+  return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 10) === d;
+}
+function dateOf(v) {
+  if (typeof v !== "string" || v.length < 10) return null;
+  const d = v.slice(0, 10);
+  return validDate2(d) ? d : null;
+}
+function minuteOfDay3(t) {
+  const p = t.trim().split(":");
+  if (p.length < 2 || !/^\d+$/.test(p[0]) || !/^\d+$/.test(p[1])) return null;
+  if (p.length > 2 && !(/^\d+$/.test(p[2]) && Number(p[2]) <= 59)) return null;
+  const h = Number(p[0]);
+  const m = Number(p[1]);
+  return h < 24 && m < 60 ? h * 60 + m : null;
+}
+function objectJson(v) {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+  return Object.keys(v).length ? JSON.stringify(v) : null;
+}
+var secs2 = (v) => intWithin2(v, 0, 86400);
+function continuousHr(v) {
+  const date = dateOf(get(v, "date"));
+  if (!date) return null;
+  const points2 = [];
+  for (const s of arr2(get(v, "heart_rate_samples"))) {
+    const bpm = intWithin2(get(s, "heart_rate"), 25, 250);
+    const t = get(s, "sample_time");
+    const minute = typeof t === "string" ? minuteOfDay3(t) : null;
+    if (bpm !== null && minute !== null) points2.push([minute, bpm]);
+  }
+  return { date, points: points2 };
+}
+function sleepRow(v) {
+  const date = dateOf(get(v, "date"));
+  if (!date) return null;
+  const goal = secs2(get(v, "sleep_goal"));
+  const goalIso = isoDuration(get(v, "sleep_goal"));
+  return {
+    date,
+    source: POLAR_SOURCE,
+    sleep_start: text2(get(v, "sleep_start_time")),
+    sleep_end: text2(get(v, "sleep_end_time")),
+    light_s: secs2(get(v, "light_sleep")),
+    deep_s: secs2(get(v, "deep_sleep")),
+    rem_s: secs2(get(v, "rem_sleep")),
+    unrecognized_s: secs2(get(v, "unrecognized_sleep_stage")),
+    interruption_s: secs2(get(v, "total_interruption_duration")),
+    sleep_score: within2(get(v, "sleep_score"), 0, 100),
+    continuity: within2(get(v, "continuity"), 0, 10),
+    sleep_charge: intWithin2(get(v, "sleep_charge"), -1e3, 1e3),
+    cycles: intWithin2(get(v, "sleep_cycles"), 0, 30),
+    hypnogram: objectJson(get(v, "hypnogram")),
+    hr_samples: objectJson(get(v, "heart_rate_samples")),
+    group_duration_score: within2(get(v, "group_duration_score"), 0, 100),
+    group_solidity_score: within2(get(v, "group_solidity_score"), 0, 100),
+    group_regeneration_score: within2(get(v, "group_regeneration_score"), 0, 100),
+    short_interruption_s: secs2(get(v, "short_interruption_duration")),
+    long_interruption_s: secs2(get(v, "long_interruption_duration")),
+    sleep_goal_s: goal ?? (goalIso !== null && goalIso >= 0 && goalIso <= 86400 ? goalIso : null),
+    sleep_rating: intWithin2(get(v, "sleep_rating"), 0, 5),
+    continuity_class: intWithin2(get(v, "continuity_class"), 1, 5),
+    device_id: short(get(v, "device_id"), 100)
+  };
+}
+function recoveryRow(v) {
+  const date = dateOf(get(v, "date"));
+  if (!date) return null;
+  return {
+    date,
+    source: POLAR_SOURCE,
+    hr_avg: within2(get(v, "heart_rate_avg"), 20, 250),
+    rr_avg_ms: within2(get(v, "beat_to_beat_avg"), 200, 3e3),
+    hrv_ms: within2(get(v, "heart_rate_variability_avg"), 1, 500),
+    breathing_avg: within2(get(v, "breathing_rate_avg"), 2, 60),
+    recharge_status: intWithin2(get(v, "nightly_recharge_status"), -100, 100),
+    ans_charge: within2(get(v, "ans_charge"), -1e3, 1e3),
+    ans_charge_status: intWithin2(get(v, "ans_charge_status"), -100, 100),
+    hrv_samples: objectJson(get(v, "hrv_samples")),
+    breathing_samples: objectJson(get(v, "breathing_samples"))
+  };
+}
+function sampleSeries(v, kind) {
+  return arr2(v).find((s) => {
+    const t = get(s, "sample-type");
+    return t === String(kind) || t === kind;
+  }) ?? null;
+}
+function rrRmssd(samples) {
+  const data = get(sampleSeries(samples, 11), "data");
+  if (typeof data !== "string") return null;
+  let sum = 0;
+  let n3 = 0;
+  let prev = null;
+  for (const x of data.split(",")) {
+    const t = x.trim();
+    if (t === "" || !Number.isFinite(Number(t))) continue;
+    const r2 = Number(t);
+    if (r2 < 300 || r2 > 2e3) {
+      prev = null;
+      continue;
+    }
+    if (prev !== null) {
+      const d = r2 - prev;
+      if (Math.abs(d) <= 0.2 * prev) {
+        sum += d * d;
+        n3 += 1;
+      }
+    }
+    prev = r2;
+  }
+  return n3 >= 30 ? [Math.round(Math.sqrt(sum / n3) * 10) / 10, n3] : null;
+}
+function exerciseZones(v) {
+  const rows3 = [];
+  for (const z of arr2(v)) {
+    const index = intWithin2(get(z, "index"), 0, 20);
+    const s = isoDuration(get(z, "in-zone"));
+    if (index === null || s === null || s < 0 || s > 172800) continue;
+    rows3.push([
+      index,
+      intWithin2(get(z, "lower-limit"), 0, 260),
+      intWithin2(get(z, "upper-limit"), 0, 260),
+      s
+    ]);
+  }
+  return rows3.length ? JSON.stringify(rows3) : null;
+}
+function exerciseHr(v) {
+  const series2 = sampleSeries(v, 0);
+  const data = get(series2, "data");
+  if (typeof data !== "string") return null;
+  const r2 = num9(get(series2, "recording-rate"));
+  const rate = r2 !== null && r2 > 0 ? r2 : 1;
+  const points2 = [];
+  data.split(",").forEach((x, i) => {
+    const t = x.trim();
+    if (t === "" || !Number.isFinite(Number(t))) return;
+    const bpm = Number(t);
+    if (bpm >= 25 && bpm <= 250) points2.push([Math.trunc(i * rate), Math.round(bpm)]);
+  });
+  if (!points2.length) return null;
+  const step2 = Math.ceil(points2.length / 600);
+  return JSON.stringify(points2.filter((_, i) => i % step2 === 0));
+}
+function loadPro(v, key) {
+  const tl = get(v, "training_load_pro");
+  const o = Array.isArray(tl) ? tl[0] : tl;
+  return within2(get(o, key), 0, 1e4);
+}
+function exerciseRow(v) {
+  const raw = get(v, "id");
+  let id6 = null;
+  if (typeof raw === "string" && raw.trim()) id6 = raw.trim();
+  else if (typeof raw === "number" && Number.isFinite(raw)) id6 = String(raw);
+  if (id6 === null || [...id6].length > 100) return null;
+  const date = dateOf(get(v, "start_time"));
+  if (!date) return null;
+  const dur = isoDuration(get(v, "duration"));
+  const hr = get(v, "heart_rate");
+  const rr = rrRmssd(get(v, "samples"));
+  return {
+    source: POLAR_SOURCE,
+    external_id: id6,
+    date,
+    start_time: text2(get(v, "start_time")),
+    duration_s: dur !== null && dur >= 0 && dur <= 172800 ? dur : null,
+    sport: text2(get(v, "sport")),
+    detailed_sport: text2(get(v, "detailed_sport_info")),
+    calories: within2(get(v, "calories"), 0, 5e4),
+    distance_m: within2(get(v, "distance"), 0, 1e6),
+    hr_avg: within2(get(hr, "average"), 20, 250),
+    hr_max: within2(get(hr, "maximum"), 20, 250),
+    training_load: within2(get(v, "training_load"), 0, 1e4),
+    zones: exerciseZones(get(v, "heart_rate_zones")),
+    hr_samples: exerciseHr(get(v, "samples")),
+    cardio_load: loadPro(v, "cardio-load"),
+    muscle_load: loadPro(v, "muscle-load"),
+    device: short(get(v, "device"), 100),
+    rr_rmssd: rr ? rr[0] : null,
+    rr_count: rr ? rr[1] : null,
+    carb_pct: within2(get(v, "carbohydrate_percentage"), 0, 100),
+    fat_pct: within2(get(v, "fat_percentage"), 0, 100),
+    protein_pct: within2(get(v, "protein_percentage"), 0, 100)
+  };
+}
+function timedLists(v, field2, out) {
+  if (Array.isArray(v)) {
+    const f = v[0];
+    if (f !== void 0 && get(f, field2) !== null && get(f, "timestamp") !== null) out.push(v);
+    else for (const x of v) timedLists(x, field2, out);
+  } else if (v && typeof v === "object") {
+    for (const x of Object.values(v)) timedLists(x, field2, out);
+  }
+}
+function secondOfDay(ts) {
+  const i = ts.indexOf("T");
+  if (i < 0) return null;
+  const t = ts.slice(i + 1);
+  const clock9 = t.length >= 8 && t[5] === ":" ? t.slice(0, 8) : t.length >= 5 ? t.slice(0, 5) : null;
+  if (clock9 === null) return null;
+  const parts2 = clock9.split(":");
+  if (!parts2.every((p) => /^\d+$/.test(p))) return null;
+  const [h, m, s] = parts2.map(Number);
+  if (parts2.length === 3 && h < 24 && m < 60 && s < 60) return h * 3600 + m * 60 + s;
+  if (parts2.length === 2 && h < 24 && m < 60) return h * 3600 + m * 60;
+  return null;
+}
+var STEP_FIELDS = ["steps", "value", "count", "steps_count"];
+function stepPoints(v, interval) {
+  const ok = (s) => s >= 0 && s <= 1e4;
+  const node0 = get(get(v, "samples"), "steps");
+  for (const f of STEP_FIELDS) {
+    const lists = [];
+    timedLists(node0 === null ? v : node0, f, lists);
+    const list5 = lists.reduce(
+      (a2, b) => a2 === null || b.length > a2.length ? b : a2,
+      null
+    );
+    if (!list5) continue;
+    const pts = [];
+    for (const x of list5) {
+      const ts = get(x, "timestamp");
+      const t = typeof ts === "string" ? secondOfDay(ts) : null;
+      const s = num9(get(x, f));
+      if (t !== null && s !== null && ok(s)) pts.push([t, s]);
+    }
+    if (pts.length) return pts;
+  }
+  const list4 = [get(node0, "samples"), get(node0, "values"), node0].find(Array.isArray);
+  if (!list4 || !list4.length || num9(list4[0]) === null) return [];
+  const st = get(node0, "start_time") ?? get(v, "start_time");
+  const start = (typeof st === "string" ? secondOfDay(st) : null) ?? 0;
+  const out = [];
+  list4.forEach((x, i) => {
+    const s = num9(x);
+    const t = start + i * interval;
+    if (s !== null && ok(s) && t < 86400) out.push([t, s]);
+  });
+  return out;
+}
+function stepSamples(v) {
+  const iv = num9(get(get(get(v, "samples"), "steps"), "interval_ms")) ?? num9(get(get(v, "steps"), "interval_ms"));
+  const interval = (iv !== null && iv >= 1e3 ? iv : 6e4) / 1e3;
+  const step2 = Math.trunc(interval);
+  const pts = stepPoints(v, step2);
+  if (!pts.length) return null;
+  const buckets = new Array(288).fill(0);
+  pts.forEach(([t, steps], i) => {
+    const until = i + 1 < pts.length ? pts[i + 1][0] : t + step2;
+    for (let cur = t; cur < Math.min(until, 86400); cur += step2) {
+      const b = Math.floor(cur / 300);
+      if (b < 288) buckets[b] += steps;
+    }
+  });
+  const rows3 = buckets.map((s, i) => [i * 5, Math.round(s)]).filter((_, i) => buckets[i] > 0);
+  return rows3.length ? JSON.stringify(rows3) : null;
+}
+function zoneSamples(v) {
+  const lists = [];
+  timedLists(v, "zone", lists);
+  const list4 = lists.reduce(
+    (a2, b) => a2 === null || b.length > a2.length ? b : a2,
+    null
+  );
+  if (!list4) return null;
+  const code = {
+    SLEEP: 0,
+    SEDENTARY: 1,
+    LIGHT: 2,
+    MODERATE: 3,
+    VIGOROUS: 4
+  };
+  const rows3 = [];
+  let last = null;
+  for (const x of list4) {
+    const ts = get(x, "timestamp");
+    const zs = get(x, "zone");
+    const t = typeof ts === "string" ? secondOfDay(ts) : null;
+    const z = typeof zs === "string" ? code[zs.toUpperCase()] : void 0;
+    if (t === null || z === void 0) continue;
+    if (last !== z) {
+      rows3.push([Math.floor(t / 60), z]);
+      last = z;
+    }
+  }
+  return rows3.length ? JSON.stringify(rows3) : null;
+}
+function activityRow(v) {
+  const date = dateOf(get(v, "start_time"));
+  if (!date) return null;
+  const active = isoDuration(get(v, "active_duration"));
+  return {
+    date,
+    source: POLAR_SOURCE,
+    steps: intWithin2(get(v, "steps"), 0, 2e5),
+    calories: within2(get(v, "calories"), 0, 5e4),
+    active_calories: within2(get(v, "active_calories"), 0, 5e4),
+    active_s: active !== null && active >= 0 && active <= 86400 ? active : null,
+    distance_m: within2(get(v, "distance_from_steps"), 0, 1e6),
+    step_samples: stepSamples(v),
+    zone_samples: zoneSamples(v)
+  };
+}
+function cardioLoadRow(v) {
+  const date = dateOf(get(v, "date"));
+  if (!date) return null;
+  const status = text2(get(v, "cardio_load_status"));
+  const ok = status !== "LOAD_STATUS_NOT_AVAILABLE";
+  const val = (k) => ok ? within2(get(v, k), 0, 1e4) : null;
+  return {
+    date,
+    source: POLAR_SOURCE,
+    cardio_load: val("cardio_load"),
+    cardio_status: status,
+    strain: val("strain"),
+    tolerance: val("tolerance"),
+    cardio_load_ratio: ok ? within2(get(v, "cardio_load_ratio"), 0, 100) : null
+  };
+}
+function listOf(v, key) {
+  if (Array.isArray(v)) return v;
+  return arr2(get(v, key));
+}
+function relayRequests(from, to) {
+  const out = [];
+  for (const day2 of dateRange(from, to))
+    out.push({
+      kind: "heart",
+      path: `users/continuous-heart-rate/${day2}`,
+      label: `Herzfrequenz ${day2}`
+    });
+  const ft = `from=${from}&to=${to}`;
+  out.push(
+    { kind: "sleep", path: "users/sleep", label: "Schlaf" },
+    { kind: "recovery", path: "users/nightly-recharge", label: "Nightly Recharge" },
+    { kind: "exercises", path: "exercises?zones=true&samples=true", label: "Trainings" },
+    {
+      kind: "days",
+      path: `users/activities?${ft}&steps=true&activity_zones=true`,
+      label: "Tagesaktivit\xE4t"
+    },
+    { kind: "load", path: `users/cardio-load/date?${ft}`, label: "Cardio Load" }
+  );
+  return out;
+}
+function dateRange(from, to) {
+  const out = [];
+  if (!validDate2(from) || !validDate2(to) || from > to) return out;
+  const t = /* @__PURE__ */ new Date(`${from}T00:00:00Z`);
+  for (let i = 0; i < 400; i += 1) {
+    const d = t.toISOString().slice(0, 10);
+    if (d > to) break;
+    out.push(d);
+    t.setUTCDate(t.getUTCDate() + 1);
+  }
+  return out;
+}
+var inWindow = (date, from, to) => date >= from && date <= to;
+function relayPart(kind, body, from, to) {
+  const part = {
+    kind: `relay_${kind}`,
+    heart: [],
+    days: [],
+    sleep: [],
+    recovery: [],
+    exercises: [],
+    weights: [],
+    vo2max: [],
+    warnings: [],
+    pcOnly: false
+  };
+  if (body === null || body === void 0) return part;
+  const keep = (x) => x !== null;
+  if (kind === "heart") {
+    const h = continuousHr(body);
+    if (h && h.points.length) part.heart.push(h);
+  } else if (kind === "sleep") {
+    part.sleep = listOf(body, "nights").map(sleepRow).filter(keep).filter((s) => inWindow(s.date, from, to));
+  } else if (kind === "recovery") {
+    part.recovery = listOf(body, "recharges").map(recoveryRow).filter(keep).filter((r2) => inWindow(r2.date, from, to));
+  } else if (kind === "exercises") {
+    part.exercises = listOf(body, "exercises").map(exerciseRow).filter(keep);
+  } else if (kind === "days") {
+    part.days = listOf(body, "activities").map(activityRow).filter(keep);
+  } else if (kind === "load") {
+    part.days = listOf(body, "cardio_load").map(cardioLoadRow).filter(keep);
+  }
+  return part;
+}
+function relayWindow(today, lastSynced) {
+  const shift7 = (d, n3) => {
+    const t = /* @__PURE__ */ new Date(`${d}T00:00:00Z`);
+    t.setUTCDate(t.getUTCDate() + n3);
+    return t.toISOString().slice(0, 10);
+  };
+  const earliest = shift7(today, -27);
+  const w = lastSynced && validDate2(lastSynced) ? shift7(lastSynced, -2) : null;
+  const from = w !== null && w > earliest ? w < today ? w : today : earliest;
+  return { from, to: today };
 }
 
 // src/domain/gymAmenities.ts
@@ -56830,9 +57277,9 @@ var NAVY3 = hex("#0B1F3A");
 var ORANGE2 = hex("#F39A22");
 var WHITE2 = [1, 1, 1];
 var LIGHT = [0.75, 0.82, 0.9];
-function fit2(text3, max, size, bold = false) {
-  if (textWidth(text3, size, bold) <= max) return text3;
-  let t = text3;
+function fit2(text4, max, size, bold = false) {
+  if (textWidth(text4, size, bold) <= max) return text4;
+  let t = text4;
   while (t.length > 1 && textWidth(`${t}\u2026`, size, bold) > max) t = t.slice(0, -1);
   return `${t.trimEnd()}\u2026`;
 }
@@ -56852,11 +57299,11 @@ var Writer2 = class {
     this.page.text(A4_W - M5, 18, this.title, { size: 8, color: LIGHT, align: "right" });
     this.y = 48;
   }
-  heading(text3) {
+  heading(text4) {
     this.ensure(44);
     this.y += 10;
     this.page.rect(M5, this.y, 4, 18, { fill: ORANGE2, radius: 2 });
-    this.page.text(M5 + 12, this.y + 14, text3, { size: 14, bold: true, color: INK3 });
+    this.page.text(M5 + 12, this.y + 14, text4, { size: 14, bold: true, color: INK3 });
     this.y += 30;
   }
 };
@@ -56914,10 +57361,10 @@ function periodReviewToPdf(r2, opts) {
     xs.push(acc);
     acc += c.w * CW2;
   }
-  const cell2 = (i, y, text3, bold = false, color = INK3) => {
+  const cell2 = (i, y, text4, bold = false, color = INK3) => {
     const c = cols[i];
     const x = c.align === "right" ? (xs[i] ?? M5) + c.w * CW2 - 6 : (xs[i] ?? M5) + 6;
-    w.page.text(x, y, text3, { size: 8.5, bold, color, align: c.align });
+    w.page.text(x, y, text4, { size: 8.5, bold, color, align: c.align });
   };
   w.ensure(22);
   w.page.rect(M5, w.y, CW2, 20, { fill: NAVY3, radius: 4 });
@@ -57478,7 +57925,7 @@ function lastValue(value3, date, unit, decimals = 2) {
   if (value3 === null || value3 === void 0) return "noch keiner";
   return `${withUnit(fmtNum(value3, decimals), unit)}${date ? ` (${fmtDay(date)})` : ""}`;
 }
-function metricInfo2(m, text3) {
+function metricInfo2(m, text4) {
   return {
     rows: rows2([
       ["Einheit", m.unit || "ohne"],
@@ -57486,7 +57933,7 @@ function metricInfo2(m, text3) {
       ["Letzter Wert", lastValue(m.latestValue, m.latestDate, m.unit, m.decimals)],
       ["Messungen", String(m.measurementCount)]
     ]),
-    text: text3,
+    text: text4,
     masterclass: masterclassTopic(m.name)
   };
 }
@@ -57657,10 +58104,10 @@ var VISION_COST = "Die ersten 1.000 Suchen im Monat sind bei Google kostenlos, d
 var VISION_URL = "https://vision.googleapis.com/v1/images:annotate";
 var str4 = (v) => typeof v === "string" ? v.trim() : "";
 var plain = (s) => s.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
-function parseWebDetection(text3) {
+function parseWebDetection(text4) {
   let doc;
   try {
-    doc = JSON.parse(text3);
+    doc = JSON.parse(text4);
   } catch {
     throw new Error("Unerwartete Antwort von Google.");
   }
@@ -57702,14 +58149,14 @@ var STOP3 = /* @__PURE__ */ new Set([
   "sale",
   "price"
 ]);
-function words2(text3) {
-  return text3.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9äöüß]+/g, " ").split(" ").filter((w) => w.length >= 2 && !STOP3.has(w));
+function words2(text4) {
+  return text4.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9äöüß]+/g, " ").split(" ").filter((w) => w.length >= 2 && !STOP3.has(w));
 }
 function sources(det) {
   const out = [];
-  const add = (text3, weight) => {
-    const w = words2(text3);
-    if (w.length) out.push({ text: text3, set: new Set(w), concepts: concepts(text3), weight });
+  const add = (text4, weight) => {
+    const w = words2(text4);
+    if (w.length) out.push({ text: text4, set: new Set(w), concepts: concepts(text4), weight });
   };
   for (const l of det.bestGuess) add(l, 3);
   for (const e of det.entities.slice(0, 15)) add(e.description, 1 + Math.min(2, e.score));
@@ -57780,11 +58227,11 @@ var MOVE_TERMS = Object.entries(MOVEMENTS).map(([id6, list4]) => ({
   id: `m:${id6}`,
   terms: list4.map(compactSearch)
 }));
-function concepts(text3) {
+function concepts(text4) {
   const out = /* @__PURE__ */ new Set();
-  const compact = compactSearch(text3);
+  const compact = compactSearch(text4);
   if (!compact) return out;
-  const ws = new Set(words2(text3).map(compactSearch));
+  const ws = new Set(words2(text4).map(compactSearch));
   for (const g2 of GROUP_TERMS) {
     if (g2.terms.some((t) => ws.has(t) || t.length >= 5 && compact.includes(t))) out.add(g2.id);
   }
@@ -57933,21 +58380,21 @@ function textAndPages(doc) {
 function geminiText(doc) {
   return textAndPages(doc).text;
 }
-function firstJson(text3) {
-  const start = text3.indexOf("{");
-  const end = text3.lastIndexOf("}");
+function firstJson(text4) {
+  const start = text4.indexOf("{");
+  const end = text4.lastIndexOf("}");
   if (start < 0 || end <= start) return null;
   try {
-    const v = JSON.parse(text3.slice(start, end + 1));
+    const v = JSON.parse(text4.slice(start, end + 1));
     return v && typeof v === "object" && !Array.isArray(v) ? v : null;
   } catch {
     return null;
   }
 }
-function parseGemini(text3) {
+function parseGemini(text4) {
   let doc;
   try {
-    doc = JSON.parse(text3);
+    doc = JSON.parse(text4);
   } catch {
     throw new Error("Unerwartete Antwort von Gemini.");
   }
@@ -58794,17 +59241,17 @@ var Layout3 = class {
     }
     return false;
   }
-  heading(text3, color = INK4) {
+  heading(text4, color = INK4) {
     this.ensure(40);
     this.y += 8;
     this.page.rect(M6, this.y, 4, 18, { fill: color, radius: 2 });
-    this.page.text(M6 + 12, this.y + 14, text3, { size: 15, bold: true, color: INK4 });
+    this.page.text(M6 + 12, this.y + 14, text4, { size: 15, bold: true, color: INK4 });
     this.y += 30;
   }
 };
-function fitText(text3, max, size, bold = false) {
-  if (textWidth(text3, size, bold) <= max) return text3;
-  let t = text3;
+function fitText(text4, max, size, bold = false) {
+  if (textWidth(text4, size, bold) <= max) return text4;
+  let t = text4;
   while (t.length > 1 && textWidth(`${t}\u2026`, size, bold) > max) t = t.slice(0, -1);
   return `${t.trimEnd()}\u2026`;
 }
@@ -59393,9 +59840,9 @@ var MACRO_NAMES = {
   other: "Sonstiges"
 };
 var tint3 = (c, amount) => [0, 1, 2].map((i) => c[i] + (1 - c[i]) * amount);
-function fit3(text3, max, size, bold = false) {
-  if (textWidth(text3, size, bold) <= max) return text3;
-  let t = text3;
+function fit3(text4, max, size, bold = false) {
+  if (textWidth(text4, size, bold) <= max) return text4;
+  let t = text4;
   while (t.length > 1 && textWidth(`${t}\u2026`, size, bold) > max) t = t.slice(0, -1);
   return `${t.trimEnd()}\u2026`;
 }
@@ -59437,8 +59884,8 @@ var Layout4 = class {
     this.page.text(M7 + 10, this.y + 11.5, title, { size: 11.5, bold: true, color: INK5 });
     this.y += 24;
   }
-  muted(text3) {
-    for (const line of wrapToWidth(text3, CONTENT_W3, 9)) {
+  muted(text4) {
+    for (const line of wrapToWidth(text4, CONTENT_W3, 9)) {
       this.ensure(14);
       this.page.text(M7, this.y + 9, line, { size: 9, color: MUTED5 });
       this.y += 13;
@@ -59691,10 +60138,10 @@ function needBlock(l, d) {
   let lx = barX;
   const ly = intakeY + barH + 15;
   for (const seg of n3.segments) {
-    const text3 = `${MACRO_NAMES[seg.key] ?? seg.key} ${formatKcal(seg.kcal)}`;
+    const text4 = `${MACRO_NAMES[seg.key] ?? seg.key} ${formatKcal(seg.kcal)}`;
     p.rect(lx, ly - 6.5, 7, 7, { fill: MACRO_COLORS[seg.key] ?? MUTED5, radius: 1.5 });
-    p.text(lx + 10, ly, text3, { size: 7.5, color: MUTED5 });
-    lx += 10 + textWidth(text3, 7.5) + 12;
+    p.text(lx + 10, ly, text4, { size: 7.5, color: MUTED5 });
+    lx += 10 + textWidth(text4, 7.5) + 12;
   }
   p.line(lx, ly - 7, lx, ly + 1, INK5, 1, 2);
   p.text(lx + 5, ly, n3.label, { size: 7.5, color: MUTED5 });
@@ -59904,8 +60351,8 @@ function mealsBlock(l, d) {
       }
     }
     if (m.direct.length > 0) {
-      const text3 = `Fasttracking: ${m.direct.map((v) => `${v.label} ${v.value}`).join(" \xB7 ")}`;
-      for (const line of wrapToWidth(text3, CONTENT_W3 - 16, 8)) {
+      const text4 = `Fasttracking: ${m.direct.map((v) => `${v.label} ${v.value}`).join(" \xB7 ")}`;
+      for (const line of wrapToWidth(text4, CONTENT_W3 - 16, 8)) {
         l.ensure(12);
         l.page.text(M7 + 8, l.y + 9, line, { size: 8, color: MUTED5 });
         l.y += 11;
@@ -61883,8 +62330,8 @@ var STOP4 = new Set(
     " "
   )
 );
-function foldFaq(text3) {
-  return text3.toLowerCase().replace(/ß/g, "ss").replace(/ae/g, "\xE4").replace(/oe/g, "\xF6").replace(/ue/g, "\xFC").replace(/[„“”"'’()?!.,:;/→–-]+/g, " ").replace(/\s+/g, " ").trim();
+function foldFaq(text4) {
+  return text4.toLowerCase().replace(/ß/g, "ss").replace(/ae/g, "\xE4").replace(/oe/g, "\xF6").replace(/ue/g, "\xFC").replace(/[„“”"'’()?!.,:;/→–-]+/g, " ").replace(/\s+/g, " ").trim();
 }
 var FOLDED_SYNONYMS = SYNONYMS2.map((g2) => g2.map(foldFaq));
 function expandWord(word) {
@@ -61898,8 +62345,8 @@ function expandWord(word) {
   }
   return [...out];
 }
-function fieldOf2(text3) {
-  const t = foldFaq(text3);
+function fieldOf2(text4) {
+  const t = foldFaq(text4);
   return { text: t, words: t.split(" ") };
 }
 function has2(f, alt) {
@@ -62264,10 +62711,10 @@ function foodLine(i) {
 function trainingLine(i) {
   const t = i.training;
   if (t.done.length) {
-    const text3 = t.done.map(
+    const text4 = t.done.map(
       (w) => `${w.title}${w.running ? " (l\xE4uft)" : ""} \xB7 ${w.setCount} ${w.setCount === 1 ? "Arbeitssatz" : "Arbeitss\xE4tze"}`
     ).join(" \xB7 ");
-    return { key: "training", label: "Training", value: text3, state: "ok" };
+    return { key: "training", label: "Training", value: text4, state: "ok" };
   }
   if (t.dayKind === "rest")
     return { key: "training", label: "Training", value: "Restday", state: "ok" };
@@ -62453,9 +62900,9 @@ var CONDITION_INFO = "Unter welchen Umst\xE4nden gemessen wurde. Die Auswertung 
 function isCondition(v) {
   return CONDITIONS.some((c) => c.value === v);
 }
-function conditionLabel(v, short = false) {
+function conditionLabel(v, short2 = false) {
   const c = CONDITIONS.find((x) => x.value === v);
-  return c ? short ? c.short : c.label : "";
+  return c ? short2 ? c.short : c.label : "";
 }
 function usualCondition(values) {
   const counts = /* @__PURE__ */ new Map();
@@ -62642,7 +63089,7 @@ function lateTraining(workouts, sleep2) {
       `${formatNumber(Math.abs(latencyDiff), 0)} Minuten ${latencyDiff > 0 ? "l\xE4nger" : "k\xFCrzer"} zum Einschlafen gebraucht`
     );
   }
-  const text3 = `Nach sp\xE4tem Training (Ende weniger als 3 Stunden vor deiner \xFCblichen Zubettgehzeit um ${clock6(usualBed)} Uhr) hast du im Mittel ${parts2.join(" und ")} als nach fr\xFCherem Training (${late.length} sp\xE4te, ${early.length} fr\xFChere Trainingstage).`;
+  const text4 = `Nach sp\xE4tem Training (Ende weniger als 3 Stunden vor deiner \xFCblichen Zubettgehzeit um ${clock6(usualBed)} Uhr) hast du im Mittel ${parts2.join(" und ")} als nach fr\xFCherem Training (${late.length} sp\xE4te, ${early.length} fr\xFChere Trainingstage).`;
   return {
     kind: "ok",
     late: late.length,
@@ -62651,7 +63098,7 @@ function lateTraining(workouts, sleep2) {
     sleepDiff,
     latencyDiff,
     notable,
-    text: text3
+    text: text4
   };
 }
 
@@ -62952,9 +63399,9 @@ function nameText(m) {
   return t;
 }
 function nameTokens(m) {
-  const text3 = nameText(m);
-  const words3 = text3.split(/[^a-z0-9]+/).filter((w) => w && !STOP6.has(w));
-  const compact = compactSearch(text3);
+  const text4 = nameText(m);
+  const words3 = text4.split(/[^a-z0-9]+/).filter((w) => w && !STOP6.has(w));
+  const compact = compactSearch(text4);
   const groups = [];
   COMPACT_GROUPS2.forEach((terms2, i) => {
     if (terms2.some((t) => t.length >= 5 && compact.includes(t))) groups.push(`#g${i}`);
@@ -63045,9 +63492,9 @@ __export(gymShare_exports, {
 var BUNDLE_FORMAT = "lifespan-studios";
 var PHOTO_MAX_SIDE = 480;
 var PHOTO_QUALITY = 0.72;
-function parseBundle(text3) {
+function parseBundle(text4) {
   try {
-    const doc = JSON.parse(text3);
+    const doc = JSON.parse(text4);
     if (doc?.format !== BUNDLE_FORMAT || !Array.isArray(doc.studios)) return null;
     return { ...doc, machines: Array.isArray(doc.machines) ? doc.machines : [] };
   } catch {
@@ -64468,7 +64915,7 @@ var PROFILE_LIMITS = {
 var ISO8 = /^\d{4}-\d{2}-\d{2}$/;
 var oneOf2 = (list4, v) => list4.some((x) => x.id === v) ? v : null;
 var intIn = (v, min2, max) => typeof v === "number" && Number.isInteger(v) && v >= min2 && v <= max ? v : null;
-var text2 = (v, max) => typeof v === "string" ? v.trim().slice(0, max) : "";
+var text3 = (v, max) => typeof v === "string" ? v.trim().slice(0, max) : "";
 function parseTrainingProfile(raw) {
   let o = {};
   try {
@@ -64498,10 +64945,10 @@ function parseTrainingProfile(raw) {
   ].slice(0, 200);
   const limitations = (Array.isArray(o.limitations) ? o.limitations : []).flatMap((p) => {
     const x = p ?? {};
-    const region = text2(x.region, 60);
+    const region = text3(x.region, 60);
     if (!region) return [];
     const date = (v) => typeof v === "string" && ISO8.test(v) ? v : null;
-    return [{ region, text: text2(x.text, L2.textMax), from: date(x.from), to: date(x.to) }];
+    return [{ region, text: text3(x.text, L2.textMax), from: date(x.from), to: date(x.to) }];
   }).slice(0, L2.listMax);
   const phase = oneOf2(TRAINING_PHASES, o.phase);
   return {
@@ -65259,7 +65706,7 @@ var inDietOrFatLoss = (c) => c.inDiet || hasGoal(c, "fat_loss");
 function restHits(m) {
   const A = ADVISOR_MORE;
   const { c } = m;
-  const short = (kinds, limit) => {
+  const short2 = (kinds, limit) => {
     const items = [];
     for (const e of m.exercises.values()) {
       const pattern = e.sessions[0]?.[0]?.pattern;
@@ -65275,7 +65722,7 @@ function restHits(m) {
   };
   const r13 = approvedRule("TR-PA-001");
   if (r13) {
-    const items = short(COMPOUND, A.compoundRestSec);
+    const items = short2(COMPOUND, A.compoundRestSec);
     if (items.length)
       m.out.push(
         hit(
@@ -65287,7 +65734,7 @@ function restHits(m) {
   }
   const r2 = approvedRule("TR-PA-002");
   if (r2 && hasGoal(c, "muscle") && !hasModel(c, "KA")) {
-    const items = short(ISOLATION2, A.isolationRestSec);
+    const items = short2(ISOLATION2, A.isolationRestSec);
     if (items.length)
       m.out.push(
         hit(
@@ -65894,16 +66341,16 @@ function fatLossHits(m, stalled, blocks) {
   const r7 = approvedRule("TR-FA-007");
   if (r7 && since && since <= m.today && diffDays(since, m.today) <= A.baselineDays) {
     const from = shiftDays(since, -A.baselineDays);
-    const within2 = (d) => d >= from && d <= m.today;
+    const within3 = (d) => d >= from && d <= m.today;
     const missing = [];
-    if (c.inp.waistDates && !c.inp.waistDates.some(within2)) missing.push("Taillenumfang");
-    if (c.inp.photoDates && !c.inp.photoDates.some(within2)) missing.push("Fotos (Check-in)");
-    if (!c.sessions.some((s) => within2(s.date))) missing.push("Kraftwerte (keine Krafteinheit)");
+    if (c.inp.waistDates && !c.inp.waistDates.some(within3)) missing.push("Taillenumfang");
+    if (c.inp.photoDates && !c.inp.photoDates.some(within3)) missing.push("Fotos (Check-in)");
+    if (!c.sessions.some((s) => within3(s.date))) missing.push("Kraftwerte (keine Krafteinheit)");
     if (missing.length) {
-      const weighIns = (c.inp.weights ?? []).filter((w) => within2(w.date)).length;
+      const weighIns = (c.inp.weights ?? []).filter((w) => within3(w.date)).length;
       if (c.inp.weights && weighIns < A.weighInsPerWeek)
         missing.push(`Gewicht als Wochenmittel (${weighIns} Wiegungen)`);
-      const stepDays = (c.inp.steps ?? []).filter((x) => within2(x.date) && x.steps > 0).length;
+      const stepDays = (c.inp.steps ?? []).filter((x) => within3(x.date) && x.steps > 0).length;
       if (c.inp.steps && stepDays < A.stepsCompareMinDays)
         missing.push(`Schritte (${stepDays} Tage mit Werten)`);
       m.out.push(
@@ -67084,12 +67531,12 @@ function parseFit(bytes2) {
           f.set(fd.num, readUint(v, p, fd.size, def.little));
           p += fd.size;
         }
-        const get = (k) => f.get(k) ?? null;
-        const start = get(2);
-        const timer = get(8) ?? get(7);
+        const get2 = (k) => f.get(k) ?? null;
+        const start = get2(2);
+        const timer = get2(8) ?? get2(7);
         if (start === null || timer === null) return null;
-        const sport = FIT_SPORTS[get(5) ?? 0] ?? "generic";
-        const sub = get(6);
+        const sport = FIT_SPORTS[get2(5) ?? 0] ?? "generic";
+        const sub = get2(6);
         return {
           format: "fit",
           sport,
@@ -67099,15 +67546,15 @@ function parseFit(bytes2) {
           ),
           start: new Date((start + FIT_EPOCH) * 1e3).toISOString(),
           durationSeconds: Math.round(timer / 1e3),
-          distanceM: get(9) === null ? null : Math.round(get(9) / 100),
-          hrAvg: get(16),
-          hrMax: get(17),
-          kcal: get(11),
-          powerW: get(20),
-          powerMaxW: get(21),
-          cadence: get(18),
-          cadenceMax: get(19),
-          elevationM: get(22)
+          distanceM: get2(9) === null ? null : Math.round(get2(9) / 100),
+          hrAvg: get2(16),
+          hrMax: get2(17),
+          kcal: get2(11),
+          powerW: get2(20),
+          powerMaxW: get2(21),
+          cadence: get2(18),
+          cadenceMax: get2(19),
+          elevationM: get2(22)
         };
       }
       off += def.fields.reduce((a2, fd) => a2 + fd.size, 0) + def.devSize;
@@ -67121,8 +67568,8 @@ var num10 = (s) => {
   const x = s === void 0 ? NaN : Number(s);
   return Number.isFinite(x) ? x : null;
 };
-function parseTcx(text3) {
-  const act = /<Activity\b[^>]*Sport="([^"]*)"[^>]*>([\s\S]*?)<\/Activity>/i.exec(text3);
+function parseTcx(text4) {
+  const act = /<Activity\b[^>]*Sport="([^"]*)"[^>]*>([\s\S]*?)<\/Activity>/i.exec(text4);
   if (!act) return null;
   const sport = act[1] ?? "Other";
   const body = act[2] ?? "";
@@ -67184,8 +67631,8 @@ function parseTcx(text3) {
 }
 function parseActivityFile(bytes2) {
   if (isFit(bytes2)) return parseFit(bytes2);
-  const text3 = new TextDecoder("utf-8").decode(bytes2);
-  return /<TrainingCenterDatabase/i.test(text3) ? parseTcx(text3) : null;
+  const text4 = new TextDecoder("utf-8").decode(bytes2);
+  return /<TrainingCenterDatabase/i.test(text4) ? parseTcx(text4) : null;
 }
 var KIND_TITLES = {
   run: "Laufen",
@@ -67675,9 +68122,9 @@ var TREND_LABELS = {
 function trendBefore(points2, date, flatPerWeek = JUMP_LIMITS.trendFlatKgWeek) {
   const lim = JUMP_LIMITS;
   const from = shiftDays(date, -lim.trendMaxDays);
-  const inWindow = points2.filter((p) => p.date >= from && p.date < date);
-  if (inWindow.length < lim.trendWeighIns) return { trend: null, found: inWindow.length };
-  const used = inWindow.slice(-lim.trendWeighIns);
+  const inWindow2 = points2.filter((p) => p.date >= from && p.date < date);
+  if (inWindow2.length < lim.trendWeighIns) return { trend: null, found: inWindow2.length };
+  const used = inWindow2.slice(-lim.trendWeighIns);
   const xs = used.map((p) => -(daysBetween(p.date, date) - 1));
   const ys = used.map((p) => p.value);
   const mx = xs.reduce((a2, b) => a2 + b, 0) / xs.length;
@@ -67699,7 +68146,7 @@ function trendBefore(points2, date, flatPerWeek = JUMP_LIMITS.trendFlatKgWeek) {
       expected: my - slope * mx,
       direction: Math.abs(perWeek) < flatPerWeek ? "flat" : perWeek < 0 ? "falling" : "rising"
     },
-    found: inWindow.length
+    found: inWindow2.length
   };
 }
 var trendText = (t, unit, digits = 1) => `${TREND_LABELS[t.direction]}, ${formatSigned(t.perWeek, digits)} ${unit} je Woche`;
@@ -67975,14 +68422,14 @@ function weightJump(inp) {
       rows: rows3
     };
   const more = flagged.length - SHORT_MAX;
-  const short = `${formatSigned(diff, 1)} kg zum ${toWhat} (${F4(reference, 1)} kg). ${flagged.length ? `Auff\xE4llig: ${flagged.slice(0, SHORT_MAX).join("; ")}${more > 0 ? ` und ${more} ${more === 1 ? "weiterer Punkt" : "weitere Punkte"}` : ""}.` : !day2 || day2.energyKcal <= 0 ? "F\xFCr den Vortag ist keine Ern\xE4hrung erfasst." : "Am Vortag war nichts Erfasstes auff\xE4llig anders."}`;
+  const short2 = `${formatSigned(diff, 1)} kg zum ${toWhat} (${F4(reference, 1)} kg). ${flagged.length ? `Auff\xE4llig: ${flagged.slice(0, SHORT_MAX).join("; ")}${more > 0 ? ` und ${more} ${more === 1 ? "weiterer Punkt" : "weitere Punkte"}` : ""}.` : !day2 || day2.energyKcal <= 0 ? "F\xFCr den Vortag ist keine Ern\xE4hrung erfasst." : "Am Vortag war nichts Erfasstes auff\xE4llig anders."}`;
   const foodsSentence = foods.length ? ` ${foods.join(". ")}.` : "";
   if (!day2 || day2.energyKcal <= 0)
     return {
       ...base,
       status: "info",
       summary: `${head3}${out}${compText}${flagged.length ? ` Auff\xE4llig: ${flagged.join("; ")}.` : ""} F\xFCr den Vortag ist keine Ern\xE4hrung erfasst.${fastedNote}`,
-      short,
+      short: short2,
       advice: "Einzelne Tageswerte schwanken um 1\u20132 kg durch Wasser und Glykogen. Entscheidend ist das Wochenmittel.",
       rows: rows3
     };
@@ -67990,7 +68437,7 @@ function weightJump(inp) {
     ...base,
     status: "info",
     summary: `${head3}${out}${compText} ${flagged.length ? `Am Vortag bzw. bei der Wiegung anders als \xFCblich: ${flagged.join("; ")}.` : "Am Vortag war nichts Erfasstes auff\xE4llig anders."}${foodsSentence}${fastedNote}`,
-    short,
+    short: short2,
     advice: flagged.length ? sign > 0 ? "Sehr wahrscheinlich Wasser und Glykogen, kein Fett \u2013 kein Grund, die Kalorien zu \xE4ndern. Entscheidend ist das Wochenmittel." : "Sehr wahrscheinlich weniger Wasser und Glykogen, nicht zus\xE4tzlicher Fettverlust. Entscheidend ist das Wochenmittel." : "Einzelne Tageswerte schwanken um 1\u20132 kg durch Wasser und Glykogen. Warte das Wochenmittel ab, bevor du etwas \xE4nderst.",
     rows: rows3
   };
@@ -69047,9 +69494,9 @@ function plateau(inp) {
   for (const p of list4) {
     const from = p.peak.date > shiftDays(t, -27) ? shiftDays(p.peak.date, 1) : shiftDays(t, -27);
     const causes = [];
-    const add = (flag, text3, lever) => {
+    const add = (flag, text4, lever) => {
       if (!flag) return;
-      causes.push(text3);
+      causes.push(text4);
       levers.add(lever);
     };
     const sets2 = weeks.rows.find((r2) => r2.id === weeks.mainGroup.get(p.exerciseId));
@@ -69642,14 +70089,14 @@ function nightsOf2(inp, from) {
     metricByDay(inp.measurements, RESTING_HR_METRIC_ID).map((p) => [p.date, p.value])
   );
   const byDate3 = /* @__PURE__ */ new Map();
-  const get = (date) => {
+  const get2 = (date) => {
     const n3 = byDate3.get(date) ?? { date, bed: null, values: {} };
     byDate3.set(date, n3);
     return n3;
   };
   for (const s of inp.sleep) {
     if (s.date < from || s.date > inp.today) continue;
-    const n3 = get(s.date);
+    const n3 = get2(s.date);
     const b = minutesOf6(s.bedTime);
     n3.bed = b === null ? null : b < 12 * 60 ? b + 1440 : b;
     if (s.sleepMin > 0) n3.values.sleep = s.sleepMin;
@@ -69657,8 +70104,8 @@ function nightsOf2(inp, from) {
     if (s.awakeMin !== null) n3.values.awake = s.awakeMin;
     if (s.deepMin !== null && s.deepMin > 0) n3.values.deep = s.deepMin;
   }
-  for (const [date, v] of hrv2) if (date >= from && date <= inp.today) get(date).values.hrv = v;
-  for (const [date, v] of rhr) if (date >= from && date <= inp.today) get(date).values.rhr = v;
+  for (const [date, v] of hrv2) if (date >= from && date <= inp.today) get2(date).values.hrv = v;
+  for (const [date, v] of rhr) if (date >= from && date <= inp.today) get2(date).values.rhr = v;
   return [...byDate3.values()].sort((a2, b) => a2.date < b.date ? -1 : 1);
 }
 var F0 = (v) => String(Math.round(v)).replace(".", ",");
@@ -70075,8 +70522,8 @@ var ORANGE3 = hex("#F28C28");
 var WHITE5 = [1, 1, 1];
 var CARD_W = 242.6;
 var CARD_H = 153;
-function lines(page, x, y, text3, w, size, max, color = INK6, bold = false) {
-  const ls = wrapToWidth(text3, w, size, bold).slice(0, max);
+function lines(page, x, y, text4, w, size, max, color = INK6, bold = false) {
+  const ls = wrapToWidth(text4, w, size, bold).slice(0, max);
   ls.forEach((l, i) => page.text(x, y + i * (size + 2.5), l, { size, color, bold }));
   return y + ls.length * (size + 2.5);
 }
@@ -70118,8 +70565,8 @@ function allergyCardToPdf(input) {
   let y = y0 + 58;
   for (const e of entries.slice(0, 6)) {
     const hard = e.severity === "anaphylaxis" || e.severity === "severe";
-    const text3 = `${entryLabel(e)} \u2013 ${SEVERITY_LABELS[e.severity]}`;
-    y = lines(page, x1 + 10, y, text3, CARD_W - 20, 8.5, 1, hard ? DANGER2 : INK6, hard);
+    const text4 = `${entryLabel(e)} \u2013 ${SEVERITY_LABELS[e.severity]}`;
+    y = lines(page, x1 + 10, y, text4, CARD_W - 20, 8.5, 1, hard ? DANGER2 : INK6, hard);
   }
   if (entries.length > 6)
     page.text(x1 + 10, y, `+ ${entries.length - 6} weitere (R\xFCckseite / Liste)`, {
@@ -70254,9 +70701,9 @@ function scaleStory(measurements, today) {
     change2("muscle", MUSCLE_METRIC_ID, "Skelettmuskelmasse", "kg"),
     change2("water", WATER_PCT_METRIC_ID, "K\xF6rperwasser", "%")
   ].filter((c) => c !== null);
-  const get = (k) => changes.find((c) => c.key === k) ?? null;
-  const w = get("weight");
-  const f = get("fat");
+  const get2 = (k) => changes.find((c) => c.key === k) ?? null;
+  const w = get2("weight");
+  const f = get2("fat");
   let verdict = null;
   if (w && f) {
     const fatKg = (w.now * f.now - w.before * f.before) / 100;
@@ -71849,8 +72296,8 @@ function vo2Reserve(vo2, age) {
   const fill = Math.max(0, Math.min(1, (thresholdAge - age) / Math.max(1, 95 - age)));
   const needNow = age < 80 ? round18(VO2_TARGET_AT_80 / factor ** ((80 - from) / 10)) : null;
   const levelText = { good: "Reserve gut", tight: "Reserve knapp", small: "Reserve zu klein" }[level];
-  const text3 = vo2 <= VO2_THRESHOLD_HIGH ? "Du liegst schon an der Schwelle von 15\u201318 ml/kg/min \u2013 jedes Training z\xE4hlt." : `Schwelle 15\u201318 etwa mit ${thresholdAge >= 120 ? "\xFCber 110" : thresholdAge} \xB7 ${levelText}`;
-  return { thresholdAge, level, fill, needNow, text: text3 };
+  const text4 = vo2 <= VO2_THRESHOLD_HIGH ? "Du liegst schon an der Schwelle von 15\u201318 ml/kg/min \u2013 jedes Training z\xE4hlt." : `Schwelle 15\u201318 etwa mit ${thresholdAge >= 120 ? "\xFCber 110" : thresholdAge} \xB7 ${levelText}`;
+  return { thresholdAge, level, fill, needNow, text: text4 };
 }
 var FUNCTION_TEST_INTERVAL_DAYS = 14;
 var DUE_SOON_DAYS = 3;
@@ -72420,8 +72867,8 @@ function thoughtNoteText(thought) {
   return `${DAILY_THOUGHT_PREFIX}${thought}`;
 }
 function isThoughtSaved(notes, isoDate, thought) {
-  const text3 = thoughtNoteText(thought);
-  return notes.some((n3) => n3.date === isoDate && n3.text.trim() === text3);
+  const text4 = thoughtNoteText(thought);
+  return notes.some((n3) => n3.date === isoDate && n3.text.trim() === text4);
 }
 
 // src/domain/chestStrap.ts
@@ -73163,9 +73610,9 @@ var UNIT_WORDS = [
 var escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 var UNIT_ALT = [...UNIT_WORDS].sort((a2, b) => b.length - a2.length).map(escape).join("|");
 var PAIR = new RegExp(`(\\d) (?=(?:${UNIT_ALT})(?![\\p{L}\\d]))`, "giu");
-function keepUnits(text3) {
-  if (!/\d /.test(text3)) return text3;
-  return text3.replace(PAIR, "$1\xA0");
+function keepUnits(text4) {
+  if (!/\d /.test(text4)) return text4;
+  return text4.replace(PAIR, "$1\xA0");
 }
 var SKIP3 = /* @__PURE__ */ new Set(["INPUT", "TEXTAREA", "SCRIPT", "STYLE", "CODE", "PRE"]);
 function fixText(node) {
@@ -73227,7 +73674,7 @@ function localDate(d) {
 function localTime2(d) {
   return `${pad10(d.getHours())}:${pad10(d.getMinutes())}`;
 }
-function validDate2(d) {
+function validDate3(d) {
   return d instanceof Date && !Number.isNaN(d.getTime());
 }
 function num12(v) {
@@ -73242,11 +73689,11 @@ function toDate(v) {
   if (typeof v === "number" || typeof v === "string" && /^\d{9,14}$/.test(v.trim())) {
     const n3 = Number(v);
     const d = new Date(n3 < 1e11 ? n3 * 1e3 : n3);
-    return validDate2(d) ? d : null;
+    return validDate3(d) ? d : null;
   }
   if (typeof v === "string" && v.trim() !== "") {
     const d = new Date(v.trim());
-    return validDate2(d) ? d : null;
+    return validDate3(d) ? d : null;
   }
   return null;
 }
@@ -73254,19 +73701,19 @@ function utcText(v) {
   const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(v.trim());
   if (!m) return null;
   const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] ?? 0)));
-  return validDate2(d) ? d : null;
+  return validDate3(d) ? d : null;
 }
 function localText(v) {
   const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(v.trim());
   if (!m) return null;
   const d = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] ?? 0));
-  return validDate2(d) ? d : null;
+  return validDate3(d) ? d : null;
 }
 function baseName(path) {
   return path.split(/[\\/]/).pop() ?? path;
 }
-function parseCsv2(text3, sep) {
-  const src3 = text3.charCodeAt(0) === 65279 ? text3.slice(1) : text3;
+function parseCsv2(text4, sep) {
+  const src3 = text4.charCodeAt(0) === 65279 ? text4.slice(1) : text4;
   const firstLine = src3.slice(0, src3.indexOf("\n") >= 0 ? src3.indexOf("\n") : src3.length);
   const d = sep ?? ((firstLine.match(/;/g)?.length ?? 0) > (firstLine.match(/,/g)?.length ?? 0) ? ";" : ",");
   const rows3 = [];
@@ -73309,7 +73756,7 @@ var SESSION_GAP_MIN = 90;
 var MIN_NIGHT_MIN = 120;
 var minutes4 = (a2, b) => (b.getTime() - a2.getTime()) / 6e4;
 function nightsFromSegments(segments2) {
-  const sorted = segments2.filter((s) => validDate2(s.start) && validDate2(s.end) && s.end > s.start).sort((a2, b) => a2.start.getTime() - b.start.getTime());
+  const sorted = segments2.filter((s) => validDate3(s.start) && validDate3(s.end) && s.end > s.start).sort((a2, b) => a2.start.getTime() - b.start.getTime());
   const sessions2 = [];
   let current2 = [];
   let currentEnd = 0;
@@ -73357,7 +73804,7 @@ function nightsFromSegments(segments2) {
   return [...byDate3.values()];
 }
 function nightFromTotals(start, end, m, date) {
-  if (!validDate2(start) || !validDate2(end) || end <= start) return null;
+  if (!validDate3(start) || !validDate3(end) || end <= start) return null;
   const span3 = minutes4(start, end);
   if (span3 < MIN_NIGHT_MIN || span3 > 24 * 60) return null;
   const r2 = (v) => v === null || v === void 0 || !Number.isFinite(v) ? null : Math.max(0, Math.round(v));
@@ -73470,7 +73917,7 @@ function appleDate(v) {
   if (!v) return null;
   const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) ([+-])(\d{2})(\d{2})$/.exec(v.trim());
   const d = m ? /* @__PURE__ */ new Date(`${m[1]}T${m[2]}${m[3]}${m[4]}:${m[5]}`) : new Date(v);
-  return validDate2(d) ? d : null;
+  return validDate3(d) ? d : null;
 }
 var SLEEP_STAGES = {
   HKCategoryValueSleepAnalysisInBed: "inbed",
@@ -73815,15 +74262,15 @@ async function parseGenericCsv(files) {
     if (!col4.date) continue;
     used.push(f.name);
     for (const r2 of csvObjects(rows3)) {
-      const get = (k) => col4[k] ? r2[col4[k]] ?? "" : "";
-      const d = isoDay(get("date"));
+      const get2 = (k) => col4[k] ? r2[col4[k]] ?? "" : "";
+      const d = isoDay(get2("date"));
       if (!d) continue;
-      const bed = hhmm3(get("bed"));
-      const wake = hhmm3(get("wake"));
+      const bed = hhmm3(get2("bed"));
+      const wake = hhmm3(get2("wake"));
       if (bed && wake && bed !== wake) {
-        const deep = num12(get("deep"));
-        const light = num12(get("light"));
-        const rem = num12(get("rem"));
+        const deep = num12(get2("deep"));
+        const light = num12(get2("light"));
+        const rem = num12(get2("rem"));
         const staged = (deep ?? 0) + (light ?? 0) + (rem ?? 0) > 0;
         const [bh, bm] = bed.split(":").map(Number);
         const [wh, wm] = wake.split(":").map(Number);
@@ -73832,7 +74279,7 @@ async function parseGenericCsv(files) {
           date: d,
           bedTime: bed,
           wakeTime: wake,
-          awakeMin: num12(get("awake")),
+          awakeMin: num12(get2("awake")),
           deepMin: staged ? deep : null,
           lightMin: staged ? light : null,
           remMin: staged ? rem : null,
@@ -73841,10 +74288,10 @@ async function parseGenericCsv(files) {
         };
         c.addNight(night);
       }
-      c.addRestingHr(d, num12(get("rhr")));
-      c.addHrv(d, num12(get("hrv")));
-      c.addSteps(d, num12(get("steps")));
-      c.addWeight(d, num12(get("weight")));
+      c.addRestingHr(d, num12(get2("rhr")));
+      c.addHrv(d, num12(get2("hrv")));
+      c.addSteps(d, num12(get2("steps")));
+      c.addWeight(d, num12(get2("weight")));
     }
   }
   return { vendor: "csv", days: c.days(), files: used, notes: [] };
@@ -74312,13 +74759,13 @@ function looksLikeOura(head3) {
   const h = head3.toLowerCase();
   return h.includes('"bedtime_start"') && (h.includes('"sleep"') || h.includes('"summary_date"')) || h.includes("bedtime start") && h.includes("deep sleep duration");
 }
-var arr2 = (v) => Array.isArray(v) ? v.filter((x) => !!x && typeof x === "object") : [];
+var arr3 = (v) => Array.isArray(v) ? v.filter((x) => !!x && typeof x === "object") : [];
 var min = (sec2) => {
   const v = num12(sec2);
   return v === null ? null : v / 60;
 };
 function addJson(c, json2) {
-  for (const s of arr2(json2.sleep)) {
+  for (const s of arr3(json2.sleep)) {
     const type = typeof s.type === "string" ? s.type : null;
     if (type && type !== "long_sleep" && type !== "sleep") continue;
     const day2 = (typeof s.day === "string" ? s.day : null) ?? (typeof s.summary_date === "string" ? s.summary_date : null);
@@ -74335,7 +74782,7 @@ function addJson(c, json2) {
     c.addHrv(date, num12(s.average_hrv ?? s.rmssd));
     c.addRestingHr(date, num12(s.lowest_heart_rate ?? s.hr_lowest));
   }
-  for (const a2 of [...arr2(json2.daily_activity), ...arr2(json2.activity)]) {
+  for (const a2 of [...arr3(json2.daily_activity), ...arr3(json2.activity)]) {
     const day2 = (typeof a2.day === "string" ? a2.day : null) ?? (typeof a2.summary_date === "string" ? a2.summary_date : null);
     if (day2 && /^\d{4}-\d{2}-\d{2}$/.test(day2)) c.addSteps(day2, num12(a2.steps));
   }
@@ -74344,8 +74791,8 @@ function col2(row2, key) {
   for (const [k, v] of Object.entries(row2)) if (k.trim().toLowerCase() === key) return v;
   return void 0;
 }
-function addCsv(c, text3) {
-  for (const r2 of csvObjects(parseCsv2(text3))) {
+function addCsv(c, text4) {
+  for (const r2 of csvObjects(parseCsv2(text4))) {
     const night = nightFromTotals(toDate(col2(r2, "bedtime start")), toDate(col2(r2, "bedtime end")), {
       light: min(col2(r2, "light sleep duration")),
       deep: min(col2(r2, "deep sleep duration")),
@@ -74366,11 +74813,11 @@ async function parseOura(files) {
   const used = [];
   const notes = [];
   for (const f of files) {
-    const text3 = await f.text();
+    const text4 = await f.text();
     const isJson = baseName(f.name).toLowerCase().endsWith(".json");
     try {
-      if (isJson) addJson(c, JSON.parse(text3));
-      else addCsv(c, text3);
+      if (isJson) addJson(c, JSON.parse(text4));
+      else addCsv(c, text4);
       used.push(f.name);
     } catch {
       notes.push(`${baseName(f.name)} konnte nicht gelesen werden.`);
@@ -76198,9 +76645,9 @@ function findBrand(rawRows) {
   }
   return null;
 }
-function energyPair(text3) {
-  const a2 = new RegExp(String.raw`kj\s*/\s*kcal\s*:?\s*${NUM3}\s*/\s*${NUM3}`, "i").exec(text3);
-  const b = a2 ?? new RegExp(String.raw`${NUM3}\s*/\s*${NUM3}\s*kj\s*/\s*kcal`, "i").exec(text3);
+function energyPair(text4) {
+  const a2 = new RegExp(String.raw`kj\s*/\s*kcal\s*:?\s*${NUM3}\s*/\s*${NUM3}`, "i").exec(text4);
+  const b = a2 ?? new RegExp(String.raw`${NUM3}\s*/\s*${NUM3}\s*kj\s*/\s*kcal`, "i").exec(text4);
   if (!b) return null;
   const kj = toNumber2(b[1]);
   const kcal3 = toNumber2(b[2]);
@@ -76219,8 +76666,8 @@ function portionColumnFirst(rawRows) {
   return false;
 }
 function perPortionOnly(rawRows) {
-  const text3 = rawRows.map(normalizeRow).join("\n");
-  return HEADER_PORTION.test(text3) && !HEADER_100.test(text3.replace(/\d+\s*%/g, ""));
+  const text4 = rawRows.map(normalizeRow).join("\n");
+  return HEADER_PORTION.test(text4) && !HEADER_100.test(text4.replace(/\d+\s*%/g, ""));
 }
 function gramsList(row2) {
   const out = [];
@@ -76235,8 +76682,8 @@ function enhanceScan(scan2, rawRows) {
   const notes = [];
   const values = { ...scan2.values };
   let energyKj = scan2.energyKj;
-  const text3 = rawRows.map(normalizeRow).join("\n");
-  const pair = energyPair(text3);
+  const text4 = rawRows.map(normalizeRow).join("\n");
+  const pair = energyPair(text4);
   const portion = findPortion(rawRows);
   let basis = scan2.basis;
   if (portion && portionColumnFirst(rawRows)) {
@@ -76251,7 +76698,7 @@ function enhanceScan(scan2, rawRows) {
         taken += 1;
       }
     }
-    const kcals = [...text3.matchAll(new RegExp(String.raw`${NUM3}\s*kcal`, "gi"))].map(
+    const kcals = [...text4.matchAll(new RegExp(String.raw`${NUM3}\s*kcal`, "gi"))].map(
       (m) => toNumber2(m[1])
     );
     if (kcals.length >= 2) values.energyKcal = kcals[1];
@@ -76314,12 +76761,12 @@ var num13 = (v, max) => {
   const n3 = typeof v === "number" ? v : typeof v === "string" ? Number(v.replace(",", ".")) : NaN;
   return Number.isFinite(n3) && n3 >= 0 && n3 <= max ? n3 : null;
 };
-function firstJson2(text3) {
-  const start = text3.indexOf("{");
-  const end = text3.lastIndexOf("}");
+function firstJson2(text4) {
+  const start = text4.indexOf("{");
+  const end = text4.lastIndexOf("}");
   if (start < 0 || end <= start) return null;
   try {
-    const v = JSON.parse(text3.slice(start, end + 1));
+    const v = JSON.parse(text4.slice(start, end + 1));
     return v && typeof v === "object" && !Array.isArray(v) ? v : null;
   } catch {
     return null;
@@ -76537,8 +76984,8 @@ function summarizeWeek(monday, workouts, cardio, statuses, recovery2 = []) {
 }
 function weekLabel(monday) {
   const end = addDaysIso(monday, 6);
-  const short = (iso5) => `${iso5.slice(8, 10)}.${iso5.slice(5, 7)}.`;
-  return `${short(monday)}\u2013${short(end)}`;
+  const short2 = (iso5) => `${iso5.slice(8, 10)}.${iso5.slice(5, 7)}.`;
+  return `${short2(monday)}\u2013${short2(end)}`;
 }
 var WEEK_KIND_LABELS = {
   strength: "Kraft",
@@ -77236,8 +77683,8 @@ __export(nutritionImport_exports, {
   splitRow: () => splitRow
 });
 var DAY_IMPORT_NAME = "Tagesimport";
-function normName2(text3) {
-  return text3.toLowerCase().replace(/ı/g, "i").replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+function normName2(text4) {
+  return text4.toLowerCase().replace(/ı/g, "i").replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
 }
 var ALIASES3 = {
   energy: ["kalorien", "energie", "brennwert", "energy", "calories", "kcal"],
@@ -77322,8 +77769,8 @@ function convertUnit(value3, from, to) {
   if (a2 === void 0 || b === void 0) return null;
   return value3 * a2 / b;
 }
-function parseAmount(text3) {
-  let t = text3.replace(/\s/g, "");
+function parseAmount(text4) {
+  let t = text4.replace(/\s/g, "");
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
   else if (/^\d{1,3}(\.\d{3})+$/.test(t) && !t.startsWith("0")) t = t.replace(/\./g, "");
   const v = Number(t);
@@ -77340,13 +77787,13 @@ function fixGramAmount(amount) {
   return a2;
 }
 function splitRow(row2) {
-  const text3 = cleanRow(row2);
-  const dash = new RegExp(`^(.*?)[\\s:]*[-\u2013\u2014]\\s*${UNIT_RE}?$`, "i").exec(text3);
-  if (dash && /[a-zäöüß]/i.test(dash[1] ?? "") && !/\d\s*[-–—]/.test(text3)) {
+  const text4 = cleanRow(row2);
+  const dash = new RegExp(`^(.*?)[\\s:]*[-\u2013\u2014]\\s*${UNIT_RE}?$`, "i").exec(text4);
+  if (dash && /[a-zäöüß]/i.test(dash[1] ?? "") && !/\d\s*[-–—]/.test(text4)) {
     return { name: (dash[1] ?? "").trim(), amount: null, less: false, unit: null, dash: true };
   }
-  const m = new RegExp(`^(.*?)(<|\u2039|\u2264)?\\s*([\\d.,]+)\\s*${UNIT_RE}?\\s*$`, "i").exec(text3);
-  if (!m) return { name: text3, amount: null, less: false, unit: null, dash: false };
+  const m = new RegExp(`^(.*?)(<|\u2039|\u2264)?\\s*([\\d.,]+)\\s*${UNIT_RE}?\\s*$`, "i").exec(text4);
+  if (!m) return { name: text4, amount: null, less: false, unit: null, dash: false };
   let name = (m[1] ?? "").trim();
   let amount = m[3] ?? "";
   if (/vitamin\s*[a-z]$/i.test(name) && /^\d{1,2}$/.test(amount) && !m[4] && !m[2]) {
@@ -77368,8 +77815,8 @@ function matchers(catalog) {
   }
   for (const def of catalog) {
     out.push({ key: def.key, norm: normName2(def.label), def });
-    const short = def.label.split("(")[0] ?? "";
-    if (short.trim() !== def.label) out.push({ key: def.key, norm: normName2(short), def });
+    const short2 = def.label.split("(")[0] ?? "";
+    if (short2.trim() !== def.label) out.push({ key: def.key, norm: normName2(short2), def });
   }
   return out.filter((m) => m.norm.length >= 2);
 }
@@ -77409,13 +77856,13 @@ function readNutritionRows(rows3, catalog) {
   let day2 = false;
   let pending = null;
   for (const row2 of rows3) {
-    const text3 = row2.trim();
-    if (!text3) continue;
-    if (DAY_WORDS.has(normName2(text3))) {
+    const text4 = row2.trim();
+    if (!text4) continue;
+    if (DAY_WORDS.has(normName2(text4))) {
       day2 = true;
       continue;
     }
-    const parts2 = splitRow(text3);
+    const parts2 = splitRow(text4);
     let def = parts2.name ? nutrientOf(parts2.name, list4) : null;
     let seen = parts2.name;
     if (!def && !parts2.name && pending && (parts2.amount !== null || parts2.dash)) {
@@ -77424,7 +77871,7 @@ function readNutritionRows(rows3, catalog) {
     }
     pending = null;
     if (!def) {
-      if (parts2.amount !== null && /[a-zäöü]{3}/i.test(parts2.name)) unknown.push(text3);
+      if (parts2.amount !== null && /[a-zäöü]{3}/i.test(parts2.name)) unknown.push(text4);
       continue;
     }
     if (parts2.amount === null && !parts2.dash) {
@@ -77452,7 +77899,7 @@ function readNutritionRows(rows3, catalog) {
     let value3 = parts2.less ? amount / 2 : amount;
     const converted = convertUnit(value3, unit, def.unit);
     if (converted === null) {
-      unknown.push(text3);
+      unknown.push(text4);
       continue;
     }
     value3 = round32(converted);
@@ -77666,9 +78113,9 @@ function streamBounds(raw, from) {
   return { start, end };
 }
 function ascii85(data) {
-  const text3 = latin(data).replace(/\s+/g, "").replace(/^<~/, "");
-  const end = text3.indexOf("~>");
-  const src3 = end >= 0 ? text3.slice(0, end) : text3;
+  const text4 = latin(data).replace(/\s+/g, "").replace(/^<~/, "");
+  const end = text4.indexOf("~>");
+  const src3 = end >= 0 ? text4.slice(0, end) : text4;
   const out = [];
   let group = [];
   for (const ch of src3) {
@@ -77742,15 +78189,15 @@ async function readFile(bytes2, inflateRaw) {
     if (!/\/Type\s*\/ObjStm/.test(body)) continue;
     const data = streams.get(num15);
     if (!data) continue;
-    const text3 = latin(data);
+    const text4 = latin(data);
     const n3 = Number(/\/N\s+(\d+)/.exec(body)?.[1] ?? 0);
     const first = Number(/\/First\s+(\d+)/.exec(body)?.[1] ?? 0);
-    const head3 = text3.slice(0, first).trim().split(/\s+/).map(Number);
+    const head3 = text4.slice(0, first).trim().split(/\s+/).map(Number);
     for (let i = 0; i < n3; i++) {
       const id6 = head3[2 * i];
       const off = head3[2 * i + 1];
-      const next = i + 1 < n3 ? head3[2 * i + 3] : text3.length - first;
-      if (!objects.has(id6)) objects.set(id6, text3.slice(first + off, first + next));
+      const next = i + 1 < n3 ? head3[2 * i + 3] : text4.length - first;
+      if (!objects.has(id6)) objects.set(id6, text4.slice(first + off, first + next));
     }
   }
   return { objects, streams };
@@ -77794,18 +78241,18 @@ var hexToStr = (hex2) => {
   }
   return s;
 };
-function parseCMap(text3) {
+function parseCMap(text4) {
   const map = /* @__PURE__ */ new Map();
   let bytes2 = 1;
-  const cs = /begincodespacerange\s*<([0-9a-fA-F]+)>/.exec(text3);
+  const cs = /begincodespacerange\s*<([0-9a-fA-F]+)>/.exec(text4);
   if (cs) bytes2 = Math.max(1, cs[1].length / 2);
-  for (const block of text3.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) {
+  for (const block of text4.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) {
     for (const m of block[1].matchAll(/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]*)>/g)) {
       map.set(parseInt(m[1], 16), hexToStr(m[2]));
       bytes2 = Math.max(bytes2, m[1].length / 2);
     }
   }
-  for (const block of text3.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) {
+  for (const block of text4.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) {
     for (const m of block[1].matchAll(
       /<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>\s*(<[0-9a-fA-F]*>|\[[^\]]*\])/g
     )) {
@@ -77893,9 +78340,9 @@ function tokenize2(src3) {
     } else if (c === "<" || c === ">") {
       i += 2;
     } else if (c === "[") {
-      const arr3 = [];
-      push({ t: "arr", v: arr3 });
-      stack.push(arr3);
+      const arr4 = [];
+      push({ t: "arr", v: arr4 });
+      stack.push(arr4);
       i++;
     } else if (c === "]") {
       if (stack.length > 1) stack.pop();
@@ -77985,8 +78432,8 @@ function pageText(content, fonts) {
         break;
       }
       case "TJ": {
-        const arr3 = args.find((a2) => a2.t === "arr");
-        for (const a2 of arr3?.v ?? []) {
+        const arr4 = args.find((a2) => a2.t === "arr");
+        for (const a2 of arr4?.v ?? []) {
           if (a2.t === "str") line += decodeBytes(a2.v, font);
           else if (a2.t === "num" && a2.v < -200 && !line.endsWith(" ")) line += " ";
         }
@@ -78043,8 +78490,8 @@ async function pdfToText(bytes2, inflateRaw) {
     const fonts = await fontsOf(f, page);
     const contents = value2(page, "Contents") ?? "";
     const parts2 = [...contents.matchAll(/(\d+)\s+\d+\s+R/g)].map((m) => Number(m[1]));
-    const text3 = parts2.map((n3) => latin(f.streams.get(n3) ?? new Uint8Array())).join("\n");
-    const t = pageText(text3, fonts);
+    const text4 = parts2.map((n3) => latin(f.streams.get(n3) ?? new Uint8Array())).join("\n");
+    const t = pageText(text4, fonts);
     if (t.trim()) out.push(t);
   }
   return out.join("\n\n");
@@ -78394,10 +78841,10 @@ function shortDayLabel(iso5) {
   return `${wd} ${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.`;
 }
 function dayGroupLabel(date, today) {
-  const short = shortDayLabel(date);
-  if (date === today) return `Heute \xB7 ${short}`;
-  if (date === addDaysIso(today, -1)) return `Gestern \xB7 ${short}`;
-  return date.slice(0, 4) === today.slice(0, 4) ? short : `${short}${date.slice(0, 4)}`;
+  const short2 = shortDayLabel(date);
+  if (date === today) return `Heute \xB7 ${short2}`;
+  if (date === addDaysIso(today, -1)) return `Gestern \xB7 ${short2}`;
+  return date.slice(0, 4) === today.slice(0, 4) ? short2 : `${short2}${date.slice(0, 4)}`;
 }
 function workoutLine(w) {
   const parts2 = [
@@ -79280,8 +79727,8 @@ function formatMinSec(seconds2) {
   const r2 = s % 60;
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(r2).padStart(2, "0")}` : `${m}:${String(r2).padStart(2, "0")}`;
 }
-function parseMinSec(text3) {
-  const t = text3.trim().replace(",", ".");
+function parseMinSec(text4) {
+  const t = text4.trim().replace(",", ".");
   if (t === "") return null;
   if (/^\d+(\.\d+)?$/.test(t)) return Math.round(Number(t) * 60);
   const m = /^(\d+):([0-5]\d)$/.exec(t);
@@ -79322,8 +79769,8 @@ function draftToInput3(d) {
     errors[start ? "end" : "start"] = "Bitte \u201Evon\u201C und \u201Ebis\u201C angeben (oder beide leer lassen).";
   if (start && end && minutesBetween2(start, end) === 0)
     errors.end = "Beginn und Ende d\xFCrfen nicht gleich sein.";
-  const real = (field2, text3, label, min2, max) => {
-    const t = text3.trim().replace(",", ".").replace("\xB0C", "").replace("\xB0", "").trim();
+  const real = (field2, text4, label, min2, max) => {
+    const t = text4.trim().replace(",", ".").replace("\xB0C", "").replace("\xB0", "").trim();
     if (t === "") return null;
     const v = Math.round(Number(t) * 10) / 10;
     if (!Number.isFinite(v) || v < min2 || v > max) {
@@ -79332,8 +79779,8 @@ function draftToInput3(d) {
     }
     return v;
   };
-  const int = (field2, text3, label, min2, max) => {
-    const t = text3.trim();
+  const int = (field2, text4, label, min2, max) => {
+    const t = text4.trim();
     if (t === "") return null;
     if (!/^\d+$/.test(t) || Number(t) < min2 || Number(t) > max) {
       errors[field2] = `${label} muss zwischen ${min2} und ${max} liegen.`;
@@ -79722,17 +80169,17 @@ var recovery_kinds_default = {
 
 // src/domain/recoveryLink.ts
 var KINDS2 = recovery_kinds_default.kinds;
-function normalizeLabel2(text3) {
-  return ` ${text3.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9-]+/g, " ").trim()} `;
+function normalizeLabel2(text4) {
+  return ` ${text4.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9-]+/g, " ").trim()} `;
 }
 var recoveryMet = (kind) => KINDS2[kind]?.met ?? 1;
 var recoveryCategoryOf = (kind) => KINDS2[kind]?.category ?? null;
 function recoveryKindForLabel(label) {
-  const text3 = normalizeLabel2(label);
+  const text4 = normalizeLabel2(label);
   let best = null;
   for (const [kind, info] of Object.entries(KINDS2)) {
     for (const kw of info.keywords) {
-      if (text3.includes(` ${kw}`) && (!best || kw.length > best.len))
+      if (text4.includes(` ${kw}`) && (!best || kw.length > best.len))
         best = { kind, category: info.category, len: kw.length };
     }
   }
@@ -79811,8 +80258,8 @@ var FOOD_CATEGORIES = [
   "Funktionelle Produkte",
   "Pilze"
 ];
-function cleanCategory(text3) {
-  const t = String(text3 ?? "").replace(/\s+/g, " ").trim();
+function cleanCategory(text4) {
+  const t = String(text4 ?? "").replace(/\s+/g, " ").trim();
   return t === "" ? null : [...t].slice(0, CATEGORY_MAX).join("");
 }
 function categoryChoices(foods) {
@@ -80968,10 +81415,10 @@ var PAUSE_STATUS_LABEL = {
   switch: "\xDCbungswechsel"
 };
 function fingerprintOf(parts2) {
-  const text3 = JSON.stringify(parts2);
+  const text4 = JSON.stringify(parts2);
   let h = 2166136261;
-  for (let i = 0; i < text3.length; i++) {
-    h ^= text3.charCodeAt(i);
+  for (let i = 0; i < text4.length; i++) {
+    h ^= text4.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
   return (h >>> 0).toString(36);
@@ -81238,7 +81685,7 @@ function fazitOf(a2) {
   if (rated.length) {
     const ok = rated.filter((p) => p.status === "ok").length;
     const long = rated.filter((p) => p.status === "long");
-    const short = rated.filter((p) => p.status === "short");
+    const short2 = rated.filter((p) => p.status === "short");
     if (ok === rated.length)
       out.push({ tone: "good", text: `Alle ${rated.length} Satzpausen lagen im Ziel.` });
     else {
@@ -81247,10 +81694,10 @@ function fazitOf(a2) {
           tone: "warn",
           text: `${long.length} von ${rated.length} ${long.length === 1 ? "Pause war" : "Pausen waren"} zu lang (im Mittel ${mmss(long.reduce((x, p) => x + (p.seconds - (p.target ?? 0)), 0) / long.length)} \xFCber dem Ziel).`
         });
-      if (short.length)
+      if (short2.length)
         out.push({
           tone: "warn",
-          text: `${short.length} von ${rated.length} ${short.length === 1 ? "Pause war" : "Pausen waren"} k\xFCrzer als geplant \u2013 bei schweren S\xE4tzen kostet das Leistung.`
+          text: `${short2.length} von ${rated.length} ${short2.length === 1 ? "Pause war" : "Pausen waren"} k\xFCrzer als geplant \u2013 bei schweren S\xE4tzen kostet das Leistung.`
         });
     }
   }
@@ -85282,10 +85729,10 @@ function planPdfFileName(planName, date) {
   const clean2 = planName.replace(/[\\/:*?"<>|#&']/g, " ").replace(/\s+/g, " ").trim() || "Plan";
   return `Trainingsplan ${clean2} ${date}.pdf`;
 }
-function sollLines(text3, w, size) {
-  if (!text3) return [];
-  if (textWidth(text3, size, true) <= w) return [text3];
-  return text3.split(" \xB7 ").flatMap((part) => wrapToWidth(part, w, size, true));
+function sollLines(text4, w, size) {
+  if (!text4) return [];
+  if (textWidth(text4, size, true) <= w) return [text4];
+  return text4.split(" \xB7 ").flatMap((part) => wrapToWidth(part, w, size, true));
 }
 function planPdfLayout(o) {
   return Math.round(o.weeks) > 0 ? "protocol" : "cards";
@@ -85304,8 +85751,8 @@ var SHORT = [
   [/Resistanceband Anzahl/g, "Band \xD7"],
   [/Resistanceband Widerstand\/Farbe/g, "Band"]
 ];
-function shortSettings(text3) {
-  return SHORT.reduce((t, [re, to]) => t.replace(re, to), text3).replace(/\s+/g, " ").trim();
+function shortSettings(text4) {
+  return SHORT.reduce((t, [re, to]) => t.replace(re, to), text4).replace(/\s+/g, " ").trim();
 }
 var M9 = 34;
 var NAVY7 = hex("#16233F");
@@ -85622,9 +86069,9 @@ function protocolLayout(c, days3) {
     y += dh + 14;
   }
 }
-function fit4(text3, maxW, size, bold = false) {
-  if (textWidth(text3, size, bold) <= maxW) return text3;
-  let t = text3;
+function fit4(text4, maxW, size, bold = false) {
+  if (textWidth(text4, size, bold) <= maxW) return text4;
+  let t = text4;
   while (t.length > 1 && textWidth(`${t}\u2026`, size, bold) > maxW) t = t.slice(0, -1);
   return `${t.trimEnd()}\u2026`;
 }
@@ -86835,6 +87282,7 @@ export {
   plannedDone_exports as plannedDone,
   plannedTodos_exports as plannedTodos,
   polarExportRows_exports as polarExportRows,
+  polarV3Rows_exports as polarV3Rows,
   portionsFromAmount,
   posing_exports as posing,
   previousMean,
