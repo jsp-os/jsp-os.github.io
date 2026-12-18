@@ -33777,8 +33777,8 @@ function terms(list4) {
   return out;
 }
 var PLANTS = PLANT_GROUPS.flatMap(
-  (group) => RAW[group].map(([id6, name, de6, en]) => {
-    const d = terms(de6);
+  (group) => RAW[group].map(([id6, name, de7, en]) => {
+    const d = terms(de7);
     const e = terms(en);
     return { id: id6, name, group, de: d, en: e, keys: [...d, ...e.filter((k) => !d.includes(k))] };
   })
@@ -54450,6 +54450,42 @@ function sittingChanged(stored, next) {
   return a2 !== next;
 }
 
+// src/domain/vo2Estimate.ts
+var vo2Estimate_exports = {};
+__export(vo2Estimate_exports, {
+  UTH_FACTOR: () => UTH_FACTOR,
+  UTH_METHOD: () => UTH_METHOD,
+  UTH_NOTE: () => UTH_NOTE,
+  UTH_SOURCE: () => UTH_SOURCE,
+  VO2_MAX: () => VO2_MAX,
+  VO2_MIN: () => VO2_MIN,
+  mayWriteVo2: () => mayWriteVo2,
+  uthText: () => uthText,
+  uthVo2max: () => uthVo2max
+});
+var UTH_METHOD = "Sch\xE4tzung Brustgurt (Uth)";
+var UTH_FACTOR = 15.3;
+var VO2_MIN = 10;
+var VO2_MAX = 95;
+var UTH_NOTE = "Sch\xE4tzung nach Uth et al. 2004: 15,3 \xD7 maximale Herzfrequenz \xF7 Ruhepuls. Grob \u2013 im Einzelfall oft mehrere ml/kg/min daneben, mit der nach Alter berechneten HFmax noch ungenauer. Gut als Verlaufswert bei gleicher Messung (morgens, liegend). Ein gemessener Wert desselben Tages (z. B. Polar Fitness-Test, Spiroergometrie) bleibt stehen.";
+var UTH_SOURCE = "Uth N, S\xF8rensen H, Overgaard K, Pedersen PK. Estimation of VO2max from the ratio between HRmax and HRrest \u2013 the Heart Rate Ratio Method. Eur J Appl Physiol 2004;91:111\u2013115.";
+function uthVo2max(hrMax, hrRest, maxOwn = false) {
+  if (hrMax == null || hrRest == null || !Number.isFinite(hrMax) || !Number.isFinite(hrRest)) {
+    return null;
+  }
+  if (hrRest < 30 || hrRest > 120 || hrMax < 100 || hrMax > 240 || hrMax <= hrRest) return null;
+  const value3 = Math.round(UTH_FACTOR * hrMax / hrRest * 10) / 10;
+  if (value3 < VO2_MIN || value3 > VO2_MAX) return null;
+  return { value: value3, hrMax: Math.round(hrMax), hrRest: Math.round(hrRest), maxOwn };
+}
+var de6 = (v, d) => v.toFixed(d).replace(".", ",");
+function uthText(e) {
+  return `15,3 \xD7 ${e.hrMax} \xF7 ${e.hrRest} = ${de6(e.value, 1)} ml/kg/min \xB7 HFmax ${e.maxOwn ? "eigener Wert" : "nach Alter berechnet"}`;
+}
+function mayWriteVo2(existingMethod, exists) {
+  return !exists || existingMethod === UTH_METHOD;
+}
+
 // src/domain/gymAmenities.ts
 var gymAmenities_exports = {};
 __export(gymAmenities_exports, {
@@ -57626,12 +57662,12 @@ function parseDayQuery(query, today) {
   if (q === "vorgestern") return shift4(today, -2);
   const iso5 = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(q);
   if (iso5) return valid(Number(iso5[1]), Number(iso5[2]), Number(iso5[3]));
-  const de6 = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})?$/.exec(q);
-  if (!de6) return null;
-  const d = Number(de6[1]);
-  const m = Number(de6[2]);
-  if (de6[3]) {
-    const y = de6[3].length === 2 ? 2e3 + Number(de6[3]) : Number(de6[3]);
+  const de7 = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})?$/.exec(q);
+  if (!de7) return null;
+  const d = Number(de7[1]);
+  const m = Number(de7[2]);
+  if (de7[3]) {
+    const y = de7[3].length === 2 ? 2e3 + Number(de7[3]) : Number(de7[3]);
     return valid(y, m, d);
   }
   const year = Number(today.slice(0, 4));
@@ -73603,8 +73639,8 @@ function holidayTomorrow(today, s) {
 }
 function holidaySettingsText(s) {
   const state = GERMAN_STATES.find(([c]) => c === s.state)?.[1];
-  const de6 = s.de ? `Deutschland${state ? ` (mit ${state})` : ""}` : null;
-  const parts2 = [s.at ? "\xD6sterreich" : null, de6].filter(Boolean);
+  const de7 = s.de ? `Deutschland${state ? ` (mit ${state})` : ""}` : null;
+  const parts2 = [s.at ? "\xD6sterreich" : null, de7].filter(Boolean);
   return parts2.length ? parts2.join(" und ") : "keine";
 }
 
@@ -74281,8 +74317,8 @@ function looksLikeGenericCsv(head3) {
 function isoDay(v) {
   const t = v.trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
-  const de6 = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t);
-  return de6 ? `${de6[3]}-${de6[2].padStart(2, "0")}-${de6[1].padStart(2, "0")}` : null;
+  const de7 = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(t);
+  return de7 ? `${de7[3]}-${de7[2].padStart(2, "0")}-${de7[1].padStart(2, "0")}` : null;
 }
 function hhmm3(v) {
   const m = /^(\d{1,2}):(\d{2})/.exec(v.trim());
@@ -87423,6 +87459,7 @@ export {
   videoAnalysis_exports as videoAnalysis,
   vitalSigns_exports as vitalSigns,
   vitalsEstimate_exports as vitalsEstimate,
+  vo2Estimate_exports as vo2Estimate,
   watchLink_exports as watchLink,
   watchUnitSpaces,
   waterForGoal,

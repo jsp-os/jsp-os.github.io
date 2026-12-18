@@ -9,13 +9,29 @@ import * as D from "./pcdomain.js";
 
 let X = null; // { S, esc, rerender, toast }
 let onAdopt = null;
+/** `vo2Info()` → { max, own, exists, method } für das Messdatum (1.357.0) */
+let vo2Info = null;
 /** Laufende Verbindung: { device, ch, onValue, onLost, timer, lastNew, wake } */
 let session = null;
 
 /** `adopt(result)`: übernimmt das Ergebnis in das Formular, das den Baustein zeigt. */
-export function initChestStrap(ctx, adopt) {
+export function initChestStrap(ctx, adopt, opts = {}) {
   X = ctx;
   onAdopt = adopt;
+  vo2Info = opts.vo2Info ?? null;
+}
+
+/** VO2max-Schätzung nach Uth zum Ergebnis (1.357.0, wie PC 1.0.419): { est, writable, max } */
+export function strapVo2(r) {
+  const V = D.vo2Estimate;
+  let info = null;
+  try {
+    info = vo2Info ? vo2Info() : null;
+  } catch {
+    info = null;
+  }
+  const est = r && info ? V.uthVo2max(info.max, r.restingHr, info.own) : null;
+  return { est, writable: V.mayWriteVo2(info?.method ?? null, Boolean(info?.exists)), max: info?.max ?? null };
 }
 
 /** Kann dieser Browser Bluetooth-Geräte ansprechen? */
@@ -75,11 +91,22 @@ function body() {
     const r = s.result;
     const usable = r.quality === "ok" || r.quality === "limited";
     const cell = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+    const vo2 = strapVo2(r);
     return `<dl class="strap__result">
         ${cell("Ruhepuls", r.restingHr !== null ? `${F(r.restingHr)} bpm` : "–")}
         ${cell("HRV (RMSSD)", r.rmssdMs !== null ? `${F(r.rmssdMs, 1)} ms` : "–")}
         ${cell("Ø Schlag-Abstand", r.meanRrMs !== null ? `${F(r.meanRrMs)} ms` : "–")}
-        ${cell("Gewertete Schläge", `${F(r.valid)} von ${F(r.beats)}`)}</dl>
+        ${cell("Gewertete Schläge", `${F(r.valid)} von ${F(r.beats)}`)}
+        ${cell("VO2max geschätzt (ml/kg/min)", vo2.est ? F(vo2.est.value, 1) : "–")}</dl>
+      <div class="strap__vo2">${
+        vo2.est
+          ? `<p class="muted small">${esc(D.vo2Estimate.uthText(vo2.est))}</p><details class="muted small"><summary>Wie genau?</summary>${esc(D.vo2Estimate.UTH_NOTE)}</details>${
+              vo2.writable
+                ? `<label class="strap__vo2-check"><input type="checkbox" data-act="strap-vo2" ${s.saveVo2 === false ? "" : "checked"}> Schätzung beim Übernehmen als VO2max speichern (Methode „${esc(D.vo2Estimate.UTH_METHOD)}“)</label>`
+                : `<p class="muted small">An diesem Tag steht schon ein gemessener VO2max-Wert – die Schätzung wird nicht gespeichert.</p>`
+            }`
+          : `<p class="muted small">VO2max-Schätzung nicht möglich: ${vo2.max == null ? "es fehlt die maximale Herzfrequenz (Health → Heart oder Geburtsdatum und Geschlecht im Profil)." : "der Ruhepuls fehlt oder ist nicht plausibel."}</p>`
+      }</div>
       <p class="${usable ? "muted small" : "strap__warn"}" role="status">${esc(r.text)}</p>
       <div class="strap__actions"><button type="button" class="btn primary" data-act="strap-adopt" ${usable ? "" : "disabled"}>Werte übernehmen</button>
         <button type="button" class="btn" data-act="strap-start">Noch einmal messen</button></div>`;
@@ -224,9 +251,15 @@ export const strapActions = {
     const s = st();
     const r = s.result;
     if (!r || (r.quality !== "ok" && r.quality !== "limited")) return;
+    // VO2max-Schätzung mitgeben, wenn gewünscht und erlaubt (1.357.0)
+    const v = strapVo2(r);
+    const vo2 = v.est && v.writable && s.saveVo2 !== false ? v.est : null;
     s.open = false;
     s.step = "idle";
     s.result = null;
-    onAdopt?.(r);
+    onAdopt?.(r, vo2);
+  },
+  "strap-vo2": (el) => {
+    st().saveVo2 = Boolean(el.checked);
   },
 };

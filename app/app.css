@@ -3310,6 +3310,10 @@ html[data-theme="dark"] .start-card__row select option { color: var(--fg); }
 .strap { display: grid; gap: 10px; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--orange, #f59b23); border-radius: 8px; background: var(--surface); }
 .strap__head { display: flex; align-items: center; gap: 8px; }
 .strap__head .spacer { flex: 1; }
+/* VO2max-Schätzung nach Uth (1.357.0) */
+.strap__vo2 { display: grid; gap: 6px; }
+.strap__vo2 p { margin: 0; }
+.strap__vo2-check { display: flex; gap: 8px; align-items: flex-start; font-size: .9rem; }
 .strap__howto { margin: 0; padding-left: 20px; font-size: .9rem; color: var(--muted); }
 .strap__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .strap__phase { margin: 0; font-weight: 600; }

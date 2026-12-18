@@ -24,6 +24,7 @@ import { caffeineIntakesOn, caffeineSettings, sleepCaffeineHtml } from "./icoach
 import { sleepAlcoholHtml } from "./alcoholview.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
 import { initChestStrap, strapActions, strapPanelHtml } from "./cheststrap.js";
+import { heartProfile } from "./heartfields.js";
 import { initRecSessions, recSessionActions, recSessionInput, recSessionCards } from "./recsessview.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
@@ -31,7 +32,7 @@ let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwic
 export function initLogs(ctx) {
   X = ctx;
   initRecSessions(ctx);
-  initChestStrap(ctx, adoptStrap);
+  initChestStrap(ctx, adoptStrap, { vo2Info: strapVo2Info });
   document.addEventListener("pointermove", nightHover);
   document.addEventListener("pointerdown", nightHover);
 }
@@ -995,9 +996,26 @@ function recDraft(r, date) {
  * Ergebnis der Gurt-Messung (cheststrap.js) in „ANS-Werte erfassen“ übernehmen und speichern:
  * Ruhepuls, HRV und mittlerer Schlag-Abstand mit Messmethode „Brustgurt“ und der Uhrzeit von jetzt.
  */
-function adoptStrap(r) {
+/** HFmax und vorhandener VO2max-Wert zum Messdatum des Formulars (1.357.0) */
+function strapVo2Info() {
+  const S = X.S;
+  const date = S.logEdit?.draft?.date ?? today();
+  const h = heartProfile(buildDb(), date);
+  const row = (BD.allValues(S.catalog, S.body.local).get(D.spiro.VO2MAX_METRIC_ID) ?? []).find((v) => v.row.date === date)?.row ?? null;
+  return { max: h.maxEffective, own: h.maxCustom !== null, exists: Boolean(row), method: row?.method ?? null };
+}
+
+function adoptStrap(r, vo2 = null) {
   const f = X.S.logEdit;
   if (!f || f.kind !== "vitals") return;
+  if (vo2 && X.S.catalog?.body && X.S.body?.local) {
+    try {
+      BD.saveValue(X.S.catalog, X.S.body.local, { metricId: D.spiro.VO2MAX_METRIC_ID, date: f.draft.date, value: vo2.value, method: D.vo2Estimate.UTH_METHOD, notes: D.vo2Estimate.uthText(vo2) }, { uuid: X.uuid, now: new Date() });
+      X.toast(`VO2max-Schätzung ${D.formatNumber(vo2.value, 1)} ml/kg/min gespeichert`);
+    } catch (e) {
+      X.toast(`VO2max-Schätzung nicht gespeichert: ${e?.message ?? e}`, true);
+    }
+  }
   const input = (v, decimals) => (v === null || v === undefined ? "" : String(Number(v).toFixed(decimals)).replace(".", ","));
   f.draft.values[VITALS[0].id] = input(r.restingHr, 0);
   f.draft.values[VITALS[1].id] = input(r.rmssdMs, 1);

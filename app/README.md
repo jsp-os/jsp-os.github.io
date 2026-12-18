@@ -4506,3 +4506,7 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 ## Version 1.356.0 (18.12.2026): Sitzstunden unter Alltagsbewegung (wie PC 1.0.418)
 
 - Training → Alltagsbewegung: Feld „Sitzstunden“ bei „Weitere Alltagsbewegung“; derselbe Körperwert wie unter Body & Longevity (`sittingOf`, `saveSitting`, Logik `sittingField` aus pcdomain). Nur Sitzstunden an einem Tag: nur der Körperwert wird gespeichert.
+
+## Version 1.357.0 (18.12.2026): VO2max-Schätzung aus der Brustgurt-Messung (wie PC 1.0.419)
+
+- Brustgurt-Baustein: VO2max nach Uth (15,3 × HFmax ÷ Ruhepuls) mit Rechenweg; „Werte übernehmen“ speichert sie mit der Methode „Schätzung Brustgurt (Uth)“, ohne einen gemessenen Wert des Tages zu überschreiben (`strapVo2`, `strapVo2Info`, Logik `vo2Estimate` aus pcdomain).
