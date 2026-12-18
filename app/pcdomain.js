@@ -18259,6 +18259,8 @@ __export(sleepVisual_exports, {
   oneNightPerDate: () => oneNightPerDate,
   phaseAverage: () => phaseAverage,
   phaseNights: () => phaseNights,
+  phaseOfNight: () => phaseOfNight,
+  phaseShareDates: () => phaseShareDates,
   rechargeNights: () => rechargeNights,
   sleepHrvScatter: () => sleepHrvScatter,
   sleepWindows: () => sleepWindows,
@@ -18367,6 +18369,12 @@ function phaseAverage(sleep2) {
     lightPct: pct3(light),
     remPct: pct3(rem)
   };
+}
+function phaseShareDates(sleep2) {
+  return oneNightPerDate(sleep2).filter((s) => s.deepS != null && s.lightS != null && s.remS != null).map((s) => s.date).sort((a2, b) => b.localeCompare(a2));
+}
+function phaseOfNight(sleep2, date) {
+  return phaseAverage(oneNightPerDate(sleep2).filter((s) => s.date === date));
 }
 function clockMinute(t) {
   const c = t?.split("T")[1];
@@ -18480,9 +18488,10 @@ function shiftIso(iso5, days3) {
   return d.toISOString().slice(0, 10);
 }
 function niceRange(values, step2, minSpan = step2) {
-  if (values.length === 0) return { min: 0, max: step2, ticks: [0, step2] };
-  const lo = Math.min(...values);
-  const hi = Math.max(...values);
+  const finite = values.filter((v) => Number.isFinite(v));
+  if (finite.length === 0 || !(step2 > 0)) return { min: 0, max: step2, ticks: [0, step2] };
+  const lo = Math.min(...finite);
+  const hi = Math.max(...finite);
   let s = step2;
   for (; ; ) {
     const min2 = Math.floor(lo / s) * s;
@@ -54091,6 +54100,7 @@ __export(protocols_exports, {
   DAILY_DOZEN_TOTAL: () => DAILY_DOZEN_TOTAL,
   DISAGREEMENTS: () => DISAGREEMENTS,
   DOZEN_KEEP_DAYS: () => DOZEN_KEEP_DAYS,
+  EXTRA_TILES: () => EXTRA_TILES,
   GENETICS_BASICS: () => GENETICS_BASICS,
   PROTOCOLS: () => PROTOCOLS,
   PROTOCOLS_SETTING: () => PROTOCOLS_SETTING,
@@ -55912,6 +55922,7 @@ var DAILY_DOZEN_SOURCE = "Michael Greger, Gene Stone: Das How Not to Die Kochbuc
 var DAILY_DOZEN_TOTAL = DAILY_DOZEN.reduce((s, d) => s + d.servings, 0);
 var PROTOCOLS_SETTING = "ui.protocols";
 var DOZEN_KEEP_DAYS = 14;
+var EXTRA_TILES = ["btm-challenge", "happy-life-50"];
 var emptyProtocolState = () => ({
   active: null,
   done: {},
@@ -55932,7 +55943,7 @@ function parseProtocolState(raw) {
   }
   if (!v || typeof v !== "object") return out;
   const o = v;
-  if (typeof o.active === "string" && PROTOCOLS.some((p) => p.id === o.active))
+  if (typeof o.active === "string" && (PROTOCOLS.some((p) => p.id === o.active) || EXTRA_TILES.includes(o.active)))
     out.active = o.active;
   if (o.done && typeof o.done === "object") {
     for (const p of PROTOCOLS) {

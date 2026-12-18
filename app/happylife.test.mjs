@@ -20,7 +20,7 @@ test("Logik kommt aus pcdomain.js", () => {
 
 test("Karte, Aktionen, To-do und Hefte sind angebunden", () => {
   const view = readFileSync(new URL("protocolsview.js", import.meta.url), "utf8");
-  assert.match(view, /\$\{happyHtml\(state\)\}/);
+  assert.match(view, /extra === "happy-life-50" \? happyHtml\(state\)/);
   for (const a of ["hl-start", "hl-day", "hl-pause", "hl-end", "hl-mood", "hl-fav", "hl-go"]) assert.match(view, new RegExp(`"${a}": `));
   assert.match(view, /ds\.hlNote/);
   const todos = readFileSync(new URL("todos.js", import.meta.url), "utf8");

@@ -150,9 +150,21 @@ function rechargeCard(range) {
 
 // ------------------------------------------------------------------ Anteile der Phasen
 
-function sharesCard(range) {
-  const a = V().phaseAverage(range.sleep);
+// 1.354.0: startet mit der letzten Nacht (wenn Phasen da sind), wählbar: jede Nacht oder der
+// Durchschnitt (wie PhaseSharesCard am PC 1.0.416).
+function sharesCard(range, pickPhase) {
+  const all = V().phaseAverage(range.sleep);
+  if (!all) return "";
+  const dates = V().phaseShareDates(range.sleep);
+  const choice = pickPhase === "avg" || dates.includes(pickPhase) ? pickPhase : (dates[0] ?? "avg");
+  const isAvg = choice === "avg";
+  const a = isAvg ? all : V().phaseOfNight(range.sleep, choice);
   if (!a) return "";
+  const pre = isAvg ? "Ø " : "";
+  const options =
+    dates
+      .map((d, i) => `<option value="${esc(d)}" ${d === choice ? "selected" : ""}>${esc(i === 0 ? `Letzte Nacht (${D.formatDate(d)})` : `Nacht zum ${D.formatDate(d)}`)}</option>`)
+      .join("") + `<option value="avg" ${isAvg ? "selected" : ""}>Durchschnitt (${esc(nights(all.nights))})</option>`;
   const parts = [
     { key: "deep", label: "Tief", pct: a.deepPct, min: a.deepMin, color: C.deep },
     { key: "light", label: "Leicht", pct: a.lightPct, min: a.lightMin, color: C.light },
@@ -163,7 +175,7 @@ function sharesCard(range) {
   const rings = parts
     .map((p) => {
       const len = (p.pct / 100) * c;
-      const el = `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${p.color}" stroke-width="22" stroke-dasharray="${fx(len)} ${fx(c - len)}" stroke-dashoffset="${fx(-off)}">${title(`${p.label}: ${F(p.pct)} % (Ø ${dur(p.min)})`)}</circle>`;
+      const el = `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${p.color}" stroke-width="22" stroke-dasharray="${fx(len)} ${fx(c - len)}" stroke-dashoffset="${fx(-off)}">${title(`${p.label}: ${F(p.pct)} % (${pre}${dur(p.min)})`)}</circle>`;
       off += len;
       return el;
     })
@@ -174,15 +186,16 @@ function sharesCard(range) {
   };
   return card(
     "Anteile der Phasen",
-    `Ø aus ${nights(a.nights)}`,
-    `<div class="sleep-viz__donut"><svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="Mittlere Anteile der Schlafphasen"><g transform="rotate(-90 ${size / 2} ${size / 2})">${rings}</g>
+    isAvg ? `Ø aus ${nights(a.nights)}` : `Nacht zum ${D.formatDate(choice)}`,
+    `<label class="field logs-select"><span>Anzeigen</span><select data-logs="sleep-phase">${options}</select></label>
+    <div class="sleep-viz__donut"><svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="${isAvg ? "Mittlere Anteile der Schlafphasen" : "Anteile der Schlafphasen der Nacht"}"><g transform="rotate(-90 ${size / 2} ${size / 2})">${rings}</g>
       <text x="${size / 2}" y="${size / 2}" text-anchor="middle" class="sleep-viz__center">${esc(dur(a.deepMin + a.lightMin + a.remMin))}</text>
-      <text x="${size / 2}" y="${size / 2 + 15}" text-anchor="middle" class="sleep-viz__axis">Ø Schlaf</text></svg>
+      <text x="${size / 2}" y="${size / 2 + 15}" text-anchor="middle" class="sleep-viz__axis">${pre}Schlaf</text></svg>
       <ul class="legend sleep-viz__legend legend--column">${parts
-        .map((p) => `<li><span class="swatch" style="background:${p.color}"></span> <span><strong>${p.label}</strong> ${F(p.pct)} % · Ø ${esc(dur(p.min))}<span class="muted small"> (typisch ${typical(p.key)})</span></span></li>`)
-        .join("")}<li><span class="swatch" style="background:${C.wake}"></span> Wach (Unterbrechungen) Ø ${esc(dur(a.wakeMin))}</li></ul></div>
+        .map((p) => `<li><span class="swatch" style="background:${p.color}"></span> <span><strong>${p.label}</strong> ${F(p.pct)} % · ${pre}${esc(dur(p.min))}<span class="muted small"> (typisch ${typical(p.key)})</span></span></li>`)
+        .join("")}<li><span class="swatch" style="background:${C.wake}"></span> Wach (Unterbrechungen) ${pre}${esc(dur(a.wakeMin))}</li></ul></div>
     ${info(
-      "Der Ring zeigt, wie sich dein gemessener Schlaf im Mittel auf Tief-, Leicht- und REM-Schlaf verteilt (Anteile an der Summe dieser drei Phasen), in der Mitte die mittlere Schlafdauer aus den Phasen. Daneben die Minuten je Phase und die Wachzeit.",
+      "Der Ring zeigt, wie sich dein gemessener Schlaf auf Tief-, Leicht- und REM-Schlaf verteilt (Anteile an der Summe dieser drei Phasen), in der Mitte die Schlafdauer aus den Phasen. Daneben die Minuten je Phase und die Wachzeit. Die Karte startet mit der letzten Nacht; über „Anzeigen“ wählst du eine andere Nacht oder den Durchschnitt des Zeitraums.",
       "Die typischen Bereiche sind grobe Richtwerte aus der Literatur für Erwachsene, keine Bewertung. Die Phasen-Erkennung der Uhr ist nur mäßig genau; Veränderungen über Wochen sagen mehr als ein einzelner Prozentwert.",
     )}`,
   );
@@ -402,7 +415,7 @@ function heartCard(range) {
  * Karten für viewSleep in derselben Reihenfolge und mit denselben Kennungen wie am PC.
  * `wearable` = wearableOf(catalog) (alle Tage), `from`/`to` = Zeitraum, `logs` = Schlafprotokoll.
  */
-export function sleepVizCards(wearable, { from, to, logs, goalMin, pick }) {
+export function sleepVizCards(wearable, { from, to, logs, goalMin, pick, pickPhase }) {
   if (!D.sleepVisual) return [];
   const range = {
     ...wearable,
@@ -413,7 +426,7 @@ export function sleepVizCards(wearable, { from, to, logs, goalMin, pick }) {
   return [
     { id: "viz-hypnogram", node: hypnogramCard(range, pick) },
     { id: "viz-recharge", node: rechargeCard(range) },
-    { id: "viz-phase-shares", node: sharesCard(range) },
+    { id: "viz-phase-shares", node: sharesCard(range, pickPhase ?? null) },
     { id: "viz-phase-nights", node: phaseNightsCard(range, goalMin) },
     { id: "viz-window", node: windowCard(range) },
     { id: "viz-hrv-scatter", node: scatterCard(range) },

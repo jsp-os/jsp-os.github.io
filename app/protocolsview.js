@@ -428,17 +428,28 @@ export function protocolsTabHtml() {
   const L = P();
   const state = readState();
   const active = L.PROTOCOLS.find((p) => p.id === state.active) ?? L.PROTOCOLS[0];
+  // Zusatz-Kacheln (1.354.0, wie PC 1.0.416): Challenge und Happy Life öffnen sich erst nach Klick
+  const extra = L.EXTRA_TILES.includes(state.active) ? state.active : null;
+  const t = today();
+  const extraTiles = [
+    ["btm-challenge", "21 Tage Challenge", "Built to Move – 10–20 min am Tag", state.challenge ? `Tag ${Math.min(C().CHALLENGE_DAYS, C().currentDay(state.challenge, t))}/${C().CHALLENGE_DAYS}` : ""],
+    ["happy-life-50", "50 Tage Happy Life", "Wie also glücklich sein? (Pépin)", state.happyLife ? `Etappe ${Math.min(HL().HAPPY_DAYS, HL().happyCurrentDay(state.happyLife, t))}/${HL().HAPPY_DAYS}` : ""],
+  ]
+    .map(
+      ([id, name, book, pr]) =>
+        `<button role="tab" aria-selected="${extra === id}" class="prot-pick__btn ${extra === id ? "is-active" : ""}" data-act="prot-pick" data-arg="${id}"><b>${esc(name)}</b><span class="small">${esc(book)}</span>${pr ? `<span class="muted small">✓ ${esc(pr)}</span>` : ""}</button>`,
+    )
+    .join("");
   return `<section class="card">
       <div class="wo-head"><h3>Longevity-Protokolle</h3></div>
       <p class="muted small card-info">Bekannte Protokolle für ein langes, gesundes Leben – in eigenen Worten zusammengefasst, mit Quelle und ehrlicher Einordnung nach Studienlage am Menschen. Wähle eins, hake deinen Start ab und miss mit Jumyō Stark Prinzip, was es bei dir bewirkt.</p>
       <div class="prot-pick" role="tablist" aria-label="Protokoll wählen">${L.PROTOCOLS.map((p) => {
         const pr = L.startProgress(p, state);
-        return `<button role="tab" aria-selected="${p.id === active.id}" class="prot-pick__btn ${p.id === active.id ? "is-active" : ""}" data-act="prot-pick" data-arg="${esc(p.id)}"><b>${esc(p.name)}</b><span class="small">${esc(p.book)}</span>${pr.done ? `<span class="muted small">✓ ${pr.done}/${pr.total}</span>` : ""}</button>`;
-      }).join("")}</div>
+        const on = !extra && p.id === active.id;
+        return `<button role="tab" aria-selected="${on}" class="prot-pick__btn ${on ? "is-active" : ""}" data-act="prot-pick" data-arg="${esc(p.id)}"><b>${esc(p.name)}</b><span class="small">${esc(p.book)}</span>${pr.done ? `<span class="muted small">✓ ${pr.done}/${pr.total}</span>` : ""}</button>`;
+      }).join("")}${extraTiles}</div>
     </section>
-    ${challengeHtml(state)}
-    ${happyHtml(state)}
-    ${detailHtml(active, state)}
+    ${extra === "btm-challenge" ? challengeHtml(state) : extra === "happy-life-50" ? happyHtml(state) : detailHtml(active, state)}
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Gemeinsamer Nenner</h3></summary>${list(L.COMMON_GROUND)}</details>
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Wo sich die Protokolle widersprechen</h3></summary>
       ${L.DISAGREEMENTS.map((d) => `<p class="prot-tier">${esc(d.topic)}</p><dl class="prot-dl">${L.PROTOCOLS.map((p) => `<div><dt>${esc(p.name)}</dt><dd>${esc(d.views[p.id] ?? "–")}</dd></div>`).join("")}</dl>`).join("")}
@@ -543,6 +554,7 @@ export const protocolsActions = {
   // Aus den To-dos: Tageskachel öffnen
   "btm-go": (el) => {
     X.S.btmDay = Number(el.dataset.arg);
+    if (readState().active !== "btm-challenge") void writeState({ ...readState(), active: "btm-challenge" });
     X.S.bodyTab = "protocols";
     X.S.pageView = D.pageView.viewOfTab("body", "protocols");
     X.go("body");
@@ -551,6 +563,7 @@ export const protocolsActions = {
   "hl-go": (el) => {
     X.S.hlDay = Number(el.dataset.arg);
     X.S.hlWho5 = null;
+    if (readState().active !== "happy-life-50") void writeState({ ...readState(), active: "happy-life-50" });
     X.S.bodyTab = "protocols";
     X.S.pageView = D.pageView.viewOfTab("body", "protocols");
     X.go("body");

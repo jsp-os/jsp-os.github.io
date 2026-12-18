@@ -234,7 +234,7 @@ export function viewSleep() {
       ${open ? `<p class="muted small">${open} ${open === 1 ? "Änderung" : "Änderungen"} bei Schlaf/Regeneration noch nicht am PC · <button class="linkbtn" data-go="send">An den PC senden</button></p>` : ""}
     </section>`;
   // Grafische Karten der gemessenen Nächte (1.180.0, wie SleepVisualCards.tsx am PC) – oben
-  const vizCards = sleepVizCards(wearableOf(S.catalog), { from, to: t, logs, goalMin: goal?.sleepMin ?? null, pick: S.sleepHypno ?? null });
+  const vizCards = sleepVizCards(wearableOf(S.catalog), { from, to: t, logs, goalMin: goal?.sleepMin ?? null, pick: S.sleepHypno ?? null, pickPhase: S.sleepPhase ?? null });
   // Prime (1.219.0, wie PC 1.0.285): Kurzfassung „Letzte Nacht und 7 Tage“ ganz oben
   // seit 1.323.0 auch immer unter Erfassen (heutiger Stand, wie PC 1.0.385)
   const cards = [...(isPrime() || entry ? [{ id: "prime-summary", node: primeSleepCard(logs, t, goal?.sleepMin ?? null) }] : []), ...vizCards];
@@ -1090,6 +1090,7 @@ export function logsChange(el) {
     if (k === "sleep-days") S.sleepDays = Number(el.value);
     else if (k === "sleep-period") S.sleepPeriod = el.value;
     else if (k === "sleep-hypno") S.sleepHypno = el.value;
+    else if (k === "sleep-phase") S.sleepPhase = el.value;
     else if (k === "recovery-days") S.recoveryDays = Number(el.value);
     else if (k === "recovery-scale") S.recoveryScale = el.value;
     X.rerender();

@@ -4,6 +4,7 @@
 // src/domain). Wasser kann am Handy bearbeitet werden und geht mit der Ernährung an den PC.
 // Seit 1.75.0 aufgeteilt: Supplements und Fasttracking in diarysupp.js, Aktionen und Eingaben in diaryactions.js.
 import { primeCardList, primeTabList, viewHasTab } from "./primemode.js";
+import { pairCards } from "./cardpair.js";
 import * as P from "./pcdb.js";
 import * as C from "./core.js";
 import * as PS from "./pcsettings.js";
@@ -374,7 +375,12 @@ export function viewDiary(review = null) {
 
   // Prime (1.219.0, wie PC 1.0.285): Tagebuch ohne Mikronährstoffe, auch im Anpassen-Fenster.
   // Tagessumme, Ballaststoffe und Mikronährstoffe stehen unter Auswerten (1.338.0)
-  const ordered = arrangeCards(db, "ui.diary_layout", primeCardList("diary", cards).filter((c) => !REVIEW_CARD_IDS.has(c.id))).filter((c) => c.node);
+  // 1.354.0: Mahlzeiten direkt über dem Wasserhaushalt (am PC daneben, 1.0.416)
+  const ordered = pairCards(
+    arrangeCards(db, "ui.diary_layout", primeCardList("diary", cards).filter((c) => !REVIEW_CARD_IDS.has(c.id))).filter((c) => c.node),
+    "meals",
+    "water",
+  );
 
   return `${X.header("Nutrition")}<main class="wrap diary">
     ${nutritionTabs("diary")}
