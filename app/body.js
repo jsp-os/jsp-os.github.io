@@ -417,13 +417,13 @@ const WEEKDAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
 // ------------------------------------------------------------------ Aus Bild übernehmen (1.12.0)
 
-/** Karte „Aus Bild übernehmen“: Screenshot der Waagen-Auswertung (Hume) lesen und zuordnen. */
+/** Karte „Aus Waagen-App übernehmen“: Screenshot der Waagen-Auswertung (Hume) lesen und zuordnen. */
 function scaleCard() {
   const sc = S().scale ?? null;
   const rows = sc?.rows ?? null;
-  return `<section class="card scale-scan"><h3>Aus Bild übernehmen</h3>
+  return `<section class="card scale-scan"><h3>Aus Waagen-App übernehmen</h3>
     <p class="muted small card__note">PDF der Waagen-Auswertung (Hume, „ganze Seite“) oder einen Screenshot wählen. Übernommen wird je Kachel der aktuelle (rechte) Wert für den oben gewählten Tag; Gesundheitspunktzahl, BMR und Herzfrequenz bleiben außen vor. Magermasse in Prozent, Unterhautfettanteil und BMI rechnet die App selbst. Die übernommenen Werte werden sofort gespeichert.</p>
-    <label class="btn block ${sc?.busy ? "is-busy" : ""}">${sc?.busy ? "Wird gelesen …" : "PDF einfügen"}<input type="file" accept="image/*,application/pdf,.pdf" data-scale="file" hidden ${sc?.busy ? "disabled" : ""}></label>
+    <label class="btn block ${sc?.busy ? "is-busy" : ""}">${sc?.busy ? "Wird gelesen …" : "Bild oder PDF wählen"}<input type="file" accept="image/*,application/pdf,.pdf" data-scale="file" hidden ${sc?.busy ? "disabled" : ""}></label>
     <p class="muted small" id="scale-status" role="status">${esc(sc?.status ?? "")}</p>
     ${
       rows

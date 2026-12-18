@@ -300,7 +300,7 @@ export function viewQuickFill() {
 }
 
 /**
- * Upload (1.94.0, wie am PC): Foto oder PDF der Waagen-Auswertung lesen (wie „Aus Bild übernehmen“)
+ * Upload (1.94.0, wie am PC): Foto oder PDF der Waagen-Auswertung lesen (wie „Aus Waagen-App übernehmen“)
  * und die erkannten Werte in die Felder der heute fälligen Messgrößen eintragen. Gespeichert wird
  * erst mit „Speichern“, nach Prüfung.
  */
@@ -317,7 +317,7 @@ export async function quickFillUpload(el) {
   X.rerender();
   try {
     const { readScaleFile } = await import("./body.js");
-    // Seit 1.106.0 gegen alle Messgrößen lesen (wie Body → „PDF einfügen“): fällige Werte in ihre
+    // Seit 1.106.0 gegen alle Messgrößen lesen (wie Body → „Bild oder PDF wählen“): fällige Werte in ihre
     // Felder, alle weiteren darunter zum Prüfen
     const bounds = (X.S.catalog?.body?.metrics ?? []).map((m) => ({ id: m.id, name: m.name, unit: m.unit ?? "", minValue: m.min_value ?? null, maxValue: m.max_value ?? null, decimals: m.decimals ?? 1 }));
     const vals = await readScaleFile(file, bounds, (text) => {

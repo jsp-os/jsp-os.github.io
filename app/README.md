@@ -4510,3 +4510,7 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 ## Version 1.357.0 (18.12.2026): VO2max-Schätzung aus der Brustgurt-Messung (wie PC 1.0.419)
 
 - Brustgurt-Baustein: VO2max nach Uth (15,3 × HFmax ÷ Ruhepuls) mit Rechenweg; „Werte übernehmen“ speichert sie mit der Methode „Schätzung Brustgurt (Uth)“, ohne einen gemessenen Wert des Tages zu überschreiben (`strapVo2`, `strapVo2Info`, Logik `vo2Estimate` aus pcdomain).
+
+## Version 1.357.1 (18.12.2026): Waagen-Karte umbenannt (wie PC 1.0.420)
+
+- Body → Werte erfassen: Karte „Aus Waagen-App übernehmen“, Knopf „Bild oder PDF wählen“ (vorher „Aus Bild übernehmen“ / „PDF einfügen“).
