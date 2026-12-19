@@ -4,12 +4,12 @@
   {
    "key": "eat-and-drink-expansion-pack",
    "manufacturer": "Eat and Drink Expansion Pack",
-   "title": "24.184 Lebensmittel aus 40 Herstellerpaketen",
-   "version": "2026.12.19.4",
+   "title": "30.087 Lebensmittel aus 41 Herstellerpaketen",
+   "version": "2026.12.19.5",
    "file": "Eat-and-Drink-Expansion-Pack.json",
-   "foods": 24184,
+   "foods": 30087,
    "supplements": 0,
-   "bytes": 19464904
+   "bytes": 24194626
   },
   {
    "key": "supplement-expansion-pack",
@@ -25,17 +25,27 @@
    "key": "billa",
    "manufacturer": "BILLA",
    "title": "BILLA – alle Lebensmittel mit Nährwerten und Zutaten",
-   "version": "2026.12.19.4",
+   "version": "2026.12.19.5",
    "file": "Billa.json",
    "foods": 8156,
    "supplements": 0,
    "bytes": 8097059
   },
   {
+   "key": "interspar",
+   "manufacturer": "INTERSPAR",
+   "title": "INTERSPAR – Lebensmittel mit Nährwerten und Zutaten",
+   "version": "2026.12.19.5",
+   "file": "Interspar.json",
+   "foods": 5903,
+   "supplements": 0,
+   "bytes": 5263497
+  },
+  {
    "key": "mpreis",
    "manufacturer": "MPREIS",
    "title": "MPREIS – Lebensmittel mit Nährwerten und Zutaten",
-   "version": "2026.12.19.4",
+   "version": "2026.12.19.5",
    "file": "MPreis.json",
    "foods": 5543,
    "supplements": 0,
@@ -45,7 +55,7 @@
    "key": "dennree",
    "manufacturer": "dennree",
    "title": "dennree – Bio-Eigenmarke (Denns BioMarkt)",
-   "version": "2026.12.19.4",
+   "version": "2026.12.19.5",
    "file": "Dennree.json",
    "foods": 317,
    "supplements": 0,
