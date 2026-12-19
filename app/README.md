@@ -4577,3 +4577,8 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 ## 1.360.1 (19.12.2026, PC 1.0.432)
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
+
+## 1.360.2 (19.12.2026, PC 1.0.434): Supermarkt-Pakete
+
+- Herstellerpakete dürfen bis zu 60.000 Einträge und 64 MB haben (`vendor.js`, vorher 20.000 / 20 MB): das Eat and Drink Expansion Pack hat mit BILLA (komplett), MPREIS und dennree 24.184 Lebensmittel.
+- Die Paketliste (`pakete/index.json`) zeigt BILLA, MPREIS und dennree zusätzlich einzeln.

@@ -17,8 +17,8 @@ import { checkedAminosText, parseAminos, aminosText } from "./aminos.js";
 
 export const FORMAT = "lifespan-os-paket";
 export const VERSION = 1;
-export const MAX_ITEMS = 20000; // seit 1.303.2 (Gesamtpakete), vorher 5000
-export const MAX_BYTES = 20 * 1024 * 1024;
+export const MAX_ITEMS = 60000; // seit 1.360.2 (Supermarkt-Pakete im Gesamtpaket), seit 1.303.2 20000, vorher 5000
+export const MAX_BYTES = 64 * 1024 * 1024; // seit 1.360.2, vorher 20 MB
 export const SUPPLEMENT_UNITS = ["Kapsel(n)", "Tablette(n)", "Messlöffel", "Tropfen", "Portion(en)", "g", "mg", "µg", "IE", "ml"];
 export const FIELD_UNITS = ["g", "mg", "µg", "IE", "KBE", "FCC", "ml"];
 const CUSTOM_PREFIX = "custom_";

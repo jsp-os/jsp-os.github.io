@@ -4,12 +4,12 @@
   {
    "key": "eat-and-drink-expansion-pack",
    "manufacturer": "Eat and Drink Expansion Pack",
-   "title": "10.476 Lebensmittel aus 38 Herstellerpaketen",
-   "version": "2026.12.19.3",
+   "title": "24.184 Lebensmittel aus 40 Herstellerpaketen",
+   "version": "2026.12.19.4",
    "file": "Eat-and-Drink-Expansion-Pack.json",
-   "foods": 10476,
+   "foods": 24184,
    "supplements": 0,
-   "bytes": 7341271
+   "bytes": 19464904
   },
   {
    "key": "supplement-expansion-pack",
@@ -20,6 +20,36 @@
    "foods": 0,
    "supplements": 5763,
    "bytes": 4103270
+  },
+  {
+   "key": "billa",
+   "manufacturer": "BILLA",
+   "title": "BILLA – alle Lebensmittel mit Nährwerten und Zutaten",
+   "version": "2026.12.19.4",
+   "file": "Billa.json",
+   "foods": 8156,
+   "supplements": 0,
+   "bytes": 8097059
+  },
+  {
+   "key": "mpreis",
+   "manufacturer": "MPREIS",
+   "title": "MPREIS – Lebensmittel mit Nährwerten und Zutaten",
+   "version": "2026.12.19.4",
+   "file": "MPreis.json",
+   "foods": 5543,
+   "supplements": 0,
+   "bytes": 5338288
+  },
+  {
+   "key": "dennree",
+   "manufacturer": "dennree",
+   "title": "dennree – Bio-Eigenmarke (Denns BioMarkt)",
+   "version": "2026.12.19.4",
+   "file": "Dennree.json",
+   "foods": 317,
+   "supplements": 0,
+   "bytes": 266407
   }
  ]
 }

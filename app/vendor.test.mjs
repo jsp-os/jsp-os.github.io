@@ -181,6 +181,10 @@ test("Gesamtpakete mit mehr als 5.000 Einträgen (1.303.2, wie PC 1.0.364)", () 
   const food = pkgFile().foods[0];
   const many = Array.from({ length: 9600 }, (_, i) => ({ ...food, id: `0199bbbb-0000-7000-8000-${String(i).padStart(12, "0")}`, name: `Riegel ${i}` }));
   assert.equal(V.parsePackage(JSON.stringify(pkgFile({ foods: many }))).foods.length, 9600);
+  // 1.360.2: Gesamtpaket mit den Supermarkt-Paketen (rund 30.000 Lebensmittel)
+  const more = Array.from({ length: 32000 }, (_, i) => ({ ...food, id: `0199cccc-0000-7000-8000-${String(i).padStart(12, "0")}`, name: `Brot ${i}` }));
+  assert.equal(V.parsePackage(JSON.stringify(pkgFile({ foods: more }))).foods.length, 32000);
+  assert.ok(V.MAX_BYTES >= 64 * 1024 * 1024);
   // mit den beiden Supplements zu viele
   assert.throws(() => V.parsePackage(pkgFile({ foods: Array.from({ length: V.MAX_ITEMS }, () => food) })), /mehr als/);
 });
