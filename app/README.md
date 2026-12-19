@@ -4565,3 +4565,7 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 - Ohne Speichern-Knopf: Alkohol, Rezepte, Konto umbenennen, Bild-Schlüssel.
 - Teller: „Mahlzeit eintragen“, Kurzmaske „Auf den Teller“.
 - Übertragung: Das Handy behält die To-do-Listen vom PC (`todo_list` in `KEEP_TABLES`); der PC ergänzt beim Abgleich fehlende Listen selbst (PC 1.0.428).
+
+## 1.359.6 (19.12.2026, PC 1.0.430): Sitzen ohne Arbeit
+
+Training → NEAT: Feld „Sitzstunden (ohne Arbeit)“ = gespeicherte Sitzstunden gesamt − Arbeit (Büro); Speichern schreibt die Summe (`privateSittingText`, `D.sittingField.totalSittingHours`). Zählt in „Zusammen“ und im Zeitbalken als eigener Abschnitt mit Legende.

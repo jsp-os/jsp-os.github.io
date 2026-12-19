@@ -285,9 +285,11 @@ export const trainingActions = {
       texts: [d.steps ?? "", d.notes ?? "", ...TR.MINUTE_FIELDS.map(([k]) => d[k] ?? "")],
       activities: filled.length + TR.neatActivitiesOf(S.catalogRaw, S.train, d.date).length + (hold ? 1 : 0),
     });
-    if (blank && sit?.ok && D.sittingField.sittingChanged(sittingOf(d.date)?.value, sit.value)) {
+    // gespeichert wird die Summe mit Arbeit (Büro) (1.359.6, wie PC 1.0.430)
+    const total = sit?.ok ? { ok: true, value: D.sittingField.totalSittingHours(sit.value, D.sittingField.minutesOf(d.officeMin)) } : sit;
+    if (blank && total?.ok && D.sittingField.sittingChanged(sittingOf(d.date)?.value, total.value)) {
       try {
-        await saveSitting(d.date, sit);
+        await saveSitting(d.date, total);
         S.trainErrors = {};
         S.trainNeatDraft = null;
         const msg = `Sitzstunden für ${fmtDate(d.date)} gespeichert`;
@@ -318,7 +320,7 @@ export const trainingActions = {
       if (dayHasValues) TR.saveNeat(S.catalogRaw, S.train, r.input, { uuid: X.uuid, now: new Date(), hasActivities: filled.length > 0 });
       TR.saveNeatActivities(S.catalogRaw, S.train, d.date, items.items, { uuid: X.uuid, now: new Date() });
       await persistTrain();
-      await saveSitting(d.date, sit);
+      await saveSitting(d.date, total);
       S.trainErrors = {};
       if (hold) {
         // die begonnene Tätigkeit bleibt Entwurf; die Liste trägt jetzt die gespeicherten Einträge (mit Kennung)

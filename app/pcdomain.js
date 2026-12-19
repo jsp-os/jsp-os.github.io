@@ -29266,6 +29266,23 @@ var MAGAZINE_CATEGORY_ORDER = [
   "mind"
 ];
 var MAGAZINES = [
+  // Powernap und Recovery (1.0.424): dunkler Stil, Begleitheft zur Powernap-Kachel unter Recovery
+  {
+    id: "powernap",
+    title: "Powernap und Recovery",
+    series: "iCoach.Me Magazin \xB7 Schlaf & Recovery",
+    category: "gesundheit",
+    pages: 11,
+    issued: "Dezember 2026",
+    summary: "Was ein kurzer Schlaf am Tag f\xFCr Leistung, Kopf, Nervensystem und Abwehr bringt: Meta-Analysen mit Sportlern, Laborstudien zu HRV und Stresshormonen und gro\xDFe Beobachtungsstudien zu langen Naps \u2013 dazu ein einfaches Protokoll und die Messung mit dem Brustgurt vorher und nachher.",
+    learn: [
+      "Wie lange und wann: 20\u201330 min zwischen 13 und 15 Uhr, nach kurzer Nacht bis 90 min",
+      "Warum 30 Minuten Puffer vor dem Training z\xE4hlen (Schlaftr\xE4gheit)",
+      "Was Naps mit HRV, Noradrenalin und Interleukin-6 machen",
+      "Wann es kippt: zu lang, zu sp\xE4t \u2013 und was die App dazu zeigt"
+    ],
+    bytes: 309184
+  },
   // 50 Tage Happy Life (1.0.413): Begleitheft und vier Themenhefte, Reihe „Mind“
   {
     id: "happy-life-50-tage",
@@ -54452,14 +54469,32 @@ __export(sittingField_exports, {
   SITTING_HOURS_METRIC: () => SITTING_HOURS_METRIC,
   SITTING_MAX: () => SITTING_MAX,
   SITTING_MIN: () => SITTING_MIN,
+  minutesOf: () => minutesOf4,
   onlySitting: () => onlySitting,
   parseSitting: () => parseSitting,
+  privateSittingHours: () => privateSittingHours,
   sittingChanged: () => sittingChanged,
-  sittingToText: () => sittingToText
+  sittingToText: () => sittingToText,
+  totalSittingHours: () => totalSittingHours
 });
 var SITTING_MIN = 0;
 var SITTING_MAX = 24;
-var SITTING_HINT = "Derselbe Wert wie \u201ESitzstunden\u201C unter Body & Longevity \u2013 eine \xC4nderung hier gilt auch dort und umgekehrt. Z\xE4hlt nicht zur Alltagsbewegung.";
+var SITTING_HINT = "Sitzen au\xDFerhalb der Arbeit (z. B. Sofa, Auto, Essen) \u2013 Sitzen im B\xFCro steht unter \u201EArbeit (B\xFCro)\u201C. Z\xE4hlt zur verteilten Zeit. Body & Longevity zeigt die Summe aus beiden.";
+var r13 = (v) => Math.round(v * 10) / 10;
+function privateSittingHours(total, officeMin) {
+  if (total === null || total === void 0 || !Number.isFinite(total)) return null;
+  const office = Math.max(0, officeMin ?? 0) / 60;
+  return Math.max(0, r13(total - office));
+}
+function totalSittingHours(priv, officeMin) {
+  if (priv === null) return null;
+  const office = Math.max(0, officeMin ?? 0) / 60;
+  return Math.min(SITTING_MAX, r13(priv + office));
+}
+function minutesOf4(text4) {
+  const v = Number.parseInt(String(text4 ?? "").trim(), 10);
+  return Number.isFinite(v) && v > 0 ? v : 0;
+}
 function sittingToText(value3) {
   if (value3 === null || value3 === void 0 || !Number.isFinite(value3)) return "";
   return String(Math.round(value3 * 10) / 10).replace(".", ",");
@@ -56974,7 +57009,7 @@ var AFTER_WINDOW = 120;
 var TWO_HOUR_TOLERANCE = 20;
 var MIN_READINGS = 2;
 var DAY_MIN3 = 1440;
-function minutesOf4(measuredAt, date) {
+function minutesOf5(measuredAt, date) {
   const t = minutesOfDay(measuredAt.slice(11, 16));
   if (t === null) return null;
   const d = measuredAt.slice(0, 10);
@@ -56985,7 +57020,7 @@ function minutesOf4(measuredAt, date) {
 function mealGlucose(date, time2, readings) {
   const start = minutesOfDay(time2);
   if (start === null) return null;
-  const points2 = readings.map((r2) => ({ at: minutesOf4(r2.measuredAt, date), v: r2.mgDl })).filter((p) => p.at !== null).sort((a2, b) => a2.at - b.at);
+  const points2 = readings.map((r2) => ({ at: minutesOf5(r2.measuredAt, date), v: r2.mgDl })).filter((p) => p.at !== null).sort((a2, b) => a2.at - b.at);
   const before = points2.filter((p) => p.at >= start - BASE_WINDOW && p.at <= start);
   const after = points2.filter((p) => p.at > start && p.at <= start + AFTER_WINDOW);
   if (after.length < MIN_READINGS) return null;
@@ -60777,7 +60812,7 @@ var APP_FAQ = [
     area: "Training",
     device: "beide",
     question: "Wie starte ich ein Training?",
-    answer: "Unter Training \u2192 Einheiten steht oben die Startkarte mit dem n\xE4chsten Training (ein geplanter Termin geht vor) und der Erholung der Zielmuskeln; \u201ETraining starten\u201C startet es, ohne Plan hei\xDFt der Knopf \u201EFreies Training starten\u201C. Bei auff\xE4lliger HRV gibt es zus\xE4tzlich \u201ELeichter starten (\u221220 %)\u201C. Darunter stehen seit 1.0.328 vier Kacheln: \u201EAnderer Plan-Tag\u201C, \u201EFreies Training\u201C, \u201ENachtragen\u201C und \u201ECardio erfassen\u201C \u2013 am PC und am Handy gleich. Dann S\xE4tze mit Gewicht und Wiederholungen eintragen; am Ende \u201ETraining abschlie\xDFen\u201C.",
+    answer: "Unter Training \u2192 Einheiten steht oben die Startkarte mit dem n\xE4chsten Training (ein geplanter Termin geht vor) und der Erholung der Zielmuskeln; \u201ETraining starten\u201C startet es, ohne Plan hei\xDFt der Knopf \u201EFreies Training starten\u201C. Bei auff\xE4lliger HRV gibt es zus\xE4tzlich \u201ELeichter starten (\u221220 %)\u201C. Darunter stehen seit 1.0.328 vier Kacheln: \u201EAnderer Plan-Tag\u201C, \u201EFreies Training\u201C, \u201ENachtragen\u201C und \u201ECardio erfassen\u201C \u2013 am PC und am Handy gleich. Dann S\xE4tze mit Gewicht und Wiederholungen eintragen; am Ende \u201ETraining beenden\u201C; alle Eingaben werden sofort gespeichert.",
     keywords: ["workout", "einheit", "beginnen", "starten", "freies training"]
   },
   {
@@ -60926,6 +60961,23 @@ var APP_FAQ = [
       "fermentiert",
       "pr\xE4biotika",
       "polyphenole"
+    ]
+  },
+  {
+    id: "powernap",
+    area: "Schlaf & Recovery",
+    device: "beide",
+    question: "Wie nutze ich den Powernap-Wecker und die Messung vorher und nachher?",
+    answer: "Seit 1.0.424 steht unter Recovery \u2192 Erfassen die Kachel \u201EPowernap\u201C. Sie empfiehlt eine Dauer, wenn es einen Anlass gibt (Nacht k\xFCrzer als dein Schlafziel, HRV unter deinem Normalbereich, Training am Nachmittag), und zeigt das Nap-Fenster auf der Tagesachse: am besten 13\u201315 Uhr, Ende sp\xE4testens 7 Stunden vor deiner \xFCblichen Schlafenszeit und 30 Minuten vor dem Training. Dauer w\xE4hlen (20, 30, 45 oder 90 min), optional \u201EVorher messen (Brustgurt)\u201C, dann \u201EStart\u201C. Der Wecker l\xE4uft oben auf jeder Seite mit und klingelt zur Weckzeit (am Handy nur, solange die App offen ist). Nach dem Aufwachen \u201ENachher messen\u201C, Gef\xFChl 1\u20135 w\xE4hlen und speichern \u2013 das Nickerchen steht dann unter Sleep, mit RMSSD und pNN50 vorher und nachher. Die Tagesaussage nennt den Powernap bei Anlass, die Startkarte unter Training erinnert an den Puffer, Sleep \u2192 Auswerten vergleicht die N\xE4chte nach fr\xFChem, sp\xE4tem oder keinem Nap, und der Wochenbericht zeigt deine Naps. Hintergrund im Magazin \u201EPowernap und Recovery\u201C.",
+    keywords: [
+      "powernap",
+      "nap",
+      "nickerchen",
+      "mittagsschlaf",
+      "wecker",
+      "schlaftr\xE4gheit",
+      "brustgurt",
+      "hrv"
     ]
   },
   {
@@ -65517,13 +65569,13 @@ var FACTOR_LABELS = {
   training: "Training am Vortag",
   stress: "Stress ab 6 am Vortag (Selbsteinsch\xE4tzung)"
 };
-var minutesOf5 = (hhmm4) => {
+var minutesOf6 = (hhmm4) => {
   if (!hhmm4) return null;
   const m = /^(\d{1,2}):(\d{2})/.exec(hhmm4.length > 5 ? hhmm4.slice(11, 16) || hhmm4 : hhmm4);
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;
 };
 function sleepStartMin(ms4, log) {
-  const t = minutesOf5(ms4?.sleepStart ?? log?.bedTime ?? null);
+  const t = minutesOf6(ms4?.sleepStart ?? log?.bedTime ?? null);
   if (t === null) return null;
   return t < 12 * 60 ? t + 24 * 60 : t;
 }
@@ -65555,9 +65607,9 @@ function factorEffects(inp, from, to) {
     add("sleep", day2.sleepMin !== null ? day2.sleepMin >= 450 : null);
     const c = ctx.get(prev);
     const start = sleepStartMin(measured.get(day2.date), sleepLogs.get(day2.date));
-    const meal = minutesOf5(c?.mealLast ?? null);
+    const meal = minutesOf6(c?.mealLast ?? null);
     add("meal", start !== null && meal !== null ? start - meal >= 180 : null);
-    const last = minutesOf5(c?.caffeineLast ?? null);
+    const last = minutesOf6(c?.caffeineLast ?? null);
     add("caffeine", last === null || last < 14 * 60);
     add("training", trained.has(prev));
     const s = logs.get(prev)?.stress ?? null;
@@ -65825,13 +65877,13 @@ function restHits(m) {
     }
     return items.sort((a2, b) => a2.localeCompare(b, "de"));
   };
-  const r13 = approvedRule("TR-PA-001");
-  if (r13) {
+  const r14 = approvedRule("TR-PA-001");
+  if (r14) {
     const items = short3(COMPOUND, A.compoundRestSec);
     if (items.length)
       m.out.push(
         hit(
-          r13,
+          r14,
           `In den letzten ${A.restSessions} Einheiten mit Satz-Zeitpunkten lag die Satzpause bei Mehrgelenks\xFCbungen im Median unter ${A.compoundRestSec / 60} Minuten.`,
           items
         )
@@ -65892,11 +65944,11 @@ function restHits(m) {
 function progressionHits(m, stalled) {
   const A = ADVISOR_MORE;
   const { c } = m;
-  const r13 = approvedRule("TR-PR-001");
-  if (r13 && stalled.length)
+  const r14 = approvedRule("TR-PR-001");
+  if (r14 && stalled.length)
     m.out.push(
       hit(
-        r13,
+        r14,
         `Bei ${stalled.length === 1 ? "einer \xDCbung" : `${stalled.length} \xDCbungen`} lag Last \xD7 Wiederholungen im ersten Arbeitssatz in den letzten ${A.stallSessions} Einheiten nie \xFCber der Einheit davor.`,
         stalled.map((s) => s.text)
       )
@@ -66001,8 +66053,8 @@ function progressionHits(m, stalled) {
 function warmupHits(m) {
   const A = ADVISOR_MORE;
   const strength = m.raw.filter((s) => s.entries.some((e) => e.exerciseCategory === "strength"));
-  const r13 = approvedRule("TR-AW-001");
-  if (r13) {
+  const r14 = approvedRule("TR-AW-001");
+  if (r14) {
     const cold = strength.map((s) => {
       const first = s.entries.find((e) => {
         const p = e.exerciseCategory === "strength" ? patternOf(e) : null;
@@ -66015,7 +66067,7 @@ function warmupHits(m) {
     if (cold.length === A.warmupSessions && cold.every((x) => !x.warm))
       m.out.push(
         hit(
-          r13,
+          r14,
           `In den letzten ${A.warmupSessions} Einheiten hatte die erste Mehrgelenks\xFCbung keinen Satz mit \u201EAufw\xE4rmen\u201C.`,
           cold.map((x) => `${formatDate(x.date)}: ${x.name}`)
         )
@@ -66044,8 +66096,8 @@ function planHits(m) {
   const A = ADVISOR_MORE;
   const { c } = m;
   const profile = c.inp.profile;
-  const r13 = approvedRule("TR-PL-001");
-  if (r13 && !profile.preExhaustion) {
+  const r14 = approvedRule("TR-PL-001");
+  if (r14 && !profile.preExhaustion) {
     const found = c.sessions.map((s) => {
       const order = [...new Map(s.sets.map((x) => [x.exerciseId, x])).values()];
       for (let i = 0; i < order.length; i += 1) {
@@ -66066,7 +66118,7 @@ function planHits(m) {
     if (found.length === A.orderSessions && found.every((x) => x !== ""))
       m.out.push(
         hit(
-          r13,
+          r14,
           `In den letzten ${A.orderSessions} Einheiten mit Eingelenks- und Mehrgelenks\xFCbung f\xFCr denselben Muskel stand die Eingelenks\xFCbung davor.`,
           found
         )
@@ -66138,14 +66190,14 @@ function cardioMinutesByWeek(m, blocks, count2) {
 function cardioHits(m, blocks) {
   const A = ADVISOR_MORE;
   const { c } = m;
-  const r13 = approvedRule("TR-CA-001");
-  if (r13) {
+  const r14 = approvedRule("TR-CA-001");
+  if (r14) {
     const weeks = cardioMinutesByWeek(m, blocks, A.cardioWeeks);
     const eq = (w) => w.moderate + A.intenseFactor * w.intense;
     if (weeks.length === A.cardioWeeks && weeks.every((w) => eq(w) < A.cardioMinMinutes))
       m.out.push(
         hit(
-          r13,
+          r14,
           `In den letzten ${A.cardioWeeks} vollen Wochen lagen die erfassten Cardio-Minuten unter ${A.cardioMinMinutes} je Woche (intensive Minuten in Zone 4\u20135 z\xE4hlen doppelt).`,
           [...weeks].reverse().map(
             (w) => `${formatDate(w.start)} bis ${formatDate(w.end)}: ${F2(w.moderate, 0)} min moderat, ${F2(w.intense, 0)} min intensiv`
@@ -66351,8 +66403,8 @@ function fatLossHits(m, stalled, blocks) {
   if (!inDietOrFatLoss(c)) return;
   const profile = c.inp.profile;
   const why = hasGoal(c, "fat_loss") ? "Ziel Fettabbau" : profile.phase === "diet" ? "Phase Di\xE4t im Trainingsprofil" : "Di\xE4t aus Gewichtsverlauf und Energiebilanz erkannt";
-  const r13 = approvedRule("TR-FA-001");
-  if (r13) {
+  const r14 = approvedRule("TR-FA-001");
+  if (r14) {
     const weeks = completeWeeks(m.today, A.dietStrengthWeeks).map((w) => ({
       ...w,
       n: c.sessions.filter((s) => s.date >= w.start && s.date <= w.end).length
@@ -66360,7 +66412,7 @@ function fatLossHits(m, stalled, blocks) {
     if (weeks.every((w) => w.n < A.dietStrengthPerWeek))
       m.out.push(
         hit(
-          r13,
+          r14,
           `${why}; in den letzten ${A.dietStrengthWeeks} vollen Wochen gab es weniger als ${A.dietStrengthPerWeek} Krafteinheiten je Woche.`,
           [...weeks].reverse().map((w) => `${formatDate(w.start)} bis ${formatDate(w.end)}: ${w.n}`)
         )
@@ -66992,15 +67044,15 @@ function intensityHits(c) {
   const out = [];
   const exercises = byExercise(c);
   const equipment = new Map(c.inp.exercises.map((e) => [e.id, e.equipment]));
-  const r13 = approvedRule("TR-IN-001");
-  if (r13 && hasGoal(c, "muscle")) {
+  const r14 = approvedRule("TR-IN-001");
+  if (r14 && hasGoal(c, "muscle")) {
     const from = shiftDays(c.inp.today, -(A.lowRpeDays - 1));
     const rated = c.sessions.filter((s) => s.date >= from).flatMap((s) => s.sets.filter((x) => x.rpe !== null && x.rpe !== void 0));
     const low3 = rated.filter((x) => (x.rpe ?? 10) <= A.lowRpe).length;
     if (rated.length >= A.lowRpeMinSets && low3 / rated.length > A.lowRpeShare)
       out.push(
         hit(
-          r13,
+          r14,
           `In den letzten ${A.lowRpeDays} Tagen hatten ${low3} von ${rated.length} Arbeitss\xE4tzen mit RPE-Angabe h\xF6chstens RPE ${A.lowRpe} (${F3(low3 / rated.length * 100)} %).`
         )
       );
@@ -67159,8 +67211,8 @@ function detectModels(c, stats2) {
 function modelHits(c) {
   const A = ADVISOR;
   const out = [];
-  const r13 = approvedRule("TR-MO-001");
-  if (r13 && hasModel(c, "HIT")) {
+  const r14 = approvedRule("TR-MO-001");
+  if (r14 && hasModel(c, "HIT")) {
     const items = /* @__PURE__ */ new Map();
     for (const s of c.sessions.slice(0, A.hitSessions)) {
       const count2 = /* @__PURE__ */ new Map();
@@ -67175,7 +67227,7 @@ function modelHits(c) {
     if (items.size)
       out.push(
         hit(
-          r13,
+          r14,
           `HIT-Modell erkannt; in den letzten ${A.hitSessions} Einheiten hatten \xDCbungen mehr als ${A.hitSetsMax} Arbeitss\xE4tze.`,
           [...items].sort((a2, b) => a2[0].localeCompare(b[0], "de")).map(([name, n3]) => `${name}: ${n3} Arbeitss\xE4tze`)
         )
@@ -67971,7 +68023,7 @@ __export(connections_exports, {
   findingsFor: () => findingsFor,
   med: () => med,
   metricByDay: () => metricByDay,
-  minutesOf: () => minutesOf6,
+  minutesOf: () => minutesOf7,
   noData: () => noData,
   sortFindings: () => sortFindings,
   valuesIn: () => valuesIn
@@ -68148,7 +68200,7 @@ function metricByDay(measurements, metricId) {
   return [...byDay2].map(([date, value3]) => ({ date, value: value3 })).sort((a2, b) => a2.date < b.date ? -1 : 1);
 }
 var valuesIn = (points2, from, to) => points2.filter((p) => p.date >= from && p.date <= to).map((p) => p.value);
-function minutesOf6(time2) {
+function minutesOf7(time2) {
   const m = /^(\d{1,2}):(\d{2})/.exec(time2 ?? "");
   if (!m) return null;
   const v = Number(m[1]) * 60 + Number(m[2]);
@@ -68301,7 +68353,7 @@ function weightJump(inp) {
   const when2 = last.date === inp.today ? "Heute" : `Am ${formatDate(last.date)}`;
   const missing = lim.trendWeighIns - found;
   const head3 = trend ? `${when2} ${F4(last.value, 1)} kg \u2013 ${formatSigned(diff, 1)} kg zum erwarteten Wert aus dem Verlauf (${F4(trend.expected, 1)} kg). Tendenz der letzten ${trend.count} Wiegungen: ${trendText(trend, "kg")}.` : `${when2} ${F4(last.value, 1)} kg \u2013 ${formatSigned(diff, 1)} kg zum Mittel der 7 Tage davor (${F4(reference, 1)} kg). F\xFCr eine Tendenz fehlen noch ${missing} ${missing === 1 ? "Wiegung" : "Wiegungen"} (${lim.trendWeighIns} in h\xF6chstens ${lim.trendMaxDays} Tagen).`;
-  const weighMin = inp.measurements.filter((m) => m.metricId === WEIGHT_METRIC_ID && m.date === last.date).map((m) => minutesOf6(m.time)).filter((m) => m !== null).sort((a2, b) => a2 - b).at(-1) ?? null;
+  const weighMin = inp.measurements.filter((m) => m.metricId === WEIGHT_METRIC_ID && m.date === last.date).map((m) => minutesOf7(m.time)).filter((m) => m !== null).sort((a2, b) => a2 - b).at(-1) ?? null;
   const rows3 = [
     {
       label: "Wiegung",
@@ -69193,7 +69245,7 @@ var SLEEP_LEVERS = {
 };
 function nightsOf(inp, from) {
   return inp.sleep.filter((s) => s.date >= from && s.date <= inp.today).map((s) => {
-    const b = minutesOf6(s.bedTime);
+    const b = minutesOf7(s.bedTime);
     return {
       date: s.date,
       awake: s.awakeMin,
@@ -69248,7 +69300,7 @@ function sleepLevers(inp) {
   const intake = new Map(inp.intake.map((d) => [d.date, d]));
   const endOf = /* @__PURE__ */ new Map();
   for (const w of inp.workouts) {
-    const start = minutesOf6(w.startTime);
+    const start = minutesOf7(w.startTime);
     if (w.status !== "done" || start === null) continue;
     const end = start + (w.durationMin ?? 60);
     endOf.set(w.date, Math.max(endOf.get(w.date) ?? 0, end));
@@ -69493,10 +69545,10 @@ function weeklyGroupSets(inp, count2) {
 function appGroupWeeks(inp, count2) {
   const g2 = weeklyGroupSets(inp, count2);
   const labels2 = weeklyMuscleSets([], [], inp.today, count2).weeks;
-  const r13 = (v) => Math.round(v * 10) / 10;
+  const r14 = (v) => Math.round(v * 10) / 10;
   return {
     weeks: labels2,
-    rows: g2.rows.filter((r2) => r2.sets.some((v) => v > 0)).map((r2) => ({ group: r2.label, sets: r2.sets.map(r13), volumeKg: r2.volumeKg.map(Math.round) }))
+    rows: g2.rows.filter((r2) => r2.sets.some((v) => v > 0)).map((r2) => ({ group: r2.label, sets: r2.sets.map(r14), volumeKg: r2.volumeKg.map(Math.round) }))
   };
 }
 function restPairs2(log, from, to) {
@@ -69951,7 +70003,7 @@ var TIME_SLOTS = [
 function sessionPerformance(inp, from) {
   const start = new Map(
     inp.workouts.flatMap((w) => {
-      const min2 = minutesOf6(w.startTime);
+      const min2 = minutesOf7(w.startTime);
       return w.status === "done" && min2 !== null ? [[w.id, min2]] : [];
     })
   );
@@ -70202,7 +70254,7 @@ function nightsOf2(inp, from) {
   for (const s of inp.sleep) {
     if (s.date < from || s.date > inp.today) continue;
     const n3 = get2(s.date);
-    const b = minutesOf6(s.bedTime);
+    const b = minutesOf7(s.bedTime);
     n3.bed = b === null ? null : b < 12 * 60 ? b + 1440 : b;
     if (s.sleepMin > 0) n3.values.sleep = s.sleepMin;
     if (s.sleepLatencyMin !== null) n3.values.latency = s.sleepLatencyMin;
@@ -70231,7 +70283,7 @@ function factorsOf(inp, nights, extra) {
   const loadOf = /* @__PURE__ */ new Map();
   for (const w of inp.workouts) {
     if (w.status !== "done") continue;
-    const start = minutesOf6(w.startTime);
+    const start = minutesOf7(w.startTime);
     if (start !== null)
       endOf.set(w.date, Math.max(endOf.get(w.date) ?? 0, start + (w.durationMin ?? 60)));
     const l = sessionLoad(w);
@@ -70454,8 +70506,8 @@ function topFoods(eaten, value3) {
 function dayIntake(date, meals, water) {
   const eaten = meals.filter((m) => m.energyKcal > 0 || m.items.length > 0);
   const drinks = [
-    ...(water?.glasses ?? []).map((g2) => ({ ml: g2.amountMl, min: minutesOf6(g2.time) })),
-    ...(water?.drinks ?? []).map((d) => ({ ml: d.amountMl, min: minutesOf6(d.time) }))
+    ...(water?.glasses ?? []).map((g2) => ({ ml: g2.amountMl, min: minutesOf7(g2.time) })),
+    ...(water?.drinks ?? []).map((d) => ({ ml: d.amountMl, min: minutesOf7(d.time) }))
   ];
   if (!eaten.length && !drinks.length) return null;
   let saltG = null;
@@ -70466,7 +70518,7 @@ function dayIntake(date, meals, water) {
       if (i.saltG !== null && i.saltG !== void 0) saltG = (saltG ?? 0) + i.saltG;
     }
   const timed = eaten.map((m) => ({
-    min: minutesOf6(m.time),
+    min: minutesOf7(m.time),
     energyKcal: m.energyKcal,
     carbsG: m.carbsG,
     massG: m.items.reduce((a2, i) => a2 + i.amount, 0)
@@ -86841,16 +86893,16 @@ function analyzeAngles(series2, ex) {
     const first = Math.max(0, s[h0].t - s[m0].t);
     const hold = Math.max(0, s[h1].t - s[h0].t);
     const second = Math.max(0, s[m1].t - s[h1].t);
-    const r13 = (x) => Math.round(x * 10) / 10;
+    const r14 = (x) => Math.round(x * 10) / 10;
     reps.push({
-      eccentricS: r13(firstIsConcentric ? second : first),
-      holdS: r13(hold),
-      concentricS: r13(firstIsConcentric ? first : second),
+      eccentricS: r14(firstIsConcentric ? second : first),
+      holdS: r14(hold),
+      concentricS: r14(firstIsConcentric ? first : second),
       minAngle: Math.round(lo),
       maxAngle: Math.round(hi),
       romDeg: Math.round(hi - lo),
-      start: r13(s[m0].t),
-      end: r13(s[m1].t)
+      start: r14(s[m0].t),
+      end: r14(s[m1].t)
     });
     k += 1;
   }

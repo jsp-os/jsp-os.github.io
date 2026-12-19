@@ -816,12 +816,21 @@ export function planDayNameOf(dayId) {
 export const HISTORY_DAYS = 14;
 
 /** Zeit zum Verteilen seit dem Schlafende (1.212.0, wie PC 1.0.279 `AwakeTimeBar`). */
-/** Sitzstunden des Tages in Minuten: Feld im Entwurf, sonst gespeicherter Wert (1.358.0) */
-function sittingMinFor(date) {
+/**
+ * Feldtext „Sitzstunden (ohne Arbeit)“ (1.359.6, wie PC 1.0.430): Entwurf, sonst der gespeicherte
+ * Gesamtwert (Body & Longevity) minus Arbeit (Büro) des Tages.
+ */
+export function privateSittingText(date) {
   const draft = X.S.trainNeatDraft?.date === date ? X.S.trainNeatDraft : null;
-  const text = draft && draft.sitting !== undefined ? draft.sitting : D.sittingField.sittingToText(sittingOf(date)?.value);
-  const sit = D.sittingField.parseSitting(String(text ?? ""));
-  return sit.ok && sit.value !== null ? sit.value * 60 : 0;
+  if (draft && draft.sitting !== undefined) return String(draft.sitting ?? "");
+  const office = buildDb().neatByDate.get(date)?.office_min ?? 0;
+  return D.sittingField.sittingToText(D.sittingField.privateSittingHours(sittingOf(date)?.value, office));
+}
+
+/** Sitzen außerhalb der Arbeit in Minuten (zählt zur verteilten Zeit, 1.359.6) */
+function sittingMinFor(date) {
+  const sit = D.sittingField.parseSitting(privateSittingText(date));
+  return sit.ok && sit.value !== null ? Math.round(sit.value * 60) : 0;
 }
 
 function awakeBarHtml(db, date, entered) {
@@ -831,14 +840,17 @@ function awakeBarHtml(db, date, entered) {
   const d = new Date();
   const w = T.awakeWindow({ date, today: today(), nowMin: d.getHours() * 60 + d.getMinutes(), own, watch });
   if (!w) return `<p class="muted small">Zeit zum Verteilen: Für diesen Tag ist kein Schlafende bekannt – <button class="linkbtn small" data-act="menu-go" data-arg="sleep">Nacht unter Sleep erfassen</button> oder Uhrdaten vom PC übernehmen.</p>`;
-  const sh = T.awakeShare(entered, w.availableMin);
-  // 1.358.0 (wie PC 1.0.421): Sitzstunden gegen die wache Zeit prüfen
-  const sitWarn = T.sittingAwakeText(sittingMinFor(date), T.awakeSplit(entered, w.availableMin, 0), date === today());
+  // 1.359.6 (wie PC 1.0.430): Sitzen außerhalb der Arbeit ist ein eigener Teil der verteilten Zeit
+  const sit = sittingMinFor(date);
+  const sh = T.awakeShare(entered + sit, w.availableMin);
+  const move = Math.min(Math.max(0, Math.round(entered)), sh.available);
+  const sitShown = Math.min(sh.entered, sh.available) - move;
+  const pct = (m) => (sh.available > 0 ? Math.min(100, (m / sh.available) * 100) : sh.entered > 0 ? 100 : 0);
   const dur = (m) => esc(D.formatDuration(m));
   const status = sh.over > 0 ? `<span class="macro-goal__status is-over">${dur(sh.over)} mehr als Zeit seit dem Aufwachen</span>` : `<span class="macro-goal__status">noch ${dur(sh.free)} zu verteilen</span>`;
   return `<div class="neat-steps neat-awake"><div class="macro-goal__head"><span class="macro-goal__label">${dur(sh.entered)} eingetragen</span><span class="muted">von ${dur(sh.available)}</span>${status}</div>
-    <div class="goal-bar" role="img" aria-label="${dur(sh.entered)} von ${dur(sh.available)} eingetragen"><span class="goal-bar__fill ${sh.over > 0 ? "is-over" : "is-awake"}" style="width:${Math.min(100, sh.percent).toFixed(1)}%"></span></div>
-    <p class="muted small">Zeit zum Verteilen ${esc(T.awakeWindowText(w))}.</p>${sitWarn ? `<p class="field-warn small" role="status">⚠ ${esc(sitWarn)}</p>` : ""}</div>`;
+    <div class="goal-bar" role="img" aria-label="${dur(sh.entered)} von ${dur(sh.available)} eingetragen, davon ${dur(sit)} Sitzen"><span class="goal-bar__fill ${sh.over > 0 ? "is-over" : "is-awake"}" style="width:${pct(move).toFixed(1)}%"></span>${sitShown > 0 ? `<span class="goal-bar__fill is-sitting" style="width:${pct(sitShown).toFixed(1)}%"></span>` : ""}</div>
+    <p class="muted small">Zeit zum Verteilen ${esc(T.awakeWindowText(w))}.</p>${sit > 0 ? `<p class="muted small neat-split-legend"><span class="dot is-awake" aria-hidden="true"></span>Alltagsbewegung ${dur(Math.max(0, sh.entered - sit))} <span class="dot is-sitting" aria-hidden="true"></span>Sitzen (ohne Arbeit) ${dur(sit)}</p>` : ""}</div>`;
 }
 
 export function neatTab() {
@@ -902,8 +914,8 @@ export function neatTab() {
       </fieldset>
       <fieldset class="fast-group"><legend>Weitere Alltagsbewegung (Minuten)</legend>
         ${TR.MINUTE_FIELDS.map(([k, c, label]) => field(k, label, k, c)).join("")}
-        <div class="field"><label for="neat-sitting">Sitzstunden</label><div class="input-unit"><input id="neat-sitting" type="text" inputmode="decimal" data-neat="sitting" value="${esc(draft && draft.sitting !== undefined ? draft.sitting : D.sittingField.sittingToText(sittingOf(date)?.value))}"><span class="unit">h</span></div>${fieldError(errors, "sitting")}<p class="muted small">${esc(D.sittingField.SITTING_HINT)}</p></div>
-        <p class="sum-line" id="neat-sum">${minutesNow > 0 ? `Zusammen: ${esc(D.formatDuration(minutesNow))}` : ""}</p>
+        <div class="field"><label for="neat-sitting">Sitzstunden (ohne Arbeit)</label><div class="input-unit"><input id="neat-sitting" type="text" inputmode="decimal" data-neat="sitting" value="${esc(privateSittingText(date))}"><span class="unit">h</span></div>${fieldError(errors, "sitting")}<p class="muted small">${esc(D.sittingField.SITTING_HINT)}</p></div>
+        <p class="sum-line" id="neat-sum">${sumLine(minutesNow, sittingMinFor(date))}</p>
       </fieldset>
       <fieldset class="fast-group"><legend>Tätigkeiten</legend>
         <p class="muted small card__note">Alles, was oben nicht vorkommt – so viele Einträge am Tag wie nötig. Aus der Liste wählen oder frei eintippen; JSP OS sucht den MET-Wert dazu. ${TR.neatPeriodKnown(X.S.catalogRaw) ? PERIOD_HINT : TR.NEAT_PERIOD_STALE}</p>
@@ -1011,6 +1023,13 @@ export function sittingOf(date) {
   return list.find((v) => v.row.date === date)?.row ?? null;
 }
 
+/** „Zusammen: …“ mit Sitzen außerhalb der Arbeit (1.359.6, wie PC 1.0.430) */
+function sumLine(moveMin, sitMin) {
+  const all = moveMin + sitMin;
+  if (all <= 0) return "";
+  return `Zusammen: ${D.formatDuration(all)}${sitMin > 0 ? ` (davon Sitzen ohne Arbeit ${D.formatDuration(sitMin)})` : ""}`;
+}
+
 function recoveryMinutes(date) {
   return sessionsOn(date).reduce((a, x) => a + Math.round(x.durationSeconds / 60), 0);
 }
@@ -1080,7 +1099,7 @@ export function updateNeatLive() {
     D.neatActivities.activityMinutes(neatActDrafts(date)) +
     recoveryMinutes(date);
   const sEl = document.getElementById("neat-sum");
-  if (sEl) sEl.textContent = min > 0 ? `Zusammen: ${D.formatDuration(min)}` : "";
+  if (sEl) sEl.textContent = sumLine(min, sittingMinFor(date));
   const aEl = document.getElementById("neat-awake");
   if (aEl) aEl.innerHTML = awakeBarHtml(db, date, min);
 }

@@ -464,6 +464,12 @@ input, textarea, select { font-size: max(16px, 1em); }
 .neat-awake p { margin: 0; }
 .macro-goal__status.is-over { color: var(--danger); font-weight: 600; }
 .goal-bar__fill.is-awake { background: var(--blue); }
+.goal-bar__fill.is-sitting { background: var(--muted); }
+/* Sitzen außerhalb der Arbeit als eigener Teil der verteilten Zeit (1.359.6) */
+.neat-split-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.neat-split-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-right: -6px; }
+.neat-split-legend .dot.is-awake { background: var(--blue); }
+.neat-split-legend .dot.is-sitting { background: var(--muted); }
 .goal-bar__fill.is-over { background: var(--danger); }
 .macro-goal__over { margin-top: 4px; }
 
