@@ -484,3 +484,13 @@ test("Termin: nicht übertragene Handy-Zeile ohne Plan-Zeile weicht einem neuere
   };
   assert.equal(TR.stalePlanIds(r, l2).size, 0);
 });
+
+test("withReferences: To-do einer eigenen Liste nimmt die Liste mit (Meldung 19.12.2026)", () => {
+  const list = { id: "l1", name: "Einkaufsliste", position: 0 };
+  const out = TR.withReferences(
+    { todo: [{ id: "t1", text: "Mandeldrink", list_id: "l1" }, { id: "t2", text: "Ohne Liste", list_id: null }] },
+    (t, id) => (t === "todo_list" && id === "l1" ? list : null),
+  );
+  assert.deepEqual(out.todo_list, [list]);
+  assert.equal(out.todo.length, 2);
+});

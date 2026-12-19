@@ -1225,6 +1225,8 @@ export const TRAIN_REFERENCES = [
   ["training_plan_slot", "plan_day_id", "training_plan_day"],
   ["gym_machine", "gym_id", "gym"],
   ["gym_machine", "machine_id", "machine"],
+  // To-dos einer eigenen Liste (1.359.4): ohne die Liste lehnt der PC die Datei ab (Meldung 19.12.2026)
+  ["todo", "list_id", "todo_list"],
 ];
 
 /**

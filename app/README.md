@@ -4554,3 +4554,7 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 
 - Ohne Speichern-Knopf (`autosave.js`): Allergien, Zyklus-Tag und -Profil, Mikrobiom, Supplement-Datenbank, Stacks, Prime-Kacheln Gewicht/Blutdruck, Recovery-Sessions.
 - Powernap-Kachel: speichert gleich nach dem Aufwachen; Gefühl und Nachher-Messung ändern den Nap, „Fertig“ schließt, „Verwerfen“ entfernt ihn wieder.
+
+## Version 1.359.4 (19.12.2026): Übertragung mit To-do-Listen
+
+- Fehler behoben: Enthielt „An den PC senden“ To-dos einer eigenen Liste (z. B. Einkaufsliste), fehlte die Liste in der Datei und der PC lehnte die ganze Datei ab („To-dos, Eintrag …: verweist auf einen Eintrag, der in der Datei fehlt“). Die Liste wird jetzt mitgeschickt (`TRAIN_REFERENCES` todo → todo_list, `referencedRow`).

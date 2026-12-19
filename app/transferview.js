@@ -558,6 +558,7 @@ export function bodyPartTables(all) {
 export function referencedRow(table, id) {
   if (table === "machine") return S.catalog?.machines?.find((m) => m.id === id) ?? null;
   if (table === "gym") return GD.gymRowsFor(S.catalog, S.gyms, [id])[0] ?? null;
+  if (table === "todo_list") return TD.todoLists(S.catalog, S.todos).find((r) => r.id === id) ?? null;
   if (table === "exercise") return TR.rowsOf(S.catalog, S.train, "exercise").find((r) => r.id === id) ?? (S.localExercises ?? []).find((r) => r.id === id) ?? null;
   return TR.rowsOf(S.catalog, S.train, table).find((r) => r.id === id) ?? null;
 }
