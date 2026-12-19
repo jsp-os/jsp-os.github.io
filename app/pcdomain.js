@@ -1104,7 +1104,7 @@ __export(waterAddon_exports, {
 });
 var words2 = (text4) => text4.toLocaleLowerCase("de").split(/[^\p{L}]+/u).filter(Boolean);
 var SYRUP = /(s[iy]r[uo]p|zer[uo]p)$/;
-var SWEET_SYRUP = /^(ahorn|agave|agaven|dattel|reis|kokos|kokosnuss|kokosblüten|zichorien|golden|goldener|karamell|caramel|schoko|schokoladen|zucker|rüben|leche|vanille|vanilla|haselnuss|hazelnut|nougat|pumpkin|zimtschnecke|ahornsirup|agavensirup|dattelsirup|reissirup|kokosblütensirup|zichoriensirup|karamellsirup|schokoladensirup|rübensirup)$/;
+var SWEET_SYRUP = /^(ahorn|agave|agaven|dattel|reis|kokosnuss|kokossirup|kokosblüten|zichorien|golden|goldener|karamell|caramel|schoko|schokoladen|zucker|rüben|leche|vanille|vanilla|haselnuss|hazelnut|nougat|pumpkin|zimtschnecke|ahornsirup|agavensirup|dattelsirup|reissirup|kokosblütensirup|zichoriensirup|karamellsirup|schokoladensirup|rübensirup)$/;
 var ADDON_WORD = /(konzentrat|concentrate|concentrat|getränkepulver|getraenkepulver|elektrolyt|elektrolyte|elektrolytpulver|brausetablette|brausetabletten|powertabs|tee|tea)$/;
 var NEVER = /^(isolat|isolate|riegel|bar|bars|pancake|pancakes|barista|lutscher|drachenzungen|bonbon|bonbons|gummi|fruchtgummi|dressing|sauce|soße|öl|oil|creme|cookie|cookies|keks|kekse|chunky|flavour|flavor|pudding|müsli|porridge|eis|schokolade|chocolate|gerebelt|gemahlen|ganz|streuwürze|aceto|essig)$/;
 var NEVER_PART = /(protein|whey|casein|gewürz|würzmischung|trinkmahlzeit|flüssigei|babynahrung)/;
@@ -1135,6 +1135,7 @@ function followsWater(f) {
   if (/zubereitet/i.test(f.name)) return true;
   if (/je 100 ml (zubereitete[rns]?|fertige[rns]?)\b/i.test(f.notes ?? "")) return true;
   if (/sirup|syrup|sirop|syrop|zerup|zerop|konzentrat|concentrat/i.test(f.name)) return false;
+  if (/konzentrat|concentrat/i.test(f.notes ?? "")) return false;
   return isTea(f);
 }
 function defaultAddonAmount(f, glassMl) {

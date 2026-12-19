@@ -4573,3 +4573,7 @@ Training → NEAT: Feld „Sitzstunden (ohne Arbeit)“ = gespeicherte Sitzstund
 ## 1.360.0 (19.12.2026, PC 1.0.431): Zusatz zum Wasser
 
 Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt benutzten Zusätzen und einer Suche nur nach Lebensmitteln, die zum Wasser passen (`D.waterAddon`). Der Zusatz kommt als Eintrag in die gewählte Mahlzeit, das Glas verweist darauf (`water_intake.addon_item_id`, Schema 123); sein Wasser zählt nicht doppelt. Lebensmittel-Formular: Schalter „Passt zum Wasser“ (`water_addon`).
+
+## 1.360.1 (19.12.2026, PC 1.0.432)
+
+Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
