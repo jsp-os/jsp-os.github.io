@@ -508,7 +508,7 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
   const wday = P.waterDay(db, date);
   for (const g of wday.glasses) {
     const minute = ax(g.time);
-    if (minute !== null) icons.water.push({ key: `water:${g.id}`, kind: "water", id: g.id, label: `Wasser ${liters(g.amountMl)}`, ml: g.amountMl, minute, time: g.time, text: `Wasser · ${liters(g.amountMl)}` });
+    if (minute !== null) icons.water.push({ key: `water:${g.id}`, kind: "water", id: g.id, label: `Wasser ${liters(g.amountMl)}${g.addon ? ` mit ${g.addon.label}` : ""}`, ml: g.amountMl, minute, time: g.time, text: `Wasser · ${liters(g.amountMl)}${g.addon ? ` mit ${g.addon.label}` : ""}` });
   }
   // Wasser aus Koffein-Getränken neben der Koffein-Einnahme (1.316.0 wie PC 1.0.378); Menü und Verschieben wirken auf die Koffein-Einnahme
   for (const d of wday.drinks ?? []) {
@@ -660,6 +660,8 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
   for (const o of options) o.used = usedKeys.has(o.key);
   const chosen = h.key && options.some((o) => o.key === h.key) ? h.key : suggested;
   const chosenTitle = options.find((o) => o.key === chosen)?.title ?? "Mahlzeit";
+  // für „Zusatz zum Wasser“: Mahlzeit, in die der Zusatz kommt (1.360.0)
+  h.chosen = chosen;
 
   // schmale Spalte: geplante Karten nur mit „Gegessen“ (Rest per Wischen)
   const narrow = mealsW < 220;
@@ -786,7 +788,7 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
         .map(([act, icon, label, cls, arg]) => `<button class="btn sm mtl-add${cls}" data-act="${act}"${arg} title="${esc(label)}" aria-label="${esc(label)}"><span aria-hidden="true">${icon}</span></button>`)
         .join("")}<button class="btn sm ghost" data-act="mtl-close">Abbrechen</button></div>${
         h.waterPick
-          ? `<div class="row mtl-water" role="group" aria-label="Wassermenge">${D.GLASS_SIZES_ML.map((ml) => `<button class="btn sm" data-act="mtl-water-add" data-arg="${ml}">${esc(D.formatLiters(ml))}</button>`).join("")}</div>`
+          ? `${addonPickHtml(h, chosenTitle)}<div class="row mtl-water" role="group" aria-label="Wassermenge">${D.GLASS_SIZES_ML.map((ml) => `<button class="btn sm" data-act="mtl-water-add" data-arg="${ml}">${esc(D.formatLiters(ml))}</button>`).join("")}</div>`
           : ""
       }</div>`
       : "";
@@ -1553,8 +1555,15 @@ async function doDelete(a) {
       SP.deleteIntake(buildDb(), S.supp, a.id, new Date());
       await persistSupp();
     } else if (a.kind === "water") {
-      P.deleteWaterGlass(buildDb(), S.water, a.id, new Date());
+      // Zusatz (Tee, Sirup …) verschwindet mit dem Glas (1.360.0, wie PC 1.0.431)
+      const db = buildDb();
+      const item = P.glassAddonItem(db, S.water, a.id);
+      P.deleteWaterGlass(db, S.water, a.id, new Date());
       await X.store.set("water", S.water);
+      if (item && db.itemById.has(item)) {
+        N.deleteMealItems(S.catalog, S.food.local, [item], new Date());
+        await persistFood();
+      }
     } else if (a.kind === "meal") {
       // Ganze Mahlzeit löschen (seit 1.190.0 auch, wenn sie schon am PC ist: Löschvermerk, der letzte Stand zählt).
       // Seit 1.192.1 über die Mahlzeit-ID – auch ohne Einträge (nur Fasttracking-Werte) und bei gleicher Art.
@@ -1584,7 +1593,88 @@ function releaseHandle() {
     S.mtl.panel = false;
     S.mtl.pinned = null;
     S.mtl.waterPick = false;
+    S.mtl.addon = null;
+    S.mtl.addonQ = "";
   }
+}
+
+// ------------------------------------------------------------------ Zusatz zum Wasser (1.360.0, wie PC 1.0.431)
+
+/** Lebensmittel-Zeile → Werte für die Zusatz-Regeln (`waterAddon`). */
+function addonFoodOf(f) {
+  const flag = (v) => (v === 1 || v === true ? true : v === 0 || v === false ? false : null);
+  return {
+    id: f.id,
+    name: f.name,
+    brand: f.brand || null,
+    category: f.category ?? null,
+    notes: f.notes ?? null,
+    basisUnit: f.basis_unit,
+    proteinG: f.protein_g ?? 0,
+    fatG: f.fat_g ?? 0,
+    carbsG: f.carbs_g ?? 0,
+    portionAmount: f.portion_amount ?? null,
+    waterAddon: flag(f.water_addon),
+    archived: f.archived === 1 || f.archived === true,
+  };
+}
+
+/** Treffer der Zusatz-Suche: nur Lebensmittel, die zum Wasser passen. */
+function addonHits(query) {
+  const S = X.S;
+  if (!String(query ?? "").trim()) return [];
+  return N.searchFoods(S.catalog, S.food.local, query, 400)
+    .map(addonFoodOf)
+    .filter((f) => D.waterAddon.isWaterAddon(f))
+    .slice(0, 6);
+}
+
+function addonHitsHtml(query) {
+  const esc = X.esc;
+  if (!String(query ?? "").trim()) return "";
+  const hits = addonHits(query);
+  if (!hits.length) return `<p class="muted small">Nichts gefunden, das zum Wasser passt.</p>`;
+  return hits
+    .map((f) => `<button type="button" class="mtl-addon-hit" data-act="mtl-addon" data-arg="${esc(f.id)}"><span>${esc(f.name)}</span><span class="muted small">${esc([f.brand, f.category].filter(Boolean).join(" · "))}</span></button>`)
+    .join("");
+}
+
+/** Auswahl „Zusatz“ über den Glasgrößen: „ohne“ vorausgewählt, zuletzt benutzte, Suche. */
+function addonPickHtml(h, mealTitle) {
+  const S = X.S;
+  const esc = X.esc;
+  const foods = [...N.allFoods(S.catalog, S.food.local).values()].map(addonFoodOf);
+  const date = S.diaryDate ?? today();
+  const quick = D.waterAddon.quickAddons(foods, P.waterDay(buildDb(), date).recentAddons, 3);
+  const sel = h.addon ?? null;
+  const chip = (id, label, on) => `<button type="button" class="mtl-pick${on ? " is-on" : ""}" role="radio" aria-checked="${on}" data-act="mtl-addon" data-arg="${esc(id)}">${esc(label)}</button>`;
+  const extra = sel && !quick.some((q) => q.food.id === sel.foodId) ? foods.find((f) => f.id === sel.foodId) : null;
+  const chips = [chip("", "ohne", !sel), ...quick.map((q) => chip(q.food.id, q.food.name, sel?.foodId === q.food.id)), ...(extra ? [chip(extra.id, extra.name, true)] : [])].join("");
+  const food = sel ? foods.find((f) => f.id === sel.foodId) : null;
+  const unit = food?.basisUnit === "ml" ? "ml" : "g";
+  const amount = !sel
+    ? ""
+    : sel.amount === null
+      ? `<span class="muted small">Menge = Glas (Werte je 100 ml fertiges Getränk) · kommt zu „${esc(mealTitle)}“</span>`
+      : `<label class="row mtl-addon-amt small"><span class="muted">Menge</span><input type="text" inputmode="decimal" data-diary="mtl-addon-amt" value="${esc(sel.amount)}" placeholder="auto" aria-label="Menge in ${unit}"><span class="muted">${unit}${sel.amount.trim() === "" ? " (passend zum Glas)" : ""} · kommt zu „${esc(mealTitle)}“</span></label>`;
+  return `<div class="field mtl-addon" role="group" aria-label="Zusatz zum Wasser"><span>Zusatz</span><div class="mtl-picks" role="radiogroup" aria-label="Zusatz">${chips}</div><input type="search" data-diary="mtl-addon-q" value="${esc(h.addonQ ?? "")}" placeholder="${quick.length ? "Weitere suchen …" : "Tee, Sirup, Getränkepulver suchen …"}" aria-label="Zusatz suchen"><div id="mtl-addon-hits" class="mtl-addon-hits">${addonHitsHtml(h.addonQ)}</div>${amount}</div>`;
+}
+
+/** Tippen in der Zusatz-Suche bzw. Menge (ohne neu zu zeichnen); true = behandelt. */
+export function timelineInput(el) {
+  const k = el.dataset?.diary;
+  const h = X.S.mtl;
+  if (k === "mtl-addon-q") {
+    if (h) h.addonQ = el.value;
+    const list = document.getElementById("mtl-addon-hits");
+    if (list) list.innerHTML = addonHitsHtml(el.value);
+    return true;
+  }
+  if (k === "mtl-addon-amt") {
+    if (h?.addon && h.addon.amount !== null) h.addon.amount = el.value;
+    return true;
+  }
+  return false;
 }
 
 // ------------------------------------------------------------------ Aktionen
@@ -1684,16 +1774,57 @@ export const timelineActions = {
     if (S.mtl) S.mtl.waterPick = !S.mtl.waterPick;
     X.rerender();
   },
+  // Zusatz wählen (1.360.0): leer = ohne; aus Schnellwahl mit Menge vom letzten Mal
+  "mtl-addon": (el) => {
+    const S = X.S;
+    const h = S.mtl;
+    if (!h) return;
+    const id = el.dataset.arg;
+    if (!id) h.addon = null;
+    else {
+      const f = N.allFoods(S.catalog, S.food.local).get(id);
+      if (!f) return;
+      const af = addonFoodOf(f);
+      const date = S.diaryDate ?? today();
+      const last = P.waterDay(buildDb(), date).recentAddons.find((r) => r.foodId === id) ?? null;
+      h.addon = { foodId: id, amount: D.waterAddon.followsWater(af) ? null : "", last };
+    }
+    h.addonQ = "";
+    X.rerender();
+  },
   "mtl-water-add": async (el) => {
     const S = X.S;
     const date = S.diaryDate ?? today();
     const time = clockOf(handleMinute(date));
     const ml = Number(el.dataset.arg);
+    const sel = S.mtl?.addon ?? null;
+    const chosen = sel ? (S.mtl?.chosen ?? null) : null;
     releaseHandle();
     try {
-      P.addWaterGlass(buildDb(), S.water, date, ml, time, { uuid: X.uuid, now: new Date() });
+      let addonItemId = null;
+      let label = "";
+      if (sel) {
+        const f = N.allFoods(S.catalog, S.food.local).get(sel.foodId);
+        if (!f) throw new Error("Diesen Zusatz gibt es nicht mehr.");
+        if (!chosen) throw new Error("Bitte eine Mahlzeit wählen.");
+        const af = addonFoodOf(f);
+        const typed = sel.amount === null ? NaN : N.parseNum(sel.amount);
+        const amount =
+          sel.amount === null
+            ? ml
+            : Number.isFinite(typed) && typed > 0
+              ? typed
+              : sel.last
+                ? D.waterAddon.quickAmount(af, sel.last, ml)
+                : D.waterAddon.defaultAddonAmount(af, ml);
+        const meal = N.addToMeal(S.catalog, S.food.local, { date, mealType: chosen, items: [{ foodId: f.id, amount }], time }, { uuid: X.uuid, now: new Date() });
+        addonItemId = meal.items[meal.items.length - 1].id;
+        await persistFood();
+        label = ` mit ${f.name}`;
+      }
+      P.addWaterGlass(buildDb(), S.water, date, ml, time, { uuid: X.uuid, now: new Date(), addonItemId });
       await X.store.set("water", S.water);
-      X.toast(`${D.formatLiters(ml)} Wasser um ${time} Uhr eingetragen.`);
+      X.toast(`${D.formatLiters(ml)} Wasser${label} um ${time} Uhr eingetragen.`);
     } catch (e) {
       X.toast(e.message, true);
     }

@@ -27,7 +27,7 @@ import { diaryAlcoholCardHtml } from "./alcoholview.js";
 import * as AL from "./alcoholdata.js";
 import { timelineHtml } from "./mealtimeline.js";
 import { withCarbCycle } from "./carbcycle.js";
-export { initTimelineDrag, timelineActions, timelineChange } from "./mealtimeline.js";
+export { initTimelineDrag, timelineActions, timelineChange, timelineInput } from "./mealtimeline.js";
 export { diaryCaffeineActions, diaryCaffeineChange } from "./diarycaffeine.js";
 export { viewFastEntry, viewSuppIntake } from "./diarysupp.js";
 export { diaryActions, diaryChange, diaryInput } from "./diaryactions.js";
@@ -349,7 +349,7 @@ export function viewDiary(review = null) {
 
   const cards = [
     { id: "totals", node: totalsCard },
-    { id: "water", node: waterCard(db, date, goal, foodWaterOf(db, allItems, (mealValues.water ?? 0) + (fast?.values.water ?? 0))) },
+    { id: "water", node: waterCard(db, date, goal, foodWaterOf(db, allItems, (mealValues.water ?? 0) + (fast?.values.water ?? 0), D.addonItemIds(P.waterDay(db, date)))) },
     // Im Reiter „Ballaststoffe“ anfangs mit Details
     { id: "extras", node: extrasCard(db, date, review === "food-fiber" ? S.extrasOpen !== false : Boolean(S.extrasOpen)) },
     // Obst & Gemüse (1.340.0, wie PC 1.0.402) unter Auswerten → Ballaststoffe
@@ -797,9 +797,9 @@ function blsFoodMicro(db, meals) {
 }
 
 /** Wasser aus den Lebensmitteln eines Tages (1.164.0): eigenes Feld, sonst BLS (wenn er auf dem Handy liegt) */
-function foodWaterOf(db, items, directG = 0) {
+function foodWaterOf(db, items, directG = 0, skip = new Set()) {
   const { foods, bls } = blsEntries(db, items);
-  return D.foodWater(items, foods, bls, directG);
+  return D.foodWater(items, foods, bls, directG, skip);
 }
 
 /** Eingabe für die Details der Tagessumme (1.164.0, wie DiaryTab am PC 1.0.229) */

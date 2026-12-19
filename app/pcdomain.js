@@ -1060,12 +1060,12 @@ function itemDrinkFood(i, isDrinkChoice) {
     isDrink: isDrinkChoice ?? null
   };
 }
-function foodWater(items, foods, bls, directG = 0) {
+function foodWater(items, foods, bls, directG = 0, skip = /* @__PURE__ */ new Set()) {
   let ml = Number.isFinite(directG) && directG > 0 ? directG : 0;
   const withData = /* @__PURE__ */ new Set();
   const missing = /* @__PURE__ */ new Set();
   for (const i of items) {
-    if (!(i.amount > 0)) continue;
+    if (!(i.amount > 0) || skip.has(i.id)) continue;
     const df = itemDrinkFood(i, foods.get(i.foodId)?.isDrink);
     if (isDrink(df)) continue;
     const g2 = partOf(i, { field: "waterG", bls: "WATER" }, foods, bls);
@@ -1083,8 +1083,90 @@ function foodWater(items, foods, bls, directG = 0) {
     missing: [...missing].sort((a2, b) => a2.localeCompare(b, "de"))
   };
 }
+function addonItemIds(day2) {
+  return new Set((day2?.glasses ?? []).flatMap((g2) => g2.addon ? [g2.addon.itemId] : []));
+}
 function waterForGoal(drinksTotalMl, food, inGoal) {
   return drinksTotalMl + (inGoal && food ? food.ml : 0);
+}
+
+// src/domain/waterAddon.ts
+var waterAddon_exports = {};
+__export(waterAddon_exports, {
+  addonAmountText: () => addonAmountText,
+  addonLabel: () => addonLabel,
+  autoWaterAddon: () => autoWaterAddon,
+  defaultAddonAmount: () => defaultAddonAmount,
+  followsWater: () => followsWater,
+  isWaterAddon: () => isWaterAddon,
+  quickAddons: () => quickAddons,
+  quickAmount: () => quickAmount
+});
+var words2 = (text4) => text4.toLocaleLowerCase("de").split(/[^\p{L}]+/u).filter(Boolean);
+var SYRUP = /(s[iy]r[uo]p|zer[uo]p)$/;
+var SWEET_SYRUP = /^(ahorn|agave|agaven|dattel|reis|kokos|kokosnuss|kokosblüten|zichorien|golden|goldener|karamell|caramel|schoko|schokoladen|zucker|rüben|leche|vanille|vanilla|haselnuss|hazelnut|nougat|pumpkin|zimtschnecke|ahornsirup|agavensirup|dattelsirup|reissirup|kokosblütensirup|zichoriensirup|karamellsirup|schokoladensirup|rübensirup)$/;
+var ADDON_WORD = /(konzentrat|concentrate|concentrat|getränkepulver|getraenkepulver|elektrolyt|elektrolyte|elektrolytpulver|brausetablette|brausetabletten|powertabs|tee|tea)$/;
+var NEVER = /^(isolat|isolate|riegel|bar|bars|pancake|pancakes|barista|lutscher|drachenzungen|bonbon|bonbons|gummi|fruchtgummi|dressing|sauce|soße|öl|oil|creme|cookie|cookies|keks|kekse|chunky|flavour|flavor|pudding|müsli|porridge|eis|schokolade|chocolate|gerebelt|gemahlen|ganz|streuwürze|aceto|essig)$/;
+var NEVER_PART = /(protein|whey|casein|gewürz|würzmischung|trinkmahlzeit|flüssigei|babynahrung)/;
+var JUICE = /(saft|nektar|limonade|limo|schorle|eistee|cola|tonic|kombucha)$/;
+var teaCategory = (category) => /\b(tee|tea)\b|tee$|tees$|instant-getränk/i.test(category ?? "") || /(früchte|kräuter|schwarz|grün|rooibos|gewürz|wohlfühl)tee/i.test(category ?? "");
+function autoWaterAddon(f) {
+  const list4 = words2(f.name);
+  if (list4.some((w) => NEVER.test(w) || NEVER_PART.test(w))) return false;
+  if (teaCategory(f.category)) return true;
+  if (/vital[\s-]*(zero[\s-]*)?drink|drink[\s-]*mix/i.test(f.name)) return true;
+  if (list4.some((w) => SYRUP.test(w))) {
+    return !list4.some((w) => SWEET_SYRUP.test(w));
+  }
+  if (list4.some((w) => ADDON_WORD.test(w))) return true;
+  return f.basisUnit === "ml" && list4.some((w) => JUICE.test(w));
+}
+var isTea = (f) => {
+  const list4 = words2(f.name);
+  if (list4.some((w) => SYRUP.test(w))) return false;
+  return teaCategory(f.category) || list4.some((w) => /(tee|tea)$/.test(w));
+};
+function isWaterAddon(f) {
+  if (f.archived) return false;
+  return typeof f.waterAddon === "boolean" ? f.waterAddon : autoWaterAddon(f);
+}
+function followsWater(f) {
+  if (f.basisUnit !== "ml") return false;
+  if (/zubereitet/i.test(f.name)) return true;
+  if (/je 100 ml (zubereitete[rns]?|fertige[rns]?)\b/i.test(f.notes ?? "")) return true;
+  if (/sirup|syrup|sirop|syrop|zerup|zerop|konzentrat|concentrat/i.test(f.name)) return false;
+  return isTea(f);
+}
+function defaultAddonAmount(f, glassMl) {
+  if (followsWater(f)) return glassMl;
+  const portion = f.portionAmount;
+  if (typeof portion === "number" && portion > 0 && portion <= 100) return portion;
+  if (f.basisUnit !== "ml" && isTea(f)) return 2;
+  if (f.basisUnit === "ml") return Math.max(1, Math.round(glassMl / 10));
+  return 10;
+}
+function addonAmountText(amount, basisUnit) {
+  const n3 = Math.round(amount * 10) / 10;
+  return `${String(n3).replace(".", ",")} ${basisUnit === "ml" ? "ml" : "g"}`;
+}
+function addonLabel(addon) {
+  return addon ? ` mit ${addon.label}` : "";
+}
+function quickAddons(foods, recent, limit = 3) {
+  const byId = new Map(foods.map((f) => [f.id, f]));
+  const out = [];
+  for (const r2 of recent ?? []) {
+    const food = byId.get(r2.foodId);
+    if (!food || food.archived || out.some((o) => o.food.id === food.id)) continue;
+    out.push({ food, amount: r2.amount, glassMl: r2.glassMl });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+function quickAmount(f, last, glassMl) {
+  if (followsWater(f)) return glassMl;
+  if (!(last.amount > 0) || !(last.glassMl > 0)) return defaultAddonAmount(f, glassMl);
+  return Math.round(last.amount * glassMl / last.glassMl * 10) / 10;
 }
 
 // src/domain/nutrition.ts
@@ -3586,8 +3668,8 @@ var MACHINE_KIND_WORDS = [
 ];
 function machineCardioKind(m) {
   const text4 = ` ${[...m.features ?? [], m.displayName ?? "", m.name].join(" ").toLowerCase()}`;
-  for (const [kind, words3] of MACHINE_KIND_WORDS) {
-    if (words3.some((w) => text4.includes(w))) return kind;
+  for (const [kind, words4] of MACHINE_KIND_WORDS) {
+    if (words4.some((w) => text4.includes(w))) return kind;
   }
   return "other";
 }
@@ -25643,10 +25725,10 @@ function pdfText(text4) {
   return out;
 }
 function wrapText(text4, width = WRAP_CHARS) {
-  const words3 = text4.replace(/\s+/g, " ").trim().split(" ");
+  const words4 = text4.replace(/\s+/g, " ").trim().split(" ");
   const lines2 = [];
   let line = "";
-  for (let word of words3) {
+  for (let word of words4) {
     while ([...word].length > width) {
       if (line) {
         lines2.push(line);
@@ -26247,11 +26329,11 @@ function textWidth(text4, size, bold = false) {
   return w * size / 1e3;
 }
 function wrapToWidth(text4, maxWidth, size, bold = false) {
-  const words3 = text4.replace(/\s+/g, " ").trim().split(" ");
+  const words4 = text4.replace(/\s+/g, " ").trim().split(" ");
   const lines2 = [];
   let line = "";
   const fits = (t) => textWidth(t, size, bold) <= maxWidth;
-  for (let word of words3) {
+  for (let word of words4) {
     while (!fits(word) && [...word].length > 1) {
       let cut = [...word].length - 1;
       while (cut > 1 && !fits([...word].slice(0, cut).join(""))) cut--;
@@ -34841,7 +34923,7 @@ function listEnd(text4) {
   }
   return text4;
 }
-var hasAny = (text4, words3) => words3.some((w) => text4.includes(w));
+var hasAny = (text4, words4) => words4.some((w) => text4.includes(w));
 var TEA = new RegExp(`tee(?![${L}])|(^|[^${L}])(teas?|infusion|aufguss)(?![${L}])`);
 var SUPPLEMENT = new RegExp(
   `whey|casein|kasein|isolat|(^|[^${L}])(eaa|bcaa)(?![${L}])|creatin|kreatin|gainer|booster|pre[- ]?workout|kollagen|collagen|eiwei\xDFpulver|proteinpulver|protein powder|eiwei\xDFshake|proteinshake|protein shake|mahlzeitenersatz|meal replacement|elektrolyt|electrolyte|isoton|flavou?r ?drops|geschmackspulver|aromapulver|flavou?r powder|zerup|protein ?\\d\\d|100 ?% [${L} ]{0,20}protein`
@@ -37449,12 +37531,12 @@ function sportPickerOptions(sports, exercises) {
 }
 var EMPTY_SPORT_FILTER = { query: "", category: "" };
 function filterSports(list4, filter) {
-  const words3 = normalizeSearch(filter.query).split(" ").filter(Boolean);
+  const words4 = normalizeSearch(filter.query).split(" ").filter(Boolean);
   return list4.filter((s) => {
     if (filter.category && s.category !== filter.category) return false;
-    if (words3.length === 0) return true;
+    if (words4.length === 0) return true;
     const hay = normalizeSearch(`${s.name} ${s.category} ${s.description ?? ""}`);
-    return words3.every((w) => hay.includes(w));
+    return words4.every((w) => hay.includes(w));
   });
 }
 function sportCategories(list4) {
@@ -37790,12 +37872,12 @@ function vocabularyOf(texts2) {
 }
 var vocabulary = (items) => vocabularyOf(items.map((it) => hayOf(it).full));
 function typoMap(terms2, vocab) {
-  const words3 = [...vocab];
+  const words4 = [...vocab];
   const out = /* @__PURE__ */ new Map();
   for (const t of terms2) {
     if (t.full.length < 4 || /^\d/.test(t.full)) continue;
     const max = t.full.length >= 8 ? 2 : 1;
-    const alt = words3.filter((w) => {
+    const alt = words4.filter((w) => {
       if (Math.abs(w.length - t.full.length) > max && !w.startsWith(t.full.slice(0, 3)))
         return false;
       return editDistance2(t.full, w, max) <= max || w.length > t.full.length && editDistance2(t.full, w.slice(0, t.full.length), max) <= max;
@@ -37861,7 +37943,7 @@ function highlightParts(text4, query) {
   const q = typeof query === "string" ? parseFoodQuery(query) : query;
   if (!q.terms.length || !text4) return [{ text: text4, hit: false }];
   const { folded, from } = foldMap(text4);
-  const words3 = [
+  const words4 = [
     ...new Set(
       q.terms.flatMap(
         (t) => folded.includes(t.full) ? [t.full] : t.variants.filter((v) => folded.includes(v))
@@ -37869,7 +37951,7 @@ function highlightParts(text4, query) {
     )
   ].filter((w) => w.length >= 2 || q.terms.some((t) => t.full === w));
   const mark = new Array(text4.length).fill(false);
-  for (const w of words3) {
+  for (const w of words4) {
     let at = folded.indexOf(w);
     while (at >= 0) {
       const start = from[at];
@@ -37906,7 +37988,7 @@ function matchesTerms(hay, terms2) {
   );
 }
 function filterOptions(options, query, limit = 8) {
-  const words3 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
+  const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
   const hits = searchFoods(options, query, (o) => ({
     name: o.label,
     brand: o.detail ?? null,
@@ -37914,12 +37996,12 @@ function filterOptions(options, query, limit = 8) {
     notes: o.notes ?? null,
     values: o.values
   }));
-  const first = words3[0] ?? "";
+  const first = words4[0] ?? "";
   const scored = hits.map(({ item: o, tier }) => {
     const label = normalizeSearch2(o.label);
     const rank = first === "" ? 2 : label.startsWith(first) ? 0 : label.includes(` ${first}`) ? 1 : 2;
     const exact = (o.exact ?? []).map(normalizeSearch2);
-    const hit2 = words3.some((w) => exact.includes(w)) ? 0 : 1;
+    const hit2 = words4.some((w) => exact.includes(w)) ? 0 : 1;
     return { o, hit: hit2, tier, rank, label, prio: o.priority ?? 0, usage: o.usage ?? 0 };
   });
   scored.sort(
@@ -38182,18 +38264,18 @@ function prepare2(o) {
 }
 var KIND_ORDER2 = { exact: 0, synonym: 1, related: 2, typo: 3 };
 function smartFilter(options, query, limit = 8) {
-  const words3 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
+  const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
   const q = compactSearch(query);
   const prepared = options.map(prepare2);
   const kinds = /* @__PURE__ */ new Map();
   let synonyms = [];
-  if (words3.length === 0) {
+  if (words4.length === 0) {
     for (const p of prepared) kinds.set(p, "exact");
   } else {
     for (const p of prepared) {
       const hay = p.words.join(" ");
       const wordOk = (w) => w.length <= 2 || SHORT_TERMS.has(w) ? p.words.includes(w) : hay.includes(w);
-      if (words3.every(wordOk) || q.length >= 4 && p.compact.includes(q)) {
+      if (words4.every(wordOk) || q.length >= 4 && p.compact.includes(q)) {
         kinds.set(p, "exact");
       }
     }
@@ -38213,7 +38295,7 @@ function smartFilter(options, query, limit = 8) {
         if (kinds.has(p)) continue;
         const pairs = p.words.slice(1).map((w, i) => p.words[i] + w);
         const candidates = [...p.words, ...pairs];
-        const ok = words3.every((w) => {
+        const ok = words4.every((w) => {
           const budget = typoBudget(w.length);
           return p.words.some((x) => x.includes(w)) || budget > 0 && candidates.some((c) => editDistance3(w, c, budget) <= budget);
         });
@@ -38222,11 +38304,11 @@ function smartFilter(options, query, limit = 8) {
       }
     }
   }
-  const first = words3[0] ?? "";
+  const first = words4[0] ?? "";
   return [...kinds.entries()].map(([p, kind]) => ({
     p,
     kind,
-    hit: words3.some((w) => p.exact.includes(w)) ? 0 : 1,
+    hit: words4.some((w) => p.exact.includes(w)) ? 0 : 1,
     rank: first === "" ? 2 : p.label.startsWith(first) || // Übersetzung im Namen („Po“ → „Gluteus Kick“) vor Geräten, die den Muskel nur nebenbei nennen
     kind === "synonym" && synonyms.some((t) => t.length >= 4 && compactSearch(p.label).includes(t)) ? 0 : p.label.includes(` ${first}`) ? 1 : 2
   })).sort(
@@ -38468,7 +38550,7 @@ function canonicalManufacturer(name) {
   return MANUFACTURER_ALIASES[name.trim().toLowerCase()] ?? name;
 }
 function filterMachines(list4, f) {
-  const words3 = norm6(f.query).split(/\s+/).filter(Boolean);
+  const words4 = norm6(f.query).split(/\s+/).filter(Boolean);
   const synonyms = synonymTerms(f.query);
   return list4.filter((m) => {
     if (f.manufacturer && m.manufacturer !== f.manufacturer) return false;
@@ -38476,9 +38558,9 @@ function filterMachines(list4, f) {
     if (f.kind && machineKindOf(m) !== f.kind) return false;
     if (f.muscle === NO_MUSCLE && m.muscleGroups.length > 0) return false;
     if (f.muscle && f.muscle !== NO_MUSCLE && !m.muscleGroups.includes(f.muscle)) return false;
-    if (words3.length === 0) return true;
+    if (words4.length === 0) return true;
     const text4 = haystack(m);
-    if (words3.every((w) => text4.includes(w))) return true;
+    if (words4.every((w) => text4.includes(w))) return true;
     const compact = compactSearch(text4);
     return synonyms.some(
       (t) => t.length >= 4 ? compact.includes(t) : text4.split(/[^a-z0-9]+/).includes(t)
@@ -46501,8 +46583,8 @@ function parseOneInput(text4, ctx) {
     return w.ok ? { ok: true, intent: { kind: "weight", kg: w.kg } } : { ok: false, error: w.error };
   }
   for (const d of ctx.drinks ?? CAFFEINE_DRINKS) {
-    const words3 = DRINK_WORDS[d.id] ?? [norm7(d.label)];
-    if (!words3.some((w) => t.includes(w))) continue;
+    const words4 = DRINK_WORDS[d.id] ?? [norm7(d.label)];
+    if (!words4.some((w) => t.includes(w))) continue;
     const free = d.portionMl === null;
     const amount = num15 ?? (free ? d.portionMg : d.portionMl);
     if (amount === null || !(amount > 0))
@@ -46521,10 +46603,10 @@ function parseOneInput(text4, ctx) {
     return { ok: true, intent: { kind: "water", glasses } };
   }
   if (num15 !== null) {
-    const words3 = t.replace(/(\d+(?:[.,]\d+)?)\s*(g|mg|µg|kcal)?/g, " ").trim();
+    const words4 = t.replace(/(\d+(?:[.,]\d+)?)\s*(g|mg|µg|kcal)?/g, " ").trim();
     const hit2 = ctx.nutrients.find((n3) => {
       const l = norm7(n3.label);
-      return words3.length >= 3 && (l === words3 || l.startsWith(words3) || words3.startsWith(l));
+      return words4.length >= 3 && (l === words4 || l.startsWith(words4) || words4.startsWith(l));
     });
     if (hit2 && num15 > 0)
       return {
@@ -46823,13 +46905,13 @@ function wordMatches(query, hay) {
   );
 }
 function matchFood(name, foods, rank = /* @__PURE__ */ new Map()) {
-  const words3 = wordsOf2(name);
-  if (!words3.length) return { foodId: null, candidates: [], ambiguous: false };
+  const words4 = wordsOf2(name);
+  if (!words4.length) return { foodId: null, candidates: [], ambiguous: false };
   const scored = foods.map((f) => {
     const hay = wordsOf2(`${f.name} ${f.brand ?? ""}`);
-    if (!words3.every((w) => wordMatches(w, hay))) return null;
+    if (!words4.every((w) => wordMatches(w, hay))) return null;
     const first = wordsOf2(f.name)[0] ?? "";
-    const starts = first.startsWith(stem(words3[0])) ? 1 : 0;
+    const starts = first.startsWith(stem(words4[0])) ? 1 : 0;
     return { f, used: rank.get(f.id) ?? 0, starts, len: f.name.length };
   }).filter((x) => x !== null).sort(
     (a2, b) => b.used - a2.used || b.starts - a2.starts || a2.len - b.len || a2.f.name.localeCompare(b.f.name, "de")
@@ -47659,22 +47741,22 @@ var BY_KEY2 = new Map(PLAN_ICONS.map((i) => [i.key, i]));
 function tokens(text4) {
   return normalizeSearch2(text4).replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
 }
-function matchesAt(words3, i, keyword) {
+function matchesAt(words4, i, keyword) {
   const parts2 = keyword.split(" ");
-  if (parts2.length > 1) return parts2.every((p, k) => words3[i + k] === p);
-  const w = words3[i];
+  if (parts2.length > 1) return parts2.every((p, k) => words4[i + k] === p);
+  const w = words4[i];
   if (keyword.length < 4) return w === keyword || new RegExp(`^${keyword}\\d+$`).test(w);
   return w === keyword || w.startsWith(keyword);
 }
 function detectPlanIcon(name, description = "") {
   for (const text4 of [name, description]) {
-    const words3 = tokens(text4);
-    for (let i = 0; i < words3.length; i++) {
+    const words4 = tokens(text4);
+    for (let i = 0; i < words4.length; i++) {
       let best = null;
       for (const icon of PLAN_ICONS) {
         if (icon.key === DEFAULT_PLAN_ICON) continue;
         for (const k of icon.keywords) {
-          if (matchesAt(words3, i, k) && (!best || k.length > best.len))
+          if (matchesAt(words4, i, k) && (!best || k.length > best.len))
             best = { key: icon.key, len: k.length };
         }
       }
@@ -50611,7 +50693,7 @@ var PATTERNS = [
   "Sonstiges"
 ];
 var low = (s) => (s ?? "").toLocaleLowerCase("de-DE");
-var hasAny2 = (text4, words3) => words3.some((w) => text4.includes(w));
+var hasAny2 = (text4, words4) => words4.some((w) => text4.includes(w));
 var nameOf2 = (m) => low(m.name?.trim() || m.displayName);
 function machineKind(m) {
   return low(m.category) === "cardio" || low(m.machineType) === "cardio" ? "cardio" : "strength";
@@ -57756,12 +57838,12 @@ function matchTier2(label, query) {
   const l = normalizeSearch2(label);
   const q = normalizeSearch2(query);
   if (l === q) return 0;
-  const words3 = q.split(/\s+/).filter(Boolean);
+  const words4 = q.split(/\s+/).filter(Boolean);
   const tokens2 = l.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  if (words3.length > 0 && words3.every((w) => tokens2.some((t) => t.startsWith(w)))) {
-    return l.startsWith(words3[0] ?? "") ? 1 : 2;
+  if (words4.length > 0 && words4.every((w) => tokens2.some((t) => t.startsWith(w)))) {
+    return l.startsWith(words4[0] ?? "") ? 1 : 2;
   }
-  return words3.every((w) => l.includes(w)) ? 3 : 4;
+  return words4.every((w) => l.includes(w)) ? 3 : 4;
 }
 var ACTION_WORDS = new Set(
   [
@@ -57793,9 +57875,9 @@ var ACTION_WORDS = new Set(
   ].map(normalizeSearch2)
 );
 function coreQuery(query) {
-  const words3 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
-  const core = words3.filter((w) => !ACTION_WORDS.has(w));
-  return core.length > 0 && core.length < words3.length ? core.join(" ") : query;
+  const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
+  const core = words4.filter((w) => !ACTION_WORDS.has(w));
+  return core.length > 0 && core.length < words4.length ? core.join(" ") : query;
 }
 function searchAll(entries, query, today, limit = 12) {
   if (normalizeSearch2(query) === "") return [];
@@ -58235,7 +58317,7 @@ __export(imageSearch_exports, {
   searchTerms: () => searchTerms3,
   validVisionKey: () => validVisionKey,
   visionRequestBody: () => visionRequestBody,
-  words: () => words2
+  words: () => words3
 });
 var IMAGE_MAX_SIDE = 1024;
 var IMAGE_QUALITY = 0.85;
@@ -58289,13 +58371,13 @@ var STOP3 = /* @__PURE__ */ new Set([
   "sale",
   "price"
 ]);
-function words2(text4) {
+function words3(text4) {
   return text4.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9äöüß]+/g, " ").split(" ").filter((w) => w.length >= 2 && !STOP3.has(w));
 }
 function sources(det) {
   const out = [];
   const add = (text4, weight) => {
-    const w = words2(text4);
+    const w = words3(text4);
     if (w.length) out.push({ text: text4, set: new Set(w), concepts: concepts(text4), weight });
   };
   for (const l of det.bestGuess) add(l, 3);
@@ -58371,7 +58453,7 @@ function concepts(text4) {
   const out = /* @__PURE__ */ new Set();
   const compact = compactSearch(text4);
   if (!compact) return out;
-  const ws = new Set(words2(text4).map(compactSearch));
+  const ws = new Set(words3(text4).map(compactSearch));
   for (const g2 of GROUP_TERMS) {
     if (g2.terms.some((t) => ws.has(t) || t.length >= 5 && compact.includes(t))) out.add(g2.id);
   }
@@ -58388,7 +58470,7 @@ var overlap = (a2, b) => [...a2].some((x) => b.has(x));
 function matchMachines(det, machines, limit = 8) {
   const src3 = sources(det);
   if (!src3.length) return [];
-  const makers = [...new Set(machines.map((m) => words2(m.manufacturer).join(" ")))].filter(
+  const makers = [...new Set(machines.map((m) => words3(m.manufacturer).join(" ")))].filter(
     (k) => k.length >= 3
   );
   const named = src3.map(
@@ -58396,12 +58478,12 @@ function matchMachines(det, machines, limit = 8) {
   );
   const out = [];
   for (const m of machines) {
-    const maker2 = words2(m.manufacturer);
+    const maker2 = words3(m.manufacturer);
     const makerSet = new Set(maker2);
-    const nameWords2 = [...new Set(words2(m.displayName || m.name))].filter(
+    const nameWords2 = [...new Set(words3(m.displayName || m.name))].filter(
       (w) => !makerSet.has(w) && (w.length >= 3 || /\d/.test(w))
     );
-    const series2 = words2(m.series).filter((w) => !makerSet.has(w));
+    const series2 = words3(m.series).filter((w) => !makerSet.has(w));
     const number = (m.articleNumber ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
     if (!nameWords2.length && number.length < 3) continue;
     const wordConcepts = nameWords2.map((w) => concepts(w));
@@ -62511,9 +62593,9 @@ function has2(f, alt) {
   return alt.length < 4 ? f.words.includes(alt) : f.words.some((w) => w.startsWith(alt));
 }
 function searchFaq2(query, items = APP_FAQ, limit = 10) {
-  const words3 = foldFaq(query).split(" ").filter((w) => w.length > 1 && !STOP4.has(w));
-  if (words3.length === 0) return [];
-  const expanded = words3.map(expandWord);
+  const words4 = foldFaq(query).split(" ").filter((w) => w.length > 1 && !STOP4.has(w));
+  if (words4.length === 0) return [];
+  const expanded = words4.map(expandWord);
   const hits = [];
   for (const item2 of items) {
     const head3 = fieldOf2(`${item2.question} ${item2.keywords.join(" ")}`);
@@ -62531,8 +62613,8 @@ function searchFaq2(query, items = APP_FAQ, limit = 10) {
       if (best > 0) matched++;
       score2 += best;
     }
-    if (matched >= Math.ceil(words3.length / 2)) {
-      hits.push({ item: item2, score: score2 + (matched === words3.length ? 2 : 0) });
+    if (matched >= Math.ceil(words4.length / 2)) {
+      hits.push({ item: item2, score: score2 + (matched === words4.length ? 2 : 0) });
     }
   }
   return hits.sort((a2, b) => b.score - a2.score).slice(0, limit);
@@ -62957,8 +63039,8 @@ var STOP5 = /* @__PURE__ */ new Set([
   "sorte"
 ]);
 function nameWords(name) {
-  const words3 = normalizeSearch2(name).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP5.has(w) && !/^\d+$/.test(w));
-  return [...new Set(words3)];
+  const words4 = normalizeSearch2(name).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP5.has(w) && !/^\d+$/.test(w));
+  return [...new Set(words4)];
 }
 var sameWord = (a2, b) => a2.startsWith(b) || b.startsWith(a2);
 function macroGap(a2, b) {
@@ -62971,11 +63053,11 @@ function blsSuggestions(food, index, limit = 3) {
   const out = [];
   for (const entry3 of index) {
     const theirs = nameWords(entry3.name);
-    const words3 = own.filter((w) => theirs.some((t) => sameWord(w, t))).length;
-    if (words3 === 0) continue;
+    const words4 = own.filter((w) => theirs.some((t) => sameWord(w, t))).length;
+    if (words4 === 0) continue;
     const gap = macroGap(food, entry3);
     if (gap > 40) continue;
-    out.push({ entry: entry3, words: words3, gap });
+    out.push({ entry: entry3, words: words4, gap });
   }
   out.sort(
     (a2, b) => b.words - a2.words || a2.gap - b.gap || a2.entry.name.length - b.entry.name.length
@@ -63557,13 +63639,13 @@ function nameText(m) {
 }
 function nameTokens(m) {
   const text4 = nameText(m);
-  const words3 = text4.split(/[^a-z0-9]+/).filter((w) => w && !STOP6.has(w));
+  const words4 = text4.split(/[^a-z0-9]+/).filter((w) => w && !STOP6.has(w));
   const compact = compactSearch(text4);
   const groups = [];
   COMPACT_GROUPS2.forEach((terms2, i) => {
     if (terms2.some((t) => t.length >= 5 && compact.includes(t))) groups.push(`#g${i}`);
   });
-  return [.../* @__PURE__ */ new Set([...words3, ...groups])];
+  return [.../* @__PURE__ */ new Set([...words4, ...groups])];
 }
 var sameToken = (a2, b) => {
   if (a2 === b) return true;
@@ -76966,17 +77048,17 @@ var LETTER_FOR = {
   "|": "l"
 };
 function wordsOf3(row2) {
-  const words3 = row2.toLowerCase().split(/[^a-zäöüß0-9|]+/).filter((w) => /[a-zäöüß]{2}/.test(w)).map((w) => w.replace(/[0-9|]/g, (c) => LETTER_FOR[c] ?? c).replace(/[^a-zäöüß]/g, ""));
-  const joined = words3.slice(0, -1).map((w, i) => w + words3[i + 1]);
-  return { words: words3, joined };
+  const words4 = row2.toLowerCase().split(/[^a-zäöüß0-9|]+/).filter((w) => /[a-zäöüß]{2}/.test(w)).map((w) => w.replace(/[0-9|]/g, (c) => LETTER_FOR[c] ?? c).replace(/[^a-zäöüß]/g, ""));
+  const joined = words4.slice(0, -1).map((w, i) => w + words4[i + 1]);
+  return { words: words4, joined };
 }
 var allowed = (word) => word.length <= 7 ? 1 : word.length <= 10 ? 2 : 3;
 function fuzzyRule(row2) {
-  const { words: words3, joined } = wordsOf3(row2);
-  if (words3.length === 0) return null;
+  const { words: words4, joined } = wordsOf3(row2);
+  if (words4.length === 0) return null;
   for (const r2 of FUZZY) {
-    const lead = words3[0] === "davon" ? words3[1] : words3[0];
-    const candidates = r2.first ? lead ? [lead] : [] : [...words3, ...joined];
+    const lead = words4[0] === "davon" ? words4[1] : words4[0];
+    const candidates = r2.first ? lead ? [lead] : [] : [...words4, ...joined];
     for (const w of candidates) {
       for (const k of r2.words) {
         if (Math.abs(w.length - k.length) > allowed(k)) continue;
@@ -87475,6 +87557,7 @@ export {
   addDaysIso,
   addNutrientValues,
   addNutrients,
+  addonItemIds,
   ageOn,
   alcohol_exports as alcohol,
   allergy_exports as allergy,
@@ -87881,6 +87964,7 @@ export {
   vo2Estimate_exports as vo2Estimate,
   watchLink_exports as watchLink,
   watchUnitSpaces,
+  waterAddon_exports as waterAddon,
   waterForGoal,
   waterGlasses,
   waterPercent,

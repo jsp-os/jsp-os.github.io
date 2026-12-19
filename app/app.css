@@ -5894,3 +5894,67 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .napbar.is-over .muted { color: var(--orange-ink); }
 .start-card__nap { color: var(--orange-text); }
 .lab-new { margin: 4px 0 10px; }
+
+/* Zusatz zum Wasser (1.360.0, wie PC 1.0.431): ohne / zuletzt benutzte / Suche */
+.mtl-addon {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.mtl-addon input[type="search"] {
+  width: 100%;
+  min-width: 0;
+}
+.mtl-addon .mtl-pick {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mtl-addon-hits:empty {
+  display: none;
+}
+.mtl-addon-hits {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  max-height: 14rem;
+  overflow-y: auto;
+}
+.mtl-addon-hits > p {
+  margin: 0;
+  padding: 8px;
+}
+.mtl-addon-hit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  padding: 8px;
+  text-align: left;
+}
+.mtl-addon-hit:first-child {
+  border-top: 0;
+}
+.mtl-addon-hit > span:first-child {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mtl-addon-amt {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mtl-addon-amt input {
+  width: 5rem;
+}

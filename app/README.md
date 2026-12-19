@@ -4569,3 +4569,7 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 ## 1.359.6 (19.12.2026, PC 1.0.430): Sitzen ohne Arbeit
 
 Training → NEAT: Feld „Sitzstunden (ohne Arbeit)“ = gespeicherte Sitzstunden gesamt − Arbeit (Büro); Speichern schreibt die Summe (`privateSittingText`, `D.sittingField.totalSittingHours`). Zählt in „Zusammen“ und im Zeitbalken als eigener Abschnitt mit Legende.
+
+## 1.360.0 (19.12.2026, PC 1.0.431): Zusatz zum Wasser
+
+Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt benutzten Zusätzen und einer Suche nur nach Lebensmitteln, die zum Wasser passen (`D.waterAddon`). Der Zusatz kommt als Eintrag in die gewählte Mahlzeit, das Glas verweist darauf (`water_intake.addon_item_id`, Schema 123); sein Wasser zählt nicht doppelt. Lebensmittel-Formular: Schalter „Passt zum Wasser“ (`water_addon`).

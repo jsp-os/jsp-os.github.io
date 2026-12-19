@@ -376,6 +376,9 @@ function formCard() {
       <div class="field"><label for="ff-drink">Zählt als Getränk</label>
         <select id="ff-drink" data-ff="drink">${[["auto", `Automatisch (${autoDrinkOfForm(f) ? "ja" : "nein"})`], ["yes", "Ja"], ["no", "Nein"]].map(([v, l]) => `<option value="${v}" ${(f.drink ?? "auto") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
         <p class="muted small">Getränke zählen mit ihrem Wasser zum Trinkziel (ohne Wasserangabe geschätzt aus den Nährwerten).</p></div>
+      <div class="field"><label for="ff-addon">Passt zum Wasser</label>
+        <select id="ff-addon" data-ff="addon">${[["auto", `Automatisch (${autoAddonOfForm(f) ? "ja" : "nein"})`], ["yes", "Ja"], ["no", "Nein"]].map(([v, l]) => `<option value="${v}" ${(f.addon ?? "auto") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
+        <p class="muted small">Erscheint beim Wasser unter „Zusatz“ (Tee, Sirup, Getränkepulver …).</p></div>
       ${L.LABEL_KEYS.map((k) => field(`v.${k}`, L.LABEL_NAMES[k] + hint(k), f.values[k], { unit: k === "energyKcal" ? "kcal" : "g" })).join("")}
       ${field("portionName", "Portion (optional)", f.portionName, { mode: "text" })}
       ${field("portionAmount", "Menge der Portion", f.portionAmount, { unit: f.basis })}
@@ -413,6 +416,11 @@ function formCard() {
 }
 
 /** Richtwert fürs Koffein typischer Getränke (1.126.0, wie PC 1.0.201) – nur auf Klick übernommen. */
+/** Was die App ohne Wahl entscheiden würde (Schalter „Passt zum Wasser“, wie PC 1.0.431). */
+function autoAddonOfForm(f) {
+  return D.waterAddon.autoWaterAddon({ name: f.name ?? "", category: f.category ?? "", basisUnit: f.basis, proteinG: 0, fatG: 0, carbsG: 0 });
+}
+
 /** Was die App ohne Wahl entscheiden würde (Schalter „zählt als Getränk“, wie PC 1.0.392). */
 function autoDrinkOfForm(f) {
   const v = (x) => {
@@ -1570,6 +1578,6 @@ export function foodChange(el) {
     return true;
   }
   if (el.dataset.qm === "on" || el.dataset.qm === "food") return foodInput(el);
-  if (el.dataset.ff === "basis" || el.dataset.ff === "drink" || el.dataset.ft || el.dataset.fd || el.dataset.du !== undefined) return foodInput(el);
+  if (el.dataset.ff === "basis" || el.dataset.ff === "drink" || el.dataset.ff === "addon" || el.dataset.ft || el.dataset.fd || el.dataset.du !== undefined) return foodInput(el);
   return false;
 }

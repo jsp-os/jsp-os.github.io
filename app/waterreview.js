@@ -34,7 +34,7 @@ export function hydrationData(db, from, to, prefs = {}) {
     const fast = P.fastDay(db, date);
     const mealWater = meals.reduce((s, m) => s + (m.values?.water ?? 0), 0);
     const { foods, bls } = blsEntries(db, items);
-    const fw = D.foodWater(items, foods, bls, mealWater + (fast?.values?.water ?? 0));
+    const fw = D.foodWater(items, foods, bls, mealWater + (fast?.values?.water ?? 0), D.addonItemIds(w));
     const values = dayIntakeValues(db, date);
     let sodium = values?.sodium ?? 0;
     for (const i of items) {

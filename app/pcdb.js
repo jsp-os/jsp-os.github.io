@@ -319,6 +319,9 @@ export function makeDb(catalog, phone = {}) {
     meals,
     mealsByDate: groupBy(meals, "date"),
     itemsByMeal: groupBy(mealItems, "meal_id"),
+    // Zusatz zum Wasser (1.360.0, wie PC 1.0.431): Eintrag nach ID, Gläser mit Zusatz
+    itemById: byId(mealItems),
+    waterAddonRows: waterRows.filter((r) => r.addon_item_id),
     valuesByMeal: groupBy(mealValueRows, "meal_id"),
     mealDays: new Set(t("meal_day").map((d) => d.date)),
     fastByDate: groupBy(fastEntries, "date"),
@@ -612,18 +615,20 @@ export function glassMl(db) {
 export function waterDay(db, date) {
   const glasses = [...(db.waterByDate.get(date) ?? [])]
     .sort((a, b) => cmp(a.created_at, b.created_at) || cmp(a.id, b.id))
-    .map((g) => ({ id: g.id, amountMl: g.amount_ml, time: g.time ?? null }));
+    .map((g) => ({ id: g.id, amountMl: g.amount_ml, time: g.time ?? null, addon: glassAddon(db, g) }));
   const drinks = db.caffeine
     .filter((c) => c.date === date && c.in_water && c.ml !== null && c.ml !== undefined)
     .sort((a, b) => cmp(a.time, b.time) || cmp(a.created_at, b.created_at))
     .map((c) => ({ id: c.id, label: c.label, amountMl: rround(c.ml), time: c.time }));
-  const foodDrinks = foodDrinksOn(db, date, drinks);
+  const linked = new Set(glasses.flatMap((g) => (g.addon ? [g.addon.itemId] : [])));
+  const foodDrinks = foodDrinksOn(db, date, drinks, linked);
   return {
     date,
     glassMl: glassMl(db),
     glasses,
     drinks,
     foodDrinks,
+    recentAddons: recentAddons(db),
     totalMl:
       glasses.reduce((s, g) => s + g.amountMl, 0) +
       drinks.reduce((s, d) => s + d.amountMl, 0) +
@@ -646,12 +651,44 @@ export function drinkFoodOf(f) {
   };
 }
 
+/** Zusatz eines Glases wie `water::WaterAddon` (1.360.0, PC 1.0.431); fehlt der Eintrag, keiner. */
+function glassAddon(db, g) {
+  const it = g.addon_item_id ? db.itemById?.get(g.addon_item_id) : null;
+  const f = it ? db.foods.get(it.food_id) : null;
+  if (!it || !f) return null;
+  return { itemId: it.id, mealId: it.meal_id, foodId: it.food_id, label: f.name, amount: it.amount, basisUnit: f.basis_unit };
+}
+
+/** Zuletzt benutzte Zusätze wie `water::recent_addons`: neueste zuerst, je Lebensmittel einmal, höchstens 4. */
+export function recentAddons(db) {
+  const rows = [...(db.waterAddonRows ?? [])].sort(
+    (a, b) => cmp(b.date, a.date) || cmp(b.time ?? "", a.time ?? "") || cmp(b.created_at, a.created_at),
+  );
+  const out = [];
+  for (const r of rows) {
+    const it = db.itemById.get(r.addon_item_id);
+    const f = it ? db.foods.get(it.food_id) : null;
+    if (!it || !f || f.archived === 1 || f.archived === true) continue;
+    if (out.some((o) => o.foodId === it.food_id)) continue;
+    out.push({ foodId: it.food_id, amount: it.amount, glassMl: r.amount_ml });
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
+/** Eintrag, der als Zusatz an einem Glas hängt (für Löschen mit dem Glas), sonst null. */
+export function glassAddonItem(db, local, id) {
+  const own = local?.rows?.[id]?.row;
+  const g = own ?? [...db.waterByDate.values()].flat().find((x) => x.id === id);
+  return g?.addon_item_id ?? null;
+}
+
 /** Getränke aus Nutrition eines Tages wie `water::food_drinks` (Handy 1.330.0, PC 1.0.392). */
-function foodDrinksOn(db, date, caffeineDrinks) {
+function foodDrinksOn(db, date, caffeineDrinks, linked = new Set()) {
   const meals = [...(db.mealsByDate.get(date) ?? [])].sort((a, b) => cmp(a.created_at, b.created_at) || cmp(a.id, b.id));
   const items = meals.flatMap((m) =>
     [...(db.itemsByMeal.get(m.id) ?? [])]
-      .filter((it) => db.foods.has(it.food_id))
+      .filter((it) => db.foods.has(it.food_id) && !linked.has(it.id))
       .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
       .map((it) => ({ id: it.id, mealId: m.id, time: m.time ?? null, amount: it.amount, food: drinkFoodOf(db.foods.get(it.food_id)) })),
   );
@@ -1154,14 +1191,17 @@ export function setWaterCount(db, local, date, count, time, { uuid, now = new Da
   return local;
 }
 
-/** Ein Glas mit eigener Menge eintragen (wie `water::add_glass`, 1.205.0); die Glasgröße bleibt. */
-export function addWaterGlass(db, local, date, ml, time, { uuid, now = new Date() }) {
+/**
+ * Ein Glas mit eigener Menge eintragen (wie `water::add_glass`, 1.205.0); die Glasgröße bleibt.
+ * `addonItemId`: Eintrag in einer Mahlzeit, der mit dem Glas getrunken wurde (1.360.0, PC 1.0.431).
+ */
+export function addWaterGlass(db, local, date, ml, time, { uuid, now = new Date(), addonItemId = null }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Bitte ein gültiges Datum wählen.");
   if (!GLASS_SIZES_ML.includes(ml)) throw new Error("Bitte eine Glasgröße wählen: 0,2 l, 0,25 l, 0,33 l, 0,5 l oder 1,0 l.");
   if (waterDay(db, date).glasses.length >= MAX_GLASSES) throw new Error(`Höchstens ${MAX_GLASSES} Gläser je Tag.`);
   const at = now.toISOString();
   const id = uuid();
-  local.rows[id] = { row: { id, date, amount_ml: ml, time: time ?? null, created_at: at, updated_at: at }, sent: false };
+  local.rows[id] = { row: { id, date, amount_ml: ml, time: time ?? null, created_at: at, updated_at: at, ...(addonItemId ? { addon_item_id: addonItemId } : {}) }, sent: false };
   return local;
 }
 

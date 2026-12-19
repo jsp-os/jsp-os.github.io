@@ -27,7 +27,7 @@ import { hydraChange, viewWaterReview } from "./waterreview.js";
 import { afterRenderSensorik, sensorikChange, sensorikInput } from "./sensorik.js";
 import { planPdfChange } from "./planpdf.js";
 import { stopRecordingIfLeft } from "./videorec.js";
-import { setNutritionMarks, diaryCaffeineChange, diaryChange, diaryInput, initDiary, initTimelineDrag, timelineChange, today as todayIso, viewDiary, viewFastEntry, viewFoodFiber, viewFoodMicros, viewFoodTotals, viewNutritionHistory, viewSuppIntake } from "./diary.js";
+import { setNutritionMarks, diaryCaffeineChange, diaryChange, diaryInput, initDiary, initTimelineDrag, timelineChange, timelineInput, today as todayIso, viewDiary, viewFastEntry, viewFoodFiber, viewFoodMicros, viewFoodTotals, viewNutritionHistory, viewSuppIntake } from "./diary.js";
 import * as FT from "./fastdata.js";
 import * as SP from "./supplements.js";
 import { initVendor, vendorChange, viewVendor } from "./vendorui.js";
@@ -315,6 +315,7 @@ app.addEventListener("input", (ev) => {
   if (nutriDbInput(el)) return;
   if (foodInput(el)) return;
   if (diaryInput(el)) return;
+  if (timelineInput(el)) return;
   if (blsInput(el)) return;
   if (quickFillInput(el)) return;
   if (bodyInput(el)) return;

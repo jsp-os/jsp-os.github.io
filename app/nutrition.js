@@ -233,6 +233,7 @@ export function emptyForm() {
     category: "",
     // Schalter „zählt als Getränk“ (1.330.0, wie PC 1.0.392): auto | yes | no
     drink: "auto",
+    addon: "auto",
   };
 }
 
@@ -295,6 +296,7 @@ export function foodToForm(food, barcode = "") {
     notes: food.notes ?? "",
     category: food.category ?? "",
     drink: food.is_drink === 1 || food.is_drink === true ? "yes" : food.is_drink === 0 || food.is_drink === false ? "no" : "auto",
+    addon: food.water_addon === 1 || food.water_addon === true ? "yes" : food.water_addon === 0 || food.water_addon === false ? "no" : "auto",
   };
 }
 
@@ -388,6 +390,8 @@ export function checkForm(f) {
       ...(category ? { category } : {}),
       // nur mit Wahl: ältere PC-Stände kennen die Spalte nicht (fit)
       ...(drinkColumn(f.drink) !== null ? { is_drink: drinkColumn(f.drink) } : {}),
+      // Schalter „Passt zum Wasser“ (1.360.0, PC 1.0.431, Schema 123): nur mit Wahl
+      ...(drinkColumn(f.addon) !== null ? { water_addon: drinkColumn(f.addon) } : {}),
     },
   };
 }
@@ -412,6 +416,7 @@ export function saveFood(catalog, local, form, { uuid, now = new Date() }) {
     ...(!checked.values.category && existing?.category ? { category: null } : {}),
     // „zählt als Getränk“ wieder automatisch: Wahl zurücknehmen
     ...(checked.values.is_drink === undefined && existing?.is_drink !== null && existing?.is_drink !== undefined ? { is_drink: null } : {}),
+    ...(checked.values.water_addon === undefined && existing?.water_addon !== null && existing?.water_addon !== undefined ? { water_addon: null } : {}),
     // beim Bearbeiten bleibt „archiviert“ erhalten (1.147.0)
     archived: form.id && existing?.archived ? 1 : 0,
     // Kurzmaske ohne Werte (1.347.0, wie PC 1.0.409): unvollständig; volles Formular: vollständig

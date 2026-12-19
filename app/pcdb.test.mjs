@@ -135,3 +135,40 @@ test("Wasser des Tages mit Koffein-Getränken vom Handy (02.12.2026)", () => {
   // ohne Handy-Einträge wie bisher nur der PC
   assert.deepEqual(P.waterDay(P.makeDb(catalog()), "2026-11-10").drinks.map((d) => d.id), ["c1"]);
 });
+
+test("Wasser mit Zusatz (1.360.0, wie PC 1.0.431): Tee zählt einmal, Schnellwahl, Löschen", () => {
+  const tee = { id: "f2", name: "Pfefferminztee", basis_unit: "ml", energy_kcal: 1, protein_g: 0, carbs_g: 0.2, fat_g: 0, archived: 0 };
+  const cat = catalog({
+    meal: [
+      { id: "m1", date: "2026-11-10", meal_type: "lunch", name: null, time: "12:00", created_at: ts, updated_at: ts },
+      { id: "m2", date: "2026-11-09", meal_type: "snack", name: null, time: "15:00", created_at: ts, updated_at: ts },
+    ],
+    meal_item: [
+      { id: "i1", meal_id: "m1", food_id: "f1", amount: 200, position: 0, created_at: ts, updated_at: ts },
+      { id: "i2", meal_id: "m1", food_id: "f2", amount: 500, position: 1, created_at: ts, updated_at: ts },
+      { id: "i3", meal_id: "m2", food_id: "f2", amount: 250, position: 0, created_at: ts, updated_at: ts },
+    ],
+    water_intake: [
+      { id: "w1", date: "2026-11-10", amount_ml: 500, time: "12:00", addon_item_id: "i2", created_at: "2026-11-10T07:00:00.000Z", updated_at: ts },
+      { id: "w9", date: "2026-11-09", amount_ml: 250, time: "15:00", addon_item_id: "i3", created_at: "2026-11-09T07:00:00.000Z", updated_at: ts },
+    ],
+    caffeine_intake: [],
+  });
+  cat.nutrition.foods.push(tee);
+  const local = P.emptyWaterLocal();
+  const db = () => P.makeDb(cat, P.phoneWater(local));
+  let day = P.waterDay(db(), "2026-11-10");
+  assert.deepEqual(day.glasses[0].addon, { itemId: "i2", mealId: "m1", foodId: "f2", label: "Pfefferminztee", amount: 500, basisUnit: "ml" });
+  assert.equal(day.foodDrinks.length, 0, "Tee am Glas zählt nicht noch einmal");
+  assert.equal(day.totalMl, 500);
+  assert.deepEqual(day.recentAddons, [{ foodId: "f2", amount: 500, glassMl: 500 }], "je Lebensmittel einmal, neueste zuerst");
+  assert.equal(P.glassAddonItem(db(), local, "w1"), "i2");
+  // neues Glas mit Zusatz vom Handy: Spalte addon_item_id geht mit
+  P.addWaterGlass(db(), local, "2026-11-10", 250, "16:00", { uuid: () => "00000000-0000-7000-8000-0000000000b1", addonItemId: "i1" });
+  assert.equal(P.waterTables(local).water_intake[0].addon_item_id, "i1");
+  day = P.waterDay(db(), "2026-11-10");
+  assert.equal(day.glasses.at(-1).addon.itemId, "i1");
+  // ohne Zusatz keine Spalte (ältere PC-Stände)
+  P.addWaterGlass(db(), local, "2026-11-10", 250, "17:00", { uuid: () => "00000000-0000-7000-8000-0000000000b2" });
+  assert.equal("addon_item_id" in P.waterTables(local).water_intake[1], false);
+});
