@@ -1,6 +1,6 @@
 // Service Worker: hält die App offline verfügbar. Speichert nur die App-Dateien,
 // niemals Trainingsdaten (die liegen in IndexedDB auf dem Gerät).
-const VERSION = "lifespan-mobil-1.359.6";
+const VERSION = "lifespan-mobil-1.360.0";
 // Evolve-Lerngrafiken (1.228.0): eigener Speicher, der beim Versionswechsel der App erhalten bleibt
 // (rund 145 MB für alle Module, gefüllt aus den Paketen per „Modul laden“ bzw. „Alle Module laden“)
 const EVOLVE_CACHE = "lifespan-evolve";
