@@ -9,6 +9,7 @@ import * as P from "./pcdb.js";
 import * as AL from "./alcoholdata.js";
 import * as PS from "./pcsettings.js";
 import { X, buildDb, today } from "./diary.js";
+import { autoAttrs, autoSaveHtml } from "./autosave.js";
 
 const A = () => D.alcohol;
 const esc = (v) => X.esc(v);
@@ -126,17 +127,20 @@ const drinkOptions = (sel) =>
     .join("");
 
 function formHtml(f) {
-  return `<div class="alc-form">
+  // Sofort speichern (1.359.5, wie PC 1.0.428): neuer Eintrag, sobald er vollständig ist
+  const mode = f.id ? "edit" : "new";
+  return `<div class="alc-form" ${autoAttrs("alc", mode)}>
     <div class="field"><label for="alc-drink">Getränk</label><select id="alc-drink" data-alcf="drinkId">${drinkOptions(f.drinkId)}</select></div>
     ${f.drinkId === "custom" ? `<div class="field"><label for="alc-label">Bezeichnung</label><input id="alc-label" data-alcf="label" value="${esc(f.label)}"></div>` : ""}
     <div class="alc-form__grid">
       <div class="field"><label for="alc-time">Uhrzeit</label><input id="alc-time" type="time" data-alcf="time" value="${esc(f.time)}"></div>
-      <div class="field"><label for="alc-ml">Menge (ml)</label><input id="alc-ml" inputmode="decimal" data-alcf="ml" value="${esc(f.ml)}"></div>
-      <div class="field"><label for="alc-abv">Vol-%</label><input id="alc-abv" inputmode="decimal" data-alcf="abv" value="${esc(f.abv)}"></div>
+      <div class="field"><label for="alc-ml">Menge (ml)</label><input id="alc-ml" inputmode="decimal" data-alcf="ml" required value="${esc(f.ml)}"></div>
+      <div class="field"><label for="alc-abv">Vol-%</label><input id="alc-abv" inputmode="decimal" data-alcf="abv" required value="${esc(f.abv)}"></div>
     </div>
     <label class="check-row"><input type="checkbox" data-alcf="withFood" ${f.withFood ? "checked" : ""}> zum Essen getrunken</label>
     ${f.error ? `<p class="field-error">${esc(f.error)}</p>` : ""}
-    <div class="row"><button class="btn sm" data-act="alc-cancel">Abbrechen</button><button class="btn sm primary" data-act="alc-save">${f.id ? "Speichern" : "Eintragen"}</button></div>
+    ${autoSaveHtml("alc-save", { mode })}
+    <div class="row">${f.id ? `<button class="btn sm primary" data-act="alc-done">Fertig</button>` : `<button class="btn sm" data-act="alc-cancel">Abbrechen</button>`}</div>
   </div>`;
 }
 
@@ -322,16 +326,29 @@ export const alcoholActions = {
     if (!f) return;
     const drink = A().findAlcoholDrink(f.drinkId);
     const input = { date: f.date, time: f.time, drinkId: f.drinkId, label: f.drinkId === "custom" ? f.label : f.label || drink?.label || "", ml: D.parseDecimal(f.ml), abv: D.parseDecimal(f.abv), withFood: f.withFood };
+    let id = f.id;
     try {
       if (f.id) AL.updateAlcohol(X.S.catalog, X.S.alcohol, f.id, input);
-      else AL.addAlcohol(X.S.alcohol, input, { uuid: () => X.uuid() });
+      else id = AL.addAlcohol(X.S.alcohol, input, { uuid: () => X.uuid() });
     } catch (e) {
+      // Neuer Eintrag: still warten, bis er vollständig ist
+      if (X.S.autosaving && !f.id) return;
       f.error = e.message;
       return X.rerender();
     }
     await persist();
+    if (X.S.autosaving) {
+      // Offen bleiben; ab jetzt bearbeitet das Formular den Eintrag
+      f.id = id;
+      f.error = "";
+      return X.rerender();
+    }
     X.S.alcForm = null;
     X.toast(`${input.label} um ${input.time} Uhr gespeichert (${A().formatGrams(AL.gramsOf(input.ml, input.abv))} Alkohol).`);
+    X.rerender();
+  },
+  "alc-done": () => {
+    X.S.alcForm = null;
     X.rerender();
   },
   "alc-sim-add": () => {

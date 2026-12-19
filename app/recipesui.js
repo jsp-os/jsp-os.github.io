@@ -13,6 +13,7 @@ import { X, buildDb, today, nutritionTabs } from "./diary.js";
 import { refreshCatalog } from "./appbase.js";
 import { mealOptionsFor } from "./food.js";
 import { blsResultsHtml, blsUseTargets } from "./blsui.js";
+import { autoAttrs, autoSaveHtml } from "./autosave.js";
 
 const esc = (v) => X.esc(v);
 const F = (v, d = 0) => D.formatNumber(v, d);
@@ -269,7 +270,7 @@ function itemRowsHtml(ed, foods) {
       return `<div class="dish-item"><b>${esc(f ? N.foodLabel(f) : "Unbekanntes Lebensmittel")}</b>
         <div class="row"><input type="text" inputmode="decimal" data-rcp-item="${i}" value="${esc(it.amount)}" aria-label="Menge" ${err ? 'aria-invalid="true"' : ""}>
         <select data-rcp-unit="${i}" aria-label="Einheit"><option value="base" ${it.unit !== "portion" ? "selected" : ""}>${esc(f?.basis_unit ?? "g")}</option>${portion}</select>
-        <button class="btn sm ghost" data-act="rcp-item-remove" data-arg="${i}" aria-label="Zutat entfernen">✕</button></div>${err ? `<p class="err small">${esc(err)}</p>` : ""}</div>`;
+        <button class="btn sm ghost" data-act="rcp-item-remove" data-autosave-click data-arg="${i}" aria-label="Zutat entfernen">✕</button></div>${err ? `<p class="err small">${esc(err)}</p>` : ""}</div>`;
     })
     .join("");
 }
@@ -298,7 +299,7 @@ function foodHits(query) {
     : SP.searchSupplements(buildDb(), q, 8).filter((s) => !s.archived);
   const suppHtml = supps
     .map(
-      (s) => `<button class="item" data-act="rcp-add-sup" data-arg="${esc(s.id)}"><span class="main"><span class="plt-tag plt-tag--supplement">Supplement</span><b>${esc(s.name)}</b>
+      (s) => `<button class="item" data-act="rcp-add-sup" data-autosave-click data-arg="${esc(s.id)}"><span class="main"><span class="plt-tag plt-tag--supplement">Supplement</span><b>${esc(s.name)}</b>
       <span class="muted small">${esc([s.manufacturer, s.unit].filter(Boolean).join(" · "))} – kommt unten zu „Supplemente“</span></span><span class="chev">+</span></button>`,
     )
     .join("");
@@ -308,7 +309,7 @@ function foodHits(query) {
   return (
     list
       .map(
-        (f) => `<button class="item" data-act="rcp-add-food" data-arg="${esc(f.id)}"><span class="main"><b>${esc(N.foodLabel(f))}</b>
+        (f) => `<button class="item" data-act="rcp-add-food" data-autosave-click data-arg="${esc(f.id)}"><span class="main"><b>${esc(N.foodLabel(f))}</b>
       <span class="muted small">${F(f.energy_kcal, 0)} kcal · E ${F(f.protein_g, 1)} g je 100 ${esc(f.basis_unit)}${f.portion_amount ? ` · ${esc(f.portion_name)} ${F(f.portion_amount, 1)} ${esc(f.basis_unit)}` : ""}</span></span><span class="chev">+</span></button>`,
       )
       .join("") +
@@ -324,7 +325,7 @@ function supHits(db, query) {
   if (!list.length) return `<p class="empty">Kein Supplement gefunden. Supplemente legst du unter Datenbanken → Supplementdatenbank an.</p>`;
   return list
     .map(
-      (s) => `<button class="item" data-act="rcp-add-sup" data-arg="${esc(s.id)}"><span class="main"><b>${esc(s.name)}</b>
+      (s) => `<button class="item" data-act="rcp-add-sup" data-autosave-click data-arg="${esc(s.id)}"><span class="main"><b>${esc(s.name)}</b>
       <span class="muted small">${esc([s.manufacturer, s.unit].filter(Boolean).join(" · "))}</span></span><span class="chev">+</span></button>`,
     )
     .join("");
@@ -355,7 +356,7 @@ export function viewRecipeEdit() {
   const e = ed.errors ?? {};
   const err = (k) => (e[k] ? `<p class="err small">${esc(e[k])}</p>` : "");
   const title = d.id ? "Bearbeiten" : d.kind === "meal" ? "Neue Vorlage" : "Neues Rezept";
-  return `${X.header("Nutrition")}<main class="wrap">
+  return `${X.header("Nutrition")}<main class="wrap" ${autoAttrs("rcp", ed.draft.id ? "edit" : "new")}>
     ${nutritionTabs("recipe-edit")}
     <section class="card" id="rcp-editor">
       <h3>${esc(title)}</h3>
@@ -376,7 +377,7 @@ export function viewRecipeEdit() {
       ${err("items")}
       <div id="rcp-items">${itemRowsHtml(ed, foods)}</div>
       <p class="small" id="rcp-total">${totalHtml(ed, foods)}</p>
-      <div class="field"><label for="rcp-q">Zutat hinzufügen</label><input id="rcp-q" type="search" placeholder="Name, Marke oder Strichcode" value="${esc(ed.query ?? "")}" autocomplete="off"></div>
+      <div class="field"><label for="rcp-q">Zutat hinzufügen</label><input id="rcp-q" type="search" placeholder="Name, Marke oder Strichcode" value="${esc(ed.query ?? "")}" autocomplete="off" data-autosave-skip></div>
       <div class="list" id="rcp-food-hits">${foodHits(ed.query)}</div>
     </section>
     <section class="card">
@@ -384,13 +385,14 @@ export function viewRecipeEdit() {
       <p class="muted small card__note">Kommen beim Eintragen anteilig als Einnahme zur Mahlzeit dazu. Mengen gelten wie die Zutaten für das ganze Gericht.</p>
       ${err("supplements")}
       <div id="rcp-sups">${supRowsHtml(ed, supplements)}</div>
-      <div class="field"><label for="rcp-sq">Supplement hinzufügen</label><input id="rcp-sq" type="search" placeholder="Supplement suchen, z. B. Vitamin D3 …" value="${esc(ed.supQuery ?? "")}" autocomplete="off"></div>
+      <div class="field"><label for="rcp-sq">Supplement hinzufügen</label><input id="rcp-sq" type="search" placeholder="Supplement suchen, z. B. Vitamin D3 …" value="${esc(ed.supQuery ?? "")}" autocomplete="off" data-autosave-skip></div>
       <div class="list" id="rcp-sup-hits">${supHits(db, ed.supQuery)}</div>
     </section>
     <section class="card">
       <div class="field"><label for="rcp-notes">Notizen / Zubereitung (optional)</label><textarea id="rcp-notes" rows="3" maxlength="2000" data-rcp="notes">${esc(d.notes)}</textarea>${err("notes")}</div>
       ${ed.message ? `<p class="warn small" role="alert">${esc(ed.message)}</p>` : ""}
-      <div class="row"><button class="btn primary" data-act="rcp-save">Speichern</button><button class="btn ghost" data-act="rcp-cancel">Abbrechen</button></div>
+      ${autoSaveHtml("rcp-save", { mode: ed.draft.id ? "edit" : "new" })}
+      <div class="row"><button class="btn ${ed.draft.id ? "primary" : "ghost"}" data-act="rcp-cancel">${ed.draft.id ? "Fertig" : "Abbrechen"}</button></div>
       ${d.id ? `<button class="btn ghost danger block" data-act="rcp-delete" data-arg="${esc(d.id)}">Löschen</button>` : ""}
     </section>
   </main>`;
@@ -419,6 +421,8 @@ async function saveEditor() {
   const { list, foods, supplements } = models();
   const checked = RC.checkDraft(ed.draft, { foods, supplements, names: list.map((r) => ({ id: r.id, name: r.name, kind: r.kind })) });
   if (!checked.ok) {
+    // Sofort speichern (1.359.5, wie PC 1.0.428): neues Rezept still, bis es vollständig ist
+    if (S.autosaving && !ed.draft.id) return;
     ed.errors = checked.errors;
     ed.message = "Bitte die markierten Felder prüfen.";
     X.rerender();
@@ -428,6 +432,14 @@ async function saveEditor() {
   const onPc = Boolean(ed.draft.id && (S.catalog?.pc?.recipe ?? []).some((x) => x.id === ed.draft.id));
   const row = RC.saveRecipe(S.food.local, checked.value, current, { uuid: () => X.uuid(), now: new Date(), onPc });
   await persistFood();
+  if (S.autosaving) {
+    // Offen bleiben; ab jetzt bearbeitet der Editor das gespeicherte Gericht
+    ed.draft = { ...ed.draft, id: row.id };
+    ed.errors = {};
+    ed.message = null;
+    X.rerender();
+    return;
+  }
   S.recipeEdit = null;
   S.recipeNotice = { tone: "ok", text: `${row.kind === "meal" ? "Vorlage" : "Rezept"} „${row.name}“ gespeichert – geht mit „An den PC senden“ an den PC.` };
   X.go("recipes");

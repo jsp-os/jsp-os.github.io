@@ -9,6 +9,7 @@
 import { srowHtml } from "./rowicons.js";
 import * as D from "./pcdomain.js";
 import { X } from "./diary.js";
+import { autoAttrs, autoSaveHtml } from "./autosave.js";
 
 const esc = (v) => X.esc(v);
 const IS = () => D.imageSearch;
@@ -280,9 +281,10 @@ export function visionSettingsCard() {
       value: has ? "Schlüssel hinterlegt" : "kein Schlüssel",
       key: `vision-${arg}`,
       open: open(`vision-${arg}`),
-      editor: `<div class="vision-key"><label class="field"><span class="muted small">${has ? "Neuen Schlüssel eintragen (ersetzt den alten)" : "API-Schlüssel"}</span><input id="${id}" type="password" autocomplete="off" placeholder="AIza… oder AQ.…"></label>
+      // Sofort speichern (1.359.5, wie PC 1.0.428): Schlüssel beim Verlassen des Feldes
+      editor: `<div class="vision-key" ${autoAttrs(`vision-${arg}`, "new")}><label class="field"><span class="muted small">${has ? "Neuen Schlüssel eintragen (ersetzt den alten)" : "API-Schlüssel"}</span><input id="${id}" type="password" autocomplete="off" required placeholder="AIza… oder AQ.…"></label>
         <p class="muted small">${esc(hint)}</p>
-        <div class="row-actions"><button class="btn primary" data-act="vision-key-save" data-arg="${arg}">Speichern</button>${has ? `<button class="btn" data-act="vision-key-delete" data-arg="${arg}">Schlüssel löschen</button>` : ""}</div></div>`,
+        ${autoSaveHtml("vision-key-save", { mode: "new", attrs: `data-arg="${arg}"`, note: "" })}${has ? `<div class="row-actions"><button class="btn" data-act="vision-key-delete" data-arg="${arg}">Schlüssel löschen</button></div>` : ""}</div>`,
     });
   return `<section class="card" id="set-vision">
     <h3>Bildersuche (Google)</h3>

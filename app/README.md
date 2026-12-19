@@ -4558,3 +4558,10 @@ Sel|Detail|More`, ohne Menü, Fächer und Settings-Gruppen) und zeichnet die Sei
 ## Version 1.359.4 (19.12.2026): Übertragung mit To-do-Listen
 
 - Fehler behoben: Enthielt „An den PC senden“ To-dos einer eigenen Liste (z. B. Einkaufsliste), fehlte die Liste in der Datei und der PC lehnte die ganze Datei ab („To-dos, Eintrag …: verweist auf einen Eintrag, der in der Datei fehlt“). Die Liste wird jetzt mitgeschickt (`TRAIN_REFERENCES` todo → todo_list, `referencedRow`).
+
+## Version 1.359.5 (19.12.2026): Sofort speichern, Teil 2 (wie PC 1.0.428)
+
+- Einheit bearbeiten oder nachtragen: jede gültige Änderung geht gleich in die Trainingsliste; „Fertig“ schließt ab, beim laufenden Training „Training beenden“.
+- Ohne Speichern-Knopf: Alkohol, Rezepte, Konto umbenennen, Bild-Schlüssel.
+- Teller: „Mahlzeit eintragen“, Kurzmaske „Auf den Teller“.
+- Übertragung: Das Handy behält die To-do-Listen vom PC (`todo_list` in `KEEP_TABLES`); der PC ergänzt beim Abgleich fehlende Listen selbst (PC 1.0.428).

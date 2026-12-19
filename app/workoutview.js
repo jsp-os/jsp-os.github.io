@@ -158,7 +158,7 @@ export function viewWorkout() {
     <button class="btn danger block" data-act="discard">${w.backfill ? "Verwerfen" : edit ? "Änderungen verwerfen" : "Training verwerfen"}</button>
     <button class="btn block" data-act="train-as-plan" data-arg="active">Als Plan anlegen</button>
   </main>
-  <div class="bottom"><div class="inner"><button class="btn primary" data-go="finish">${w.backfill ? "Weiter zum Speichern" : edit ? "Änderungen speichern" : "Training beenden"}</button></div></div>`;
+  <div class="bottom"><div class="inner"><button class="btn primary" data-go="finish">${w.backfill || edit ? "Fertig" : "Training beenden"}</button></div></div>`;
 }
 
 // Freies Training (1.120.0, wie PC 1.0.196 / Verbesserung 15): passenden Trainingstag vorschlagen
@@ -970,7 +970,7 @@ export function viewFinish() {
   if (edit && w.durationMin !== null && (!Number.isFinite(w.durationMin) || w.durationMin < 1 || w.durationMin > 1440)) {
     errors.push("Dauer: bitte 1 bis 1440 Minuten eintragen.");
   }
-  return `${header(w.backfill ? "Einheit nachtragen" : edit ? "Änderungen speichern" : "Training beenden", { back: "workout" })}<main class="wrap">
+  return `${header(w.backfill ? "Einheit nachtragen" : edit ? "Einheit bearbeiten" : "Training beenden", { back: "workout" })}<main class="wrap">
     ${
       edit
         ? `<section class="card"><div class="field"><label for="wo-date">Datum</label><input id="wo-date" type="date" value="${esc(w.date ?? "")}" max="${esc(todayIso())}" data-wfield="date"></div>
@@ -1007,7 +1007,7 @@ export function viewFinish() {
     ${!edit && w.planDayId ? adoptChoiceHtml(w) : ""}
     ${errors.length ? `<div class="errors">${errors.map((e) => `<p>${esc(e)}</p>`).join("")}</div>` : ""}
   </main>
-  <div class="bottom"><div class="inner"><button class="btn primary" data-act="finish" ${errors.length ? "disabled" : ""}>Speichern</button></div></div>`;
+  <div class="bottom"><div class="inner"><button class="btn primary" data-act="finish" ${errors.length ? "disabled" : ""}>${w.backfill || edit ? "Fertig" : "Training beenden"}</button></div></div>`;
 }
 
 /** „HYROX · Männer Open · Wien · AK 30-34 · 1:28:12 · Platz 120. von 1.500 · AK 12. von 210“ */

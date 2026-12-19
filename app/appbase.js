@@ -109,10 +109,44 @@ export function saveSoon() {
   saveTimer = setTimeout(saveNow, 250);
 }
 
+/**
+ * Sofort speichern (1.359.4, wie PC 1.0.428): Beim Bearbeiten oder Nachtragen einer Einheit geht
+ * jede gültige Änderung gleich in die Trainingsliste; „Fertig“ schließt nur noch ab (Uhr zuordnen,
+ * zur Ansicht). Ungültige Zwischenstände bleiben still im Entwurf.
+ */
+function commitEditNow() {
+  const a = S.active;
+  if (!a?.editOf) return;
+  const opts = { keepUnticked: S.prefs.keepUnticked, allowEmpty: false };
+  if (C.checkWorkout(a, opts).length) return;
+  if (!a.date || !/^\d{4}-\d{2}-\d{2}$/.test(a.date)) return;
+  if (a.startTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(a.startTime)) return;
+  const d = a.durationMin;
+  if (d !== null && d !== undefined && (!Number.isFinite(d) || d < 1 || d > 1440)) return;
+  const { pcOriginal, backfill, watchLink, cardioPick, ...edited } = a;
+  void watchLink;
+  void cardioPick;
+  if (backfill && !edited.exercises.some((e) => e.sets.length)) return;
+  const i = S.workouts.findIndex((x) => x.id === a.editOf);
+  const original = i >= 0 ? S.workouts[i] : pcOriginal;
+  if (!original) return;
+  const saved = C.saveEdit(original, edited, new Date(), opts);
+  // Zwischenstände: wieder vorhandene Sätze/Übungen dürfen keinen Löschvermerk behalten
+  const alive = new Set(saved.exercises.flatMap((e) => [e.id, ...e.sets.map((x) => x.id)]));
+  saved.tombstones = (saved.tombstones || []).filter((t) => !alive.has(t.id));
+  if (i >= 0) S.workouts[i] = saved;
+  else S.workouts.push(saved);
+}
+
 export async function saveNow() {
   clearTimeout(saveTimer);
   try {
     if (S.active) S.active.updatedAt = C.isoNow();
+    try {
+      commitEditNow();
+    } catch {
+      // Zwischenstand nicht übernehmbar: bleibt im Entwurf, „Fertig“ meldet den Grund
+    }
     await store.set("active", S.active);
     await store.set("workouts", S.workouts);
     await store.set("localExercises", S.localExercises);

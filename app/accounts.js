@@ -6,6 +6,7 @@ import { buildDb } from "./diary.js";
 import * as PS from "./pcsettings.js";
 import { esc, header, refreshCatalog, S, saveNow, toast } from "./appbase.js";
 import { applyCatalog } from "./catalogload.js";
+import { autoAttrs, autoSaveHtml } from "./autosave.js";
 
 // ------------------------------------------------------------------ Konten (1.25.0)
 
@@ -136,8 +137,9 @@ export function accountsCard() {
         label: nameOf(a),
         note: a.id === "" ? "Hauptkonto" : "Konto am Handy",
         open: S.accRename === a.id,
-        editor: S.accRename !== a.id ? "" : `<div class="field"><label for="acc-rename">Neuer Name</label><input id="acc-rename" type="text" maxlength="80" autocomplete="off" value="${esc(nameOf(a))}"></div>
-          <span class="row-actions"><button class="btn sm primary" data-act="account-rename-save" data-arg="${esc(a.id)}">Speichern</button><button class="btn sm ghost" data-act="account-rename-cancel">Abbrechen</button></span>`,
+        // Sofort speichern (1.359.5, wie PC 1.0.428): beim Verlassen des Feldes
+        editor: S.accRename !== a.id ? "" : `<div ${autoAttrs("acc-rename", "edit")}><div class="field"><label for="acc-rename">Neuer Name</label><input id="acc-rename" type="text" maxlength="80" autocomplete="off" required value="${esc(nameOf(a))}"></div>
+          ${autoSaveHtml("account-rename-save", { attrs: `data-arg="${esc(a.id)}"`, note: "" })}<span class="row-actions"><button class="btn sm ghost" data-act="account-rename-cancel">Abbrechen</button></span></div>`,
         value: `<span class="row-actions"><button class="btn sm" data-act="account-switch" data-arg="${esc(a.id)}">Wechseln</button><button class="btn sm ghost" data-act="account-rename" data-arg="${esc(a.id)}">Umbenennen</button>${
           a.id ? `<button class="btn sm ghost danger" data-act="account-delete" data-arg="${esc(a.id)}">Löschen</button>` : ""
         }</span>`,

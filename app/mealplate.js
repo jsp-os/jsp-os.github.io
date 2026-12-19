@@ -383,7 +383,7 @@ export function plateCardHtml() {
     <div class="plt-head" id="plt-head"><h4>${planned ? "Wird geplant" : "Wird eingetragen"}</h4></div>
     <div id="plt-plate">${plateHtml(p)}</div>
     ${H.timeHintHtml("plate")}
-    <button class="btn primary block" data-act="plt-save" ${plateEmpty(p) ? "disabled" : ""}>${planned ? "Planen" : "Speichern"}</button>
+    <button class="btn primary block" data-act="plt-save" ${plateEmpty(p) ? "disabled" : ""}>${planned ? "Planen" : "Mahlzeit eintragen"}</button>
     ${plateEmpty(p) ? "" : `<button class="btn ghost block" data-act="plt-clear">Leeren</button>`}
   </section>`;
 }
@@ -409,7 +409,7 @@ function quickFoodHtml(q) {
     <div class="nf-grid">${field("portionName", "Portion", d.portionName, 'placeholder="1 Riegel"')}${field("portionAmount", `Menge (${d.basisUnit})`, d.portionAmount, 'inputmode="decimal"')}</div>
     ${field("ean", "EAN (Strichcode)", d.ean, 'inputmode="numeric"')}
     ${q.message ? `<p class="err small">${esc(q.message)}</p>` : ""}
-    <button type="button" class="btn primary block" data-act="pqf-save">Speichern und auf den Teller</button>
+    <button type="button" class="btn primary block" data-act="pqf-save">Auf den Teller</button>
   </div>`;
 }
 

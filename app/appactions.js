@@ -539,6 +539,9 @@ export const actions = {
       // Mit einem Training der Uhr (1.257.0) darf eine nachgetragene Einheit ohne eigene Übung sein
       if (backfill && !opts.allowEmpty && !edited.exercises.some((e) => e.sets.length)) return toast("Bitte mindestens eine Übung mit Satz eintragen oder ein Training der Uhr zuordnen.", true);
       const saved = C.saveEdit(original, edited, new Date(), opts);
+      // Seit 1.359.4 ist „original“ oft schon ein Zwischenstand: keine Löschvermerke für Vorhandenes
+      const alive = new Set(saved.exercises.flatMap((e) => [e.id, ...e.sets.map((x) => x.id)]));
+      saved.tombstones = (saved.tombstones || []).filter((t) => !alive.has(t.id));
       if (i >= 0) S.workouts[i] = saved;
       else S.workouts.push(saved);
       S.active = null;

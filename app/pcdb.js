@@ -89,6 +89,8 @@ export const KEEP_TABLES = [
   "gym",
   "gym_machine",
   "todo",
+  // Eigene To-do-Listen (1.359.5): sonst fehlt die Liste beim Senden an den PC (Meldung 19.12.2026)
+  "todo_list",
   "lab_analyte",
   "lab_draw",
   "lab_result",
