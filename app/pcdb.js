@@ -457,6 +457,8 @@ export function mealOf(db, row) {
     fatG: sum("fat", "fatG"),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
+    // Behälter für die Zusätze zum Wasser (1.362.0, wie PC 1.0.436, Schema 124)
+    waterAddons: Number(row.water_addons ?? 0) === 1,
   };
 }
 

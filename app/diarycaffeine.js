@@ -6,7 +6,10 @@
 import * as D from "./pcdomain.js";
 import * as CF from "./caffeinedata.js";
 import { caffeineIntakesOn } from "./icoach.js";
-import { X, backToNowIfFromTimeline, today } from "./diary.js";
+import { X, backToNowIfFromTimeline, buildDb, today } from "./diary.js";
+import * as P from "./pcdb.js";
+import * as N from "./nutrition.js";
+import { BEAN_ICON, TEA_BAG_ICON } from "./drinkicons.js";
 import { linkedSuppDropper } from "./diarysupp.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
 
@@ -63,10 +66,38 @@ export function caffeineSlotHtml(date, appDay = today()) {
     .join("");
   const form = f ? formHtml(f, esc) : "";
   return `<div class="meal-slot caffeine-slot ${list.length ? "" : "is-empty"} ${expanded ? "" : "meal-slot--collapsed"}" data-meal-key="__caffeine">
-    <div class="meal-slot__head"><button type="button" class="meal-slot__toggle" data-act="meal-toggle" data-arg="__caffeine|${expanded ? 0 : 1}" aria-expanded="${expanded}" title="${expanded ? "Zuklappen" : "Aufklappen"}"><span class="meal-slot__chevron" aria-hidden="true">${expanded ? "▾" : "▸"}</span><b>Koffein</b></button>
+    <div class="meal-slot__head"><button type="button" class="meal-slot__toggle" data-act="meal-toggle" data-arg="__caffeine|${expanded ? 0 : 1}" aria-expanded="${expanded}" title="${expanded ? "Zuklappen" : "Aufklappen"}"><span class="meal-slot__chevron" aria-hidden="true">${expanded ? "▾" : "▸"}</span>${BEAN_ICON}<b>Koffein</b></button>
       ${list.length ? `<span class="meal-slot__kcal">${esc(C().formatMg(totalMg))} mg</span>` : ""}</div>
     ${list.length ? `<p class="muted small">${list.length} ${list.length === 1 ? "Portion" : "Portionen"}</p>` : ""}
     ${expanded ? `${list.length ? `<ul class="meal-items">${rows}</ul>` : ""}${form || `<div class="meal-actions"><button class="btn sm" data-act="dcf-new" data-arg="${esc(date)}|${date === appDay ? "1" : "0"}">+ Koffein</button></div>`}` : ""}
+  </div>`;
+}
+
+/**
+ * Zeile „Zusätze (Tee, Sirups)“ unter „Koffein“ (1.362.0, wie PC 1.0.436): Zusätze zum Wasser stehen nicht mehr
+ * als Mahlzeit da, sondern hier mit Uhrzeit und Menge ihres Glases. ✕ nimmt nur den Zusatz weg, das Glas bleibt.
+ */
+export function addonSlotHtml(date) {
+  const esc = X.esc;
+  let rows = [];
+  try {
+    const db = buildDb();
+    rows = D.waterAddon.addonRows(P.mealDay(db, date).meals, P.waterDay(db, date).glasses);
+  } catch {
+    rows = [];
+  }
+  const expanded = X.S.mealOpen?.["__addons"] ?? false;
+  const list = rows
+    .map(
+      (r) => `<li><span class="meal-items__name">${esc(r.time || "–")} · ${esc(r.name)}
+        <span class="muted small">${esc([D.waterAddon.addonAmountText(r.amount, r.basisUnit), r.glassMl !== null ? `${D.formatLiters(r.glassMl)} Wasser` : ""].filter(Boolean).join(" · "))}</span></span>
+        <span class="meal-items__kcal">${esc(D.formatNumber(r.kcal, 0))} kcal <button class="btn sm ghost" data-act="dad-del" data-arg="${esc(r.itemId)}" aria-label="${esc(r.name)} entfernen (das Glas bleibt)">✕</button></span></li>`,
+    )
+    .join("");
+  return `<div class="meal-slot addon-slot ${rows.length ? "" : "is-empty"} ${expanded ? "" : "meal-slot--collapsed"}" data-meal-key="__addons">
+    <div class="meal-slot__head"><button type="button" class="meal-slot__toggle" data-act="meal-toggle" data-arg="__addons|${expanded ? 0 : 1}" aria-expanded="${expanded}" title="${expanded ? "Zuklappen" : "Aufklappen"}"><span class="meal-slot__chevron" aria-hidden="true">${expanded ? "▾" : "▸"}</span>${TEA_BAG_ICON}<b>Zusätze (Tee, Sirups)</b></button></div>
+    <p class="muted small">${esc(D.waterAddon.addonSummary(rows))}</p>
+    ${expanded ? `${rows.length ? `<ul class="meal-items">${list}</ul>` : `<p class="muted small">Tee, Sirup oder Getränkepulver wählst du beim Wasser im Tagesverlauf. Sie zählen zu Kalorien, Nährwerten und Koffein, aber nicht als Mahlzeit.</p>`}<div class="meal-actions"><button class="btn sm" data-act="mtl-addon-new">+ Zusatz</button></div>` : ""}
   </div>`;
 }
 
@@ -110,6 +141,19 @@ export function diaryCaffeineChange(el) {
 }
 
 export const diaryCaffeineActions = {
+  // Zusatz entfernen (1.362.0): nur der Eintrag im Behälter, das Glas bleibt
+  "dad-del": async (el) => {
+    const id = String(el.dataset.arg ?? "");
+    if (!id) return;
+    const n = N.deleteMealItems(X.S.catalog, X.S.food.local, [id], new Date());
+    try {
+      await X.store.set("nutrition", X.S.food.local);
+    } catch (e) {
+      X.toast("Speichern auf dem Gerät fehlgeschlagen: " + e.message, true);
+    }
+    X.toast(n ? "Zusatz entfernt – das Glas Wasser bleibt." : "Diesen Zusatz gibt es nicht mehr.", !n);
+    X.rerender();
+  },
   "dcf-new": (el) => {
     const [date, isToday] = String(el.dataset.arg).split("|");
     const drinkId = "espresso";

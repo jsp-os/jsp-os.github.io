@@ -4578,6 +4578,15 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.362.0 (20.12.2026, PC 1.0.436): Zusätze zum Wasser ohne Mahlzeit
+
+- Ein Zusatz zum Wasser (Tee, Sirup …) legt keine Mahlzeit mehr an: Er kommt in den Behälter des Tages (`meal.water_addons = 1`, Schema 124; `nutrition.js` `addToAddonBox`, Name „Zusätze (Tee, Sirups)“). Mit PC-Daten vor Schema 124 entsteht stattdessen eine eigene Mahlzeit mit diesem Namen.
+- Der Behälter steht nicht unter den Mahlzeiten (`D.daySlots` blendet `waterAddons` aus, `pcdb.mealOf` liefert das Kennzeichen), zählt aber zu Kalorien, Nährwerten und Koffein.
+- Neue Zeile „Zusätze (Tee, Sirups)“ unter „Koffein“ (`diarycaffeine.js` `addonSlotHtml`): eingeklappt Anzahl, kcal und Zucker; aufgeklappt Uhrzeit, Name, Menge, Glas, kcal; ✕ entfernt nur den Zusatz (`dad-del`), „+ Zusatz“ öffnet das Wasser im Tagesverlauf (`mtl-addon-new`).
+- Hinweis am Wassertropfen mit kcal; Symbole Kaffeebohne vor „Koffein“ und Teebeutel vor „Zusätze“ (`drinkicons.js`).
+- Wasserhaushalt-Auswertung: Karte „Zusätze (Tee, Sirups)“ (`hydration.addonStats`).
+- Startpaket auf Schema 124 neu erzeugt. Test `zusaetze.test.mjs`.
+
 ## 1.361.0 (20.12.2026, PC 1.0.435): Brustgurt in „Werte nachtragen“
 
 - Sind Ruhepuls oder HRV heute fällig, steht im Abschnitt „Heute fällig“ der Knopf „Messung mit Brustgurt“ statt „Upload“. Er öffnet gleich das Messfenster (`cheststrap.js`, `strapFor`); „Werte übernehmen“ trägt Ruhepuls und HRV ein und speichert sofort, mit der Methode „Brustgurt“ (von Hand geänderte Werte ohne Methode). VO2max-Schätzung nach Uth wie im Formular „ANS-Werte erfassen“.

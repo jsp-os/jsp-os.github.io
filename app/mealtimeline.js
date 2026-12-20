@@ -506,9 +506,16 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
     if (minute !== null) icons.supplement.push({ key: `sup:${i.id}`, kind: "supplement", id: i.id, label: i.name, count: i.items.length, minute, time: t, text: `${i.name}${i.items.length > 1 ? ` · ${i.items.length} Supplements` : ""}` });
   }
   const wday = P.waterDay(db, date);
+  // kcal je Zusatz für den Hinweis am Tropfen (1.362.0, wie PC 1.0.436)
+  const addonKcal = D.waterAddon.addonKcalMap(D.waterAddon.addonRows(P.mealDay(db, date).meals, wday.glasses));
+  const withAddon = (g) => {
+    if (!g.addon) return "";
+    const kcal = addonKcal.get(g.addon.itemId);
+    return ` mit ${g.addon.label}${kcal === undefined ? "" : ` (${D.formatNumber(kcal, 0)} kcal)`}`;
+  };
   for (const g of wday.glasses) {
     const minute = ax(g.time);
-    if (minute !== null) icons.water.push({ key: `water:${g.id}`, kind: "water", id: g.id, label: `Wasser ${liters(g.amountMl)}${g.addon ? ` mit ${g.addon.label}` : ""}`, ml: g.amountMl, minute, time: g.time, text: `Wasser · ${liters(g.amountMl)}${g.addon ? ` mit ${g.addon.label}` : ""}` });
+    if (minute !== null) icons.water.push({ key: `water:${g.id}`, kind: "water", id: g.id, label: `Wasser ${liters(g.amountMl)}${withAddon(g)}`, ml: g.amountMl, minute, time: g.time, text: `Wasser · ${liters(g.amountMl)}${withAddon(g)}` });
   }
   // Wasser aus Koffein-Getränken neben der Koffein-Einnahme (1.316.0 wie PC 1.0.378); Menü und Verschieben wirken auf die Koffein-Einnahme
   for (const d of wday.drinks ?? []) {
@@ -1655,8 +1662,8 @@ function addonPickHtml(h, mealTitle) {
   const amount = !sel
     ? ""
     : sel.amount === null
-      ? `<span class="muted small">Menge = Glas (Werte je 100 ml fertiges Getränk) · kommt zu „${esc(mealTitle)}“</span>`
-      : `<label class="row mtl-addon-amt small"><span class="muted">Menge</span><input type="text" inputmode="decimal" data-diary="mtl-addon-amt" value="${esc(sel.amount)}" placeholder="auto" aria-label="Menge in ${unit}"><span class="muted">${unit}${sel.amount.trim() === "" ? " (passend zum Glas)" : ""} · kommt zu „${esc(mealTitle)}“</span></label>`;
+      ? `<span class="muted small">Menge = Glas (Werte je 100 ml fertiges Getränk) · steht unter „Zusätze (Tee, Sirups)“</span>`
+      : `<label class="row mtl-addon-amt small"><span class="muted">Menge</span><input type="text" inputmode="decimal" data-diary="mtl-addon-amt" value="${esc(sel.amount)}" placeholder="auto" aria-label="Menge in ${unit}"><span class="muted">${unit}${sel.amount.trim() === "" ? " (passend zum Glas)" : ""} · steht unter „Zusätze (Tee, Sirups)“</span></label>`;
   return `<div class="field mtl-addon" role="group" aria-label="Zusatz zum Wasser"><span>Zusatz</span><div class="mtl-picks" role="radiogroup" aria-label="Zusatz">${chips}</div><input type="search" data-diary="mtl-addon-q" value="${esc(h.addonQ ?? "")}" placeholder="${quick.length ? "Weitere suchen …" : "Tee, Sirup, Getränkepulver suchen …"}" aria-label="Zusatz suchen"><div id="mtl-addon-hits" class="mtl-addon-hits">${addonHitsHtml(h.addonQ)}</div>${amount}</div>`;
 }
 
@@ -1769,6 +1776,16 @@ export const timelineActions = {
     askDelete(kind, id, rest.join("|"));
   },
   // Wasser zu dieser Uhrzeit (1.205.0, wie PC 1.0.272): vier Glasgrößen, die gespeicherte Glasgröße bleibt
+  // „+ Zusatz“ im Abschnitt „Zusätze (Tee, Sirups)“ (1.362.0): Tagesverlauf mit dem Wasser-Fenster jetzt öffnen
+  "mtl-addon-new": () => {
+    const S = X.S;
+    const date = S.diaryDate ?? today();
+    S.mealsView = "timeline";
+    S.mtl = { date, pinned: null, panel: true, key: null, waterPick: true };
+    S.mtlMenu = null;
+    X.rerender();
+    requestAnimationFrame(() => jumpToHandle());
+  },
   "mtl-water-pick": () => {
     const S = X.S;
     if (S.mtl) S.mtl.waterPick = !S.mtl.waterPick;
@@ -1798,7 +1815,6 @@ export const timelineActions = {
     const time = clockOf(handleMinute(date));
     const ml = Number(el.dataset.arg);
     const sel = S.mtl?.addon ?? null;
-    const chosen = sel ? (S.mtl?.chosen ?? null) : null;
     releaseHandle();
     try {
       let addonItemId = null;
@@ -1806,7 +1822,6 @@ export const timelineActions = {
       if (sel) {
         const f = N.allFoods(S.catalog, S.food.local).get(sel.foodId);
         if (!f) throw new Error("Diesen Zusatz gibt es nicht mehr.");
-        if (!chosen) throw new Error("Bitte eine Mahlzeit wählen.");
         const af = addonFoodOf(f);
         const typed = sel.amount === null ? NaN : N.parseNum(sel.amount);
         const amount =
@@ -1817,8 +1832,9 @@ export const timelineActions = {
               : sel.last
                 ? D.waterAddon.quickAmount(af, sel.last, ml)
                 : D.waterAddon.defaultAddonAmount(af, ml);
-        const meal = N.addToMeal(S.catalog, S.food.local, { date, mealType: chosen, items: [{ foodId: f.id, amount }], time }, { uuid: X.uuid, now: new Date() });
-        addonItemId = meal.items[meal.items.length - 1].id;
+        // keine Mahlzeit mehr (1.362.0, wie PC 1.0.436): Behälter „Zusätze (Tee, Sirups)“ des Tages
+        const box = N.addToAddonBox(S.catalog, S.food.local, { date, foodId: f.id, amount }, { uuid: X.uuid, now: new Date() });
+        addonItemId = box.items[box.items.length - 1].id;
         await persistFood();
         label = ` mit ${f.name}`;
       }

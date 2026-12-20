@@ -1094,7 +1094,10 @@ function waterForGoal(drinksTotalMl, food, inGoal) {
 var waterAddon_exports = {};
 __export(waterAddon_exports, {
   addonAmountText: () => addonAmountText,
+  addonKcalMap: () => addonKcalMap,
   addonLabel: () => addonLabel,
+  addonRows: () => addonRows,
+  addonSummary: () => addonSummary,
   autoWaterAddon: () => autoWaterAddon,
   defaultAddonAmount: () => defaultAddonAmount,
   followsWater: () => followsWater,
@@ -1168,6 +1171,44 @@ function quickAmount(f, last, glassMl) {
   if (followsWater(f)) return glassMl;
   if (!(last.amount > 0) || !(last.glassMl > 0)) return defaultAddonAmount(f, glassMl);
   return Math.round(last.amount * glassMl / last.glassMl * 10) / 10;
+}
+function addonRows(meals, glasses) {
+  const byItem = new Map(glasses.flatMap((g2) => g2.addon ? [[g2.addon.itemId, g2]] : []));
+  const rows3 = [];
+  for (const m of meals) {
+    if (!m.waterAddons) continue;
+    for (const i of m.items) {
+      const g2 = byItem.get(i.id) ?? null;
+      rows3.push({
+        itemId: i.id,
+        glassId: g2?.id ?? null,
+        time: g2?.time ?? "",
+        name: i.foodName,
+        amount: i.amount,
+        basisUnit: i.basisUnit,
+        glassMl: g2?.amountMl ?? null,
+        kcal: i.energyKcal,
+        sugarG: i.sugarG,
+        caffeineMg: i.caffeineMg ?? null
+      });
+    }
+  }
+  return rows3.sort((a2, b) => {
+    if (a2.time === b.time) return 0;
+    if (a2.time === "") return 1;
+    if (b.time === "") return -1;
+    return a2.time < b.time ? -1 : 1;
+  });
+}
+function addonSummary(rows3) {
+  if (rows3.length === 0) return "noch nichts eingetragen";
+  const kcal3 = Math.round(rows3.reduce((s, r2) => s + r2.kcal, 0));
+  const sugar = rows3.some((r2) => r2.sugarG !== null) ? rows3.reduce((s, r2) => s + (r2.sugarG ?? 0), 0) : null;
+  const sugarText = sugar === null ? "" : ` \xB7 ${String(Math.round(sugar * 10) / 10).replace(".", ",")} g Zucker`;
+  return `${rows3.length} ${rows3.length === 1 ? "Zusatz" : "Zus\xE4tze"} \xB7 ${kcal3} kcal${sugarText}`;
+}
+function addonKcalMap(rows3) {
+  return new Map(rows3.map((r2) => [r2.itemId, r2.kcal]));
 }
 
 // src/domain/nutrition.ts
@@ -4260,7 +4301,7 @@ var DEFAULT_SLOTS = ["breakfast", "lunch", "snack", "dinner"];
 function mealDisplayName(meal) {
   return meal.name ?? mealTypeLabel(meal.mealType);
 }
-function daySlots(day2) {
+function daySlots(day2, withAddons = false) {
   const fromMeal = (m) => ({
     key: m.id,
     meal: m,
@@ -4275,11 +4316,7 @@ function daySlots(day2) {
     const x = m.mealType === "other" && m.name !== null ? extras.indexOf(m.name) : -1;
     return DEFAULT_SLOTS.length + (x >= 0 ? x : extras.length);
   };
-  const slots = day2.meals.map((m, order) => ({
-    ...fromMeal(m),
-    rank: rank(m),
-    order
-  }));
+  const slots = day2.meals.map((m, order) => ({ m, order })).filter(({ m }) => withAddons || !m.waterAddons).map(({ m, order }) => ({ ...fromMeal(m), rank: rank(m), order }));
   if (!day2.customized) {
     for (const type of DEFAULT_SLOTS) {
       if (!hidden.includes(type) && !day2.meals.some((m) => m.mealType === type)) {
@@ -40544,6 +40581,7 @@ __export(quickFill_exports, {
   RHYTHM_LABELS: () => RHYTHM_LABELS,
   SKIP_KEEP_DAYS: () => SKIP_KEEP_DAYS,
   SLEEP_FILL_FIELDS: () => SLEEP_FILL_FIELDS,
+  STRAP_METRICS: () => STRAP_METRICS,
   defaultRule: () => defaultRule,
   effectiveRules: () => effectiveRules,
   fillInputError: () => fillInputError,
@@ -40563,6 +40601,7 @@ __export(quickFill_exports, {
   serializeSkips: () => serializeSkips,
   sleepInputError: () => sleepInputError,
   sleepSkipId: () => sleepSkipId,
+  strapFill: () => strapFill,
   validFillTime: () => validFillTime
 });
 var QUICK_FILL_KEY = "ui.quick_fill";
@@ -40847,6 +40886,15 @@ function serializeSkips(skips, today) {
     out.push({ k: s.kind, m: s.metricId, d: s.date });
   }
   return JSON.stringify(out);
+}
+var STRAP_METRICS = /* @__PURE__ */ new Set([RESTING_HR_METRIC_ID, HRV_METRIC_ID]);
+function strapFill(items, result) {
+  const out = {};
+  for (const m of items) {
+    const v = m.metricId === RESTING_HR_METRIC_ID ? result.restingHr : m.metricId === HRV_METRIC_ID ? result.rmssdMs : null;
+    if (v !== null && Number.isFinite(v)) out[`${m.metricId}|${m.date}`] = String(v);
+  }
+  return out;
 }
 function lastCompositionDay(measurements, categoryOf2, today) {
   const from = shiftDays(today, -GAP_DAYS);
@@ -59908,7 +59956,7 @@ function buildDiaryExportDay(input, catalog, profile = null) {
     })
   }));
   const referenceNote = refGroup.ok ? `Referenzwerte f\xFCr: ${GROUP_LABELS[refGroup.group]} (Profil)` : refGroup.reason;
-  const filledMeals = daySlots(day2).filter(
+  const filledMeals = daySlots(day2, true).filter(
     (s) => s.meal !== null && mealHasContent(s.meal)
   ).map(({ meal, title }) => ({
     title,
@@ -85709,6 +85757,7 @@ __export(hydration_exports, {
   SODIUM_PER_SALT_G: () => SODIUM_PER_SALT_G,
   TRAINING_MIN: () => TRAINING_MIN,
   WINDOW_HOURS: () => WINDOW_HOURS,
+  addonStats: () => addonStats,
   bedtimeFor: () => bedtimeFor,
   bodyWater: () => bodyWater,
   clockMin: () => clockMin3,
@@ -85988,6 +86037,22 @@ function durationText2(min2) {
 }
 function litersText(ml) {
   return `${(ml / 1e3).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} l`;
+}
+function addonStats(days3) {
+  const withWater = days3.filter((d) => d.waterMl > 0 || (d.addons?.length ?? 0) > 0);
+  const withAddon = days3.filter((d) => (d.addons?.length ?? 0) > 0);
+  const all = withAddon.flatMap((d) => d.addons ?? []);
+  const counts = /* @__PURE__ */ new Map();
+  for (const a2 of all) counts.set(a2.name, (counts.get(a2.name) ?? 0) + 1);
+  const sugarKnown = all.some((a2) => a2.sugarG !== null);
+  const n3 = withAddon.length;
+  return {
+    withAddon: all.length,
+    dayShare: withWater.length ? n3 / withWater.length : null,
+    avgKcal: n3 ? all.reduce((s, a2) => s + a2.kcal, 0) / n3 : null,
+    avgSugarG: n3 && sugarKnown ? all.reduce((s, a2) => s + (a2.sugarG ?? 0), 0) / n3 : null,
+    top: [...counts.entries()].sort((a2, b) => b[1] - a2[1] || a2[0].localeCompare(b[0], "de")).slice(0, 3).map(([name, count2]) => ({ name, count: count2 }))
+  };
 }
 
 // src/domain/sensorik.ts

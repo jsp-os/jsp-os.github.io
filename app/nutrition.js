@@ -575,6 +575,44 @@ function mealFor(catalog, local, date, mealKey, { uuid, now, time }) {
   return meal;
 }
 
+/** Name des Behälters für die Zusätze zum Wasser (1.362.0, wie PC 1.0.436, Schema 124). */
+export const ADDON_BOX_NAME = "Zusätze (Tee, Sirups)";
+const isBox = (row) => Number(row?.water_addons ?? 0) === 1;
+
+/**
+ * Zusatz zum Wasser (Tee, Sirup …) in den Behälter des Tages schreiben – keine Mahlzeit mehr (1.362.0, wie PC
+ * 1.0.436). Gibt es am Handy oder vom PC noch keinen Behälter, wird einer angelegt. Mit PC-Daten vor Schema 124
+ * (der PC kennt das Kennzeichen noch nicht) entsteht stattdessen eine eigene Mahlzeit mit diesem Namen.
+ * Ergebnis: der Behälter mit dem neuen Eintrag am Ende.
+ */
+export function addToAddonBox(catalog, local, { date, foodId, amount }, { uuid, now = new Date() }) {
+  if (!(amount > 0 && amount <= 10000)) throw new Error("Menge muss zwischen 0 und 10.000 g/ml liegen.");
+  const iso = now.toISOString();
+  const flag = Number(catalog?.schemaVersion ?? 0) >= 124;
+  const gone = new Set(deletedMealIds(local));
+  let meal = Object.values(local.meals).find((m) => m.row.date === date && (isBox(m.row) || (!flag && m.row.meal_type === "other" && m.row.name === ADDON_BOX_NAME)));
+  if (!meal) {
+    const pc = (catalog?.nutrition?.meals ?? []).find((m) => m.date === date && isBox(m) && !gone.has(m.id));
+    const row = pc
+      ? { ...pc }
+      : { id: uuid(), date, meal_type: "other", name: ADDON_BOX_NAME, time: null, notes: null, created_at: iso, updated_at: iso, ...(flag ? { water_addons: 1 } : {}) };
+    meal = { row, items: [], fromPc: Boolean(pc) };
+    local.meals[row.id] = meal;
+  }
+  meal.items.push({
+    id: uuid(),
+    meal_id: meal.row.id,
+    food_id: foodId,
+    amount: Math.round(amount * 10) / 10,
+    position: 1000 + meal.items.length,
+    created_at: iso,
+    updated_at: iso,
+    sent: false,
+  });
+  meal.sent = false;
+  return meal;
+}
+
 /** Uhrzeit der vorhandenen Mahlzeit eines Platzes (am Handy oder vom PC), sonst null (1.47.0). */
 export function mealTimeFor(catalog, local, date, mealKey) {
   const { type, name } = parseMealKey(mealKey);

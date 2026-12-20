@@ -69,6 +69,8 @@ export function hydrationData(db, from, to, prefs = {}) {
       alcoholMl: (db.alcohol ?? []).filter((a) => a.date === date).reduce((s, a) => s + (Number(a.ml) || 0), 0),
       trainingMin,
       activeKcal: wd?.active_calories ?? null,
+      // Zusätze zum Wasser (1.362.0, wie PC 1.0.436)
+      addons: D.waterAddon.addonRows(meals, w.glasses).map((r) => ({ name: r.name, kcal: r.kcal, sugarG: r.sugarG })),
     });
   }
   const nightsFrom = P.addDays(from, -Hy.BED_NIGHTS);
@@ -227,6 +229,7 @@ export function viewWaterReview() {
   const { days, nights, dayStart, sleepGoalMin, hours } = data;
   const k = Hy.hydrationKpis(days, nights, dayStart, sleepGoalMin, hours);
   const inf = Hy.influences(days, nights, dayStart, sleepGoalMin, hours);
+  const ad = Hy.addonStats(days);
   const bw = Hy.bodyWater(data.icw, data.ecw, data.weight);
   const byDate = new Map(days.map((d) => [d.date, d]));
   const cal = Hy.monthCalendar(end, byDate);
@@ -277,6 +280,7 @@ export function viewWaterReview() {
     )}
     <div class="hydra-grid">
       ${card("Kalium : Natrium", `<p class="hydra-big">${inf.kNa !== null ? esc(fmt(inf.kNa, 2)) : "–"}</p>${line(`Ziel ≥ ${fmt(Hy.K_NA_TARGET, 2)}`, true)}`, { infoText: `Verhältnis nach Gewicht über den Zeitraum. Die WHO empfiehlt mindestens 3,5 g Kalium und höchstens 2 g Natrium – das entspricht ${fmt(Hy.K_NA_TARGET, 2)} oder mehr.` })}
+      ${card("Zusätze (Tee, Sirups)", `<p class="hydra-big">${esc(ad.dayShare !== null ? pct(ad.dayShare) : "–")}</p>${line(`${ad.withAddon} ${ad.withAddon === 1 ? "Glas" : "Gläser"} mit Zusatz${ad.avgKcal !== null ? ` · Ø ${D.formatNumber(ad.avgKcal, 0)} kcal je Tag` : ""}${ad.avgSugarG !== null ? ` · ${D.formatNumber(ad.avgSugarG, 1)} g Zucker` : ""}`, true)}${ad.top.length ? line(ad.top.map((t) => `${t.name} (${t.count}×)`).join(" · "), true) : ""}`, { infoText: "Gläser Wasser mit Zusatz (Tee, Sirup, Getränkepulver …). Gezeigt: an wie vielen Tagen mit Wasser du einen Zusatz hattest, was die Zusätze an diesen Tagen im Mittel an Kalorien und Zucker brachten, und die häufigsten Zusätze. Das Wasser zählt voll zum Trinkziel." })}
       ${card("Koffein & Alkohol", `<p class="hydra-big">${esc(pct(inf.stimShare))}</p>${line(`Koffein ${Hy.litersText(inf.caffeineMl)} · Alkohol ${Hy.litersText(inf.alcoholMl)}`, true)}`, { infoText: "Anteil von Kaffee, Tee und anderen Getränken der Koffein-Erfassung sowie eingetragenem Alkohol an allem Getrunkenen. Alkohol zählt nicht zum Trinkziel." })}
       ${card("Training", `<p class="hydra-big">${inf.trainingExtraMl !== null ? esc(`${signed(inf.trainingExtraMl / 1000, 1)} l`) : "–"}</p>${line(`${inf.trainingDays} Trainingstage${inf.trainingAvgMin !== null ? ` · Ø ${fmt(inf.trainingAvgMin, 0)} min` : ""}`, true)}${line("Empfohlen: +0,5–1 l", true)}`, { infoText: `Trainingstage: mindestens ${Hy.TRAINING_MIN} Minuten abgeschlossenes Training. Verglichen wird, was du an Trainingstagen und an den übrigen Tagen getrunken hast.` })}
       ${card("Schlaf", `<p class="hydra-big">${inf.sleep ? esc(`${fmt(inf.sleep.lateAwake, 1)}×`) : "–"}</p>${line(inf.sleep ? `wach nach spätem Trinken (sonst ${fmt(inf.sleep.normalAwake, 1)}×)` : inf.lateEvenings === 0 ? `Kein Abend über ${Hy.LATE_ML} ml` : "Zu wenige Nächte zum Vergleich", true)}`, { infoText: `Wachphasen in Nächten nach Abenden mit mehr als ${Hy.LATE_ML} ml im Fenster vor dem Schlafen, verglichen mit den übrigen Nächten.` })}

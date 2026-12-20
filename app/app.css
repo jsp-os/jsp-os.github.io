@@ -936,6 +936,8 @@ mark { background: rgba(242, 138, 26, .35); color: inherit; border-radius: 3px; 
 .status-grid li > span:last-child { justify-items: start; text-align: left; }
 /* Nutrition: Mahlzeiten auf-/zuklappen (1.16.1) */
 .meal-slot__toggle { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; text-align: left; min-height: 36px; }
+/* Symbol vor „Koffein“ (Kaffeebohne) und „Zusätze (Tee, Sirups)“ (Teebeutel), 1.362.0 */
+.meal-slot__icon { flex: none; color: var(--fg); }
 .meal-slot__chevron { display: inline-block; width: 14px; color: var(--muted); }
 .meal-slot--collapsed { padding-bottom: 6px; }
 /* Zwei Felder nebeneinander dürfen schrumpfen (Datumsfelder sind sonst breiter als der Bildschirm) */

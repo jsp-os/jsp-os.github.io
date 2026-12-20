@@ -21,7 +21,7 @@ import * as FT from "./fastdata.js";
 import * as QM from "./quickmeal.js";
 import * as GLD from "./glucosedata.js";
 import { fastCard, supplementsCard } from "./diarysupp.js";
-import { caffeineSlotHtml } from "./diarycaffeine.js";
+import { addonSlotHtml, caffeineSlotHtml } from "./diarycaffeine.js";
 import { diaryCaffeineCardHtml } from "./icoach.js";
 import { diaryAlcoholCardHtml } from "./alcoholview.js";
 import * as AL from "./alcoholdata.js";
@@ -645,6 +645,7 @@ export function mealsCard(slots, fast, date, db) {
     ${timeline ? timelineHtml(db, date, slots, glucoseText) : slots.map(slotHtml).join("")}
     ${!timeline && slots.length === 0 ? `<p class="muted small">An diesem Tag sind keine Mahlzeiten angelegt.</p>` : ""}
     ${caffeineSlotHtml(date, today())}
+    ${addonSlotHtml(date)}
     ${fast ? "" : `<button class="btn sm ghost" data-act="fast-open" data-arg="">Fasttracking für den ganzen Tag</button>`}
     <p class="card__note">Menge und Uhrzeit lassen sich hier direkt ändern (auch bei Einträgen vom PC – der neuere Stand geht beim nächsten Senden an den PC); ✕ entfernt einen Eintrag.${
       date !== today() ? " „+ Lebensmittel“ trägt in diesen Tag ein." : ""
