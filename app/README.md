@@ -4578,6 +4578,10 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.369.0 (20.12.2026, PC 1.0.444): Schrägbankdrücken am Namen erkannt
+
+- Insights/Trainingsberater: „Incline Chest Press“ u. ä. zählt als Schrägbankdrücken (`NAME_PATTERNS`); „Gym80 Legcurl“ an der sitzenden gym80 3003 bleibt sitzend (`keepsMachineVariant`) – beides über `pcdomain.js`.
+
 ## 1.368.0 (20.12.2026, PC 1.0.443): Nutrition mit Speichern-Knopf
 
 - `nutridraft.js`: Alle Eintragungen im Menü Nutrition (Mahlzeiten, Mengen, Uhrzeit, „Wie gestern“, Schnell erfassen, Fasttracking, Wasser, Koffein, Alkohol) sammeln sich bis „Speichern“ in der Leiste unten; „Verwerfen“ lädt den gespeicherten Stand. Verlassen von Nutrition fragt nach; der Entwurf übersteht das Schließen der App (`nutritionDraft`). `store.js`: `setDraftHook`, `setDirect`.

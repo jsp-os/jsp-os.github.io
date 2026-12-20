@@ -15105,9 +15105,14 @@ var NAME_PATTERNS = [
     /pike|handstand|schulterdrücken|shoulder[- ]?press|military|overhead[- ]?press|arnold/i,
     "shoulder_press"
   ],
-  [/schrägbank|incline[- ]?(bench|press)|decline[- ]?liegest|decline[- ]?push/i, "press_incline"],
+  // 20.12.2026 (Meldung des Nutzers: „Prime Incline Chest Press“ galt als flach): „Incline“/„schräg“
+  // irgendwo vor Presse, Bank, Brust, Hantel o. ä. zählt – nicht nur direkt vor „Press“/„Bench“.
   [
-    /negativ\w* bank|decline[- ]?(bench|press)|liegestütz erhöht|incline[- ]?push/i,
+    /schrägbank|schräg\w*[- ]?(brust|bank|drück|press|hantel)|(brust|bank)\w*[- ]?schräg|\bincline\b(?![- ]?push).*\b(press|bench|chest|brust\w*|drück\w*|dumbbell|db|smith|hantel\w*)\b|decline[- ]?liegest|decline[- ]?push/i,
+    "press_incline"
+  ],
+  [
+    /negativ\w* ?bank|negativ\w*[- ]?(drück|press)|\bdecline\b(?![- ]?push).*\b(press|bench|chest|brust\w*|drück\w*|dumbbell|db|smith|hantel\w*)\b|liegestütz erhöht|incline[- ]?push/i,
     "press_decline"
   ],
   [/bankdrücken|bench[- ]?press|brustpresse|chest[- ]?press|liegestütz|push[- ]?up/i, "press_flat"],
@@ -15167,6 +15172,7 @@ function gripPatternOf(machineId, exerciseName, machineNames = []) {
       for (const [rule, p] of NAME_PATTERNS) {
         if (!rule.test(own)) continue;
         if (p === "biceps_curl" && pattern.startsWith("leg_curl")) return pattern;
+        if (keepsMachineVariant(pattern, p, own)) return pattern;
         return p;
       }
     }
@@ -15177,6 +15183,20 @@ function gripPatternOf(machineId, exerciseName, machineNames = []) {
   if (machineId && machineNames.length > 0 && !NO_PATTERN_MACHINE_IDS.has(machineId))
     return machineNamePattern(exerciseName, machineNames);
   return null;
+}
+var GENERIC_VARIANTS = [
+  {
+    family: /^leg_curl_/,
+    generic: "leg_curl_lying",
+    explicit: /nordic|glute[- ]?ham|prone|lying|kneeling|liegend|kniend|ham(string)?s?[- ]?curl/i
+  },
+  { family: /^press_(flat|incline|decline)$/, generic: "press_flat", explicit: /flach|\bflat\b/i }
+];
+function keepsMachineVariant(machinePattern, namePattern, ownName) {
+  if (machinePattern === namePattern) return false;
+  return GENERIC_VARIANTS.some(
+    (v) => namePattern === v.generic && v.family.test(machinePattern) && v.family.test(namePattern) && !v.explicit.test(ownName)
+  );
 }
 var ARTICLE_SUFFIX = /\s*\((?:[A-Z]{0,4}[- ]?)?[A-Z0-9][A-Z0-9 .-]*\)\s*$/;
 function machineNamePattern(exerciseName, machineNames) {
