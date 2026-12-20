@@ -4578,6 +4578,11 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.366.0 (20.12.2026, PC 1.0.441): Nummern mit „/“ suchbar
+
+- Übungsauswahl: Maschinennummern mit „/“ wie „40 / 147“ werden mit jedem Teil gefunden (`numberParts` in `core.js`, auch als `exact` für `smartFilter`).
+- Magazin „Matcha and the Ritual“ mit Einladung, das Protokoll in der App auszuprobieren.
+
 ## 1.365.0 (20.12.2026, PC 1.0.440): Matcha Ritual, Magazin, Sonnentor
 
 - Protocols → „Matcha Ritual“ (`protocolsview.js` `matchaHtml`, Logik `D.matchaRitual`): sechs Schritte, Zubereitung, Menge, Fokus/Ruhe, Notiz, Monatskalender, Verlauf; Koffein als Einnahme über `caffeinedata.js` (Getränk `matcha`).

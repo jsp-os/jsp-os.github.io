@@ -30092,7 +30092,7 @@ var MAGAZINES = [
       "Koffein, Theanin, Catechine \u2013 was belegt ist und was nicht",
       "Das Ritual in sechs Schritten und der richtige Zeitpunkt"
     ],
-    bytes: 347204
+    bytes: 350404
   },
   // Powernap und Recovery (1.0.424): dunkler Stil, Begleitheft zur Powernap-Kachel unter Recovery
   {
@@ -38976,6 +38976,18 @@ function matchesTerms(hay, terms2) {
     (w) => hay.full.includes(w.full) || w.squashed !== "" && hay.squashed.includes(w.squashed)
   );
 }
+function exactWords(list4) {
+  const out = /* @__PURE__ */ new Set();
+  for (const raw of list4 ?? []) {
+    const full = normalizeSearch2(raw);
+    if (full) out.add(full);
+    for (const part of raw.split("/")) {
+      const p = normalizeSearch2(part);
+      if (p) out.add(p);
+    }
+  }
+  return [...out];
+}
 function filterOptions(options, query, limit = 8) {
   const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
   const hits = searchFoods(options, query, (o) => ({
@@ -38989,7 +39001,7 @@ function filterOptions(options, query, limit = 8) {
   const scored = hits.map(({ item: o, tier }) => {
     const label = normalizeSearch2(o.label);
     const rank = first === "" ? 2 : label.startsWith(first) ? 0 : label.includes(` ${first}`) ? 1 : 2;
-    const exact = (o.exact ?? []).map(normalizeSearch2);
+    const exact = exactWords(o.exact);
     const hit2 = words4.some((w) => exact.includes(w)) ? 0 : 1;
     return { o, hit: hit2, tier, rank, label, prio: o.priority ?? 0, usage: o.usage ?? 0 };
   });
@@ -39240,7 +39252,7 @@ function relatedGroups(groups) {
 }
 function prepare2(o) {
   const label = normalizeSearch2(o.label);
-  const exact = (o.exact ?? []).map(normalizeSearch2);
+  const exact = exactWords(o.exact);
   const hay = `${label} ${normalizeSearch2(o.detail ?? "")} ${normalizeSearch2((o.keywords ?? []).join(" "))}`;
   return {
     o,

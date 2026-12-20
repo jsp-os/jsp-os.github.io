@@ -11,7 +11,7 @@ import { appDay } from "./appday.js";
 
 export const FORMAT_NAME = "performance-os-export";
 export const FORMAT_VERSION = 2;
-export const MOBILE_VERSION = "1.365.0";
+export const MOBILE_VERSION = "1.366.0";
 
 // ------------------------------------------------------------------ IDs und Zeit
 
@@ -666,10 +666,10 @@ export function search(
     if (onlyNumbered && !numbered) continue;
     let score = -1;
     if (!q) score = numbered ? 1 : 0;
-    else if (m.own_number && String(m.own_number).toLowerCase() === q) score = 100;
-    else if (m.gym_number && String(m.gym_number).toLowerCase() === q) score = 95;
-    else if (m.own_number && String(m.own_number).toLowerCase().startsWith(q)) score = 60;
-    else if (m.gym_number && String(m.gym_number).toLowerCase().startsWith(q)) score = 55;
+    else if (numberParts(m.own_number).includes(q)) score = 100;
+    else if (numberParts(m.gym_number).includes(q)) score = 95;
+    else if (numberParts(m.own_number).some((n) => n.startsWith(q))) score = 60;
+    else if (numberParts(m.gym_number).some((n) => n.startsWith(q))) score = 55;
     else {
       const names = (byMachine.get(m.id) ?? []).map((e) => e.name).join(" ");
       // eigene Schlagworte, Merkmale, Kategorie und Notiz zählen mit (1.97.0, wie PC 1.0.174)
@@ -703,7 +703,7 @@ export function search(
   for (const m of machines ? catalog.machines : []) {
     if (m.archived || (onlyNumbered && !(m.own_number || m.gym_number)) || seen.has(`m:${m.id}`)) continue;
     const names = (byMachine.get(m.id) ?? []).map((e) => e.name).join(" ");
-    options.push({ id: `m:${m.id}`, label: m.display_name, detail: `${m.name} ${m.manufacturer} ${m.series ?? ""} ${names}`, keywords: [machineKeywordText(m)], ref: m });
+    options.push({ id: `m:${m.id}`, label: m.display_name, detail: `${m.name} ${m.manufacturer} ${m.series ?? ""} ${names}`, keywords: [machineKeywordText(m)], exact: [m.own_number, m.gym_number].map((x) => String(x ?? "").trim()).filter(Boolean), ref: m });
   }
   for (const e of exercises ? allExercises(catalog, localExercises) : []) {
     if (e.archived || e.machine_id || seen.has(`e:${e.id}`)) continue;
@@ -723,6 +723,17 @@ export function search(
     extra.sort((a, b) => (matchRank[a.match] ?? 1) - (matchRank[b.match] ?? 1) || kindRank(a) - kindRank(b));
   }
   return [...direct, ...extra];
+}
+
+/**
+ * Nummer einer Maschine zum Suchen (1.366.0, Wunsch des Nutzers 20.12.2026): ganz und – bei „/“ wie
+ * „40 / 147“ – jeder Teil einzeln, damit „147“ und „40“ die Maschine ebenfalls finden.
+ */
+export function numberParts(nr) {
+  const full = String(nr ?? "").trim().toLowerCase();
+  if (!full) return [];
+  const parts = full.split("/").map((x) => x.trim()).filter(Boolean);
+  return [...new Set([full, full.replace(/\s*\/\s*/g, "/"), ...parts])];
 }
 
 /** Zusätzliche Suchbegriffe einer Maschine: Schlagworte (Schema 73), Merkmale, Kategorie, Typ, Notiz. */

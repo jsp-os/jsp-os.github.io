@@ -96,6 +96,19 @@ test("Suche: eigene Nummer zuerst, nur Maschinen mit Nummer", () => {
   assert.ok(C.search(cat, [], "bank").some((h) => h.kind === "exercise"));
 });
 
+test("Suche (1.366.0): Nummern mit „/“ finden mit jedem Teil", () => {
+  const cat = C.parseExport(JSON.stringify(exportDoc()));
+  const legcurl = machine("m9", "Gym80 3003 Beinbeuger Sitzend", null, "40 / 147");
+  const many = { ...cat, machines: [...cat.machines, legcurl, machine("m10", "Gerät 1470", null, "1470")] };
+  assert.equal(C.search(many, [], "147")[0].machine.id, "m9");
+  assert.equal(C.search(many, [], "40")[0].machine.id, "m9");
+  assert.equal(C.search(many, [], "40 / 147")[0].machine.id, "m9");
+  assert.equal(C.search(many, [], "40/147")[0].machine.id, "m9");
+  assert.ok(C.search(many, [], "14").some((h) => h.machine?.id === "m9"), "Anfang eines Teils");
+  assert.deepEqual(C.numberParts(" 40 / 147 "), ["40 / 147", "40/147", "40", "147"]);
+  assert.deepEqual(C.numberParts(null), []);
+});
+
 test("Übungsauswahl (1.243.0): Maschinen vor Übungen, Arten ausblendbar, Obergrenze einstellbar", () => {
   const cat = C.parseExport(JSON.stringify(exportDoc()));
   const machinesFirst = C.search(cat, [], "", { machinesFirst: true });
