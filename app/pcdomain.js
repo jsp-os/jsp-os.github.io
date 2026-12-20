@@ -10490,6 +10490,686 @@ var KLASSIKER_NO_PATTERN = [
   // Paramount – Total Chest – Incline / Decline / Flat (Plate Loaded)
 ];
 
+// src/domain/machinePatternsRenewfit.ts
+var RENEWFIT_PATTERNS = {
+  abduction: [
+    "lifefitness-pro-2-pshabse",
+    // Life Fitness – Hip abduction (PSHABSE)
+    "lifefitness-signature-fzhab",
+    // Life Fitness – Hip abduction (FZHAB)
+    "matrix-aura-g3-s75",
+    // Matrix – Hip Abductor (G3-S75)
+    "matrix-ultra-g7-s75",
+    // Matrix – Hip abductor (G7-S75)
+    "technogym-element-mb100"
+    // Technogym – Abductor (MB100)
+  ],
+  adduction: [
+    "lifefitness-pro-2-pshadse",
+    // Life Fitness – Hip adduction (PSHADSE)
+    "lifefitness-signature-fzhad",
+    // Life Fitness – Hip adduction (FZHAD)
+    "matrix-aura-g3-s74",
+    // Matrix – Hip adductor (G3-S74)
+    "matrix-ultra-g7-s74",
+    // Matrix – Hip adductor (G7-S74)
+    "technogym-element-mb050"
+    // Technogym – Adductor (MB050)
+  ],
+  back_extension: [
+    "athleticperformance-blue-line-ap7008",
+    // Athletic Performance – Lower back bench (AP7008)
+    "cooper-blue-line-bu-25",
+    // Cooper – Lower back bench (BU-25)
+    "cooper-red-line-re-45",
+    // Cooper – Lower back bench (RE-45)
+    "lifefitness-pro-2-psbese",
+    // Life Fitness – Back extension (PSBESE)
+    "lifefitness-signature-fzbe",
+    // Life Fitness – Back extension (FZBE)
+    "matrix-aura-g3-fw52",
+    // Matrix – Hyper extension bench (G3-FW52)
+    "matrix-aura-g3-s52",
+    // Matrix – Back extension (G3-S52)
+    "matrix-magnum-mg-a93",
+    // Matrix – Back extension bench (MG-A93)
+    "matrix-ultra-g7-s52",
+    // Matrix – Back extension (G7-S52)
+    "technogym-element-mb450",
+    // Technogym – Lower back (MB450)
+    "technogym-element-pa05",
+    // Technogym – Lower back bench (PA05)
+    "technogym-pure-strength-pg05",
+    // Technogym – Lower back bench (PG05)
+    "technogym-selection-p825"
+    // Technogym – Lower back bench (P825)
+  ],
+  belt_squat: [
+    "cooper-red-line-re-85a"
+    // Cooper – Belt squat (RE-85A)
+  ],
+  biceps_curl: [
+    "athleticperformance-blue-line-ap7006",
+    // Athletic Performance – Scott bench (AP7006)
+    "cooper-blue-line-bu-23",
+    // Cooper – Scott bench (BU-23)
+    "cooper-green-line-gn-03",
+    // Cooper – Biceps machine (GN-03)
+    "cooper-red-line-re-44",
+    // Cooper – Seated preacher curl (RE-44)
+    "lifefitness-pro-2-psbcse",
+    // Life Fitness – Biceps curl (PSBCSE)
+    "lifefitness-signature-fzbc",
+    // Life Fitness – Biceps curl (FZBC)
+    "matrix-aura-g3-fw40",
+    // Matrix – Preacher curl bench (G3-FW40)
+    "matrix-aura-g3-s40",
+    // Matrix – Arm curl (G3-S40)
+    "matrix-magnum-mg-a62",
+    // Matrix – Preacher curl (MG-A62)
+    "matrix-ultra-g7-s40",
+    // Matrix – Independant biceps curl (G7-S40)
+    "matrix-versa-vs-s40",
+    // Matrix – Biceps curl (VS-S40)
+    "technogym-element-mb550",
+    // Technogym – Arm curl (MB550)
+    "technogym-element-pa06",
+    // Technogym – Scott bench (PA06)
+    "technogym-pure-strength-pg06",
+    // Technogym – Scott bench (PG06)
+    "technogym-selection-p817"
+    // Technogym – Scott bench (P817)
+  ],
+  calf_seated: [
+    "cooper-red-line-re-62",
+    // Cooper – Seated calf (RE-62)
+    "matrix-magnum-mg-pl77"
+    // Matrix – Seated calf (MG-PL77)
+  ],
+  calf_standing: [
+    "lifefitness-pro-2-pshcse",
+    // Life Fitness – Horizontal calf (PSHCSE)
+    "lifefitness-pro-2-psscse",
+    // Life Fitness – Standing calf (PSSCSE)
+    "lifefitness-signature-fzce",
+    // Life Fitness – Calf extension (FZCE)
+    "matrix-aura-g3-s77",
+    // Matrix – Calf press (G3-S77)
+    "matrix-magnum-mg-pl76",
+    // Matrix – Standing calf (MG-PL76)
+    "matrix-ultra-g7-s77"
+    // Matrix – Calf extension (G7-S77)
+  ],
+  crunch: [
+    "athleticperformance-blue-line-ap7007",
+    // Athletic Performance – Adjustable crunch bench (AP7007)
+    "cooper-black-line-bl-03",
+    // Cooper – Abdominal trainer (BL-03)
+    "cooper-blue-line-bu-15",
+    // Cooper – Crunch bench (BU-15)
+    "cooper-green-line-gn-10",
+    // Cooper – Abdominal (GN-10)
+    "lifefitness-optima-osab",
+    // Life Fitness – Abdominal (OSAB)
+    "lifefitness-pro-2-psabse",
+    // Life Fitness – Abdominal crunch (PSABSE)
+    "lifefitness-signature-fzab",
+    // Life Fitness – Abdominal (FZAB)
+    "matrix-aura-g3-s50",
+    // Matrix – Abdominal (G3-S50)
+    "matrix-aura-g3-s51",
+    // Matrix – Abdominal crunch (G3-S51)
+    "matrix-ultra-g7-s51",
+    // Matrix – Abdominal crunch (G7-S51)
+    "matrix-versa-vs-s53",
+    // Matrix – Abdominal (VS-S53)
+    "panatta-xp-lux-1xpl065",
+    // Panatta – Upper abdominal (1XPL065)
+    "precor-stretching-core-ab-x-bench",
+    // Precor – Ab-X bench
+    "precor-stretching-core-v-crunch",
+    // Precor – V-Crunch
+    "technogym-element-mb650",
+    // Technogym – Abdominal crunch (MB650)
+    "technogym-element-pa03",
+    // Technogym – Crunch bench (PA03)
+    "technogym-element-pa10",
+    // Technogym – Ab crunch bench (PA10)
+    "technogym-pure-strength-pg03"
+    // Technogym – Adjustable decline/ab crunch bench (PG03)
+  ],
+  dip: [
+    "panatta-xp-lux-1xpl038"
+    // Panatta – Dips press (1XPL038)
+  ],
+  fly: [
+    "lifefitness-pro-2-psflyse",
+    // Life Fitness – Pectoral fly/rear deltoid (PSFLYSE)
+    "lifefitness-pro-2-pspecse",
+    // Life Fitness – Pectoral fly (PSPECSE)
+    "lifefitness-signature-fzfly",
+    // Life Fitness – Fly (FZFLY)
+    "matrix-aura-g3-s12",
+    // Matrix – Pectoral fly (G3-S12)
+    "matrix-ultra-g7-s12",
+    // Matrix – Pectoral fly (G7-S12)
+    "panatta-xp-lux-1xpl035",
+    // Panatta – Pectoral machine (1XPL035)
+    "technogym-element-mb700"
+    // Technogym – Pectoral (MB700)
+  ],
+  glute_kick: [
+    "hammerstrength-plate-loaded-plhb",
+    // Hammer Strength – Hip and glute (PLHB)
+    "lifefitness-pro-2-pshgse",
+    // Life Fitness – Hip and glute (PSHGSE)
+    "lifefitness-signature-fzgl",
+    // Life Fitness – Glute (FZGL)
+    "matrix-magnum-mg-pl78",
+    // Matrix – Glute trainer (MG-PL78)
+    "matrix-ultra-g7-s78",
+    // Matrix – Glute (G7-S78)
+    "matrix-versa-vs-s78",
+    // Matrix – Glute (VS-S78)
+    "startrac-instinct-in-s1012",
+    // Star Trac – Glute press (IN-S1012)
+    "technogym-element-mb750"
+    // Technogym – Glute (MB750)
+  ],
+  hack_squat: [
+    "cooper-black-line-bl-20",
+    // Cooper – V-squat (BL-20)
+    "cooper-red-line-re-57",
+    // Cooper – Hack slide (RE-57)
+    "matrix-magnum-mg-pl71",
+    // Matrix – Hack squat (MG-PL71)
+    "matrix-magnum-mg-pl79"
+    // Matrix – Squat/Lunge (MG-PL79)
+  ],
+  hip_thrust: [
+    "cooper-black-line-bl-26"
+    // Cooper – Hip thrust (BL-26)
+  ],
+  lateral_raise: [
+    "lifefitness-pro-2-pslrse",
+    // Life Fitness – Lateral raise (PSLRSE)
+    "lifefitness-signature-fzlr",
+    // Life Fitness – Lat raise (FZLR)
+    "matrix-aura-g3-s21",
+    // Matrix – Lateral raise (G3-S21)
+    "matrix-ultra-g7-s21"
+    // Matrix – Lateral raise (G7-S21)
+  ],
+  leg_curl_lying: [
+    "lifefitness-pro-2-pslcse",
+    // Life Fitness – Leg curl (PSLCSE)
+    "matrix-aura-g3-s73",
+    // Matrix – Lying leg curl (G3-S73)
+    "matrix-ultra-g7-s73",
+    // Matrix – Prone leg curl (G7-S73)
+    "technogym-element-mb350"
+    // Technogym – Leg curl (MB350)
+  ],
+  leg_curl_seated: [
+    "lifefitness-pro-2-psslcse",
+    // Life Fitness – Seated leg curl (PSSLCSE)
+    "lifefitness-signature-fzslc",
+    // Life Fitness – Seated leg curl (FZSLC)
+    "matrix-aura-g3-s72",
+    // Matrix – Seated leg curl (G3-S72)
+    "matrix-ultra-g7-s72",
+    // Matrix – Seated leg curl (G7-S72)
+    "matrix-versa-vs-s72"
+    // Matrix – Seated leg curl (VS-S72)
+  ],
+  leg_extension: [
+    "lifefitness-optima-osle",
+    // Life Fitness – Leg extension (OSLE)
+    "lifefitness-pro-2-pslese",
+    // Life Fitness – Leg extension (PSLESE)
+    "lifefitness-signature-fzle",
+    // Life Fitness – Leg extension (FZLE)
+    "matrix-aura-g3-s71",
+    // Matrix – Leg extension (G3-S71)
+    "matrix-ultra-g7-s71",
+    // Matrix – Leg extension (G7-S71)
+    "matrix-versa-vs-s71",
+    // Matrix – Leg extension (VS-S71)
+    "panatta-xp-lux-1xpl081",
+    // Panatta – Leg extension (1XPL081)
+    "technogym-element-mb300"
+    // Technogym – Leg extension (MB300)
+  ],
+  leg_press: [
+    "cooper-blue-line-bu-56t",
+    // Cooper – 45 degrees leg press (BU-56T)
+    "cooper-green-line-gn-14",
+    // Cooper – Leg press (GN-14)
+    "cooper-red-line-re-56a",
+    // Cooper – 45° leg press (RE-56A)
+    "cooper-red-line-re-76",
+    // Cooper – Vertical leg press (RE-76)
+    "lifefitness-optima-oslp",
+    // Life Fitness – Leg press (OSLP)
+    "lifefitness-pro-2-psslpse",
+    // Life Fitness – Seated leg press (PSSLPSE)
+    "lifefitness-signature-fzslp",
+    // Life Fitness – Seated leg press (FZSLP)
+    "matrix-aura-g3-s70",
+    // Matrix – Leg press (G3-S70)
+    "matrix-magnum-mg-pl70",
+    // Matrix – 45° leg press (MG-PL70)
+    "matrix-ultra-g7-s70",
+    // Matrix – Leg press (G7-S70)
+    "matrix-versa-vs-s70",
+    // Matrix – Leg press (VS-S70)
+    "panatta-xp-lux-1xpl085a",
+    // Panatta – Horizontal adjustable leg press (1XPL085A)
+    "technogym-element-mb500"
+    // Technogym – Leg press (MB500)
+  ],
+  press_decline: [
+    "athleticperformance-blue-line-ap7004",
+    // Athletic Performance – Olympic decline bench (AP7004)
+    "cooper-blue-line-bu-30",
+    // Cooper – Olympic decline bench (BU-30)
+    "cooper-red-line-re-41",
+    // Cooper – Olympic decline bench (RE-41)
+    "matrix-aura-g3-fw15",
+    // Matrix – Olympic decline bench (G3-FW15)
+    "matrix-magnum-mg-a680",
+    // Matrix – Breaker decline bench (MG-A680)
+    "technogym-pure-strength-pg23"
+    // Technogym – Olympic decline bench (PG23)
+  ],
+  press_flat: [
+    "athleticperformance-black-line-olympic-flat-bench",
+    // Athletic Performance – Olympic flat bench
+    "athleticperformance-blue-line-ap7002",
+    // Athletic Performance – Olympic flat bench (AP7002)
+    "cooper-black-line-bl-43",
+    // Cooper – Olympic weight bench (BL-43)
+    "cooper-green-line-gn-01",
+    // Cooper – Multi chest press (GN-01)
+    "cooper-red-line-re-43",
+    // Cooper – Olympic bench press (RE-43)
+    "lifefitness-optima-oscp",
+    // Life Fitness – Chest press (OSCP)
+    "lifefitness-pro-2-pscpse",
+    // Life Fitness – Chest press (PSCPSE)
+    "lifefitness-signature-fzcp",
+    // Life Fitness – Chest press (FZCP)
+    "matrix-aura-g3-fw13",
+    // Matrix – Olympic flat bench (G3-FW13)
+    "matrix-aura-g3-s10",
+    // Matrix – Chest press (G3-S10)
+    "matrix-aura-g3-s13",
+    // Matrix – Converging chest press (G3-S13)
+    "matrix-magnum-mg-a678",
+    // Matrix – Breaker flat bench (MG-A678)
+    "matrix-magnum-mg-pl13",
+    // Matrix – Supine bench press (MG-PL13)
+    "matrix-ultra-g7-s13",
+    // Matrix – Converging chest press (G7-S13)
+    "matrix-versa-vs-s13",
+    // Matrix – Converging chest press (VS-S13)
+    "technogym-element-mb200",
+    // Technogym – Chest press (MB200)
+    "technogym-kinesis-stations-mh200e",
+    // Technogym – Press (MH200E)
+    "technogym-pure-strength-pg07"
+    // Technogym – Olympic flat bench (PG07)
+  ],
+  press_incline: [
+    "athleticperformance-blue-line-ap7003",
+    // Athletic Performance – Olympic incline bench (AP7003)
+    "cooper-blue-line-bu-19",
+    // Cooper – Incline bench (BU-19)
+    "cooper-red-line-re-42",
+    // Cooper – Olympic incline bench (RE-42)
+    "matrix-aura-g3-fw14",
+    // Matrix – Olympic incline bench (G3-FW14)
+    "matrix-magnum-mg-a679",
+    // Matrix – Breaker incline bench (MG-A679)
+    "matrix-magnum-mg-pl14",
+    // Matrix – Incline bench press (MG-PL14)
+    "technogym-element-pa01",
+    // Technogym – Inclined bench (PA01)
+    "technogym-pure-strength-pg01"
+    // Technogym – Olympic incline bench (PG01)
+  ],
+  pulldown: [
+    "lifefitness-optima-ospd",
+    // Life Fitness – Lat pulldown (OSPD)
+    "lifefitness-pro-2-psfpdse",
+    // Life Fitness – Fixed pulldown (PSFPDSE)
+    "lifefitness-pro-2-pspdse",
+    // Life Fitness – Lat pulldown (PSPDSE)
+    "lifefitness-signature-fzpd",
+    // Life Fitness – Pulldown (FZPD)
+    "matrix-aura-g3-s30",
+    // Matrix – Lat pulldown (G3-S30)
+    "matrix-aura-g3-s33",
+    // Matrix – Diverging lat pulldown (G3-S33)
+    "matrix-magnum-mg-pl33",
+    // Matrix – Lat pulldown (MG-PL33)
+    "matrix-ultra-g7-s33",
+    // Matrix – Diverging lat pulldown (G7-S33)
+    "matrix-versa-vs-s33",
+    // Matrix – Diverging lat pulldown (VS-S33)
+    "panatta-xp-lux-1xpl001",
+    // Panatta – Lat pulldown (1XPL001)
+    "technogym-element-mb250",
+    // Technogym – Vertical traction (MB250)
+    "technogym-element-mb400",
+    // Technogym – Lat machine (MB400)
+    "technogym-kinesis-stations-mh300e"
+    // Technogym – High pull (MH300E)
+  ],
+  rotation: [
+    "lifefitness-signature-fztr",
+    // Life Fitness – Torso rotation (FZTR)
+    "matrix-aura-g3-s55",
+    // Matrix – Rotary torso (G3-S55)
+    "matrix-ultra-g7-s55",
+    // Matrix – Rotary torso (G7-S55)
+    "startrac-instinct-in-s6300",
+    // Star Trac – Rotary torso (IN-S6300)
+    "technogym-kinesis-stations-mh650e"
+    // Technogym – Core (MH650E)
+  ],
+  row: [
+    "cooper-red-line-re-61",
+    // Cooper – Incline T-bar row (RE-61)
+    "lifefitness-pro-2-psrwse",
+    // Life Fitness – Seated row (PSRWSE)
+    "lifefitness-signature-fzrw",
+    // Life Fitness – Row/rear delt (FZRW)
+    "matrix-aura-g3-ms53",
+    // Matrix – Low row (G3-MS53)
+    "matrix-aura-g3-s31",
+    // Matrix – Seated row (G3-S31)
+    "matrix-aura-g3-s34",
+    // Matrix – Diverging seated row (G3-S34)
+    "matrix-magnum-mg-pl34",
+    // Matrix – Seated row (MG-PL34)
+    "matrix-ultra-g7-s34",
+    // Matrix – Diverging seated row (G7-S34)
+    "matrix-versa-vs-s34",
+    // Matrix – Diverging seated row (VS-S34)
+    "technogym-element-mb950",
+    // Technogym – Low row (MB950)
+    "technogym-kinesis-stations-mh950e"
+    // Technogym – Low pull (MH950E)
+  ],
+  shoulder_press: [
+    "athleticperformance-blue-line-ap7005",
+    // Athletic Performance – Olympic vertical bench (AP7005)
+    "cooper-black-line-bl-51",
+    // Cooper – Olympic military bench (BL-51)
+    "cooper-blue-line-bu-22",
+    // Cooper – Vertical bench (BU-22)
+    "lifefitness-optima-ossp",
+    // Life Fitness – Shoulder press (OSSP)
+    "lifefitness-pro-2-psspse",
+    // Life Fitness – Shoulder press (PSSPSE)
+    "lifefitness-signature-fzsp",
+    // Life Fitness – Shoulder press (FZSP)
+    "matrix-aura-g3-s20",
+    // Matrix – Shoulder press (G3-S20)
+    "matrix-aura-g3-s23",
+    // Matrix – Converging shoulder press (G3-S23)
+    "matrix-magnum-mg-a45",
+    // Matrix – Olympic shoulder bench (MG-A45)
+    "matrix-magnum-mg-a645",
+    // Matrix – Breaker shoulder bench (MG-A645)
+    "matrix-magnum-mg-pl12",
+    // Matrix – Vertical bench press (MG-PL12)
+    "matrix-magnum-mg-pl23",
+    // Matrix – Shoulder press (MG-PL23)
+    "matrix-ultra-g7-s23",
+    // Matrix – Converging shoulder press (G7-S23)
+    "matrix-versa-vs-s23",
+    // Matrix – Converging shoulder press (VS-S23)
+    "technogym-element-mb150",
+    // Technogym – Shoulder press (MB150)
+    "technogym-kinesis-stations-mh150e",
+    // Technogym – Overhead press (MH150E)
+    "technogym-pure-strength-pg08"
+    // Technogym – Olympic military bench (PG08)
+  ],
+  triceps: [
+    "lifefitness-pro-2-pstese",
+    // Life Fitness – Triceps extension (PSTESE)
+    "lifefitness-signature-fztp",
+    // Life Fitness – Triceps press (FZTP)
+    "matrix-aura-g3-s42",
+    // Matrix – Triceps press (G3-S42)
+    "matrix-aura-g3-s45",
+    // Matrix – Triceps extension (G3-S45)
+    "matrix-ultra-g7-s42",
+    // Matrix – Triceps press (G7-S42)
+    "matrix-versa-vs-s42",
+    // Matrix – Seated triceps press (VS-S42)
+    "technogym-element-mb600"
+    // Technogym – Arm extension (MB600)
+  ]
+};
+var RENEWFIT_COMBOS = {
+  "Adduktion / Abduktion": [
+    ["cooper-green-line-gn-16", "Dual abductor/adductor (GN-16)"],
+    // Cooper
+    ["matrix-versa-vs-s74", "Hip adductor-abductor (VS-S74)"]
+    // Matrix
+  ],
+  "Beinstrecker / Beinbeuger liegend": [
+    ["cooper-green-line-gn-06", "Dual prone leg curl/extension (GN-06)"]
+    // Cooper
+  ],
+  "Bizeps / Trizeps": [
+    ["cooper-green-line-gn-05", "Biceps/triceps (GN-05)"]
+    // Cooper
+  ],
+  "Butterfly / Reverse Butterfly": [
+    ["cooper-green-line-gn-19", "Dual pec fly/rear delt (GN-19)"],
+    // Cooper
+    ["matrix-aura-g3-s22", "Rear delt/fly (G3-S22)"],
+    // Matrix
+    ["matrix-versa-vs-s22", "Rear delt/fly (VS-S22)"]
+    // Matrix
+  ],
+  "H\xFCftbeugen / Dips": [
+    ["cooper-green-line-gn-47", "Leg raise (GN-47)"],
+    // Cooper
+    ["matrix-magnum-mg-a63c", "VKR with chin (MG-A63C)"]
+    // Matrix
+  ],
+  "Klimmzug / Dips": [
+    ["lifefitness-pro-2-psadcse", "Assisted chin dip (PSADCSE)"],
+    // Life Fitness
+    ["matrix-aura-g3-s60", "Dip/chin assist (G3-S60)"],
+    // Matrix
+    ["technogym-element-pa12", "Chin up/dip/leg raise (PA12)"]
+    // Technogym
+  ],
+  "Latzug / Rudern": [
+    ["cooper-green-line-gn-17", "Dual lat/low row machine (GN-17)"]
+    // Cooper
+  ],
+  "Multi-Hip": [
+    ["matrix-aura-g3-s76", "Rotary hip (G3-S76)"]
+    // Matrix
+  ]
+};
+var RENEWFIT_NO_PATTERN = [
+  "athleticperformance-blue-line-ap7001",
+  // Athletic Performance – Adjustable bench (AP7001)
+  "athleticperformance-blue-line-ap7009",
+  // Athletic Performance – Weight plate tree (AP7009)
+  "athleticperformance-blue-line-ap7010",
+  // Athletic Performance – Squat rack (AP7010)
+  "athleticperformance-blue-line-ap7011",
+  // Athletic Performance – Adjustable cable crossover (AP7011)
+  "athleticperformance-blue-line-apmj5",
+  // Athletic Performance – Multi jungle 5 stations (APMJ5)
+  "athleticperformance-blue-line-dual-adjustable-pulley",
+  // Athletic Performance – Dual adjustable pulley
+  "athleticperformance-red-line-ap6111",
+  // Athletic Performance – Power cage (AP6111)
+  "cooper-blue-line-bu-09",
+  // Cooper – Barbell rack (BU-09)
+  "cooper-blue-line-bu-16",
+  // Cooper – Flat bench (BU-16)
+  "cooper-blue-line-bu-20",
+  // Cooper – Adjustable bench (BU-20)
+  "cooper-blue-line-bu-24ls",
+  // Cooper – Crossover cable (BU-24LS)
+  "cooper-blue-line-bu-27",
+  // Cooper – Horizontal bench (BU-27)
+  "cooper-blue-line-bu-27ls",
+  // Cooper – Functional trainer (BU-27LS)
+  "cooper-blue-line-bu-50t",
+  // Cooper – Squat rack (BU-50T)
+  "cooper-blue-line-bu-53",
+  // Cooper – Multipower (BU-53)
+  "cooper-green-line-gn-30b",
+  // Cooper – 2-tier dumbbell rack (GN-30B)
+  "cooper-green-line-gn-31",
+  // Cooper – Weight plate tree (GN-31)
+  "cooper-green-line-gn-43",
+  // Cooper – Functional trainer (GN-43)
+  "cooper-red-line-re-17",
+  // Cooper – Functional trainer (RE-17)
+  "cooper-red-line-re-36",
+  // Cooper – Flat bench (RE-36)
+  "cooper-red-line-re-39",
+  // Cooper – Super adjustable bench (RE-39)
+  "cooper-red-line-re-43n",
+  // Cooper – Squat stand (RE-43N)
+  "cooper-red-line-re-48",
+  // Cooper – Power cage (RE-48)
+  "cooper-red-line-re-70",
+  // Cooper – Olympic declinable bench (RE-70)
+  "cooper-red-line-re-82",
+  // Cooper – Multi jungle 4 stations (RE-82)
+  "cooper-red-line-re-84e",
+  // Cooper – Power rack (RE-84E)
+  "cybex-vr3-12220",
+  // Cybex – Cable column (12220)
+  "hammerstrength-benches-racks-fwdr1",
+  // Hammer Strength – Dumbbell rack (FWDR1)
+  "hammerstrength-benches-racks-fwdwt",
+  // Hammer Strength – Deluxe weight tree (FWDWT)
+  "lifefitness-signature-sowt",
+  // Life Fitness – Olympic weight tree (SOWT)
+  "lifefitness-signature-ssm",
+  // Life Fitness – Smith machine (SSM)
+  "matrix-aura-g3-fw72",
+  // Matrix – Squat rack (G3-FW72)
+  "matrix-aura-g3-fw73",
+  // Matrix – Power station (G3-FW73)
+  "matrix-aura-g3-fw80",
+  // Matrix – Adjustable bench (G3-FW80)
+  "matrix-aura-g3-fw81",
+  // Matrix – Flat bench (G3-FW81)
+  "matrix-aura-g3-fw83",
+  // Matrix – Adjustable decline bench (G3-FW83)
+  "matrix-aura-g3-fw84",
+  // Matrix – Utility bench (G3-FW84)
+  "matrix-aura-g3-fw90",
+  // Matrix – 5-pair dumbbell rack (G3-FW90)
+  "matrix-aura-g3-fw91",
+  // Matrix – 10-pair dumbbell rack (G3-FW91)
+  "matrix-aura-g3-fw94",
+  // Matrix – Olympic weight tree (G3-FW94)
+  "matrix-aura-g3-ms20",
+  // Matrix – Cable crossover (G3-MS20)
+  "matrix-aura-g3-ms40",
+  // Matrix – 4-stack multi jungle (G3-MS40)
+  "matrix-aura-g3-ms50",
+  // Matrix – 5-stack multi-station (G3-MS50)
+  "matrix-aura-g3-ms80",
+  // Matrix – 8-stack multi-station (G3-MS80)
+  "matrix-aura-g3-msft300",
+  // Matrix – Functional trainer (G3-MSFT300)
+  "matrix-aura-g3-msft400",
+  // Matrix – Functional trainer (G3-MSFT400)
+  "matrix-aura-g3-pl62",
+  // Matrix – Smith machine (G3-PL62)
+  "matrix-magnum-mg-a42",
+  // Matrix – 3-tier dumbbell rack (MG-A42)
+  "matrix-magnum-mg-a59",
+  // Matrix – Flat bench (MG-A59)
+  "matrix-magnum-mg-a61",
+  // Matrix – Adjustable decline bench (MG-A61)
+  "matrix-magnum-mg-a84",
+  // Matrix – 2 tier dumbbell rack (MG-A84)
+  "matrix-magnum-mg-a85",
+  // Matrix – Multi-adjustable bench (MG-A85)
+  "matrix-magnum-mg-a87",
+  // Matrix – Utility bench (MG-A87)
+  "matrix-magnum-mg-mr47",
+  // Matrix – MEGA power rack (MG-MR47)
+  "matrix-magnum-mg-pl62",
+  // Matrix – Smith machine (MG-PL62)
+  "precor-stretching-core-240i",
+  // Precor – StretchTrainer (240i)
+  "technogym-element-a0000230",
+  // Technogym – Barbell rack (A0000230)
+  "technogym-element-a0000231",
+  // Technogym – Plate rack (A0000231)
+  "technogym-element-a0000364",
+  // Technogym – Chrome dumbbell rack (A0000364)
+  "technogym-element-a0000421",
+  // Technogym – Urethane dumbbell rack (A0000421)
+  "technogym-element-a0000749",
+  // Technogym – Cable station 8 2x MB87 + (A0000749)
+  "technogym-element-mb430",
+  // Technogym – Dual adjustable pulley (MB430)
+  "technogym-element-mb800",
+  // Technogym – Ercolina (MB800)
+  "technogym-element-mb84",
+  // Technogym – Cable stations 4 (MB84)
+  "technogym-element-mb850",
+  // Technogym – Crossover cables (MB850)
+  "technogym-element-mb87-a0000787",
+  // Technogym – Cable stations 5 (MB87+A0000787)
+  "technogym-element-mb89",
+  // Technogym – Cable tower (MB89)
+  "technogym-element-mb900",
+  // Technogym – Ercolina rehab (MB900)
+  "technogym-element-mb93",
+  // Technogym – Adjustable cable crossover (MB93)
+  "technogym-element-pa04",
+  // Technogym – Adjustable bench (PA04)
+  "technogym-home-dgy1",
+  // Technogym – Bench (DGY1)
+  "technogym-kinesis-stations-mh670e",
+  // Technogym – Step/squat (MH670E)
+  "technogym-pure-strength-a0000356",
+  // Technogym – Plate rack (A0000356)
+  "technogym-pure-strength-a0000521",
+  // Technogym – Dumbbell rack 10 pairs (A0000521)
+  "technogym-pure-strength-pg04",
+  // Technogym – Adjustable bench (PG04)
+  "technogym-pure-strength-pg14",
+  // Technogym – Flat bench (PG14)
+  "technogym-selection-m835",
+  // Technogym – Cable jungle (M835)
+  "technogym-selection-m924",
+  // Technogym – Crossover cables (M924)
+  "technogym-selection-m928",
+  // Technogym – Ercolina (M928)
+  "technogym-selection-m959",
+  // Technogym – Ercolina rehab (M959)
+  "technogym-selection-p814",
+  // Technogym – Flat bench (P814)
+  "technogym-selection-p820",
+  // Technogym – Adjustable bench (P820)
+  "technogym-selection-p824"
+  // Technogym – Horizontal bench (P824)
+];
+
 // src/domain/gripFocus.ts
 var DEFAULT_GRIP_POSITION = {
   narrow: "neutral",
@@ -13957,14 +14637,16 @@ function withConfirmed(listed) {
       ...CONFIRMED_PATTERNS[p] ?? [],
       ...NACHTRAG_PATTERNS[p] ?? [],
       ...HOIST_PATTERNS[p] ?? [],
-      ...KLASSIKER_PATTERNS[p] ?? []
+      ...KLASSIKER_PATTERNS[p] ?? [],
+      ...RENEWFIT_PATTERNS[p] ?? []
     ]);
   return out;
 }
 var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...CONFIRMED_NO_PATTERN,
   ...NACHTRAG_NO_PATTERN,
-  ...KLASSIKER_NO_PATTERN
+  ...KLASSIKER_NO_PATTERN,
+  ...RENEWFIT_NO_PATTERN
 ]);
 var LISTED_COMBOS = [
   {
@@ -14334,7 +15016,8 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...c.machines,
     ...CONFIRMED_COMBOS[c.label] ?? [],
     ...NACHTRAG_COMBOS[c.label] ?? [],
-    ...KLASSIKER_COMBOS[c.label] ?? []
+    ...KLASSIKER_COMBOS[c.label] ?? [],
+    ...RENEWFIT_COMBOS[c.label] ?? []
   ])
 }));
 var SITTING_WORDS = "(?:sitzend|sitzen|im sitzen|seated|sitting|abgeknickt|angewinkelt|gebeugt\\w*|gewinkelt|90 ?(?:\xB0|grad))";
