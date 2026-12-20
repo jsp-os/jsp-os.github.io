@@ -1,5 +1,6 @@
 // Jumyō Stark Prinzip Mobil – Aktionen der Knöpfe (`data-act`) der Handy-App (aus app.js, 1.74.0).
 import * as NB from "./navback.js";
+import * as ND from "./nutridraft.js";
 import * as C from "./core.js";
 import * as D from "./pcdomain.js";
 import { bodyParityActions } from "./bodyparity.js";
@@ -71,6 +72,22 @@ import { addExercise, applyDivisionWeights, exComplete, findSet, findWe, focusEx
 import { backupActions, exportAccount, markSent, sendFile, transferRowActions } from "./transferview.js";
 
 export const actions = {
+  // Nutrition mit Speichern-Knopf (1.368.0)
+  "nd-save": async () => {
+    try {
+      const n = await ND.saveDraft();
+      toast(n ? `Gespeichert (${ND.changesText(n)}).` : "Nichts zu speichern.");
+    } catch (e) {
+      toast("Speichern fehlgeschlagen: " + e.message, true);
+    }
+    rerenderKeepScroll();
+  },
+  "nd-discard": async (el) => {
+    if (!confirmTwice(el, "Wirklich verwerfen?")) return;
+    const n = await ND.discardDraft();
+    toast(n ? `Verworfen (${ND.changesText(n)}).` : "Nichts zu verwerfen.");
+    rerenderKeepScroll();
+  },
   // Sensorik je Übung und Vorgaben (1.334.0)
   ...sensorikActions(() => rerenderKeepScroll()),
   ...planPdfActions(() => rerenderKeepScroll()),

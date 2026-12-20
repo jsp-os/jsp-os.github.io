@@ -1,4 +1,5 @@
 // Jumyō Stark Prinzip Mobil – Gemeinsamer Zustand und Grundfunktionen der Handy-App (aus app.js, 1.74.0): Zustand `S`, Formatierung, Meldungen, Speichern, Seitenwechsel `go`, Kopfzeilen.
+import * as ND from "./nutridraft.js";
 import * as C from "./core.js";
 import * as PR from "./paritydata.js";
 import * as store from "./store.js";
@@ -76,6 +77,8 @@ export const fmtSec = (s) => {
 
 /** Meldung oben; mit `undo` (Funktion) zusätzlich ein Knopf „Rückgängig“ (1.55.0, 6 Sekunden). */
 export function toast(text, err = false, undo = null) {
+  // Nutrition mit Speichern-Knopf (1.368.0): solange der Entwurf offen ist, ist noch nichts gespeichert
+  if (!err && ND.draftCount() && typeof text === "string") text = text.replace(/\bgespeichert\b/g, "geändert (noch nicht gespeichert)");
   // Sofort speichern (1.131.0): Meldungen der Aktion sammeln, eine Meldung mit „Rückgängig“ folgt
   if (toast.capture && typeof undo !== "function" && toast.capture(text, err)) return;
   toastEl.textContent = text;
@@ -179,6 +182,15 @@ export const unsentFood = () => (S.food ? N.unsentCount(S.food.local) : 0) + P.u
 export const unsentBodyCount = () => (S.body ? BD.unsentBody(S.body.local) : 0) + LG.unsentLogs(S.logs) + TD.unsentTodos(S.todos) + HD.unsentHealth(S.health) + SD.unsentSuper(S.super) + CD.unsentChecklists(S.checklists) + CF.unsentCaffeine(S.caffeine) + AL.unsentAlcohol(S.alcohol) + GLD.unsentGlucose(S.glucose) + TR.unsentTrain(S.train) + GL.unsentGoals(S.goals) + PS.unsentSync(S.pcsettings) + GD.unsentGyms(S.gyms) + PR.unsentParity(S.parity);
 
 export function go(view, arg = null) {
+  // Nutrition mit Speichern-Knopf (1.368.0): offene Änderungen vor dem Verlassen speichern oder verwerfen
+  if (ND.leavesDraftArea(view)) {
+    void ND.leaveDraft((q) => window.confirm(q)).then((r) => {
+      if (r === "stay") return render();
+      toast(r === "saved" ? "Nutrition gespeichert." : "Änderungen verworfen.");
+      go(view, arg);
+    });
+    return;
+  }
   // Seite anpassen (1.48.0): Bearbeiten endet, wenn eine andere Seite geöffnet wird
   const editing = layoutEditing();
   if (editing && LAYOUT_PAGES.find(([k]) => k === editing)?.[1] !== view) setLayoutEditing(null);

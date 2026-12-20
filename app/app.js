@@ -90,6 +90,7 @@ import { cardioPickChange } from "./cardiolive.js";
 import { app, esc, go, header, refreshCatalog, render, restEl, S, saveNow, saveSoon, setRender, toast } from "./appbase.js";
 import { foldTabs, sheetRoot } from "./sheets.js";
 import { initAutosave } from "./autosave.js";
+import * as ND from "./nutridraft.js";
 import { initPainPrompt } from "./painprompt.js";
 import { measureHead, renderNav, rerenderKeepScroll } from "./navshell.js";
 import { stopSensor } from "./repsensor.js";
@@ -189,6 +190,9 @@ const SPLIT_VIEWS = new Set(["training", "diary", "food-history", "water-review"
 const NUTRITION_REVIEW_VIEWS = new Set(["food-history", "water-review", "food-totals", "food-fiber", "food-micros"]);
 const NUTRITION_ENTRY_VIEWS = new Set(["diary", "food", "dish", "fast-entry", "meal-plan", "recipes", "recipe-edit", "food-db", "bls-db", "off-db", "supp-db", "supp-db-edit", "stack-edit"]);
 
+/** Menü Nutrition (Erfassen und Auswerten): hier gilt der Entwurf mit Speichern-Knopf (1.368.0) */
+const NUTRITION_DRAFT_VIEWS = new Set([...NUTRITION_ENTRY_VIEWS, ...NUTRITION_REVIEW_VIEWS, "food-review"]);
+
 function syncPageView() {
   if (NUTRITION_REVIEW_VIEWS.has(S.view)) S.pageView = "analysis";
   else if (NUTRITION_ENTRY_VIEWS.has(S.view)) S.pageView = "entry";
@@ -220,6 +224,10 @@ function renderApp() {
     const end = html.lastIndexOf("</main>");
     if (links && end >= 0) html = `${html.slice(0, end)}${links}${html.slice(end)}`;
   }
+  // Nutrition mit Speichern-Knopf (1.368.0): Leiste mit offenen Änderungen
+  const draftBar = NUTRITION_DRAFT_VIEWS.has(S.view) ? ND.draftBarHtml() : "";
+  if (draftBar) html += draftBar;
+  document.body.classList.toggle("has-nd-bar", Boolean(draftBar));
   app.innerHTML = html;
   // Kleingedrucktes hinter das Info-Symbol (1.64.0) – sofort, damit nichts aufblitzt
   enhanceInfo(app);
@@ -840,6 +848,28 @@ const RELOAD = {
   health: async () => (S.health = HD.healthState(await store.get("health"))),
   super: async () => (S.super = SD.superState(await store.get("super"))),
 };
+/** Werte aus einem gespeicherten Entwurf in den Zustand übernehmen (Nutrition-Entwurf, 1.368.0) */
+const FROM_VALUE = {
+  nutrition: (v) => (S.food = foodState(v)),
+  water: (v) => (S.water = v || P.emptyWaterLocal()),
+  fast: (v) => (S.fast = FT.normFast(v)),
+  caffeine: (v) => (S.caffeine = CF.caffeineState(v)),
+  alcohol: (v) => (S.alcohol = AL.alcoholState(v)),
+};
+ND.initDraft({
+  isActive: () => Boolean(S.catalog) && NUTRITION_DRAFT_VIEWS.has(S.view),
+  isView: (v) => NUTRITION_DRAFT_VIEWS.has(v),
+  write: (key, value) => store.setDirect(key, value),
+  reload: (keys) => reloadKeys(keys),
+  apply: (key, value) => FROM_VALUE[key]?.(value),
+  rerender: () => rerenderKeepScroll(),
+});
+store.setDraftHook(ND.intercept);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) void ND.persistNow();
+});
+window.addEventListener("pagehide", () => void ND.persistNow());
+
 async function reloadKeys(keys) {
   for (const k of keys) {
     if (RELOAD[k]) await RELOAD[k]();
@@ -931,7 +961,7 @@ function startCardCollapse() {
 }
 
 /** Schlüssel, die der Start auf einmal liest (Reihenfolge egal). */
-const BOOT_KEYS = ["catalog", "train", "localExercises", "workouts", "active", "prefs", "nutrition", "body", "water", "fast", "supp", "goals", "parity", "pcsettings", `${store.GLOBAL}blsInfo`, `${store.GLOBAL}offInfo`, "gyms", "logs", "todos", "checklists", "caffeine", "alcohol", "caffeineSettings", "weekReview", "glucose", "health", "super"];
+const BOOT_KEYS = ["catalog", "train", "localExercises", "workouts", "active", "prefs", "nutrition", "body", "water", "fast", "supp", "goals", "parity", "pcsettings", `${store.GLOBAL}blsInfo`, `${store.GLOBAL}offInfo`, "gyms", "logs", "todos", "checklists", "caffeine", "alcohol", "caffeineSettings", "weekReview", "glucose", "health", "super", ND.DRAFT_KEY];
 
 async function boot() {
   fixSafeTop();
@@ -973,6 +1003,8 @@ async function boot() {
     S.glucose = GLD.glucoseState(v.glucose);
     S.health = HD.healthState(v.health);
     S.super = SD.superState(v.super);
+    // Offener Nutrition-Entwurf vom letzten Mal (1.368.0): Werte wieder anzeigen, Leiste bleibt
+    ND.restoreDraft(v[ND.DRAFT_KEY]);
     delete S.prefs.topOffset; // Einstellung aus 1.1.7 entfällt
     refreshCatalog();
     // Polar-Vermittler (1.355.0): Zustand laden, laufende Kopplung abschließen

@@ -4578,6 +4578,11 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.368.0 (20.12.2026, PC 1.0.443): Nutrition mit Speichern-Knopf
+
+- `nutridraft.js`: Alle Eintragungen im Menü Nutrition (Mahlzeiten, Mengen, Uhrzeit, „Wie gestern“, Schnell erfassen, Fasttracking, Wasser, Koffein, Alkohol) sammeln sich bis „Speichern“ in der Leiste unten; „Verwerfen“ lädt den gespeicherten Stand. Verlassen von Nutrition fragt nach; der Entwurf übersteht das Schließen der App (`nutritionDraft`). `store.js`: `setDraftHook`, `setDirect`.
+- Mahlzeitenliste: angetippte Mahlzeit aus dem Tagesverlauf oben und orange umrandet, ausgefüllte nach Uhrzeit, freie unter „Noch frei“ (`D.slotGroups`).
+
 ## 1.367.0 (20.12.2026, PC 1.0.442): Happy Life abgehakt bei beantworteter Abendfrage
 
 - To-dos: „Happy Life – Tag N“ ist abgehakt, sobald die Übung erledigt oder die Abendfrage beantwortet ist (`D.happyLife.happyTodo`).

@@ -30,6 +30,20 @@ export async function get(key) {
 }
 
 export async function set(key, value) {
+  // Nutrition mit Speichern-Knopf (1.368.0): offene Nutrition-Ansicht → nur in den Entwurf
+  if (draftHook && draftHook(key, value)) return undefined;
+  if (watch) await watch(key);
+  return setRaw(ns + key, value);
+}
+
+let draftHook = null;
+/** Entwurf (nutridraft.js): `fn(key, value)` → true = gemerkt, nicht schreiben; null = aus. */
+export function setDraftHook(fn) {
+  draftHook = fn;
+}
+
+/** Schreiben ohne Entwurf (Speichern des Entwurfs selbst). */
+export async function setDirect(key, value) {
   if (watch) await watch(key);
   return setRaw(ns + key, value);
 }

@@ -5975,3 +5975,15 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .mr-curve--calm { stroke: var(--blue); }
 .mr-key { display: inline-block; width: 14px; height: 3px; margin: 0 4px 2px; border-radius: 2px; background: var(--orange); vertical-align: middle; }
 .mr-key--calm { background: var(--blue); }
+
+/* Nutrition mit Speichern-Knopf (1.368.0): Leiste über der Tab-Leiste, nur mit offenen Änderungen */
+.nd-bar { position: fixed; left: 8px; right: 8px; z-index: 26; bottom: calc(80px + env(safe-area-inset-bottom)); max-width: 624px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 8px; padding: 8px 10px; border: 2px solid var(--orange); border-radius: 14px;
+  background: var(--surface); color: var(--fg); box-shadow: 0 6px 20px rgba(11, 42, 74, .22); }
+.nd-bar__text { grid-column: 1 / -1; min-width: 0; font-weight: 600; font-size: .85rem; }
+.nd-bar .btn { min-width: 0; width: 100%; justify-content: center; }
+body.has-nd-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 160px); }
+/* Angetippte Mahlzeit (Tagesverlauf → Liste) ganz oben und hervorgehoben */
+.meal-slot.is-focus { border: 2px solid var(--orange); border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
+.meal-free-head { margin: 14px 0 4px; font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: none; }
+.meal-slot.is-free { padding-top: 6px; padding-bottom: 6px; }

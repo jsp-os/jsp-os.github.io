@@ -1897,8 +1897,16 @@ export const timelineActions = {
     X.S.mealsView = "list";
     X.S.mealOpen = { ...(X.S.mealOpen ?? {}), [key]: true };
     X.S.diaryFocus = key;
+    // Angetippte Mahlzeit ganz oben in der Liste (1.368.0, Wunsch des Nutzers 20.12.2026)
+    X.S.mealFocus = { date: X.S.diaryDate ?? today(), key };
     X.rerender();
-    requestAnimationFrame(() => document.querySelector(`[data-meal-key="${CSS.escape(key)}"]`)?.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => {
+      const el = document.querySelector(`[data-meal-key="${CSS.escape(key)}"]`);
+      if (!el) return;
+      // unter dem festen Kopf sichtbar machen
+      const head = document.querySelector("header.top")?.getBoundingClientRect().height ?? 0;
+      window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - head - 12) });
+    });
   },
   "mtl-key": (el) => {
     if (X.S.mtl) X.S.mtl.key = el.dataset.arg;

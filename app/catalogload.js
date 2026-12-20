@@ -1,4 +1,5 @@
 // Jumyō Stark Prinzip Mobil – Exportdatei vom PC laden und übernehmen (aus app.js, 1.74.0).
+import * as ND from "./nutridraft.js";
 import * as C from "./core.js";
 import * as PR from "./paritydata.js";
 import * as store from "./store.js";
@@ -59,13 +60,13 @@ export async function applyCatalog(catalog) {
     await store.set("gyms", S.gyms);
     refreshCatalog();
     N.pruneLocal(catalog, S.food.local);
-    await store.set("nutrition", S.food.local);
+    await store.setDirect("nutrition", S.food.local);
     BD.pruneBody(catalog, S.body.local);
     await store.set("body", S.body.local);
     S.water = P.pruneWater(catalog, S.water);
-    await store.set("water", S.water);
+    await store.setDirect("water", S.water);
     S.fast = FT.pruneFast(catalog, S.fast);
-    await store.set("fast", S.fast);
+    await store.setDirect("fast", S.fast);
     S.supp = SP.pruneSupp(catalog, S.supp);
     await store.set("supp", S.supp);
     S.goals = GL.pruneGoals(catalog, S.goals);
@@ -82,9 +83,11 @@ export async function applyCatalog(catalog) {
     S.checklists = CD.pruneChecklists(catalog, S.checklists);
     await store.set("checklists", S.checklists);
     S.caffeine = CF.pruneCaffeine(catalog, S.caffeine);
-    await store.set("caffeine", S.caffeine);
+    await store.setDirect("caffeine", S.caffeine);
     S.alcohol = AL.pruneAlcohol(catalog, S.alcohol);
-    await store.set("alcohol", S.alcohol);
+    await store.setDirect("alcohol", S.alcohol);
+    // Nutrition-Entwurf (1.368.0): der aktuelle Stand ist eben geschrieben worden
+    await ND.forgetDraft();
     S.glucose = GLD.pruneGlucose(catalog, S.glucose);
     await store.set("glucose", S.glucose);
     S.health = HD.pruneHealth(catalog, S.health);

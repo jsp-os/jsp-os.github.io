@@ -581,7 +581,7 @@ export function mealsCard(slots, fast, date, db) {
   const unsentItems = new Set(Object.values(local?.meals ?? {}).flatMap((m) => m.items.filter((i) => !i.sent).map((i) => i.id)));
   const sentItems = new Set(Object.values(local?.meals ?? {}).flatMap((m) => m.items.filter((i) => i.sent).map((i) => i.id)));
   const itemMeal = new Map(Object.values(local?.meals ?? {}).flatMap((m) => m.items.map((i) => [i.id, m.row.id])));
-  const slotHtml = (slot) => {
+  const slotHtml = (slot, focus = false, free = false) => {
     const m = slot.meal;
     const has = m && D.mealHasContent(m);
     // Auswahl der Lebensmittel (1.19.0): Schlüssel der Mahlzeit, angehakte Einträge, offene Aktion
@@ -591,7 +591,7 @@ export function mealsCard(slots, fast, date, db) {
     const key = slot.ref.name ? N.extraKey(slot.ref.name) : slot.ref.mealType;
     // Voreinstellung (1.150.0, Wunsch des Nutzers): alle Mahlzeiten zugeklappt, auch leere
     const expanded = X.S.mealOpen?.[key] ?? false;
-    return `<div class="meal-slot ${has ? "" : "is-empty"} ${expanded ? "" : "meal-slot--collapsed"}" data-meal-key="${esc(key)}">
+    return `<div class="meal-slot ${has ? "" : "is-empty"} ${expanded ? "" : "meal-slot--collapsed"}${focus ? " is-focus" : ""}${free ? " is-free" : ""}" data-meal-key="${esc(key)}">
       <div class="meal-slot__head"><button type="button" class="meal-slot__toggle" data-act="meal-toggle" data-arg="${esc(key)}|${expanded ? 0 : 1}" aria-expanded="${expanded}" title="${expanded ? "Zuklappen" : "Aufklappen"}"><span class="meal-slot__chevron" aria-hidden="true">${expanded ? "▾" : "▸"}</span><b>${esc(slot.title)}</b>${m?.time ? ` <span class="muted small">${esc(m.time)}</span>` : ""}</button>
         ${has ? `<span class="meal-slot__kcal">${esc(D.formatKcal(m.energyKcal))}</span>` : ""}</div>
       ${has ? `<p class="muted small">Protein ${esc(D.formatGrams(m.proteinG))} · KH ${esc(D.formatGrams(m.carbsG))} · Fett ${esc(D.formatGrams(m.fatG))}</p>` : ""}
@@ -624,6 +624,16 @@ export function mealsCard(slots, fast, date, db) {
       }
     </div>`;
   };
+  // Liste (1.368.0, wie PC 1.0.443): angetippte Mahlzeit oben, ausgefüllte nach Uhrzeit, freie unter „Noch frei“
+  const slotKey = (slot) => (slot.ref.name ? N.extraKey(slot.ref.name) : slot.ref.mealType);
+  const listHtml = () => {
+    const focusKey = X.S.mealFocus?.date === date ? X.S.mealFocus.key : null;
+    const g = D.slotGroups(slots, (s) => slotKey(s) === focusKey);
+    return (
+      g.filled.map((s) => slotHtml(s, slotKey(s) === focusKey)).join("") +
+      (g.free.length ? `<p class="meal-free-head">Noch frei</p>${g.free.map((s) => slotHtml(s, false, true)).join("")}` : "")
+    );
+  };
   const anyContent = slots.some((s) => s.meal && D.mealHasContent(s.meal));
   if (!X.S.mealsView) {
     try {
@@ -642,12 +652,12 @@ export function mealsCard(slots, fast, date, db) {
       <span class="segmented" role="group" aria-label="Darstellung"><button class="${timeline ? "is-active" : ""}" data-act="meals-view" data-arg="timeline" aria-pressed="${timeline}">Tagesverlauf (beta)</button><button class="${timeline ? "" : "is-active"}" data-act="meals-view" data-arg="list" aria-pressed="${!timeline}">Liste</button></span></div>
     ${!anyContent && fast ? `<p class="muted">Keine einzelnen Mahlzeiten – die Tageswerte stehen unter „Fasttracking“.</p>` : ""}
     ${planCardHtml(db, date, slots)}
-    ${timeline ? timelineHtml(db, date, slots, glucoseText) : slots.map(slotHtml).join("")}
+    ${timeline ? timelineHtml(db, date, slots, glucoseText) : listHtml()}
     ${!timeline && slots.length === 0 ? `<p class="muted small">An diesem Tag sind keine Mahlzeiten angelegt.</p>` : ""}
     ${caffeineSlotHtml(date, today())}
     ${addonSlotHtml(date)}
     ${fast ? "" : `<button class="btn sm ghost" data-act="fast-open" data-arg="">Fasttracking für den ganzen Tag</button>`}
-    <p class="card__note">Menge und Uhrzeit lassen sich hier direkt ändern (auch bei Einträgen vom PC – der neuere Stand geht beim nächsten Senden an den PC); ✕ entfernt einen Eintrag.${
+    <p class="card__note">Menge und Uhrzeit lassen sich hier direkt ändern (auch bei Einträgen vom PC – der neuere Stand geht beim nächsten Senden an den PC); ✕ entfernt einen Eintrag. Alle Änderungen in Nutrition gelten erst nach „Speichern“ in der Leiste unten.${
       date !== today() ? " „+ Lebensmittel“ trägt in diesen Tag ein." : ""
     }</p>
   </section>`;

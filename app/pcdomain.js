@@ -4345,6 +4345,28 @@ function daySlots(day2, withAddons = false) {
   }
   return slots.sort((a2, b) => a2.rank - b.rank || a2.order - b.order).map(({ key, meal, ref: ref2, title }) => ({ key, meal, ref: ref2, title }));
 }
+function slotGroups(slots, focus = () => false) {
+  const isFilled = (s) => mealHasContent(s.meal);
+  const filled = slotsByTime(slots.filter(isFilled));
+  const free = slots.filter((s) => !isFilled(s));
+  const lead = [...filled, ...free].find(focus);
+  if (!lead) return { filled, free };
+  return {
+    filled: [lead, ...filled.filter((s) => s !== lead)],
+    free: free.filter((s) => s !== lead)
+  };
+}
+function slotsByTime(slots) {
+  const used = slots.map((s, i) => ({ s, i })).filter((x) => x.s.meal !== null).sort((a2, b) => {
+    const ta = a2.s.meal?.time ?? null;
+    const tb = b.s.meal?.time ?? null;
+    if (ta && tb && ta !== tb) return ta < tb ? -1 : 1;
+    if (ta && !tb) return -1;
+    if (!ta && tb) return 1;
+    return a2.i - b.i;
+  }).map((x) => x.s);
+  return [...used, ...slots.filter((s) => s.meal === null)];
+}
 
 // src/domain/supplements.ts
 var FASTED_LABEL = "N\xFCchtern";
@@ -88947,6 +88969,7 @@ export {
   sittingField_exports as sittingField,
   sleep_exports as sleep,
   sleepVisual_exports as sleepVisual,
+  slotGroups,
   smartFilter,
   softHyphenate,
   soreness_exports as soreness,
