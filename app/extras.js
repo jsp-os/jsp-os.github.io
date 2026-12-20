@@ -13,7 +13,9 @@ import * as B from "./bodydata.js";
 import * as L from "./logsdata.js";
 import * as GLD from "./glucosedata.js";
 import { buildDb, nutritionTabs, today } from "./diary.js";
-import { autoAttrs, autoSaveHtml } from "./autosave.js";
+import { autoAttrs, autoSaveHtml, autosaveNow } from "./autosave.js";
+import { strapFor, strapOpen, strapPanelHtml } from "./cheststrap.js";
+import { heartProfile } from "./heartfields.js";
 import * as HD from "./healthdata.js";
 import * as SD from "./superdata.js";
 import * as CD from "./checklistdata.js";
@@ -196,6 +198,28 @@ export function quickFillBanner() {
 const sleepKey = (m) => (m.kind === "night" ? `sleep|night|${m.date}` : `sleep|${m.field}|${m.date}`);
 const valueKey = (m) => `${m.metricId}|${m.date}`;
 
+/** Mit dem Brustgurt messbar (1.361.0, wie PC 1.0.435): Ruhepuls und HRV – „Messung mit Brustgurt“ statt Upload. */
+const STRAP_METRICS = new Set([O.RESTING_HR_METRIC_ID, O.HRV_METRIC_ID]);
+
+/** Gurt-Ergebnis in die Felder (wie PC `strapFill`): Schlüssel `metricId|date` → Eingabe mit Komma. */
+export function strapFill(items, r) {
+  const out = {};
+  for (const m of items) {
+    const [v, d] = m.metricId === O.RESTING_HR_METRIC_ID ? [r.restingHr, 0] : m.metricId === O.HRV_METRIC_ID ? [r.rmssdMs, 1] : [null, 0];
+    if (v !== null && v !== undefined && Number.isFinite(Number(v))) out[valueKey(m)] = Number(v).toFixed(d).replace(".", ",");
+  }
+  return out;
+}
+
+/** Werte für die VO2max-Schätzung nach Uth (wie im Formular „ANS-Werte erfassen“), Messdatum heute. */
+function strapVo2Info() {
+  const S = X.S;
+  const date = today();
+  const h = heartProfile(buildDb(), date);
+  const row = (B.allValues(S.catalog, S.body.local).get(D.spiro.VO2MAX_METRIC_ID) ?? []).find((v) => v.row.date === date)?.row ?? null;
+  return { max: h.maxEffective, own: h.maxCustom !== null, exists: Boolean(row), method: row?.method ?? null };
+}
+
 export function viewQuickFill() {
   const S = X.S;
   const f = (S.qf ??= { inputs: {}, errors: {} });
@@ -242,10 +266,16 @@ export function viewQuickFill() {
   const valuesHtml = [...groups.entries()]
     .map(
       ([title, list]) => `<section class="card"><div class="wo-head"><h3>${esc(title)}</h3><span class="qf-head-actions">${
-        title === "Heute fällig"
+        // Ruhepuls/HRV fällig (1.361.0, wie PC 1.0.435): Messung mit dem Brustgurt statt Bild-Upload
+        title === "Heute fällig" && list.some((m) => STRAP_METRICS.has(m.metricId))
+          ? `<button type="button" class="btn sm" data-act="qf-strap" ${f.strap && strapOpen() ? "disabled" : ""}>Messung mit Brustgurt</button>`
+          : ""
+      }${
+        title === "Heute fällig" && list.some((m) => !STRAP_METRICS.has(m.metricId))
           ? `<label class="btn sm ${f.reading ? "is-busy" : ""}">${f.reading ? "Liest …" : "Upload"}<input type="file" accept="image/*,application/pdf,.pdf" data-qf-upload="${esc(list.map(valueKey).join(","))}" data-autosave-skip hidden ${f.reading ? "disabled" : ""}></label>`
           : ""
       }<button class="linkbtn" data-act="qf-skip-group" data-arg="${esc(list.map(valueKey).join(","))}">alle überspringen</button></span></div>
+      ${title === "Heute fällig" && f.strap && strapOpen() ? strapPanelHtml() : ""}
       ${title === "Heute fällig" && (f.upload || f.reading) ? `<p class="${f.upload?.tone === "error" ? "warn" : "muted"} small" id="qf-upload-status" role="status">${esc(f.reading ? f.readStatus ?? "Datei wird gelesen …" : f.upload.text)}</p>` : ""}
       ${list
         .map(
@@ -373,6 +403,8 @@ export function quickFillInput(el) {
   if (!el.dataset.qf) return false;
   const f = f0;
   f.inputs[el.dataset.qf] = el.value;
+  // von Hand geändert: kein Gurt-Wert mehr (Methode leer)
+  if (f.strapKeys?.includes(el.dataset.qf)) f.strapKeys = f.strapKeys.filter((k) => k !== el.dataset.qf);
   return true;
 }
 
@@ -413,6 +445,35 @@ function sleepDraftOf(r) {
 }
 
 export const extrasActions = {
+  // Messung mit dem Brustgurt (1.361.0, wie PC 1.0.435): Ergebnis in Ruhepuls/HRV, dann sofort speichern
+  "qf-strap": () => {
+    const f = (X.S.qf ??= { inputs: {}, errors: {} });
+    f.strap = true;
+    strapFor(
+      (r, vo2) => {
+        const S = X.S;
+        const q = (S.qf ??= { inputs: {}, errors: {} });
+        q.strap = false;
+        if (vo2 && S.catalog?.body && S.body?.local) {
+          try {
+            B.saveValue(S.catalog, S.body.local, { metricId: D.spiro.VO2MAX_METRIC_ID, date: today(), value: vo2.value, method: D.vo2Estimate.UTH_METHOD, notes: D.vo2Estimate.uthText(vo2) }, { uuid: X.uuid, now: new Date() });
+            void X.store.set("body", S.body.local);
+            X.toast(`VO2max-Schätzung ${D.formatNumber(vo2.value, 1)} ml/kg/min gespeichert`);
+          } catch (e) {
+            X.toast(`VO2max-Schätzung nicht gespeichert: ${e?.message ?? e}`, true);
+          }
+        }
+        const due = missingAll().values.filter((m) => m.reason === "due" && m.date === today());
+        const fill = strapFill(due, r);
+        q.inputs = { ...q.inputs, ...fill };
+        q.strapKeys = [...new Set([...(q.strapKeys ?? []), ...Object.keys(fill)])];
+        X.rerender();
+        autosaveNow("qf");
+      },
+      { vo2Info: strapVo2Info },
+    );
+    X.rerender();
+  },
   "qf-skip-day": (el) => skip([], [], false, String(el.dataset.arg ?? "").split(",").filter(Boolean)),
   "qf-day-open": (el) => openDayValue(String(el.dataset.arg ?? "")),
   // „Später“ (1.307.0 wie PC): Quick-Fill-Erinnerungen eine Stunde ruhen lassen
@@ -521,7 +582,8 @@ export const extrasActions = {
     if (!total) return S.autosaving ? undefined : X.toast("Noch kein Wert eingetragen.", true);
     try {
       for (const { m, v } of bodyItems) {
-        B.saveValue(S.catalog, S.body.local, { metricId: m.metricId, date: m.date, time: "", value: v, method: "", notes: "", editId: null }, { uuid: X.uuid, now: new Date() });
+        const method = m.name && f.strapKeys?.includes(valueKey(m)) ? D.chestStrap.STRAP_METHOD : "";
+        B.saveValue(S.catalog, S.body.local, { metricId: m.metricId, date: m.date, time: "", value: v, method, notes: "", editId: null }, { uuid: X.uuid, now: new Date() });
       }
       for (const draft of [...nights, ...patches.values()]) {
         const res = L.saveSleep(db, S.logs, draft, { uuid: X.uuid, now: new Date() });

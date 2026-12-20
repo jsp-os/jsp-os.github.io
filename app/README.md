@@ -4578,6 +4578,11 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.361.0 (20.12.2026, PC 1.0.435): Brustgurt in „Werte nachtragen“
+
+- Sind Ruhepuls oder HRV heute fällig, steht im Abschnitt „Heute fällig“ der Knopf „Messung mit Brustgurt“ statt „Upload“. Er öffnet gleich das Messfenster (`cheststrap.js`, `strapFor`); „Werte übernehmen“ trägt Ruhepuls und HRV ein und speichert sofort, mit der Methode „Brustgurt“ (von Hand geänderte Werte ohne Methode). VO2max-Schätzung nach Uth wie im Formular „ANS-Werte erfassen“.
+- „Upload“ (Waagen-Bild) erscheint nur noch, wenn heute auch andere Werte fällig sind. Test `quickfillstrap.test.mjs`.
+
 ## 1.360.2 (19.12.2026, PC 1.0.434): Supermarkt-Pakete
 
 - Herstellerpakete dürfen bis zu 60.000 Einträge und 64 MB haben (`vendor.js`, vorher 20.000 / 20 MB): das Eat and Drink Expansion Pack hat mit BILLA (komplett), MPREIS und dennree 24.184 Lebensmittel.
