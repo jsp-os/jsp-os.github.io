@@ -4578,6 +4578,11 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.371.0 (20.12.2026, PC 1.0.447): Trinkziel zählt alles Getrunkene
+
+- Overview → Streaks „Trinkziel“ und die Trinkmenge der Overview lesen die Tagesmenge wie die Karte Wasserhaushalt: Gläser, Koffein-Getränke mit „zählt zum Wasser“ und Getränke aus Nutrition (`pcoverview.js` `dashboardFor` über `P.waterDay`, wie PC `water::day_totals`). Vorher zählten nur die Gläser (Meldung 20.12.: 3,71 l getrunken, Streak „54 % heute“).
+- `TABLE_SINCE` kennt `nutrition_draft_log` (Schema 125, nur am PC); Startpaket auf Schema 125 neu erzeugt. Test in `pcoverview.test.mjs`.
+
 ## 1.370.0 (20.12.2026, PC 1.0.445): Regel Beinbeuger in gedehnter Position
 
 - Insights: TR-UE-003 nur noch bei ausschließlich liegendem Beinbeuger; sitzender Beinbeuger, Kreuzheben, Hyperextension, Reverse Hyper (gym80 Sliding Hip Extension) und Nordic-Varianten zählen (über `pcdomain.js`).

@@ -441,8 +441,18 @@ export function nextPlanDay(db, plans, to) {
 /** Werte der Overview-Widgets wie `dashboard::data`. */
 export function dashboardFor(db, date, plans = []) {
   const from = P.addDays(date, -(STREAK_DAYS - 1));
+  // Alles Getrunkene wie im Wasserhaushalt (1.371.0, wie PC 1.0.447 `water::day_totals`), nicht nur die Gläser
   const water = new Map();
-  for (const w of db.water) if (w.date >= from && w.date <= date) water.set(w.date, (water.get(w.date) ?? 0) + (w.amount_ml ?? 0));
+  const drinkDates = new Set([
+    ...db.water.map((w) => w.date),
+    ...db.caffeine.map((c) => c.date),
+    ...db.mealsByDate.keys(),
+  ]);
+  for (const d of [...drinkDates].sort()) {
+    if (d < from || d > date) continue;
+    const ml = P.waterDay(db, d).totalMl;
+    if (ml > 0) water.set(d, ml);
+  }
   const supplementDays = [...db.intakesByDate.entries()]
     .filter(([d, list]) => d >= from && d <= date && list.some((i) => (db.intakeItems.get(i.id) ?? []).length > 0))
     .map(([d]) => d)

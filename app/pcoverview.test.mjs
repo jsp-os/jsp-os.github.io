@@ -104,6 +104,26 @@ test("Dashboard: Wasser, Supplements, letzte Messungen, nächster Plantag, Extra
   assert.deepEqual([e.items, e.fiberMissing, e.sugarG], [1, 1, 8]);
 });
 
+test("Dashboard: Trinkziel zählt alles Getrunkene wie der Wasserhaushalt (1.371.0)", () => {
+  const cat = catalog();
+  const ts = "2026-11-10T08:00:00.000Z";
+  cat.pc.water_intake = [
+    { id: "w1", date: "2026-11-10", amount_ml: 500, time: "08:00", created_at: ts, updated_at: ts },
+    { id: "w2", date: "2026-11-09", amount_ml: 250, time: null, created_at: ts, updated_at: ts },
+  ];
+  cat.pc.caffeine_intake = [
+    { id: "c1", date: "2026-11-10", time: "09:00", drink_id: "kaffee", label: "Kaffee", ml: 200, mg: 80, in_water: 1, supplement_intake_id: null, created_at: ts, updated_at: ts },
+    { id: "c2", date: "2026-11-08", time: "09:00", drink_id: "espresso", label: "Espresso", ml: 30, mg: 60, in_water: 0, supplement_intake_id: null, created_at: ts, updated_at: ts },
+  ];
+  const db = P.makeDb(cat);
+  const d = O.dashboardFor(db, "2026-11-10", cat.plans);
+  const day = (date) => d.water.find((w) => w.date === date)?.value ?? null;
+  assert.equal(day("2026-11-10"), P.waterDay(db, "2026-11-10").totalMl);
+  assert.equal(day("2026-11-10") >= 700, true, "Glas + Kaffee zählen");
+  assert.equal(day("2026-11-09"), P.waterDay(db, "2026-11-09").totalMl);
+  assert.equal(day("2026-11-08"), null, "Espresso ohne „zählt zum Wasser“ zählt nicht");
+});
+
 test("Termin am Wochentag geht vor der Reihenfolge des Plans", () => {
   const cat = catalog();
   // 2026-11-10 ist ein Dienstag (2); Termin Donnerstag (4) für Tag A um 18:00
