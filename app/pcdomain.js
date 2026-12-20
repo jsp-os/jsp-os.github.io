@@ -32138,6 +32138,7 @@ __export(happyLife_exports, {
   happyCurrentDay: () => happyCurrentDay,
   happyDateOfDay: () => happyDateOfDay,
   happyDay: () => happyDay,
+  happyDayAnswered: () => happyDayAnswered,
   happyFinished: () => happyFinished,
   happyKpis: () => happyKpis,
   happyReview: () => happyReview,
@@ -33081,6 +33082,9 @@ function who5Hint(percent) {
 function who5Results(s) {
   return WHO5.days.map((day2) => ({ day: day2, percent: who5Percent(dayEntry(s, day2).who5) }));
 }
+function happyDayAnswered(d) {
+  return d.exerciseDone || d.note.trim() !== "";
+}
 function happyTodo(s, date) {
   if (!s || s.pausedAt) return null;
   const day2 = daysBetween6(s.start, date) + 1;
@@ -33089,7 +33093,7 @@ function happyTodo(s, date) {
   return {
     day: day2,
     title: `${HAPPY_TODO_TITLE} \u2013 Tag ${day2}: ${d.question}`,
-    done: dayEntry(s, day2).exerciseDone
+    done: happyDayAnswered(dayEntry(s, day2))
   };
 }
 function happyReview(s) {

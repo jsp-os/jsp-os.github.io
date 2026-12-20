@@ -157,7 +157,7 @@ function challengeTodoFor(date) {
   return item ? [item] : [];
 }
 
-/** „Happy Life – Tag N: Frage“ (1.351.0, wie PC 1.0.413), solange das Protokoll läuft. */
+/** „Happy Life – Tag N: Frage“ (1.351.0, wie PC 1.0.413), solange das Protokoll läuft; abgehakt bei erledigter Übung oder (1.367.0) beantworteter Abendfrage. */
 function happyTodoFor(date) {
   const raw = PS.effective(X.S.catalog, X.S.pcsettings, D.protocols.PROTOCOLS_SETTING);
   const item = D.happyLife.happyTodo(D.protocols.parseProtocolState(raw).happyLife, date);
