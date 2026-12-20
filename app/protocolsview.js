@@ -18,6 +18,7 @@ import * as TR from "./trainingdata.js";
 import * as PDB from "./pcdb.js";
 import * as O from "./pcoverview.js";
 import * as Core from "./core.js";
+import * as CF from "./caffeinedata.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
 
@@ -374,6 +375,135 @@ function happyHtml(state) {
   </section>`;
 }
 
+
+// Matcha Ritual (1.365.0, wie PC 1.0.440 `MatchaRitualCard.tsx`, Ansicht wie Happy Life einspaltig): Ritual-Karte
+// mit sechs Schritten, Zubereitung, Menge, Uhrzeit, Fokus und Ruhe, Notiz; Koffein auf Wunsch als Einnahme
+// (caffeinedata.js, Getränk „matcha“). Kalender je Monat, Verlauf, Kurve. Logik: `src/domain/matchaRitual.ts`.
+const MR = () => D.matchaRitual;
+const nowClock = () => {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+};
+const mrFresh = () => ({ date: today(), time: nowClock(), style: "usucha", grams: 2, steps: [], focus: null, calm: null, note: "", editId: null, caf: true });
+const mrDraft = () => (X.S.mrDraft ??= mrFresh());
+
+function mrCurve(s) {
+  const pts = MR().matchaSeries(s);
+  if (pts.length < 2) return `<p class="muted small">Die Kurve erscheint ab zwei Ritualen mit Fokus oder Ruhe.</p>`;
+  const W = 340;
+  const H = 120;
+  const x = (i) => 20 + (i / Math.max(1, pts.length - 1)) * (W - 30);
+  const y = (m) => 8 + ((5 - m) / 4) * (H - 20);
+  const line = (k) => pts.map((p, i) => (p[k] === null ? null : `${x(i)},${y(p[k])}`)).filter(Boolean).join(" ");
+  const grid = [1, 2, 3, 4, 5].map((m) => `<line class="hl-curve__grid" x1="20" x2="${W - 10}" y1="${y(m)}" y2="${y(m)}"/><text class="hl-curve__axis" x="6" y="${y(m) + 4}">${m}</text>`).join("");
+  return `<svg class="hl-curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fokus und Ruhe">${grid}<polyline class="hl-curve__line" points="${line("focus")}"/><polyline class="hl-curve__line mr-curve--calm" points="${line("calm")}"/></svg>`;
+}
+
+const mrScale = (key, value) =>
+  `<span class="hl-moods">${[1, 2, 3, 4, 5]
+    .map((n) => `<button class="hl-mood${value === n ? " is-active" : ""}" data-act="mr-scale" data-key="${key}" data-arg="${n}" aria-pressed="${value === n}">${n}</button>`)
+    .join("")}</span>`;
+
+function matchaHtml(state) {
+  const L = MR();
+  const t = today();
+  const s = state.matchaRitual;
+  const d = mrDraft();
+  const k = L.matchaKpis(s, t);
+  const style = L.styleDef(d.style);
+  const mg = L.matchaCaffeine(Number(d.grams) || 0);
+  const month = X.S.mrMonth ?? t.slice(0, 7);
+  const picked = X.S.mrDay ?? null;
+  const weeks = L.matchaMonth(s, month, t);
+  const all = L.matchaList(s);
+  const shown = picked ? all.filter((e) => e.date === picked) : all.slice(0, 8);
+  const [yy, mm] = month.split("-");
+  const monthName = new Date(Number(yy), Number(mm) - 1, 1).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+  const err = X.S.mrErrors ?? {};
+  const cal = `<div class="hl-cal__days">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((w) => `<span class="muted small mr-cal__wd">${w}</span>`).join("")}${weeks
+    .flat()
+    .map(
+      (x) =>
+        `<button class="hl-cal__day${x.count ? " is-done" : ""}${x.today ? " is-today" : ""}${picked === x.date ? " is-selected" : ""}${x.inMonth ? "" : " mr-cal__out"}" data-act="mr-day" data-arg="${x.date}" aria-pressed="${picked === x.date}">${Number(x.date.slice(8))}</button>`,
+    )
+    .join("")}</div>`;
+  const rows = shown.length
+    ? `<ul class="mr-list">${shown
+        .map(
+          (e) => `<li class="mr-list__row"><button class="linkbtn mr-list__main" data-act="mr-edit" data-arg="${esc(e.id)}"><b>${fmtDay(e.date)} ${esc(e.time)}</b> · ${esc(L.styleDef(e.style).label)} · ${num(e.grams, 1)} g · ${e.steps.length}/${L.MATCHA_STEPS.length} Schritte${e.focus !== null ? ` · Fokus ${e.focus}` : ""}${e.calm !== null ? ` · Ruhe ${e.calm}` : ""}${e.caffeineId ? ` · ${num(L.matchaCaffeine(e.grams), 0)} mg` : ""}${e.note ? `<span class="muted small mr-list__note">${esc(e.note)}</span>` : ""}</button><button class="btn sm mr-list__del" data-act="mr-del" data-arg="${esc(e.id)}" aria-label="Ritual löschen">🗑</button></li>`,
+        )
+        .join("")}</ul>`
+    : `<p class="muted small">${picked ? "An diesem Tag gab es kein Ritual." : "Noch kein Ritual gespeichert."}</p>`;
+  return `<section class="card hl-card mr" id="matcha-ritual">
+    <div class="wo-head"><h3>Matcha Ritual</h3></div>
+    <p class="muted small card-info">Eine Schale Matcha in sechs Schritten – so oft du willst. Koffein: rund 32 mg je Gramm Pulver.</p>
+    <div class="hl-kpis">
+      <div class="hl-kpi"><span class="muted small">Rituale</span><b>${k.total}</b><span class="muted small">${k.week} diese Woche</span></div>
+      <div class="hl-kpi"><span class="muted small">Serie</span><b>${k.streak} ${k.streak === 1 ? "Tag" : "Tage"}</b><span class="muted small">längste Serie: ${k.longest}</span></div>
+      <div class="hl-kpi"><span class="muted small">Fokus · Ruhe</span><b>${k.focus === null ? "–" : num(k.focus, 1)} · ${k.calm === null ? "–" : num(k.calm, 1)}</b><span class="muted small">Ø letzte 10</span></div>
+      <div class="hl-kpi"><span class="muted small">Koffein aus Matcha</span><b>${num(k.caffeine7, 0)} mg</b><span class="muted small">letzte 7 Tage</span></div>
+    </div>
+    <p class="small hl-reminder"><b>Tipp:</b> Matcha am Vormittag oder frühen Nachmittag – spätestens 8 Stunden vor dem Schlafen.</p>
+    <div class="hl-day">
+      <div class="hl-day__tags"><span class="hl-pill hl-pill--day">${d.editId ? "Ritual ändern" : "Neues Ritual"}</span></div><p class="small muted">${esc(style.label)}: ${esc(style.text)}</p>
+      ${L.MATCHA_STEPS.map((st, i) => `<p class="prot-tier">${"①②③④⑤⑥"[i]} ${esc(st.title)}</p><label class="prot-check"><input type="checkbox" data-mr-step="${i}" ${d.steps.includes(i) ? "checked" : ""}><span>${esc(st.text)}</span></label>`).join("")}
+      <div class="mr-form">
+        <label class="small">Zubereitung<select data-mr="style">${L.MATCHA_STYLES.map((x) => `<option value="${x.id}" ${x.id === d.style ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select></label>
+        <label class="small">Pulver (g)<input type="number" inputmode="decimal" min="0.5" max="20" step="0.5" data-mr="grams" value="${esc(String(d.grams))}">${err.grams ? `<span class="field-error">${esc(err.grams)}</span>` : ""}</label>
+        <label class="small">Datum<input type="date" data-mr="date" value="${esc(d.date)}" max="${t}">${err.date ? `<span class="field-error">${esc(err.date)}</span>` : ""}</label>
+        <label class="small">Uhrzeit<input type="time" data-mr="time" value="${esc(d.time)}">${err.time ? `<span class="field-error">${esc(err.time)}</span>` : ""}</label>
+      </div>
+      <div class="hl-day__foot"><span class="muted small">Fokus danach</span>${mrScale("focus", d.focus)}</div>
+      <div class="hl-day__foot"><span class="muted small">Ruhe danach</span>${mrScale("calm", d.calm)}</div>
+      <textarea class="hl-note" data-mr="note" rows="2" maxlength="${L.MATCHA_NOTE_MAX}" placeholder="Notiz (Geschmack, Sorte, wie es dir ging) …" aria-label="Notiz zum Ritual">${esc(d.note)}</textarea>
+      <label class="prot-check small"><input type="checkbox" data-mr="caf" ${d.caf ? "checked" : ""}><span>Koffein mitzählen (${num(mg, 0)} mg unter „Koffein“)</span></label>
+      <div class="btm-actions">${d.editId ? `<button class="btn sm" data-act="mr-cancel">Abbrechen</button>` : ""}<button class="btn primary" data-act="mr-save">${d.editId ? "Änderung speichern" : "Ritual speichern"}</button></div>
+    </div>
+    <div class="mr-calhead"><button class="btn sm" data-act="mr-month" data-arg="-1" aria-label="Voriger Monat">‹</button><p class="prot-tier">${esc(monthName)}</p><button class="btn sm" data-act="mr-month" data-arg="1" aria-label="Nächster Monat" ${month >= t.slice(0, 7) ? "disabled" : ""}>›</button></div>
+    <div class="hl-cal">${cal}</div>
+    <p class="small muted hl-legend"><span class="hl-sw is-done"></span> Ritual <span class="hl-sw is-today"></span> heute</p>
+    <p class="prot-tier">${picked ? `Rituale am ${fmtDay(picked)}` : "Letzte Rituale"}</p>${rows}
+    <p class="prot-tier">Fokus und Ruhe</p>${mrCurve(s)}
+    <p class="muted small"><span class="mr-key"></span> Fokus <span class="mr-key mr-key--calm"></span> Ruhe · Skala 1–5</p>
+    ${hlMag(L.MATCHA_MAGAZINE, "Zum Heft")}
+  </section>`;
+}
+
+async function mrSave() {
+  const L = MR();
+  const S = X.S;
+  const d = mrDraft();
+  const input = { date: d.date, time: d.time, style: d.style, grams: Number(String(d.grams).replace(",", ".")), steps: d.steps, focus: d.focus, calm: d.calm, note: d.note };
+  const errors = L.checkMatcha(input, today());
+  S.mrErrors = errors;
+  if (Object.keys(errors).length) return X.rerender();
+  const state = readState();
+  const id = d.editId ?? X.uuid();
+  const old = d.editId ? state.matchaRitual?.sessions[d.editId] : null;
+  let cafId = old?.caffeineId ?? null;
+  try {
+    const cin = { date: input.date, time: input.time, drinkId: L.MATCHA_DRINK_ID, label: L.matchaLabel(input.style, input.grams), ml: null, mg: L.matchaCaffeine(input.grams) };
+    if (d.caf) {
+      if (cafId && old && old.date === input.date) CF.updateIntake(S.catalog, S.caffeine, cafId, cin, new Date());
+      else {
+        if (cafId) CF.deleteIntake(S.catalog, S.caffeine, cafId, new Date());
+        cafId = CF.addIntake(S.catalog, S.caffeine, cin, { uuid: X.uuid, now: new Date() });
+      }
+    } else if (cafId) {
+      CF.deleteIntake(S.catalog, S.caffeine, cafId, new Date());
+      cafId = null;
+    }
+    await X.store.set("caffeine", S.caffeine);
+  } catch (e) {
+    X.toast(e.message, true);
+    return;
+  }
+  S.mrDraft = mrFresh();
+  S.mrErrors = {};
+  await writeState({ ...state, matchaRitual: L.saveMatchaSession(state.matchaRitual, id, input, cafId) });
+  X.toast(`Ritual gespeichert${cafId ? ` · ${num(L.matchaCaffeine(input.grams), 0)} mg Koffein` : ""}.`);
+}
+
 function detailHtml(p, state) {
   const L = P();
   const done = new Set(state.done[p.id] ?? []);
@@ -434,6 +564,10 @@ export function protocolsTabHtml() {
   const extraTiles = [
     ["btm-challenge", "21 Tage Challenge", "Built to Move – 10–20 min am Tag", state.challenge ? `Tag ${Math.min(C().CHALLENGE_DAYS, C().currentDay(state.challenge, t))}/${C().CHALLENGE_DAYS}` : ""],
     ["happy-life-50", "50 Tage Happy Life", "Wie also glücklich sein? (Pépin)", state.happyLife ? `Etappe ${Math.min(HL().HAPPY_DAYS, HL().happyCurrentDay(state.happyLife, t))}/${HL().HAPPY_DAYS}` : ""],
+    ["matcha-ritual", "Matcha Ritual", "Eine Schale in sechs Schritten", (() => {
+      const n = MR().matchaKpis(state.matchaRitual, t).total;
+      return n ? `${n} Ritual${n === 1 ? "" : "e"}` : "";
+    })()],
   ]
     .map(
       ([id, name, book, pr]) =>
@@ -449,7 +583,7 @@ export function protocolsTabHtml() {
         return `<button role="tab" aria-selected="${on}" class="prot-pick__btn ${on ? "is-active" : ""}" data-act="prot-pick" data-arg="${esc(p.id)}"><b>${esc(p.name)}</b><span class="small">${esc(p.book)}</span>${pr.done ? `<span class="muted small">✓ ${pr.done}/${pr.total}</span>` : ""}</button>`;
       }).join("")}${extraTiles}</div>
     </section>
-    ${extra === "btm-challenge" ? challengeHtml(state) : extra === "happy-life-50" ? happyHtml(state) : detailHtml(active, state)}
+    ${extra === "btm-challenge" ? challengeHtml(state) : extra === "happy-life-50" ? happyHtml(state) : extra === "matcha-ritual" ? matchaHtml(state) : detailHtml(active, state)}
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Gemeinsamer Nenner</h3></summary>${list(L.COMMON_GROUND)}</details>
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Wo sich die Protokolle widersprechen</h3></summary>
       ${L.DISAGREEMENTS.map((d) => `<p class="prot-tier">${esc(d.topic)}</p><dl class="prot-dl">${L.PROTOCOLS.map((p) => `<div><dt>${esc(p.name)}</dt><dd>${esc(d.views[p.id] ?? "–")}</dd></div>`).join("")}</dl>`).join("")}
@@ -608,6 +742,51 @@ export const protocolsActions = {
     const s = readState().happyLife;
     if (s) hlPatch(day, { favorite: !HL().dayEntry(s, day).favorite });
   },
+  "mr-scale": (el) => {
+    const d = mrDraft();
+    const n = Number(el.dataset.arg);
+    d[el.dataset.key] = d[el.dataset.key] === n ? null : n;
+    X.rerender();
+  },
+  "mr-save": () => void mrSave(),
+  "mr-cancel": () => {
+    X.S.mrDraft = mrFresh();
+    X.S.mrErrors = {};
+    X.rerender();
+  },
+  "mr-edit": (el) => {
+    const e = readState().matchaRitual?.sessions[el.dataset.arg];
+    if (!e) return;
+    X.S.mrDraft = { ...e, steps: [...e.steps], editId: el.dataset.arg, caf: e.caffeineId !== null };
+    X.S.mrErrors = {};
+    X.rerender();
+    setTimeout(() => document.getElementById("matcha-ritual")?.scrollIntoView({ block: "start" }), 50);
+  },
+  "mr-del": async (el) => {
+    if (!X.confirmTwice(el, "Löschen?")) return;
+    const state = readState();
+    const id = el.dataset.arg;
+    const caf = state.matchaRitual?.sessions[id]?.caffeineId;
+    if (caf) {
+      try {
+        CF.deleteIntake(X.S.catalog, X.S.caffeine, caf, new Date());
+        await X.store.set("caffeine", X.S.caffeine);
+      } catch (e) {
+        X.toast(e.message, true);
+      }
+    }
+    if (X.S.mrDraft?.editId === id) X.S.mrDraft = mrFresh();
+    await writeState({ ...state, matchaRitual: MR().deleteMatchaSession(state.matchaRitual, id) });
+  },
+  "mr-month": (el) => {
+    X.S.mrMonth = MR().shiftMonth(X.S.mrMonth ?? today().slice(0, 7), Number(el.dataset.arg));
+    X.S.mrDay = null;
+    X.rerender();
+  },
+  "mr-day": (el) => {
+    X.S.mrDay = X.S.mrDay === el.dataset.arg ? null : el.dataset.arg;
+    X.rerender();
+  },
   "prot-pick": (el) => {
     const s = readState();
     void writeState({ ...s, active: el.dataset.arg });
@@ -624,6 +803,24 @@ export const protocolsActions = {
 /** Häkchen im 7-Wochen-Start. true = behandelt. */
 export function protocolsChange(el) {
   const ds = el.dataset ?? {};
+  if (ds.mrStep !== undefined) {
+    const d = mrDraft();
+    const i = Number(ds.mrStep);
+    d.steps = el.checked ? [...new Set([...d.steps, i])] : d.steps.filter((n) => n !== i);
+    return true;
+  }
+  if (ds.mr) {
+    const d = mrDraft();
+    if (ds.mr === "caf") d.caf = el.checked;
+    else if (ds.mr === "style") {
+      d.style = el.value;
+      d.grams = MR().styleDef(el.value).grams;
+      X.rerender();
+    } else if (ds.mr === "grams") {
+      d.grams = el.value;
+    } else d[ds.mr] = el.value;
+    return true;
+  }
   if (ds.hlEx) {
     hlPatch(Number(ds.hlEx), { exerciseDone: el.checked });
     return true;

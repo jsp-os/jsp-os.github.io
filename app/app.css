@@ -5960,3 +5960,18 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .mtl-addon-amt input {
   width: 5rem;
 }
+/* Matcha Ritual (1.365.0, wie PC 1.0.440): Formular, Monatskopf, Verlauf; sonst Happy-Life-Klassen */
+.mr-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 4px; }
+.mr-form label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mr-form input, .mr-form select { min-width: 0; width: 100%; }
+.mr-calhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.mr-calhead .prot-tier { margin: 0; }
+.mr-cal__wd { text-align: center; }
+.hl-cal__day.mr-cal__out { opacity: .45; }
+.mr-list { list-style: none; margin: 0; padding: 0; }
+.mr-list__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.mr-list__main { min-width: 0; text-align: left; overflow-wrap: anywhere; hyphens: auto; }
+.mr-list__note { display: block; }
+.mr-curve--calm { stroke: var(--blue); }
+.mr-key { display: inline-block; width: 14px; height: 3px; margin: 0 4px 2px; border-radius: 2px; background: var(--orange); vertical-align: middle; }
+.mr-key--calm { background: var(--blue); }

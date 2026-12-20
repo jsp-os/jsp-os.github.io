@@ -4578,6 +4578,12 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.365.0 (20.12.2026, PC 1.0.440): Matcha Ritual, Magazin, Sonnentor
+
+- Protocols → „Matcha Ritual“ (`protocolsview.js` `matchaHtml`, Logik `D.matchaRitual`): sechs Schritte, Zubereitung, Menge, Fokus/Ruhe, Notiz, Monatskalender, Verlauf; Koffein als Einnahme über `caffeinedata.js` (Getränk `matcha`).
+- Magazin „Matcha and the Ritual“ (Cover `icoach/magazin/matcha-ritual.jpg`, PDF unter `media/icoach/magazin/`).
+- Paket Sonnentor einzeln in `pakete/index.json`; Startpaket mit Matcha-Pulver, Milchsorten und 6 Vorlagen „Matcha Latte“.
+
 ## 1.364.0 (20.12.2026, PC 1.0.439): Generische Tees, Koffein der Tees mit Glas-Uhrzeit
 
 - Startpaket mit 27 generischen Tees (Hersteller „Generisch“, Standardrezeptur in der Notiz, Koffein je 100 ml).

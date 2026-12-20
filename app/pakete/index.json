@@ -4,12 +4,12 @@
   {
    "key": "eat-and-drink-expansion-pack",
    "manufacturer": "Eat and Drink Expansion Pack",
-   "title": "30.087 Lebensmittel aus 41 Herstellerpaketen",
-   "version": "2026.12.19.5",
+   "title": "30.543 Lebensmittel aus 42 Herstellerpaketen",
+   "version": "2026.12.20",
    "file": "Eat-and-Drink-Expansion-Pack.json",
-   "foods": 30087,
+   "foods": 30543,
    "supplements": 0,
-   "bytes": 24194626
+   "bytes": 24620495
   },
   {
    "key": "supplement-expansion-pack",
@@ -60,6 +60,16 @@
    "foods": 317,
    "supplements": 0,
    "bytes": 266407
+  },
+  {
+   "key": "sonnentor",
+   "manufacturer": "Sonnentor",
+   "title": "Sonnentor – Bio-Tee, Gewürze, Kaffee, Sirupe und Feinkost",
+   "version": "2026.12.20",
+   "file": "Sonnentor.json",
+   "foods": 456,
+   "supplements": 0,
+   "bytes": 475490
   }
  ]
 }
