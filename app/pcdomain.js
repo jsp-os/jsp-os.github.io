@@ -15077,7 +15077,12 @@ var NAME_PATTERNS = [
     "calf_seated"
   ],
   [new RegExp(`${CALF_WORDS}|calf[- ]?raise`, "i"), "calf_standing"],
-  [/hip[- ]?thrust|glute[- ]?bridge|beckenheben|hüftheben/i, "hip_thrust"],
+  [
+    /hip[- ]?thrust|glute[- ]?bridge|beckenheben|hüftheben|booty[- ]?(booster|builder)|bootymizer/i,
+    "hip_thrust"
+  ],
+  // 20.12.2026: „Glute Kickback“ ist eine Gesäßübung, kein Trizeps-Kickback
+  [/\b(glute|gesäß|donkey|po)[- ]?kick|kickback.*(glute|gesäß|\bbein)/i, "glute_kick"],
   [/rumänisch|romanian|\brdl\b|kreuzheben|deadlift|good[- ]?morning/i, "deadlift"],
   [/ausfallschritt|lunge|split[- ]?squat|bulgar|step[- ]?up|aufsteiger|pistol|shrimp/i, "step_up"],
   [/hack|kniebeuge|squat/i, "hack_squat"],
@@ -15117,6 +15122,8 @@ var NAME_PATTERNS = [
   ],
   [/bankdrücken|bench[- ]?press|brustpresse|chest[- ]?press|liegestütz|push[- ]?up/i, "press_flat"],
   [/russian twist|holzhacker|woodchop|rotation|pallof/i, "rotation"],
+  // 20.12.2026: Reverse Hyper bzw. Sliding Hip Extension (Hüftstreckung mit gedehnten Beinbeugern)
+  [/reverse[- ]?hyper|sliding[- ]?hip[- ]?extension/i, "reverse_hyper"],
   [/rückenstreck|hyperextension|back[- ]?extension|superman/i, "back_extension"],
   [/crunch|sit[- ]?up|bauch|dragon flag/i, "crunch"]
 ];
@@ -43723,12 +43730,12 @@ var trainingsregeln_default = {
       id: "TR-UE-003",
       status: "freigegeben",
       area: "Beinbeuger",
-      condition: "Keine \xDCbung mit H\xFCftstreckung f\xFCr die Beinbeuger (Rum\xE4nisches Kreuzheben o. \xE4.)",
-      metric: "kein Muster deadlift (bzw. back_extension) neben leg_curl_*",
+      condition: "Beinbeuger nur im Liegen trainiert, keine \xDCbung in gedehnter Position (sitzender Beinbeuger, Rum\xE4nisches Kreuzheben, Hyperextension, Nordic Curl)",
+      metric: "nur Muster leg_curl_lying, kein leg_curl_seated, deadlift, back_extension, reverse_hyper und keine Nordic-/Glute-Ham-/Inverse-Curl-\xDCbung",
       threshold: "3 Einheiten mit Beinbeuger-Muster",
       period: "laufend",
-      recommendation: "Rum\xE4nisches Kreuzheben als zweite Beinbeuger-\xDCbung aufnehmen (2\u20133 \xD7 6\u201310, 1\u20133 RIR).",
-      reason: "Die Beinbeuger beugen das Knie UND strecken die H\xFCfte. Kniebeugen und Hip Thrusts trainieren die Beinbeuger kaum \u2013 die H\xFCftstreckung braucht eine eigene \xDCbung.",
+      recommendation: "Sitzenden Beinbeuger oder Rum\xE4nisches Kreuzheben aufnehmen (2\u20133 \xD7 6\u201310, 1\u20133 RIR); alternativ Hyperextension, Reverse Hyper oder Nordic Curl.",
+      reason: "Die Beinbeuger beugen das Knie UND strecken die H\xFCfte. Am st\xE4rksten wachsen sie, wenn sie gedehnt unter Last arbeiten \u2013 im Sitzen (H\xFCfte gebeugt), beim Rum\xE4nischen Kreuzheben, bei Hyperextensions/Reverse Hyper oder beim Nordic Curl. Hip Thrusts und Kniebeugen trainieren die Beinbeuger kaum (das Knie ist gebeugt bzw. sie arbeiten verk\xFCrzt).",
       alternative: "Wer nur Kreuzheben macht, erg\xE4nzt umgekehrt den sitzenden Beinbeuger (TR-UE-001).",
       display: "Insights + Planung",
       appliesTo: "alle Ziele",
@@ -43742,8 +43749,8 @@ var trainingsregeln_default = {
       evidence: "mittel",
       dataNote: "vorhanden",
       review: null,
-      approvedOn: "2026-11-28",
-      note: null
+      approvedOn: "2026-12-20",
+      note: "Ge\xE4ndert 20.12.2026 auf Wunsch des Nutzers: greift nur noch, wenn ausschlie\xDFlich liegend trainiert wird; gym80 Sliding Hip Extension (Reverse Hyper) und Nordic-Varianten wie EliteFTS Inverse Curl Nordic Ham z\xE4hlen."
     },
     {
       group: "\xDCbungsauswahl",
@@ -66394,6 +66401,7 @@ __export(trainingAdvisor_exports, {
   CALF_IMAGE_RULES: () => CALF_IMAGE_RULES,
   COMPOUND: () => COMPOUND,
   LEGACY_COVERED: () => LEGACY_COVERED,
+  LENGTHENED_HAMSTRING_NAMES: () => LENGTHENED_HAMSTRING_NAMES,
   MODEL_ADVICE: () => MODEL_ADVICE,
   VARIETY_SPECS: () => VARIETY_SPECS,
   byExercise: () => byExercise,
@@ -67816,6 +67824,7 @@ var hit = (rule, basis, items = []) => ({
 var hasGoal = (c, g2) => c.goals.includes(g2);
 var hasModel = (c, id6) => c.models.some((m) => m.id === id6);
 var labels = (patterns) => patterns.map((p) => PATTERN_LABELS[p]).join(", ");
+var LENGTHENED_HAMSTRING_NAMES = /nordic|glute[- ]?ham|\bghr\b|\bghd\b|inverse[- ]?(leg[- ]?)?curl/i;
 var QUAD = ["leg_press", "hack_squat", "belt_squat"];
 var CHEST_PRESS = ["press_flat", "press_incline", "press_decline"];
 var VARIETY_SPECS = [
@@ -67834,10 +67843,14 @@ var VARIETY_SPECS = [
     subject: "Beinbeuger"
   },
   {
+    // 20.12.2026 (Freigabe des Nutzers): nur, wenn ausschließlich liegend trainiert wird – sitzender
+    // Beinbeuger, Kreuzheben, Rückenstrecker, Reverse Hyper (z. B. gym80 Sliding Hip Extension) und
+    // Nordic-/Glute-Ham-Varianten trainieren die Beinbeuger gedehnt.
     id: "TR-UE-003",
     group: ["leg_curl_lying", "leg_curl_seated"],
-    has: [],
-    missing: ["deadlift", "back_extension"],
+    has: ["leg_curl_lying"],
+    missing: ["leg_curl_seated", "deadlift", "back_extension", "reverse_hyper"],
+    missingNames: LENGTHENED_HAMSTRING_NAMES,
     notWith: ["r\xFCcken", "bandscheibe"],
     subject: "Beinbeuger"
   },
@@ -67954,6 +67967,9 @@ function varietyHits(c) {
     const from = list4.map((s) => s.date).sort()[0] ?? "";
     const since = c.sessions.filter((s) => s.date >= from);
     if (since.some((s) => spec.missing.some((p) => s.patterns.has(p)))) continue;
+    const named = spec.missingNames;
+    if (named && since.some((s) => [...s.patterns.values()].some((l) => [...l].some((n4) => named.test(n4)))))
+      continue;
     const used = [
       ...new Set(
         list4.flatMap(
