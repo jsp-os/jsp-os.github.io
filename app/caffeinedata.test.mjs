@@ -118,3 +118,36 @@ test("Koffein zählt mit seiner Menge zum Wasserhaushalt (02.12.2026, wie PC Sch
   CF.updateIntake(c, l, mit, { time: "11:58", drinkId: "monster", label: "Monster Energy", ml: 500, mg: 160 }, now);
   assert.equal(l.rows[mit].row.in_water, 1);
 });
+
+test("Tee als Zusatz zum Wasser zählt mit der Uhrzeit seines Glases (1.364.0, wie PC 1.0.439)", () => {
+  const day = {
+    date: "2026-12-20",
+    intakes: [],
+    fast: null,
+    meals: [
+      {
+        id: "box",
+        mealType: "other",
+        name: "Zusätze (Tee, Sirups)",
+        time: null,
+        values: {},
+        waterAddons: true,
+        createdAt: "x",
+        items: [
+          { id: "t1", foodName: "Schwarztee", caffeineMg: 56.75 },
+          { id: "t2", foodName: "Pfefferminztee", caffeineMg: null },
+        ],
+      },
+    ],
+    glasses: [
+      { id: "g1", time: "08:10", addon: { itemId: "t1" } },
+      { id: "g2", time: "09:00", addon: null },
+    ],
+  };
+  const out = CF.nutritionIntakes(day);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].label, "Schwarztee");
+  assert.equal(out[0].time, "08:10");
+  assert.equal(out[0].timeEstimated, false);
+  assert.equal(out[0].mg, 56.8);
+});

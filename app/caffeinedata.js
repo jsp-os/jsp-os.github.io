@@ -70,7 +70,8 @@ export function caffeineMg(values) {
  * Koffein aus Nutrition eines Tages wie `caffeine::list_with_nutrition` (nur lesen):
  * Supplement-Einnahmen mit dem Nährstoff „Koffein“, Koffein einer Mahlzeit (Nährwerte und Lebensmittel),
  * Fasttracking des Tages. Einträge der Schnellerfassung am PC (`supplement_intake_id`) zählen nur
- * einmal. `day` = { intakes, meals, fast } aus pcdb.js (`intakesOn`, `mealDay(...).meals`, `fastDay`).
+ * einmal. `day` = { intakes, meals, fast, glasses } aus pcdb.js (`intakesOn`, `mealDay(...).meals`, `fastDay`,
+ * `waterDay(...).glasses`).
  */
 /**
  * Koffein einer Mahlzeit wie `meal_caffeine` am PC (1.126.0 / PC 1.0.201): direkt eingetragene
@@ -112,7 +113,19 @@ export function nutritionIntakes(day, linkedIds = new Set()) {
     const fallback = i.timing === "meal" && meal ? assumedTime(meal.mealType) : assumedTime(i.timing);
     out.push(derived(i.id, time, fallback, i.name, mg, "supplement", i.createdAt));
   }
+  // Uhrzeit des Glases je Zusatz-Eintrag (Tee, Sirup …), wie `addon_glass_times` am PC (1.364.0 / PC 1.0.439)
+  const glassTime = new Map();
+  for (const g of day.glasses ?? []) if (g.addon?.itemId && !glassTime.has(g.addon.itemId)) glassTime.set(g.addon.itemId, g.time ?? null);
   for (const m of meals) {
+    if (m.waterAddons) {
+      // Zusätze zum Wasser: Koffein je Tee mit der Uhrzeit seines Glases, nicht gesammelt als Mahlzeit
+      for (const i of m.items ?? []) {
+        const mg = Number(i.caffeineMg);
+        if (!Number.isFinite(mg) || mg <= 0) continue;
+        out.push(derived(i.id, glassTime.get(i.id) ?? null, assumedTime(m.mealType), i.foodName, round(mg, 1), "meal", m.createdAt));
+      }
+      continue;
+    }
     const mg = mealCaffeineMg(m);
     if (mg === null) continue;
     out.push(derived(m.id, m.time ?? null, assumedTime(m.mealType), m.name ?? MEAL_LABELS[m.mealType] ?? "Mahlzeit", mg, "meal", m.createdAt));

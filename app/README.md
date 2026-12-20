@@ -4578,6 +4578,11 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.364.0 (20.12.2026, PC 1.0.439): Generische Tees, Koffein der Tees mit Glas-Uhrzeit
+
+- Startpaket mit 27 generischen Tees (Hersteller „Generisch“, Standardrezeptur in der Notiz, Koffein je 100 ml).
+- Koffein eines Tees als Zusatz zum Wasser zählt im Zeitstrahl mit der Uhrzeit seines Glases (`caffeinedata.nutritionIntakes`, Test).
+
 ## 1.363.0 (20.12.2026, PC 1.0.437): 377 neue Geräte mit Muskelfokus
 
 - Startpaket mit 4.773 Maschinen (377 neu aus dem renewfit-Abgleich: Matrix Aura/Ultra/Versa/Magnum und x-Serien, Technogym Element+/Kinesis/Excite+, Life Fitness Pro 2/Optima/Signature/Silver, Cooper, Athletic Performance u. a.).

@@ -962,7 +962,13 @@ export function caffeineIntakesOn(date, prebuilt = null) {
   let nutritionDay = { date, intakes: [], meals: [], fast: null };
   try {
     const db = prebuilt ?? buildDb();
-    nutritionDay = { date, intakes: P.intakesOn(db, date), meals: P.mealDay(db, date).meals, fast: P.fastDay(db, date) };
+    nutritionDay = {
+      date,
+      intakes: P.intakesOn(db, date),
+      meals: P.mealDay(db, date).meals,
+      fast: P.fastDay(db, date),
+      glasses: P.waterDay(db, date).glasses,
+    };
   } catch {
     // ohne Daten vom PC nur die gespeicherten Portionen
   }
