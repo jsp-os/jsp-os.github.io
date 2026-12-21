@@ -1115,8 +1115,9 @@ var JUICE = /(saft|nektar|limonade|limo|schorle|eistee|cola|tonic|kombucha)$/;
 var teaCategory = (category) => /\b(tee|tea)\b|tee$|tees$|instant-getränk/i.test(category ?? "") || /(früchte|kräuter|schwarz|grün|rooibos|gewürz|wohlfühl)tee/i.test(category ?? "");
 function autoWaterAddon(f) {
   const list4 = words2(f.name);
-  if (list4.some((w) => NEVER.test(w) || NEVER_PART.test(w))) return false;
+  if (list4.some((w) => NEVER_PART.test(w))) return false;
   if (teaCategory(f.category)) return true;
+  if (list4.some((w) => NEVER.test(w))) return false;
   if (/vital[\s-]*(zero[\s-]*)?drink|drink[\s-]*mix/i.test(f.name)) return true;
   if (list4.some((w) => SYRUP.test(w))) {
     return !list4.some((w) => SWEET_SYRUP.test(w));

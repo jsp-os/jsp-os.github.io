@@ -4578,6 +4578,10 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.375.1 (21.12.2026, PC 1.0.452): Tee mit Geschmacksnamen als Zusatz zum Wasser
+
+- Zusatz zum Wasser: Ein Tee (Rubrik Tee oder Name endet auf „tee“/„tea“) erscheint in der Suche, auch wenn der Name „Chocolate“, „Caramel“ o. Ä. enthält (z. B. „Meßmer Hygge-Style Chocolate“). Regel `autoWaterAddon` in `pcdomain.js`.
+
 ## 1.375.0 (21.12.2026, PC 1.0.451): Kingsgym-Geräte in der Maschinendatenbank
 
 - Startpaket mit 4.817 Maschinen (neu: 44 Geräte von Kingsgym/REXGYM); `pcdomain.js`/`focusdata.js` mit den neuen Bewegungsmustern (`machinePatternsKingsgym.ts`).
