@@ -21,7 +21,7 @@ import { buildDb, nutrientCatalog } from "./diary.js";
 import { allergyLabels } from "./allergydata.js";
 import { initValuesImport, valuesImportActions, valuesImportHtml } from "./nutriimport.js";
 
-let H = null; // Helfer aus food.js: X, F, esc, today, trackDate, persist, quickData, startAmount, timeFieldHtml, mealOptions, foodResults
+let H = null; // Helfer aus food.js: X, F, esc, today, trackDate, persist, quickData, startAmount, timeFieldHtml, mealOptions, freeMealKey, foodResults
 
 /** Wird einmal von food.js aufgerufen. */
 export function initPlate(helpers) {
@@ -324,7 +324,8 @@ function plateHtml(p) {
   // „Auswahl aufheben“ / „Alle auswählen“ (1.276.0, wie PC 1.0.340)
   const rowCount = p.items.filter((x) => x.foodId).length + p.extras.length + (Object.keys(p.quickValues).length ? 1 : 0);
   const noneOn = rowCount > 0 && p.items.filter((x) => x.foodId).every((x) => x.off) && p.extras.every((x) => x.off) && (!Object.keys(p.quickValues).length || p.quickOff);
-  const bulk = rowCount > 1 ? `<div class="plt-bulk"><button type="button" class="linkbtn small" data-act="plt-check-all" data-arg="${noneOn ? "on" : "off"}">${noneOn ? "Alle auswählen" : "Auswahl aufheben"}</button></div>` : "";
+  // Praxistest 21.12.2026 (wie PC 1.0.457): Häkchen gelten nur für Gericht/Split
+  const bulk = rowCount > 1 ? `<div class="plt-bulk"><span class="muted small">Häkchen nur für Gericht/Split – eingetragen wird jede Zeile.</span><button type="button" class="linkbtn small" data-act="plt-check-all" data-arg="${noneOn ? "on" : "off"}">${noneOn ? "Alle anhaken" : "Häkchen entfernen"}</button></div>` : "";
   return `${bulk}<ul class="plt-list">${rows.join("") || `<li class="muted small plt-empty">Noch leer – oben suchen, „Wie immer?“ oder einen Favoriten antippen oder den Schnelleintrag nutzen.</li>`}</ul>
     ${!H.F().planAt ? splitHtml(p) : ""}
     ${dish}
@@ -338,6 +339,9 @@ export function plateCardHtml() {
   s._pltRender = (s._pltRender ?? 0) + 1;
   const p = P();
   const planned = Boolean(s.planAt);
+  // Leerer Teller, Mahlzeit nicht selbst gewählt: nicht die schon belegte Mahlzeit vorschlagen,
+  // sondern die nächste freie (Praxistest 21.12.2026, wie PC 1.0.457)
+  if (!planned && !s.mealTypeTouched && plateEmpty(p)) s.mealType = H.freeMealKey(s.mealType);
   const { history, foods } = H.quickData();
   const usual = MB().usualMeals(history, s.mealType, H.today());
   const favs = QM.Q.favoriteFoods(history, H.today(), { limit: 10, key: s.mealType }).filter((x) => foods.has(x.foodId));

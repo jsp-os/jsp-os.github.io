@@ -4578,6 +4578,15 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.376.0 (21.12.2026, PC 1.0.457): Verbesserungen aus dem Praxistest
+
+- Mahlzeit erfassen: Bei leerem Teller wird nicht mehr die schon belegte Mahlzeit vorgeschlagen, sondern die nächste freie (`food.js` `freeMealKey`, wie PC `freeSlotIndex`); eine selbst gewählte Mahlzeit bleibt.
+- Freitext: Grundlebensmittel vor Marken und Gerichten, Stück und Scheiben ohne hinterlegte Portion über übliche Gewichte („3 Eier“ = 165 g, `pieceWeight`), ml-Hinweis bei Lebensmitteln in g – Regeln in `pcdomain.js` (`mealQuick`). Noch nicht übernommene BLS-Lebensmittel werden mit erkannt und beim Eintragen angelegt (`qmBlsFoods`, `blsUseFood`). Eine eingetragene Menge hakt die Zeile an.
+- Teller: Hinweis, dass die Häkchen nur für Gericht/Split gelten („Häkchen entfernen“ statt „Auswahl aufheben“).
+- Body: unter „Körperfett“ Fettmasse und fettfreie Masse in kg (`bodyFatMassHint`).
+- Overview: „Noch kein Erholungswert – dafür braucht es … und einige Vergleichstage“.
+- „Wie gestern / Wie letzten …“: ein Lebensmittel, das an dem Tag mehrfach eingetragen war, steht als eine Zeile mit der Summe (`mealItemsOn` über `pcdomain.js`).
+
 ## 1.375.2 (21.12.2026, PC 1.0.455): Uhrzeit für Gläser ohne Uhrzeit nachtragen
 
 - Tagesverlauf: Gläser ohne Uhrzeit (z. B. am PC über „Wasserhaushalt“ für einen vergangenen Tag eingetragen) stehen jetzt unter „Ohne Uhrzeit: 💧 Wasser · 0,5 l“. Antippen öffnet das Blatt direkt mit dem Uhrzeit-Feld; „Fertig“ speichert (`P.moveWaterGlass`), danach steht das Glas im Verlauf. Regel `untimedGlasses` in `pcdomain.js`.

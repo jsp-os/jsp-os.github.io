@@ -189,7 +189,7 @@ function detailHtml(b, f) {
 }
 
 /** BLS-Lebensmittel als eigenes Lebensmittel anlegen (oder das schon übernommene nehmen). */
-async function useFood(code) {
+export async function blsUseFood(code) {
   const S = X.S;
   const b = ensureBls();
   const f = b ? B.foodByCode(b, code) : null;
@@ -253,7 +253,7 @@ export const blsActions = {
   },
   "bls-use": async (el) => {
     const [code, act] = el.dataset.arg.split("|");
-    const id = await useFood(code);
+    const id = await blsUseFood(code);
     if (!id) return;
     if (act === "food-pick" && X.S.view !== "food") {
       X.S.food.query = "";

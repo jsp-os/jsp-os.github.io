@@ -1249,7 +1249,7 @@ function primeOverviewHtml(db, data, widgets, date, isToday) {
   const plain =
     v.score !== null
       ? "Erholungswert aus Schlaf, HRV, Ruhepuls und deiner Einschätzung (0–100)."
-      : "Noch kein Erholungswert – Schlaf, HRV oder Einschätzung fehlen.";
+      : "Noch kein Erholungswert – dafür braucht es Schlaf, HRV oder Einschätzung und einige Vergleichstage.";
   const line = (key, state, label, value) =>
     `<li class="ov-today__line is-${state}"><span class="ov-today__label">${esc(label)}</span><span class="ov-today__value">${esc(value)}</span></li>`;
   return `<div class="prime-today">${isToday ? primeCoreHtml(db, data, todayInput) : ""}

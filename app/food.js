@@ -1,7 +1,7 @@
 // Jumyō Stark Prinzip Mobil – Oberfläche „Ernährung“: Etikett scannen, Lebensmittel speichern und
 // tracken, Gerichte zusammenstellen. Logik in nutrition.js und label.js, Texterkennung in ocr.js.
-import { applyBlsLink, blsLinkHtml, blsResultsHtml } from "./blsui.js";
-import { isWaterQuery } from "./bls.js";
+import { applyBlsLink, blsLinkHtml, blsResultsHtml, blsUseFood, ensureBls } from "./blsui.js";
+import { BLS_BRAND, indexEntries, isWaterQuery } from "./bls.js";
 import { offReady, offResultsHtml, openOffForm, takeOff } from "./offui.js";
 import * as OFF from "./off.js";
 import * as N from "./nutrition.js";
@@ -24,7 +24,7 @@ let X = null; // Verbindung zur App (Zustand, Anzeige, Speichern)
 export function initFood(ctx) {
   X = ctx;
   // Mahlzeit erfassen wie am PC (1.125.0): Teller „Wird eingetragen“
-  initPlate({ X, F, esc, today, trackDate, trackDayLabel, persist, quickData, startAmount, timeFieldHtml, timeHintHtml, mealOptions, foodResults, planItems, defaultTime, foodDupHtml });
+  initPlate({ X, F, esc, today, trackDate, trackDayLabel, persist, quickData, startAmount, timeFieldHtml, timeHintHtml, mealOptions, freeMealKey, foodResults, planItems, defaultTime, foodDupHtml });
   document.addEventListener("pointerdown", cropStart);
   document.addEventListener("pointermove", cropMove);
   document.addEventListener("pointerup", cropEnd);
@@ -129,6 +129,22 @@ export const mealOptionsFor = (date, value) => {
 
 const mealOptions = (value) => mealOptionsFor(trackDate(), value);
 
+/**
+ * Freie Mahlzeit für „Mahlzeit erfassen“ (Praxistest 21.12.2026, wie PC 1.0.457): die nach
+ * Uhrzeit vorgeschlagene, wenn frei, sonst die nächste freie danach, sonst die erste davor.
+ */
+function freeMealKey(value) {
+  const filled = filledMealKeys(trackDate());
+  if (!filled) return value;
+  const keys = N.mealChoices(value).map((m) => m.value);
+  const at = keys.indexOf(value);
+  const free = (k) => !filled.has(k);
+  if (at >= 0 && free(keys[at])) return value;
+  const after = keys.slice(at + 1).find(free);
+  if (after) return after;
+  return keys.slice(0, Math.max(at, 0)).find(free) ?? value;
+}
+
 /** Aktuelle Uhrzeit „HH:MM“ */
 const clockNow = () => {
   const d = new Date();
@@ -200,13 +216,30 @@ function freeTextCard() {
   </section>`;
 }
 
+/**
+ * BLS-Einträge für den Freitext (Praxistest 21.12.2026, wie PC 1.0.457): noch nicht übernommene
+ * BLS-Lebensmittel werden mit erkannt und erst beim Eintragen als eigenes Lebensmittel angelegt.
+ */
+const qmBls = new Map();
+function qmBlsFoods(foods) {
+  qmBls.clear();
+  const b = ensureBls();
+  if (!b) return [];
+  const taken = new Set([...foods.values()].filter((f) => f.brand === BLS_BRAND).map((f) => String(f.name).trim().toLowerCase()));
+  for (const e of indexEntries(b)) {
+    if (taken.has(String(e.name).trim().toLowerCase())) continue;
+    qmBls.set(`bls:${e.code}`, { id: `bls:${e.code}`, name: e.name, brand: BLS_BRAND, basis_unit: "g", portion_name: null, portion_amount: null });
+  }
+  return [...qmBls.values()].map(QM.quickFood);
+}
+
 function parsedHtml(parsed, foods) {
   if (!parsed.length) return `<p class="muted small">Nichts erkannt. Beispiel: „200 g Hähnchen, 2 Eier“.</p>`;
   const on = parsed.filter((l) => l.on).length;
   return `<ul class="qm-parsed">${parsed
     .map((l, i) => {
       const opts = l.candidates.length
-        ? l.candidates.map((id) => foods.get(id)).filter(Boolean).map((f) => `<option value="${esc(f.id)}" ${f.id === l.foodId ? "selected" : ""}>${esc(N.foodLabel(f))}</option>`).join("")
+        ? l.candidates.map((id) => foods.get(id) ?? qmBls.get(id)).filter(Boolean).map((f) => `<option value="${esc(f.id)}" ${f.id === l.foodId ? "selected" : ""}>${esc(N.foodLabel(f))}</option>`).join("")
         : `<option value="">Kein Treffer – bitte suchen</option>`;
       const unit = foods.get(l.foodId)?.basis_unit ?? "g";
       return `<li class="qm-parsed__item${l.uncertain ? " is-uncertain" : ""}">
@@ -1228,7 +1261,8 @@ export const foodActions = {
     s.qmText = document.getElementById("qm-text")?.value ?? s.qmText ?? "";
     const { foods, rank } = quickData();
     const list = [...foods.values()].map(QM.quickFood);
-    s.qmParsed = QM.Q.parseFreeText(s.qmText, list, rank).map((l) => ({
+    const blsList = qmBlsFoods(foods);
+    s.qmParsed = QM.Q.parseFreeText(s.qmText, [...list, ...blsList], rank).map((l) => ({
       ...l,
       amount: l.amount === null ? "" : amountText(l.amount),
       on: Boolean(l.foodId && l.amount !== null),
@@ -1250,6 +1284,13 @@ export const foodActions = {
       items.push({ foodId: l.foodId, amount });
     }
     if (!items.length) return X.toast("Bitte mindestens ein Lebensmittel auswählen.", true);
+    // BLS-Treffer erst jetzt als eigenes Lebensmittel anlegen (wie die BLS-Suche)
+    for (const it of items) {
+      if (!String(it.foodId).startsWith("bls:")) continue;
+      const id = await blsUseFood(String(it.foodId).slice(4));
+      if (!id) return;
+      it.foodId = id;
+    }
     // Seit 1.125.0 auf den Teller („Wird eingetragen“) statt sofort eintragen
     for (const it of items) foodActions["plt-add"]({ dataset: { arg: it.foodId } }, it.amount);
     s.qmParsed = null;
@@ -1436,7 +1477,15 @@ export function foodInput(el) {
     const k = el.dataset.qm;
     const i = Number(el.dataset.i);
     if (k === "text") s.qmText = el.value;
-    else if (k === "amount" && s.qmParsed?.[i]) s.qmParsed[i].amount = el.value;
+    else if (k === "amount" && s.qmParsed?.[i]) {
+      // Menge eingetragen → Zeile wird übernommen (Praxistest 21.12.2026, wie PC 1.0.457)
+      const line = s.qmParsed[i];
+      line.amount = el.value;
+      const a = Number(String(el.value).replace(",", "."));
+      line.on = Boolean(line.foodId) && a > 0 && a <= 10000;
+      const box = document.querySelector(`[data-qm="on"][data-i="${i}"]`);
+      if (box) box.checked = line.on;
+    }
     else if (k === "multi-amount" && s.multi?.[i]) s.multi[i].amount = el.value;
     else if (k === "on" && s.qmParsed?.[i]) {
       s.qmParsed[i].on = el.checked;
@@ -1465,6 +1514,7 @@ export function foodInput(el) {
   }
   if (el.dataset.ft) {
     s[el.dataset.ft] = el.value;
+    if (el.dataset.ft === "mealType") s.mealTypeTouched = true;
     const p = document.getElementById("track-preview");
     if (p) p.textContent = trackPreview();
     return true;

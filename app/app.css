@@ -4804,7 +4804,8 @@ html[data-theme="dark"] { --k-sleep: #a39be3; --k-meal: #e0a54a; --k-workout: #7
 .notes-help > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .85rem; font-weight: 600; color: var(--blue); cursor: pointer; }
 .notes-help > p { margin: 0 0 4px; line-height: 1.45; }
 /* „Auswahl aufheben“ / „Alle auswählen“ über dem Teller (1.276.0) */
-.plt-bulk { display: flex; justify-content: flex-end; margin: -2px 0 2px; }
+.plt-bulk { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 2px 10px; margin: -2px 0 2px; }
+.plt-bulk > .muted { flex: 1 1 12em; min-width: 0; }
 .plt-bulk .linkbtn { min-height: 36px; }
 /* Recovery → Anwendungen (1.276.0, wie PC 1.0.340): Farben je Kategorie als Variablen (hell/dunkel) */
 :root { --rs-heat: #D9480F; --rs-heat-soft: #FDE7C8; --rs-cold: #1E88E5; --rs-contrast: #14A3C7; --rs-breath: #5446B8; --rs-light: #E0A526; --rs-body: #1E7A72; --rs-on: #FFFFFF; --rs-on-light: #2A1500; }

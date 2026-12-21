@@ -24758,6 +24758,16 @@ function derivedComposition(values, weightFallbackKg, heightCm = null) {
   }
   return out;
 }
+function bodyFatMassHint(values, weightFallbackKg) {
+  const pct3 = positive2(values[BODY_FAT_METRIC_ID]);
+  if (pct3 === null || pct3 >= 100) return null;
+  const sameDay = positive2(values[WEIGHT_METRIC_ID]);
+  const weight = sameDay ?? (weightFallbackKg !== null && weightFallbackKg > 0 ? weightFallbackKg : null);
+  if (weight === null) return null;
+  const fat2 = round3(weight * pct3 / 100, 1);
+  const lean = round3(weight - fat2, 1);
+  return `\u2248 ${de3(fat2, 1)} kg Fettmasse \xB7 ${de3(lean, 1)} kg fettfreie Masse (bei ${de3(weight, 1)} kg${sameDay === null ? ", zuletzt erfasst" : ""})`;
+}
 
 // src/domain/doctorReport.ts
 var doctorReport_exports = {};
@@ -39287,6 +39297,28 @@ function optionKey(o) {
   optionKeys.set(o, k);
   return k;
 }
+var PLAIN_EXTRA = /* @__PURE__ */ new Set([
+  "roh",
+  "frisch",
+  "gekocht",
+  "gegart",
+  "gedunstet",
+  "gedampft",
+  "natur",
+  "naturell",
+  "ganz",
+  "geschalt",
+  "bls",
+  "4.0",
+  "4,0",
+  "(bls",
+  "4.0)"
+]);
+function onlyPlainExtra(label, words4) {
+  if (!words4.length) return false;
+  const parts2 = label.split(/[\s,()]+/).filter(Boolean);
+  return parts2.every((p) => words4.some((w) => p === w || p.startsWith(w)) || PLAIN_EXTRA.has(p));
+}
 function filterOptions(options, query, limit = 8) {
   const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
   const hits = searchFoods(options, query, optionLike);
@@ -39297,7 +39329,10 @@ function filterOptions(options, query, limit = 8) {
     const rank = first === "" ? 2 : label.startsWith(first) ? 0 : label.includes(` ${first}`) ? 1 : 2;
     const exact = key.exactWords;
     const hit2 = words4.some((w) => exact.includes(w)) ? 0 : 1;
-    return { o, hit: hit2, tier, rank, label, prio: o.priority ?? 0, usage: o.usage ?? 0 };
+    const usage = o.usage ?? 0;
+    const plain2 = tier === 1 && onlyPlainExtra(label, words4) ? 0 : tier;
+    const level = Math.max(0, plain2 - (usage > 0 && plain2 <= 1 ? 1 : 0));
+    return { o, hit: hit2, tier: level, rank, label, prio: o.priority ?? 0, usage };
   });
   scored.sort(
     (a2, b) => a2.hit - b.hit || a2.tier - b.tier || a2.prio - b.prio || b.usage - a2.usage || a2.rank - b.rank || a2.label.localeCompare(b.label, "de")
@@ -48009,6 +48044,7 @@ __export(mealQuick_exports, {
   normText: () => normText,
   parseFreeText: () => parseFreeText,
   parseSharedRecipeText: () => parseSharedRecipeText,
+  pieceWeight: () => pieceWeight,
   planEaten: () => planEaten,
   planItems: () => planItems,
   planSlotKey: () => planSlotKey,
@@ -48024,7 +48060,22 @@ function mealKeyOf(m) {
   return m.mealType === "other" && m.name ? `x:${m.name}` : m.mealType;
 }
 function mealItemsOn(history, date, key) {
-  return history.filter((m) => m.date === date && m.key === key).flatMap((m) => m.items.filter((i) => i.amount > 0).map((i) => ({ ...i })));
+  const out = [];
+  const at = /* @__PURE__ */ new Map();
+  for (const m of history) {
+    if (m.date !== date || m.key !== key) continue;
+    for (const i of m.items) {
+      if (!(i.amount > 0)) continue;
+      const had = at.get(i.foodId);
+      if (had) had.amount = Math.round((had.amount + i.amount) * 10) / 10;
+      else {
+        const item2 = { ...i };
+        at.set(i.foodId, item2);
+        out.push(item2);
+      }
+    }
+  }
+  return out;
 }
 var sameItems = (a2, b) => a2.length === b.length && a2.every((x, i) => x.foodId === b[i]?.foodId && Math.abs(x.amount - (b[i]?.amount ?? 0)) < 0.05);
 function repeatChoices(history, date, key) {
@@ -48207,8 +48258,40 @@ function wordsOf2(text4) {
 function wordMatches(query, hay) {
   const q = stem(query);
   return hay.some(
-    (h) => h.startsWith(query) || stem(h) === q || q.length >= 3 && h.startsWith(q) || h.length >= 4 && query.startsWith(stem(h))
+    (h) => h.startsWith(query) || stem(h) === q || q.length >= 3 && h.startsWith(q) || // „Haferflocke“ → „Haferflocken“; nicht „Olivenöl“ → „Oliven“ (Praxistest 21.12.2026)
+    h.length >= 4 && query.startsWith(stem(h)) && stem(h).length >= query.length - 2
   );
+}
+var PLAIN_WORDS = /* @__PURE__ */ new Set([
+  "roh",
+  "frisch",
+  "gekocht",
+  "gegart",
+  "gedunstet",
+  "gedampft",
+  "natur",
+  "naturell",
+  "ganz",
+  "geschalt",
+  "ungeschalt",
+  "bls",
+  "fettarm",
+  "vollfett",
+  "pasteurisiert",
+  "ohne",
+  "salz",
+  "fett"
+]);
+function matchTier2(words4, name) {
+  const nameWords2 = wordsOf2(name).filter((w) => !/^\d+$/.test(w));
+  const inName = words4.every((w) => wordMatches(w, nameWords2));
+  if (!inName) return 0;
+  const exact = words4.every((w) => nameWords2.some((h) => h === w || stem(h) === stem(w)));
+  if (!exact) return 1;
+  const extra = nameWords2.filter(
+    (h) => !PLAIN_WORDS.has(h) && !words4.some((w) => h === w || stem(h) === stem(w))
+  ).length;
+  return extra <= 1 ? 3 : 2;
 }
 function matchFood(name, foods, rank = /* @__PURE__ */ new Map()) {
   const words4 = wordsOf2(name);
@@ -48218,14 +48301,17 @@ function matchFood(name, foods, rank = /* @__PURE__ */ new Map()) {
     if (!words4.every((w) => wordMatches(w, hay))) return null;
     const first = wordsOf2(f.name)[0] ?? "";
     const starts = first.startsWith(stem(words4[0])) ? 1 : 0;
-    return { f, used: rank.get(f.id) ?? 0, starts, len: f.name.length };
+    const used = rank.get(f.id) ?? 0;
+    const tier = matchTier2(words4, f.name);
+    const score2 = tier === 0 ? 0 : tier * 2 + (used > 0 ? 1 : 0);
+    return { f, used, starts, score: score2, len: f.name.length };
   }).filter((x) => x !== null).sort(
-    (a2, b) => b.used - a2.used || b.starts - a2.starts || a2.len - b.len || a2.f.name.localeCompare(b.f.name, "de")
+    (a2, b) => b.score - a2.score || b.used - a2.used || b.starts - a2.starts || a2.len - b.len || a2.f.name.localeCompare(b.f.name, "de")
   );
   const best = scored[0];
   if (!best) return { foodId: null, candidates: [], ambiguous: false };
   const second = scored[1];
-  const ambiguous = second !== void 0 && second.used === best.used && second.starts === best.starts;
+  const ambiguous = second !== void 0 && second.score === best.score && second.used === best.used && second.starts === best.starts;
   return {
     foodId: best.f.id,
     candidates: scored.slice(0, 5).map((x) => x.f.id),
@@ -48265,13 +48351,62 @@ function splitQuantity(part) {
   return { value: null, unit: null, name: spaced };
 }
 var roundAmountText = (v) => Math.round(v * 10) / 10;
+var PIECE_WEIGHTS = [
+  ["ei", 55],
+  ["banan", 120],
+  ["apfel", 180],
+  ["apfl", 180],
+  ["birn", 170],
+  ["orang", 150],
+  ["mandarin", 70],
+  ["kiwi", 75],
+  ["tomat", 100],
+  ["kartoffel", 150],
+  ["karott", 80],
+  ["mohr", 80],
+  ["zwiebel", 80],
+  ["paprika", 160],
+  ["avocado", 140],
+  ["zitron", 80],
+  ["pfirsich", 130],
+  ["brotch", 60],
+  ["semmel", 60],
+  ["weckerl", 60]
+];
+var SLICE_WEIGHTS = [
+  ["toast", 25],
+  ["brot", 50],
+  ["kas", 25],
+  ["schink", 15],
+  ["wurst", 15],
+  ["salami", 10]
+];
+var formatPiece = (g2) => String(g2).replace(".", ",");
+function pieceWeight(name, slice = false) {
+  const words4 = wordsOf2(name).map(stem);
+  const table2 = slice ? SLICE_WEIGHTS : PIECE_WEIGHTS;
+  for (const [key, grams] of table2) {
+    if (words4.some((w) => key.length <= 2 ? w === key : w.startsWith(key) || w.endsWith(key)))
+      return grams;
+  }
+  return null;
+}
+var SLICE_UNITS = /* @__PURE__ */ new Set(["scheibe", "scheiben"]);
 function amountFor(q, food) {
   const portion = food?.portionAmount && food.portionAmount > 0 ? food.portionAmount : null;
   const unit = food?.basisUnit ?? "g";
+  const slice = q.unit !== null && SLICE_UNITS.has(q.unit);
+  const piece = food ? pieceWeight(q.name, slice) ?? pieceWeight(food.name, slice) : null;
+  const byPiece = (count2) => ({
+    amount: roundAmountText(count2 * piece),
+    note: `${slice ? "Scheibe" : "St\xFCck"} mit ${formatPiece(piece)} g angenommen \u2013 bitte pr\xFCfen.`,
+    assumed: true
+  });
   if (q.unit) {
     const f = UNITS2[q.unit];
     if (f === "portion") {
       if (!food) return { amount: null, note: null, assumed: false };
+      if (!portion && piece) return byPiece(q.value ?? 1);
       if (!portion) {
         return {
           amount: null,
@@ -48281,10 +48416,17 @@ function amountFor(q, food) {
       }
       return { amount: roundAmountText((q.value ?? 1) * portion), note: null, assumed: false };
     }
-    if (typeof f === "number")
-      return { amount: roundAmountText((q.value ?? 0) * f), note: null, assumed: false };
+    if (typeof f === "number") {
+      const liquid = q.unit === "ml" || q.unit === "cl" || q.unit === "dl" || q.unit.startsWith("l");
+      return {
+        amount: roundAmountText((q.value ?? 0) * f),
+        note: liquid && food?.basisUnit === "g" ? "Menge in ml \u2013 dieses Lebensmittel wird in g gez\xE4hlt, bitte pr\xFCfen." : null,
+        assumed: liquid && food?.basisUnit === "g"
+      };
+    }
   }
   if (q.value === null) {
+    if (!portion && piece) return byPiece(1);
     if (portion)
       return {
         amount: portion,
@@ -48295,6 +48437,7 @@ function amountFor(q, food) {
   }
   if (portion && q.value < 10)
     return { amount: roundAmountText(q.value * portion), note: null, assumed: false };
+  if (piece && q.value < 10) return byPiece(q.value);
   if (q.value >= 10)
     return { amount: roundAmountText(q.value), note: `Menge als ${unit} gelesen.`, assumed: true };
   return { amount: null, note: "Menge ohne Einheit \u2013 bitte eintragen.", assumed: true };
@@ -59045,7 +59188,7 @@ __export(globalSearch_exports, {
   coreQuery: () => coreQuery,
   dayEntries: () => dayEntries,
   entry: () => entry2,
-  matchTier: () => matchTier2,
+  matchTier: () => matchTier3,
   parseDayQuery: () => parseDayQuery,
   primaryHref: () => primaryHref,
   searchAll: () => searchAll
@@ -59143,7 +59286,7 @@ function dayEntries(date) {
     entry2("day", `${date}:neat`, `${label} \u2013 Alltagsbewegung`, `#/training?tab=neat&date=${date}`)
   ];
 }
-function matchTier2(label, query) {
+function matchTier3(label, query) {
   const l = normalizeSearch2(label);
   const q = normalizeSearch2(query);
   if (l === q) return 0;
@@ -59193,7 +59336,7 @@ function searchAll(entries, query, today, limit = 12) {
   const day2 = parseDayQuery(query, today);
   const days3 = day2 ? dayEntries(day2) : [];
   const q = coreQuery(query);
-  const hits = filterOptions(entries, q, Math.max(limit * 20, 200)).map((h, i) => ({ h, i, tier: matchTier2(h.label, q) })).sort((a2, b) => a2.tier - b.tier || a2.i - b.i).map((x) => x.h);
+  const hits = filterOptions(entries, q, Math.max(limit * 20, 200)).map((h, i) => ({ h, i, tier: matchTier3(h.label, q) })).sort((a2, b) => a2.tier - b.tier || a2.i - b.i).map((x) => x.h);
   return [...days3, ...hits].slice(0, limit);
 }
 
@@ -64316,7 +64459,7 @@ function overviewToday(i) {
 }
 function todayInThree(i) {
   const v = i.verdict;
-  const first = v ? `${v.label}${v.score !== null ? ` (Erholungswert ${v.score} von 100)` : ""}.` : "Noch kein Erholungswert \u2013 Schlaf, HRV oder deine Einsch\xE4tzung fehlen.";
+  const first = v ? `${v.label}${v.score !== null ? ` (Erholungswert ${v.score} von 100)` : ""}.` : "Noch kein Erholungswert \u2013 daf\xFCr braucht es Schlaf, HRV oder deine Einsch\xE4tzung und einige Vergleichstage.";
   const labels2 = [...new Set(i.openLabels)];
   const n3 = labels2.length;
   const second = n3 === 0 ? "F\xFCr heute ist alles eingetragen." : `Noch offen: ${labels2.slice(0, 2).join(", ")}${n3 > 2 ? ` und ${n3 - 2} weitere` : ""}.`;
@@ -88928,6 +89071,7 @@ export {
   biomechanicsUrl,
   blsMatch_exports as blsMatch,
   blsMicro_exports as blsMicro,
+  bodyFatMassHint,
   bodyMapMode_exports as bodyMapMode,
   bookOf,
   browserInflateRaw,

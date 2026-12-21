@@ -573,6 +573,16 @@ function weightStamp() {
     .join(";");
 }
 
+/** Körperfett (%) – mitgelieferte Messgröße 2 */
+const BODY_FAT_ID = "00000000-0000-7000-8000-000000000002";
+
+/** Fettmasse und fettfreie Masse als Hinweis unter „Körperfett“ (wie PC 1.0.457). */
+function fatHintFor(d) {
+  const weights = B.allValues(X.S.catalog, S().local).get(B.WEIGHT_METRIC_ID) ?? [];
+  const last = weights.find((v) => v.row.date <= d.date);
+  return D.bodyFatMassHint ? D.bodyFatMassHint(d.values, last ? Number(last.row.value) : null) : null;
+}
+
 function derivedFor(d) {
   const weights = B.allValues(X.S.catalog, S().local).get(B.WEIGHT_METRIC_ID) ?? [];
   const last = weights.find((v) => v.row.date <= d.date);
@@ -652,6 +662,7 @@ export function viewBodyEntry() {
   const all = B.allValues(X.S.catalog, st.local);
   const sections = B.metricSections(metrics());
   const derived = derivedFor(d);
+  const fatHint = fatHintFor(d);
   // Richtwerte der Altersgruppe unter VO2max und den Funktionstests (wie PC 1.0.351)
   const profile = X.S.catalog?.pc?.profile?.[0] ?? null;
   const normAge = ageOn(profile, d.date);
@@ -693,6 +704,7 @@ export function viewBodyEntry() {
                   <span class="entry-row__input"><input type="text" inputmode="decimal" enterkeyhint="next" data-bd="value" data-id="${esc(m.id)}"
                     value="${esc(calc ? fmtNum(calc.value, m.decimals ?? 1) : (d.values[m.id] ?? ""))}" ${calc ? "disabled" : ""} ${d.errors[m.id] ? 'aria-invalid="true"' : ""} aria-label="${esc(m.name)}"><span class="unit">${esc(m.unit)}</span></span>
                   ${calc ? `<span class="muted small entry-row__err">${esc(calc.note)}</span>` : ""}
+                  ${m.id === BODY_FAT_ID && fatHint ? `<span class="muted small entry-row__err">${esc(fatHint)}</span>` : ""}
                   ${normOf(m.id) ? `<span class="muted small entry-row__err entry-row__norm" title="${esc(`${normOf(m.id).note} Quelle: ${normOf(m.id).source}.`)}">${esc(normOf(m.id).text)}</span>` : ""}
                   ${d.errors[m.id] ? `<span class="err small entry-row__err">${esc(d.errors[m.id])}</span>` : ""}
                 </label>`;
