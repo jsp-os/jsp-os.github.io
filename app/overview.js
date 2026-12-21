@@ -82,6 +82,14 @@ if (typeof document !== "undefined") {
     },
     true,
   );
+  // Pfeil im Kartenkopf (1.374.0): führt zur Seite, ohne die Karte auf- oder zuzuklappen
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (event.target instanceof Element && event.target.closest(".ov-card__go")) event.preventDefault();
+    },
+    true,
+  );
 }
 
 /** Zuklappbare Karte anderer Seiten (1.74.0, Training → Datenbank): gleicher Speicher wie die Overview. */
@@ -103,12 +111,35 @@ export function openCard(id) {
  * Beschriftung. Wird beim Zeichnen gesetzt (`overviewCardsHtml`).
  */
 let reducedFigures = null;
+/** Tag der Overview beim Zeichnen der Karten (für die Sprungziele, 1.374.0) */
+let cardDate = null;
+
+/**
+ * Pfeil im Kartenkopf zur Seite des Tages (1.374.0, wie PC 1.0.450: Titel als Link). Ziele aus
+ * `D.overviewLinks` – Ernährung → Tagebuch des Tages, NEAT → Training · NEAT des Tages usw.
+ */
+export function cardGoAttrs(id, date) {
+  const t = D.overviewLinks.overviewCardTarget(id);
+  if (!t) return null;
+  let attrs = `data-act="menu-go" data-arg="${esc(t.section)}"`;
+  if (t.tab) attrs += ` data-tab="${esc(t.tab)}"`;
+  if (t.withDate && date) {
+    if (t.section === "nutrition") attrs += ` data-diary-date="${esc(date)}"`;
+    if (t.section === "training" && t.tab === "neat") attrs += ` data-neat-date="${esc(date)}"`;
+  }
+  return attrs;
+}
+
+function cardGoHtml(id, title) {
+  const attrs = cardGoAttrs(id, cardDate);
+  return attrs ? ` <button type="button" class="ov-card__go" ${attrs} aria-label="${esc(title)} öffnen" title="${esc(title)} öffnen">›</button>` : "";
+}
 
 function card(id, title, meta, body, { area = "", wide = false } = {}) {
   const open = reducedFigures ? reducedOpenCards().has(id) : !collapsedCards().has(id);
   const tag = reducedFigures ? (reducedFigures[id] ?? "") : meta;
   return `<details class="card ov-card ${area ? `card--${area}` : ""} ${wide ? "ov-card--wide" : ""}${reducedFigures ? " ov-card--row" : ""}" data-card="${esc(id)}"${open ? " open" : ""}>
-    <summary class="wo-head ov-card__head"><h3>${esc(title)}</h3>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</summary>
+    <summary class="wo-head ov-card__head"><h3>${esc(title)}${cardGoHtml(id, title)}</h3>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</summary>
     ${body}</details>`;
 }
 
@@ -1276,10 +1307,12 @@ export function overviewCardsHtml(db, catalog, date, today) {
       reducedFigures = {};
     }
   }
+  cardDate = date;
   try {
     return overviewGridHtml(db, catalog, date, today, data, week, widgets, layout, todayHtml, threeHtml);
   } finally {
     reducedFigures = null;
+    cardDate = null;
   }
 }
 

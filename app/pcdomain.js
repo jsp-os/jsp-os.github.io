@@ -19106,6 +19106,49 @@ function proteinSuggestions(foods, openProteinG, openKcal, limit = 3) {
   return out;
 }
 
+// src/domain/overviewLinks.ts
+var overviewLinks_exports = {};
+__export(overviewLinks_exports, {
+  OVERVIEW_TARGETS: () => OVERVIEW_TARGETS,
+  overviewCardTarget: () => overviewCardTarget
+});
+var DIARY = { section: "nutrition", tab: "diary", withDate: true };
+var NEAT = { section: "training", tab: "neat", withDate: true };
+var MUSCLES = { section: "training", tab: "progress", anchor: "muscle-title" };
+var OVERVIEW_TARGETS = {
+  // Tagesaussage und Regeneration: Recovery (dort steht die Aussage des Tages)
+  readiness: { section: "recovery" },
+  recovery: { section: "recovery" },
+  "wearable-recovery": { section: "recovery" },
+  weekly: { section: "settings", anchor: "week-goals" },
+  streaks: { section: "insights" },
+  week: { section: "insights" },
+  // Tag im Überblick: Tagesverlauf im Ernährungstagebuch des Tages
+  timeline: DIARY,
+  nutrition: DIARY,
+  energy: DIARY,
+  "caffeine-status": DIARY,
+  extras: { section: "nutrition", tab: "fiber", view: "analysis" },
+  "alcohol-status": { section: "icoach", tab: "widgets" },
+  training: { section: "training", tab: "workouts" },
+  next: { section: "training", tab: "plans" },
+  progress: { section: "training", tab: "progress" },
+  bodymap: MUSCLES,
+  muscles: MUSCLES,
+  neat: NEAT,
+  "wearable-steps": NEAT,
+  // Schlaf: die Nacht zum gewählten Tag
+  sleep: { section: "sleep", withDate: true },
+  sleepreg: { section: "sleep", view: "analysis" },
+  weight: { section: "body", tab: "entry", withDate: true },
+  "microbiome-status": { section: "health", tab: "microbiome" },
+  "hormone-level": { section: "superhuman", tab: "levels" },
+  reminders: { section: "checklists" }
+};
+function overviewCardTarget(id6) {
+  return Object.prototype.hasOwnProperty.call(OVERVIEW_TARGETS, id6) ? OVERVIEW_TARGETS[id6] : null;
+}
+
 // src/domain/sleepVisual.ts
 var sleepVisual_exports = {};
 __export(sleepVisual_exports, {
@@ -61191,7 +61234,8 @@ var nutritionExportPdf_exports = {};
 __export(nutritionExportPdf_exports, {
   OVERVIEW_COLUMNS: () => OVERVIEW_COLUMNS,
   nutritionExportDoc: () => nutritionExportDoc,
-  nutritionExportPdf: () => nutritionExportPdf
+  nutritionExportPdf: () => nutritionExportPdf,
+  waterTextLines: () => waterTextLines
 });
 var M7 = 40;
 var CONTENT_W3 = A4_W - 2 * M7;
@@ -61525,15 +61569,22 @@ function needBlock(l, d) {
   p.text(M7 + 12, top + h - 9, fit3(n3.detail, CONTENT_W3 - 24, 8), { size: 8, color: MUTED5 });
   l.y = top + h + 2;
 }
+var WATER_SIZE = 12;
+var WATER_LINE = 15;
+function waterTextLines(text4, boxWidth) {
+  return wrapToWidth(text4, boxWidth - 24, WATER_SIZE, true);
+}
 function optionalAndWater(l, d) {
   const colW = (CONTENT_W3 - 16) / 2;
   const valueW = colW - 100;
+  const waterLines = waterTextLines(d.water.text, colW);
+  const extra = (waterLines.length - 1) * WATER_LINE;
   const wrapped = d.optional.map((o) => ({
     label: o.label,
     lines: wrapToWidth(o.value, valueW, 8.5)
   }));
   const listH = wrapped.reduce((n3, o) => n3 + o.lines.length * 11 + 3, 0);
-  const h = 22 + Math.max(listH, 52) + 8;
+  const h = 22 + Math.max(listH, 52 + extra) + 8;
   l.ensure(h + 20);
   l.y += 10;
   const top = l.y;
@@ -61549,21 +61600,30 @@ function optionalAndWater(l, d) {
   const x = M7 + colW + 16;
   l.page.rect(x, top, colW, h - 8, { fill: tint3(WATER, 0.92), radius: 6 });
   l.page.text(x + 12, top + 16, "Wasserhaushalt", { size: 10.5, bold: true, color: WATER });
-  l.page.text(x + 12, top + 36, d.water.text, { size: 12, bold: true, color: INK5 });
+  waterLines.forEach((line, i) => {
+    l.page.text(x + 12, top + 36 + i * WATER_LINE, line, {
+      size: WATER_SIZE,
+      bold: true,
+      color: INK5
+    });
+  });
   if (d.water.goalL !== null && d.water.percent !== null) {
     const bw = colW - 24;
     const share2 = Math.min(1, d.water.percent / 100);
-    l.page.rect(x + 12, top + 44, bw, 5, { fill: tint3(WATER, 0.7), radius: 2.5 });
+    l.page.rect(x + 12, top + 44 + extra, bw, 5, { fill: tint3(WATER, 0.7), radius: 2.5 });
     if (share2 > 0)
-      l.page.rect(x + 12, top + 44, Math.max(5, bw * share2), 5, { fill: WATER, radius: 2.5 });
+      l.page.rect(x + 12, top + 44 + extra, Math.max(5, bw * share2), 5, {
+        fill: WATER,
+        radius: 2.5
+      });
     l.page.text(
       x + 12,
-      top + 60,
+      top + 60 + extra,
       `Ziel ${String(d.water.goalL).replace(".", ",")} l \xB7 ${percentText2(d.water.percent)}`,
       { size: 8, color: MUTED5 }
     );
   } else {
-    l.page.text(x + 12, top + 54, "kein Trinkziel festgelegt", { size: 8, color: MUTED5 });
+    l.page.text(x + 12, top + 54 + extra, "kein Trinkziel festgelegt", { size: 8, color: MUTED5 });
   }
   l.y = top + h;
 }
@@ -89001,6 +89061,7 @@ export {
   oneInput_exports as oneInput,
   openItems_exports as openItems,
   optionalOf,
+  overviewLinks_exports as overviewLinks,
   overviewToday_exports as overviewToday,
   pageView_exports as pageView,
   painNotes_exports as painNotes,

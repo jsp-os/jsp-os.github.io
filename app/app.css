@@ -5987,3 +5987,7 @@ body.has-nd-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 160px); }
 .meal-slot.is-focus { border: 2px solid var(--orange); border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
 .meal-free-head { margin: 14px 0 4px; font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: none; }
 .meal-slot.is-free { padding-top: 6px; padding-bottom: 6px; }
+
+/* 1.374.0: Pfeil im Kopf der Overview-Karten – zur Seite des Tages (wie PC 1.0.450) */
+.ov-card__go { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; margin-left: 4px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--orange-text); font: inherit; font-size: 1.1rem; line-height: 1; vertical-align: middle; cursor: pointer; }
+.ov-card__go:hover, .ov-card__go:focus-visible { border-color: var(--orange); }

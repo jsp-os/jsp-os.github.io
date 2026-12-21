@@ -861,6 +861,8 @@ export const actions = {
       S.trainNeatDate = el.dataset.neatDate === todayIso() ? null : el.dataset.neatDate;
       S.trainErrors = null;
     }
+    // Overview-Karte „Ernährung“ (1.374.0): Tagebuch des Tages der Overview
+    if (el.dataset.diaryDate) S.diaryDate = el.dataset.diaryDate;
     const focusId = el.dataset.focus ?? null;
     if (focusId) {
       setTimeout(() => {

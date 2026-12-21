@@ -4578,6 +4578,11 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.374.0 (21.12.2026, PC 1.0.450): Overview-Karten führen zur Seite des Tages
+
+- Pfeil „›“ im Kopf der Overview-Karten (`overview.js` `cardGoAttrs`, Ziele aus `D.overviewLinks` wie am PC): Ernährung → Tagebuch des gewählten Tags (`data-diary-date` setzt `S.diaryDate`), NEAT → Training · NEAT des Tags, Mikrobiom → Health · Mikrobiom usw. Der Klick klappt die Karte nicht um.
+- Test `overviewlinks.test.mjs`.
+
 ## 1.373.0 (21.12.2026, PC 1.0.449): „Mahlzeit eintragen“ speichert
 
 - „Mahlzeit eintragen“ im Teller speichert jetzt gleich den ganzen Nutrition-Entwurf (`mealplate.save` → `ND.saveDraft`); danach steht nicht mehr „N Änderungen nicht gespeichert“ da.
