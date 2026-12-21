@@ -6,7 +6,7 @@ import { deletionYields, localYields } from "./syncrule.js";
 import { LABEL_KEYS, extrasNote, guessName, validBarcode } from "./label.js";
 import { appDay } from "./appday.js";
 import * as RC from "./recipes.js";
-import { foodValues, fromVendor, isEmptyQuery, parseQuery, rankedSearch } from "./textsearch.js";
+import { foodValues, fromVendor, isEmptyQuery, parseQuery, rankedSearch, warmSearch } from "./textsearch.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 const localDate = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -153,6 +153,20 @@ export function allFoods(catalog, local) {
   const map = new Map((catalog.nutrition?.foods ?? []).map((f) => [f.id, f]));
   for (const f of Object.values(local.foods)) map.set(f.row.id, f.row);
   return map;
+}
+
+/**
+ * Lebensmittel vom PC für die Suche vorbereiten (1.372.0): einmal je Katalog, im Hintergrund. Die Suche
+ * merkt sich den gefalteten Text je Eintrag, darum hakt danach auch der erste Buchstabe nicht mehr.
+ */
+let warmedFoods = null;
+let stopWarm = null;
+export function warmFoodSearch(catalog) {
+  const foods = catalog?.nutrition?.foods;
+  if (!Array.isArray(foods) || !foods.length || foods === warmedFoods) return;
+  warmedFoods = foods;
+  stopWarm?.();
+  stopWarm = warmSearch(foods, (f) => ({ name: f.name, brand: f.brand, category: f.category, notes: f.notes }));
 }
 
 export function foodByBarcode(catalog, local, code) {

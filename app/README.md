@@ -4578,6 +4578,12 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.372.0 (21.12.2026, PC 1.0.448): Lebensmittelsuche ohne Haken
+
+- Die Suche merkt sich den gefalteten Suchtext je Lebensmittel (`pcdomain.js`, aus `foodSearch.ts`), statt ihn bei jedem Buchstaben für die ganze Datenbank neu zu rechnen; geänderte Namen, Marken und Notizen werden erkannt.
+- Nach dem Laden des Katalogs bereitet `nutrition.warmFoodSearch` (aus `appbase.refreshCatalog`) die Lebensmittel vom PC im Hintergrund in kleinen Schritten vor (`textsearch.warmSearch`), damit auch der erste Buchstabe flott ist.
+- Trefferreihenfolge und Suchregeln unverändert. Test in `nutrition.test.mjs`.
+
 ## 1.371.0 (20.12.2026, PC 1.0.447): Trinkziel zählt alles Getrunkene
 
 - Overview → Streaks „Trinkziel“ und die Trinkmenge der Overview lesen die Tagesmenge wie die Karte Wasserhaushalt: Gläser, Koffein-Getränke mit „zählt zum Wasser“ und Getränke aus Nutrition (`pcoverview.js` `dashboardFor` über `P.waterDay`, wie PC `water::day_totals`). Vorher zählten nur die Gläser (Meldung 20.12.: 3,71 l getrunken, Streak „54 % heute“).

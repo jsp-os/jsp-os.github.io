@@ -556,3 +556,16 @@ test("Neues Lebensmittel aus der Suche: ohne Werte unvollständig, volles Formul
   assert.equal(done.food.incomplete, 0);
   assert.deepEqual(N.incompleteFoodRows(cat, local), []);
 });
+
+test("Suche vorbereiten (1.372.0): Hintergrund, einmal je Katalog, geänderte Namen werden gefunden", async () => {
+  const cat = C.parseExport(exportText());
+  const local = N.emptyLocal();
+  N.warmFoodSearch(cat);
+  N.warmFoodSearch(cat); // zweiter Aufruf mit demselben Katalog: nichts Neues
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal(N.searchFoods(cat, local, "hafer")[0].id, "f-pc");
+  cat.nutrition.foods[0].name = "Dinkelflocken";
+  assert.deepEqual(N.searchFoods(cat, local, "hafer"), []);
+  assert.equal(N.searchFoods(cat, local, "dinkel")[0].id, "f-pc");
+  N.warmFoodSearch(null); // ohne Katalog: kein Fehler
+});

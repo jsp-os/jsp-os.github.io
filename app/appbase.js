@@ -168,6 +168,8 @@ export function refreshCatalog() {
   // 1.90.0: dazu Lebensstil, Messgrößen, Ziele und Wochenplan vom Handy (paritydata.js)
   // 1.260.0: Funktionstests ergänzen, solange die gespeicherten Daten aus einem älteren Stand stammen
   S.catalog = S.catalogRaw ? PR.overlayCatalog(TR.overlayCatalog(BD.withFunctionTestMetrics(S.catalogRaw), S.train, C.plansFromRows), S.parity) : null;
+  // 1.372.0: Lebensmittelsuche im Hintergrund vorbereiten, damit sie beim Tippen nicht hakt
+  N.warmFoodSearch(S.catalog);
 }
 
 export const exById = () => new Map(C.allExercises(S.catalog, S.localExercises).map((e) => [e.id, e]));

@@ -38648,7 +38648,8 @@ __export(foodSearch_exports, {
   searchFoods: () => searchFoods,
   stems: () => stems,
   typoMap: () => typoMap,
-  vocabularyOf: () => vocabularyOf
+  vocabularyOf: () => vocabularyOf,
+  warmSearch: () => warmSearch
 });
 
 // src/domain/foodSearchWords.json
@@ -38813,7 +38814,15 @@ function parseFoodQuery(raw) {
     }
   }
   text4 = text4.trim().replace(/\s+/g, " ");
-  const terms2 = text4.split(" ").filter(Boolean).map((w) => ({ full: w, squashed: squashSearch(w), variants: variantsOf(w) }));
+  const terms2 = text4.split(" ").filter(Boolean).map((w) => {
+    const variants2 = variantsOf(w);
+    return {
+      full: w,
+      squashed: squashSearch(w),
+      variants: variants2,
+      variantsSquashed: variants2.map(squashSearch)
+    };
+  });
   return { text: text4, terms: terms2, features, filters };
 }
 var isEmptyQuery = (q) => q.terms.length === 0 && q.features.length === 0 && q.filters.length === 0;
@@ -38824,15 +38833,37 @@ var makeHay = (name, full, squashed = squashSearch(full)) => ({
   padded: ` ${full} `,
   squashed
 });
-function hayOf(item2) {
-  const cached = hayCache.get(item2);
-  if (cached) return cached;
+function hayOf(item2, owner = item2) {
+  const c = hayCache.get(owner);
+  if (c && c.name === item2.name && c.brand === item2.brand && c.category === item2.category) {
+    if (c.notes !== item2.notes) {
+      c.notes = item2.notes;
+      c.hay.notes = void 0;
+    }
+    return c.hay;
+  }
   const hay = makeHay(
     fold(item2.name),
     fold(`${item2.name} ${item2.brand ?? ""} ${item2.category ?? ""}`)
   );
-  hayCache.set(item2, hay);
+  hayCache.set(owner, {
+    name: item2.name,
+    brand: item2.brand,
+    category: item2.category,
+    notes: item2.notes,
+    hay
+  });
   return hay;
+}
+var squashMemo = /* @__PURE__ */ new Map();
+function squashOnce(w) {
+  let v = squashMemo.get(w);
+  if (v === void 0) {
+    if (squashMemo.size > 5e3) squashMemo.clear();
+    v = squashSearch(w);
+    squashMemo.set(w, v);
+  }
+  return v;
 }
 function contains(h, w, squashed) {
   if (w.length <= 2) return h.padded.includes(` ${w}`);
@@ -38855,11 +38886,15 @@ function passes(values, f) {
   }
 }
 function hasFeature(notesRaw, h, group) {
-  const notes = ` ${fold(notesRaw ?? "")} `;
+  const notes = h.notes ?? (h.notes = ` ${fold(notesRaw ?? "")} `);
   return group.some((w) => h.padded.includes(` ${w} `) || notes.includes(` ${w}`));
 }
 function matchTier(item2, q, typo) {
   return matchHay(hayOf(item2), q, typo, item2.notes, item2.values);
+}
+function matchOwned(item2, owner, q, typo) {
+  const key = typeof owner === "object" && owner !== null ? owner : item2;
+  return matchHay(hayOf(item2, key), q, typo, item2.notes, item2.values);
 }
 function matchHay(h, q, typo, notes, values) {
   if (!q.filters.every((f) => passes(values, f))) return null;
@@ -38868,12 +38903,13 @@ function matchHay(h, q, typo, notes, values) {
   let viaTypo = false;
   for (const t of q.terms) {
     if (contains(h, t.full, t.squashed)) continue;
-    if (t.variants.some((v) => contains(h, v, squashSearch(v)))) {
+    const vs = t.variantsSquashed;
+    if (t.variants.some((v, i) => contains(h, v, vs?.[i] ?? squashSearch(v)))) {
       viaVariant = true;
       continue;
     }
     const alt = typo?.get(t.full);
-    if (alt && alt.some((v) => contains(h, v, squashSearch(v)))) {
+    if (alt && alt.some((v) => contains(h, v, squashOnce(v)))) {
       viaTypo = true;
       continue;
     }
@@ -38912,7 +38948,12 @@ function vocabularyOf(texts2) {
   for (const t of texts2) for (const w of t.split(" ")) if (w.length >= 3) set.add(w);
   return set;
 }
-var vocabulary = (items) => vocabularyOf(items.map((it) => hayOf(it).full));
+var vocabulary = (items, owners) => vocabularyOf(
+  items.map((it, i) => {
+    const o = owners[i];
+    return hayOf(it, typeof o === "object" && o !== null ? o : it).full;
+  })
+);
 function typoMap(terms2, vocab) {
   const words4 = [...vocab];
   const out = /* @__PURE__ */ new Map();
@@ -38934,14 +38975,14 @@ function searchFoods(items, query, get2, limit = Infinity) {
   const likes = items.map(get2);
   let hits = [];
   likes.forEach((l, i) => {
-    const tier = matchTier(l, q);
+    const tier = matchOwned(l, items[i], q);
     if (tier !== null) hits.push({ i, tier });
   });
   if (hits.length === 0 && q.terms.length > 0) {
-    const typo = typoMap(q.terms, vocabulary(likes));
+    const typo = typoMap(q.terms, vocabulary(likes, items));
     if (typo.size) {
       likes.forEach((l, i) => {
-        const tier = matchTier(l, q, typo);
+        const tier = matchOwned(l, items[i], q, typo);
         if (tier !== null) hits.push({ i, tier });
       });
     }
@@ -38952,6 +38993,24 @@ function searchFoods(items, query, get2, limit = Infinity) {
     return a2.tier - b.tier || (y.usage ?? 0) - (x.usage ?? 0) || Number(y.own ?? false) - Number(x.own ?? false) || x.name.localeCompare(y.name, "de");
   });
   return hits.slice(0, limit).map((h) => ({ item: items[h.i], tier: h.tier }));
+}
+function warmSearch(items, get2, step2 = 1500) {
+  let i = 0;
+  let timer = null;
+  const run = () => {
+    const end = Math.min(items.length, i + step2);
+    for (; i < end; i++) {
+      const it = items[i];
+      const like = get2(it);
+      hayOf(like, typeof it === "object" && it !== null ? it : like);
+    }
+    timer = i < items.length ? setTimeout(run, 0) : null;
+  };
+  timer = setTimeout(run, 0);
+  return () => {
+    if (timer !== null) clearTimeout(timer);
+    timer = null;
+  };
 }
 var searchFoodLikes = (items, query, limit = Infinity) => searchFoods(items, query, (x) => x, limit).map((h) => h.item);
 var fromVendor = (notes) => /Angaben laut https?:\/\/|Open Food Facts|Herstellerpaket/i.test(notes ?? "");
@@ -39041,20 +39100,35 @@ function exactWords(list4) {
   }
   return [...out];
 }
+var optionLike = (o) => ({
+  name: o.label,
+  brand: o.detail ?? null,
+  category: (o.keywords ?? []).join(" "),
+  notes: o.notes ?? null,
+  values: o.values
+});
+var optionKeys = /* @__PURE__ */ new WeakMap();
+function optionKey(o) {
+  const c = optionKeys.get(o);
+  if (c && c.label === o.label && c.exact === o.exact) return c;
+  const k = {
+    label: o.label,
+    exact: o.exact,
+    folded: normalizeSearch2(o.label),
+    exactWords: exactWords(o.exact)
+  };
+  optionKeys.set(o, k);
+  return k;
+}
 function filterOptions(options, query, limit = 8) {
   const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
-  const hits = searchFoods(options, query, (o) => ({
-    name: o.label,
-    brand: o.detail ?? null,
-    category: (o.keywords ?? []).join(" "),
-    notes: o.notes ?? null,
-    values: o.values
-  }));
+  const hits = searchFoods(options, query, optionLike);
   const first = words4[0] ?? "";
   const scored = hits.map(({ item: o, tier }) => {
-    const label = normalizeSearch2(o.label);
+    const key = optionKey(o);
+    const label = key.folded;
     const rank = first === "" ? 2 : label.startsWith(first) ? 0 : label.includes(` ${first}`) ? 1 : 2;
-    const exact = exactWords(o.exact);
+    const exact = key.exactWords;
     const hit2 = words4.some((w) => exact.includes(w)) ? 0 : 1;
     return { o, hit: hit2, tier, rank, label, prio: o.priority ?? 0, usage: o.usage ?? 0 };
   });

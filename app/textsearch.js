@@ -62,6 +62,12 @@ export const foodValues = (f) => ({
 /** Suche über Einträge; `get` liefert {name, brand, category, notes, values, usage, own}. */
 export const rankedSearch = (items, query, get, limit = Infinity) => FS().searchFoods(items, query, get, limit);
 
+/**
+ * Suchtexte einer großen Liste im Hintergrund vorbereiten (1.372.0, „Suche hakt“): in kleinen Schritten,
+ * damit schon der erste Buchstabe flott ist. `get` wie bei `rankedSearch`; gibt „Abbrechen“ zurück.
+ */
+export const warmSearch = (items, get) => FS().warmSearch(items, get);
+
 /** Passt ein Eintrag? (ohne Tippfehler-Durchgang) */
 export const matches = (like, q) => FS().matchTier(like, q) !== null;
 
