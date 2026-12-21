@@ -11192,6 +11192,110 @@ var RENEWFIT_NO_PATTERN = [
   // Technogym – Horizontal bench (P824)
 ];
 
+// src/domain/machinePatternsKingsgym.ts
+var KINGSGYM_PATTERNS = {
+  belt_squat: [
+    "kingsgym-unterkoerper-belt-squat-machine"
+    // Belt Squat Machine
+  ],
+  biceps_curl: [
+    "kingsgym-baenke-scott-bank"
+    // Scott-Bank
+  ],
+  calf_seated: [
+    "kingsgym-unterkoerper-calf-raise-machine"
+    // Calf Raise Machine
+  ],
+  fly: [
+    "kingsgym-oberkoerper-chest-fly"
+    // Chest Fly
+  ],
+  hack_squat: [
+    "kingsgym-unterkoerper-hack-squat-maschine"
+    // Hack Squat Maschine
+  ],
+  hip_thrust: [
+    "kingsgym-primus-line-hip-thrust-machine-3d-mit-smith",
+    // Hip Thrust Machine 3D mit Smith
+    "kingsgym-unterkoerper-hip-thrust-machine-3-0"
+    // Hip Thrust Machine 3.0
+  ],
+  leg_press: [
+    "kingsgym-unterkoerper-leg-press-performance"
+    // Leg Press Performance
+  ],
+  press_flat: [
+    "kingsgym-flex-flex-chest-press-pro",
+    // Flex Chest Press Pro
+    "kingsgym-oberkoerper-stehende-brustpresse"
+    // Stehende Brustpresse
+  ],
+  press_incline: [
+    "kingsgym-flex-flex-incline-bench-press"
+    // Flex Incline Bench Press
+  ],
+  row: [
+    "kingsgym-oberkoerper-front-smith-row",
+    // Front Smith Row
+    "kingsgym-primus-line-t-bar-row-machine"
+    // T-Bar Row Machine
+  ]
+};
+var KINGSGYM_COMBOS = {
+  "Adduktion / Abduktion": [
+    ["kingsgym-primus-line-adductor-abductor-machine-2-in-1", "Adductor / Abductor Machine 2 in 1"],
+    ["kingsgym-unterkoerper-adductor-abductor-machine-light", "Adductor / Abductor Machine Light"],
+    [
+      "kingsgym-unterkoerper-adduktoren-abduktorenmaschine-2-in-1-mit-gewichtsblock",
+      "Adduktoren- / Abduktorenmaschine 2 in 1 mit Gewichtsblock"
+    ]
+  ],
+  "Beinpresse / Hack-Squat": [
+    [
+      "kingsgym-unterkoerper-beinpresse-hack-squat-compact-combo-2-in-1",
+      "Beinpresse / Hack Squat Compact Combo 2 in 1"
+    ],
+    ["kingsgym-unterkoerper-beinpresse-hack-squat-pro", "Beinpresse / Hack Squat Pro"]
+  ],
+  "Butterfly / Reverse Butterfly": [
+    ["kingsgym-primus-line-pec-fly-rear-delt", "Pec Fly / Rear Delt"]
+  ],
+  "Klimmzug / Dips": [["kingsgym-oberkoerper-assisted-chin-up-dip", "Assisted Chin-Up / Dip"]],
+  "Latzug / Rudern": [
+    ["kingsgym-oberkoerper-lat-machine-pulley-2-0", "Lat Machine/Pulley 2.0"],
+    ["kingsgym-oberkoerper-lat-machine-pulley-light-2-0", "Lat Machine/Pulley Light 2.0"],
+    ["kingsgym-oberkoerper-lat-machine-pulley-standalone-3-0", "Lat Machine/Pulley Standalone 3.0"]
+  ]
+};
+var KINGSGYM_NO_PATTERN = [
+  "kingsgym-baenke-ghd-glute-ham-developer",
+  // GHD Glute Ham Developer
+  "kingsgym-multistation-rig-all-in-one-rack-horus-2-0",
+  // All-in-One Rack Horus 2.0
+  "kingsgym-multistation-rig-dual-pulley-mit-zentralen-kabelzuegen",
+  // Dual Pulley mit zentralen Kabelzügen
+  "kingsgym-multistation-rig-lat-ruder-kabelzugstation-verstellbarer-kabelzug",
+  // Lat- & Ruder-Kabelzugstation – Verstellbarer Kabelzug
+  "kingsgym-multistation-rig-multifunktions-rack-mit-verstellbaren-armen-und-smith-machine",
+  // Multifunktions-Rack mit verstellbaren Armen und Smith Machine
+  "kingsgym-multistation-rig-powerlifting-combo-rack-elite",
+  // Powerlifting Combo Rack Elite
+  "kingsgym-oberkoerper-bench-press-machine-4-in-1",
+  // Bench Press Machine 4 in 1
+  "kingsgym-primus-line-3-in-1-leg-extension-curl-mit-gewichtsstapel",
+  // 3-in-1 Leg Extension/Curl mit Gewichtsstapel
+  "kingsgym-racks-60x60-multifunktionales-half-rack",
+  // Multifunktionales Half Rack
+  "kingsgym-unterkoerper-beinstrecker-beinbeuger",
+  // Beinstrecker/Beinbeuger
+  "kingsgym-unterkoerper-beinstrecker-beinbeuger-light",
+  // Beinstrecker/Beinbeuger Light
+  "kingsgym-unterkoerper-beinstrecker-beinbeuger-pro-2-0",
+  // Beinstrecker/Beinbeuger Pro 2.0
+  "kingsgym-unterkoerper-squat-maschine-3in1-kniebeuge-wadenheben-und-viking-press"
+  // Squat Maschine 3in1: Kniebeuge, Wadenheben und Viking Press
+];
+
 // src/domain/gripFocus.ts
 var DEFAULT_GRIP_POSITION = {
   narrow: "neutral",
@@ -14660,7 +14764,8 @@ function withConfirmed(listed) {
       ...NACHTRAG_PATTERNS[p] ?? [],
       ...HOIST_PATTERNS[p] ?? [],
       ...KLASSIKER_PATTERNS[p] ?? [],
-      ...RENEWFIT_PATTERNS[p] ?? []
+      ...RENEWFIT_PATTERNS[p] ?? [],
+      ...KINGSGYM_PATTERNS[p] ?? []
     ]);
   return out;
 }
@@ -14668,7 +14773,8 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...CONFIRMED_NO_PATTERN,
   ...NACHTRAG_NO_PATTERN,
   ...KLASSIKER_NO_PATTERN,
-  ...RENEWFIT_NO_PATTERN
+  ...RENEWFIT_NO_PATTERN,
+  ...KINGSGYM_NO_PATTERN
 ]);
 var LISTED_COMBOS = [
   {
@@ -15039,7 +15145,8 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...CONFIRMED_COMBOS[c.label] ?? [],
     ...NACHTRAG_COMBOS[c.label] ?? [],
     ...KLASSIKER_COMBOS[c.label] ?? [],
-    ...RENEWFIT_COMBOS[c.label] ?? []
+    ...RENEWFIT_COMBOS[c.label] ?? [],
+    ...KINGSGYM_COMBOS[c.label] ?? []
   ])
 }));
 var SITTING_WORDS = "(?:sitzend|sitzen|im sitzen|seated|sitting|abgeknickt|angewinkelt|gebeugt\\w*|gewinkelt|90 ?(?:\xB0|grad))";
