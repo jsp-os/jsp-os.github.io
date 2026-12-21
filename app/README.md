@@ -4578,6 +4578,10 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.375.2 (21.12.2026, PC 1.0.455): Uhrzeit für Gläser ohne Uhrzeit nachtragen
+
+- Tagesverlauf: Gläser ohne Uhrzeit (z. B. am PC über „Wasserhaushalt“ für einen vergangenen Tag eingetragen) stehen jetzt unter „Ohne Uhrzeit: 💧 Wasser · 0,5 l“. Antippen öffnet das Blatt direkt mit dem Uhrzeit-Feld; „Fertig“ speichert (`P.moveWaterGlass`), danach steht das Glas im Verlauf. Regel `untimedGlasses` in `pcdomain.js`.
+
 ## 1.375.1 (21.12.2026, PC 1.0.452): Tee mit Geschmacksnamen als Zusatz zum Wasser
 
 - Zusatz zum Wasser: Ein Tee (Rubrik Tee oder Name endet auf „tee“/„tea“) erscheint in der Suche, auch wenn der Name „Chocolate“, „Caramel“ o. Ä. enthält (z. B. „Meßmer Hygge-Style Chocolate“). Regel `autoWaterAddon` in `pcdomain.js`.

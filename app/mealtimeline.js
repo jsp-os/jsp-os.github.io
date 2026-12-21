@@ -517,6 +517,8 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
     const minute = ax(g.time);
     if (minute !== null) icons.water.push({ key: `water:${g.id}`, kind: "water", id: g.id, label: `Wasser ${liters(g.amountMl)}${withAddon(g)}`, ml: g.amountMl, minute, time: g.time, text: `Wasser · ${liters(g.amountMl)}${withAddon(g)}` });
   }
+  // Gläser ohne Uhrzeit (1.375.2, wie PC 1.0.455): unter „Ohne Uhrzeit“, Uhrzeit über das Blatt nachtragen
+  const noTimeGlasses = D.untimedGlasses(wday).map((g) => ({ kind: "water", id: g.id, ml: g.amountMl, time: "", text: `Wasser · ${liters(g.amountMl)}${withAddon(g)}` }));
   // Wasser aus Koffein-Getränken neben der Koffein-Einnahme (1.316.0 wie PC 1.0.378); Menü und Verschieben wirken auf die Koffein-Einnahme
   for (const d of wday.drinks ?? []) {
     const minute = ax(d.time);
@@ -804,10 +806,10 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
     ? `<div class="mtl-sheet" role="dialog" aria-label="Einträge bearbeiten">${menu.items
         .map((k) => {
           const [kind, id, ...rest] = k.split("|");
-          const it = [...icons.supplement, ...icons.water, ...icons.caffeine].find((e) => e.kind === kind && e.id === id);
+          const it = [...icons.supplement, ...icons.water, ...icons.caffeine, ...noTimeGlasses].find((e) => e.kind === kind && e.id === id);
           if (!it) return "";
           const edit = menu.edit === id && kind === "water";
-          return `<div class="mtl-sheet__row"><span class="mtl-sheet__name"><span class="muted">${esc(it.time)}</span> ${esc(it.text)}</span>${
+          return `<div class="mtl-sheet__row"><span class="mtl-sheet__name"><span class="muted">${esc(it.time || "ohne Uhrzeit")}</span> ${esc(it.text)}</span>${
             edit
               ? // Uhrzeit erst mit „Fertig“ speichern (1.200.0, Meldung des Nutzers 30.11.2026: das Zeitrad am iPhone
                 // meldet schon beim Drehen eine Änderung, sofortiges Speichern nahm eine halbe Uhrzeit)
@@ -819,7 +821,7 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
     : "";
 
   return `<div class="mtl-wrap">
-    ${untimed.length ? `<p class="muted small">Ohne Uhrzeit: ${untimed.map((s) => `<button class="linkbtn" data-act="mtl-open" data-arg="${esc(s.ref.name ? N.extraKey(s.ref.name) : s.ref.mealType)}">${esc(s.title)} · ${Math.round(s.meal.energyKcal)} kcal</button>`).join(" ")}</p>` : ""}
+    ${untimed.length || noTimeGlasses.length ? `<p class="muted small">Ohne Uhrzeit: ${[...untimed.map((s) => `<button class="linkbtn" data-act="mtl-open" data-arg="${esc(s.ref.name ? N.extraKey(s.ref.name) : s.ref.mealType)}">${esc(s.title)} · ${Math.round(s.meal.energyKcal)} kcal</button>`), ...noTimeGlasses.map((g) => `<button class="linkbtn" data-act="mtl-untimed-water" data-arg="${esc(g.id)}" aria-label="Uhrzeit für ${esc(g.text)} eintragen">💧 ${esc(g.text)}</button>`)].join(" ")}</p>` : ""}
     <div class="mtl-tools"><button class="btn sm primary" data-act="mtl-now">＋ ${future ? "Planen" : "Jetzt eintragen"}</button><span class="spacer"></span>${showAll && !foldAll ? `<button class="linkbtn" data-act="mtl-hidesleep">☾ ausblenden</button>` : ""}<span class="mtl-zoom"><span class="muted small">${Math.round(zoom * 100)} %</span><button class="btn sm ghost" data-act="mtl-zoom" data-arg="0.8" aria-label="Verkleinern">−</button><button class="btn sm ghost" data-act="mtl-zoom" data-arg="1.25" aria-label="Vergrößern">+</button></span></div>
     ${
       ask
@@ -1759,6 +1761,14 @@ export const timelineActions = {
   "mtl-menu-close": () => {
     X.S.mtlMenu = null;
     X.rerender();
+  },
+  // Glas ohne Uhrzeit (1.375.2): Blatt direkt mit dem Uhrzeit-Feld öffnen
+  "mtl-untimed-water": (el) => {
+    const S = X.S;
+    const id = el.dataset.arg || "";
+    S.mtlMenu = { date: S.diaryDate ?? today(), items: [`water|${id}|Wasser`], edit: id };
+    X.rerender();
+    requestAnimationFrame(() => document.getElementById("mtl-water-time")?.focus());
   },
   "mtl-menu-edit": (el) => {
     if (X.S.mtlMenu) X.S.mtlMenu.edit = el.dataset.arg || null;

@@ -1089,6 +1089,9 @@ function addonItemIds(day2) {
 function waterForGoal(drinksTotalMl, food, inGoal) {
   return drinksTotalMl + (inGoal && food ? food.ml : 0);
 }
+function untimedGlasses(day2) {
+  return (day2?.glasses ?? []).filter((g2) => !g2.time);
+}
 
 // src/domain/waterAddon.ts
 var waterAddon_exports = {};
@@ -89307,6 +89310,7 @@ export {
   transferStatus_exports as transferStatus,
   trends_exports as trends,
   unpackZipEntry,
+  untimedGlasses,
   validTime,
   validateProfile,
   veg800_exports as veg800,
