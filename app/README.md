@@ -4578,6 +4578,11 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.373.0 (21.12.2026, PC 1.0.449): „Mahlzeit eintragen“ speichert
+
+- „Mahlzeit eintragen“ im Teller speichert jetzt gleich den ganzen Nutrition-Entwurf (`mealplate.save` → `ND.saveDraft`); danach steht nicht mehr „N Änderungen nicht gespeichert“ da.
+- Suche wie PC 1.0.449: Zwischenspeicher zusätzlich nach Textinhalt (`pcdomain.js`).
+
 ## 1.372.0 (21.12.2026, PC 1.0.448): Lebensmittelsuche ohne Haken
 
 - Die Suche merkt sich den gefalteten Suchtext je Lebensmittel (`pcdomain.js`, aus `foodSearch.ts`), statt ihn bei jedem Buchstaben für die ganze Datenbank neu zu rechnen; geänderte Namen, Marken und Notizen werden erkannt.

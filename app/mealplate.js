@@ -11,6 +11,7 @@
 import * as D from "./pcdomain.js";
 import { matches, parseQuery } from "./textsearch.js";
 import * as N from "./nutrition.js";
+import * as ND from "./nutridraft.js";
 import * as SP from "./supplements.js";
 import * as FT from "./fastdata.js";
 import * as CF from "./caffeinedata.js";
@@ -648,6 +649,8 @@ async function save(skipTime = false, lead = "") {
   s.askTime = null;
   try {
     const parts = await storePlate({ date, mealKey: s.mealType, time, items, quickValues: p.quickValues, extras: p.extras });
+    // „Mahlzeit eintragen“ speichert (1.373.0, wie PC 1.0.449): offenen Nutrition-Entwurf mit übernehmen
+    await ND.saveDraft();
     const label = [items.length ? `${items.length} Lebensmittel` : "", ...parts].filter(Boolean).join(" · ");
     X.toast(`${lead ? `${lead} · ` : ""}Eingetragen bei ${N.mealLabel(s.mealType)}: ${label}`);
   } catch (e) {

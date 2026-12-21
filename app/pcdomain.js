@@ -38827,6 +38827,19 @@ function parseFoodQuery(raw) {
 }
 var isEmptyQuery = (q) => q.terms.length === 0 && q.features.length === 0 && q.filters.length === 0;
 var hayCache = /* @__PURE__ */ new WeakMap();
+var MEMO_MAX = 25e4;
+var hayByText = /* @__PURE__ */ new Map();
+var notesByText = /* @__PURE__ */ new Map();
+function remember(map, key, make) {
+  let v = map.get(key);
+  if (v === void 0) {
+    if (map.size >= MEMO_MAX) map.clear();
+    v = make();
+    map.set(key, v);
+  }
+  return v;
+}
+var foldedNotes = (raw) => raw ? remember(notesByText, raw, () => ` ${fold(raw)} `) : "  ";
 var makeHay = (name, full, squashed = squashSearch(full)) => ({
   name,
   full,
@@ -38836,23 +38849,16 @@ var makeHay = (name, full, squashed = squashSearch(full)) => ({
 function hayOf(item2, owner = item2) {
   const c = hayCache.get(owner);
   if (c && c.name === item2.name && c.brand === item2.brand && c.category === item2.category) {
-    if (c.notes !== item2.notes) {
-      c.notes = item2.notes;
-      c.hay.notes = void 0;
-    }
     return c.hay;
   }
-  const hay = makeHay(
-    fold(item2.name),
-    fold(`${item2.name} ${item2.brand ?? ""} ${item2.category ?? ""}`)
+  const brand = item2.brand ?? "";
+  const category = item2.category ?? "";
+  const hay = remember(
+    hayByText,
+    `${item2.name}\0${brand}\0${category}`,
+    () => makeHay(fold(item2.name), fold(`${item2.name} ${brand} ${category}`))
   );
-  hayCache.set(owner, {
-    name: item2.name,
-    brand: item2.brand,
-    category: item2.category,
-    notes: item2.notes,
-    hay
-  });
+  hayCache.set(owner, { name: item2.name, brand: item2.brand, category: item2.category, hay });
   return hay;
 }
 var squashMemo = /* @__PURE__ */ new Map();
@@ -38886,7 +38892,7 @@ function passes(values, f) {
   }
 }
 function hasFeature(notesRaw, h, group) {
-  const notes = h.notes ?? (h.notes = ` ${fold(notesRaw ?? "")} `);
+  const notes = foldedNotes(notesRaw);
   return group.some((w) => h.padded.includes(` ${w} `) || notes.includes(` ${w}`));
 }
 function matchTier(item2, q, typo) {
@@ -39108,13 +39114,20 @@ var optionLike = (o) => ({
   values: o.values
 });
 var optionKeys = /* @__PURE__ */ new WeakMap();
+var foldedLabels = /* @__PURE__ */ new Map();
 function optionKey(o) {
   const c = optionKeys.get(o);
   if (c && c.label === o.label && c.exact === o.exact) return c;
+  let folded = foldedLabels.get(o.label);
+  if (folded === void 0) {
+    if (foldedLabels.size >= 25e4) foldedLabels.clear();
+    folded = normalizeSearch2(o.label);
+    foldedLabels.set(o.label, folded);
+  }
   const k = {
     label: o.label,
     exact: o.exact,
-    folded: normalizeSearch2(o.label),
+    folded,
     exactWords: exactWords(o.exact)
   };
   optionKeys.set(o, k);
