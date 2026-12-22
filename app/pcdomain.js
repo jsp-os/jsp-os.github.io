@@ -22498,14 +22498,18 @@ var draftCounter = 0;
 var newDraftKey = () => `r${Date.now().toString(36)}-${(draftCounter++).toString(36)}`;
 var rangeText = (n3) => n3 === null ? "" : formatLabNumber(n3).replace(/\./g, "");
 function emptyResultDraft(analyte) {
+  const lowOwn = analyte?.refLow ?? null;
+  const highOwn = analyte?.refHigh ?? null;
+  const own = lowOwn !== null || highOwn !== null;
+  const d = own ? null : analyte?.defaultRange ?? null;
   return {
     key: newDraftKey(),
     id: null,
     analyteId: analyte?.id ?? "",
     value: "",
     unit: analyte?.unit ?? "",
-    refLow: rangeText(analyte?.refLow ?? null),
-    refHigh: rangeText(analyte?.refHigh ?? null),
+    refLow: rangeText(own ? lowOwn : d?.low ?? null),
+    refHigh: rangeText(own ? highOwn : d?.high ?? null),
     notes: ""
   };
 }
@@ -22633,12 +22637,15 @@ __export(labPanels_exports, {
   DOCTRINUS_URL: () => DOCTRINUS_URL,
   LAB_PANELS: () => LAB_PANELS,
   PANEL_ANALYTE_NAMES: () => PANEL_ANALYTE_NAMES,
+  PANEL_MATCH_SHARE: () => PANEL_MATCH_SHARE,
   QUALITATIVE_UNIT: () => QUALITATIVE_UNIT,
   RATIO_AUTO_KEY: () => RATIO_AUTO_KEY,
   RATIO_DEFS: () => RATIO_DEFS,
   applyRatios: () => applyRatios,
+  assignPanelGroups: () => assignPanelGroups,
   formatLabRange: () => formatLabRange,
   formatLabResult: () => formatLabResult,
+  groupedRows: () => groupedRows,
   isQualitativeUnit: () => isQualitativeUnit,
   labId: () => labId,
   labUnitText: () => labUnitText,
@@ -22837,6 +22844,34 @@ function panelAnalytes(panel, analytes) {
     else if (!a2) missing.push(name);
   }
   return { found, missing };
+}
+var PANEL_MATCH_SHARE = 0.8;
+function assignPanelGroups(rows3, panels, analytes) {
+  const out = rows3.map((r2) => ({ ...r2 }));
+  const present = new Set(rows3.map((r2) => r2.analyteId).filter(Boolean));
+  for (const p of panels) {
+    const ids2 = panelAnalytes(p, analytes).found.map((a2) => a2.id);
+    if (ids2.length === 0) continue;
+    const hit2 = ids2.filter((id6) => present.has(id6)).length;
+    if (hit2 / ids2.length < PANEL_MATCH_SHARE) continue;
+    const label = panelLabel(p);
+    for (const r2 of out) if (!r2.group && ids2.includes(r2.analyteId)) r2.group = label;
+  }
+  return out;
+}
+function groupedRows(rows3) {
+  const plain2 = rows3.filter((r2) => !r2.group);
+  const groups = /* @__PURE__ */ new Map();
+  for (const r2 of rows3) {
+    if (!r2.group) continue;
+    const list4 = groups.get(r2.group) ?? [];
+    list4.push(r2);
+    groups.set(r2.group, list4);
+  }
+  const out = [];
+  if (plain2.length > 0) out.push({ title: groups.size > 0 ? "Einzelne Werte" : null, rows: plain2 });
+  for (const [title, list4] of groups) out.push({ title, rows: list4 });
+  return out;
 }
 var RATIO_DEFS = [
   { analyteId: labId(159), num: "testosterone", den: "estradiol" },

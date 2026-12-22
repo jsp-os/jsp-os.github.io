@@ -4578,6 +4578,10 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.377.2 (22.12.2026, PC 1.0.463): Blutabnahme mit Teilüberschriften und vorbelegtem Referenzbereich
+
+- Health → Blutabnahme: Parameter aus einem Testset bzw. einer ganzen Gruppe stehen unter einer Teilüberschrift (`D.labPanels.groupedRows`, `group` je Zeile); beim Bearbeiten werden Zeilen einem Set zugeordnet, wenn mindestens 80 % seiner Parameter da sind (`assignPanelGroups`). Neue Zeilen bekommen den Referenzbereich nach Geschlecht und Alter laut Profil vorbelegt, wo einer hinterlegt ist (`emptyResultDraft` mit `defaultRange`). Kopf: „Versand ans Labor“, „Befund erhalten“.
+
 ## 1.377.1 (22.12.2026, PC 1.0.462): Magazin „Hochkrüppeln oder Technik?“
 
 - iCoach.Me → Magazin: neues Heft „Hochkrüppeln oder Technik?“ (Training, 10 Seiten) ganz oben; Titelbild `icoach/magazin/hochkrueppeln-oder-technik.jpg`, PDF über die Website (`media/icoach/magazin/`). Liste aus `D.magazines`.

@@ -562,8 +562,7 @@ export function viewLabEdit() {
   const hasRatio = d.results.some((r) => LP().ratioDefFor(byId.get(r.analyteId)));
   const shown = hasRatio ? ratioRows(d.results, analytes) : d.results;
   const sex = H.personOf(S.catalog, today()).sex;
-  const rows = shown
-    .map((r) => {
+  const rowHtml = (r) => {
       const k = `results.${r.key}`;
       const err = (f) => (e[`${k}.${f}`] ? `<p class="field-error">${esc(e[`${k}.${f}`])}</p>` : "");
       const inp = (f, label, extra = "") =>
@@ -590,7 +589,11 @@ export function viewLabEdit() {
           ${inp("refHigh", "bis", `inputmode="decimal" placeholder="bis"`)}
         </div>
       </div>`;
-    })
+  };
+  // Teilüberschrift je Testset bzw. Gruppe (1.377.2, wie PC 1.0.463)
+  const rows = LP()
+    .groupedRows(shown)
+    .map((g) => `${g.title ? `<h4 class="lab-rows__title">${esc(g.title)}</h4>` : ""}${g.rows.map(rowHtml).join("")}`)
     .join("");
   return `${X.header(d.id ? "Blutabnahme bearbeiten" : "Neue Blutabnahme", { back: "health" })}<main class="wrap" ${autoAttrs("lab", d.id ? "edit" : "new")}>
     <section class="card">
@@ -600,8 +603,8 @@ export function viewLabEdit() {
       </div>
       ${field("lab", "Labor / Praxis (optional)", "text", `maxlength="80"`)}
       <div class="lab-row__grid">
-        ${field("sentDate", "Versand ans Labor (optional)", "date")}
-        ${field("resultDate", "Befund erhalten (optional)", "date")}
+        ${field("sentDate", "Versand ans Labor", "date")}
+        ${field("resultDate", "Befund erhalten", "date")}
       </div>
       <div class="field"><label for="lab-fasting">Nüchtern</label><select id="lab-fasting" data-lab="fasting">
         ${[["", "keine Angabe"], ["yes", "ja"], ["no", "nein"]].map(([v, l]) => `<option value="${v}" ${d.fasting === v ? "selected" : ""}>${l}</option>`).join("")}
@@ -609,7 +612,7 @@ export function viewLabEdit() {
     </section>
     <section class="card">
       <h3>Werte</h3>
-      <p class="muted small card__note">Den Referenzbereich so eintragen, wie er im Befund steht (leer = eigener bzw. Vorgabebereich des Parameters). Werte unter bzw. über der Messgrenze mit „&lt;“ bzw. „&gt;“ (z. B. „&lt; 0,5“).</p>
+      <p class="muted small card__note">Den Referenzbereich so eintragen, wie er im Befund steht (leer = eigener bzw. Vorgabebereich des Parameters). Wo hinterlegt, ist er nach Geschlecht und Alter laut Profil vorbelegt – mit dem Befund abgleichen. Werte unter bzw. über der Messgrenze mit „&lt;“ bzw. „&gt;“ (z. B. „&lt; 0,5“).</p>
       ${hasRatio ? `<label class="lab-ratio-auto"><input type="checkbox" data-lab="ratios" ${auto ? "checked" : ""}> Quotienten aus den Werten berechnen</label>
       <p class="muted small">Aus: Quotient so eintragen, wie er im Befund steht. Ein: die App rechnet Testosteron, Estradiol und Progesteron in pg/ml um und teilt; Labore rechnen teils in anderen Einheiten.</p>` : ""}
       ${rows}
@@ -662,8 +665,15 @@ function addPanel(panelId) {
   const { found, missing } = LP().panelAnalytes(p, analytes);
   const d = ed.draft;
   const present = new Set(d.results.map((r) => r.analyteId));
-  const fresh = found.filter((a) => !present.has(a.id)).map((a) => L().emptyResultDraft(a));
-  d.results = [...d.results.filter((r) => r.analyteId !== "" || String(r.value).trim() !== ""), ...fresh];
+  const title = LP().panelLabel(p);
+  const inPanel = new Set(found.map((a) => a.id));
+  const fresh = found.filter((a) => !present.has(a.id)).map((a) => ({ ...L().emptyResultDraft(a), group: title }));
+  d.results = [
+    ...d.results
+      .filter((r) => r.analyteId !== "" || String(r.value).trim() !== "")
+      .map((r) => (!r.group && inPanel.has(r.analyteId) ? { ...r, group: title } : r)),
+    ...fresh,
+  ];
   if (!String(d.lab ?? "").trim()) d.lab = p.provider;
   ed.panelNote = [
     `${LP().panelLabel(p)}: ${fresh.length} Parameter eingefügt${found.length > fresh.length ? `, ${found.length - fresh.length} schon vorhanden` : ""}.`,
@@ -1184,7 +1194,10 @@ export const healthActions = {
   "lab-edit": (el) => {
     const draw = H.drawsOf(X.S.catalog, X.S.health).find((d) => d.id === el.dataset.arg);
     if (!draw) return;
-    X.S.labEdit = { draft: L().drawToDraft(draw, H.analytesOf(X.S.catalog, X.S.health, today())), errors: {}, message: "" };
+    const analytes = H.analytesOf(X.S.catalog, X.S.health, today());
+    const d = L().drawToDraft(draw, analytes);
+    d.results = LP().assignPanelGroups(d.results, LP().panelsFor(H.personOf(X.S.catalog, today()).sex), analytes);
+    X.S.labEdit = { draft: d, errors: {}, message: "" };
     X.go("lab-edit");
   },
   "lab-delete": (el) => {
@@ -1425,7 +1438,7 @@ export function healthChange(el) {
     const present = new Set(d.results.map((r) => r.analyteId));
     const fresh = H.analytesOf(S.catalog, S.health, today())
       .filter((a) => a.category === el.value && !a.archived && !present.has(a.id))
-      .map((a) => L().emptyResultDraft(a));
+      .map((a) => ({ ...L().emptyResultDraft(a), group: L().LAB_CATEGORY_LABELS[el.value] ?? el.value }));
     d.results = [...d.results.filter((r) => r.analyteId !== "" || r.value.trim() !== ""), ...fresh];
     X.rerender();
     return true;

@@ -6045,3 +6045,5 @@ body.has-nd-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 160px); }
 .lab-row__sub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
 .lab-row__sub input { font-size: .82rem; min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
 .lab-row__remove { min-width: 40px; }
+/* Blutabnahme (1.377.2): Teilüberschrift je Testset bzw. Gruppe */
+.lab-rows__title { margin: 12px 0 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
