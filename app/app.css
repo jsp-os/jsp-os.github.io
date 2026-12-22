@@ -143,6 +143,9 @@ textarea { min-height: 80px; resize: vertical; }
 /* Bewegungssensor am Satz (1.319.0) */
 .chip--sensor { border-color: var(--blue); color: var(--blue); }
 .sens-toggle { margin: 4px 0 10px; }
+/* Fließtext statt Flex: sonst stehen Text und Klammerhinweis als zwei schmale Spalten nebeneinander (1.377.3) */
+.toggle.sens-toggle { display: block; }
+.toggle.sens-toggle input { display: inline-block; vertical-align: -5px; margin: 0 8px 0 0; }
 .sens-wait { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 14px 8px; padding: 8px 10px; border: 1px dashed var(--blue); border-radius: 12px; color: var(--blue); font-size: .82rem; font-weight: 650; }
 .sens-live { margin: 6px 14px 10px; padding: 10px 12px; border: 2px solid var(--blue); border-radius: 14px; background: var(--surface); }
 .sens-top { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--blue); }
@@ -489,8 +492,10 @@ input, textarea, select { font-size: max(16px, 1em); }
 .optional-nutrients { font-size: .88rem; }
 .optional-nutrients summary { cursor: pointer; font-weight: 600; }
 .optional-nutrients dl { display: grid; gap: 4px; margin: 8px 0; }
-.optional-nutrients dl div { display: flex; justify-content: space-between; gap: 10px; }
-.optional-nutrients dd { margin: 0; text-align: right; }
+.optional-nutrients dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+.optional-nutrients dd { margin: 0 0 0 auto; text-align: right; }
+/* aufgeklappte Erklärung bekommt die ganze Zeilenbreite, der Wert rutscht darunter (1.377.3, Layout-Prüfung) */
+.optional-nutrients dt:has(> .vinfo[open]) { flex: 1 0 100%; }
 
 /* Wasserhaushalt */
 .water-card__summary { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 14px; }
@@ -2668,6 +2673,8 @@ button.sum-card__more { display: inline-flex; align-items: center; gap: 4px; mar
 .xd__item { margin-top: 14px; }
 .xd__title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 2px; font-size: 1rem; }
 .xd__title .readiness__dot { margin-right: 0; }
+/* aufgeklappte Erklärung als eigene Zeile unter Name und Tagesmenge (1.377.3, Layout-Prüfung: vorher 100–140 px schmale Spalte) */
+.xd__title > .vinfo[open] { flex: 1 0 100%; order: 1; }
 .xd__total { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 .xd__sub { margin: 0 0 6px; color: var(--muted); font-size: .82rem; }
 .xd__histhead { margin-top: 10px; }
@@ -2757,9 +2764,9 @@ button.sum-card__more { display: inline-flex; align-items: center; gap: 4px; mar
 .ov-today__value { font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
 .ov-grid--reduced .ov-card--row:not([open]) { padding-top: 12px; padding-bottom: 12px; }
 /* Zeilen einzeilig: Titel links (gekürzt), Kennzahl rechts; ⓘ erst im aufgeklappten Zustand */
-.ov-grid--reduced .ov-card--row:not([open]) > summary { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.ov-grid--reduced .ov-card--row:not([open]) > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 /* Titel umbrechen statt abschneiden („MUSKEL-KÖRPERK…“, 1.310.0) */
-.ov-grid--reduced .ov-card--row:not([open]) > summary h3 { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; hyphens: auto; font-size: 1.1rem; line-height: 1.2; }
+.ov-grid--reduced .ov-card--row:not([open]) > summary h3 { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: break-word; hyphens: manual; font-size: 1.1rem; line-height: 1.2; }
 .ov-grid--reduced .ov-card--row:not([open]) > summary .tag { flex: none; }
 .ov-grid--reduced .ov-card--row:not([open]) .card-info__btn { display: none; }
 
@@ -4367,9 +4374,9 @@ button.wk-day { cursor: pointer; }
 .db-macro__f { background: var(--c-fat); }
 .db-open__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .db-open__list { display: grid; gap: 6px; }
-.db-fact { display: flex; justify-content: space-between; gap: 8px; min-width: 0; padding: 7px 9px; border-radius: 8px; background: var(--c-sunken); font-size: .85rem; }
-.db-fact > span { min-width: 0; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; hyphens: auto; }
-.db-fact > b { white-space: nowrap; }
+.db-fact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; min-width: 0; padding: 7px 9px; border-radius: 8px; background: var(--c-sunken); font-size: .85rem; }
+.db-fact > span { min-width: 0; font-weight: 700; color: var(--muted); overflow-wrap: break-word; hyphens: auto; }
+.db-fact > b { margin-left: auto; white-space: nowrap; }
 .db-fact--p > span { color: var(--c-protein); }
 .db-fact--c > span { color: var(--c-carbs); }
 .db-fact--f > span { color: var(--c-fat); }
@@ -5439,7 +5446,8 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 }
 
 /* Quick Fill 1.307.0 (wie PC 1.0.370): Tageswerte, Uhrzeit je Wert, Später */
-.qf-row--day { align-items: center; }
+.qf-row--day { align-items: center; grid-template-areas: "head head" "info info" "value value"; }
+/* „zuletzt am …“ stand neben Uhrzeit und Knöpfen in einer 22–32 px schmalen Spalte (1.377.3, Layout-Prüfung) */
 .qf-day h3 { margin: 0; }
 .qf-day__actions { grid-area: value; display: flex; align-items: center; gap: 10px; }
 /* Stuhlgang und Blähungen direkt wählen (1.346.0) */
@@ -5651,6 +5659,8 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .vinfo { display: inline; }
 .vinfo > summary { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 4px; border-radius: 50%; background: color-mix(in srgb, var(--orange) 18%, var(--surface)); color: var(--orange-text); font-size: 10px; font-weight: 700; line-height: 1; cursor: pointer; list-style: none; vertical-align: 1px; }
 .vinfo > summary::-webkit-details-marker { display: none; }
+/* zugeklappt ausdrücklich ohne Box: neuere Browser legen den Inhalt geschlossener <details> sonst unsichtbar mit aus (1.377.3, Layout-Prüfung) */
+.vinfo:not([open]) > .vinfo__text { display: none; }
 .vinfo[open] > .vinfo__text { display: block; margin: 4px 0 6px; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); color: var(--fg); font-size: 12px; font-weight: 400; line-height: 1.4; white-space: normal; }
 .gut-part__label { display: inline; min-width: 0; }
 .gut-part__link { font-weight: 700; text-decoration: underline; text-decoration-color: var(--orange); }

@@ -4578,6 +4578,11 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.377.3
+
+- Detailkacheln (Lebensmittel, Supplements): lange Bezeichnungen werden nicht mehr mitten im Wort getrennt, der Wert rutscht bei Platzmangel in die nächste Zeile (wie PC 1.0.464).
+- Layout-Prüfung wieder ohne Funde: Erklärungen („i“) in „Ballaststoffe, Zucker, Salz“ und bei den weiteren Nährwerten über die ganze Zeile, Quick-Fill-Tageswerte untereinander, Bewegungssensor-Schalter als Fließtext, zugeklappte Overview-Zeilen ohne einzelne Buchstaben.
+
 ## 1.377.2 (22.12.2026, PC 1.0.463): Blutabnahme mit Teilüberschriften und vorbelegtem Referenzbereich
 
 - Health → Blutabnahme: Parameter aus einem Testset bzw. einer ganzen Gruppe stehen unter einer Teilüberschrift (`D.labPanels.groupedRows`, `group` je Zeile); beim Bearbeiten werden Zeilen einem Set zugeordnet, wenn mindestens 80 % seiner Parameter da sind (`assignPanelGroups`). Neue Zeilen bekommen den Referenzbereich nach Geschlecht und Alter laut Profil vorbelegt, wo einer hinterlegt ist (`emptyResultDraft` mit `defaultRange`). Kopf: „Versand ans Labor“, „Befund erhalten“.
