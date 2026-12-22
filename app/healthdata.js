@@ -13,6 +13,19 @@ import { deletionYields, localYields, pcLookup } from "./syncrule.js";
 import * as D from "./pcdomain.js";
 
 export const DRAW_COLUMNS = ["id", "date", "time", "lab", "fasting", "notes", "created_at", "updated_at"];
+/** Ab Schema 127 (PC 1.0.461): Versand, Befund, erwartete Parameter – nur senden, wenn der PC sie kennt */
+export const DRAW_COLUMNS_127 = [...DRAW_COLUMNS, "sent_date", "result_date", "expected"];
+const drawColumns = (catalog) => (Number(catalog?.schemaVersion) >= 127 ? DRAW_COLUMNS_127 : DRAW_COLUMNS);
+
+function parseExpected(v) {
+  if (Array.isArray(v)) return v.filter((x) => typeof x === "string");
+  try {
+    const list = JSON.parse(v ?? "null");
+    return Array.isArray(list) ? list.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
 export const RESULT_COLUMNS = [
   "id",
   "draw_id",
@@ -145,6 +158,9 @@ export function drawsOf(catalog, local) {
       lab: d.lab ?? null,
       fasting: d.fasting === null || d.fasting === undefined ? null : !!d.fasting,
       notes: d.notes ?? null,
+      sentDate: d.sent_date ?? null,
+      resultDate: d.result_date ?? null,
+      expected: parseExpected(d.expected),
       results: (byDraw.get(d.id) ?? []).sort((a, b) => a.position - b.position || a.analyteName.localeCompare(b.analyteName, "de")),
       createdAt: d.created_at,
       updatedAt: d.updated_at,
@@ -197,7 +213,14 @@ export function saveDraw(catalog, local, input, { uuid, now = new Date() }) {
   if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw fieldError("time", "Bitte eine Uhrzeit wie 07:30 eingeben.");
   const lab = optText("lab", input.lab, 80);
   const notes = optText("notes", input.notes, 1000);
-  if (!input.results?.length) throw new Error("Bitte mindestens einen Wert eintragen.");
+  // Ohne Werte anlegen (1.377.0, wie PC 1.0.461): Versand, Befund, erwartete Parameter
+  const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v ?? "");
+  const sentDate = input.sentDate ? String(input.sentDate) : null;
+  const resultDate = input.resultDate ? String(input.resultDate) : null;
+  if (sentDate && !isDate(sentDate)) throw fieldError("sentDate", "Bitte ein Datum wählen.");
+  if (resultDate && !isDate(resultDate)) throw fieldError("resultDate", "Bitte ein Datum wählen.");
+  if (sentDate && sentDate < input.date) throw fieldError("sentDate", "Der Versand kann nicht vor der Blutabnahme liegen.");
+  if (resultDate && resultDate < input.date) throw fieldError("resultDate", "Der Befund kann nicht vor der Blutabnahme kommen.");
   const analytes = new Map(analyteRows(catalog, local).map((a) => [a.id, a]));
   const seen = new Set();
   const checked = input.results.map((r) => {
@@ -217,6 +240,8 @@ export function saveDraw(catalog, local, input, { uuid, now = new Date() }) {
     if (low !== null && high !== null && low >= high) throw fieldError("refHigh", "Der obere Referenzwert muss größer als der untere sein.");
     return { ...r, value, unit, refLow: low, refHigh: high, notes: optText("notes", r.notes, 500), comparator: r.comparator ?? null };
   });
+  const expectedIds = [...new Set((input.expected ?? []).filter((id) => analytes.has(id)))];
+  const expected = expectedIds.length ? JSON.stringify(expectedIds) : null;
 
   const iso = now.toISOString();
   const draws = merged(catalog, local, "draws");
@@ -224,11 +249,11 @@ export function saveDraw(catalog, local, input, { uuid, now = new Date() }) {
   if (input.id) {
     const old = draws.find((d) => d.id === input.id);
     if (!old) throw new Error("Diese Blutabnahme gibt es nicht mehr.");
-    draw = { ...old, date: input.date, time, lab, fasting: input.fasting === null || input.fasting === undefined ? null : input.fasting ? 1 : 0, notes, updated_at: iso };
+    draw = { ...old, date: input.date, time, lab, fasting: input.fasting === null || input.fasting === undefined ? null : input.fasting ? 1 : 0, notes, sent_date: sentDate, result_date: resultDate, expected, updated_at: iso };
   } else {
-    draw = { id: uuid(), date: input.date, time, lab, fasting: input.fasting === null || input.fasting === undefined ? null : input.fasting ? 1 : 0, notes, created_at: iso, updated_at: iso };
+    draw = { id: uuid(), date: input.date, time, lab, fasting: input.fasting === null || input.fasting === undefined ? null : input.fasting ? 1 : 0, notes, sent_date: sentDate, result_date: resultDate, expected, created_at: iso, updated_at: iso };
   }
-  put(local, "draws", Object.fromEntries(DRAW_COLUMNS.map((c) => [c, draw[c] ?? null])));
+  put(local, "draws", Object.fromEntries(drawColumns(catalog).map((c) => [c, draw[c] ?? null])));
 
   const existing = merged(catalog, local, "results").filter((r) => r.draw_id === draw.id);
   const byId = new Map(existing.map((r) => [r.id, r]));
@@ -628,7 +653,11 @@ export function healthTables(local, { all = false } = {}) {
   for (const [key, table] of Object.entries(TABLES)) {
     const rows = Object.values(l[key] ?? {})
       .filter((e) => all || !e.sent)
-      .map((e) => Object.fromEntries(COLUMNS[key].map((c) => [c, e.row[c] ?? null])));
+      // Blutabnahmen: neue Spalten (Schema 127) nur, wenn sie beim Speichern dabei waren
+      .map((e) => {
+        const cols = key === "draws" ? DRAW_COLUMNS_127.filter((c) => DRAW_COLUMNS.includes(c) || c in e.row) : COLUMNS[key];
+        return Object.fromEntries(cols.map((c) => [c, e.row[c] ?? null]));
+      });
     if (rows.length) out[table] = rows;
   }
   const del = Object.values(l.deleted)

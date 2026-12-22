@@ -66,7 +66,6 @@ test("Prüfungen wie im Rust-Kern", () => {
   const c = catalog();
   const l = H.emptyHealthLocal();
   const base = { id: null, date: "2026-11-12", time: null, lab: null, fasting: null, notes: null };
-  assert.throws(() => H.saveDraw(c, l, { ...base, results: [] }, { uuid, now }), /mindestens einen Wert/);
   const r = { id: null, analyteId: TESTO, value: 1, comparator: null, unit: "ng/ml", refLow: null, refHigh: null, notes: null };
   assert.throws(() => H.saveDraw(c, l, { ...base, results: [r, r] }, { uuid, now }), /doppelt/);
   assert.throws(() => H.saveDraw(c, l, { ...base, results: [{ ...r, refLow: 5, refHigh: 2 }] }, { uuid, now }), /größer/);
@@ -145,4 +144,27 @@ test("Import: neue und vorhandene Abnahme, neuer Parameter, alles oder nichts", 
     { date: "2026-11-20", time: null, analyteId: TESTO, analyteName: "Testosteron (gesamt)", value: 6, comparator: null, unit: "ng/ml", refLow: null, refHigh: null },
   ], { uuid, now }), /Zeile 2: Derselbe Parameter/);
   assert.equal(JSON.stringify(l), before);
+});
+
+test("Blutabnahme ohne Werte (1.377.0): Versand, Befund, erwartete Parameter, Spalten nur ab Schema 127", () => {
+  const old = catalog();
+  const l = H.emptyHealthLocal();
+  const base = { id: null, date: "2026-12-20", time: null, lab: null, fasting: null, notes: null, results: [] };
+  // ältere PC-Version (Schema < 127): ohne Werte geht, neue Spalten werden nicht gesendet
+  const id = H.saveDraw(old, l, { ...base, sentDate: "2026-12-21", expected: [TESTO, TESTO, "gibt-es-nicht"] }, { uuid, now });
+  let draws = H.drawsOf(old, l);
+  assert.equal(draws.find((d) => d.id === id).results.length, 0);
+  assert.ok(!("sent_date" in H.healthTables(l).lab_draw[0]));
+  // aktuelle PC-Version: Spalten dabei, erwartete Parameter ohne Doppelte und Unbekannte
+  const c = { ...catalog(), schemaVersion: 127 };
+  const l2 = H.emptyHealthLocal();
+  const id2 = H.saveDraw(c, l2, { ...base, sentDate: "2026-12-21", resultDate: "2026-12-24", expected: [TESTO, TESTO, "gibt-es-nicht"] }, { uuid, now });
+  const d = H.drawsOf(c, l2).find((x) => x.id === id2);
+  assert.equal(d.sentDate, "2026-12-21");
+  assert.equal(d.resultDate, "2026-12-24");
+  assert.deepEqual(d.expected, [TESTO]);
+  const row = H.healthTables(l2).lab_draw[0];
+  assert.equal(row.sent_date, "2026-12-21");
+  assert.equal(row.expected, JSON.stringify([TESTO]));
+  assert.throws(() => H.saveDraw(c, l2, { ...base, sentDate: "2026-12-19" }, { uuid, now }), /vor der Blutabnahme/);
 });

@@ -2331,6 +2331,23 @@ html[data-theme="dark"] .muscle-map__hatch-line { stroke: #e8eef6; }
 .wx-pick { margin-top: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--c-sunken); }
 .wx-pick select { width: 100%; }
 .setup-card .goal-bar { margin: 6px 0 10px; }
+/* Assistent (1.377.0, wie PC 1.0.461 Entwurf A): Seiten, Zurück/Weiter, Später fortsetzen */
+.setup-pages { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 10px; padding: 0; }
+.setup-page { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: inherit; font-size: .8rem; }
+.setup-page.is-active { border-color: var(--orange); color: var(--fg); font-weight: 700; }
+.setup-page__num { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 50%; background: var(--line); font-size: .7rem; }
+.setup-page.is-active .setup-page__num { background: var(--orange); color: var(--orange-ink); }
+.setup-page.is-done .setup-page__num { background: var(--ok); color: var(--surface); }
+.setup-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.setup-nav__btns { display: inline-flex; gap: 8px; margin-left: auto; }
+.setup-card--paused { display: grid; gap: 6px; }
+.setup-card--paused .btn { justify-self: start; }
+/* Geburtstag (1.377.0, wie PC 1.0.461) */
+.birthday-card { display: flex; align-items: flex-start; gap: 12px; border: 1px solid var(--orange); }
+.birthday-card__icon { flex: none; font-size: 1.6rem; line-height: 1; }
+.birthday-card__text { flex: 1 1 auto; min-width: 0; }
+.birthday-card__text h3 { margin: 0 0 4px; }
+.birthday-card__text p { margin: 0; }
 .setup-steps { list-style: none; margin: 0; padding: 0; }
 .setup-step { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
 .setup-step:first-child { border-top: 0; }
@@ -2355,6 +2372,12 @@ html[data-theme="dark"] .muscle-map__hatch-line { stroke: #e8eef6; }
 /* Werte nachtragen: Upload neben „alle überspringen“ (1.94.0) */
 .qf-head-actions { display: inline-flex; align-items: center; gap: 12px; }
 .qf-head-actions .btn.sm { min-height: 34px; }
+.qf-head-actions { flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+/* Bereiche (1.377.0, wie PC 1.0.461): je Bereich überspringen oder verschieben */
+.qf-section + .qf-section { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.qf-section__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 10px; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.qf-postpone { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.qf-postpone__date { max-width: 10.5rem; min-height: 34px; }
 
 /* 1.95.0 Layout-Durchgang: Mahlzeit-Knöpfe nebeneinander in gleich breiten Spalten */
 .meal-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
@@ -4410,6 +4433,14 @@ details.day-status:not([open]) > summary { margin-bottom: 0; }
 .pcal-tiles > p { flex: 1 1 100%; margin: 0; }
 .pcal-tiles__group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .pcal-tiles__plan { font-size: .74rem; font-weight: 700; color: var(--muted); }
+/* Plan-Reiter (1.377.0, wie PC 1.0.461 Entwurf B) */
+.pcal-tabs { display: flex; flex: 1 1 100%; gap: 4px 14px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.pcal-tab { flex: none; padding: 4px 0 6px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: inherit; font-size: .85rem; white-space: nowrap; }
+.pcal-tab.is-active { border-bottom-color: var(--orange); color: var(--fg); font-weight: 700; }
+.pcal-tab__count { padding: 0 5px; border-radius: 999px; background: var(--surface); font-size: .72rem; }
+.pcal-tiles__body { display: flex; flex: 1 1 100%; align-items: flex-start; gap: 10px; min-width: 0; }
+.pcal-tiles__days { display: grid; flex: 1 1 auto; gap: 6px; min-width: 0; }
+.pcal-tiles__status { display: flex; flex-direction: column; gap: 6px; padding-left: 10px; border-left: 1px solid var(--line); }
 .pcal--rest { --kind: var(--kind-rest); }
 .pcal--sick { --kind: var(--kind-sick); }
 .pcal--move { --kind: var(--blue); }
@@ -6002,3 +6033,15 @@ body.has-nd-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 160px); }
 /* Settings: Versionsnummer klein links neben der Figur „Pro“ (1.376.3) */
 .top__version { position: absolute; z-index: 2; top: calc(var(--safe-top) + 26px); right: 62px; font-size: .7rem; line-height: 1; white-space: nowrap; color: var(--on-navy-muted); font-variant-numeric: tabular-nums; pointer-events: none; }
 .top--version h1 { padding-right: 118px; }
+/* Blutabnahme ohne Werte (1.377.0, wie PC 1.0.461) */
+.lab-pending { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0; }
+.lab-pending p { margin: 0; }
+.lab-pending-notice { margin: 10px 0 0; padding: 8px 10px; border-left: 3px solid var(--orange); background: var(--surface-2); font-size: .88rem; }
+/* Blutabnahme: Parameter kompakt untereinander (1.377.0) */
+.lab-row.lab-row--compact { margin: 0; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; gap: 0; }
+.lab-row--compact .field { margin: 0; }
+.lab-row--compact .field > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lab-row__main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 6.5rem) auto; gap: 6px; align-items: start; }
+.lab-row__sub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.lab-row__sub input { font-size: .82rem; min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
+.lab-row__remove { min-width: 40px; }

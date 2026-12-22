@@ -1,5 +1,5 @@
 // Jumyō Stark Prinzip Mobil – Start, Overview-Grundgerüst, Pläne und Hilfe (aus app.js, 1.74.0).
-import { setupCardHtml } from "./setupparity.js";
+import { birthdayCardHtml, setupCardHtml } from "./setupparity.js";
 import * as C from "./core.js";
 import { barChoices, barSlots, pcOnlyHtml, SECTIONS } from "./nav.js";
 import { buildDb, today as todayIso } from "./diary.js";
@@ -85,6 +85,7 @@ export function viewHome() {
     }
     ${date === today ? exchangeHeldHtml(c) : ""}
     ${date === today ? remindersCardHtml() : ""}
+    ${date === today && c.pc ? birthdayCardHtml(today) : ""}
     ${date === today && c.pc ? setupCardHtml() : ""}
     ${cards}
     <p class="muted small ov-source">${

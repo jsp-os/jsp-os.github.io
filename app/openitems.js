@@ -17,6 +17,7 @@ import { markerData } from "./bodydash.js";
 import { buildDb, today } from "./diary.js";
 import { S } from "./appbase.js";
 import * as store from "./store.js";
+import { drawsOf } from "./healthdata.js";
 
 const OI = () => D.openItems;
 const WT = () => D.workoutTimeline;
@@ -122,7 +123,14 @@ function compute() {
   } catch {
     functionTestsDue = [];
   }
-  return OI().openItems({ status, dueValues, dueFields, todos, planned, workoutsToday, hrtDue, functionTestsDue });
+  // Blutabnahmen ohne Werte seit 14 Tagen (1.377.0, wie PC 1.0.461)
+  let labPending = [];
+  try {
+    labPending = S.catalog ? D.lab.pendingLabDraws(drawsOf(S.catalog, S.health), t) : [];
+  } catch {
+    labPending = [];
+  }
+  return OI().openItems({ status, dueValues, dueFields, todos, planned, workoutsToday, hrtDue, functionTestsDue, labPending });
 }
 
 /** Stand der Hormongaben (nach `openItemsNow`) */

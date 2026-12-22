@@ -4,22 +4,22 @@
   {
    "key": "eat-and-drink-expansion-pack",
    "manufacturer": "Eat and Drink Expansion Pack",
-   "title": "32.844 Lebensmittel aus 56 Herstellerpaketen",
-   "version": "2026.12.21.1",
+   "title": "32.950 Lebensmittel aus 59 Herstellerpaketen",
+   "version": "2026.12.22.1",
    "file": "Eat-and-Drink-Expansion-Pack.json",
-   "foods": 32844,
+   "foods": 32950,
    "supplements": 0,
-   "bytes": 26171974
+   "bytes": 26258441
   },
   {
    "key": "supplement-expansion-pack",
    "manufacturer": "Supplement Expansion Pack",
-   "title": "5.763 Supplements aus 18 Herstellerpaketen",
-   "version": "2026.12.14.2",
+   "title": "5.823 Supplements aus 19 Herstellerpaketen",
+   "version": "2026.12.22.1",
    "file": "Supplement-Expansion-Pack.json",
    "foods": 0,
-   "supplements": 5763,
-   "bytes": 4103270
+   "supplements": 5823,
+   "bytes": 4158720
   },
   {
    "key": "billa",
@@ -29,7 +29,7 @@
    "file": "Billa.json",
    "foods": 8156,
    "supplements": 0,
-   "bytes": 8287255
+   "bytes": 8097059
   },
   {
    "key": "interspar",
@@ -49,7 +49,7 @@
    "file": "MPreis.json",
    "foods": 5543,
    "supplements": 0,
-   "bytes": 5524234
+   "bytes": 5338288
   },
   {
    "key": "dennree",
@@ -59,7 +59,7 @@
    "file": "Dennree.json",
    "foods": 317,
    "supplements": 0,
-   "bytes": 287806
+   "bytes": 266407
   },
   {
    "key": "sonnentor",

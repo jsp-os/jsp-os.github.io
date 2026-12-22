@@ -4578,6 +4578,20 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.377.1 (22.12.2026, PC 1.0.462): Magazin „Hochkrüppeln oder Technik?“
+
+- iCoach.Me → Magazin: neues Heft „Hochkrüppeln oder Technik?“ (Training, 10 Seiten) ganz oben; Titelbild `icoach/magazin/hochkrueppeln-oder-technik.jpg`, PDF über die Website (`media/icoach/magazin/`). Liste aus `D.magazines`.
+
+## 1.377.0 (22.12.2026, PC 1.0.461): Blutabnahme ohne Werte, Werte nachtragen nach Bereichen, Einrichtung, Geburtstag
+
+- Health → Blutabnahme: Anlegen ohne Werte (die Werte kommen später vom Labor); Felder „Versand / Übergabe ans Labor“ und „Befund erhalten“; erwartete Parameter werden gemerkt und beim Nachtragen als leere Zeilen gezeigt. Nach 14 Tagen ohne Werte Hinweis „Werte noch offen“ (Liste, Details, offene Punkte). Parameter kompakt untereinander (`.lab-row--compact`). Die neuen Spalten (`sent_date`, `result_date`, `expected`) gehen erst an den PC, wenn dessen Export Schema 127 hat (`drawColumns`). Test `healthdata.test.mjs`.
+- Werte nachtragen: fehlende Werte nach Bereichen sortiert (`D.quickFill.sectionsOf`); je Bereich und je Gruppe „überspringen“ oder „verschieben“ auf einen Tag im Kalender (`postponeSkips`, Art `until`).
+- Erste Schritte (Konto ohne PC) als Assistent wie am PC: Willkommen, Profil, Ziele, Messen, Training, Fertig mit Fortschritt, „Zurück“/„Weiter“ und „Später fortsetzen“; das Profil gilt erst mit genauem Geburtsdatum als erledigt; neuer Schritt „Erste Körpermessung“.
+- Geburtstag: am Geburtstag lebensfrohe Wünsche in der Overview („Danke!“ blendet bis zum nächsten Jahr aus, `D.birthday`); Profil nur mit Jahrgang → Bitte um das genaue Datum.
+- Overview: Karten ohne Daten bleiben an ihrem Platz in der festgelegten Anordnung (kein Abschnitt „noch ohne Daten“ mehr).
+- Neues Herstellerpaket Servivita (30 kalorienarme Saucen und Sirupe) im Eat and Drink Expansion Pack.
+- Training → Pläne → Kalender: Kachel-Leiste mit Plan-Reitern (Entwurf B, `D.planPalette`): Pläne mit mehreren Tagen je ein Reiter, eintägige unter „Einzelne Einheiten“, dazu „Alle“; Verschieben, Restday und Krankheit stehen immer rechts daneben. Gewählter Reiter bleibt (`prefs.pcalTab`).
+
 ## 1.376.3 (22.12.2026, PC 1.0.460): Supplements und Schnellerfassung mit Speichern, Version in Settings
 
 - Supplements gehören jetzt zum Entwurf mit „Speichern“ (`nutridraft.js` `DRAFT_KEYS` + `supp`): Einnahmen, Stacks und Supplementdatenbank gelten wie Wasser, Koffein und Mahlzeiten erst nach „Speichern“.

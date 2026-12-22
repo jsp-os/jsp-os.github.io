@@ -274,10 +274,15 @@ export function viewQuickFill() {
         title === "Heute fällig" && list.some((m) => !STRAP_METRICS.has(m.metricId))
           ? `<label class="btn sm ${f.reading ? "is-busy" : ""}">${f.reading ? "Liest …" : "Upload"}<input type="file" accept="image/*,application/pdf,.pdf" data-qf-upload="${esc(list.map(valueKey).join(","))}" data-autosave-skip hidden ${f.reading ? "disabled" : ""}></label>`
           : ""
-      }<button class="linkbtn" data-act="qf-skip-group" data-arg="${esc(list.map(valueKey).join(","))}">alle überspringen</button></span></div>
+      }<button class="linkbtn" data-act="qf-skip-group" data-arg="${esc(list.map(valueKey).join(","))}">alle überspringen</button>${postponeHtml(list)}</span></div>
       ${title === "Heute fällig" && f.strap && strapOpen() ? strapPanelHtml() : ""}
       ${title === "Heute fällig" && (f.upload || f.reading) ? `<p class="${f.upload?.tone === "error" ? "warn" : "muted"} small" id="qf-upload-status" role="status">${esc(f.reading ? f.readStatus ?? "Datei wird gelesen …" : f.upload.text)}</p>` : ""}
-      ${list
+      ${Q()
+        .sectionsOf(list)
+        .map(
+          // Bereiche (1.377.0, wie PC 1.0.461): je Bereich überspringen oder auf einen Tag verschieben
+          (sec) => `<div class="qf-section"><div class="qf-section__head"><span>${esc(sec.section)}</span><span class="qf-head-actions"><button class="linkbtn" data-act="qf-skip-group" data-arg="${esc(sec.items.map(valueKey).join(","))}">überspringen</button>${postponeHtml(sec.items)}</span></div>
+      ${sec.items
         .map(
           // Aufbau je Zeile (1.186.0): Name über die ganze Breite (rechts der Rhythmus), darunter links „zuletzt …“
           // in zwei kurzen Zeilen, rechts Eingabefeld und Einheit – in jeder Zeile an derselben Stelle.
@@ -288,6 +293,8 @@ export function viewQuickFill() {
             m.lastDate ? `<span>zuletzt ${esc(F(m.lastValue ?? 0, m.decimals))} ${esc(m.unit)}</span><span>am ${esc(D.formatDate(m.lastDate))}</span>` : "<span>noch kein Wert</span>"
           }</div>
           <div class="qf-value">${input(valueKey(m), 'inputmode="decimal"')}<span class="qf-unit muted small">${esc(m.unit)}</span></div>${err(valueKey(m))}</div>`,
+        )
+        .join("")}</div>`,
         )
         .join("")}</section>`,
     )
@@ -400,12 +407,39 @@ export function quickFillInput(el) {
     X.rerender();
     return true;
   }
+  if (el.dataset.qfPostpone !== undefined) {
+    f0.postponeUntil = el.value;
+    return true;
+  }
   if (!el.dataset.qf) return false;
   const f = f0;
   f.inputs[el.dataset.qf] = el.value;
   // von Hand geändert: kein Gurt-Wert mehr (Methode leer)
   if (f.strapKeys?.includes(el.dataset.qf)) f.strapKeys = f.strapKeys.filter((k) => k !== el.dataset.qf);
   return true;
+}
+
+/** „verschieben“ (1.377.0, wie PC 1.0.461): Kalender für den Tag, ab dem wieder gefragt wird. */
+function postponeHtml(list) {
+  const keys = list.map(valueKey).join(",");
+  const f = X.S.qf ?? {};
+  if (f.postpone !== keys) return `<button class="linkbtn" data-act="qf-postpone-open" data-arg="${esc(keys)}">verschieben</button>`;
+  const t = today();
+  return `<span class="qf-postpone"><input type="date" class="qf-postpone__date" aria-label="Verschieben auf" min="${esc(D.trends.shiftDays(t, 1))}" value="${esc(f.postponeUntil ?? D.trends.shiftDays(t, 7))}" data-qf-postpone data-autosave-skip><button type="button" class="btn sm" data-act="qf-postpone" data-arg="${esc(keys)}">OK</button><button class="linkbtn" data-act="qf-postpone-cancel">Abbrechen</button></span>`;
+}
+
+function postpone(values, until) {
+  const t = today();
+  const skips = Q().postponeSkips(values, until, t);
+  if (!skips) {
+    X.toast("Bitte einen Tag ab morgen wählen.");
+    return;
+  }
+  const list = [...readLocal(SKIP_KEY), ...skips.map((s) => ({ k: s.kind, m: s.metricId, d: s.date }))];
+  writeLocal(SKIP_KEY, JSON.parse(Q().serializeSkips(Q().parseSkips(JSON.stringify(list)), t)));
+  if (X.S.qf) X.S.qf.postpone = null;
+  X.toast(values.length === 1 ? `„${values[0].name}“ verschoben auf ${D.formatDate(until)}.` : `${values.length} Werte verschoben auf ${D.formatDate(until)}.`);
+  X.rerender();
 }
 
 function skip(values, sleep, grip = false, day = []) {
@@ -489,6 +523,22 @@ export const extrasActions = {
     skip(missingAll().values.filter((m) => keys.has(valueKey(m))), []);
   },
   "qf-skip-sleep": () => skip([], missingAll().sleep),
+  "qf-postpone-open": (el) => {
+    const f = (X.S.qf ??= { inputs: {}, errors: {} });
+    f.postpone = String(el.dataset.arg ?? "");
+    f.postponeUntil = null;
+    X.rerender();
+  },
+  "qf-postpone-cancel": () => {
+    if (X.S.qf) X.S.qf.postpone = null;
+    X.rerender();
+  },
+  "qf-postpone": (el) => {
+    const keys = new Set(String(el.dataset.arg).split(","));
+    const dateEl = el.parentElement?.querySelector("[data-qf-postpone]");
+    const until = String(dateEl?.value ?? X.S.qf?.postponeUntil ?? "");
+    postpone(missingAll().values.filter((m) => keys.has(valueKey(m))), until);
+  },
   "qf-extra-drop": () => {
     if (X.S.qf) X.S.qf.extra = [];
     X.rerender();

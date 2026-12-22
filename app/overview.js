@@ -1350,14 +1350,10 @@ function overviewGridHtml(db, catalog, date, today, data, week, widgets, layout,
   } catch (e) {
     console.error(e);
   }
-  const cards = arrangeCards(db, D.OVERVIEW_LAYOUT_KEY, live);
-  // Leere Karten zusammengefasst am Ende (1.310.0, wie PC 1.0.372): „N Karten noch ohne Daten“
-  const filled = layout.emptyLast ? cards.filter((c) => !c.empty) : cards;
-  const empty = layout.emptyLast ? cards.filter((c) => c.empty) : [];
-  const emptyHtml = empty.length
-    ? `<details class="card ov-empties"><summary>${empty.length === 1 ? "1 Karte" : `${empty.length} Karten`} noch ohne Daten</summary>${empty.map((c) => `<div class="overview-card--empty">${c.node}</div>`).join("")}</details>`
-    : "";
-  return `<div class="ov-grid${todayHtml ? " ov-grid--reduced" : ""}">${threeHtml}${todayHtml}${filled.map((c) => c.node).join("")}${emptyHtml}</div>`;
+  // Anordnung immer wie vom Nutzer festgelegt (1.377.0, wie PC 1.0.461, Wunsch 22.12.2026): Karten ohne Daten
+  // bleiben an ihrem Platz statt unter „noch ohne Daten“ zu verschwinden
+  const cards = arrangeCards(db, D.OVERVIEW_LAYOUT_KEY, live, { emptyLast: false });
+  return `<div class="ov-grid${todayHtml ? " ov-grid--reduced" : ""}">${threeHtml}${todayHtml}${cards.map((c) => c.node).join("")}</div>`;
 }
 
 const DAY_VIEW_KEY = "lifespan.dayTimelineView";

@@ -15297,7 +15297,12 @@ function gripPatternOf(machineId, exerciseName, machineNames = []) {
     if (pattern) return pattern;
   }
   const name = nameHint(exerciseName, machineId ? machineNames : []);
-  for (const [rule, pattern] of NAME_PATTERNS) if (rule.test(name)) return pattern;
+  const fromMachine = machineId && machineNames.length > 0 && !NO_PATTERN_MACHINE_IDS.has(machineId) ? machineNamePattern(exerciseName, machineNames) : null;
+  for (const [rule, pattern] of NAME_PATTERNS) {
+    if (!rule.test(name)) continue;
+    if (fromMachine && keepsMachineVariant(fromMachine, pattern, name)) return fromMachine;
+    return pattern;
+  }
   if (machineId && machineNames.length > 0 && !NO_PATTERN_MACHINE_IDS.has(machineId))
     return machineNamePattern(exerciseName, machineNames);
   return null;
@@ -21803,6 +21808,7 @@ __export(lab_exports, {
   FLAG_MARKS: () => FLAG_MARKS,
   LAB_CATEGORIES: () => LAB_CATEGORIES,
   LAB_CATEGORY_LABELS: () => LAB_CATEGORY_LABELS,
+  LAB_PENDING_DAYS: () => LAB_PENDING_DAYS,
   calibrateLevel: () => calibrateLevel,
   commonRange: () => commonRange,
   draftToInput: () => draftToInput2,
@@ -21819,6 +21825,7 @@ __export(lab_exports, {
   newDraftKey: () => newDraftKey,
   parseLabValue: () => parseLabValue,
   parseRange: () => parseRange,
+  pendingLabDraws: () => pendingLabDraws,
   rangeFor: () => rangeFor,
   seriesFor: () => seriesFor,
   summarizeDraw: () => summarizeDraw
@@ -22503,9 +22510,25 @@ function emptyResultDraft(analyte) {
   };
 }
 function emptyDrawDraft(date) {
-  return { id: null, date, time: "", lab: "", fasting: "", notes: "", results: [] };
+  return {
+    id: null,
+    date,
+    time: "",
+    lab: "",
+    fasting: "",
+    notes: "",
+    sentDate: "",
+    resultDate: "",
+    results: []
+  };
 }
-function drawToDraft(draw) {
+function drawToDraft(draw, analytes = []) {
+  const have = new Set(draw.results.map((r2) => r2.analyteId));
+  const byId = new Map(analytes.map((a2) => [a2.id, a2]));
+  const open = (draw.expected ?? []).filter((id6) => !have.has(id6)).map((id6) => {
+    const a2 = byId.get(id6);
+    return a2 ? emptyResultDraft(a2) : { ...emptyResultDraft(), analyteId: id6 };
+  });
   return {
     id: draw.id,
     date: draw.date,
@@ -22513,16 +22536,21 @@ function drawToDraft(draw) {
     lab: draw.lab ?? "",
     fasting: draw.fasting === null ? "" : draw.fasting ? "yes" : "no",
     notes: draw.notes ?? "",
-    results: draw.results.map((r2) => ({
-      key: newDraftKey(),
-      id: r2.id,
-      analyteId: r2.analyteId,
-      value: formatLabValue(r2.value, r2.comparator).replace(/\./g, ""),
-      unit: r2.unit,
-      refLow: rangeText(r2.refLow),
-      refHigh: rangeText(r2.refHigh),
-      notes: r2.notes ?? ""
-    }))
+    sentDate: draw.sentDate ?? "",
+    resultDate: draw.resultDate ?? "",
+    results: [
+      ...draw.results.map((r2) => ({
+        key: newDraftKey(),
+        id: r2.id,
+        analyteId: r2.analyteId,
+        value: formatLabValue(r2.value, r2.comparator).replace(/\./g, ""),
+        unit: r2.unit,
+        refLow: rangeText(r2.refLow),
+        refHigh: rangeText(r2.refHigh),
+        notes: r2.notes ?? ""
+      })),
+      ...open
+    ]
   };
 }
 var optNumber = (text4) => {
@@ -22533,6 +22561,15 @@ var optNumber = (text4) => {
 function draftToInput2(draft) {
   const errors = {};
   if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.date)) errors.date = "Bitte ein Datum w\xE4hlen.";
+  const isDate = (t) => /^\d{4}-\d{2}-\d{2}$/.test(t);
+  if (draft.sentDate && !isDate(draft.sentDate)) errors.sentDate = "Bitte ein Datum w\xE4hlen.";
+  else if (draft.sentDate && draft.sentDate < draft.date) {
+    errors.sentDate = "Der Versand kann nicht vor der Blutabnahme liegen.";
+  }
+  if (draft.resultDate && !isDate(draft.resultDate)) errors.resultDate = "Bitte ein Datum w\xE4hlen.";
+  else if (draft.resultDate && draft.resultDate < draft.date) {
+    errors.resultDate = "Der Befund kann nicht vor der Blutabnahme kommen.";
+  }
   const results = [];
   for (const r2 of draft.results) {
     if (r2.value.trim() === "") continue;
@@ -22560,9 +22597,7 @@ function draftToInput2(draft) {
       });
     }
   }
-  if (results.length === 0 && Object.keys(errors).length === 0) {
-    errors.results = "Bitte mindestens einen Wert eintragen.";
-  }
+  const expected = [...new Set(draft.results.map((r2) => r2.analyteId).filter(Boolean))];
   if (Object.keys(errors).length > 0) return { input: null, errors };
   return {
     input: {
@@ -22572,10 +22607,23 @@ function draftToInput2(draft) {
       lab: draft.lab.trim() || null,
       fasting: draft.fasting === "" ? null : draft.fasting === "yes",
       notes: draft.notes.trim() || null,
+      sentDate: draft.sentDate || null,
+      resultDate: draft.resultDate || null,
+      expected,
       results
     },
     errors
   };
+}
+var LAB_PENDING_DAYS = 14;
+var dayNumber2 = (iso5) => Date.UTC(+iso5.slice(0, 4), +iso5.slice(5, 7) - 1, +iso5.slice(8, 10)) / 864e5;
+function pendingLabDraws(draws, today) {
+  return draws.filter((d) => d.results.length === 0).map((d) => ({
+    id: d.id,
+    date: d.date,
+    lab: d.lab,
+    days: Math.round(dayNumber2(today) - dayNumber2(d.date))
+  })).filter((d) => d.days >= LAB_PENDING_DAYS).sort((a2, b) => a2.date.localeCompare(b.date));
 }
 
 // src/domain/labPanels.ts
@@ -29383,16 +29431,16 @@ var APPOINTMENT_KIND_LABELS = {
   lab: "Labortermin",
   other: "Sonstiger Termin"
 };
-function dayNumber2(date) {
+function dayNumber3(date) {
   const [y, m, d] = date.split("-").map(Number);
   return Math.round(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / 864e5);
 }
 function daysUntil(date, today) {
-  return dayNumber2(date) - dayNumber2(today);
+  return dayNumber3(date) - dayNumber3(today);
 }
 function reminderStart(a2) {
   if (a2.remindDays === null) return null;
-  const d = new Date((dayNumber2(a2.date) - a2.remindDays) * 864e5);
+  const d = new Date((dayNumber3(a2.date) - a2.remindDays) * 864e5);
   const pad15 = (n3) => String(n3).padStart(2, "0");
   return `${d.getUTCFullYear()}-${pad15(d.getUTCMonth() + 1)}-${pad15(d.getUTCDate())}`;
 }
@@ -30646,6 +30694,23 @@ var MAGAZINE_CATEGORY_ORDER = [
   "mind"
 ];
 var MAGAZINES = [
+  // Hochkrüppeln oder Technik? (1.0.461): heller Stil, Erzähler Jumyō, Studie Augustin et al. 2025
+  {
+    id: "hochkrueppeln-oder-technik",
+    title: "Hochkr\xFCppeln oder Technik?",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 10,
+    issued: "Dezember 2026",
+    summary: "Technikpolizei oder \u201Eschwer macht schwer\u201C? Eine Studie aus 2025 hat einen Arm strikt und einen mit Schwung trainieren lassen. Ergebnis: fast doppelte Last, aber gleiches Muskelwachstum. Jumy\u014D erkl\xE4rt Studie, Grenzen und was Technik wirklich ausmacht.",
+    learn: [
+      "Was die Studie von Augustin et al. (2025) gemessen und gefunden hat",
+      "Wie man Bayes-Faktoren liest und wo die Grenzen der Studie liegen",
+      "Die vier Technikmerkmale, die f\xFCr Muskelaufbau z\xE4hlen",
+      "Jumy\u014Ds Regel \u201Equasi strikt\u201C und eine \xDCbungstabelle f\xFCr den Alltag"
+    ],
+    bytes: 340726
+  },
   // Matcha and the Ritual (1.0.440): heller Stil, Begleitheft zum Protokoll „Matcha Ritual“
   {
     id: "matcha-ritual",
@@ -42245,6 +42310,8 @@ __export(quickFill_exports, {
   parseQuiet: () => parseQuiet,
   parseSkips: () => parseSkips2,
   parseSleepRule: () => parseSleepRule,
+  postponeSkips: () => postponeSkips,
+  sectionsOf: () => sectionsOf,
   serializeFillRules: () => serializeFillRules,
   serializeSkips: () => serializeSkips,
   sleepInputError: () => sleepInputError,
@@ -42311,7 +42378,7 @@ var DEFAULT_WITH_MEASUREMENT = new Set(
   [24, 27, 30, 31, 33, 34, 35, 40, 41].map(builtinMetricId)
 );
 var RHYTHMS = FILL_RHYTHMS;
-var dayNumber3 = (iso5) => Math.round(Date.parse(`${iso5}T00:00:00Z`) / 864e5);
+var dayNumber4 = (iso5) => Math.round(Date.parse(`${iso5}T00:00:00Z`) / 864e5);
 var START_RHYTHM = new Map([
   [builtinMetricId(1), { rhythm: "daily", time: "07:30" }],
   ...[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(
@@ -42402,7 +42469,7 @@ function missingGrip(input) {
   const refs = [last?.date ?? null, ...skipped].filter((d) => d !== null);
   const ref2 = refs.length ? refs.reduce((a2, b) => a2 > b ? a2 : b) : null;
   if (ref2 === null && rule.preset) return null;
-  if (ref2 !== null && dayNumber3(today) - dayNumber3(ref2) < RHYTHM_DAYS[rule.rhythm]) return null;
+  if (ref2 !== null && dayNumber4(today) - dayNumber4(ref2) < RHYTHM_DAYS[rule.rhythm]) return null;
   return {
     date: today,
     rhythm: rule.rhythm,
@@ -42517,7 +42584,7 @@ function parseSkips2(raw) {
     const data = JSON.parse(raw);
     if (!Array.isArray(data)) return [];
     return data.flatMap(
-      (s) => (s?.k === "gap" || s?.k === "due") && typeof s.m === "string" && typeof s.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.d) ? [{ kind: s.k, metricId: s.m, date: s.d }] : []
+      (s) => (s?.k === "gap" || s?.k === "due" || s?.k === "until") && typeof s.m === "string" && typeof s.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.d) ? [{ kind: s.k, metricId: s.m, date: s.d }] : []
     );
   } catch {
     return [];
@@ -42574,6 +42641,9 @@ function missingValues(input) {
   const gapSkipped = new Set(
     input.skips.filter((s) => s.kind === "gap").map((s) => `${s.metricId}|${s.date}`)
   );
+  const postponed = new Set(
+    input.skips.filter((s) => s.kind === "until" && s.date > today).map((s) => s.metricId)
+  );
   const dueSkipped = /* @__PURE__ */ new Map();
   for (const s of input.skips) {
     if (s.kind !== "due") continue;
@@ -42583,7 +42653,7 @@ function missingValues(input) {
   const out = [];
   for (const rule of input.rules) {
     const metric = metricById.get(rule.metricId);
-    if (!metric || metric.archived) continue;
+    if (!metric || metric.archived || postponed.has(rule.metricId)) continue;
     const fromList = metric.latestDate && metric.latestDate <= today && metric.latestValue !== null ? { date: metric.latestDate, value: metric.latestValue } : null;
     const lastOne = last.get(metric.id) ?? fromList;
     const base = {
@@ -42606,11 +42676,17 @@ function missingValues(input) {
     const refs = [lastOne?.date ?? null, skippedAt].filter((d) => d !== null);
     const ref2 = refs.length ? refs.reduce((a2, b) => a2 > b ? a2 : b) : null;
     if (ref2 === null && rule.preset) continue;
-    if (ref2 === null || dayNumber3(today) - dayNumber3(ref2) >= days3) {
+    if (ref2 === null || dayNumber4(today) - dayNumber4(ref2) >= days3) {
       out.push({ ...base, date: today, reason: "due", rhythm: rule.rhythm });
     }
   }
-  const position2 = new Map(orderedMetrics(input.metrics).map((o, i) => [o.metric.id, i]));
+  const ordered2 = orderedMetrics(input.metrics);
+  const position2 = new Map(ordered2.map((o, i) => [o.metric.id, i]));
+  const sectionOf = new Map(ordered2.map((o) => [o.metric.id, o.section]));
+  for (const m of out) {
+    const section = sectionOf.get(m.metricId);
+    if (section) m.section = section;
+  }
   const at = (id6) => position2.get(id6) ?? Number.MAX_SAFE_INTEGER;
   return out.sort((a2, b) => {
     if (a2.date !== b.date) return a2.date < b.date ? 1 : -1;
@@ -42628,6 +42704,20 @@ function fillInputError(value3, m) {
   if (Number.isNaN(value3)) return "Bitte eine Zahl eingeben.";
   if (value3 < m.minValue || value3 > m.maxValue) return "Au\xDFerhalb des Bereichs der Messgr\xF6\xDFe.";
   return null;
+}
+function sectionsOf(items) {
+  const out = [];
+  for (const m of items) {
+    const section = m.section ?? "Weitere Werte";
+    const last = out.at(-1);
+    if (last && last.section === section) last.items.push(m);
+    else out.push({ section, items: [m] });
+  }
+  return out;
+}
+function postponeSkips(items, until, today) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(until) || until <= today) return null;
+  return items.map((m) => ({ kind: "until", metricId: m.metricId, date: until }));
 }
 
 // src/domain/quickFillDay.ts
@@ -42730,7 +42820,7 @@ function storeDayRules(rules) {
   );
 }
 var daySkipId = (key) => `day:${key}`;
-var dayNumber4 = (iso5) => Math.round(Date.parse(`${iso5}T00:00:00Z`) / 864e5);
+var dayNumber5 = (iso5) => Math.round(Date.parse(`${iso5}T00:00:00Z`) / 864e5);
 var minutes2 = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 function missingDayValues(input) {
   const out = [];
@@ -42744,7 +42834,7 @@ function missingDayValues(input) {
     const refs = [last, ...skipped].filter((d) => d !== null && d <= input.today);
     const ref2 = refs.length ? refs.reduce((a2, b) => a2 > b ? a2 : b) : null;
     if (ref2 === null && rule.preset) continue;
-    if (ref2 !== null && dayNumber4(input.today) - dayNumber4(ref2) < RHYTHM_DAYS[rule.rhythm])
+    if (ref2 !== null && dayNumber5(input.today) - dayNumber5(ref2) < RHYTHM_DAYS[rule.rhythm])
       continue;
     const short3 = rule.rhythm === "daily" || rule.rhythm === "every2";
     if (short3 && minutes2(input.now) < minutes2(rule.time)) continue;
@@ -42760,10 +42850,10 @@ function missingDayValues(input) {
   return out;
 }
 function cycleAskToday(input) {
-  if (input.lastPeriodDay && dayNumber4(input.today) - dayNumber4(input.lastPeriodDay) <= 1)
+  if (input.lastPeriodDay && dayNumber5(input.today) - dayNumber5(input.lastPeriodDay) <= 1)
     return true;
   if (!input.nextStart) return true;
-  return Math.abs(dayNumber4(input.today) - dayNumber4(input.nextStart)) <= 5;
+  return Math.abs(dayNumber5(input.today) - dayNumber5(input.nextStart)) <= 5;
 }
 function inQuiet(time2, q) {
   const t = minutes2(time2);
@@ -44192,7 +44282,7 @@ function metricSeries2(measurements, metricId) {
   }
   return [...byDay2.values()].map((m) => ({ date: m.date, value: m.value })).sort((a2, b) => a2.date.localeCompare(b.date));
 }
-function dayNumber5(date) {
+function dayNumber6(date) {
   const [y, m, d] = date.split("-").map(Number);
   return Math.round(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / 864e5);
 }
@@ -44248,7 +44338,7 @@ function goalProgress2(goal, series2, today, decimals = 1) {
     share2 = target === start ? 1 : Math.min(1, Math.max(0, (best.value - start) / (target - start)));
   }
   const remaining = best && !reachedOn ? round5(Math.abs(target - best.value), decimals) : reachedOn ? 0 : null;
-  const daysLeft = goal.targetDate ? dayNumber5(goal.targetDate) - dayNumber5(today) : null;
+  const daysLeft = goal.targetDate ? dayNumber6(goal.targetDate) - dayNumber6(today) : null;
   const perWeekNeeded = remaining !== null && remaining > 0 && daysLeft !== null && daysLeft > 0 ? round5(remaining / daysLeft * 7, 2) : null;
   return {
     direction,
@@ -59070,12 +59160,12 @@ function points(nights) {
   }
   return out.sort((a2, b) => a2.date.localeCompare(b.date));
 }
-function dayNumber6(date) {
+function dayNumber7(date) {
   const [y, m, d] = date.split("-").map(Number);
   return Math.round(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / 864e5);
 }
 function weekday(date) {
-  return (dayNumber6(date) + 3) % 7;
+  return (dayNumber7(date) + 3) % 7;
 }
 var round17 = (v) => Math.round(v * 10) / 10;
 function regularity(nights) {
@@ -59085,7 +59175,7 @@ function regularity(nights) {
   for (let i = 1; i < pts.length; i++) {
     const a2 = pts[i - 1];
     const b = pts[i];
-    if (dayNumber6(b.date) - dayNumber6(a2.date) === 1) shifts.push(Math.abs(b.bed - a2.bed));
+    if (dayNumber7(b.date) - dayNumber7(a2.date) === 1) shifts.push(Math.abs(b.bed - a2.bed));
   }
   const weekend = pts.filter((p) => weekday(p.date) >= 5).map((p) => p.mid);
   const workdays = pts.filter((p) => weekday(p.date) < 5).map((p) => p.mid);
@@ -60503,7 +60593,10 @@ var onboarding_exports = {};
 __export(onboarding_exports, {
   DEFAULT_SETUP_STATE: () => DEFAULT_SETUP_STATE,
   SETUP_KEY: () => SETUP_KEY,
+  SETUP_PAGES: () => SETUP_PAGES,
   SETUP_STEPS: () => SETUP_STEPS,
+  clampPage: () => clampPage,
+  firstOpenPage: () => firstOpenPage,
   parseSetupState: () => parseSetupState,
   setupProgress: () => setupProgress,
   toggleManual: () => toggleManual
@@ -60513,13 +60606,19 @@ var SETUP_STEPS = [
   {
     id: "profile",
     title: "Profil anlegen",
-    text: "Name, Gr\xF6\xDFe, Geburtsdatum und Geschlecht \u2013 Grundlage f\xFCr Bedarf und Referenzwerte.",
+    text: "Name, genaues Geburtsdatum, Gr\xF6\xDFe und Geschlecht \u2013 Grundlage f\xFCr Alter, Bedarf und Referenzwerte.",
     auto: true
   },
   {
     id: "goals",
     title: "Tagesziele festlegen",
     text: "Kalorien und Makron\xE4hrstoffe als eigene Ziele (optional).",
+    auto: true
+  },
+  {
+    id: "measure",
+    title: "Erste K\xF6rpermessung",
+    text: "Unter Body & Longevity \u2192 Erfassen Gewicht und weitere Werte eintragen oder die Auswertung der Waage hochladen.",
     auto: true
   },
   {
@@ -60554,6 +60653,23 @@ var SETUP_STEPS = [
   }
 ];
 var DEFAULT_SETUP_STATE = { dismissed: false, manual: [] };
+var SETUP_PAGES = [
+  { id: "welcome", title: "Willkommen", steps: [] },
+  { id: "profile", title: "Profil", steps: ["profile"] },
+  { id: "goals", title: "Ziele", steps: ["goals", "meal"] },
+  { id: "measure", title: "Messen", steps: ["measure"] },
+  { id: "training", title: "Training", steps: ["machines", "workout"] },
+  { id: "done", title: "Fertig", steps: ["export", "mobile"] }
+];
+function clampPage(page) {
+  const n3 = Number.isInteger(page) ? page : 0;
+  return Math.min(SETUP_PAGES.length - 1, Math.max(0, n3));
+}
+function firstOpenPage(progress2) {
+  const open = new Set(progress2.steps.filter((s) => !s.done).map((s) => s.id));
+  const i = SETUP_PAGES.findIndex((p) => p.steps.some((id6) => open.has(id6)));
+  return i < 0 ? SETUP_PAGES.length - 1 : i;
+}
 var IDS2 = new Set(SETUP_STEPS.map((s) => s.id));
 function parseSetupState(raw) {
   if (!raw) return { ...DEFAULT_SETUP_STATE, manual: [] };
@@ -60562,7 +60678,10 @@ function parseSetupState(raw) {
     if (typeof d !== "object" || d === null) return { ...DEFAULT_SETUP_STATE, manual: [] };
     const r2 = d;
     const manual = Array.isArray(r2.manual) ? [...new Set(r2.manual.filter((m) => typeof m === "string" && IDS2.has(m)))] : [];
-    return { dismissed: r2.dismissed === true, manual };
+    const out = { dismissed: r2.dismissed === true, manual };
+    if (typeof r2.page === "number") out.page = clampPage(r2.page);
+    if (r2.paused === true) out.paused = true;
+    return out;
   } catch {
     return { ...DEFAULT_SETUP_STATE, manual: [] };
   }
@@ -60579,6 +60698,97 @@ function setupProgress(status, state) {
   const done = steps.filter((s) => s.done).length;
   const complete = done === steps.length;
   return { steps, done, total: steps.length, complete, visible: !state.dismissed && !complete };
+}
+
+// src/domain/birthday.ts
+var birthday_exports = {};
+__export(birthday_exports, {
+  BIRTHDAY_SEEN_KEY: () => BIRTHDAY_SEEN_KEY,
+  birthdayAge: () => birthdayAge,
+  birthdayGreeting: () => birthdayGreeting,
+  isBirthday: () => isBirthday,
+  needsExactBirthDate: () => needsExactBirthDate,
+  showBirthday: () => showBirthday
+});
+var BIRTHDAY_SEEN_KEY = "ui.birthday_seen";
+var ISO8 = /^(\d{4})-(\d{2})-(\d{2})$/;
+function isLeapYear(year) {
+  return year % 4 === 0 && year % 100 !== 0 || year % 400 === 0;
+}
+function isBirthday(birthDate, today) {
+  const b = ISO8.exec(birthDate ?? "");
+  const t = ISO8.exec(today);
+  if (!b || !t || (birthDate ?? "") >= today) return false;
+  const [bm, bd] = [b[2], b[3]];
+  const [ty, tm, td] = [Number(t[1]), t[2], t[3]];
+  if (bm === "02" && bd === "29" && !isLeapYear(ty)) return tm === "02" && td === "28";
+  return bm === tm && bd === td;
+}
+function birthdayAge(birthDate, today) {
+  return Number(today.slice(0, 4)) - Number(birthDate.slice(0, 4));
+}
+var WISHES = [
+  "M\xF6ge dein neues Lebensjahr voller Energie, Lachen und Momente sein, die du nie vergessen willst.",
+  "Auf ein Jahr voller Kraft, Gesundheit und Abenteuer \u2013 genie\xDF jeden Tag davon!",
+  "Feier dich heute: Du hast dir jeden Moment davon verdient. Auf viele weitere starke, gl\xFCckliche Jahre!",
+  "Ein neues Jahr, neue Ziele, neue Freude \u2013 lass es dein bisher bestes werden!",
+  "Heute z\xE4hlt nur eins: das Leben feiern. Alles Liebe, viel Gesundheit und ganz viel Lebensfreude!"
+];
+function birthdayGreeting(name, birthDate, today) {
+  const age = birthdayAge(birthDate, today);
+  const first = (name ?? "").trim().split(/\s+/)[0] ?? "";
+  const title = first ? `Alles Gute zum ${age}. Geburtstag, ${first}!` : `Alles Gute zum ${age}. Geburtstag!`;
+  const text4 = WISHES[Number(today.slice(0, 4)) % WISHES.length] ?? WISHES[0];
+  return { title, text: text4 };
+}
+function showBirthday(birthDate, seen, today) {
+  return isBirthday(birthDate, today) && (seen ?? "").trim() !== today.slice(0, 4);
+}
+function needsExactBirthDate(profile) {
+  return profile != null && !ISO8.test(profile.birthDate ?? "");
+}
+
+// src/domain/planPalette.ts
+var planPalette_exports = {};
+__export(planPalette_exports, {
+  ALL_TAB: () => ALL_TAB,
+  PLAN_PALETTE_TAB_KEY: () => PLAN_PALETTE_TAB_KEY,
+  SINGLES_TAB: () => SINGLES_TAB,
+  paletteTabs: () => paletteTabs,
+  pickTab: () => pickTab
+});
+var PLAN_PALETTE_TAB_KEY = "ui.plan_palette_tab";
+var SINGLES_TAB = "__einzeln";
+var ALL_TAB = "__alle";
+function paletteTabs(groups) {
+  const multi = groups.filter((g2) => g2.days.length > 1);
+  const singles = groups.filter((g2) => g2.days.length === 1);
+  const tabs = multi.map((g2) => ({
+    id: g2.planId,
+    label: g2.planName,
+    groups: [g2],
+    count: g2.days.length
+  }));
+  if (singles.length > 0) {
+    tabs.push({
+      id: SINGLES_TAB,
+      label: "Einzelne Einheiten",
+      groups: singles,
+      count: singles.length
+    });
+  }
+  if (tabs.length > 1) {
+    tabs.push({
+      id: ALL_TAB,
+      label: "Alle",
+      groups: [...multi, ...singles],
+      count: groups.reduce((n3, g2) => n3 + g2.days.length, 0)
+    });
+  }
+  return tabs;
+}
+function pickTab(tabs, saved) {
+  return tabs.find((t) => t.id === saved) ?? tabs[0] ?? null;
 }
 
 // src/domain/historyRange.ts
@@ -60598,11 +60808,11 @@ var RANGE_OPTIONS = [
   { value: "365", label: "Letzte 12 Monate" },
   { value: "custom", label: "Eigener Zeitraum \u2026" }
 ];
-var ISO8 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO9 = /^\d{4}-\d{2}-\d{2}$/;
 function rangeFor2(preset, today, from, to) {
   if (preset === "all") return { from: null, to: null };
   if (preset === "custom") {
-    return { from: ISO8.test(from) ? from : null, to: ISO8.test(to) ? to : null };
+    return { from: ISO9.test(from) ? from : null, to: ISO9.test(to) ? to : null };
   }
   return { from: addDaysIso(today, -(Number(preset) - 1)), to: today };
 }
@@ -64493,6 +64703,15 @@ function openItems(input) {
       tab: "entry"
     });
   }
+  for (const d of input.labPending ?? []) {
+    out.push({
+      key: `lab-pending-${d.id}`,
+      label: `Laborwerte fehlen: Blutabnahme vom ${d.date.slice(8, 10)}.${d.date.slice(5, 7)}.${d.date.slice(0, 4)} (seit ${d.days} Tagen)`,
+      section: "health",
+      tab: "draws",
+      fields: ["lab-pending"]
+    });
+  }
   for (const name of input.hrtDue) {
     out.push({
       key: `hrt-${name}`,
@@ -66976,7 +67195,7 @@ var PROFILE_LIMITS = {
   textMax: 200,
   listMax: 40
 };
-var ISO9 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO10 = /^\d{4}-\d{2}-\d{2}$/;
 var oneOf2 = (list4, v) => list4.some((x) => x.id === v) ? v : null;
 var intIn = (v, min2, max) => typeof v === "number" && Number.isInteger(v) && v >= min2 && v <= max ? v : null;
 var text3 = (v, max) => typeof v === "string" ? v.trim().slice(0, max) : "";
@@ -67011,14 +67230,14 @@ function parseTrainingProfile(raw) {
     const x = p ?? {};
     const region = text3(x.region, 60);
     if (!region) return [];
-    const date = (v) => typeof v === "string" && ISO9.test(v) ? v : null;
+    const date = (v) => typeof v === "string" && ISO10.test(v) ? v : null;
     return [{ region, text: text3(x.text, L2.textMax), from: date(x.from), to: date(x.to) }];
   }).slice(0, L2.listMax);
   const phase = oneOf2(TRAINING_PHASES, o.phase);
   return {
     goal: oneOf2(TRAINING_GOALS, o.goal),
     phase,
-    phaseSince: phase && typeof o.phaseSince === "string" && ISO9.test(o.phaseSince) ? o.phaseSince : null,
+    phaseSince: phase && typeof o.phaseSince === "string" && ISO10.test(o.phaseSince) ? o.phaseSince : null,
     experience: oneOf2(TRAINING_EXPERIENCE, o.experience),
     daysPerWeek: intIn(o.daysPerWeek, L2.daysMin, L2.daysMax),
     minutesPerSession: intIn(o.minutesPerSession, L2.minutesMin, L2.minutesMax),
@@ -67117,7 +67336,7 @@ function profileFromInput(i) {
       errors[`limitation.${row2}`] = "Bitte die K\xF6rperregion w\xE4hlen.";
       return;
     }
-    if (l.from && !ISO9.test(l.from) || l.to && !ISO9.test(l.to)) {
+    if (l.from && !ISO10.test(l.from) || l.to && !ISO10.test(l.to)) {
       errors[`limitation.${row2}`] = "Bitte ein g\xFCltiges Datum eingeben.";
       return;
     }
@@ -67171,6 +67390,7 @@ __export(trainingAdvisor_exports, {
   hitsFor: () => hitsFor,
   isHard: () => isHard,
   muscleGroupLabel: () => muscleGroupLabel,
+  patternResolver: () => patternResolver,
   trainingAdvice: () => trainingAdvice,
   weekLoads: () => weekLoads
 });
@@ -68542,11 +68762,29 @@ var ADVISOR = {
   splitMinSessions: 3
 };
 var isHard = (s) => s.rpe === null || s.rpe === void 0 || s.rpe >= ADVISOR.hardRpe;
-function sessionsOf2(log, today) {
+function patternResolver(exercises, machines) {
+  const exMachine = new Map(exercises.map((e) => [e.id, e.machineId ?? null]));
+  const names = new Map(
+    machines.map((m) => [
+      m.id,
+      [
+        m.name ?? "",
+        m.displayName ?? "",
+        m.manufacturer && m.name ? `${m.manufacturer} ${m.name}` : ""
+      ].filter(Boolean)
+    ])
+  );
+  return (machineId, exerciseId, exerciseName) => {
+    const id6 = machineId ?? (exerciseId ? exMachine.get(exerciseId) ?? null : null);
+    return gripPatternOf(id6, exerciseName, id6 ? names.get(id6) ?? [] : []);
+  };
+}
+var plainResolver = (machineId, _exerciseId, exerciseName) => gripPatternOf(machineId, exerciseName);
+function sessionsOf2(log, today, resolve2 = plainResolver) {
   const byId = /* @__PURE__ */ new Map();
   for (const s of log) {
     if (s.isWarmup || s.date > today || s.exerciseCategory !== "strength") continue;
-    const pattern = gripPatternOf(s.machineId ?? null, s.exerciseName);
+    const pattern = resolve2(s.machineId ?? null, s.exerciseId ?? null, s.exerciseName);
     const e = byId.get(s.workoutId) ?? {
       id: s.workoutId,
       date: s.date,
@@ -69240,7 +69478,8 @@ function ordered(hits) {
   );
 }
 function trainingAdvice(inp) {
-  const sessions2 = sessionsOf2(inp.setLog, inp.today);
+  const resolve2 = patternResolver(inp.exercises, inp.machines ?? []);
+  const sessions2 = sessionsOf2(inp.setLog, inp.today, resolve2);
   const goals = effectiveGoals(inp.profile, inp.mainGoals ?? []);
   const inDiet = inp.profile.phase === "diet" || inp.profile.phase === null && inp.dietDetected === true;
   const machines = inp.machines ?? [];
@@ -69250,7 +69489,7 @@ function trainingAdvice(inp) {
   const own = /* @__PURE__ */ new Map();
   for (const e of inp.exercises) {
     if (e.archived || e.category !== "strength") continue;
-    const p = gripPatternOf(e.machineId ?? null, e.name);
+    const p = resolve2(e.machineId ?? null, e.id, e.name);
     if (!p) continue;
     const n3 = own.get(p) ?? { all: 0, out: 0 };
     n3.all += 1;
@@ -74611,16 +74850,16 @@ function vo2Reserve(vo2, age) {
 var FUNCTION_TEST_INTERVAL_DAYS = 14;
 var DUE_SOON_DAYS = 3;
 var REMINDER_KEYS = ["grip", "srt", "stance", "sitReach"];
-var dayNumber7 = (iso5) => Math.round(Date.parse(`${iso5}T00:00:00Z`) / 864e5);
+var dayNumber8 = (iso5) => Math.round(Date.parse(`${iso5}T00:00:00Z`) / 864e5);
 function testsDue(lastDates, today, intervalDays = FUNCTION_TEST_INTERVAL_DAYS) {
-  const t = dayNumber7(today);
+  const t = dayNumber8(today);
   const due = [];
   let next = null;
   for (const key of REMINDER_KEYS) {
     const name = MARKERS.find((m) => m.key === key)?.name ?? key;
     const last = lastDates[key];
     if (!last) continue;
-    const left = dayNumber7(last) + intervalDays - t;
+    const left = dayNumber8(last) + intervalDays - t;
     if (left <= 0) due.push(name);
     else next = next === null ? left : Math.min(next, left);
   }
@@ -74751,7 +74990,7 @@ __export(dailyThought_exports, {
   DAILY_THOUGHTS: () => DAILY_THOUGHTS,
   DAILY_THOUGHT_CATEGORY: () => DAILY_THOUGHT_CATEGORY,
   DAILY_THOUGHT_PREFIX: () => DAILY_THOUGHT_PREFIX,
-  dayNumber: () => dayNumber8,
+  dayNumber: () => dayNumber9,
   isThoughtSaved: () => isThoughtSaved,
   roundOrder: () => roundOrder,
   thoughtForDate: () => thoughtForDate,
@@ -75159,12 +75398,12 @@ function roundOrder(round20, count2 = DAILY_THOUGHTS.length) {
   orderCache.set(key, order);
   return order;
 }
-function dayNumber8(isoDate) {
+function dayNumber9(isoDate) {
   const [y = 1970, m = 1, d = 1] = isoDate.split("-").map(Number);
   return Math.floor((Date.UTC(y, (m || 1) - 1, d || 1) - EPOCH_MS) / DAY_MS10);
 }
 function thoughtIndexForDate(isoDate, count2 = DAILY_THOUGHTS.length) {
-  const n3 = dayNumber8(isoDate);
+  const n3 = dayNumber9(isoDate);
   const round20 = Math.floor(n3 / count2);
   const pos = n3 - round20 * count2;
   return roundOrder(round20, count2)[pos] ?? 0;
@@ -79344,7 +79583,7 @@ __export(plannedTodos_exports, {
 });
 var PLANNED_CHECKS_SETTING = "ui.training_checked";
 var PLANNED_CHECKS_KEEP_DAYS = 120;
-var ISO10 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO11 = /^\d{4}-\d{2}-\d{2}$/;
 function parsePlannedChecks(raw) {
   if (!raw) return {};
   try {
@@ -79352,7 +79591,7 @@ function parsePlannedChecks(raw) {
     if (!v || typeof v !== "object" || Array.isArray(v)) return {};
     const out = {};
     for (const [date, keys] of Object.entries(v)) {
-      if (!ISO10.test(date) || !Array.isArray(keys)) continue;
+      if (!ISO11.test(date) || !Array.isArray(keys)) continue;
       const list4 = keys.filter((k) => typeof k === "string" && k.length > 0);
       if (list4.length) out[date] = [...new Set(list4)];
     }
@@ -79523,7 +79762,7 @@ var PLANNED_REST_SETTING = "ui.training_planned_rest";
 var KEEP_PAST_DAYS = 60;
 var SCHEME_DAYS = 30;
 var HISTORY_DAYS = 56;
-var ISO11 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO12 = /^\d{4}-\d{2}-\d{2}$/;
 function addDays7(iso5, n3) {
   const [y, m, d] = iso5.split("-").map(Number);
   const t = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + n3));
@@ -79534,7 +79773,7 @@ function parsePlannedRest(json2) {
   try {
     const v = JSON.parse(json2);
     if (!Array.isArray(v)) return [];
-    return [...new Set(v.filter((x) => typeof x === "string" && ISO11.test(x)))].sort();
+    return [...new Set(v.filter((x) => typeof x === "string" && ISO12.test(x)))].sort();
   } catch {
     return [];
   }
@@ -81741,11 +81980,11 @@ function shiftPlannedFrom(input) {
   ].sort();
   return { moved, plans, plannedRest, durations, skips };
 }
-var dayNumber9 = (iso5) => {
+var dayNumber10 = (iso5) => {
   const [y, m, d] = iso5.split("-").map(Number);
   return Math.round(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1) / 864e5);
 };
-var daysBetween10 = (from, to) => dayNumber9(to) - dayNumber9(from);
+var daysBetween10 = (from, to) => dayNumber10(to) - dayNumber10(from);
 var unitKey = (e) => `${e.planId}:${e.dayId}:${e.slotIndex}`;
 function movePlanned(input) {
   const { date, target, only, chain } = input;
@@ -89434,6 +89673,7 @@ export {
   biomechanik_maschinen_default as biomechanicsData,
   biomechanicsTarget,
   biomechanicsUrl,
+  birthday_exports as birthday,
   blsMatch_exports as blsMatch,
   blsMicro_exports as blsMicro,
   bodyFatMassHint,
@@ -89714,6 +89954,7 @@ export {
   planIconKey,
   planIconLabel,
   planIconSvg,
+  planPalette_exports as planPalette,
   planPdf_exports as planPdf,
   planPrefix,
   planSchedule_exports as planSchedule,

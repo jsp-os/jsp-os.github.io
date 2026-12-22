@@ -297,7 +297,7 @@ function drawsTab({ draws, byId }) {
           const out = s.low + s.high;
           return `<li><button class="lab-list__item ${x.id === selected?.id ? "is-selected" : ""}" data-act="lab-select" data-arg="${esc(x.id)}">
             <span><strong>${esc(D.formatDate(x.date))}</strong>${x.time ? ` <span class="muted small">${esc(x.time)}</span>` : ""}${x.lab ? `<br><span class="muted small">${esc(x.lab)}</span>` : ""}</span>
-            <span class="lab-list__nums"><span>${s.total} ${s.total === 1 ? "Wert" : "Werte"}</span>${out ? `<strong class="lab-flag lab-flag--high">${out} außerhalb</strong>` : `<span class="muted small">alle im Bereich${s.withoutRange ? ` · ${s.withoutRange} ohne Bereich` : ""}</span>`}</span>
+            <span class="lab-list__nums"><span>${s.total ? `${s.total} ${s.total === 1 ? "Wert" : "Werte"}` : "Werte offen"}</span>${!s.total ? "" : out ? `<strong class="lab-flag lab-flag--high">${out} außerhalb</strong>` : `<span class="muted small">alle im Bereich${s.withoutRange ? ` · ${s.withoutRange} ohne Bereich` : ""}</span>`}</span>
           </button></li>`;
         })
         .join("")}</ul>`
@@ -305,6 +305,11 @@ function drawsTab({ draws, byId }) {
   return `${isPrime() ? primeHealthHtml({ draws, byId }) : ""}<section class="card">
       <div class="wo-head"><h3>Blutabnahmen</h3></div>
       <button class="btn primary block lab-new" data-act="lab-new">+ Neue Blutabnahme</button>
+      ${(() => {
+        // Werte nach 14 Tagen noch nicht da (1.377.0, wie PC 1.0.461)
+        const pend = L().pendingLabDraws(draws, today());
+        return pend.length ? `<p class="lab-pending-notice" data-open="lab-pending"><strong>Laborwerte fehlen noch:</strong> ${pend.map((p) => `<button class="linkbtn" data-act="lab-select" data-arg="${esc(p.id)}">Blutabnahme vom ${esc(D.formatDate(p.date))}${p.lab ? ` (${esc(p.lab)})` : ""}</button> seit ${p.days} Tagen`).join(", ")}</p>` : "";
+      })()}
       ${list}
     </section>
     ${selected ? drawDetails(selected, byId) : ""}`;
@@ -318,6 +323,8 @@ function drawDetails(draw, byId) {
     <div class="wo-head"><h3>Blutabnahme ${esc(drawTitle(draw))}</h3>
       ${draw.fasting === null ? "" : `<span class="tag">${draw.fasting ? "nüchtern" : "nicht nüchtern"}</span>`}</div>
     ${draw.notes ? `<p class="muted small">${esc(draw.notes)}</p>` : ""}
+    ${draw.sentDate || draw.resultDate ? `<p class="muted small">${esc([draw.sentDate ? `Versand ans Labor ${D.formatDate(draw.sentDate)}` : "", draw.resultDate ? `Befund erhalten ${D.formatDate(draw.resultDate)}` : ""].filter(Boolean).join(" · "))}</p>` : ""}
+    ${!draw.results.length ? `<div class="lab-pending"><p>Noch keine Werte eingetragen${draw.expected?.length ? ` – erwartet: ${esc(draw.expected.map((id) => byId.get(id)?.name).filter(Boolean).join(", "))}` : ""}.</p><button class="btn" data-act="lab-edit" data-arg="${esc(draw.id)}">Werte eintragen</button></div>` : ""}
     ${groups
       .map(
         (g) => `<h4 class="lab-group__title">${esc(L().LAB_CATEGORY_LABELS[g.c])}</h4>
@@ -569,15 +576,19 @@ export function viewLabEdit() {
         : computed
           ? inp("value", "Wert (berechnet)", `disabled placeholder="aus den Hormonwerten"`)
           : inp("value", "Wert", `inputmode="decimal" placeholder="6,2 oder < 0,5"`);
-      return `<div class="lab-row card-inner">
-        <div class="field ${e[`${k}.analyteId`] ? "has-error" : ""}"><label>Parameter</label><select data-labr="${esc(r.key)}" data-f="analyteId"><option value="">Bitte wählen …</option>${analyteOptions(analytes, r.analyteId, r.analyteId)}</select>${err("analyteId")}</div>
-        <div class="lab-row__grid">
+      // Kompakt untereinander (1.377.0, wie PC 1.0.461): Parameter, Wert und Entfernen in einer Zeile,
+      // Einheit und Referenz klein darunter; Beschriftungen nur für Vorleser
+      return `<div class="lab-row lab-row--compact">
+        <div class="lab-row__main">
+          <div class="field ${e[`${k}.analyteId`] ? "has-error" : ""}"><label>Parameter</label><select data-labr="${esc(r.key)}" data-f="analyteId"><option value="">Parameter wählen …</option>${analyteOptions(analytes, r.analyteId, r.analyteId)}</select>${err("analyteId")}</div>
           ${valueField}
-          ${inp("unit", "Einheit", `maxlength="20"`)}
-          ${inp("refLow", "Referenz von", `inputmode="decimal"`)}
-          ${inp("refHigh", "bis", `inputmode="decimal"`)}
+          <button class="btn sm lab-row__remove" data-act="lab-row-remove" data-autosave-click data-arg="${esc(r.key)}" aria-label="Wert entfernen" title="Wert entfernen">×</button>
         </div>
-        <button class="btn sm" data-act="lab-row-remove" data-autosave-click data-arg="${esc(r.key)}">Wert entfernen</button>
+        <div class="lab-row__sub">
+          ${inp("unit", "Einheit", `maxlength="20" placeholder="Einheit"`)}
+          ${inp("refLow", "Referenz von", `inputmode="decimal" placeholder="Ref. von"`)}
+          ${inp("refHigh", "bis", `inputmode="decimal" placeholder="bis"`)}
+        </div>
       </div>`;
     })
     .join("");
@@ -588,6 +599,10 @@ export function viewLabEdit() {
         ${field("time", "Uhrzeit (optional)", "time")}
       </div>
       ${field("lab", "Labor / Praxis (optional)", "text", `maxlength="80"`)}
+      <div class="lab-row__grid">
+        ${field("sentDate", "Versand ans Labor (optional)", "date")}
+        ${field("resultDate", "Befund erhalten (optional)", "date")}
+      </div>
       <div class="field"><label for="lab-fasting">Nüchtern</label><select id="lab-fasting" data-lab="fasting">
         ${[["", "keine Angabe"], ["yes", "ja"], ["no", "nein"]].map(([v, l]) => `<option value="${v}" ${d.fasting === v ? "selected" : ""}>${l}</option>`).join("")}
       </select></div>
@@ -1169,7 +1184,7 @@ export const healthActions = {
   "lab-edit": (el) => {
     const draw = H.drawsOf(X.S.catalog, X.S.health).find((d) => d.id === el.dataset.arg);
     if (!draw) return;
-    X.S.labEdit = { draft: L().drawToDraft(draw), errors: {}, message: "" };
+    X.S.labEdit = { draft: L().drawToDraft(draw, H.analytesOf(X.S.catalog, X.S.health, today())), errors: {}, message: "" };
     X.go("lab-edit");
   },
   "lab-delete": (el) => {
@@ -1195,8 +1210,10 @@ export const healthActions = {
     const auto = S.autosaving;
     // berechnete Quotienten (falls eingeschaltet) wie am PC mitspeichern
     const base = { ...ed.draft, results: ratioRows(ed.draft.results, H.analytesOf(S.catalog, S.health, today())) };
-    const draft = auto ? { ...base, results: base.results.filter((r) => String(r.value ?? "").trim() !== "") } : base;
-    if (auto && !draft.results.length) return;
+    // Ohne Werte speichern (1.377.0): leere Zeilen zählen als erwartete Parameter; eine ganz leere neue
+    // Abnahme legt das Sofort-Speichern noch nicht an
+    const draft = base;
+    if (auto && !draft.id && !draft.results.some((r) => r.analyteId || String(r.value ?? "").trim())) return;
     const { input, errors } = L().draftToInput(draft);
     ed.errors = errors;
     ed.message = "";

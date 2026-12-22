@@ -155,12 +155,26 @@ function tilesHtml(db, list) {
   const tile = (key, label, kind, title) =>
     `<button type="button" class="pcal-tile pcal--${kind}${picked === key ? " is-picked" : ""}" data-act="pcal-pick" data-arg="${esc(key)}" data-tile="${esc(key)}" aria-pressed="${picked === key}" title="${esc(title)}">${esc(label)}</button>`;
   const label = (key) => (key === "rest" ? "Restday" : key === "move" ? "Verschieben" : key === "sick" ? "Krankheit" : list.flatMap((p) => p.days.map((d) => [`${p.id}:${d.id}`, d.name])).find(([k]) => k === key)?.[1] ?? "");
+  // Plan-Reiter (1.377.0, wie PC 1.0.461 Entwurf B): ein Plan auf einmal, Tages-Kacheln immer daneben
+  const groups = active.map((p) => ({ planId: p.id, planName: p.name, days: p.days.map((d) => ({ p, d })) }));
+  const tabs = D.planPalette.paletteTabs(groups);
+  const tab = D.planPalette.pickTab(tabs, X.S.prefs?.pcalTab ?? null);
+  const dayTile = ({ p, d }) => tile(`${p.id}:${d.id}`, d.name, dayKind(db, d), `${p.name} · ${d.name}`);
+  const multi = (tab?.groups ?? []).filter((g) => g.days.length > 1);
+  const singles = (tab?.groups ?? []).filter((g) => g.days.length === 1);
+  const tabsHtml =
+    tabs.length > 1
+      ? `<div class="pcal-tabs" role="tablist" aria-label="Pläne">${tabs
+          .map((t) => `<button type="button" role="tab" class="pcal-tab${tab?.id === t.id ? " is-active" : ""}" aria-selected="${tab?.id === t.id}" data-act="pcal-tab" data-arg="${esc(t.id)}">${esc(t.label)} <span class="pcal-tab__count">${t.count}</span></button>`)
+          .join("")}</div>`
+      : "";
   return `<div class="pcal-tiles" aria-label="Trainingstage und Restday zum Einplanen">
     <p class="muted small">${picked ? `„${esc(label(picked))}“ gewählt – jetzt einen Tag antippen (nochmal auf die Kachel = abbrechen).` : "Kachel antippen, dann den Tag – oder auf den Tag ziehen. Mehrere Einheiten an einem Tag sind möglich."}</p>
-    ${active
-      .map((p) => `<div class="pcal-tiles__group">${active.length > 1 ? `<span class="pcal-tiles__plan">${esc(p.name)}</span>` : ""}${p.days.map((d) => tile(`${p.id}:${d.id}`, d.name, dayKind(db, d), `${p.name} · ${d.name}`)).join("")}</div>`)
-      .join("")}
-    <div class="pcal-tiles__group">${tile("move", "Verschieben", "move", "Verschieben – auf einen Tag ziehen, dann Einheiten und Zieltag wählen")}${tile("rest", "Restday", "rest", "Restday – offene Einheiten rücken einen Tag weiter")}${tile("sick", "Krankheit", "sick", "Krankheit – heute oder früher; offene Einheiten rücken einen Tag weiter")}</div>
+    ${tabsHtml}
+    <div class="pcal-tiles__body"><div class="pcal-tiles__days" role="tabpanel">${multi
+      .map((g) => `<div class="pcal-tiles__group">${(tab?.groups.length ?? 0) > 1 ? `<span class="pcal-tiles__plan">${esc(g.planName)}</span>` : ""}${g.days.map(dayTile).join("")}</div>`)
+      .join("")}${singles.length ? `<div class="pcal-tiles__group">${multi.length ? '<span class="pcal-tiles__plan">Einzelne Einheiten</span>' : ""}${singles.flatMap((g) => g.days.map(dayTile)).join("")}</div>` : ""}</div>
+    <div class="pcal-tiles__status">${tile("move", "Verschieben", "move", "Verschieben – auf einen Tag ziehen, dann Einheiten und Zieltag wählen")}${tile("rest", "Restday", "rest", "Restday – offene Einheiten rücken einen Tag weiter")}${tile("sick", "Krankheit", "sick", "Krankheit – heute oder früher; offene Einheiten rücken einen Tag weiter")}</div></div>
   </div>`;
 }
 
@@ -800,6 +814,11 @@ export const planCalActions = {
     } catch {
       // nur für diese Sitzung
     }
+    X.rerender();
+  },
+  "pcal-tab": (el) => {
+    X.S.prefs.pcalTab = String(el.dataset.arg ?? "");
+    void X.store?.set?.("prefs", X.S.prefs);
     X.rerender();
   },
   "pcal-month": (el) => {
