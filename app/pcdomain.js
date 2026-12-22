@@ -4881,15 +4881,15 @@ function parseLayout(json2) {
   if (!json2) return DEFAULT_LAYOUT;
   try {
     const v = JSON.parse(json2);
-    const ids = (a2) => Array.isArray(a2) ? a2.filter((x) => typeof x === "string") : [];
+    const ids2 = (a2) => Array.isArray(a2) ? a2.filter((x) => typeof x === "string") : [];
     const layout = {
-      order: ids(v.order),
+      order: ids2(v.order),
       // Seit 1.0.226 blendet das Auge im Verschiebe-Modus aus (`domain/cardArrange.ts`); die alte
       // Liste der „… anpassen“-Fenster gilt nicht mehr, früher ausgeblendete Karten erscheinen wieder.
       hidden: [],
       emptyLast: v.emptyLast !== false
     };
-    if (Array.isArray(v.introduced)) layout.introduced = ids(v.introduced);
+    if (Array.isArray(v.introduced)) layout.introduced = ids2(v.introduced);
     return layout;
   } catch {
     return DEFAULT_LAYOUT;
@@ -15251,7 +15251,7 @@ var FLY_PROFILE = FLY_PROFILES.wide.pronated;
 var REVERSE_FLY_PROFILE = REVERSE_FLY_PROFILES.wide.pronated;
 var PATTERN_OF = new Map(
   Object.entries(PATTERN_MACHINE_IDS).flatMap(
-    ([pattern, ids]) => [...ids].map((id6) => [id6, pattern])
+    ([pattern, ids2]) => [...ids2].map((id6) => [id6, pattern])
   )
 );
 function comboHint(exerciseName, machineName) {
@@ -15678,13 +15678,13 @@ function exerciseMuscles(muscleGroup, machineMuscleGroups = [], exerciseFocus, m
   const factors = {};
   const unmapped = [];
   terms2.forEach((term, i) => {
-    const ids = muscleIdsForTerm(term);
-    if (!ids) {
+    const ids2 = muscleIdsForTerm(term);
+    if (!ids2) {
       unmapped.push(term);
       return;
     }
     const factor = i === 0 ? 1 : SECONDARY_FACTOR;
-    for (const id6 of ids) factors[id6] = Math.max(factors[id6] ?? 0, factor);
+    for (const id6 of ids2) factors[id6] = Math.max(factors[id6] ?? 0, factor);
   });
   return { factors, unmapped };
 }
@@ -15803,8 +15803,8 @@ function muscleMapForRange(log, exercises, machines, from, to, focus = NO_FOCUS,
   );
 }
 function muscleMapForWorkouts(log, exercises, machines, workoutIds, focus = NO_FOCUS, category = "strength") {
-  const ids = new Set(workoutIds);
-  return muscleMapData(log, exercises, machines, (s) => ids.has(s.workoutId), focus, category);
+  const ids2 = new Set(workoutIds);
+  return muscleMapData(log, exercises, machines, (s) => ids2.has(s.workoutId), focus, category);
 }
 function muscleMapForOpenWorkout(sets2, running, exercises, machines, focus = NO_FOCUS, only = "strength") {
   const category = new Map(exercises.map((e) => [e.id, e.category]));
@@ -16188,27 +16188,27 @@ var DEFAULT_CORE_PATTERNS = [
   /viszeralfett/i
 ];
 function defaultCoreIds(metrics) {
-  const ids = [];
+  const ids2 = [];
   for (const re of DEFAULT_CORE_PATTERNS) {
-    const hit2 = metrics.find((m) => re.test(m.name.trim()) && !ids.includes(m.id));
-    if (hit2) ids.push(hit2.id);
+    const hit2 = metrics.find((m) => re.test(m.name.trim()) && !ids2.includes(m.id));
+    if (hit2) ids2.push(hit2.id);
   }
-  return ids;
+  return ids2;
 }
 function parseCoreIds(json2) {
   if (!json2) return null;
   try {
     const v = JSON.parse(json2);
     if (!Array.isArray(v)) return null;
-    const ids = v.filter((x) => typeof x === "string");
-    return [...new Set(ids)].slice(0, CORE_LIMIT);
+    const ids2 = v.filter((x) => typeof x === "string");
+    return [...new Set(ids2)].slice(0, CORE_LIMIT);
   } catch {
     return null;
   }
 }
-function toggleCore(ids, id6) {
-  if (ids.includes(id6)) return ids.filter((x) => x !== id6);
-  return [...ids, id6].slice(-CORE_LIMIT);
+function toggleCore(ids2, id6) {
+  if (ids2.includes(id6)) return ids2.filter((x) => x !== id6);
+  return [...ids2, id6].slice(-CORE_LIMIT);
 }
 function dashboardGroups(sections2, coreIds) {
   const all = sections2.flatMap((s) => s.groups.flatMap((g2) => g2.metrics));
@@ -21779,8 +21779,8 @@ function parseWeekAck(raw, from) {
     return [];
   }
 }
-function serializeWeekAck(from, ids) {
-  return JSON.stringify({ week: from, ids: [...new Set(ids)] });
+function serializeWeekAck(from, ids2) {
+  return JSON.stringify({ week: from, ids: [...new Set(ids2)] });
 }
 function weekReview(todos, date, ack) {
   const { from, to } = reviewWeek(date);
@@ -22240,8 +22240,8 @@ function lastDose(events, measurand, nowMs) {
   return [...events].reverse().find((e) => e.measurand === measurand && e.atMs <= nowMs) ?? null;
 }
 function substancesIn(events, measurand) {
-  const ids = new Set(events.filter((e) => e.measurand === measurand).map((e) => e.substanceId));
-  return SUBSTANCES.filter((s) => ids.has(s.id));
+  const ids2 = new Set(events.filter((e) => e.measurand === measurand).map((e) => e.substanceId));
+  return SUBSTANCES.filter((s) => ids2.has(s.id));
 }
 function fitCalibration(pairs) {
   const p = pairs.filter((x) => x.model > 1e-9 && Number.isFinite(x.measured));
@@ -22535,8 +22535,7 @@ function draftToInput2(draft) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.date)) errors.date = "Bitte ein Datum w\xE4hlen.";
   const results = [];
   for (const r2 of draft.results) {
-    const empty3 = r2.analyteId === "" && r2.value.trim() === "";
-    if (empty3) continue;
+    if (r2.value.trim() === "") continue;
     const k = `results.${r2.key}`;
     if (r2.analyteId === "") errors[`${k}.analyteId`] = "Bitte einen Parameter w\xE4hlen.";
     const parsed = parseLabValue(r2.value);
@@ -22578,6 +22577,296 @@ function draftToInput2(draft) {
     errors
   };
 }
+
+// src/domain/labPanels.ts
+var labPanels_exports = {};
+__export(labPanels_exports, {
+  DOCTRINUS: () => DOCTRINUS,
+  DOCTRINUS_URL: () => DOCTRINUS_URL,
+  LAB_PANELS: () => LAB_PANELS,
+  PANEL_ANALYTE_NAMES: () => PANEL_ANALYTE_NAMES,
+  QUALITATIVE_UNIT: () => QUALITATIVE_UNIT,
+  RATIO_AUTO_KEY: () => RATIO_AUTO_KEY,
+  RATIO_DEFS: () => RATIO_DEFS,
+  applyRatios: () => applyRatios,
+  formatLabRange: () => formatLabRange,
+  formatLabResult: () => formatLabResult,
+  isQualitativeUnit: () => isQualitativeUnit,
+  labId: () => labId,
+  labUnitText: () => labUnitText,
+  labValueText: () => labValueText,
+  panelAnalytes: () => panelAnalytes,
+  panelLabel: () => panelLabel,
+  panelsFor: () => panelsFor,
+  ratioDefFor: () => ratioDefFor,
+  roundRatio: () => roundRatio,
+  toPgMl: () => toPgMl
+});
+var labId = (n3) => `00000000-0000-7000-8000-000000000${n3}`;
+var QUALITATIVE_UNIT = "pos./neg.";
+var isQualitativeUnit = (unit) => (unit ?? "").trim().toLowerCase() === QUALITATIVE_UNIT;
+function formatLabResult(value3, comparator, unit) {
+  if (isQualitativeUnit(unit)) return value3 >= 0.5 ? "positiv" : "negativ";
+  const v = formatLabValue(value3, comparator);
+  return unit ? `${v} ${unit}` : v;
+}
+function labValueText(value3, comparator, unit) {
+  return isQualitativeUnit(unit) ? formatLabResult(value3, comparator, unit) : formatLabValue(value3, comparator);
+}
+var labUnitText = (unit) => isQualitativeUnit(unit) ? "" : unit;
+function formatLabRange(range, unit) {
+  if (isQualitativeUnit(unit)) return range.low === null && range.high === null ? "" : "negativ";
+  return formatRange2(range);
+}
+var PANEL_ANALYTE_NAMES = {
+  [labId(101)]: "Testosteron (gesamt)",
+  [labId(102)]: "Freies Testosteron",
+  [labId(103)]: "Estradiol (E2)",
+  [labId(104)]: "SHBG",
+  [labId(105)]: "LH",
+  [labId(106)]: "FSH",
+  [labId(107)]: "Prolaktin",
+  [labId(108)]: "Progesteron",
+  [labId(109)]: "DHEA-S",
+  [labId(118)]: "LDL-Cholesterin",
+  [labId(119)]: "HDL-Cholesterin",
+  [labId(120)]: "Triglyceride",
+  [labId(121)]: "Lipoprotein(a)",
+  [labId(122)]: "Apolipoprotein B",
+  [labId(124)]: "HbA1c",
+  [labId(126)]: "GOT (AST)",
+  [labId(127)]: "GPT (ALT)",
+  [labId(128)]: "Gamma-GT",
+  [labId(130)]: "Kreatinin",
+  [labId(131)]: "eGFR",
+  [labId(132)]: "Cystatin C",
+  [labId(135)]: "TSH",
+  [labId(136)]: "fT3",
+  [labId(137)]: "fT4",
+  [labId(139)]: "hs-CRP",
+  [labId(140)]: "25-OH-Vitamin D",
+  [labId(143)]: "Ferritin",
+  [labId(146)]: "Magnesium",
+  [labId(151)]: "PSA (gesamt)",
+  [labId(153)]: "Albumin",
+  // Migration 0126
+  [labId(159)]: "Testosteron/Estradiol-Ratio",
+  [labId(160)]: "Progesteron/Estradiol-Ratio",
+  [labId(161)]: "Testosteron/Progesteron-Ratio",
+  [labId(162)]: "Estradiol/Progesteron-Ratio",
+  [labId(163)]: "eGFR (Cystatin C)",
+  [labId(164)]: "Holotranscobalamin",
+  [labId(165)]: "Transferrin",
+  [labId(166)]: "HIV-Screening",
+  [labId(167)]: "HCV-Screening",
+  [labId(168)]: "Syphilis-Screening",
+  [labId(169)]: "Chlamydien",
+  [labId(170)]: "Gonorrh\xF6",
+  [labId(171)]: "Mycoplasma genitalium",
+  [labId(172)]: "Mycoplasma hominis",
+  [labId(173)]: "Ureaplasma urealyticum",
+  [labId(174)]: "Ureaplasma parvum",
+  [labId(175)]: "Trichomonas",
+  [labId(176)]: "HPV"
+};
+var ids = (...n3) => n3.map(labId);
+var HORMONE_M12 = [101, 102, 104, 153, 103, 159, 151, 135, 136, 137, 118, 124];
+var HORMONE_W12 = [101, 102, 104, 153, 103, 160, 108, 135, 136, 137, 118, 124];
+var PLUS4 = [105, 106, 107, 109];
+var DOCTRINUS = "Doctrinus";
+var DOCTRINUS_URL = "https://doctrinus.de/labortests";
+var LAB_PANELS = [
+  {
+    id: "doctrinus-m6",
+    provider: DOCTRINUS,
+    name: "Gesundheitsprofil 6 (M\xE4nner)",
+    sex: "male",
+    note: null,
+    analyteIds: ids(101, 103, 159, 135, 118, 124)
+  },
+  {
+    id: "doctrinus-m12",
+    provider: DOCTRINUS,
+    name: "Gesundheitsprofil 12 (M\xE4nner)",
+    sex: "male",
+    note: null,
+    analyteIds: ids(...HORMONE_M12)
+  },
+  {
+    id: "doctrinus-m16",
+    provider: DOCTRINUS,
+    name: "Gesundheitsprofil 16 (M\xE4nner)",
+    sex: "male",
+    note: null,
+    analyteIds: ids(...HORMONE_M12, ...PLUS4)
+  },
+  {
+    id: "doctrinus-w6",
+    provider: DOCTRINUS,
+    name: "Gesundheitsprofil 6 (Frauen)",
+    sex: "female",
+    note: null,
+    analyteIds: ids(101, 103, 108, 160, 135, 118, 124)
+  },
+  {
+    id: "doctrinus-w12",
+    provider: DOCTRINUS,
+    name: "Gesundheitsprofil 12 (Frauen)",
+    sex: "female",
+    note: null,
+    analyteIds: ids(...HORMONE_W12)
+  },
+  {
+    id: "doctrinus-w16",
+    provider: DOCTRINUS,
+    name: "Gesundheitsprofil 16 (Frauen)",
+    sex: "female",
+    note: null,
+    analyteIds: ids(...HORMONE_W12, ...PLUS4)
+  },
+  {
+    id: "doctrinus-herz",
+    provider: DOCTRINUS,
+    name: "Herzprofil",
+    sex: null,
+    note: null,
+    analyteIds: ids(119, 120, 122, 121, 139)
+  },
+  {
+    id: "doctrinus-leber-niere",
+    provider: DOCTRINUS,
+    name: "Leber- & Nierenprofil",
+    sex: null,
+    note: null,
+    analyteIds: ids(126, 127, 128, 130, 131, 132, 163)
+  },
+  {
+    id: "doctrinus-mikro",
+    provider: DOCTRINUS,
+    name: "Mikron\xE4hrstoffprofil",
+    sex: null,
+    note: null,
+    analyteIds: ids(140, 164, 146, 143, 165)
+  },
+  {
+    id: "doctrinus-sti",
+    provider: DOCTRINUS,
+    name: "STI-Profil",
+    sex: null,
+    note: "Befunde als negativ/positiv",
+    analyteIds: ids(166, 167, 168, 169, 170, 171, 172, 173, 174, 175)
+  },
+  {
+    id: "doctrinus-hpv",
+    provider: DOCTRINUS,
+    name: "HPV-Profil",
+    sex: null,
+    note: "Abstrich; nachgewiesene Typen in die Notiz",
+    analyteIds: ids(176)
+  },
+  {
+    id: "doctrinus-zahn",
+    provider: DOCTRINUS,
+    name: "Zahnprofil",
+    sex: null,
+    note: null,
+    analyteIds: ids(101, 103, 108, 159, 161, 162, 135, 118, 119, 120, 122, 121, 139, 124)
+  }
+];
+var panelLabel = (p) => `${p.provider} \xB7 ${p.name}`;
+function panelsFor(sex) {
+  return LAB_PANELS.filter((p) => !sex || p.sex === null || p.sex === sex);
+}
+function panelAnalytes(panel, analytes) {
+  const byId = new Map(analytes.map((a2) => [a2.id, a2]));
+  const byName3 = new Map(analytes.map((a2) => [a2.name.trim().toLowerCase(), a2]));
+  const found = [];
+  const missing = [];
+  for (const id6 of panel.analyteIds) {
+    const name = PANEL_ANALYTE_NAMES[id6] ?? id6;
+    const a2 = byId.get(id6) ?? byName3.get(name.toLowerCase());
+    if (a2 && !found.includes(a2)) found.push(a2);
+    else if (!a2) missing.push(name);
+  }
+  return { found, missing };
+}
+var RATIO_DEFS = [
+  { analyteId: labId(159), num: "testosterone", den: "estradiol" },
+  { analyteId: labId(160), num: "progesterone", den: "estradiol" },
+  { analyteId: labId(161), num: "testosterone", den: "progesterone" },
+  { analyteId: labId(162), num: "estradiol", den: "progesterone" }
+];
+var HORMONE_IDS = {
+  testosterone: labId(101),
+  estradiol: labId(103),
+  progesterone: labId(108)
+};
+var TO_PG_ML = {
+  testosterone: {
+    "pg/ml": 1,
+    "ng/l": 1,
+    "ng/ml": 1e3,
+    "\xB5g/l": 1e3,
+    "ng/dl": 10,
+    "nmol/l": 288.4
+  },
+  estradiol: { "pg/ml": 1, "ng/l": 1, "ng/ml": 1e3, "\xB5g/l": 1e3, "ng/dl": 10, "pmol/l": 0.2724 },
+  progesterone: {
+    "pg/ml": 1,
+    "ng/l": 1,
+    "ng/ml": 1e3,
+    "\xB5g/l": 1e3,
+    "ng/dl": 10,
+    "nmol/l": 314.5
+  }
+};
+var normUnit = (u) => u.trim().toLowerCase().replace(/\s+/g, "").replace(/μ/g, "\xB5");
+function toPgMl(hormone, value3, unit) {
+  const parsed = parseLabValue(value3);
+  if (!parsed || parsed.comparator) return null;
+  const f = TO_PG_ML[hormone][normUnit(unit)];
+  return f === void 0 ? null : parsed.value * f;
+}
+function roundRatio(v) {
+  const d = v >= 100 ? 0 : v >= 10 ? 1 : 2;
+  const f = 10 ** d;
+  return Math.round(v * f) / f;
+}
+var ratioName = (id6) => (PANEL_ANALYTE_NAMES[id6] ?? "").toLowerCase();
+function ratioDefFor(analyte) {
+  if (!analyte) return null;
+  const name = analyte.name.trim().toLowerCase();
+  return RATIO_DEFS.find((r2) => r2.analyteId === analyte.id || ratioName(r2.analyteId) === name) ?? null;
+}
+function hormoneOf(a2) {
+  if (!a2) return null;
+  if (a2.measurand === "testosterone" || a2.measurand === "estradiol" || a2.measurand === "progesterone") {
+    return a2.measurand;
+  }
+  const hit2 = Object.keys(HORMONE_IDS).find((h) => HORMONE_IDS[h] === a2.id);
+  return hit2 ?? null;
+}
+function applyRatios(rows3, analytes) {
+  const byId = new Map(analytes.map((a2) => [a2.id, a2]));
+  const values = {};
+  for (const r2 of rows3) {
+    const h = hormoneOf(byId.get(r2.analyteId));
+    if (h && values[h] === void 0) {
+      const v = toPgMl(h, r2.value, r2.unit);
+      if (v !== null) values[h] = v;
+    }
+  }
+  return rows3.map((r2) => {
+    const def = ratioDefFor(byId.get(r2.analyteId));
+    if (!def) return r2;
+    const n3 = values[def.num];
+    const d = values[def.den];
+    if (n3 === void 0 || d === void 0 || d <= 0) return r2;
+    const value3 = formatLabNumber(roundRatio(n3 / d)).replace(/\./g, "");
+    return value3 === r2.value ? r2 : { ...r2, value: value3 };
+  });
+}
+var RATIO_AUTO_KEY = "jsp-os.lab.ratios-auto";
 
 // src/domain/labReference.ts
 var REFERENCE_SOURCE = "AKH Wien";
@@ -23018,6 +23307,16 @@ var OTHER_REFERENCES = {
     source: MHH_SOURCE
   }
 };
+var QUALITATIVE_SOURCE = "Qualitativer Befund (0 = negativ, 1 = positiv), kein Laborbereich";
+var QUALITATIVE = {
+  unit: "pos./neg.",
+  rows: [{ low: null, high: 0.5 }],
+  note: "negativ erwartet",
+  source: QUALITATIVE_SOURCE
+};
+var QUALITATIVE_REFERENCES = Object.fromEntries(
+  [166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176].map((n3) => [id(n3), QUALITATIVE])
+);
 function akhRange(analyte, person) {
   return entryRange(AKH_REFERENCES[analyte.id], analyte, person);
 }
@@ -23040,7 +23339,7 @@ function withDefaultRanges(analytes, person) {
     if (a2.refLow !== null || a2.refHigh !== null) return a2;
     const akh = akhRange(a2, person);
     if (akh) return { ...a2, defaultRange: { low: akh.low, high: akh.high, note: akh.note } };
-    const other = OTHER_REFERENCES[a2.id];
+    const other = OTHER_REFERENCES[a2.id] ?? QUALITATIVE_REFERENCES[a2.id];
     const r2 = entryRange(other, a2, person);
     return r2 && other ? {
       ...a2,
@@ -27694,13 +27993,17 @@ function labCells(row2) {
   const out = row2.flag === "low" || row2.flag === "high";
   return [
     { text: row2.name },
-    { text: formatLabValue(row2.value, row2.comparator), bold: true, color: out ? DANGER : INK },
+    {
+      text: labValueText(row2.value, row2.comparator, row2.unit),
+      bold: true,
+      color: out ? DANGER : INK
+    },
     { text: PDF_MARKS[row2.flag], bold: true, color: DANGER },
-    { text: row2.unit },
-    { text: formatRange2(row2.range) || "\u2013", color: MUTED },
+    { text: labUnitText(row2.unit) },
+    { text: formatLabRange(row2.range, row2.unit) || "\u2013", color: MUTED },
     { text: formatDate(row2.date), color: MUTED },
     {
-      text: row2.previous ? `${formatLabValue(row2.previous.value, row2.previous.comparator)} (${formatDate(row2.previous.date)})` : "\u2013",
+      text: row2.previous ? `${labValueText(row2.previous.value, row2.previous.comparator, row2.unit)} (${formatDate(row2.previous.date)})` : "\u2013",
       color: MUTED
     }
   ];
@@ -28329,7 +28632,41 @@ var ALIASES = {
     "25-oh vitamin d",
     "25-hydroxy-vitamin d"
   ],
-  "vitamin b12": ["b12", "cobalamin", "holo-tc"],
+  "vitamin b12": ["b12", "cobalamin"],
+  holotranscobalamin: [
+    "holo-tc",
+    "holotc",
+    "holo tc",
+    "aktives b12",
+    "aktives vitamin b12",
+    "active b12"
+  ],
+  "egfr (cystatin c)": ["gfr (cystatin c)", "gfr aus cystatin c", "egfr cystatin c", "egfr cys"],
+  "testosteron/estradiol-ratio": [
+    "t/e2",
+    "t/e2-ratio",
+    "testosteron/estradiol",
+    "testosteron-estradiol-ratio"
+  ],
+  "progesteron/estradiol-ratio": [
+    "p/e2",
+    "pg/e2",
+    "progesteron-estradiol-ratio",
+    "progesteron/estradiol"
+  ],
+  "testosteron/progesteron-ratio": ["t/p", "testosteron/progesteron"],
+  "estradiol/progesteron-ratio": ["e2/p", "estradiol/progesteron"],
+  "hiv-screening": ["hiv", "hiv-1/2", "hiv ag/ak"],
+  "hcv-screening": ["hcv", "hepatitis c", "hcv-ak"],
+  "syphilis-screening": ["syphilis", "tpha", "tppa", "lues"],
+  chlamydien: ["chlamydia trachomatis", "chlamydia"],
+  gonorrh\u00F6: ["gonorrhoe", "gonorrhoea", "neisseria gonorrhoeae", "gonokokken"],
+  "mycoplasma genitalium": ["m. genitalium", "mykoplasma genitalium", "mykoplasma genitalis"],
+  "mycoplasma hominis": ["m. hominis", "mykoplasma hominis"],
+  "ureaplasma urealyticum": ["u. urealyticum"],
+  "ureaplasma parvum": ["u. parvum"],
+  trichomonas: ["trichomonas vaginalis", "t. vaginalis"],
+  hpv: ["hpv-test", "humane papillomviren", "hpv hochrisiko"],
   fols\u00E4ure: ["folat", "folic acid"],
   eisen: ["fe", "iron"],
   "ck (kreatinkinase)": ["ck", "cpk", "kreatinkinase"],
@@ -31094,8 +31431,8 @@ var MAGAZINE_LINKS = {
   "superhuman:hrt": ["testosteron"]
 };
 function magazinesFor(area, tab) {
-  const ids = MAGAZINE_LINKS[`${area}:${tab}`] ?? [];
-  return ids.filter((id6) => MAGAZINES.some((m) => m.id === id6));
+  const ids2 = MAGAZINE_LINKS[`${area}:${tab}`] ?? [];
+  return ids2.filter((id6) => MAGAZINES.some((m) => m.id === id6));
 }
 
 // src/domain/btmChallenge.ts
@@ -32343,14 +32680,14 @@ function challengeHabitRows(start, days3) {
 function challengeUnitExercises(mobilisations, exercises, normalize2) {
   const byName3 = /* @__PURE__ */ new Map();
   for (const e of exercises) if (!e.archived) byName3.set(normalize2(e.name), e.id);
-  const ids = [];
+  const ids2 = [];
   const missing = [];
   for (const m of mobilisations) {
     const id6 = byName3.get(normalize2(m));
-    if (id6 && !ids.includes(id6)) ids.push(id6);
+    if (id6 && !ids2.includes(id6)) ids2.push(id6);
     else if (!id6) missing.push(m);
   }
-  return { ids, missing };
+  return { ids: ids2, missing };
 }
 var challengeUnitTitle = (day2) => `Built to Move \u2013 Tag ${day2}`;
 
@@ -35305,10 +35642,10 @@ var MIX_RAW = [
     "grain"
   ]
 ];
-var MIXES = MIX_RAW.map(([keys, ids, unless]) => ({
+var MIXES = MIX_RAW.map(([keys, ids2, unless]) => ({
   unless,
   keys: terms(keys),
-  plants: ids.split(",").map((id6) => {
+  plants: ids2.split(",").map((id6) => {
     const p = PLANT_BY_ID.get(id6.trim());
     if (!p) throw new Error(`Mischung: unbekannte Pflanze ${id6}`);
     return p;
@@ -36803,10 +37140,10 @@ __export(trainingCoverage_exports, {
 var MAX_NAMED_EXERCISES = 5;
 function exercisesWithoutGroup(log, exercises, workoutIds) {
   const grouped = new Set(exercises.filter((e) => e.muscleGroup?.trim()).map((e) => e.id));
-  const ids = new Set(workoutIds);
+  const ids2 = new Set(workoutIds);
   const byId = /* @__PURE__ */ new Map();
   for (const s of log) {
-    if (s.isWarmup || s.exerciseCategory !== "strength" || !ids.has(s.workoutId)) continue;
+    if (s.isWarmup || s.exerciseCategory !== "strength" || !ids2.has(s.workoutId)) continue;
     if (grouped.has(s.exerciseId)) continue;
     const row2 = byId.get(s.exerciseId) ?? {
       id: s.exerciseId,
@@ -37025,7 +37362,7 @@ function reviewGroupLabels(groups, log, exercises, machines, workoutIds, focus =
     )
   );
   if (shared.length === 0) return out;
-  const ids = new Set(workoutIds);
+  const ids2 = new Set(workoutIds);
   const groupOfExercise = new Map(
     exercises.map((e) => [e.id, e.muscleGroup?.trim() ? e.muscleGroup.trim() : NO_MUSCLE_GROUP])
   );
@@ -37034,7 +37371,7 @@ function reviewGroupLabels(groups, log, exercises, machines, workoutIds, focus =
       log,
       exercises,
       machines,
-      (s) => ids.has(s.workoutId) && groupOfExercise.get(s.exerciseId) === g2,
+      (s) => ids2.has(s.workoutId) && groupOfExercise.get(s.exerciseId) === g2,
       focus
     );
     const entries = Object.entries(data.volumeKg).filter(
@@ -38047,9 +38384,9 @@ var SPORT_PROFILES = {
 function compile(profile) {
   const out = {};
   for (const [term, percent] of profile) {
-    const ids = muscleIdsForTerm(term);
-    if (!ids) throw new Error(`Cardio-Muskelverteilung: unbekannter Begriff \u201E${term}\u201C`);
-    for (const id6 of ids) out[id6] = Math.max(out[id6] ?? 0, percent / 100);
+    const ids2 = muscleIdsForTerm(term);
+    if (!ids2) throw new Error(`Cardio-Muskelverteilung: unbekannter Begriff \u201E${term}\u201C`);
+    for (const id6 of ids2) out[id6] = Math.max(out[id6] ?? 0, percent / 100);
   }
   return out;
 }
@@ -38470,8 +38807,8 @@ function planDraftToInput(d, defaults = () => []) {
   return Object.keys(all).length === 0 ? { ok: true, input } : { ok: false, errors: all };
 }
 var NO_SAVED_IDS = { plan: null, byKey: {} };
-function rememberSavedIds(sent, saved, ids) {
-  const byKey = { ...ids.byKey };
+function rememberSavedIds(sent, saved, ids2) {
+  const byKey = { ...ids2.byKey };
   sent.days.forEach((d, i) => {
     const day2 = saved.days[i];
     if (!day2) return;
@@ -38483,14 +38820,14 @@ function rememberSavedIds(sent, saved, ids) {
   });
   return { plan: saved.id, byKey };
 }
-function withSavedIds(d, ids) {
+function withSavedIds(d, ids2) {
   return {
     ...d,
-    id: d.id ?? ids.plan,
+    id: d.id ?? ids2.plan,
     days: d.days.map((day2) => ({
       ...day2,
-      id: day2.id ?? ids.byKey[day2.key] ?? null,
-      exercises: day2.exercises.map((e) => ({ ...e, id: e.id ?? ids.byKey[e.key] ?? null }))
+      id: day2.id ?? ids2.byKey[day2.key] ?? null,
+      exercises: day2.exercises.map((e) => ({ ...e, id: e.id ?? ids2.byKey[e.key] ?? null }))
     }))
   };
 }
@@ -47838,14 +48175,14 @@ __export(quickEntry_exports, {
 });
 function stackChecklist(stacks, intakes) {
   return stacks.filter((s) => !s.archived).sort((a2, b) => a2.position - b.position || a2.name.localeCompare(b.name, "de")).map((s) => {
-    const ids = intakes.filter((i) => i.stackId === s.id).map((i) => i.id);
-    return { stackId: s.id, name: s.name, intakeIds: ids, taken: ids.length > 0 };
+    const ids2 = intakes.filter((i) => i.stackId === s.id).map((i) => i.id);
+    return { stackId: s.id, name: s.name, intakeIds: ids2, taken: ids2.length > 0 };
   });
 }
 function otherIntakes(stacks, intakes, caffeineIntakeIds = []) {
-  const ids = new Set(stacks.filter((s) => !s.archived).map((s) => s.id));
+  const ids2 = new Set(stacks.filter((s) => !s.archived).map((s) => s.id));
   const caffeine = new Set(caffeineIntakeIds);
-  return intakes.filter((i) => (i.stackId === null || !ids.has(i.stackId)) && !caffeine.has(i.id));
+  return intakes.filter((i) => (i.stackId === null || !ids2.has(i.stackId)) && !caffeine.has(i.id));
 }
 var QUICK_CAFFEINE_LINKS = { inWater: true, toSupplements: true };
 var WEIGHT_MIN_KG = 20;
@@ -48128,9 +48465,9 @@ function mealSuggestions(history, key, today, { days: days3 = 60, limit = 5 } = 
   const groups = /* @__PURE__ */ new Map();
   for (const [date, items] of byDay2) {
     if (!items.length) continue;
-    const ids = [...new Set(items.map((i) => i.foodId))];
-    const sig = [...ids].sort().join("|");
-    const g2 = groups.get(sig) ?? { order: ids, amounts: /* @__PURE__ */ new Map(), dates: /* @__PURE__ */ new Set() };
+    const ids2 = [...new Set(items.map((i) => i.foodId))];
+    const sig = [...ids2].sort().join("|");
+    const g2 = groups.get(sig) ?? { order: ids2, amounts: /* @__PURE__ */ new Map(), dates: /* @__PURE__ */ new Set() };
     const perDay = /* @__PURE__ */ new Map();
     for (const i of items) perDay.set(i.foodId, (perDay.get(i.foodId) ?? 0) + i.amount);
     for (const [id6, a2] of perDay) g2.amounts.set(id6, [...g2.amounts.get(id6) ?? [], a2]);
@@ -48511,8 +48848,8 @@ function matchShared(label, foods, rank) {
     ...b ? exact(b[1], null) : []
   ];
   if (hits[0]) {
-    const ids = [...new Set(hits.map((f) => f.id))];
-    return { foodId: ids[0], candidates: ids.slice(0, 5), ambiguous: false };
+    const ids2 = [...new Set(hits.map((f) => f.id))];
+    return { foodId: ids2[0], candidates: ids2.slice(0, 5), ambiguous: false };
   }
   return matchFood(b ? `${b[1]} ${b[2]}` : label, foods, rank);
 }
@@ -48591,8 +48928,8 @@ function planSlotKey(slot, choices) {
 function planEaten(recipeFoodIds, dayMeals) {
   if (!recipeFoodIds.length) return false;
   return dayMeals.some((m) => {
-    const ids = new Set(m.items.map((i) => i.foodId));
-    return recipeFoodIds.every((id6) => ids.has(id6));
+    const ids2 = new Set(m.items.map((i) => i.foodId));
+    return recipeFoodIds.every((id6) => ids2.has(id6));
   });
 }
 function planItems(recipe, servings) {
@@ -52429,11 +52766,11 @@ function toOption(m, trained, inGym) {
     number: inGym.get(m.id) ?? null
   };
 }
-function pickByIds(machines, ids, trained, inGym) {
+function pickByIds(machines, ids2, trained, inGym) {
   const byId = new Map(machines.map((m) => [m.id, m]));
   const seen = /* @__PURE__ */ new Set();
   const out = [];
-  for (const id6 of ids) {
+  for (const id6 of ids2) {
     const m = byId.get(id6);
     if (!m || seen.has(id6)) continue;
     seen.add(id6);
@@ -58088,10 +58425,10 @@ function parseProtocolState(raw) {
       const list4 = o.done[p.id];
       if (!Array.isArray(list4)) continue;
       const valid2 = new Set(p.start.flatMap((s) => s.items.map((i) => i.id)));
-      const ids = [
+      const ids2 = [
         ...new Set(list4.filter((x) => typeof x === "string" && valid2.has(x)))
       ];
-      if (ids.length) out.done[p.id] = ids;
+      if (ids2.length) out.done[p.id] = ids2;
     }
   }
   if (o.dozen && typeof o.dozen === "object") {
@@ -65827,26 +66164,26 @@ function parseCollapsed(json2) {
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
     const out = {};
     for (const [page, v] of Object.entries(raw).slice(0, MAX_PAGES2)) {
-      const ids = Array.isArray(v) ? [
+      const ids2 = Array.isArray(v) ? [
         ...new Set(
           v.filter((x) => typeof x === "string" && x.length > 0 && x.length <= 80)
         )
       ].slice(0, MAX_IDS2) : [];
-      if (ids.length) out[page] = ids;
+      if (ids2.length) out[page] = ids2;
     }
     return out;
   } catch {
     return {};
   }
 }
-function withCollapsed(state, page, ids) {
+function withCollapsed(state, page, ids2) {
   const next = { ...state };
-  if (ids.length === 0) delete next[page];
-  else next[page] = [...new Set(ids)].slice(0, MAX_IDS2);
+  if (ids2.length === 0) delete next[page];
+  else next[page] = [...new Set(ids2)].slice(0, MAX_IDS2);
   return next;
 }
-function toggleCollapsed(ids, id6) {
-  return ids.includes(id6) ? ids.filter((x) => x !== id6) : [...ids, id6];
+function toggleCollapsed(ids2, id6) {
+  return ids2.includes(id6) ? ids2.filter((x) => x !== id6) : [...ids2, id6];
 }
 
 // src/ui/cardCollapseEngine.ts
@@ -65907,10 +66244,10 @@ function startCardCollapse(o) {
   }
   function apply() {
     const key = page();
-    const ids = state[key] ?? [];
+    const ids2 = state[key] ?? [];
     for (const f of collectCollapsible(o.root)) {
       const b = button(f.head);
-      const closed = ids.includes(f.id);
+      const closed = ids2.includes(f.id);
       const want = closed ? "1" : "";
       if (f.card.dataset.collapsed !== want) {
         if (closed) f.card.dataset.collapsed = "1";
@@ -65987,18 +66324,18 @@ function parseTabOrder(json2) {
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
     const out = {};
     for (const [bar, v] of Object.entries(raw).slice(0, MAX_BARS)) {
-      const ids = idList(v);
-      if (ids.length) out[bar] = ids;
+      const ids2 = idList(v);
+      if (ids2.length) out[bar] = ids2;
     }
     return out;
   } catch {
     return {};
   }
 }
-function withTabOrder(state, bar, ids) {
+function withTabOrder(state, bar, ids2) {
   const next = { ...state };
-  if (!ids || ids.length === 0) delete next[bar];
-  else next[bar] = [...ids].slice(0, MAX_TABS);
+  if (!ids2 || ids2.length === 0) delete next[bar];
+  else next[bar] = [...ids2].slice(0, MAX_TABS);
   return next;
 }
 function orderedTabIds(natural, saved) {
@@ -68766,23 +69103,23 @@ function muscleShape(c) {
 function detectModels(c, stats2) {
   if (!stats2) return [];
   const A = ADVISOR;
-  const ids = [];
+  const ids2 = [];
   const shape = muscleShape(c);
   const hitModel = stats2.hardShare >= A.hitShare && stats2.setsPerExercise <= A.hitSetsMax;
   if (hitModel) {
     if (c.split?.id === "S4" && shape.exercisesPerMuscle >= 3 && shape.exercisesPerMuscle <= 4)
-      ids.push("HIT-Y");
-    else if (shape.maxPerWeek <= 1 && shape.exercisesPerMuscle <= 2) ids.push("HIT-M");
-    ids.push("HIT");
+      ids2.push("HIT-Y");
+    else if (shape.maxPerWeek <= 1 && shape.exercisesPerMuscle <= 2) ids2.push("HIT-M");
+    ids2.push("HIT");
   }
-  if (c.split?.id === "S5" && shape.setsPerSession > 11) ids.push("BB");
+  if (c.split?.id === "S5" && shape.setsPerSession > 11) ids2.push("BB");
   const endurance = stats2.enduranceShare > 0.5 && stats2.restSec !== null && stats2.restSec < A.enduranceRestSec;
-  if (endurance) ids.push("KA");
+  if (endurance) ids2.push("KA");
   if (!endurance && stats2.heavyShare !== null && stats2.heavyShare > 0.5 && (stats2.restSec === null || stats2.restSec >= A.strengthRestSec))
-    ids.push("KRAFT");
+    ids2.push("KRAFT");
   if (!hitModel && stats2.setsPerExercise >= A.volSets && stats2.rpe79Share !== null && stats2.rpe79Share > 0.5)
-    ids.push("VOL");
-  return ids.flatMap((id6) => {
+    ids2.push("VOL");
+  return ids2.flatMap((id6) => {
     const m = approvedModel(id6);
     return m ? [m] : [];
   });
@@ -68826,7 +69163,7 @@ function kindOf(c, s, base) {
   const load2 = c.groupSets(s.sets);
   const total = MUSCLE_GROUPS.reduce((a2, g2) => a2 + (load2[g2.id] ?? 0), 0);
   if (total <= 0) return base?.type ?? "unknown";
-  const share2 = (ids) => ids.reduce((a2, id6) => a2 + (load2[id6] ?? 0), 0) / total;
+  const share2 = (ids2) => ids2.reduce((a2, id6) => a2 + (load2[id6] ?? 0), 0) / total;
   const top = MUSCLE_GROUPS.map((g2) => ({ id: g2.id, v: (load2[g2.id] ?? 0) / total })).sort(
     (a2, b) => b.v - a2.v
   )[0];
@@ -72929,7 +73266,7 @@ __export(phenoAge_exports, {
   PHENO_STUDY_MAX_AGE: () => PHENO_STUDY_MAX_AGE,
   PHENO_URL: () => PHENO_URL,
   PHENO_VERDICT_TEXT: () => PHENO_VERDICT_TEXT,
-  normUnit: () => normUnit,
+  normUnit: () => normUnit2,
   phenoAge: () => phenoAge,
   phenoAgeCourse: () => phenoAgeCourse,
   phenoAgeOfDraw: () => phenoAgeOfDraw,
@@ -73043,11 +73380,11 @@ var PHENO_LITERATURE = [
   "Liu Z, Kuo PL, Horvath S et al. A new aging measure captures morbidity and mortality risk across diverse subpopulations from NHANES IV. PLoS Med 2018;15(12):e1002718; Korrektur PLoS Med 2019.",
   "Kwon D, Belsky DW. A toolkit for quantification of biological age from blood chemistry and organ function test data: BioAge. GeroScience 2021;43:2795\u20132808."
 ];
-function normUnit(unit) {
+function normUnit2(unit) {
   return unit.trim().toLowerCase().replace(/\s+/g, "").replace(/μ/g, "\xB5").replace(/^u(?=mol|kat|m)/, "\xB5").replace(/\/ul$/, "/\xB5l").replace(/×/g, "x").replace(/\*/g, "x");
 }
 function toFormulaUnit(def, value3, unit) {
-  const f = def.factors[normUnit(unit)];
+  const f = def.factors[normUnit2(unit)];
   return f === void 0 || !Number.isFinite(value3) ? null : value3 * f;
 }
 function phenoAge(values, age) {
@@ -73309,7 +73646,7 @@ function latestAreaLabs(draws) {
   return out;
 }
 function labInUnit(key, value3, unit) {
-  const u = normUnit(unit);
+  const u = normUnit2(unit);
   switch (key) {
     case "hba1c":
       if (u === "%") return value3;
@@ -73473,7 +73810,7 @@ var LAB_SPECS = [
     decimals: 0,
     norm: "Unter 75 nmol/l (30 mg/dl) Risiko unwahrscheinlich, 75\u2013125 nmol/l (30\u201350 mg/dl) Graubereich, dar\xFCber risikoerh\xF6hend. Meist einmal im Leben messen.",
     source: AREA_SOURCES.lpa,
-    classify: (v, lab) => classifyLpa(v, normUnit(lab.unit) === "mg/dl" ? "mg/dl" : "nmol/l")
+    classify: (v, lab) => classifyLpa(v, normUnit2(lab.unit) === "mg/dl" ? "mg/dl" : "nmol/l")
   },
   {
     key: "tg",
@@ -73518,7 +73855,7 @@ function labMarker(spec, lab) {
   const facts = [];
   if (spec.key === "crp" && lab.analyteId === id5(138))
     facts.push("Standard-CRP \u2013 f\xFCr die Einordnung ist hs-CRP genauer");
-  if (v !== null && spec.unit && normUnit(lab.unit) !== normUnit(spec.unit))
+  if (v !== null && spec.unit && normUnit2(lab.unit) !== normUnit2(spec.unit))
     facts.push(`= ${num11(v, spec.decimals)} ${spec.unit}`);
   if (v === null) facts.push(`Einheit \u201E${lab.unit}\u201C kann nicht eingeordnet werden`);
   let c = v !== null ? spec.classify(v, lab) : null;
@@ -89273,6 +89610,7 @@ export {
   labImport_exports as labImport,
   labReferenceIntl_exports as labIntl,
   labNutrition_exports as labNutrition,
+  labPanels_exports as labPanels,
   labSchedule_exports as labSchedule,
   labels_exports as labelsAll,
   lastCompletedWeek,

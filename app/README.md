@@ -4578,6 +4578,13 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.376.2 (22.12.2026, PC 1.0.459): Testsets unter Health → Blutabnahme
+
+- Neue Blutabnahme: „Testset hinzufügen“ mit den 12 Labortests von Doctrinus (Gesundheitsprofil 6/12/16 für Männer bzw. Frauen nach dem Profil, Herz, Leber & Niere, Mikronährstoffe, STI, HPV, Zahn). Alle Parameter des Tests kommen als leere Zeilen, „Labor / Praxis“ wird mit „Doctrinus“ vorbelegt; nicht gemessene Werte bleiben einfach leer. Regeln `labPanels` in `pcdomain.js`.
+- STI und HPV: Auswahl „negativ/positiv“ (gespeichert 0/1, Einheit „pos./neg.“), Anzeige als Wort, positiv wird markiert.
+- Quotienten (T/E2, P/E2, T/P, E2/P): Eingabefeld wie im Befund; wahlweise „Quotienten aus den Werten berechnen“ (Gerätewahl, `.lab-ratio-auto`).
+- Neue Parameter kommen mit dem PC-Export ab 1.0.459; fehlen sie, nennt der Hinweis unter dem Set die fehlenden Namen.
+
 ## 1.376.1 (22.12.2026, PC 1.0.458): Teil 1 + Teil 2 sind ein Trainingstag
 
 - Ein großes Training, das über den Tag in „Teil 1“ und „Teil 2“ gesplittet ist (z. B. „OK 3 · Teil 1“ / „OK 3 · Teil 2“), zählt in der Wochenübersicht (Training) und bei den Wochenzielen (Overview) als eine Einheit; beide Teile bleiben als eigene Einträge sichtbar und behalten ihre eigene Workout-Mahlzeit. Regeln `splitSessions` in `pcdomain.js` (über `weekOverview`, `dashboard.weeklyGoals`).

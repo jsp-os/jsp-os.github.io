@@ -34,6 +34,29 @@ export function initHealth(ctx) {
 const esc = (v) => X.esc(v);
 const L = () => D.lab;
 const LT = () => D.lifetime;
+const LP = () => D.labPanels;
+
+/** Gerätewahl „Quotienten berechnen“ wie am PC (Vorgabe aus = Eingabefeld). */
+function ratioAuto() {
+  try {
+    return localStorage.getItem(LP().RATIO_AUTO_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function setRatioAuto(on) {
+  try {
+    localStorage.setItem(LP().RATIO_AUTO_KEY, on ? "1" : "0");
+  } catch {
+    // ohne Speicher gilt die Wahl nur bis zum Neuladen
+  }
+}
+
+/** Zeilen mit berechneten Quotienten, wenn eingeschaltet (sonst unverändert). */
+function ratioRows(results, analytes) {
+  return ratioAuto() ? LP().applyRatios(results, analytes) : results;
+}
 
 // Reiter wie am PC (seit 1.0.334 gruppiert): Labor fasst Verlauf, Termine, Import und Parameter
 // zusammen; die Kennungen der Unterreiter bleiben (Sprünge aus Suche und Longevity). Arztbericht seit
@@ -302,11 +325,11 @@ function drawDetails(draw, byId) {
         .map((r) => {
           const range = L().rangeFor(r, byId.get(r.analyteId));
           const flag = L().flagOf(r.value, r.comparator, range);
-          const rangeText = L().formatRange(range);
+          const rangeText = LP().formatLabRange(range, r.unit);
           return `<li class="${flag === "low" || flag === "high" ? "is-flagged" : ""}">
             <button class="lab-values__row" data-act="lab-trend" data-arg="${esc(r.analyteId)}" aria-label="Verlauf ${esc(r.analyteName)}">
               <span class="lab-values__name">${esc(r.analyteName)}${r.notes ? `<span class="muted small"> · ${esc(r.notes)}</span>` : ""}</span>
-              <span class="lab-values__val"><strong>${esc(L().formatLabValue(r.value, r.comparator))}</strong> ${flagMark(flag)} <span class="muted small">${esc(r.unit)}</span></span>
+              <span class="lab-values__val"><strong>${esc(LP().labValueText(r.value, r.comparator, r.unit))}</strong> ${flagMark(flag)} <span class="muted small">${esc(LP().labUnitText(r.unit))}</span></span>
               <span class="lab-values__ref muted small">${rangeText ? `Ref. ${esc(rangeText)}` : "ohne Bereich"}</span>
             </button>${masterclassLinkHtml(r.analyteName)}</li>`;
         })
@@ -386,13 +409,13 @@ function trendTab({ analytes, draws }) {
   return `<section class="card lab-trend">
     <label class="field"><span class="muted small">Parameter</span><select data-health="trend">${analyteOptions(withValues, analyte.id, analyte.id)}</select></label>
     <div class="wo-head"><h3>Verlauf ${esc(analyte.name)}</h3>${masterclassLinkHtml(analyte.name, { withText: true })}</div>
-    <p class="muted small">${inUnit.length} ${inUnit.length === 1 ? "Wert" : "Werte"}${unit ? ` in ${esc(unit)}` : ""}${range ? ` · Referenzbereich ${esc(L().formatRange(range))}` : " · Bereich wechselt bzw. fehlt – je Wert in der Tabelle"}${outside ? ` · ${outside} außerhalb` : ""}</p>
+    <p class="muted small">${inUnit.length} ${inUnit.length === 1 ? "Wert" : "Werte"}${unit ? ` in ${esc(unit)}` : ""}${range ? ` · Referenzbereich ${esc(LP().formatLabRange(range, unit))}` : " · Bereich wechselt bzw. fehlt – je Wert in der Tabelle"}${outside ? ` · ${outside} außerhalb` : ""}</p>
     ${inUnit.length >= 2 ? labChart(inUnit, range, `Verlauf ${analyte.name}${unit ? ` in ${unit}` : ""}`) : `<p class="muted small">Ab zwei Werten erscheint hier das Diagramm.</p>`}
     <div class="table-scroll"><table class="data-table"><thead><tr><th>Datum</th><th class="tnum">Wert</th><th>Einheit</th><th>Referenz</th></tr></thead><tbody>
       ${[...points]
         .reverse()
         .map((p) => `<tr class="${p.flag === "low" || p.flag === "high" ? "is-flagged" : ""}"><td>${esc(D.formatDate(p.date))}${p.time ? ` <span class="muted small">${esc(p.time)}</span>` : ""}</td>
-          <td class="tnum"><strong>${esc(L().formatLabValue(p.value, p.comparator))}</strong> ${flagMark(p.flag)}</td><td>${esc(p.unit)}</td><td>${esc(L().formatRange(p.range) || "–")}</td></tr>`)
+          <td class="tnum"><strong>${esc(LP().labValueText(p.value, p.comparator, p.unit))}</strong> ${flagMark(p.flag)}</td><td>${esc(LP().labUnitText(p.unit))}</td><td>${esc(LP().formatLabRange(p.range, p.unit) || "–")}</td></tr>`)
         .join("")}
     </tbody></table></div>
     ${otherUnits ? `<p class="muted small">${otherUnits} ${otherUnits === 1 ? "Wert hat" : "Werte haben"} eine andere Einheit und ${otherUnits === 1 ? "steht" : "stehen"} nur in der Tabelle – die App rechnet Einheiten nicht um.</p>` : ""}
@@ -527,16 +550,29 @@ export function viewLabEdit() {
   const e = ed.errors ?? {};
   const field = (k, label, type = "text", extra = "") =>
     `<div class="field ${e[k] ? "has-error" : ""}"><label for="lab-${k}">${esc(label)}</label><input id="lab-${k}" type="${type}" data-lab="${k}" value="${esc(d[k])}" ${extra} autocomplete="off">${e[k] ? `<p class="field-error">${esc(e[k])}</p>` : ""}</div>`;
-  const rows = d.results
+  const byId = new Map(analytes.map((a) => [a.id, a]));
+  const auto = ratioAuto();
+  const hasRatio = d.results.some((r) => LP().ratioDefFor(byId.get(r.analyteId)));
+  const shown = hasRatio ? ratioRows(d.results, analytes) : d.results;
+  const sex = H.personOf(S.catalog, today()).sex;
+  const rows = shown
     .map((r) => {
       const k = `results.${r.key}`;
       const err = (f) => (e[`${k}.${f}`] ? `<p class="field-error">${esc(e[`${k}.${f}`])}</p>` : "");
       const inp = (f, label, extra = "") =>
         `<div class="field ${e[`${k}.${f}`] ? "has-error" : ""}"><label>${esc(label)}</label><input type="text" id="labr-${esc(r.key)}-${f}" data-labr="${esc(r.key)}" data-f="${f}" value="${esc(r[f])}" ${extra} autocomplete="off">${err(f)}</div>`;
+      const a = byId.get(r.analyteId);
+      const computed = auto && !!LP().ratioDefFor(a);
+      // qualitative Befunde (STI, HPV) als Auswahl negativ/positiv wie am PC
+      const valueField = LP().isQualitativeUnit(r.unit || a?.unit)
+        ? `<div class="field ${e[`${k}.value`] ? "has-error" : ""}"><label>Befund</label><select id="labr-${esc(r.key)}-value" data-labr="${esc(r.key)}" data-f="value">${[["", "–"], ["0", "negativ"], ["1", "positiv"]].map(([v, l]) => `<option value="${v}" ${String(r.value) === v ? "selected" : ""}>${l}</option>`).join("")}</select>${err("value")}</div>`
+        : computed
+          ? inp("value", "Wert (berechnet)", `disabled placeholder="aus den Hormonwerten"`)
+          : inp("value", "Wert", `inputmode="decimal" placeholder="6,2 oder < 0,5"`);
       return `<div class="lab-row card-inner">
         <div class="field ${e[`${k}.analyteId`] ? "has-error" : ""}"><label>Parameter</label><select data-labr="${esc(r.key)}" data-f="analyteId"><option value="">Bitte wählen …</option>${analyteOptions(analytes, r.analyteId, r.analyteId)}</select>${err("analyteId")}</div>
         <div class="lab-row__grid">
-          ${inp("value", "Wert", `inputmode="decimal" placeholder="6,2 oder < 0,5"`)}
+          ${valueField}
           ${inp("unit", "Einheit", `maxlength="20"`)}
           ${inp("refLow", "Referenz von", `inputmode="decimal"`)}
           ${inp("refHigh", "bis", `inputmode="decimal"`)}
@@ -559,11 +595,15 @@ export function viewLabEdit() {
     <section class="card">
       <h3>Werte</h3>
       <p class="muted small card__note">Den Referenzbereich so eintragen, wie er im Befund steht (leer = eigener bzw. Vorgabebereich des Parameters). Werte unter bzw. über der Messgrenze mit „&lt;“ bzw. „&gt;“ (z. B. „&lt; 0,5“).</p>
+      ${hasRatio ? `<label class="lab-ratio-auto"><input type="checkbox" data-lab="ratios" ${auto ? "checked" : ""}> Quotienten aus den Werten berechnen</label>
+      <p class="muted small">Aus: Quotient so eintragen, wie er im Befund steht. Ein: die App rechnet Testosteron, Estradiol und Progesteron in pg/ml um und teilt; Labore rechnen teils in anderen Einheiten.</p>` : ""}
       ${rows}
       <div class="row-actions lab-add-actions">
         <button class="btn" data-act="lab-row-add" data-autosave-click>+ Wert hinzufügen</button>
         <label class="field"><span class="muted small">Ganze Gruppe hinzufügen</span><select data-lab="group"><option value="">Gruppe wählen …</option>${L().LAB_CATEGORIES.map((c) => `<option value="${c}">${esc(L().LAB_CATEGORY_LABELS[c])}</option>`).join("")}</select></label>
+        <label class="field"><span class="muted small">Testset hinzufügen</span><select data-lab="panel"><option value="">Test wählen …</option>${LP().panelsFor(sex).map((p) => `<option value="${esc(p.id)}">${esc(LP().panelLabel(p))}</option>`).join("")}</select></label>
       </div>
+      ${ed.panelNote ? `<p class="muted small card__note">${esc(ed.panelNote)}</p>` : ""}
     </section>
     <section class="card">
       <div class="field ${e.notes ? "has-error" : ""}"><label for="lab-notes">Notiz (optional)</label><textarea id="lab-notes" data-lab="notes" rows="2" maxlength="1000">${esc(d.notes)}</textarea>${e.notes ? `<p class="field-error">${esc(e.notes)}</p>` : ""}</div>
@@ -585,6 +625,39 @@ async function change(fn, ok) {
     X.toast(e.message, true);
   }
   X.rerender();
+}
+
+/** Berechnete Quotienten ins (gesperrte) Feld schreiben, ohne neu zu zeichnen. */
+function showRatios() {
+  if (!ratioAuto() || typeof document === "undefined") return;
+  const S = X.S;
+  for (const r of ratioRows(S.labEdit.draft.results, H.analytesOf(S.catalog, S.health, today()))) {
+    const input = document.getElementById(`labr-${r.key}-value`);
+    if (input && input.disabled) input.value = r.value;
+  }
+}
+
+/** Testset wie am PC: alle Parameter als leere Zeilen, Labor vorbelegt, Hinweis bei fehlenden. */
+function addPanel(panelId) {
+  const S = X.S;
+  const ed = S.labEdit;
+  const p = LP().LAB_PANELS.find((x) => x.id === panelId);
+  if (!p) return;
+  const analytes = H.analytesOf(S.catalog, S.health, today());
+  const { found, missing } = LP().panelAnalytes(p, analytes);
+  const d = ed.draft;
+  const present = new Set(d.results.map((r) => r.analyteId));
+  const fresh = found.filter((a) => !present.has(a.id)).map((a) => L().emptyResultDraft(a));
+  d.results = [...d.results.filter((r) => r.analyteId !== "" || String(r.value).trim() !== ""), ...fresh];
+  if (!String(d.lab ?? "").trim()) d.lab = p.provider;
+  ed.panelNote = [
+    `${LP().panelLabel(p)}: ${fresh.length} Parameter eingefügt${found.length > fresh.length ? `, ${found.length - fresh.length} schon vorhanden` : ""}.`,
+    p.note ?? "",
+    missing.length ? `Nicht gefunden: ${missing.join(", ")} – am PC (ab 1.0.459) einen neuen Export erstellen und hier laden.` : "",
+    "Nicht gemessene Werte einfach leer lassen.",
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 function analyteById(id) {
@@ -1120,7 +1193,9 @@ export const healthActions = {
     const ed = S.labEdit;
     // Sofort speichern (1.131.0): Zeilen ohne Wert (gerade in Arbeit) bleiben im Formular, gespeichert werden die übrigen
     const auto = S.autosaving;
-    const draft = auto ? { ...ed.draft, results: ed.draft.results.filter((r) => String(r.value ?? "").trim() !== "") } : ed.draft;
+    // berechnete Quotienten (falls eingeschaltet) wie am PC mitspeichern
+    const base = { ...ed.draft, results: ratioRows(ed.draft.results, H.analytesOf(S.catalog, S.health, today())) };
+    const draft = auto ? { ...base, results: base.results.filter((r) => String(r.value ?? "").trim() !== "") } : base;
     if (auto && !draft.results.length) return;
     const { input, errors } = L().draftToInput(draft);
     ed.errors = errors;
@@ -1202,13 +1277,14 @@ export const healthActions = {
 export function healthInput(el) {
   const S = X.S;
   if (allergyInput(el)) return true;
-  if (el.dataset?.lab && S.labEdit && el.dataset.lab !== "group") {
+  if (el.dataset?.lab && S.labEdit && !["group", "panel", "ratios"].includes(el.dataset.lab)) {
     S.labEdit.draft[el.dataset.lab] = el.value;
     return true;
   }
   if (el.dataset?.labr && S.labEdit) {
     const row = S.labEdit.draft.results.find((r) => r.key === el.dataset.labr);
     if (row && el.dataset.f !== "analyteId") row[el.dataset.f] = el.value;
+    if (row && (el.dataset.f === "value" || el.dataset.f === "unit")) showRatios();
     return true;
   }
   if (el.dataset?.life && S.lifeEdit) {
@@ -1311,6 +1387,20 @@ export function healthChange(el) {
   if (el.dataset?.health === "blood") {
     const before = openLifeSections();
     change(() => H.setBloodGroupField(S.catalog, S.health, el.dataset.name, el.value, opts()), () => lifeMovedText(before) ?? "Gespeichert.");
+    return true;
+  }
+  if (el.dataset?.lab === "panel" && S.labEdit) {
+    addPanel(el.value);
+    X.rerender();
+    return true;
+  }
+  if (el.dataset?.lab === "ratios" && S.labEdit) {
+    // beim Ausschalten bleiben die berechneten Werte als Eingabe stehen
+    if (!el.checked && ratioAuto()) {
+      S.labEdit.draft.results = LP().applyRatios(S.labEdit.draft.results, H.analytesOf(S.catalog, S.health, today()));
+    }
+    setRatioAuto(el.checked);
+    X.rerender();
     return true;
   }
   if (el.dataset?.lab === "group" && S.labEdit) {
