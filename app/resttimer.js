@@ -217,9 +217,13 @@ export function renderRest() {
   if (left < -60) return stopRest();
   restEl.hidden = false;
   // Aufblinken bleibt über die Neuzeichnung alle 0,5 s erhalten (Animation am Element selbst)
-  restEl.className = `${over ? "rest over" : "rest"}${Date.now() < flashUntil ? " flash" : ""}`;
+  // letzte 5 Sekunden: Ring pulsiert und wird wärmer (Paket B, 1.377.5)
+  const ending = !over && left <= 5;
+  restEl.className = `${over ? "rest over" : "rest"}${ending ? " ending" : ""}${Date.now() < flashUntil ? " flash" : ""}`;
   const pct = Math.max(0, Math.min(100, (left / S.rest.total) * 100));
-  restEl.innerHTML = `<div class="box"><span class="t">${over ? "Los!" : fmtSec(left)}</span>
+  const ringLen = 2 * Math.PI * 14;
+  const ring = `<svg class="rest-ring" viewBox="0 0 34 34" aria-hidden="true"><circle class="rest-ring__track" cx="17" cy="17" r="14"/><circle class="rest-ring__fg" data-noanim cx="17" cy="17" r="14" stroke-dasharray="${((ringLen * pct) / 100).toFixed(1)} ${ringLen.toFixed(1)}" transform="rotate(-90 17 17)"/></svg>`;
+  restEl.innerHTML = `<div class="box">${ring}<span class="t">${over ? "Los!" : fmtSec(left)}</span>
     <span class="lbl">${over ? (S.rest.label ? "Seite wechseln" : "Pause vorbei") : (S.rest.label ?? "Pause")}</span>
     <button data-act="rest-minus" aria-label="15 Sekunden weniger">−15</button>
     <button data-act="rest-plus" aria-label="15 Sekunden mehr">+15</button>

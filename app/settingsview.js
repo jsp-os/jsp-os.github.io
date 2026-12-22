@@ -411,10 +411,11 @@ function appearanceCard() {
   const ov = p.overviewMode ?? "reduced";
   return `<section class="card" id="set-appearance">
     <h3>Darstellung</h3>
-    <p class="muted small card-info">Ansicht der App – Prime: ${esc(D.appMode.APP_MODE_HINTS.prime)} Charged: ${esc(D.appMode.APP_MODE_HINTS.charged)} Der Schalter steht auch oben im Menü. Overview „Reduziert“: oben „Heute“ (Erholung, Kalorien und Protein, Training, offene Punkte, Wasser und Schritte), die übrigen Karten zugeklappt mit einer Kennzahl; abgewählte Punkte fehlen im Tagesablauf. Alles gilt nur auf diesem Handy.</p>
+    <p class="muted small card-info">Ansicht der App – Prime: ${esc(D.appMode.APP_MODE_HINTS.prime)} Charged: ${esc(D.appMode.APP_MODE_HINTS.charged)} Der Schalter steht auch oben im Menü. Animationen: „Voll“ mit gleitenden Schaltern, pulsierendem Speichern, hochzählenden Zahlen und Gummiband am Rand, „Reduziert“ ohne Bewegung, „Aus“ ganz ohne. Overview „Reduziert“: oben „Heute“ (Erholung, Kalorien und Protein, Training, offene Punkte, Wasser und Schritte), die übrigen Karten zugeklappt mit einer Kennzahl; abgewählte Punkte fehlen im Tagesablauf. Alles gilt nur auf diesem Handy.</p>
     <div class="srows">
     ${srowHtml({ icon: "sparkles", label: "Ansicht der App", control: modeSwitchHtml() })}
     ${srowHtml({ icon: "palette", label: "Design", control: segmented("pref-theme", DP.THEMES, p.theme) })}
+    ${srowHtml({ icon: "sparkles", label: "Animationen", control: segmented("pref-motion", D.motion.MOTION_LEVELS, D.motion.parseMotionLevel(p.motion)) })}
     ${srowHtml({ icon: "bar", label: "Untere Leiste zeigt", control: segmented("pref-barlabels", DP.BAR_LABELS, p.barLabels) })}
     ${srowHtml({ icon: "grid", label: "Overview", control: segmented("pref-ovmode", [["reduced", "Reduziert"], ["full", "Ausführlich"]], ov) })}
     ${ov === "reduced" ? flowPrefsHtml(p) : ""}
@@ -1013,6 +1014,11 @@ export const settingsActions = {
   },
   "pref-ovmode": async (el) => {
     X.S.prefs.overviewMode = el.dataset.arg === "full" ? "full" : "reduced";
+    await savePrefs();
+    X.rerender();
+  },
+  "pref-motion": async (el) => {
+    X.S.prefs.motion = D.motion.parseMotionLevel(el.dataset.arg);
     await savePrefs();
     X.rerender();
   },

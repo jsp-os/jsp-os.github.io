@@ -22,6 +22,7 @@ import * as GLD from "./glucosedata.js";
 import { LAYOUT_PAGES, layoutEditing, setLayoutEditing } from "./layoutedit.js";
 import * as PS from "./pcsettings.js";
 import * as DP from "./devprefs.js";
+import * as D from "./pcdomain.js";
 import { introPanel, proButton } from "./infonotes.js";
 import * as TR from "./trainingdata.js";
 import * as GD from "./gymsdata.js";
@@ -83,6 +84,9 @@ export function toast(text, err = false, undo = null) {
   if (toast.capture && typeof undo !== "function" && toast.capture(text, err)) return;
   toastEl.textContent = text;
   toastEl.className = err ? "toast err" : "toast";
+  // Pulse to confirm bzw. Schütteln am zuletzt gedrückten Knopf (Paket B, 1.377.5 wie PC 1.0.466)
+  if (err) D.motion.rejectShake();
+  else D.motion.confirmPulse();
   if (typeof undo === "function") {
     const b = document.createElement("button");
     b.type = "button";

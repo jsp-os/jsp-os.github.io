@@ -22,6 +22,8 @@ export function applyPrefs() {
   document.documentElement.dataset.theme = DP.resolvedTheme(S.prefs.theme, sysDark);
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", document.documentElement.dataset.theme === "dark" ? "#0b1622" : "#0b2a4a");
   document.body.classList.toggle("bar-icons", S.prefs.barLabels === "icons");
+  // Animationen voll/reduziert/aus (Paket B, 1.377.5 wie PC 1.0.466)
+  D.motion.applyMotionLevel(D.motion.parseMotionLevel(S.prefs.motion));
   syncSections();
   if (S.catalog) renderNav();
 }

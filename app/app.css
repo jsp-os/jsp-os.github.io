@@ -6136,3 +6136,70 @@ body.has-nd-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 160px); }
 .rband__pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { .dbars.is-anim .dbar__fill, .rband.is-anim .rband__dot { animation: none; } }
 .rband .tnum { text-align: right; }
+/* ---------- Bewegung und Rückmeldung (Paket B, 1.377.5 wie PC 1.0.466; Logik src/ui/motion.ts) ---------- */
+.segmented, .tabs { position: relative; }
+.has-glider > * { position: relative; z-index: 1; }
+.has-glider::before { content: ""; position: absolute; top: 0; left: 0; width: var(--glide-w, 0); height: var(--glide-h, 100%); transform: translate(var(--glide-x, 0), var(--glide-y, 0)); background: color-mix(in srgb, var(--blue) 16%, var(--surface)); pointer-events: none; }
+.segmented.has-glider > button.is-active { background: transparent; }
+.drawer__mode .mode-switch.has-glider::before { background: color-mix(in srgb, var(--orange) 18%, transparent); }
+
+.has-glider.glide-snap::before { transition: none !important; }
+:root[data-motion="full"] .has-glider::before { transition: transform .45s cubic-bezier(.34,1.4,.64,1), width .45s cubic-bezier(.34,1.4,.64,1), height .45s cubic-bezier(.34,1.4,.64,1), background-color .45s; }
+:root[data-motion="full"] .has-glider > * { transition: color .3s; }
+:root[data-motion="full"] button:not(:disabled):active, :root[data-motion="full"] .btn:active { transform: scale(.96); }
+:root[data-motion="full"] button, :root[data-motion="full"] .btn { transition: transform .12s, background-color .15s, color .15s, box-shadow .25s; }
+:root[data-motion="full"] .is-confirmed { animation: motion-pop .45s cubic-bezier(.34,1.56,.64,1), motion-ring .7s ease-out; }
+:root[data-motion="full"] .is-rejected, :root[data-motion="full"] [aria-invalid="true"], :root[data-motion="full"] .field-error { animation: motion-shake .4s; }
+:root[data-motion="reduced"] .is-confirmed { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 45%, transparent); }
+:root[data-motion="full"] input[type="checkbox"]:checked { animation: motion-pop .35s cubic-bezier(.34,1.56,.64,1); }
+:root[data-motion="full"] :is(.dash-tile, .pose-tile, .ov-card):active { transform: scale(.98); transition: transform .12s; }
+:root[data-motion="full"] #app.view-enter > main, :root[data-motion="full"] #app.view-enter > .wrap { animation: motion-page-in .28s ease-out backwards; }
+@keyframes motion-pop { 0% { transform: scale(.92); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes motion-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 70%, transparent); } 100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--ok) 0%, transparent); } }
+@keyframes motion-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes motion-page-in { from { opacity: 0; transform: translateY(8px); } }
+.motion-burst { position: fixed; z-index: 9999; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 3px solid var(--ok); border-radius: 50%; pointer-events: none; animation: motion-burst .7s ease-out forwards; }
+@keyframes motion-burst { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(1.8); } }
+.motion-confetti { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none; }
+.motion-confetti > span { position: absolute; width: 7px; height: 11px; border-radius: 2px; }
+.motion-loading { position: relative; min-height: 3.2em; color: transparent !important; border-radius: 8px; background: linear-gradient(var(--surface-2), var(--surface-2)) 0 .2em / 70% .9em no-repeat, linear-gradient(var(--surface-2), var(--surface-2)) 0 1.8em / 45% .9em no-repeat; }
+.motion-loading::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--surface) 70%, transparent) 50%, transparent 70%); background-size: 200% 100%; }
+:root[data-motion="full"] .motion-loading::after { animation: motion-shimmer 1.2s linear infinite; }
+@keyframes motion-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+/* Wischen: zurück mit Feder */
+:root[data-motion="full"] .mtl [data-swipe]:not(.is-swiping), :root[data-motion="full"] [data-mswipe]:not(.is-swiping) { transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after { transition: none !important; animation: none !important; }
+:root[data-motion="full"] .is-best { animation: motion-best 1.5s ease-out; }
+:root[data-motion="reduced"] .is-best { box-shadow: inset 0 0 0 2px var(--orange); }
+@keyframes motion-best { 0% { box-shadow: inset 0 0 0 0 var(--orange); background-color: color-mix(in srgb, var(--orange) 0%, transparent); } 20% { box-shadow: inset 0 0 0 2px var(--orange), 0 0 18px color-mix(in srgb, var(--orange) 55%, transparent); background-color: color-mix(in srgb, var(--orange) 22%, transparent); } 100% { box-shadow: inset 0 0 0 0 var(--orange); background-color: color-mix(in srgb, var(--orange) 0%, transparent); } }
+/* Pausentimer als Ring, letzte 5 Sekunden pulsierend wärmer (Paket B, 1.377.5) */
+.rest-ring { width: 34px; height: 34px; flex: 0 0 auto; }
+.rest-ring circle { fill: none; stroke-width: 4; }
+.rest-ring__track { stroke: color-mix(in srgb, currentColor 22%, transparent); }
+.rest-ring__fg { stroke: currentColor; stroke-linecap: round; transition: stroke-dasharray .5s linear, stroke .4s; }
+.rest.ending .rest-ring__fg { stroke: var(--orange); }
+:root[data-motion="full"] .rest.ending .rest-ring { animation: rest-ending .5s ease-in-out infinite alternate; }
+@keyframes rest-ending { from { transform: scale(1); } to { transform: scale(1.15); filter: drop-shadow(0 0 6px var(--orange)); } }
+/* Leere Zustände mit kleiner Fitness-Illustration (Paket B, 1.377.5) */
+:root { --empty-art-kettlebell: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 90%22%3E%3Cg stroke=%22%23000%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M45 34 C45 16 75 16 75 34%22/%3E%3Cpath d=%22M50 30 C50 22 70 22 70 30%22/%3E%3Ccircle cx=%2260%22 cy=%2256%22 r=%2224%22/%3E%3Ccircle cx=%2252%22 cy=%2252%22 r=%221.6%22 fill=%22%23000%22/%3E%3Ccircle cx=%2268%22 cy=%2252%22 r=%221.6%22 fill=%22%23000%22/%3E%3Cpath d=%22M52 62 Q60 69 68 62%22/%3E%3Cpath d=%22M24 30 l-6 -4 M22 42 l-8 0 M96 30 l6 -4 M98 42 l8 0%22/%3E%3Cpath d=%22M30 82 H90%22/%3E%3C/g%3E%3C/svg%3E"); --empty-art-hantel: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 90%22%3E%3Cg stroke=%22%23000%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%2218%22 y=%2234%22 width=%2212%22 height=%2230%22 rx=%223%22/%3E%3Crect x=%2230%22 y=%2240%22 width=%228%22 height=%2218%22 rx=%222%22/%3E%3Crect x=%2290%22 y=%2234%22 width=%2212%22 height=%2230%22 rx=%223%22/%3E%3Crect x=%2282%22 y=%2240%22 width=%228%22 height=%2218%22 rx=%222%22/%3E%3Cpath d=%22M38 49 H82%22/%3E%3Cpath d=%22M60 16 C54 24 54 30 60 30 C66 30 66 24 60 16 Z%22/%3E%3Cpath d=%22M14 74 H106%22/%3E%3C/g%3E%3C/svg%3E"); --empty-art-teller: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 90%22%3E%3Cg stroke=%22%23000%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2260%22 cy=%2248%22 r=%2226%22/%3E%3Ccircle cx=%2260%22 cy=%2248%22 r=%2216%22/%3E%3Cpath d=%22M22 22 V40 M17 22 V34 Q17 40 22 40 Q27 40 27 34 V22 M22 40 V76%22/%3E%3Cpath d=%22M98 22 C90 30 90 44 98 48 V76%22/%3E%3Cpath d=%22M56 44 C58 36 66 36 66 36 C66 44 60 48 56 44 Z M56 44 L52 52%22/%3E%3C/g%3E%3C/svg%3E"); --empty-art-schlaf: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 90%22%3E%3Cg stroke=%22%23000%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M58 16 A22 22 0 1 0 82 44 A17 17 0 0 1 58 16 Z%22/%3E%3Cpath d=%22M84 14 H94 L84 24 H94 M98 30 H104 L98 36 H104%22/%3E%3Cpath d=%22M20 72 Q20 62 32 62 H88 Q100 62 100 72 V76 H20 Z%22/%3E%3C/g%3E%3C/svg%3E"); --empty-art-herz: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 90%22%3E%3Cg stroke=%22%23000%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M60 76 C30 56 22 42 26 30 C30 18 48 16 60 30 C72 16 90 18 94 30 C98 42 90 56 60 76 Z%22/%3E%3Cpath d=%22M14 48 H40 L46 36 L54 60 L60 44 L64 48 H106%22/%3E%3C/g%3E%3C/svg%3E"); --empty-art-lupe: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 90%22%3E%3Cg stroke=%22%23000%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2252%22 cy=%2242%22 r=%2224%22/%3E%3Cpath d=%22M70 60 L92 80%22/%3E%3Crect x=%2238%22 y=%2236%22 width=%226%22 height=%2212%22 rx=%221.5%22/%3E%3Crect x=%2260%22 y=%2236%22 width=%226%22 height=%2212%22 rx=%221.5%22/%3E%3Cpath d=%22M44 42 H60%22/%3E%3C/g%3E%3C/svg%3E"); }
+.empty::before { content: ""; display: block; width: 88px; height: 66px; margin: 0 auto 8px; background: var(--orange); -webkit-mask: var(--empty-art-kettlebell) center / contain no-repeat; mask: var(--empty-art-kettlebell) center / contain no-repeat; }
+:root[data-motion="full"] .empty::before { animation: empty-float 3.2s ease-in-out infinite alternate; }
+@keyframes empty-float { to { transform: translateY(-4px) rotate(-2deg); } }
+/* Pull to refresh (Paket B, 1.377.5) */
+.ptr { position: fixed; top: 0; left: 50%; z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 4px; transform: translate(-50%, -80px); pointer-events: none; opacity: 0; transition: transform .4s cubic-bezier(.34,1.56,.64,1), opacity .2s; }
+.ptr.is-pulling { opacity: 1; transition: opacity .2s; }
+.ptr__logo { width: 40px; height: 40px; border-radius: 12px; box-shadow: 0 4px 14px rgba(15,27,45,.25); transform-origin: 50% 0; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+.ptr.is-pulling .ptr__logo { transition: none; }
+.ptr__text { font-size: .74rem; font-weight: 650; color: var(--muted); background: var(--surface); padding: 2px 8px; border-radius: 999px; }
+.ptr.is-ready .ptr__text { color: var(--orange-text); }
+.ptr.is-loading .ptr__logo { animation: ptr-spin .9s linear infinite; }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+/* Overview → „Meine Protokolle“ (1.377.5, wie PC 1.0.466) */
+.proto-ov { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.proto-ov__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); text-align: left; font: inherit; min-height: 0; }
+.proto-ov__name { font-weight: 650; overflow-wrap: break-word; }
+.proto-ov__paused { margin-left: 8px; font-size: .74rem; font-weight: 400; color: var(--muted); }
+.proto-ov__progress { grid-column: 1; font-size: .82rem; color: var(--muted); }
+.proto-ov__bar { grid-column: 1; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.proto-ov__bar > span { display: block; height: 100%; border-radius: 3px; background: var(--orange); }
+.proto-ov__go { grid-column: 2; grid-row: 1 / span 3; font-size: 1.4rem; color: var(--muted); }

@@ -58,7 +58,9 @@ export function initRowSwipe(on) {
     const speed = Math.abs(dx) / Math.max(1, performance.now() - t);
     const hit = Math.abs(dx) > w * DISTANCE || (speed > FLICK && Math.abs(dx) > 40);
     row.classList.remove("is-swiping");
-    body.style.transition = "transform .18s ease";
+    // Zurück mit Feder (Paket B, 1.377.5), Hinausschieben weiter gleichmäßig
+    const back = !(hit && dx < 0 && row.dataset.swipeLeft);
+    body.style.transition = back && document.documentElement.dataset.motion === "full" ? "transform .5s cubic-bezier(.34,1.56,.64,1)" : "transform .18s ease";
     if (hit && dx < 0 && row.dataset.swipeLeft) {
       body.style.transform = `translateX(${-w}px)`;
       setTimeout(() => on.left(row.dataset.swipeLeft, row.dataset.swipeArg ?? "", row), 170);
@@ -69,7 +71,7 @@ export function initRowSwipe(on) {
     setTimeout(() => {
       body.style.transition = "";
       delete row.dataset.swipeDir;
-    }, 200);
+    }, back ? 520 : 200);
     // Tipp nach dem Wischen nicht als Antippen werten
     const stop = (e) => {
       e.stopPropagation();

@@ -2620,6 +2620,7 @@ __export(workoutDraft_exports, {
   emptyExercise: () => emptyExercise,
   emptySet: () => emptySet,
   emptyWorkoutDraft: () => emptyWorkoutDraft,
+  everySetDone: () => everySetDone,
   finishDraft: () => finishDraft,
   formatClock: () => formatClock,
   lighterDraft: () => lighterDraft,
@@ -4272,6 +4273,10 @@ function lighterDraft(draft, factor = LIGHT_FACTOR) {
     }))
   };
 }
+function everySetDone(exercises) {
+  const sets2 = exercises.flatMap((e) => e.sets);
+  return sets2.length > 0 && sets2.every((s) => s.isDone);
+}
 
 // src/lib/appDay.ts
 var DAY_START_KEY = "lifespan.dayStart";
@@ -4372,6 +4377,40 @@ function slotsByTime(slots) {
   return [...used, ...slots.filter((s) => s.meal === null)];
 }
 
+// src/domain/mealPick.ts
+var mealPick_exports = {};
+__export(mealPick_exports, {
+  clockShort: () => clockShort,
+  mealPickAria: () => mealPickAria,
+  mealPickClass: () => mealPickClass,
+  mealPickLabel: () => mealPickLabel
+});
+function mealPickClass(used) {
+  if (used === null) return void 0;
+  return used ? "meal-opt--filled" : "meal-opt--free";
+}
+function clockShort(time2) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(time2 ?? "");
+  if (!m) return null;
+  const h = Number(m[1]);
+  const min2 = Number(m[2]);
+  if (h > 23 || min2 > 59) return null;
+  return `${String(h).padStart(2, "0")}:${m[2]}`;
+}
+function mealPickLabel(title, state, options = {}) {
+  if (!state) return title;
+  const time2 = state.used ? clockShort(state.time) : null;
+  const parts2 = [title];
+  if (options.withState !== false) parts2.push(state.used ? "\u2013 belegt" : "\u2013 frei");
+  if (time2) parts2.push(`(${time2})`);
+  return parts2.join(" ");
+}
+function mealPickAria(title, state) {
+  const time2 = state.used ? clockShort(state.time) : null;
+  const inner = [state.used ? "belegt" : "frei", ...time2 ? [time2] : []].join(", ");
+  return `${title} (${inner})`;
+}
+
 // src/domain/supplements.ts
 var FASTED_LABEL = "N\xFCchtern";
 var INDEPENDENT_LABEL = "Unabh\xE4ngig";
@@ -4427,6 +4466,23 @@ function formatSupplementAmount(amount, unit) {
 }
 function describeSupplements(items) {
   return items.map((i) => `${i.name} (${formatSupplementAmount(i.amount, i.unit)})`).join(", ");
+}
+function stacksTakenOn(intakes) {
+  const out = /* @__PURE__ */ new Map();
+  for (const i of intakes) {
+    const id6 = i.stackId ?? i.stack_id ?? null;
+    if (!id6) continue;
+    const t = clockShort(i.time);
+    const prev = out.get(id6);
+    if (!out.has(id6) || t !== null && (prev === null || prev === void 0 || t < prev))
+      out.set(id6, t);
+  }
+  return out;
+}
+function stackPickLabel(name, taken, id6) {
+  if (!taken.has(id6)) return name;
+  const t = taken.get(id6);
+  return `${name} \u2013 genommen${t ? ` (${t})` : ""}`;
 }
 
 // src/domain/stackReminder.ts
@@ -17647,9 +17703,9 @@ function chartPoints(timeline) {
 function clearedAt(intakes, halfLifeH, belowMg = CLEARED_BELOW_MG) {
   if (intakes.length === 0) return null;
   const last = Math.max(...intakes.map((i) => i.offset));
-  const level = levelAt(intakes, last, halfLifeH);
-  if (level < belowMg) return last;
-  const minutes5 = halfLifeH * 60 * Math.log2(level / belowMg);
+  const level2 = levelAt(intakes, last, halfLifeH);
+  if (level2 < belowMg) return last;
+  const minutes5 = halfLifeH * 60 * Math.log2(level2 / belowMg);
   return Math.ceil(last + minutes5);
 }
 function formatDayTime(offset) {
@@ -18072,6 +18128,5012 @@ function recoveryBand(row2) {
   };
 }
 
+// src/ui/motion.ts
+var motion_exports = {};
+__export(motion_exports, {
+  MOTION_LEVELS: () => MOTION_LEVELS,
+  SPRING: () => SPRING,
+  applyMotionLevel: () => applyMotionLevel,
+  celebrate: () => celebrate,
+  confirmPulse: () => confirmPulse,
+  easeOut: () => easeOut,
+  flashBest: () => flashBest,
+  formatCount: () => formatCount,
+  hasNativeBounce: () => hasNativeBounce,
+  installMotion: () => installMotion,
+  isSaveButton: () => isSaveButton,
+  parseCountText: () => parseCountText,
+  parseMotionLevel: () => parseMotionLevel,
+  rejectShake: () => rejectShake
+});
+var MOTION_LEVELS = [
+  ["full", "Voll"],
+  ["reduced", "Reduziert"],
+  ["off", "Aus"]
+];
+function parseMotionLevel(raw) {
+  return raw === "reduced" || raw === "off" ? raw : "full";
+}
+function applyMotionLevel(level2, doc = document) {
+  doc.documentElement.dataset.motion = level2;
+}
+function level() {
+  if (typeof document === "undefined") return "off";
+  const set = parseMotionLevel(document.documentElement.dataset.motion);
+  if (set !== "full") return set;
+  return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "full";
+}
+var full = () => level() === "full";
+var on = () => level() !== "off";
+var SPRING = "cubic-bezier(.34,1.56,.64,1)";
+function parseCountText(text4) {
+  const t = text4.trim();
+  if (!/^[−+-]?\d{1,3}(\.\d{3})*(,\d+)?$|^[−+-]?\d+(,\d+)?$/.test(t)) return null;
+  const neg = /^[−-]/.test(t);
+  const body = t.replace(/^[−+-]/, "");
+  const [int, frac = ""] = body.split(",");
+  const value3 = Number(`${(int ?? "").replace(/\./g, "")}.${frac || "0"}`);
+  if (!Number.isFinite(value3)) return null;
+  return { value: neg ? -value3 : value3, decimals: frac.length };
+}
+function formatCount(value3, decimals, grouped) {
+  const s = Math.abs(value3).toLocaleString("de-DE", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+    useGrouping: grouped
+  });
+  return value3 < 0 ? `\u2212${s}` : s;
+}
+var easeOut = (p) => 1 - (1 - p) ** 3;
+var COUNT_SELECTOR = [
+  "[data-countup]",
+  ".metric__value",
+  ".cardio-tile__value",
+  ".week-ov__value",
+  ".rc-tile__value",
+  ".prime-figure__value",
+  ".prime-core__value",
+  ".overview-today__value",
+  ".ov-today__value",
+  ".year-tile__value",
+  ".xstat__value",
+  ".wk__value",
+  ".xs__value",
+  ".rs-ring__value",
+  ".stat > div > b"
+].join(",");
+function countUp(el) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let node = null;
+  for (let n3 = walker.nextNode(); n3; n3 = walker.nextNode()) {
+    if ((n3.textContent ?? "").trim()) {
+      node = n3;
+      break;
+    }
+  }
+  if (!node) return;
+  const target = node.textContent ?? "";
+  const parsed = parseCountText(target);
+  if (!parsed || Math.abs(parsed.value) < 2) return;
+  const lead = target.match(/^\s*/)?.[0] ?? "";
+  const tail = target.match(/\s*$/)?.[0] ?? "";
+  const grouped = target.includes(".");
+  const t0 = performance.now();
+  const dur = 900;
+  let last = target;
+  const text4 = node;
+  const step2 = (now) => {
+    if (text4.textContent !== last) return;
+    const p = Math.min(1, (now - t0) / dur);
+    last = p >= 1 ? target : `${lead}${formatCount(parsed.value * easeOut(p), parsed.decimals, grouped)}${tail}`;
+    text4.textContent = last;
+    if (p < 1) requestAnimationFrame(step2);
+  };
+  text4.textContent = last = `${lead}${formatCount(0, parsed.decimals, grouped)}${tail}`;
+  requestAnimationFrame(step2);
+}
+function fillRings(root) {
+  const sel = 'circle[transform*="rotate(-90"][stroke-dasharray]:not([data-noanim])';
+  const rings = root.matches?.(sel) ? [root] : [...root.querySelectorAll(sel)];
+  for (const c of rings) {
+    const to = c.getAttribute("stroke-dasharray") ?? "";
+    const parts2 = to.trim().split(/[\s,]+/);
+    if (parts2.length !== 2 || !(Number(parts2[0]) > 0)) continue;
+    c.animate([{ strokeDasharray: `0 ${parts2[1]}` }, { strokeDasharray: to }], {
+      duration: 900,
+      easing: "cubic-bezier(.22,1,.36,1)"
+    });
+  }
+}
+var GLIDE_SELECTOR = ".segmented, .mode-switch--head, .tabs";
+var ACTIVE_SELECTOR = ':scope > .is-active, :scope > [aria-checked="true"], :scope > [aria-selected="true"], :scope > [aria-pressed="true"]';
+var lastGlide = /* @__PURE__ */ new Map();
+function setGlide(el, g2) {
+  el.style.setProperty("--glide-x", `${g2.x}px`);
+  el.style.setProperty("--glide-y", `${g2.y}px`);
+  el.style.setProperty("--glide-w", `${g2.w}px`);
+  el.style.setProperty("--glide-h", `${g2.h}px`);
+}
+function glideKey(el) {
+  const label = el.getAttribute("aria-label") ?? "";
+  const buttons = [...el.children].map((b) => b.textContent?.trim() ?? "").join("|");
+  return `${label}#${buttons}`;
+}
+function placeGlider(el) {
+  const active = el.querySelector(ACTIVE_SELECTOR);
+  if (!active || el.offsetParent === null) {
+    el.classList.remove("has-glider");
+    return;
+  }
+  const now = {
+    x: active.offsetLeft,
+    y: active.offsetTop,
+    w: active.offsetWidth,
+    h: active.offsetHeight
+  };
+  const key = glideKey(el);
+  const prev = lastGlide.get(key);
+  const fresh = !el.classList.contains("has-glider");
+  if (fresh && prev && full() && (prev.x !== now.x || prev.y !== now.y || prev.w !== now.w)) {
+    setGlide(el, prev);
+    el.classList.add("has-glider", "glide-snap");
+    void el.offsetWidth;
+    el.classList.remove("glide-snap");
+  } else if (fresh) {
+    el.classList.add("has-glider", "glide-snap");
+    requestAnimationFrame(() => el.classList.remove("glide-snap"));
+  }
+  setGlide(el, now);
+  lastGlide.set(key, now);
+}
+var lastPress = null;
+function rememberPress(ev) {
+  const b = ev.target?.closest?.("button, [role='button'], .btn");
+  if (!(b instanceof HTMLElement)) return;
+  lastPress = { el: b, at: Date.now(), rect: b.getBoundingClientRect() };
+}
+function burstAt(rect) {
+  const d = document.createElement("span");
+  d.className = "motion-burst";
+  d.setAttribute("aria-hidden", "true");
+  d.style.left = `${rect.left + rect.width / 2}px`;
+  d.style.top = `${rect.top + rect.height / 2}px`;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 800);
+}
+function restart(el, cls, ms5) {
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+  setTimeout(() => el.classList.remove(cls), ms5);
+}
+function confirmPulse(target) {
+  if (!on()) return;
+  const press = target ? { el: target, at: Date.now(), rect: target.getBoundingClientRect() } : lastPress;
+  if (!press || Date.now() - press.at > 6e3) return;
+  if (press.el.isConnected && press.el.offsetParent !== null)
+    restart(press.el, "is-confirmed", 700);
+  else if (full()) burstAt(press.rect);
+  try {
+    navigator.vibrate?.(12);
+  } catch {
+  }
+}
+function rejectShake(target) {
+  if (!on()) return;
+  const el = target ?? (lastPress && Date.now() - lastPress.at < 6e3 ? lastPress.el : null);
+  if (el?.isConnected) restart(el, "is-rejected", 500);
+}
+var SAVE_WORDS = /speichern|übernehmen|eintragen|hinzufügen|anlegen|aktualisieren|erfassen|sichern|abschließen|senden/i;
+var ERROR_SELECTOR = '.notice.error, [role="alert"], [aria-invalid="true"], .field-error';
+function isSaveButton(b) {
+  return b.type === "submit" || SAVE_WORDS.test(b.textContent ?? "");
+}
+function watchSave(b) {
+  const t0 = Date.now();
+  const errorsBefore = document.querySelectorAll(ERROR_SELECTOR).length;
+  let quietSince = 0;
+  const tick = () => {
+    const now = Date.now();
+    if (document.querySelectorAll(ERROR_SELECTOR).length > errorsBefore) {
+      rejectShake(b.isConnected ? b : null);
+      return;
+    }
+    if (now - t0 > 1e4) return;
+    const busy = b.isConnected && (b.disabled || b.getAttribute("aria-busy") === "true");
+    if (busy || now - t0 < 250) {
+      quietSince = 0;
+      setTimeout(tick, 100);
+      return;
+    }
+    if (!quietSince) quietSince = now;
+    if (now - quietSince < 300) {
+      setTimeout(tick, 100);
+      return;
+    }
+    confirmPulse(b.isConnected ? b : null);
+  };
+  setTimeout(tick, 100);
+}
+function rubberWheel(scroller, content) {
+  let off = 0;
+  let timer = 0;
+  scroller.addEventListener(
+    "wheel",
+    (ev) => {
+      if (!full() || ev.ctrlKey) return;
+      const atTop = scroller.scrollTop <= 0 && ev.deltaY < 0;
+      const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1 && ev.deltaY > 0;
+      if (!atTop && !atEnd) return;
+      let n3 = ev.target;
+      while (n3 && n3 !== scroller) {
+        if (n3.scrollHeight > n3.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n3).overflowY))
+          return;
+        n3 = n3.parentElement;
+      }
+      off = Math.max(-60, Math.min(60, off - ev.deltaY * 0.25));
+      content.style.transition = "none";
+      content.style.transform = `translateY(${Math.sign(off) * Math.abs(off) ** 0.85}px)`;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        off = 0;
+        content.style.transition = `transform .55s ${SPRING}`;
+        content.style.transform = "";
+        setTimeout(() => {
+          content.style.transition = "";
+        }, 600);
+      }, 120);
+    },
+    { passive: true }
+  );
+}
+function rubberTouch(content) {
+  let y0 = null;
+  let dir = 0;
+  const se = () => document.scrollingElement ?? document.documentElement;
+  window.addEventListener(
+    "touchstart",
+    (ev) => {
+      if (!full() || ev.touches.length !== 1) return;
+      const s = se();
+      const top = s.scrollTop <= 0;
+      const end = s.scrollTop + window.innerHeight >= s.scrollHeight - 1;
+      dir = top ? 1 : end ? -1 : 0;
+      y0 = dir ? ev.touches[0]?.clientY ?? null : null;
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    "touchmove",
+    (ev) => {
+      if (y0 === null) return;
+      const dy = (ev.touches[0]?.clientY ?? y0) - y0;
+      if (dy * dir <= 0) return;
+      const t = ev.target?.closest?.(
+        "[data-swipe], [data-mswipe], .swipe-row, input, textarea, select, .table-scroll"
+      );
+      if (t) return;
+      content.style.transition = "none";
+      content.style.transform = `translateY(${Math.sign(dy) * Math.min(70, Math.abs(dy) ** 0.7 * 2)}px)`;
+    },
+    { passive: true }
+  );
+  const release = () => {
+    if (y0 === null) return;
+    y0 = null;
+    content.style.transition = `transform .55s ${SPRING}`;
+    content.style.transform = "";
+    setTimeout(() => {
+      content.style.transition = "";
+    }, 600);
+  };
+  window.addEventListener("touchend", release, { passive: true });
+  window.addEventListener("touchcancel", release, { passive: true });
+}
+function hasNativeBounce(ua, maxTouch) {
+  return /iPhone|iPad|iPod/.test(ua) || /Macintosh/.test(ua) && maxTouch > 1;
+}
+function flashBest(el) {
+  if (!on() || !(el instanceof HTMLElement)) return;
+  restart(el, "is-best", 1600);
+  try {
+    navigator.vibrate?.([20, 60, 20]);
+  } catch {
+  }
+}
+var CONFETTI_COLORS = ["--c-brand-orange", "--c-success", "--c-accent", "--c-sleep"];
+function celebrate(x, y) {
+  if (!full() || typeof document === "undefined") return;
+  const cx = x ?? window.innerWidth / 2;
+  const cy = y ?? window.innerHeight / 3;
+  const layer = document.createElement("div");
+  layer.className = "motion-confetti";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+  for (let i = 0; i < 28; i += 1) {
+    const c = document.createElement("span");
+    c.style.left = `${cx}px`;
+    c.style.top = `${cy}px`;
+    c.style.background = `var(${CONFETTI_COLORS[i % CONFETTI_COLORS.length]}, var(--orange, #f39a22))`;
+    layer.appendChild(c);
+    const a2 = Math.random() * Math.PI * 2;
+    const v = 80 + Math.random() * 120;
+    c.animate(
+      [
+        { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+        {
+          transform: `translate(${Math.cos(a2) * v}px, ${Math.sin(a2) * v + 140}px) rotate(${Math.random() * 540}deg)`,
+          opacity: 0
+        }
+      ],
+      { duration: 1100 + Math.random() * 400, easing: "cubic-bezier(.2,.8,.4,1)" }
+    );
+  }
+  setTimeout(() => layer.remove(), 1700);
+}
+var installed = false;
+var LOADING_TEXT = /^\s*(Lädt|Wird geladen)\s*…\s*$/;
+function installMotion(opts = {}) {
+  if (installed || typeof document === "undefined") return;
+  installed = true;
+  document.addEventListener("pointerdown", rememberPress, { capture: true, passive: true });
+  if (opts.watchSaves) {
+    document.addEventListener(
+      "click",
+      (ev) => {
+        const b = ev.target?.closest?.("button");
+        if (b instanceof HTMLButtonElement && !b.disabled && isSaveButton(b)) watchSave(b);
+      },
+      { capture: true }
+    );
+  }
+  const seen = /* @__PURE__ */ new WeakSet();
+  const io = typeof IntersectionObserver === "function" ? new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io?.unobserve(e.target);
+      if (!full()) continue;
+      if (e.target.matches(COUNT_SELECTOR)) countUp(e.target);
+      else fillRings(e.target);
+    }
+  }) : null;
+  const scan2 = (root) => {
+    const els = [
+      ...root instanceof Element && root.matches(COUNT_SELECTOR) ? [root] : [],
+      ...root.querySelectorAll(COUNT_SELECTOR)
+    ];
+    for (const el of els) {
+      if (seen.has(el)) continue;
+      seen.add(el);
+      io?.observe(el);
+    }
+    for (const svg of root.querySelectorAll("svg")) {
+      if (seen.has(svg) || !svg.querySelector('circle[transform*="rotate(-90"][stroke-dasharray]:not([data-noanim])'))
+        continue;
+      seen.add(svg);
+      io?.observe(svg);
+    }
+    for (const p of [
+      ...root instanceof HTMLElement && root.matches("p.muted") ? [root] : [],
+      ...root.querySelectorAll("p.muted")
+    ])
+      if (LOADING_TEXT.test(p.textContent ?? "")) p.classList.add("motion-loading");
+    for (const g2 of [
+      ...root instanceof HTMLElement && root.matches(GLIDE_SELECTOR) ? [root] : [],
+      ...root.querySelectorAll(GLIDE_SELECTOR)
+    ])
+      placeGlider(g2);
+  };
+  let queued = false;
+  const pending = /* @__PURE__ */ new Set();
+  const mo = new MutationObserver((list4) => {
+    for (const m of list4) {
+      if (m.type === "attributes") {
+        const g2 = m.target.closest?.(GLIDE_SELECTOR);
+        if (g2 instanceof HTMLElement) pending.add(g2);
+      } else if (m.type === "characterData") {
+        const el = m.target.parentElement;
+        if (el) pending.add(el);
+      } else for (const n3 of m.addedNodes) if (n3 instanceof Element) pending.add(n3);
+    }
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      for (const n3 of pending) scan2(n3);
+      pending.clear();
+      for (const p of document.querySelectorAll(".motion-loading"))
+        if (!LOADING_TEXT.test(p.textContent ?? "")) p.classList.remove("motion-loading");
+    });
+  });
+  mo.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ["class", "aria-checked", "aria-selected", "aria-pressed"]
+  });
+  scan2(document.body);
+  window.addEventListener("resize", () => {
+    for (const g2 of document.querySelectorAll(GLIDE_SELECTOR)) placeGlider(g2);
+  });
+  const content = opts.content ?? null;
+  if (content) {
+    if (opts.scroller) rubberWheel(opts.scroller, content);
+    else if (!hasNativeBounce(navigator.userAgent, navigator.maxTouchPoints ?? 0))
+      rubberTouch(content);
+  }
+}
+
+// src/domain/bestMoment.ts
+var bestMoment_exports = {};
+__export(bestMoment_exports, {
+  isNewBest: () => isNewBest,
+  numOrNull: () => numOrNull
+});
+function numOrNull(v) {
+  if (v === null || v === void 0) return null;
+  const n3 = typeof v === "number" ? v : Number(String(v).trim().replace(",", "."));
+  return String(v).trim() !== "" && Number.isFinite(n3) ? n3 : null;
+}
+function isNewBest(set, previousBest) {
+  if (set.isWarmup) return false;
+  const w = numOrNull(set.weightKg);
+  const r2 = numOrNull(set.reps);
+  if (w === null || w <= 0 || r2 === null || r2 < 1) return false;
+  const work = (previousBest ?? []).filter(
+    (s) => !s.isWarmup && s.weightKg !== null && s.weightKg > 0 && (s.reps ?? 0) >= 1
+  );
+  if (work.length === 0) return false;
+  const maxW = Math.max(...work.map((s) => s.weightKg));
+  if (w > maxW) return true;
+  if (w < maxW) return false;
+  const maxR = Math.max(...work.filter((s) => s.weightKg === maxW).map((s) => s.reps));
+  return r2 > maxR;
+}
+
+// src/domain/protocolOverview.ts
+var protocolOverview_exports = {};
+__export(protocolOverview_exports, {
+  EXTRA_INFO: () => EXTRA_INFO2,
+  MATCHA_ACTIVE_DAYS: () => MATCHA_ACTIVE_DAYS,
+  runningProtocols: () => runningProtocols
+});
+
+// src/domain/btmChallenge.ts
+var btmChallenge_exports = {};
+__export(btmChallenge_exports, {
+  BTM_CHALLENGE: () => BTM_CHALLENGE,
+  CHALLENGE_DAYS: () => CHALLENGE_DAYS,
+  CHALLENGE_TODO_TITLE: () => CHALLENGE_TODO_TITLE,
+  FLOOR_SIT_MIN: () => FLOOR_SIT_MIN,
+  MOBILISATION_ITEM: () => MOBILISATION_ITEM,
+  SITTING_FILL_TIME: () => SITTING_FILL_TIME,
+  SITTING_HOURS_METRIC: () => SITTING_HOURS_METRIC,
+  SLEEP_RULE_TOLERANCE_MIN: () => SLEEP_RULE_TOLERANCE_MIN,
+  TEST_TARGET: () => TEST_TARGET,
+  autoDoneItems: () => autoDoneItems,
+  challengeBeforeAfter: () => challengeBeforeAfter,
+  challengeDay: () => challengeDay,
+  challengeRunning: () => challengeRunning,
+  challengeTodo: () => challengeTodo,
+  changeWord: () => changeWord,
+  currentDay: () => currentDay,
+  dateOfDay: () => dateOfDay,
+  dayComplete: () => dayComplete,
+  dayItems: () => dayItems,
+  dayProgress: () => dayProgress,
+  daysBetween: () => daysBetween3,
+  isFinished: () => isFinished,
+  isFloorSitting: () => isFloorSitting,
+  itemHelp: () => itemHelp,
+  mergeAutoDone: () => mergeAutoDone,
+  parseChallengeState: () => parseChallengeState,
+  parseTaskMinutes: () => parseTaskMinutes,
+  pauseChallenge: () => pauseChallenge,
+  resumeChallenge: () => resumeChallenge,
+  setChallengeStart: () => setChallengeStart,
+  sleepRulesKept: () => sleepRulesKept,
+  startChallenge: () => startChallenge,
+  tileLabel: () => tileLabel,
+  toggleDayItem: () => toggleDayItem,
+  withChallengeFillRules: () => withChallengeFillRules
+});
+
+// src/data/btm-challenge.json
+var btm_challenge_default = {
+  id: "built-to-move-21",
+  name: "21-Tage-Built-to-Move-Challenge",
+  source: "Kelly Starrett, Juliet Starrett: Built to Move. riva Verlag, M\xFCnchen 2023 \u2013 eigene Zusammenfassung, nach Studienlage angepasst",
+  tagline: "Drei Wochen, zehn Vitalparameter: jeden Tag ein Test, einfache Alltagsaufgaben und 2\u20133 Mobilisationen. Am Ende alle Werte noch einmal \u2013 vorher und nachher.",
+  minutesPerDay: "10\u201320 min Mobilisation plus Alltag",
+  rules: [
+    "Mindestens eine Mobilisation pro Tag; 10 Minuten reichen.",
+    "W\xE4hrend jeder Mobilisation voll durchatmen k\xF6nnen \u2013 sonst Druck verringern.",
+    "Tests sind Bestandsaufnahmen, keine Noten.",
+    "Verpasste Tage einfach nachholen oder \xFCberspringen; die Challenge l\xE4uft weiter."
+  ],
+  changes: [
+    "Schritte als Zielband nach Alter statt fester 8.000\u201310.000 (Paluch 2022).",
+    "Atem anhalten nur als \xDCbungswert ohne Normtabelle.",
+    "Mund zukleben in der Nacht entf\xE4llt: kaum belegt und bei Schlafapnoe oder verstopfter Nase riskant; stattdessen Nasenatmung am Tag.",
+    "Tabata-Kniebeugen nur gesund, aufgew\xE4rmt und ohne Herz-Kreislauf-Beschwerden.",
+    "Sit-and-rise wird mit der App-Wertung (Brito, halbe Punkte) gemessen."
+  ],
+  days: [
+    {
+      day: 1,
+      week: 1,
+      test: "sitRise",
+      testLabel: "Sitting-Rising-Test",
+      tasks: [
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten)."
+      ],
+      mobilisations: [
+        "Schneidersitz am Boden",
+        "90/90-Sitz",
+        "Langsitz am Boden",
+        "Einbeiniger Langsitz",
+        "Beinbeuger-Smash im Sitzen",
+        "Beinbeuger-Lockout mit Band",
+        "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)",
+        "Erh\xF6hte Taube"
+      ],
+      extras: []
+    },
+    {
+      day: 2,
+      week: 1,
+      test: "breathHold",
+      testLabel: "Atem anhalten",
+      tasks: [
+        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "2 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Morgen-Atmung",
+        "Bauch-Smash mit gro\xDFem Ball",
+        "BWS-Smash mit Doppelball"
+      ],
+      extras: []
+    },
+    {
+      day: 3,
+      week: 1,
+      test: "couch",
+      testLabel: "Couchtest links und rechts",
+      tasks: [
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
+        "3 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Couch Stretch",
+        "Quadrizeps-Smash"
+      ],
+      extras: [
+        "H\xFCftstreckung isometrisch im Knien, im Stehen oder am Sofa"
+      ]
+    },
+    {
+      day: 4,
+      week: 1,
+      test: "steps3d",
+      testLabel: "Schritte z\xE4hlen (Schnitt 3 Tage)",
+      tasks: [
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband.",
+        "Gehe eine Weile barfu\xDF (sicherer Untergrund).",
+        "4 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Beinbeuger-Lockout mit Band",
+        "Couch Stretch",
+        "Erh\xF6hte Taube"
+      ],
+      extras: [
+        "Rucking"
+      ]
+    },
+    {
+      day: 5,
+      week: 1,
+      test: "shoulder",
+      testLabel: "Arme heben in Bauchlage + Schulterrotation (Gef\xFChl)",
+      tasks: [
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband.",
+        "Atme beim Gehen eine Weile nur durch die Nase.",
+        "5 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Wandst\xFCtz",
+        "Oberer R\xFCcken: Ball und Arm \xFCber Kopf",
+        "Hintere Schulter: Smash und Drehen"
+      ],
+      extras: [
+        "Wurm-Liegest\xFCtz \xFCben"
+      ]
+    },
+    {
+      day: 6,
+      week: 1,
+      test: "nutrition",
+      testLabel: "800 g Obst und Gem\xFCse + Protein z\xE4hlen",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
+        "6 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Beinbeuger-Smash im Sitzen",
+        "Quadrizeps-Smash"
+      ],
+      extras: [
+        "Barfu\xDF gehen oder Rucking"
+      ]
+    },
+    {
+      day: 7,
+      week: 1,
+      test: "squatLevel",
+      testLabel: "Kniebeugetest",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband \u2013 am besten mit drei kurzen Spazierg\xE4ngen nach dem Essen.",
+        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
+        "7 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Tiefe Hocke halten"
+      ],
+      extras: [
+        "Tabata-Kniebeugen (nur gesund und aufgew\xE4rmt)"
+      ]
+    },
+    {
+      day: 8,
+      week: 2,
+      test: "balance",
+      testLabel: "Einbeinstand Augen zu + Socke und Schuh",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband.",
+        "\xDCbe die Y-Balance.",
+        "8 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Waden-S\xE4ge mit dem Schienbein",
+        "Wadendehnung \xFCberkreuzt",
+        "F\xFC\xDFe l\xF6sen mit den H\xE4nden"
+      ],
+      extras: [
+        "Seilspringen oder Wippen auf den Ballen"
+      ]
+    },
+    {
+      day: 9,
+      week: 2,
+      test: "sittingHours",
+      testLabel: "Sitzstunden",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Arbeite insgesamt 30 Minuten im Stehen oder bewegt im Sitzen.",
+        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
+        "9 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Hintere Schulter: Smash und Drehen",
+        "BWS-Smash mit Doppelball"
+      ],
+      extras: [
+        "Rucking",
+        "Wurm-Liegest\xFCtz \xFCben"
+      ]
+    },
+    {
+      day: 10,
+      week: 2,
+      test: "sleep3n",
+      testLabel: "Schlafstunden (Schnitt 3 N\xE4chte)",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 40 Minuten im Stehen oder bewegt im Sitzen.",
+        "10 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Wandst\xFCtz",
+        "Bauch-Smash mit gro\xDFem Ball"
+      ],
+      extras: []
+    },
+    {
+      day: 11,
+      week: 2,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband \u2013 am besten mit drei kurzen Spazierg\xE4ngen nach dem Essen.",
+        "\xDCbe die Y-Balance.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 50 Minuten im Stehen oder bewegt im Sitzen.",
+        "11 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Beinbeuger-Smash im Sitzen",
+        "Beinbeuger-Lockout mit Band"
+      ],
+      extras: []
+    },
+    {
+      day: 12,
+      week: 2,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
+        "Ziehe Socken und Schuhe auf einem Bein an.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h im Stehen oder bewegt im Sitzen.",
+        "12 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)",
+        "Quadrizeps-Smash"
+      ],
+      extras: []
+    },
+    {
+      day: 13,
+      week: 2,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h 10 min im Stehen oder bewegt im Sitzen.",
+        "13 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Couch Stretch",
+        "Tiefe Hocke halten",
+        "Erh\xF6hte Taube"
+      ],
+      extras: []
+    },
+    {
+      day: 14,
+      week: 2,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
+        "\xDCbe die Y-Balance.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h 20 min im Stehen oder bewegt im Sitzen.",
+        "14 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Waden-S\xE4ge mit dem Schienbein",
+        "F\xFC\xDFe l\xF6sen mit den H\xE4nden",
+        "Wadendehnung \xFCberkreuzt"
+      ],
+      extras: [
+        "Tabata-Kniebeugen (nur gesund und aufgew\xE4rmt)"
+      ]
+    },
+    {
+      day: 15,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband.",
+        "Gehe eine Weile barfu\xDF (sicherer Untergrund).",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h 30 min im Stehen oder bewegt im Sitzen.",
+        "15 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Oberer R\xFCcken: Ball und Arm \xFCber Kopf",
+        "Wandst\xFCtz"
+      ],
+      extras: [
+        "Wurm-Liegest\xFCtz \xFCben"
+      ]
+    },
+    {
+      day: 16,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h 40 min im Stehen oder bewegt im Sitzen.",
+        "16 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)",
+        "H\xFCftstreckung isometrisch im Knien"
+      ],
+      extras: [
+        "Seilspringen oder Wippen auf den Ballen"
+      ]
+    },
+    {
+      day: 17,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband \u2013 am besten mit drei kurzen Spazierg\xE4ngen nach dem Essen.",
+        "\xDCbe die Y-Balance.",
+        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 1 h 50 min im Stehen oder bewegt im Sitzen.",
+        "17 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Bauch-Smash mit gro\xDFem Ball",
+        "Quadrizeps-Smash"
+      ],
+      extras: []
+    },
+    {
+      day: 18,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Ziehe Socken und Schuhe auf einem Bein an.",
+        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 2 h im Stehen oder bewegt im Sitzen.",
+        "18 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Couch Stretch",
+        "Waden-S\xE4ge mit dem Schienbein"
+      ],
+      extras: []
+    },
+    {
+      day: 19,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 2 h 10 min im Stehen oder bewegt im Sitzen.",
+        "19 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Beinbeuger-Smash im Sitzen",
+        "Beinbeuger-Lockout mit Band",
+        "Tiefe Hocke halten"
+      ],
+      extras: []
+    },
+    {
+      day: 20,
+      week: 3,
+      test: null,
+      testLabel: null,
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
+        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 2 h 20 min im Stehen oder bewegt im Sitzen.",
+        "20 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Hintere Schulter: Smash und Drehen",
+        "BWS-Smash mit Doppelball",
+        "Oberer R\xFCcken: Ball und Arm \xFCber Kopf"
+      ],
+      extras: [
+        "Wurm-Liegest\xFCtz \xFCben"
+      ]
+    },
+    {
+      day: 21,
+      week: 3,
+      test: "retest",
+      testLabel: "Nachtest: alle zehn Werte wiederholen (Vorher-nachher)",
+      tasks: [
+        "Iss 800 g Obst und Gem\xFCse.",
+        "Erreiche dein Proteinziel.",
+        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
+        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
+        "Atme beim Gehen eine Weile nur durch die Nase.",
+        "\xDCbe die Y-Balance.",
+        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
+        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
+        "Arbeite insgesamt 2 h 30 min im Stehen oder bewegt im Sitzen.",
+        "21 \xD7 Sit-Stand"
+      ],
+      mobilisations: [
+        "Couch Stretch",
+        "Tiefe Hocke halten"
+      ],
+      extras: [
+        "Rucking",
+        "Tabata-Kniebeugen (nur gesund und aufgew\xE4rmt)"
+      ]
+    }
+  ]
+};
+
+// src/domain/builtToMove.ts
+var builtToMove_exports = {};
+__export(builtToMove_exports, {
+  BTM_TESTS: () => BTM_TESTS,
+  BTM_TEST_METRIC_ROWS: () => BTM_TEST_METRIC_ROWS,
+  btmBand: () => btmBand,
+  btmDailyBest: () => btmDailyBest,
+  btmLine: () => btmLine,
+  btmState: () => btmState,
+  btmTestOfMetric: () => btmTestOfMetric,
+  worseOf: () => worseOf
+});
+var BTM_TEST_METRIC_ROWS = [
+  {
+    id: "00000000-0000-7000-8000-00000000004c",
+    name: "Atem anhalten",
+    unit: "s",
+    category: "fitness",
+    min_value: 0,
+    max_value: 180,
+    decimals: 0,
+    position: 50,
+    builtin: 1,
+    archived: 0,
+    description: "In Ruhe sitzend normal durch die Nase ein- und ausatmen, dann Nase zuhalten. Zeit bis zum ersten deutlichen Atemdrang in Sekunden. \xDCbungswert, kein Gesundheitswert."
+  },
+  {
+    id: "00000000-0000-7000-8000-00000000004d",
+    name: "Couchtest links",
+    unit: "Stufe",
+    category: "fitness",
+    min_value: 0,
+    max_value: 5,
+    decimals: 0,
+    position: 51,
+    builtin: 1,
+    archived: 0,
+    description: "Linkes Knie hinten an Wand oder Sofalehne, Ges\xE4\xDF fest, ruhig atmen. 0 = nicht m\xF6glich, 1 = Sofa, aufrecht, 2 = Sofa, vorderer Fu\xDF auf der Sitzfl\xE4che, 3 = Boden, Oberk\xF6rper vorgeneigt, H\xE4nde am Boden, 4 = Boden, vorderer Fu\xDF aufgestellt, 5 = Boden, Oberk\xF6rper aufrecht an der Wand."
+  },
+  {
+    id: "00000000-0000-7000-8000-00000000004e",
+    name: "Couchtest rechts",
+    unit: "Stufe",
+    category: "fitness",
+    min_value: 0,
+    max_value: 5,
+    decimals: 0,
+    position: 52,
+    builtin: 1,
+    archived: 0,
+    description: "Wie links, mit dem rechten Knie an der Wand. Seitenunterschiede sind h\xE4ufig und ein Hinweis, die steifere Seite \xF6fter zu mobilisieren."
+  },
+  {
+    id: "00000000-0000-7000-8000-00000000004f",
+    name: "Arme heben in Bauchlage",
+    unit: "cm",
+    category: "fitness",
+    min_value: 0,
+    max_value: 40,
+    decimals: 0,
+    position: 53,
+    builtin: 1,
+    archived: 0,
+    description: "Bauchlage, Stirn und Bauch am Boden, gestreckte Arme mit Stab nach vorne, Daumen oben. Stab so weit wie m\xF6glich anheben und f\xFCnf Atemz\xFCge halten. H\xF6he des Stabs \xFCber dem Boden in cm."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000050",
+    name: "Kniebeugetest",
+    unit: "Stufe",
+    category: "fitness",
+    min_value: 0,
+    max_value: 4,
+    decimals: 0,
+    position: 54,
+    builtin: 1,
+    archived: 0,
+    description: "Ohne Last so tief wie m\xF6glich in die Hocke und f\xFCnf Atemz\xFCge halten. 1 = so tief wie m\xF6glich, aber \xFCber Stuhlh\xF6he, 2 = bis Stuhlh\xF6he, 3 = tief mit ausgedrehten F\xFC\xDFen oder Fersen leicht oben, 4 = tief, F\xFC\xDFe gerade, Fersen am Boden."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000051",
+    name: "Einbeinstand Augen zu links",
+    unit: "Absetzer",
+    category: "fitness",
+    min_value: 0,
+    max_value: 20,
+    decimals: 0,
+    position: 55,
+    builtin: 1,
+    archived: 0,
+    description: "Barfu\xDF auf dem linken Bein, Augen geschlossen, 20 Sekunden. Gez\xE4hlt wird, wie oft der andere Fu\xDF den Boden ber\xFChrt. Sicherheit: neben Wand oder Tisch."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000052",
+    name: "Einbeinstand Augen zu rechts",
+    unit: "Absetzer",
+    category: "fitness",
+    min_value: 0,
+    max_value: 20,
+    decimals: 0,
+    position: 56,
+    builtin: 1,
+    archived: 0,
+    description: "Wie links, auf dem rechten Bein."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000053",
+    name: "Socke und Schuh links",
+    unit: "Absetzer",
+    category: "fitness",
+    min_value: 0,
+    max_value: 20,
+    decimals: 0,
+    position: 57,
+    builtin: 1,
+    archived: 0,
+    description: "Auf dem rechten Bein stehend Socke und Schuh vom Boden aufheben, am linken Fu\xDF anziehen und binden. Gez\xE4hlt wird, wie oft der linke Fu\xDF den Boden ber\xFChrt. Nur mit sicherem Stand und Halt in der N\xE4he."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000054",
+    name: "Socke und Schuh rechts",
+    unit: "Absetzer",
+    category: "fitness",
+    min_value: 0,
+    max_value: 20,
+    decimals: 0,
+    position: 58,
+    builtin: 1,
+    archived: 0,
+    description: "Wie links, auf dem linken Bein stehend den rechten Fu\xDF anziehen."
+  },
+  {
+    id: "00000000-0000-7000-8000-000000000055",
+    name: "Sitzstunden",
+    unit: "h",
+    category: "fitness",
+    min_value: 0,
+    max_value: 20,
+    decimals: 1,
+    position: 59,
+    builtin: 1,
+    archived: 0,
+    description: "Stunden im Sitzen von Aufstehen bis Schlafengehen (Stuhl, Sofa, Auto). Nicht gez\xE4hlt: Sitzen oder Hocken auf dem Boden und Training im Sitzen."
+  }
+];
+var BTM_TESTS = [
+  {
+    key: "breathHold",
+    label: "Atem anhalten",
+    unit: "s",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-00000000004c"],
+    better: "higher",
+    practice: true,
+    targetText: "\xDCbungswert \u2013 nur der eigene Verlauf z\xE4hlt",
+    note: "\xDCbungswert: Der Test ist kaum wissenschaftlich gepr\xFCft und h\xE4ngt stark von Tageszeit, Stress und Lungengr\xF6\xDFe ab. Keine Normtabelle, nur der eigene Verlauf. Nicht bei Herz- oder Lungenerkrankung, in der Schwangerschaft oder mit Schwindel \xFCben.",
+    bands: [
+      [0, 10, "low", "unter 10 s"],
+      [10, 20, "below", "10\u201320 s"],
+      [20, 30, "average", "20\u201330 s"],
+      [30, 999, "good", "30 s und mehr"]
+    ],
+    vital: 2
+  },
+  {
+    key: "couch",
+    label: "Couchtest",
+    unit: "Stufe",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-00000000004d", "00000000-0000-7000-8000-00000000004e"],
+    better: "higher",
+    practice: false,
+    targetText: "Ziel Stufe 5 je Seite",
+    note: "Schlechtere Seite z\xE4hlt. Stufe 5 = volle H\xFCftstreckung mit aktivem Ges\xE4\xDF.",
+    bands: [
+      [0, 2, "low", "Sofa-Stufen"],
+      [3, 3, "below", "Boden, vorgeneigt"],
+      [4, 4, "average", "Boden, Fu\xDF aufgestellt"],
+      [5, 5, "good", "Boden, aufrecht"]
+    ],
+    vital: 3
+  },
+  {
+    key: "proneArmLift",
+    label: "Arme heben in Bauchlage",
+    unit: "cm",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-00000000004f"],
+    better: "higher",
+    practice: false,
+    targetText: "Ziel \xFCber 5 cm",
+    note: "Mehr als 5 cm mit gestreckten Armen und ruhigem Atmen gilt als freie Schulterbeugung.",
+    bands: [
+      [0, 0.9, "low", "Arme gehen nicht hoch"],
+      [1, 1.9, "below", "kurz und ohne Atmen"],
+      [2, 5, "average", "2\u20135 cm"],
+      [5.1, 99, "good", "\xFCber 5 cm"]
+    ],
+    vital: 5
+  },
+  {
+    key: "squatLevel",
+    label: "Kniebeugetest",
+    unit: "Stufe",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-000000000050"],
+    better: "higher",
+    practice: false,
+    targetText: "Ziel Stufe 4",
+    note: "Stufe 3 (F\xFC\xDFe ausgedreht) ist ein guter Zwischenschritt.",
+    bands: [
+      [0, 1, "low", "\xFCber Stuhlh\xF6he"],
+      [2, 2, "below", "Stuhlh\xF6he"],
+      [3, 3, "average", "tief mit Ausweichen"],
+      [4, 4, "good", "tief, F\xFC\xDFe gerade"]
+    ],
+    vital: 7
+  },
+  {
+    key: "solec",
+    label: "Einbeinstand Augen zu",
+    unit: "Absetzer",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-000000000051", "00000000-0000-7000-8000-000000000052"],
+    better: "lower",
+    practice: false,
+    targetText: "Ziel: kein Absetzen je Seite",
+    note: "Mit Augen zu fallen die Augen als Halt weg; Werte steigen mit dem Alter. Schlechtere Seite z\xE4hlt.",
+    bands: [
+      [0, 0, "good", "kein Absetzen"],
+      [1, 2, "average", "1\u20132\xD7"],
+      [3, 99, "low", "3\xD7 und mehr"]
+    ],
+    vital: 8
+  },
+  {
+    key: "sockShoe",
+    label: "Socke und Schuh",
+    unit: "Absetzer",
+    decimals: 0,
+    metrics: ["00000000-0000-7000-8000-000000000053", "00000000-0000-7000-8000-000000000054"],
+    better: "lower",
+    practice: false,
+    targetText: "Ziel: kein Absetzen je Seite",
+    note: "Alltagstest aus dem Ausdauer-Coaching, nicht wissenschaftlich normiert; gut als \xDCbung.",
+    bands: [
+      [0, 0, "good", "kein Absetzen"],
+      [1, 2, "average", "1\u20132\xD7"],
+      [3, 99, "low", "3\xD7 und mehr"]
+    ],
+    vital: 8
+  },
+  {
+    key: "sittingHours",
+    label: "Sitzstunden",
+    unit: "h",
+    decimals: 1,
+    metrics: ["00000000-0000-7000-8000-000000000055"],
+    better: "lower",
+    practice: false,
+    targetText: "Ziel 6 h oder weniger am Tag",
+    note: "Studien zeigen ein steigendes Risiko vor allem ab etwa 8\u201310 Sitzstunden t\xE4glich, besonders bei wenig Bewegung; 60\u201375 Minuten m\xE4\xDFige Bewegung am Tag gleichen viel davon aus (Ekelund 2016).",
+    bands: [
+      [0, 6, "good", "6 h oder weniger"],
+      [6.1, 9, "average", "7\u20139 h"],
+      [9.1, 12, "below", "10\u201312 h"],
+      [12.1, 24, "low", "\xFCber 12 h"]
+    ],
+    vital: 9
+  }
+];
+function btmDailyBest(test, list4) {
+  const pick3 = test.better === "lower" ? Math.min : Math.max;
+  const byDate3 = /* @__PURE__ */ new Map();
+  for (const v of list4) {
+    const prev = byDate3.get(v.date);
+    byDate3.set(v.date, prev === void 0 ? v.value : pick3(prev, v.value));
+  }
+  return [...byDate3.entries()].sort(([a2], [b]) => a2.localeCompare(b)).map(([date, value3]) => ({ date, value: value3 }));
+}
+function btmBand(test, value3) {
+  for (const [from, to, level2, label] of test.bands) {
+    if (value3 >= from && value3 <= to) return { level: level2, label };
+  }
+  const near2 = [...test.bands].sort(
+    (a2, b) => Math.min(Math.abs(value3 - a2[0]), Math.abs(value3 - a2[1])) - Math.min(Math.abs(value3 - b[0]), Math.abs(value3 - b[1]))
+  )[0];
+  return { level: near2[2], label: near2[3] };
+}
+function worseOf(test, values) {
+  return test.better === "lower" ? Math.max(...values) : Math.min(...values);
+}
+function btmState(test, series2) {
+  const last = test.metrics.map((id6) => btmDailyBest(test, series2.get(id6) ?? []).at(-1) ?? null);
+  const present = last.filter((v) => v !== null);
+  if (!present.length) return null;
+  const value3 = worseOf(
+    test,
+    present.map((v) => v.value)
+  );
+  const date = present.map((v) => v.date).sort().at(-1);
+  const band2 = btmBand(test, value3);
+  return {
+    value: value3,
+    date,
+    sides: test.metrics.length === 2 ? { left: last[0]?.value ?? null, right: last[1]?.value ?? null } : null,
+    level: band2.level,
+    label: band2.label
+  };
+}
+function btmLine(test, series2) {
+  const byDate3 = /* @__PURE__ */ new Map();
+  for (const id6 of test.metrics)
+    for (const v of btmDailyBest(test, series2.get(id6) ?? []))
+      byDate3.set(v.date, [...byDate3.get(v.date) ?? [], v.value]);
+  return [...byDate3.entries()].sort(([a2], [b]) => a2.localeCompare(b)).map(([date, values]) => ({ date, value: worseOf(test, values) }));
+}
+function btmTestOfMetric(metricId) {
+  return BTM_TESTS.find((t) => t.metrics.includes(metricId)) ?? null;
+}
+
+// src/domain/challengeFill.ts
+var SITTING_HOURS_METRIC = "00000000-0000-7000-8000-000000000055";
+var SITTING_FILL_TIME = "21:00";
+var CHALLENGE_LENGTH = 21;
+var ms = (iso5) => Date.parse(`${iso5}T12:00:00Z`);
+function challengeRunning(s, today) {
+  if (!s || s.pausedAt || today < s.start) return false;
+  const day2 = Math.round((ms(today) - ms(s.start)) / 864e5) + 1;
+  return day2 <= CHALLENGE_LENGTH;
+}
+function withChallengeFillRules(rules, s, today) {
+  if (!challengeRunning(s, today)) return [...rules];
+  return rules.map(
+    (r2) => r2.metricId === SITTING_HOURS_METRIC && r2.rhythm === "off" ? { ...r2, rhythm: "daily", time: SITTING_FILL_TIME, preset: false } : r2
+  );
+}
+
+// src/domain/btmChallenge.ts
+var BTM_CHALLENGE = btm_challenge_default;
+var CHALLENGE_DAYS = BTM_CHALLENGE.days.length;
+var CHALLENGE_TODO_TITLE = "Built to Move";
+var MOBILISATION_ITEM = "Mindestens eine Mobilisation (10 Minuten reichen)";
+var ISO2 = /^\d{4}-\d{2}-\d{2}$/;
+var DAY_MS2 = 864e5;
+var ms2 = (iso5) => Date.parse(`${iso5}T12:00:00Z`);
+var iso = (t) => new Date(t).toISOString().slice(0, 10);
+function daysBetween3(a2, b) {
+  return Math.round((ms2(b) - ms2(a2)) / DAY_MS2);
+}
+function challengeDay(n3) {
+  return BTM_CHALLENGE.days.find((d) => d.day === n3) ?? null;
+}
+var TILE_LABEL = {
+  sitRise: "Sitz-Aufsteh",
+  breathHold: "Atem",
+  couch: "Couchtest",
+  steps3d: "Schritte",
+  shoulder: "Schulter",
+  nutrition: "Ern\xE4hrung",
+  squatLevel: "Kniebeuge",
+  balance: "Balance",
+  sittingHours: "Sitzstunden",
+  sleep3n: "Schlaf",
+  retest: "Nachtest"
+};
+function tileLabel(d) {
+  return d.test && TILE_LABEL[d.test] || "\xDCben";
+}
+var M = {
+  srt: "00000000-0000-7000-8000-000000000044",
+  breathHold: "00000000-0000-7000-8000-00000000004c",
+  couch: "00000000-0000-7000-8000-00000000004d",
+  shoulder: "00000000-0000-7000-8000-00000000004f",
+  squatLevel: "00000000-0000-7000-8000-000000000050",
+  balance: "00000000-0000-7000-8000-000000000051",
+  sittingHours: "00000000-0000-7000-8000-000000000055"
+};
+var entry = (metric, label = "Test eintragen") => ({
+  section: "body",
+  tab: "entry",
+  anchor: `body-${metric}`,
+  metric,
+  label
+});
+var TEST_TARGET = {
+  sitRise: entry(M.srt),
+  breathHold: entry(M.breathHold),
+  couch: entry(M.couch),
+  shoulder: entry(M.shoulder),
+  squatLevel: entry(M.squatLevel),
+  balance: entry(M.balance),
+  sittingHours: entry(M.sittingHours, "Sitzstunden eintragen"),
+  retest: entry(M.srt, "Werte eintragen"),
+  steps3d: { section: "training", tab: "neat", label: "Zu den Schritten" },
+  nutrition: { section: "nutrition", label: "Zur Ern\xE4hrung" },
+  sleep3n: { section: "sleep", label: "Zum Schlaf" }
+};
+var HELP = [
+  {
+    re: /auf dem Boden/,
+    link: {
+      section: "training",
+      tab: "neat",
+      anchor: "neat-act-new",
+      activity: "Bodensitzen, Positionen wechseln",
+      label: "Sitzzeit eintragen"
+    },
+    info: "Wechsle zwischen Schneidersitz, Langsitz, 90/90 und Knien \u2013 etwa beim Lesen, Fernsehen oder Telefonieren. Die Minuten z\xE4hlen zusammen; jede Position, die dich fordert, z\xE4hlt."
+  },
+  {
+    re: /Sit-Stand/,
+    info: "Arme nach vorne, langsam bis zur Stuhlkante absenken, kurz ber\xFChren und im gleichen Tempo wieder aufstehen \u2013 Gewicht \xFCber dem ganzen Fu\xDF. Die Zahl sind die Wiederholungen des Tages, gern \xFCber den Tag verteilt."
+  },
+  {
+    re: /Nase/,
+    info: "Mund locker geschlossen, ruhig durch die Nase ein- und ausatmen. Wird es beim Gehen zu anstrengend, nimm das Tempo heraus statt den Mund zu \xF6ffnen."
+  },
+  {
+    re: /Schritte-Zielband/,
+    info: "Dein Zielband steht unter Training \u2192 NEAT. Spazierg\xE4nge nach dem Essen senken zus\xE4tzlich den Blutzucker.",
+    link: { section: "training", tab: "neat", label: "Zu den Schritten" }
+  },
+  {
+    re: /barfuß/,
+    info: "Auf sicherem Untergrund (Rasen, Sand, Wohnung) ein paar Minuten ohne Schuhe gehen \u2013 das fordert F\xFC\xDFe und Gleichgewicht."
+  },
+  {
+    re: /800 g Obst und Gemüse/,
+    info: "Obst und Gem\xFCse z\xE4hlen frisch, tiefgek\xFChlt oder gegart, H\xFClsenfr\xFCchte auch. Grob: eine Handvoll sind etwa 80\u2013100 g.",
+    link: { section: "nutrition", label: "Zur Ern\xE4hrung" }
+  },
+  {
+    re: /Proteinziel/,
+    info: "Dein Tagesziel steht in der Ern\xE4hrung. Verteilt auf die Mahlzeiten (je 30\u201350 g) ist es am leichtesten.",
+    link: { section: "nutrition", label: "Zur Ern\xE4hrung" }
+  },
+  {
+    re: /Y-Balance/,
+    info: "Auf einem Bein stehen und mit dem anderen Fu\xDF nach vorne, seitlich hinten und hinten tippen \u2013 kontrolliert, ohne abzusetzen.",
+    exercise: "Y-Balance"
+  },
+  {
+    re: /Gleichgewicht/,
+    info: "Kleine Gelegenheiten nutzen: beim Z\xE4hneputzen, an der Kasse oder beim Kochen auf einem Bein stehen, Seite wechseln."
+  },
+  {
+    re: /Socken und Schuhe/,
+    info: "Auf einem Bein stehend Socke und Schuh anziehen, ohne dich abzust\xFCtzen oder hinzusetzen \u2013 beide Seiten."
+  },
+  {
+    re: /Schlafregeln/,
+    info: "Feste Zeiten, dunkel und k\xFChl, eine Stunde vor dem Schlafen kein Bildschirm.",
+    link: { section: "sleep", label: "Zum Schlaf" }
+  },
+  {
+    re: /im Stehen oder bewegt im Sitzen/,
+    info: "Stehpult, Telefonate im Stehen oder Gehen, aktives Sitzen auf Ball oder Hocker \u2013 die Minuten z\xE4hlen zusammen."
+  },
+  {
+    re: /Mobilisation/,
+    info: "Tippe unten auf eine Mobilisation \u2013 sie \xF6ffnet sich direkt mit Anleitung."
+  }
+];
+function itemHelp(d, text4) {
+  if (text4.startsWith("Test:") && d.test) {
+    return { info: null, link: TEST_TARGET[d.test] ?? null, exercise: null };
+  }
+  const h = HELP.find((x) => x.re.test(text4));
+  return { info: h?.info ?? null, link: h?.link ?? null, exercise: h?.exercise ?? null };
+}
+function parseTaskMinutes(text4) {
+  const h = /(\d+)\s*h\b/.exec(text4);
+  const m = /(\d+)\s*(?:min|Minuten)\b/.exec(text4);
+  if (!h && !m) return null;
+  return (h ? Number(h[1]) * 60 : 0) + (m ? Number(m[1]) : 0);
+}
+var SLEEP_RULE_TOLERANCE_MIN = 30;
+var clockMin = (t) => {
+  const m = /^(\d{1,2}):(\d{2})/.exec(t ?? "");
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+};
+var bedMin = (t) => {
+  const v = clockMin(t);
+  return v === null ? null : v < 12 * 60 ? v + 1440 : v;
+};
+function sleepRulesKept(sleep2, date, sleepGoalMin) {
+  const night = sleep2.find((s) => s.date === date);
+  if (!night) return false;
+  const from = iso(ms2(date) - 14 * DAY_MS2);
+  const prev = sleep2.filter((s) => s.date >= from && s.date < date);
+  const beds = prev.map((s) => bedMin(s.bedTime)).filter((v) => v !== null);
+  const wakes = prev.map((s) => clockMin(s.wakeTime)).filter((v) => v !== null);
+  const b = bedMin(night.bedTime);
+  const w = clockMin(night.wakeTime);
+  if (beds.length >= 3 && wakes.length >= 3 && b !== null && w !== null) {
+    const avg6 = (xs) => xs.reduce((a2, x) => a2 + x, 0) / xs.length;
+    return Math.abs(b - avg6(beds)) <= SLEEP_RULE_TOLERANCE_MIN && Math.abs(w - avg6(wakes)) <= SLEEP_RULE_TOLERANCE_MIN;
+  }
+  return sleepGoalMin !== null && sleepGoalMin > 0 && night.sleepMin >= sleepGoalMin;
+}
+var FLOOR_SIT_MIN = 30;
+var isFloorSitting = (label) => /boden\s*sitz|bodensitz|floor sitting/i.test(label);
+function autoDoneItems(d, ev) {
+  const out = [];
+  dayItems(d).forEach((text4, i) => {
+    if (text4.startsWith("Test:")) {
+      if (ev.testEntered && TEST_TARGET[d.test ?? ""]?.metric) out.push(i);
+    } else if (/auf dem Boden/.test(text4) && ev.floorSitMinutes >= FLOOR_SIT_MIN) out.push(i);
+    else if (text4 === MOBILISATION_ITEM && ev.mobility) out.push(i);
+    else if (/Schritte-Zielband/.test(text4) && !/Atme|bewusst/.test(text4) && ev.stepsReached)
+      out.push(i);
+    else if (/800 g Obst/.test(text4) && (ev.vegGrams ?? 0) >= 800) out.push(i);
+    else if (/Proteinziel/.test(text4) && ev.proteinReached) out.push(i);
+    else if (/Schlafregeln/.test(text4) && ev.sleepRegular) out.push(i);
+    else if (/im Stehen oder bewegt im Sitzen/.test(text4)) {
+      const need = parseTaskMinutes(text4);
+      if (need !== null && (ev.standingMinutes ?? 0) >= need) out.push(i);
+    }
+  });
+  return out;
+}
+function mergeAutoDone(s, day2, items) {
+  const have = new Set(s.done[String(day2)] ?? []);
+  const add = items.filter((i) => !have.has(i));
+  if (!add.length) return null;
+  return {
+    ...s,
+    done: { ...s.done, [String(day2)]: [...have, ...add].sort((a2, b) => a2 - b) }
+  };
+}
+function dayItems(d) {
+  const items = [];
+  if (d.testLabel) items.push(`Test: ${d.testLabel}`);
+  items.push(...d.tasks, MOBILISATION_ITEM);
+  return items;
+}
+function parseChallengeState(v) {
+  if (!v || typeof v !== "object") return null;
+  const o = v;
+  if (typeof o.start !== "string" || !ISO2.test(o.start)) return null;
+  const pausedAt = typeof o.pausedAt === "string" && ISO2.test(o.pausedAt) ? o.pausedAt : null;
+  const done = {};
+  if (o.done && typeof o.done === "object") {
+    for (const [k, list4] of Object.entries(o.done)) {
+      const d = challengeDay(Number(k));
+      if (!d || !Array.isArray(list4)) continue;
+      const max = dayItems(d).length;
+      const idx = [
+        ...new Set(list4.filter((x) => Number.isInteger(x) && x >= 0 && x < max))
+      ].sort((a2, b) => a2 - b);
+      if (idx.length) done[String(d.day)] = idx;
+    }
+  }
+  return { start: o.start, pausedAt, done };
+}
+function startChallenge(today) {
+  return { start: today, pausedAt: null, done: {} };
+}
+function setChallengeStart(s, start) {
+  return ISO2.test(start) ? { ...s, start } : s;
+}
+function currentDay(s, today) {
+  const ref2 = s.pausedAt ?? today;
+  return Math.max(1, daysBetween3(s.start, ref2) + 1);
+}
+function isFinished(s, today) {
+  return currentDay(s, today) > CHALLENGE_DAYS;
+}
+function pauseChallenge(s, today) {
+  return s.pausedAt ? s : { ...s, pausedAt: today };
+}
+function resumeChallenge(s, today) {
+  if (!s.pausedAt) return s;
+  const gap = Math.max(0, daysBetween3(s.pausedAt, today));
+  return { ...s, start: iso(ms2(s.start) + gap * DAY_MS2), pausedAt: null };
+}
+function toggleDayItem(s, day2, index) {
+  const d = challengeDay(day2);
+  if (!d || index < 0 || index >= dayItems(d).length) return s;
+  const cur = new Set(s.done[String(day2)] ?? []);
+  if (cur.has(index)) cur.delete(index);
+  else cur.add(index);
+  const done = { ...s.done };
+  if (cur.size) done[String(day2)] = [...cur].sort((a2, b) => a2 - b);
+  else delete done[String(day2)];
+  return { ...s, done };
+}
+function dayProgress(s, day2) {
+  const d = challengeDay(day2);
+  if (!d) return { done: 0, total: 0 };
+  return { done: (s.done[String(day2)] ?? []).length, total: dayItems(d).length };
+}
+function dayComplete(s, day2) {
+  const p = dayProgress(s, day2);
+  return p.total > 0 && p.done >= p.total;
+}
+function dateOfDay(s, day2) {
+  return iso(ms2(s.start) + (day2 - 1) * DAY_MS2);
+}
+function challengeTodo(s, date) {
+  if (!s || s.pausedAt) return null;
+  const day2 = daysBetween3(s.start, date) + 1;
+  const d = challengeDay(day2);
+  if (!d) return null;
+  const p = dayProgress(s, day2);
+  return {
+    day: day2,
+    title: `${CHALLENGE_TODO_TITLE} \u2013 Tag ${day2}`,
+    detail: `${d.testLabel ?? "\xDCben"} \xB7 ${p.done}/${p.total}`,
+    done: p.done >= p.total
+  };
+}
+function firstLast(line, start) {
+  const since = line.filter((v) => v.date >= start);
+  const before = since[0] ?? null;
+  const last = since.at(-1) ?? null;
+  return { before, after: last && before && last.date > before.date ? last : null };
+}
+function challengeBeforeAfter(start, series2, sitRise) {
+  const srt = [...sitRise].sort((a2, b) => a2.date.localeCompare(b.date));
+  const rows3 = [
+    {
+      key: "sitRise",
+      label: "Sitting-Rising-Test",
+      unit: "Punkte",
+      decimals: 1,
+      better: "higher",
+      ...firstLast(srt, start)
+    }
+  ];
+  for (const t of BTM_TESTS)
+    rows3.push({
+      key: t.key,
+      label: t.label,
+      unit: t.unit,
+      decimals: t.decimals,
+      better: t.better,
+      ...firstLast(btmLine(t, series2), start)
+    });
+  return rows3;
+}
+function changeWord(r2) {
+  if (!r2.before || !r2.after) return null;
+  const d = r2.after.value - r2.before.value;
+  if (Math.abs(d) < 1e-9) return "gleich";
+  return d > 0 === (r2.better === "higher") ? "besser" : "schlechter";
+}
+
+// src/domain/happyLife.ts
+var happyLife_exports = {};
+__export(happyLife_exports, {
+  HAPPY_DAYS: () => HAPPY_DAYS,
+  HAPPY_ID: () => HAPPY_ID,
+  HAPPY_LIFE: () => HAPPY_LIFE,
+  HAPPY_TODO_TITLE: () => HAPPY_TODO_TITLE,
+  MOOD_LABELS: () => MOOD_LABELS,
+  NOTE_MAX: () => NOTE_MAX,
+  SAFETY_TEXT: () => SAFETY_TEXT,
+  WHO5: () => WHO5,
+  dayEntry: () => dayEntry,
+  emptyHappyDay: () => emptyHappyDay,
+  happyCurrentDay: () => happyCurrentDay,
+  happyDateOfDay: () => happyDateOfDay,
+  happyDay: () => happyDay,
+  happyDayAnswered: () => happyDayAnswered,
+  happyFinished: () => happyFinished,
+  happyKpis: () => happyKpis,
+  happyReview: () => happyReview,
+  happyStatus: () => happyStatus,
+  happyTodo: () => happyTodo,
+  happyWeek: () => happyWeek,
+  moodSeries: () => moodSeries,
+  parseHappyState: () => parseHappyState,
+  pauseHappy: () => pauseHappy,
+  resumeHappy: () => resumeHappy,
+  setHappyStart: () => setHappyStart,
+  startHappy: () => startHappy,
+  updateHappyDay: () => updateHappyDay,
+  who5Hint: () => who5Hint,
+  who5Percent: () => who5Percent,
+  who5Results: () => who5Results
+});
+
+// src/data/happy-life-50.json
+var happy_life_50_default = {
+  id: "happy-life-50",
+  title: "50 Tage Happy Life",
+  subtitle: "Jeden Tag eine Frage, ein Gedanke, eine \xDCbung, eine Abendfrage",
+  area: "Body & Longevity \u2192 Erfassen \u2192 Protocols",
+  durationDays: 50,
+  source: "Charles P\xE9pin: Wie also gl\xFCcklich sein? Carl Hanser Verlag, M\xFCnchen 2026. Fragen = Kapitel\xFCberschriften; Gedanken und \xDCbungen in eigenen Worten.",
+  weeks: [
+    {
+      week: 1,
+      title: "Kraft und Vertrauen",
+      subtitle: "Woher Kraft kommt und wie Vertrauen im Tun w\xE4chst.",
+      days: [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      week: 2,
+      title: "K\xF6rper und Sinne",
+      subtitle: "Gl\xFCck, das man sp\xFCrt, bevor man es denkt.",
+      days: [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      week: 3,
+      title: "Vergangenheit und Gewohnheit",
+      subtitle: "Wie wir mit Erinnerungen, Mustern und Routinen umgehen.",
+      days: [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      week: 4,
+      title: "Scheitern und Unvollkommenheit",
+      subtitle: "Fehler, Niederlagen und der Mut zum Unfertigen.",
+      days: [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      week: 5,
+      title: "Beziehungen",
+      subtitle: "Wir sind Beziehungswesen \u2013 und das ist gut so.",
+      days: [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      week: 6,
+      title: "Schwierige Gef\xFChle",
+      subtitle: "Zorn, Emp\xF6rung, Hass, Rache: was sie zeigen und was wir daraus machen.",
+      days: [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      week: 7,
+      title: "Freiheit und Sinn",
+      subtitle: "Wann wir frei sind und wie das Leben Sinn bekommt.",
+      days: [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    }
+  ],
+  finalDay: 50,
+  perDay: {
+    exerciseCheck: true,
+    eveningNote: {
+      optional: true,
+      maxLength: 1e3
+    },
+    mood: {
+      scale: [
+        1,
+        5
+      ],
+      labels: [
+        "sehr schlecht",
+        "schlecht",
+        "mittel",
+        "gut",
+        "sehr gut"
+      ]
+    },
+    favorite: true
+  },
+  who5: {
+    days: [
+      1,
+      25,
+      50
+    ],
+    stem: "In den letzten zwei Wochen \u2026",
+    items: [
+      "\u2026 war ich froh und guter Laune.",
+      "\u2026 habe ich mich ruhig und entspannt gef\xFChlt.",
+      "\u2026 habe ich mich energisch und aktiv gef\xFChlt.",
+      "\u2026 habe ich mich beim Aufwachen frisch und ausgeruht gef\xFChlt.",
+      "\u2026 war mein Alltag voller Dinge, die mich interessieren."
+    ],
+    answers: [
+      [
+        "Die ganze Zeit",
+        5
+      ],
+      [
+        "Meistens",
+        4
+      ],
+      [
+        "Etwas mehr als die H\xE4lfte der Zeit",
+        3
+      ],
+      [
+        "Etwas weniger als die H\xE4lfte der Zeit",
+        2
+      ],
+      [
+        "Ab und zu",
+        1
+      ],
+      [
+        "Zu keinem Zeitpunkt",
+        0
+      ]
+    ],
+    score: "Summe 0\u201325 \xD7 4 = 0\u2013100 %",
+    hints: [
+      {
+        maxPercent: 28,
+        text: "Dein Wert ist sehr niedrig. Bitte sprich mit deiner \xC4rztin oder deinem Arzt. Hilfe sofort: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
+      },
+      {
+        maxPercent: 50,
+        text: "Dein Wohlbefinden ist eher niedrig. Wenn das l\xE4nger als zwei Wochen anh\xE4lt, lass es \xE4rztlich abkl\xE4ren."
+      }
+    ],
+    reference: "Topp CW et al. Psychother Psychosom 2015;84(3):167\u2013176"
+  },
+  reminder: {
+    checklist: true,
+    text: "Happy Life \u2013 Tag {day}: {question}",
+    link: "protocols/happy-life-50/day/{day}",
+    missedDays: "Protokoll l\xE4uft nach Kalender; verpasste Tage nachholen oder \xFCberspringen"
+  },
+  view: {
+    chosen: "A1 (Zeilen)",
+    layout: [
+      "Kopfleiste: Titel, Woche N \xB7 Thema, Schaltfl\xE4chen Pausieren/Beenden",
+      "KPI-Leiste: Tag N/50 \xB7 Erledigt \xB7 Serie \xB7 Stimmung \xD8",
+      "Erinnerungszeile (wie in der Checkliste)",
+      "links: Tageskarte mit Zeilen \u2460 Gedanke \u2461 \xDCbung (Abhaken) \u2462 Abendfrage (Notiz) + Stimmung 1\u20135 + Stern",
+      "rechts (270 px): Kalender 50 Tage, 7 Zeilen \xE0 7 + Tag 50, Farbe nach Status (erledigt/heute/verpasst/offen)",
+      "darunter: Stimmungskurve (alle Tage) und WHO-5 (Tag 1/25/50)"
+    ],
+    mockup: "ansicht-a-strukturiert.html (Variante A1)"
+  },
+  safety: "Kein Therapieersatz. Hinweis am Start und auf Tag 17, 39, 41, 48, 50.",
+  magazines: [
+    "happy-life-50-tage",
+    "vertrauen-und-mut",
+    "glueck-im-koerper",
+    "gut-scheitern",
+    "mit-anderen-und-gefuehlen"
+  ],
+  days: [
+    {
+      day: 1,
+      week: 1,
+      bookChapter: 1,
+      question: "Woher nehmen wir unsere Kraft?",
+      thought: "Kraft kommt nicht nur aus uns selbst. Sie kommt auch aus der Welt und von anderen Menschen \u2013 gerade wenn wir schwach sind, \xF6ffnen wir uns daf\xFCr.",
+      exercise: "Schreib drei Quellen auf, aus denen du in schweren Zeiten Kraft gesch\xF6pft hast: ein Mensch, ein Ort, eine T\xE4tigkeit. Nutze heute eine davon bewusst.",
+      eveningQuestion: "Was hat mir heute Kraft gegeben, das nicht aus mir selbst kam?",
+      who5: true,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 2,
+      week: 1,
+      bookChapter: 9,
+      question: "Wie k\xF6nnen wir uns selbst vertrauen?",
+      thought: "Selbstvertrauen ist kein Vertrauen in ein fertiges Ich, sondern Vertrauen in das, was zwischen mir und der Welt passiert, wenn ich handle.",
+      exercise: "Tu heute eine Sache, die du schon l\xE4nger aufschiebst \u2013 klein genug, dass sie heute fertig wird.",
+      eveningQuestion: "Wobei habe ich heute gemerkt, dass ich mehr kann, als ich dachte?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 3,
+      week: 1,
+      bookChapter: 10,
+      question: "Was ist der Unterschied zwischen Selbstwertgef\xFChl und Selbstvertrauen?",
+      thought: "Selbstwert ist die Meinung \xFCber sich selbst, Selbstvertrauen die Kraft, trotz Unsicherheit loszulegen. Wer handelt, bekommt den Selbstwert oft als Zugabe.",
+      exercise: "Notiere eine Sache, die du dir zutraust, obwohl du dich darin nicht f\xFCr \u201Egut\u201C h\xE4ltst \u2013 und mach den ersten Schritt.",
+      eveningQuestion: "Habe ich heute gehandelt oder nur \xFCber mich geurteilt?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 4,
+      week: 1,
+      bookChapter: 45,
+      question: "Was bedeutet es, mutig zu sein?",
+      thought: "Mut ist keine Eigenschaft, mit der man geboren wird. Er zeigt sich in einer Situation \u2013 und vor allem darin, einem Anfang treu zu bleiben.",
+      exercise: "W\xE4hle einen kleinen mutigen Schritt: ein ehrliches Wort, eine Frage, ein Nein. Geh ihn heute.",
+      eveningQuestion: "Wo war ich heute mutig \u2013 auch nur ein bisschen?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 5,
+      week: 1,
+      bookChapter: 26,
+      question: "M\xFCssen wir nur wollen, um zu k\xF6nnen?",
+      thought: "Der Wille ist stark und w\xE4chst am Widerstand. Aber wer nur auf Willen setzt, verpasst, was das Leben schenkt, wenn wir loslassen.",
+      exercise: "Such dir eine Sache, bei der du heute nicht dr\xFCckst, sondern geschehen l\xE4sst \u2013 ein Gespr\xE4ch, eine Pause, eine Idee.",
+      eveningQuestion: "Was ist heute leichter geworden, als ich aufgeh\xF6rt habe zu dr\xE4ngen?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 6,
+      week: 1,
+      bookChapter: 25,
+      question: "Ist es klug, Risiken einzugehen?",
+      thought: "Klugheit senkt Risiken, aber sie kann sie nicht abschaffen. Gro\xDFe Entscheidungen verlangen, das Restrisiko bewusst anzunehmen.",
+      exercise: "Denk an eine Entscheidung, die du vor dir herschiebst. Schreib auf: Was ist das schlimmste realistische Ergebnis \u2013 und k\xF6nnte ich damit leben?",
+      eveningQuestion: "Welches Risiko lohnt sich f\xFCr mich \u2013 und welches nicht?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 7,
+      week: 1,
+      bookChapter: 16,
+      question: "Wie werden wir entscheidungsf\xE4hig?",
+      thought: "W\xE4hlen hei\xDFt: erst wissen, dann handeln. Entscheiden hei\xDFt: handeln, ohne alles zu wissen \u2013 manchmal, um es erst dadurch zu erfahren.",
+      exercise: "Triff heute eine kleine offene Entscheidung, ohne weitere Informationen zu sammeln. Setz dir daf\xFCr 10 Minuten.",
+      eveningQuestion: "Wie hat es sich angef\xFChlt, zu entscheiden, ohne sicher zu sein?",
+      who5: false,
+      magazine: "vertrauen-und-mut"
+    },
+    {
+      day: 8,
+      week: 2,
+      bookChapter: 6,
+      question: "Warum macht uns Radfahren gl\xFCcklich?",
+      thought: "Gl\xFCck ist oft ein K\xF6rpergef\xFChl: sich lebendig sp\xFCren, Wind und Kraft der eigenen Beine, ein Teil der Welt sein.",
+      exercise: "Leg heute einen Weg aus eigener Kraft zur\xFCck \u2013 Rad, zu Fu\xDF, Treppe \u2013 und achte dabei bewusst auf Luft, Himmel und Atem.",
+      eveningQuestion: "In welchem Moment habe ich mich heute im K\xF6rper lebendig gef\xFChlt?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 9,
+      week: 2,
+      bookChapter: 19,
+      question: "Warum tanzen wir so gern?",
+      thought: "Beim Tanzen sp\xFCren wir die Kraft des Lebens in den Muskeln, der Kopf wird still, und oft sind wir dabei mit anderen verbunden.",
+      exercise: "Tanz heute zu einem Lied, das du liebst \u2013 allein in der K\xFCche z\xE4hlt.",
+      eveningQuestion: "Was hat sich in mir ver\xE4ndert, als ich mich zur Musik bewegt habe?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 10,
+      week: 2,
+      bookChapter: 39,
+      question: "Warum r\xFChrt uns Musik so sehr?",
+      thought: "Wenn uns etwas sch\xF6n ber\xFChrt, vertrauen wir endlich unserem eigenen Empfinden. Musik \xF6ffnet diese T\xFCr ohne Vorwissen.",
+      exercise: "H\xF6r heute ein Musikst\xFCck ganz \u2013 ohne nebenher etwas zu tun, Augen geschlossen.",
+      eveningQuestion: "Welches Gef\xFChl hat die Musik in mir geweckt?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 11,
+      week: 2,
+      bookChapter: 29,
+      question: "Ist Empfindsamkeit eine Schw\xE4che?",
+      thought: "Empfindsamkeit ist keine Schw\xE4che des Verstandes. Oft ist sie selbst eine Form des Verstehens.",
+      exercise: "Nimm dir drei Minuten f\xFCr etwas Sch\xF6nes in deiner N\xE4he \u2013 ein Baum, ein Bild, ein Gesicht \u2013 und beschreib es dir innerlich genau.",
+      eveningQuestion: "Wo hat mein Gef\xFChl heute etwas erkannt, bevor mein Kopf es verstand?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 12,
+      week: 2,
+      bookChapter: 20,
+      question: "Warum tut uns Bewunderung so gut?",
+      thought: "Wer wirklich bewundert, vergleicht sich nicht mehr. Er vergisst sich kurz \u2013 und kommt dann mit Lust auf die eigene Einzigartigkeit zur\xFCck.",
+      exercise: "Sag oder schreib heute einem Menschen, was du an ihm bewunderst.",
+      eveningQuestion: "Wen habe ich heute bewundert \u2013 und was weckt das in mir?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 13,
+      week: 2,
+      bookChapter: 42,
+      question: "Was ist eine mystische Erfahrung?",
+      thought: "Manchmal sp\xFCren wir, dass es etwas Gr\xF6\xDFeres gibt, das uns umgibt und durchdringt. Dann wird das Ich leicht \u2013 ohne Worte, ohne Vermittler.",
+      exercise: "Such heute zehn Minuten Stille: Himmel, Wasser, Wald oder ein ruhiger Raum. Kein Handy.",
+      eveningQuestion: "Gab es heute einen Moment, in dem ich mich als Teil von etwas Gr\xF6\xDFerem gef\xFChlt habe?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 14,
+      week: 2,
+      bookChapter: 40,
+      question: "M\xFCssen wir uns nur ein wenig anstrengen, um gl\xFCcklich zu sein?",
+      thought: "Gl\xFCck l\xE4sst sich nicht erzwingen, schon gar nicht mit einem aufgesetzten L\xE4cheln. Oft kommt es, wenn wir die Augen f\xFCr die Welt \xF6ffnen und es nicht suchen.",
+      exercise: "Heute kein Ziel f\xFCrs Gl\xFCcklichsein. Schau stattdessen dreimal bewusst hin: Licht, spielende Kinder, ein freundliches Gesicht.",
+      eveningQuestion: "Was hat mich heute ganz ohne Anstrengung froh gemacht?",
+      who5: false,
+      magazine: "glueck-im-koerper"
+    },
+    {
+      day: 15,
+      week: 3,
+      bookChapter: 3,
+      question: "M\xFCssen wir vergessen, um gl\xFCcklich zu sein?",
+      thought: "Erinnern kann gl\xFCcklicher machen als Vergessen: an Fehler, um zu lernen, an Erfolge, um sie zu feiern, an Gl\xFCcksmomente, um sich daran zu w\xE4rmen.",
+      exercise: "Schreib einen gl\xFCcklichen Moment aus deinem Leben so genau auf, dass du ihn wieder sp\xFCrst.",
+      eveningQuestion: "Welche Erinnerung m\xF6chte ich \xF6fter besuchen?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 16,
+      week: 3,
+      bookChapter: 14,
+      question: "Ist unsere Vergangenheit wirklich \xBBvergangen\xAB?",
+      thought: "Die Vergangenheit lebt in Erinnerungen, Gewohnheiten und Reaktionen weiter. Unser Gl\xFCck h\xE4ngt an einer guten Beziehung zu ihr.",
+      exercise: "Nimm eine Gewohnheit, die du von fr\xFCher mitbringst. Frag dich: Hilft sie mir heute noch?",
+      eveningQuestion: "Was aus meiner Vergangenheit tr\xE4gt mich \u2013 und was h\xE4lt mich fest?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 17,
+      week: 3,
+      bookChapter: 34,
+      question: "K\xF6nnen wir als Erwachsene die Verletzungen der Kindheit heilen?",
+      thought: "Meist ja. Das Kind von damals lebt im Erwachsenen weiter \u2013 das ist schmerzhaft, aber auch eine Chance: Wir k\xF6nnen ihm heute geben, was fehlte.",
+      exercise: "Schreib deinem j\xFCngeren Ich ein paar freundliche S\xE4tze. Was h\xE4tte es damals h\xF6ren sollen?",
+      eveningQuestion: "Wie kann ich heute gut zu dem Kind sein, das ich war?",
+      who5: false,
+      magazine: "gut-scheitern",
+      sensitive: true,
+      sensitiveTopic: "Kindheit",
+      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
+    },
+    {
+      day: 18,
+      week: 3,
+      bookChapter: 5,
+      question: "Warum wiederholen wir die gleichen Fehler?",
+      thought: "Wir kehren oft zum Bekannten zur\xFCck, selbst wenn es uns schadet. Erst wer die Wiederholung erkennt, kann aus ihr aussteigen.",
+      exercise: "Notiere ein Muster, das sich in deinem Leben wiederholt. Nur bemerken, noch nichts \xE4ndern.",
+      eveningQuestion: "Wo habe ich heute ein altes Muster wiedererkannt?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 19,
+      week: 3,
+      bookChapter: 4,
+      question: "M\xFCssen wir Angst vor Routine haben?",
+      thought: "Routine ist nicht nur Langeweile. Wie im Training kann Wiederholung Sicherheit geben \u2013 und den Boden f\xFCr etwas Neues bereiten.",
+      exercise: "Mach eine Alltagsroutine heute ganz bewusst, als w\xE4re es Training: Kaffee kochen, Weg zur Arbeit, Z\xE4hneputzen.",
+      eveningQuestion: "Welche Routine tut mir gut \u2013 und welche ist nur noch Trott?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 20,
+      week: 3,
+      bookChapter: 24,
+      question: "Sollten wir manchmal das bew\xE4hrte Rezept \xE4ndern?",
+      thought: "Das Leben erfindet sich st\xE4ndig neu. Wer nur wiederholt, was einmal funktioniert hat, bleibt stehen. Weisheit hei\xDFt, sich anzupassen.",
+      exercise: "\xC4ndere heute bewusst eine Kleinigkeit an einem bew\xE4hrten Ablauf \u2013 anderer Weg, andere Reihenfolge, neues Rezept.",
+      eveningQuestion: "Was hat die kleine Ver\xE4nderung heute in mir ausgel\xF6st?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 21,
+      week: 3,
+      bookChapter: 33,
+      question: "Wozu sind gute Vors\xE4tze gut?",
+      thought: "Vors\xE4tze richten uns auf die Zukunft aus. Auch wenn wir sie nicht immer halten, setzen sie etwas in Bewegung.",
+      exercise: "Formuliere einen Vorsatz f\xFCr die n\xE4chsten 30 Tage \u2013 so konkret, dass du heute schon damit anfangen kannst.",
+      eveningQuestion: "Was ist der kleinste Schritt, mit dem mein Vorsatz morgen weitergeht?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 22,
+      week: 4,
+      bookChapter: 13,
+      question: "Kann Scheitern ein Gewinn sein?",
+      thought: "Nicht jedes Scheitern ist ein Gewinn. Es wird eher einer, wenn wir es nicht leugnen, uns nicht damit gleichsetzen, nichts \xFCberst\xFCrzen, offen bleiben und nicht schwarz-wei\xDF denken.",
+      exercise: "Denk an ein Scheitern. Pr\xFCf die f\xFCnf Punkte: Habe ich es anerkannt? Bin ich nicht nur das Scheitern? Was hat es mich gelehrt?",
+      eveningQuestion: "Was nehme ich aus einem Misserfolg mit, ohne ihn sch\xF6nzureden?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 23,
+      week: 4,
+      bookChapter: 47,
+      question: "Was ist eine Niederlage?",
+      thought: "Die Welt besteht nicht nur aus Sieg und Niederlage. Wer fair verliert und daraus lernt, gewinnt etwas; wer in Entweder-oder denkt, verliert schon im Kopf.",
+      exercise: "Such heute eine Situation, die du als \u201Everloren\u201C abgelegt hast, und finde darin etwas, das gelungen ist.",
+      eveningQuestion: "Wo habe ich heute einer Schwarz-Wei\xDF-Sicht widerstanden?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 24,
+      week: 4,
+      bookChapter: 21,
+      question: "Ist Perfektionismus eine Tugend oder ein Laster?",
+      thought: "Wer erst gl\xFCcklich sein will, wenn alles perfekt ist, wartet lange. Hinter Perfektionismus steckt oft die Angst, sonst nicht geliebt zu werden.",
+      exercise: "Mach heute eine Aufgabe bewusst nur \u201Egut genug\u201C und gib sie ab.",
+      eveningQuestion: "Was ist passiert, als ich etwas unperfekt gelassen habe?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 25,
+      week: 4,
+      bookChapter: 22,
+      question: "Was tun, wenn wir uns schlecht verhalten haben?",
+      thought: "Zuerst ehrlich einsehen, ohne Ausreden. Dann, wenn m\xF6glich, wiedergutmachen. So kann ein Fehler zum Wegweiser werden.",
+      exercise: "Gibt es etwas, wof\xFCr du dich entschuldigen m\xF6chtest? Tu es heute \u2013 oder schreib zumindest auf, was du sagen w\xFCrdest.",
+      eveningQuestion: "Wof\xFCr \xFCbernehme ich heute Verantwortung, ohne mich selbst niederzumachen?",
+      who5: true,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 26,
+      week: 4,
+      bookChapter: 31,
+      question: "Was hei\xDFt Nachdenken?",
+      thought: "Nachdenken ist nicht, die eigene Meinung zu wiederholen. Es ist ein stilles, vorsichtiges Vorantasten \u2013 und oft eine Freude, auch ohne fertige Antwort.",
+      exercise: "Nimm dir 15 Minuten f\xFCr eine Frage, die dich besch\xE4ftigt. Schreib Gedanken auf, ohne sie zu bewerten.",
+      eveningQuestion: "Welche Frage m\xF6chte ich offen halten, statt sie schnell zu beantworten?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 27,
+      week: 4,
+      bookChapter: 12,
+      question: "Sollten wir unsere Zunge im Zaum halten?",
+      thought: "Sprechen ist eine Form des Denkens: Erst in Worten wird ein Gedanke klar. Mut zum Wort und Zuh\xF6ren geh\xF6ren zusammen.",
+      exercise: "Sprich heute einen Gedanken aus, den du sonst f\xFCr dich behalten w\xFCrdest \u2013 und h\xF6r danach genauso lange zu.",
+      eveningQuestion: "Was ist mir klarer geworden, als ich es ausgesprochen habe?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 28,
+      week: 4,
+      bookChapter: 8,
+      question: "K\xF6nnen Ideen die Welt ver\xE4ndern?",
+      thought: "Ideen k\xF6nnen Leben ver\xE4ndern \u2013 auch das eigene. Daf\xFCr braucht es die Bereitschaft, zu zweifeln und Neues zuzulassen.",
+      exercise: "Lies, h\xF6r oder sieh heute etwas zu einem Thema, bei dem du anderer Meinung bist. Such darin einen guten Gedanken.",
+      eveningQuestion: "Welche Idee hat mich heute bewegt?",
+      who5: false,
+      magazine: "gut-scheitern"
+    },
+    {
+      day: 29,
+      week: 5,
+      bookChapter: 2,
+      question: "Ist Unabh\xE4ngigkeit wirklich m\xF6glich?",
+      thought: "V\xF6llige Unabh\xE4ngigkeit ist weder m\xF6glich noch w\xFCnschenswert. Menschlich ist, abh\xE4ngig zu sein und trotzdem selbst zu denken und zu entscheiden.",
+      exercise: "Schreib f\xFCnf Menschen auf, von denen du gut abh\xE4ngig bist. Danke heute einem davon.",
+      eveningQuestion: "Wo tut mir Abh\xE4ngigkeit gut \u2013 und wo m\xF6chte ich freier werden?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 30,
+      week: 5,
+      bookChapter: 23,
+      question: "Warum brauchen wir die Liebe anderer?",
+      thought: "Wir sind Beziehungswesen. Im Blick der anderen erfahren wir, dass wir existieren und wertvoll sind \u2013 und durch Liebe sehen wir die Welt mit neuen Augen.",
+      exercise: "Zeig heute einem Menschen deutlich, dass er dir wichtig ist \u2013 mit einem Satz, einer Geste, Zeit.",
+      eveningQuestion: "Wo habe ich mich heute gesehen gef\xFChlt \u2013 und wen habe ich gesehen?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 31,
+      week: 5,
+      bookChapter: 27,
+      question: "Warum sind Freunde so wichtig?",
+      thought: "Freunde machen uns besser, und sie lassen uns sein, wie wir sind. In ihrer Gegenwart werden wir einzigartig.",
+      exercise: "Melde dich heute bei einem Freund oder einer Freundin, von dem oder der du lange nichts geh\xF6rt hast.",
+      eveningQuestion: "Was bringt meine beste Freundschaft in mir zum Vorschein?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 32,
+      week: 5,
+      bookChapter: 28,
+      question: "Ist Eifersucht ein Liebesbeweis?",
+      thought: "Eifersucht zeigt eher Besitzdenken als Liebe. Liebe w\xE4chst, wenn der andere sein Geheimnis behalten darf.",
+      exercise: "Beobachte heute ohne Urteil, wo du dich mit anderen vergleichst oder besitzen willst.",
+      eveningQuestion: "Wie kann ich lieben, ohne festzuhalten?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 33,
+      week: 5,
+      bookChapter: 15,
+      question: "K\xF6nnen wir Menschen \xE4ndern?",
+      thought: "Menschen sind keine Knetmasse. \xC4ndern k\xF6nnen wir vor allem die Beziehung \u2013 unsere Art zu sprechen und zuzuh\xF6ren.",
+      exercise: "Denk an jemanden, den du gern \xE4ndern w\xFCrdest. \xC4ndere heute eine Kleinigkeit an deinem eigenen Verhalten ihm gegen\xFCber.",
+      eveningQuestion: "Was hat sich ver\xE4ndert, als ich bei mir angefangen habe?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 34,
+      week: 5,
+      bookChapter: 46,
+      question: "Wie weit sollten wir gehen, um anderen zu helfen?",
+      thought: "Hilfe kann zu weit gehen, wenn sie den anderen klein und abh\xE4ngig h\xE4lt. Gute Hilfe st\xE4rkt die Selbstst\xE4ndigkeit.",
+      exercise: "Frag dich bei einer Hilfe, die du gibst: St\xE4rkt sie den anderen \u2013 oder mich? Hilf heute einmal so, dass der andere w\xE4chst.",
+      eveningQuestion: "Habe ich heute geholfen oder ersetzt?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 35,
+      week: 5,
+      bookChapter: 32,
+      question: "Warum brauchen wir Anerkennung?",
+      thought: "Wir wollen nicht nur sein, was wir sind, sondern es auch in den Augen anderer sein. In Momenten der Versenkung und Freude brauchen wir sie kurz nicht.",
+      exercise: "Erkenne heute die Arbeit eines anderen ausdr\xFCcklich an. Und schreib eine Sache auf, die du f\xFCr dich gut gemacht hast.",
+      eveningQuestion: "Wann habe ich heute keine Anerkennung gebraucht, weil ich ganz bei der Sache war?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 36,
+      week: 6,
+      bookChapter: 30,
+      question: "Wozu ist Zorn gut?",
+      thought: "Zorn hat einen schlechten Ruf. Aber er zeigt uns und anderen, was uns wirklich wichtig ist und wo unsere Grenze liegt.",
+      exercise: "Erinnere dich an deinen letzten \xC4rger. Welche Wertvorstellung stand dahinter? Schreib sie auf.",
+      eveningQuestion: "Was hat mein \xC4rger mir \xFCber mich verraten?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 37,
+      week: 6,
+      bookChapter: 17,
+      question: "Welchen Nutzen hat unsere Emp\xF6rung?",
+      thought: "Emp\xF6rung zeigt ein moralisches Gewissen. Moralisch wird sie erst, wenn wir etwas daraus machen.",
+      exercise: "W\xE4hle ein Thema, \xFCber das du dich emp\xF6rst, und tu heute eine konkrete kleine Sache daf\xFCr: spenden, schreiben, helfen.",
+      eveningQuestion: "Habe ich mich heute nur emp\xF6rt \u2013 oder etwas getan?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 38,
+      week: 6,
+      bookChapter: 36,
+      question: "Warum gibt es so viel Hass?",
+      thought: "Hass ist verdr\xE4ngte Aggression, die nicht losgelassen wird. Sie l\xE4sst sich verwandeln: in Kunst, Sport, Denken, fairen Wettbewerb.",
+      exercise: "Gib heute einer Anspannung ein Ventil: Sport, Musik, Schreiben, Gartenarbeit.",
+      eveningQuestion: "Wohin kann meine Energie flie\xDFen, wenn ich w\xFCtend bin?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 39,
+      week: 6,
+      bookChapter: 37,
+      question: "Warum \xFCben wir Rache?",
+      thought: "Rache schaukelt sich hoch, bis alle verlieren. Drei Auswege: das Recht, die Vergebung und das innere Loslassen.",
+      exercise: "Denk an eine alte Kr\xE4nkung. Welcher der drei Wege passt am ehesten? Schreib einen Satz, der dich ein St\xFCck l\xF6st.",
+      eveningQuestion: "Was m\xF6chte ich nicht l\xE4nger mit mir herumtragen?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen",
+      sensitive: true,
+      sensitiveTopic: "Rache",
+      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
+    },
+    {
+      day: 40,
+      week: 6,
+      bookChapter: 18,
+      question: "K\xF6nnen wir in einer ungerechten Welt gl\xFCcklich sein?",
+      thought: "Ja. Freude macht die Welt nicht ungerechter, und sie hindert nicht daran, im n\xE4chsten Moment f\xFCr eine bessere Welt einzutreten.",
+      exercise: "Erlaube dir heute eine Freude ohne schlechtes Gewissen \u2013 und tu danach eine kleine gute Tat.",
+      eveningQuestion: "Wo durfte ich heute froh sein, obwohl nicht alles gut ist?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 41,
+      week: 6,
+      bookChapter: 43,
+      question: "Kann man das B\xF6se denken?",
+      thought: "Angesichts des B\xF6sen fehlen uns die Worte. Doch wer die Umst\xE4nde verstehen will, die es m\xF6glich machen, widersteht seiner Faszination.",
+      exercise: "Heute bewusst weniger Nachrichten. Wenn du liest, dann einen Hintergrundbericht statt Schlagzeilen.",
+      eveningQuestion: "Was hilft mir, angesichts von Schlimmem handlungsf\xE4hig zu bleiben?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen",
+      sensitive: true,
+      sensitiveTopic: "Das B\xF6se",
+      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
+    },
+    {
+      day: 42,
+      week: 6,
+      bookChapter: 11,
+      question: "Muss man boshaft sein, um erfolgreich zu sein?",
+      thought: "Nein. Erfolg braucht eher Talent und die F\xE4higkeit, andere wachsen zu lassen \u2013 eine erwachsene Form von Freundlichkeit, die Ehrgeiz nicht ausschlie\xDFt.",
+      exercise: "Sei heute bei der Arbeit gro\xDFz\xFCgig: Lass jemand anderem Raum, eine Idee oder Anerkennung.",
+      eveningQuestion: "Wo war Freundlichkeit heute meine St\xE4rke?",
+      who5: false,
+      magazine: "mit-anderen-und-gefuehlen"
+    },
+    {
+      day: 43,
+      week: 7,
+      bookChapter: 7,
+      question: "Wann sind wir wirklich frei?",
+      thought: "Wir sind frei, wenn unser Handeln unserer ganzen Pers\xF6nlichkeit entspricht \u2013 wenn das, was wir tun, uns \xE4hnlich sieht.",
+      exercise: "Schreib drei Dinge auf, die du heute getan hast. Welches davon war am meisten \u201Edu\u201C?",
+      eveningQuestion: "Wann habe ich heute meinen eigenen Ton getroffen?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 44,
+      week: 7,
+      bookChapter: 35,
+      question: "Wie k\xF6nnen wir wissen, ob unser Beruf zu uns passt?",
+      thought: "Nicht durch endloses Gr\xFCbeln, sondern durch Tun und gutes Hinh\xF6ren: Komme ich weiter, \xF6ffne ich mich f\xFCr andere, sp\xFCre ich Freude?",
+      exercise: "Notiere nach der Arbeit: Was hat mir heute Energie gegeben, was hat sie genommen?",
+      eveningQuestion: "Was davon m\xF6chte ich \xF6fter in meiner Arbeit haben?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 45,
+      week: 7,
+      bookChapter: 38,
+      question: "Warum ist es \xFCberall sch\xF6ner als zu Hause?",
+      thought: "Wir vergleichen ein ertr\xE4umtes Anderswo mit einem echten Zuhause \u2013 das Echte verliert immer. Doch das Wirkliche ist das best\xE4ndigere Wunder.",
+      exercise: "Schau dein Zuhause heute an wie ein Gast: Was ist hier sch\xF6n? Mach eine Ecke noch ein bisschen sch\xF6ner.",
+      eveningQuestion: "Was an meinem echten Alltag ist besser als jeder Traum?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 46,
+      week: 7,
+      bookChapter: 44,
+      question: "Haben wir eine feste Identit\xE4t?",
+      thought: "Wir werden mehr, als dass wir sind: Zellen, Gedanken und Gef\xFChle ver\xE4ndern sich. Trotzdem tut es gut, an einen Wert in uns zu glauben.",
+      exercise: "Schreib einen Satz \xFCber dich vor zehn Jahren und einen \xFCber dich heute. Was ist geblieben, was neu?",
+      eveningQuestion: "Wer m\xF6chte ich in einem Jahr werden?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 47,
+      week: 7,
+      bookChapter: 48,
+      question: "H\xE4lt uns die Hoffnung am Leben?",
+      thought: "Hoffnung hilft, schwere Zeiten zu tragen. Das Leben auch jetzt zu bejahen, schlie\xDFt Hoffnung nicht aus \u2013 beides w\xE4rmt.",
+      exercise: "Schreib auf, worauf du dich in den n\xE4chsten Wochen freust. Plane eine Sache davon fest ein.",
+      eveningQuestion: "Was bejahe ich heute, so wie es ist?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 48,
+      week: 7,
+      bookChapter: 41,
+      question: "Kann uns die Philosophie auf den Tod vorbereiten?",
+      thought: "Ein wenig. Werte wie Liebe und Freiheit \xFCberdauern uns, und gelebtes Leben d\xE4mpft die Angst. Zu wenig und zu viel Angst vor dem Tod hindern beide am Leben.",
+      exercise: "Schreib auf, was du anderen einmal mitgeben m\xF6chtest. Ein Satz gen\xFCgt.",
+      eveningQuestion: "Was macht mein Leben jetzt schon lebenswert?",
+      who5: false,
+      magazine: "happy-life-50-tage",
+      sensitive: true,
+      sensitiveTopic: "Tod",
+      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
+    },
+    {
+      day: 49,
+      week: 7,
+      bookChapter: 49,
+      question: "Hat das Leben einen Sinn?",
+      thought: "Drei Antworten sind m\xF6glich: Es hat einen; es hat keinen, aber wir geben ihm einen; es hat keinen. Liebe, Tun, Freiheit, Kunst und Denken sind Wege, ihm Sinn zu geben.",
+      exercise: "Schreib drei Dinge auf, die deinem Leben Sinn geben. Tu heute etwas f\xFCr eines davon.",
+      eveningQuestion: "Wo habe ich heute Sinn gesp\xFCrt?",
+      who5: false,
+      magazine: "happy-life-50-tage"
+    },
+    {
+      day: 50,
+      week: null,
+      bookChapter: 50,
+      question: "Ist Liebe st\xE4rker als der Tod?",
+      thought: "Die Liebe eines Menschen kann uns \xFCber seinen Tod hinaus tragen. Vielleicht l\xE4sst uns die Liebe vor allem das Leben st\xE4rker lieben \u2013 so sehr, dass die Angst kleiner wird.",
+      exercise: "Schreib einem Menschen, den du liebst, einen kurzen Brief oder eine Nachricht. Lies danach deine Notizen der 50 Tage und mach den Abschluss-Check.",
+      eveningQuestion: "Was nehme ich aus diesen 50 Tagen mit?",
+      who5: true,
+      magazine: "happy-life-50-tage",
+      sensitive: true,
+      sensitiveTopic: "Tod",
+      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144.",
+      finale: {
+        title: "R\xFCckblick",
+        steps: [
+          "Notizen der 50 Tage und Lieblingsgedanken lesen",
+          "WHO-5 ein drittes Mal ausf\xFCllen",
+          "Drei Fragen: Welche drei Gedanken nehme ich mit? Welche \xDCbung behalte ich als Gewohnheit? Was hat mich \xFCberrascht?"
+        ]
+      }
+    }
+  ]
+};
+
+// src/domain/happyLife.ts
+var HAPPY_LIFE = happy_life_50_default;
+var HAPPY_ID = "happy-life-50";
+var HAPPY_DAYS = HAPPY_LIFE.days.length;
+var NOTE_MAX = HAPPY_LIFE.perDay.eveningNote.maxLength;
+var MOOD_LABELS = HAPPY_LIFE.perDay.mood.labels;
+var WHO5 = HAPPY_LIFE.who5;
+var SAFETY_TEXT = "Kein Therapieersatz: Das Protokoll ist eine Anregung zum Nachdenken. Wenn es dir l\xE4nger schlecht geht, sprich mit deiner \xC4rztin oder deinem Arzt. Hilfe sofort: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144.";
+var HAPPY_TODO_TITLE = "Happy Life";
+var ISO3 = /^\d{4}-\d{2}-\d{2}$/;
+var DAY_MS3 = 864e5;
+var ms3 = (iso5) => Date.parse(`${iso5}T12:00:00Z`);
+var iso2 = (t) => new Date(t).toISOString().slice(0, 10);
+var daysBetween4 = (a2, b) => Math.round((ms3(b) - ms3(a2)) / DAY_MS3);
+var emptyHappyDay = () => ({
+  exerciseDone: false,
+  note: "",
+  mood: null,
+  favorite: false,
+  who5: null
+});
+function happyDay(n3) {
+  return HAPPY_LIFE.days.find((d) => d.day === n3) ?? null;
+}
+function happyWeek(n3) {
+  return HAPPY_LIFE.weeks.find((w) => w.days.includes(n3)) ?? null;
+}
+var isWho5 = (v) => Array.isArray(v) && v.length === WHO5.items.length && v.every((x) => Number.isInteger(x) && x >= 0 && x <= 5);
+function parseHappyState(v) {
+  if (!v || typeof v !== "object") return null;
+  const o = v;
+  if (typeof o.start !== "string" || !ISO3.test(o.start)) return null;
+  const pausedAt = typeof o.pausedAt === "string" && ISO3.test(o.pausedAt) ? o.pausedAt : null;
+  const days3 = {};
+  if (o.days && typeof o.days === "object") {
+    for (const [k, raw] of Object.entries(o.days)) {
+      const d = happyDay(Number(k));
+      if (!d || !raw || typeof raw !== "object") continue;
+      const r2 = raw;
+      const day2 = {
+        exerciseDone: r2.exerciseDone === true,
+        note: typeof r2.note === "string" ? r2.note.slice(0, NOTE_MAX) : "",
+        mood: typeof r2.mood === "number" && Number.isInteger(r2.mood) && r2.mood >= 1 && r2.mood <= 5 ? r2.mood : null,
+        favorite: r2.favorite === true,
+        who5: d.who5 && isWho5(r2.who5) ? [...r2.who5] : null
+      };
+      if (day2.exerciseDone || day2.note || day2.mood !== null || day2.favorite || day2.who5)
+        days3[String(d.day)] = day2;
+    }
+  }
+  return { start: o.start, pausedAt, safetySeen: o.safetySeen === true, days: days3 };
+}
+function startHappy(start) {
+  return { start, pausedAt: null, safetySeen: false, days: {} };
+}
+function setHappyStart(s, start) {
+  return ISO3.test(start) ? { ...s, start } : s;
+}
+function happyCurrentDay(s, today) {
+  return Math.max(1, daysBetween4(s.start, s.pausedAt ?? today) + 1);
+}
+var happyFinished = (s, today) => happyCurrentDay(s, today) > HAPPY_DAYS;
+function pauseHappy(s, today) {
+  return s.pausedAt ? s : { ...s, pausedAt: today };
+}
+function resumeHappy(s, today) {
+  if (!s.pausedAt) return s;
+  const gap = Math.max(0, daysBetween4(s.pausedAt, today));
+  return { ...s, start: iso2(ms3(s.start) + gap * DAY_MS3), pausedAt: null };
+}
+var happyDateOfDay = (s, day2) => iso2(ms3(s.start) + (day2 - 1) * DAY_MS3);
+var dayEntry = (s, day2) => s.days[String(day2)] ?? emptyHappyDay();
+function updateHappyDay(s, day2, patch) {
+  const d = happyDay(day2);
+  if (!d) return s;
+  const next = { ...dayEntry(s, day2), ...patch };
+  next.note = next.note.slice(0, NOTE_MAX);
+  if (!d.who5) next.who5 = null;
+  const days3 = { ...s.days };
+  if (next.exerciseDone || next.note || next.mood !== null || next.favorite || next.who5)
+    days3[String(day2)] = next;
+  else delete days3[String(day2)];
+  return { ...s, days: days3 };
+}
+function happyStatus(s, day2, today) {
+  if (dayEntry(s, day2).exerciseDone) return "done";
+  const cur = happyCurrentDay(s, today);
+  if (day2 === cur) return "today";
+  return day2 < cur ? "missed" : "open";
+}
+var avg = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+function happyKpis(s, today) {
+  const cur = Math.min(HAPPY_DAYS, happyCurrentDay(s, today));
+  const isDone = (n3) => dayEntry(s, n3).exerciseDone;
+  let streak = 0;
+  for (let n3 = isDone(cur) ? cur : cur - 1; n3 >= 1 && isDone(n3); n3--) streak++;
+  let longest = 0;
+  let run = 0;
+  for (let n3 = 1; n3 <= cur; n3++) {
+    run = isDone(n3) ? run + 1 : 0;
+    longest = Math.max(longest, run);
+  }
+  const moods = (from, to) => {
+    const out = [];
+    for (let n3 = Math.max(1, from); n3 <= to; n3++) {
+      const m = dayEntry(s, n3).mood;
+      if (m !== null) out.push(m);
+    }
+    return out;
+  };
+  const now = avg(moods(cur - 6, cur));
+  const before = avg(moods(cur - 13, cur - 7));
+  let missed = 0;
+  for (let n3 = 1; n3 < cur; n3++) if (!isDone(n3)) missed++;
+  return {
+    day: happyCurrentDay(s, today),
+    done: Object.values(s.days).filter((d) => d.exerciseDone).length,
+    missed,
+    streak,
+    longest,
+    mood7: now,
+    moodDelta: now !== null && before !== null ? now - before : null
+  };
+}
+function moodSeries(s) {
+  return Object.entries(s.days).filter(([, d]) => d.mood !== null).map(([k, d]) => ({ day: Number(k), mood: d.mood })).sort((a2, b) => a2.day - b.day);
+}
+function who5Percent(values) {
+  if (!values || values.length !== WHO5.items.length) return null;
+  return values.reduce((a2, b) => a2 + b, 0) * 4;
+}
+function who5Hint(percent) {
+  if (percent === null) return null;
+  const hit2 = [...WHO5.hints].sort((a2, b) => a2.maxPercent - b.maxPercent).find((h) => percent <= h.maxPercent);
+  return hit2?.text ?? null;
+}
+function who5Results(s) {
+  return WHO5.days.map((day2) => ({ day: day2, percent: who5Percent(dayEntry(s, day2).who5) }));
+}
+function happyDayAnswered(d) {
+  return d.exerciseDone || d.note.trim() !== "";
+}
+function happyTodo(s, date) {
+  if (!s || s.pausedAt) return null;
+  const day2 = daysBetween4(s.start, date) + 1;
+  const d = happyDay(day2);
+  if (!d) return null;
+  return {
+    day: day2,
+    title: `${HAPPY_TODO_TITLE} \u2013 Tag ${day2}: ${d.question}`,
+    done: happyDayAnswered(dayEntry(s, day2))
+  };
+}
+function happyReview(s) {
+  const notes = [];
+  const favorites = [];
+  for (const d of HAPPY_LIFE.days) {
+    const e = dayEntry(s, d.day);
+    if (e.note)
+      notes.push({ day: d.day, question: d.question, note: e.note, favorite: e.favorite });
+    if (e.favorite) favorites.push({ day: d.day, question: d.question, thought: d.thought });
+  }
+  return {
+    notes,
+    favorites,
+    who5First: who5Percent(dayEntry(s, 1).who5),
+    who5Last: who5Percent(dayEntry(s, HAPPY_DAYS).who5)
+  };
+}
+
+// src/domain/matchaRitual.ts
+var matchaRitual_exports = {};
+__export(matchaRitual_exports, {
+  MATCHA_DRINK_ID: () => MATCHA_DRINK_ID,
+  MATCHA_ID: () => MATCHA_ID,
+  MATCHA_MAGAZINE: () => MATCHA_MAGAZINE,
+  MATCHA_MG_PER_G: () => MATCHA_MG_PER_G,
+  MATCHA_NOTE_MAX: () => MATCHA_NOTE_MAX,
+  MATCHA_SCALE: () => MATCHA_SCALE,
+  MATCHA_STEPS: () => MATCHA_STEPS,
+  MATCHA_STYLES: () => MATCHA_STYLES,
+  checkMatcha: () => checkMatcha,
+  deleteMatchaSession: () => deleteMatchaSession,
+  emptyMatchaState: () => emptyMatchaState,
+  matchaCaffeine: () => matchaCaffeine,
+  matchaKpis: () => matchaKpis,
+  matchaLabel: () => matchaLabel,
+  matchaList: () => matchaList,
+  matchaMonth: () => matchaMonth,
+  matchaSeries: () => matchaSeries,
+  parseMatchaState: () => parseMatchaState,
+  saveMatchaSession: () => saveMatchaSession,
+  shiftMonth: () => shiftMonth,
+  styleDef: () => styleDef
+});
+var MATCHA_ID = "matcha-ritual";
+var MATCHA_MAGAZINE = "matcha-ritual";
+var MATCHA_MG_PER_G = 32;
+var MATCHA_DRINK_ID = "matcha";
+var MATCHA_NOTE_MAX = 500;
+var MATCHA_SCALE = ["sehr wenig", "wenig", "mittel", "gut", "sehr gut"];
+var MATCHA_STYLES = [
+  {
+    id: "usucha",
+    label: "Usucha (d\xFCnn)",
+    grams: 2,
+    ml: 75,
+    text: "2 g mit 70\u201380 ml Wasser (70\u201380 \xB0C), schaumig schlagen"
+  },
+  {
+    id: "koicha",
+    label: "Koicha (dick)",
+    grams: 4,
+    ml: 35,
+    text: "4 g mit 30\u201340 ml Wasser, langsam kneten, kein Schaum"
+  },
+  {
+    id: "latte",
+    label: "Matcha Latte",
+    grams: 2,
+    ml: 260,
+    text: "2 g mit 60 ml Wasser aufschlagen, 200 ml Milch dazu"
+  }
+];
+var MATCHA_STEPS = [
+  {
+    title: "Ankommen",
+    text: "Handy weglegen, drei ruhige Atemz\xFCge. Wasser erhitzen und auf 70\u201380 \xB0C abk\xFChlen lassen."
+  },
+  {
+    title: "Vorw\xE4rmen",
+    text: "Hei\xDFes Wasser in die Schale, den Besen kurz darin baden, ausgie\xDFen, Schale trocken wischen."
+  },
+  {
+    title: "Sieben",
+    text: "Das Pulver durch ein feines Sieb in die Schale streichen. Farbe und Duft wahrnehmen."
+  },
+  {
+    title: "Anr\xFChren",
+    text: "Einen Schuss Wasser (etwa 20 ml) zugeben und zu einer glatten Paste verr\xFChren."
+  },
+  {
+    title: "Aufschlagen",
+    text: "Restliches Wasser zugeben, 15\u201320 Sekunden z\xFCgig in Zickzack-Form schlagen, Besen in der Mitte herausheben."
+  },
+  {
+    title: "Genie\xDFen",
+    text: "Mit beiden H\xE4nden halten, in wenigen Schlucken trinken und kurz nachsp\xFCren."
+  }
+];
+var ISO4 = /^\d{4}-\d{2}-\d{2}$/;
+var TIME4 = /^([01]\d|2[0-3]):[0-5]\d$/;
+var ID = /^[0-9a-f-]{8,40}$/i;
+var DAY_MS4 = 864e5;
+var ms4 = (iso5) => Date.parse(`${iso5}T12:00:00Z`);
+var isoOf = (t) => new Date(t).toISOString().slice(0, 10);
+var emptyMatchaState = () => ({ sessions: {} });
+function styleDef(id6) {
+  return MATCHA_STYLES.find((s) => s.id === id6) ?? MATCHA_STYLES[0];
+}
+var scale = (v) => typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= 5 ? v : null;
+function parseMatchaState(v) {
+  if (!v || typeof v !== "object") return null;
+  const raw = v.sessions;
+  const sessions2 = {};
+  if (raw && typeof raw === "object") {
+    for (const [id6, x] of Object.entries(raw)) {
+      if (!ID.test(id6) || !x || typeof x !== "object") continue;
+      const o = x;
+      if (typeof o.date !== "string" || !ISO4.test(o.date)) continue;
+      const style = MATCHA_STYLES.some((s) => s.id === o.style) ? o.style : "usucha";
+      const grams = typeof o.grams === "number" && o.grams > 0 && o.grams <= 20 ? o.grams : styleDef(style).grams;
+      const steps = Array.isArray(o.steps) ? [
+        ...new Set(
+          o.steps.filter(
+            (n3) => Number.isInteger(n3) && n3 >= 0 && n3 < MATCHA_STEPS.length
+          )
+        )
+      ].sort() : [];
+      sessions2[id6] = {
+        date: o.date,
+        time: typeof o.time === "string" && TIME4.test(o.time) ? o.time : "",
+        style,
+        grams,
+        steps,
+        focus: scale(o.focus),
+        calm: scale(o.calm),
+        note: typeof o.note === "string" ? o.note.slice(0, MATCHA_NOTE_MAX) : "",
+        caffeineId: typeof o.caffeineId === "string" && ID.test(o.caffeineId) ? o.caffeineId : null
+      };
+    }
+  }
+  return Object.keys(sessions2).length ? { sessions: sessions2 } : null;
+}
+function checkMatcha(input, today) {
+  const e = {};
+  if (!ISO4.test(input.date)) e.date = "Bitte ein g\xFCltiges Datum w\xE4hlen.";
+  else if (input.date > today) e.date = "Das Datum darf nicht in der Zukunft liegen.";
+  if (!TIME4.test(input.time)) e.time = "Uhrzeit als HH:MM eingeben.";
+  if (!(input.grams >= 0.5 && input.grams <= 20))
+    e.grams = "Die Menge muss zwischen 0,5 und 20 g liegen.";
+  return e;
+}
+var matchaCaffeine = (grams) => Math.round(grams * MATCHA_MG_PER_G * 10) / 10;
+function matchaLabel(style, grams) {
+  const name = styleDef(style).label.replace(/ \(.*\)$/, "");
+  return `Matcha Ritual (${name}, ${String(grams).replace(".", ",")} g)`;
+}
+function saveMatchaSession(s, id6, input, caffeineId) {
+  const steps = [...new Set(input.steps.filter((n3) => n3 >= 0 && n3 < MATCHA_STEPS.length))].sort();
+  return {
+    sessions: {
+      ...s?.sessions ?? {},
+      [id6]: {
+        date: input.date,
+        time: input.time,
+        style: input.style,
+        grams: Math.round(input.grams * 10) / 10,
+        steps,
+        focus: scale(input.focus),
+        calm: scale(input.calm),
+        note: input.note.trim().slice(0, MATCHA_NOTE_MAX),
+        caffeineId
+      }
+    }
+  };
+}
+function deleteMatchaSession(s, id6) {
+  if (!s) return null;
+  const sessions2 = { ...s.sessions };
+  delete sessions2[id6];
+  return Object.keys(sessions2).length ? { sessions: sessions2 } : null;
+}
+function matchaList(s) {
+  return Object.entries(s?.sessions ?? {}).map(([id6, x]) => ({ id: id6, ...x })).sort(
+    (a2, b) => a2.date === b.date ? b.time.localeCompare(a2.time) : b.date.localeCompare(a2.date)
+  );
+}
+function monday(iso5) {
+  const d = new Date(ms4(iso5));
+  const wd = (d.getUTCDay() + 6) % 7;
+  return isoOf(ms4(iso5) - wd * DAY_MS4);
+}
+var avg2 = (xs) => xs.length ? Math.round(xs.reduce((a2, b) => a2 + b, 0) / xs.length * 10) / 10 : null;
+function matchaKpis(s, today) {
+  const list4 = matchaList(s).filter((e) => e.date <= today);
+  const days3 = new Set(list4.map((e) => e.date));
+  const mon = monday(today);
+  let streak = 0;
+  let t = days3.has(today) ? ms4(today) : ms4(today) - DAY_MS4;
+  while (days3.has(isoOf(t))) {
+    streak++;
+    t -= DAY_MS4;
+  }
+  let longest = 0;
+  let run = 0;
+  let prev = null;
+  for (const d of [...days3].sort()) {
+    const cur = ms4(d);
+    run = prev !== null && cur - prev === DAY_MS4 ? run + 1 : 1;
+    longest = Math.max(longest, run);
+    prev = cur;
+  }
+  const since = isoOf(ms4(today) - 6 * DAY_MS4);
+  const recent = list4.filter((e) => e.date >= since);
+  return {
+    total: list4.length,
+    week: list4.filter((e) => e.date >= mon).length,
+    streak,
+    longest,
+    focus: avg2(list4.slice(0, 10).flatMap((e) => e.focus === null ? [] : [e.focus])),
+    calm: avg2(list4.slice(0, 10).flatMap((e) => e.calm === null ? [] : [e.calm])),
+    caffeine7: Math.round(recent.reduce((n3, e) => n3 + matchaCaffeine(e.grams), 0))
+  };
+}
+function matchaMonth(s, month2, today) {
+  const first = `${month2}-01`;
+  const start = monday(first);
+  const counts = /* @__PURE__ */ new Map();
+  for (const e of matchaList(s)) counts.set(e.date, (counts.get(e.date) ?? 0) + 1);
+  const weeks = [];
+  let t = ms4(start);
+  for (let w = 0; w < 6; w++) {
+    const row2 = [];
+    for (let d = 0; d < 7; d++) {
+      const iso5 = isoOf(t);
+      row2.push({
+        date: iso5,
+        inMonth: iso5.startsWith(month2),
+        count: counts.get(iso5) ?? 0,
+        today: iso5 === today
+      });
+      t += DAY_MS4;
+    }
+    if (w > 3 && !row2.some((x) => x.inMonth)) break;
+    weeks.push(row2);
+  }
+  return weeks;
+}
+function shiftMonth(month2, n3) {
+  const [y, m] = month2.split("-").map(Number);
+  const d = new Date(Date.UTC(y, m - 1 + n3, 1));
+  return d.toISOString().slice(0, 7);
+}
+function matchaSeries(s, n3 = 20) {
+  return matchaList(s).filter((e) => e.focus !== null || e.calm !== null).slice(0, n3).reverse().map((e) => ({ date: e.date, focus: e.focus, calm: e.calm }));
+}
+
+// src/domain/protocols.ts
+var protocols_exports = {};
+__export(protocols_exports, {
+  COMMON_GROUND: () => COMMON_GROUND,
+  DAILY_DOZEN: () => DAILY_DOZEN,
+  DAILY_DOZEN_SOURCE: () => DAILY_DOZEN_SOURCE,
+  DAILY_DOZEN_TOTAL: () => DAILY_DOZEN_TOTAL,
+  DISAGREEMENTS: () => DISAGREEMENTS,
+  DOZEN_KEEP_DAYS: () => DOZEN_KEEP_DAYS,
+  EXTRA_TILES: () => EXTRA_TILES,
+  GENETICS_BASICS: () => GENETICS_BASICS,
+  PROTOCOLS: () => PROTOCOLS,
+  PROTOCOLS_SETTING: () => PROTOCOLS_SETTING,
+  dozenDone: () => dozenDone,
+  emptyProtocolState: () => emptyProtocolState,
+  parseProtocolState: () => parseProtocolState,
+  pruneDozen: () => pruneDozen,
+  serializeProtocolState: () => serializeProtocolState,
+  setDozen: () => setDozen,
+  startProgress: () => startProgress,
+  toggleStartItem: () => toggleStartItem
+});
+
+// src/domain/protocolMerge.ts
+var protocolMerge_exports = {};
+__export(protocolMerge_exports, {
+  mergeProtocolRaw: () => mergeProtocolRaw,
+  protocolParts: () => protocolParts,
+  stampChanges: () => stampChanges
+});
+var isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+function protocolParts(raw) {
+  const out = /* @__PURE__ */ new Map();
+  const o = isObj(raw) ? raw : {};
+  out.set("active", JSON.stringify(o.active ?? null));
+  for (const key of ["done", "dozen"]) {
+    const m2 = o[key];
+    if (isObj(m2)) for (const [k, v] of Object.entries(m2)) out.set(`${key}/${k}`, JSON.stringify(v));
+  }
+  const nested = [
+    ["challenge", ["start", "pausedAt"], "done"],
+    ["happyLife", ["start", "pausedAt", "safetySeen"], "days"]
+  ];
+  for (const [top, fields, list4] of nested) {
+    const c = o[top];
+    out.set(top, isObj(c) ? "set" : "null");
+    if (!isObj(c)) continue;
+    for (const f of fields) out.set(`${top}/${f}`, JSON.stringify(c[f] ?? null));
+    const days3 = c[list4];
+    if (isObj(days3))
+      for (const [k, v] of Object.entries(days3)) out.set(`${top}/${list4}/${k}`, JSON.stringify(v));
+  }
+  const m = o.matchaRitual;
+  const sessions2 = isObj(m) ? m.sessions : null;
+  if (isObj(sessions2))
+    for (const [k, v] of Object.entries(sessions2))
+      out.set(`matchaRitual/sessions/${k}`, JSON.stringify(v));
+  return out;
+}
+function readStamps(o) {
+  const out = {};
+  const s = o.stamps;
+  if (isObj(s)) {
+    for (const [k, v] of Object.entries(s)) if (typeof v === "string" && v) out[k] = v;
+  }
+  return out;
+}
+function stampChanges(prev, next, now, old = isObj(prev) ? readStamps(prev) : {}) {
+  const a2 = protocolParts(prev);
+  const b = protocolParts(next);
+  const out = { ...old };
+  for (const p of /* @__PURE__ */ new Set([...a2.keys(), ...b.keys()])) if (a2.get(p) !== b.get(p)) out[p] = now;
+  return out;
+}
+var related = (p, q) => p === q || p.startsWith(`${q}/`) || q.startsWith(`${p}/`);
+function eff(stamps, p) {
+  let best = "";
+  for (const [q, t] of Object.entries(stamps)) if (related(p, q) && newer(t, best)) best = t;
+  return best;
+}
+function newer(a2, b) {
+  if (!b) return !!a2;
+  const x = Date.parse(a2);
+  const y = Date.parse(b);
+  if (Number.isFinite(x) && Number.isFinite(y)) return x > y;
+  return a2 > b;
+}
+function getPath(o, path) {
+  let cur = o;
+  for (const k of path) {
+    if (!isObj(cur)) return void 0;
+    cur = cur[k];
+  }
+  return cur;
+}
+function setPath(o, path, value3, src3) {
+  let cur = o;
+  for (let i = 0; i < path.length - 1; i++) {
+    const k = path[i] ?? "";
+    if (!isObj(cur[k])) {
+      const from = getPath(src3, path.slice(0, i + 1));
+      cur[k] = isObj(from) ? structuredClone(from) : {};
+      if (isObj(from)) return;
+    }
+    cur = cur[k];
+  }
+  const last = path[path.length - 1] ?? "";
+  if (value3 === void 0) delete cur[last];
+  else cur[last] = structuredClone(value3);
+}
+function mergeProtocolRaw(base, other) {
+  const parse = (s) => {
+    if (!s) return null;
+    try {
+      const v = JSON.parse(s);
+      return isObj(v) ? v : null;
+    } catch {
+      return null;
+    }
+  };
+  const a2 = parse(base);
+  const b = parse(other);
+  if (!a2) return b ? other : base;
+  if (!b) return base;
+  const sa = readStamps(a2);
+  const sb = readStamps(b);
+  const out = structuredClone(a2);
+  const stamps = { ...sa };
+  let changed = false;
+  const paths = Object.keys(sb).sort((x, y) => x.split("/").length - y.split("/").length);
+  for (const p of paths) {
+    const t = sb[p] ?? "";
+    if (!newer(t, eff(stamps, p))) continue;
+    changed = true;
+    const path = p.split("/");
+    const val = p === "challenge" || p === "happyLife" ? b[p] ?? null : getPath(b, path);
+    if (p === "challenge" || p === "happyLife") out[p] = structuredClone(val);
+    else setPath(out, path, val, b);
+    for (const q of Object.keys(stamps)) if (q.startsWith(`${p}/`)) delete stamps[q];
+    for (const [q, tq] of Object.entries(sb)) if (q === p || q.startsWith(`${p}/`)) stamps[q] = tq;
+  }
+  if (!changed) return base;
+  out.stamps = stamps;
+  return JSON.stringify(out);
+}
+
+// src/domain/protocols.ts
+var PROTOCOLS = [
+  {
+    id: "huberman",
+    name: "Huberman",
+    author: "Andrew Huberman",
+    book: "Huberman Protocols",
+    source: "Andrew Huberman: Huberman Protocols, deutsche Ausgabe (ISBN 978-3-426-28487-2)",
+    basis: "Buch und iCoach.Me-Magazin \u201ELongevity \u2013 Das Protokoll\u201C (11/2026)",
+    tagline: "Licht, Bewegung, Schlaf und echtes Essen \u2013 die st\xE4rksten Hebel kosten fast nichts. Der Tag folgt der inneren Uhr.",
+    keyFigure: {
+      value: "3,7 Jahre",
+      text: "l\xE4nger lebten Menschen mit regelm\xE4\xDFigem Sport in einer gro\xDFen Auswertung \u2013 nur eine von vier S\xE4ulen."
+    },
+    pillars: [
+      { title: "Bewegung", text: "3\xD7 Kraft, 3\xD7 Cardio pro Woche, jeden Tag gehen." },
+      { title: "Schlaf & Licht", text: "Feste Zeiten, Morgensonne, dunkle Abende." },
+      { title: "Ern\xE4hrung", text: "90 % unverarbeitet, Protein und Ballaststoffe." },
+      { title: "Stress", text: "Atmung, Meditation, K\xE4lte als Training." }
+    ],
+    day: [
+      { time: "Aufstehen", text: "5 Minuten Meditation noch im Bett, dann 500\u2013750 ml Wasser." },
+      {
+        time: "+10 min",
+        text: "10\u201330 min Tageslicht drau\xDFen, ohne Sonnenbrille und nicht durchs Fenster."
+      },
+      {
+        time: "+30\u201360 min",
+        text: "Erster Kaffee (100\u2013400 mg Koffein) \u2013 nicht direkt nach dem Aufwachen."
+      },
+      {
+        time: "Vormittag",
+        text: "Training laut Wochenplan, auf Wunsch vorher 1\u20133 min kalt duschen."
+      },
+      {
+        time: "Mahlzeiten",
+        text: "Je 30\u201350 g Protein, Gem\xFCse, gute Fette \u2013 danach 5\u201310 min gehen."
+      },
+      { time: "Mittag", text: "20\u201330 min Sonne auf m\xF6glichst viel Haut, ohne Sonnenbrand." },
+      { time: "bis 14 Uhr", text: "Letzter Kaffee (Koffein wirkt 8\u201310 Stunden nach)." },
+      {
+        time: "Nachmittag",
+        text: "Bei Bedarf NSDR oder Nickerchen bis 20 min; Abendlicht nach Westen."
+      },
+      {
+        time: "Abend",
+        text: "Licht dimmen, warm statt wei\xDF; 1 Stunde vor dem Schlaf keine Bildschirme."
+      },
+      { time: "Schlafen", text: "18\u201320 \xB0C, H\xE4nde und F\xFC\xDFe frei, 7\u20138 Stunden, feste Zeiten." }
+    ],
+    rules: [
+      {
+        value: "3 + 3",
+        label: "Training",
+        text: "3\xD7 Kraft und 3\xD7 Cardio pro Woche, rund 5\u20136 Stunden."
+      },
+      { value: "7\u201310k", label: "Schritte", text: "T\xE4glich; nach jedem Essen 5\u201310 min gehen." },
+      { value: "1,6\u20132,2 g/kg", label: "Protein", text: "30\u201350 g je Mahlzeit, zuerst essen." },
+      { value: "25\u201335 g", label: "Ballaststoffe", text: "Vor allem aus Gem\xFCse und etwas Obst." },
+      {
+        value: "8\u201310 h",
+        label: "Koffein-Stopp",
+        text: "Abstand zum Schlafen, bei Empfindlichkeit 12 h."
+      },
+      { value: "7\u20138 h", label: "Schlaf", text: "K\xFChl schlafen, Regelm\xE4\xDFigkeit vor Ausschlafen." }
+    ],
+    sections: [
+      {
+        title: "Die Trainingswoche",
+        items: [
+          {
+            label: "Cardio lang",
+            text: "45\u201375 min Zone 2: locker, ohne Pause \u2013 vergr\xF6\xDFert das Schlagvolumen."
+          },
+          { label: "Kraft Beine", text: "Quadrizeps, Beinbeuger, Waden, Ges\xE4\xDF." },
+          { label: "Ruhetag", text: "Gehen, Mobilit\xE4t, erholen." },
+          { label: "Kraft Oberk\xF6rper", text: "Brust, R\xFCcken, Rumpf." },
+          { label: "Cardio mittel", text: "25\u201330 min z\xFCgig und gleichm\xE4\xDFig." },
+          {
+            label: "Cardio kurz",
+            text: "6\u201317 min Intervalle nahe am Maximum \u2013 treibt die VO2max."
+          },
+          { label: "Kraft Arme & Schultern", text: "Schultern, Bizeps, Trizeps, Rumpf." }
+        ]
+      },
+      {
+        title: "Schlaf und Licht",
+        items: [
+          {
+            label: "Morgens",
+            text: "Tageslicht in den ersten 30\u201360 min \u2013 auch bei Wolken heller als drinnen."
+          },
+          { label: "Abends", text: "Ab Sonnenuntergang dimmen; warmes oder rotes Licht." },
+          {
+            label: "Alkohol & Cannabis",
+            text: "Nie als Schlafhilfe \u2013 rauben Tief- und REM-Schlaf."
+          },
+          {
+            label: "Schlaflosigkeit",
+            text: "Kognitive Verhaltenstherapie (CBT-I) vor Schlaftabletten."
+          }
+        ]
+      },
+      {
+        title: "Stress-Werkzeuge",
+        items: [
+          {
+            label: "Physiologischer Seufzer",
+            text: "Zweimal durch die Nase ein, lang durch den Mund aus \u2013 1\u20133\xD7."
+          },
+          {
+            label: "NSDR",
+            text: "10\u201330 min tiefe Entspannung ohne Schlaf, in stressigen Phasen t\xE4glich."
+          },
+          {
+            label: "Bewusste K\xE4lte",
+            text: "1\u20133 min, 3\u20137\xD7 pro Woche \u2013 vor dem Krafttraining, nicht danach."
+          }
+        ]
+      }
+    ],
+    assessment: "Bewegung, Schlafregelm\xE4\xDFigkeit, Licht am Morgen und unverarbeitetes Essen sind gut belegt. K\xE4lte, Rotlicht und viele Supplemente sind Feinschliff mit d\xFCnnerer Datenlage am Menschen. Die Proteinmenge ist f\xFCr Trainierende sinnvoll, ohne Trainingsziel reichen weniger.",
+    caution: "Neu im Training oder mit Herz-Kreislauf-Vorerkrankung: mit weniger Volumen starten und hochintensive Einheiten vorher \xE4rztlich abkl\xE4ren. Supplemente nur einzeln testen und \xE4rztlich abstimmen.",
+    tiers: {
+      foundation: [
+        "Cardio 3\xD7 pro Woche",
+        "Krafttraining 3\xD7 pro Woche",
+        "T\xE4glich 7\u201310k Schritte",
+        "Feste Schlafzeiten, 7\u20138 h",
+        "Alkohol h\xF6chstens 2 pro Woche",
+        "90 % unverarbeitet essen",
+        "Morgen- und Abendlicht",
+        "Abends Licht und Bildschirme runter",
+        "Koffein-Stopp 8\u201310 h vor dem Schlaf"
+      ],
+      addOn: [
+        "Oliven\xF6l und gute Fette",
+        "Protein 1,6\u20132,2 g/kg",
+        "Fisch oder 1 g EPA",
+        "K\xFChl schlafen, warm duschen",
+        "Mobilit\xE4t 2\u20134\xD7",
+        "Sonne auf die Haut",
+        "Physiologischer Seufzer",
+        "Meditation oder NSDR"
+      ],
+      optional: [
+        "Fermentiertes 2\u20134\xD7 t\xE4glich",
+        "Trinkplan 2,5 l",
+        "K\xE4lte 1\u20133 min",
+        "Rot- und Nahinfrarotlicht"
+      ]
+    },
+    start: [
+      {
+        title: "Woche 1\u20132 \xB7 Rhythmus",
+        items: [
+          { id: "w1-zeiten", text: "Feste Aufsteh- und Schlafenszeit" },
+          { id: "w1-licht", text: "Jeden Morgen 10 min raus ins Tageslicht" },
+          { id: "w1-kaffee", text: "Kaffee erst nach 30\u201360 min, letzter bis 14 Uhr" },
+          { id: "w1-abend", text: "Ab 22 Uhr Licht runter, Bildschirme weg" },
+          { id: "w1-gehen", text: "Nach jedem Essen gehen" }
+        ]
+      },
+      {
+        title: "Woche 3\u20136 \xB7 Bewegung & Essen",
+        items: [
+          { id: "w3-plan", text: "Wochenplan 3\xD7 Kraft, 3\xD7 Cardio" },
+          { id: "w3-schritte", text: "7.000 Schritte, dann 10.000" },
+          { id: "w3-fertig", text: "Fertigprodukte raus aus dem Einkauf" },
+          { id: "w3-protein", text: "Protein und Gem\xFCse in jede Mahlzeit" },
+          { id: "w3-alkohol", text: "Alkohol auf h\xF6chstens 2 pro Woche" }
+        ]
+      },
+      {
+        title: "Ab Woche 7 \xB7 Feinschliff",
+        items: [
+          { id: "w7-fisch", text: "Fisch oder EPA erg\xE4nzen" },
+          { id: "w7-mobil", text: "Mobilit\xE4t nach dem Training" },
+          { id: "w7-stress", text: "Seufzer, Meditation, NSDR" },
+          { id: "w7-optional", text: "Optional K\xE4lte oder Rotlicht \u2013 immer nur eins neu" }
+        ]
+      }
+    ],
+    labs: ["Blutfette (LDL, HDL, Triglyceride)", "HbA1c", "25-OH-Vitamin D", "Omega-3-Index"],
+    tracking: "Ruhepuls, HRV, Schritte, Schlaf und Kraftwerte zeigt Jumy\u014D Stark Prinzip; einmal im Jahr ins Labor."
+  },
+  {
+    id: "attia",
+    name: "Attia",
+    author: "Peter Attia (mit Bill Gifford)",
+    book: "Outlive \u2013 Die Wissenschaft der Langlebigkeit",
+    source: "Peter Attia, Bill Gifford: Outlive (2023); peterattiamd.com",
+    basis: "Zusammenfassung nach den Ver\xF6ffentlichungen des Autors (Buch lag nicht vor) \u2013 Werte vor einer Anwendung im Original pr\xFCfen",
+    tagline: "Medizin 3.0: nicht warten, bis Krankheit da ist, sondern Jahrzehnte vorher gegensteuern \u2013 mit Training als st\xE4rkstem Werkzeug.",
+    keyFigure: {
+      value: "\u221250 bis \u221270 %",
+      text: "Gesamtsterblichkeit, wenn die VO2max vom untersten Viertel ins Mittelfeld bzw. ins obere Mittelfeld steigt."
+    },
+    pillars: [
+      { title: "Training", text: "Zone 2, VO2max, Kraft und Stabilit\xE4t \u2013 der st\xE4rkste Hebel." },
+      { title: "Ern\xE4hrung", text: "Genug Protein, Energie passend zum Ziel, Blutzucker im Blick." },
+      { title: "Schlaf", text: "Grundlage f\xFCr Erholung, Stoffwechsel und Gehirn." },
+      { title: "Emotionale Gesundheit", text: "Beziehungen, Sinn, Umgang mit Belastung." }
+    ],
+    day: [
+      { time: "Morgen", text: "Tageslicht, Wasser; an Trainingstagen die geplante Einheit." },
+      {
+        time: "Training",
+        text: "Zone 2 (z. B. 45 min) oder Kraft oder Stabilit\xE4t \u2013 Wochenplan siehe unten."
+      },
+      {
+        time: "Mahlzeiten",
+        text: "Protein gleichm\xE4\xDFig verteilt, je Mahlzeit eine ordentliche Portion."
+      },
+      { time: "Nachmittag", text: "Bewegung zwischendurch, kein sp\xE4tes Koffein." },
+      { time: "Abend", text: "Ruhige Stunde, kein Alkohol als Einschlafhilfe, feste Schlafzeit." }
+    ],
+    rules: [
+      {
+        value: "~3 h",
+        label: "Zone 2 pro Woche",
+        text: "Z. B. 4\xD7 45 min: gerade noch in ganzen S\xE4tzen sprechen."
+      },
+      {
+        value: "1\xD7",
+        label: "VO2max pro Woche",
+        text: "Z. B. 4\xD7 4 min hart, 4 min locker dazwischen."
+      },
+      {
+        value: "~3\xD7",
+        label: "Krafttraining",
+        text: "Ganzk\xF6rper, schwer genug; Ziehen, Dr\xFCcken, Heben, Tragen."
+      },
+      {
+        value: "~2 g/kg",
+        label: "Protein",
+        text: "Deutlich \xFCber der Mindestempfehlung von 0,8 g/kg."
+      },
+      {
+        value: "ApoB",
+        label: "Leitwert Lipide",
+        text: "So niedrig wie m\xF6glich \u2013 fr\xFCh ansetzen, nicht erst ab 60."
+      },
+      { value: "7\u20138 h", label: "Schlaf", text: "Ohne guten Schlaf wirkt der Rest schlechter." }
+    ],
+    sections: [
+      {
+        title: "Die vier Reiter",
+        items: [
+          {
+            label: "Herz-Kreislauf",
+            text: "Arteriosklerose \u2013 Treiber ApoB, Blutdruck, Rauchen, Insulinresistenz."
+          },
+          {
+            label: "Krebs",
+            text: "Fr\xFCherkennung ernst nehmen; Stoffwechselgesundheit senkt das Risiko."
+          },
+          {
+            label: "Neurodegeneration",
+            text: "Demenz \u2013 Training, Schlaf, Blutzucker und Gef\xE4\xDFe sch\xFCtzen das Gehirn."
+          },
+          {
+            label: "Stoffwechsel",
+            text: "Insulinresistenz und Fettleber verst\xE4rken die drei anderen."
+          }
+        ]
+      },
+      {
+        title: "Der Hundertj\xE4hrigen-Zehnkampf",
+        items: [
+          {
+            label: "Idee",
+            text: "Schreib auf, was du mit 90 noch k\xF6nnen willst (Enkel hochheben, Koffer verstauen, vom Boden aufstehen)."
+          },
+          {
+            label: "R\xFCckw\xE4rts planen",
+            text: "Mit dem Alter fallen Kraft und VO2max \u2013 trainiere jetzt deutlich dar\xFCber."
+          },
+          {
+            label: "Stabilit\xE4t",
+            text: "Gleichgewicht, Griffkraft, Fu\xDF- und Rumpfkontrolle verhindern St\xFCrze."
+          }
+        ]
+      },
+      {
+        title: "Ern\xE4hrung als Werkzeug",
+        items: [
+          {
+            label: "Drei Stellschrauben",
+            text: "Weniger Energie, bestimmte Lebensmittel weglassen oder Zeitfenster."
+          },
+          {
+            label: "Protein",
+            text: "Bei Fasten und Zeitfenstern wird das Proteinziel schwer erreichbar \u2013 im Blick behalten."
+          },
+          {
+            label: "Blutzucker",
+            text: "Ein Glukosesensor kann zeigen, welche Mahlzeiten stark ausschlagen."
+          }
+        ]
+      }
+    ],
+    assessment: "VO2max, Kraft und Muskelmasse sind stark mit Lebenserwartung verbunden \u2013 die Trainingsempfehlungen stehen auf solider Grundlage. ApoB als Leitwert ist in Leitlinien angekommen; sehr niedrige Zielwerte ohne Erkrankung sind eine Abw\xE4gung mit der \xC4rztin oder dem Arzt. Die Proteinmenge liegt am oberen Rand dessen, was Studien st\xFCtzen.",
+    caution: "Hochintensive Intervalle und schwere Lasten erst nach \xE4rztlicher Abkl\xE4rung bei Herz-Kreislauf-Vorerkrankung. Lipid- oder Diabetesmedikamente nur \xE4rztlich.",
+    tiers: {
+      foundation: [
+        "Zone 2 rund 3 Stunden pro Woche",
+        "Krafttraining 3\xD7 pro Woche",
+        "T\xE4glich gehen",
+        "7\u20138 h Schlaf",
+        "Protein in jeder Mahlzeit",
+        "Nicht rauchen, wenig Alkohol"
+      ],
+      addOn: [
+        "1\xD7 pro Woche VO2max-Intervalle",
+        "Stabilit\xE4t und Gleichgewicht 2\xD7",
+        "Griffkraft und Tragen (Farmer's Walk)",
+        "Hundertj\xE4hrigen-Zehnkampf aufschreiben",
+        "Beziehungen und Sinn pflegen"
+      ],
+      optional: ["Glukosesensor f\xFCr 2\u20134 Wochen", "Zeitfenster f\xFCr Mahlzeiten (Protein beachten)"]
+    },
+    start: [
+      {
+        title: "Woche 1\u20132 \xB7 Bestandsaufnahme",
+        items: [
+          { id: "w1-zehnkampf", text: "10 Dinge aufschreiben, die du mit 90 k\xF6nnen willst" },
+          { id: "w1-werte", text: "VO2max, Griffkraft, Ruhepuls und Gewicht erfassen" },
+          { id: "w1-gehen", text: "Jeden Tag gehen" },
+          { id: "w1-schlaf", text: "Feste Schlafzeit, 7\u20138 h" }
+        ]
+      },
+      {
+        title: "Woche 3\u20136 \xB7 Fundament",
+        items: [
+          { id: "w3-zone2", text: "Zone 2 auf 3 Stunden pro Woche steigern" },
+          { id: "w3-kraft", text: "Krafttraining 3\xD7 pro Woche" },
+          { id: "w3-protein", text: "Protein in jede Mahlzeit" },
+          { id: "w3-stabil", text: "2\xD7 pro Woche Gleichgewicht und Rumpf" }
+        ]
+      },
+      {
+        title: "Ab Woche 7 \xB7 Spitze",
+        items: [
+          { id: "w7-vo2", text: "1\xD7 pro Woche 4\xD7 4 min hart" },
+          { id: "w7-labor", text: "Labor: ApoB, Lp(a) (einmal im Leben), HbA1c, Insulin" },
+          { id: "w7-messen", text: "VO2max und Griffkraft nach 3 Monaten neu messen" }
+        ]
+      }
+    ],
+    labs: [
+      "ApoB",
+      "Lipoprotein(a) \u2013 einmal im Leben",
+      "HbA1c",
+      "Insulin (n\xFCchtern)",
+      "Leberwerte",
+      "hs-CRP"
+    ],
+    tracking: "VO2max, Griffkraft, Ruhepuls und HRV stehen im \xDCberblick; Zone-2-Minuten zeigt Training \u2192 Auswertung."
+  },
+  {
+    id: "strunz",
+    name: "Strunz",
+    author: "Dr. med. Ulrich Strunz",
+    book: "Der Gen-Trick",
+    source: "Dr. med. Ulrich Strunz: Der Gen-Trick \u2013 Kapitel Ern\xE4hrung, N\xE4hrstoffe, Sport, Stress",
+    basis: "Buch und iCoach.Me-Magazin \u201ELongevity \u2013 Der Gen-Trick\u201C (11/2026)",
+    tagline: "Gene sind kein Urteil, sondern Schalter: Ern\xE4hrung, Bewegung und Denken entscheiden mit, welche laufen.",
+    keyFigure: {
+      value: "16 Stunden",
+      text: "Essenspause t\xE4glich: letzte Mahlzeit gegen 19 Uhr, die n\xE4chste zwischen 11 und 13 Uhr."
+    },
+    pillars: [
+      { title: "Ern\xE4hrung", text: "Wenig Kohlenhydrate, viel Protein und Gem\xFCse, t\xE4glich fasten." },
+      { title: "Bewegung", text: "Jeden Tag laufen, dazu Krafttraining." },
+      { title: "Denken", text: "Meditation, tiefer Atem, guter Schlaf und N\xE4he." }
+    ],
+    day: [
+      { time: "07:00", text: "Wasser, Tee oder schwarzer Kaffee \u2013 kein Fr\xFChst\xFCck." },
+      { time: "07:15", text: "N\xFCchtern laufen \u2013 anfangs kurz, jede Woche ein bisschen weiter." },
+      { time: "08:00", text: "10\u201320 min Meditation oder langsames, tiefes Atmen." },
+      {
+        time: "12:00",
+        text: "Erste Mahlzeit: Fisch, Eier oder Fleisch, viel Gem\xFCse und Salat, Beeren."
+      },
+      {
+        time: "Nachmittag",
+        text: "Krafttraining 2\u20133\xD7 pro Woche; Proteinshake nie in der Fastenphase."
+      },
+      {
+        time: "18:30",
+        text: "Letzte Mahlzeit, proteinreich, ohne Brot, Nudeln, Reis, Kartoffeln."
+      },
+      { time: "ab 19:00", text: "Fastenphase: nur Wasser oder Tee." }
+    ],
+    rules: [
+      { value: "16\u201318 h", label: "Fasten t\xE4glich", text: "Mit 12:12 starten, dann 16:8." },
+      { value: "1,2\u20132,0 g/kg", label: "Protein", text: "In 1\u20132 Mahlzeiten plus Shake." },
+      {
+        value: "No Carb",
+        label: "Kohlenhydrate",
+        text: "Nur aus Gem\xFCse, Salat, N\xFCssen und Beeren."
+      },
+      { value: "t\xE4glich", label: "Laufen", text: "Bis es ein Ritual ist." },
+      { value: "5\u201310 \xB5mol/l", label: "Homocystein", text: "Kontrollwert f\xFCr die Methylierung." }
+    ],
+    sections: [
+      {
+        title: "Auf den Teller \u2013 und runter",
+        items: [
+          {
+            label: "Mehr",
+            text: "Gem\xFCse und Salat, Fisch, Eier, Fleisch, Milchprodukte, Oliven\xF6l, N\xFCsse, Beeren."
+          },
+          {
+            label: "Weniger",
+            text: "Zucker, Brot, Nudeln, Reis, Kartoffeln, s\xFC\xDFes Importobst, Abgepacktes."
+          },
+          {
+            label: "Langsam umstellen",
+            text: "Eine Beilage nach der anderen ersetzen statt \u201Eeine Woche Keto\u201C."
+          }
+        ]
+      },
+      {
+        title: "Rohstoffe f\xFCr die Genschalter",
+        items: [
+          { label: "B12, Fols\xE4ure, B6, B2", text: "Homocystein recyceln \u2013 bei Mangel erg\xE4nzen." },
+          { label: "Cholin, Betain", text: "Methylgruppen-Spender \u2013 Eier, Leber, Spinat." },
+          { label: "Vitamin D, Omega-3", text: "Bei Mangel bzw. \xFCber Seefisch." },
+          {
+            label: "Zink, Magnesium, Selen",
+            text: "Helfer der Schalter-Enzyme \u2013 N\xFCsse, Kerne, Fisch."
+          }
+        ]
+      },
+      {
+        title: "Kopf",
+        items: [
+          { label: "Meditation", text: "T\xE4glich, langsam einsteigen." },
+          { label: "N\xE4he", text: "Umarmungen, Gespr\xE4che, Tiere \u2013 heben Oxytocin." },
+          { label: "Weichmacher", text: "Weniger Plastikflaschen und Abgepacktes." }
+        ]
+      }
+    ],
+    assessment: "Weniger Zucker und Wei\xDFmehl, t\xE4gliche Bewegung, Krafttraining und Schlaf sind unstrittig. Strikte Ketose mit sehr viel Fett ist f\xFCr Langlebigkeit nicht belegt, bei manchen steigt das LDL deutlich. Die Wirkung von N\xE4hrstoffen auf Genschalter stammt \xFCberwiegend aus Labor- und Tierdaten \u2013 erst messen, dann gezielt ausgleichen.",
+    caution: "Bei Diabetes-Medikamenten, Nierenerkrankung, Schwangerschaft oder Essst\xF6rung: Fasten und Low Carb nur \xE4rztlich begleitet. Bei Keto nach 6\u20138 Wochen Blutfette, HbA1c und Nieren pr\xFCfen.",
+    tiers: {
+      foundation: [
+        "T\xE4glich laufen oder gehen",
+        "Krafttraining 2\u20133\xD7",
+        "Zucker und Wei\xDFmehl raus",
+        "Viel Gem\xFCse, Beeren, N\xFCsse",
+        "Protein 1,2\u20131,6 g/kg",
+        "Regelm\xE4\xDFig schlafen",
+        "N\xE4he und soziale Kontakte"
+      ],
+      addOn: [
+        "Meditation t\xE4glich",
+        "Intervallfasten 16:8",
+        "Sonnenlicht",
+        "Homocystein und B-Vitamine pr\xFCfen",
+        "Vitamin D bei Mangel",
+        "Fisch oder Omega-3",
+        "Tief atmen"
+      ],
+      optional: ["Weichmacher meiden", "Strikt ketogen (mit Laborkontrolle)", "Glutamin"]
+    },
+    start: [
+      {
+        title: "Woche 1\u20132 \xB7 Laufen & Ruhe",
+        items: [
+          { id: "w1-laufen", text: "Jeden Tag laufen oder gehen" },
+          { id: "w1-meditation", text: "10 min Meditation oder Atmen" },
+          { id: "w1-schlaf", text: "Feste Schlafzeiten" },
+          { id: "w1-zucker", text: "Zucker und S\xFC\xDFgetr\xE4nke raus" }
+        ]
+      },
+      {
+        title: "Woche 3\u20136 \xB7 Dein Teller",
+        items: [
+          { id: "w3-beilagen", text: "Beilagen durch Gem\xFCse ersetzen" },
+          { id: "w3-protein", text: "Protein in jede Mahlzeit" },
+          { id: "w3-kraft", text: "Krafttraining 2\u20133\xD7" },
+          { id: "w3-fenster", text: "Essfenster: 12:12, dann 16:8" }
+        ]
+      },
+      {
+        title: "Ab Woche 7 \xB7 Feinschliff",
+        items: [
+          {
+            id: "w7-labor",
+            text: "Labor: Homocystein, Vitamin D, Omega-3-Index, B12, Blutfette, HbA1c"
+          },
+          { id: "w7-ergaenzen", text: "Nur erg\xE4nzen, was fehlt" },
+          { id: "w7-keto", text: "Optional Keto \u2013 mit Laborkontrolle" }
+        ]
+      }
+    ],
+    labs: ["Homocystein", "Vitamin B12", "25-OH-Vitamin D", "Omega-3-Index", "Blutfette", "HbA1c"],
+    tracking: "Schritte, Ruhepuls, Schlaf und Gewicht in Jumy\u014D Stark Prinzip; das Essfenster unter Nutrition \u2192 Fasttracking."
+  },
+  {
+    id: "sinclair",
+    name: "Sinclair",
+    author: "David A. Sinclair, Matthew D. LaPlante",
+    book: "Das Ende des Alterns",
+    source: "D. A. Sinclair, M. D. LaPlante: Das Ende des Alterns",
+    basis: "iCoach.Me-Magazin \u201ELongevity \u2013 Das Ende des Alterns\u201C (11/2026)",
+    tagline: "Altern ist Informationsverlust im Epigenom \u2013 wie Kratzer auf einer CD. Ein wenig \u201Eguter Stress\u201C schaltet die Abwehr an.",
+    keyFigure: {
+      value: "\u221245 %",
+      text: "Gesamtsterblichkeit bei Menschen, die nur 6\u20138 km pro Woche laufen \u2013 weniger als eine Viertelstunde am Tag."
+    },
+    pillars: [
+      { title: "Weniger essen", text: "Seltener, weniger, mehr Pflanzen." },
+      { title: "Guter Stress", text: "Intensive Bewegung, K\xE4lte und Sauna." },
+      {
+        title: "DNA sch\xFCtzen",
+        text: "Kein Rauch, wenig Strahlung, kein Plastik in der Mikrowelle."
+      }
+    ],
+    day: [
+      { time: "Morgen", text: "Fr\xFChst\xFCck auslassen oder klein halten; Treppen statt Lift." },
+      { time: "Mittag", text: "Erste Mahlzeit, viel Pflanzen, wenig S\xE4ugetier." },
+      { time: "Training", text: "Laufen bzw. Intervalle bei 70\u201385 % der maximalen Herzfrequenz." },
+      { time: "Abend", text: "Kleine Mahlzeit, keine Desserts als Regel; Sauna, danach kalt." },
+      { time: "Nacht", text: "K\xFChl schlafen." }
+    ],
+    rules: [
+      {
+        value: "16:8 \xB7 5:2",
+        label: "Fasten",
+        text: "T\xE4glich, w\xF6chentlich oder 5 Tage Pseudofasten im Monat."
+      },
+      { value: "6\u20138 km", label: "Laufen pro Woche", text: "Atemlos, aber nicht ersch\xF6pft." },
+      { value: "70\u201385 %", label: "HFmax", text: "Intensit\xE4t der harten Einheiten." },
+      { value: "BMI 23\u201325", label: "Gewicht", text: "Im Normalbereich bleiben." }
+    ],
+    sections: [
+      {
+        title: "Der \xDCberlebensschaltkreis",
+        items: [
+          {
+            label: "Sirtuine \u2191",
+            text: "Reparieren DNA und halten das Epigenom in Ordnung \u2013 brauchen NAD."
+          },
+          { label: "AMPK \u2191", text: "Energiesensor: schaltet bei Mangel auf Sparen und Reparatur." },
+          {
+            label: "mTOR \u2193",
+            text: "Wachstumsschalter gebremst \u2013 die Zelle r\xE4umt auf (Autophagie)."
+          }
+        ]
+      },
+      {
+        title: "Aminorichtig essen",
+        items: [
+          {
+            label: "Verarbeitetes Fleisch",
+            text: "Wurst, Schinken, Speck \u2013 mit Darm-, Pankreas- und Prostatakrebs verbunden."
+          },
+          { label: "Rotes Fleisch", text: "Wenig ist okay, viel nicht (TMAO-Verdacht)." },
+          {
+            label: "Methionin, Leucin",
+            text: "Aktivieren mTOR \u2013 reduzieren, wenn nicht f\xFCrs Training gebraucht."
+          }
+        ]
+      },
+      {
+        title: "Pillen im Check",
+        items: [
+          {
+            label: "NMN, NR",
+            text: "Heben NAD bei Tieren; belastbare Langzeitdaten beim Menschen fehlen."
+          },
+          { label: "Resveratrol", text: "Humandaten zu harten Endpunkten d\xFCnn." },
+          {
+            label: "Metformin, Aspirin",
+            text: "Arzneimittel \u2013 nur \xE4rztlich; kein Nutzen f\xFCr Gesunde belegt."
+          },
+          { label: "Vitamin D, K2", text: "Sinnvoll bei Mangel \u2013 erst messen." }
+        ]
+      }
+    ],
+    assessment: "Fasten, Bewegung, Sauna und ein normales Gewicht sind gut vereinbar mit der Studienlage am Menschen. Die Informationstheorie des Alterns ist ein Forschungsmodell. F\xFCr keine Anti-Aging-Pille gibt es strenge Langzeitstudien am Menschen \u2013 die besten Hebel bleiben kostenlos.",
+    caution: "Metformin und Aspirin sind Arzneimittel und geh\xF6ren in \xE4rztliche H\xE4nde. Fasten bei Diabetes-Medikamenten, Schwangerschaft oder Essst\xF6rung nur \xE4rztlich begleitet.",
+    tiers: {
+      foundation: [
+        "Eine Mahlzeit weniger oder 16:8",
+        "Zucker, Brot, Nudeln runter",
+        "Viel Pflanzen, wenig Wurst",
+        "Laufen 6\u20138 km pro Woche",
+        "Krafttraining",
+        "Nicht rauchen",
+        "BMI im Normalbereich",
+        "Regelm\xE4\xDFig Blutwerte"
+      ],
+      addOn: [
+        "Intensive Einheiten 70\u201385 % HFmax",
+        "Sauna regelm\xE4\xDFig",
+        "K\xFChl schlafen",
+        "Weniger tierisches Protein",
+        "R\xF6ntgen und CT nur, wenn n\xF6tig",
+        "Kein Plastik in die Mikrowelle"
+      ],
+      optional: [
+        "K\xE4lte bzw. Eisbad",
+        "NMN oder NR (Datenlage offen)",
+        "Resveratrol (Datenlage d\xFCnn)"
+      ]
+    },
+    start: [
+      {
+        title: "Woche 1\u20132 \xB7 Weniger & seltener",
+        items: [
+          { id: "w1-mahlzeit", text: "Eine Mahlzeit klein halten oder weglassen" },
+          { id: "w1-suess", text: "Desserts und S\xFC\xDFes streichen" },
+          { id: "w1-wurst", text: "Wurst vom Teller" },
+          { id: "w1-treppe", text: "Jeden Tag Treppen statt Lift" }
+        ]
+      },
+      {
+        title: "Woche 3\u20136 \xB7 Guter Stress",
+        items: [
+          { id: "w3-laufen", text: "6\u20138 km Laufen pro Woche" },
+          { id: "w3-intensiv", text: "1\u20132 intensive Einheiten" },
+          { id: "w3-kraft", text: "Krafttraining am Wochenende" },
+          { id: "w3-sauna", text: "Sauna einplanen, k\xFChl schlafen" }
+        ]
+      },
+      {
+        title: "Ab Woche 7 \xB7 Messen",
+        items: [
+          { id: "w7-labor", text: "Blutwerte: HbA1c, Lipide, 25(OH)D, Entz\xFCndung" },
+          { id: "w7-justieren", text: "Mit Essen und Sport nachjustieren" },
+          { id: "w7-arzt", text: "Supplemente oder Medikamente nur nach \xE4rztlichem Gespr\xE4ch" }
+        ]
+      }
+    ],
+    labs: ["HbA1c", "Blutfette", "25-OH-Vitamin D", "hs-CRP", "IGF-1 (optional)"],
+    tracking: "Essfenster, Schritte, Training, Schlaf und Gewicht in Jumy\u014D Stark Prinzip."
+  },
+  {
+    id: "greger",
+    name: "Greger",
+    author: "Dr. Michael Greger",
+    book: "How Not to Age",
+    source: "Dr. Michael Greger: How Not to Age, deutsche Ausgabe \u2013 Teile 1\u20134 und Schlusskapitel",
+    basis: "Buch und iCoach.Me-Magazin \u201ELongevity \u2013 How Not to Age\u201C (11/2026)",
+    tagline: "Die Anti-Aging-Pille liegt in der Gem\xFCseabteilung: vollwertig-pflanzlich essen, bewegen, fr\xFCh am Tag essen.",
+    keyFigure: {
+      value: "+13 Jahre",
+      text: "Lebenszeit brachten wenige einfache Gewohnheiten einem 50-J\xE4hrigen in einer Harvard-Analyse mit \xFCber 100.000 Menschen."
+    },
+    pillars: [
+      { title: "Pflanzen", text: "Mindestens 90 % des Tellers, so vielf\xE4ltig wie m\xF6glich." },
+      { title: "Bewegung", text: "Jeden Tag \u2013 gehen ist das Minimum." },
+      { title: "Weniger", text: "Salz, Alkohol, Wurst und tierisches Protein." },
+      { title: "Essen statt Pillen", text: "Kaum ein Supplement schafft es auf die Liste." }
+    ],
+    day: [
+      { time: "07:00", text: "Wasser oder gr\xFCner Tee \u2013 kein Saft, keine Limo." },
+      { time: "07:30", text: "Gro\xDFes Fr\xFChst\xFCck: Haferflocken, Beeren, 1 EL Leinsamen, Waln\xFCsse." },
+      { time: "Vormittag", text: "Mindestens 20\u201330 min z\xFCgig gehen, an Trainingstagen mehr." },
+      {
+        time: "12:30",
+        text: "Hauptmahlzeit: H\xFClsenfr\xFCchte, Vollkorn, Blattgem\xFCse, Brokkoli, \xBC TL Kurkuma."
+      },
+      { time: "danach", text: "10\u201315 min Verdauungsspaziergang \u2013 bremst den Blutzucker." },
+      { time: "14\u201316 Uhr", text: "2\u20133 Tassen gr\xFCner oder schwarzer Tee, unges\xFC\xDFt." },
+      { time: "17:00", text: "Letzte, kleine Mahlzeit \u2013 danach ist das Essfenster zu." },
+      { time: "21:30", text: "10 min warm duschen oder Fu\xDFbad, 1\u20132 h vor dem Schlafen." }
+    ],
+    rules: [
+      { value: "90 %", label: "Pflanzlich", text: "Vollwertig, t\xE4glich H\xFClsenfr\xFCchte." },
+      { value: "< 10 h", label: "Fr\xFChes Essfenster", text: "Nur fr\xFCh am Tag zeigte es Vorteile." },
+      {
+        value: "0,8 g/kg",
+        label: "Protein",
+        text: "\xDCberwiegend pflanzlich; mit Trainingsziel mehr."
+      },
+      { value: "50", label: "Pflanzen pro Woche", text: "Vielfalt f\xFCrs Mikrobiom." },
+      { value: "BMI 20\u201325", label: "Gewicht", text: "L\xE4ngste Studien: am besten 20\u201322." },
+      { value: "\u2265 7 h", label: "Schlaf", text: "Eine Woche mit 5 h schadet den Gef\xE4\xDFen deutlich." }
+    ],
+    sections: [
+      {
+        title: "Die Anti-Aging-Acht",
+        items: [
+          { label: "N\xFCsse", text: "Eine Handvoll t\xE4glich (12\u201320 g), am besten Waln\xFCsse." },
+          { label: "Gr\xFCnzeug", text: "Blattgem\xFCse und Salat t\xE4glich; Bonus Brokkolisprossen." },
+          { label: "Beeren", text: "T\xE4glich, je dunkler desto besser \u2013 auch tiefgek\xFChlt." },
+          {
+            label: "Pflanzenstress",
+            text: "Gew\xFCrze, Kr\xE4uter, bunte Sorten \u2013 milder Reiz wie Training."
+          },
+          { label: "Darmfutter", text: "50 Pflanzen pro Woche, Ballaststoffe, resistente St\xE4rke." },
+          {
+            label: "Weniger Kalorien",
+            text: "Mehr Volumen mit geringer Energiedichte \u2013 fr\xFCh am Tag."
+          },
+          { label: "Protein mit Ma\xDF", text: "Weniger tierisches Protein senkt IGF-1." },
+          { label: "NAD+ nat\xFCrlich", text: "Bewegung und Ern\xE4hrung statt NR/NMN-Pillen." }
+        ]
+      },
+      {
+        title: "Dein Glas",
+        items: [
+          { label: "1 Wasser", text: "Frauen 4\u20137, M\xE4nner 6\u201311 Gl\xE4ser am Tag." },
+          { label: "2 Tee", text: "Gr\xFCn leicht vorn; verbunden mit geringerer Sterblichkeit." },
+          { label: "3 Kaffee", text: "Ohne Zucker und Wei\xDFer." },
+          { label: "\u2715", text: "Saft, Limo, Alkohol \u2013 auch Rotwein sch\xFCtzt nicht." }
+        ]
+      },
+      {
+        title: "Supplemente laut Greger",
+        items: [
+          { label: "Vitamin B12", text: "Pflicht bei pflanzlicher Ern\xE4hrung und ab 50." },
+          { label: "Jod", text: "Bei pflanzlicher Ern\xE4hrung bewusst einplanen." },
+          {
+            label: "Vitamin D",
+            text: "Kein belegter Sterblichkeitsnutzen \u2013 einen Mangel trotzdem behandeln."
+          },
+          { label: "NR, NMN, Extrakte", text: "Nein \u2013 die ganze Pflanze wirkt besser." }
+        ]
+      }
+    ],
+    assessment: "Mehr H\xFClsenfr\xFCchte, Gem\xFCse, N\xFCsse, Beeren und weniger verarbeitetes Fleisch sind sehr gut belegt. Beim Protein widersprechen sich die Protokolle: 0,8 g/kg reichen ohne Trainingsziel; wer Muskeln aufbaut oder \xFCber 65 ist, liegt mit 1,2\u20131,6 g/kg (\xFCberwiegend pflanzlich) auf der sicheren Seite. Krafttraining steht im Buch nur am Rand \u2013 es geh\xF6rt dazu.",
+    caution: "Wer Warfarin nimmt: vor deutlich mehr Blattgem\xFCse (Vitamin K) mit der \xC4rztin oder dem Arzt sprechen. Kaliumsalz nur nach R\xFCcksprache bei Nieren- oder Herzerkrankung.",
+    tiers: {
+      foundation: [
+        "T\xE4glich 20\u201330 min gehen",
+        "Krafttraining 2\u20133\xD7",
+        "90 % vollwertig-pflanzlich",
+        "H\xFClsenfr\xFCchte t\xE4glich",
+        "Blattgem\xFCse t\xE4glich",
+        "Eine Handvoll N\xFCsse",
+        "Keine Wurst, kein Alkohol",
+        "Mindestens 7 h Schlaf",
+        "BMI 20\u201325, nicht nachsalzen"
+      ],
+      addOn: [
+        "Vitamin B12",
+        "Beeren t\xE4glich",
+        "2\u20133 Tassen Tee",
+        "50 Pflanzen pro Woche",
+        "Fr\xFChes Essfenster unter 10 h",
+        "Protein mit Ma\xDF",
+        "Warm duschen vor dem Schlaf"
+      ],
+      optional: ["\xBC TL Kurkuma", "30 g Brokkolisprossen"]
+    },
+    start: [
+      {
+        title: "Woche 1\u20132 \xB7 Weglassen & losgehen",
+        items: [
+          { id: "w1-gehen", text: "T\xE4glich 20\u201330 min gehen" },
+          { id: "w1-salz", text: "Salzstreuer vom Tisch" },
+          { id: "w1-saft", text: "Saft und Limo gegen Wasser oder Tee" },
+          { id: "w1-wurst", text: "Alkohol und Wurst streichen" },
+          { id: "w1-schlaf", text: "Mindestens 7 h Schlaf" }
+        ]
+      },
+      {
+        title: "Woche 3\u20136 \xB7 Dein Teller",
+        items: [
+          { id: "w3-taeglich", text: "T\xE4glich Bohnen, Gr\xFCnzeug, N\xFCsse, Beeren" },
+          { id: "w3-fruehstueck", text: "Gro\xDFes Fr\xFChst\xFCck, kleines Abendessen" },
+          { id: "w3-kraft", text: "Krafttraining 2\u20133\xD7 pro Woche" },
+          { id: "w3-b12", text: "B12, wenn pflanzlich oder \xFCber 50" }
+        ]
+      },
+      {
+        title: "Ab Woche 7 \xB7 Vielfalt",
+        items: [
+          { id: "w7-50", text: "50 Pflanzen pro Woche z\xE4hlen" },
+          { id: "w7-tee", text: "Tee als Standardgetr\xE4nk" },
+          { id: "w7-kurkuma", text: "Kurkuma und Sprossen einbauen" },
+          { id: "w7-bmi", text: "Richtung BMI 20\u201325" }
+        ]
+      }
+    ],
+    labs: [
+      "Blutdruck",
+      "LDL-Cholesterin",
+      "HbA1c",
+      "Vitamin B12",
+      "Jod bzw. TSH bei pflanzlicher Ern\xE4hrung"
+    ],
+    tracking: "Gewicht, Schritte und Schlaf in Jumy\u014D Stark Prinzip; das T\xE4gliche Dutzend unten zum Abhaken."
+  },
+  {
+    id: "darm",
+    name: "Darm-Di\xE4t",
+    author: "Dr. med. Michaela Axt-Gadermann",
+    book: "Schlank mit Darm \u2013 Die Darm-Di\xE4t",
+    source: "Michaela Axt-Gadermann: Schlank mit Darm \u2013 Die Darm-Di\xE4t, aktualisierte Neuausgabe, Kapitel 6\u20137",
+    basis: "Buch",
+    tagline: "Das Mikrobiom isst mit: Ballaststoffe und Pr\xE4biotika f\xFCttern die \u201Eschlanken\u201C Bakterien, Entz\xFCndung runter.",
+    keyFigure: {
+      value: "30 g",
+      text: "Ballaststoffe t\xE4glich \u2013 mindestens; langsam steigern, damit sich die Darmbakterien anpassen."
+    },
+    pillars: [
+      { title: "Ballaststoffe", text: "Mindestens 30 g am Tag, mit viel Pr\xE4biotika." },
+      { title: "Darmbarriere", text: "Butyrat aus resistenter St\xE4rke st\xE4rkt die Schleimhaut." },
+      { title: "Entz\xFCndung runter", text: "Omega-3, Kurkuma und Ingwer statt Industrie-Fett." },
+      { title: "Bewegung", text: "Mindestens 30 min an den meisten Tagen." }
+    ],
+    day: [
+      {
+        time: "Fr\xFChst\xFCck",
+        text: "Vollkornflocken mit Apfel (mit Schale), Beeren, Leinsamen oder N\xFCssen."
+      },
+      { time: "Mittag", text: "Komplexe Kohlenhydrate (Vollkorn, H\xFClsenfr\xFCchte) mit viel Gem\xFCse." },
+      {
+        time: "Zwischendurch",
+        text: "Wasser, unges\xFC\xDFter Tee, 2\u20133 Tassen schwarzer Kaffee \u2013 keine Snacks."
+      },
+      { time: "Abend", text: "Eiwei\xDF und Gem\xFCse; Omega-3-\xD6le (Lein-, Raps-, Walnuss\xF6l)." },
+      { time: "Bis abends", text: "2 Liter getrunken \u2013 Ballaststoffe brauchen Wasser." }
+    ],
+    rules: [
+      { value: "\u2265 30 g", label: "Ballaststoffe", text: "T\xE4glich; langsam steigern." },
+      { value: "3", label: "Mahlzeiten", text: "Ohne Snacks, wenn du abnehmen willst." },
+      { value: "2 l", label: "Trinken", text: "Wasser und Tee; Alkohol meiden." },
+      { value: "30 min", label: "Bewegung", text: "An den meisten Tagen, jede Form z\xE4hlt." },
+      {
+        value: "\u2265 12 Wochen",
+        label: "Probiotika",
+        text: "Wenn, dann ausreichend lang und hoch dosiert."
+      }
+    ],
+    sections: [
+      {
+        title: "Bakterienfutter",
+        items: [
+          {
+            label: "Pr\xE4biotika",
+            text: "Chicor\xE9e, Spargel, Topinambur, Schwarzwurzeln, Zwiebeln, Knoblauch, Artischocken."
+          },
+          {
+            label: "Resistente St\xE4rke",
+            text: "Gekochte und abgek\xFChlte Kartoffeln, Reis, Nudeln; Haferflocken, leicht gr\xFCne Bananen."
+          },
+          {
+            label: "Ballaststoffriesen",
+            text: "Leinsamen, Kleie, H\xFClsenfr\xFCchte, N\xFCsse, Beeren, Vollkornbrot."
+          }
+        ]
+      },
+      {
+        title: "F\xFCnf Tricks f\xFCr mehr Ballaststoffe",
+        items: [
+          { label: "1", text: "Fr\xFChst\xFCck aufpeppen: Vollkornflocken, Samen, Beeren." },
+          { label: "2", text: "Vollkorn bevorzugen \u2013 nicht jedes dunkle Brot ist Vollkorn." },
+          { label: "3", text: "Zu jeder Mahlzeit Salat, Gem\xFCse oder Rohkost; N\xFCsse und Beeren." },
+          { label: "4", text: "Langsam steigern \u2013 sonst drohen Bl\xE4hungen." },
+          { label: "5", text: "Ausreichend trinken." }
+        ]
+      },
+      {
+        title: "Was der Darmflora schadet",
+        items: [
+          { label: "S\xFC\xDFstoffe", text: "K\xF6nnen das Mikrobiom ver\xE4ndern." },
+          {
+            label: "Emulgatoren",
+            text: "K\xF6nnen die Darmbarriere schw\xE4chen \u2013 Fertigprodukte meiden."
+          },
+          { label: "Darmreinigung", text: "Verarmt das Mikrobiom nachhaltig." },
+          { label: "Stress, Schlafmangel", text: "Verschieben die Bakterien und machen hungrig." }
+        ]
+      }
+    ],
+    assessment: "Mehr Ballaststoffe, Vollkorn und H\xFClsenfr\xFCchte sind f\xFCr Gewicht, Blutzucker und Herz gut belegt. Die Einteilung in \u201Eschlanke\u201C und \u201Edicke\u201C Bakterien ist vereinfacht; Probiotika wirken stammabh\xE4ngig und bescheiden. Die 1.000-kcal-Variante des Buchs ist eine Abnehmphase, kein Dauerprotokoll.",
+    caution: "Bei Reizdarm, entz\xFCndlicher Darmerkrankung oder nach Darmoperationen Ballaststoffe nur in Absprache steigern. Probiotika bei Immunschw\xE4che nur \xE4rztlich.",
+    tiers: {
+      foundation: [
+        "Mindestens 30 g Ballaststoffe",
+        "Vollkorn statt Wei\xDFmehl",
+        "Zu jeder Mahlzeit Gem\xFCse oder Rohkost",
+        "2 l Wasser und Tee",
+        "30 min Bewegung",
+        "Fertigprodukte mit Emulgatoren meiden"
+      ],
+      addOn: [
+        "Pr\xE4biotika so oft wie m\xF6glich",
+        "Resistente St\xE4rke (gekocht und abgek\xFChlt)",
+        "Omega-3-\xD6le und fetter Fisch",
+        "Kurkuma und Ingwer",
+        "2\u20133 Tassen schwarzer Kaffee"
+      ],
+      optional: [
+        "Ballaststoffpulver langsam auf 10\u201315 g",
+        "Multispezies-Probiotikum mindestens 12 Wochen"
+      ]
+    },
+    start: [
+      {
+        title: "Woche 1\u20132 \xB7 Ballast aufbauen",
+        items: [
+          { id: "w1-fruehstueck", text: "Fr\xFChst\xFCck mit Vollkornflocken, Samen und Beeren" },
+          { id: "w1-trinken", text: "2 l trinken" },
+          { id: "w1-langsam", text: "Ballaststoffe langsam steigern" }
+        ]
+      },
+      {
+        title: "Woche 3\u20136 \xB7 Pr\xE4biotika",
+        items: [
+          { id: "w3-praebiotika", text: "T\xE4glich ein Pr\xE4biotikum (Zwiebel, Lauch, Chicor\xE9e \u2026)" },
+          { id: "w3-staerke", text: "Resistente St\xE4rke: Kartoffeln oder Reis vom Vortag" },
+          { id: "w3-30g", text: "30 g Ballaststoffe erreichen" },
+          { id: "w3-bewegung", text: "30 min Bewegung an den meisten Tagen" }
+        ]
+      },
+      {
+        title: "Ab Woche 7 \xB7 Entz\xFCndung",
+        items: [
+          { id: "w7-omega3", text: "Omega-3-\xD6le und Fisch einbauen" },
+          { id: "w7-gewuerz", text: "Kurkuma und Ingwer regelm\xE4\xDFig" },
+          { id: "w7-emulgator", text: "Zutatenlisten auf Emulgatoren und S\xFC\xDFstoffe pr\xFCfen" }
+        ]
+      }
+    ],
+    labs: ["hs-CRP", "HbA1c", "Blutfette", "Ferritin (bei viel Vollkorn und wenig Fleisch)"],
+    tracking: "Ballaststoffe pro Tag zeigt Nutrition \u2192 Tagebuch; Gewicht und Bauchumfang unter Body."
+  },
+  {
+    id: "truebel",
+    name: "Tr\xFCbel",
+    author: "Hubert Tr\xFCbel",
+    book: "Longevity \u2013 Die Anti-Bullshit-Formel",
+    source: "Hubert Tr\xFCbel: Longevity \u2013 Die Anti-Bullshit-Formel, Kneipp Verlag 2026 (ISBN 978-3-99040-833-9)",
+    basis: "Buch (E-Book), Kapitel Anti-Bullshit-Formel, Strategieschrauben und 6-Wochen-Plan",
+    tagline: "Erst die Evidenz pr\xFCfen, dann investieren: Wenige Ma\xDFnahmen bringen den gr\xF6\xDFten Teil der gesunden Jahre \u2013 f\xFCnf Strategieschrauben statt Pillen-Overload.",
+    keyFigure: {
+      value: "6,3 Jahre",
+      text: "l\xE4nger in guter Gesundheit lebten die aktivsten 50- bis 75-J\xE4hrigen im Vergleich zu Inaktiven."
+    },
+    pillars: [
+      { title: "Vorbeugung", text: "Vorsorgeuntersuchungen nutzen, Risiken fr\xFCh erkennen." },
+      { title: "Bewegung", text: "150 min pro Woche plus Kraft \u2013 mit Spa\xDF, in jedem Alter." },
+      { title: "Ern\xE4hrung", text: "Pflanzenbetont, wenig Hochverarbeitetes, Essenspausen." },
+      { title: "Erholung", text: "Schlaf, Pausen, Achtsamkeit \u2013 Stress in Balance." },
+      { title: "Sinn & Kontakte", text: "Beruf(ung), starke und schwache Bindungen." }
+    ],
+    day: [
+      {
+        time: "Aufstehen",
+        text: "5 Minuten den Atem beobachten \u2013 der kleinste m\xF6gliche Schritt z\xE4hlt."
+      },
+      { time: "Arbeitsweg", text: "Zu Fu\xDF, mit dem Rad oder eine Station fr\xFCher aussteigen." },
+      {
+        time: "Bei der Arbeit",
+        text: "Sitzen alle 30 min unterbrechen; Stehen oder Gehen statt Sitzen z\xE4hlt mit."
+      },
+      {
+        time: "Ab 10 Uhr",
+        text: "Erste Mahlzeit: Gem\xFCse, H\xFClsenfr\xFCchte, Vollkorn \u2013 nichts Hochverarbeitetes."
+      },
+      { time: "Getr\xE4nke", text: "Wasser, Tee, Kaffee ohne Zucker \u2013 keine fl\xFCssigen Kalorien." },
+      { time: "Nachmittag", text: "Training laut Wochenplan oder ein z\xFCgiger Spaziergang." },
+      { time: "18 Uhr", text: "Die K\xFCche macht Feierabend \u2013 Essfenster etwa 10\u201318 Uhr." },
+      { time: "Abend", text: "Eine echte Begegnung: anrufen, treffen, danke sagen." },
+      { time: "Schlafen", text: "7\u20138 Stunden, feste Zeiten; Bildschirme vorher weg." }
+    ],
+    rules: [
+      {
+        value: "150 min",
+        label: "Bewegung",
+        text: "Moderat pro Woche (oder 75 min intensiv), Kraft dazu; bis 500 min lohnt sich."
+      },
+      {
+        value: "30 min",
+        label: "Sitzen ersetzen",
+        text: "T\xE4glich 30 min Sitzen gegen moderate Bewegung tauschen."
+      },
+      {
+        value: "6\u20138 h",
+        label: "Essfenster",
+        text: "Z. B. 10\u201318 Uhr \u2013 weniger Kalorien ohne Z\xE4hlen."
+      },
+      {
+        value: "5:2",
+        label: "Alternative",
+        text: "2 Tage mit 500\u2013750 kcal; mit einem leichten Tag starten."
+      },
+      {
+        value: "10\u201320 g",
+        label: "Protein danach",
+        text: "In der ersten Stunde nach harter Belastung (ACSM)."
+      },
+      {
+        value: "1\xD7 im Jahr",
+        label: "Misogi",
+        text: "Eine Herausforderung mit echtem Risiko zu scheitern."
+      }
+    ],
+    sections: [
+      {
+        title: "Die Anti-Bullshit-Formel",
+        items: [
+          {
+            label: "Evidenz",
+            text: "Metaanalyse (E1) > einzelne randomisierte Studie (E2) > Beobachtung (E3) > Fallbericht, Meinung (E4) \u2013 Einteilung nach GRADE."
+          },
+          {
+            label: "Pareto",
+            text: "Die 20 % der Ma\xDFnahmen suchen, die 80 % des Nutzens bringen: Bewegung, Ern\xE4hrung, Schlaf, Vorsorge."
+          },
+          {
+            label: "Dosis",
+            text: "Mehr ist nicht automatisch besser \u2013 bei hoher Dosis kippt der Nutzen oft in Nebenwirkungen."
+          }
+        ]
+      },
+      {
+        title: "Evidenz-Radar",
+        items: [
+          { label: "Quelle?", text: "Werden Studien genannt und lassen sie sich finden (PubMed)?" },
+          { label: "Meinung oder Studie?", text: "Korrelation und Ursache sauber getrennt?" },
+          {
+            label: "Gr\xF6\xDFe",
+            text: "Unter 30 Teilnehmende, nur Zellen oder Tiere: wenig aussagekr\xE4ftig."
+          },
+          {
+            label: "Kontrolle",
+            text: "Gab es eine Kontrollgruppe, idealerweise zuf\xE4llig zugeteilt?"
+          },
+          { label: "Geld", text: "Wer hat bezahlt \u2013 profitiert jemand vom Ergebnis?" },
+          { label: "Aktualit\xE4t", text: "Gibt es neuere Arbeiten zum selben Thema?" }
+        ]
+      },
+      {
+        title: "Evidenzgrade im Buch",
+        items: [
+          { label: "E1/E2", text: "Bewegung, Sport, Fitness; Yoga." },
+          {
+            label: "E2/E3",
+            text: "Pflanzenbasierte, vegetarische, vegane Kost; Achtsamkeit, Tai Chi, Qigong."
+          },
+          { label: "E3", text: "Omega-3 als Kapsel, Flavanole (Kakao)." },
+          {
+            label: "E3/E4",
+            text: "Schlaf als Anti-Aging-Hebel, Metformin, GLP-1, Resveratrol, NAD-Vorstufen (NMN)."
+          },
+          {
+            label: "E4",
+            text: "Multivitamin (kein Nutzen in gro\xDFen Studien), Vitamin C/D ohne Mangel, Spermidin, Rapamycin, Senolytika, Plasmaaustausch."
+          }
+        ]
+      },
+      {
+        title: "Werkzeuge zum Dranbleiben",
+        items: [
+          { label: "WOOP", text: "Wunsch, Ergebnis, Hindernis, Plan \u2013 mit Wenn-dann-S\xE4tzen." },
+          { label: "MVP", text: "Mini-Mini-Schritt statt gro\xDFer Vorsatz: heute f\xFCnf Minuten." },
+          { label: "Erfolgskette", text: "Jeden aktiven Tag im Kalender markieren." },
+          {
+            label: "Commitment",
+            text: "Ziel teilen oder einen Vertrag mit sich selbst schlie\xDFen."
+          },
+          {
+            label: "Fresh Start",
+            text: "An einem klaren Startpunkt beginnen: Montag, Monatsanfang."
+          }
+        ]
+      }
+    ],
+    assessment: "Der Ansatz folgt der evidenzbasierten Medizin und passt zur Studienlage: Bewegung, Nichtrauchen, pflanzenbetonte Kost, Schlaf und soziale Einbindung sind die gro\xDFen Hebel, die meisten Supplemente und Anti-Aging-Medikamente sind beim Menschen nicht belegt. Die Evidenzgrade sind die Einsch\xE4tzung des Autors. Tests zum \u201Ebiologischen Alter\u201C eignen sich zur Motivation, nicht f\xFCr Therapieentscheidungen.",
+    caution: "Ein Misogi muss zu Alter, Fitness und Gesundheit passen \u2013 vor Extremleistungen sportmedizinisch untersuchen lassen. Einen ganzen Fastentag nur mit Erfahrung und nach \xE4rztlicher R\xFCcksprache, nicht bei Essst\xF6rungen, Schwangerschaft oder Diabetes-Medikamenten.",
+    tiers: {
+      foundation: [
+        "150 min Bewegung pro Woche, Kraft dazu",
+        "Sitzen regelm\xE4\xDFig unterbrechen",
+        "Pflanzenbetont, kaum Hochverarbeitetes",
+        "Keine fl\xFCssigen Kalorien",
+        "Nicht rauchen",
+        "7\u20138 h Schlaf",
+        "Vorsorgeuntersuchungen nach Alter",
+        "Eine echte Begegnung am Tag"
+      ],
+      addOn: [
+        "Essfenster 10\u201318 Uhr oder 5:2",
+        "Yoga (st\xE4rkste Evidenz der Entspannungsverfahren)",
+        "Achtsamkeit, Tai Chi oder Qigong",
+        "Misogi einmal im Jahr",
+        "Sinnfragen kl\xE4ren, eine neue Rolle testen"
+      ],
+      optional: [
+        "Supplemente nur bei nachgewiesenem Mangel (Vitamin D, B12 bei veganer Kost)",
+        "Biologisches Alter per Fragebogen einsch\xE4tzen",
+        "Genetische Beratung bei famili\xE4rem Risiko"
+      ]
+    },
+    start: [
+      {
+        title: "Woche 1\u20132 \xB7 Standort & Bewegung",
+        items: [
+          { id: "w1-woop", text: "WOOP: Wunsch-Altersbild, Hindernis, Wenn-dann-Plan" },
+          { id: "w1-felder", text: "Handlungsfelder w\xE4hlen und ein MVP festlegen" },
+          { id: "w1-vorsorge", text: "F\xE4llige Vorsorgeuntersuchungen planen" },
+          { id: "w2-misogi", text: "Pers\xF6nliches Misogi festlegen und eintragen" },
+          { id: "w2-bewegung", text: "Erste Woche mit 150 min Bewegung" }
+        ]
+      },
+      {
+        title: "Woche 3\u20134 \xB7 Essen & Erholung",
+        items: [
+          { id: "w3-fasten", text: "Fasten-Reset testen: 14\u201316 h Pause oder Dinner Cancelling" },
+          { id: "w3-upf", text: "Hochverarbeitetes und S\xFC\xDFgetr\xE4nke ersetzen" },
+          { id: "w4-balance", text: "Stress-Balance einsch\xE4tzen, Wunsch formulieren" },
+          { id: "w4-pause", text: "T\xE4glich 5 min Atem- oder Achtsamkeits\xFCbung" }
+        ]
+      },
+      {
+        title: "Woche 5\u20136 \xB7 Kontakte & Gewohnheit",
+        items: [
+          { id: "w5-inventur", text: "Kontakt-Inventur: 3 starke, 3 schwache Bindungen" },
+          { id: "w5-begegnung", text: "Jede Woche eine echte Begegnung ansto\xDFen" },
+          { id: "w6-gewohnheit", text: "Die wirksamste Ver\xE4nderung als Gewohnheit verankern" },
+          {
+            id: "w6-naechster",
+            text: "N\xE4chsten kleinen Schritt f\xFCr die kommenden Monate festlegen"
+          }
+        ]
+      }
+    ],
+    labs: [
+      "Blutfette (LDL, HDL, Triglyceride)",
+      "HbA1c",
+      "Vitamin B12 (bei veganer Kost)",
+      "25-OH-Vitamin D (bei Mangelrisiko)"
+    ],
+    tracking: "Bewegungsminuten, Schritte, Schlaf und Gewicht zeigt Jumy\u014D Stark Prinzip; Vorsorgetermine im Kalender, Erfolgskette im To-do."
+  },
+  {
+    id: "kompass",
+    name: "Longevity-Kompass",
+    author: "Volker Limmroth & Gerd Wirtz",
+    book: "Der Longevity-Kompass",
+    source: "Prof. Dr. Volker Limmroth, Dr. Gerd Wirtz: Der Longevity-Kompass, Ullstein 2025 (ISBN 978-3-8437-3287-1)",
+    basis: "Buch (E-Book), Kapitel \u201EDie S\xE4ulen der Langlebigkeit\u201C mit SMART- und ADVANCED-Stufen",
+    tagline: "Acht S\xE4ulen, jede mit einem einfachen SMART-Einstieg und einer ADVANCED-Stufe \u2013 erst den Alltag \xE4ndern, dann verfeinern und alles messen.",
+    keyFigure: {
+      value: "8 S\xE4ulen",
+      text: "Bewegung, Ern\xE4hrung, Gehirn, Schlaf, Soziales, Hitze & K\xE4lte, Vorsorge, Medikamente \u2013 jede selbst von 1 bis 10 bewerten."
+    },
+    pillars: [
+      { title: "Bewegung", text: "Alltag aktiv, Kraft mit Steigerung, Ausdauer, HIIT, Balance." },
+      { title: "Ern\xE4hrung & Fasten", text: "Pflanzenbetont, Vollkorn, 16 Stunden Essenspause." },
+      {
+        title: "Schlaf & Gehirn",
+        text: "Eigene Schlafdauer finden, Neues lernen, Blutdruck im Blick."
+      },
+      { title: "Hitze & K\xE4lte", text: "Wechseldusche, Sauna, Eisbad \u2013 dosiert steigern." },
+      {
+        title: "Vorsorge & Soziales",
+        text: "Check-ups nach Kalender, Kontakte als feste Termine."
+      }
+    ],
+    day: [
+      {
+        time: "Morgens",
+        text: "Wechseldusche: 30 s kalt, auf 60\u201390 s steigern, 1 min warm, 3 Runden, kalt enden."
+      },
+      { time: "Z\xE4hneputzen", text: "Dabei auf einem Bein stehen \u2013 Balance gegen St\xFCrze." },
+      { time: "Bei der Arbeit", text: "Alle 60\u201390 min aktive Pause; Treppe statt Aufzug." },
+      { time: "12 Uhr", text: "Erste Mahlzeit: Gem\xFCse in jede Mahlzeit, Vollkorn, gute Fette." },
+      { time: "Nachmittag", text: "Snack nur bei Hunger: Obst, N\xFCsse, Joghurt." },
+      { time: "Abends", text: "Bewegung laut Plan oder 30\u201360 min z\xFCgig gehen." },
+      {
+        time: "Vor 20 Uhr",
+        text: "Abendessen mit wenig schnellen Kohlenhydraten \u2013 dann 16 h Pause."
+      },
+      { time: "30\u201360 min vorher", text: "Handy weg, lesen oder entspannen." },
+      { time: "Schlafen", text: "Schlafzimmer 17\u201318 \xB0C, dunkel und ruhig, eigene Schlafdauer." }
+    ],
+    rules: [
+      { value: "150 min", label: "Bewegung", text: "Moderat pro Woche (SMART-Stufe)." },
+      {
+        value: "3 \xD7 45\u201360 min",
+        label: "Kraft",
+        text: "Grund\xFCbungen, Gewicht alle 1\u20132 Wochen steigern."
+      },
+      {
+        value: "70\u201380 %",
+        label: "Ausdauer",
+        text: "Der maximalen Herzfrequenz, 2\xD7 pro Woche 60\u201390 min."
+      },
+      { value: "16 h", label: "Essenspause", text: "Z. B. 12\u201320 Uhr essen; sonst 14\u201315 h." },
+      { value: "10.000", label: "Schritte", text: "T\xE4glich (ADVANCED-Stufe)." },
+      {
+        value: "17\u201318 \xB0C",
+        label: "Schlafzimmer",
+        text: "K\xFChl schlafen, 30\u201360 min ohne Bildschirm."
+      },
+      { value: "2 l", label: "Wasser", text: "Als Faustregel am Tag." }
+    ],
+    sections: [
+      {
+        title: "Bewegung ADVANCED",
+        items: [
+          {
+            label: "Kraft",
+            text: "3\xD7 pro Woche 45\u201360 min: Kniebeugen, Kreuzheben, Bankdr\xFCcken, Klimmz\xFCge."
+          },
+          { label: "Ausdauer", text: "2\xD7 pro Woche 60\u201390 min Laufen, Rad oder Schwimmen." },
+          { label: "HIIT", text: "1\xD7 pro Woche 20\u201330 min, z. B. 10 \xD7 30 s Sprint / 30 s Pause." },
+          { label: "Beweglichkeit", text: "T\xE4glich 15\u201320 min; vor dem Training dynamisch dehnen." },
+          {
+            label: "Balance",
+            text: "3\xD7 pro Woche 15 min, z. B. Einbeinstand mit geschlossenen Augen."
+          },
+          { label: "Natur & Ruhe", text: "1\xD7 pro Woche 2 h drau\xDFen; 1\u20132 Ruhetage pro Woche." },
+          {
+            label: "Testen",
+            text: "Ausdauer, Kraft, K\xF6rperzusammensetzung alle 4\u20136 Wochen messen."
+          }
+        ]
+      },
+      {
+        title: "Hitze und K\xE4lte",
+        items: [
+          { label: "Wechseldusche", text: "T\xE4glich zum Abschluss der Dusche, kalt beenden." },
+          { label: "Hand-/Fu\xDFbad", text: "Unter 15 \xB0C, 1\u20132 min; Einsteiger k\xFCrzer." },
+          {
+            label: "Warmes Bad",
+            text: "38\u201340 \xB0C, 15\u201320 min, 2\u20133\xD7 pro Woche \u2013 f\xF6rdert den Schlaf."
+          },
+          {
+            label: "Sauna",
+            text: "8\u201315 min, 2\u20133 G\xE4nge, dazwischen abk\xFChlen und ruhen, viel trinken."
+          },
+          { label: "Eisschwimmen", text: "1\u20132 min, Kopf \xFCber Wasser \u2013 nie allein." }
+        ]
+      },
+      {
+        title: "Vorsorge nach Kalender",
+        items: [
+          { label: "Check-up", text: "Ab 35 regelm\xE4\xDFig, mit Blutwerten und Blutdruck." },
+          { label: "Haut", text: "Hautkrebs-Screening ab 35 alle 2 Jahre." },
+          { label: "Darm", text: "Ab 50 Darmspiegelung (alle 10 Jahre)." },
+          { label: "Augen", text: "Ab 40 alle 2 Jahre, ab 60 j\xE4hrlich." },
+          { label: "Z\xE4hne", text: "2\xD7 im Jahr Kontrolle und Reinigung." },
+          { label: "Blutdruck", text: "Mindestens 1\xD7 im Jahr; \xFCber 120/80 mmHg \xF6fter." }
+        ]
+      },
+      {
+        title: "Schlaf und Gehirn",
+        items: [
+          {
+            label: "Schlafdauer",
+            text: "\xDCber Wochen herausfinden: kurz (5\u20136 h), mittel (7\u20138 h) oder lang (> 8 h)."
+          },
+          {
+            label: "Abkl\xE4ren",
+            text: "Schnarchen, \xDCbergewicht und Tagesm\xFCdigkeit: an Schlafapnoe denken."
+          },
+          { label: "Schlafmittel", text: "Regelm\xE4\xDFig eingenommen: \xE4rztlich pr\xFCfen lassen." },
+          { label: "Gehirn", text: "Rauchfrei, Blutdruck behandeln, Helm tragen, Neues lernen." },
+          { label: "Koordination", text: "Tennis, Tanzen, Golf erg\xE4nzen die Ausdauer." }
+        ]
+      }
+    ],
+    assessment: "Die SMART-Stufen entsprechen den g\xE4ngigen Empfehlungen und sind gut umsetzbar. In den ADVANCED-Stufen steht auch Umstrittenes: Ganzk\xF6rper-MRT oder Low-Dose-CT ohne Anlass, Telomer-Messungen, j\xE4hrliche Schlaflabor-Untersuchungen, Metformin oder NMN f\xFCr Gesunde \u2013 daf\xFCr fehlen Belege am Menschen oder Leitlinien. Die Aussage, m\xE4\xDFige Trinker lebten l\xE4nger, sehen neuere Auswertungen kritisch. Wearables sch\xE4tzen Tiefschlaf nur ungenau.",
+    caution: "K\xE4lte- und Hitzeanwendungen bei Herz-Kreislauf-Erkrankungen vorher \xE4rztlich abkl\xE4ren; Eisschwimmen nie allein. Metformin, Rapamycin oder NMN nur \xE4rztlich begleitet \u2013 NMN ist in der EU kein zugelassenes Nahrungserg\xE4nzungsmittel. Fasten nicht bei Essst\xF6rungen, in der Schwangerschaft oder mit Diabetes-Medikamenten ohne R\xFCcksprache.",
+    tiers: {
+      foundation: [
+        "150 min moderat pro Woche, Treppe und Rad im Alltag",
+        "Aktive Pausen alle 60\u201390 min",
+        "Gem\xFCse in jede Mahlzeit, Vollkorn, gute Fette",
+        "Wenig Verarbeitetes, wenig Alkohol",
+        "Eigene Schlafdauer, k\xFChles Schlafzimmer",
+        "Rauchfrei, Blutdruck kennen",
+        "Kontakte als feste Termine",
+        "Vorsorgeuntersuchungen nach Kalender"
+      ],
+      addOn: [
+        "Kraft 3\xD7 mit Steigerung, Ausdauer 2\xD7, HIIT 1\xD7",
+        "Balance und Beweglichkeit",
+        "Essenspause 16 h",
+        "Fermentiertes, Beeren, gr\xFCner Tee",
+        "Wechseldusche, Sauna",
+        "Neues lernen: Sprache oder Instrument",
+        "Ehrenamt, Verein, Kurse"
+      ],
+      optional: [
+        "Blutzucker-Sensor f\xFCr 2\u20134 Wochen",
+        "K\xE4ltekabine oder Eisbad",
+        "Erweiterte Blutwerte (Entz\xFCndung, N\xE4hrstoffe)",
+        "Medikamente nur \xE4rztlich"
+      ]
+    },
+    start: [
+      {
+        title: "Woche 1\u20132 \xB7 Standort",
+        items: [
+          { id: "w1-saeulen", text: "Alle 8 S\xE4ulen von 1 bis 10 bewerten (Ist und Soll)" },
+          { id: "w1-prio", text: "S\xE4ulen nach pers\xF6nlicher Wichtigkeit ordnen" },
+          { id: "w1-smart", text: "F\xFCr die wichtigste S\xE4ule ein SMART-Ziel formulieren" },
+          { id: "w2-baseline", text: "Ausgangswerte messen: Gewicht, Ruhepuls, Kraft, Schritte" }
+        ]
+      },
+      {
+        title: "Woche 3\u20136 \xB7 SMART-Stufe",
+        items: [
+          { id: "w3-pausen", text: "Aktive Pausen und Treppe statt Aufzug" },
+          { id: "w3-gemuese", text: "Gem\xFCse in jede Mahlzeit" },
+          { id: "w3-schlaf", text: "Schlafzimmer 17\u201318 \xB0C, Handy 30 min vorher weg" },
+          { id: "w4-dusche", text: "Wechseldusche zum Abschluss der Dusche" },
+          { id: "w5-kontakt", text: "Feste Zeit f\xFCr Anrufe und Nachrichten" },
+          { id: "w6-vorsorge", text: "Vorsorgekalender anlegen" }
+        ]
+      },
+      {
+        title: "Ab Woche 7 \xB7 ADVANCED",
+        items: [
+          { id: "w7-kraft", text: "Krafttraining 3\xD7 pro Woche mit Steigerung" },
+          { id: "w7-fasten", text: "Essenspause auf 14\u201316 h ausdehnen" },
+          { id: "w7-lernen", text: "Ein neues Wissensgebiet beginnen" },
+          { id: "w7-test", text: "Nach 4\u20136 Wochen erneut messen und anpassen" }
+        ]
+      }
+    ],
+    labs: [
+      "Blutfette (Gesamt-, LDL-, HDL-Cholesterin, Triglyceride)",
+      "N\xFCchternglukose und HbA1c",
+      "25-OH-Vitamin D",
+      "Vitamin B12",
+      "hs-CRP"
+    ],
+    tracking: "Schritte, Training, Ruhepuls, HRV, Schlaf und Gewicht erfasst Jumy\u014D Stark Prinzip; ein- bis zweimal im Jahr Blutwerte, w\xF6chentlich wiegen."
+  },
+  {
+    id: "augen",
+    name: "Augen-Yoga",
+    author: "Kazuhiro Nakagawa",
+    book: "Augen-Yoga",
+    source: "Kazuhiro Nakagawa: Augen-Yoga, Goldmann 2017 (ISBN 978-3-641-19291-4)",
+    basis: "Buch (E-Book), Kapitel Augentraining 1\u20136 und Anti-Aging f\xFCr die Augen; Einordnung nach augen\xE4rztlicher Studienlage",
+    tagline: "Sehen ist Teamarbeit von Augen und Gehirn: Augen bewegen, zwischen nah und fern wechseln, blinzeln und aufrecht sitzen \u2013 gegen m\xFCde Bildschirm-Augen.",
+    keyFigure: {
+      value: "2\u20133 min",
+      text: "lang blinzeln manche beim Surfen oder Spielen gar nicht \u2013 trockene, m\xFCde Augen sind die Folge."
+    },
+    pillars: [
+      { title: "Beweglichkeit", text: "Augen in alle Richtungen f\xFChren, Daumen folgen." },
+      { title: "Nah und fern", text: "Fokus wechseln statt starr auf den Bildschirm." },
+      { title: "Benetzung", text: "Blinzeln, W\xE4rme, Lidrand-Massage bei trockenen Augen." },
+      { title: "Haltung & Atmung", text: "Aufrecht sitzen, nicht den Atem anhalten." }
+    ],
+    day: [
+      {
+        time: "Morgens",
+        text: "\u201EAugen zu, Augen auf\u201C: 10 s geschlossen, 10 s nach oben, unten, rechts, links \u2013 2 Runden."
+      },
+      { time: "Am Bildschirm", text: "Bewusst blinzeln, Haltung pr\xFCfen, Atem flie\xDFen lassen." },
+      { time: "St\xFCndlich", text: "Blick vom Bildschirm weg in die Ferne; ein paar Minuten Pause." },
+      {
+        time: "Pause",
+        text: "Nah-fern-Wechsel: Hand in 30\u201340 cm, Kalender an der Wand \u2013 20\u201330\xD7 abwechselnd fokussieren."
+      },
+      { time: "Mittag", text: "Drau\xDFen gehen \u2013 Tageslicht und Weitblick f\xFCr die Augen." },
+      {
+        time: "Nachmittag",
+        text: "Bei M\xFCdigkeit 2 min sanft um die Augen klopfen, Kopf kreisen mit Blinzeln."
+      },
+      {
+        time: "Abends",
+        text: "Feuchtwarmes Tuch 3\u20135 min auf die geschlossenen Augen, danach Lider sanft massieren."
+      },
+      { time: "Schlafen", text: "Bildschirme fr\xFCh weg, ausreichend schlafen." }
+    ],
+    rules: [
+      {
+        value: "10 s",
+        label: "Augen zu, Augen auf",
+        text: "Je Richtung, 2 Runden \u2013 morgens und nach langer Bildschirmzeit."
+      },
+      {
+        value: "20\u201330\xD7",
+        label: "Nah-fern-Wechsel",
+        text: "Fokus springen lassen, mit Brille falls n\xF6tig."
+      },
+      { value: "10\xD7", label: "Blinzeln", text: "Nach langem Fixieren zehnmal blinzeln, 5 Runden." },
+      {
+        value: "3\u20135 min",
+        label: "W\xE4rme",
+        text: "Feuchtwarmes Tuch (Temperatur pr\xFCfen), dann Lider massieren."
+      },
+      {
+        value: "2 min",
+        label: "Zickzack",
+        text: "Einer Zickzacklinie mit den Augen folgen, auch quer."
+      }
+    ],
+    sections: [
+      {
+        title: "Augentraining",
+        items: [
+          {
+            label: "Schiel\xFCbung",
+            text: "Daumen aus 30 cm langsam zur Nasenwurzel f\xFChren und fixieren."
+          },
+          {
+            label: "Augen folgen",
+            text: "Daumen in Kreisen und Kurven bewegen, erst klein und langsam, dann gr\xF6\xDFer."
+          },
+          {
+            label: "Kreis, Dreieck, Quadrat",
+            text: "Kinn festhalten, mit dem Finger gro\xDFe Formen in die Luft zeichnen und folgen."
+          },
+          {
+            label: "Alle Augenmuskeln",
+            text: "Daumen 10 cm vor den Augen 15 cm nach rechts, links, oben, unten f\xFChren."
+          },
+          {
+            label: "Beide Augen",
+            text: "Ein A auf dem Daumennagel abwechselnd mit einem und beiden Augen anpeilen."
+          }
+        ]
+      },
+      {
+        title: "Bei trockenen Augen",
+        items: [
+          {
+            label: "Tr\xE4nendr\xFCsen",
+            text: "Einen Punkt fixieren, dann 10\xD7 blinzeln \u2013 5 Runden; bewusst g\xE4hnen."
+          },
+          {
+            label: "Meibom-Dr\xFCsen",
+            text: "W\xE4rme und sanfte Massage des Lidrands l\xF6sen den Fettfilm."
+          },
+          { label: "Umgebung", text: "Luftbefeuchter bei Heizungs- und Klimaluft." },
+          { label: "Make-up", text: "Lidrand frei halten, abends gr\xFCndlich entfernen." },
+          {
+            label: "Lidmuskeln",
+            text: "Kopf langsam nach hinten neigen und auf die Nase sehen, dann nach vorn und nach oben \u2013 10\xD7."
+          }
+        ]
+      },
+      {
+        title: "Vorbeugen im Alter",
+        items: [
+          {
+            label: "Gr\xFCner Star",
+            text: "Oft ohne Beschwerden \u2013 Augeninnendruck und Sehnerv ab 40 pr\xFCfen lassen."
+          },
+          { label: "Makula", text: "Nicht rauchen; viel gr\xFCnes Blattgem\xFCse." },
+          { label: "Grauer Star", text: "Sonnenbrille mit UV-Schutz, Blutzucker im Griff." },
+          {
+            label: "Warnzeichen",
+            text: "Pl\xF6tzliche Sehverschlechterung, Schatten, Blitze: sofort zum Augenarzt."
+          }
+        ]
+      }
+    ],
+    assessment: "Die \xDCbungen sind harmlos und k\xF6nnen bei Bildschirmarbeit Augenm\xFCdigkeit und Verspannung lindern; Pausen mit Blick in die Ferne, Blinzeln, W\xE4rme und Lidrand-Pflege sind auch augen\xE4rztlich empfohlen. Dass Augentraining Kurz- oder Altersweitsichtigkeit r\xFCckg\xE4ngig macht, wie das Buch mit Fallberichten verspricht, ist in kontrollierten Studien nicht belegt. F\xFCr Kinder sch\xFCtzt Zeit drau\xDFen nachweislich vor Kurzsichtigkeit. Heidelbeer-Pr\xE4parate sind f\xFCr die Augen nicht belegt; der Autor vertreibt Pr\xE4parate und die Lochmaske selbst.",
+    caution: "Brille oder Kontaktlinsen nicht eigenm\xE4chtig weglassen, vor allem nicht beim Autofahren. \xDCbungen nicht bei frischer Augen-OP, Netzhautproblemen oder akuter Entz\xFCndung. Pl\xF6tzliche Sehst\xF6rungen, Lichtblitze oder Gesichtsfeldausf\xE4lle sind ein Notfall f\xFCr den Augenarzt.",
+    tiers: {
+      foundation: [
+        "Regelm\xE4\xDFig vom Bildschirm weg in die Ferne sehen",
+        "Bewusst blinzeln",
+        "Aufrecht sitzen, ruhig atmen",
+        "T\xE4glich Zeit drau\xDFen",
+        "Augenarzt ab 40 alle 2 Jahre (Druck, Sehnerv)",
+        "Nicht rauchen"
+      ],
+      addOn: [
+        "Augen zu, Augen auf \u2013 2 Runden",
+        "Nah-fern-Wechsel 20\u201330\xD7",
+        "W\xE4rme und Lidrand-Massage bei trockenen Augen",
+        "Luftbefeuchter im Winter"
+      ],
+      optional: [
+        "Zickzack- und Zahlen-\xDCbungen",
+        "3-D-Bilder (Stereogramme)",
+        "Lochmaske \u2013 nicht beim Gehen oder Fahren"
+      ]
+    },
+    start: [
+      {
+        title: "Woche 1\u20132 \xB7 Gewohnheiten",
+        items: [
+          { id: "w1-pausen", text: "St\xFCndlich Blick in die Ferne" },
+          { id: "w1-blinzeln", text: "Am Bildschirm bewusst blinzeln" },
+          { id: "w1-haltung", text: "Bildschirm auf Augenh\xF6he, Haltung pr\xFCfen" },
+          { id: "w2-draussen", text: "Mittags drau\xDFen gehen" }
+        ]
+      },
+      {
+        title: "Woche 3\u20134 \xB7 \xDCbungen",
+        items: [
+          { id: "w3-zuauf", text: "T\xE4glich \u201EAugen zu, Augen auf\u201C" },
+          { id: "w3-nahfern", text: "Nah-fern-Wechsel in jeder Pause" },
+          { id: "w4-folgen", text: "Augen folgen dem Daumen: Kreis, Dreieck, Quadrat" }
+        ]
+      },
+      {
+        title: "Ab Woche 5 \xB7 Pflege & Vorsorge",
+        items: [
+          { id: "w5-waerme", text: "Abends feuchtwarmes Tuch und Lidmassage" },
+          { id: "w5-luft", text: "Raumluft befeuchten" },
+          { id: "w6-arzt", text: "Augenarzt-Termin ab 40 (Druck, Sehnerv)" }
+        ]
+      }
+    ],
+    labs: ["HbA1c (Netzhaut bei Diabetes)", "N\xFCchternglukose", "LDL-Cholesterin"],
+    tracking: "Bildschirmpausen als To-do, Zeit drau\xDFen \xFCber Schritte; Augenarzt-Termine im Kalender. Sehsch\xE4rfe misst nur der Augenarzt oder Optiker."
+  },
+  {
+    id: "wasserfasten",
+    name: "Wasserfasten",
+    author: "Jumy\u014D Stark Prinzip",
+    book: "Wasserfasten \u2013 14 Tage nur Wasser",
+    source: "iCoach.Me Magazin \u201EWasserfasten \u2013 14 Tage nur Wasser\u201C, Dezember 2026, mit Studien zu l\xE4ngerem Fasten (Klinikkohorten 2018\u20132025)",
+    basis: "Magazin (eigene Zusammenfassung eines Fastenbuchs und der Studienlage); Studien \xFCberwiegend aus Kliniken mit \xE4rztlicher Begleitung",
+    tagline: "14 Tage nur Wasser, Tee und etwas Salz: Der Stoffwechsel stellt auf Fett und Ketonk\xF6rper um, Organfett in Leber und Pankreas schmilzt.",
+    keyFigure: {
+      value: "3\u20134 Tage",
+      text: "bis der Stoffwechsel auf Fettverbrennung und Ketonk\xF6rper umgestellt hat \u2013 danach wird es f\xFCr die meisten leichter."
+    },
+    pillars: [
+      { title: "\xC4rztlich kl\xE4ren", text: "Gegenanzeigen und Medikamente vor dem Start besprechen." },
+      { title: "Wasser und Salz", text: "3\u20134 l am Tag, t\xE4glich ein Glas Wasser mit Salz." },
+      {
+        title: "Bewegung",
+        text: "Mindestens 10.000 Schritte, leichte Kraft\xFCbungen gegen Muskelabbau."
+      },
+      { title: "Langsam aufbauen", text: "Vier Aufbautage, danach dauerhaft anders essen." }
+    ],
+    day: [
+      { time: "Morgens", text: "Wiegen, Blutdruck und Puls messen; 4 Liter Wasser bereitstellen." },
+      {
+        time: "Vormittags",
+        text: "Ein Glas Wasser mit 1,5\u20133 g Kochsalz; unges\xFC\xDFter Kr\xE4uter- oder Gr\xFCntee."
+      },
+      {
+        time: "Mittags",
+        text: "Spaziergang an der frischen Luft \u2013 gegen Hungerwellen und Kopfweh."
+      },
+      {
+        time: "Nachmittags",
+        text: "Leichte Kraft\xFCbungen (Kniebeugen, Liegest\xFCtze, Band); bei Bedarf ein kleiner schwarzer Espresso."
+      },
+      { time: "Abends", text: "Befinden notieren, fr\xFCh schlafen. Warnsignale ernst nehmen." }
+    ],
+    rules: [
+      { value: "3\u20134 l", label: "Trinken", text: "Wasser und unges\xFC\xDFter Tee, kein Fr\xFCchtetee." },
+      { value: "1,5\u20133 g", label: "Salz", text: "T\xE4glich in einem Glas Wasser; bei Hitze mehr." },
+      { value: "\u2265 10.000", label: "Schritte", text: "Jeden Tag, dazu leichte Kraft\xFCbungen." },
+      { value: "14 Tage", label: "Dauer", text: "Zu Hause nicht l\xE4nger als 14\u201316 Tage." },
+      { value: "4 Tage", label: "Aufbau", text: "800 \u2192 1.000 \u2192 1.200 \u2192 1.400 kcal, dann normal." },
+      {
+        value: "\u2265 3 Monate",
+        label: "Pause",
+        text: "Zwischen zwei langen Fasten; h\xF6chstens 1\u20132 \xD7 im Jahr."
+      }
+    ],
+    sections: [
+      {
+        title: "Was im K\xF6rper passiert",
+        items: [
+          {
+            label: "Tag 1\u20132",
+            text: "Glykogen wird aufgebraucht, viel Wasser geht \u2013 die Waage f\xE4llt schnell."
+          },
+          {
+            label: "Tag 2\u20134",
+            text: "Umstellung: Kopfweh, Frieren, M\xFCdigkeit und Muskelbrennen sind jetzt am h\xE4ufigsten."
+          },
+          {
+            label: "Ab Tag 4\u20135",
+            text: "Ketose: Hunger l\xE4sst nach, viele f\xFChlen sich klar und wach."
+          },
+          {
+            label: "Ab Tag 7",
+            text: "Insulin bleibt niedrig, Organfett schmilzt; Bewegung sch\xFCtzt den Muskel."
+          }
+        ]
+      },
+      {
+        title: "Erlaubt und nicht erlaubt",
+        items: [
+          {
+            label: "Erlaubt",
+            text: "Wasser, unges\xFC\xDFter Kr\xE4uter-, Gr\xFCn- oder Schwarztee, Ingwersud, Salz, ein kleiner schwarzer Espresso."
+          },
+          {
+            label: "Nicht erlaubt",
+            text: "Zucker, Honig, S\xFC\xDFstoff, Saft, Milch, Alkohol, Br\xFChe mit Kalorien, Rauchen."
+          },
+          {
+            label: "Abf\xFChren",
+            text: "Medizinisch nicht n\xF6tig; wer es m\xF6chte, kl\xE4rt Mittel und Menge mit Arzt oder Apotheke."
+          }
+        ]
+      },
+      {
+        title: "Abbrechen und \xE4rztlich abkl\xE4ren",
+        items: [
+          {
+            label: "Kreislauf",
+            text: "Starker oder anhaltender Schwindel, Ohnmacht, Herzrasen, Herzstolpern, Brustschmerz."
+          },
+          {
+            label: "Salze",
+            text: "Wiederholtes Erbrechen, Kr\xE4mpfe, gro\xDFe Schw\xE4che, Verwirrtheit."
+          },
+          {
+            label: "Bauch, Gelenke",
+            text: "Starke Bauchschmerzen (Galle), hei\xDFes geschwollenes Gelenk (Gicht)."
+          },
+          { label: "Psyche", text: "Panik oder starke depressive Verstimmung." }
+        ]
+      },
+      {
+        title: "Fastenbrechen",
+        items: [
+          { label: "Tag 1", text: "Apfel oder Apfelmark, etwas Naturjoghurt \u2013 langsam essen." },
+          {
+            label: "Tag 2\u20133",
+            text: "Ged\xFCnstetes Gem\xFCse, Kartoffeln, Reis, wenig gutes \xD6l; mehrere kleine Mahlzeiten."
+          },
+          {
+            label: "Ab Tag 4",
+            text: "Rohkost und H\xFClsenfr\xFCchte dazu; Fleisch, Alkohol und S\xFC\xDFes erst sp\xE4ter."
+          }
+        ]
+      }
+    ],
+    assessment: "Klinikkohorten mit \xFCber 1.400 Fastenden zeigen sinkenden Blutdruck, Blutzucker, Blutfette und Fettleber-Index bei meist milden Nebenwirkungen \u2013 allerdings ohne Vergleichsgruppe und oft mit 200\u2013250 kcal statt reinem Wasser. Rund zwei Drittel des Gewichtsverlusts sind fettfreie Masse. Diabetes-Remission ist mit Formula-Di\xE4t belegt, f\xFCr Wasserfasten noch offen; Autophagie beim Menschen ist nicht belegt. Eine Studie 2025 fand vor\xFCbergehend mehr Entz\xFCndungszeichen und Blutpl\xE4ttchen-Aktivierung.",
+    caution: "Nicht f\xFCr Kinder, Schwangere und Stillende, bei Untergewicht, Essst\xF6rung, Typ-1-Diabetes, Herzschw\xE4che, Herzinfarkt in den letzten 6 Monaten, schwerer Nieren- oder Lebererkrankung. Insulin, Sulfonylharnstoffe, SGLT2-Hemmer, Blutdrucksenker und Entw\xE4sserungsmittel nur mit \xE4rztlicher Anpassung \u2013 nie eigenm\xE4chtig absetzen. Bei Gicht, Gallensteinen und \xFCber 70 nur mit Begleitung.",
+    tiers: {
+      foundation: [
+        "Vorher \xE4rztlich kl\xE4ren (Gegenanzeigen, Medikamente, Labor)",
+        "3\u20134 l Wasser und unges\xFC\xDFter Tee",
+        "T\xE4glich ein Glas Wasser mit Salz",
+        "Mindestens 10.000 Schritte",
+        "Warnsignale kennen und abbrechen, wenn n\xF6tig",
+        "Vier Tage langsam aufbauen"
+      ],
+      addOn: [
+        "Ein bis zwei Entlastungstage vorher",
+        "Kaffee in der Woche davor reduzieren",
+        "Leichte Kraft\xFCbungen gegen Muskelabbau",
+        "Fastentagebuch: Gewicht, Blutdruck, Puls, Befinden"
+      ],
+      optional: [
+        "Ein kleiner schwarzer Espresso am Tag",
+        "Laborkontrolle w\xE4hrend des Fastens bei Risiko",
+        "Essfenster 16:8 zwischen zwei Fastenkuren"
+      ]
+    },
+    start: [
+      {
+        title: "Vorbereitung \xB7 1\u20132 Wochen davor",
+        items: [
+          { id: "v-arzt", text: "\xC4rztliches Gespr\xE4ch: Vorerkrankungen und Medikamente" },
+          { id: "v-labor", text: "Basislabor und Blutdruck als Vorher-Wert" },
+          { id: "v-kaffee", text: "Kaffee schrittweise reduzieren, Alkohol weglassen" },
+          { id: "v-einkauf", text: "Tee, Salz und Zutaten f\xFCrs Fastenbrechen besorgen" },
+          { id: "v-entlastung", text: "1\u20132 Entlastungstage: leicht und pflanzlich" }
+        ]
+      },
+      {
+        title: "Fasten \xB7 Tag 1\u201314",
+        items: [
+          { id: "f-trinken", text: "Jeden Tag 3\u20134 l getrunken" },
+          { id: "f-salz", text: "Jeden Tag ein Glas Wasser mit Salz" },
+          { id: "f-schritte", text: "Jeden Tag mindestens 10.000 Schritte" },
+          { id: "f-messen", text: "Morgens Gewicht, Blutdruck und Puls notiert" },
+          { id: "f-tag4", text: "Die Umstellung (Tag 1\u20134) geschafft" },
+          { id: "f-tag7", text: "Halbzeit (Tag 7) erreicht" },
+          { id: "f-tag14", text: "Tag 14 erreicht \u2013 oder bewusst fr\xFCher gebrochen" }
+        ]
+      },
+      {
+        title: "Aufbau \xB7 danach",
+        items: [
+          { id: "a-tag1", text: "Aufbautag 1: rund 800 kcal, Apfel und Joghurt" },
+          { id: "a-tag4", text: "Aufbautage 2\u20134 langsam gesteigert" },
+          { id: "a-labor", text: "Labor und Blutdruck nachher verglichen" },
+          { id: "a-alltag", text: "Neue Essgewohnheit festgelegt (Gem\xFCse, Eiwei\xDF, wenig Zucker)" }
+        ]
+      }
+    ],
+    labs: [
+      "Natrium, Kalium, Kreatinin",
+      "Harns\xE4ure",
+      "Leberwerte (GOT, GPT, GGT)",
+      "N\xFCchternglukose und HbA1c",
+      "Triglyzeride und LDL-Cholesterin"
+    ],
+    tracking: "Gewicht, Trinkmenge, Schritte, Blutdruck und Puls wie gewohnt eintragen; Laborwerte vorher und nachher unter Labor. Mehr im Magazin \u201EWasserfasten\u201C (iCoach.Me)."
+  }
+];
+var GENETICS_BASICS = {
+  title: "Gene, Epigenom, Telomere \u2013 kurz erkl\xE4rt",
+  source: "DK Verlag: SIMPLY. Genetik \u2013 Abschnitte Epigenetik und nicht codierende DNA",
+  items: [
+    {
+      label: "Genom",
+      text: "Die DNA-Sequenz \u2013 sie bleibt im Leben weitgehend gleich und ist der \u201EText\u201C deiner Gene."
+    },
+    {
+      label: "Epigenom",
+      text: "Chemische Markierungen an der DNA und an den Histonen, um die sie gewickelt ist. Sie machen Gene lesbar oder verschlie\xDFen sie \u2013 ohne den Text zu \xE4ndern."
+    },
+    {
+      label: "Warum das z\xE4hlt",
+      text: "Die Markierungen reagieren auf Ern\xE4hrung, Bewegung, Schlaf und Stress. Darauf bauen Strunz (\u201EGene als Schalter\u201C) und Sinclair (\u201EKratzer auf der CD\u201C) auf."
+    },
+    {
+      label: "Telomere",
+      text: "Wiederholte DNA-Abschnitte an den Chromosomenenden; sie werden bei Zellteilungen k\xFCrzer und gelten als einer von vielen Alterungsmarkern."
+    }
+  ]
+};
+var COMMON_GROUND = [
+  "T\xE4glich bewegen \u2013 gehen ist das Minimum, Krafttraining geh\xF6rt dazu.",
+  "Ausdauer und Fitness (VO2max) z\xE4hlen zu den st\xE4rksten Hebeln f\xFCr Lebenserwartung.",
+  "Zucker, Wei\xDFmehl, Fertigprodukte und verarbeitetes Fleisch runter.",
+  "Viel Gem\xFCse, Beeren und N\xFCsse; Ballaststoffe f\xFCr den Darm.",
+  "Regelm\xE4\xDFig 7\u20138 Stunden schlafen.",
+  "Nicht rauchen, Alkohol h\xF6chstens wenig \u2013 keiner der Autoren empfiehlt ihn.",
+  "Supplemente zuletzt und gezielt \u2013 erst messen, dann erg\xE4nzen.",
+  "Vorsorgeuntersuchungen nutzen \u2013 auch die Augen ab 40."
+];
+var DISAGREEMENTS = [
+  {
+    topic: "Protein",
+    views: {
+      huberman: "1,6\u20132,2 g/kg",
+      attia: "~2 g/kg",
+      strunz: "1,2\u20132,0 g/kg",
+      sinclair: "eher weniger, wenig tierisch",
+      greger: "0,8 g/kg, pflanzlich",
+      darm: "keine feste Zahl",
+      truebel: "keine feste Zahl; 10\u201320 g nach hartem Training",
+      kompass: "eiwei\xDFreich, ohne feste Zahl",
+      augen: "kein Thema",
+      wasserfasten: "keins w\xE4hrend des Fastens, danach genug"
+    }
+  },
+  {
+    topic: "Kohlenhydrate",
+    views: {
+      huberman: "unverarbeitet, nach Protein",
+      attia: "nach Blutzucker-Reaktion",
+      strunz: "\u201ENo Carb\u201C \u2013 nur Gem\xFCse, Beeren, N\xFCsse",
+      sinclair: "Zucker, Brot, Nudeln runter",
+      greger: "Vollkorn und H\xFClsenfr\xFCchte t\xE4glich",
+      darm: "Vollkorn, resistente St\xE4rke",
+      truebel: "Vollkorn, kaum Hochverarbeitetes",
+      kompass: "Vollkorn, wenig mit hohem glyk\xE4mischen Index",
+      augen: "kein Thema",
+      wasserfasten: "keine im Fasten; danach Gem\xFCse, wenig Zucker"
+    }
+  },
+  {
+    topic: "Essfenster",
+    views: {
+      huberman: "feste Zeiten, kein Fasten n\xF6tig",
+      attia: "m\xF6glich, Protein beachten",
+      strunz: "16\u201318 h fasten, sp\xE4t essen",
+      sinclair: "16:8, 5:2 oder Pseudofasten",
+      greger: "fr\xFCh, unter 10 h",
+      darm: "3 Mahlzeiten ohne Snacks",
+      truebel: "10\u201318 Uhr oder 5:2 testen",
+      kompass: "16:8, z. B. 12\u201320 Uhr",
+      augen: "kein Thema",
+      wasserfasten: "14 Tage nichts, 1\u20132 \xD7 im Jahr"
+    }
+  }
+];
+var DAILY_DOZEN = [
+  {
+    key: "beans",
+    label: "H\xFClsenfr\xFCchte",
+    servings: 3,
+    example: "\xBD Tasse gekocht oder \xBC Tasse Hummus"
+  },
+  { key: "berries", label: "Beeren", servings: 1, example: "\xBD Tasse frisch oder tiefgek\xFChlt" },
+  { key: "fruits", label: "Anderes Obst", servings: 3, example: "1 mittelgro\xDFes St\xFCck" },
+  {
+    key: "cruciferous",
+    label: "Kreuzbl\xFCtler",
+    servings: 1,
+    example: "\xBD Tasse Brokkoli, Kohl, Rosenkohl"
+  },
+  { key: "greens", label: "Blattgem\xFCse", servings: 2, example: "1 Tasse roh oder \xBD Tasse gekocht" },
+  { key: "vegetables", label: "Anderes Gem\xFCse", servings: 2, example: "\xBD Tasse" },
+  { key: "flax", label: "Leinsamen", servings: 1, example: "1 EL gemahlen" },
+  { key: "nuts", label: "N\xFCsse und Samen", servings: 1, example: "\xBC Tasse bzw. 2 EL Nussmus" },
+  { key: "spices", label: "Kr\xE4uter und Gew\xFCrze", servings: 1, example: "\xBC TL Kurkuma" },
+  { key: "grains", label: "Vollkorn", servings: 3, example: "\xBD Tasse gekocht oder 1 Scheibe Brot" },
+  { key: "beverages", label: "Getr\xE4nke", servings: 5, example: "1 Glas Wasser oder Tee" },
+  {
+    key: "exercise",
+    label: "Bewegung",
+    servings: 1,
+    example: "90 min moderat oder 40 min intensiv"
+  }
+];
+var DAILY_DOZEN_SOURCE = "Michael Greger, Gene Stone: Das How Not to Die Kochbuch \u2013 Kapitel \u201EDas T\xE4gliche Dutzend\u201C (Portionsgr\xF6\xDFen nach Greger)";
+var DAILY_DOZEN_TOTAL = DAILY_DOZEN.reduce((s, d) => s + d.servings, 0);
+var PROTOCOLS_SETTING = "ui.protocols";
+var DOZEN_KEEP_DAYS = 14;
+var EXTRA_TILES = ["btm-challenge", "happy-life-50", "matcha-ritual"];
+var emptyProtocolState = () => ({
+  active: null,
+  done: {},
+  dozen: {},
+  challenge: null,
+  happyLife: null,
+  matchaRitual: null,
+  stamps: {}
+});
+var ISO5 = /^\d{4}-\d{2}-\d{2}$/;
+function parseProtocolState(raw) {
+  const out = emptyProtocolState();
+  if (!raw) return out;
+  let v;
+  try {
+    v = JSON.parse(raw);
+  } catch {
+    return out;
+  }
+  if (!v || typeof v !== "object") return out;
+  const o = v;
+  if (typeof o.active === "string" && (PROTOCOLS.some((p) => p.id === o.active) || EXTRA_TILES.includes(o.active)))
+    out.active = o.active;
+  if (o.done && typeof o.done === "object") {
+    for (const p of PROTOCOLS) {
+      const list4 = o.done[p.id];
+      if (!Array.isArray(list4)) continue;
+      const valid2 = new Set(p.start.flatMap((s) => s.items.map((i) => i.id)));
+      const ids2 = [
+        ...new Set(list4.filter((x) => typeof x === "string" && valid2.has(x)))
+      ];
+      if (ids2.length) out.done[p.id] = ids2;
+    }
+  }
+  if (o.dozen && typeof o.dozen === "object") {
+    for (const [day2, counts] of Object.entries(o.dozen)) {
+      if (!ISO5.test(day2) || !counts || typeof counts !== "object") continue;
+      const row2 = {};
+      for (const d of DAILY_DOZEN) {
+        const n3 = counts[d.key];
+        if (typeof n3 === "number" && Number.isInteger(n3) && n3 > 0)
+          row2[d.key] = Math.min(n3, d.servings);
+      }
+      if (Object.keys(row2).length) out.dozen[day2] = row2;
+    }
+  }
+  out.challenge = parseChallengeState(o.challenge);
+  out.happyLife = parseHappyState(o.happyLife);
+  out.matchaRitual = parseMatchaState(o.matchaRitual);
+  if (o.stamps && typeof o.stamps === "object") {
+    for (const [k, t] of Object.entries(o.stamps))
+      if (typeof t === "string" && t && k.length <= 80) out.stamps[k] = t;
+  }
+  return out;
+}
+function pruneDozen(dozen, today, keep = DOZEN_KEEP_DAYS) {
+  const t = Date.parse(`${today}T12:00:00Z`);
+  const out = {};
+  for (const [day2, row2] of Object.entries(dozen)) {
+    const d = Date.parse(`${day2}T12:00:00Z`);
+    if (Number.isFinite(d) && (t - d) / 864e5 < keep && d <= t) out[day2] = row2;
+  }
+  return out;
+}
+function protocolBody(s, today) {
+  return {
+    active: s.active,
+    done: s.done,
+    dozen: pruneDozen(s.dozen, today),
+    ...s.challenge ? { challenge: s.challenge } : {},
+    ...s.happyLife ? { happyLife: s.happyLife } : {},
+    ...s.matchaRitual ? { matchaRitual: s.matchaRitual } : {}
+  };
+}
+function serializeProtocolState(s, today, prev, now = (/* @__PURE__ */ new Date()).toISOString()) {
+  const body = protocolBody(s, today);
+  let stamps = s.stamps ?? {};
+  if (prev) stamps = stampChanges(protocolBody(prev, today), body, now, prev.stamps ?? {});
+  const kept = {};
+  for (const [k, t] of Object.entries(stamps)) {
+    const day2 = k.startsWith("dozen/") ? k.slice(6) : null;
+    if (day2 && !(day2 in body.dozen) && Object.keys(pruneDozen({ [day2]: {} }, today)).length === 0)
+      continue;
+    kept[k] = t;
+  }
+  return JSON.stringify(Object.keys(kept).length ? { ...body, stamps: kept } : body);
+}
+function toggleStartItem(s, protocolId, itemId) {
+  const cur = new Set(s.done[protocolId] ?? []);
+  if (cur.has(itemId)) cur.delete(itemId);
+  else cur.add(itemId);
+  const done = { ...s.done };
+  if (cur.size) done[protocolId] = [...cur];
+  else delete done[protocolId];
+  return { ...s, done };
+}
+function startProgress(p, s) {
+  const total = p.start.reduce((n3, st) => n3 + st.items.length, 0);
+  const set = new Set(s.done[p.id] ?? []);
+  const done = p.start.reduce((n3, st) => n3 + st.items.filter((i) => set.has(i.id)).length, 0);
+  return { done, total };
+}
+function setDozen(s, day2, key, count2) {
+  const def = DAILY_DOZEN.find((d) => d.key === key);
+  if (!def || !ISO5.test(day2)) return s;
+  const n3 = Math.max(0, Math.min(def.servings, Math.round(count2)));
+  const row2 = { ...s.dozen[day2] ?? {} };
+  if (n3) row2[key] = n3;
+  else delete row2[key];
+  const dozen = { ...s.dozen };
+  if (Object.keys(row2).length) dozen[day2] = row2;
+  else delete dozen[day2];
+  return { ...s, dozen };
+}
+function dozenDone(s, day2) {
+  const row2 = s.dozen[day2] ?? {};
+  return DAILY_DOZEN.reduce((n3, d) => n3 + Math.min(d.servings, row2[d.key] ?? 0), 0);
+}
+
+// src/domain/protocolOverview.ts
+var EXTRA_INFO2 = {
+  "btm-challenge": { name: "21 Tage Challenge", book: "Built to Move \u2013 10\u201320 min am Tag" },
+  "happy-life-50": { name: "50 Tage Happy Life", book: "Wie also gl\xFCcklich sein? (P\xE9pin)" },
+  "matcha-ritual": { name: "Matcha Ritual", book: "Eine Schale in sechs Schritten" }
+};
+var MATCHA_ACTIVE_DAYS = 14;
+function runningProtocols(state, today) {
+  const out = [];
+  for (const p of PROTOCOLS) {
+    const pr = startProgress(p, state);
+    if (pr.done > 0 && pr.done < pr.total) {
+      out.push({
+        id: p.id,
+        name: p.name,
+        progress: `7-Wochen-Start \xB7 ${pr.done} von ${pr.total} abgehakt`,
+        pct: Math.round(pr.done / pr.total * 100),
+        paused: false
+      });
+    }
+  }
+  for (const id6 of EXTRA_TILES) {
+    const name = EXTRA_INFO2[id6].name;
+    if (id6 === "btm-challenge" && state.challenge) {
+      const d = currentDay(state.challenge, today);
+      if (d <= CHALLENGE_DAYS)
+        out.push({
+          id: id6,
+          name,
+          progress: `Tag ${d} von ${CHALLENGE_DAYS}`,
+          pct: Math.round(d / CHALLENGE_DAYS * 100),
+          paused: state.challenge.pausedAt !== null
+        });
+    }
+    if (id6 === "happy-life-50" && state.happyLife) {
+      const d = happyCurrentDay(state.happyLife, today);
+      if (d <= HAPPY_DAYS)
+        out.push({
+          id: id6,
+          name,
+          progress: `Etappe ${d} von ${HAPPY_DAYS}`,
+          pct: Math.round(d / HAPPY_DAYS * 100),
+          paused: state.happyLife.pausedAt !== null
+        });
+    }
+    if (id6 === "matcha-ritual" && state.matchaRitual) {
+      const list4 = matchaList(state.matchaRitual).filter((e) => e.date <= today);
+      const last = list4.map((e) => e.date).sort().pop();
+      if (last && daysBetween3(last, today) <= MATCHA_ACTIVE_DAYS) {
+        const k = matchaKpis(state.matchaRitual, today);
+        out.push({
+          id: id6,
+          name,
+          progress: `${k.total} ${k.total === 1 ? "Ritual" : "Rituale"}${k.streak > 1 ? ` \xB7 ${k.streak} Tage am St\xFCck` : ""}`,
+          pct: null,
+          paused: false
+        });
+      }
+    }
+  }
+  return out;
+}
+
 // src/domain/sleep.ts
 var sleep_exports = {};
 __export(sleep_exports, {
@@ -18087,9 +23149,9 @@ __export(sleep_exports, {
   typicalShareText: () => typicalShareText,
   withWatchLatency: () => withWatchLatency
 });
-var TIME4 = /^([01]\d|2[0-3]):([0-5]\d)$/;
+var TIME5 = /^([01]\d|2[0-3]):([0-5]\d)$/;
 function toMinutes(time2) {
-  const m = TIME4.exec(time2);
+  const m = TIME5.exec(time2);
   if (!m) {
     throw new Error(`Ung\xFCltige Uhrzeit: "${time2}" (erwartet HH:MM)`);
   }
@@ -18353,7 +23415,7 @@ var REPEAT_LABEL = {
   monthly: "Monatlich"
 };
 var MAX_DATES = 400;
-var iso = (y, m, d) => `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+var iso3 = (y, m, d) => `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 function parts(date) {
   return [Number(date.slice(0, 4)), Number(date.slice(5, 7)), Number(date.slice(8, 10))];
 }
@@ -18363,9 +23425,9 @@ function daysInMonth(year, month2) {
 function addDays2(date, days3) {
   const [y, m, d] = parts(date);
   const t = new Date(Date.UTC(y, m - 1, d + days3));
-  return iso(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate());
+  return iso3(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate());
 }
-function shiftMonth(month2, n3) {
+function shiftMonth2(month2, n3) {
   const y = Number(month2.slice(0, 4));
   const m = Number(month2.slice(5, 7)) - 1 + n3;
   const year = y + Math.floor(m / 12);
@@ -18395,10 +23457,10 @@ function repeatDates(start, end, repeat) {
   if (repeat === "monthly") {
     const [y, m, d] = parts(start);
     for (let i = 0; out.length < MAX_DATES + 1; i++) {
-      const month2 = shiftMonth(iso(y, m, 1).slice(0, 7), i);
+      const month2 = shiftMonth2(iso3(y, m, 1).slice(0, 7), i);
       const yy = Number(month2.slice(0, 4));
       const mm = Number(month2.slice(5, 7));
-      const date = iso(yy, mm, Math.min(d, daysInMonth(yy, mm)));
+      const date = iso3(yy, mm, Math.min(d, daysInMonth(yy, mm)));
       if (date > end) break;
       out.push(date);
     }
@@ -18413,10 +23475,10 @@ function repeatDates(start, end, repeat) {
 function defaultRepeatEnd(start, repeat) {
   const [y, m, d] = parts(start);
   const months = repeat === "daily" ? 1 : repeat === "weekly" ? 3 : 12;
-  const month2 = shiftMonth(iso(y, m, 1).slice(0, 7), months);
+  const month2 = shiftMonth2(iso3(y, m, 1).slice(0, 7), months);
   const yy = Number(month2.slice(0, 4));
   const mm = Number(month2.slice(5, 7));
-  return addDays2(iso(yy, mm, Math.min(d, daysInMonth(yy, mm))), -1);
+  return addDays2(iso3(yy, mm, Math.min(d, daysInMonth(yy, mm))), -1);
 }
 
 // src/domain/energy.ts
@@ -18765,8 +23827,8 @@ function readiness(data, today, sleepGoalMin, grip = []) {
   }
   const lows = factors.filter((f) => f.level === "low").length;
   const cautions = factors.filter((f) => f.level === "caution").length;
-  const level = lows >= 2 || lows >= 1 && cautions >= 1 ? "low" : lows === 1 || cautions >= 1 ? "caution" : "good";
-  return { level, headline: HEADLINES[level], factors, missing };
+  const level2 = lows >= 2 || lows >= 1 && cautions >= 1 ? "low" : lows === 1 || cautions >= 1 ? "caution" : "good";
+  return { level: level2, headline: HEADLINES[level2], factors, missing };
 }
 var CARDIO_WEEK_MINUTES = 150;
 var WEEK_MET_MINUTES = 600;
@@ -19200,15 +24262,15 @@ function sleepRegularity(sleep2, today, days3 = 14) {
   const bedSd = sd(beds);
   const wakeSd = sd(wakes);
   const worst = Math.max(bedSd, wakeSd);
-  const level = worst <= 30 ? "good" : worst <= 60 ? "caution" : "low";
-  const text4 = level === "good" ? "Regelm\xE4\xDFig \u2013 dein Schlafrhythmus ist stabil." : level === "caution" ? "Mittel \u2013 die Zeiten schwanken sp\xFCrbar." : "Unregelm\xE4\xDFig \u2013 feste Zeiten (auch am Wochenende) helfen oft mehr als l\xE4ngerer Schlaf.";
+  const level2 = worst <= 30 ? "good" : worst <= 60 ? "caution" : "low";
+  const text4 = level2 === "good" ? "Regelm\xE4\xDFig \u2013 dein Schlafrhythmus ist stabil." : level2 === "caution" ? "Mittel \u2013 die Zeiten schwanken sp\xFCrbar." : "Unregelm\xE4\xDFig \u2013 feste Zeiten (auch am Wochenende) helfen oft mehr als l\xE4ngerer Schlaf.";
   return {
     nights: beds.length,
     bedMean: formatClock3(mean3(beds)),
     wakeMean: formatClock3(mean3(wakes)),
     bedSd,
     wakeSd,
-    level,
+    level: level2,
     text: text4
   };
 }
@@ -20885,7 +25947,7 @@ __export(cycle_exports, {
   cycleToDraft: () => cycleToDraft,
   cycles: () => cycles,
   dayInfo: () => dayInfo,
-  daysBetween: () => daysBetween3,
+  daysBetween: () => daysBetween5,
   emptyCycleDraft: () => emptyCycleDraft,
   isHormonal: () => isHormonal,
   isPeriodDay: () => isPeriodDay,
@@ -21143,11 +26205,11 @@ function cycleDraftToInput(d) {
   if (empty3) return { ok: false, errors: { flow: "Bitte mindestens eine Angabe eintragen." } };
   return { ok: true, input };
 }
-var DAY_MS2 = 864e5;
+var DAY_MS5 = 864e5;
 var toUtc = (d) => Date.UTC(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, Number(d.slice(8, 10)));
-var daysBetween3 = (a2, b) => Math.round((toUtc(b) - toUtc(a2)) / DAY_MS2);
+var daysBetween5 = (a2, b) => Math.round((toUtc(b) - toUtc(a2)) / DAY_MS5);
 function addDays3(d, n3) {
-  return new Date(toUtc(d) + n3 * DAY_MS2).toISOString().slice(0, 10);
+  return new Date(toUtc(d) + n3 * DAY_MS5).toISOString().slice(0, 10);
 }
 function isPeriodDay(d) {
   return d.flow !== null && d.flow !== "spotting" && !d.intermenstrual;
@@ -21165,7 +26227,7 @@ function periods(days3) {
     out.push({
       start: first.date,
       end: last.date,
-      days: daysBetween3(first.date, last.date) + 1,
+      days: daysBetween5(first.date, last.date) + 1,
       cupMl: cups.length ? cups.reduce((a2, b) => a2 + b, 0) : null,
       maxProducts: prods.length ? Math.max(...prods) : null,
       clots: cur.some((d) => d.clots === true),
@@ -21175,7 +26237,7 @@ function periods(days3) {
   };
   for (const d of bleed) {
     const prev = cur[cur.length - 1];
-    if (prev && daysBetween3(prev.date, d.date) > 2) flush();
+    if (prev && daysBetween5(prev.date, d.date) > 2) flush();
     cur.push(d);
   }
   flush();
@@ -21221,11 +26283,11 @@ function cycles(days3) {
     return {
       start: p.start,
       end,
-      length: next ? daysBetween3(p.start, next.start) : null,
+      length: next ? daysBetween5(p.start, next.start) : null,
       period: p,
       ovulation: ov?.day ?? null,
       ovulationSource: ov?.source ?? null,
-      lutealDays: end && ov && ov.source !== "estimate" ? daysBetween3(ov.day, end) : null
+      lutealDays: end && ov && ov.source !== "estimate" ? daysBetween5(ov.day, end) : null
     };
   });
 }
@@ -21279,14 +26341,14 @@ function dayInfo(date, cs, prediction) {
   let c;
   for (const x of cs) if (x.start <= date) c = x;
   if (!c) return { cycleDay: null, phase: null, cycleStart: null, estimated: false };
-  const cycleDay = daysBetween3(c.start, date) + 1;
+  const cycleDay = daysBetween5(c.start, date) + 1;
   if (date <= c.period.end)
     return { cycleDay, phase: "menstrual", cycleStart: c.start, estimated: false };
   const isLast = c === cs[cs.length - 1];
   const ov = c.ovulation ?? (isLast ? prediction?.ovulation ?? null : null);
   const estimated = !c.ovulation || c.ovulationSource === "estimate" || isLast && !c.ovulation;
   if (!ov) return { cycleDay, phase: "follicular", cycleStart: c.start, estimated: true };
-  const diff = daysBetween3(ov, date);
+  const diff = daysBetween5(ov, date);
   if (Math.abs(diff) <= 1) return { cycleDay, phase: "ovulatory", cycleStart: c.start, estimated };
   return { cycleDay, phase: diff > 1 ? "luteal" : "follicular", cycleStart: c.start, estimated };
 }
@@ -21371,11 +26433,11 @@ function cycleFlags(input) {
     });
   const last = cs[cs.length - 1];
   const exempt = input.pregnantOrLactating || profile.lifeStage === "postmenopause" || profile.contraception === "injection" || profile.contraception === "implant" || profile.contraception === "iud_hormonal" || profile.scheme === "28_0" || profile.scheme === "extended";
-  if (last && !exempt && daysBetween3(last.start, today) > 90)
+  if (last && !exempt && daysBetween5(last.start, today) > 90)
     out.push({
       key: "amenorrhea",
       level: "warn",
-      text: `Seit ${daysBetween3(last.start, today)} Tagen keine Periode (letzte ab ${last.start.split("-").reverse().join(".")}).`,
+      text: `Seit ${daysBetween5(last.start, today)} Tagen keine Periode (letzte ab ${last.start.split("-").reverse().join(".")}).`,
       advice: `${doctor} Zuerst einen Schwangerschaftstest machen.` + (input.trainingHeavy ? " Bei viel Training an eine zu geringe Energieverf\xFCgbarkeit (RED-S) denken." : ""),
       basis: `${FIGO}: keine Blutung \xFCber 90 Tage`
     });
@@ -21416,7 +26478,7 @@ function contraceptionStatus(p, today) {
         dueDate: null
       };
     const active = p.scheme === "24_4" ? 24 : 21;
-    const d = (daysBetween3(p.packStart, today) % 28 + 28) % 28 + 1;
+    const d = (daysBetween5(p.packStart, today) % 28 + 28) % 28 + 1;
     const nextPack = addDays3(today, 28 - d + 1);
     if (d <= active)
       return {
@@ -21431,7 +26493,7 @@ function contraceptionStatus(p, today) {
     };
   }
   if ((c === "ring" || c === "patch") && p.packStart) {
-    const d = (daysBetween3(p.packStart, today) % 28 + 28) % 28 + 1;
+    const d = (daysBetween5(p.packStart, today) % 28 + 28) % 28 + 1;
     const next = addDays3(today, 28 - d + 1);
     if (c === "ring")
       return d <= 21 ? {
@@ -21460,7 +26522,7 @@ function contraceptionStatus(p, today) {
   }
   if (c === "injection" && p.lastChange) {
     const due = addDays3(p.lastChange, 84);
-    const left = daysBetween3(today, due);
+    const left = daysBetween5(today, due);
     return {
       text: `${label}: letzte Gabe am ${de(p.lastChange)}.`,
       due: left < 0 ? `N\xE4chste Spritze war am ${de(due)} f\xE4llig (${-left} Tage \xFCberf\xE4llig).` : `N\xE4chste Spritze am ${de(due)} (in ${left} Tagen).`,
@@ -21468,7 +26530,7 @@ function contraceptionStatus(p, today) {
     };
   }
   if ((c === "implant" || c === "iud_hormonal" || c === "iud_copper") && (p.lastChange || p.changeDue)) {
-    const left = p.changeDue ? daysBetween3(today, p.changeDue) : null;
+    const left = p.changeDue ? daysBetween5(today, p.changeDue) : null;
     return {
       text: `${label}${p.lastChange ? `: eingesetzt am ${de(p.lastChange)}` : ""}.`,
       due: p.changeDue ? left !== null && left < 0 ? `Wechsel war am ${de(p.changeDue)} f\xE4llig.` : `Wechsel f\xE4llig am ${de(p.changeDue)}${left !== null && left <= 90 ? ` (in ${left} Tagen)` : ""}.` : null,
@@ -23722,7 +28784,7 @@ function lifetimeToDraft(r2) {
     notes: r2.notes ?? ""
   };
 }
-var ISO2 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO6 = /^\d{4}-\d{2}-\d{2}$/;
 var opt = (s) => s.trim() === "" ? null : s.trim();
 function lifetimeDraftToInput(d, existing) {
   const errors = {};
@@ -23736,7 +28798,7 @@ function lifetimeDraftToInput(d, existing) {
   }
   if (d.value.trim() === "") errors.value = "Bitte den Befund eingeben.";
   else if (d.value.trim().length > 500) errors.value = "H\xF6chstens 500 Zeichen.";
-  if (d.date.trim() !== "" && !ISO2.test(d.date.trim())) errors.date = "Bitte ein Datum w\xE4hlen.";
+  if (d.date.trim() !== "" && !ISO6.test(d.date.trim())) errors.date = "Bitte ein Datum w\xE4hlen.";
   if (d.source.trim().length > 120) errors.source = "H\xF6chstens 120 Zeichen.";
   if (d.notes.trim().length > 2e3) errors.notes = "H\xF6chstens 2000 Zeichen.";
   if (Object.keys(errors).length > 0) return { ok: false, errors };
@@ -23833,7 +28895,7 @@ __export(protocol_exports, {
   CATEGORY_SHORT: () => CATEGORY_SHORT,
   ROUTE_LABELS: () => ROUTE_LABELS,
   UNITS: () => UNITS,
-  daysBetween: () => daysBetween4,
+  daysBetween: () => daysBetween6,
   emptyEntryDraft: () => emptyEntryDraft,
   emptySubstanceDraft: () => emptySubstanceDraft,
   entryDraftToInput: () => entryDraftToInput,
@@ -24024,7 +29086,7 @@ function weeklyTotals2(entries, substanceId, today, weeks) {
   }
   return out;
 }
-function daysBetween4(a2, b) {
+function daysBetween6(a2, b) {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a2}T00:00:00Z`)) / 864e5);
 }
 
@@ -24271,7 +29333,7 @@ function summarizeHrt(entries, today) {
     for (const e of taken)
       totals4.set(e.unit, Math.round(((totals4.get(e.unit) ?? 0) + e.amount) * 1e3) / 1e3);
     const dates = [...new Set(taken.map((e) => e.date))];
-    const gaps = dates.slice(1).map((d, i) => daysBetween4(dates[i] ?? d, d));
+    const gaps = dates.slice(1).map((d, i) => daysBetween6(dates[i] ?? d, d));
     const lastTaken = dates.at(-1) ?? null;
     out.push({
       hormone: sorted.at(-1)?.hormone ?? "",
@@ -24280,7 +29342,7 @@ function summarizeHrt(entries, today) {
       totals: [...totals4.entries()],
       first: sorted[0]?.date ?? null,
       last: sorted.at(-1)?.date ?? null,
-      daysSinceLast: lastTaken ? daysBetween4(lastTaken, today) : null,
+      daysSinceLast: lastTaken ? daysBetween6(lastTaken, today) : null,
       meanIntervalDays: gaps.length > 0 ? Math.round(gaps.reduce((a2, b) => a2 + b, 0) / gaps.length * 10) / 10 : null,
       lastBatch: [...taken].reverse().find((e) => e.batch)?.batch ?? null
     });
@@ -25871,7 +30933,7 @@ function emptyAllergyEntry(id6, trigger = "nut") {
     seasonTo: 0
   };
 }
-var ISO3 = /^\d{4}-\d{2}-\d{2}$/;
+var ISO7 = /^\d{4}-\d{2}-\d{2}$/;
 var str2 = (v, max = 300) => typeof v === "string" ? v.trim().slice(0, max) : "";
 var oneOf = (v, keys, d) => typeof v === "string" && v in keys ? v : d;
 var month = (v) => typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= 12 ? v : 0;
@@ -25909,8 +30971,8 @@ function parseAllergyState(raw) {
       tolerated: str2(r2.tolerated, 120),
       since: str2(r2.since, 10),
       med: str2(r2.med, 120),
-      medExpiry: ISO3.test(str2(r2.medExpiry)) ? str2(r2.medExpiry) : "",
-      hypoNext: ISO3.test(str2(r2.hypoNext)) ? str2(r2.hypoNext) : "",
+      medExpiry: ISO7.test(str2(r2.medExpiry)) ? str2(r2.medExpiry) : "",
+      hypoNext: ISO7.test(str2(r2.hypoNext)) ? str2(r2.hypoNext) : "",
       seasonFrom: month(r2.seasonFrom),
       seasonTo: month(r2.seasonTo)
     });
@@ -25925,8 +30987,8 @@ function allergyEntryErrors(e) {
   const def = triggerDef(e.trigger);
   if ((def.free || e.scope === "item") && !e.item.trim())
     err.item = def.free ? `Bitte angeben: ${def.free}.` : "Bitte die Sorte w\xE4hlen.";
-  if (e.medExpiry && !ISO3.test(e.medExpiry)) err.medExpiry = "Datum als TT.MM.JJJJ.";
-  if (e.hypoNext && !ISO3.test(e.hypoNext)) err.hypoNext = "Datum als TT.MM.JJJJ.";
+  if (e.medExpiry && !ISO7.test(e.medExpiry)) err.medExpiry = "Datum als TT.MM.JJJJ.";
+  if (e.hypoNext && !ISO7.test(e.hypoNext)) err.hypoNext = "Datum als TT.MM.JJJJ.";
   if (e.seasonFrom === 0 !== (e.seasonTo === 0))
     err.seasonFrom = "Bitte beide Monate w\xE4hlen oder keinen.";
   return err;
@@ -26161,7 +31223,7 @@ var inMonths = (date, [from, to]) => {
   const m = Number(date.slice(5, 7));
   return from <= to ? m >= from && m <= to : m >= from || m <= to;
 };
-var avg = (xs) => xs.length >= POLLEN_MIN_DAYS ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+var avg3 = (xs) => xs.length >= POLLEN_MIN_DAYS ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
 function pollenCompare(s, hrv2, sleepMin, today) {
   const from = new Date(Date.parse(`${today}T00:00:00Z`) - 364 * 864e5).toISOString().slice(0, 10);
   const recent = (xs) => xs.filter((x) => x.date >= from && x.date <= today);
@@ -26183,10 +31245,10 @@ function pollenCompare(s, hrv2, sleepMin, today) {
         to: months[1],
         inDays,
         outDays: dates.size - inDays,
-        hrvIn: avg(hin),
-        hrvOut: avg(hout),
-        sleepIn: avg(sin),
-        sleepOut: avg(sout)
+        hrvIn: avg3(hin),
+        hrvOut: avg3(hout),
+        sleepIn: avg3(sin),
+        sleepOut: avg3(sout)
       }
     ];
   });
@@ -28085,8 +33147,8 @@ function mergePdfDocs(first, second) {
 }
 
 // src/domain/doctorReportPdf.ts
-var M = 40;
-var CONTENT_W = A4_W - 2 * M;
+var M2 = 40;
+var CONTENT_W = A4_W - 2 * M2;
 var BOTTOM = A4_H - 52;
 var INK = hex("#14233B");
 var MUTED = hex("#55657C");
@@ -28116,11 +33178,11 @@ var Layout = class {
   }
   newPage(first = false) {
     this.page = this.doc.addPage();
-    if (first) this.y = M;
+    if (first) this.y = M2;
     else {
       this.page.rect(0, 0, A4_W, 28, { fill: NAVY });
-      this.page.text(M, 18, "Jumy\u014D Stark Prinzip", { size: 8, bold: true, color: WHITE });
-      this.page.text(A4_W - M, 18, this.title, { size: 8, color: tint(NAVY, 0.7), align: "right" });
+      this.page.text(M2, 18, "Jumy\u014D Stark Prinzip", { size: 8, bold: true, color: WHITE });
+      this.page.text(A4_W - M2, 18, this.title, { size: 8, color: tint(NAVY, 0.7), align: "right" });
       this.y = 48;
     }
   }
@@ -28134,18 +33196,18 @@ var Layout = class {
   heading(text4, color = ACCENT) {
     this.ensure(48);
     this.y += 10;
-    this.page.rect(M, this.y, 4, 16, { fill: color, radius: 2 });
-    this.page.text(M + 12, this.y + 13, text4, { size: 13, bold: true, color: INK });
+    this.page.rect(M2, this.y, 4, 16, { fill: color, radius: 2 });
+    this.page.text(M2 + 12, this.y + 13, text4, { size: 13, bold: true, color: INK });
     this.y += 26;
   }
   note(text4) {
     this.ensure(14);
-    this.page.text(M, this.y + 9, fit(text4, CONTENT_W, 8), { size: 8, color: MUTED });
+    this.page.text(M2, this.y + 9, fit(text4, CONTENT_W, 8), { size: 8, color: MUTED });
     this.y += 14;
   }
   subheading(text4) {
     this.ensure(30);
-    this.page.text(M, this.y + 12, text4, { size: 9, bold: true, color: MUTED });
+    this.page.text(M2, this.y + 12, text4, { size: 9, bold: true, color: MUTED });
     this.y += 18;
   }
   table(columns, rows3) {
@@ -28153,13 +33215,13 @@ var Layout = class {
     const total = columns.reduce((s, c) => s + c.width, 0);
     const scale3 = CONTENT_W / total;
     const xs = [];
-    let x = M;
+    let x = M2;
     for (const c of columns) {
       xs.push(x);
       x += c.width * scale3;
     }
     const head3 = () => {
-      this.page.rect(M, this.y, CONTENT_W, rowH, { fill: SOFT });
+      this.page.rect(M2, this.y, CONTENT_W, rowH, { fill: SOFT });
       columns.forEach((c, i) => {
         const w = c.width * scale3 - 6;
         const left = xs[i] + 3;
@@ -28197,7 +33259,7 @@ var Layout = class {
           }
         );
       });
-      this.page.line(M, this.y + rowH, M + CONTENT_W, this.y + rowH, LINE2, 0.4);
+      this.page.line(M2, this.y + rowH, M2 + CONTENT_W, this.y + rowH, LINE2, 0.4);
       this.y += rowH;
     }
     this.y += 6;
@@ -28207,9 +33269,9 @@ var sexLabel = (s) => s === "male" ? "m\xE4nnlich" : s === "female" ? "weiblich"
 function header(l, r2, createdAt) {
   const p = l.page;
   p.rect(0, 0, A4_W, 120, { fill: NAVY });
-  p.text(M, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint(NAVY, 0.6) });
-  p.text(M, 64, TITLE, { size: 24, bold: true, color: WHITE });
-  p.text(M, 86, `Zeitraum ${formatDate(r2.from)} \u2013 ${formatDate(r2.to)} (${r2.dayCount} Tage)`, {
+  p.text(M2, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint(NAVY, 0.6) });
+  p.text(M2, 64, TITLE, { size: 24, bold: true, color: WHITE });
+  p.text(M2, 86, `Zeitraum ${formatDate(r2.from)} \u2013 ${formatDate(r2.to)} (${r2.dayCount} Tage)`, {
     size: 11,
     color: tint(NAVY, 0.85)
   });
@@ -28219,7 +33281,7 @@ function header(l, r2, createdAt) {
     sexLabel(r2.person.sex),
     r2.person.heightCm ? `${formatNumber(r2.person.heightCm, 0)} cm` : null
   ].filter(Boolean).join(" \xB7 ") : "";
-  p.text(M, 104, `${person ? `${person} \xB7 ` : ""}erstellt am ${createdAt}`, {
+  p.text(M2, 104, `${person ? `${person} \xB7 ` : ""}erstellt am ${createdAt}`, {
     size: 9,
     color: tint(NAVY, 0.6)
   });
@@ -28247,7 +33309,7 @@ function glance(l, r2) {
   const w = (CONTENT_W - gap * (items.length - 1)) / items.length;
   l.ensure(52);
   items.forEach(([label, value3], i) => {
-    const x = M + i * (w + gap);
+    const x = M2 + i * (w + gap);
     l.page.rect(x, l.y, w, 44, { fill: SOFT, stroke: LINE2, radius: 4 });
     l.page.text(x + 8, l.y + 15, fit(label, w - 16, 7.5), { size: 7.5, color: MUTED });
     l.page.text(x + 8, l.y + 33, fit(value3, w - 16, 10.5, true), {
@@ -28496,9 +33558,9 @@ function spiroSection(l, r2) {
 function footers(doc) {
   const n3 = doc.pages.length;
   doc.pages.forEach((p, i) => {
-    p.line(M, A4_H - 36, A4_W - M, A4_H - 36, LINE2, 0.5);
+    p.line(M2, A4_H - 36, A4_W - M2, A4_H - 36, LINE2, 0.5);
     p.text(
-      M,
+      M2,
       A4_H - 24,
       `Jumy\u014D Stark Prinzip \xB7 ${TITLE} \xB7 selbst erfasste Daten, keine Diagnose und keine Bewertung`,
       {
@@ -28506,7 +33568,7 @@ function footers(doc) {
         color: SUBTLE
       }
     );
-    p.text(A4_W - M, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
+    p.text(A4_W - M2, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
       size: 7,
       color: SUBTLE,
       align: "right"
@@ -29984,9 +35046,9 @@ function waterRuleText(rule) {
   return `alle ${rule.everyH ?? 2} Std. \xB7 ${h(rule.time)}\u2013${h(rule.until ?? "20:00")} Uhr`;
 }
 var HRT_INTERVAL_SAMPLES = 4;
-var TIME5 = /^([01]\d|2[0-3]):([0-5]\d)$/;
+var TIME6 = /^([01]\d|2[0-3]):([0-5]\d)$/;
 function validTime(time2) {
-  return TIME5.test(time2.trim());
+  return TIME6.test(time2.trim());
 }
 function parseReminderSettings(raw) {
   const out = {
@@ -30007,8 +35069,8 @@ function parseReminderSettings(raw) {
   for (const kind of REMINDER_KINDS) {
     const r2 = data[kind];
     if (typeof r2 !== "object" || r2 === null) continue;
-    const { on, time: time2, everyH, until } = r2;
-    if (typeof on === "boolean") out[kind].on = on;
+    const { on: on2, time: time2, everyH, until } = r2;
+    if (typeof on2 === "boolean") out[kind].on = on2;
     if (typeof time2 === "string" && validTime(time2)) out[kind].time = time2.trim();
     if (kind === "water") {
       if (typeof everyH === "number" && WATER_EVERY_HOURS.includes(everyH))
@@ -30633,9 +35695,9 @@ function entriesOf(module) {
 }
 function byLevel(entries) {
   const groups = [];
-  for (const level of [...LEVELS, null]) {
-    const own = entries.filter((e) => e.level === level);
-    if (own.length) groups.push({ level, entries: own });
+  for (const level2 of [...LEVELS, null]) {
+    const own = entries.filter((e) => e.level === level2);
+    if (own.length) groups.push({ level: level2, entries: own });
   }
   return groups;
 }
@@ -31730,1172 +36792,6 @@ function magazinesFor(area, tab) {
   return ids2.filter((id6) => MAGAZINES.some((m) => m.id === id6));
 }
 
-// src/domain/btmChallenge.ts
-var btmChallenge_exports = {};
-__export(btmChallenge_exports, {
-  BTM_CHALLENGE: () => BTM_CHALLENGE,
-  CHALLENGE_DAYS: () => CHALLENGE_DAYS,
-  CHALLENGE_TODO_TITLE: () => CHALLENGE_TODO_TITLE,
-  FLOOR_SIT_MIN: () => FLOOR_SIT_MIN,
-  MOBILISATION_ITEM: () => MOBILISATION_ITEM,
-  SITTING_FILL_TIME: () => SITTING_FILL_TIME,
-  SITTING_HOURS_METRIC: () => SITTING_HOURS_METRIC,
-  SLEEP_RULE_TOLERANCE_MIN: () => SLEEP_RULE_TOLERANCE_MIN,
-  TEST_TARGET: () => TEST_TARGET,
-  autoDoneItems: () => autoDoneItems,
-  challengeBeforeAfter: () => challengeBeforeAfter,
-  challengeDay: () => challengeDay,
-  challengeRunning: () => challengeRunning,
-  challengeTodo: () => challengeTodo,
-  changeWord: () => changeWord,
-  currentDay: () => currentDay,
-  dateOfDay: () => dateOfDay,
-  dayComplete: () => dayComplete,
-  dayItems: () => dayItems,
-  dayProgress: () => dayProgress,
-  daysBetween: () => daysBetween5,
-  isFinished: () => isFinished,
-  isFloorSitting: () => isFloorSitting,
-  itemHelp: () => itemHelp,
-  mergeAutoDone: () => mergeAutoDone,
-  parseChallengeState: () => parseChallengeState,
-  parseTaskMinutes: () => parseTaskMinutes,
-  pauseChallenge: () => pauseChallenge,
-  resumeChallenge: () => resumeChallenge,
-  setChallengeStart: () => setChallengeStart,
-  sleepRulesKept: () => sleepRulesKept,
-  startChallenge: () => startChallenge,
-  tileLabel: () => tileLabel,
-  toggleDayItem: () => toggleDayItem,
-  withChallengeFillRules: () => withChallengeFillRules
-});
-
-// src/data/btm-challenge.json
-var btm_challenge_default = {
-  id: "built-to-move-21",
-  name: "21-Tage-Built-to-Move-Challenge",
-  source: "Kelly Starrett, Juliet Starrett: Built to Move. riva Verlag, M\xFCnchen 2023 \u2013 eigene Zusammenfassung, nach Studienlage angepasst",
-  tagline: "Drei Wochen, zehn Vitalparameter: jeden Tag ein Test, einfache Alltagsaufgaben und 2\u20133 Mobilisationen. Am Ende alle Werte noch einmal \u2013 vorher und nachher.",
-  minutesPerDay: "10\u201320 min Mobilisation plus Alltag",
-  rules: [
-    "Mindestens eine Mobilisation pro Tag; 10 Minuten reichen.",
-    "W\xE4hrend jeder Mobilisation voll durchatmen k\xF6nnen \u2013 sonst Druck verringern.",
-    "Tests sind Bestandsaufnahmen, keine Noten.",
-    "Verpasste Tage einfach nachholen oder \xFCberspringen; die Challenge l\xE4uft weiter."
-  ],
-  changes: [
-    "Schritte als Zielband nach Alter statt fester 8.000\u201310.000 (Paluch 2022).",
-    "Atem anhalten nur als \xDCbungswert ohne Normtabelle.",
-    "Mund zukleben in der Nacht entf\xE4llt: kaum belegt und bei Schlafapnoe oder verstopfter Nase riskant; stattdessen Nasenatmung am Tag.",
-    "Tabata-Kniebeugen nur gesund, aufgew\xE4rmt und ohne Herz-Kreislauf-Beschwerden.",
-    "Sit-and-rise wird mit der App-Wertung (Brito, halbe Punkte) gemessen."
-  ],
-  days: [
-    {
-      day: 1,
-      week: 1,
-      test: "sitRise",
-      testLabel: "Sitting-Rising-Test",
-      tasks: [
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten)."
-      ],
-      mobilisations: [
-        "Schneidersitz am Boden",
-        "90/90-Sitz",
-        "Langsitz am Boden",
-        "Einbeiniger Langsitz",
-        "Beinbeuger-Smash im Sitzen",
-        "Beinbeuger-Lockout mit Band",
-        "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)",
-        "Erh\xF6hte Taube"
-      ],
-      extras: []
-    },
-    {
-      day: 2,
-      week: 1,
-      test: "breathHold",
-      testLabel: "Atem anhalten",
-      tasks: [
-        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "2 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Morgen-Atmung",
-        "Bauch-Smash mit gro\xDFem Ball",
-        "BWS-Smash mit Doppelball"
-      ],
-      extras: []
-    },
-    {
-      day: 3,
-      week: 1,
-      test: "couch",
-      testLabel: "Couchtest links und rechts",
-      tasks: [
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
-        "3 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Couch Stretch",
-        "Quadrizeps-Smash"
-      ],
-      extras: [
-        "H\xFCftstreckung isometrisch im Knien, im Stehen oder am Sofa"
-      ]
-    },
-    {
-      day: 4,
-      week: 1,
-      test: "steps3d",
-      testLabel: "Schritte z\xE4hlen (Schnitt 3 Tage)",
-      tasks: [
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband.",
-        "Gehe eine Weile barfu\xDF (sicherer Untergrund).",
-        "4 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Beinbeuger-Lockout mit Band",
-        "Couch Stretch",
-        "Erh\xF6hte Taube"
-      ],
-      extras: [
-        "Rucking"
-      ]
-    },
-    {
-      day: 5,
-      week: 1,
-      test: "shoulder",
-      testLabel: "Arme heben in Bauchlage + Schulterrotation (Gef\xFChl)",
-      tasks: [
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband.",
-        "Atme beim Gehen eine Weile nur durch die Nase.",
-        "5 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Wandst\xFCtz",
-        "Oberer R\xFCcken: Ball und Arm \xFCber Kopf",
-        "Hintere Schulter: Smash und Drehen"
-      ],
-      extras: [
-        "Wurm-Liegest\xFCtz \xFCben"
-      ]
-    },
-    {
-      day: 6,
-      week: 1,
-      test: "nutrition",
-      testLabel: "800 g Obst und Gem\xFCse + Protein z\xE4hlen",
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
-        "6 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Beinbeuger-Smash im Sitzen",
-        "Quadrizeps-Smash"
-      ],
-      extras: [
-        "Barfu\xDF gehen oder Rucking"
-      ]
-    },
-    {
-      day: 7,
-      week: 1,
-      test: "squatLevel",
-      testLabel: "Kniebeugetest",
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband \u2013 am besten mit drei kurzen Spazierg\xE4ngen nach dem Essen.",
-        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
-        "7 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Tiefe Hocke halten"
-      ],
-      extras: [
-        "Tabata-Kniebeugen (nur gesund und aufgew\xE4rmt)"
-      ]
-    },
-    {
-      day: 8,
-      week: 2,
-      test: "balance",
-      testLabel: "Einbeinstand Augen zu + Socke und Schuh",
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband.",
-        "\xDCbe die Y-Balance.",
-        "8 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Waden-S\xE4ge mit dem Schienbein",
-        "Wadendehnung \xFCberkreuzt",
-        "F\xFC\xDFe l\xF6sen mit den H\xE4nden"
-      ],
-      extras: [
-        "Seilspringen oder Wippen auf den Ballen"
-      ]
-    },
-    {
-      day: 9,
-      week: 2,
-      test: "sittingHours",
-      testLabel: "Sitzstunden",
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
-        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
-        "Arbeite insgesamt 30 Minuten im Stehen oder bewegt im Sitzen.",
-        "Atme tags\xFCber so oft wie m\xF6glich nur durch die Nase.",
-        "9 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Hintere Schulter: Smash und Drehen",
-        "BWS-Smash mit Doppelball"
-      ],
-      extras: [
-        "Rucking",
-        "Wurm-Liegest\xFCtz \xFCben"
-      ]
-    },
-    {
-      day: 10,
-      week: 2,
-      test: "sleep3n",
-      testLabel: "Schlafstunden (Schnitt 3 N\xE4chte)",
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
-        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 40 Minuten im Stehen oder bewegt im Sitzen.",
-        "10 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Wandst\xFCtz",
-        "Bauch-Smash mit gro\xDFem Ball"
-      ],
-      extras: []
-    },
-    {
-      day: 11,
-      week: 2,
-      test: null,
-      testLabel: null,
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband \u2013 am besten mit drei kurzen Spazierg\xE4ngen nach dem Essen.",
-        "\xDCbe die Y-Balance.",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 50 Minuten im Stehen oder bewegt im Sitzen.",
-        "11 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Beinbeuger-Smash im Sitzen",
-        "Beinbeuger-Lockout mit Band"
-      ],
-      extras: []
-    },
-    {
-      day: 12,
-      week: 2,
-      test: null,
-      testLabel: null,
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
-        "Ziehe Socken und Schuhe auf einem Bein an.",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 1 h im Stehen oder bewegt im Sitzen.",
-        "12 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)",
-        "Quadrizeps-Smash"
-      ],
-      extras: []
-    },
-    {
-      day: 13,
-      week: 2,
-      test: null,
-      testLabel: null,
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
-        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 1 h 10 min im Stehen oder bewegt im Sitzen.",
-        "13 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Couch Stretch",
-        "Tiefe Hocke halten",
-        "Erh\xF6hte Taube"
-      ],
-      extras: []
-    },
-    {
-      day: 14,
-      week: 2,
-      test: null,
-      testLabel: null,
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
-        "\xDCbe die Y-Balance.",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 1 h 20 min im Stehen oder bewegt im Sitzen.",
-        "14 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Waden-S\xE4ge mit dem Schienbein",
-        "F\xFC\xDFe l\xF6sen mit den H\xE4nden",
-        "Wadendehnung \xFCberkreuzt"
-      ],
-      extras: [
-        "Tabata-Kniebeugen (nur gesund und aufgew\xE4rmt)"
-      ]
-    },
-    {
-      day: 15,
-      week: 3,
-      test: null,
-      testLabel: null,
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband.",
-        "Gehe eine Weile barfu\xDF (sicherer Untergrund).",
-        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 1 h 30 min im Stehen oder bewegt im Sitzen.",
-        "15 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Oberer R\xFCcken: Ball und Arm \xFCber Kopf",
-        "Wandst\xFCtz"
-      ],
-      extras: [
-        "Wurm-Liegest\xFCtz \xFCben"
-      ]
-    },
-    {
-      day: 16,
-      week: 3,
-      test: null,
-      testLabel: null,
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband. Atme beim Gehen eine Weile nur durch die Nase.",
-        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 1 h 40 min im Stehen oder bewegt im Sitzen.",
-        "16 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "H\xFCftbeugung mit Au\xDFendrehung (Ausfallschritt)",
-        "H\xFCftstreckung isometrisch im Knien"
-      ],
-      extras: [
-        "Seilspringen oder Wippen auf den Ballen"
-      ]
-    },
-    {
-      day: 17,
-      week: 3,
-      test: null,
-      testLabel: null,
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband \u2013 am besten mit drei kurzen Spazierg\xE4ngen nach dem Essen.",
-        "\xDCbe die Y-Balance.",
-        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 1 h 50 min im Stehen oder bewegt im Sitzen.",
-        "17 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Bauch-Smash mit gro\xDFem Ball",
-        "Quadrizeps-Smash"
-      ],
-      extras: []
-    },
-    {
-      day: 18,
-      week: 3,
-      test: null,
-      testLabel: null,
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
-        "Ziehe Socken und Schuhe auf einem Bein an.",
-        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 2 h im Stehen oder bewegt im Sitzen.",
-        "18 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Couch Stretch",
-        "Waden-S\xE4ge mit dem Schienbein"
-      ],
-      extras: []
-    },
-    {
-      day: 19,
-      week: 3,
-      test: null,
-      testLabel: null,
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
-        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 2 h 10 min im Stehen oder bewegt im Sitzen.",
-        "19 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Beinbeuger-Smash im Sitzen",
-        "Beinbeuger-Lockout mit Band",
-        "Tiefe Hocke halten"
-      ],
-      extras: []
-    },
-    {
-      day: 20,
-      week: 3,
-      test: null,
-      testLabel: null,
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
-        "Trainiere spielerisch dein Gleichgewicht (z. B. beim Z\xE4hneputzen auf einem Bein).",
-        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 2 h 20 min im Stehen oder bewegt im Sitzen.",
-        "20 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Hintere Schulter: Smash und Drehen",
-        "BWS-Smash mit Doppelball",
-        "Oberer R\xFCcken: Ball und Arm \xFCber Kopf"
-      ],
-      extras: [
-        "Wurm-Liegest\xFCtz \xFCben"
-      ]
-    },
-    {
-      day: 21,
-      week: 3,
-      test: "retest",
-      testLabel: "Nachtest: alle zehn Werte wiederholen (Vorher-nachher)",
-      tasks: [
-        "Iss 800 g Obst und Gem\xFCse.",
-        "Erreiche dein Proteinziel.",
-        "Sitze heute in verschiedenen Positionen auf dem Boden (Ziel: zusammen 30 Minuten).",
-        "Erreiche dein Schritte-Zielband und gehe bewusst: aufrecht, F\xFC\xDFe gerade.",
-        "Atme beim Gehen eine Weile nur durch die Nase.",
-        "\xDCbe die Y-Balance.",
-        "Atme bei der Arbeit so oft wie m\xF6glich nur durch die Nase.",
-        "Halte dich an deine Schlafregeln (feste Zeiten, dunkel, k\xFChl, Bildschirm aus).",
-        "Arbeite insgesamt 2 h 30 min im Stehen oder bewegt im Sitzen.",
-        "21 \xD7 Sit-Stand"
-      ],
-      mobilisations: [
-        "Couch Stretch",
-        "Tiefe Hocke halten"
-      ],
-      extras: [
-        "Rucking",
-        "Tabata-Kniebeugen (nur gesund und aufgew\xE4rmt)"
-      ]
-    }
-  ]
-};
-
-// src/domain/builtToMove.ts
-var builtToMove_exports = {};
-__export(builtToMove_exports, {
-  BTM_TESTS: () => BTM_TESTS,
-  BTM_TEST_METRIC_ROWS: () => BTM_TEST_METRIC_ROWS,
-  btmBand: () => btmBand,
-  btmDailyBest: () => btmDailyBest,
-  btmLine: () => btmLine,
-  btmState: () => btmState,
-  btmTestOfMetric: () => btmTestOfMetric,
-  worseOf: () => worseOf
-});
-var BTM_TEST_METRIC_ROWS = [
-  {
-    id: "00000000-0000-7000-8000-00000000004c",
-    name: "Atem anhalten",
-    unit: "s",
-    category: "fitness",
-    min_value: 0,
-    max_value: 180,
-    decimals: 0,
-    position: 50,
-    builtin: 1,
-    archived: 0,
-    description: "In Ruhe sitzend normal durch die Nase ein- und ausatmen, dann Nase zuhalten. Zeit bis zum ersten deutlichen Atemdrang in Sekunden. \xDCbungswert, kein Gesundheitswert."
-  },
-  {
-    id: "00000000-0000-7000-8000-00000000004d",
-    name: "Couchtest links",
-    unit: "Stufe",
-    category: "fitness",
-    min_value: 0,
-    max_value: 5,
-    decimals: 0,
-    position: 51,
-    builtin: 1,
-    archived: 0,
-    description: "Linkes Knie hinten an Wand oder Sofalehne, Ges\xE4\xDF fest, ruhig atmen. 0 = nicht m\xF6glich, 1 = Sofa, aufrecht, 2 = Sofa, vorderer Fu\xDF auf der Sitzfl\xE4che, 3 = Boden, Oberk\xF6rper vorgeneigt, H\xE4nde am Boden, 4 = Boden, vorderer Fu\xDF aufgestellt, 5 = Boden, Oberk\xF6rper aufrecht an der Wand."
-  },
-  {
-    id: "00000000-0000-7000-8000-00000000004e",
-    name: "Couchtest rechts",
-    unit: "Stufe",
-    category: "fitness",
-    min_value: 0,
-    max_value: 5,
-    decimals: 0,
-    position: 52,
-    builtin: 1,
-    archived: 0,
-    description: "Wie links, mit dem rechten Knie an der Wand. Seitenunterschiede sind h\xE4ufig und ein Hinweis, die steifere Seite \xF6fter zu mobilisieren."
-  },
-  {
-    id: "00000000-0000-7000-8000-00000000004f",
-    name: "Arme heben in Bauchlage",
-    unit: "cm",
-    category: "fitness",
-    min_value: 0,
-    max_value: 40,
-    decimals: 0,
-    position: 53,
-    builtin: 1,
-    archived: 0,
-    description: "Bauchlage, Stirn und Bauch am Boden, gestreckte Arme mit Stab nach vorne, Daumen oben. Stab so weit wie m\xF6glich anheben und f\xFCnf Atemz\xFCge halten. H\xF6he des Stabs \xFCber dem Boden in cm."
-  },
-  {
-    id: "00000000-0000-7000-8000-000000000050",
-    name: "Kniebeugetest",
-    unit: "Stufe",
-    category: "fitness",
-    min_value: 0,
-    max_value: 4,
-    decimals: 0,
-    position: 54,
-    builtin: 1,
-    archived: 0,
-    description: "Ohne Last so tief wie m\xF6glich in die Hocke und f\xFCnf Atemz\xFCge halten. 1 = so tief wie m\xF6glich, aber \xFCber Stuhlh\xF6he, 2 = bis Stuhlh\xF6he, 3 = tief mit ausgedrehten F\xFC\xDFen oder Fersen leicht oben, 4 = tief, F\xFC\xDFe gerade, Fersen am Boden."
-  },
-  {
-    id: "00000000-0000-7000-8000-000000000051",
-    name: "Einbeinstand Augen zu links",
-    unit: "Absetzer",
-    category: "fitness",
-    min_value: 0,
-    max_value: 20,
-    decimals: 0,
-    position: 55,
-    builtin: 1,
-    archived: 0,
-    description: "Barfu\xDF auf dem linken Bein, Augen geschlossen, 20 Sekunden. Gez\xE4hlt wird, wie oft der andere Fu\xDF den Boden ber\xFChrt. Sicherheit: neben Wand oder Tisch."
-  },
-  {
-    id: "00000000-0000-7000-8000-000000000052",
-    name: "Einbeinstand Augen zu rechts",
-    unit: "Absetzer",
-    category: "fitness",
-    min_value: 0,
-    max_value: 20,
-    decimals: 0,
-    position: 56,
-    builtin: 1,
-    archived: 0,
-    description: "Wie links, auf dem rechten Bein."
-  },
-  {
-    id: "00000000-0000-7000-8000-000000000053",
-    name: "Socke und Schuh links",
-    unit: "Absetzer",
-    category: "fitness",
-    min_value: 0,
-    max_value: 20,
-    decimals: 0,
-    position: 57,
-    builtin: 1,
-    archived: 0,
-    description: "Auf dem rechten Bein stehend Socke und Schuh vom Boden aufheben, am linken Fu\xDF anziehen und binden. Gez\xE4hlt wird, wie oft der linke Fu\xDF den Boden ber\xFChrt. Nur mit sicherem Stand und Halt in der N\xE4he."
-  },
-  {
-    id: "00000000-0000-7000-8000-000000000054",
-    name: "Socke und Schuh rechts",
-    unit: "Absetzer",
-    category: "fitness",
-    min_value: 0,
-    max_value: 20,
-    decimals: 0,
-    position: 58,
-    builtin: 1,
-    archived: 0,
-    description: "Wie links, auf dem linken Bein stehend den rechten Fu\xDF anziehen."
-  },
-  {
-    id: "00000000-0000-7000-8000-000000000055",
-    name: "Sitzstunden",
-    unit: "h",
-    category: "fitness",
-    min_value: 0,
-    max_value: 20,
-    decimals: 1,
-    position: 59,
-    builtin: 1,
-    archived: 0,
-    description: "Stunden im Sitzen von Aufstehen bis Schlafengehen (Stuhl, Sofa, Auto). Nicht gez\xE4hlt: Sitzen oder Hocken auf dem Boden und Training im Sitzen."
-  }
-];
-var BTM_TESTS = [
-  {
-    key: "breathHold",
-    label: "Atem anhalten",
-    unit: "s",
-    decimals: 0,
-    metrics: ["00000000-0000-7000-8000-00000000004c"],
-    better: "higher",
-    practice: true,
-    targetText: "\xDCbungswert \u2013 nur der eigene Verlauf z\xE4hlt",
-    note: "\xDCbungswert: Der Test ist kaum wissenschaftlich gepr\xFCft und h\xE4ngt stark von Tageszeit, Stress und Lungengr\xF6\xDFe ab. Keine Normtabelle, nur der eigene Verlauf. Nicht bei Herz- oder Lungenerkrankung, in der Schwangerschaft oder mit Schwindel \xFCben.",
-    bands: [
-      [0, 10, "low", "unter 10 s"],
-      [10, 20, "below", "10\u201320 s"],
-      [20, 30, "average", "20\u201330 s"],
-      [30, 999, "good", "30 s und mehr"]
-    ],
-    vital: 2
-  },
-  {
-    key: "couch",
-    label: "Couchtest",
-    unit: "Stufe",
-    decimals: 0,
-    metrics: ["00000000-0000-7000-8000-00000000004d", "00000000-0000-7000-8000-00000000004e"],
-    better: "higher",
-    practice: false,
-    targetText: "Ziel Stufe 5 je Seite",
-    note: "Schlechtere Seite z\xE4hlt. Stufe 5 = volle H\xFCftstreckung mit aktivem Ges\xE4\xDF.",
-    bands: [
-      [0, 2, "low", "Sofa-Stufen"],
-      [3, 3, "below", "Boden, vorgeneigt"],
-      [4, 4, "average", "Boden, Fu\xDF aufgestellt"],
-      [5, 5, "good", "Boden, aufrecht"]
-    ],
-    vital: 3
-  },
-  {
-    key: "proneArmLift",
-    label: "Arme heben in Bauchlage",
-    unit: "cm",
-    decimals: 0,
-    metrics: ["00000000-0000-7000-8000-00000000004f"],
-    better: "higher",
-    practice: false,
-    targetText: "Ziel \xFCber 5 cm",
-    note: "Mehr als 5 cm mit gestreckten Armen und ruhigem Atmen gilt als freie Schulterbeugung.",
-    bands: [
-      [0, 0.9, "low", "Arme gehen nicht hoch"],
-      [1, 1.9, "below", "kurz und ohne Atmen"],
-      [2, 5, "average", "2\u20135 cm"],
-      [5.1, 99, "good", "\xFCber 5 cm"]
-    ],
-    vital: 5
-  },
-  {
-    key: "squatLevel",
-    label: "Kniebeugetest",
-    unit: "Stufe",
-    decimals: 0,
-    metrics: ["00000000-0000-7000-8000-000000000050"],
-    better: "higher",
-    practice: false,
-    targetText: "Ziel Stufe 4",
-    note: "Stufe 3 (F\xFC\xDFe ausgedreht) ist ein guter Zwischenschritt.",
-    bands: [
-      [0, 1, "low", "\xFCber Stuhlh\xF6he"],
-      [2, 2, "below", "Stuhlh\xF6he"],
-      [3, 3, "average", "tief mit Ausweichen"],
-      [4, 4, "good", "tief, F\xFC\xDFe gerade"]
-    ],
-    vital: 7
-  },
-  {
-    key: "solec",
-    label: "Einbeinstand Augen zu",
-    unit: "Absetzer",
-    decimals: 0,
-    metrics: ["00000000-0000-7000-8000-000000000051", "00000000-0000-7000-8000-000000000052"],
-    better: "lower",
-    practice: false,
-    targetText: "Ziel: kein Absetzen je Seite",
-    note: "Mit Augen zu fallen die Augen als Halt weg; Werte steigen mit dem Alter. Schlechtere Seite z\xE4hlt.",
-    bands: [
-      [0, 0, "good", "kein Absetzen"],
-      [1, 2, "average", "1\u20132\xD7"],
-      [3, 99, "low", "3\xD7 und mehr"]
-    ],
-    vital: 8
-  },
-  {
-    key: "sockShoe",
-    label: "Socke und Schuh",
-    unit: "Absetzer",
-    decimals: 0,
-    metrics: ["00000000-0000-7000-8000-000000000053", "00000000-0000-7000-8000-000000000054"],
-    better: "lower",
-    practice: false,
-    targetText: "Ziel: kein Absetzen je Seite",
-    note: "Alltagstest aus dem Ausdauer-Coaching, nicht wissenschaftlich normiert; gut als \xDCbung.",
-    bands: [
-      [0, 0, "good", "kein Absetzen"],
-      [1, 2, "average", "1\u20132\xD7"],
-      [3, 99, "low", "3\xD7 und mehr"]
-    ],
-    vital: 8
-  },
-  {
-    key: "sittingHours",
-    label: "Sitzstunden",
-    unit: "h",
-    decimals: 1,
-    metrics: ["00000000-0000-7000-8000-000000000055"],
-    better: "lower",
-    practice: false,
-    targetText: "Ziel 6 h oder weniger am Tag",
-    note: "Studien zeigen ein steigendes Risiko vor allem ab etwa 8\u201310 Sitzstunden t\xE4glich, besonders bei wenig Bewegung; 60\u201375 Minuten m\xE4\xDFige Bewegung am Tag gleichen viel davon aus (Ekelund 2016).",
-    bands: [
-      [0, 6, "good", "6 h oder weniger"],
-      [6.1, 9, "average", "7\u20139 h"],
-      [9.1, 12, "below", "10\u201312 h"],
-      [12.1, 24, "low", "\xFCber 12 h"]
-    ],
-    vital: 9
-  }
-];
-function btmDailyBest(test, list4) {
-  const pick3 = test.better === "lower" ? Math.min : Math.max;
-  const byDate3 = /* @__PURE__ */ new Map();
-  for (const v of list4) {
-    const prev = byDate3.get(v.date);
-    byDate3.set(v.date, prev === void 0 ? v.value : pick3(prev, v.value));
-  }
-  return [...byDate3.entries()].sort(([a2], [b]) => a2.localeCompare(b)).map(([date, value3]) => ({ date, value: value3 }));
-}
-function btmBand(test, value3) {
-  for (const [from, to, level, label] of test.bands) {
-    if (value3 >= from && value3 <= to) return { level, label };
-  }
-  const near2 = [...test.bands].sort(
-    (a2, b) => Math.min(Math.abs(value3 - a2[0]), Math.abs(value3 - a2[1])) - Math.min(Math.abs(value3 - b[0]), Math.abs(value3 - b[1]))
-  )[0];
-  return { level: near2[2], label: near2[3] };
-}
-function worseOf(test, values) {
-  return test.better === "lower" ? Math.max(...values) : Math.min(...values);
-}
-function btmState(test, series2) {
-  const last = test.metrics.map((id6) => btmDailyBest(test, series2.get(id6) ?? []).at(-1) ?? null);
-  const present = last.filter((v) => v !== null);
-  if (!present.length) return null;
-  const value3 = worseOf(
-    test,
-    present.map((v) => v.value)
-  );
-  const date = present.map((v) => v.date).sort().at(-1);
-  const band2 = btmBand(test, value3);
-  return {
-    value: value3,
-    date,
-    sides: test.metrics.length === 2 ? { left: last[0]?.value ?? null, right: last[1]?.value ?? null } : null,
-    level: band2.level,
-    label: band2.label
-  };
-}
-function btmLine(test, series2) {
-  const byDate3 = /* @__PURE__ */ new Map();
-  for (const id6 of test.metrics)
-    for (const v of btmDailyBest(test, series2.get(id6) ?? []))
-      byDate3.set(v.date, [...byDate3.get(v.date) ?? [], v.value]);
-  return [...byDate3.entries()].sort(([a2], [b]) => a2.localeCompare(b)).map(([date, values]) => ({ date, value: worseOf(test, values) }));
-}
-function btmTestOfMetric(metricId) {
-  return BTM_TESTS.find((t) => t.metrics.includes(metricId)) ?? null;
-}
-
-// src/domain/challengeFill.ts
-var SITTING_HOURS_METRIC = "00000000-0000-7000-8000-000000000055";
-var SITTING_FILL_TIME = "21:00";
-var CHALLENGE_LENGTH = 21;
-var ms = (iso5) => Date.parse(`${iso5}T12:00:00Z`);
-function challengeRunning(s, today) {
-  if (!s || s.pausedAt || today < s.start) return false;
-  const day2 = Math.round((ms(today) - ms(s.start)) / 864e5) + 1;
-  return day2 <= CHALLENGE_LENGTH;
-}
-function withChallengeFillRules(rules, s, today) {
-  if (!challengeRunning(s, today)) return [...rules];
-  return rules.map(
-    (r2) => r2.metricId === SITTING_HOURS_METRIC && r2.rhythm === "off" ? { ...r2, rhythm: "daily", time: SITTING_FILL_TIME, preset: false } : r2
-  );
-}
-
-// src/domain/btmChallenge.ts
-var BTM_CHALLENGE = btm_challenge_default;
-var CHALLENGE_DAYS = BTM_CHALLENGE.days.length;
-var CHALLENGE_TODO_TITLE = "Built to Move";
-var MOBILISATION_ITEM = "Mindestens eine Mobilisation (10 Minuten reichen)";
-var ISO4 = /^\d{4}-\d{2}-\d{2}$/;
-var DAY_MS3 = 864e5;
-var ms2 = (iso5) => Date.parse(`${iso5}T12:00:00Z`);
-var iso2 = (t) => new Date(t).toISOString().slice(0, 10);
-function daysBetween5(a2, b) {
-  return Math.round((ms2(b) - ms2(a2)) / DAY_MS3);
-}
-function challengeDay(n3) {
-  return BTM_CHALLENGE.days.find((d) => d.day === n3) ?? null;
-}
-var TILE_LABEL = {
-  sitRise: "Sitz-Aufsteh",
-  breathHold: "Atem",
-  couch: "Couchtest",
-  steps3d: "Schritte",
-  shoulder: "Schulter",
-  nutrition: "Ern\xE4hrung",
-  squatLevel: "Kniebeuge",
-  balance: "Balance",
-  sittingHours: "Sitzstunden",
-  sleep3n: "Schlaf",
-  retest: "Nachtest"
-};
-function tileLabel(d) {
-  return d.test && TILE_LABEL[d.test] || "\xDCben";
-}
-var M2 = {
-  srt: "00000000-0000-7000-8000-000000000044",
-  breathHold: "00000000-0000-7000-8000-00000000004c",
-  couch: "00000000-0000-7000-8000-00000000004d",
-  shoulder: "00000000-0000-7000-8000-00000000004f",
-  squatLevel: "00000000-0000-7000-8000-000000000050",
-  balance: "00000000-0000-7000-8000-000000000051",
-  sittingHours: "00000000-0000-7000-8000-000000000055"
-};
-var entry = (metric, label = "Test eintragen") => ({
-  section: "body",
-  tab: "entry",
-  anchor: `body-${metric}`,
-  metric,
-  label
-});
-var TEST_TARGET = {
-  sitRise: entry(M2.srt),
-  breathHold: entry(M2.breathHold),
-  couch: entry(M2.couch),
-  shoulder: entry(M2.shoulder),
-  squatLevel: entry(M2.squatLevel),
-  balance: entry(M2.balance),
-  sittingHours: entry(M2.sittingHours, "Sitzstunden eintragen"),
-  retest: entry(M2.srt, "Werte eintragen"),
-  steps3d: { section: "training", tab: "neat", label: "Zu den Schritten" },
-  nutrition: { section: "nutrition", label: "Zur Ern\xE4hrung" },
-  sleep3n: { section: "sleep", label: "Zum Schlaf" }
-};
-var HELP = [
-  {
-    re: /auf dem Boden/,
-    link: {
-      section: "training",
-      tab: "neat",
-      anchor: "neat-act-new",
-      activity: "Bodensitzen, Positionen wechseln",
-      label: "Sitzzeit eintragen"
-    },
-    info: "Wechsle zwischen Schneidersitz, Langsitz, 90/90 und Knien \u2013 etwa beim Lesen, Fernsehen oder Telefonieren. Die Minuten z\xE4hlen zusammen; jede Position, die dich fordert, z\xE4hlt."
-  },
-  {
-    re: /Sit-Stand/,
-    info: "Arme nach vorne, langsam bis zur Stuhlkante absenken, kurz ber\xFChren und im gleichen Tempo wieder aufstehen \u2013 Gewicht \xFCber dem ganzen Fu\xDF. Die Zahl sind die Wiederholungen des Tages, gern \xFCber den Tag verteilt."
-  },
-  {
-    re: /Nase/,
-    info: "Mund locker geschlossen, ruhig durch die Nase ein- und ausatmen. Wird es beim Gehen zu anstrengend, nimm das Tempo heraus statt den Mund zu \xF6ffnen."
-  },
-  {
-    re: /Schritte-Zielband/,
-    info: "Dein Zielband steht unter Training \u2192 NEAT. Spazierg\xE4nge nach dem Essen senken zus\xE4tzlich den Blutzucker.",
-    link: { section: "training", tab: "neat", label: "Zu den Schritten" }
-  },
-  {
-    re: /barfuß/,
-    info: "Auf sicherem Untergrund (Rasen, Sand, Wohnung) ein paar Minuten ohne Schuhe gehen \u2013 das fordert F\xFC\xDFe und Gleichgewicht."
-  },
-  {
-    re: /800 g Obst und Gemüse/,
-    info: "Obst und Gem\xFCse z\xE4hlen frisch, tiefgek\xFChlt oder gegart, H\xFClsenfr\xFCchte auch. Grob: eine Handvoll sind etwa 80\u2013100 g.",
-    link: { section: "nutrition", label: "Zur Ern\xE4hrung" }
-  },
-  {
-    re: /Proteinziel/,
-    info: "Dein Tagesziel steht in der Ern\xE4hrung. Verteilt auf die Mahlzeiten (je 30\u201350 g) ist es am leichtesten.",
-    link: { section: "nutrition", label: "Zur Ern\xE4hrung" }
-  },
-  {
-    re: /Y-Balance/,
-    info: "Auf einem Bein stehen und mit dem anderen Fu\xDF nach vorne, seitlich hinten und hinten tippen \u2013 kontrolliert, ohne abzusetzen.",
-    exercise: "Y-Balance"
-  },
-  {
-    re: /Gleichgewicht/,
-    info: "Kleine Gelegenheiten nutzen: beim Z\xE4hneputzen, an der Kasse oder beim Kochen auf einem Bein stehen, Seite wechseln."
-  },
-  {
-    re: /Socken und Schuhe/,
-    info: "Auf einem Bein stehend Socke und Schuh anziehen, ohne dich abzust\xFCtzen oder hinzusetzen \u2013 beide Seiten."
-  },
-  {
-    re: /Schlafregeln/,
-    info: "Feste Zeiten, dunkel und k\xFChl, eine Stunde vor dem Schlafen kein Bildschirm.",
-    link: { section: "sleep", label: "Zum Schlaf" }
-  },
-  {
-    re: /im Stehen oder bewegt im Sitzen/,
-    info: "Stehpult, Telefonate im Stehen oder Gehen, aktives Sitzen auf Ball oder Hocker \u2013 die Minuten z\xE4hlen zusammen."
-  },
-  {
-    re: /Mobilisation/,
-    info: "Tippe unten auf eine Mobilisation \u2013 sie \xF6ffnet sich direkt mit Anleitung."
-  }
-];
-function itemHelp(d, text4) {
-  if (text4.startsWith("Test:") && d.test) {
-    return { info: null, link: TEST_TARGET[d.test] ?? null, exercise: null };
-  }
-  const h = HELP.find((x) => x.re.test(text4));
-  return { info: h?.info ?? null, link: h?.link ?? null, exercise: h?.exercise ?? null };
-}
-function parseTaskMinutes(text4) {
-  const h = /(\d+)\s*h\b/.exec(text4);
-  const m = /(\d+)\s*(?:min|Minuten)\b/.exec(text4);
-  if (!h && !m) return null;
-  return (h ? Number(h[1]) * 60 : 0) + (m ? Number(m[1]) : 0);
-}
-var SLEEP_RULE_TOLERANCE_MIN = 30;
-var clockMin = (t) => {
-  const m = /^(\d{1,2}):(\d{2})/.exec(t ?? "");
-  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
-};
-var bedMin = (t) => {
-  const v = clockMin(t);
-  return v === null ? null : v < 12 * 60 ? v + 1440 : v;
-};
-function sleepRulesKept(sleep2, date, sleepGoalMin) {
-  const night = sleep2.find((s) => s.date === date);
-  if (!night) return false;
-  const from = iso2(ms2(date) - 14 * DAY_MS3);
-  const prev = sleep2.filter((s) => s.date >= from && s.date < date);
-  const beds = prev.map((s) => bedMin(s.bedTime)).filter((v) => v !== null);
-  const wakes = prev.map((s) => clockMin(s.wakeTime)).filter((v) => v !== null);
-  const b = bedMin(night.bedTime);
-  const w = clockMin(night.wakeTime);
-  if (beds.length >= 3 && wakes.length >= 3 && b !== null && w !== null) {
-    const avg6 = (xs) => xs.reduce((a2, x) => a2 + x, 0) / xs.length;
-    return Math.abs(b - avg6(beds)) <= SLEEP_RULE_TOLERANCE_MIN && Math.abs(w - avg6(wakes)) <= SLEEP_RULE_TOLERANCE_MIN;
-  }
-  return sleepGoalMin !== null && sleepGoalMin > 0 && night.sleepMin >= sleepGoalMin;
-}
-var FLOOR_SIT_MIN = 30;
-var isFloorSitting = (label) => /boden\s*sitz|bodensitz|floor sitting/i.test(label);
-function autoDoneItems(d, ev) {
-  const out = [];
-  dayItems(d).forEach((text4, i) => {
-    if (text4.startsWith("Test:")) {
-      if (ev.testEntered && TEST_TARGET[d.test ?? ""]?.metric) out.push(i);
-    } else if (/auf dem Boden/.test(text4) && ev.floorSitMinutes >= FLOOR_SIT_MIN) out.push(i);
-    else if (text4 === MOBILISATION_ITEM && ev.mobility) out.push(i);
-    else if (/Schritte-Zielband/.test(text4) && !/Atme|bewusst/.test(text4) && ev.stepsReached)
-      out.push(i);
-    else if (/800 g Obst/.test(text4) && (ev.vegGrams ?? 0) >= 800) out.push(i);
-    else if (/Proteinziel/.test(text4) && ev.proteinReached) out.push(i);
-    else if (/Schlafregeln/.test(text4) && ev.sleepRegular) out.push(i);
-    else if (/im Stehen oder bewegt im Sitzen/.test(text4)) {
-      const need = parseTaskMinutes(text4);
-      if (need !== null && (ev.standingMinutes ?? 0) >= need) out.push(i);
-    }
-  });
-  return out;
-}
-function mergeAutoDone(s, day2, items) {
-  const have = new Set(s.done[String(day2)] ?? []);
-  const add = items.filter((i) => !have.has(i));
-  if (!add.length) return null;
-  return {
-    ...s,
-    done: { ...s.done, [String(day2)]: [...have, ...add].sort((a2, b) => a2 - b) }
-  };
-}
-function dayItems(d) {
-  const items = [];
-  if (d.testLabel) items.push(`Test: ${d.testLabel}`);
-  items.push(...d.tasks, MOBILISATION_ITEM);
-  return items;
-}
-function parseChallengeState(v) {
-  if (!v || typeof v !== "object") return null;
-  const o = v;
-  if (typeof o.start !== "string" || !ISO4.test(o.start)) return null;
-  const pausedAt = typeof o.pausedAt === "string" && ISO4.test(o.pausedAt) ? o.pausedAt : null;
-  const done = {};
-  if (o.done && typeof o.done === "object") {
-    for (const [k, list4] of Object.entries(o.done)) {
-      const d = challengeDay(Number(k));
-      if (!d || !Array.isArray(list4)) continue;
-      const max = dayItems(d).length;
-      const idx = [
-        ...new Set(list4.filter((x) => Number.isInteger(x) && x >= 0 && x < max))
-      ].sort((a2, b) => a2 - b);
-      if (idx.length) done[String(d.day)] = idx;
-    }
-  }
-  return { start: o.start, pausedAt, done };
-}
-function startChallenge(today) {
-  return { start: today, pausedAt: null, done: {} };
-}
-function setChallengeStart(s, start) {
-  return ISO4.test(start) ? { ...s, start } : s;
-}
-function currentDay(s, today) {
-  const ref2 = s.pausedAt ?? today;
-  return Math.max(1, daysBetween5(s.start, ref2) + 1);
-}
-function isFinished(s, today) {
-  return currentDay(s, today) > CHALLENGE_DAYS;
-}
-function pauseChallenge(s, today) {
-  return s.pausedAt ? s : { ...s, pausedAt: today };
-}
-function resumeChallenge(s, today) {
-  if (!s.pausedAt) return s;
-  const gap = Math.max(0, daysBetween5(s.pausedAt, today));
-  return { ...s, start: iso2(ms2(s.start) + gap * DAY_MS3), pausedAt: null };
-}
-function toggleDayItem(s, day2, index) {
-  const d = challengeDay(day2);
-  if (!d || index < 0 || index >= dayItems(d).length) return s;
-  const cur = new Set(s.done[String(day2)] ?? []);
-  if (cur.has(index)) cur.delete(index);
-  else cur.add(index);
-  const done = { ...s.done };
-  if (cur.size) done[String(day2)] = [...cur].sort((a2, b) => a2 - b);
-  else delete done[String(day2)];
-  return { ...s, done };
-}
-function dayProgress(s, day2) {
-  const d = challengeDay(day2);
-  if (!d) return { done: 0, total: 0 };
-  return { done: (s.done[String(day2)] ?? []).length, total: dayItems(d).length };
-}
-function dayComplete(s, day2) {
-  const p = dayProgress(s, day2);
-  return p.total > 0 && p.done >= p.total;
-}
-function dateOfDay(s, day2) {
-  return iso2(ms2(s.start) + (day2 - 1) * DAY_MS3);
-}
-function challengeTodo(s, date) {
-  if (!s || s.pausedAt) return null;
-  const day2 = daysBetween5(s.start, date) + 1;
-  const d = challengeDay(day2);
-  if (!d) return null;
-  const p = dayProgress(s, day2);
-  return {
-    day: day2,
-    title: `${CHALLENGE_TODO_TITLE} \u2013 Tag ${day2}`,
-    detail: `${d.testLabel ?? "\xDCben"} \xB7 ${p.done}/${p.total}`,
-    done: p.done >= p.total
-  };
-}
-function firstLast(line, start) {
-  const since = line.filter((v) => v.date >= start);
-  const before = since[0] ?? null;
-  const last = since.at(-1) ?? null;
-  return { before, after: last && before && last.date > before.date ? last : null };
-}
-function challengeBeforeAfter(start, series2, sitRise) {
-  const srt = [...sitRise].sort((a2, b) => a2.date.localeCompare(b.date));
-  const rows3 = [
-    {
-      key: "sitRise",
-      label: "Sitting-Rising-Test",
-      unit: "Punkte",
-      decimals: 1,
-      better: "higher",
-      ...firstLast(srt, start)
-    }
-  ];
-  for (const t of BTM_TESTS)
-    rows3.push({
-      key: t.key,
-      label: t.label,
-      unit: t.unit,
-      decimals: t.decimals,
-      better: t.better,
-      ...firstLast(btmLine(t, series2), start)
-    });
-  return rows3;
-}
-function changeWord(r2) {
-  if (!r2.before || !r2.after) return null;
-  const d = r2.after.value - r2.before.value;
-  if (Math.abs(d) < 1e-9) return "gleich";
-  return d > 0 === (r2.better === "higher") ? "besser" : "schlechter";
-}
-
 // src/domain/btmChallengeHabits.ts
 var btmChallengeHabits_exports = {};
 __export(btmChallengeHabits_exports, {
@@ -32936,8 +36832,8 @@ function habitDays(input, dates) {
   return out;
 }
 var HABIT_MIN_DAYS = 3;
-var DAY_MS4 = 864e5;
-var shift2 = (date, n3) => new Date(Date.parse(`${date}T12:00:00Z`) + n3 * DAY_MS4).toISOString().slice(0, 10);
+var DAY_MS6 = 864e5;
+var shift2 = (date, n3) => new Date(Date.parse(`${date}T12:00:00Z`) + n3 * DAY_MS6).toISOString().slice(0, 10);
 function challengeHabitRows(start, days3) {
   const week = (from) => Array.from({ length: 7 }, (_, i) => shift2(start, from + i));
   const w1 = week(0);
@@ -32985,1358 +36881,6 @@ function challengeUnitExercises(mobilisations, exercises, normalize2) {
   return { ids: ids2, missing };
 }
 var challengeUnitTitle = (day2) => `Built to Move \u2013 Tag ${day2}`;
-
-// src/domain/happyLife.ts
-var happyLife_exports = {};
-__export(happyLife_exports, {
-  HAPPY_DAYS: () => HAPPY_DAYS,
-  HAPPY_ID: () => HAPPY_ID,
-  HAPPY_LIFE: () => HAPPY_LIFE,
-  HAPPY_TODO_TITLE: () => HAPPY_TODO_TITLE,
-  MOOD_LABELS: () => MOOD_LABELS,
-  NOTE_MAX: () => NOTE_MAX,
-  SAFETY_TEXT: () => SAFETY_TEXT,
-  WHO5: () => WHO5,
-  dayEntry: () => dayEntry,
-  emptyHappyDay: () => emptyHappyDay,
-  happyCurrentDay: () => happyCurrentDay,
-  happyDateOfDay: () => happyDateOfDay,
-  happyDay: () => happyDay,
-  happyDayAnswered: () => happyDayAnswered,
-  happyFinished: () => happyFinished,
-  happyKpis: () => happyKpis,
-  happyReview: () => happyReview,
-  happyStatus: () => happyStatus,
-  happyTodo: () => happyTodo,
-  happyWeek: () => happyWeek,
-  moodSeries: () => moodSeries,
-  parseHappyState: () => parseHappyState,
-  pauseHappy: () => pauseHappy,
-  resumeHappy: () => resumeHappy,
-  setHappyStart: () => setHappyStart,
-  startHappy: () => startHappy,
-  updateHappyDay: () => updateHappyDay,
-  who5Hint: () => who5Hint,
-  who5Percent: () => who5Percent,
-  who5Results: () => who5Results
-});
-
-// src/data/happy-life-50.json
-var happy_life_50_default = {
-  id: "happy-life-50",
-  title: "50 Tage Happy Life",
-  subtitle: "Jeden Tag eine Frage, ein Gedanke, eine \xDCbung, eine Abendfrage",
-  area: "Body & Longevity \u2192 Erfassen \u2192 Protocols",
-  durationDays: 50,
-  source: "Charles P\xE9pin: Wie also gl\xFCcklich sein? Carl Hanser Verlag, M\xFCnchen 2026. Fragen = Kapitel\xFCberschriften; Gedanken und \xDCbungen in eigenen Worten.",
-  weeks: [
-    {
-      week: 1,
-      title: "Kraft und Vertrauen",
-      subtitle: "Woher Kraft kommt und wie Vertrauen im Tun w\xE4chst.",
-      days: [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ]
-    },
-    {
-      week: 2,
-      title: "K\xF6rper und Sinne",
-      subtitle: "Gl\xFCck, das man sp\xFCrt, bevor man es denkt.",
-      days: [
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14
-      ]
-    },
-    {
-      week: 3,
-      title: "Vergangenheit und Gewohnheit",
-      subtitle: "Wie wir mit Erinnerungen, Mustern und Routinen umgehen.",
-      days: [
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21
-      ]
-    },
-    {
-      week: 4,
-      title: "Scheitern und Unvollkommenheit",
-      subtitle: "Fehler, Niederlagen und der Mut zum Unfertigen.",
-      days: [
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28
-      ]
-    },
-    {
-      week: 5,
-      title: "Beziehungen",
-      subtitle: "Wir sind Beziehungswesen \u2013 und das ist gut so.",
-      days: [
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35
-      ]
-    },
-    {
-      week: 6,
-      title: "Schwierige Gef\xFChle",
-      subtitle: "Zorn, Emp\xF6rung, Hass, Rache: was sie zeigen und was wir daraus machen.",
-      days: [
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42
-      ]
-    },
-    {
-      week: 7,
-      title: "Freiheit und Sinn",
-      subtitle: "Wann wir frei sind und wie das Leben Sinn bekommt.",
-      days: [
-        43,
-        44,
-        45,
-        46,
-        47,
-        48,
-        49
-      ]
-    }
-  ],
-  finalDay: 50,
-  perDay: {
-    exerciseCheck: true,
-    eveningNote: {
-      optional: true,
-      maxLength: 1e3
-    },
-    mood: {
-      scale: [
-        1,
-        5
-      ],
-      labels: [
-        "sehr schlecht",
-        "schlecht",
-        "mittel",
-        "gut",
-        "sehr gut"
-      ]
-    },
-    favorite: true
-  },
-  who5: {
-    days: [
-      1,
-      25,
-      50
-    ],
-    stem: "In den letzten zwei Wochen \u2026",
-    items: [
-      "\u2026 war ich froh und guter Laune.",
-      "\u2026 habe ich mich ruhig und entspannt gef\xFChlt.",
-      "\u2026 habe ich mich energisch und aktiv gef\xFChlt.",
-      "\u2026 habe ich mich beim Aufwachen frisch und ausgeruht gef\xFChlt.",
-      "\u2026 war mein Alltag voller Dinge, die mich interessieren."
-    ],
-    answers: [
-      [
-        "Die ganze Zeit",
-        5
-      ],
-      [
-        "Meistens",
-        4
-      ],
-      [
-        "Etwas mehr als die H\xE4lfte der Zeit",
-        3
-      ],
-      [
-        "Etwas weniger als die H\xE4lfte der Zeit",
-        2
-      ],
-      [
-        "Ab und zu",
-        1
-      ],
-      [
-        "Zu keinem Zeitpunkt",
-        0
-      ]
-    ],
-    score: "Summe 0\u201325 \xD7 4 = 0\u2013100 %",
-    hints: [
-      {
-        maxPercent: 28,
-        text: "Dein Wert ist sehr niedrig. Bitte sprich mit deiner \xC4rztin oder deinem Arzt. Hilfe sofort: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
-      },
-      {
-        maxPercent: 50,
-        text: "Dein Wohlbefinden ist eher niedrig. Wenn das l\xE4nger als zwei Wochen anh\xE4lt, lass es \xE4rztlich abkl\xE4ren."
-      }
-    ],
-    reference: "Topp CW et al. Psychother Psychosom 2015;84(3):167\u2013176"
-  },
-  reminder: {
-    checklist: true,
-    text: "Happy Life \u2013 Tag {day}: {question}",
-    link: "protocols/happy-life-50/day/{day}",
-    missedDays: "Protokoll l\xE4uft nach Kalender; verpasste Tage nachholen oder \xFCberspringen"
-  },
-  view: {
-    chosen: "A1 (Zeilen)",
-    layout: [
-      "Kopfleiste: Titel, Woche N \xB7 Thema, Schaltfl\xE4chen Pausieren/Beenden",
-      "KPI-Leiste: Tag N/50 \xB7 Erledigt \xB7 Serie \xB7 Stimmung \xD8",
-      "Erinnerungszeile (wie in der Checkliste)",
-      "links: Tageskarte mit Zeilen \u2460 Gedanke \u2461 \xDCbung (Abhaken) \u2462 Abendfrage (Notiz) + Stimmung 1\u20135 + Stern",
-      "rechts (270 px): Kalender 50 Tage, 7 Zeilen \xE0 7 + Tag 50, Farbe nach Status (erledigt/heute/verpasst/offen)",
-      "darunter: Stimmungskurve (alle Tage) und WHO-5 (Tag 1/25/50)"
-    ],
-    mockup: "ansicht-a-strukturiert.html (Variante A1)"
-  },
-  safety: "Kein Therapieersatz. Hinweis am Start und auf Tag 17, 39, 41, 48, 50.",
-  magazines: [
-    "happy-life-50-tage",
-    "vertrauen-und-mut",
-    "glueck-im-koerper",
-    "gut-scheitern",
-    "mit-anderen-und-gefuehlen"
-  ],
-  days: [
-    {
-      day: 1,
-      week: 1,
-      bookChapter: 1,
-      question: "Woher nehmen wir unsere Kraft?",
-      thought: "Kraft kommt nicht nur aus uns selbst. Sie kommt auch aus der Welt und von anderen Menschen \u2013 gerade wenn wir schwach sind, \xF6ffnen wir uns daf\xFCr.",
-      exercise: "Schreib drei Quellen auf, aus denen du in schweren Zeiten Kraft gesch\xF6pft hast: ein Mensch, ein Ort, eine T\xE4tigkeit. Nutze heute eine davon bewusst.",
-      eveningQuestion: "Was hat mir heute Kraft gegeben, das nicht aus mir selbst kam?",
-      who5: true,
-      magazine: "vertrauen-und-mut"
-    },
-    {
-      day: 2,
-      week: 1,
-      bookChapter: 9,
-      question: "Wie k\xF6nnen wir uns selbst vertrauen?",
-      thought: "Selbstvertrauen ist kein Vertrauen in ein fertiges Ich, sondern Vertrauen in das, was zwischen mir und der Welt passiert, wenn ich handle.",
-      exercise: "Tu heute eine Sache, die du schon l\xE4nger aufschiebst \u2013 klein genug, dass sie heute fertig wird.",
-      eveningQuestion: "Wobei habe ich heute gemerkt, dass ich mehr kann, als ich dachte?",
-      who5: false,
-      magazine: "vertrauen-und-mut"
-    },
-    {
-      day: 3,
-      week: 1,
-      bookChapter: 10,
-      question: "Was ist der Unterschied zwischen Selbstwertgef\xFChl und Selbstvertrauen?",
-      thought: "Selbstwert ist die Meinung \xFCber sich selbst, Selbstvertrauen die Kraft, trotz Unsicherheit loszulegen. Wer handelt, bekommt den Selbstwert oft als Zugabe.",
-      exercise: "Notiere eine Sache, die du dir zutraust, obwohl du dich darin nicht f\xFCr \u201Egut\u201C h\xE4ltst \u2013 und mach den ersten Schritt.",
-      eveningQuestion: "Habe ich heute gehandelt oder nur \xFCber mich geurteilt?",
-      who5: false,
-      magazine: "vertrauen-und-mut"
-    },
-    {
-      day: 4,
-      week: 1,
-      bookChapter: 45,
-      question: "Was bedeutet es, mutig zu sein?",
-      thought: "Mut ist keine Eigenschaft, mit der man geboren wird. Er zeigt sich in einer Situation \u2013 und vor allem darin, einem Anfang treu zu bleiben.",
-      exercise: "W\xE4hle einen kleinen mutigen Schritt: ein ehrliches Wort, eine Frage, ein Nein. Geh ihn heute.",
-      eveningQuestion: "Wo war ich heute mutig \u2013 auch nur ein bisschen?",
-      who5: false,
-      magazine: "vertrauen-und-mut"
-    },
-    {
-      day: 5,
-      week: 1,
-      bookChapter: 26,
-      question: "M\xFCssen wir nur wollen, um zu k\xF6nnen?",
-      thought: "Der Wille ist stark und w\xE4chst am Widerstand. Aber wer nur auf Willen setzt, verpasst, was das Leben schenkt, wenn wir loslassen.",
-      exercise: "Such dir eine Sache, bei der du heute nicht dr\xFCckst, sondern geschehen l\xE4sst \u2013 ein Gespr\xE4ch, eine Pause, eine Idee.",
-      eveningQuestion: "Was ist heute leichter geworden, als ich aufgeh\xF6rt habe zu dr\xE4ngen?",
-      who5: false,
-      magazine: "vertrauen-und-mut"
-    },
-    {
-      day: 6,
-      week: 1,
-      bookChapter: 25,
-      question: "Ist es klug, Risiken einzugehen?",
-      thought: "Klugheit senkt Risiken, aber sie kann sie nicht abschaffen. Gro\xDFe Entscheidungen verlangen, das Restrisiko bewusst anzunehmen.",
-      exercise: "Denk an eine Entscheidung, die du vor dir herschiebst. Schreib auf: Was ist das schlimmste realistische Ergebnis \u2013 und k\xF6nnte ich damit leben?",
-      eveningQuestion: "Welches Risiko lohnt sich f\xFCr mich \u2013 und welches nicht?",
-      who5: false,
-      magazine: "vertrauen-und-mut"
-    },
-    {
-      day: 7,
-      week: 1,
-      bookChapter: 16,
-      question: "Wie werden wir entscheidungsf\xE4hig?",
-      thought: "W\xE4hlen hei\xDFt: erst wissen, dann handeln. Entscheiden hei\xDFt: handeln, ohne alles zu wissen \u2013 manchmal, um es erst dadurch zu erfahren.",
-      exercise: "Triff heute eine kleine offene Entscheidung, ohne weitere Informationen zu sammeln. Setz dir daf\xFCr 10 Minuten.",
-      eveningQuestion: "Wie hat es sich angef\xFChlt, zu entscheiden, ohne sicher zu sein?",
-      who5: false,
-      magazine: "vertrauen-und-mut"
-    },
-    {
-      day: 8,
-      week: 2,
-      bookChapter: 6,
-      question: "Warum macht uns Radfahren gl\xFCcklich?",
-      thought: "Gl\xFCck ist oft ein K\xF6rpergef\xFChl: sich lebendig sp\xFCren, Wind und Kraft der eigenen Beine, ein Teil der Welt sein.",
-      exercise: "Leg heute einen Weg aus eigener Kraft zur\xFCck \u2013 Rad, zu Fu\xDF, Treppe \u2013 und achte dabei bewusst auf Luft, Himmel und Atem.",
-      eveningQuestion: "In welchem Moment habe ich mich heute im K\xF6rper lebendig gef\xFChlt?",
-      who5: false,
-      magazine: "glueck-im-koerper"
-    },
-    {
-      day: 9,
-      week: 2,
-      bookChapter: 19,
-      question: "Warum tanzen wir so gern?",
-      thought: "Beim Tanzen sp\xFCren wir die Kraft des Lebens in den Muskeln, der Kopf wird still, und oft sind wir dabei mit anderen verbunden.",
-      exercise: "Tanz heute zu einem Lied, das du liebst \u2013 allein in der K\xFCche z\xE4hlt.",
-      eveningQuestion: "Was hat sich in mir ver\xE4ndert, als ich mich zur Musik bewegt habe?",
-      who5: false,
-      magazine: "glueck-im-koerper"
-    },
-    {
-      day: 10,
-      week: 2,
-      bookChapter: 39,
-      question: "Warum r\xFChrt uns Musik so sehr?",
-      thought: "Wenn uns etwas sch\xF6n ber\xFChrt, vertrauen wir endlich unserem eigenen Empfinden. Musik \xF6ffnet diese T\xFCr ohne Vorwissen.",
-      exercise: "H\xF6r heute ein Musikst\xFCck ganz \u2013 ohne nebenher etwas zu tun, Augen geschlossen.",
-      eveningQuestion: "Welches Gef\xFChl hat die Musik in mir geweckt?",
-      who5: false,
-      magazine: "glueck-im-koerper"
-    },
-    {
-      day: 11,
-      week: 2,
-      bookChapter: 29,
-      question: "Ist Empfindsamkeit eine Schw\xE4che?",
-      thought: "Empfindsamkeit ist keine Schw\xE4che des Verstandes. Oft ist sie selbst eine Form des Verstehens.",
-      exercise: "Nimm dir drei Minuten f\xFCr etwas Sch\xF6nes in deiner N\xE4he \u2013 ein Baum, ein Bild, ein Gesicht \u2013 und beschreib es dir innerlich genau.",
-      eveningQuestion: "Wo hat mein Gef\xFChl heute etwas erkannt, bevor mein Kopf es verstand?",
-      who5: false,
-      magazine: "glueck-im-koerper"
-    },
-    {
-      day: 12,
-      week: 2,
-      bookChapter: 20,
-      question: "Warum tut uns Bewunderung so gut?",
-      thought: "Wer wirklich bewundert, vergleicht sich nicht mehr. Er vergisst sich kurz \u2013 und kommt dann mit Lust auf die eigene Einzigartigkeit zur\xFCck.",
-      exercise: "Sag oder schreib heute einem Menschen, was du an ihm bewunderst.",
-      eveningQuestion: "Wen habe ich heute bewundert \u2013 und was weckt das in mir?",
-      who5: false,
-      magazine: "glueck-im-koerper"
-    },
-    {
-      day: 13,
-      week: 2,
-      bookChapter: 42,
-      question: "Was ist eine mystische Erfahrung?",
-      thought: "Manchmal sp\xFCren wir, dass es etwas Gr\xF6\xDFeres gibt, das uns umgibt und durchdringt. Dann wird das Ich leicht \u2013 ohne Worte, ohne Vermittler.",
-      exercise: "Such heute zehn Minuten Stille: Himmel, Wasser, Wald oder ein ruhiger Raum. Kein Handy.",
-      eveningQuestion: "Gab es heute einen Moment, in dem ich mich als Teil von etwas Gr\xF6\xDFerem gef\xFChlt habe?",
-      who5: false,
-      magazine: "glueck-im-koerper"
-    },
-    {
-      day: 14,
-      week: 2,
-      bookChapter: 40,
-      question: "M\xFCssen wir uns nur ein wenig anstrengen, um gl\xFCcklich zu sein?",
-      thought: "Gl\xFCck l\xE4sst sich nicht erzwingen, schon gar nicht mit einem aufgesetzten L\xE4cheln. Oft kommt es, wenn wir die Augen f\xFCr die Welt \xF6ffnen und es nicht suchen.",
-      exercise: "Heute kein Ziel f\xFCrs Gl\xFCcklichsein. Schau stattdessen dreimal bewusst hin: Licht, spielende Kinder, ein freundliches Gesicht.",
-      eveningQuestion: "Was hat mich heute ganz ohne Anstrengung froh gemacht?",
-      who5: false,
-      magazine: "glueck-im-koerper"
-    },
-    {
-      day: 15,
-      week: 3,
-      bookChapter: 3,
-      question: "M\xFCssen wir vergessen, um gl\xFCcklich zu sein?",
-      thought: "Erinnern kann gl\xFCcklicher machen als Vergessen: an Fehler, um zu lernen, an Erfolge, um sie zu feiern, an Gl\xFCcksmomente, um sich daran zu w\xE4rmen.",
-      exercise: "Schreib einen gl\xFCcklichen Moment aus deinem Leben so genau auf, dass du ihn wieder sp\xFCrst.",
-      eveningQuestion: "Welche Erinnerung m\xF6chte ich \xF6fter besuchen?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 16,
-      week: 3,
-      bookChapter: 14,
-      question: "Ist unsere Vergangenheit wirklich \xBBvergangen\xAB?",
-      thought: "Die Vergangenheit lebt in Erinnerungen, Gewohnheiten und Reaktionen weiter. Unser Gl\xFCck h\xE4ngt an einer guten Beziehung zu ihr.",
-      exercise: "Nimm eine Gewohnheit, die du von fr\xFCher mitbringst. Frag dich: Hilft sie mir heute noch?",
-      eveningQuestion: "Was aus meiner Vergangenheit tr\xE4gt mich \u2013 und was h\xE4lt mich fest?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 17,
-      week: 3,
-      bookChapter: 34,
-      question: "K\xF6nnen wir als Erwachsene die Verletzungen der Kindheit heilen?",
-      thought: "Meist ja. Das Kind von damals lebt im Erwachsenen weiter \u2013 das ist schmerzhaft, aber auch eine Chance: Wir k\xF6nnen ihm heute geben, was fehlte.",
-      exercise: "Schreib deinem j\xFCngeren Ich ein paar freundliche S\xE4tze. Was h\xE4tte es damals h\xF6ren sollen?",
-      eveningQuestion: "Wie kann ich heute gut zu dem Kind sein, das ich war?",
-      who5: false,
-      magazine: "gut-scheitern",
-      sensitive: true,
-      sensitiveTopic: "Kindheit",
-      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
-    },
-    {
-      day: 18,
-      week: 3,
-      bookChapter: 5,
-      question: "Warum wiederholen wir die gleichen Fehler?",
-      thought: "Wir kehren oft zum Bekannten zur\xFCck, selbst wenn es uns schadet. Erst wer die Wiederholung erkennt, kann aus ihr aussteigen.",
-      exercise: "Notiere ein Muster, das sich in deinem Leben wiederholt. Nur bemerken, noch nichts \xE4ndern.",
-      eveningQuestion: "Wo habe ich heute ein altes Muster wiedererkannt?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 19,
-      week: 3,
-      bookChapter: 4,
-      question: "M\xFCssen wir Angst vor Routine haben?",
-      thought: "Routine ist nicht nur Langeweile. Wie im Training kann Wiederholung Sicherheit geben \u2013 und den Boden f\xFCr etwas Neues bereiten.",
-      exercise: "Mach eine Alltagsroutine heute ganz bewusst, als w\xE4re es Training: Kaffee kochen, Weg zur Arbeit, Z\xE4hneputzen.",
-      eveningQuestion: "Welche Routine tut mir gut \u2013 und welche ist nur noch Trott?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 20,
-      week: 3,
-      bookChapter: 24,
-      question: "Sollten wir manchmal das bew\xE4hrte Rezept \xE4ndern?",
-      thought: "Das Leben erfindet sich st\xE4ndig neu. Wer nur wiederholt, was einmal funktioniert hat, bleibt stehen. Weisheit hei\xDFt, sich anzupassen.",
-      exercise: "\xC4ndere heute bewusst eine Kleinigkeit an einem bew\xE4hrten Ablauf \u2013 anderer Weg, andere Reihenfolge, neues Rezept.",
-      eveningQuestion: "Was hat die kleine Ver\xE4nderung heute in mir ausgel\xF6st?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 21,
-      week: 3,
-      bookChapter: 33,
-      question: "Wozu sind gute Vors\xE4tze gut?",
-      thought: "Vors\xE4tze richten uns auf die Zukunft aus. Auch wenn wir sie nicht immer halten, setzen sie etwas in Bewegung.",
-      exercise: "Formuliere einen Vorsatz f\xFCr die n\xE4chsten 30 Tage \u2013 so konkret, dass du heute schon damit anfangen kannst.",
-      eveningQuestion: "Was ist der kleinste Schritt, mit dem mein Vorsatz morgen weitergeht?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 22,
-      week: 4,
-      bookChapter: 13,
-      question: "Kann Scheitern ein Gewinn sein?",
-      thought: "Nicht jedes Scheitern ist ein Gewinn. Es wird eher einer, wenn wir es nicht leugnen, uns nicht damit gleichsetzen, nichts \xFCberst\xFCrzen, offen bleiben und nicht schwarz-wei\xDF denken.",
-      exercise: "Denk an ein Scheitern. Pr\xFCf die f\xFCnf Punkte: Habe ich es anerkannt? Bin ich nicht nur das Scheitern? Was hat es mich gelehrt?",
-      eveningQuestion: "Was nehme ich aus einem Misserfolg mit, ohne ihn sch\xF6nzureden?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 23,
-      week: 4,
-      bookChapter: 47,
-      question: "Was ist eine Niederlage?",
-      thought: "Die Welt besteht nicht nur aus Sieg und Niederlage. Wer fair verliert und daraus lernt, gewinnt etwas; wer in Entweder-oder denkt, verliert schon im Kopf.",
-      exercise: "Such heute eine Situation, die du als \u201Everloren\u201C abgelegt hast, und finde darin etwas, das gelungen ist.",
-      eveningQuestion: "Wo habe ich heute einer Schwarz-Wei\xDF-Sicht widerstanden?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 24,
-      week: 4,
-      bookChapter: 21,
-      question: "Ist Perfektionismus eine Tugend oder ein Laster?",
-      thought: "Wer erst gl\xFCcklich sein will, wenn alles perfekt ist, wartet lange. Hinter Perfektionismus steckt oft die Angst, sonst nicht geliebt zu werden.",
-      exercise: "Mach heute eine Aufgabe bewusst nur \u201Egut genug\u201C und gib sie ab.",
-      eveningQuestion: "Was ist passiert, als ich etwas unperfekt gelassen habe?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 25,
-      week: 4,
-      bookChapter: 22,
-      question: "Was tun, wenn wir uns schlecht verhalten haben?",
-      thought: "Zuerst ehrlich einsehen, ohne Ausreden. Dann, wenn m\xF6glich, wiedergutmachen. So kann ein Fehler zum Wegweiser werden.",
-      exercise: "Gibt es etwas, wof\xFCr du dich entschuldigen m\xF6chtest? Tu es heute \u2013 oder schreib zumindest auf, was du sagen w\xFCrdest.",
-      eveningQuestion: "Wof\xFCr \xFCbernehme ich heute Verantwortung, ohne mich selbst niederzumachen?",
-      who5: true,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 26,
-      week: 4,
-      bookChapter: 31,
-      question: "Was hei\xDFt Nachdenken?",
-      thought: "Nachdenken ist nicht, die eigene Meinung zu wiederholen. Es ist ein stilles, vorsichtiges Vorantasten \u2013 und oft eine Freude, auch ohne fertige Antwort.",
-      exercise: "Nimm dir 15 Minuten f\xFCr eine Frage, die dich besch\xE4ftigt. Schreib Gedanken auf, ohne sie zu bewerten.",
-      eveningQuestion: "Welche Frage m\xF6chte ich offen halten, statt sie schnell zu beantworten?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 27,
-      week: 4,
-      bookChapter: 12,
-      question: "Sollten wir unsere Zunge im Zaum halten?",
-      thought: "Sprechen ist eine Form des Denkens: Erst in Worten wird ein Gedanke klar. Mut zum Wort und Zuh\xF6ren geh\xF6ren zusammen.",
-      exercise: "Sprich heute einen Gedanken aus, den du sonst f\xFCr dich behalten w\xFCrdest \u2013 und h\xF6r danach genauso lange zu.",
-      eveningQuestion: "Was ist mir klarer geworden, als ich es ausgesprochen habe?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 28,
-      week: 4,
-      bookChapter: 8,
-      question: "K\xF6nnen Ideen die Welt ver\xE4ndern?",
-      thought: "Ideen k\xF6nnen Leben ver\xE4ndern \u2013 auch das eigene. Daf\xFCr braucht es die Bereitschaft, zu zweifeln und Neues zuzulassen.",
-      exercise: "Lies, h\xF6r oder sieh heute etwas zu einem Thema, bei dem du anderer Meinung bist. Such darin einen guten Gedanken.",
-      eveningQuestion: "Welche Idee hat mich heute bewegt?",
-      who5: false,
-      magazine: "gut-scheitern"
-    },
-    {
-      day: 29,
-      week: 5,
-      bookChapter: 2,
-      question: "Ist Unabh\xE4ngigkeit wirklich m\xF6glich?",
-      thought: "V\xF6llige Unabh\xE4ngigkeit ist weder m\xF6glich noch w\xFCnschenswert. Menschlich ist, abh\xE4ngig zu sein und trotzdem selbst zu denken und zu entscheiden.",
-      exercise: "Schreib f\xFCnf Menschen auf, von denen du gut abh\xE4ngig bist. Danke heute einem davon.",
-      eveningQuestion: "Wo tut mir Abh\xE4ngigkeit gut \u2013 und wo m\xF6chte ich freier werden?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 30,
-      week: 5,
-      bookChapter: 23,
-      question: "Warum brauchen wir die Liebe anderer?",
-      thought: "Wir sind Beziehungswesen. Im Blick der anderen erfahren wir, dass wir existieren und wertvoll sind \u2013 und durch Liebe sehen wir die Welt mit neuen Augen.",
-      exercise: "Zeig heute einem Menschen deutlich, dass er dir wichtig ist \u2013 mit einem Satz, einer Geste, Zeit.",
-      eveningQuestion: "Wo habe ich mich heute gesehen gef\xFChlt \u2013 und wen habe ich gesehen?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 31,
-      week: 5,
-      bookChapter: 27,
-      question: "Warum sind Freunde so wichtig?",
-      thought: "Freunde machen uns besser, und sie lassen uns sein, wie wir sind. In ihrer Gegenwart werden wir einzigartig.",
-      exercise: "Melde dich heute bei einem Freund oder einer Freundin, von dem oder der du lange nichts geh\xF6rt hast.",
-      eveningQuestion: "Was bringt meine beste Freundschaft in mir zum Vorschein?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 32,
-      week: 5,
-      bookChapter: 28,
-      question: "Ist Eifersucht ein Liebesbeweis?",
-      thought: "Eifersucht zeigt eher Besitzdenken als Liebe. Liebe w\xE4chst, wenn der andere sein Geheimnis behalten darf.",
-      exercise: "Beobachte heute ohne Urteil, wo du dich mit anderen vergleichst oder besitzen willst.",
-      eveningQuestion: "Wie kann ich lieben, ohne festzuhalten?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 33,
-      week: 5,
-      bookChapter: 15,
-      question: "K\xF6nnen wir Menschen \xE4ndern?",
-      thought: "Menschen sind keine Knetmasse. \xC4ndern k\xF6nnen wir vor allem die Beziehung \u2013 unsere Art zu sprechen und zuzuh\xF6ren.",
-      exercise: "Denk an jemanden, den du gern \xE4ndern w\xFCrdest. \xC4ndere heute eine Kleinigkeit an deinem eigenen Verhalten ihm gegen\xFCber.",
-      eveningQuestion: "Was hat sich ver\xE4ndert, als ich bei mir angefangen habe?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 34,
-      week: 5,
-      bookChapter: 46,
-      question: "Wie weit sollten wir gehen, um anderen zu helfen?",
-      thought: "Hilfe kann zu weit gehen, wenn sie den anderen klein und abh\xE4ngig h\xE4lt. Gute Hilfe st\xE4rkt die Selbstst\xE4ndigkeit.",
-      exercise: "Frag dich bei einer Hilfe, die du gibst: St\xE4rkt sie den anderen \u2013 oder mich? Hilf heute einmal so, dass der andere w\xE4chst.",
-      eveningQuestion: "Habe ich heute geholfen oder ersetzt?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 35,
-      week: 5,
-      bookChapter: 32,
-      question: "Warum brauchen wir Anerkennung?",
-      thought: "Wir wollen nicht nur sein, was wir sind, sondern es auch in den Augen anderer sein. In Momenten der Versenkung und Freude brauchen wir sie kurz nicht.",
-      exercise: "Erkenne heute die Arbeit eines anderen ausdr\xFCcklich an. Und schreib eine Sache auf, die du f\xFCr dich gut gemacht hast.",
-      eveningQuestion: "Wann habe ich heute keine Anerkennung gebraucht, weil ich ganz bei der Sache war?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 36,
-      week: 6,
-      bookChapter: 30,
-      question: "Wozu ist Zorn gut?",
-      thought: "Zorn hat einen schlechten Ruf. Aber er zeigt uns und anderen, was uns wirklich wichtig ist und wo unsere Grenze liegt.",
-      exercise: "Erinnere dich an deinen letzten \xC4rger. Welche Wertvorstellung stand dahinter? Schreib sie auf.",
-      eveningQuestion: "Was hat mein \xC4rger mir \xFCber mich verraten?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 37,
-      week: 6,
-      bookChapter: 17,
-      question: "Welchen Nutzen hat unsere Emp\xF6rung?",
-      thought: "Emp\xF6rung zeigt ein moralisches Gewissen. Moralisch wird sie erst, wenn wir etwas daraus machen.",
-      exercise: "W\xE4hle ein Thema, \xFCber das du dich emp\xF6rst, und tu heute eine konkrete kleine Sache daf\xFCr: spenden, schreiben, helfen.",
-      eveningQuestion: "Habe ich mich heute nur emp\xF6rt \u2013 oder etwas getan?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 38,
-      week: 6,
-      bookChapter: 36,
-      question: "Warum gibt es so viel Hass?",
-      thought: "Hass ist verdr\xE4ngte Aggression, die nicht losgelassen wird. Sie l\xE4sst sich verwandeln: in Kunst, Sport, Denken, fairen Wettbewerb.",
-      exercise: "Gib heute einer Anspannung ein Ventil: Sport, Musik, Schreiben, Gartenarbeit.",
-      eveningQuestion: "Wohin kann meine Energie flie\xDFen, wenn ich w\xFCtend bin?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 39,
-      week: 6,
-      bookChapter: 37,
-      question: "Warum \xFCben wir Rache?",
-      thought: "Rache schaukelt sich hoch, bis alle verlieren. Drei Auswege: das Recht, die Vergebung und das innere Loslassen.",
-      exercise: "Denk an eine alte Kr\xE4nkung. Welcher der drei Wege passt am ehesten? Schreib einen Satz, der dich ein St\xFCck l\xF6st.",
-      eveningQuestion: "Was m\xF6chte ich nicht l\xE4nger mit mir herumtragen?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen",
-      sensitive: true,
-      sensitiveTopic: "Rache",
-      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
-    },
-    {
-      day: 40,
-      week: 6,
-      bookChapter: 18,
-      question: "K\xF6nnen wir in einer ungerechten Welt gl\xFCcklich sein?",
-      thought: "Ja. Freude macht die Welt nicht ungerechter, und sie hindert nicht daran, im n\xE4chsten Moment f\xFCr eine bessere Welt einzutreten.",
-      exercise: "Erlaube dir heute eine Freude ohne schlechtes Gewissen \u2013 und tu danach eine kleine gute Tat.",
-      eveningQuestion: "Wo durfte ich heute froh sein, obwohl nicht alles gut ist?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 41,
-      week: 6,
-      bookChapter: 43,
-      question: "Kann man das B\xF6se denken?",
-      thought: "Angesichts des B\xF6sen fehlen uns die Worte. Doch wer die Umst\xE4nde verstehen will, die es m\xF6glich machen, widersteht seiner Faszination.",
-      exercise: "Heute bewusst weniger Nachrichten. Wenn du liest, dann einen Hintergrundbericht statt Schlagzeilen.",
-      eveningQuestion: "Was hilft mir, angesichts von Schlimmem handlungsf\xE4hig zu bleiben?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen",
-      sensitive: true,
-      sensitiveTopic: "Das B\xF6se",
-      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
-    },
-    {
-      day: 42,
-      week: 6,
-      bookChapter: 11,
-      question: "Muss man boshaft sein, um erfolgreich zu sein?",
-      thought: "Nein. Erfolg braucht eher Talent und die F\xE4higkeit, andere wachsen zu lassen \u2013 eine erwachsene Form von Freundlichkeit, die Ehrgeiz nicht ausschlie\xDFt.",
-      exercise: "Sei heute bei der Arbeit gro\xDFz\xFCgig: Lass jemand anderem Raum, eine Idee oder Anerkennung.",
-      eveningQuestion: "Wo war Freundlichkeit heute meine St\xE4rke?",
-      who5: false,
-      magazine: "mit-anderen-und-gefuehlen"
-    },
-    {
-      day: 43,
-      week: 7,
-      bookChapter: 7,
-      question: "Wann sind wir wirklich frei?",
-      thought: "Wir sind frei, wenn unser Handeln unserer ganzen Pers\xF6nlichkeit entspricht \u2013 wenn das, was wir tun, uns \xE4hnlich sieht.",
-      exercise: "Schreib drei Dinge auf, die du heute getan hast. Welches davon war am meisten \u201Edu\u201C?",
-      eveningQuestion: "Wann habe ich heute meinen eigenen Ton getroffen?",
-      who5: false,
-      magazine: "happy-life-50-tage"
-    },
-    {
-      day: 44,
-      week: 7,
-      bookChapter: 35,
-      question: "Wie k\xF6nnen wir wissen, ob unser Beruf zu uns passt?",
-      thought: "Nicht durch endloses Gr\xFCbeln, sondern durch Tun und gutes Hinh\xF6ren: Komme ich weiter, \xF6ffne ich mich f\xFCr andere, sp\xFCre ich Freude?",
-      exercise: "Notiere nach der Arbeit: Was hat mir heute Energie gegeben, was hat sie genommen?",
-      eveningQuestion: "Was davon m\xF6chte ich \xF6fter in meiner Arbeit haben?",
-      who5: false,
-      magazine: "happy-life-50-tage"
-    },
-    {
-      day: 45,
-      week: 7,
-      bookChapter: 38,
-      question: "Warum ist es \xFCberall sch\xF6ner als zu Hause?",
-      thought: "Wir vergleichen ein ertr\xE4umtes Anderswo mit einem echten Zuhause \u2013 das Echte verliert immer. Doch das Wirkliche ist das best\xE4ndigere Wunder.",
-      exercise: "Schau dein Zuhause heute an wie ein Gast: Was ist hier sch\xF6n? Mach eine Ecke noch ein bisschen sch\xF6ner.",
-      eveningQuestion: "Was an meinem echten Alltag ist besser als jeder Traum?",
-      who5: false,
-      magazine: "happy-life-50-tage"
-    },
-    {
-      day: 46,
-      week: 7,
-      bookChapter: 44,
-      question: "Haben wir eine feste Identit\xE4t?",
-      thought: "Wir werden mehr, als dass wir sind: Zellen, Gedanken und Gef\xFChle ver\xE4ndern sich. Trotzdem tut es gut, an einen Wert in uns zu glauben.",
-      exercise: "Schreib einen Satz \xFCber dich vor zehn Jahren und einen \xFCber dich heute. Was ist geblieben, was neu?",
-      eveningQuestion: "Wer m\xF6chte ich in einem Jahr werden?",
-      who5: false,
-      magazine: "happy-life-50-tage"
-    },
-    {
-      day: 47,
-      week: 7,
-      bookChapter: 48,
-      question: "H\xE4lt uns die Hoffnung am Leben?",
-      thought: "Hoffnung hilft, schwere Zeiten zu tragen. Das Leben auch jetzt zu bejahen, schlie\xDFt Hoffnung nicht aus \u2013 beides w\xE4rmt.",
-      exercise: "Schreib auf, worauf du dich in den n\xE4chsten Wochen freust. Plane eine Sache davon fest ein.",
-      eveningQuestion: "Was bejahe ich heute, so wie es ist?",
-      who5: false,
-      magazine: "happy-life-50-tage"
-    },
-    {
-      day: 48,
-      week: 7,
-      bookChapter: 41,
-      question: "Kann uns die Philosophie auf den Tod vorbereiten?",
-      thought: "Ein wenig. Werte wie Liebe und Freiheit \xFCberdauern uns, und gelebtes Leben d\xE4mpft die Angst. Zu wenig und zu viel Angst vor dem Tod hindern beide am Leben.",
-      exercise: "Schreib auf, was du anderen einmal mitgeben m\xF6chtest. Ein Satz gen\xFCgt.",
-      eveningQuestion: "Was macht mein Leben jetzt schon lebenswert?",
-      who5: false,
-      magazine: "happy-life-50-tage",
-      sensitive: true,
-      sensitiveTopic: "Tod",
-      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144."
-    },
-    {
-      day: 49,
-      week: 7,
-      bookChapter: 49,
-      question: "Hat das Leben einen Sinn?",
-      thought: "Drei Antworten sind m\xF6glich: Es hat einen; es hat keinen, aber wir geben ihm einen; es hat keinen. Liebe, Tun, Freiheit, Kunst und Denken sind Wege, ihm Sinn zu geben.",
-      exercise: "Schreib drei Dinge auf, die deinem Leben Sinn geben. Tu heute etwas f\xFCr eines davon.",
-      eveningQuestion: "Wo habe ich heute Sinn gesp\xFCrt?",
-      who5: false,
-      magazine: "happy-life-50-tage"
-    },
-    {
-      day: 50,
-      week: null,
-      bookChapter: 50,
-      question: "Ist Liebe st\xE4rker als der Tod?",
-      thought: "Die Liebe eines Menschen kann uns \xFCber seinen Tod hinaus tragen. Vielleicht l\xE4sst uns die Liebe vor allem das Leben st\xE4rker lieben \u2013 so sehr, dass die Angst kleiner wird.",
-      exercise: "Schreib einem Menschen, den du liebst, einen kurzen Brief oder eine Nachricht. Lies danach deine Notizen der 50 Tage und mach den Abschluss-Check.",
-      eveningQuestion: "Was nehme ich aus diesen 50 Tagen mit?",
-      who5: true,
-      magazine: "happy-life-50-tage",
-      sensitive: true,
-      sensitiveTopic: "Tod",
-      sensitiveNote: "Diese Frage ber\xFChrt ein schweres Thema. Wenn sie zu viel aufw\xFChlt, \xFCberspring sie oder sprich mit jemandem dar\xFCber. Hilfe: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144.",
-      finale: {
-        title: "R\xFCckblick",
-        steps: [
-          "Notizen der 50 Tage und Lieblingsgedanken lesen",
-          "WHO-5 ein drittes Mal ausf\xFCllen",
-          "Drei Fragen: Welche drei Gedanken nehme ich mit? Welche \xDCbung behalte ich als Gewohnheit? Was hat mich \xFCberrascht?"
-        ]
-      }
-    }
-  ]
-};
-
-// src/domain/happyLife.ts
-var HAPPY_LIFE = happy_life_50_default;
-var HAPPY_ID = "happy-life-50";
-var HAPPY_DAYS = HAPPY_LIFE.days.length;
-var NOTE_MAX = HAPPY_LIFE.perDay.eveningNote.maxLength;
-var MOOD_LABELS = HAPPY_LIFE.perDay.mood.labels;
-var WHO5 = HAPPY_LIFE.who5;
-var SAFETY_TEXT = "Kein Therapieersatz: Das Protokoll ist eine Anregung zum Nachdenken. Wenn es dir l\xE4nger schlecht geht, sprich mit deiner \xC4rztin oder deinem Arzt. Hilfe sofort: Telefonseelsorge AT 142, DE 0800 111 0 111, Notruf 112/144.";
-var HAPPY_TODO_TITLE = "Happy Life";
-var ISO5 = /^\d{4}-\d{2}-\d{2}$/;
-var DAY_MS5 = 864e5;
-var ms3 = (iso5) => Date.parse(`${iso5}T12:00:00Z`);
-var iso3 = (t) => new Date(t).toISOString().slice(0, 10);
-var daysBetween6 = (a2, b) => Math.round((ms3(b) - ms3(a2)) / DAY_MS5);
-var emptyHappyDay = () => ({
-  exerciseDone: false,
-  note: "",
-  mood: null,
-  favorite: false,
-  who5: null
-});
-function happyDay(n3) {
-  return HAPPY_LIFE.days.find((d) => d.day === n3) ?? null;
-}
-function happyWeek(n3) {
-  return HAPPY_LIFE.weeks.find((w) => w.days.includes(n3)) ?? null;
-}
-var isWho5 = (v) => Array.isArray(v) && v.length === WHO5.items.length && v.every((x) => Number.isInteger(x) && x >= 0 && x <= 5);
-function parseHappyState(v) {
-  if (!v || typeof v !== "object") return null;
-  const o = v;
-  if (typeof o.start !== "string" || !ISO5.test(o.start)) return null;
-  const pausedAt = typeof o.pausedAt === "string" && ISO5.test(o.pausedAt) ? o.pausedAt : null;
-  const days3 = {};
-  if (o.days && typeof o.days === "object") {
-    for (const [k, raw] of Object.entries(o.days)) {
-      const d = happyDay(Number(k));
-      if (!d || !raw || typeof raw !== "object") continue;
-      const r2 = raw;
-      const day2 = {
-        exerciseDone: r2.exerciseDone === true,
-        note: typeof r2.note === "string" ? r2.note.slice(0, NOTE_MAX) : "",
-        mood: typeof r2.mood === "number" && Number.isInteger(r2.mood) && r2.mood >= 1 && r2.mood <= 5 ? r2.mood : null,
-        favorite: r2.favorite === true,
-        who5: d.who5 && isWho5(r2.who5) ? [...r2.who5] : null
-      };
-      if (day2.exerciseDone || day2.note || day2.mood !== null || day2.favorite || day2.who5)
-        days3[String(d.day)] = day2;
-    }
-  }
-  return { start: o.start, pausedAt, safetySeen: o.safetySeen === true, days: days3 };
-}
-function startHappy(start) {
-  return { start, pausedAt: null, safetySeen: false, days: {} };
-}
-function setHappyStart(s, start) {
-  return ISO5.test(start) ? { ...s, start } : s;
-}
-function happyCurrentDay(s, today) {
-  return Math.max(1, daysBetween6(s.start, s.pausedAt ?? today) + 1);
-}
-var happyFinished = (s, today) => happyCurrentDay(s, today) > HAPPY_DAYS;
-function pauseHappy(s, today) {
-  return s.pausedAt ? s : { ...s, pausedAt: today };
-}
-function resumeHappy(s, today) {
-  if (!s.pausedAt) return s;
-  const gap = Math.max(0, daysBetween6(s.pausedAt, today));
-  return { ...s, start: iso3(ms3(s.start) + gap * DAY_MS5), pausedAt: null };
-}
-var happyDateOfDay = (s, day2) => iso3(ms3(s.start) + (day2 - 1) * DAY_MS5);
-var dayEntry = (s, day2) => s.days[String(day2)] ?? emptyHappyDay();
-function updateHappyDay(s, day2, patch) {
-  const d = happyDay(day2);
-  if (!d) return s;
-  const next = { ...dayEntry(s, day2), ...patch };
-  next.note = next.note.slice(0, NOTE_MAX);
-  if (!d.who5) next.who5 = null;
-  const days3 = { ...s.days };
-  if (next.exerciseDone || next.note || next.mood !== null || next.favorite || next.who5)
-    days3[String(day2)] = next;
-  else delete days3[String(day2)];
-  return { ...s, days: days3 };
-}
-function happyStatus(s, day2, today) {
-  if (dayEntry(s, day2).exerciseDone) return "done";
-  const cur = happyCurrentDay(s, today);
-  if (day2 === cur) return "today";
-  return day2 < cur ? "missed" : "open";
-}
-var avg2 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
-function happyKpis(s, today) {
-  const cur = Math.min(HAPPY_DAYS, happyCurrentDay(s, today));
-  const isDone = (n3) => dayEntry(s, n3).exerciseDone;
-  let streak = 0;
-  for (let n3 = isDone(cur) ? cur : cur - 1; n3 >= 1 && isDone(n3); n3--) streak++;
-  let longest = 0;
-  let run = 0;
-  for (let n3 = 1; n3 <= cur; n3++) {
-    run = isDone(n3) ? run + 1 : 0;
-    longest = Math.max(longest, run);
-  }
-  const moods = (from, to) => {
-    const out = [];
-    for (let n3 = Math.max(1, from); n3 <= to; n3++) {
-      const m = dayEntry(s, n3).mood;
-      if (m !== null) out.push(m);
-    }
-    return out;
-  };
-  const now = avg2(moods(cur - 6, cur));
-  const before = avg2(moods(cur - 13, cur - 7));
-  let missed = 0;
-  for (let n3 = 1; n3 < cur; n3++) if (!isDone(n3)) missed++;
-  return {
-    day: happyCurrentDay(s, today),
-    done: Object.values(s.days).filter((d) => d.exerciseDone).length,
-    missed,
-    streak,
-    longest,
-    mood7: now,
-    moodDelta: now !== null && before !== null ? now - before : null
-  };
-}
-function moodSeries(s) {
-  return Object.entries(s.days).filter(([, d]) => d.mood !== null).map(([k, d]) => ({ day: Number(k), mood: d.mood })).sort((a2, b) => a2.day - b.day);
-}
-function who5Percent(values) {
-  if (!values || values.length !== WHO5.items.length) return null;
-  return values.reduce((a2, b) => a2 + b, 0) * 4;
-}
-function who5Hint(percent) {
-  if (percent === null) return null;
-  const hit2 = [...WHO5.hints].sort((a2, b) => a2.maxPercent - b.maxPercent).find((h) => percent <= h.maxPercent);
-  return hit2?.text ?? null;
-}
-function who5Results(s) {
-  return WHO5.days.map((day2) => ({ day: day2, percent: who5Percent(dayEntry(s, day2).who5) }));
-}
-function happyDayAnswered(d) {
-  return d.exerciseDone || d.note.trim() !== "";
-}
-function happyTodo(s, date) {
-  if (!s || s.pausedAt) return null;
-  const day2 = daysBetween6(s.start, date) + 1;
-  const d = happyDay(day2);
-  if (!d) return null;
-  return {
-    day: day2,
-    title: `${HAPPY_TODO_TITLE} \u2013 Tag ${day2}: ${d.question}`,
-    done: happyDayAnswered(dayEntry(s, day2))
-  };
-}
-function happyReview(s) {
-  const notes = [];
-  const favorites = [];
-  for (const d of HAPPY_LIFE.days) {
-    const e = dayEntry(s, d.day);
-    if (e.note)
-      notes.push({ day: d.day, question: d.question, note: e.note, favorite: e.favorite });
-    if (e.favorite) favorites.push({ day: d.day, question: d.question, thought: d.thought });
-  }
-  return {
-    notes,
-    favorites,
-    who5First: who5Percent(dayEntry(s, 1).who5),
-    who5Last: who5Percent(dayEntry(s, HAPPY_DAYS).who5)
-  };
-}
-
-// src/domain/matchaRitual.ts
-var matchaRitual_exports = {};
-__export(matchaRitual_exports, {
-  MATCHA_DRINK_ID: () => MATCHA_DRINK_ID,
-  MATCHA_ID: () => MATCHA_ID,
-  MATCHA_MAGAZINE: () => MATCHA_MAGAZINE,
-  MATCHA_MG_PER_G: () => MATCHA_MG_PER_G,
-  MATCHA_NOTE_MAX: () => MATCHA_NOTE_MAX,
-  MATCHA_SCALE: () => MATCHA_SCALE,
-  MATCHA_STEPS: () => MATCHA_STEPS,
-  MATCHA_STYLES: () => MATCHA_STYLES,
-  checkMatcha: () => checkMatcha,
-  deleteMatchaSession: () => deleteMatchaSession,
-  emptyMatchaState: () => emptyMatchaState,
-  matchaCaffeine: () => matchaCaffeine,
-  matchaKpis: () => matchaKpis,
-  matchaLabel: () => matchaLabel,
-  matchaList: () => matchaList,
-  matchaMonth: () => matchaMonth,
-  matchaSeries: () => matchaSeries,
-  parseMatchaState: () => parseMatchaState,
-  saveMatchaSession: () => saveMatchaSession,
-  shiftMonth: () => shiftMonth2,
-  styleDef: () => styleDef
-});
-var MATCHA_ID = "matcha-ritual";
-var MATCHA_MAGAZINE = "matcha-ritual";
-var MATCHA_MG_PER_G = 32;
-var MATCHA_DRINK_ID = "matcha";
-var MATCHA_NOTE_MAX = 500;
-var MATCHA_SCALE = ["sehr wenig", "wenig", "mittel", "gut", "sehr gut"];
-var MATCHA_STYLES = [
-  {
-    id: "usucha",
-    label: "Usucha (d\xFCnn)",
-    grams: 2,
-    ml: 75,
-    text: "2 g mit 70\u201380 ml Wasser (70\u201380 \xB0C), schaumig schlagen"
-  },
-  {
-    id: "koicha",
-    label: "Koicha (dick)",
-    grams: 4,
-    ml: 35,
-    text: "4 g mit 30\u201340 ml Wasser, langsam kneten, kein Schaum"
-  },
-  {
-    id: "latte",
-    label: "Matcha Latte",
-    grams: 2,
-    ml: 260,
-    text: "2 g mit 60 ml Wasser aufschlagen, 200 ml Milch dazu"
-  }
-];
-var MATCHA_STEPS = [
-  {
-    title: "Ankommen",
-    text: "Handy weglegen, drei ruhige Atemz\xFCge. Wasser erhitzen und auf 70\u201380 \xB0C abk\xFChlen lassen."
-  },
-  {
-    title: "Vorw\xE4rmen",
-    text: "Hei\xDFes Wasser in die Schale, den Besen kurz darin baden, ausgie\xDFen, Schale trocken wischen."
-  },
-  {
-    title: "Sieben",
-    text: "Das Pulver durch ein feines Sieb in die Schale streichen. Farbe und Duft wahrnehmen."
-  },
-  {
-    title: "Anr\xFChren",
-    text: "Einen Schuss Wasser (etwa 20 ml) zugeben und zu einer glatten Paste verr\xFChren."
-  },
-  {
-    title: "Aufschlagen",
-    text: "Restliches Wasser zugeben, 15\u201320 Sekunden z\xFCgig in Zickzack-Form schlagen, Besen in der Mitte herausheben."
-  },
-  {
-    title: "Genie\xDFen",
-    text: "Mit beiden H\xE4nden halten, in wenigen Schlucken trinken und kurz nachsp\xFCren."
-  }
-];
-var ISO6 = /^\d{4}-\d{2}-\d{2}$/;
-var TIME6 = /^([01]\d|2[0-3]):[0-5]\d$/;
-var ID = /^[0-9a-f-]{8,40}$/i;
-var DAY_MS6 = 864e5;
-var ms4 = (iso5) => Date.parse(`${iso5}T12:00:00Z`);
-var isoOf = (t) => new Date(t).toISOString().slice(0, 10);
-var emptyMatchaState = () => ({ sessions: {} });
-function styleDef(id6) {
-  return MATCHA_STYLES.find((s) => s.id === id6) ?? MATCHA_STYLES[0];
-}
-var scale = (v) => typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= 5 ? v : null;
-function parseMatchaState(v) {
-  if (!v || typeof v !== "object") return null;
-  const raw = v.sessions;
-  const sessions2 = {};
-  if (raw && typeof raw === "object") {
-    for (const [id6, x] of Object.entries(raw)) {
-      if (!ID.test(id6) || !x || typeof x !== "object") continue;
-      const o = x;
-      if (typeof o.date !== "string" || !ISO6.test(o.date)) continue;
-      const style = MATCHA_STYLES.some((s) => s.id === o.style) ? o.style : "usucha";
-      const grams = typeof o.grams === "number" && o.grams > 0 && o.grams <= 20 ? o.grams : styleDef(style).grams;
-      const steps = Array.isArray(o.steps) ? [
-        ...new Set(
-          o.steps.filter(
-            (n3) => Number.isInteger(n3) && n3 >= 0 && n3 < MATCHA_STEPS.length
-          )
-        )
-      ].sort() : [];
-      sessions2[id6] = {
-        date: o.date,
-        time: typeof o.time === "string" && TIME6.test(o.time) ? o.time : "",
-        style,
-        grams,
-        steps,
-        focus: scale(o.focus),
-        calm: scale(o.calm),
-        note: typeof o.note === "string" ? o.note.slice(0, MATCHA_NOTE_MAX) : "",
-        caffeineId: typeof o.caffeineId === "string" && ID.test(o.caffeineId) ? o.caffeineId : null
-      };
-    }
-  }
-  return Object.keys(sessions2).length ? { sessions: sessions2 } : null;
-}
-function checkMatcha(input, today) {
-  const e = {};
-  if (!ISO6.test(input.date)) e.date = "Bitte ein g\xFCltiges Datum w\xE4hlen.";
-  else if (input.date > today) e.date = "Das Datum darf nicht in der Zukunft liegen.";
-  if (!TIME6.test(input.time)) e.time = "Uhrzeit als HH:MM eingeben.";
-  if (!(input.grams >= 0.5 && input.grams <= 20))
-    e.grams = "Die Menge muss zwischen 0,5 und 20 g liegen.";
-  return e;
-}
-var matchaCaffeine = (grams) => Math.round(grams * MATCHA_MG_PER_G * 10) / 10;
-function matchaLabel(style, grams) {
-  const name = styleDef(style).label.replace(/ \(.*\)$/, "");
-  return `Matcha Ritual (${name}, ${String(grams).replace(".", ",")} g)`;
-}
-function saveMatchaSession(s, id6, input, caffeineId) {
-  const steps = [...new Set(input.steps.filter((n3) => n3 >= 0 && n3 < MATCHA_STEPS.length))].sort();
-  return {
-    sessions: {
-      ...s?.sessions ?? {},
-      [id6]: {
-        date: input.date,
-        time: input.time,
-        style: input.style,
-        grams: Math.round(input.grams * 10) / 10,
-        steps,
-        focus: scale(input.focus),
-        calm: scale(input.calm),
-        note: input.note.trim().slice(0, MATCHA_NOTE_MAX),
-        caffeineId
-      }
-    }
-  };
-}
-function deleteMatchaSession(s, id6) {
-  if (!s) return null;
-  const sessions2 = { ...s.sessions };
-  delete sessions2[id6];
-  return Object.keys(sessions2).length ? { sessions: sessions2 } : null;
-}
-function matchaList(s) {
-  return Object.entries(s?.sessions ?? {}).map(([id6, x]) => ({ id: id6, ...x })).sort(
-    (a2, b) => a2.date === b.date ? b.time.localeCompare(a2.time) : b.date.localeCompare(a2.date)
-  );
-}
-function monday(iso5) {
-  const d = new Date(ms4(iso5));
-  const wd = (d.getUTCDay() + 6) % 7;
-  return isoOf(ms4(iso5) - wd * DAY_MS6);
-}
-var avg3 = (xs) => xs.length ? Math.round(xs.reduce((a2, b) => a2 + b, 0) / xs.length * 10) / 10 : null;
-function matchaKpis(s, today) {
-  const list4 = matchaList(s).filter((e) => e.date <= today);
-  const days3 = new Set(list4.map((e) => e.date));
-  const mon = monday(today);
-  let streak = 0;
-  let t = days3.has(today) ? ms4(today) : ms4(today) - DAY_MS6;
-  while (days3.has(isoOf(t))) {
-    streak++;
-    t -= DAY_MS6;
-  }
-  let longest = 0;
-  let run = 0;
-  let prev = null;
-  for (const d of [...days3].sort()) {
-    const cur = ms4(d);
-    run = prev !== null && cur - prev === DAY_MS6 ? run + 1 : 1;
-    longest = Math.max(longest, run);
-    prev = cur;
-  }
-  const since = isoOf(ms4(today) - 6 * DAY_MS6);
-  const recent = list4.filter((e) => e.date >= since);
-  return {
-    total: list4.length,
-    week: list4.filter((e) => e.date >= mon).length,
-    streak,
-    longest,
-    focus: avg3(list4.slice(0, 10).flatMap((e) => e.focus === null ? [] : [e.focus])),
-    calm: avg3(list4.slice(0, 10).flatMap((e) => e.calm === null ? [] : [e.calm])),
-    caffeine7: Math.round(recent.reduce((n3, e) => n3 + matchaCaffeine(e.grams), 0))
-  };
-}
-function matchaMonth(s, month2, today) {
-  const first = `${month2}-01`;
-  const start = monday(first);
-  const counts = /* @__PURE__ */ new Map();
-  for (const e of matchaList(s)) counts.set(e.date, (counts.get(e.date) ?? 0) + 1);
-  const weeks = [];
-  let t = ms4(start);
-  for (let w = 0; w < 6; w++) {
-    const row2 = [];
-    for (let d = 0; d < 7; d++) {
-      const iso5 = isoOf(t);
-      row2.push({
-        date: iso5,
-        inMonth: iso5.startsWith(month2),
-        count: counts.get(iso5) ?? 0,
-        today: iso5 === today
-      });
-      t += DAY_MS6;
-    }
-    if (w > 3 && !row2.some((x) => x.inMonth)) break;
-    weeks.push(row2);
-  }
-  return weeks;
-}
-function shiftMonth2(month2, n3) {
-  const [y, m] = month2.split("-").map(Number);
-  const d = new Date(Date.UTC(y, m - 1 + n3, 1));
-  return d.toISOString().slice(0, 7);
-}
-function matchaSeries(s, n3 = 20) {
-  return matchaList(s).filter((e) => e.focus !== null || e.calm !== null).slice(0, n3).reverse().map((e) => ({ date: e.date, focus: e.focus, calm: e.calm }));
-}
-
-// src/domain/protocolMerge.ts
-var protocolMerge_exports = {};
-__export(protocolMerge_exports, {
-  mergeProtocolRaw: () => mergeProtocolRaw,
-  protocolParts: () => protocolParts,
-  stampChanges: () => stampChanges
-});
-var isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
-function protocolParts(raw) {
-  const out = /* @__PURE__ */ new Map();
-  const o = isObj(raw) ? raw : {};
-  out.set("active", JSON.stringify(o.active ?? null));
-  for (const key of ["done", "dozen"]) {
-    const m2 = o[key];
-    if (isObj(m2)) for (const [k, v] of Object.entries(m2)) out.set(`${key}/${k}`, JSON.stringify(v));
-  }
-  const nested = [
-    ["challenge", ["start", "pausedAt"], "done"],
-    ["happyLife", ["start", "pausedAt", "safetySeen"], "days"]
-  ];
-  for (const [top, fields, list4] of nested) {
-    const c = o[top];
-    out.set(top, isObj(c) ? "set" : "null");
-    if (!isObj(c)) continue;
-    for (const f of fields) out.set(`${top}/${f}`, JSON.stringify(c[f] ?? null));
-    const days3 = c[list4];
-    if (isObj(days3))
-      for (const [k, v] of Object.entries(days3)) out.set(`${top}/${list4}/${k}`, JSON.stringify(v));
-  }
-  const m = o.matchaRitual;
-  const sessions2 = isObj(m) ? m.sessions : null;
-  if (isObj(sessions2))
-    for (const [k, v] of Object.entries(sessions2))
-      out.set(`matchaRitual/sessions/${k}`, JSON.stringify(v));
-  return out;
-}
-function readStamps(o) {
-  const out = {};
-  const s = o.stamps;
-  if (isObj(s)) {
-    for (const [k, v] of Object.entries(s)) if (typeof v === "string" && v) out[k] = v;
-  }
-  return out;
-}
-function stampChanges(prev, next, now, old = isObj(prev) ? readStamps(prev) : {}) {
-  const a2 = protocolParts(prev);
-  const b = protocolParts(next);
-  const out = { ...old };
-  for (const p of /* @__PURE__ */ new Set([...a2.keys(), ...b.keys()])) if (a2.get(p) !== b.get(p)) out[p] = now;
-  return out;
-}
-var related = (p, q) => p === q || p.startsWith(`${q}/`) || q.startsWith(`${p}/`);
-function eff(stamps, p) {
-  let best = "";
-  for (const [q, t] of Object.entries(stamps)) if (related(p, q) && newer(t, best)) best = t;
-  return best;
-}
-function newer(a2, b) {
-  if (!b) return !!a2;
-  const x = Date.parse(a2);
-  const y = Date.parse(b);
-  if (Number.isFinite(x) && Number.isFinite(y)) return x > y;
-  return a2 > b;
-}
-function getPath(o, path) {
-  let cur = o;
-  for (const k of path) {
-    if (!isObj(cur)) return void 0;
-    cur = cur[k];
-  }
-  return cur;
-}
-function setPath(o, path, value3, src3) {
-  let cur = o;
-  for (let i = 0; i < path.length - 1; i++) {
-    const k = path[i] ?? "";
-    if (!isObj(cur[k])) {
-      const from = getPath(src3, path.slice(0, i + 1));
-      cur[k] = isObj(from) ? structuredClone(from) : {};
-      if (isObj(from)) return;
-    }
-    cur = cur[k];
-  }
-  const last = path[path.length - 1] ?? "";
-  if (value3 === void 0) delete cur[last];
-  else cur[last] = structuredClone(value3);
-}
-function mergeProtocolRaw(base, other) {
-  const parse = (s) => {
-    if (!s) return null;
-    try {
-      const v = JSON.parse(s);
-      return isObj(v) ? v : null;
-    } catch {
-      return null;
-    }
-  };
-  const a2 = parse(base);
-  const b = parse(other);
-  if (!a2) return b ? other : base;
-  if (!b) return base;
-  const sa = readStamps(a2);
-  const sb = readStamps(b);
-  const out = structuredClone(a2);
-  const stamps = { ...sa };
-  let changed = false;
-  const paths = Object.keys(sb).sort((x, y) => x.split("/").length - y.split("/").length);
-  for (const p of paths) {
-    const t = sb[p] ?? "";
-    if (!newer(t, eff(stamps, p))) continue;
-    changed = true;
-    const path = p.split("/");
-    const val = p === "challenge" || p === "happyLife" ? b[p] ?? null : getPath(b, path);
-    if (p === "challenge" || p === "happyLife") out[p] = structuredClone(val);
-    else setPath(out, path, val, b);
-    for (const q of Object.keys(stamps)) if (q.startsWith(`${p}/`)) delete stamps[q];
-    for (const [q, tq] of Object.entries(sb)) if (q === p || q.startsWith(`${p}/`)) stamps[q] = tq;
-  }
-  if (!changed) return base;
-  out.stamps = stamps;
-  return JSON.stringify(out);
-}
 
 // src/domain/vitalSigns.ts
 var vitalSigns_exports = {};
@@ -34461,12 +37005,12 @@ function testRow(t, st, keySuffix = "") {
     };
   }
   const band2 = btmBand(t, st.value);
-  const level = band2.level === "excellent" ? "good" : band2.level;
+  const level2 = band2.level === "excellent" ? "good" : band2.level;
   const sides = st.sides && (st.sides.left !== null || st.sides.right !== null) ? `links ${st.sides.left === null ? "\u2013" : fmtTest(t, st.sides.left)} \xB7 rechts ${st.sides.right === null ? "\u2013" : fmtTest(t, st.sides.right)} (schlechtere Seite z\xE4hlt)` : null;
   return {
     ...base,
     valueText: fmtTest(t, st.value),
-    level,
+    level: level2,
     label: t.practice ? `\xDCbungswert \xB7 ${band2.label}` : band2.label,
     position: bandPosition(bands, st.value, t.better),
     date: st.date,
@@ -39655,10 +42199,10 @@ function remember(map, key, make) {
   return v;
 }
 var foldedNotes = (raw) => raw ? remember(notesByText, raw, () => ` ${fold(raw)} `) : "  ";
-var makeHay = (name, full, squashed = squashSearch(full)) => ({
+var makeHay = (name, full2, squashed = squashSearch(full2)) => ({
   name,
-  full,
-  padded: ` ${full} `,
+  full: full2,
+  padded: ` ${full2} `,
   squashed
 });
 function hayOf(item2, owner = item2) {
@@ -39912,8 +42456,8 @@ function matchesTerms(hay, terms2) {
 function exactWords(list4) {
   const out = /* @__PURE__ */ new Set();
   for (const raw of list4 ?? []) {
-    const full = normalizeSearch2(raw);
-    if (full) out.add(full);
+    const full2 = normalizeSearch2(raw);
+    if (full2) out.add(full2);
     for (const part of raw.split("/")) {
       const p = normalizeSearch2(part);
       if (p) out.add(p);
@@ -39982,8 +42526,8 @@ function filterOptions(options, query, limit = 8) {
     const hit2 = words4.some((w) => exact.includes(w)) ? 0 : 1;
     const usage = o.usage ?? 0;
     const plain2 = tier === 1 && onlyPlainExtra(label, words4) ? 0 : tier;
-    const level = Math.max(0, plain2 - (usage > 0 && plain2 <= 1 ? 1 : 0));
-    return { o, hit: hit2, tier: level, rank, label, prio: o.priority ?? 0, usage };
+    const level2 = Math.max(0, plain2 - (usage > 0 && plain2 <= 1 ? 1 : 0));
+    return { o, hit: hit2, tier: level2, rank, label, prio: o.priority ?? 0, usage };
   });
   scored.sort(
     (a2, b) => a2.hit - b.hit || a2.tier - b.tier || a2.prio - b.prio || b.usage - a2.usage || a2.rank - b.rank || a2.label.localeCompare(b.label, "de")
@@ -40838,14 +43382,14 @@ function findPain(text4) {
     if (lastWords.some((_, i) => NEG_BEFORE.test(lastWords.slice(0, i + 1).join(" ")))) continue;
     const after = clause.slice(found.index + found[0].length).trimStart();
     if (GONE_AFTER.test(after)) continue;
-    const level = levelIn(clause, found.index + found[0].length);
-    if (level === 0) continue;
+    const level2 = levelIn(clause, found.index + found[0].length);
+    if (level2 === 0) continue;
     const strong = STRONG.test(clause);
     out.push({
       term: found[0],
-      level,
+      level: level2,
       strong,
-      effective: level ?? (strong ? PAIN_STRONG_MIN : null),
+      effective: level2 ?? (strong ? PAIN_STRONG_MIN : null),
       region: regionIn(clause) ?? regionIn(text4),
       side: sideIn(clause),
       rest: REST.test(clause),
@@ -40860,9 +43404,9 @@ function painPrompt(text4) {
   if (!open || list4.some((m) => m.level !== null)) return null;
   return { term: open.term, min: open.strong ? PAIN_STRONG_MIN : PAIN_MIN };
 }
-var painLevelText = (level) => `Schmerz ${level}/10`;
-function withPainLevel(text4, level) {
-  const n3 = Math.min(PAIN_MAX, Math.max(PAIN_MIN, Math.round(level)));
+var painLevelText = (level2) => `Schmerz ${level2}/10`;
+function withPainLevel(text4, level2) {
+  const n3 = Math.min(PAIN_MAX, Math.max(PAIN_MIN, Math.round(level2)));
   const base = text4.trimEnd();
   return base ? `${base} \u2013 ${painLevelText(n3)}` : painLevelText(n3);
 }
@@ -44561,8 +47105,8 @@ function goalProgress2(goal, series2, today, decimals = 1) {
   }));
   const reachedOn = milestones[milestones.length - 1]?.reachedOn ?? null;
   const recent = (after.length ? after : before).slice(-STALE_LEVEL_POINTS).map((p) => p.value);
-  const level = recent.length ? median(recent) : null;
-  const startStale = startSource === "saved" && start !== null && start !== 0 && level !== null && !reachedOn && (direction === "up" ? level < start * (1 - STALE_START_SHARE) : level > start * (1 + STALE_START_SHARE));
+  const level2 = recent.length ? median(recent) : null;
+  const startStale = startSource === "saved" && start !== null && start !== 0 && level2 !== null && !reachedOn && (direction === "up" ? level2 < start * (1 - STALE_START_SHARE) : level2 > start * (1 + STALE_START_SHARE));
   let share2 = null;
   if (start !== null && best) {
     share2 = target === start ? 1 : Math.min(1, Math.max(0, (best.value - start) / (target - start)));
@@ -44579,7 +47123,7 @@ function goalProgress2(goal, series2, today, decimals = 1) {
     share: share2,
     milestones,
     reachedOn,
-    level,
+    level: level2,
     startStale,
     points: after,
     remaining,
@@ -48463,9 +51007,9 @@ function leadExercise(log, today) {
   );
   for (const [id6, c] of ranked) {
     const own = log.filter((e) => e.exerciseId === id6 && e.date >= since);
-    const level = recentE1RM(own);
-    if (level !== null)
-      return { id: id6, name: own[0]?.exerciseName ?? "\xDCbung", e1rm: level, compound: c.compound };
+    const level2 = recentE1RM(own);
+    if (level2 !== null)
+      return { id: id6, name: own[0]?.exerciseName ?? "\xDCbung", e1rm: level2, compound: c.compound };
   }
   return null;
 }
@@ -52669,7 +55213,7 @@ var GRIP_LEVELS = [
   }
 ];
 function levelOf(category) {
-  for (const level of GRIP_LEVELS) if (level.category === category) return level;
+  for (const level2 of GRIP_LEVELS) if (level2.category === category) return level2;
   throw new Error(`Unbekannte Griffkraft-Stufe: ${category}`);
 }
 function nextLevelLabel(category) {
@@ -56885,1957 +59429,6 @@ function amenityChoices(gyms) {
   return sortAmenities(gyms.flatMap((g2) => g2.amenities)).map((k) => a(k, amenityLabel(k)));
 }
 
-// src/domain/protocols.ts
-var protocols_exports = {};
-__export(protocols_exports, {
-  COMMON_GROUND: () => COMMON_GROUND,
-  DAILY_DOZEN: () => DAILY_DOZEN,
-  DAILY_DOZEN_SOURCE: () => DAILY_DOZEN_SOURCE,
-  DAILY_DOZEN_TOTAL: () => DAILY_DOZEN_TOTAL,
-  DISAGREEMENTS: () => DISAGREEMENTS,
-  DOZEN_KEEP_DAYS: () => DOZEN_KEEP_DAYS,
-  EXTRA_TILES: () => EXTRA_TILES,
-  GENETICS_BASICS: () => GENETICS_BASICS,
-  PROTOCOLS: () => PROTOCOLS,
-  PROTOCOLS_SETTING: () => PROTOCOLS_SETTING,
-  dozenDone: () => dozenDone,
-  emptyProtocolState: () => emptyProtocolState,
-  parseProtocolState: () => parseProtocolState,
-  pruneDozen: () => pruneDozen,
-  serializeProtocolState: () => serializeProtocolState,
-  setDozen: () => setDozen,
-  startProgress: () => startProgress,
-  toggleStartItem: () => toggleStartItem
-});
-var PROTOCOLS = [
-  {
-    id: "huberman",
-    name: "Huberman",
-    author: "Andrew Huberman",
-    book: "Huberman Protocols",
-    source: "Andrew Huberman: Huberman Protocols, deutsche Ausgabe (ISBN 978-3-426-28487-2)",
-    basis: "Buch und iCoach.Me-Magazin \u201ELongevity \u2013 Das Protokoll\u201C (11/2026)",
-    tagline: "Licht, Bewegung, Schlaf und echtes Essen \u2013 die st\xE4rksten Hebel kosten fast nichts. Der Tag folgt der inneren Uhr.",
-    keyFigure: {
-      value: "3,7 Jahre",
-      text: "l\xE4nger lebten Menschen mit regelm\xE4\xDFigem Sport in einer gro\xDFen Auswertung \u2013 nur eine von vier S\xE4ulen."
-    },
-    pillars: [
-      { title: "Bewegung", text: "3\xD7 Kraft, 3\xD7 Cardio pro Woche, jeden Tag gehen." },
-      { title: "Schlaf & Licht", text: "Feste Zeiten, Morgensonne, dunkle Abende." },
-      { title: "Ern\xE4hrung", text: "90 % unverarbeitet, Protein und Ballaststoffe." },
-      { title: "Stress", text: "Atmung, Meditation, K\xE4lte als Training." }
-    ],
-    day: [
-      { time: "Aufstehen", text: "5 Minuten Meditation noch im Bett, dann 500\u2013750 ml Wasser." },
-      {
-        time: "+10 min",
-        text: "10\u201330 min Tageslicht drau\xDFen, ohne Sonnenbrille und nicht durchs Fenster."
-      },
-      {
-        time: "+30\u201360 min",
-        text: "Erster Kaffee (100\u2013400 mg Koffein) \u2013 nicht direkt nach dem Aufwachen."
-      },
-      {
-        time: "Vormittag",
-        text: "Training laut Wochenplan, auf Wunsch vorher 1\u20133 min kalt duschen."
-      },
-      {
-        time: "Mahlzeiten",
-        text: "Je 30\u201350 g Protein, Gem\xFCse, gute Fette \u2013 danach 5\u201310 min gehen."
-      },
-      { time: "Mittag", text: "20\u201330 min Sonne auf m\xF6glichst viel Haut, ohne Sonnenbrand." },
-      { time: "bis 14 Uhr", text: "Letzter Kaffee (Koffein wirkt 8\u201310 Stunden nach)." },
-      {
-        time: "Nachmittag",
-        text: "Bei Bedarf NSDR oder Nickerchen bis 20 min; Abendlicht nach Westen."
-      },
-      {
-        time: "Abend",
-        text: "Licht dimmen, warm statt wei\xDF; 1 Stunde vor dem Schlaf keine Bildschirme."
-      },
-      { time: "Schlafen", text: "18\u201320 \xB0C, H\xE4nde und F\xFC\xDFe frei, 7\u20138 Stunden, feste Zeiten." }
-    ],
-    rules: [
-      {
-        value: "3 + 3",
-        label: "Training",
-        text: "3\xD7 Kraft und 3\xD7 Cardio pro Woche, rund 5\u20136 Stunden."
-      },
-      { value: "7\u201310k", label: "Schritte", text: "T\xE4glich; nach jedem Essen 5\u201310 min gehen." },
-      { value: "1,6\u20132,2 g/kg", label: "Protein", text: "30\u201350 g je Mahlzeit, zuerst essen." },
-      { value: "25\u201335 g", label: "Ballaststoffe", text: "Vor allem aus Gem\xFCse und etwas Obst." },
-      {
-        value: "8\u201310 h",
-        label: "Koffein-Stopp",
-        text: "Abstand zum Schlafen, bei Empfindlichkeit 12 h."
-      },
-      { value: "7\u20138 h", label: "Schlaf", text: "K\xFChl schlafen, Regelm\xE4\xDFigkeit vor Ausschlafen." }
-    ],
-    sections: [
-      {
-        title: "Die Trainingswoche",
-        items: [
-          {
-            label: "Cardio lang",
-            text: "45\u201375 min Zone 2: locker, ohne Pause \u2013 vergr\xF6\xDFert das Schlagvolumen."
-          },
-          { label: "Kraft Beine", text: "Quadrizeps, Beinbeuger, Waden, Ges\xE4\xDF." },
-          { label: "Ruhetag", text: "Gehen, Mobilit\xE4t, erholen." },
-          { label: "Kraft Oberk\xF6rper", text: "Brust, R\xFCcken, Rumpf." },
-          { label: "Cardio mittel", text: "25\u201330 min z\xFCgig und gleichm\xE4\xDFig." },
-          {
-            label: "Cardio kurz",
-            text: "6\u201317 min Intervalle nahe am Maximum \u2013 treibt die VO2max."
-          },
-          { label: "Kraft Arme & Schultern", text: "Schultern, Bizeps, Trizeps, Rumpf." }
-        ]
-      },
-      {
-        title: "Schlaf und Licht",
-        items: [
-          {
-            label: "Morgens",
-            text: "Tageslicht in den ersten 30\u201360 min \u2013 auch bei Wolken heller als drinnen."
-          },
-          { label: "Abends", text: "Ab Sonnenuntergang dimmen; warmes oder rotes Licht." },
-          {
-            label: "Alkohol & Cannabis",
-            text: "Nie als Schlafhilfe \u2013 rauben Tief- und REM-Schlaf."
-          },
-          {
-            label: "Schlaflosigkeit",
-            text: "Kognitive Verhaltenstherapie (CBT-I) vor Schlaftabletten."
-          }
-        ]
-      },
-      {
-        title: "Stress-Werkzeuge",
-        items: [
-          {
-            label: "Physiologischer Seufzer",
-            text: "Zweimal durch die Nase ein, lang durch den Mund aus \u2013 1\u20133\xD7."
-          },
-          {
-            label: "NSDR",
-            text: "10\u201330 min tiefe Entspannung ohne Schlaf, in stressigen Phasen t\xE4glich."
-          },
-          {
-            label: "Bewusste K\xE4lte",
-            text: "1\u20133 min, 3\u20137\xD7 pro Woche \u2013 vor dem Krafttraining, nicht danach."
-          }
-        ]
-      }
-    ],
-    assessment: "Bewegung, Schlafregelm\xE4\xDFigkeit, Licht am Morgen und unverarbeitetes Essen sind gut belegt. K\xE4lte, Rotlicht und viele Supplemente sind Feinschliff mit d\xFCnnerer Datenlage am Menschen. Die Proteinmenge ist f\xFCr Trainierende sinnvoll, ohne Trainingsziel reichen weniger.",
-    caution: "Neu im Training oder mit Herz-Kreislauf-Vorerkrankung: mit weniger Volumen starten und hochintensive Einheiten vorher \xE4rztlich abkl\xE4ren. Supplemente nur einzeln testen und \xE4rztlich abstimmen.",
-    tiers: {
-      foundation: [
-        "Cardio 3\xD7 pro Woche",
-        "Krafttraining 3\xD7 pro Woche",
-        "T\xE4glich 7\u201310k Schritte",
-        "Feste Schlafzeiten, 7\u20138 h",
-        "Alkohol h\xF6chstens 2 pro Woche",
-        "90 % unverarbeitet essen",
-        "Morgen- und Abendlicht",
-        "Abends Licht und Bildschirme runter",
-        "Koffein-Stopp 8\u201310 h vor dem Schlaf"
-      ],
-      addOn: [
-        "Oliven\xF6l und gute Fette",
-        "Protein 1,6\u20132,2 g/kg",
-        "Fisch oder 1 g EPA",
-        "K\xFChl schlafen, warm duschen",
-        "Mobilit\xE4t 2\u20134\xD7",
-        "Sonne auf die Haut",
-        "Physiologischer Seufzer",
-        "Meditation oder NSDR"
-      ],
-      optional: [
-        "Fermentiertes 2\u20134\xD7 t\xE4glich",
-        "Trinkplan 2,5 l",
-        "K\xE4lte 1\u20133 min",
-        "Rot- und Nahinfrarotlicht"
-      ]
-    },
-    start: [
-      {
-        title: "Woche 1\u20132 \xB7 Rhythmus",
-        items: [
-          { id: "w1-zeiten", text: "Feste Aufsteh- und Schlafenszeit" },
-          { id: "w1-licht", text: "Jeden Morgen 10 min raus ins Tageslicht" },
-          { id: "w1-kaffee", text: "Kaffee erst nach 30\u201360 min, letzter bis 14 Uhr" },
-          { id: "w1-abend", text: "Ab 22 Uhr Licht runter, Bildschirme weg" },
-          { id: "w1-gehen", text: "Nach jedem Essen gehen" }
-        ]
-      },
-      {
-        title: "Woche 3\u20136 \xB7 Bewegung & Essen",
-        items: [
-          { id: "w3-plan", text: "Wochenplan 3\xD7 Kraft, 3\xD7 Cardio" },
-          { id: "w3-schritte", text: "7.000 Schritte, dann 10.000" },
-          { id: "w3-fertig", text: "Fertigprodukte raus aus dem Einkauf" },
-          { id: "w3-protein", text: "Protein und Gem\xFCse in jede Mahlzeit" },
-          { id: "w3-alkohol", text: "Alkohol auf h\xF6chstens 2 pro Woche" }
-        ]
-      },
-      {
-        title: "Ab Woche 7 \xB7 Feinschliff",
-        items: [
-          { id: "w7-fisch", text: "Fisch oder EPA erg\xE4nzen" },
-          { id: "w7-mobil", text: "Mobilit\xE4t nach dem Training" },
-          { id: "w7-stress", text: "Seufzer, Meditation, NSDR" },
-          { id: "w7-optional", text: "Optional K\xE4lte oder Rotlicht \u2013 immer nur eins neu" }
-        ]
-      }
-    ],
-    labs: ["Blutfette (LDL, HDL, Triglyceride)", "HbA1c", "25-OH-Vitamin D", "Omega-3-Index"],
-    tracking: "Ruhepuls, HRV, Schritte, Schlaf und Kraftwerte zeigt Jumy\u014D Stark Prinzip; einmal im Jahr ins Labor."
-  },
-  {
-    id: "attia",
-    name: "Attia",
-    author: "Peter Attia (mit Bill Gifford)",
-    book: "Outlive \u2013 Die Wissenschaft der Langlebigkeit",
-    source: "Peter Attia, Bill Gifford: Outlive (2023); peterattiamd.com",
-    basis: "Zusammenfassung nach den Ver\xF6ffentlichungen des Autors (Buch lag nicht vor) \u2013 Werte vor einer Anwendung im Original pr\xFCfen",
-    tagline: "Medizin 3.0: nicht warten, bis Krankheit da ist, sondern Jahrzehnte vorher gegensteuern \u2013 mit Training als st\xE4rkstem Werkzeug.",
-    keyFigure: {
-      value: "\u221250 bis \u221270 %",
-      text: "Gesamtsterblichkeit, wenn die VO2max vom untersten Viertel ins Mittelfeld bzw. ins obere Mittelfeld steigt."
-    },
-    pillars: [
-      { title: "Training", text: "Zone 2, VO2max, Kraft und Stabilit\xE4t \u2013 der st\xE4rkste Hebel." },
-      { title: "Ern\xE4hrung", text: "Genug Protein, Energie passend zum Ziel, Blutzucker im Blick." },
-      { title: "Schlaf", text: "Grundlage f\xFCr Erholung, Stoffwechsel und Gehirn." },
-      { title: "Emotionale Gesundheit", text: "Beziehungen, Sinn, Umgang mit Belastung." }
-    ],
-    day: [
-      { time: "Morgen", text: "Tageslicht, Wasser; an Trainingstagen die geplante Einheit." },
-      {
-        time: "Training",
-        text: "Zone 2 (z. B. 45 min) oder Kraft oder Stabilit\xE4t \u2013 Wochenplan siehe unten."
-      },
-      {
-        time: "Mahlzeiten",
-        text: "Protein gleichm\xE4\xDFig verteilt, je Mahlzeit eine ordentliche Portion."
-      },
-      { time: "Nachmittag", text: "Bewegung zwischendurch, kein sp\xE4tes Koffein." },
-      { time: "Abend", text: "Ruhige Stunde, kein Alkohol als Einschlafhilfe, feste Schlafzeit." }
-    ],
-    rules: [
-      {
-        value: "~3 h",
-        label: "Zone 2 pro Woche",
-        text: "Z. B. 4\xD7 45 min: gerade noch in ganzen S\xE4tzen sprechen."
-      },
-      {
-        value: "1\xD7",
-        label: "VO2max pro Woche",
-        text: "Z. B. 4\xD7 4 min hart, 4 min locker dazwischen."
-      },
-      {
-        value: "~3\xD7",
-        label: "Krafttraining",
-        text: "Ganzk\xF6rper, schwer genug; Ziehen, Dr\xFCcken, Heben, Tragen."
-      },
-      {
-        value: "~2 g/kg",
-        label: "Protein",
-        text: "Deutlich \xFCber der Mindestempfehlung von 0,8 g/kg."
-      },
-      {
-        value: "ApoB",
-        label: "Leitwert Lipide",
-        text: "So niedrig wie m\xF6glich \u2013 fr\xFCh ansetzen, nicht erst ab 60."
-      },
-      { value: "7\u20138 h", label: "Schlaf", text: "Ohne guten Schlaf wirkt der Rest schlechter." }
-    ],
-    sections: [
-      {
-        title: "Die vier Reiter",
-        items: [
-          {
-            label: "Herz-Kreislauf",
-            text: "Arteriosklerose \u2013 Treiber ApoB, Blutdruck, Rauchen, Insulinresistenz."
-          },
-          {
-            label: "Krebs",
-            text: "Fr\xFCherkennung ernst nehmen; Stoffwechselgesundheit senkt das Risiko."
-          },
-          {
-            label: "Neurodegeneration",
-            text: "Demenz \u2013 Training, Schlaf, Blutzucker und Gef\xE4\xDFe sch\xFCtzen das Gehirn."
-          },
-          {
-            label: "Stoffwechsel",
-            text: "Insulinresistenz und Fettleber verst\xE4rken die drei anderen."
-          }
-        ]
-      },
-      {
-        title: "Der Hundertj\xE4hrigen-Zehnkampf",
-        items: [
-          {
-            label: "Idee",
-            text: "Schreib auf, was du mit 90 noch k\xF6nnen willst (Enkel hochheben, Koffer verstauen, vom Boden aufstehen)."
-          },
-          {
-            label: "R\xFCckw\xE4rts planen",
-            text: "Mit dem Alter fallen Kraft und VO2max \u2013 trainiere jetzt deutlich dar\xFCber."
-          },
-          {
-            label: "Stabilit\xE4t",
-            text: "Gleichgewicht, Griffkraft, Fu\xDF- und Rumpfkontrolle verhindern St\xFCrze."
-          }
-        ]
-      },
-      {
-        title: "Ern\xE4hrung als Werkzeug",
-        items: [
-          {
-            label: "Drei Stellschrauben",
-            text: "Weniger Energie, bestimmte Lebensmittel weglassen oder Zeitfenster."
-          },
-          {
-            label: "Protein",
-            text: "Bei Fasten und Zeitfenstern wird das Proteinziel schwer erreichbar \u2013 im Blick behalten."
-          },
-          {
-            label: "Blutzucker",
-            text: "Ein Glukosesensor kann zeigen, welche Mahlzeiten stark ausschlagen."
-          }
-        ]
-      }
-    ],
-    assessment: "VO2max, Kraft und Muskelmasse sind stark mit Lebenserwartung verbunden \u2013 die Trainingsempfehlungen stehen auf solider Grundlage. ApoB als Leitwert ist in Leitlinien angekommen; sehr niedrige Zielwerte ohne Erkrankung sind eine Abw\xE4gung mit der \xC4rztin oder dem Arzt. Die Proteinmenge liegt am oberen Rand dessen, was Studien st\xFCtzen.",
-    caution: "Hochintensive Intervalle und schwere Lasten erst nach \xE4rztlicher Abkl\xE4rung bei Herz-Kreislauf-Vorerkrankung. Lipid- oder Diabetesmedikamente nur \xE4rztlich.",
-    tiers: {
-      foundation: [
-        "Zone 2 rund 3 Stunden pro Woche",
-        "Krafttraining 3\xD7 pro Woche",
-        "T\xE4glich gehen",
-        "7\u20138 h Schlaf",
-        "Protein in jeder Mahlzeit",
-        "Nicht rauchen, wenig Alkohol"
-      ],
-      addOn: [
-        "1\xD7 pro Woche VO2max-Intervalle",
-        "Stabilit\xE4t und Gleichgewicht 2\xD7",
-        "Griffkraft und Tragen (Farmer's Walk)",
-        "Hundertj\xE4hrigen-Zehnkampf aufschreiben",
-        "Beziehungen und Sinn pflegen"
-      ],
-      optional: ["Glukosesensor f\xFCr 2\u20134 Wochen", "Zeitfenster f\xFCr Mahlzeiten (Protein beachten)"]
-    },
-    start: [
-      {
-        title: "Woche 1\u20132 \xB7 Bestandsaufnahme",
-        items: [
-          { id: "w1-zehnkampf", text: "10 Dinge aufschreiben, die du mit 90 k\xF6nnen willst" },
-          { id: "w1-werte", text: "VO2max, Griffkraft, Ruhepuls und Gewicht erfassen" },
-          { id: "w1-gehen", text: "Jeden Tag gehen" },
-          { id: "w1-schlaf", text: "Feste Schlafzeit, 7\u20138 h" }
-        ]
-      },
-      {
-        title: "Woche 3\u20136 \xB7 Fundament",
-        items: [
-          { id: "w3-zone2", text: "Zone 2 auf 3 Stunden pro Woche steigern" },
-          { id: "w3-kraft", text: "Krafttraining 3\xD7 pro Woche" },
-          { id: "w3-protein", text: "Protein in jede Mahlzeit" },
-          { id: "w3-stabil", text: "2\xD7 pro Woche Gleichgewicht und Rumpf" }
-        ]
-      },
-      {
-        title: "Ab Woche 7 \xB7 Spitze",
-        items: [
-          { id: "w7-vo2", text: "1\xD7 pro Woche 4\xD7 4 min hart" },
-          { id: "w7-labor", text: "Labor: ApoB, Lp(a) (einmal im Leben), HbA1c, Insulin" },
-          { id: "w7-messen", text: "VO2max und Griffkraft nach 3 Monaten neu messen" }
-        ]
-      }
-    ],
-    labs: [
-      "ApoB",
-      "Lipoprotein(a) \u2013 einmal im Leben",
-      "HbA1c",
-      "Insulin (n\xFCchtern)",
-      "Leberwerte",
-      "hs-CRP"
-    ],
-    tracking: "VO2max, Griffkraft, Ruhepuls und HRV stehen im \xDCberblick; Zone-2-Minuten zeigt Training \u2192 Auswertung."
-  },
-  {
-    id: "strunz",
-    name: "Strunz",
-    author: "Dr. med. Ulrich Strunz",
-    book: "Der Gen-Trick",
-    source: "Dr. med. Ulrich Strunz: Der Gen-Trick \u2013 Kapitel Ern\xE4hrung, N\xE4hrstoffe, Sport, Stress",
-    basis: "Buch und iCoach.Me-Magazin \u201ELongevity \u2013 Der Gen-Trick\u201C (11/2026)",
-    tagline: "Gene sind kein Urteil, sondern Schalter: Ern\xE4hrung, Bewegung und Denken entscheiden mit, welche laufen.",
-    keyFigure: {
-      value: "16 Stunden",
-      text: "Essenspause t\xE4glich: letzte Mahlzeit gegen 19 Uhr, die n\xE4chste zwischen 11 und 13 Uhr."
-    },
-    pillars: [
-      { title: "Ern\xE4hrung", text: "Wenig Kohlenhydrate, viel Protein und Gem\xFCse, t\xE4glich fasten." },
-      { title: "Bewegung", text: "Jeden Tag laufen, dazu Krafttraining." },
-      { title: "Denken", text: "Meditation, tiefer Atem, guter Schlaf und N\xE4he." }
-    ],
-    day: [
-      { time: "07:00", text: "Wasser, Tee oder schwarzer Kaffee \u2013 kein Fr\xFChst\xFCck." },
-      { time: "07:15", text: "N\xFCchtern laufen \u2013 anfangs kurz, jede Woche ein bisschen weiter." },
-      { time: "08:00", text: "10\u201320 min Meditation oder langsames, tiefes Atmen." },
-      {
-        time: "12:00",
-        text: "Erste Mahlzeit: Fisch, Eier oder Fleisch, viel Gem\xFCse und Salat, Beeren."
-      },
-      {
-        time: "Nachmittag",
-        text: "Krafttraining 2\u20133\xD7 pro Woche; Proteinshake nie in der Fastenphase."
-      },
-      {
-        time: "18:30",
-        text: "Letzte Mahlzeit, proteinreich, ohne Brot, Nudeln, Reis, Kartoffeln."
-      },
-      { time: "ab 19:00", text: "Fastenphase: nur Wasser oder Tee." }
-    ],
-    rules: [
-      { value: "16\u201318 h", label: "Fasten t\xE4glich", text: "Mit 12:12 starten, dann 16:8." },
-      { value: "1,2\u20132,0 g/kg", label: "Protein", text: "In 1\u20132 Mahlzeiten plus Shake." },
-      {
-        value: "No Carb",
-        label: "Kohlenhydrate",
-        text: "Nur aus Gem\xFCse, Salat, N\xFCssen und Beeren."
-      },
-      { value: "t\xE4glich", label: "Laufen", text: "Bis es ein Ritual ist." },
-      { value: "5\u201310 \xB5mol/l", label: "Homocystein", text: "Kontrollwert f\xFCr die Methylierung." }
-    ],
-    sections: [
-      {
-        title: "Auf den Teller \u2013 und runter",
-        items: [
-          {
-            label: "Mehr",
-            text: "Gem\xFCse und Salat, Fisch, Eier, Fleisch, Milchprodukte, Oliven\xF6l, N\xFCsse, Beeren."
-          },
-          {
-            label: "Weniger",
-            text: "Zucker, Brot, Nudeln, Reis, Kartoffeln, s\xFC\xDFes Importobst, Abgepacktes."
-          },
-          {
-            label: "Langsam umstellen",
-            text: "Eine Beilage nach der anderen ersetzen statt \u201Eeine Woche Keto\u201C."
-          }
-        ]
-      },
-      {
-        title: "Rohstoffe f\xFCr die Genschalter",
-        items: [
-          { label: "B12, Fols\xE4ure, B6, B2", text: "Homocystein recyceln \u2013 bei Mangel erg\xE4nzen." },
-          { label: "Cholin, Betain", text: "Methylgruppen-Spender \u2013 Eier, Leber, Spinat." },
-          { label: "Vitamin D, Omega-3", text: "Bei Mangel bzw. \xFCber Seefisch." },
-          {
-            label: "Zink, Magnesium, Selen",
-            text: "Helfer der Schalter-Enzyme \u2013 N\xFCsse, Kerne, Fisch."
-          }
-        ]
-      },
-      {
-        title: "Kopf",
-        items: [
-          { label: "Meditation", text: "T\xE4glich, langsam einsteigen." },
-          { label: "N\xE4he", text: "Umarmungen, Gespr\xE4che, Tiere \u2013 heben Oxytocin." },
-          { label: "Weichmacher", text: "Weniger Plastikflaschen und Abgepacktes." }
-        ]
-      }
-    ],
-    assessment: "Weniger Zucker und Wei\xDFmehl, t\xE4gliche Bewegung, Krafttraining und Schlaf sind unstrittig. Strikte Ketose mit sehr viel Fett ist f\xFCr Langlebigkeit nicht belegt, bei manchen steigt das LDL deutlich. Die Wirkung von N\xE4hrstoffen auf Genschalter stammt \xFCberwiegend aus Labor- und Tierdaten \u2013 erst messen, dann gezielt ausgleichen.",
-    caution: "Bei Diabetes-Medikamenten, Nierenerkrankung, Schwangerschaft oder Essst\xF6rung: Fasten und Low Carb nur \xE4rztlich begleitet. Bei Keto nach 6\u20138 Wochen Blutfette, HbA1c und Nieren pr\xFCfen.",
-    tiers: {
-      foundation: [
-        "T\xE4glich laufen oder gehen",
-        "Krafttraining 2\u20133\xD7",
-        "Zucker und Wei\xDFmehl raus",
-        "Viel Gem\xFCse, Beeren, N\xFCsse",
-        "Protein 1,2\u20131,6 g/kg",
-        "Regelm\xE4\xDFig schlafen",
-        "N\xE4he und soziale Kontakte"
-      ],
-      addOn: [
-        "Meditation t\xE4glich",
-        "Intervallfasten 16:8",
-        "Sonnenlicht",
-        "Homocystein und B-Vitamine pr\xFCfen",
-        "Vitamin D bei Mangel",
-        "Fisch oder Omega-3",
-        "Tief atmen"
-      ],
-      optional: ["Weichmacher meiden", "Strikt ketogen (mit Laborkontrolle)", "Glutamin"]
-    },
-    start: [
-      {
-        title: "Woche 1\u20132 \xB7 Laufen & Ruhe",
-        items: [
-          { id: "w1-laufen", text: "Jeden Tag laufen oder gehen" },
-          { id: "w1-meditation", text: "10 min Meditation oder Atmen" },
-          { id: "w1-schlaf", text: "Feste Schlafzeiten" },
-          { id: "w1-zucker", text: "Zucker und S\xFC\xDFgetr\xE4nke raus" }
-        ]
-      },
-      {
-        title: "Woche 3\u20136 \xB7 Dein Teller",
-        items: [
-          { id: "w3-beilagen", text: "Beilagen durch Gem\xFCse ersetzen" },
-          { id: "w3-protein", text: "Protein in jede Mahlzeit" },
-          { id: "w3-kraft", text: "Krafttraining 2\u20133\xD7" },
-          { id: "w3-fenster", text: "Essfenster: 12:12, dann 16:8" }
-        ]
-      },
-      {
-        title: "Ab Woche 7 \xB7 Feinschliff",
-        items: [
-          {
-            id: "w7-labor",
-            text: "Labor: Homocystein, Vitamin D, Omega-3-Index, B12, Blutfette, HbA1c"
-          },
-          { id: "w7-ergaenzen", text: "Nur erg\xE4nzen, was fehlt" },
-          { id: "w7-keto", text: "Optional Keto \u2013 mit Laborkontrolle" }
-        ]
-      }
-    ],
-    labs: ["Homocystein", "Vitamin B12", "25-OH-Vitamin D", "Omega-3-Index", "Blutfette", "HbA1c"],
-    tracking: "Schritte, Ruhepuls, Schlaf und Gewicht in Jumy\u014D Stark Prinzip; das Essfenster unter Nutrition \u2192 Fasttracking."
-  },
-  {
-    id: "sinclair",
-    name: "Sinclair",
-    author: "David A. Sinclair, Matthew D. LaPlante",
-    book: "Das Ende des Alterns",
-    source: "D. A. Sinclair, M. D. LaPlante: Das Ende des Alterns",
-    basis: "iCoach.Me-Magazin \u201ELongevity \u2013 Das Ende des Alterns\u201C (11/2026)",
-    tagline: "Altern ist Informationsverlust im Epigenom \u2013 wie Kratzer auf einer CD. Ein wenig \u201Eguter Stress\u201C schaltet die Abwehr an.",
-    keyFigure: {
-      value: "\u221245 %",
-      text: "Gesamtsterblichkeit bei Menschen, die nur 6\u20138 km pro Woche laufen \u2013 weniger als eine Viertelstunde am Tag."
-    },
-    pillars: [
-      { title: "Weniger essen", text: "Seltener, weniger, mehr Pflanzen." },
-      { title: "Guter Stress", text: "Intensive Bewegung, K\xE4lte und Sauna." },
-      {
-        title: "DNA sch\xFCtzen",
-        text: "Kein Rauch, wenig Strahlung, kein Plastik in der Mikrowelle."
-      }
-    ],
-    day: [
-      { time: "Morgen", text: "Fr\xFChst\xFCck auslassen oder klein halten; Treppen statt Lift." },
-      { time: "Mittag", text: "Erste Mahlzeit, viel Pflanzen, wenig S\xE4ugetier." },
-      { time: "Training", text: "Laufen bzw. Intervalle bei 70\u201385 % der maximalen Herzfrequenz." },
-      { time: "Abend", text: "Kleine Mahlzeit, keine Desserts als Regel; Sauna, danach kalt." },
-      { time: "Nacht", text: "K\xFChl schlafen." }
-    ],
-    rules: [
-      {
-        value: "16:8 \xB7 5:2",
-        label: "Fasten",
-        text: "T\xE4glich, w\xF6chentlich oder 5 Tage Pseudofasten im Monat."
-      },
-      { value: "6\u20138 km", label: "Laufen pro Woche", text: "Atemlos, aber nicht ersch\xF6pft." },
-      { value: "70\u201385 %", label: "HFmax", text: "Intensit\xE4t der harten Einheiten." },
-      { value: "BMI 23\u201325", label: "Gewicht", text: "Im Normalbereich bleiben." }
-    ],
-    sections: [
-      {
-        title: "Der \xDCberlebensschaltkreis",
-        items: [
-          {
-            label: "Sirtuine \u2191",
-            text: "Reparieren DNA und halten das Epigenom in Ordnung \u2013 brauchen NAD."
-          },
-          { label: "AMPK \u2191", text: "Energiesensor: schaltet bei Mangel auf Sparen und Reparatur." },
-          {
-            label: "mTOR \u2193",
-            text: "Wachstumsschalter gebremst \u2013 die Zelle r\xE4umt auf (Autophagie)."
-          }
-        ]
-      },
-      {
-        title: "Aminorichtig essen",
-        items: [
-          {
-            label: "Verarbeitetes Fleisch",
-            text: "Wurst, Schinken, Speck \u2013 mit Darm-, Pankreas- und Prostatakrebs verbunden."
-          },
-          { label: "Rotes Fleisch", text: "Wenig ist okay, viel nicht (TMAO-Verdacht)." },
-          {
-            label: "Methionin, Leucin",
-            text: "Aktivieren mTOR \u2013 reduzieren, wenn nicht f\xFCrs Training gebraucht."
-          }
-        ]
-      },
-      {
-        title: "Pillen im Check",
-        items: [
-          {
-            label: "NMN, NR",
-            text: "Heben NAD bei Tieren; belastbare Langzeitdaten beim Menschen fehlen."
-          },
-          { label: "Resveratrol", text: "Humandaten zu harten Endpunkten d\xFCnn." },
-          {
-            label: "Metformin, Aspirin",
-            text: "Arzneimittel \u2013 nur \xE4rztlich; kein Nutzen f\xFCr Gesunde belegt."
-          },
-          { label: "Vitamin D, K2", text: "Sinnvoll bei Mangel \u2013 erst messen." }
-        ]
-      }
-    ],
-    assessment: "Fasten, Bewegung, Sauna und ein normales Gewicht sind gut vereinbar mit der Studienlage am Menschen. Die Informationstheorie des Alterns ist ein Forschungsmodell. F\xFCr keine Anti-Aging-Pille gibt es strenge Langzeitstudien am Menschen \u2013 die besten Hebel bleiben kostenlos.",
-    caution: "Metformin und Aspirin sind Arzneimittel und geh\xF6ren in \xE4rztliche H\xE4nde. Fasten bei Diabetes-Medikamenten, Schwangerschaft oder Essst\xF6rung nur \xE4rztlich begleitet.",
-    tiers: {
-      foundation: [
-        "Eine Mahlzeit weniger oder 16:8",
-        "Zucker, Brot, Nudeln runter",
-        "Viel Pflanzen, wenig Wurst",
-        "Laufen 6\u20138 km pro Woche",
-        "Krafttraining",
-        "Nicht rauchen",
-        "BMI im Normalbereich",
-        "Regelm\xE4\xDFig Blutwerte"
-      ],
-      addOn: [
-        "Intensive Einheiten 70\u201385 % HFmax",
-        "Sauna regelm\xE4\xDFig",
-        "K\xFChl schlafen",
-        "Weniger tierisches Protein",
-        "R\xF6ntgen und CT nur, wenn n\xF6tig",
-        "Kein Plastik in die Mikrowelle"
-      ],
-      optional: [
-        "K\xE4lte bzw. Eisbad",
-        "NMN oder NR (Datenlage offen)",
-        "Resveratrol (Datenlage d\xFCnn)"
-      ]
-    },
-    start: [
-      {
-        title: "Woche 1\u20132 \xB7 Weniger & seltener",
-        items: [
-          { id: "w1-mahlzeit", text: "Eine Mahlzeit klein halten oder weglassen" },
-          { id: "w1-suess", text: "Desserts und S\xFC\xDFes streichen" },
-          { id: "w1-wurst", text: "Wurst vom Teller" },
-          { id: "w1-treppe", text: "Jeden Tag Treppen statt Lift" }
-        ]
-      },
-      {
-        title: "Woche 3\u20136 \xB7 Guter Stress",
-        items: [
-          { id: "w3-laufen", text: "6\u20138 km Laufen pro Woche" },
-          { id: "w3-intensiv", text: "1\u20132 intensive Einheiten" },
-          { id: "w3-kraft", text: "Krafttraining am Wochenende" },
-          { id: "w3-sauna", text: "Sauna einplanen, k\xFChl schlafen" }
-        ]
-      },
-      {
-        title: "Ab Woche 7 \xB7 Messen",
-        items: [
-          { id: "w7-labor", text: "Blutwerte: HbA1c, Lipide, 25(OH)D, Entz\xFCndung" },
-          { id: "w7-justieren", text: "Mit Essen und Sport nachjustieren" },
-          { id: "w7-arzt", text: "Supplemente oder Medikamente nur nach \xE4rztlichem Gespr\xE4ch" }
-        ]
-      }
-    ],
-    labs: ["HbA1c", "Blutfette", "25-OH-Vitamin D", "hs-CRP", "IGF-1 (optional)"],
-    tracking: "Essfenster, Schritte, Training, Schlaf und Gewicht in Jumy\u014D Stark Prinzip."
-  },
-  {
-    id: "greger",
-    name: "Greger",
-    author: "Dr. Michael Greger",
-    book: "How Not to Age",
-    source: "Dr. Michael Greger: How Not to Age, deutsche Ausgabe \u2013 Teile 1\u20134 und Schlusskapitel",
-    basis: "Buch und iCoach.Me-Magazin \u201ELongevity \u2013 How Not to Age\u201C (11/2026)",
-    tagline: "Die Anti-Aging-Pille liegt in der Gem\xFCseabteilung: vollwertig-pflanzlich essen, bewegen, fr\xFCh am Tag essen.",
-    keyFigure: {
-      value: "+13 Jahre",
-      text: "Lebenszeit brachten wenige einfache Gewohnheiten einem 50-J\xE4hrigen in einer Harvard-Analyse mit \xFCber 100.000 Menschen."
-    },
-    pillars: [
-      { title: "Pflanzen", text: "Mindestens 90 % des Tellers, so vielf\xE4ltig wie m\xF6glich." },
-      { title: "Bewegung", text: "Jeden Tag \u2013 gehen ist das Minimum." },
-      { title: "Weniger", text: "Salz, Alkohol, Wurst und tierisches Protein." },
-      { title: "Essen statt Pillen", text: "Kaum ein Supplement schafft es auf die Liste." }
-    ],
-    day: [
-      { time: "07:00", text: "Wasser oder gr\xFCner Tee \u2013 kein Saft, keine Limo." },
-      { time: "07:30", text: "Gro\xDFes Fr\xFChst\xFCck: Haferflocken, Beeren, 1 EL Leinsamen, Waln\xFCsse." },
-      { time: "Vormittag", text: "Mindestens 20\u201330 min z\xFCgig gehen, an Trainingstagen mehr." },
-      {
-        time: "12:30",
-        text: "Hauptmahlzeit: H\xFClsenfr\xFCchte, Vollkorn, Blattgem\xFCse, Brokkoli, \xBC TL Kurkuma."
-      },
-      { time: "danach", text: "10\u201315 min Verdauungsspaziergang \u2013 bremst den Blutzucker." },
-      { time: "14\u201316 Uhr", text: "2\u20133 Tassen gr\xFCner oder schwarzer Tee, unges\xFC\xDFt." },
-      { time: "17:00", text: "Letzte, kleine Mahlzeit \u2013 danach ist das Essfenster zu." },
-      { time: "21:30", text: "10 min warm duschen oder Fu\xDFbad, 1\u20132 h vor dem Schlafen." }
-    ],
-    rules: [
-      { value: "90 %", label: "Pflanzlich", text: "Vollwertig, t\xE4glich H\xFClsenfr\xFCchte." },
-      { value: "< 10 h", label: "Fr\xFChes Essfenster", text: "Nur fr\xFCh am Tag zeigte es Vorteile." },
-      {
-        value: "0,8 g/kg",
-        label: "Protein",
-        text: "\xDCberwiegend pflanzlich; mit Trainingsziel mehr."
-      },
-      { value: "50", label: "Pflanzen pro Woche", text: "Vielfalt f\xFCrs Mikrobiom." },
-      { value: "BMI 20\u201325", label: "Gewicht", text: "L\xE4ngste Studien: am besten 20\u201322." },
-      { value: "\u2265 7 h", label: "Schlaf", text: "Eine Woche mit 5 h schadet den Gef\xE4\xDFen deutlich." }
-    ],
-    sections: [
-      {
-        title: "Die Anti-Aging-Acht",
-        items: [
-          { label: "N\xFCsse", text: "Eine Handvoll t\xE4glich (12\u201320 g), am besten Waln\xFCsse." },
-          { label: "Gr\xFCnzeug", text: "Blattgem\xFCse und Salat t\xE4glich; Bonus Brokkolisprossen." },
-          { label: "Beeren", text: "T\xE4glich, je dunkler desto besser \u2013 auch tiefgek\xFChlt." },
-          {
-            label: "Pflanzenstress",
-            text: "Gew\xFCrze, Kr\xE4uter, bunte Sorten \u2013 milder Reiz wie Training."
-          },
-          { label: "Darmfutter", text: "50 Pflanzen pro Woche, Ballaststoffe, resistente St\xE4rke." },
-          {
-            label: "Weniger Kalorien",
-            text: "Mehr Volumen mit geringer Energiedichte \u2013 fr\xFCh am Tag."
-          },
-          { label: "Protein mit Ma\xDF", text: "Weniger tierisches Protein senkt IGF-1." },
-          { label: "NAD+ nat\xFCrlich", text: "Bewegung und Ern\xE4hrung statt NR/NMN-Pillen." }
-        ]
-      },
-      {
-        title: "Dein Glas",
-        items: [
-          { label: "1 Wasser", text: "Frauen 4\u20137, M\xE4nner 6\u201311 Gl\xE4ser am Tag." },
-          { label: "2 Tee", text: "Gr\xFCn leicht vorn; verbunden mit geringerer Sterblichkeit." },
-          { label: "3 Kaffee", text: "Ohne Zucker und Wei\xDFer." },
-          { label: "\u2715", text: "Saft, Limo, Alkohol \u2013 auch Rotwein sch\xFCtzt nicht." }
-        ]
-      },
-      {
-        title: "Supplemente laut Greger",
-        items: [
-          { label: "Vitamin B12", text: "Pflicht bei pflanzlicher Ern\xE4hrung und ab 50." },
-          { label: "Jod", text: "Bei pflanzlicher Ern\xE4hrung bewusst einplanen." },
-          {
-            label: "Vitamin D",
-            text: "Kein belegter Sterblichkeitsnutzen \u2013 einen Mangel trotzdem behandeln."
-          },
-          { label: "NR, NMN, Extrakte", text: "Nein \u2013 die ganze Pflanze wirkt besser." }
-        ]
-      }
-    ],
-    assessment: "Mehr H\xFClsenfr\xFCchte, Gem\xFCse, N\xFCsse, Beeren und weniger verarbeitetes Fleisch sind sehr gut belegt. Beim Protein widersprechen sich die Protokolle: 0,8 g/kg reichen ohne Trainingsziel; wer Muskeln aufbaut oder \xFCber 65 ist, liegt mit 1,2\u20131,6 g/kg (\xFCberwiegend pflanzlich) auf der sicheren Seite. Krafttraining steht im Buch nur am Rand \u2013 es geh\xF6rt dazu.",
-    caution: "Wer Warfarin nimmt: vor deutlich mehr Blattgem\xFCse (Vitamin K) mit der \xC4rztin oder dem Arzt sprechen. Kaliumsalz nur nach R\xFCcksprache bei Nieren- oder Herzerkrankung.",
-    tiers: {
-      foundation: [
-        "T\xE4glich 20\u201330 min gehen",
-        "Krafttraining 2\u20133\xD7",
-        "90 % vollwertig-pflanzlich",
-        "H\xFClsenfr\xFCchte t\xE4glich",
-        "Blattgem\xFCse t\xE4glich",
-        "Eine Handvoll N\xFCsse",
-        "Keine Wurst, kein Alkohol",
-        "Mindestens 7 h Schlaf",
-        "BMI 20\u201325, nicht nachsalzen"
-      ],
-      addOn: [
-        "Vitamin B12",
-        "Beeren t\xE4glich",
-        "2\u20133 Tassen Tee",
-        "50 Pflanzen pro Woche",
-        "Fr\xFChes Essfenster unter 10 h",
-        "Protein mit Ma\xDF",
-        "Warm duschen vor dem Schlaf"
-      ],
-      optional: ["\xBC TL Kurkuma", "30 g Brokkolisprossen"]
-    },
-    start: [
-      {
-        title: "Woche 1\u20132 \xB7 Weglassen & losgehen",
-        items: [
-          { id: "w1-gehen", text: "T\xE4glich 20\u201330 min gehen" },
-          { id: "w1-salz", text: "Salzstreuer vom Tisch" },
-          { id: "w1-saft", text: "Saft und Limo gegen Wasser oder Tee" },
-          { id: "w1-wurst", text: "Alkohol und Wurst streichen" },
-          { id: "w1-schlaf", text: "Mindestens 7 h Schlaf" }
-        ]
-      },
-      {
-        title: "Woche 3\u20136 \xB7 Dein Teller",
-        items: [
-          { id: "w3-taeglich", text: "T\xE4glich Bohnen, Gr\xFCnzeug, N\xFCsse, Beeren" },
-          { id: "w3-fruehstueck", text: "Gro\xDFes Fr\xFChst\xFCck, kleines Abendessen" },
-          { id: "w3-kraft", text: "Krafttraining 2\u20133\xD7 pro Woche" },
-          { id: "w3-b12", text: "B12, wenn pflanzlich oder \xFCber 50" }
-        ]
-      },
-      {
-        title: "Ab Woche 7 \xB7 Vielfalt",
-        items: [
-          { id: "w7-50", text: "50 Pflanzen pro Woche z\xE4hlen" },
-          { id: "w7-tee", text: "Tee als Standardgetr\xE4nk" },
-          { id: "w7-kurkuma", text: "Kurkuma und Sprossen einbauen" },
-          { id: "w7-bmi", text: "Richtung BMI 20\u201325" }
-        ]
-      }
-    ],
-    labs: [
-      "Blutdruck",
-      "LDL-Cholesterin",
-      "HbA1c",
-      "Vitamin B12",
-      "Jod bzw. TSH bei pflanzlicher Ern\xE4hrung"
-    ],
-    tracking: "Gewicht, Schritte und Schlaf in Jumy\u014D Stark Prinzip; das T\xE4gliche Dutzend unten zum Abhaken."
-  },
-  {
-    id: "darm",
-    name: "Darm-Di\xE4t",
-    author: "Dr. med. Michaela Axt-Gadermann",
-    book: "Schlank mit Darm \u2013 Die Darm-Di\xE4t",
-    source: "Michaela Axt-Gadermann: Schlank mit Darm \u2013 Die Darm-Di\xE4t, aktualisierte Neuausgabe, Kapitel 6\u20137",
-    basis: "Buch",
-    tagline: "Das Mikrobiom isst mit: Ballaststoffe und Pr\xE4biotika f\xFCttern die \u201Eschlanken\u201C Bakterien, Entz\xFCndung runter.",
-    keyFigure: {
-      value: "30 g",
-      text: "Ballaststoffe t\xE4glich \u2013 mindestens; langsam steigern, damit sich die Darmbakterien anpassen."
-    },
-    pillars: [
-      { title: "Ballaststoffe", text: "Mindestens 30 g am Tag, mit viel Pr\xE4biotika." },
-      { title: "Darmbarriere", text: "Butyrat aus resistenter St\xE4rke st\xE4rkt die Schleimhaut." },
-      { title: "Entz\xFCndung runter", text: "Omega-3, Kurkuma und Ingwer statt Industrie-Fett." },
-      { title: "Bewegung", text: "Mindestens 30 min an den meisten Tagen." }
-    ],
-    day: [
-      {
-        time: "Fr\xFChst\xFCck",
-        text: "Vollkornflocken mit Apfel (mit Schale), Beeren, Leinsamen oder N\xFCssen."
-      },
-      { time: "Mittag", text: "Komplexe Kohlenhydrate (Vollkorn, H\xFClsenfr\xFCchte) mit viel Gem\xFCse." },
-      {
-        time: "Zwischendurch",
-        text: "Wasser, unges\xFC\xDFter Tee, 2\u20133 Tassen schwarzer Kaffee \u2013 keine Snacks."
-      },
-      { time: "Abend", text: "Eiwei\xDF und Gem\xFCse; Omega-3-\xD6le (Lein-, Raps-, Walnuss\xF6l)." },
-      { time: "Bis abends", text: "2 Liter getrunken \u2013 Ballaststoffe brauchen Wasser." }
-    ],
-    rules: [
-      { value: "\u2265 30 g", label: "Ballaststoffe", text: "T\xE4glich; langsam steigern." },
-      { value: "3", label: "Mahlzeiten", text: "Ohne Snacks, wenn du abnehmen willst." },
-      { value: "2 l", label: "Trinken", text: "Wasser und Tee; Alkohol meiden." },
-      { value: "30 min", label: "Bewegung", text: "An den meisten Tagen, jede Form z\xE4hlt." },
-      {
-        value: "\u2265 12 Wochen",
-        label: "Probiotika",
-        text: "Wenn, dann ausreichend lang und hoch dosiert."
-      }
-    ],
-    sections: [
-      {
-        title: "Bakterienfutter",
-        items: [
-          {
-            label: "Pr\xE4biotika",
-            text: "Chicor\xE9e, Spargel, Topinambur, Schwarzwurzeln, Zwiebeln, Knoblauch, Artischocken."
-          },
-          {
-            label: "Resistente St\xE4rke",
-            text: "Gekochte und abgek\xFChlte Kartoffeln, Reis, Nudeln; Haferflocken, leicht gr\xFCne Bananen."
-          },
-          {
-            label: "Ballaststoffriesen",
-            text: "Leinsamen, Kleie, H\xFClsenfr\xFCchte, N\xFCsse, Beeren, Vollkornbrot."
-          }
-        ]
-      },
-      {
-        title: "F\xFCnf Tricks f\xFCr mehr Ballaststoffe",
-        items: [
-          { label: "1", text: "Fr\xFChst\xFCck aufpeppen: Vollkornflocken, Samen, Beeren." },
-          { label: "2", text: "Vollkorn bevorzugen \u2013 nicht jedes dunkle Brot ist Vollkorn." },
-          { label: "3", text: "Zu jeder Mahlzeit Salat, Gem\xFCse oder Rohkost; N\xFCsse und Beeren." },
-          { label: "4", text: "Langsam steigern \u2013 sonst drohen Bl\xE4hungen." },
-          { label: "5", text: "Ausreichend trinken." }
-        ]
-      },
-      {
-        title: "Was der Darmflora schadet",
-        items: [
-          { label: "S\xFC\xDFstoffe", text: "K\xF6nnen das Mikrobiom ver\xE4ndern." },
-          {
-            label: "Emulgatoren",
-            text: "K\xF6nnen die Darmbarriere schw\xE4chen \u2013 Fertigprodukte meiden."
-          },
-          { label: "Darmreinigung", text: "Verarmt das Mikrobiom nachhaltig." },
-          { label: "Stress, Schlafmangel", text: "Verschieben die Bakterien und machen hungrig." }
-        ]
-      }
-    ],
-    assessment: "Mehr Ballaststoffe, Vollkorn und H\xFClsenfr\xFCchte sind f\xFCr Gewicht, Blutzucker und Herz gut belegt. Die Einteilung in \u201Eschlanke\u201C und \u201Edicke\u201C Bakterien ist vereinfacht; Probiotika wirken stammabh\xE4ngig und bescheiden. Die 1.000-kcal-Variante des Buchs ist eine Abnehmphase, kein Dauerprotokoll.",
-    caution: "Bei Reizdarm, entz\xFCndlicher Darmerkrankung oder nach Darmoperationen Ballaststoffe nur in Absprache steigern. Probiotika bei Immunschw\xE4che nur \xE4rztlich.",
-    tiers: {
-      foundation: [
-        "Mindestens 30 g Ballaststoffe",
-        "Vollkorn statt Wei\xDFmehl",
-        "Zu jeder Mahlzeit Gem\xFCse oder Rohkost",
-        "2 l Wasser und Tee",
-        "30 min Bewegung",
-        "Fertigprodukte mit Emulgatoren meiden"
-      ],
-      addOn: [
-        "Pr\xE4biotika so oft wie m\xF6glich",
-        "Resistente St\xE4rke (gekocht und abgek\xFChlt)",
-        "Omega-3-\xD6le und fetter Fisch",
-        "Kurkuma und Ingwer",
-        "2\u20133 Tassen schwarzer Kaffee"
-      ],
-      optional: [
-        "Ballaststoffpulver langsam auf 10\u201315 g",
-        "Multispezies-Probiotikum mindestens 12 Wochen"
-      ]
-    },
-    start: [
-      {
-        title: "Woche 1\u20132 \xB7 Ballast aufbauen",
-        items: [
-          { id: "w1-fruehstueck", text: "Fr\xFChst\xFCck mit Vollkornflocken, Samen und Beeren" },
-          { id: "w1-trinken", text: "2 l trinken" },
-          { id: "w1-langsam", text: "Ballaststoffe langsam steigern" }
-        ]
-      },
-      {
-        title: "Woche 3\u20136 \xB7 Pr\xE4biotika",
-        items: [
-          { id: "w3-praebiotika", text: "T\xE4glich ein Pr\xE4biotikum (Zwiebel, Lauch, Chicor\xE9e \u2026)" },
-          { id: "w3-staerke", text: "Resistente St\xE4rke: Kartoffeln oder Reis vom Vortag" },
-          { id: "w3-30g", text: "30 g Ballaststoffe erreichen" },
-          { id: "w3-bewegung", text: "30 min Bewegung an den meisten Tagen" }
-        ]
-      },
-      {
-        title: "Ab Woche 7 \xB7 Entz\xFCndung",
-        items: [
-          { id: "w7-omega3", text: "Omega-3-\xD6le und Fisch einbauen" },
-          { id: "w7-gewuerz", text: "Kurkuma und Ingwer regelm\xE4\xDFig" },
-          { id: "w7-emulgator", text: "Zutatenlisten auf Emulgatoren und S\xFC\xDFstoffe pr\xFCfen" }
-        ]
-      }
-    ],
-    labs: ["hs-CRP", "HbA1c", "Blutfette", "Ferritin (bei viel Vollkorn und wenig Fleisch)"],
-    tracking: "Ballaststoffe pro Tag zeigt Nutrition \u2192 Tagebuch; Gewicht und Bauchumfang unter Body."
-  },
-  {
-    id: "truebel",
-    name: "Tr\xFCbel",
-    author: "Hubert Tr\xFCbel",
-    book: "Longevity \u2013 Die Anti-Bullshit-Formel",
-    source: "Hubert Tr\xFCbel: Longevity \u2013 Die Anti-Bullshit-Formel, Kneipp Verlag 2026 (ISBN 978-3-99040-833-9)",
-    basis: "Buch (E-Book), Kapitel Anti-Bullshit-Formel, Strategieschrauben und 6-Wochen-Plan",
-    tagline: "Erst die Evidenz pr\xFCfen, dann investieren: Wenige Ma\xDFnahmen bringen den gr\xF6\xDFten Teil der gesunden Jahre \u2013 f\xFCnf Strategieschrauben statt Pillen-Overload.",
-    keyFigure: {
-      value: "6,3 Jahre",
-      text: "l\xE4nger in guter Gesundheit lebten die aktivsten 50- bis 75-J\xE4hrigen im Vergleich zu Inaktiven."
-    },
-    pillars: [
-      { title: "Vorbeugung", text: "Vorsorgeuntersuchungen nutzen, Risiken fr\xFCh erkennen." },
-      { title: "Bewegung", text: "150 min pro Woche plus Kraft \u2013 mit Spa\xDF, in jedem Alter." },
-      { title: "Ern\xE4hrung", text: "Pflanzenbetont, wenig Hochverarbeitetes, Essenspausen." },
-      { title: "Erholung", text: "Schlaf, Pausen, Achtsamkeit \u2013 Stress in Balance." },
-      { title: "Sinn & Kontakte", text: "Beruf(ung), starke und schwache Bindungen." }
-    ],
-    day: [
-      {
-        time: "Aufstehen",
-        text: "5 Minuten den Atem beobachten \u2013 der kleinste m\xF6gliche Schritt z\xE4hlt."
-      },
-      { time: "Arbeitsweg", text: "Zu Fu\xDF, mit dem Rad oder eine Station fr\xFCher aussteigen." },
-      {
-        time: "Bei der Arbeit",
-        text: "Sitzen alle 30 min unterbrechen; Stehen oder Gehen statt Sitzen z\xE4hlt mit."
-      },
-      {
-        time: "Ab 10 Uhr",
-        text: "Erste Mahlzeit: Gem\xFCse, H\xFClsenfr\xFCchte, Vollkorn \u2013 nichts Hochverarbeitetes."
-      },
-      { time: "Getr\xE4nke", text: "Wasser, Tee, Kaffee ohne Zucker \u2013 keine fl\xFCssigen Kalorien." },
-      { time: "Nachmittag", text: "Training laut Wochenplan oder ein z\xFCgiger Spaziergang." },
-      { time: "18 Uhr", text: "Die K\xFCche macht Feierabend \u2013 Essfenster etwa 10\u201318 Uhr." },
-      { time: "Abend", text: "Eine echte Begegnung: anrufen, treffen, danke sagen." },
-      { time: "Schlafen", text: "7\u20138 Stunden, feste Zeiten; Bildschirme vorher weg." }
-    ],
-    rules: [
-      {
-        value: "150 min",
-        label: "Bewegung",
-        text: "Moderat pro Woche (oder 75 min intensiv), Kraft dazu; bis 500 min lohnt sich."
-      },
-      {
-        value: "30 min",
-        label: "Sitzen ersetzen",
-        text: "T\xE4glich 30 min Sitzen gegen moderate Bewegung tauschen."
-      },
-      {
-        value: "6\u20138 h",
-        label: "Essfenster",
-        text: "Z. B. 10\u201318 Uhr \u2013 weniger Kalorien ohne Z\xE4hlen."
-      },
-      {
-        value: "5:2",
-        label: "Alternative",
-        text: "2 Tage mit 500\u2013750 kcal; mit einem leichten Tag starten."
-      },
-      {
-        value: "10\u201320 g",
-        label: "Protein danach",
-        text: "In der ersten Stunde nach harter Belastung (ACSM)."
-      },
-      {
-        value: "1\xD7 im Jahr",
-        label: "Misogi",
-        text: "Eine Herausforderung mit echtem Risiko zu scheitern."
-      }
-    ],
-    sections: [
-      {
-        title: "Die Anti-Bullshit-Formel",
-        items: [
-          {
-            label: "Evidenz",
-            text: "Metaanalyse (E1) > einzelne randomisierte Studie (E2) > Beobachtung (E3) > Fallbericht, Meinung (E4) \u2013 Einteilung nach GRADE."
-          },
-          {
-            label: "Pareto",
-            text: "Die 20 % der Ma\xDFnahmen suchen, die 80 % des Nutzens bringen: Bewegung, Ern\xE4hrung, Schlaf, Vorsorge."
-          },
-          {
-            label: "Dosis",
-            text: "Mehr ist nicht automatisch besser \u2013 bei hoher Dosis kippt der Nutzen oft in Nebenwirkungen."
-          }
-        ]
-      },
-      {
-        title: "Evidenz-Radar",
-        items: [
-          { label: "Quelle?", text: "Werden Studien genannt und lassen sie sich finden (PubMed)?" },
-          { label: "Meinung oder Studie?", text: "Korrelation und Ursache sauber getrennt?" },
-          {
-            label: "Gr\xF6\xDFe",
-            text: "Unter 30 Teilnehmende, nur Zellen oder Tiere: wenig aussagekr\xE4ftig."
-          },
-          {
-            label: "Kontrolle",
-            text: "Gab es eine Kontrollgruppe, idealerweise zuf\xE4llig zugeteilt?"
-          },
-          { label: "Geld", text: "Wer hat bezahlt \u2013 profitiert jemand vom Ergebnis?" },
-          { label: "Aktualit\xE4t", text: "Gibt es neuere Arbeiten zum selben Thema?" }
-        ]
-      },
-      {
-        title: "Evidenzgrade im Buch",
-        items: [
-          { label: "E1/E2", text: "Bewegung, Sport, Fitness; Yoga." },
-          {
-            label: "E2/E3",
-            text: "Pflanzenbasierte, vegetarische, vegane Kost; Achtsamkeit, Tai Chi, Qigong."
-          },
-          { label: "E3", text: "Omega-3 als Kapsel, Flavanole (Kakao)." },
-          {
-            label: "E3/E4",
-            text: "Schlaf als Anti-Aging-Hebel, Metformin, GLP-1, Resveratrol, NAD-Vorstufen (NMN)."
-          },
-          {
-            label: "E4",
-            text: "Multivitamin (kein Nutzen in gro\xDFen Studien), Vitamin C/D ohne Mangel, Spermidin, Rapamycin, Senolytika, Plasmaaustausch."
-          }
-        ]
-      },
-      {
-        title: "Werkzeuge zum Dranbleiben",
-        items: [
-          { label: "WOOP", text: "Wunsch, Ergebnis, Hindernis, Plan \u2013 mit Wenn-dann-S\xE4tzen." },
-          { label: "MVP", text: "Mini-Mini-Schritt statt gro\xDFer Vorsatz: heute f\xFCnf Minuten." },
-          { label: "Erfolgskette", text: "Jeden aktiven Tag im Kalender markieren." },
-          {
-            label: "Commitment",
-            text: "Ziel teilen oder einen Vertrag mit sich selbst schlie\xDFen."
-          },
-          {
-            label: "Fresh Start",
-            text: "An einem klaren Startpunkt beginnen: Montag, Monatsanfang."
-          }
-        ]
-      }
-    ],
-    assessment: "Der Ansatz folgt der evidenzbasierten Medizin und passt zur Studienlage: Bewegung, Nichtrauchen, pflanzenbetonte Kost, Schlaf und soziale Einbindung sind die gro\xDFen Hebel, die meisten Supplemente und Anti-Aging-Medikamente sind beim Menschen nicht belegt. Die Evidenzgrade sind die Einsch\xE4tzung des Autors. Tests zum \u201Ebiologischen Alter\u201C eignen sich zur Motivation, nicht f\xFCr Therapieentscheidungen.",
-    caution: "Ein Misogi muss zu Alter, Fitness und Gesundheit passen \u2013 vor Extremleistungen sportmedizinisch untersuchen lassen. Einen ganzen Fastentag nur mit Erfahrung und nach \xE4rztlicher R\xFCcksprache, nicht bei Essst\xF6rungen, Schwangerschaft oder Diabetes-Medikamenten.",
-    tiers: {
-      foundation: [
-        "150 min Bewegung pro Woche, Kraft dazu",
-        "Sitzen regelm\xE4\xDFig unterbrechen",
-        "Pflanzenbetont, kaum Hochverarbeitetes",
-        "Keine fl\xFCssigen Kalorien",
-        "Nicht rauchen",
-        "7\u20138 h Schlaf",
-        "Vorsorgeuntersuchungen nach Alter",
-        "Eine echte Begegnung am Tag"
-      ],
-      addOn: [
-        "Essfenster 10\u201318 Uhr oder 5:2",
-        "Yoga (st\xE4rkste Evidenz der Entspannungsverfahren)",
-        "Achtsamkeit, Tai Chi oder Qigong",
-        "Misogi einmal im Jahr",
-        "Sinnfragen kl\xE4ren, eine neue Rolle testen"
-      ],
-      optional: [
-        "Supplemente nur bei nachgewiesenem Mangel (Vitamin D, B12 bei veganer Kost)",
-        "Biologisches Alter per Fragebogen einsch\xE4tzen",
-        "Genetische Beratung bei famili\xE4rem Risiko"
-      ]
-    },
-    start: [
-      {
-        title: "Woche 1\u20132 \xB7 Standort & Bewegung",
-        items: [
-          { id: "w1-woop", text: "WOOP: Wunsch-Altersbild, Hindernis, Wenn-dann-Plan" },
-          { id: "w1-felder", text: "Handlungsfelder w\xE4hlen und ein MVP festlegen" },
-          { id: "w1-vorsorge", text: "F\xE4llige Vorsorgeuntersuchungen planen" },
-          { id: "w2-misogi", text: "Pers\xF6nliches Misogi festlegen und eintragen" },
-          { id: "w2-bewegung", text: "Erste Woche mit 150 min Bewegung" }
-        ]
-      },
-      {
-        title: "Woche 3\u20134 \xB7 Essen & Erholung",
-        items: [
-          { id: "w3-fasten", text: "Fasten-Reset testen: 14\u201316 h Pause oder Dinner Cancelling" },
-          { id: "w3-upf", text: "Hochverarbeitetes und S\xFC\xDFgetr\xE4nke ersetzen" },
-          { id: "w4-balance", text: "Stress-Balance einsch\xE4tzen, Wunsch formulieren" },
-          { id: "w4-pause", text: "T\xE4glich 5 min Atem- oder Achtsamkeits\xFCbung" }
-        ]
-      },
-      {
-        title: "Woche 5\u20136 \xB7 Kontakte & Gewohnheit",
-        items: [
-          { id: "w5-inventur", text: "Kontakt-Inventur: 3 starke, 3 schwache Bindungen" },
-          { id: "w5-begegnung", text: "Jede Woche eine echte Begegnung ansto\xDFen" },
-          { id: "w6-gewohnheit", text: "Die wirksamste Ver\xE4nderung als Gewohnheit verankern" },
-          {
-            id: "w6-naechster",
-            text: "N\xE4chsten kleinen Schritt f\xFCr die kommenden Monate festlegen"
-          }
-        ]
-      }
-    ],
-    labs: [
-      "Blutfette (LDL, HDL, Triglyceride)",
-      "HbA1c",
-      "Vitamin B12 (bei veganer Kost)",
-      "25-OH-Vitamin D (bei Mangelrisiko)"
-    ],
-    tracking: "Bewegungsminuten, Schritte, Schlaf und Gewicht zeigt Jumy\u014D Stark Prinzip; Vorsorgetermine im Kalender, Erfolgskette im To-do."
-  },
-  {
-    id: "kompass",
-    name: "Longevity-Kompass",
-    author: "Volker Limmroth & Gerd Wirtz",
-    book: "Der Longevity-Kompass",
-    source: "Prof. Dr. Volker Limmroth, Dr. Gerd Wirtz: Der Longevity-Kompass, Ullstein 2025 (ISBN 978-3-8437-3287-1)",
-    basis: "Buch (E-Book), Kapitel \u201EDie S\xE4ulen der Langlebigkeit\u201C mit SMART- und ADVANCED-Stufen",
-    tagline: "Acht S\xE4ulen, jede mit einem einfachen SMART-Einstieg und einer ADVANCED-Stufe \u2013 erst den Alltag \xE4ndern, dann verfeinern und alles messen.",
-    keyFigure: {
-      value: "8 S\xE4ulen",
-      text: "Bewegung, Ern\xE4hrung, Gehirn, Schlaf, Soziales, Hitze & K\xE4lte, Vorsorge, Medikamente \u2013 jede selbst von 1 bis 10 bewerten."
-    },
-    pillars: [
-      { title: "Bewegung", text: "Alltag aktiv, Kraft mit Steigerung, Ausdauer, HIIT, Balance." },
-      { title: "Ern\xE4hrung & Fasten", text: "Pflanzenbetont, Vollkorn, 16 Stunden Essenspause." },
-      {
-        title: "Schlaf & Gehirn",
-        text: "Eigene Schlafdauer finden, Neues lernen, Blutdruck im Blick."
-      },
-      { title: "Hitze & K\xE4lte", text: "Wechseldusche, Sauna, Eisbad \u2013 dosiert steigern." },
-      {
-        title: "Vorsorge & Soziales",
-        text: "Check-ups nach Kalender, Kontakte als feste Termine."
-      }
-    ],
-    day: [
-      {
-        time: "Morgens",
-        text: "Wechseldusche: 30 s kalt, auf 60\u201390 s steigern, 1 min warm, 3 Runden, kalt enden."
-      },
-      { time: "Z\xE4hneputzen", text: "Dabei auf einem Bein stehen \u2013 Balance gegen St\xFCrze." },
-      { time: "Bei der Arbeit", text: "Alle 60\u201390 min aktive Pause; Treppe statt Aufzug." },
-      { time: "12 Uhr", text: "Erste Mahlzeit: Gem\xFCse in jede Mahlzeit, Vollkorn, gute Fette." },
-      { time: "Nachmittag", text: "Snack nur bei Hunger: Obst, N\xFCsse, Joghurt." },
-      { time: "Abends", text: "Bewegung laut Plan oder 30\u201360 min z\xFCgig gehen." },
-      {
-        time: "Vor 20 Uhr",
-        text: "Abendessen mit wenig schnellen Kohlenhydraten \u2013 dann 16 h Pause."
-      },
-      { time: "30\u201360 min vorher", text: "Handy weg, lesen oder entspannen." },
-      { time: "Schlafen", text: "Schlafzimmer 17\u201318 \xB0C, dunkel und ruhig, eigene Schlafdauer." }
-    ],
-    rules: [
-      { value: "150 min", label: "Bewegung", text: "Moderat pro Woche (SMART-Stufe)." },
-      {
-        value: "3 \xD7 45\u201360 min",
-        label: "Kraft",
-        text: "Grund\xFCbungen, Gewicht alle 1\u20132 Wochen steigern."
-      },
-      {
-        value: "70\u201380 %",
-        label: "Ausdauer",
-        text: "Der maximalen Herzfrequenz, 2\xD7 pro Woche 60\u201390 min."
-      },
-      { value: "16 h", label: "Essenspause", text: "Z. B. 12\u201320 Uhr essen; sonst 14\u201315 h." },
-      { value: "10.000", label: "Schritte", text: "T\xE4glich (ADVANCED-Stufe)." },
-      {
-        value: "17\u201318 \xB0C",
-        label: "Schlafzimmer",
-        text: "K\xFChl schlafen, 30\u201360 min ohne Bildschirm."
-      },
-      { value: "2 l", label: "Wasser", text: "Als Faustregel am Tag." }
-    ],
-    sections: [
-      {
-        title: "Bewegung ADVANCED",
-        items: [
-          {
-            label: "Kraft",
-            text: "3\xD7 pro Woche 45\u201360 min: Kniebeugen, Kreuzheben, Bankdr\xFCcken, Klimmz\xFCge."
-          },
-          { label: "Ausdauer", text: "2\xD7 pro Woche 60\u201390 min Laufen, Rad oder Schwimmen." },
-          { label: "HIIT", text: "1\xD7 pro Woche 20\u201330 min, z. B. 10 \xD7 30 s Sprint / 30 s Pause." },
-          { label: "Beweglichkeit", text: "T\xE4glich 15\u201320 min; vor dem Training dynamisch dehnen." },
-          {
-            label: "Balance",
-            text: "3\xD7 pro Woche 15 min, z. B. Einbeinstand mit geschlossenen Augen."
-          },
-          { label: "Natur & Ruhe", text: "1\xD7 pro Woche 2 h drau\xDFen; 1\u20132 Ruhetage pro Woche." },
-          {
-            label: "Testen",
-            text: "Ausdauer, Kraft, K\xF6rperzusammensetzung alle 4\u20136 Wochen messen."
-          }
-        ]
-      },
-      {
-        title: "Hitze und K\xE4lte",
-        items: [
-          { label: "Wechseldusche", text: "T\xE4glich zum Abschluss der Dusche, kalt beenden." },
-          { label: "Hand-/Fu\xDFbad", text: "Unter 15 \xB0C, 1\u20132 min; Einsteiger k\xFCrzer." },
-          {
-            label: "Warmes Bad",
-            text: "38\u201340 \xB0C, 15\u201320 min, 2\u20133\xD7 pro Woche \u2013 f\xF6rdert den Schlaf."
-          },
-          {
-            label: "Sauna",
-            text: "8\u201315 min, 2\u20133 G\xE4nge, dazwischen abk\xFChlen und ruhen, viel trinken."
-          },
-          { label: "Eisschwimmen", text: "1\u20132 min, Kopf \xFCber Wasser \u2013 nie allein." }
-        ]
-      },
-      {
-        title: "Vorsorge nach Kalender",
-        items: [
-          { label: "Check-up", text: "Ab 35 regelm\xE4\xDFig, mit Blutwerten und Blutdruck." },
-          { label: "Haut", text: "Hautkrebs-Screening ab 35 alle 2 Jahre." },
-          { label: "Darm", text: "Ab 50 Darmspiegelung (alle 10 Jahre)." },
-          { label: "Augen", text: "Ab 40 alle 2 Jahre, ab 60 j\xE4hrlich." },
-          { label: "Z\xE4hne", text: "2\xD7 im Jahr Kontrolle und Reinigung." },
-          { label: "Blutdruck", text: "Mindestens 1\xD7 im Jahr; \xFCber 120/80 mmHg \xF6fter." }
-        ]
-      },
-      {
-        title: "Schlaf und Gehirn",
-        items: [
-          {
-            label: "Schlafdauer",
-            text: "\xDCber Wochen herausfinden: kurz (5\u20136 h), mittel (7\u20138 h) oder lang (> 8 h)."
-          },
-          {
-            label: "Abkl\xE4ren",
-            text: "Schnarchen, \xDCbergewicht und Tagesm\xFCdigkeit: an Schlafapnoe denken."
-          },
-          { label: "Schlafmittel", text: "Regelm\xE4\xDFig eingenommen: \xE4rztlich pr\xFCfen lassen." },
-          { label: "Gehirn", text: "Rauchfrei, Blutdruck behandeln, Helm tragen, Neues lernen." },
-          { label: "Koordination", text: "Tennis, Tanzen, Golf erg\xE4nzen die Ausdauer." }
-        ]
-      }
-    ],
-    assessment: "Die SMART-Stufen entsprechen den g\xE4ngigen Empfehlungen und sind gut umsetzbar. In den ADVANCED-Stufen steht auch Umstrittenes: Ganzk\xF6rper-MRT oder Low-Dose-CT ohne Anlass, Telomer-Messungen, j\xE4hrliche Schlaflabor-Untersuchungen, Metformin oder NMN f\xFCr Gesunde \u2013 daf\xFCr fehlen Belege am Menschen oder Leitlinien. Die Aussage, m\xE4\xDFige Trinker lebten l\xE4nger, sehen neuere Auswertungen kritisch. Wearables sch\xE4tzen Tiefschlaf nur ungenau.",
-    caution: "K\xE4lte- und Hitzeanwendungen bei Herz-Kreislauf-Erkrankungen vorher \xE4rztlich abkl\xE4ren; Eisschwimmen nie allein. Metformin, Rapamycin oder NMN nur \xE4rztlich begleitet \u2013 NMN ist in der EU kein zugelassenes Nahrungserg\xE4nzungsmittel. Fasten nicht bei Essst\xF6rungen, in der Schwangerschaft oder mit Diabetes-Medikamenten ohne R\xFCcksprache.",
-    tiers: {
-      foundation: [
-        "150 min moderat pro Woche, Treppe und Rad im Alltag",
-        "Aktive Pausen alle 60\u201390 min",
-        "Gem\xFCse in jede Mahlzeit, Vollkorn, gute Fette",
-        "Wenig Verarbeitetes, wenig Alkohol",
-        "Eigene Schlafdauer, k\xFChles Schlafzimmer",
-        "Rauchfrei, Blutdruck kennen",
-        "Kontakte als feste Termine",
-        "Vorsorgeuntersuchungen nach Kalender"
-      ],
-      addOn: [
-        "Kraft 3\xD7 mit Steigerung, Ausdauer 2\xD7, HIIT 1\xD7",
-        "Balance und Beweglichkeit",
-        "Essenspause 16 h",
-        "Fermentiertes, Beeren, gr\xFCner Tee",
-        "Wechseldusche, Sauna",
-        "Neues lernen: Sprache oder Instrument",
-        "Ehrenamt, Verein, Kurse"
-      ],
-      optional: [
-        "Blutzucker-Sensor f\xFCr 2\u20134 Wochen",
-        "K\xE4ltekabine oder Eisbad",
-        "Erweiterte Blutwerte (Entz\xFCndung, N\xE4hrstoffe)",
-        "Medikamente nur \xE4rztlich"
-      ]
-    },
-    start: [
-      {
-        title: "Woche 1\u20132 \xB7 Standort",
-        items: [
-          { id: "w1-saeulen", text: "Alle 8 S\xE4ulen von 1 bis 10 bewerten (Ist und Soll)" },
-          { id: "w1-prio", text: "S\xE4ulen nach pers\xF6nlicher Wichtigkeit ordnen" },
-          { id: "w1-smart", text: "F\xFCr die wichtigste S\xE4ule ein SMART-Ziel formulieren" },
-          { id: "w2-baseline", text: "Ausgangswerte messen: Gewicht, Ruhepuls, Kraft, Schritte" }
-        ]
-      },
-      {
-        title: "Woche 3\u20136 \xB7 SMART-Stufe",
-        items: [
-          { id: "w3-pausen", text: "Aktive Pausen und Treppe statt Aufzug" },
-          { id: "w3-gemuese", text: "Gem\xFCse in jede Mahlzeit" },
-          { id: "w3-schlaf", text: "Schlafzimmer 17\u201318 \xB0C, Handy 30 min vorher weg" },
-          { id: "w4-dusche", text: "Wechseldusche zum Abschluss der Dusche" },
-          { id: "w5-kontakt", text: "Feste Zeit f\xFCr Anrufe und Nachrichten" },
-          { id: "w6-vorsorge", text: "Vorsorgekalender anlegen" }
-        ]
-      },
-      {
-        title: "Ab Woche 7 \xB7 ADVANCED",
-        items: [
-          { id: "w7-kraft", text: "Krafttraining 3\xD7 pro Woche mit Steigerung" },
-          { id: "w7-fasten", text: "Essenspause auf 14\u201316 h ausdehnen" },
-          { id: "w7-lernen", text: "Ein neues Wissensgebiet beginnen" },
-          { id: "w7-test", text: "Nach 4\u20136 Wochen erneut messen und anpassen" }
-        ]
-      }
-    ],
-    labs: [
-      "Blutfette (Gesamt-, LDL-, HDL-Cholesterin, Triglyceride)",
-      "N\xFCchternglukose und HbA1c",
-      "25-OH-Vitamin D",
-      "Vitamin B12",
-      "hs-CRP"
-    ],
-    tracking: "Schritte, Training, Ruhepuls, HRV, Schlaf und Gewicht erfasst Jumy\u014D Stark Prinzip; ein- bis zweimal im Jahr Blutwerte, w\xF6chentlich wiegen."
-  },
-  {
-    id: "augen",
-    name: "Augen-Yoga",
-    author: "Kazuhiro Nakagawa",
-    book: "Augen-Yoga",
-    source: "Kazuhiro Nakagawa: Augen-Yoga, Goldmann 2017 (ISBN 978-3-641-19291-4)",
-    basis: "Buch (E-Book), Kapitel Augentraining 1\u20136 und Anti-Aging f\xFCr die Augen; Einordnung nach augen\xE4rztlicher Studienlage",
-    tagline: "Sehen ist Teamarbeit von Augen und Gehirn: Augen bewegen, zwischen nah und fern wechseln, blinzeln und aufrecht sitzen \u2013 gegen m\xFCde Bildschirm-Augen.",
-    keyFigure: {
-      value: "2\u20133 min",
-      text: "lang blinzeln manche beim Surfen oder Spielen gar nicht \u2013 trockene, m\xFCde Augen sind die Folge."
-    },
-    pillars: [
-      { title: "Beweglichkeit", text: "Augen in alle Richtungen f\xFChren, Daumen folgen." },
-      { title: "Nah und fern", text: "Fokus wechseln statt starr auf den Bildschirm." },
-      { title: "Benetzung", text: "Blinzeln, W\xE4rme, Lidrand-Massage bei trockenen Augen." },
-      { title: "Haltung & Atmung", text: "Aufrecht sitzen, nicht den Atem anhalten." }
-    ],
-    day: [
-      {
-        time: "Morgens",
-        text: "\u201EAugen zu, Augen auf\u201C: 10 s geschlossen, 10 s nach oben, unten, rechts, links \u2013 2 Runden."
-      },
-      { time: "Am Bildschirm", text: "Bewusst blinzeln, Haltung pr\xFCfen, Atem flie\xDFen lassen." },
-      { time: "St\xFCndlich", text: "Blick vom Bildschirm weg in die Ferne; ein paar Minuten Pause." },
-      {
-        time: "Pause",
-        text: "Nah-fern-Wechsel: Hand in 30\u201340 cm, Kalender an der Wand \u2013 20\u201330\xD7 abwechselnd fokussieren."
-      },
-      { time: "Mittag", text: "Drau\xDFen gehen \u2013 Tageslicht und Weitblick f\xFCr die Augen." },
-      {
-        time: "Nachmittag",
-        text: "Bei M\xFCdigkeit 2 min sanft um die Augen klopfen, Kopf kreisen mit Blinzeln."
-      },
-      {
-        time: "Abends",
-        text: "Feuchtwarmes Tuch 3\u20135 min auf die geschlossenen Augen, danach Lider sanft massieren."
-      },
-      { time: "Schlafen", text: "Bildschirme fr\xFCh weg, ausreichend schlafen." }
-    ],
-    rules: [
-      {
-        value: "10 s",
-        label: "Augen zu, Augen auf",
-        text: "Je Richtung, 2 Runden \u2013 morgens und nach langer Bildschirmzeit."
-      },
-      {
-        value: "20\u201330\xD7",
-        label: "Nah-fern-Wechsel",
-        text: "Fokus springen lassen, mit Brille falls n\xF6tig."
-      },
-      { value: "10\xD7", label: "Blinzeln", text: "Nach langem Fixieren zehnmal blinzeln, 5 Runden." },
-      {
-        value: "3\u20135 min",
-        label: "W\xE4rme",
-        text: "Feuchtwarmes Tuch (Temperatur pr\xFCfen), dann Lider massieren."
-      },
-      {
-        value: "2 min",
-        label: "Zickzack",
-        text: "Einer Zickzacklinie mit den Augen folgen, auch quer."
-      }
-    ],
-    sections: [
-      {
-        title: "Augentraining",
-        items: [
-          {
-            label: "Schiel\xFCbung",
-            text: "Daumen aus 30 cm langsam zur Nasenwurzel f\xFChren und fixieren."
-          },
-          {
-            label: "Augen folgen",
-            text: "Daumen in Kreisen und Kurven bewegen, erst klein und langsam, dann gr\xF6\xDFer."
-          },
-          {
-            label: "Kreis, Dreieck, Quadrat",
-            text: "Kinn festhalten, mit dem Finger gro\xDFe Formen in die Luft zeichnen und folgen."
-          },
-          {
-            label: "Alle Augenmuskeln",
-            text: "Daumen 10 cm vor den Augen 15 cm nach rechts, links, oben, unten f\xFChren."
-          },
-          {
-            label: "Beide Augen",
-            text: "Ein A auf dem Daumennagel abwechselnd mit einem und beiden Augen anpeilen."
-          }
-        ]
-      },
-      {
-        title: "Bei trockenen Augen",
-        items: [
-          {
-            label: "Tr\xE4nendr\xFCsen",
-            text: "Einen Punkt fixieren, dann 10\xD7 blinzeln \u2013 5 Runden; bewusst g\xE4hnen."
-          },
-          {
-            label: "Meibom-Dr\xFCsen",
-            text: "W\xE4rme und sanfte Massage des Lidrands l\xF6sen den Fettfilm."
-          },
-          { label: "Umgebung", text: "Luftbefeuchter bei Heizungs- und Klimaluft." },
-          { label: "Make-up", text: "Lidrand frei halten, abends gr\xFCndlich entfernen." },
-          {
-            label: "Lidmuskeln",
-            text: "Kopf langsam nach hinten neigen und auf die Nase sehen, dann nach vorn und nach oben \u2013 10\xD7."
-          }
-        ]
-      },
-      {
-        title: "Vorbeugen im Alter",
-        items: [
-          {
-            label: "Gr\xFCner Star",
-            text: "Oft ohne Beschwerden \u2013 Augeninnendruck und Sehnerv ab 40 pr\xFCfen lassen."
-          },
-          { label: "Makula", text: "Nicht rauchen; viel gr\xFCnes Blattgem\xFCse." },
-          { label: "Grauer Star", text: "Sonnenbrille mit UV-Schutz, Blutzucker im Griff." },
-          {
-            label: "Warnzeichen",
-            text: "Pl\xF6tzliche Sehverschlechterung, Schatten, Blitze: sofort zum Augenarzt."
-          }
-        ]
-      }
-    ],
-    assessment: "Die \xDCbungen sind harmlos und k\xF6nnen bei Bildschirmarbeit Augenm\xFCdigkeit und Verspannung lindern; Pausen mit Blick in die Ferne, Blinzeln, W\xE4rme und Lidrand-Pflege sind auch augen\xE4rztlich empfohlen. Dass Augentraining Kurz- oder Altersweitsichtigkeit r\xFCckg\xE4ngig macht, wie das Buch mit Fallberichten verspricht, ist in kontrollierten Studien nicht belegt. F\xFCr Kinder sch\xFCtzt Zeit drau\xDFen nachweislich vor Kurzsichtigkeit. Heidelbeer-Pr\xE4parate sind f\xFCr die Augen nicht belegt; der Autor vertreibt Pr\xE4parate und die Lochmaske selbst.",
-    caution: "Brille oder Kontaktlinsen nicht eigenm\xE4chtig weglassen, vor allem nicht beim Autofahren. \xDCbungen nicht bei frischer Augen-OP, Netzhautproblemen oder akuter Entz\xFCndung. Pl\xF6tzliche Sehst\xF6rungen, Lichtblitze oder Gesichtsfeldausf\xE4lle sind ein Notfall f\xFCr den Augenarzt.",
-    tiers: {
-      foundation: [
-        "Regelm\xE4\xDFig vom Bildschirm weg in die Ferne sehen",
-        "Bewusst blinzeln",
-        "Aufrecht sitzen, ruhig atmen",
-        "T\xE4glich Zeit drau\xDFen",
-        "Augenarzt ab 40 alle 2 Jahre (Druck, Sehnerv)",
-        "Nicht rauchen"
-      ],
-      addOn: [
-        "Augen zu, Augen auf \u2013 2 Runden",
-        "Nah-fern-Wechsel 20\u201330\xD7",
-        "W\xE4rme und Lidrand-Massage bei trockenen Augen",
-        "Luftbefeuchter im Winter"
-      ],
-      optional: [
-        "Zickzack- und Zahlen-\xDCbungen",
-        "3-D-Bilder (Stereogramme)",
-        "Lochmaske \u2013 nicht beim Gehen oder Fahren"
-      ]
-    },
-    start: [
-      {
-        title: "Woche 1\u20132 \xB7 Gewohnheiten",
-        items: [
-          { id: "w1-pausen", text: "St\xFCndlich Blick in die Ferne" },
-          { id: "w1-blinzeln", text: "Am Bildschirm bewusst blinzeln" },
-          { id: "w1-haltung", text: "Bildschirm auf Augenh\xF6he, Haltung pr\xFCfen" },
-          { id: "w2-draussen", text: "Mittags drau\xDFen gehen" }
-        ]
-      },
-      {
-        title: "Woche 3\u20134 \xB7 \xDCbungen",
-        items: [
-          { id: "w3-zuauf", text: "T\xE4glich \u201EAugen zu, Augen auf\u201C" },
-          { id: "w3-nahfern", text: "Nah-fern-Wechsel in jeder Pause" },
-          { id: "w4-folgen", text: "Augen folgen dem Daumen: Kreis, Dreieck, Quadrat" }
-        ]
-      },
-      {
-        title: "Ab Woche 5 \xB7 Pflege & Vorsorge",
-        items: [
-          { id: "w5-waerme", text: "Abends feuchtwarmes Tuch und Lidmassage" },
-          { id: "w5-luft", text: "Raumluft befeuchten" },
-          { id: "w6-arzt", text: "Augenarzt-Termin ab 40 (Druck, Sehnerv)" }
-        ]
-      }
-    ],
-    labs: ["HbA1c (Netzhaut bei Diabetes)", "N\xFCchternglukose", "LDL-Cholesterin"],
-    tracking: "Bildschirmpausen als To-do, Zeit drau\xDFen \xFCber Schritte; Augenarzt-Termine im Kalender. Sehsch\xE4rfe misst nur der Augenarzt oder Optiker."
-  },
-  {
-    id: "wasserfasten",
-    name: "Wasserfasten",
-    author: "Jumy\u014D Stark Prinzip",
-    book: "Wasserfasten \u2013 14 Tage nur Wasser",
-    source: "iCoach.Me Magazin \u201EWasserfasten \u2013 14 Tage nur Wasser\u201C, Dezember 2026, mit Studien zu l\xE4ngerem Fasten (Klinikkohorten 2018\u20132025)",
-    basis: "Magazin (eigene Zusammenfassung eines Fastenbuchs und der Studienlage); Studien \xFCberwiegend aus Kliniken mit \xE4rztlicher Begleitung",
-    tagline: "14 Tage nur Wasser, Tee und etwas Salz: Der Stoffwechsel stellt auf Fett und Ketonk\xF6rper um, Organfett in Leber und Pankreas schmilzt.",
-    keyFigure: {
-      value: "3\u20134 Tage",
-      text: "bis der Stoffwechsel auf Fettverbrennung und Ketonk\xF6rper umgestellt hat \u2013 danach wird es f\xFCr die meisten leichter."
-    },
-    pillars: [
-      { title: "\xC4rztlich kl\xE4ren", text: "Gegenanzeigen und Medikamente vor dem Start besprechen." },
-      { title: "Wasser und Salz", text: "3\u20134 l am Tag, t\xE4glich ein Glas Wasser mit Salz." },
-      {
-        title: "Bewegung",
-        text: "Mindestens 10.000 Schritte, leichte Kraft\xFCbungen gegen Muskelabbau."
-      },
-      { title: "Langsam aufbauen", text: "Vier Aufbautage, danach dauerhaft anders essen." }
-    ],
-    day: [
-      { time: "Morgens", text: "Wiegen, Blutdruck und Puls messen; 4 Liter Wasser bereitstellen." },
-      {
-        time: "Vormittags",
-        text: "Ein Glas Wasser mit 1,5\u20133 g Kochsalz; unges\xFC\xDFter Kr\xE4uter- oder Gr\xFCntee."
-      },
-      {
-        time: "Mittags",
-        text: "Spaziergang an der frischen Luft \u2013 gegen Hungerwellen und Kopfweh."
-      },
-      {
-        time: "Nachmittags",
-        text: "Leichte Kraft\xFCbungen (Kniebeugen, Liegest\xFCtze, Band); bei Bedarf ein kleiner schwarzer Espresso."
-      },
-      { time: "Abends", text: "Befinden notieren, fr\xFCh schlafen. Warnsignale ernst nehmen." }
-    ],
-    rules: [
-      { value: "3\u20134 l", label: "Trinken", text: "Wasser und unges\xFC\xDFter Tee, kein Fr\xFCchtetee." },
-      { value: "1,5\u20133 g", label: "Salz", text: "T\xE4glich in einem Glas Wasser; bei Hitze mehr." },
-      { value: "\u2265 10.000", label: "Schritte", text: "Jeden Tag, dazu leichte Kraft\xFCbungen." },
-      { value: "14 Tage", label: "Dauer", text: "Zu Hause nicht l\xE4nger als 14\u201316 Tage." },
-      { value: "4 Tage", label: "Aufbau", text: "800 \u2192 1.000 \u2192 1.200 \u2192 1.400 kcal, dann normal." },
-      {
-        value: "\u2265 3 Monate",
-        label: "Pause",
-        text: "Zwischen zwei langen Fasten; h\xF6chstens 1\u20132 \xD7 im Jahr."
-      }
-    ],
-    sections: [
-      {
-        title: "Was im K\xF6rper passiert",
-        items: [
-          {
-            label: "Tag 1\u20132",
-            text: "Glykogen wird aufgebraucht, viel Wasser geht \u2013 die Waage f\xE4llt schnell."
-          },
-          {
-            label: "Tag 2\u20134",
-            text: "Umstellung: Kopfweh, Frieren, M\xFCdigkeit und Muskelbrennen sind jetzt am h\xE4ufigsten."
-          },
-          {
-            label: "Ab Tag 4\u20135",
-            text: "Ketose: Hunger l\xE4sst nach, viele f\xFChlen sich klar und wach."
-          },
-          {
-            label: "Ab Tag 7",
-            text: "Insulin bleibt niedrig, Organfett schmilzt; Bewegung sch\xFCtzt den Muskel."
-          }
-        ]
-      },
-      {
-        title: "Erlaubt und nicht erlaubt",
-        items: [
-          {
-            label: "Erlaubt",
-            text: "Wasser, unges\xFC\xDFter Kr\xE4uter-, Gr\xFCn- oder Schwarztee, Ingwersud, Salz, ein kleiner schwarzer Espresso."
-          },
-          {
-            label: "Nicht erlaubt",
-            text: "Zucker, Honig, S\xFC\xDFstoff, Saft, Milch, Alkohol, Br\xFChe mit Kalorien, Rauchen."
-          },
-          {
-            label: "Abf\xFChren",
-            text: "Medizinisch nicht n\xF6tig; wer es m\xF6chte, kl\xE4rt Mittel und Menge mit Arzt oder Apotheke."
-          }
-        ]
-      },
-      {
-        title: "Abbrechen und \xE4rztlich abkl\xE4ren",
-        items: [
-          {
-            label: "Kreislauf",
-            text: "Starker oder anhaltender Schwindel, Ohnmacht, Herzrasen, Herzstolpern, Brustschmerz."
-          },
-          {
-            label: "Salze",
-            text: "Wiederholtes Erbrechen, Kr\xE4mpfe, gro\xDFe Schw\xE4che, Verwirrtheit."
-          },
-          {
-            label: "Bauch, Gelenke",
-            text: "Starke Bauchschmerzen (Galle), hei\xDFes geschwollenes Gelenk (Gicht)."
-          },
-          { label: "Psyche", text: "Panik oder starke depressive Verstimmung." }
-        ]
-      },
-      {
-        title: "Fastenbrechen",
-        items: [
-          { label: "Tag 1", text: "Apfel oder Apfelmark, etwas Naturjoghurt \u2013 langsam essen." },
-          {
-            label: "Tag 2\u20133",
-            text: "Ged\xFCnstetes Gem\xFCse, Kartoffeln, Reis, wenig gutes \xD6l; mehrere kleine Mahlzeiten."
-          },
-          {
-            label: "Ab Tag 4",
-            text: "Rohkost und H\xFClsenfr\xFCchte dazu; Fleisch, Alkohol und S\xFC\xDFes erst sp\xE4ter."
-          }
-        ]
-      }
-    ],
-    assessment: "Klinikkohorten mit \xFCber 1.400 Fastenden zeigen sinkenden Blutdruck, Blutzucker, Blutfette und Fettleber-Index bei meist milden Nebenwirkungen \u2013 allerdings ohne Vergleichsgruppe und oft mit 200\u2013250 kcal statt reinem Wasser. Rund zwei Drittel des Gewichtsverlusts sind fettfreie Masse. Diabetes-Remission ist mit Formula-Di\xE4t belegt, f\xFCr Wasserfasten noch offen; Autophagie beim Menschen ist nicht belegt. Eine Studie 2025 fand vor\xFCbergehend mehr Entz\xFCndungszeichen und Blutpl\xE4ttchen-Aktivierung.",
-    caution: "Nicht f\xFCr Kinder, Schwangere und Stillende, bei Untergewicht, Essst\xF6rung, Typ-1-Diabetes, Herzschw\xE4che, Herzinfarkt in den letzten 6 Monaten, schwerer Nieren- oder Lebererkrankung. Insulin, Sulfonylharnstoffe, SGLT2-Hemmer, Blutdrucksenker und Entw\xE4sserungsmittel nur mit \xE4rztlicher Anpassung \u2013 nie eigenm\xE4chtig absetzen. Bei Gicht, Gallensteinen und \xFCber 70 nur mit Begleitung.",
-    tiers: {
-      foundation: [
-        "Vorher \xE4rztlich kl\xE4ren (Gegenanzeigen, Medikamente, Labor)",
-        "3\u20134 l Wasser und unges\xFC\xDFter Tee",
-        "T\xE4glich ein Glas Wasser mit Salz",
-        "Mindestens 10.000 Schritte",
-        "Warnsignale kennen und abbrechen, wenn n\xF6tig",
-        "Vier Tage langsam aufbauen"
-      ],
-      addOn: [
-        "Ein bis zwei Entlastungstage vorher",
-        "Kaffee in der Woche davor reduzieren",
-        "Leichte Kraft\xFCbungen gegen Muskelabbau",
-        "Fastentagebuch: Gewicht, Blutdruck, Puls, Befinden"
-      ],
-      optional: [
-        "Ein kleiner schwarzer Espresso am Tag",
-        "Laborkontrolle w\xE4hrend des Fastens bei Risiko",
-        "Essfenster 16:8 zwischen zwei Fastenkuren"
-      ]
-    },
-    start: [
-      {
-        title: "Vorbereitung \xB7 1\u20132 Wochen davor",
-        items: [
-          { id: "v-arzt", text: "\xC4rztliches Gespr\xE4ch: Vorerkrankungen und Medikamente" },
-          { id: "v-labor", text: "Basislabor und Blutdruck als Vorher-Wert" },
-          { id: "v-kaffee", text: "Kaffee schrittweise reduzieren, Alkohol weglassen" },
-          { id: "v-einkauf", text: "Tee, Salz und Zutaten f\xFCrs Fastenbrechen besorgen" },
-          { id: "v-entlastung", text: "1\u20132 Entlastungstage: leicht und pflanzlich" }
-        ]
-      },
-      {
-        title: "Fasten \xB7 Tag 1\u201314",
-        items: [
-          { id: "f-trinken", text: "Jeden Tag 3\u20134 l getrunken" },
-          { id: "f-salz", text: "Jeden Tag ein Glas Wasser mit Salz" },
-          { id: "f-schritte", text: "Jeden Tag mindestens 10.000 Schritte" },
-          { id: "f-messen", text: "Morgens Gewicht, Blutdruck und Puls notiert" },
-          { id: "f-tag4", text: "Die Umstellung (Tag 1\u20134) geschafft" },
-          { id: "f-tag7", text: "Halbzeit (Tag 7) erreicht" },
-          { id: "f-tag14", text: "Tag 14 erreicht \u2013 oder bewusst fr\xFCher gebrochen" }
-        ]
-      },
-      {
-        title: "Aufbau \xB7 danach",
-        items: [
-          { id: "a-tag1", text: "Aufbautag 1: rund 800 kcal, Apfel und Joghurt" },
-          { id: "a-tag4", text: "Aufbautage 2\u20134 langsam gesteigert" },
-          { id: "a-labor", text: "Labor und Blutdruck nachher verglichen" },
-          { id: "a-alltag", text: "Neue Essgewohnheit festgelegt (Gem\xFCse, Eiwei\xDF, wenig Zucker)" }
-        ]
-      }
-    ],
-    labs: [
-      "Natrium, Kalium, Kreatinin",
-      "Harns\xE4ure",
-      "Leberwerte (GOT, GPT, GGT)",
-      "N\xFCchternglukose und HbA1c",
-      "Triglyzeride und LDL-Cholesterin"
-    ],
-    tracking: "Gewicht, Trinkmenge, Schritte, Blutdruck und Puls wie gewohnt eintragen; Laborwerte vorher und nachher unter Labor. Mehr im Magazin \u201EWasserfasten\u201C (iCoach.Me)."
-  }
-];
-var GENETICS_BASICS = {
-  title: "Gene, Epigenom, Telomere \u2013 kurz erkl\xE4rt",
-  source: "DK Verlag: SIMPLY. Genetik \u2013 Abschnitte Epigenetik und nicht codierende DNA",
-  items: [
-    {
-      label: "Genom",
-      text: "Die DNA-Sequenz \u2013 sie bleibt im Leben weitgehend gleich und ist der \u201EText\u201C deiner Gene."
-    },
-    {
-      label: "Epigenom",
-      text: "Chemische Markierungen an der DNA und an den Histonen, um die sie gewickelt ist. Sie machen Gene lesbar oder verschlie\xDFen sie \u2013 ohne den Text zu \xE4ndern."
-    },
-    {
-      label: "Warum das z\xE4hlt",
-      text: "Die Markierungen reagieren auf Ern\xE4hrung, Bewegung, Schlaf und Stress. Darauf bauen Strunz (\u201EGene als Schalter\u201C) und Sinclair (\u201EKratzer auf der CD\u201C) auf."
-    },
-    {
-      label: "Telomere",
-      text: "Wiederholte DNA-Abschnitte an den Chromosomenenden; sie werden bei Zellteilungen k\xFCrzer und gelten als einer von vielen Alterungsmarkern."
-    }
-  ]
-};
-var COMMON_GROUND = [
-  "T\xE4glich bewegen \u2013 gehen ist das Minimum, Krafttraining geh\xF6rt dazu.",
-  "Ausdauer und Fitness (VO2max) z\xE4hlen zu den st\xE4rksten Hebeln f\xFCr Lebenserwartung.",
-  "Zucker, Wei\xDFmehl, Fertigprodukte und verarbeitetes Fleisch runter.",
-  "Viel Gem\xFCse, Beeren und N\xFCsse; Ballaststoffe f\xFCr den Darm.",
-  "Regelm\xE4\xDFig 7\u20138 Stunden schlafen.",
-  "Nicht rauchen, Alkohol h\xF6chstens wenig \u2013 keiner der Autoren empfiehlt ihn.",
-  "Supplemente zuletzt und gezielt \u2013 erst messen, dann erg\xE4nzen.",
-  "Vorsorgeuntersuchungen nutzen \u2013 auch die Augen ab 40."
-];
-var DISAGREEMENTS = [
-  {
-    topic: "Protein",
-    views: {
-      huberman: "1,6\u20132,2 g/kg",
-      attia: "~2 g/kg",
-      strunz: "1,2\u20132,0 g/kg",
-      sinclair: "eher weniger, wenig tierisch",
-      greger: "0,8 g/kg, pflanzlich",
-      darm: "keine feste Zahl",
-      truebel: "keine feste Zahl; 10\u201320 g nach hartem Training",
-      kompass: "eiwei\xDFreich, ohne feste Zahl",
-      augen: "kein Thema",
-      wasserfasten: "keins w\xE4hrend des Fastens, danach genug"
-    }
-  },
-  {
-    topic: "Kohlenhydrate",
-    views: {
-      huberman: "unverarbeitet, nach Protein",
-      attia: "nach Blutzucker-Reaktion",
-      strunz: "\u201ENo Carb\u201C \u2013 nur Gem\xFCse, Beeren, N\xFCsse",
-      sinclair: "Zucker, Brot, Nudeln runter",
-      greger: "Vollkorn und H\xFClsenfr\xFCchte t\xE4glich",
-      darm: "Vollkorn, resistente St\xE4rke",
-      truebel: "Vollkorn, kaum Hochverarbeitetes",
-      kompass: "Vollkorn, wenig mit hohem glyk\xE4mischen Index",
-      augen: "kein Thema",
-      wasserfasten: "keine im Fasten; danach Gem\xFCse, wenig Zucker"
-    }
-  },
-  {
-    topic: "Essfenster",
-    views: {
-      huberman: "feste Zeiten, kein Fasten n\xF6tig",
-      attia: "m\xF6glich, Protein beachten",
-      strunz: "16\u201318 h fasten, sp\xE4t essen",
-      sinclair: "16:8, 5:2 oder Pseudofasten",
-      greger: "fr\xFCh, unter 10 h",
-      darm: "3 Mahlzeiten ohne Snacks",
-      truebel: "10\u201318 Uhr oder 5:2 testen",
-      kompass: "16:8, z. B. 12\u201320 Uhr",
-      augen: "kein Thema",
-      wasserfasten: "14 Tage nichts, 1\u20132 \xD7 im Jahr"
-    }
-  }
-];
-var DAILY_DOZEN = [
-  {
-    key: "beans",
-    label: "H\xFClsenfr\xFCchte",
-    servings: 3,
-    example: "\xBD Tasse gekocht oder \xBC Tasse Hummus"
-  },
-  { key: "berries", label: "Beeren", servings: 1, example: "\xBD Tasse frisch oder tiefgek\xFChlt" },
-  { key: "fruits", label: "Anderes Obst", servings: 3, example: "1 mittelgro\xDFes St\xFCck" },
-  {
-    key: "cruciferous",
-    label: "Kreuzbl\xFCtler",
-    servings: 1,
-    example: "\xBD Tasse Brokkoli, Kohl, Rosenkohl"
-  },
-  { key: "greens", label: "Blattgem\xFCse", servings: 2, example: "1 Tasse roh oder \xBD Tasse gekocht" },
-  { key: "vegetables", label: "Anderes Gem\xFCse", servings: 2, example: "\xBD Tasse" },
-  { key: "flax", label: "Leinsamen", servings: 1, example: "1 EL gemahlen" },
-  { key: "nuts", label: "N\xFCsse und Samen", servings: 1, example: "\xBC Tasse bzw. 2 EL Nussmus" },
-  { key: "spices", label: "Kr\xE4uter und Gew\xFCrze", servings: 1, example: "\xBC TL Kurkuma" },
-  { key: "grains", label: "Vollkorn", servings: 3, example: "\xBD Tasse gekocht oder 1 Scheibe Brot" },
-  { key: "beverages", label: "Getr\xE4nke", servings: 5, example: "1 Glas Wasser oder Tee" },
-  {
-    key: "exercise",
-    label: "Bewegung",
-    servings: 1,
-    example: "90 min moderat oder 40 min intensiv"
-  }
-];
-var DAILY_DOZEN_SOURCE = "Michael Greger, Gene Stone: Das How Not to Die Kochbuch \u2013 Kapitel \u201EDas T\xE4gliche Dutzend\u201C (Portionsgr\xF6\xDFen nach Greger)";
-var DAILY_DOZEN_TOTAL = DAILY_DOZEN.reduce((s, d) => s + d.servings, 0);
-var PROTOCOLS_SETTING = "ui.protocols";
-var DOZEN_KEEP_DAYS = 14;
-var EXTRA_TILES = ["btm-challenge", "happy-life-50", "matcha-ritual"];
-var emptyProtocolState = () => ({
-  active: null,
-  done: {},
-  dozen: {},
-  challenge: null,
-  happyLife: null,
-  matchaRitual: null,
-  stamps: {}
-});
-var ISO7 = /^\d{4}-\d{2}-\d{2}$/;
-function parseProtocolState(raw) {
-  const out = emptyProtocolState();
-  if (!raw) return out;
-  let v;
-  try {
-    v = JSON.parse(raw);
-  } catch {
-    return out;
-  }
-  if (!v || typeof v !== "object") return out;
-  const o = v;
-  if (typeof o.active === "string" && (PROTOCOLS.some((p) => p.id === o.active) || EXTRA_TILES.includes(o.active)))
-    out.active = o.active;
-  if (o.done && typeof o.done === "object") {
-    for (const p of PROTOCOLS) {
-      const list4 = o.done[p.id];
-      if (!Array.isArray(list4)) continue;
-      const valid2 = new Set(p.start.flatMap((s) => s.items.map((i) => i.id)));
-      const ids2 = [
-        ...new Set(list4.filter((x) => typeof x === "string" && valid2.has(x)))
-      ];
-      if (ids2.length) out.done[p.id] = ids2;
-    }
-  }
-  if (o.dozen && typeof o.dozen === "object") {
-    for (const [day2, counts] of Object.entries(o.dozen)) {
-      if (!ISO7.test(day2) || !counts || typeof counts !== "object") continue;
-      const row2 = {};
-      for (const d of DAILY_DOZEN) {
-        const n3 = counts[d.key];
-        if (typeof n3 === "number" && Number.isInteger(n3) && n3 > 0)
-          row2[d.key] = Math.min(n3, d.servings);
-      }
-      if (Object.keys(row2).length) out.dozen[day2] = row2;
-    }
-  }
-  out.challenge = parseChallengeState(o.challenge);
-  out.happyLife = parseHappyState(o.happyLife);
-  out.matchaRitual = parseMatchaState(o.matchaRitual);
-  if (o.stamps && typeof o.stamps === "object") {
-    for (const [k, t] of Object.entries(o.stamps))
-      if (typeof t === "string" && t && k.length <= 80) out.stamps[k] = t;
-  }
-  return out;
-}
-function pruneDozen(dozen, today, keep = DOZEN_KEEP_DAYS) {
-  const t = Date.parse(`${today}T12:00:00Z`);
-  const out = {};
-  for (const [day2, row2] of Object.entries(dozen)) {
-    const d = Date.parse(`${day2}T12:00:00Z`);
-    if (Number.isFinite(d) && (t - d) / 864e5 < keep && d <= t) out[day2] = row2;
-  }
-  return out;
-}
-function protocolBody(s, today) {
-  return {
-    active: s.active,
-    done: s.done,
-    dozen: pruneDozen(s.dozen, today),
-    ...s.challenge ? { challenge: s.challenge } : {},
-    ...s.happyLife ? { happyLife: s.happyLife } : {},
-    ...s.matchaRitual ? { matchaRitual: s.matchaRitual } : {}
-  };
-}
-function serializeProtocolState(s, today, prev, now = (/* @__PURE__ */ new Date()).toISOString()) {
-  const body = protocolBody(s, today);
-  let stamps = s.stamps ?? {};
-  if (prev) stamps = stampChanges(protocolBody(prev, today), body, now, prev.stamps ?? {});
-  const kept = {};
-  for (const [k, t] of Object.entries(stamps)) {
-    const day2 = k.startsWith("dozen/") ? k.slice(6) : null;
-    if (day2 && !(day2 in body.dozen) && Object.keys(pruneDozen({ [day2]: {} }, today)).length === 0)
-      continue;
-    kept[k] = t;
-  }
-  return JSON.stringify(Object.keys(kept).length ? { ...body, stamps: kept } : body);
-}
-function toggleStartItem(s, protocolId, itemId) {
-  const cur = new Set(s.done[protocolId] ?? []);
-  if (cur.has(itemId)) cur.delete(itemId);
-  else cur.add(itemId);
-  const done = { ...s.done };
-  if (cur.size) done[protocolId] = [...cur];
-  else delete done[protocolId];
-  return { ...s, done };
-}
-function startProgress(p, s) {
-  const total = p.start.reduce((n3, st) => n3 + st.items.length, 0);
-  const set = new Set(s.done[p.id] ?? []);
-  const done = p.start.reduce((n3, st) => n3 + st.items.filter((i) => set.has(i.id)).length, 0);
-  return { done, total };
-}
-function setDozen(s, day2, key, count2) {
-  const def = DAILY_DOZEN.find((d) => d.key === key);
-  if (!def || !ISO7.test(day2)) return s;
-  const n3 = Math.max(0, Math.min(def.servings, Math.round(count2)));
-  const row2 = { ...s.dozen[day2] ?? {} };
-  if (n3) row2[key] = n3;
-  else delete row2[key];
-  const dozen = { ...s.dozen };
-  if (Object.keys(row2).length) dozen[day2] = row2;
-  else delete dozen[day2];
-  return { ...s, dozen };
-}
-function dozenDone(s, day2) {
-  const row2 = s.dozen[day2] ?? {};
-  return DAILY_DOZEN.reduce((n3, d) => n3 + Math.min(d.servings, row2[d.key] ?? 0), 0);
-}
-
 // src/domain/labDoseContext.ts
 var labDoseContext_exports = {};
 __export(labDoseContext_exports, {
@@ -59053,15 +59646,15 @@ function parseRows(json2) {
     return [];
   }
 }
-var numOrNull = (v) => typeof v === "number" && Number.isFinite(v) ? v : null;
+var numOrNull2 = (v) => typeof v === "number" && Number.isFinite(v) ? v : null;
 function sportLabel(sport, detailed) {
   const raw = (detailed || sport || "Training").replace(/_/g, " ").toLowerCase();
   return raw.charAt(0).toUpperCase() + raw.slice(1);
 }
 function stepSeries(json2) {
   return parseRows(json2 ?? null).flatMap((r2) => {
-    const minute = numOrNull(r2[0]);
-    const steps = numOrNull(r2[1]);
+    const minute = numOrNull2(r2[0]);
+    const steps = numOrNull2(r2[1]);
     return minute === null || steps === null || minute < 0 || minute >= 1440 ? [] : [{ minute, steps }];
   });
 }
@@ -67444,10 +68037,10 @@ function parseTrainingProfile(raw) {
   const priorities = (Array.isArray(o.priorities) ? o.priorities : []).flatMap((p) => {
     const x = p ?? {};
     const group = typeof x.group === "string" ? x.group : "";
-    const level = x.level === "high" || x.level === "low" ? x.level : null;
-    if (!groups.has(group) || !level || seen.has(group)) return [];
+    const level2 = x.level === "high" || x.level === "low" ? x.level : null;
+    if (!groups.has(group) || !level2 || seen.has(group)) return [];
     seen.add(group);
-    return [{ group, level }];
+    return [{ group, level: level2 }];
   }).slice(0, L2.listMax);
   const excludedExerciseIds = [
     ...new Set(
@@ -67584,7 +68177,7 @@ function profileFromInput(i) {
       experience: i.experience || null,
       daysPerWeek,
       minutesPerSession,
-      priorities: Object.entries(i.priorities).filter(([, level]) => level === "high" || level === "low").map(([group, level]) => ({ group, level })),
+      priorities: Object.entries(i.priorities).filter(([, level2]) => level2 === "high" || level2 === "low").map(([group, level2]) => ({ group, level: level2 })),
       excludedExerciseIds: i.excludedExerciseIds,
       limitations,
       preExhaustion: i.preExhaustion,
@@ -68512,10 +69105,10 @@ function planHits(m) {
   if (r4) {
     const trained = new Set(c.inp.setLog.filter((s) => !s.isWarmup).map((s) => s.date));
     const weeks = completeWeeks(m.today, A.restDayWeeks);
-    const full = weeks.every(
+    const full2 = weeks.every(
       (w) => Array.from({ length: 7 }, (_, i) => shiftDays(w.start, i)).every((d) => trained.has(d))
     );
-    if (full)
+    if (full2)
       m.out.push(
         hit(
           r4,
@@ -74859,14 +75452,14 @@ function stanceAssessment(seconds2, age, sex) {
     parts2.push(`Mittel deiner Altersgruppe: ${formatNumber(groupMean, 1)} s`);
   }
   const compared = Math.min(seconds2, 45);
-  let level = null;
+  let level2 = null;
   let label = passed10 ? "10 s geschafft" : "unter 10 s";
-  if (!passed10) level = "low";
+  if (!passed10) level2 = "low";
   else if (groupMean !== null) {
-    level = compared >= groupMean ? "good" : "below";
+    level2 = compared >= groupMean ? "good" : "below";
     label = compared >= groupMean ? "\xFCber dem Mittel" : "unter dem Mittel";
   }
-  return { passed10, groupMean, level, label, text: parts2.join(" \xB7 ") };
+  return { passed10, groupMean, level: level2, label, text: parts2.join(" \xB7 ") };
 }
 var SRT_SOURCE = "Brito et al., Eur J Prev Cardiol 2014 (Sterblichkeit); Ara\xFAjo et al., Eur J Prev Cardiol 2020 (Referenzwerte, 6.141 Erwachsene)";
 var SRT_URL = "https://doi.org/10.1177/2047487319847004";
@@ -75070,12 +75663,12 @@ function vo2Reserve(vo2, age) {
   const factor = 1 - VO2_DECLINE_PER_DECADE;
   const raw = vo2 <= VO2_THRESHOLD_HIGH ? age : from + 10 * Math.log(VO2_THRESHOLD_HIGH / vo2) / Math.log(factor);
   const thresholdAge = Math.min(120, Math.round(raw));
-  const level = thresholdAge >= 90 ? "good" : thresholdAge >= 80 ? "tight" : "small";
+  const level2 = thresholdAge >= 90 ? "good" : thresholdAge >= 80 ? "tight" : "small";
   const fill = Math.max(0, Math.min(1, (thresholdAge - age) / Math.max(1, 95 - age)));
   const needNow = age < 80 ? round18(VO2_TARGET_AT_80 / factor ** ((80 - from) / 10)) : null;
-  const levelText = { good: "Reserve gut", tight: "Reserve knapp", small: "Reserve zu klein" }[level];
+  const levelText = { good: "Reserve gut", tight: "Reserve knapp", small: "Reserve zu klein" }[level2];
   const text4 = vo2 <= VO2_THRESHOLD_HIGH ? "Du liegst schon an der Schwelle von 15\u201318 ml/kg/min \u2013 jedes Training z\xE4hlt." : `Schwelle 15\u201318 etwa mit ${thresholdAge >= 120 ? "\xFCber 110" : thresholdAge} \xB7 ${levelText}`;
-  return { thresholdAge, level, fill, needNow, text: text4 };
+  return { thresholdAge, level: level2, fill, needNow, text: text4 };
 }
 var FUNCTION_TEST_INTERVAL_DAYS = 14;
 var DUE_SOON_DAYS = 3;
@@ -79835,12 +80428,12 @@ function shift6(iso5, days3) {
   d.setUTCDate(d.getUTCDate() + days3);
   return d.toISOString().slice(0, 10);
 }
-function togglePlannedCheck(checks, date, key, on, today) {
+function togglePlannedCheck(checks, date, key, on2, today) {
   const keep = shift6(today, -PLANNED_CHECKS_KEEP_DAYS);
   const out = {};
   for (const [d, keys] of Object.entries(checks)) if (d >= keep) out[d] = [...keys];
   const cur = new Set(out[date] ?? []);
-  if (on) cur.add(key);
+  if (on2) cur.add(key);
   else cur.delete(key);
   if (cur.size) out[date] = [...cur];
   else delete out[date];
@@ -80247,40 +80840,6 @@ function startBefore(now, minutes5) {
     now.getHours() * 60 + now.getMinutes() - Math.max(0, Math.round(minutes5))
   );
   return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
-}
-
-// src/domain/mealPick.ts
-var mealPick_exports = {};
-__export(mealPick_exports, {
-  clockShort: () => clockShort,
-  mealPickAria: () => mealPickAria,
-  mealPickClass: () => mealPickClass,
-  mealPickLabel: () => mealPickLabel
-});
-function mealPickClass(used) {
-  if (used === null) return void 0;
-  return used ? "meal-opt--filled" : "meal-opt--free";
-}
-function clockShort(time2) {
-  const m = /^(\d{1,2}):(\d{2})/.exec(time2 ?? "");
-  if (!m) return null;
-  const h = Number(m[1]);
-  const min2 = Number(m[2]);
-  if (h > 23 || min2 > 59) return null;
-  return `${String(h).padStart(2, "0")}:${m[2]}`;
-}
-function mealPickLabel(title, state, options = {}) {
-  if (!state) return title;
-  const time2 = state.used ? clockShort(state.time) : null;
-  const parts2 = [title];
-  if (options.withState !== false) parts2.push(state.used ? "\u2013 belegt" : "\u2013 frei");
-  if (time2) parts2.push(`(${time2})`);
-  return parts2.join(" ");
-}
-function mealPickAria(title, state) {
-  const time2 = state.used ? clockShort(state.time) : null;
-  const inner = [state.used ? "belegt" : "frei", ...time2 ? [time2] : []].join(", ");
-  return `${title} (${inner})`;
 }
 
 // src/domain/neatChart.ts
@@ -81833,10 +82392,10 @@ function alcoholTimeline(intakes, body, betaPerHour = DEFAULT_BETA, step2 = 5) {
     }
   }
   const values = new Array(n3).fill(0);
-  let level = 0;
+  let level2 = 0;
   for (let k = 0; k < n3; k += 1) {
-    level = Math.max(0, level + (rate[k] ?? 0) - (level > 0 ? betaMin : 0));
-    values[k] = level;
+    level2 = Math.max(0, level2 + (rate[k] ?? 0) - (level2 > 0 ? betaMin : 0));
+    values[k] = level2;
   }
   const t = {
     distribution: dist,
@@ -88759,8 +89318,8 @@ function cardsLayout(c, days3) {
     const dayNote = c.o.notes && day2.notes?.trim() ? wrapToWidth(day2.notes.trim(), colW - 2 * CPAD, CS2) : [];
     const headH = CARD_HEAD + (dayNote.length ? dayNote.length * CLH2 + 6 : 0);
     const bodyH = rows3.length ? rows3.reduce((n3, r2) => n3 + r2.h, 0) : 22;
-    const full = headH + bodyH;
-    if (cols[col4] + full > bottom && full <= bottom - top) {
+    const full2 = headH + bodyH;
+    if (cols[col4] + full2 > bottom && full2 <= bottom - top) {
       if (col4 === 0) col4 = 1;
       else {
         newPage();
@@ -89900,6 +90459,7 @@ export {
   appointments_exports as appointments,
   arrange,
   associationItem,
+  bestMoment_exports as bestMoment,
   biomechanik_maschinen_default as biomechanicsData,
   biomechanicsTarget,
   biomechanicsUrl,
@@ -90131,6 +90691,7 @@ export {
   microbiomeSteps_exports as microbiomeSteps,
   mobilityGuide_exports as mobilityGuide,
   mobilityPrograms_exports as mobilityPrograms,
+  motion_exports as motion,
   muscleLevels,
   muscleMap_exports as muscleMapAll,
   muscleMapForRange,
@@ -90203,6 +90764,7 @@ export {
   progressText,
   protocol_exports as protocol,
   protocolMerge_exports as protocolMerge,
+  protocolOverview_exports as protocolOverview,
   protocols_exports as protocols,
   quickEntry_exports as quickEntry,
   quickFill_exports as quickFill,
@@ -90255,7 +90817,9 @@ export {
   sparkline,
   spiro_exports as spiro,
   sports_exports as sports,
+  stackPickLabel,
   stackReminder_exports as stackReminder,
+  stacksTakenOn,
   stageGuide_exports as stageGuide,
   startArranger,
   startCardCollapse,

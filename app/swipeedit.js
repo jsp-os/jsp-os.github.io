@@ -56,7 +56,10 @@ export function initSwipeEdit(run) {
     w.dx = dx;
     const edit = Boolean(w.row.dataset.swipeEdit);
     const del = Boolean(w.row.dataset.swipeDel);
-    const shown = Math.max(del ? -MAX : 0, Math.min(edit ? MAX : 0, dx));
+    // über die Grenze hinaus zäh wie ein Gummiband (Paket B, 1.377.5)
+    const lim = Math.max(del ? -MAX : 0, Math.min(edit ? MAX : 0, dx));
+    const over = dx - lim;
+    const shown = lim + (lim !== 0 ? Math.sign(over) * Math.abs(over) ** 0.6 : 0);
     w.row.style.transform = `translateX(${shown}px)`;
     w.row.classList.toggle("swipe-to-edit", edit && dx > HIT);
     w.row.classList.toggle("swipe-to-del", del && dx < -HIT);

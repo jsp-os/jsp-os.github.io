@@ -599,7 +599,33 @@ const hlPatch = (day, patch) => {
   if (s) void setHappy(HL().updateHappyDay(s, day, patch));
 };
 
+/**
+ * Overview → „Meine Protokolle“ (1.377.5, wie PC 1.0.466): laufende Protokolle mit Fortschritt; Antippen
+ * öffnet das Protokoll. Leer, solange keins läuft.
+ */
+export function runningProtocolsBody() {
+  const list = D.protocolOverview.runningProtocols(readState(), today());
+  if (!list.length) return "";
+  return `<ul class="proto-ov">${list
+    .map(
+      (p) => `<li><button type="button" class="proto-ov__item" data-act="prot-open" data-arg="${esc(p.id)}"><span class="proto-ov__name">${esc(p.name)}${p.paused ? '<span class="proto-ov__paused">angehalten</span>' : ""}</span><span class="proto-ov__progress">${esc(p.progress)}</span>${
+        p.pct !== null ? `<span class="proto-ov__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.pct}" aria-label="${esc(`${p.name}: ${p.progress}`)}"><span style="width:${p.pct}%"></span></span>` : ""
+      }<span class="proto-ov__go" aria-hidden="true">›</span></button></li>`,
+    )
+    .join("")}</ul>`;
+}
+
 export const protocolsActions = {
+  // aus der Overview: Protokoll öffnen
+  "prot-open": (el) => {
+    const id = el.dataset.arg;
+    if (readState().active !== id) void writeState({ ...readState(), active: id });
+    X.S.bodyTab = "protocols";
+    X.S.pageView = D.pageView.viewOfTab("body", "protocols");
+    X.go("body");
+    const anchor = { "btm-challenge": "btm-challenge", "happy-life-50": "happy-life", "matcha-ritual": "matcha-ritual" }[id];
+    setTimeout(() => (anchor ? document.getElementById(anchor) : document.querySelector(".prot-pick"))?.scrollIntoView({ block: "start" }), 80);
+  },
   "btm-start": () => {
     const v = document.querySelector('[data-btm="start"]')?.value || today();
     void setChallenge(C().startChallenge(v > today() ? today() : v));

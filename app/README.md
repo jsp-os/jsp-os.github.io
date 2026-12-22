@@ -4578,6 +4578,12 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.377.5 (23.12.2026, PC 1.0.466): Bewegung und Rückmeldung (Paket B), Meine Protokolle, genommene Stacks
+
+- Paket B (Wahl des Nutzers 22.12. 23:37), Logik in `src/ui/motion.ts` (D.motion): Umschalter (Prime | Charged, Segmente) gleiten mit Feder, Knöpfe geben beim Drücken nach, Speichern pulsiert (Meldung) bzw. schüttelt bei Fehler, Zahlen zählen beim ersten Anzeigen hoch, Ringe füllen sich, Seitenwechsel gleiten herein, „Lädt …“ als schimmernder Platzhalter, Gummiband am Rand (Android; iPhone federt selbst), Wischen federt zurück, Konfetti beim letzten Satz, Bestwert-Satz leuchtet kurz auf (ohne Konfetti), Pausentimer als Ring mit warmem Puls in den letzten 5 Sekunden, leere Zustände mit Fitness-Illustration, Pull to refresh (Logo dehnt sich, lädt neu), kurze Vibration (Android). Einstellung „Animationen: Voll / Reduziert / Aus“ unter Darstellung.
+- Overview „Meine Protokolle“: laufende Protokolle mit Fortschritt, Antippen öffnet sie.
+- Supplements: in „Stack übernehmen“ stehen schon genommene Stacks orange mit „– genommen (Uhrzeit)“.
+
 ## 1.377.4 (22.12.2026, PC 1.0.465): Pausen-Signal, Insights ohne Überlappung, Präparat-Notiz, Blutabnahmen im Wirkstoffspiegel
 
 - Pausen-Signal: heller Doppelton vor dem Klang, etwas lauter (Begrenzer gegen Übersteuern), Pausenleiste blinkt dreimal ohne Antippen. Neue Einstellungskarte „Pausen-Signal“: „Musik beim Signal kurz leiser (Test)“ (Audio-Session „transient“, auf dem iPhone nicht verlässlich) und „Mitteilung am Pausenende“ (mit Erlaubnis). Keine Wiederholung.

@@ -10,6 +10,7 @@ import "./sheets.js";
 import { bodyParityChange } from "./bodyparity.js";
 import { goalsParityChange } from "./goalsparity.js";
 import { initRowSwipe } from "./swiperow.js";
+import { initPullRefresh } from "./pullrefresh.js";
 import { initSwipeEdit } from "./swipeedit.js";
 import * as PR from "./paritydata.js";
 import { parityChangeB as parityChange } from "./parity.js";
@@ -231,6 +232,18 @@ function renderApp() {
   if (draftBar) html += draftBar;
   document.body.classList.toggle("has-nd-bar", Boolean(draftBar));
   app.innerHTML = html;
+  // Seitenwechsel: Inhalt gleitet weich herein – nur beim Wechsel der Ansicht, nicht bei jeder Aktion
+  const viewKey = `${S.view}|${S.trainTab ?? ""}|${S.healthTab ?? ""}|${S.bodyTab ?? ""}|${S.superTab ?? ""}|${S.pageView ?? ""}`;
+  if (viewKey !== renderApp.lastKey) {
+    if (renderApp.lastKey !== undefined) {
+      app.classList.remove("view-enter");
+      void app.offsetWidth;
+      app.classList.add("view-enter");
+      clearTimeout(renderApp.enterT);
+      renderApp.enterT = setTimeout(() => app.classList.remove("view-enter"), 400);
+    }
+    renderApp.lastKey = viewKey;
+  }
   // Kleingedrucktes hinter das Info-Symbol (1.64.0) – sofort, damit nichts aufblitzt
   enhanceInfo(app);
   foldTabs();
@@ -1024,6 +1037,9 @@ async function boot() {
   // Geplante Restdays, deren Tag da ist, als Restday eintragen (1.277.0, wie PC 1.0.341)
   if (S.catalog) await promotePlannedRest().catch(() => false);
   applyPrefs();
+  // Bewegung und Rückmeldung (Paket B, 1.377.5 wie PC 1.0.466): Umschalter gleiten, Zahlen zählen, Gummiband
+  D.motion.installMotion({ content: app });
+  initPullRefresh({ save: () => saveNow() });
   S.view = S.catalog ? (S.active ? "workout" : "home") : "setup";
   render();
   startCardArrange();

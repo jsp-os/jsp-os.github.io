@@ -332,6 +332,15 @@ export const actions = {
     if (!s.isDone) s.doneAt = null;
     else if (!S.active.editOf) s.doneAt = new Date().toISOString();
     if (s.isDone && we.restSeconds) startRest(we.restSeconds);
+    // Bestwert-Moment: Satz leuchtet kurz auf, ohne Konfetti (Paket B, 1.377.5 wie PC 1.0.466)
+    if (s.isDone && !S.active.editOf && D.bestMoment.isNewBest(s, C.bestSessionFor(S.catalog, S.workouts, we.exerciseId, S.active.id)?.sets)) {
+      S.bestFlash = s.id;
+      clearTimeout(S.bestFlashT);
+      S.bestFlashT = setTimeout(() => { S.bestFlash = null; }, 1700);
+      try { navigator.vibrate?.([20, 60, 20]); } catch { /* ohne */ }
+    }
+    // letzter Satz der Einheit: kleines Konfetti (Paket B, 1.377.5 wie PC 1.0.466)
+    if (s.isDone && !S.active.editOf && D.workoutDraft.everySetDone(S.active.exercises)) D.motion.celebrate();
     if (s.isDone && S.sensorEx === we.id) armNextSensor(we);
     // Übung fertig: nächste offene Übung wird die aktuelle (aufgeklappt), diese klappt zu
     if (s.isDone && we.sets.every((x) => x.isDone)) {

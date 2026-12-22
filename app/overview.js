@@ -29,6 +29,7 @@ import * as CF from "./caffeinedata.js";
 import * as GLD from "./glucosedata.js";
 import * as SD from "./superdata.js";
 import { primeCoreHtml } from "./primecore.js";
+import { runningProtocolsBody } from "./protocolsview.js";
 import * as SQ from "./stepequiv.js";
 
 let X = null; // { S, buildDb, rerender, today }
@@ -1318,6 +1319,13 @@ export function overviewCardsHtml(db, catalog, date, today) {
 
 function overviewGridHtml(db, catalog, date, today, data, week, widgets, layout, todayHtml, threeHtml = "") {
   const live = liveCards(data, week, widgets, date === today);
+  // Laufende Protokolle mit Fortschritt (1.377.5, wie PC 1.0.466) – ganz oben, nur wenn eins läuft
+  try {
+    const prot = runningProtocolsBody();
+    if (prot) live.unshift({ id: "protocols", empty: false, node: card("protocols", "Meine Protokolle", "laufend", prot, { area: "body" }) });
+  } catch (e) {
+    console.error(e);
+  }
   // Schritte über den Tag mit Median (1.45.5, wie am PC); nur mit Schrittverlauf der Uhr
   const now = new Date();
   const steps = stepsDayHtml(catalog, date, date === today ? now.getHours() * 60 + now.getMinutes() : 1440);

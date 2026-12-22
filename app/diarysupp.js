@@ -66,6 +66,7 @@ export function viewSuppIntake() {
   const options = SP.timingOptions(slots);
   if (d.timing && !options.some((o) => o.value === d.timing)) options.unshift({ value: d.timing, label: "Bisherige Mahlzeit" });
   const stacks = SP.stackChoices(SP.withPhoneStacks(S.catalog?.pc, S.supp));
+  const taken = D.stacksTakenOn((db.intakesByDate?.get(d.date) ?? []).filter((i) => i.id !== d.id));
   const hits = st.query ? SP.searchSupplements(db, st.query, 25) : [];
   const chosen = new Set(d.items.map((i) => i.supplementId));
   const title = "Einnahme";
@@ -91,7 +92,8 @@ export function viewSuppIntake() {
         stacks.length
           ? `<div class="field"><label for="supp-stack">Stack übernehmen</label>
             <select id="supp-stack" data-diary="supp-stack"><option value="">${d.stackId ? "Stack behalten" : "– kein Stack –"}</option>${stacks
-              .map((s) => `<option value="${esc(s.id)}">${esc(s.name)} (${s.items.length})</option>`)
+              // An diesem Tag schon genommen: Hinweis und Farbe wie bei den Mahlzeiten (1.377.5, wie PC 1.0.466)
+              .map((s) => `<option value="${esc(s.id)}" ${taken.has(s.id) ? 'class="meal-opt--filled"' : ""}>${esc(D.stackPickLabel(`${s.name} (${s.items.length})`, taken, s.id))}</option>`)
               .join("")}</select></div>`
           : ""
       }

@@ -619,11 +619,11 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
             // geschützte Bindestriche: „3-1-1“ bricht nicht um
             PDOM.repSensor?.tempoOfNote(s.notes) ? `Tempo ${PDOM.repSensor.tempoOfNote(s.notes).replace(/-/g, "\u2011")}` : "",
           ];
-    return `<div class="set${cardio ? " cardio" : ""} done set--mini">${idx}<button class="set-sum" data-act="set-open" data-arg="${s.id}" aria-expanded="false" aria-label="Satz aufklappen">${esc(sum.filter(Boolean).join(" · "))}</button>
+    return `<div class="set${cardio ? " cardio" : ""} done set--mini${S.bestFlash === s.id ? " is-best" : ""}">${idx}<button class="set-sum" data-act="set-open" data-arg="${s.id}" aria-expanded="false" aria-label="Satz aufklappen">${esc(sum.filter(Boolean).join(" · "))}</button>
       <button class="check on" data-act="toggle-done" data-we="${we.id}" data-set="${s.id}" aria-label="Satz abhaken" aria-pressed="true">✓</button>
     </div>`;
   }
-  return `<div class="set${cardio ? " cardio" : ""}${cardio && weighted ? " kg" : ""}${s.isDone ? " done" : ""}">${idx}${inputs}
+  return `<div class="set${cardio ? " cardio" : ""}${cardio && weighted ? " kg" : ""}${s.isDone ? " done" : ""}${S.bestFlash === s.id ? " is-best" : ""}">${idx}${inputs}
       <button class="check${s.isDone ? " on" : ""}" data-act="toggle-done" data-we="${we.id}" data-set="${s.id}" aria-label="Satz abhaken" aria-pressed="${s.isDone}">✓</button>
     </div>
     ${sensorOn(s.id) ? sensorPanel(we, s) : ""}${sidePanel(we, s)}
