@@ -6,6 +6,7 @@
 
 import { arrangeCards } from "./layoutedit.js";
 import * as PA from "./parity.js";
+import * as IB from "./insightbars.js";
 import * as CF from "./caffeinedata.js";
 import * as SD from "./superdata.js";
 import { associationsHtml, wearableOf } from "./heart.js";
@@ -55,7 +56,11 @@ function rowsTable(rows, noteKey = "note") {
 function insightList(items) {
   const g = D.groupInsights(items);
   const list = (l, muted = false) => `<ul class="plain-list insight-list ${muted ? "insight-list--muted" : ""}">${l.map((i) => `<li><strong>${esc(i.label)}:</strong> ${esc(i.text)}</li>`).join("")}</ul>`;
-  return `${g.shown.length ? list(g.shown) : `<p class="muted small">Zurzeit keine deutliche Tendenz in deinen Daten.</p>`}
+  // Hinweis einmal am Ende statt hinter jedem Punkt (wie PC 1.0.465)
+  // Korrelationen als Balken nach Stärke, Vergleiche ohne r als Liste (wie PC 1.0.465)
+  const plain = g.shown.filter((i) => i.r === null || i.r === undefined);
+  const shownHtml = `${IB.correlationBarsHtml(`ins-${g.shown.map((i) => i.label).join("|")}`, g.shown)}${plain.length ? list(plain) : ""}`;
+  return `${g.shown.length ? `${shownHtml}<p class="muted small causation-note">Alles Beobachtungen in deinen Daten, kein Nachweis einer Ursache.</p>` : `<p class="muted small">Zurzeit keine deutliche Tendenz in deinen Daten.</p>`}
     ${g.none.length ? `<details class="ov-more"><summary>Kein deutlicher Zusammenhang erkennbar (${g.none.length})</summary>${list(g.none, true)}</details>` : ""}
     ${g.insufficient.length ? `<details class="ov-more"><summary>Noch zu wenige Daten für eine Aussage (${g.insufficient.length})</summary>${list(g.insufficient, true)}</details>` : ""}`;
 }

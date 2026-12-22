@@ -4578,6 +4578,16 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.377.4 (22.12.2026, PC 1.0.465): Pausen-Signal, Insights ohne Überlappung, Präparat-Notiz, Blutabnahmen im Wirkstoffspiegel
+
+- Pausen-Signal: heller Doppelton vor dem Klang, etwas lauter (Begrenzer gegen Übersteuern), Pausenleiste blinkt dreimal ohne Antippen. Neue Einstellungskarte „Pausen-Signal“: „Musik beim Signal kurz leiser (Test)“ (Audio-Session „transient“, auf dem iPhone nicht verlässlich) und „Mitteilung am Pausenende“ (mit Erlaubnis). Keine Wiederholung.
+- Insights: Hinweis „kein Nachweis einer Ursache“ nur noch einmal am Ende eines Bereichs.
+- Blutabnahmen: „Werte eintragen“ entfällt (Bearbeiten reicht), Löschen als Symbol-Knopf in der Knopfzeile.
+- Hormongabe: Notiz zum gespeicherten Präparat (mehrzeilig), wird bei der Auswahl des Präparats immer angezeigt.
+- Wirkstoffspiegel: gestrichelte Markierung je Blutabnahme im Verlauf, mit Legende und Liste.
+- Recovery: Verlaufsgrafiken mit Achsen und Wert beim Antippen; Recovery-Verlauf mit Skala 0/50/100.
+- Grafiken (`insightbars.js`): „Supplemente und Schlaf“ als Unterschied-Skala (Schlaf/HRV umschaltbar, Antippen zeigt Mit/ohne-Balken), Zusammenhänge als Balken nach Stärke, „Gemessene Erholung“ als Zeilen mit Band (Normalbereich, Ø 28 Tage, heute, Δ). Aufbau-Animation einmal je Sitzung.
+
 ## 1.377.3
 
 - Detailkacheln (Lebensmittel, Supplements): lange Bezeichnungen werden nicht mehr mitten im Wort getrennt, der Wert rutscht bei Platzmangel in die nächste Zeile (wie PC 1.0.464).

@@ -74,6 +74,23 @@ test("PC-Gabe ändern und löschen, Präparate", () => {
   assert.equal(Object.keys(l.deleted).length, 0);
 });
 
+test("Präparat-Notiz nur ab Schema 128 (PC 1.0.465)", () => {
+  const input = { id: null, hormone: "hCG", manufacturer: null, batch: "N1", expiryDate: null, vialVolumeMl: 5, concentrationMgMl: null, notes: "  Kühl lagern " };
+  const old = catalog();
+  old.schemaVersion = 127;
+  const l1 = SD.emptySuperLocal();
+  SD.saveProduct(old, l1, input, { uuid, now });
+  const sent1 = SD.superTables(l1).hrt_product[0];
+  assert.equal("notes" in sent1, false, "älterer PC bekommt keine unbekannte Spalte");
+  const neu = catalog();
+  neu.schemaVersion = 128;
+  const l2 = SD.emptySuperLocal();
+  const p = SD.saveProduct(neu, l2, input, { uuid, now });
+  assert.equal(p.notes, "Kühl lagern");
+  assert.equal(SD.superTables(l2).hrt_product[0].notes, "Kühl lagern");
+  assert.equal(SD.productsOf(neu, l2).find((x) => x.id === p.id).notes, "Kühl lagern");
+});
+
 test("Checkliste: Vorlage, abhaken, senden", () => {
   const c = catalog();
   const l = SD.emptySuperLocal();

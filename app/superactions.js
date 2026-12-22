@@ -231,7 +231,7 @@ export const superActions = {
     const S = X.S;
     const f = S.hrtEdit;
     const match = HR().matchingProduct(f.draft, products());
-    const r = HR().productFromDraft(f.draft, match?.id ?? null);
+    const r = HR().productFromDraft(f.draft, match?.id ?? null, match?.notes ?? null);
     if (!r.ok) {
       f.errors = { ...f.errors, ...r.errors };
       X.rerender();

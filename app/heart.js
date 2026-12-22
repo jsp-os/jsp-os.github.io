@@ -9,11 +9,12 @@ import * as D from "./pcdomain.js";
 import * as W from "./wearabledata.js";
 import { buildDb, today } from "./diary.js";
 import { cycleBands } from "./cyclebands.js";
-import { COLOR, esc, trendSvg } from "./pcview.js";
+import { COLOR, esc, infoMark, trendSvg } from "./pcview.js";
 import { icon } from "./nav.js";
 import { heartOn } from "./trainingstats.js";
 import { watchAdoptHtml, watchEditHtml, watchSwipeAttrs } from "./watchparity.js";
 import { spiroTests } from "./spiroview.js";
+import * as IB from "./insightbars.js";
 
 const DAY_MS = 86400000;
 const shift = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
@@ -115,6 +116,9 @@ function contextOf(catalog) {
 // Seit 1.44.0 „±0“ statt „−0“, wenn der gerundete Unterschied null ist
 const signed = (v, d = 0) => (v === null || v === undefined ? "–" : W.signedText(v, d));
 
+const RECOVERY_INFO =
+  "Je Messung: Wert, Lage im Normalbereich laut Polar (Band), dein Durchschnitt der 28 Tage davor (feiner Strich) und der Unterschied dazu (Δ Ø; ▲ günstig, ▼ ungünstig, ohne Pfeil ohne Wertung). Nur Messwerte deiner Uhr – keine Bewertung durch Jumyō Stark Prinzip. Unter 14 eigenen Vergleichstagen rechnet der Unterschied gegen das Polar-Mittel („Polar“). pNN50: Anteil aufeinanderfolgender Herzschläge mit mehr als 50 ms Unterschied.";
+
 /** Gemessene Erholung der letzten Nacht gegen den eigenen Durchschnitt (wie RecoveryTodayCard). */
 export function recoveryTodayHtml(w, day) {
   const rows_ = W.recoveryToday(w, day);
@@ -122,27 +126,20 @@ export function recoveryTodayHtml(w, day) {
   if (rows_.every((r) => r.today === null) && !labels.length) return "";
   // Heute noch ohne Messung der Nacht: nicht „–“ oder 0 zeigen (wie PC 1.0.192)
   const pending = day === today();
-  return `<section class="card"><div class="wo-head"><h3>Gemessene Erholung heute</h3></div>
-    <ul class="list">${rows_
-      .map((r) => {
-        // 1.358.0 (wie PC 1.0.421): Normalbereich laut Polar; unter 14 eigenen Tagen Unterschied gegen das Polar-Mittel
-        const ref = r.againstPolar ? r.polar?.mean : r.baseline;
-        const diff =
-          r.today === null
-            ? ""
-            : r.difference === null
-            ? r.baselineCount < 5
-              ? `Vergleich ab 5 Tagen (bisher ${r.baselineCount})`
-              : ""
-            : `${signed(r.difference, r.digits)} ${r.unit}${r.againstPolar ? " ggü. Polar" : ""}${ref ? ` (${signed((r.difference / ref) * 100)} %)` : ""}`;
-        const polar = r.polar
-          ? ` · Polar-Normalbereich ${r.polar.low !== null && r.polar.high !== null ? `${num(Math.min(r.polar.low, r.polar.high), r.digits)}–${num(Math.max(r.polar.low, r.polar.high), r.digits)}` : `Ø ${num(r.polar.mean, r.digits)}`} ${r.unit}`
-          : "";
-        return `<li class="meal-item"><span>${esc(r.label)}<br><span class="muted small">Ø 28 Tage davor: ${r.baseline !== null ? `${num(r.baseline, r.digits)} ${r.unit}` : "–"}${polar}${diff ? ` · ${diff}` : ""}</span></span><strong>${r.today !== null ? `${num(r.today, r.digits)} ${r.unit}` : pending ? '<span class="muted small">noch nicht synchronisiert</span>' : "–"}</strong></li>`;
-      })
-      .join("")}</ul>
-    ${labels.length ? `<p class="muted small">${labels.map((l) => `${esc(l.label)}: <strong>${esc(l.value)}</strong>`).join(" · ")}</p>` : ""}
-    ${note("Nur Messwerte deiner Uhr und der Vergleich mit deinem eigenen Durchschnitt – keine Bewertung durch Jumyō Stark Prinzip. Einstufungen in Worten und der Normalbereich stammen von Polar; solange es weniger als 14 eigene Vergleichstage gibt, rechnet der Unterschied gegen das Polar-Mittel („ggü. Polar“). pNN50: Anteil aufeinanderfolgender Herzschläge mit mehr als 50 ms Unterschied – wie RMSSD ein Maß für die Erholung.")}
+  // 1.377.4 (wie PC 1.0.465): eine Zeile je Messung mit Band (Normalbereich Polar, Ø 28 Tage, heute)
+  const anyPolar = rows_.some((r) => r.polar);
+  const range = (r) =>
+    r.polar
+      ? r.polar.low !== null && r.polar.high !== null
+        ? `${num(Math.min(r.polar.low, r.polar.high), r.digits)}–${num(Math.max(r.polar.low, r.polar.high), r.digits)} ${r.unit}`
+        : `Ø ${num(r.polar.mean, r.digits)} ${r.unit}`
+      : "–";
+  const withValue = rows_.filter((r) => r.today !== null);
+  const missing = rows_.filter((r) => r.today === null);
+  return `<section class="card recovery-today"><div class="wo-head"><h3>Gemessene Erholung heute ${infoMark(RECOVERY_INFO)}</h3></div>
+    ${IB.recoveryBandsHtml(withValue, { anyPolar, fmt: num, signed, range })}
+    ${missing.length ? `<p class="muted small rband__missing">${pending ? "Noch nicht synchronisiert" : "Ohne Wert"}: ${missing.map((r) => esc(r.label)).join(", ")}</p>` : ""}
+    ${labels.length ? `<div class="rband__pills">${labels.map((l) => `<span class="pill">${esc(l.label)}: <strong>${esc(l.value)}</strong></span>`).join("")}</div>` : ""}
   </section>`;
 }
 
@@ -359,7 +356,7 @@ export function associationsHtml(w) {
       !findings.length
         ? `<p class="muted small">Noch zu wenige gemeinsame Tage (mindestens 10 Tage mit eigener Angabe und gemessener Nacht danach).</p>`
         : clear.length
-          ? `<ul class="list">${clear.slice(0, 6).map((f) => `<li class="muted small">${esc(f.association.text)}</li>`).join("")}</ul>`
+          ? `${IB.correlationBarsHtml("watch-assoc", clear.slice(0, 6).map((f) => ({ label: `${f.source} → ${f.target}`, text: f.association.text, kind: "shown", r: f.association.r })), "Zusammenhänge Tag und folgende Nacht nach Stärke")}<p class="muted small causation-note">Alles Beobachtungen in deinen Daten, kein Nachweis einer Ursache.</p>`
           : `<p class="muted small">Bisher kein deutlicher Zusammenhang erkennbar (${findings.length} Vergleiche geprüft).</p>`
     }
     ${

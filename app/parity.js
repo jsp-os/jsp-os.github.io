@@ -6,6 +6,7 @@
 // Rechnung immer aus pcdomain.js; hier nur Anzeige und Aktionen.
 
 import { srowHtml } from "./rowicons.js";
+import * as IB from "./insightbars.js";
 import * as D from "./pcdomain.js";
 import * as H from "./healthdata.js";
 import * as SD from "./superdata.js";
@@ -234,6 +235,10 @@ export const parityActions = {
     S.doseCtxPick = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id].slice(-MAX_ANALYTES);
     X.rerender();
   },
+  "ss-metric": (el) => {
+    X.S.ssMetric = el.dataset.arg;
+    X.rerender();
+  },
   "tl-range": (el) => {
     X.S.tlRange = el.dataset.arg;
     X.rerender();
@@ -272,7 +277,11 @@ const note = (t) => `<p class="muted small">${t}</p>`;
 function insightItems(items) {
   const g = D.groupInsights(items);
   const list = (l, muted = false) => `<ul class="plain-list insight-list ${muted ? "insight-list--muted" : ""}">${l.map((i) => `<li><strong>${esc(i.label)}:</strong> ${esc(i.text)}</li>`).join("")}</ul>`;
-  return `${g.shown.length ? list(g.shown) : `<p class="muted small">Zurzeit keine deutliche Tendenz in deinen Daten.</p>`}
+  // Hinweis einmal am Ende statt hinter jedem Punkt (wie PC 1.0.465)
+  // Korrelationen als Balken nach Stärke, Vergleiche ohne r als Liste (wie PC 1.0.465)
+  const plain = g.shown.filter((i) => i.r === null || i.r === undefined);
+  const shownHtml = `${IB.correlationBarsHtml(`ins-${g.shown.map((i) => i.label).join("|")}`, g.shown)}${plain.length ? list(plain) : ""}`;
+  return `${g.shown.length ? `${shownHtml}<p class="muted small causation-note">Alles Beobachtungen in deinen Daten, kein Nachweis einer Ursache.</p>` : `<p class="muted small">Zurzeit keine deutliche Tendenz in deinen Daten.</p>`}
     ${g.none.length ? `<details class="ov-more"><summary>Kein deutlicher Zusammenhang erkennbar (${g.none.length})</summary>${list(g.none, true)}</details>` : ""}
     ${g.insufficient.length ? `<details class="ov-more"><summary>Noch zu wenige Daten für eine Aussage (${g.insufficient.length})</summary>${list(g.insufficient, true)}</details>` : ""}`;
 }
@@ -328,11 +337,33 @@ export function supplementSleepCard(card, db, data) {
     days.set(d, { date: d, count: names.length, names: [...new Set(names)] });
   }
   const rows = SS.supplementSleep([...days.values()], data.sleep, data.measurements);
+  // Unterschied-Skala, Schlaf oder HRV umschaltbar, Antippen zeigt Mit/ohne (wie PC 1.0.465)
+  const hasHrv = rows.some((r) => r.hrvWith !== null && r.hrvWithout !== null);
+  const metric = X.S.ssMetric === "hrv" && hasHrv ? "hrv" : "sleep";
+  const bars = D.insightBars.supplementBars(rows, metric);
+  const hm = (m) => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, "0")} h`;
+  const fmt = (v) => (metric === "sleep" ? hm(v) : `${F(v)} ms`);
+  const unit = metric === "sleep" ? "min" : "ms";
+  const toggle = hasHrv
+    ? `<div class="segmented" role="radiogroup" aria-label="Vergleich">${[["sleep", "Schlaf"], ["hrv", "HRV"]].map(([v, l]) => `<button type="button" role="radio" aria-checked="${v === metric}" class="${v === metric ? "is-active" : ""}" data-act="ss-metric" data-arg="${v}">${l}</button>`).join("")}</div>`
+    : "";
   const body = `${
-    rows.length
-      ? `<ul class="plain-list insight-list">${rows.map((r) => `<li>${esc(r.text)}</li>`).join("")}</ul>`
+    bars.length
+      ? `${toggle}${IB.diffBarsHtml(
+          `ss-${metric}`,
+          bars.map((b) => ({
+            ...b,
+            valueText: `${D.formatSigned(b.value, 0)} ${unit}`,
+            hint: b.few ? "wenig Nächte" : "",
+            detail: `${IB.pairBarsHtml([
+              { label: `mit (${b.withNights})`, pct: b.withPct, text: fmt(b.withValue) },
+              { label: `ohne (${b.withoutNights})`, pct: b.withoutPct, text: fmt(b.withoutValue), muted: true },
+            ])}<p class="muted small dbar__text">${esc(b.text)}</p>`,
+          })),
+          { aria: `Unterschied ${metric === "sleep" ? "Netto-Schlaf" : "HRV"} mit gegenüber ohne Supplement`, left: metric === "sleep" ? "weniger Schlaf" : "niedrigere HRV", right: metric === "sleep" ? "mehr Schlaf" : "höhere HRV" },
+        )}`
       : `<p class="muted">Noch zu wenige Daten: je Supplement mindestens ${SS.MIN_NIGHTS} Nächte nach Tagen mit und ${SS.MIN_NIGHTS} nach Tagen ohne Einnahme.</p>`
-  }${note("Verglichen werden nur Tage mit erfassten Supplementen und erfasster Nacht danach. Das ist ein Vergleich deiner Einträge – keine Ursache und keine Empfehlung.")}`;
+  }${note("Je Supplement der Unterschied der Nächte nach Tagen mit gegenüber ohne Einnahme, nach Größe sortiert; Antippen zeigt beide Mittelwerte und die Zahl der Nächte. Verglichen werden nur Tage mit erfassten Supplementen und erfasster Nacht danach – ein Vergleich deiner Einträge, keine Ursache und keine Empfehlung.")}`;
   return card("supplement-sleep", "Supplemente und Schlaf", "12 Wochen", body, { area: "sleep" });
 }
 

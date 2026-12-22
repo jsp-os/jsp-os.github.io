@@ -324,7 +324,7 @@ function drawDetails(draw, byId) {
       ${draw.fasting === null ? "" : `<span class="tag">${draw.fasting ? "nüchtern" : "nicht nüchtern"}</span>`}</div>
     ${draw.notes ? `<p class="muted small">${esc(draw.notes)}</p>` : ""}
     ${draw.sentDate || draw.resultDate ? `<p class="muted small">${esc([draw.sentDate ? `Versand ans Labor ${D.formatDate(draw.sentDate)}` : "", draw.resultDate ? `Befund erhalten ${D.formatDate(draw.resultDate)}` : ""].filter(Boolean).join(" · "))}</p>` : ""}
-    ${!draw.results.length ? `<div class="lab-pending"><p>Noch keine Werte eingetragen${draw.expected?.length ? ` – erwartet: ${esc(draw.expected.map((id) => byId.get(id)?.name).filter(Boolean).join(", "))}` : ""}.</p><button class="btn" data-act="lab-edit" data-arg="${esc(draw.id)}">Werte eintragen</button></div>` : ""}
+    ${!draw.results.length ? `<div class="lab-pending"><p>Noch keine Werte eingetragen${draw.expected?.length ? ` – erwartet: ${esc(draw.expected.map((id) => byId.get(id)?.name).filter(Boolean).join(", "))}` : ""}.</p></div>` : ""}
     ${groups
       .map(
         (g) => `<h4 class="lab-group__title">${esc(L().LAB_CATEGORY_LABELS[g.c])}</h4>
@@ -343,7 +343,7 @@ function drawDetails(draw, byId) {
         .join("")}</ul>`,
       )
       .join("")}
-    <div class="row-actions">
+    <div class="row-actions lab-draw__actions">
       <button class="btn" data-act="lab-edit" data-arg="${esc(draw.id)}">Bearbeiten</button>
       <button class="btn danger" data-act="lab-delete" data-arg="${esc(draw.id)}">Löschen</button>
     </div>

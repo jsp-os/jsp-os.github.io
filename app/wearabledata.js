@@ -445,7 +445,7 @@ function describeAssociation(pairs, wording) {
   return {
     n,
     r,
-    text: `${wording.x} ging in deinen Daten tendenziell mit ${direction} einher (${rText}). Das ist eine Beobachtung, kein Nachweis einer Ursache.`
+    text: `${wording.x} ging in deinen Daten tendenziell mit ${direction} einher (${rText}).`
   };
 }
 

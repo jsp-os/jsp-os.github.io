@@ -827,11 +827,11 @@ function comparisonCard(data, scale, days) {
       <li><strong>Schlafdauer und ${esc(s.label)}:</strong> ${esc(assoc.text)}</li>
       <li><strong>Training und ${esc(s.label)} am Folgetag:</strong> ${esc(
         after.withCount >= 3 && after.withoutCount >= 3 && after.withMean !== null && after.withoutMean !== null
-          ? `An Tagen nach einem Training lag „${s.label}“ im Mittel bei ${F(after.withMean, 1)}, an anderen Tagen bei ${F(after.withoutMean, 1)} (${after.withCount} bzw. ${after.withoutCount} Tage). Das ist eine Beobachtung, kein Nachweis einer Ursache.`
+          ? `An Tagen nach einem Training lag „${s.label}“ im Mittel bei ${F(after.withMean, 1)}, an anderen Tagen bei ${F(after.withoutMean, 1)} (${after.withCount} bzw. ${after.withoutCount} Tage).`
           : `Für einen Vergleich „nach Trainingstagen / an anderen Tagen“ werden je mindestens 3 Tage mit Angabe „${s.label}“ benötigt (vorhanden: ${after.withCount} bzw. ${after.withoutCount}).`,
       )}</li>
     </ul>
-    ${note(`Trainingsbelastung = Dauer in Minuten × deine Anstrengung (1–10) je abgeschlossener Einheit.${incomplete > 0 ? ` ${incomplete} ${incomplete === 1 ? "Einheit ist" : "Einheiten sind"} ohne Dauer oder Anstrengung erfasst und nicht enthalten.` : ""} Tage ohne Eintrag bleiben leer.`)}`,
+    ${note(`Trainingsbelastung = Dauer in Minuten × deine Anstrengung (1–10) je abgeschlossener Einheit.${incomplete > 0 ? ` ${incomplete} ${incomplete === 1 ? "Einheit ist" : "Einheiten sind"} ohne Dauer oder Anstrengung erfasst und nicht enthalten.` : ""} Tage ohne Eintrag bleiben leer. Alles Beobachtungen in deinen Daten, kein Nachweis einer Ursache.`)}`,
     "recovery",
   );
 }

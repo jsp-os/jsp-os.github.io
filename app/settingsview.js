@@ -424,6 +424,26 @@ function appearanceCard() {
   </section>`;
 }
 
+/** Pausen-Signal (1.377.4): Musik kurz absenken (Test) und Mitteilung am Pausenende – je Gerät */
+function restSignalCard() {
+  const p = X.S.prefs;
+  const perm = typeof Notification === "undefined" ? "unsupported" : Notification.permission;
+  const notifyNote =
+    perm === "unsupported"
+      ? "Auf diesem Gerät nicht verfügbar (iPhone: App zum Home-Bildschirm hinzufügen)."
+      : perm === "denied"
+        ? "Mitteilungen sind für die App blockiert – in den Geräte-Einstellungen erlauben."
+        : "Mit Systemton, solange die App geöffnet ist.";
+  return `<section class="card" id="set-restsignal">
+    <h3>Pausen-Signal</h3>
+    <p class="muted small card-info">Am Ende einer Satzpause oder eines Seitenwechsels kommt ein heller Doppelton, dann der Klang, etwas lauter als bisher; die Pausenleiste blinkt dreimal. „Musik kurz leiser“ bittet das System, laufende Musik während des Signals abzusenken – auf dem iPhone nicht verlässlich, bitte ausprobieren.</p>
+    <div class="srows">
+    ${srowHtml({ icon: "bell", label: "Musik beim Signal kurz leiser (Test)", control: segmented("pref-restduck", [["off", "Aus"], ["on", "Ein"]], p.restDuck ? "on" : "off") })}
+    ${srowHtml({ icon: "bell", label: "Mitteilung am Pausenende", note: notifyNote, control: segmented("pref-restnotify", [["off", "Aus"], ["on", "Ein"]], p.restNotify ? "on" : "off") })}
+    </div>
+  </section>`;
+}
+
 function dayStartCard(db) {
   const v = PS.validDayStart(setting(db, "ui.day_start")) ?? "00:00";
   const err = X.S.dayStartError;
@@ -753,7 +773,7 @@ export function viewSettings() {
     ich: [db ? profileCard(db) : "", X.accountsCard(), db ? trainingProfileCard(db) : ""],
     ziele: [goalsCard, db ? weekGoalsCard(db) : "", db ? mainGoalsCard(db) : ""],
     erfassen: [db ? methodsCard(db) : "", db ? mealsCard(db) : "", quickCard(), db ? quickFillCard(db) : "", db ? remindersCard(db) : ""],
-    app: [appearanceCard(), db ? dayStartCard(db) : "", sensorikSettingsCard(), db ? cardioSettingsCard(db) : "", db ? heartDisciplineCard(db) : "", db ? transferCard(db) : "", db ? layoutsCard(db) : ""],
+    app: [appearanceCard(), db ? dayStartCard(db) : "", sensorikSettingsCard(), restSignalCard(), db ? cardioSettingsCard(db) : "", db ? heartDisciplineCard(db) : "", db ? transferCard(db) : "", db ? layoutsCard(db) : ""],
     weiteres: [db ? secretCard(db) : "", visionSettingsCard(), faqCardHtml(), helpCard],
   };
   // Suche bleibt nach dem Neuzeichnen aktiv
@@ -993,6 +1013,24 @@ export const settingsActions = {
   },
   "pref-ovmode": async (el) => {
     X.S.prefs.overviewMode = el.dataset.arg === "full" ? "full" : "reduced";
+    await savePrefs();
+    X.rerender();
+  },
+  "pref-restduck": async (el) => {
+    X.S.prefs.restDuck = el.dataset.arg === "on";
+    await savePrefs();
+    X.rerender();
+  },
+  "pref-restnotify": async (el) => {
+    const on = el.dataset.arg === "on";
+    if (on && typeof Notification !== "undefined" && Notification.permission === "default") {
+      try {
+        await Notification.requestPermission();
+      } catch {
+        /* ohne Erlaubnis */
+      }
+    }
+    X.S.prefs.restNotify = on && typeof Notification !== "undefined" && Notification.permission === "granted";
     await savePrefs();
     X.rerender();
   },

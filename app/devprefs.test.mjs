@@ -95,3 +95,10 @@ test("Wasser-Erinnerung alle 2 Stunden bis das Trinkziel erreicht ist (1.269.0, 
   assert.equal(DP.remindersDue(prefs, "2026-12-09", "12:01", { ...base, waterMl: 800, waterTargetMl: 3000 }, false).fresh.length, 1);
   assert.equal(DP.remindersDue(prefs, "2026-12-09", "12:01", { ...base, waterMl: 3000, waterTargetMl: 3000 }, false).fresh.length, 0);
 });
+
+test("Pausen-Signal-Schalter bleiben beim Normalisieren erhalten (1.377.4)", () => {
+  const p = DP.normPrefs({ restDuck: true, restNotify: false });
+  assert.equal(p.restDuck, true);
+  assert.equal(p.restNotify, false);
+  assert.equal(DP.normPrefs({}).restDuck, undefined);
+});

@@ -16802,6 +16802,7 @@ function dataCheck(input) {
 // src/domain/insights.ts
 var insights_exports = {};
 __export(insights_exports, {
+  CAUSATION_NOTE: () => CAUSATION_NOTE,
   MIN_ABS_R: () => MIN_ABS_R,
   MIN_PAIRS: () => MIN_PAIRS,
   MIN_WEEK_VALUES: () => MIN_WEEK_VALUES,
@@ -16818,6 +16819,7 @@ __export(insights_exports, {
   trainingLoadByDay: () => trainingLoadByDay,
   weeklySummary: () => weeklySummary
 });
+var CAUSATION_NOTE = "Alles Beobachtungen in deinen Daten, kein Nachweis einer Ursache.";
 var MIN_WEEK_VALUES = 3;
 var MIN_PAIRS = 10;
 var MIN_ABS_R = 0.3;
@@ -16916,7 +16918,11 @@ function describeAssociation(pairs, wording) {
     pairs.map((p) => p.y)
   );
   if (r2 === null) {
-    return { n: n3, r: r2, text: `Die Werte schwanken zu wenig f\xFCr eine Aussage (${n3} Tage).` };
+    return {
+      n: n3,
+      r: r2,
+      text: `Die Werte schwanken zu wenig f\xFCr eine Aussage (${n3} Tage).`
+    };
   }
   const rText = `r = ${formatNumber(r2, 2)}, ${n3} Tage${associationPeriod(pairs)}`;
   if (Math.abs(r2) < MIN_ABS_R) {
@@ -16930,7 +16936,7 @@ function describeAssociation(pairs, wording) {
   return {
     n: n3,
     r: r2,
-    text: `${wording.x} ging in deinen Daten tendenziell mit ${direction} einher (${rText}). Das ist eine Beobachtung, kein Nachweis einer Ursache.`
+    text: `${wording.x} ging in deinen Daten tendenziell mit ${direction} einher (${rText}).`
   };
 }
 function afterTrainingComparison(loads, values) {
@@ -17003,7 +17009,11 @@ function weeklySummary(data, weekFrom) {
     formatDiff: signedPoints,
     basis: (n3) => `${n3} ${n3 === 1 ? "Angabe" : "Angaben"}`
   });
-  sections2.push({ area: "sleep", title: "Schlaf", values: [nights.item, quality.item] });
+  sections2.push({
+    area: "sleep",
+    title: "Schlaf",
+    values: [nights.item, quality.item]
+  });
   if (nights.count === 0) gaps.push("Schlaf: in dieser Woche keine Nacht erfasst.");
   if (nights.diff !== null && Math.abs(nights.diff) >= 20) {
     observations.push(
@@ -17169,7 +17179,10 @@ function weeklySummary(data, weekFrom) {
     }
   );
   const intakeByDate = new Map(kcalDays.map((d) => [d.date, d.energyKcal]));
-  const balancePoints = energyPoints.filter((e) => intakeByDate.has(e.date)).map((e) => ({ date: e.date, value: (intakeByDate.get(e.date) ?? 0) - e.totalKcal }));
+  const balancePoints = energyPoints.filter((e) => intakeByDate.has(e.date)).map((e) => ({
+    date: e.date,
+    value: (intakeByDate.get(e.date) ?? 0) - e.totalKcal
+  }));
   const balance2 = weekValue("Bilanz (Aufnahme \u2212 Verbrauch, Mittel)", balancePoints, week, prev, {
     format: (v) => `${formatSigned(v, 0)} kcal`,
     formatDiff: (d) => `${formatSigned(d, 0)} kcal`,
@@ -17960,13 +17973,102 @@ function associationKind(a2) {
   return Math.abs(a2.r) < MIN_ABS_R ? "none" : "shown";
 }
 function associationItem(label, a2) {
-  return { label, text: a2.text, kind: associationKind(a2) };
+  return { label, text: a2.text, kind: associationKind(a2), r: a2.r };
 }
 function groupInsights(items) {
   return {
     shown: items.filter((i) => i.kind === "shown"),
     none: items.filter((i) => i.kind === "none"),
     insufficient: items.filter((i) => i.kind === "insufficient")
+  };
+}
+
+// src/domain/insightBars.ts
+var insightBars_exports = {};
+__export(insightBars_exports, {
+  FEW_NIGHTS: () => FEW_NIGHTS,
+  barPct: () => barPct,
+  byStrength: () => byStrength,
+  correlationBars: () => correlationBars,
+  recoveryBand: () => recoveryBand,
+  supplementBars: () => supplementBars
+});
+function byStrength(rows3) {
+  return [...rows3].sort(
+    (a2, b) => Math.abs(b.value) - Math.abs(a2.value) || a2.label.localeCompare(b.label)
+  );
+}
+function barPct(value3, maxAbs) {
+  if (!(maxAbs > 0) || !Number.isFinite(value3)) return 0;
+  return Math.min(100, Math.round(Math.abs(value3) / maxAbs * 1e3) / 10);
+}
+function correlationBars(items) {
+  const withR = items.flatMap(
+    (i) => i.r === null || i.r === void 0 ? [] : [{ ...i, value: i.r }]
+  );
+  const maxAbs = Math.max(0.5, ...withR.map((i) => Math.abs(i.value)));
+  return byStrength(withR).map((i) => ({
+    key: i.label,
+    label: i.label,
+    value: i.value,
+    text: i.text,
+    tone: "neutral",
+    pct: barPct(i.value, maxAbs)
+  }));
+}
+var FEW_NIGHTS = 10;
+function supplementBars(rows3, metric) {
+  const list4 = rows3.flatMap((r2) => {
+    const w = metric === "sleep" ? r2.sleepWith : r2.hrvWith;
+    const wo = metric === "sleep" ? r2.sleepWithout : r2.hrvWithout;
+    if (w === null || wo === null) return [];
+    return [{ r: r2, w, wo, value: w - wo, label: r2.name }];
+  });
+  const maxAbs = Math.max(0, ...list4.map((x) => Math.abs(x.value)));
+  return byStrength(list4).map(({ r: r2, w, wo, value: value3 }) => {
+    const top = Math.max(w, wo);
+    return {
+      key: r2.name,
+      label: r2.name,
+      value: value3,
+      tone: Math.abs(value3) < 1 ? "neutral" : value3 > 0 ? "better" : "worse",
+      pct: barPct(value3, maxAbs),
+      withValue: w,
+      withoutValue: wo,
+      withNights: r2.withNights,
+      withoutNights: r2.withoutNights,
+      withPct: top > 0 ? Math.round(w / top * 1e3) / 10 : 0,
+      withoutPct: top > 0 ? Math.round(wo / top * 1e3) / 10 : 0,
+      few: r2.withNights < FEW_NIGHTS || r2.withoutNights < FEW_NIGHTS,
+      text: r2.text
+    };
+  });
+}
+function recoveryBand(row2) {
+  if (row2.today === null) return null;
+  const p = row2.polar ?? null;
+  const refs = [row2.baseline, p?.low ?? null, p?.high ?? null, p?.mean ?? null].filter(
+    (v) => v !== null && Number.isFinite(v)
+  );
+  if (refs.length === 0) return null;
+  const all = [row2.today, ...refs];
+  let lo = Math.min(...all);
+  let hi = Math.max(...all);
+  const span3 = hi - lo;
+  const pad15 = span3 > 0 ? span3 * 0.15 : Math.max(Math.abs(hi) * 0.05, 1);
+  lo -= pad15;
+  hi += pad15;
+  const at = (v) => Math.round((v - lo) / (hi - lo) * 1e3) / 10;
+  const hasBand = p !== null && p.low !== null && p.high !== null;
+  const step2 = 10 ** -row2.digits;
+  const d = row2.difference;
+  const tone = d === null ? null : row2.higherIs === "neutral" || Math.abs(d) < step2 / 2 ? "neutral" : d > 0 === (row2.higherIs === "better") ? "better" : "worse";
+  return {
+    marker: at(row2.today),
+    baseline: row2.baseline !== null ? at(row2.baseline) : null,
+    bandFrom: hasBand ? at(Math.min(p.low, p.high)) : null,
+    bandTo: hasBand ? at(Math.max(p.low, p.high)) : null,
+    tone
   };
 }
 
@@ -19282,6 +19384,73 @@ var OVERVIEW_TARGETS = {
 };
 function overviewCardTarget(id6) {
   return Object.prototype.hasOwnProperty.call(OVERVIEW_TARGETS, id6) ? OVERVIEW_TARGETS[id6] : null;
+}
+
+// src/domain/chartScale.ts
+var chartScale_exports = {};
+__export(chartScale_exports, {
+  axisWidth: () => axisWidth,
+  nearestIndex: () => nearestIndex,
+  niceScale: () => niceScale,
+  valueDigits: () => valueDigits
+});
+var STEPS = [1, 2, 2.5, 5, 10];
+function stepDigits(step2) {
+  let digits = 0;
+  while (digits < 4 && Math.abs(step2 * 10 ** digits - Math.round(step2 * 10 ** digits)) > 1e-9) {
+    digits += 1;
+  }
+  return digits;
+}
+function valueDigits(values, cap = 3) {
+  let digits = 0;
+  for (const v of values) {
+    if (!Number.isFinite(v)) continue;
+    while (digits < cap && Math.abs(v * 10 ** digits - Math.round(v * 10 ** digits)) > 1e-6) {
+      digits += 1;
+    }
+  }
+  return digits;
+}
+function axisWidth(labels2, fontSize = 12, min2 = 36) {
+  const longest = Math.max(0, ...labels2.map((l) => l.length));
+  return Math.max(min2, Math.ceil(longest * fontSize * 0.62) + 10);
+}
+function niceScale(lo, hi, count2 = 4, maxDigits) {
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) return null;
+  if (lo > hi) [lo, hi] = [hi, lo];
+  if (lo === hi) {
+    const pad15 = lo === 0 ? 1 : Math.abs(lo) * 0.05;
+    lo -= pad15;
+    hi += pad15;
+  }
+  const raw = (hi - lo) / Math.max(1, count2);
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const fits = (s) => maxDigits === void 0 || stepDigits(s * mag) <= maxDigits;
+  const step2 = (STEPS.find((s) => s * mag >= raw && fits(s)) ?? 10) * mag;
+  const min2 = Math.floor(lo / step2 + 1e-9) * step2;
+  const max = Math.ceil(hi / step2 - 1e-9) * step2;
+  const ticks = [];
+  for (let v = min2; v <= max + step2 / 2; v += step2) ticks.push(Number(v.toFixed(10)));
+  return {
+    min: ticks[0],
+    max: ticks[ticks.length - 1],
+    step: step2,
+    ticks,
+    digits: stepDigits(step2)
+  };
+}
+function nearestIndex(xs, x) {
+  let best = -1;
+  let dist = Infinity;
+  xs.forEach((v, i) => {
+    const d = Math.abs(v - x);
+    if (d < dist) {
+      dist = d;
+      best = i;
+    }
+  });
+  return best;
 }
 
 // src/domain/sleepVisual.ts
@@ -21812,6 +21981,7 @@ __export(lab_exports, {
   calibrateLevel: () => calibrateLevel,
   commonRange: () => commonRange,
   draftToInput: () => draftToInput2,
+  drawMarkers: () => drawMarkers,
   drawToDraft: () => drawToDraft,
   emptyDrawDraft: () => emptyDrawDraft,
   emptyResultDraft: () => emptyResultDraft,
@@ -22302,7 +22472,12 @@ var FLAG_LABELS = {
   normal: "im Referenzbereich",
   none: "ohne Referenzbereich"
 };
-var FLAG_MARKS = { low: "\u2193", high: "\u2191", normal: "", none: "" };
+var FLAG_MARKS = {
+  low: "\u2193",
+  high: "\u2191",
+  normal: "",
+  none: ""
+};
 function rangeFor(result, analyte) {
   if (result.refLow !== null || result.refHigh !== null) {
     return { low: result.refLow, high: result.refHigh };
@@ -22467,6 +22642,24 @@ function measuredFor(draws, measurand) {
     }
   }
   return out.sort((a2, b) => (a2.date + (a2.time ?? "")).localeCompare(b.date + (b.time ?? "")));
+}
+function drawMarkers(draws, measurand, fromMs, toMs, measurandLabel = "") {
+  return draws.map((d) => {
+    const atMs = wallClockMs(d.date, d.time);
+    const value3 = d.results.find((r2) => r2.measurand === measurand && r2.comparator === null);
+    const parts2 = [
+      d.lab,
+      d.fasting === null ? null : d.fasting ? "n\xFCchtern" : "nicht n\xFCchtern",
+      value3 ? `${measurandLabel ? `${measurandLabel} ` : ""}${formatLabNumber(value3.value)} ${value3.unit}` : d.results.length === 0 ? "noch keine Werte" : null
+    ].filter((p) => Boolean(p));
+    const [, m, day2] = d.date.split("-");
+    return {
+      id: d.id,
+      atMs,
+      when: `${day2}.${m}. ${d.time ?? DEFAULT_TIME}`,
+      detail: parts2.join(" \xB7 ")
+    };
+  }).filter((m) => m.atMs >= fromMs && m.atMs <= toMs).sort((a2, b) => a2.atMs - b.atMs);
 }
 function calibrateLevel(events, measurand, draws, nowMs) {
   const measured = measuredFor(draws, measurand);
@@ -23977,10 +24170,11 @@ function applyProduct(d, p) {
     batch: p.batch ?? "",
     expiryDate: p.expiryDate ?? "",
     vialVolumeMl: num5(p.vialVolumeMl, 2),
-    concentrationMgMl: num5(p.concentrationMgMl)
+    concentrationMgMl: num5(p.concentrationMgMl),
+    productNotes: p.notes ?? ""
   };
 }
-function productFromDraft(d, id6 = null) {
+function productFromDraft(d, id6 = null, keepNotes = null) {
   const p = new FormParser();
   const hormone = p.required(
     "hormone",
@@ -23998,7 +24192,8 @@ function productFromDraft(d, id6 = null) {
       batch: textOrNull(d.batch),
       expiryDate: textOrNull(d.expiryDate),
       vialVolumeMl,
-      concentrationMgMl
+      concentrationMgMl,
+      notes: d.productNotes === void 0 || d.productNotes === null ? keepNotes : textOrNull(d.productNotes)
     }
   } : { ok: false, errors: p.errors };
 }
@@ -89731,6 +89926,7 @@ export {
   cardioMachines_exports as cardioMachines,
   cardioMuscles_exports as cardioMuscles,
   cardioReport_exports as cardioReport,
+  chartScale_exports as chartScale,
   checkin_exports as checkin,
   checkinView_exports as checkinView,
   checklistToPdf,
@@ -89873,6 +90069,7 @@ export {
   hrvRuleToday,
   hydration_exports as hydration,
   imageSearch_exports as imageSearch,
+  insightBars_exports as insightBars,
   insights_exports as insights,
   insightsDaily_exports as insightsDaily,
   insightsLoad_exports as insightsLoad,

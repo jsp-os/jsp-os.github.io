@@ -196,6 +196,12 @@ export function viewHrtEdit() {
         <button class="btn sm" data-act="hrt-product-save">${match ? "Präparat aktualisieren" : "Als Präparat speichern"}</button>
         ${match ? `<button class="btn sm danger" data-act="hrt-product-delete" data-arg="${esc(match.id)}">Präparat löschen</button>` : ""}
       </div>
+      ${(() => {
+        // Notiz zum Präparat (wie PC 1.0.465): bei der Auswahl eingeblendet, gespeichert mit „Präparat …“
+        const pn = d.productNotes ?? match?.notes ?? "";
+        return `<div class="field hrt-product-notes ${pn.trim() ? "hrt-product-notes--filled" : ""}"><label for="hf-productNotes">Notiz zum Präparat (optional)</label><textarea id="hf-productNotes" data-hrt="productNotes" rows="2">${esc(pn)}</textarea>
+        <p class="muted small">Gilt für das gespeicherte Präparat, nicht für diese Gabe – mit „Präparat aktualisieren“ speichern.</p></div>`;
+      })()}
       ${f.productNote ? `<p class="${f.productNote.tone === "error" ? "field-error" : "muted small"}">${esc(f.productNote.text)}</p>` : ""}
       ${field("manufacturer", "Hersteller (optional)", d.manufacturer, { list: "hrt-makers", error: e.manufacturer })}
       ${field("hormone", "Art (Hormon bzw. Präparat)", d.hormone, { list: "hrt-hormones", placeholder: "z. B. Testosteron Enantat", error: e.hormone, req: true })}
@@ -269,7 +275,7 @@ export function ignoredText(ignored) {
   return [...counts.entries()].map(([r, n]) => `${n} × ${HL().IGNORE_LABELS[r]}`).join(", ");
 }
 
-export function levelChart(series) {
+export function levelChart(series, draws = []) {
   const W = 340;
   const Hh = 180;
   const L = 34;
@@ -288,6 +294,7 @@ export function levelChart(series) {
     <text x="${x(series.nowMs).toFixed(1)}" y="${T + 8}" text-anchor="middle" class="level-now__label">jetzt</text>
     ${past.length > 1 ? `<polyline points="${line(past)}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>` : ""}
     ${future.length > 1 ? `<polyline points="${line(future)}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 4" stroke-opacity=".6"/>` : ""}
+    ${draws.map((d) => `<g class="level-draw"><line x1="${x(d.atMs).toFixed(1)}" x2="${x(d.atMs).toFixed(1)}" y1="${T}" y2="${Hh - B}"/><circle cx="${x(d.atMs).toFixed(1)}" cy="${T}" r="3"/><title>${esc(`Blutabnahme ${d.when}${d.detail ? ` · ${d.detail}` : ""}`)}</title></g>`).join("")}
     ${series.doses.map((d) => `<circle cx="${x(d.event.atMs).toFixed(1)}" cy="${y(d.percent).toFixed(1)}" r="3.5" fill="var(--orange)"><title>Gabe ${esc(D.formatDate(new Date(d.event.atMs).toISOString().slice(0, 10)))}</title></circle>`).join("")}
     <text x="${L}" y="${Hh - 6}" text-anchor="start">${esc(short(series.fromMs))}</text>
     <text x="${W - R}" y="${Hh - 6}" text-anchor="end">${esc(short(series.toMs))}</text>
@@ -308,6 +315,8 @@ export function levelsTab() {
   const series = HL().levelSeries(events, measurand, nowMs, rangeDays);
   const draws = H.drawsOf(S.catalog, S.health);
   const cal = D.lab.calibrateLevel(events, measurand, draws, nowMs);
+  // Blutabnahmen als Linien im Verlauf (wie PC 1.0.465)
+  const drawMarks = D.lab.drawMarkers ? D.lab.drawMarkers(draws, measurand, series.fromMs, series.toMs, HL().MEASURAND_LABELS[measurand]) : [];
   const last = HL().lastDose(events, measurand, nowMs);
   const subs = HL().substancesIn(events, measurand);
   const seg = (items, cur, act) =>
@@ -323,8 +332,9 @@ export function levelsTab() {
         <div><span class="muted small">Gaben im Zeitraum</span><strong>${series.doses.length}</strong></div>
         ${cal ? `<div><span class="muted small">geschätzt jetzt, angepasst an ${cal.rows.length} ${cal.rows.length === 1 ? "Blutwert" : "Blutwerte"}</span><strong>${esc(D.lab.formatLabNumber(Math.round(cal.nowEstimate * 100) / 100))} ${esc(cal.unit)}</strong></div>` : ""}
       </div>
-      ${levelChart(series)}
-      <p class="muted small"><span class="level-key level-key--line"></span> bisher · <span class="level-key level-key--forecast"></span> Fortsetzung ohne weitere Gaben · <span class="level-key level-key--dot"></span> Gabe</p>
+      ${levelChart(series, drawMarks)}
+      <p class="muted small"><span class="level-key level-key--line"></span> bisher · <span class="level-key level-key--forecast"></span> Fortsetzung ohne weitere Gaben · <span class="level-key level-key--dot"></span> Gabe${drawMarks.length ? ` · <span class="level-key level-key--draw"></span> Blutabnahme` : ""}</p>
+      ${drawMarks.length ? `<p class="muted small level-draws">${drawMarks.slice(-3).reverse().map((d) => `Blutabnahme ${esc(d.when)}${d.detail ? ` · ${esc(d.detail)}` : ""}`).join("<br>")}</p>` : ""}
       <p class="muted small card-info">Modellrechnung aus deinen Einträgen im Reiter „HRT“ – keine Messung, keine Bewertung. Ohne Blutwerte zeigt der Verlauf nur das Verhältnis zum Höchstwert im gewählten Zeitraum.${cal ? " Mit Blutwerten aus Health wird zusätzlich ein Schätzwert in deren Einheit gezeigt (Grundspiegel + Faktor × Modell)." : " Blutwerte aus Health (Parameter mit Verknüpfung zum Wirkstoffspiegel) ergänzen einen Schätzwert in echten Einheiten."}${ignored.length ? ` Nicht berücksichtigt: ${esc(ignoredText(ignored))}.` : ""}</p>
     </section>
     ${

@@ -215,6 +215,10 @@ details.settings summary { color: var(--blue); font-size: .9rem; padding: 6px 0;
 .rest button { background: rgba(255,255,255,.18); border: 0; color: #fff; border-radius: 10px; min-height: 42px; padding: 6px 10px; font-weight: 700; }
 .rest.over .box { background: var(--ok); color: #fff; }
 .rest.over button { color: #fff; }
+/* Pausenende: dreimal deutlich aufblinken, ohne Antippen (1.377.4) */
+.rest.flash { animation: rest-flash .6s ease-in-out 3; }
+@keyframes rest-flash { 0%, 100% { filter: none; transform: none; } 50% { filter: brightness(1.5) saturate(1.5); transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .rest.flash { animation: rest-flash-soft .6s step-end 3; } @keyframes rest-flash-soft { 50% { filter: brightness(1.5); } } }
 
 .toast { position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--safe-top) + 72px); z-index: 50; background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 600; max-width: calc(100% - 32px); box-shadow: 0 10px 30px rgba(15,27,45,.25); }
 .toast.err { background: var(--danger); color: #fff; }
@@ -428,6 +432,13 @@ input, textarea, select { font-size: max(16px, 1em); }
 .card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
 .card__meta { color: var(--muted); font-size: .82rem; }
 .card__note { color: var(--muted); font-size: .8rem; }
+/* Blutabnahmen im Wirkstoffspiegel (1.377.4) */
+.level-draw line { stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.level-draw circle { fill: var(--danger); }
+/* Notiz zum Präparat gefüllt deutlich sichtbar (1.377.4) */
+.hrt-product-notes--filled textarea { border-left: 3px solid var(--orange); background: var(--surface-2); }
+/* Hinweis „kein Nachweis einer Ursache“ einmal klein am Kartenende (1.377.4) */
+.causation-note { font-size: .75rem; margin-top: 6px; }
 .warn.small { font-size: .86rem; }
 
 .swatch { display: inline-block; width: 10px; height: 10px; flex: none; border-radius: 2px; }
@@ -762,6 +773,8 @@ button.water-glass:active { background: var(--c-sunken); border-color: var(--lin
 /* Health (1.10.0) */
 .sr-only, .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 10px; }
+/* Blutabnahme: Bearbeiten und Löschen gleich hoch in einer Zeile (1.377.4) */
+.lab-draw__actions { align-items: center; }
 .lab-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
 .lab-list__item { width: 100%; display: flex; justify-content: space-between; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .lab-list__item.is-selected { border-color: var(--blue); background: rgba(31, 111, 209, .06); }
@@ -825,6 +838,7 @@ button.water-glass:active { background: var(--c-sunken); border-color: var(--lin
 .level-key { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--blue); vertical-align: middle; }
 .level-key--forecast { border-top-style: dashed; opacity: .6; }
 .level-key--dot { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--orange); }
+.level-key--draw { width: 0; height: 10px; border-top: 0; border-left: 2px dashed var(--danger); }
 .segmented + .segmented { margin-top: 6px; }
 /* Unterreiter einer zusammengefassten Gruppe (1.72.0) */
 .segmented.subtabs { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; margin: 8px 0 12px; }
@@ -4031,6 +4045,22 @@ option.meal-opt--free { color: var(--ok-text); }
   gap: 6px;
   height: 160px;
 }
+/* Skala 0–100, Hilfslinien, angetippter Balken (1.377.4) */
+.rc-bars-wrap { position: relative; padding-left: 28px; }
+.rc-bars-wrap .rc-bars { background: linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--line), var(--line)) 0 70px / 100% 1px no-repeat; }
+.rc-bars__scale { position: absolute; top: 0; left: 0; width: 22px; height: 140px; }
+.rc-bars__tick { position: absolute; right: 0; transform: translateY(50%); font-size: .7rem; color: var(--muted); line-height: 1; }
+.rc-bars__col.is-tip .rc-bars__bar { outline: 2px solid var(--fg); outline-offset: 1px; }
+.chart-readout { min-height: 1.2em; margin: 4px 0 0; }
+/* Verlauf mit Skala (trendSvg, 1.377.4) */
+.trend-chart__svg { display: block; width: 100%; height: auto; }
+.trend-chart__band { fill: var(--surface-2); }
+.trend-chart__grid { stroke: var(--line); stroke-width: 1; }
+.trend-chart__tick { fill: var(--muted); font-size: 10px; }
+.trend-chart__line { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; }
+.trend-chart__hit { fill: transparent; }
+.trend-chart__dot { fill: var(--surface); stroke: var(--blue); stroke-width: 2; opacity: 0; }
+.trend-chart__pt.is-tip .trend-chart__dot { opacity: 1; }
 .rc-bars__col {
   flex: 1;
   min-width: 0;
@@ -6057,3 +6087,52 @@ body.has-nd-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 160px); }
 .lab-row__remove { min-width: 40px; }
 /* Blutabnahme (1.377.2): Teilüberschrift je Testset bzw. Gruppe */
 .lab-rows__title { margin: 12px 0 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+/* Unterschied-Skala und Zeilen mit Band (1.377.4, wie PC 1.0.465) */
+.dbars { display: grid; gap: 2px; margin-top: 6px; }
+.dbar > summary { list-style: none; cursor: pointer; }
+.dbar > summary::-webkit-details-marker { display: none; }
+.dbar__row { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(3rem, 1fr) auto 14px; align-items: center; gap: 8px; padding: 5px 0; font-size: .86rem; }
+.dbar__label { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+.dbar__hint { display: block; font-size: .72rem; color: var(--muted); }
+.dbar__track { position: relative; height: 10px; border-radius: 5px; background: var(--c-sunken); }
+.dbar__track::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: 50%; width: 1px; background: var(--line); }
+.dbar__fill { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--blue); }
+.dbar__fill--pos { left: 50%; transform-origin: left center; }
+.dbar__fill--neg { right: 50%; transform-origin: right center; }
+.dbar__fill--better { background: var(--ok); }
+.dbar__fill--worse { background: var(--danger); }
+.dbars.is-anim .dbar__fill { animation: dbar-grow .7s ease-out both; }
+@keyframes dbar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.dbar__value { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dbar__value--better { color: var(--ok-text); }
+.dbar__value--worse { color: var(--danger); }
+.dbar__chev { color: var(--muted); transition: transform .2s; }
+.dbar[open] .dbar__chev { transform: rotate(180deg); }
+.dbar__detail { padding: 0 0 8px; }
+.dbar__text { margin: 4px 0 0; }
+.dbar__scale { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); }
+.pairbars { display: grid; gap: 4px; }
+.pairbars__row { display: grid; grid-template-columns: minmax(0, 5.5rem) minmax(3rem, 1fr) auto; align-items: center; gap: 8px; font-size: .76rem; }
+.pairbars__track { height: 8px; border-radius: 4px; background: var(--c-sunken); }
+.pairbars__fill { display: block; height: 100%; border-radius: 4px; background: var(--blue); }
+.pairbars__fill--muted { background: var(--muted); }
+.pairbars__value { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rband { display: grid; }
+.rband__row { display: grid; grid-template-columns: minmax(6.5rem, 1.4fr) auto minmax(3rem, 2fr) minmax(2.6rem, auto); align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .86rem; }
+.rband__row--head { font-size: .72rem; color: var(--muted); }
+.rband__label { min-width: 0; hyphens: auto; }
+.rband__value, .rband__diff { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rband__track { position: relative; height: 10px; border-radius: 5px; background: var(--c-sunken); }
+.rband__band { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--ok); opacity: .3; }
+.rband__base { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--muted); }
+.rband__dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid var(--surface); border-radius: 50%; background: var(--fg); }
+.rband.is-anim .rband__dot { animation: rband-pop .4s ease-out both; }
+@keyframes rband-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.rband__dot--better { background: var(--ok); }
+.rband__dot--worse { background: var(--danger); }
+.rband__diff--better { color: var(--ok-text); }
+.rband__diff--worse { color: var(--danger); }
+.rband__missing { margin: 8px 0 0; }
+.rband__pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .dbars.is-anim .dbar__fill, .rband.is-anim .rband__dot { animation: none; } }
+.rband .tnum { text-align: right; }

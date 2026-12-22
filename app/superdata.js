@@ -35,6 +35,8 @@ export const HRT_COLUMNS = [
   "vial_volume_ml",
 ];
 export const PRODUCT_COLUMNS = ["id", "hormone", "manufacturer", "batch", "expiry_date", "vial_volume_ml", "concentration_mg_ml", "created_at", "updated_at"];
+/** Ab Schema 128 (PC 1.0.465): Notiz zum Präparat – nur senden, wenn der PC sie kennt */
+export const PRODUCT_COLUMNS_128 = [...PRODUCT_COLUMNS, "notes"];
 
 export const SUBSTANCE_COLUMNS = ["id", "name", "category", "unit", "default_route", "notes", "archived", "created_at", "updated_at"];
 export const PROTOCOL_COLUMNS = ["id", "substance_id", "date", "time", "amount", "route", "site", "notes", "created_at", "updated_at"];
@@ -121,6 +123,7 @@ const toProduct = (r) => ({
   expiryDate: r.expiry_date ?? null,
   vialVolumeMl: num(r.vial_volume_ml),
   concentrationMgMl: num(r.concentration_mg_ml),
+  notes: r.notes ?? null,
   createdAt: r.created_at,
   updatedAt: r.updated_at,
 });
@@ -257,11 +260,14 @@ export function saveProduct(catalog, local, input, { uuid, now = new Date() }) {
     vial_volume_ml: realIn("vialVolumeMl", "Das Ampullenvolumen", input.vialVolumeMl, 0.01, 1000, 2),
     concentration_mg_ml: realIn("concentrationMgMl", "Die Wirkstoffkonzentration", input.concentrationMgMl, 0.001, 10000, 3),
   };
+  // Notiz (Schema 128) nur, wenn der PC-Stand sie kennt
+  const withNotes = Number(catalog?.schemaVersion) >= 128;
+  if (withNotes) row.notes = optText("notes", input.notes, 1000);
   const iso = now.toISOString();
   const old = input.id ? merged(catalog, local, "products").find((r) => r.id === input.id) : null;
   if (input.id && !old) throw new Error("Dieses Präparat gibt es nicht mehr.");
   const full = old ? { ...old, ...row, updated_at: iso } : { id: uuid(), ...row, created_at: iso, updated_at: iso };
-  put(local, "products", Object.fromEntries(PRODUCT_COLUMNS.map((c) => [c, full[c] ?? null])));
+  put(local, "products", Object.fromEntries((withNotes ? PRODUCT_COLUMNS_128 : PRODUCT_COLUMNS).map((c) => [c, full[c] ?? null])));
   return toProduct(full);
 }
 
@@ -525,7 +531,8 @@ export function superTables(local, { all = false } = {}) {
   for (const [key, table] of Object.entries(TABLES)) {
     const rows = Object.values(l[key] ?? {})
       .filter((e) => all || !e.sent)
-      .map((e) => Object.fromEntries(COLUMNS[key].map((c) => [c, e.row[c] ?? null])));
+      // Präparate: Notiz (Schema 128) nur, wenn sie beim Speichern dabei war
+      .map((e) => Object.fromEntries((key === "products" ? PRODUCT_COLUMNS_128.filter((c) => PRODUCT_COLUMNS.includes(c) || c in e.row) : COLUMNS[key]).map((c) => [c, e.row[c] ?? null])));
     if (rows.length) out[table] = rows;
   }
   if (l.checklist && (all || !l.checklist.sent)) out.settings = [{ key: CHECKLIST_KEY, value: l.checklist.value, updated_at: l.checklist.at }];

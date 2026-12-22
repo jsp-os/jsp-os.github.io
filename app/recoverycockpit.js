@@ -77,6 +77,35 @@ export function sparkSvg(values, label) {
   return `<svg class="rc-spark" viewBox="0 0 200 36" preserveAspectRatio="none" role="img" aria-label="${esc(label)}"><polyline points="${pts.join(" ")}" /></svg>`;
 }
 
+/**
+ * Verlauf mit Werteskala, Zeitachse und Wert beim Antippen (wie `TrendChart` am PC, 1.377.4). `points`:
+ * [{ date, value }]; `band`: Normalbereich { low, high } als Fläche im Hintergrund.
+ */
+export function trendSvg(points, { unit = "", digits = 0, band = null, label = "" } = {}) {
+  const vals = points.map((p) => p.value).filter((v) => v !== null && v !== undefined);
+  if (vals.length < 2) return "";
+  const lo = Math.min(...vals, ...(band ? [band.low] : []));
+  const hi = Math.max(...vals, ...(band ? [band.high] : []));
+  const sc = D.chartScale?.niceScale(lo, hi, 2, digits);
+  if (!sc) return sparkSvg(points.map((p) => p.value), label);
+  const W = 300, H = 112, L = 34, R = 8, T = 8, B = 20;
+  const pw = W - L - R, ph = H - T - B;
+  const x = (i) => L + (i / Math.max(1, points.length - 1)) * pw;
+  const y = (v) => T + ph - ((v - sc.min) / (sc.max - sc.min || 1)) * ph;
+  const f = (v) => D.formatNumber(v, digits);
+  const mid = Math.floor((points.length - 1) / 2);
+  const xl = [...new Set([0, mid, points.length - 1])];
+  const line = points.map((p, i) => (p.value === null || p.value === undefined ? null : `${x(i).toFixed(1)},${y(p.value).toFixed(1)}`)).filter(Boolean).join(" ");
+  const slot = pw / Math.max(1, points.length - 1);
+  return `<div class="trend-chart"><svg class="trend-chart__svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+    ${band ? `<rect x="${L}" width="${pw}" y="${y(band.high).toFixed(1)}" height="${Math.max(0, y(band.low) - y(band.high)).toFixed(1)}" class="trend-chart__band"/>` : ""}
+    ${sc.ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" class="trend-chart__grid"/><text x="${L - 5}" y="${(y(t) + 3.5).toFixed(1)}" text-anchor="end" class="trend-chart__tick">${esc(D.formatNumber(t, sc.digits))}</text>`).join("")}
+    ${xl.map((i, k) => `<text x="${x(i).toFixed(1)}" y="${H - 5}" text-anchor="${k === 0 ? "start" : k === xl.length - 1 ? "end" : "middle"}" class="trend-chart__tick">${esc(D.formatDateShort(points[i].date))}</text>`).join("")}
+    <polyline points="${line}" class="trend-chart__line"/>
+    ${points.map((p, i) => (p.value === null || p.value === undefined ? "" : `<g class="trend-chart__pt" data-act="chart-tip" data-arg="${esc(`${wd2(p.date)} ${D.formatDateShort(p.date)} · ${f(p.value)} ${unit}`)}"><rect x="${(x(i) - slot / 2).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${ph}" class="trend-chart__hit"/><circle cx="${x(i).toFixed(1)}" cy="${y(p.value).toFixed(1)}" r="4" class="trend-chart__dot"/></g>`)).join("")}
+  </svg><p class="muted small chart-readout" aria-live="polite">Antippen zeigt den Wert.</p></div>`;
+}
+
 function ringSvg(score) {
   const r = 92;
   const len = 2 * Math.PI * r;
@@ -173,7 +202,7 @@ function vitalTile(id, title, unit, days, pick, base, higherIsBetter) {
     v === null
       ? `<p class="muted">Noch kein Wert.</p>`
       : `<p class="rc-tile__value">${F(v, 0)} <span>${unit}</span></p>
-        ${sparkSvg(days.slice(-14).map(pick), `${title} der letzten 14 Tage`)}
+        ${trendSvg(days.slice(-14).map((d) => ({ date: d.date, value: pick(d) })), { unit, digits: 0, band: b ? { low: b.mean - b.sd, high: b.mean + b.sd } : null, label: `${title} der letzten 14 Tage` })}
         <p class="rc-tile__diff ${diff === null ? "" : good ? "rc-up" : "rc-down"}">${diff === null || !b ? "Normalbereich ab 5 Werten der 28 Tage davor" : `${esc(D.formatSigned(diff, 0))} ${unit} zum Schnitt · Normalbereich (28 Tage) <span class="nowrap">${F(b.mean - b.sd, 0)}–${F(b.mean + b.sd, 0)}</span>`}</p>`;
   return `<section class="card card--recovery rc-tile" aria-labelledby="${id}-title">${head(`${id}-title`, title, last ? D.formatDate(last.date) : "")}${body}</section>`;
 }
@@ -214,13 +243,14 @@ function historyCard(days, workouts) {
   const trained = new Set(workouts.filter((w) => (w.status ?? "done") === "done").map((w) => w.date));
   const body = last.every((d) => d.score === null)
     ? `<p class="muted">Noch keine Erholungswerte.</p>`
-    : `<div class="rc-bars">${last
+    : `<div class="rc-bars-wrap"><div class="rc-bars__scale" aria-hidden="true"><span class="rc-bars__tick" style="bottom:100%">100</span><span class="rc-bars__tick" style="bottom:50%">50</span><span class="rc-bars__tick" style="bottom:0">0</span></div><div class="rc-bars">${last
         .map(
-          (d) => `<div class="rc-bars__col" title="${esc(`${D.formatDate(d.date)}: ${d.score ?? "–"}`)}">
-            <span class="rc-bars__bar ${d.score === null ? "rc-bars__bar--none" : BAND_CLASS[RC().scoreBand(d.score)]}" style="height:${d.score ?? 4}%"></span>
+          (d) => `<div class="rc-bars__col" data-act="chart-tip" data-arg="${esc(`${wd2(d.date)} ${D.formatDate(d.date)} · ${d.score === null ? "kein Wert" : `Erholung ${d.score}`}${trained.has(d.date) ? " · Training" : ""}`)}" title="${esc(`${D.formatDate(d.date)}: ${d.score ?? "–"}`)}">
+            <span class="rc-bars__bar ${d.score === null ? "rc-bars__bar--none" : BAND_CLASS[RC().scoreBand(d.score)]}" style="height:calc((100% - 20px) * ${(d.score ?? 4) / 100})"></span>
             <span class="rc-bars__day">${esc(wd2(d.date))}${trained.has(d.date) ? `<i class="rc-bars__dot" aria-label="Training"></i>` : ""}</span></div>`,
         )
-        .join("")}</div>
+        .join("")}</div></div>
+      <p class="muted small chart-readout" aria-live="polite">Antippen zeigt den Tag.</p>
       <div class="rc-legend"><span><i class="rc-band--high"></i> ab 70</span><span><i class="rc-band--normal"></i> 50–69</span><span><i class="rc-band--low"></i> unter 50</span></div>`;
   return `<section class="card card--recovery" aria-labelledby="rc-history-title">${head("rc-history-title", "Erholung der letzten 14 Tage", "Punkt = Training")}${body}</section>`;
 }
@@ -286,7 +316,7 @@ function gripCard(marker) {
   const body = !marker
     ? `<p class="muted">Noch keine Griffkraft gemessen (Body &amp; Longevity → Griffkraft).</p>`
     : `<p class="rc-tile__value">${F(marker.value, 1)} <span>kg</span></p>
-      ${sparkSvg(marker.recent.map((r) => r.value), "Griffkraft der letzten Messungen")}
+      ${trendSvg(marker.recent, { unit: "kg", digits: 1, label: "Griffkraft der letzten Messungen" })}
       <p class="rc-tile__diff ${marker.pct === null ? "" : marker.pct >= -3 ? "rc-up" : "rc-down"}">${esc(marker.pct === null ? `Vergleich ab 2 Messungen der 28 Tage davor (bisher ${marker.baselineCount})` : `${pctText(marker.pct)} zum Schnitt der 28 Tage davor (${F(marker.baseline ?? 0, 1)} kg)`)}</p>`;
   return `<section class="card card--recovery rc-tile" aria-labelledby="rc-grip-title">${head("rc-grip-title", "Griffkraft als Ermüdungsmarker", marker ? D.formatDate(marker.date) : "")}${body}
     <p class="card__note">Mittel beider Hände. Ein Rückgang am Morgen kann auf Ermüdung hinweisen; Messbedingungen (Uhrzeit, Haltung) möglichst gleich halten.</p></section>`;
@@ -378,6 +408,14 @@ export function cockpitCards(db, today) {
 }
 
 export const cockpitActions = {
+  // Wert einer Grafik beim Antippen unter der Grafik zeigen, ohne neu aufzubauen (1.377.4)
+  "chart-tip": (el) => {
+    const box = el.closest(".trend-chart, .card");
+    const out = box?.querySelector(".chart-readout");
+    if (out) out.textContent = el.dataset.arg ?? "";
+    box?.querySelectorAll(".is-tip").forEach((n) => n.classList.remove("is-tip"));
+    el.classList.add("is-tip");
+  },
   "rc-forecast": (el) => {
     X.S.rcForecast = { ...(X.S.rcForecast ?? {}), [el.dataset.arg]: el.checked };
     X.rerender();

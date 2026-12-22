@@ -48,6 +48,74 @@ export function nextSoundIndex(last, count) {
   return (last + 1) % count;
 }
 
+/**
+ * Musik während des Signals kurz absenken (Einstellung „Pausen-Signal“, 1.377.4): Audio-Session-Typ
+ * „transient“ legt kurze Töne über andere Wiedergabe und kann sie leiser machen. Auf dem iPhone nicht
+ * zuverlässig (WebKit-Fehler 264473) – deshalb nur als Schalter; danach zurück auf „auto“.
+ */
+function duckOthers(seconds) {
+  const session = navigator.audioSession;
+  if (!S.prefs?.restDuck || !session) return;
+  try {
+    session.type = "transient";
+    setTimeout(() => {
+      try {
+        session.type = "auto";
+      } catch {
+        /* egal */
+      }
+    }, Math.max(1500, seconds * 1000 + 600));
+  } catch {
+    /* ohne Absenken */
+  }
+}
+
+/** Ausgang mit Anheben und Begrenzer: lauter, ohne zu übersteuern (1.377.4) */
+function loudOut() {
+  const comp = audioCtx.createDynamicsCompressor();
+  comp.threshold.value = -18;
+  comp.ratio.value = 6;
+  const gain = audioCtx.createGain();
+  gain.gain.value = 1.8;
+  gain.connect(comp).connect(audioCtx.destination);
+  return gain;
+}
+
+/** Kurzer, heller Doppelton vor dem Sprachclip – setzt sich gegen Musik besser durch (1.377.4) */
+function attentionTone(out) {
+  for (const [t, f] of [[0, 1760], [0.16, 2093]]) {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = "square";
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, audioCtx.currentTime + t);
+    g.gain.exponentialRampToValueAtTime(0.35, audioCtx.currentTime + t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + t + 0.13);
+    o.connect(g).connect(out);
+    o.start(audioCtx.currentTime + t);
+    o.stop(audioCtx.currentTime + t + 0.14);
+  }
+}
+
+/** Pausenleiste dreimal aufblinken lassen – ohne Antippen (Wunsch des Nutzers, 1.377.4) */
+let flashUntil = 0;
+function flashRest() {
+  flashUntil = Date.now() + 1900;
+  restEl.classList.remove("flash");
+  void restEl.offsetWidth;
+  restEl.classList.add("flash");
+}
+
+/** Mitteilung mit Systemton am Pausenende (Einstellung, nur mit Erlaubnis; iPhone: App auf dem Home-Bildschirm) */
+function notifyRest(text) {
+  if (!S.prefs?.restNotify || typeof Notification === "undefined" || Notification.permission !== "granted") return;
+  navigator.serviceWorker?.ready
+    .then((reg) => reg.showNotification("Jumyō Stark Prinzip", { body: text, tag: "rest-end", renotify: true, silent: false }))
+    .catch(() => {
+      /* ohne Mitteilung */
+    });
+}
+
 export function restSignal() {
   let last = null;
   try {
@@ -63,13 +131,21 @@ export function restSignal() {
     /* ohne Merken */
   }
   const buffer = restBuffers?.[index] ?? null;
-  if (!buffer || !audioCtx) return beep();
+  flashRest();
+  notifyRest(S.rest?.label ? "Seite wechseln" : "Pause vorbei – nächster Satz!");
+  if (!buffer || !audioCtx) {
+    duckOthers(1);
+    return beep();
+  }
   try {
     if (audioCtx.state === "suspended") audioCtx.resume();
+    duckOthers(buffer.duration + 0.4);
+    const out = loudOut();
+    attentionTone(out);
     const src = audioCtx.createBufferSource();
     src.buffer = buffer;
-    src.connect(audioCtx.destination);
-    src.start();
+    src.connect(out);
+    src.start(audioCtx.currentTime + 0.35);
     navigator.vibrate?.([200, 100, 200]);
   } catch {
     beep();
@@ -79,11 +155,11 @@ export function restSignal() {
 export function beep() {
   try {
     if (!audioCtx) return;
-    for (const [t, f] of [[0, 880], [0.25, 880], [0.5, 1320]]) {
+    for (const [t, f] of [[0, 1320], [0.25, 1320], [0.5, 1760]]) {
       const o = audioCtx.createOscillator();
       const g = audioCtx.createGain();
       o.frequency.value = f;
-      g.gain.setValueAtTime(0.25, audioCtx.currentTime + t);
+      g.gain.setValueAtTime(0.5, audioCtx.currentTime + t);
       g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + t + 0.2);
       o.connect(g).connect(audioCtx.destination);
       o.start(audioCtx.currentTime + t);
@@ -140,7 +216,8 @@ export function renderRest() {
   }
   if (left < -60) return stopRest();
   restEl.hidden = false;
-  restEl.className = over ? "rest over" : "rest";
+  // Aufblinken bleibt über die Neuzeichnung alle 0,5 s erhalten (Animation am Element selbst)
+  restEl.className = `${over ? "rest over" : "rest"}${Date.now() < flashUntil ? " flash" : ""}`;
   const pct = Math.max(0, Math.min(100, (left / S.rest.total) * 100));
   restEl.innerHTML = `<div class="box"><span class="t">${over ? "Los!" : fmtSec(left)}</span>
     <span class="lbl">${over ? (S.rest.label ? "Seite wechseln" : "Pause vorbei") : (S.rest.label ?? "Pause")}</span>
