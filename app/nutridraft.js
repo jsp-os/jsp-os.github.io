@@ -9,8 +9,12 @@
 // Zustand im Speicher der App (S.food, S.fast …) ist bereits geändert – die Anzeige stimmt also.
 // Damit beim Schließen der App nichts verloren geht, liegt der Entwurf zusätzlich unter DRAFT_KEY.
 
-/** Speicherschlüssel, die zum Menü Nutrition gehören */
-export const DRAFT_KEYS = new Set(["nutrition", "fast", "water", "caffeine", "alcohol"]);
+// Seit 1.376.3 (Wunsch des Nutzers 22.12.2026): auch Supplements („supp“) und die Schnellerfassung
+// (Schnell-erfassen-Blatt mit „Eingabe für alles“) – Wasser, Koffein und Supplements speichert der
+// Nutzer selbst; wer das Blatt oder die Seite mit offenen Änderungen verlässt, wird gefragt.
+
+/** Speicherschlüssel, die zum Menü Nutrition gehören (dazu Supplements) */
+export const DRAFT_KEYS = new Set(["nutrition", "fast", "water", "caffeine", "alcohol", "supp"]);
 /** Ablage des offenen Entwurfs (nicht Teil von DRAFT_KEYS, wird also direkt geschrieben) */
 export const DRAFT_KEY = "nutritionDraft";
 
@@ -25,9 +29,12 @@ export function initDraft(c) {
   ctx = c;
 }
 
-/** Würde `view` den Bereich mit offenem Entwurf verlassen? */
+/**
+ * Würde `view` den Bereich mit offenem Entwurf verlassen? Offene Änderungen gibt es nur aus Nutrition
+ * oder der Schnellerfassung; jedes Ziel außerhalb von Nutrition fragt deshalb nach (1.376.3).
+ */
 export function leavesDraftArea(view) {
-  return Boolean(ctx && draftCount() && ctx.isActive() && !ctx.isView(view));
+  return Boolean(ctx && draftCount() && !ctx.isView(view));
 }
 
 /** Anzahl der offenen Änderungen (0 = nichts offen) */
@@ -106,11 +113,11 @@ export function restoreDraft(saved) {
 /** Text der Leiste: „1 Änderung“ / „3 Änderungen“ */
 export const changesText = (n) => `${n} ${n === 1 ? "Änderung" : "Änderungen"}`;
 
-/** Feste Leiste über der unteren Navigation (nur mit offenen Änderungen). */
-export function draftBarHtml() {
+/** Feste Leiste über der unteren Navigation (nur mit offenen Änderungen); `inSheet`: im Schnellblatt. */
+export function draftBarHtml(inSheet = false) {
   const n = draftCount();
   if (!n) return "";
-  return `<div class="nd-bar" role="region" aria-label="Nicht gespeicherte Änderungen">
+  return `<div class="nd-bar${inSheet ? " nd-bar--sheet" : ""}" role="region" aria-label="Nicht gespeicherte Änderungen">
     <span class="nd-bar__text">${changesText(n)} nicht gespeichert</span>
     <button class="btn sm ghost" data-act="nd-discard">Verwerfen</button>
     <button class="btn sm primary" data-act="nd-save">Speichern</button></div>`;
@@ -120,10 +127,10 @@ export function draftBarHtml() {
  * Nutrition verlassen: mit offenen Änderungen nachfragen. `ask(text)` → true/false (z. B. confirm).
  * Ergebnis: "saved" | "discarded" | "stay" | "none".
  */
-export async function leaveDraft(ask) {
+export async function leaveDraft(ask, where = "in Nutrition") {
   if (!draftCount()) return "none";
   const n = draftCount();
-  if (ask(`${changesText(n)} in Nutrition ${n === 1 ? "ist" : "sind"} nicht gespeichert.\n\nJetzt speichern?`)) {
+  if (ask(`${changesText(n)} ${where} ${n === 1 ? "ist" : "sind"} nicht gespeichert.\n\nJetzt speichern?`)) {
     await saveDraft();
     return "saved";
   }

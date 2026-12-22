@@ -68,7 +68,7 @@ export async function applyCatalog(catalog) {
     S.fast = FT.pruneFast(catalog, S.fast);
     await store.setDirect("fast", S.fast);
     S.supp = SP.pruneSupp(catalog, S.supp);
-    await store.set("supp", S.supp);
+    await store.setDirect("supp", S.supp);
     S.goals = GL.pruneGoals(catalog, S.goals);
     await store.set("goals", S.goals);
     S.parity = PR.pruneParity(catalog, S.parity);

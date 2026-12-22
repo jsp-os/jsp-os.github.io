@@ -4578,6 +4578,13 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.376.3 (22.12.2026, PC 1.0.460): Supplements und Schnellerfassung mit Speichern, Version in Settings
+
+- Supplements gehören jetzt zum Entwurf mit „Speichern“ (`nutridraft.js` `DRAFT_KEYS` + `supp`): Einnahmen, Stacks und Supplementdatenbank gelten wie Wasser, Koffein und Mahlzeiten erst nach „Speichern“.
+- Schnell-erfassen-Blatt („Eingabe für alles“): Wasser, Koffein, Supplements und Fasttracking landen im Entwurf (`isActive` auch bei offenem Blatt); die Leiste „N Änderungen nicht gespeichert“ steht im Blatt (`.nd-bar--sheet`). Schließen (Knopf, Hintergrund, Esc) mit offenen Änderungen fragt: speichern, verwerfen oder bleiben (`closeQuick` in `navshell.js`). Jedes Ziel außerhalb von Nutrition fragt bei offenen Änderungen nach (`leavesDraftArea`); die Leiste bleibt auf allen Seiten sichtbar, solange etwas offen ist.
+- Neue Grunddaten vom PC schreiben Supplements direkt (`catalogload.js`).
+- Settings: Versionsnummer klein links neben der Figur im Kopf (`.top__version`).
+
 ## 1.376.2 (22.12.2026, PC 1.0.459): Testsets unter Health → Blutabnahme
 
 - Neue Blutabnahme: „Testset hinzufügen“ mit den 12 Labortests von Doctrinus (Gesundheitsprofil 6/12/16 für Männer bzw. Frauen nach dem Profil, Herz, Leber & Niere, Mikronährstoffe, STI, HPV, Zahn). Alle Parameter des Tests kommen als leere Zeilen, „Labor / Praxis“ wird mit „Doctrinus“ vorbelegt; nicht gemessene Werte bleiben einfach leer. Regeln `labPanels` in `pcdomain.js`.

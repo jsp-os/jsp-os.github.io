@@ -100,3 +100,29 @@ test("vergisst den Entwurf, wenn der Stand direkt geschrieben wurde", async () =
   assert.equal(ND.draftCount(), 0);
   assert.equal(disk.has(ND.DRAFT_KEY), false);
 });
+
+test("Supplements und Schnellerfassung: selbst speichern, beim Verlassen fragen (1.376.3)", async () => {
+  const { disk, state } = setup("home");
+  // Schnell-erfassen-Blatt offen: der Entwurf gilt auch außerhalb von Nutrition
+  let sheet = true;
+  ND.initDraft({
+    isActive: () => sheet || state.view === "diary",
+    isView: (v) => v === "diary",
+    write: async (k, v) => (v === null ? disk.delete(k) : disk.set(k, v)),
+    reload: async () => {},
+    apply: () => {},
+    rerender: () => {},
+  });
+  assert.equal(ND.DRAFT_KEYS.has("supp"), true);
+  assert.equal(ND.intercept("supp", { intakes: [1] }), true);
+  assert.equal(ND.intercept("water", { rows: [2] }), true);
+  assert.equal(disk.has("supp"), false, "noch nicht gespeichert");
+  assert.match(ND.draftBarHtml(true), /nd-bar--sheet/);
+  sheet = false;
+  assert.equal(ND.leavesDraftArea("home"), true, "Blatt zu, Seite dahinter gehört nicht zu Nutrition");
+  assert.equal(ND.leavesDraftArea("diary"), false);
+  let asked = "";
+  assert.equal(await ND.leaveDraft((q) => ((asked = q), true), "in der Schnellerfassung"), "saved");
+  assert.match(asked, /2 Änderungen in der Schnellerfassung sind nicht gespeichert/);
+  assert.deepEqual(disk.get("supp"), { intakes: [1] });
+});

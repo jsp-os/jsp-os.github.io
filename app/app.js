@@ -225,7 +225,9 @@ function renderApp() {
     if (links && end >= 0) html = `${html.slice(0, end)}${links}${html.slice(end)}`;
   }
   // Nutrition mit Speichern-Knopf (1.368.0): Leiste mit offenen Änderungen
-  const draftBar = NUTRITION_DRAFT_VIEWS.has(S.view) ? ND.draftBarHtml() : "";
+  // Offene Änderungen (auch aus der Schnellerfassung, 1.376.3) bleiben überall sichtbar; im offenen
+  // Schnellblatt steht die Leiste im Blatt selbst
+  const draftBar = S.quickOpen ? "" : ND.draftBarHtml();
   if (draftBar) html += draftBar;
   document.body.classList.toggle("has-nd-bar", Boolean(draftBar));
   app.innerHTML = html;
@@ -857,7 +859,8 @@ const FROM_VALUE = {
   alcohol: (v) => (S.alcohol = AL.alcoholState(v)),
 };
 ND.initDraft({
-  isActive: () => Boolean(S.catalog) && NUTRITION_DRAFT_VIEWS.has(S.view),
+  // Schnellerfassung (1.376.3): auch im offenen Schnell-erfassen-Blatt gilt der Entwurf
+  isActive: () => Boolean(S.catalog) && (NUTRITION_DRAFT_VIEWS.has(S.view) || Boolean(S.quickOpen)),
   isView: (v) => NUTRITION_DRAFT_VIEWS.has(v),
   write: (key, value) => store.setDirect(key, value),
   reload: (keys) => reloadKeys(keys),

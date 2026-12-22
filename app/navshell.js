@@ -9,7 +9,8 @@ import { oneInputHtml, oneInputInput } from "./oneinput.js";
 import { newGutDraft } from "./microbiome.js";
 import { today as todayIso } from "./diary.js";
 import * as DP from "./devprefs.js";
-import { app, esc, go, render, S } from "./appbase.js";
+import { app, esc, go, render, S, toast } from "./appbase.js";
+import * as ND from "./nutridraft.js";
 import { actions } from "./appactions.js";
 import { applyPageMarks, hrtAlarmHtml, hrtStateNow, openHrtAlarms, markTitle, marksOf, openItemsNow, phoneTab, resetOpenItems } from "./openitems.js";
 
@@ -61,7 +62,7 @@ export function renderNav() {
   setPrimeHidden(D.appMode.primeHiddenAreas(appMode(), hrtStage === "glow" || hrtStage === "alarm"));
   navRoot.innerHTML =
     drawerHtml({ view: S.view, arg: S.arg, open: S.menuOpen, esc, back: S.logEdit?.back ?? null, marks, mode: modeSwitchHtml() }) +
-    (bar ? tabbarHtml({ view: S.view, arg: S.arg, back: S.logEdit?.back ?? null, quickOpen: Boolean(S.quickOpen), slots: S.prefs.barSlots, sub: S.subMenu, marks }) + quickSheetHtml(Boolean(S.quickOpen), DP.quickItems(QUICK, S.prefs.quick), oneInputHtml()) : "") +
+    (bar ? tabbarHtml({ view: S.view, arg: S.arg, back: S.logEdit?.back ?? null, quickOpen: Boolean(S.quickOpen), slots: S.prefs.barSlots, sub: S.subMenu, marks }) + quickSheetHtml(Boolean(S.quickOpen), DP.quickItems(QUICK, S.prefs.quick), oneInputHtml() + (S.quickOpen ? ND.draftBarHtml(true) : "")) : "") +
     // Warnung: Hormongabe seit 12 Stunden überfällig (1.113.0)
     hrtAlarmHtml(esc);
   document.body.classList.toggle("has-tabbar", bar);
@@ -87,6 +88,25 @@ function scrollToWhenReady(elementId, tries = 60) {
     return;
   }
   if (tries > 0) requestAnimationFrame(() => scrollToWhenReady(elementId, tries - 1));
+}
+
+/**
+ * Schnell-erfassen-Blatt schließen (1.376.3): Wasser, Koffein und Supplements aus dem Blatt speichert
+ * der Nutzer selbst – sind dort Änderungen offen (und die Seite dahinter gehört nicht zu Nutrition),
+ * fragt die App: speichern, verwerfen oder im Blatt bleiben.
+ */
+function closeQuick() {
+  if (!ND.leavesDraftArea(S.view)) {
+    S.quickOpen = false;
+    return renderNav();
+  }
+  void ND.leaveDraft((q) => window.confirm(q), "in der Schnellerfassung").then((r) => {
+    if (r !== "stay") {
+      S.quickOpen = false;
+      toast(r === "saved" ? "Gespeichert." : "Änderungen verworfen.");
+    }
+    render();
+  });
 }
 
 export function quickGo(id) {
@@ -162,10 +182,13 @@ navRoot.addEventListener("click", (ev) => {
     S.quickOpen = false;
     return setMenu(true);
   }
-  if (el.dataset.act === "quick-open" || el.dataset.act === "quick-close") {
-    S.quickOpen = el.dataset.act === "quick-open" ? !S.quickOpen : false;
+  if (el.dataset.act === "quick-close" || (el.dataset.act === "quick-open" && S.quickOpen)) return closeQuick();
+  if (el.dataset.act === "quick-open") {
+    S.quickOpen = true;
     return renderNav();
   }
+  // Speichern-Leiste im Schnellblatt (1.376.3)
+  if (el.dataset.act === "nd-save" || el.dataset.act === "nd-discard") return actions[el.dataset.act](el);
   if (el.dataset.act === "quick-go") return quickGo(el.dataset.arg);
   // Suchfeld im Menü (1.207.0): öffnet die Suche – vorher kam der Tipp hier nicht an
   if (el.dataset.act === "gs-open") return actions["gs-open"](el);
@@ -214,10 +237,7 @@ navRoot.addEventListener("keydown", (ev) => {
 
 document.addEventListener("keydown", (ev) => {
   if (ev.key === "Escape" && S.menuOpen) setMenu(false);
-  if (ev.key === "Escape" && S.quickOpen) {
-    S.quickOpen = false;
-    renderNav();
-  }
+  if (ev.key === "Escape" && S.quickOpen) closeQuick();
 });
 
 /**

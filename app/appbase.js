@@ -188,7 +188,8 @@ export function go(view, arg = null) {
   if (ND.leavesDraftArea(view)) {
     void ND.leaveDraft((q) => window.confirm(q)).then((r) => {
       if (r === "stay") return render();
-      toast(r === "saved" ? "Nutrition gespeichert." : "Änderungen verworfen.");
+      if (r === "saved" || r === "discarded") S.quickOpen = false;
+      toast(r === "saved" ? "Gespeichert." : "Änderungen verworfen.");
       go(view, arg);
     });
     return;
@@ -218,7 +219,9 @@ export const menuButton = () =>
   S.catalog ? `<button class="menu-btn" data-act="menu-open" aria-label="Menü öffnen" aria-expanded="${S.menuOpen ? "true" : "false"}">${icon("menu")}</button>` : "";
 
 export function header(title, { back = null, sub = "", intro = "" } = {}) {
-  return `<header class="top"><div class="wrap">
+  // Settings (1.376.3, Wunsch des Nutzers 22.12.2026): Versionsnummer klein links neben der Figur
+  const version = title === "Settings" ? `<span class="top__version" title="Version ${esc(C.MOBILE_VERSION)}">v${esc(C.MOBILE_VERSION)}</span>` : "";
+  return `<header class="top${version ? " top--version" : ""}">${version}<div class="wrap">
     ${menuButton()}
     ${backButton(back)}
     <h1${title.length > 11 ? ' class="h1--long"' : ""}>${esc(title)}${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</h1>

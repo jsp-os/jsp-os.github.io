@@ -5996,3 +5996,9 @@ body.has-nd-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 160px); }
 /* Blutabnahme: Quotienten berechnen (1.376.2, wie PC 1.0.459) */
 .lab-ratio-auto { display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; font-weight: 600; }
 .lab-ratio-auto input { width: 22px; height: 22px; flex: none; }
+
+/* Speichern-Leiste im Schnell-erfassen-Blatt (1.376.3) */
+.nd-bar.nd-bar--sheet { position: static; left: auto; right: auto; bottom: auto; margin: 10px 0 4px; max-width: none; }
+/* Settings: Versionsnummer klein links neben der Figur „Pro“ (1.376.3) */
+.top__version { position: absolute; z-index: 2; top: calc(var(--safe-top) + 26px); right: 62px; font-size: .7rem; line-height: 1; white-space: nowrap; color: var(--on-navy-muted); font-variant-numeric: tabular-nums; pointer-events: none; }
+.top--version h1 { padding-right: 118px; }
