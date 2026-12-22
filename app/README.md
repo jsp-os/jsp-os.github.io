@@ -4578,6 +4578,10 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.376.1 (22.12.2026, PC 1.0.458): Teil 1 + Teil 2 sind ein Trainingstag
+
+- Ein großes Training, das über den Tag in „Teil 1“ und „Teil 2“ gesplittet ist (z. B. „OK 3 · Teil 1“ / „OK 3 · Teil 2“), zählt in der Wochenübersicht (Training) und bei den Wochenzielen (Overview) als eine Einheit; beide Teile bleiben als eigene Einträge sichtbar und behalten ihre eigene Workout-Mahlzeit. Regeln `splitSessions` in `pcdomain.js` (über `weekOverview`, `dashboard.weeklyGoals`).
+
 ## 1.376.0 (21.12.2026, PC 1.0.457): Verbesserungen aus dem Praxistest
 
 - Mahlzeit erfassen: Bei leerem Teller wird nicht mehr die schon belegte Mahlzeit vorgeschlagen, sondern die nächste freie (`food.js` `freeMealKey`, wie PC `freeSlotIndex`); eine selbst gewählte Mahlzeit bleibt.

@@ -18515,6 +18515,25 @@ __export(dashboard_exports, {
   weekMetMinutes: () => weekMetMinutes,
   weeklyGoals: () => weeklyGoals
 });
+
+// src/domain/splitSessions.ts
+var PART = /\s*(?:[·\-–—:,|/]\s*)?\(?\s*Teil\s*(\d+)\s*\)?\s*$/i;
+function splitPart(title) {
+  const t = (title ?? "").trim();
+  const m = PART.exec(t);
+  if (!m) return { base: t, part: null };
+  const base = t.slice(0, m.index).replace(/\s*\((leicht|light)\)\s*$/i, "").trim().toLowerCase();
+  return { base, part: Number(m[1]) };
+}
+function trainingUnitKey(w) {
+  const { base, part } = splitPart(w.title ?? "");
+  return part === null ? `id:${w.id}` : `teil:${w.date}:${base}`;
+}
+function trainingUnitCount(workouts) {
+  return new Set(workouts.map(trainingUnitKey)).size;
+}
+
+// src/domain/dashboard.ts
 var BASELINE_DAYS = 28;
 var RECENT_VITAL_DAYS = 3;
 var HEADLINES = {
@@ -18779,9 +18798,9 @@ function weeklyGoals(input) {
   const out = [];
   const fromPlan = own.trainings === null && !!input.planDays && input.planDays > 0;
   const target = own.trainings ?? (fromPlan && input.planDays ? input.planDays : DEFAULT_WEEK_TRAININGS);
-  const done = new Set(
-    data.workouts.filter((w) => w.status === "done" && inWeek2(w.date)).map((w) => w.id)
-  ).size;
+  const done = trainingUnitCount(
+    data.workouts.filter((w) => w.status === "done" && inWeek2(w.date))
+  );
   const cardioBlocks2 = /* @__PURE__ */ new Map();
   for (const c of input.cardio)
     cardioBlocks2.set(c.workoutId, (cardioBlocks2.get(c.workoutId) ?? 0) + c.blocks);
@@ -78838,6 +78857,11 @@ function summarizeWeek(monday2, workouts, cardio, statuses, recovery2 = []) {
   const strength = { sessions: 0, minutes: 0, sets: 0, volumeKg: 0 };
   const cardioSum = { sessions: 0, minutes: 0, distanceKm: 0, avgWatt: null };
   const mobility = { sessions: 0, minutes: 0, sets: 0, recoveryMinutes: 0 };
+  const units = {
+    strength: /* @__PURE__ */ new Set(),
+    cardio: /* @__PURE__ */ new Set(),
+    mobility: /* @__PURE__ */ new Set()
+  };
   let wattSum = 0;
   let wattTime = 0;
   const entriesBy = /* @__PURE__ */ new Map();
@@ -78869,19 +78893,20 @@ function summarizeWeek(monday2, workouts, cardio, statuses, recovery2 = []) {
     });
     entriesBy.set(w.date, list4);
     if (active) continue;
+    const unit = trainingUnitKey(w);
     if (hasStrength) {
-      strength.sessions += 1;
+      units.strength.add(unit);
       strength.sets += strengthSets;
       strength.volumeKg += Math.max(0, w.volumeKg);
       strength.minutes += Math.max(0, (minutes5 ?? 0) - (hasCardio ? cardioMin : 0) - mobilityMin);
     }
     if (hasMobility) {
-      mobility.sessions += 1;
+      units.mobility.add(unit);
       mobility.sets += mobilitySets;
       mobility.minutes += mobilityMin;
     }
     if (hasCardio) {
-      cardioSum.sessions += 1;
+      units.cardio.add(unit);
       cardioSum.minutes += cardioMin;
       for (const c of blocks) {
         cardioSum.distanceKm += Math.max(0, c.distanceM) / 1e3;
@@ -78909,6 +78934,9 @@ function summarizeWeek(monday2, workouts, cardio, statuses, recovery2 = []) {
     });
     entriesBy.set(r2.date, list4);
   }
+  strength.sessions = units.strength.size;
+  cardioSum.sessions = units.cardio.size;
+  mobility.sessions = units.mobility.size;
   cardioSum.avgWatt = wattTime > 0 ? Math.round(wattSum / wattTime) : null;
   const statusBy = new Map(statuses.filter((s) => inWeek2.has(s.date)).map((s) => [s.date, s.kind]));
   const days3 = dates.map((date, i) => ({
@@ -78919,7 +78947,7 @@ function summarizeWeek(monday2, workouts, cardio, statuses, recovery2 = []) {
     status: statusBy.get(date) ?? null
   }));
   const totalMinutes = strength.minutes + cardioSum.minutes + mobility.minutes;
-  const sessions2 = sorted.filter((w) => w.status !== "active").length;
+  const sessions2 = trainingUnitCount(sorted.filter((w) => w.status !== "active"));
   return {
     monday: monday2,
     sunday: dates[6] ?? monday2,
