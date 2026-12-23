@@ -4578,6 +4578,11 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.378.3 (23.12.2026, PC 1.0.468): Fotos in den Protokoll-Kopfbildern, Datenprüfung erkennt Gegenspieler
+
+- Body & Longevity → Protocols: zwölf Protokolle zeigen ein Foto zum Thema (Unsplash/Pexels, vom Nutzer ausgewählt) statt der Landschaft – `protokoll/<id>-m.webp` (960 × 600), offline vorgeladen. Charged: langsamer Zoom und Lichtpunkte, Prime still. 50 Tage Happy Life behält die Landschaft.
+- Gleiche Logik wie am PC (`D.dataCheck`): Übungen mit „…maschine“ im Namen galten nicht mehr fälschlich als Unterarm-, Bizeps- oder Ellbogen-Übung („chin“ nur am Wortanfang). Schmerz-Rückfragen mit Gegenspielern (Rücken ↔ Bauch, Bizeps ↔ Trizeps) gibt es am PC unter Insights → Datenprüfung.
+
 ## 1.378.2 (23.12.2026, Handy allein): Haltezeit in Minuten und Sekunden, Abschließen mit klarer Meldung
 
 - Mobility-Sätze zeigten die Haltezeit mit dem Minuten-Format der Schlafdauer: 180 s erschien als „3 h“. Jetzt m:ss (`D.cardio.formatDuration`, wie am PC), Eingabe weiter „0:45“ (m:ss) oder Minuten. „Letztes Mal“ zeigt bei Mobility Haltezeit und Wiederholungen statt „1×– kg“.

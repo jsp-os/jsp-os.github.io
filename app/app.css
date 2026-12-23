@@ -6335,6 +6335,14 @@ body.has-nd-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 160px); }
 .ph-bar { display: block; height: 6px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c-scene-light) 22%, transparent); }
 .ph-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--c-scene-sun), var(--c-scene-sun-soft)); transition: width 0.6s ease; }
 .ph-next { overflow: hidden; color: var(--c-scene-gold-soft); font-size: 0.78rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+/* Fotos im Kopfbild (1.378.3, wie PC 1.0.468): Charged Zoom und Lichtpunkte, Prime still */
+.ph-foto { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph-foto--zoom { transform-origin: 60% 50%; animation: ph-zoom 38s ease-in-out infinite alternate; }
+@keyframes ph-zoom { from { transform: scale(1); } to { transform: scale(1.09) translate(-1.5%, 1%); } }
+.ph-glints { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ph-glints i { position: absolute; border-radius: 50%; background: var(--c-scene-sun); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--c-scene-gold) 60%, transparent); opacity: 0; animation: ph-glint 14s ease-in-out infinite; }
+@keyframes ph-glint { 0% { opacity: 0; transform: translateY(10px); } 20% { opacity: .8; } 80% { opacity: .55; } 100% { opacity: 0; transform: translateY(-40px); } }
+.ph--foto .ph-scrim { background: linear-gradient(90deg, color-mix(in srgb, var(--c-scene-night) 74%, transparent) 0%, color-mix(in srgb, var(--c-scene-night) 38%, transparent) 42%, color-mix(in srgb, var(--c-scene-night) 0%, transparent) 70%), linear-gradient(180deg, color-mix(in srgb, var(--c-scene-night) 0%, transparent) 48%, color-mix(in srgb, var(--c-scene-night) 68%, transparent) 100%); }
 .ph-ort { margin: 6px 2px 0; color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
 .ph-ort b { margin-right: 6px; color: var(--fg); }
 .ph--narrow .ph-text h4 { font-size: 1.45rem; }

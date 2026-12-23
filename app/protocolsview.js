@@ -592,7 +592,7 @@ export function protocolsTabHtml() {
         return `<button role="tab" aria-selected="${on}" class="prot-pick__btn ${on ? "is-active" : ""}" data-act="prot-pick" data-arg="${esc(p.id)}"><b>${esc(p.name)}</b><span class="small">${esc(p.book)}</span>${pr.done ? `<span class="muted small">✓ ${pr.done}/${pr.total}</span>` : ""}</button>`;
       }).join("")}${extraTiles}</div>
     </section>
-    ${extra === "besser-50" ? "" : D.protokollHero.protokollHeroHtml(extra ?? active.id, state, { today: today(), wide: false, mode: appMode() })}
+    ${extra === "besser-50" ? "" : D.protokollHero.protokollHeroHtml(extra ?? active.id, state, { today: today(), wide: false, mode: appMode(), fotoBase: "protokoll/" })}
     ${extra === "btm-challenge" ? challengeHtml(state) : extra === "happy-life-50" ? happyHtml(state) : extra === "besser-50" ? besserHtml(state) : extra === "matcha-ritual" ? matchaHtml(state) : detailHtml(active, state)}
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Gemeinsamer Nenner</h3></summary>${list(L.COMMON_GROUND)}</details>
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Wo sich die Protokolle widersprechen</h3></summary>

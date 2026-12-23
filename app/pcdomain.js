@@ -16484,11 +16484,11 @@ var REGION_EXERCISES = {
   R\u00FCcken: /rücken|kreuzheben|deadlift|rudern|\brow|latzug|\blat\b|pulldown|pull-?up|klimm|hyperext|\bback|good ?morning|kniebeug|squat|beinpresse|leg ?press|leg ?curl|beinbeuger|hip ?thrust|glute|booty|gesäß|kickback|abduk|adduk|pullover|shrug|t-?bar/i,
   Nacken: /shrug|nacken|\bneck|schulterdrück|shoulder ?press|military|face ?pull|upright|aufrecht/i,
   Schulter: /schulter|shoulder|press|drück|\bbank|bench|dips|\bfly|butterfly|lateral|seitheben|frontheben|raise|pull|\bzug|latzug|rudern|\brow|face/i,
-  Ellbogen: /curl|bizeps|biceps|trizeps|triceps|extension|press|drück|dips|pushdown|pull|\bzug|latzug|rudern|\brow|chin|unterarm|forearm|grip/i,
+  Ellbogen: /curl|bizeps|biceps|trizeps|triceps|extension|press|drück|dips|pushdown|pull|\bzug|latzug|rudern|\brow|\bchin|unterarm|forearm|grip/i,
   Handgelenk: /unterarm|forearm|wrist|handgelenk|grip|griff|curl|pronation|supination|squeeze|farmer|press|drück|\bbank|bench/i,
   Hand: /grip|griff|squeeze|\bhand|finger|farmer|unterarm|forearm/i,
-  Unterarm: /unterarm|forearm|wrist|handgelenk|grip|griff|curl|pronation|supination|squeeze|farmer|rudern|\brow|\bzug|pull|latzug|klimm|chin|deadlift|kreuzheben|shrug/i,
-  Bizeps: /curl|bizeps|biceps|rudern|\brow|\bzug|latzug|pull|chin|klimm/i,
+  Unterarm: /unterarm|forearm|wrist|handgelenk|grip|griff|curl|pronation|supination|squeeze|farmer|rudern|\brow|\bzug|pull|latzug|klimm|\bchin|deadlift|kreuzheben|shrug/i,
+  Bizeps: /curl|bizeps|biceps|rudern|\brow|\bzug|latzug|pull|\bchin|klimm/i,
   Trizeps: /trizeps|triceps|extension|pushdown|dips|press|drück|\bbank|bench|kickback/i,
   Brust: /brust|chest|bench|\bbank|press|drück|\bfly|butterfly|dips|push/i,
   Bauch: /bauch|abdom|crunch|sit-?up|plank|core|leg ?raise|beinheben/i,
@@ -16501,7 +16501,15 @@ var REGION_EXERCISES = {
   Achillessehne: /wade|waden|calf|calves|jump|sprung|step/i,
   Fu\u00DF: /wade|waden|calf|calves|squat|kniebeug|lunge|ausfall|jump|sprung|step/i
 };
-var regionInvolved = (region, exerciseName) => REGION_EXERCISES[region]?.test(exerciseName) ?? false;
+var COUNTER_REGIONS = {
+  R\u00FCcken: ["Bauch"],
+  Bauch: ["R\xFCcken"],
+  Bizeps: ["Trizeps"],
+  Trizeps: ["Bizeps"]
+};
+var regionInvolved = (region, exerciseName) => [region, ...COUNTER_REGIONS[region] ?? []].some(
+  (r2) => REGION_EXERCISES[r2]?.test(exerciseName) ?? false
+);
 function painRegionsFor(exerciseName, date, pain) {
   const from = shiftDays(date, -PAIN_LOOKBACK_DAYS);
   const name = exerciseName.trim().toLowerCase();
@@ -16517,6 +16525,10 @@ function painRegionsFor(exerciseName, date, pain) {
   }
   return out;
 }
+var painReturnQuestion = (regions) => {
+  const named = regions.filter((r2) => r2 !== "Schmerz");
+  return named.length ? `Nach Schmerzen (${named.join(", ")}) wieder gesteigert?` : "Nach Schmerzen wieder gesteigert?";
+};
 var painQuestion = (regions) => regions.length === 1 && regions[0] === "Schmerz" ? "Wegen Schmerzen bewusst reduziert?" : `Wegen Schmerzen (${regions.filter((r2) => r2 !== "Schmerz").join(", ")}) bewusst reduziert?`;
 
 // src/domain/weeklyAnalysis.ts
@@ -16732,8 +16744,19 @@ function trainingIssues(setLog, workouts, week, pain = []) {
   const issues = [];
   const all = sessions(setLog.filter((s) => s.exerciseCategory !== "cardio"));
   const lastByExercise = /* @__PURE__ */ new Map();
+  const painDropBy = /* @__PURE__ */ new Map();
   for (const s of all) {
     const previous = lastByExercise.get(s.exerciseId);
+    const prevPainDrop = painDropBy.get(s.exerciseId) ?? [];
+    {
+      const now = topWorkWeight(s.sets);
+      const before = previous ? topWorkWeight(previous.sets) : null;
+      const change2 = now !== null && before !== null ? relativeChange(now, before) : null;
+      painDropBy.set(
+        s.exerciseId,
+        change2 !== null && change2 < -0.2 ? painRegionsFor(s.exerciseName, s.date, pain) : []
+      );
+    }
     if (inWeek(s.date, week)) {
       const hints = setHints(
         s.sets,
@@ -16746,10 +16769,11 @@ function trainingIssues(setLog, workouts, week, pain = []) {
         const change2 = relativeChange(now, before);
         if (change2 !== null && Math.abs(change2) > 0.2) {
           const regions = change2 < 0 ? painRegionsFor(s.exerciseName, s.date, pain) : [];
+          const question = regions.length ? painQuestion(regions) : change2 > 0 && prevPainDrop.length ? painReturnQuestion(prevPainDrop) : null;
           hints.push({
             key: `${s.workoutId}.${s.exerciseId}.jump`,
             text: `${s.exerciseName}: h\xF6chstes Arbeitsgewicht ${formatNumber(now, 1)} kg nach ${formatNumber(before, 1)} kg am ${formatDate(previous.date)} (${formatSigned(change2 * 100, 0)} %).`,
-            ...regions.length ? { question: painQuestion(regions) } : {}
+            ...question ? { question } : {}
           });
         }
       }
@@ -18259,7 +18283,18 @@ function glideKey(el) {
   const buttons = [...el.children].map((b) => b.textContent?.trim() ?? "").join("|");
   return `${label}#${buttons}`;
 }
+var watched = /* @__PURE__ */ new WeakSet();
+var sizeObserver = null;
+function watchSize(el) {
+  if (watched.has(el) || typeof ResizeObserver === "undefined") return;
+  sizeObserver ?? (sizeObserver = new ResizeObserver((entries) => {
+    for (const e of entries) if (e.target instanceof HTMLElement) placeGlider(e.target);
+  }));
+  watched.add(el);
+  sizeObserver.observe(el);
+}
 function placeGlider(el) {
+  watchSize(el);
   const active = el.querySelector(ACTIVE_SELECTOR);
   if (!active || el.offsetParent === null) {
     el.classList.remove("has-glider");
@@ -43444,6 +43479,7 @@ function besserHtml(s, o) {
 // src/domain/protokollHero.ts
 var protokollHero_exports = {};
 __export(protokollHero_exports, {
+  PROTOKOLL_FOTOS: () => PROTOKOLL_FOTOS,
   heroData: () => heroData,
   heroMotion: () => heroMotion,
   protokollHeroHtml: () => protokollHeroHtml
@@ -44042,6 +44078,42 @@ function protokollSzeneSvg(id6, w = 1200, h = 300, cls = "ph-scene", css = true)
 }
 
 // src/domain/protokollHero.ts
+var PROTOKOLL_FOTOS = {
+  huberman: { motiv: "Erbgut in Bewegung", von: "Google DeepMind", quelle: "Pexels" },
+  attia: { motiv: "Zellen unter dem Fluoreszenzmikroskop", von: "merlin", quelle: "Pexels" },
+  strunz: { motiv: "DNA-Doppelhelix", von: "Sangharsh Lohakare", quelle: "Unsplash" },
+  sinclair: { motiv: "Molek\xFClmodell", von: "Terry Vlisidis", quelle: "Unsplash" },
+  greger: { motiv: "Blattadern im Gegenlicht", von: "Ash Edmonds", quelle: "Unsplash" },
+  darm: { motiv: "Genexpressions-Chip", von: "National Cancer Institute", quelle: "Unsplash" },
+  truebel: { motiv: "Zelle im Licht", von: "Marek Piwnicki", quelle: "Pexels" },
+  kompass: { motiv: "Bausteine des Lebens", von: "Google DeepMind", quelle: "Pexels" },
+  augen: { motiv: "Iris in Nahaufnahme", von: "Arnold Zhou", quelle: "Unsplash" },
+  wasserfasten: { motiv: "Wassertropfen", von: "Terry Vlisidis", quelle: "Unsplash" },
+  "btm-challenge": { motiv: "Geflecht aus Naturfasern", von: "Jonathan Borba", quelle: "Pexels" },
+  "matcha-ritual": { motiv: "Matcha, L\xF6ffel und Besen", von: "Matcha & CO", quelle: "Unsplash" }
+};
+var GLINTS = [
+  [8, 72, 3, 14, 0],
+  [18, 30, 2, 11, -3],
+  [27, 84, 4, 17, -7],
+  [36, 22, 2, 13, -2],
+  [47, 66, 3, 15, -9],
+  [55, 40, 2, 12, -5],
+  [63, 78, 5, 19, -11],
+  [71, 26, 3, 16, -4],
+  [79, 58, 2, 13, -8],
+  [86, 36, 4, 18, -1],
+  [92, 80, 2, 12, -6],
+  [97, 18, 3, 15, -10]
+];
+function fotoHtml(id6, f2, o, motion) {
+  const base = o.fotoBase ?? "/protokoll/";
+  const src3 = `${base}${id6}${o.wide ? "" : "-m"}.webp`;
+  const glints = motion ? `<div class="ph-glints" aria-hidden="true">${GLINTS.map(
+    ([x, y, r2, t, d]) => `<i class="bz-a" style="left:${x}%;top:${y}%;width:${r2 * 2}px;height:${r2 * 2}px;animation-duration:${t}s;animation-delay:${d}s"></i>`
+  ).join("")}</div>` : "";
+  return `<img class="ph-foto${motion ? " bz-a ph-foto--zoom" : ""}" src="${esc2(src3)}" alt="${esc2(f2.motiv)}" loading="lazy" decoding="async">${glints}`;
+}
 var heroMotion = (mode) => mode !== "prime";
 var esc2 = (s) => String(s ?? "").replace(
   /[&<>"']/g,
@@ -44083,20 +44155,22 @@ function heroData(id6, state, today) {
 }
 function protokollHeroHtml(id6, state, o) {
   const z = PROTOKOLL_SZENEN[id6];
+  const foto = PROTOKOLL_FOTOS[id6];
   const d = heroData(id6, state, o.today);
-  if (!z || !d) return "";
+  if (!z && !foto || !d) return "";
   const motion = heroMotion(o.mode);
-  const svg = protokollSzeneSvg(id6, o.wide ? 1200 : 640, o.wide ? 300 : 360, "ph-scene", motion);
+  const svg = foto ? fotoHtml(id6, foto, o, motion) : protokollSzeneSvg(id6, o.wide ? 1200 : 640, o.wide ? 300 : 360, "ph-scene", motion);
+  const ort = foto ? `<b>${esc2(foto.motiv)}</b>Foto: ${esc2(foto.von)} \xB7 ${esc2(foto.quelle)}` : `<b>${esc2(z.ort)}</b>${esc2(z.bild)}`;
   const kpis = d.kpis.length ? `<div class="ph-kpis">${d.kpis.slice(0, o.wide ? 4 : 3).map(
     (k) => `<span class="ph-kpi"><b>${esc2(k.value)}</b><small>${esc2(k.label)}</small></span>`
   ).join("")}</div>` : "";
   const bar = d.pct !== null ? `<span class="ph-bar" role="img" aria-label="${d.pct} Prozent"><span style="width:${Math.max(0, Math.min(100, d.pct))}%"></span></span>` : "";
   const prog = d.progress || d.next ? `<div class="ph-prog"><span class="ph-prog__t">${esc2(d.progress ?? "Bereit f\xFCr den Start")}</span>${d.progress ? bar : ""}${d.next ? `<span class="ph-next">${d.progress ? "Als N\xE4chstes" : "Erster Schritt"}: ${esc2(d.next)}</span>` : ""}</div>` : "";
-  return `<section class="ph ${o.wide ? "ph--wide" : "ph--narrow"}${motion ? "" : " bz-still"}" aria-label="${esc2(d.name)}">
+  return `<section class="ph ${o.wide ? "ph--wide" : "ph--narrow"}${foto ? " ph--foto" : ""}${motion ? "" : " bz-still"}" aria-label="${esc2(d.name)}">
 <div class="ph-hero">${svg}<div class="ph-scrim"></div>
 <div class="ph-text"><small>${esc2(d.over)}</small><h4>${esc2(d.name)}</h4>${d.line ? `<p>${esc2(d.line)}</p>` : ""}</div>
 <div class="ph-foot">${kpis}${prog}</div></div>
-<p class="ph-ort"><b>${esc2(z.ort)}</b>${esc2(z.bild)}</p></section>`;
+<p class="ph-ort">${ort}</p></section>`;
 }
 
 // src/domain/vitalSigns.ts
