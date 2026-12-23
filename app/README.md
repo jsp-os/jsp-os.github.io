@@ -4578,6 +4578,12 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.378.5 (23.12.2026, PC 1.0.470): To-dos auf einen anderen Tag verschieben
+
+- Checklisten → To-dos des Tages: neuer Knopf 📅 in jeder offenen Zeile. Er öffnet unter der Liste „Verschieben auf …“ mit Schnellwahl (Morgen, Übermorgen, Nächster Montag, In 1 Woche) und Monatskalender; Punkte unter dem Datum = offene To-dos an dem Tag. Vergangene Tage und der Ausgangstag sind gesperrt.
+- Mehrfachauswahl: Solange „Verschieben“ offen ist, wählt Antippen weitere offene To-dos aus (Haken), die Knöpfe sind ausgeblendet. Ein Tipp auf einen Tag verschiebt alle; danach „N To-dos auf … verschoben · Rückgängig“.
+- Logik `T.moveTodosToDate` (todosdata.js, wie `move_todos_to_date` in checklist.rs): Erledigte bleiben, gleicher Text am Zieltag wird zusammengelegt (Löschvermerk an den PC), sonst ans Ende des Tages. Schnellwahl, Punkte und Meldung aus `D.todoShift` (src/domain/todoShift.ts). Aktionen heißen `todo-mv*` (`todo-shift` ist der Wochenwechsel).
+
 ## 1.378.4 (23.12.2026, PC 1.0.469): Bereiche anordnen mit Inhalt, frei nebeneinander
 
 - Anordnen (3 Sekunden halten): zugeklappte Karten zeigen beim Anordnen ihren Inhalt als Miniatur statt nur der Kopfzeile (`html:not([data-arranging])` vor der Regel für `data-collapsed`).

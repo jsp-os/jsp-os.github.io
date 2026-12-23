@@ -1763,16 +1763,16 @@ function goalProgress(goal, actual, decimals) {
   return { kind: "over", value: -diff };
 }
 function describeGoalProgress(p, unit) {
-  const fmt7 = (v) => unit === "kcal" ? formatKcal(v) : formatGrams(v);
+  const fmt8 = (v) => unit === "kcal" ? formatKcal(v) : formatGrams(v);
   switch (p.kind) {
     case "none":
       return "";
     case "remaining":
-      return `noch ${fmt7(p.value)}`;
+      return `noch ${fmt8(p.value)}`;
     case "reached":
       return "Ziel erreicht";
     case "over":
-      return `${fmt7(p.value)} \xFCber dem Ziel`;
+      return `${fmt8(p.value)} \xFCber dem Ziel`;
   }
 }
 
@@ -16859,13 +16859,13 @@ function measurementIssues(measurements, categoryOf2, week) {
       if (prev.value < MIN_JUMP_BASE) continue;
       const change2 = relativeChange(cur.value, prev.value);
       if (change2 === null || Math.abs(change2) <= MEASUREMENT_JUMP) continue;
-      const fmt7 = (v) => `${formatNumber(v, cur.decimals)} ${cur.unit}`;
+      const fmt8 = (v) => `${formatNumber(v, cur.decimals)} ${cur.unit}`;
       issues.push({
         key: `m.${cur.id}`,
         date: cur.date,
         area: "K\xF6rper",
         ref: { kind: "measurement", id: cur.id, date: cur.date },
-        text: `${cur.metricName}: ${fmt7(cur.value)} am ${formatDate(cur.date)} nach ${fmt7(prev.value)} am ${formatDate(prev.date)} (${formatSigned(change2 * 100, 0)} %) \u2013 Tippfehler oder andere Messgr\xF6\xDFe?`
+        text: `${cur.metricName}: ${fmt8(cur.value)} am ${formatDate(cur.date)} nach ${fmt8(prev.value)} am ${formatDate(prev.date)} (${formatSigned(change2 * 100, 0)} %) \u2013 Tippfehler oder andere Messgr\xF6\xDFe?`
       });
     }
   }
@@ -18039,11 +18039,11 @@ function afterDoseComparison(days3, values, meta) {
     otherMean: mean2(other)
   };
 }
-function describeDoseComparison(c, fmt7) {
+function describeDoseComparison(c, fmt8) {
   if (c.afterCount < MIN_GROUP_DAYS || c.otherCount < MIN_GROUP_DAYS || c.afterMean === null || c.otherMean === null) {
     return `Noch zu wenige Tage f\xFCr den Vergleich (je mindestens ${MIN_GROUP_DAYS}, vorhanden: ${c.afterCount} nach einer Gabe, ${c.otherCount} andere).`;
   }
-  const f2 = fmt7 ?? ((v) => `${formatNumber(v, c.decimals)}${c.unit ? ` ${c.unit}` : ""}`);
+  const f2 = fmt8 ?? ((v) => `${formatNumber(v, c.decimals)}${c.unit ? ` ${c.unit}` : ""}`);
   return `Im Mittel ${f2(c.afterMean)} am Tag nach einer Gabe, ${f2(c.otherMean)} an anderen Tagen (${c.afterCount} bzw. ${c.otherCount} Tage).`;
 }
 
@@ -21188,7 +21188,7 @@ function setPath(o, path, value3, src3) {
   else cur[last] = structuredClone(value3);
 }
 function mergeProtocolRaw(base, other) {
-  const parse = (s) => {
+  const parse2 = (s) => {
     if (!s) return null;
     try {
       const v = JSON.parse(s);
@@ -21197,8 +21197,8 @@ function mergeProtocolRaw(base, other) {
       return null;
     }
   };
-  const a2 = parse(base);
-  const b = parse(other);
+  const a2 = parse2(base);
+  const b = parse2(other);
   if (!a2) return b ? other : base;
   if (!b) return base;
   const sa = readStamps(a2);
@@ -23540,6 +23540,18 @@ function shiftMonth2(month2, n3) {
   const mm = (m2 % 12 + 12) % 12;
   return `${String(year).padStart(4, "0")}-${String(mm + 1).padStart(2, "0")}`;
 }
+function monthGrid(month2) {
+  const y = Number(month2.slice(0, 4));
+  const m2 = Number(month2.slice(5, 7));
+  const first = new Date(Date.UTC(y, m2 - 1, 1)).getUTCDay();
+  const offset = (first + 6) % 7;
+  const cells = Array.from({ length: offset }, () => null);
+  for (let d = 1; d <= daysInMonth(y, m2); d++) cells.push(iso3(y, m2, d));
+  while (cells.length % 7 !== 0) cells.push(null);
+  const weeks = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  return weeks;
+}
 var MONTHS2 = [
   "Januar",
   "Februar",
@@ -23585,6 +23597,73 @@ function defaultRepeatEnd(start, repeat) {
   const yy = Number(month2.slice(0, 4));
   const mm = Number(month2.slice(5, 7));
   return addDays2(iso3(yy, mm, Math.min(d, daysInMonth(yy, mm))), -1);
+}
+
+// src/domain/todoShift.ts
+var todoShift_exports = {};
+__export(todoShift_exports, {
+  canShiftTo: () => canShiftTo,
+  monthRange: () => monthRange,
+  openCountsByDate: () => openCountsByDate,
+  quickTargets: () => quickTargets,
+  shiftDays: () => shiftDays2,
+  shiftMessage: () => shiftMessage,
+  shortDayLabel: () => shortDayLabel
+});
+var WEEKDAY_SHORT2 = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+var parse = (iso6) => /* @__PURE__ */ new Date(`${iso6}T12:00:00Z`);
+var fmt2 = (d) => d.toISOString().slice(0, 10);
+function shiftDays2(iso6, n3) {
+  const d = parse(iso6);
+  d.setUTCDate(d.getUTCDate() + n3);
+  return fmt2(d);
+}
+function shortDayLabel(iso6) {
+  const d = parse(iso6);
+  return `${WEEKDAY_SHORT2[d.getUTCDay()]}, ${iso6.slice(8, 10)}.${iso6.slice(5, 7)}.`;
+}
+function quickTargets(today, from = today) {
+  const weekday3 = parse(today).getUTCDay();
+  const toMonday = (8 - weekday3) % 7 || 7;
+  const all = [
+    { label: "Morgen", date: shiftDays2(today, 1) },
+    { label: "\xDCbermorgen", date: shiftDays2(today, 2) },
+    { label: "N\xE4chster Montag", date: shiftDays2(today, toMonday) },
+    { label: "In 1 Woche", date: shiftDays2(today, 7) }
+  ];
+  const seen = /* @__PURE__ */ new Set([from]);
+  return all.filter((t) => {
+    if (seen.has(t.date)) return false;
+    seen.add(t.date);
+    return true;
+  });
+}
+function canShiftTo(date, today, from) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= today && date !== from;
+}
+function openCountsByDate(todos) {
+  const out = /* @__PURE__ */ new Map();
+  for (const t of todos) {
+    if (Number(t.done) || t.listId) continue;
+    out.set(t.date, (out.get(t.date) ?? 0) + 1);
+  }
+  return out;
+}
+function monthRange(month2) {
+  const [y, m2] = month2.split("-").map(Number);
+  const last = new Date(Date.UTC(y, m2, 0)).getUTCDate();
+  return [`${month2}-01`, `${month2}-${String(last).padStart(2, "0")}`];
+}
+function shiftMessage(moved, merged, date) {
+  const day2 = shortDayLabel(date);
+  const parts2 = [];
+  if (moved > 0) parts2.push(`${moved} ${moved === 1 ? "To-do" : "To-dos"} auf ${day2} verschoben`);
+  if (merged > 0)
+    parts2.push(
+      `${merged} ${merged === 1 ? "stand" : "standen"} dort schon und ${merged === 1 ? "wurde" : "wurden"} zusammengelegt`
+    );
+  if (parts2.length === 0) return "Nichts verschoben.";
+  return `${parts2.join(", ")}.`;
 }
 
 // src/domain/energy.ts
@@ -31659,7 +31738,7 @@ function spiroZones(t) {
   const zones = [0, 1, 2, 3, 4].map((i) => ({ from: bounds[i], to: bounds[i + 1] }));
   return zones.every((z) => z.from < z.to) ? zones : null;
 }
-var fmt2 = (v) => v === null ? "" : String(v).replace(".", ",");
+var fmt3 = (v) => v === null ? "" : String(v).replace(".", ",");
 function emptySpiroDraft(date) {
   const d = {
     id: null,
@@ -31680,14 +31759,14 @@ function spiroToDraft(t) {
   d.device = t.device ?? "";
   d.protocol = t.protocol;
   d.notes = t.notes ?? "";
-  for (const k of Object.keys(SPIRO_LIMITS)) d[k] = fmt2(t[k]);
+  for (const k of Object.keys(SPIRO_LIMITS)) d[k] = fmt3(t[k]);
   d.stages = t.stages.map((s) => ({
-    load: fmt2(s.load),
-    hr: fmt2(s.hr),
-    vo2: fmt2(s.vo2),
-    vco2: fmt2(s.vco2),
-    rer: fmt2(s.rer),
-    lactate: fmt2(s.lactate)
+    load: fmt3(s.load),
+    hr: fmt3(s.hr),
+    vo2: fmt3(s.vo2),
+    vco2: fmt3(s.vco2),
+    rer: fmt3(s.rer),
+    lactate: fmt3(s.lactate)
   }));
   return d;
 }
@@ -32078,16 +32157,16 @@ function applyImport(d, imp) {
     if (k === "date" && typeof v === "string") next.date = v;
     else if (k === "protocol" && typeof v === "string") next.protocol = v;
     else if (k in SPIRO_LIMITS && typeof v === "number" && !next[k].trim())
-      next[k] = fmt2(v);
+      next[k] = fmt3(v);
   }
   if (imp.stages.length)
     next.stages = imp.stages.map((s) => ({
-      load: fmt2(s.load),
-      hr: fmt2(s.hr),
-      vo2: fmt2(s.vo2),
-      vco2: fmt2(s.vco2),
-      rer: fmt2(s.rer),
-      lactate: fmt2(s.lactate)
+      load: fmt3(s.load),
+      hr: fmt3(s.hr),
+      vo2: fmt3(s.vo2),
+      vco2: fmt3(s.vco2),
+      rer: fmt3(s.rer),
+      lactate: fmt3(s.lactate)
     }));
   return next;
 }
@@ -46762,7 +46841,7 @@ function gutInputErrors(i) {
     errors.bristol = "Bitte mindestens Stuhlform, Bl\xE4hungen, eine Beschwerde oder eine Notiz angeben.";
   return errors;
 }
-var fmt3 = (n3, d = 0) => n3.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+var fmt4 = (n3, d = 0) => n3.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
 var pointsText = (n3) => n3.toLocaleString("de-DE", { maximumFractionDigits: 2 });
 function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT, avoid = null) {
   const from = addDays5(date, -(WINDOW_DAYS - 1));
@@ -46847,7 +46926,7 @@ function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT, avoid =
       "Ballaststoffe",
       20,
       fiberAvgG === null ? 0 : fiberAvgG / FIBER_TARGET_G,
-      fiberAvgG === null ? "keine Eintr\xE4ge" : `\xD8 ${fmt3(fiberAvgG)} g/Tag`,
+      fiberAvgG === null ? "keine Eintr\xE4ge" : `\xD8 ${fmt4(fiberAvgG)} g/Tag`,
       `\xD8 ${FIBER_TARGET_G} g/Tag`
     ),
     part(
@@ -50536,13 +50615,13 @@ function combineBodyMap(mode, input) {
   const cardioShare = mixed && MUSCLE_IDS.some((m2) => cardio[m2] > 0) ? Object.fromEntries(MUSCLE_IDS.map((m2) => [m2, values[m2] > 0 ? cardio[m2] / values[m2] : 0])) : void 0;
   return { values, cardioShare, strength, cardio, mobility, hasData };
 }
-function partsDetail(mode, r2, m2, fmt7) {
+function partsDetail(mode, r2, m2, fmt8) {
   const p = modeParts(mode);
   const several = [p.strength, p.cardio, p.mobility].filter(Boolean).length > 1;
   if (!several) return "";
   const parts2 = [];
-  if (p.cardio && r2.cardio[m2] >= 0.05) parts2.push(`Cardio ${fmt7(r2.cardio[m2])}`);
-  if (p.mobility && r2.mobility[m2] >= 0.05) parts2.push(`Mobility ${fmt7(r2.mobility[m2])}`);
+  if (p.cardio && r2.cardio[m2] >= 0.05) parts2.push(`Cardio ${fmt8(r2.cardio[m2])}`);
+  if (p.mobility && r2.mobility[m2] >= 0.05) parts2.push(`Mobility ${fmt8(r2.mobility[m2])}`);
   return parts2.length > 0 ? ` (davon ${parts2.join(" \xB7 ")})` : "";
 }
 function modeNote(mode) {
@@ -54171,14 +54250,14 @@ function bodyIssues(measurements, from, to) {
       const days3 = Math.max(1, dayDiff2(prev.date, cur.date));
       const delta = cur.value - prev.value;
       if (Math.abs(delta) / days3 <= limit.perDay) continue;
-      const fmt7 = (v) => `${formatNumber(v, cur.decimals)} ${cur.unit}`;
+      const fmt8 = (v) => `${formatNumber(v, cur.decimals)} ${cur.unit}`;
       out.push({
         key: `m.day.${cur.id}`,
         date: cur.date,
         area: "K\xF6rper",
         kind: "outlier",
         ref: { kind: "measurement", id: cur.id, date: cur.date },
-        text: `${cur.metricName}: ${fmt7(cur.value)} am ${formatDate(cur.date)} nach ${fmt7(prev.value)} am ${formatDate(prev.date)} (${formatSigned(delta, cur.decimals)} in ${days3} ${days3 === 1 ? "Tag" : "Tagen"}, Grenze ${formatNumber(limit.perDay, 0)} ${limit.unit} je Tag) \u2013 Tippfehler?`
+        text: `${cur.metricName}: ${fmt8(cur.value)} am ${formatDate(cur.date)} nach ${fmt8(prev.value)} am ${formatDate(prev.date)} (${formatSigned(delta, cur.decimals)} in ${days3} ${days3 === 1 ? "Tag" : "Tagen"}, Grenze ${formatNumber(limit.perDay, 0)} ${limit.unit} je Tag) \u2013 Tippfehler?`
       });
     }
   }
@@ -67457,12 +67536,12 @@ function periodReview(i) {
     const start = valueAt(i.measurements, metricId, r2.from, "after");
     const end = valueAt(i.measurements, metricId, r2.to, "before");
     if (!start || !end || end.date < r2.from) continue;
-    const fmt7 = (m2) => `${formatNumber(m2.value, m2.decimals)} ${m2.unit}`;
+    const fmt8 = (m2) => `${formatNumber(m2.value, m2.decimals)} ${m2.unit}`;
     add(
       label,
-      fmt7(end),
+      fmt8(end),
       `${formatSigned(end.value - start.value, end.decimals)} ${end.unit} im Zeitraum`,
-      `${fmt7(start)} am ${start.date.slice(8, 10)}.${start.date.slice(5, 7)}. bis ${end.date.slice(8, 10)}.${end.date.slice(5, 7)}.`
+      `${fmt8(start)} am ${start.date.slice(8, 10)}.${start.date.slice(5, 7)}. bis ${end.date.slice(8, 10)}.${end.date.slice(5, 7)}.`
     );
   }
   const rows3 = sections(r2).map((s) => {
@@ -68994,7 +69073,7 @@ var REPORT_AREAS = [
 ];
 var areaLabel = (a2) => REPORT_AREAS.find((x) => x.key === a2)?.label ?? a2;
 var MIN_DAILY_FOR_CHANGE = 4;
-var fmt4 = (v, d = 0) => formatNumber(v, d);
+var fmt5 = (v, d = 0) => formatNumber(v, d);
 var round7 = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
 function daysBetween9(from, to) {
   const out = [];
@@ -69067,7 +69146,7 @@ function formatChange(c) {
   return `${formatSigned(c.change, c.series.decimals)}${unit}${pct3}`;
 }
 var unitSuffix = (unit) => unit === "" ? "" : unit.startsWith("/") ? unit : ` ${unit}`;
-var formatValue = (s, v) => `${fmt4(v, s.decimals)}${unitSuffix(s.unit)}`;
+var formatValue = (s, v) => `${fmt5(v, s.decimals)}${unitSuffix(s.unit)}`;
 function series(area, key, label, unit, decimals, kind, points2, group) {
   return { area, key, label, unit, decimals, kind, points: points2, ...group ? { group } : {} };
 }
@@ -69101,14 +69180,14 @@ function buildReport(data, wanted) {
       add(
         n3.date,
         "nutrition",
-        `${fmt4(n3.energyKcal)} kcal \xB7 Protein ${fmt4(n3.proteinG)} g \xB7 KH ${fmt4(n3.carbsG)} g \xB7 Fett ${fmt4(n3.fatG)} g` + (n3.mealCount > 0 ? ` (${n3.mealCount} ${n3.mealCount === 1 ? "Mahlzeit" : "Mahlzeiten"})` : "") + (n3.fasttracking ? " \xB7 Fasttracking" : "")
+        `${fmt5(n3.energyKcal)} kcal \xB7 Protein ${fmt5(n3.proteinG)} g \xB7 KH ${fmt5(n3.carbsG)} g \xB7 Fett ${fmt5(n3.fatG)} g` + (n3.mealCount > 0 ? ` (${n3.mealCount} ${n3.mealCount === 1 ? "Mahlzeit" : "Mahlzeiten"})` : "") + (n3.fasttracking ? " \xB7 Fasttracking" : "")
       );
     }
     for (const w of data.water) {
       add(
         w.date,
         "nutrition",
-        `Wasser ${fmt4(w.ml / 1e3, 2)} l (${w.glasses} ${w.glasses === 1 ? "Glas" : "Gl\xE4ser"})`
+        `Wasser ${fmt5(w.ml / 1e3, 2)} l (${w.glasses} ${w.glasses === 1 ? "Glas" : "Gl\xE4ser"})`
       );
     }
     for (const s of data.supplements)
@@ -69179,7 +69258,7 @@ function buildReport(data, wanted) {
     for (const w of data.workouts) {
       const parts2 = [
         `${w.setCount} ${w.setCount === 1 ? "Arbeitssatz" : "Arbeitss\xE4tze"}`,
-        w.volumeKg > 0 ? `${fmt4(w.volumeKg)} kg Volumen` : null,
+        w.volumeKg > 0 ? `${fmt5(w.volumeKg)} kg Volumen` : null,
         w.durationMin !== null ? formatDuration(w.durationMin) : null,
         w.perceivedExertion !== null ? `Anstrengung ${w.perceivedExertion}/10` : null
       ].filter(Boolean);
@@ -69202,7 +69281,7 @@ function buildReport(data, wanted) {
     }
     for (const n3 of data.neat ?? []) {
       const p = [
-        n3.steps !== null ? `${fmt4(n3.steps)} Schritte` : null,
+        n3.steps !== null ? `${fmt5(n3.steps)} Schritte` : null,
         n3.totalMin > 0 ? `${formatDuration(n3.totalMin)} Alltagsbewegung` : null
       ].filter(Boolean);
       if (p.length > 0) add(n3.date, "training", `NEAT: ${p.join(" \xB7 ")}`);
@@ -69258,7 +69337,7 @@ function buildReport(data, wanted) {
     const totalVolume = data.workouts.reduce((s, w) => s + w.volumeKg, 0);
     facts.push(
       { area: "training", label: "Trainingseinheiten", value: String(data.workouts.length) },
-      { area: "training", label: "Volumen", value: `${fmt4(totalVolume)} kg` },
+      { area: "training", label: "Volumen", value: `${fmt5(totalVolume)} kg` },
       {
         area: "training",
         label: "Restdays",
@@ -69406,7 +69485,7 @@ function buildReport(data, wanted) {
       const cat = categoryOf2.get(m2.metricId) ?? "other";
       const day2 = dayParts.get(m2.date) ?? /* @__PURE__ */ new Map();
       const parts2 = day2.get(cat) ?? [];
-      parts2.push(`${m2.metricName} ${fmt4(m2.value, m2.decimals)}${unitSuffix(m2.unit)}`);
+      parts2.push(`${m2.metricName} ${fmt5(m2.value, m2.decimals)}${unitSuffix(m2.unit)}`);
       day2.set(cat, parts2);
       dayParts.set(m2.date, day2);
     }
@@ -69437,7 +69516,7 @@ function buildReport(data, wanted) {
       add(
         g2.date,
         "body",
-        `Griffkraft links ${fmt4(g2.leftKg, 1)} kg \xB7 rechts ${fmt4(g2.rightKg, 1)} kg (\xD8 ${fmt4((g2.leftKg + g2.rightKg) / 2, 1)} kg)` + (g2.method ? ` \xB7 ${g2.method}` : "")
+        `Griffkraft links ${fmt5(g2.leftKg, 1)} kg \xB7 rechts ${fmt5(g2.rightKg, 1)} kg (\xD8 ${fmt5((g2.leftKg + g2.rightKg) / 2, 1)} kg)` + (g2.method ? ` \xB7 ${g2.method}` : "")
       );
     }
     if (data.grip.length > 0) {
@@ -69492,7 +69571,7 @@ function buildReport(data, wanted) {
       add(
         e.date,
         "superhuman",
-        `${e.substanceName} ${fmt4(e.amount, e.amount % 1 === 0 ? 0 : 2)} ${e.unit}${extra ? ` (${extra})` : ""}${e.time ? ` um ${e.time}` : ""}`
+        `${e.substanceName} ${fmt5(e.amount, e.amount % 1 === 0 ? 0 : 2)} ${e.unit}${extra ? ` (${extra})` : ""}${e.time ? ` um ${e.time}` : ""}`
       );
       const s = bySubstance.get(e.substanceName) ?? {
         unit: e.unit,
@@ -83955,7 +84034,7 @@ function isUntouchedAuto(w) {
 function isAutoWorkout(w) {
   return Boolean(w.notes?.startsWith(AUTO_NOTE));
 }
-var fmt5 = (n3) => String(Math.round(n3));
+var fmt6 = (n3) => String(Math.round(n3));
 function watchFacts(t) {
   const parts2 = [];
   if (t.start) parts2.push(`${t.start} Uhr`);
@@ -83966,11 +84045,11 @@ function watchFacts(t) {
   if (t.hrAvg !== null || t.hrMax !== null)
     parts2.push(
       [
-        t.hrAvg !== null ? `\xD8 ${fmt5(t.hrAvg)}` : null,
-        t.hrMax !== null ? `max ${fmt5(t.hrMax)}` : null
+        t.hrAvg !== null ? `\xD8 ${fmt6(t.hrAvg)}` : null,
+        t.hrMax !== null ? `max ${fmt6(t.hrMax)}` : null
       ].filter(Boolean).join(" / ") + " bpm"
     );
-  if (t.calories !== null && t.calories > 0) parts2.push(`${fmt5(t.calories)} kcal`);
+  if (t.calories !== null && t.calories > 0) parts2.push(`${fmt6(t.calories)} kcal`);
   return parts2.join(" \xB7 ");
 }
 function watchChoiceLabel(t) {
@@ -88609,7 +88688,7 @@ function nutrientOf(name, list4) {
   return best && bestD <= allowed2 ? best.def : null;
 }
 var round32 = (v) => Math.round(v * 1e3) / 1e3;
-function fmt6(v) {
+function fmt7(v) {
   return String(round32(v)).replace(".", ",");
 }
 function readNutritionRows(rows3, catalog) {
@@ -88666,7 +88745,7 @@ function readNutritionRows(rows3, catalog) {
       continue;
     }
     value3 = round32(converted);
-    const note = unsure ? `als \u201E${parts2.amount} g\u201C gelesen \u2013 vermutlich \xB5g, bitte pr\xFCfen` : parts2.less ? `\u201E< ${parts2.amount} ${parts2.unit ?? def.unit}\u201C \u2192 ${fmt6(value3)} ${def.unit}` : unit !== def.unit ? `${parts2.amount} ${unit} umgerechnet` : void 0;
+    const note = unsure ? `als \u201E${parts2.amount} g\u201C gelesen \u2013 vermutlich \xB5g, bitte pr\xFCfen` : parts2.less ? `\u201E< ${parts2.amount} ${parts2.unit ?? def.unit}\u201C \u2192 ${fmt7(value3)} ${def.unit}` : unit !== def.unit ? `${parts2.amount} ${unit} umgerechnet` : void 0;
     lines2.set(def.key, {
       key: def.key,
       label: def.label,
@@ -88716,7 +88795,7 @@ function checkPlausible(lines2) {
       if (ok.length === 1) {
         line.value = ok[0];
         line.ok = true;
-        line.note = `unterschiedlich gelesen (${line.alts.map(fmt6).join(" / ")}), passend zur Energie gew\xE4hlt`;
+        line.note = `unterschiedlich gelesen (${line.alts.map(fmt7).join(" / ")}), passend zur Energie gew\xE4hlt`;
       }
     }
     if (!fits(values(), 0.3)) {
@@ -88729,7 +88808,7 @@ function checkPlausible(lines2) {
         const was = line.value;
         line.value = round32(was / 10);
         line.ok = false;
-        line.note = `als \u201E${fmt6(was)}\u201C gelesen \u2013 Komma erg\xE4nzt, damit die Energie passt; bitte pr\xFCfen`;
+        line.note = `als \u201E${fmt7(was)}\u201C gelesen \u2013 Komma erg\xE4nzt, damit die Energie passt; bitte pr\xFCfen`;
       }
     }
   }
@@ -88742,7 +88821,7 @@ function checkPlausible(lines2) {
     line.ok = false;
     if (Number.isInteger(was) && was / 10 <= parent + 1e-3) {
       line.value = round32(was / 10);
-      line.note = `als \u201E${fmt6(was)}\u201C gelesen \u2013 Komma erg\xE4nzt (sonst mehr als ${byKey.get(parentKey)?.label ?? parentKey}); bitte pr\xFCfen`;
+      line.note = `als \u201E${fmt7(was)}\u201C gelesen \u2013 Komma erg\xE4nzt (sonst mehr als ${byKey.get(parentKey)?.label ?? parentKey}); bitte pr\xFCfen`;
     } else line.note = `mehr als ${byKey.get(parentKey)?.label ?? parentKey} \u2013 bitte pr\xFCfen`;
   }
   for (const l of out) delete l.alts;
@@ -88767,7 +88846,7 @@ function mergeReadings(readings, catalog) {
       lines2.push({
         ...base,
         ok: false,
-        note: `unterschiedlich gelesen (${counts.map((c) => fmt6(c.v ?? 0)).join(" / ")}) \u2013 bitte pr\xFCfen`,
+        note: `unterschiedlich gelesen (${counts.map((c) => fmt7(c.v ?? 0)).join(" / ")}) \u2013 bitte pr\xFCfen`,
         alts: counts.map((c) => c.v ?? 0)
       });
     } else lines2.push(base);
@@ -89594,17 +89673,17 @@ var workoutDayGroups_exports = {};
 __export(workoutDayGroups_exports, {
   dayGroupLabel: () => dayGroupLabel,
   groupWorkoutDays: () => groupWorkoutDays,
-  shortDayLabel: () => shortDayLabel,
+  shortDayLabel: () => shortDayLabel2,
   workoutLine: () => workoutLine
 });
 var SHORT_DAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
-function shortDayLabel(iso6) {
+function shortDayLabel2(iso6) {
   const [y, m2, d] = iso6.split("-").map(Number);
   const wd = SHORT_DAYS[new Date(y ?? 2e3, (m2 ?? 1) - 1, d ?? 1).getDay()] ?? "";
   return `${wd} ${String(d).padStart(2, "0")}.${String(m2).padStart(2, "0")}.`;
 }
 function dayGroupLabel(date, today) {
-  const short3 = shortDayLabel(date);
+  const short3 = shortDayLabel2(date);
   if (date === today) return `Heute \xB7 ${short3}`;
   if (date === addDaysIso(today, -1)) return `Gestern \xB7 ${short3}`;
   return date.slice(0, 4) === today.slice(0, 4) ? short3 : `${short3}${date.slice(0, 4)}`;
@@ -98107,6 +98186,8 @@ export {
   microbiomeSteps_exports as microbiomeSteps,
   mobilityGuide_exports as mobilityGuide,
   mobilityPrograms_exports as mobilityPrograms,
+  monthGrid,
+  monthLabel,
   motion_exports as motion,
   muscleLevels,
   muscleMap_exports as muscleMapAll,
@@ -98223,6 +98304,7 @@ export {
   setMealNames,
   setSides_exports as setSides,
   setTiming_exports as setTiming,
+  shiftMonth2 as shiftMonth,
   sittingField_exports as sittingField,
   sleep_exports as sleep,
   sleepVisual_exports as sleepVisual,
@@ -98254,6 +98336,7 @@ export {
   targetFor,
   targetGoals_exports as targetGoals,
   todayStart_exports as todayStart,
+  todoShift_exports as todoShift,
   toggleCore,
   trainingAdvisor_exports as trainingAdvisor,
   trainingAdvisorMore_exports as trainingAdvisorMore,

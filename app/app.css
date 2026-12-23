@@ -6360,3 +6360,19 @@ body.has-nd-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 160px); }
 .ph--narrow .ph-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ph--narrow .ph-kpi { max-width: none; padding: 4px 7px; }
 .ph--narrow .ph-prog { min-width: 0; max-width: none; }
+
+/* To-dos auf einen anderen Tag verschieben (1.378.5, wie PC 1.0.470) */
+.todo-shift { margin: 8px 0 12px; padding: 10px; border: 1px solid var(--blue); border-radius: 12px; background: var(--surface); }
+.todo-shift__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.todo-shift__cal { margin-top: 8px; }
+.todo-shift__month { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.todo-shift table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.todo-shift th { font-size: 12px; font-weight: 600; color: var(--muted); padding: 2px 0; }
+.todo-shift td { padding: 2px; text-align: center; }
+.todo-shift__day { width: 100%; min-height: 44px; padding: 4px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; font: inherit; }
+.todo-shift__day.is-today { font-weight: 700; border-color: var(--blue); }
+.todo-shift__day.is-from { border-style: dashed; }
+.todo-shift__day:disabled { opacity: .4; }
+.todo-shift__dots { display: block; height: 8px; font-size: 10px; line-height: 8px; color: var(--blue); overflow: hidden; }
+.todo-item.is-picked { background: var(--surface-2); }
+.todo-undo { margin: 4px 0 8px; }

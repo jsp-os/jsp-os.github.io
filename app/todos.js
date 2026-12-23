@@ -208,19 +208,31 @@ const challengeTodoRows = (items) =>
     )
     .join("");
 
-/** Zeilen einer To-do-Liste (Tag oder eigene Liste): Haken, Text, ↑ ↓, ✎ bearbeiten, ✕ löschen. */
-function todoRows(list) {
+/**
+ * Zeilen einer To-do-Liste (Tag oder eigene Liste): Haken, Text, ↑ ↓, ✎ bearbeiten, ✕ löschen.
+ * `shift` (1.378.5, offene To-dos des Tages): 📅 verschieben; während des Verschiebens wählt der
+ * Haken aus, die Knöpfe sind ausgeblendet.
+ */
+function todoRows(list, { shift = false } = {}) {
   const editing = X.S.todoEdit;
+  const picking = shift && X.S.todoShift ? new Set(X.S.todoShift.ids) : null;
   return list
     .map((t, i) => {
       if (editing?.id === t.id && editing.where !== "review") {
         return `<li class="todo-item is-editing" ${autoAttrs("todo-edit")}><input type="text" data-todo="edit" value="${esc(editing.text)}" maxlength="${T.TEXT_MAX_CHARS}" aria-label="Aufgabe">
           ${autoSaveHtml("todo-edit-save", { note: "" })}<div class="todo-item__actions"><button class="btn sm" data-act="todo-edit-cancel">Fertig</button></div></li>`;
       }
+      if (picking) {
+        const on = picking.has(t.id);
+        return `<li class="todo-item ${on ? "is-picked" : ""}">
+        <button class="todo-check ${on ? "is-done" : ""}" data-act="todo-mv-pick" data-arg="${esc(t.id)}" aria-pressed="${on}" aria-label="„${esc(t.text)}“ zum Verschieben auswählen">${on ? "✓" : ""}</button>
+        <span class="todo-item__text" data-act="todo-mv-pick" data-arg="${esc(t.id)}">${esc(t.text)}</span></li>`;
+      }
       return `<li class="todo-item ${t.done ? "is-done" : ""}">
         <button class="todo-check ${t.done ? "is-done" : ""}" data-act="todo-toggle" data-arg="${esc(t.id)}" aria-label="${t.done ? "Als offen markieren" : "Abhaken"}">${t.done ? "✓" : ""}</button>
         <span class="todo-item__text" data-act="todo-edit" data-arg="${esc(t.id)}">${esc(t.text)}${unsent(t.id) ? ` <span class="tag">noch nicht am PC</span>` : ""}</span>
         <span class="todo-item__move">
+          ${shift && !Number(t.done) ? `<button class="btn sm" data-act="todo-mv" data-arg="${esc(t.id)}" aria-label="Auf anderen Tag verschieben" title="Auf anderen Tag verschieben">📅</button>` : ""}
           <button class="btn sm" data-act="todo-move" data-arg="${esc(t.id)}|-1" ${i === 0 ? "disabled" : ""} aria-label="Nach oben">↑</button>
           <button class="btn sm" data-act="todo-move" data-arg="${esc(t.id)}|1" ${i === list.length - 1 ? "disabled" : ""} aria-label="Nach unten">↓</button>
           <button class="btn sm" data-act="todo-edit" data-arg="${esc(t.id)}" aria-label="Bearbeiten" title="Bearbeiten">✎</button>
@@ -228,6 +240,41 @@ function todoRows(list) {
         </span></li>`;
     })
     .join("");
+}
+
+/** Verschieben auf einen anderen Tag (1.378.5, wie TodoShiftPanel.tsx): Schnellwahl und Monatskalender mit Auslastung. */
+function shiftPanel(date) {
+  const S = X.S;
+  const sh = S.todoShift;
+  if (!sh) return "";
+  const TS = D.todoShift;
+  const t = today();
+  const month = sh.month ?? (date < t ? t : date).slice(0, 7);
+  const [a, b] = TS.monthRange(month);
+  const counts = TS.openCountsByDate(T.allTodos(S.catalog, S.todos).filter((x) => x.date >= a && x.date <= b).map((x) => ({ date: x.date, done: x.done, listId: x.list_id ?? null })));
+  const n = sh.ids.length;
+  const off = n === 0;
+  const days = D.monthGrid(month)
+    .map(
+      (week) =>
+        `<tr>${week
+          .map((d) => {
+            if (!d) return "<td></td>";
+            const c = counts.get(d) ?? 0;
+            const ok = TS.canShiftTo(d, t, date);
+            return `<td><button class="todo-shift__day ${d === t ? "is-today" : ""} ${d === date ? "is-from" : ""}" data-act="todo-mv-to" data-arg="${d}" ${off || !ok ? "disabled" : ""} aria-label="${esc(TS.shortDayLabel(d))}${c ? `, ${c} offen` : ""}">${Number(d.slice(8, 10))}<span class="todo-shift__dots" aria-hidden="true">${c ? "•".repeat(Math.min(c, 4)) + (c > 4 ? "+" : "") : ""}</span></button></td>`;
+          })
+          .join("")}</tr>`,
+    )
+    .join("");
+  return `<div class="todo-shift" role="group" aria-label="Auf anderen Tag verschieben">
+    <div class="todo-shift__head"><strong>${off ? "To-dos zum Verschieben antippen" : `${n} ${n === 1 ? "To-do" : "To-dos"} verschieben auf …`}</strong><button class="linkbtn" data-act="todo-mv-cancel">Abbrechen</button></div>
+    <div class="todo-when">${TS.quickTargets(t, date)
+      .map((q) => `<button data-act="todo-mv-to" data-arg="${q.date}" ${off ? "disabled" : ""}>${esc(q.label)}</button>`)
+      .join("")}</div>
+    <div class="todo-shift__cal"><div class="todo-shift__month"><button class="btn sm" data-act="todo-mv-month" data-arg="-1" ${month <= t.slice(0, 7) ? "disabled" : ""} aria-label="Vorheriger Monat">‹</button><strong>${esc(D.monthLabel(month))}</strong><button class="btn sm" data-act="todo-mv-month" data-arg="1" aria-label="Nächster Monat">›</button></div>
+      <table><thead><tr>${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((w) => `<th>${w}</th>`).join("")}</tr></thead><tbody>${days}</tbody></table></div>
+    <p class="muted small">Weitere To-dos oben antippen · Punkte = offene To-dos an dem Tag</p></div>`;
 }
 
 function todosCard(date) {
@@ -273,7 +320,8 @@ function todosCard(date) {
       ${repeating ? `<label class="todo-add__end"><span class="muted small">bis</span><input type="date" data-todo="end" value="${esc(add.end || D.defaultRepeatEnd(date, add.when))}" min="${date}"></label>` : ""}
       <button class="btn primary block" data-act="todo-add">Hinzufügen</button>
     </div>
-    ${openList.length ? `<p class="todo-section">Offen · ${openList.length}</p><ul class="todo-list">${todoRows(openList)}</ul>` : ""}
+    ${S.todoUndo && S.todoUndo.date === date ? `<p class="todo-undo small">${esc(S.todoUndo.text)} <button class="linkbtn" data-act="todo-mv-undo">Rückgängig</button></p>` : ""}
+    ${openList.length ? `<p class="todo-section">Offen · ${openList.length}</p><ul class="todo-list">${todoRows(openList, { shift: true })}</ul>${shiftPanel(date)}` : ""}
     ${hrt.length || planned.length || btm.length || happy.length || besser.length || allergy.length ? `<p class="todo-section">Automatisch aus der App</p><ul class="todo-list">${plannedTodoRows(planned)}${hrtTodoRows(hrt)}${challengeTodoRows(btm)}${happyTodoRows(happy)}${happyTodoRows(besser, "bs-go")}${allergyTodoRows(allergy)}</ul>` : ""}
     ${total && !open ? `<p class="todo-all-done">Alles erledigt.</p>` : ""}
     ${!total ? `<p class="muted">Für diesen Tag sind keine To-dos eingetragen.</p>` : ""}
@@ -790,6 +838,56 @@ export const todoActions = {
     }
     X.toast("Quittiert – bleibt offen.");
     X.rerender();
+  },
+  "todo-mv": (el) => {
+    X.S.todoShift = { ids: [el.dataset.arg], month: null };
+    X.S.todoUndo = null;
+    X.S.todoEdit = null;
+    X.rerender();
+  },
+  "todo-mv-pick": (el) => {
+    const sh = X.S.todoShift;
+    if (!sh) return;
+    const id = el.dataset.arg;
+    sh.ids = sh.ids.includes(id) ? sh.ids.filter((x) => x !== id) : [...sh.ids, id];
+    X.rerender();
+  },
+  "todo-mv-cancel": () => {
+    X.S.todoShift = null;
+    X.rerender();
+  },
+  "todo-mv-month": (el) => {
+    const sh = X.S.todoShift;
+    if (!sh) return;
+    const date = dateOf();
+    const t = today();
+    sh.month = D.shiftMonth(sh.month ?? (date < t ? t : date).slice(0, 7), Number(el.dataset.arg));
+    X.rerender();
+  },
+  "todo-mv-to": (el) => {
+    const S = X.S;
+    const sh = S.todoShift;
+    if (!sh?.ids.length) return;
+    const target = el.dataset.arg;
+    const from = dateOf();
+    if (!D.todoShift.canShiftTo(target, today(), from)) return;
+    const ids = sh.ids;
+    change(() => {
+      const r = T.moveTodosToDate(S.catalog, S.todos, ids, target, new Date());
+      S.todoShift = null;
+      const text = D.todoShift.shiftMessage(r.moved, r.merged, target);
+      S.todoUndo = r.moved ? { ids, to: target, date: from, text } : null;
+      return text;
+    }, (text) => text);
+  },
+  "todo-mv-undo": () => {
+    const S = X.S;
+    const u = S.todoUndo;
+    if (!u) return;
+    change(() => {
+      T.moveTodosToDate(S.catalog, S.todos, u.ids, u.date, new Date());
+      S.todoUndo = null;
+    }, "Verschieben rückgängig gemacht.");
   },
   "todo-delete": (el) => {
     if (!X.confirmTwice(el, "Löschen?")) return;

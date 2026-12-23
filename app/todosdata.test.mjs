@@ -111,3 +111,26 @@ test("Eigene Listen (höchstens 3) und automatisches Nachziehen auf heute (1.156
   assert.deepEqual(l.lists, {});
   assert.deepEqual(l.deleted, {});
 });
+
+test("Offene To-dos auf einen anderen Tag verschieben (1.378.5, wie move_todos_to_date)", () => {
+  const cat = catalog();
+  const l = T.emptyTodosLocal();
+  T.addTodo(cat, l, "2026-11-13", "Lesen", { uuid, now });
+  const lesen = T.todosFor(cat, l, "2026-11-13").find((t) => t.text === "Lesen").id;
+  // b (offen, 12.) → 13.: dort steht „Einkaufen“ schon → zusammengelegt; a ist erledigt → bleibt
+  let r = T.moveTodosToDate(cat, l, ["a", "b"], "2026-11-13", now);
+  assert.deepEqual(r, { moved: 0, merged: 1 });
+  assert.deepEqual(T.todosFor(cat, l, "2026-11-12").map((t) => t.text), ["Bett machen"]);
+  // Lesen → 15., ans Ende; gleicher Tag oder unbekannt: nichts
+  r = T.moveTodosToDate(cat, l, [lesen, "x"], "2026-11-15", now);
+  assert.deepEqual(r, { moved: 1, merged: 0 });
+  assert.deepEqual(T.todosFor(cat, l, "2026-11-15").map((t) => [t.text, t.position]), [["Lesen", 0]]);
+  assert.deepEqual(T.moveTodosToDate(cat, l, [lesen], "2026-11-15", now), { moved: 0, merged: 0 });
+  // PC-Eintrag c verschieben → geht als geänderte Zeile an den PC
+  r = T.moveTodosToDate(cat, l, ["c"], "2026-11-15", now);
+  assert.deepEqual(r, { moved: 1, merged: 0 });
+  assert.equal(T.todoTables(l).todo.find((x) => x.id === "c").date, "2026-11-15");
+  assert.ok(T.todoTables(l).deleted_record.some((d) => d.record_id === "b"), "zusammengelegt = Löschvermerk");
+  assert.throws(() => T.moveTodosToDate(cat, l, [], "2026-11-15", now), /mindestens/);
+  assert.throws(() => T.moveTodosToDate(cat, l, ["c"], "15.11.2026", now), /Datum/);
+});

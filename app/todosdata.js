@@ -188,6 +188,36 @@ export function deleteTodo(catalog, local, id, now = new Date()) {
   if (onPc || (own && own.sent)) local.deleted[id] = { at: now.toISOString(), sent: false };
 }
 
+/** Höchstzahl wie `MAX_MOVE_TODOS` in checklist.rs. */
+export const MAX_MOVE_TODOS = 200;
+
+/**
+ * Offene To-dos auf einen anderen Tag wie `move_todos_to_date` (1.378.5, PC 1.0.470): Erledigte
+ * und To-dos am Zieltag bleiben; gleicher Text in derselben Liste am Zieltag → zusammengelegt.
+ * Neue Einträge ans Ende des Tages. Rückgabe: { moved, merged }.
+ */
+export function moveTodosToDate(catalog, local, ids, date, now = new Date()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? "")) throw new Error("Bitte ein gültiges Datum wählen.");
+  if (!ids?.length) throw new Error("Bitte mindestens ein To-do wählen.");
+  if (ids.length > MAX_MOVE_TODOS) throw new Error(`Bitte höchstens ${MAX_MOVE_TODOS} To-dos auf einmal verschieben.`);
+  const iso = now.toISOString();
+  let moved = 0;
+  let merged = 0;
+  for (const id of ids) {
+    const t = allTodos(catalog, local).find((x) => x.id === id);
+    if (!t || Number(t.done) || t.date === date) continue;
+    const dup = todosFor(catalog, local, date).some((x) => x.id !== id && x.text.toLowerCase() === t.text.toLowerCase() && listOf(x) === listOf(t));
+    if (dup) {
+      deleteTodo(catalog, local, id, now);
+      merged += 1;
+    } else {
+      put(local, { ...t, date, position: nextPosition(catalog, local, date), updated_at: iso });
+      moved += 1;
+    }
+  }
+  return { moved, merged };
+}
+
 /** Alle erledigten To-dos eines Tages entfernen wie `clear_done`. */
 export function clearDone(catalog, local, date, now = new Date(), listId = null) {
   const done = todosFor(catalog, local, date, listId).filter((t) => Number(t.done));
