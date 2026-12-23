@@ -218,3 +218,32 @@ test("Zyklus (1.213.0): Tag speichern, PC-Eintrag desselben Tages weiterführen,
   // Perioden und Vorhersage aus den Handy-Daten
   assert.equal(D.cycle.cycles(SD.cycleDaysOf(c, l)).length, 1);
 });
+
+test("Superhuman wie HRT nur ab Schema 129 (PC 1.0.471)", () => {
+  const old = catalog();
+  old.schemaVersion = 128;
+  const l1 = SD.emptySuperLocal();
+  const s1 = SD.saveSubstance(old, l1, { name: "Alt", category: "peptide", unit: "mg", manufacturer: "X", concentrationMgMl: 5 }, { uuid, now });
+  assert.equal(s1.manufacturer, null, "älterer PC: Zusatzangaben werden nicht gespeichert");
+  assert.ok(!("manufacturer" in SD.superTables(l1).protocol_substance[0]));
+
+  const neu = catalog();
+  neu.schemaVersion = 129;
+  const l = SD.emptySuperLocal();
+  const s = SD.saveSubstance(neu, l, { name: "Retatrutid", category: "peptide", unit: "mg", defaultRoute: "sc", manufacturer: " X ", batch: "B1", expiryDate: "2027-06-30", vialVolumeMl: 2, concentrationMgMl: 5 }, { uuid, now });
+  assert.deepEqual([s.manufacturer, s.batch, s.expiryDate, s.vialVolumeMl, s.concentrationMgMl], ["X", "B1", "2027-06-30", 2, 5]);
+  // Formular wie am PC: Menge = 0,04 ml × 5 mg/ml
+  const d = { ...D.protocol.emptyEntryDraft("2026-12-23", "21:19"), substanceId: s.id, route: "sc", volumeMl: "0,04", needle: "30G 8 mm", reaction: "Rötung" };
+  const r = D.protocol.entryDraftToInput(d, s);
+  assert.ok(r.ok);
+  const e = SD.saveProtocolEntry(neu, l, r.input, { uuid, now });
+  assert.deepEqual([e.amount, e.status, e.volumeMl, e.needle, e.reaction], [0.2, "taken", 0.04, "30G 8 mm", "Rötung"]);
+  const t = SD.superTables(l);
+  assert.equal(t.protocol_entry[0].volume_ml, 0.04);
+  assert.equal(t.protocol_substance[0].concentration_mg_ml, 5);
+  // oral: kein Volumen, keine Kanüle; ausgelassen
+  const o = SD.saveProtocolEntry(neu, l, { ...r.input, id: e.id, route: "oral", status: "missed", amount: 1 }, { uuid, now });
+  assert.deepEqual([o.status, o.volumeMl, o.needle], ["missed", null, null]);
+  assert.throws(() => SD.saveProtocolEntry(neu, l, { ...r.input, status: "geplant" }, { uuid, now }), /durchgeführt/);
+  assert.throws(() => SD.saveSubstance(neu, l, { name: "Zu", category: "peptide", unit: "mg", concentrationMgMl: 20000 }, { uuid, now }), /Wirkstoffkonzentration/);
+});

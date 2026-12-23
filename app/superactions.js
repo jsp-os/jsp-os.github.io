@@ -58,7 +58,7 @@ export const superActions = {
     const S = X.S;
     const f = S.protoEdit;
     f.message = "";
-    const r = PR().entryDraftToInput(f.draft);
+    const r = PR().entryDraftToInput(f.draft, substances(true).find((x) => x.id === f.draft.substanceId));
     if (!r.ok) {
       f.errors = r.errors;
       X.rerender();
@@ -345,7 +345,7 @@ export function superInput(el) {
     if (S.hrtEdit.errors?.[k.hrt]) S.hrtEdit.errors[k.hrt] = "";
     return true;
   }
-  if (k.pf && S.protoEdit) {
+  if (k.pf && S.protoEdit && !["siteSelect", "needleSelect"].includes(k.pf)) {
     S.protoEdit.draft[k.pf] = el.value;
     if (S.protoEdit.errors?.[k.pf]) S.protoEdit.errors[k.pf] = "";
     return true;
@@ -422,7 +422,27 @@ export function superChange(el) {
     X.rerender();
     return true;
   }
-  if (k.pf === "route" || k.sf === "category" || k.sf === "unit" || k.sf === "defaultRoute" || k.sf === "archived") {
+  if ((k.pf === "siteSelect" || k.pf === "needleSelect") && S.protoEdit) {
+    // Ort und Kanüle wie bei HRT: Auswahl oder „Anderer …“ mit eigenem Feld (1.378.6)
+    const f = S.protoEdit;
+    const custom = el.value === CUSTOM;
+    if (k.pf === "siteSelect") {
+      f.customSite = custom;
+      f.draft.site = custom ? "" : el.value;
+    } else {
+      f.customNeedle = custom;
+      f.draft.needle = custom ? "" : el.value;
+    }
+    X.rerender();
+    return true;
+  }
+  if (k.pf === "volumeMl" || k.pf === "status" || k.pf === "route") {
+    // berechnete Menge bzw. Injektionsfelder neu zeigen
+    superInput(el);
+    X.rerender();
+    return true;
+  }
+  if (k.sf === "category" || k.sf === "unit" || k.sf === "defaultRoute" || k.sf === "archived") {
     superInput(el);
     return true;
   }

@@ -4578,6 +4578,12 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.378.6 (23.12.2026, PC 1.0.471): Superhuman – Einnahme erfassen wie die HRT-Gabe
+
+- „Einnahme erfassen“ in drei Karten wie „Hormongabe erfassen“: Substanz und Nachweis (Angaben der Substanz zum Lesen, Verfallshinweis, letzte Einnahme übernehmen, „Substanz bearbeiten“), Einnahme (Datum, Uhrzeit, Status, Injektionsvolumen, Menge), Anwendung (Ort mit Auswahl, Kanüle mit Übersicht, Beobachtungen, Notiz). Injektionsvolumen und Kanüle nur bei s.c./i.m./i.v.; bei Einheit mg und Konzentration wird die Menge berechnet (`D.protocol.entryComputedAmount`).
+- Substanz bearbeiten: Gruppe „Präparat und Nachweis“ (Hersteller, Charge, Verfallsdatum, Ampullenvolumen, Wirkstoffkonzentration).
+- `superdata.js` sendet die neuen Spalten nur ab PC-Schema 129; mit älterem PC-Stand bleiben die Felder verborgen bzw. werden nicht gesendet.
+
 ## 1.378.5 (23.12.2026, PC 1.0.470): To-dos auf einen anderen Tag verschieben
 
 - Checklisten → To-dos des Tages: neuer Knopf 📅 in jeder offenen Zeile. Er öffnet unter der Liste „Verschieben auf …“ mit Schnellwahl (Morgen, Übermorgen, Nächster Montag, In 1 Woche) und Monatskalender; Punkte unter dem Datum = offene To-dos an dem Tag. Vergangene Tage und der Ausgangstag sind gesperrt.

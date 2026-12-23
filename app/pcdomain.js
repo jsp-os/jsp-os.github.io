@@ -29078,22 +29078,28 @@ var protocol_exports = {};
 __export(protocol_exports, {
   CATEGORY_LABELS: () => CATEGORY_LABELS,
   CATEGORY_SHORT: () => CATEGORY_SHORT,
+  INJECTION_ROUTES: () => INJECTION_ROUTES,
   ROUTE_LABELS: () => ROUTE_LABELS,
   UNITS: () => UNITS,
   daysBetween: () => daysBetween6,
   emptyEntryDraft: () => emptyEntryDraft,
   emptySubstanceDraft: () => emptySubstanceDraft,
+  entryComputedAmount: () => entryComputedAmount,
   entryDraftToInput: () => entryDraftToInput,
   entryToDraft: () => entryToDraft,
+  isInjection: () => isInjection,
   lastEntryOf: () => lastEntryOf,
   prefillEntryFromLast: () => prefillEntryFromLast,
   routeOptions: () => routeOptions,
   substanceDraftToInput: () => substanceDraftToInput,
+  substanceExpiryNote: () => substanceExpiryNote,
   substanceToDraft: () => substanceToDraft,
   summarize: () => summarize,
   weekStart: () => weekStart3,
   weeklyTotals: () => weeklyTotals2
 });
+var INJECTION_ROUTES = ["sc", "im", "iv"];
+var isInjection = (route) => INJECTION_ROUTES.includes(route ?? "");
 var CATEGORY_LABELS = {
   ped: "PED (Performance Enhancing Drug)",
   medication: "Medikament",
@@ -29134,7 +29140,12 @@ function emptySubstanceDraft() {
     unit: "mg",
     defaultRoute: "",
     notes: "",
-    archived: false
+    archived: false,
+    manufacturer: "",
+    batch: "",
+    expiryDate: "",
+    vialVolumeMl: "",
+    concentrationMgMl: ""
   };
 }
 function substanceToDraft(s) {
@@ -29145,12 +29156,19 @@ function substanceToDraft(s) {
     unit: s.unit,
     defaultRoute: s.defaultRoute ?? "",
     notes: s.notes ?? "",
-    archived: s.archived
+    archived: s.archived,
+    manufacturer: s.manufacturer ?? "",
+    batch: s.batch ?? "",
+    expiryDate: s.expiryDate ?? "",
+    vialVolumeMl: s.vialVolumeMl === null || s.vialVolumeMl === void 0 ? "" : numberToInput(s.vialVolumeMl, 2),
+    concentrationMgMl: s.concentrationMgMl === null || s.concentrationMgMl === void 0 ? "" : numberToInput(s.concentrationMgMl, 3)
   };
 }
 function substanceDraftToInput(d) {
   const p = new FormParser();
   const name = p.required("name", d.name, "Bitte einen Namen eingeben.");
+  const vialVolumeMl = p.decimal("vialVolumeMl", d.vialVolumeMl);
+  const concentrationMgMl = p.decimal("concentrationMgMl", d.concentrationMgMl);
   return p.ok ? {
     ok: true,
     input: {
@@ -29160,12 +29178,30 @@ function substanceDraftToInput(d) {
       unit: d.unit,
       defaultRoute: textOrNull(d.defaultRoute) ?? null,
       notes: textOrNull(d.notes),
-      archived: d.archived
+      archived: d.archived,
+      manufacturer: textOrNull(d.manufacturer),
+      batch: textOrNull(d.batch),
+      expiryDate: textOrNull(d.expiryDate),
+      vialVolumeMl,
+      concentrationMgMl
     }
   } : { ok: false, errors: p.errors };
 }
 function emptyEntryDraft(date, time2 = "") {
-  return { id: null, substanceId: "", date, time: time2, amount: "", route: "", site: "", notes: "" };
+  return {
+    id: null,
+    substanceId: "",
+    date,
+    time: time2,
+    amount: "",
+    route: "",
+    site: "",
+    notes: "",
+    status: "taken",
+    volumeMl: "",
+    needle: "",
+    reaction: ""
+  };
 }
 function entryToDraft(e) {
   return {
@@ -29176,7 +29212,11 @@ function entryToDraft(e) {
     amount: numberToInput(e.amount, 3),
     route: e.route ?? "",
     site: e.site ?? "",
-    notes: e.notes ?? ""
+    notes: e.notes ?? "",
+    status: e.status ?? "taken",
+    volumeMl: e.volumeMl === null || e.volumeMl === void 0 ? "" : numberToInput(e.volumeMl, 2),
+    needle: e.needle ?? "",
+    reaction: e.reaction ?? ""
   };
 }
 function lastEntryOf(substanceId, entries) {
@@ -29195,15 +29235,39 @@ function prefillEntryFromLast(d, entries) {
     ...d,
     amount: numberToInput(last.amount, 3),
     route: last.route ?? d.route,
-    site: last.site ?? d.site
+    site: last.site ?? d.site,
+    volumeMl: last.volumeMl === null || last.volumeMl === void 0 ? d.volumeMl : numberToInput(last.volumeMl, 2),
+    needle: last.needle ?? d.needle
   };
 }
-function entryDraftToInput(d) {
+function optNumber2(text4) {
+  if (text4.trim() === "") return null;
+  const v = parseDecimal(text4);
+  return Number.isFinite(v) ? v : null;
+}
+function entryComputedAmount(d, substance) {
+  if (!substance || substance.unit !== "mg" || !isInjection(d.route)) return null;
+  const c = substance.concentrationMgMl ?? null;
+  const v = optNumber2(d.volumeMl);
+  if (c === null || v === null || !(c > 0) || !(v > 0)) return null;
+  return Math.round(c * v * 1e3) / 1e3;
+}
+function substanceExpiryNote(date, expiryDate) {
+  if (!date || !expiryDate) return null;
+  return expiryDate < date ? "Das Verfallsdatum der Substanz liegt vor dem Datum der Einnahme." : null;
+}
+function entryDraftToInput(d, substance) {
   const p = new FormParser();
   const substanceId = p.required("substanceId", d.substanceId, "Bitte eine Substanz w\xE4hlen.");
   const date = p.required("date", d.date, "Bitte ein Datum angeben.");
-  const amount = p.requiredDecimal("amount", d.amount, "die Menge");
-  if (p.ok && amount <= 0) p.error("amount", "Die Menge muss gr\xF6\xDFer als 0 sein.");
+  const injection = isInjection(d.route);
+  const volumeMl = injection ? p.decimal("volumeMl", d.volumeMl) : null;
+  const computed = entryComputedAmount(d, substance);
+  let amount = computed ?? 0;
+  if (computed === null) {
+    amount = p.requiredDecimal("amount", d.amount, "die Menge");
+    if (p.ok && amount <= 0) p.error("amount", "Die Menge muss gr\xF6\xDFer als 0 sein.");
+  }
   return p.ok ? {
     ok: true,
     input: {
@@ -29214,13 +29278,18 @@ function entryDraftToInput(d) {
       amount,
       route: textOrNull(d.route) ?? null,
       site: textOrNull(d.site),
-      notes: textOrNull(d.notes)
+      notes: textOrNull(d.notes),
+      status: d.status === "missed" ? "missed" : "taken",
+      volumeMl,
+      needle: injection ? textOrNull(d.needle) : null,
+      reaction: textOrNull(d.reaction)
     }
   } : { ok: false, errors: p.errors };
 }
 function summarize(entries) {
   const by = /* @__PURE__ */ new Map();
   for (const e of entries) {
+    if (e.status === "missed") continue;
     const s = by.get(e.substanceId) ?? {
       substanceId: e.substanceId,
       name: e.substanceName,
@@ -29262,7 +29331,7 @@ function weeklyTotals2(entries, substanceId, today, weeks) {
     out.push({ week: d.toISOString().slice(0, 10), total: 0, count: 0 });
   }
   for (const e of entries) {
-    if (e.substanceId !== substanceId) continue;
+    if (e.substanceId !== substanceId || e.status === "missed") continue;
     const w = out.find((x) => x.week === weekStart3(e.date));
     if (w) {
       w.total = Math.round((w.total + e.amount) * 1e3) / 1e3;
@@ -29368,14 +29437,14 @@ function hrtToDraft(e) {
     notes: e.notes ?? ""
   };
 }
-function optNumber2(text4) {
+function optNumber3(text4) {
   if (text4.trim() === "") return null;
   const v = parseDecimal(text4);
   return Number.isFinite(v) ? v : null;
 }
 function computedAmount(d) {
   if (d.unit !== "mg") return null;
-  return doseFromVolume(optNumber2(d.concentrationMgMl), optNumber2(d.volumeMl));
+  return doseFromVolume(optNumber3(d.concentrationMgMl), optNumber3(d.volumeMl));
 }
 function prefillFromLast(draft, entries) {
   const key = draft.hormone.trim().toLocaleLowerCase("de");

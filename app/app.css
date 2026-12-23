@@ -4364,6 +4364,11 @@ option.meal-opt--free { color: var(--ok-text); }
 .needle-help { grid-column: 1 / -1; margin: 4px 0 8px; }
 .needle-help > summary { min-height: 44px; display: flex; align-items: center; color: var(--blue); font-size: .9rem; cursor: pointer; }
 .needle-help > img { display: block; width: 100%; height: auto; border-radius: 10px; }
+/* Superhuman „Einnahme erfassen“ wie HRT (1.378.6): Angaben der gewählten Substanz, nur zum Lesen */
+.sh-facts { display: grid; gap: 6px; margin: 4px 0 10px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
+.sh-facts__row { display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.sh-facts dt { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.sh-facts dd { margin: 0; font-size: .95rem; overflow-wrap: anywhere; }
 
 /* Tätigkeiten der Alltagsbewegung (1.241.0): eine Karte je Eintrag */
 .neat-acts { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 12px; }

@@ -9,7 +9,7 @@ import * as SD from "./superdata.js";
 import * as D from "./pcdomain.js";
 import { today } from "./diary.js";
 import { barTrendSvg } from "./pcview.js";
-import { calculatorTab, checklistTab, fromFor, hrtTab, levelsTab } from "./supertabs.js";
+import { calculatorTab, checklistTab, fromFor, hrtTab, levelsTab, NEEDLE_HELP } from "./supertabs.js";
 import { timelineTab } from "./parity.js";
 import { dotHtml, openTabsOf } from "./openitems.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
@@ -230,9 +230,10 @@ export function substancesTab() {
     </section>`;
 }
 
-export function pfield(attr, k, label, value, { type = "text", unit = "", mode = "", placeholder = "", error = "", req = false } = {}) {
+export function pfield(attr, k, label, value, { type = "text", unit = "", mode = "", placeholder = "", hint = "", disabled = false, error = "", req = false } = {}) {
   return `<div class="field ${error ? "has-error" : ""}"><label for="${attr}-${k}">${esc(label)}</label>
-    <div class="input-row"><input id="${attr}-${k}" type="${type}" data-${attr}="${k}" value="${esc(value)}" ${req ? "required" : ""} ${mode ? `inputmode="${mode}"` : ""} ${placeholder ? `placeholder="${esc(placeholder)}"` : ""} autocomplete="off">${unit ? `<span class="unit">${esc(unit)}</span>` : ""}</div>
+    <div class="input-row"><input id="${attr}-${k}" type="${type}" data-${attr}="${k}" value="${esc(value)}" ${req ? "required" : ""} ${disabled ? "disabled" : ""} ${mode ? `inputmode="${mode}"` : ""} ${placeholder ? `placeholder="${esc(placeholder)}"` : ""} autocomplete="off">${unit ? `<span class="unit">${esc(unit)}</span>` : ""}</div>
+    ${hint ? `<p class="muted small">${esc(hint)}</p>` : ""}
     ${error ? `<p class="field-error">${esc(error)}</p>` : ""}</div>`;
 }
 
@@ -259,29 +260,66 @@ export function viewProtocolEdit() {
   const current = d.substanceId && !subs.some((s) => s.id === d.substanceId) ? substances(true).find((s) => s.id === d.substanceId) : null;
   const options = [...subs, ...(current ? [current] : [])];
   const chosen = options.find((s) => s.id === d.substanceId);
-  // Aufbau wie „Hormongabe erfassen“ (1.323.0, Wunsch des Nutzers 15.12.2026, wie PC 1.0.385):
-  // Substanz · Einnahme · Anwendung, Angaben der letzten Einnahme übernehmbar
-  const last = !d.id && d.substanceId ? PR().lastEntryOf(d.substanceId, protocolEntries()) : null;
+  // Aufbau wie „Hormongabe erfassen“ (1.323.0, seit 1.378.6 mit denselben Feldern wie PC 1.0.471):
+  // Substanz und Nachweis · Einnahme · Anwendung; die Substanz wird unter „Substanzen“ gepflegt
+  const all = protocolEntries();
+  const last = !d.id && d.substanceId ? PR().lastEntryOf(d.substanceId, all) : null;
+  const full = with129();
+  const injection = full && PR().isInjection(d.route);
+  const computed = PR().entryComputedAmount(d, chosen);
+  const expiry = PR().substanceExpiryNote(d.date, chosen?.expiryDate);
+  const siteOptions = [...new Set([...all.flatMap((x) => (x.site ? [x.site.trim()] : [])), ...HR().SITE_SUGGESTIONS])];
+  const needles = HR().needleOptions(all);
+  const customSite = f.customSite ?? (d.site.trim() !== "" && !siteOptions.includes(d.site.trim()));
+  const customNeedle = f.customNeedle ?? (needles.length === 0 || (d.needle.trim() !== "" && !needles.includes(d.needle.trim())));
+  const fact = (label, value) => (value ? `<div class="sh-facts__row"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>` : "");
   return `${X.header(d.id ? "Eintrag bearbeiten" : "Einnahme erfassen", { back: "super" })}<main class="wrap" ${autoAttrs("proto", d.id ? "edit" : "new")}>
     <section class="card">
-      <h3>Substanz</h3>
+      <h3>Substanz und Nachweis</h3>
       ${pselect("pf", "substanceId", "Substanz", d.substanceId, [["", "Bitte wählen …"], ...options.map((s) => [s.id, s.name, PR().CATEGORY_SHORT[s.category]])], e.substanceId, true)}
-      ${chosen ? `<p class="muted small">${esc(PR().CATEGORY_LABELS[chosen.category] ?? chosen.category)} · Einheit ${esc(chosen.unit)}</p>` : ""}
-      ${last ? `<p class="small"><button class="linkbtn" data-act="proto-prefill">Angaben der letzten Einnahme übernehmen</button> <span class="muted">(${esc(fmtAmount(last.amount, last.unit))} am ${esc(D.formatDate(last.date))}${last.route ? `, ${esc(D.ROUTE_LABELS[last.route] ?? last.route)}` : ""}${last.site ? `, ${esc(last.site)}` : ""})</span></p>` : ""}
-      <p class="small"><button class="linkbtn" data-act="sh-tab" data-arg="substances">Substanzen verwalten</button></p>
+      ${
+        chosen
+          ? `<dl class="sh-facts">${fact("Art · Einheit", `${PR().CATEGORY_LABELS[chosen.category] ?? chosen.category} · ${chosen.unit}`)}${fact("Hersteller", chosen.manufacturer)}${fact("Charge", chosen.batch)}${fact(
+              "Verfallsdatum",
+              chosen.expiryDate ? D.formatDate(chosen.expiryDate) : null,
+            )}${fact("Ampullenvolumen", chosen.vialVolumeMl ? `${D.formatNumber(chosen.vialVolumeMl, 2)} ml` : null)}${fact(
+              "Wirkstoffkonzentration",
+              chosen.concentrationMgMl ? `${D.formatNumber(chosen.concentrationMgMl, 3)} mg je ml` : null,
+            )}${fact("Notiz zur Substanz", chosen.notes)}</dl>`
+          : ""
+      }
+      ${expiry ? `<p class="field-error">${esc(expiry)}</p>` : ""}
+      ${last ? `<p class="small"><button class="linkbtn" data-act="proto-prefill">Angaben der letzten Einnahme übernehmen</button> <span class="muted">(${esc(fmtAmount(last.amount, last.unit))} am ${esc(D.formatDate(last.date))}${last.route ? `, ${esc(D.ROUTE_LABELS[last.route] ?? last.route)}` : ""}${last.site ? `, ${esc(last.site)}` : ""}${last.needle ? `, ${esc(last.needle)}` : ""})</span></p>` : ""}
+      <p class="small">${chosen ? `<button class="linkbtn" data-act="sub-edit" data-arg="${esc(chosen.id)}">Substanz bearbeiten</button>` : `<button class="linkbtn" data-act="sh-tab" data-arg="substances">Substanzen verwalten</button>`}</p>
     </section>
     <section class="card">
       <h3>Einnahme</h3>
-      ${pfield("pf", "amount", "Menge", d.amount, { unit: chosen?.unit ?? "", mode: "decimal", error: e.amount, req: true })}
       <div class="lab-row__grid">
         ${pfield("pf", "date", "Datum", d.date, { type: "date", error: e.date, req: true })}
         ${pfield("pf", "time", "Uhrzeit (optional)", d.time, { type: "time", error: e.time })}
       </div>
+      ${full ? pselect("pf", "status", "Status", d.status ?? "taken", Object.entries(HR().STATUS_LABELS), e.status) : ""}
+      <div class="lab-row__grid">
+        ${injection ? pfield("pf", "volumeMl", "Injektionsvolumen", d.volumeMl ?? "", { unit: "ml", mode: "decimal", placeholder: "0,00", hint: "2 Stellen, z. B. 0,04", error: e.volumeMl }) : ""}
+        ${pfield("pf", "amount", "Menge", computed !== null ? numberToInput(computed, 3) : d.amount, { unit: chosen?.unit ?? "", mode: "decimal", disabled: computed !== null, error: e.amount, req: true })}
+      </div>
+      ${
+        computed !== null
+          ? `<p class="muted small">Menge berechnet: ${esc(D.formatNumber(Number(String(d.volumeMl).replace(",", ".")), 2))} ml × ${esc(D.formatNumber(chosen?.concentrationMgMl ?? 0, 3))} mg/ml.</p>`
+          : injection && chosen?.unit === "mg" && !chosen.concentrationMgMl
+            ? `<p class="muted small">Mit einer Wirkstoffkonzentration bei der Substanz wird die Menge aus dem Injektionsvolumen berechnet.</p>`
+            : ""
+      }
     </section>
     <section class="card">
       <h3>Anwendung</h3>
       ${pselect("pf", "route", "Anwendung (optional)", d.route, routeOptions(), e.route)}
-      ${pfield("pf", "site", "Stelle (optional)", d.site, { placeholder: "z. B. Bauch links", error: e.site })}
+      ${pselect("pf", "siteSelect", PR().isInjection(d.route) ? "Injektionsort (optional)" : "Stelle (optional)", customSite ? CUSTOM : d.site, [["", "Keine Angabe"], ...siteOptions.map((o) => [o, o]), [CUSTOM, "Anderer Ort …"]], customSite ? "" : e.site)}
+      ${customSite ? pfield("pf", "site", "Anderer Ort", d.site, { placeholder: "z. B. Bauch links", error: e.site }) : ""}
+      ${injection && needles.length ? pselect("pf", "needleSelect", "Kanüle (optional)", customNeedle ? CUSTOM : d.needle.trim(), [["", "Keine Angabe"], ...needles.map((n) => [n, n]), [CUSTOM, "Andere Kanüle …"]], customNeedle ? "" : e.needle) : ""}
+      ${injection && customNeedle ? pfield("pf", "needle", needles.length ? "Andere Kanüle" : "Kanüle (optional)", d.needle ?? "", { placeholder: "z. B. 30G 8 mm", hint: "Wird mit der Einnahme gespeichert und steht beim nächsten Mal zur Auswahl.", error: e.needle }) : ""}
+      ${injection ? NEEDLE_HELP : ""}
+      ${full ? ptextarea("pf", "reaction", "Beobachtungen (optional)", d.reaction ?? "", e.reaction) : ""}
       ${ptextarea("pf", "notes", "Notiz (optional)", d.notes, e.notes)}
       ${f.message ? `<p class="field-error">${esc(f.message)}</p>` : ""}
       ${autoSaveHtml("proto-save", { mode: d.id ? "edit" : "new" })}
@@ -289,6 +327,9 @@ export function viewProtocolEdit() {
     </section>
   </main>`;
 }
+
+/** PC-Stand kennt die Angaben „wie HRT“ (Schema 129, PC 1.0.471) */
+const with129 = () => Number(X.S.catalog?.schemaVersion) >= 129;
 
 export function viewSubstanceEdit() {
   const f = X.S.subEdit;
@@ -301,7 +342,20 @@ export function viewSubstanceEdit() {
       ${pselect("sf", "category", "Art", d.category, Object.entries(PR().CATEGORY_LABELS), e.category)}
       ${pselect("sf", "unit", "Einheit", d.unit, PR().UNITS.map((u) => [u, u]), e.unit)}
       ${pselect("sf", "defaultRoute", "Übliche Anwendung (optional)", d.defaultRoute, routeOptions(), e.defaultRoute)}
-      ${ptextarea("sf", "notes", "Notiz (optional)", d.notes, e.notes)}
+      ${
+        with129()
+          ? `<h3>Präparat und Nachweis</h3>
+      ${pfield("sf", "manufacturer", "Hersteller (optional)", d.manufacturer ?? "", { error: e.manufacturer })}
+      ${pfield("sf", "batch", "Charge (optional)", d.batch ?? "", { placeholder: "Ch.-B. laut Packung", error: e.batch })}
+      ${pfield("sf", "expiryDate", "Verfallsdatum (optional)", d.expiryDate ?? "", { type: "date", error: e.expiryDate })}
+      <div class="lab-row__grid">
+        ${pfield("sf", "vialVolumeMl", "Ampullenvolumen (optional)", d.vialVolumeMl ?? "", { unit: "ml", mode: "decimal", error: e.vialVolumeMl })}
+        ${pfield("sf", "concentrationMgMl", "Wirkstoffkonzentration (optional)", d.concentrationMgMl ?? "", { unit: "mg/ml", mode: "decimal", error: e.concentrationMgMl })}
+      </div>
+      <p class="muted small">Bei Einheit mg und Injektion rechnet „Einnahme erfassen“ die Menge aus dem Injektionsvolumen.</p>`
+          : `<p class="muted small">Hersteller, Charge, Verfall und Konzentration gibt es, sobald der PC JSP OS 1.0.471 oder neuer hat und eine neue Exportdatei geladen ist.</p>`
+      }
+      ${ptextarea("sf", "notes", "Notiz zur Substanz (optional)", d.notes, e.notes)}
       ${d.id ? `<label class="hrt-check__item"><input type="checkbox" data-sf="archived" ${d.archived ? "checked" : ""}><span>Archiviert (nicht mehr zur Auswahl beim Erfassen)</span></label>` : ""}
       ${f.message ? `<p class="field-error">${esc(f.message)}</p>` : ""}
       ${autoSaveHtml("sub-save", { mode: d.id ? "edit" : "new" })}

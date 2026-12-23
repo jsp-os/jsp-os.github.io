@@ -40,6 +40,13 @@ export const PRODUCT_COLUMNS_128 = [...PRODUCT_COLUMNS, "notes"];
 
 export const SUBSTANCE_COLUMNS = ["id", "name", "category", "unit", "default_route", "notes", "archived", "created_at", "updated_at"];
 export const PROTOCOL_COLUMNS = ["id", "substance_id", "date", "time", "amount", "route", "site", "notes", "created_at", "updated_at"];
+/** Ab Schema 129 (PC 1.0.471, „Superhuman wie HRT“): nur senden, wenn der PC sie kennt */
+export const SUBSTANCE_EXTRA_129 = ["manufacturer", "batch", "expiry_date", "vial_volume_ml", "concentration_mg_ml"];
+export const PROTOCOL_EXTRA_129 = ["status", "volume_ml", "needle", "reaction"];
+const STATUSES = ["taken", "missed"];
+const INJECTION = ["sc", "im", "iv"];
+/** Zusatzspalten je Bereich: gehen nur mit, wenn sie beim Speichern dabei waren */
+const EXTRA = { products: ["notes"], substances: SUBSTANCE_EXTRA_129, protocol: PROTOCOL_EXTRA_129 };
 
 /** Zyklus (1.213.0, wie PC 1.0.280 `cycle_day`) */
 export const CYCLE_COLUMNS = [
@@ -297,6 +304,11 @@ export function substancesOf(catalog, local, includeArchived = true) {
         defaultRoute: r.default_route ?? null,
         notes: r.notes ?? null,
         archived: Number(r.archived) === 1 || r.archived === true,
+        manufacturer: r.manufacturer ?? null,
+        batch: r.batch ?? null,
+        expiryDate: r.expiry_date ?? null,
+        vialVolumeMl: num(r.vial_volume_ml),
+        concentrationMgMl: num(r.concentration_mg_ml),
         entryCount: own.length,
         lastDate: own.reduce((m, e) => (m === null || e.date > m ? e.date : m), null),
         createdAt: r.created_at,
@@ -326,6 +338,10 @@ export function protocolEntriesOf(catalog, local, from = null) {
         route: r.route ?? null,
         site: r.site ?? null,
         notes: r.notes ?? null,
+        status: r.status ?? "taken",
+        volumeMl: num(r.volume_ml),
+        needle: r.needle ?? null,
+        reaction: r.reaction ?? null,
         createdAt: r.created_at,
         updatedAt: r.updated_at,
       };
@@ -353,6 +369,15 @@ export function saveSubstance(catalog, local, input, { uuid, now = new Date() })
     notes: optText("notes", input.notes, 1000),
     archived: input.archived ? 1 : 0,
   };
+  // Angaben wie beim HRT-Präparat (Schema 129) nur, wenn der PC-Stand sie kennt
+  const with129 = Number(catalog?.schemaVersion) >= 129;
+  if (with129) {
+    row.manufacturer = optText("manufacturer", input.manufacturer, 80);
+    row.batch = optText("batch", input.batch, 60);
+    row.expiry_date = input.expiryDate && String(input.expiryDate).trim() ? checkDate("expiryDate", input.expiryDate) : null;
+    row.vial_volume_ml = realIn("vialVolumeMl", "Das Ampullenvolumen", input.vialVolumeMl ?? null, 0.01, 1000, 2);
+    row.concentration_mg_ml = realIn("concentrationMgMl", "Die Wirkstoffkonzentration", input.concentrationMgMl ?? null, 0.001, 10000, 3);
+  }
   const all = merged(catalog, local, "substances");
   if (all.some((s) => s.id !== input.id && String(s.name).toLocaleLowerCase("de") === name.toLocaleLowerCase("de"))) {
     throw fieldError("name", "Eine Substanz mit diesem Namen gibt es bereits.");
@@ -361,7 +386,7 @@ export function saveSubstance(catalog, local, input, { uuid, now = new Date() })
   const old = input.id ? all.find((r) => r.id === input.id) : null;
   if (input.id && !old) throw new Error("Diese Substanz gibt es nicht mehr.");
   const full = old ? { ...old, ...row, updated_at: iso } : { id: uuid(), ...row, created_at: iso, updated_at: iso };
-  put(local, "substances", Object.fromEntries(SUBSTANCE_COLUMNS.map((c) => [c, full[c] ?? null])));
+  put(local, "substances", Object.fromEntries((with129 ? [...SUBSTANCE_COLUMNS, ...SUBSTANCE_EXTRA_129] : SUBSTANCE_COLUMNS).map((c) => [c, full[c] ?? null])));
   return substancesOf(catalog, local).find((s) => s.id === full.id);
 }
 
@@ -393,11 +418,22 @@ export function saveProtocolEntry(catalog, local, input, { uuid, now = new Date(
     site: optText("site", input.site, 60),
     notes: optText("notes", input.notes, 1000),
   };
+  // Status, Injektionsvolumen, Kanüle, Beobachtungen wie bei HRT (Schema 129) nur, wenn der PC sie kennt
+  const with129 = Number(catalog?.schemaVersion) >= 129;
+  if (with129) {
+    const status = String(input.status ?? "").trim() || "taken";
+    if (!STATUSES.includes(status)) throw fieldError("status", "Bitte „durchgeführt“ oder „ausgelassen“ wählen.");
+    const injection = INJECTION.includes(row.route ?? "");
+    row.status = status;
+    row.volume_ml = injection ? realIn("volumeMl", "Das Injektionsvolumen", input.volumeMl ?? null, 0.01, 100, 2) : null;
+    row.needle = injection ? optText("needle", input.needle, 40) : null;
+    row.reaction = optText("reaction", input.reaction, 500);
+  }
   const iso = now.toISOString();
   const old = input.id ? merged(catalog, local, "protocol").find((r) => r.id === input.id) : null;
   if (input.id && !old) throw new Error("Diesen Eintrag gibt es nicht mehr.");
   const full = old ? { ...old, ...row, updated_at: iso } : { id: uuid(), ...row, created_at: iso, updated_at: iso };
-  put(local, "protocol", Object.fromEntries(PROTOCOL_COLUMNS.map((c) => [c, full[c] ?? null])));
+  put(local, "protocol", Object.fromEntries((with129 ? [...PROTOCOL_COLUMNS, ...PROTOCOL_EXTRA_129] : PROTOCOL_COLUMNS).map((c) => [c, full[c] ?? null])));
   return protocolEntriesOf(catalog, local).find((e) => e.id === full.id);
 }
 
@@ -532,7 +568,8 @@ export function superTables(local, { all = false } = {}) {
     const rows = Object.values(l[key] ?? {})
       .filter((e) => all || !e.sent)
       // Präparate: Notiz (Schema 128) nur, wenn sie beim Speichern dabei war
-      .map((e) => Object.fromEntries((key === "products" ? PRODUCT_COLUMNS_128.filter((c) => PRODUCT_COLUMNS.includes(c) || c in e.row) : COLUMNS[key]).map((c) => [c, e.row[c] ?? null])));
+      // Zusatzspalten (Präparat-Notiz Schema 128, Superhuman Schema 129) nur, wenn sie beim Speichern dabei waren
+      .map((e) => Object.fromEntries([...COLUMNS[key], ...(EXTRA[key] ?? []).filter((c) => c in e.row)].map((c) => [c, e.row[c] ?? null])));
     if (rows.length) out[table] = rows;
   }
   if (l.checklist && (all || !l.checklist.sent)) out.settings = [{ key: CHECKLIST_KEY, value: l.checklist.value, updated_at: l.checklist.at }];

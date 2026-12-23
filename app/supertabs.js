@@ -12,7 +12,7 @@ import { autoAttrs, autoSaveHtml } from "./autosave.js";
  * Kanülen-Übersicht (1.231.0, wie PC 1.0.300 beim Überfahren der Beschriftung „Kanüle“): am Handy zum Aufklappen
  * unter dem Feld; Bild vom Nutzer, auf 1200 px WebP verkleinert (230 KB).
  */
-const NEEDLE_HELP = `<details class="needle-help"><summary>ⓘ Kanülen-Übersicht: Aufbau, Farbcode, Injektionsarten</summary>
+export const NEEDLE_HELP = `<details class="needle-help"><summary>ⓘ Kanülen-Übersicht: Aufbau, Farbcode, Injektionsarten</summary>
   <img src="icons/kanuele-uebersicht.webp" loading="lazy" width="1200" height="3796" alt="Die Kanüle – Aufbau, Größen, Anwendung: Bauteile einer 27G-Kanüle, Farbcode nach ISO 6009 (18G bis 30G mit Außen- und Innendurchmesser, typischer Länge und Einsatz), Injektionsarten intrakutan, subkutan, intramuskulär, intravenös und intraarteriell mit Einstichwinkel, Schliffe und Anschlüsse"></details>`;
 
 // ------------------------------------------------------------------ HRT
