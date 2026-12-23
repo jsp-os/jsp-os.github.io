@@ -882,7 +882,11 @@ export const actions = {
       }, 80);
     }
     // Body: direkt „Werte erfassen“, auf Wunsch beim Bereich (z. B. „entry:circumference“, 1.40.0)
-    if (el.dataset.arg === "body" && el.dataset.tab?.startsWith("entry")) return bodyOpenEntry(el.dataset.tab.split(":")[1] ?? null);
+    // Aus Menü und unterer Leiste (1.378.0, Meldung 23.12.2026): Body-Seite mit Reitern öffnen (Reiter „Erfassen“),
+    // nicht direkt das Formular – sonst waren Protocols & Co. bei offenem Punkt nicht mehr erreichbar
+    const fromMenu = Boolean(el.closest(".drawer") || el.closest(".tabbar"));
+    if (el.dataset.arg === "body" && el.dataset.tab?.startsWith("entry") && !fromMenu) return bodyOpenEntry(el.dataset.tab.split(":")[1] ?? null);
+    if (el.dataset.arg === "body" && el.dataset.tab?.startsWith("entry") && fromMenu) el.dataset.tab = "entry";
     // Check-Ins liegen seit 1.60.0 unter Body & Longevity; aus dem Menü seit 1.77.0 immer „Überblick“ (wie am PC)
     if (el.dataset.arg === "body") S.bodyTab = el.dataset.tab ?? (el.closest(".drawer") ? "overview" : S.bodyTab ?? "overview");
     // Fällige Hormongabe: direkt Superhuman → HRT (1.113.0)

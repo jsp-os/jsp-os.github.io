@@ -54,7 +54,7 @@ import { healthChange, healthInput, initHealth, viewHealth, viewLabEdit } from "
 import { initLongevity } from "./longevityview.js";
 import { initSpiro, spiroChange } from "./spiroview.js";
 import { initMicrobiome, microbiomeChange } from "./microbiome.js";
-import { initProtocols, protocolsChange } from "./protocolsview.js";
+import { initProtocols, protocolsChange, protocolsInput } from "./protocolsview.js";
 import * as HD from "./healthdata.js";
 import { initSuper, superChange, superInput, viewHrtEdit, viewProtocolEdit, viewSubstanceEdit, viewSuper } from "./super.js";
 import * as SD from "./superdata.js";
@@ -332,6 +332,7 @@ app.addEventListener("input", (ev) => {
   if (backfillInput(ev.target)) return;
   const el = ev.target;
   if (sensorikInput(el)) return;
+  if (protocolsInput(el)) return;
   if (searchInput(el)) return;
   if (settingsInput(el)) return;
   if (recipeInput(el)) return;

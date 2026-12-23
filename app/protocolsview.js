@@ -19,6 +19,7 @@ import * as PDB from "./pcdb.js";
 import * as O from "./pcoverview.js";
 import * as Core from "./core.js";
 import * as CF from "./caffeinedata.js";
+import { appMode } from "./primemode.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
 
@@ -376,6 +377,13 @@ function happyHtml(state) {
 }
 
 
+// 50 Tage Besser (1.378.0, wie PC 1.0.467 `BesserCard.tsx`, Ansicht A „Der Weg“): Markup aus
+// src/domain/besserView.ts (D.besserView, schmal), Logik D.besser. Prime zeigt die Landschaften still, Charged
+// bewegt sie immer; der Regler Prime | Charged zeichnet die Seite ohnehin neu.
+const BS = () => D.besser;
+const besserHtml = (state) =>
+  D.besserView.besserHtml(state.besser, { today: today(), sel: X.S.bsDay ?? undefined, part: X.S.bsPart ?? undefined, wide: false, checkDraft: X.S.bsCheck ?? null, mode: appMode() });
+
 // Matcha Ritual (1.365.0, wie PC 1.0.440 `MatchaRitualCard.tsx`, Ansicht wie Happy Life einspaltig): Ritual-Karte
 // mit sechs Schritten, Zubereitung, Menge, Uhrzeit, Fokus und Ruhe, Notiz; Koffein auf Wunsch als Einnahme
 // (caffeinedata.js, Getränk „matcha“). Kalender je Monat, Verlauf, Kurve. Logik: `src/domain/matchaRitual.ts`.
@@ -564,6 +572,7 @@ export function protocolsTabHtml() {
   const extraTiles = [
     ["btm-challenge", "21 Tage Challenge", "Built to Move – 10–20 min am Tag", state.challenge ? `Tag ${Math.min(C().CHALLENGE_DAYS, C().currentDay(state.challenge, t))}/${C().CHALLENGE_DAYS}` : ""],
     ["happy-life-50", "50 Tage Happy Life", "Wie also glücklich sein? (Pépin)", state.happyLife ? `Etappe ${Math.min(HL().HAPPY_DAYS, HL().happyCurrentDay(state.happyLife, t))}/${HL().HAPPY_DAYS}` : ""],
+    ["besser-50", "50 Tage Besser", "Jeden Tag fünf Minuten – eine Reise in 50 Etappen", state.besser ? `Etappe ${Math.min(BS().BESSER_DAYS, BS().besserCurrentDay(state.besser, t))}/${BS().BESSER_DAYS}` : ""],
     ["matcha-ritual", "Matcha Ritual", "Eine Schale in sechs Schritten", (() => {
       const n = MR().matchaKpis(state.matchaRitual, t).total;
       return n ? `${n} Ritual${n === 1 ? "" : "e"}` : "";
@@ -583,7 +592,8 @@ export function protocolsTabHtml() {
         return `<button role="tab" aria-selected="${on}" class="prot-pick__btn ${on ? "is-active" : ""}" data-act="prot-pick" data-arg="${esc(p.id)}"><b>${esc(p.name)}</b><span class="small">${esc(p.book)}</span>${pr.done ? `<span class="muted small">✓ ${pr.done}/${pr.total}</span>` : ""}</button>`;
       }).join("")}${extraTiles}</div>
     </section>
-    ${extra === "btm-challenge" ? challengeHtml(state) : extra === "happy-life-50" ? happyHtml(state) : extra === "matcha-ritual" ? matchaHtml(state) : detailHtml(active, state)}
+    ${extra === "besser-50" ? "" : D.protokollHero.protokollHeroHtml(extra ?? active.id, state, { today: today(), wide: false, mode: appMode() })}
+    ${extra === "btm-challenge" ? challengeHtml(state) : extra === "happy-life-50" ? happyHtml(state) : extra === "besser-50" ? besserHtml(state) : extra === "matcha-ritual" ? matchaHtml(state) : detailHtml(active, state)}
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Gemeinsamer Nenner</h3></summary>${list(L.COMMON_GROUND)}</details>
     <details class="card ov-card prot-more"><summary class="wo-head ov-card__head"><h3>Wo sich die Protokolle widersprechen</h3></summary>
       ${L.DISAGREEMENTS.map((d) => `<p class="prot-tier">${esc(d.topic)}</p><dl class="prot-dl">${L.PROTOCOLS.map((p) => `<div><dt>${esc(p.name)}</dt><dd>${esc(d.views[p.id] ?? "–")}</dd></div>`).join("")}</dl>`).join("")}
@@ -594,6 +604,11 @@ export function protocolsTabHtml() {
 
 const setChallenge = (c) => writeState({ ...readState(), challenge: c });
 const setHappy = (h) => writeState({ ...readState(), happyLife: h });
+const setBesser = (b) => writeState({ ...readState(), besser: b });
+const bsPatch = (day, patch) => {
+  const s = readState().besser;
+  if (s) void setBesser(BS().updateBesserDay(s, day, patch));
+};
 const hlPatch = (day, patch) => {
   const s = readState().happyLife;
   if (s) void setHappy(HL().updateHappyDay(s, day, patch));
@@ -623,7 +638,7 @@ export const protocolsActions = {
     X.S.bodyTab = "protocols";
     X.S.pageView = D.pageView.viewOfTab("body", "protocols");
     X.go("body");
-    const anchor = { "btm-challenge": "btm-challenge", "happy-life-50": "happy-life", "matcha-ritual": "matcha-ritual" }[id];
+    const anchor = { "btm-challenge": "btm-challenge", "happy-life-50": "happy-life", "besser-50": "besser", "matcha-ritual": "matcha-ritual" }[id];
     setTimeout(() => (anchor ? document.getElementById(anchor) : document.querySelector(".prot-pick"))?.scrollIntoView({ block: "start" }), 80);
   },
   "btm-start": () => {
@@ -768,6 +783,63 @@ export const protocolsActions = {
     const s = readState().happyLife;
     if (s) hlPatch(day, { favorite: !HL().dayEntry(s, day).favorite });
   },
+  // 50 Tage Besser (1.378.0)
+  "bs-go": (el) => {
+    X.S.bsDay = Number(el.dataset.arg);
+    X.S.bsPart = null;
+    X.S.bsCheck = null;
+    if (readState().active !== "besser-50") void writeState({ ...readState(), active: "besser-50" });
+    X.S.bodyTab = "protocols";
+    X.S.pageView = D.pageView.viewOfTab("body", "protocols");
+    X.go("body");
+    setTimeout(() => document.getElementById("besser")?.scrollIntoView({ block: "start" }), 80);
+  },
+  "bs-start": () => {
+    const v = document.querySelector('[data-bs="start"]')?.value || today();
+    X.S.bsDay = null;
+    X.S.bsPart = null;
+    void setBesser(BS().startBesser(v > today() ? today() : v));
+  },
+  "bs-day": (el) => {
+    X.S.bsDay = Number(el.dataset.arg);
+    X.S.bsPart = null;
+    X.S.bsCheck = null;
+    X.rerender();
+  },
+  "bs-part": (el) => {
+    X.S.bsPart = Number(el.dataset.arg);
+    X.rerender();
+  },
+  "bs-pause": () => {
+    const s = readState().besser;
+    if (s) void setBesser(BS().pauseBesser(s, today()));
+  },
+  "bs-resume": () => {
+    const s = readState().besser;
+    if (s) void setBesser(BS().resumeBesser(s, today()));
+  },
+  "bs-end": (el) => {
+    if (!X.confirmTwice(el, "Wirklich beenden?")) return;
+    X.S.bsDay = null;
+    X.S.bsPart = null;
+    void setBesser(null);
+  },
+  "bs-safety": () => {
+    const s = readState().besser;
+    if (s) void setBesser({ ...s, safetySeen: true });
+  },
+  "bs-mood": (el) => {
+    const day = Number(el.dataset.day);
+    const s = readState().besser;
+    if (!s) return;
+    const m = Number(el.dataset.arg);
+    bsPatch(day, { mood: BS().dayEntry(s, day).mood === m ? null : m });
+  },
+  "bs-fav": (el) => {
+    const day = Number(el.dataset.arg);
+    const s = readState().besser;
+    if (s) bsPatch(day, { favorite: !BS().dayEntry(s, day).favorite });
+  },
   "mr-scale": (el) => {
     const d = mrDraft();
     const n = Number(el.dataset.arg);
@@ -826,6 +898,15 @@ export const protocolsActions = {
   },
 };
 
+/** Regler des Standort-Checks (50 Tage Besser): Zahl daneben sofort zeigen, gespeichert wird beim Loslassen. */
+export function protocolsInput(el) {
+  if (el.dataset?.bsCheck === undefined) return false;
+  const out = el.parentElement?.querySelector("b");
+  if (out) out.textContent = el.value;
+  el.classList.remove("is-unset");
+  return true;
+}
+
 /** Häkchen im 7-Wochen-Start. true = behandelt. */
 export function protocolsChange(el) {
   const ds = el.dataset ?? {};
@@ -845,6 +926,34 @@ export function protocolsChange(el) {
     } else if (ds.mr === "grams") {
       d.grams = el.value;
     } else d[ds.mr] = el.value;
+    return true;
+  }
+  if (ds.bsEx) {
+    bsPatch(Number(ds.bsEx), { exerciseDone: el.checked });
+    return true;
+  }
+  if (ds.bsNote) {
+    bsPatch(Number(ds.bsNote), { note: el.value });
+    return true;
+  }
+  if (ds.bsCheck) {
+    const day = Number(ds.bsCheck);
+    const s = readState().besser;
+    if (!s) return true;
+    const base = X.S.bsCheck?.day === day ? X.S.bsCheck.values : (BS().dayEntry(s, day).check ?? BS().CHECK.items.map(() => -1));
+    const values = base.map((v, i) => (i === Number(ds.idx) ? Number(el.value) : v));
+    if (values.every((v) => v >= 0)) {
+      X.S.bsCheck = null;
+      bsPatch(day, { check: values });
+    } else {
+      X.S.bsCheck = { day, values };
+      X.rerender();
+    }
+    return true;
+  }
+  if (ds.bs === "restart") {
+    const s = readState().besser;
+    if (s && el.value) void setBesser(BS().setBesserStart(s, el.value > today() ? today() : el.value));
     return true;
   }
   if (ds.hlEx) {

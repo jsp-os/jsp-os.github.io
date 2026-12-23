@@ -4578,6 +4578,16 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.378.0 (23.12.2026, PC 1.0.467): Protokoll „50 Tage Besser“
+
+- Body & Longevity → Protocols: neue Kachel „50 Tage Besser“ – 50 Tage je fünf Minuten (Gedanke, Übung, Abendfrage), vier Teile und ein Abschlusstag, Stimmung, Standort-Check an Tag 1, 25 und 50. Ansicht A „Der Weg“: jeder Tag eine Etappe mit eigenem Landschaftsbild, Bilder künftiger Tage verborgen.
+- Markup und Logik wie am PC aus `src/domain/besserView.ts` und `besser.ts` (D.besserView, D.besser), Aktionen `bs-…` in `protocolsview.js`. In Prime stehen die Bilder still, in Charged bewegen sie sich immer (auch bei „weniger Bewegung“ und „Animationen aus“).
+- To-dos: „Besser – Tag N: Frage“, solange das Protokoll läuft. Overview „Meine Protokolle“ zeigt die Etappe. Fortschritt in `ui.protocols` (`besser`), Zusammenführen PC ↔ Handy je Tag.
+- Begleitheft „50 Tage Besser“ (59 Seiten) im Magazin, „Zum Heft · Seite n“ springt auf die Tagesseite.
+- Alle übrigen Protokolle (10 Longevity-Protokolle, 21 Tage Challenge, Happy Life, Matcha Ritual) bekommen ein eigenes Kopfbild zum Thema (Variante A, Wunsch 23.12. 07:07): Landschaft aus `src/domain/protokollSzene.ts`, darauf Name, Kernsatz, Kennzahlen, Fortschritt und nächster Schritt (`protokollHero.ts`, D.protokollHero). Prime still, Charged bewegt.
+- Body aus Menü und unterer Leiste öffnet die Seite mit Reitern (Reiter „Erfassen“) statt direkt das Formular „Werte erfassen“ – mit offenem Punkt war Protocols vorher nicht erreichbar (Meldung 23.12. 07:18).
+- Overview-Karten mit eigenem Kopf (details) haben nur noch einen Klappknopf: die graue Pfeiltaste; die Karten-Engine setzt dort keinen zweiten mehr (Wunsch 23.12. 07:14).
+
 ## 1.377.5 (23.12.2026, PC 1.0.466): Bewegung und Rückmeldung (Paket B), Meine Protokolle, genommene Stacks
 
 - Paket B (Wahl des Nutzers 22.12. 23:37), Logik in `src/ui/motion.ts` (D.motion): Umschalter (Prime | Charged, Segmente) gleiten mit Feder, Knöpfe geben beim Drücken nach, Speichern pulsiert (Meldung) bzw. schüttelt bei Fehler, Zahlen zählen beim ersten Anzeigen hoch, Ringe füllen sich, Seitenwechsel gleiten herein, „Lädt …“ als schimmernder Platzhalter, Gummiband am Rand (Android; iPhone federt selbst), Wischen federt zurück, Konfetti beim letzten Satz, Bestwert-Satz leuchtet kurz auf (ohne Konfetti), Pausentimer als Ring mit warmem Puls in den letzten 5 Sekunden, leere Zustände mit Fitness-Illustration, Pull to refresh (Logo dehnt sich, lädt neu), kurze Vibration (Android). Einstellung „Animationen: Voll / Reduziert / Aus“ unter Darstellung.

@@ -17,11 +17,12 @@ test("Vorschau: jede Gabe im Intervall bis 60 Tage nach heute", () => {
 test("To-do-Karte zeigt die HRT-Zeilen des Tages", () => {
   const t = readFileSync(new URL("todos.js", import.meta.url), "utf8");
   // seit 1.248.0 („Tagesfokus“) im eigenen Abschnitt „Automatisch aus der App“, seit 1.260.x mit den geplanten Trainings
-  // seit 1.341.0 auch „Built to Move – Tag N“ der 21-Tage-Challenge, seit 1.349.0 Erinnerungen aus Health → Allergien
-  assert.match(t, /\$\{hrt\.length \|\| planned\.length \|\| btm\.length \|\| happy\.length \|\| allergy\.length \? `<p class="todo-section">Automatisch aus der App<\/p><ul class="todo-list">\$\{plannedTodoRows\(planned\)\}\$\{hrtTodoRows\(hrt\)\}\$\{challengeTodoRows\(btm\)\}\$\{happyTodoRows\(happy\)\}\$\{allergyTodoRows\(allergy\)\}<\/ul>`/);
+  // seit 1.341.0 auch „Built to Move – Tag N“ der 21-Tage-Challenge, seit 1.349.0 Erinnerungen aus Health → Allergien,
+  // seit 1.378.0 „Besser – Tag N“ aus „50 Tage Besser“
+  assert.match(t, /\$\{hrt\.length \|\| planned\.length \|\| btm\.length \|\| happy\.length \|\| besser\.length \|\| allergy\.length \? `<p class="todo-section">Automatisch aus der App<\/p><ul class="todo-list">\$\{plannedTodoRows\(planned\)\}\$\{hrtTodoRows\(hrt\)\}\$\{challengeTodoRows\(btm\)\}\$\{happyTodoRows\(happy\)\}\$\{happyTodoRows\(besser, "bs-go"\)\}\$\{allergyTodoRows\(allergy\)\}<\/ul>`/);
   assert.match(t, /const hrt = hrtItemsFor\(date\);/);
   // HRT-Gaben und geplante Trainings zählen beim Fortschritt mit
-  assert.match(t, /const total = list\.length \+ hrt\.length \+ planned\.length \+ btm\.length \+ happy\.length;/);
+  assert.match(t, /const total = list\.length \+ hrt\.length \+ planned\.length \+ btm\.length \+ happy\.length \+ besser\.length;/);
   assert.match(t, /hrt\.filter\(\(h\) => !h\.done\)\.length/);
 });
 

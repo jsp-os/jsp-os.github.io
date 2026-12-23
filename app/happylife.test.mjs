@@ -26,6 +26,7 @@ test("Karte, Aktionen, To-do und Hefte sind angebunden", () => {
   const todos = readFileSync(new URL("todos.js", import.meta.url), "utf8");
   assert.match(todos, /happyTodoRows\(happy\)/);
   const ids = D.magazines.MAGAZINES.filter((m) => m.category === "mind").map((m) => m.id);
-  assert.equal(ids.length, 5);
+  // seit 1.378.0 auch das Begleitheft zu „50 Tage Besser“
+  assert.equal(ids.length, 6);
   for (const id of ids) assert.ok(readFileSync(new URL(`icoach/magazin/${id}.jpg`, import.meta.url)).length > 1000);
 });
