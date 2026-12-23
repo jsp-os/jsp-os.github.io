@@ -44,16 +44,19 @@ export function exLabel(ex, machines) {
   return { name, nr, m };
 }
 
-export function lastText(last, cardio) {
+export function lastText(last, cardio, mobility = false) {
   if (!last?.sets?.length) return "";
   const parts = last.sets
     .filter((s) => !s.isWarmup)
     .map((s) =>
-      cardio
+      // Mobility (1.378.2): Haltezeit m:ss und Wiederholungen statt „Wdh. × kg“
+      mobility
+        ? [s.durationSeconds ? PDOM.cardio.formatDuration(s.durationSeconds) : "", s.reps ? `${s.reps} Wdh.` : ""].filter(Boolean).join(" · ")
+        : cardio
         ? [s.durationSeconds ? `${Math.round(s.durationSeconds / 60)} min` : "", s.distanceM ? `${C.fmtNum(s.distanceM / 1000)} km` : ""].filter(Boolean).join(" ")
         : `${s.reps ?? "–"}×${s.weightKg !== null ? C.fmtNum(s.weightKg) : "–"}${C.usedProfiles(s.rp).length ? ` (${C.describeProfiles(s.rp)})` : ""}`,
     );
-  return `<p class="last">Letztes Mal (${fmtDate(last.date)}): <b>${esc(parts.join(" · ") || "–")}</b>${cardio ? "" : " kg"}</p>`;
+  return `<p class="last">Letztes Mal (${fmtDate(last.date)}): <b>${esc(parts.filter(Boolean).join(mobility ? " | " : " · ") || "–")}</b>${cardio || mobility ? "" : " kg"}</p>`;
 }
 
 /**
@@ -431,7 +434,7 @@ export function exerciseCard(we, i, exs, machines) {
     ${head}
     ${MG.guideFoldHtml(ex)}
     ${mobCheckHtml(we, ex)}
-    ${lastText(last, cardio)}
+    ${lastText(last, cardio, mobility)}
     ${bestText(we, best, last, cardio)}
     ${cardio || mobility ? "" : suggestionHtml(we, last, ex)}
     ${exTabsHtml(we, ex, st, cardio)}
@@ -591,7 +594,7 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
   const warmIdx = we.sets.slice(0, si + 1).filter((x) => !x.isWarmup).length;
   const idx = s.isWarmup ? `<span class="idx w">W</span>` : `<span class="idx">${warmIdx}</span>`;
   const inputs = mobility
-    ? `<input id="h-${id}" type="text" inputmode="text" placeholder="0:45" value="${s.durationSeconds ? esc(PDOM.formatDuration(s.durationSeconds)) : ""}" data-we="${we.id}" data-set="${s.id}" data-f="holdTime" aria-label="Haltezeit (m:ss oder Minuten)">
+    ? `<input id="h-${id}" type="text" inputmode="text" placeholder="0:45" value="${s.durationSeconds ? esc(PDOM.cardio.formatDuration(s.durationSeconds)) : ""}"${Number.isNaN(s.durationSeconds) ? ' aria-invalid="true" style="border-color:var(--danger)"' : ""} data-we="${we.id}" data-set="${s.id}" data-f="holdTime" aria-label="Haltezeit (m:ss oder Minuten)">
        <input id="r-${id}" type="text" inputmode="numeric" placeholder="Wdh." value="${s.reps ?? ""}" data-we="${we.id}" data-set="${s.id}" data-f="reps" aria-label="Wiederholungen">
        <input id="p-${id}" class="rpe" type="text" inputmode="decimal" placeholder="1–10" value="${C.fmtNum(s.rpe, 1)}" data-we="${we.id}" data-set="${s.id}" data-f="rpe" aria-label="Dehngefühl 1 bis 10">`
     : cardio
@@ -608,7 +611,7 @@ export function setRow(we, s, si, cardio, profiles = [], weighted = false, kind 
   if (s.isDone && !S.setOpen?.[s.id]) {
     const kg = C.profileTotal(s.rp) ?? s.weightKg;
     const sum = mobility
-      ? [s.durationSeconds ? PDOM.formatDuration(s.durationSeconds) : "", s.reps ? `${s.reps} Wdh.` : ""]
+      ? [s.durationSeconds ? PDOM.cardio.formatDuration(s.durationSeconds) : "", s.reps ? `${s.reps} Wdh.` : ""]
       : cardio
         ? [s.durationSeconds ? `${C.fmtNum(s.durationSeconds / 60)} min` : "", s.distanceM !== null ? `${C.fmtNum(s.distanceM / 1000, 3)} km` : "", weighted && kg !== null ? `${C.fmtNum(kg)} kg` : ""]
         : [
@@ -965,7 +968,10 @@ export function viewFinish() {
   const w = S.active;
   if (!w) return viewHome();
   const unticked = C.untickedCount(w);
-  const errors = C.checkWorkout(w, { keepUnticked: S.prefs.keepUnticked, allowEmpty: watchLinkedTo(w) });
+  // Übung und Satz in der Meldung (1.378.2): ungültige Werte auch in zugeklappten Übungen finden
+  const exs = exById();
+  const machines = machineById();
+  const errors = C.checkWorkout(w, { keepUnticked: S.prefs.keepUnticked, allowEmpty: watchLinkedTo(w), nameOf: (we) => exLabel(exs.get(we.exerciseId), machines).name });
   const edit = !!w.editOf;
   if (edit && w.durationMin !== null && (!Number.isFinite(w.durationMin) || w.durationMin < 1 || w.durationMin > 1440)) {
     errors.push("Dauer: bitte 1 bis 1440 Minuten eintragen.");

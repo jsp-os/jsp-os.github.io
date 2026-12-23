@@ -4578,6 +4578,11 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.378.2 (23.12.2026, Handy allein): Haltezeit in Minuten und Sekunden, Abschließen mit klarer Meldung
+
+- Mobility-Sätze zeigten die Haltezeit mit dem Minuten-Format der Schlafdauer: 180 s erschien als „3 h“. Jetzt m:ss (`D.cardio.formatDuration`, wie am PC), Eingabe weiter „0:45“ (m:ss) oder Minuten. „Letztes Mal“ zeigt bei Mobility Haltezeit und Wiederholungen statt „1×– kg“.
+- Eine nicht lesbare Haltezeit (z. B. nach Bearbeiten von „3 h“) blockierte „Fertig“ mit „Dauer: Wert ist ungültig (erlaubt 1 bis 86400)“. Die Meldung nennt jetzt Übung, Satz und Format; das Feld ist rot markiert. Test `mobilityhold.test.mjs`.
+
 ## 1.378.1 (23.12.2026, Handy allein): Seite bleibt nach „Ziehen zum Aktualisieren“
 
 - Pull to refresh lädt die App neu und öffnet danach dieselbe Seite samt Reiter (z. B. Body & Longevity → Protocols) und Karte an derselben Stelle – vorher landete man immer in der Overview (Meldung des Nutzers 23.12.2026). Neues Modul `reloadplace.js`: Ort im Sitzungsspeicher, gilt 2 Minuten, nur im selben Konto, nur für Seiten ohne offene Bearbeitung („Werte erfassen“ öffnet frisch); Test `reloadplace.test.mjs`.

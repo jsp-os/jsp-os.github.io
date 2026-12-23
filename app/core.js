@@ -11,7 +11,7 @@ import { appDay } from "./appday.js";
 
 export const FORMAT_NAME = "performance-os-export";
 export const FORMAT_VERSION = 2;
-export const MOBILE_VERSION = "1.378.1";
+export const MOBILE_VERSION = "1.378.2";
 
 // ------------------------------------------------------------------ IDs und Zeit
 
@@ -825,7 +825,7 @@ const hasValue = (s) =>
   (s.distanceM !== null && s.distanceM !== undefined);
 
 /** Prüft eine Einheit vor dem Abschließen. Liefert Fehlertexte (leer = in Ordnung). */
-export function checkWorkout(w, { keepUnticked = false, allowEmpty = false } = {}) {
+export function checkWorkout(w, { keepUnticked = false, allowEmpty = false, nameOf = null } = {}) {
   const errors = [];
   const kept = w.exercises.filter((e) => e.sets.some((s) => hasValue(s) && (keepUnticked || s.isDone)));
   // `allowEmpty` (1.257.0): Einheit mit zugeordnetem Training der Uhr – die Werte kommen aus der Uhr
@@ -837,7 +837,7 @@ export function checkWorkout(w, { keepUnticked = false, allowEmpty = false } = {
     );
   }
   for (const e of w.exercises) {
-    for (const s of e.sets) {
+    for (const [si, s] of e.sets.entries()) {
       for (const [v, lo, hi, label] of [
         [s.reps, 0, 1000, "Wiederholungen"],
         // Wiederholungen je Seite (1.324.0, wie PC 1.0.386)
@@ -851,7 +851,14 @@ export function checkWorkout(w, { keepUnticked = false, allowEmpty = false } = {
         ...PROFILES.map((p) => [s.rp?.[p.key] ?? null, 0, 1000, p.short]),
       ]) {
         if (v === null || v === undefined) continue;
-        if (Number.isNaN(v) || v < lo || v > hi) errors.push(`${label}: Wert ${fmtNum(v)} ist ungültig (erlaubt ${fmtNum(lo)} bis ${fmtNum(hi)}).`);
+        if (!(Number.isNaN(v) || v < lo || v > hi)) continue;
+        // Mit Übung und Satz (1.378.2), damit der Wert auch in einer zugeklappten Übung zu finden ist;
+        // nicht lesbare Eingaben (NaN) mit Hinweis auf das Format statt „Wert  ist ungültig“
+        const name = nameOf ? nameOf(e) : null;
+        const where = name ? ` bei „${name}“, Satz ${si + 1}` : "";
+        if (Number.isNaN(v)) {
+          errors.push(`${label}${where}: Eingabe nicht lesbar${label === "Dauer" ? " – bitte als m:ss (z. B. 0:45) oder in Minuten eintragen" : ""}.`);
+        } else errors.push(`${label}${where}: Wert ${fmtNum(v)} ist ungültig (erlaubt ${fmtNum(lo)} bis ${fmtNum(hi)}).`);
       }
     }
   }
