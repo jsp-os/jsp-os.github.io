@@ -1,6 +1,6 @@
 // Service Worker: hält die App offline verfügbar. Speichert nur die App-Dateien,
 // niemals Trainingsdaten (die liegen in IndexedDB auf dem Gerät).
-const VERSION = "lifespan-mobil-1.378.2";
+const VERSION = "lifespan-mobil-1.378.3";
 // Evolve-Lerngrafiken (1.228.0): eigener Speicher, der beim Versionswechsel der App erhalten bleibt
 // (rund 145 MB für alle Module, gefüllt aus den Paketen per „Modul laden“ bzw. „Alle Module laden“)
 const EVOLVE_CACHE = "lifespan-evolve";
@@ -39,6 +39,19 @@ const FILES = [
   "icons/funktionstest-sitting-rising-test.webp",
   "icons/funktionstest-einbeinstand.webp",
   "icons/funktionstest-sit-and-reach.webp",
+  // Fotos der Protokoll-Kopfbilder (1.378.3, wie PC 1.0.468; je 12–135 KB)
+  "protokoll/huberman-m.webp",
+  "protokoll/attia-m.webp",
+  "protokoll/strunz-m.webp",
+  "protokoll/sinclair-m.webp",
+  "protokoll/greger-m.webp",
+  "protokoll/darm-m.webp",
+  "protokoll/truebel-m.webp",
+  "protokoll/kompass-m.webp",
+  "protokoll/augen-m.webp",
+  "protokoll/wasserfasten-m.webp",
+  "protokoll/btm-challenge-m.webp",
+  "protokoll/matcha-ritual-m.webp",
   // Klänge des Pausentimers wie am PC (1.44.0)
   "sounds/yeah-buddy.mp3",
   "sounds/light-weight-baby.mp3",
