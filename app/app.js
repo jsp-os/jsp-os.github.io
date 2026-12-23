@@ -11,6 +11,7 @@ import { bodyParityChange } from "./bodyparity.js";
 import { goalsParityChange } from "./goalsparity.js";
 import { initRowSwipe } from "./swiperow.js";
 import { initPullRefresh } from "./pullrefresh.js";
+import { RELOAD_EXTRA_VIEWS, saveReloadPlace, scrollToPlace, takeReloadPlace } from "./reloadplace.js";
 import { initSwipeEdit } from "./swipeedit.js";
 import * as PR from "./paritydata.js";
 import { parityChangeB as parityChange } from "./parity.js";
@@ -19,8 +20,8 @@ import * as C from "./core.js";
 import * as store from "./store.js";
 import * as D from "./pcdomain.js";
 import { foodChange, foodInput, foodState, initFood, viewDish, viewFood, viewFoodReview } from "./food.js";
-import { bodyChange, bodyInput, bodyState, initBody, viewBody, viewBodyEntry, viewBodyMetric } from "./body.js";
-import { barSlots } from "./nav.js";
+import { bodyChange, bodyInput, bodyOpenEntry, bodyState, initBody, viewBody, viewBodyEntry, viewBodyMetric } from "./body.js";
+import { SECTIONS, barSlots } from "./nav.js";
 import * as P from "./pcdb.js";
 import { openTabsOf } from "./openitems.js";
 import { startOpenJump } from "./openjump.js";
@@ -1040,9 +1041,23 @@ async function boot() {
   applyPrefs();
   // Bewegung und Rückmeldung (Paket B, 1.377.5 wie PC 1.0.466): Umschalter gleiten, Zahlen zählen, Gummiband
   D.motion.installMotion({ content: app });
-  initPullRefresh({ save: () => saveNow() });
+  initPullRefresh({ save: () => saveNow(), remember: () => saveReloadPlace(NB.snapshot(S), S.accountId) });
   S.view = S.catalog ? (S.active ? "workout" : "home") : "setup";
-  render();
+  // Nach Pull to refresh (1.378.1): dieselbe Seite samt Reiter wieder öffnen statt der Overview
+  const back = S.catalog && !S.active ? takeReloadPlace(S.accountId, new Set([...SECTIONS.map((x) => x.view).filter(Boolean), ...RELOAD_EXTRA_VIEWS])) : null;
+  if (back) {
+    for (const [k, v] of Object.entries(back.tabs)) S[k] = v;
+    if (back.view === "body-entry") {
+      S.view = "home";
+      render();
+      bodyOpenEntry(null);
+    } else {
+      S.view = back.view;
+      S.arg = back.arg;
+      render();
+    }
+    void scrollToPlace(back);
+  } else render();
   startCardArrange();
   startCardCollapse();
   startReminders();

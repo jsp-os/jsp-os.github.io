@@ -4,7 +4,7 @@
 
 const THRESHOLD = 80;
 
-export function initPullRefresh({ save }) {
+export function initPullRefresh({ save, remember = () => {} }) {
   const el = document.createElement("div");
   el.className = "ptr";
   el.setAttribute("aria-hidden", "true");
@@ -64,6 +64,12 @@ export function initPullRefresh({ save }) {
       await save();
     } catch {
       // trotzdem neu laden: gespeichert wird ohnehin laufend
+    }
+    // Ort merken (1.378.1): nach dem Neuladen bleibt die Seite offen statt der Overview
+    try {
+      remember();
+    } catch {
+      // ohne gemerkten Ort startet die App wie bisher
     }
     setTimeout(() => location.reload(), 250);
   };
