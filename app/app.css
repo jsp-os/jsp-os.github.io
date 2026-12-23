@@ -3088,6 +3088,15 @@ html[data-arranging] [data-arrange-unit][data-arrange-drag] { position: relative
 .arrange-layer { position: fixed; inset: 0; z-index: 9; pointer-events: none; } /* unter Kopf- und Fußleiste */
 .arrange-eye { position: absolute; top: 0; left: 0; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); pointer-events: auto; }
 .arrange-eye[data-hidden="1"] { color: var(--muted); }
+/* Breite und freies Anordnen (1.378.4, wie PC 1.0.469): nur auf breiten Fenstern (Tablet quer) */
+.arrange-width { position: absolute; top: 0; left: 0; min-width: 48px; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); font-weight: 700; pointer-events: auto; }
+@media (min-width: 900px) {
+  [data-arrange-grid] { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 12px; align-items: start; }
+  [data-arrange-grid] > * { grid-column: 1 / -1; min-width: 0; }
+  [data-arrange-grid] > [data-arrange-span="2"] { grid-column: span 2; }
+  [data-arrange-grid] > [data-arrange-span="3"] { grid-column: span 3; }
+  [data-arrange-grid] > [data-arrange-span="4"] { grid-column: span 4; }
+}
 .arrange-eye svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Passender BLS-Eintrag im Lebensmittel-Formular (1.170.0) */
@@ -4556,7 +4565,7 @@ details.day-status:not([open]) > summary { margin-bottom: 0; }
 .card-collapse { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 32px; margin: -4px -4px -4px 8px; padding: 0; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--muted); cursor: pointer; }
 .card-collapse svg { transition: rotate .15s ease; }
 .card[data-collapsed] .card-collapse svg { rotate: -90deg; }
-.card[data-collapsed] > :not([data-collapse-head]) { display: none !important; }
+html:not([data-arranging]) .card[data-collapsed] > :not([data-collapse-head]) { display: none !important; }
 .card[data-collapsed] > [data-collapse-head] { margin-bottom: 0; }
 html[data-arranging] .card-collapse { display: none; }
 /* Mobilität als eigene Art (1.258.0, wie PC 1.0.322) */

@@ -4578,6 +4578,11 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.378.4 (23.12.2026, PC 1.0.469): Bereiche anordnen mit Inhalt, frei nebeneinander
+
+- Anordnen (3 Sekunden halten): zugeklappte Karten zeigen beim Anordnen ihren Inhalt als Miniatur statt nur der Kopfzeile (`html:not([data-arranging])` vor der Regel für `data-collapsed`).
+- Gleiche Engine wie am PC (`cardArrangeEngine` über `pcdomain.js`): auf breiten Fenstern (ab 900 px, z. B. Tablet quer) an den linken oder rechten Rand einer Karte ziehen legt sie daneben, der Knopf „½“ schaltet die Breite (⅓ → ½ → ⅔ → ganz). Am Handy hochkant bleibt es einspaltig: ziehen davor oder dahinter, keine Breitenknöpfe. Breiten werden in `ui.cardArrange` mitgespeichert (`widths`).
+
 ## 1.378.3 (23.12.2026, PC 1.0.468): Fotos in den Protokoll-Kopfbildern, Datenprüfung erkennt Gegenspieler
 
 - Body & Longevity → Protocols: zwölf Protokolle zeigen ein Foto zum Thema (Unsplash/Pexels, vom Nutzer ausgewählt) statt der Landschaft – `protokoll/<id>-m.webp` (960 × 600), offline vorgeladen. Charged: langsamer Zoom und Lichtpunkte, Prime still. 50 Tage Happy Life behält die Landschaft.

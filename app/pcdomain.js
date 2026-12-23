@@ -73950,19 +73950,55 @@ function describeDecisions(items) {
 // src/domain/cardArrange.ts
 var cardArrange_exports = {};
 __export(cardArrange_exports, {
+  ARRANGE_COLUMNS: () => ARRANGE_COLUMNS,
   ARRANGE_HOLD_MS: () => ARRANGE_HOLD_MS,
   ARRANGE_MOVE_TOLERANCE: () => ARRANGE_MOVE_TOLERANCE,
+  ARRANGE_SPANS: () => ARRANGE_SPANS,
+  SPAN_LABELS: () => SPAN_LABELS,
   arrangeSettingKey: () => arrangeSettingKey,
   arrangedIds: () => arrangedIds,
   cardKey: () => cardKey,
   moveCard: () => moveCard,
+  nextSpan: () => nextSpan,
   pageKey: () => pageKey,
   parseArrange: () => parseArrange,
   parsePageArrange: () => parsePageArrange,
+  placeBeside: () => placeBeside,
+  setCardSpan: () => setCardSpan,
+  spanFromRatio: () => spanFromRatio,
   toggleCardHidden: () => toggleCardHidden,
   uniqueKeys: () => uniqueKeys,
   withPage: () => withPage
 });
+var ARRANGE_SPANS = [2, 3, 4, 6];
+var ARRANGE_COLUMNS = 6;
+var SPAN_LABELS = {
+  2: "\u2153",
+  3: "\xBD",
+  4: "\u2154",
+  6: "ganz"
+};
+var isSpan = (v) => v === 2 || v === 3 || v === 4 || v === 6;
+function nextSpan(span3) {
+  const i = ARRANGE_SPANS.findIndex((x) => x >= span3);
+  if (i < 0 || ARRANGE_SPANS[i] !== span3) return ARRANGE_SPANS[Math.max(0, i)] ?? 6;
+  return ARRANGE_SPANS[(i + 1) % ARRANGE_SPANS.length] ?? 6;
+}
+function spanFromRatio(ratio) {
+  if (!Number.isFinite(ratio) || ratio >= 0.84) return 6;
+  const six = ratio * ARRANGE_COLUMNS;
+  let best = 6;
+  for (const s of ARRANGE_SPANS) if (Math.abs(s - six) < Math.abs(best - six)) best = s;
+  return best;
+}
+var spanMap = (v) => {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return void 0;
+  const out = {};
+  for (const [k, x] of Object.entries(v).slice(0, MAX_IDS))
+    if (k.length > 0 && k.length <= 80 && isSpan(x)) out[k] = x;
+  return Object.keys(out).length ? out : void 0;
+};
+var withWidths = (e, widths) => widths && Object.keys(widths).length ? { ...e, widths } : e;
 var ARRANGE_HOLD_MS = 3e3;
 var ARRANGE_MOVE_TOLERANCE = 10;
 var MAX_PAGES = 200;
@@ -73994,8 +74030,11 @@ function parseArrange(json2) {
     for (const [page, v] of Object.entries(raw).slice(0, MAX_PAGES)) {
       if (!v || typeof v !== "object") continue;
       const e = v;
-      const entry3 = { order: strList2(e.order), hidden: strList2(e.hidden) };
-      if (entry3.order.length || entry3.hidden.length) out[page] = entry3;
+      const entry3 = withWidths(
+        { order: strList2(e.order), hidden: strList2(e.hidden) },
+        spanMap(e.widths)
+      );
+      if (entry3.order.length || entry3.hidden.length || entry3.widths) out[page] = entry3;
     }
     return out;
   } catch {
@@ -74020,20 +74059,48 @@ function moveCard(entry3, natural, id6, target, after) {
   if (at2 < 0) return base;
   list4.splice(after ? at2 + 1 : at2, 0, id6);
   const others = base.order.filter((x) => !natural.includes(x));
-  return { order: [...others, ...list4], hidden: base.hidden };
+  return withWidths({ order: [...others, ...list4], hidden: base.hidden }, base.widths);
+}
+function setCardSpan(entry3, id6, span3) {
+  const base = entry3 ?? { order: [], hidden: [] };
+  const widths = { ...base.widths ?? {} };
+  if (span3) widths[id6] = span3;
+  else delete widths[id6];
+  return withWidths({ order: base.order, hidden: base.hidden }, widths);
+}
+function placeBeside(entry3, natural, id6, target, after, spanOf) {
+  let next = moveCard(entry3, natural, id6, target, after);
+  if (id6 === target) return next;
+  let t = spanOf(target);
+  let own = spanOf(id6);
+  if (t + own > ARRANGE_COLUMNS) {
+    if (t === 6) t = 3;
+    const rest = ARRANGE_COLUMNS - t;
+    own = ARRANGE_SPANS.filter((s) => s <= rest).pop() ?? 2;
+    if (t + own > ARRANGE_COLUMNS) t = ARRANGE_COLUMNS - own;
+    next = setCardSpan(setCardSpan(next, target, t), id6, own);
+  }
+  return next;
 }
 function toggleCardHidden(entry3, id6) {
   const base = entry3 ?? { order: [], hidden: [] };
-  return {
-    order: base.order,
-    hidden: base.hidden.includes(id6) ? base.hidden.filter((x) => x !== id6) : [...base.hidden, id6]
-  };
+  return withWidths(
+    {
+      order: base.order,
+      hidden: base.hidden.includes(id6) ? base.hidden.filter((x) => x !== id6) : [...base.hidden, id6]
+    },
+    base.widths
+  );
 }
 function withPage(state, page, entry3) {
   const next = { ...state };
-  if (!entry3 || entry3.order.length === 0 && entry3.hidden.length === 0) delete next[page];
+  if (!entry3 || entry3.order.length === 0 && entry3.hidden.length === 0 && !spanMap(entry3.widths))
+    delete next[page];
   else
-    next[page] = { order: entry3.order.slice(0, MAX_IDS), hidden: entry3.hidden.slice(0, MAX_IDS) };
+    next[page] = withWidths(
+      { order: entry3.order.slice(0, MAX_IDS), hidden: entry3.hidden.slice(0, MAX_IDS) },
+      spanMap(entry3.widths)
+    );
   return next;
 }
 function pageKey(route, tabs) {
@@ -74057,6 +74124,14 @@ function parsePageArrange(json2) {
 var INTERACTIVE = "input, textarea, select, button, a, label, [contenteditable], [role='slider'], [role='button'], [role='tab'], [data-no-arrange]";
 var SKIP = "dialog, [role='dialog'], .sheet, .modal, [data-arrange-skip]";
 var EDGE = 70;
+var WIDE_MIN = 900;
+var SIDE_ZONE = 0.22;
+function dropZone(r2, x, y, wide2) {
+  if (wide2 && x < r2.left + r2.width * SIDE_ZONE) return { beside: true, after: false };
+  if (wide2 && x > r2.left + r2.width * (1 - SIDE_ZONE)) return { beside: true, after: true };
+  const sameRow = Math.abs(y - (r2.top + r2.height / 2)) < r2.height / 4;
+  return { beside: false, after: sameRow ? x > r2.left + r2.width / 2 : y > r2.top + r2.height / 2 };
+}
 function onScrollbar(target, x, y) {
   let el = target instanceof Element ? target : null;
   while (el && el !== document.documentElement) {
@@ -74119,6 +74194,9 @@ function startArranger(o) {
   let scrollFrame = 0;
   let bar = null;
   let layer = null;
+  const autoSpan = /* @__PURE__ */ new Map();
+  const wide2 = () => window.innerWidth >= WIDE_MIN;
+  const spanOf = (id6) => entry3()?.widths?.[id6] ?? autoSpan.get(`${page()}|${id6}`) ?? 6;
   const page = () => pageKey(o.route(), o.tabs());
   const entry3 = () => cache.get(page());
   const setEntry = (e, store) => {
@@ -74152,6 +74230,21 @@ function startArranger(o) {
         if (changed || arranging) child.style.order = String(orderOf.get(child) ?? i);
         else if (child.style.order) child.style.order = "";
       });
+      const sized = g2.units.some((u) => e?.widths?.[u.id]);
+      if (!g2.container.dataset.arrangeGrid) {
+        const cw = g2.container.getBoundingClientRect().width;
+        for (const u of g2.units) {
+          const w = u.el.getBoundingClientRect().width;
+          if (cw > 0 && w > 0) autoSpan.set(`${page()}|${u.id}`, spanFromRatio(w / cw));
+        }
+      }
+      if (sized && !g2.container.dataset.arrangeGrid) {
+        g2.container.dataset.arrangeGrid = "1";
+      } else if (!sized && g2.container.dataset.arrangeGrid) delete g2.container.dataset.arrangeGrid;
+      for (const u of g2.units) {
+        if (sized) u.el.dataset.arrangeSpan = String(spanOf(u.id));
+        else delete u.el.dataset.arrangeSpan;
+      }
       if (changed || arranging) {
         if (!g2.container.dataset.arrangeFlow) {
           const d = getComputedStyle(g2.container).display;
@@ -74182,7 +74275,7 @@ function startArranger(o) {
     bar = document.createElement("div");
     bar.className = "arrange-bar";
     bar.setAttribute("role", "toolbar");
-    bar.innerHTML = `<span class="arrange-bar__text"><strong>Bereiche anordnen</strong> Ziehen zum Verschieben \xB7 Auge = ein-/ausblenden</span>
+    bar.innerHTML = `<span class="arrange-bar__text"><strong>Bereiche anordnen</strong> Ziehen zum Verschieben \xB7 an den Rand einer Karte = daneben \xB7 \xBD = Breite \xB7 Auge = ein-/ausblenden</span>
       <button type="button" class="arrange-bar__btn" data-arrange-reset>Standard</button>
       <button type="button" class="arrange-bar__btn arrange-bar__btn--primary" data-arrange-done>Fertig</button>`;
     bar.addEventListener("click", (ev) => {
@@ -74196,6 +74289,13 @@ function startArranger(o) {
     layer = document.createElement("div");
     layer.className = "arrange-layer";
     layer.addEventListener("click", (ev) => {
+      const w = ev.target.closest("[data-arrange-width]");
+      if (w) {
+        const wid = w.dataset.arrangeWidth ?? "";
+        setEntry(setCardSpan(entry3(), wid, nextSpan(spanOf(wid))), true);
+        apply();
+        return;
+      }
       const b = ev.target.closest("[data-arrange-eye]");
       if (!b) return;
       const id6 = b.dataset.arrangeEye ?? "";
@@ -74252,6 +74352,26 @@ function startArranger(o) {
       const visible = r2.bottom > 0 && r2.top < innerHeight && r2.width > 0;
       b.style.display = visible && u !== drag?.unit ? "" : "none";
       b.style.transform = `translate(${Math.round(r2.right - 40)}px, ${Math.round(r2.top + 8)}px)`;
+      const wkey = `w:${u.id}`;
+      let wb = have.get(wkey);
+      if (!wb) {
+        wb = document.createElement("button");
+        wb.setAttribute("type", "button");
+        wb.className = "arrange-width";
+        wb.dataset.arrangeEye = wkey;
+        wb.dataset.arrangeWidth = u.id;
+        layer.append(wb);
+      }
+      have.delete(wkey);
+      const span3 = spanOf(u.id);
+      const wl = `Breite: ${SPAN_LABELS[span3]}`;
+      if (wb.textContent !== SPAN_LABELS[span3]) {
+        wb.textContent = SPAN_LABELS[span3];
+        wb.title = `${wl} \u2013 tippen f\xFCr ${SPAN_LABELS[nextSpan(span3)]}`;
+        wb.setAttribute("aria-label", wb.title);
+      }
+      wb.style.display = visible && u !== drag?.unit && wide2() ? "" : "none";
+      wb.style.transform = `translate(${Math.round(r2.right - 96)}px, ${Math.round(r2.top + 8)}px)`;
     }
     for (const b of have.values()) b.remove();
   }
@@ -74279,7 +74399,8 @@ function startArranger(o) {
       y,
       startY: y,
       scrolls: false,
-      last: ""
+      last: "",
+      base: entry3()
     };
     unit.el.dataset.arrangeDrag = "1";
     try {
@@ -74308,24 +74429,26 @@ function startArranger(o) {
     drag.group = group;
     let target = null;
     let after = false;
+    let beside = false;
     for (const u of group.units) {
       if (u.id === drag.unit.id) continue;
       const r2 = u.el.getBoundingClientRect();
       if (x >= r2.left && x <= r2.right && y >= r2.top && y <= r2.bottom) {
         target = u;
-        const sameRow = Math.abs(y - (r2.top + r2.height / 2)) < r2.height / 4;
-        after = sameRow ? x > r2.left + r2.width / 2 : y > r2.top + r2.height / 2;
+        ({ beside, after } = dropZone(r2, x, y, wide2()));
         break;
       }
     }
     if (!target) return;
-    const key = `${target.id}|${after}`;
+    const key = `${target.id}|${after}|${beside}`;
     if (key === drag.last) return;
     drag.last = key;
     const natural = group.units.map((u) => u.id);
-    const next = moveCard(entry3(), natural, drag.unit.id, target.id, after);
-    const before = arrangedIds(natural, entry3()).join(",");
-    if (arrangedIds(natural, next).join(",") === before) return;
+    const base = drag.base;
+    const baseSpan = (id6) => base?.widths?.[id6] ?? autoSpan.get(`${page()}|${id6}`) ?? 6;
+    const next = beside ? placeBeside(base, natural, drag.unit.id, target.id, after, baseSpan) : moveCard(base, natural, drag.unit.id, target.id, after);
+    const before = arrangedIds(natural, entry3()).join(",") + JSON.stringify(entry3()?.widths ?? {});
+    if (arrangedIds(natural, next).join(",") + JSON.stringify(next.widths ?? {}) === before) return;
     setEntry(next, false);
     apply();
     follow();
