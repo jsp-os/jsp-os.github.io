@@ -4578,6 +4578,12 @@ Tagesverlauf → 💧: „Zusatz“ mit „ohne“ (vorausgewählt), den zuletzt
 
 Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen erscheinen wieder; Konzentrate (Vital Zero Drink Eistee) bekommen eine eigene Menge statt der Menge des Glases. Neue Herstellerpakete fyl und BODYLAB Zero im Eat and Drink Expansion Pack.
 
+## 1.378.7 (24.12.2026, PC 1.0.472): Magazin „Muskelproteinsynthese im Schlaf“
+
+- iCoach.me → Magazin: neues Heft oben (6 Seiten, Ernährung). Titelbild `icoach/magazin/muskelproteinsynthese-im-schlaf.jpg`, PDF unter `media/icoach/magazin/`.
+- Titel der Hefte trennen an Wortfugen (`D.softHyphenate`), damit lange Wörter auf schmalen Handys neben dem Titelbild Platz haben.
+- Overview → Erinnerungen: Auf schmalen Handys (320 px) rutscht der Knopf unter den Text; „Morgen ist Feiertag“ wurde gequetscht.
+
 ## 1.378.6 (23.12.2026, PC 1.0.471): Superhuman – Einnahme erfassen wie die HRT-Gabe
 
 - „Einnahme erfassen“ in drei Karten wie „Hormongabe erfassen“: Substanz und Nachweis (Angaben der Substanz zum Lesen, Verfallshinweis, letzte Einnahme übernehmen, „Substanz bearbeiten“), Einnahme (Datum, Uhrzeit, Status, Injektionsvolumen, Menge), Anwendung (Ort mit Auswahl, Kanüle mit Übersicht, Beobachtungen, Notiz). Injektionsvolumen und Kanüle nur bei s.c./i.m./i.v.; bei Einheit mg und Konzentration wird die Menge berechnet (`D.protocol.entryComputedAmount`).

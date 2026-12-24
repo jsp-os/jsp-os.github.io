@@ -897,7 +897,7 @@ function magazineTab() {
       <a class="magazine__cover" href="${esc(magazinePdf(m.id))}" target="_blank" rel="noopener" title="„${esc(m.title)}“ lesen"><img src="icoach/magazin/${esc(m.id)}.jpg" alt="" loading="lazy" width="112" height="158"></a>
       <div class="magazine__body">
         <p class="muted small">${esc(m.series)} · ${esc(m.issued)}</p>
-        <h3>${esc(m.title)}</h3>
+        <h3>${esc(D.softHyphenate(m.title))}</h3>
         <p class="small">${esc(m.summary)}</p>
         <p class="small"><strong>Das lernst du</strong></p>
         <ul class="small">${m.learn.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>

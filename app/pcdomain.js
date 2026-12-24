@@ -16315,12 +16315,14 @@ var SHY = "\xAD";
 var PARTS = [
   "zusammen",
   "setzung",
+  "synthese",
   "verh\xE4ltnis",
   "kulatur",
   "gewicht",
   "frequenz",
   "intervall",
   "prozent",
+  "protein",
   "knochen",
   "ausdauer",
   "wasser",
@@ -36240,6 +36242,23 @@ var MAGAZINE_CATEGORY_ORDER = [
   "mind"
 ];
 var MAGAZINES = [
+  // Muskelproteinsynthese im Schlaf (1.0.472): dunkler Stil, Erzähler Jumyō, 21 Quellen
+  {
+    id: "muskelproteinsynthese-im-schlaf",
+    title: "Muskelproteinsynthese im Schlaf",
+    series: "iCoach.Me Magazin \xB7 Ern\xE4hrung",
+    category: "ernaehrung",
+    pages: 6,
+    issued: "Dezember 2026",
+    summary: "Verhungern deine Muskeln, w\xE4hrend du schl\xE4fst? Was die Forschung zum Drei-Uhr-Shake wirklich hergibt, warum 40 g langsames Protein vor dem Schlafen reichen und wann du nachts trotzdem trinken darfst.",
+    learn: [
+      "Warum Leucin z\xFCndet, aber alle neun essenziellen Aminos\xE4uren bauen",
+      "Was im Schlaflabor mit Protein vor und w\xE4hrend der Nacht gemessen wurde",
+      "Was fehlender Schlaf den Muskel kostet",
+      "Dein Abendplan mit Mengen je K\xF6rpergewicht"
+    ],
+    bytes: 280423
+  },
   // 50 Tage Besser (1.0.467): Begleitheft zum Protokoll, heller Stil, eine Seite je Tag mit Landschaft
   {
     id: "50-tage-besser",

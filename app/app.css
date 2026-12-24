@@ -1517,6 +1517,9 @@ html[data-theme="dark"] .method-add input[type="text"] { background: transparent
 .set-topic[open] { display: grid; gap: 8px; }
 .account-rename { display: grid; gap: 6px; }
 .ov-reminders .list { margin: 0; }
+/* 1.378.7: schmale Handys – der Knopf rutscht unter den Text, statt ihn zu quetschen (z. B. „Morgen ist Feiertag“) */
+.ov-reminders .meal-item { flex-wrap: wrap; }
+.ov-reminders .meal-item > span:first-child { flex: 1 1 9rem; }
 /* Untere Leiste nur mit Symbolen */
 body.bar-icons .tabbar__item span { display: none; }
 body.bar-icons .tabbar__item { min-height: 52px; }
