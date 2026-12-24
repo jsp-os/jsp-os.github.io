@@ -4372,11 +4372,10 @@ option.meal-opt--free { color: var(--ok-text); }
 /* Training → Einheiten: Wochenübersicht (Vorschlag B, 06.12.2026, wie PC) */
 :root { --kind-cardio-ink: #8F4A00; }
 html[data-theme="dark"] { --kind-cardio-ink: #F7B65E; }
-.wk { display: flex; flex-direction: column; gap: 10px; }
-.wk__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.wk__head h3 { margin: 0; }
-.wk__nav { display: flex; gap: 6px; flex-wrap: wrap; }
-.wk__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.wk { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.wk__head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wk__head h4 { margin: 0; font-size: .95rem; font-weight: 700; }
+.wk__nav { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 .wk-day { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; --kind: transparent; }
 button.wk-day { cursor: pointer; }
 .wk-day__wd { font-size: 11px; color: var(--muted); }
@@ -4389,6 +4388,7 @@ button.wk-day { cursor: pointer; }
 .wk-day.is-today { outline: 2px solid var(--blue); outline-offset: 1px; }
 .wk__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .wk__tile { min-width: 0; display: flex; flex-direction: column; gap: 2px; border-radius: 10px; padding: 10px 12px; }
+.wk__tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .wk__tile--strength { background: color-mix(in srgb, var(--kind-strength) 14%, transparent); }
 .wk__tile--cardio { background: color-mix(in srgb, var(--kind-cardio) 18%, transparent); }
 .wk__label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
@@ -4963,17 +4963,6 @@ html[data-theme="dark"] { --rs-heat: #F57C1F; --rs-heat-soft: #4A2A12; --rs-cold
 
 /* Wochenübersicht: ausgewählter Tag mit seinen Einheiten (1.285.0) */
 .wk-day.is-selected { box-shadow: 0 0 0 2px var(--orange, #f28c28); }
-.wk-sel { margin-top: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); display: grid; gap: 8px; min-width: 0; }
-.wk-sel__head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.wk-sel__head .linkbtn { margin-left: auto; }
-.wk-sel__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.wk-sel__row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
-.wk-sel__time { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 3.2em; }
-.wk-sel__main { display: grid; gap: 2px; min-width: 0; flex: 1 1 auto; }
-.wk-sel__main strong, .wk-sel__main span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.wk-sel__go { color: var(--muted); }
-.wk-sel__note { display: flex; align-items: center; gap: 6px; }
-.wk-sel > .btn { justify-self: start; }
 
 /* Wochenleiste: ein Farbpunkt je Einheit des Tages (1.286.0) */
 .wk-day__dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 6px; max-width: 100%; }

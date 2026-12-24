@@ -247,51 +247,6 @@ export function weekOverviewHtml(summaries, statuses, cardio, recovery = []) {
   const monday = P.addDays(W.mondayOf(day0), offset * 7);
   const wk = W.summarizeWeek(monday, summaries, cardio, statuses, recovery);
   const title = offset === 0 ? "Diese Woche" : offset === -1 ? "Letzte Woche" : "Woche";
-  const cell = (d) => {
-    const main = d.entries.find((e) => e.source !== "recovery") ?? null;
-    const rec = d.entries.find((e) => e.source === "recovery");
-    const tone = main ? main.kind : rec ? "mobility" : (d.status ?? "empty");
-    const label = main ? `${main.title} (${main.label ?? W.WEEK_KIND_LABELS[main.kind]})` : rec ? `${rec.title} ${rec.minutes} min aus Recovery` : d.status === "rest" ? "Restday" : d.status === "sick" ? "Krankheit" : "kein Eintrag";
-    // Ein Farbpunkt je Einheit (1.286.0): zweimal Kraft + Morgenroutine = drei Punkte; Recovery als Mobilität
-    const dots = d.entries.length
-      ? d.entries.map((e) => `<i class="wk-dot wk-dot--${e.source === "recovery" ? "mobility" : e.kind}"></i>`).join("")
-      : d.status
-        ? `<i class="wk-dot wk-dot--${d.status}"></i>`
-        : "";
-    const inner = `<span class="wk-day__wd">${d.weekday}</span><b>${d.day}</b><span class="wk-day__dots" aria-hidden="true">${dots}</span>`;
-    // Tag antippen zeigt den Tag mit seinen Einheiten (1.285.0) – keine Einheit wird mehr direkt geöffnet
-    const on = d.date === selDay;
-    return `<button type="button" class="wk-day wk-day--${tone}${d.date === day0 ? " is-today" : ""}${on ? " is-selected" : ""}" data-act="train-week-day" data-arg="${d.date}" aria-pressed="${on}" aria-label="${esc(`${d.weekday} ${d.day}.: ${label} – Tag anzeigen`)}">${inner}</button>`;
-  };
-  // Ausgewählter Tag (1.285.0): Einheiten zum Auswählen, Restday/Krankheit, Mobility aus Recovery
-  const selDay = wk.days.some((d) => d.date === X.S.trainWeekDay) ? X.S.trainWeekDay : null;
-  const sumOf = new Map((summaries ?? []).map((s) => [s.id, s]));
-  const dayPanel = (d) => {
-    const mains = d.entries
-      .filter((e) => e.source !== "recovery")
-      .map((e) => ({ e, s: sumOf.get(e.id) ?? null }))
-      .sort((x, y) => String(x.s?.startTime ?? "99").localeCompare(String(y.s?.startTime ?? "99")));
-    const recs = d.entries.filter((e) => e.source === "recovery");
-    const rows = mains.map(
-      ({ e, s }) => `<li><button type="button" class="wk-sel__row" data-act="train-open" data-arg="${esc(e.id)}" aria-label="${esc(`${e.title} öffnen`)}">
-        <span class="wk-sel__time">${esc(s?.startTime ?? "–")}</span>
-        <span class="wk-sel__main"><strong>${esc(e.title)}${e.active ? ' <span class="status-pill status-pill--active">läuft</span>' : ""}</strong>
-          <span class="small muted">${esc([s?.gymName, e.label ?? W.WEEK_KIND_LABELS[e.kind], e.minutes !== null ? `${F(e.minutes)} min` : null].filter(Boolean).join(" · "))}</span></span>
-        <span class="wk-sel__go" aria-hidden="true">›</span></button></li>`,
-    );
-    const extra = [
-      ...recs.map((r) => `<li class="wk-sel__note"><span class="wo-kind wo-kind--mobility">Recovery</span> <span class="small">${esc(r.title)} · ${F(r.minutes)} min</span></li>`),
-      ...(d.status ? [`<li class="wk-sel__note"><span class="day-pill day-pill--${d.status}">${d.status === "rest" ? "🛏" : "🌡"} ${KIND_LABELS[d.status]}</span></li>`] : []),
-    ];
-    const empty = !rows.length && !extra.length;
-    return `<div class="wk-sel" role="region" aria-label="${esc(fmtDate(d.date))}">
-      <div class="wk-sel__head"><strong>${esc(`${d.weekday} ${fmtDate(d.date)}`)}</strong><span class="muted small">${mains.length ? `${mains.length} ${mains.length === 1 ? "Einheit" : "Einheiten"} – zum Öffnen antippen` : ""}</span>
-        <button type="button" class="linkbtn" data-act="train-week-day" data-arg="" aria-label="Tag schließen">✕</button></div>
-      ${rows.length || extra.length ? `<ul class="wk-sel__list">${rows.join("")}${extra.join("")}</ul>` : ""}
-      ${empty ? `<p class="muted small">Kein Training an diesem Tag.</p>` : ""}
-      ${d.date <= day0 ? `<button type="button" class="btn sm" data-act="train-backfill-on" data-arg="${d.date}">+ Einheit nachtragen</button>` : ""}
-    </div>`;
-  };
   // Anteile Kraft, Cardio und (seit 1.258.0) Mobilität
   const sh = wk.shares;
   // Mobility aus Recovery zählt mit (1.278.0, wie PC 1.0.342), aber nicht als Einheit
@@ -299,18 +254,19 @@ export function weekOverviewHtml(summaries, statuses, cardio, recovery = []) {
   const pc = sh ? { s: Math.round(sh.strength * 100), c: Math.round(sh.cardio * 100), m: Math.round(sh.mobility * 100) } : null;
   const shareText = pc ? [`${pc.s} % Kraft`, `${pc.c} % Cardio`, ...(hasMob ? [`${pc.m} % Mobilität`] : [])].join(" / ") : "";
   const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
-  return `<section class="card card--training wk" aria-label="${title}">
-    <div class="wk__head"><h3>${title}</h3><span class="muted small">${esc(W.weekLabel(monday))}</span></div>
-    <div class="wk__nav"><button class="btn sm" data-act="train-week" data-arg="-1">‹ Vorwoche</button>${offset < 0 ? `<button class="btn sm" data-act="train-week" data-arg="1">Folgewoche ›</button>` : ""}</div>
-    <div class="wk__days">${wk.days.map(cell).join("")}</div>
-    ${selDay ? dayPanel(wk.days.find((d) => d.date === selDay)) : ""}
+  // Umbruch nur an den Trennpunkten, nie zwischen Zahl und Einheit
+  const dots = (xs) => { const p = xs.filter(Boolean); return p.map((x, i) => `<span class="nowrap">${esc(x)}${i < p.length - 1 ? " ·" : ""}</span>`).join(" "); };
+  const tile = (kind, label, min, xs) => `<div class="wk__tile wk__tile--${kind}"><span class="wk__label">${label}</span><b class="wk__value">${F(min)} min</b><span class="small">${dots(xs)}</span></div>`;
+  return `<section class="wk" aria-label="${title}">
+    <div class="wk__head"><h4>${title}</h4><span class="muted small">${esc(W.weekLabel(monday))}</span>
+    <div class="wk__nav"><button class="btn sm" data-act="train-week" data-arg="-1">‹ Vorwoche</button>${offset < 0 ? `<button class="btn sm" data-act="train-week" data-arg="1">Folgewoche ›</button>` : ""}</div></div>
     <div class="wk__tiles">
-      <div class="wk__tile wk__tile--strength"><span class="wk__label">Kraft</span><b class="wk__value">${F(wk.strength.minutes)} min</b><span class="small">${n(wk.strength.sessions, "Einheit", "Einheiten")} · ${F(wk.strength.volumeKg)} kg</span></div>
-      <div class="wk__tile wk__tile--cardio"><span class="wk__label">Cardio</span><b class="wk__value">${F(wk.cardio.minutes)} min</b><span class="small">${n(wk.cardio.sessions, "Einheit", "Einheiten")} · ${F(wk.cardio.distanceKm, 2)} km${wk.cardio.avgWatt !== null ? ` · Ø ${wk.cardio.avgWatt} W` : ""}</span></div>
-      ${hasMob ? `<div class="wk__tile wk__tile--mobility"><span class="wk__label">Mobilität</span><b class="wk__value">${F(wk.mobility.minutes)} min</b><span class="small">${n(wk.mobility.sessions, "Einheit", "Einheiten")} · ${n(wk.mobility.sets, "Satz", "Sätze")}${wk.mobility.recoveryMinutes > 0 ? ` · ${F(wk.mobility.recoveryMinutes)} min aus Recovery` : ""}</span></div>` : ""}
+      ${tile("strength", "Kraft", wk.strength.minutes, [n(wk.strength.sessions, "Einheit", "Einheiten"), `${F(wk.strength.volumeKg)} kg`])}
+      ${tile("cardio", "Cardio", wk.cardio.minutes, [n(wk.cardio.sessions, "Einheit", "Einheiten"), `${F(wk.cardio.distanceKm, 2)} km`, wk.cardio.avgWatt !== null && `Ø ${wk.cardio.avgWatt} W`])}
+      ${hasMob ? tile("mobility", "Mobilität", wk.mobility.minutes, [n(wk.mobility.sessions, "Einheit", "Einheiten"), n(wk.mobility.sets, "Satz", "Sätze"), wk.mobility.recoveryMinutes > 0 && `${F(wk.mobility.recoveryMinutes)} min aus Recovery`]) : ""}
     </div>
     ${pc ? `<div class="wk__bar" role="img" aria-label="Zeitanteil: ${esc(shareText)}"><span class="wk__bar-s" style="width:${sh.strength * 100}%"></span><span class="wk__bar-c" style="width:${sh.cardio * 100}%"></span><span class="wk__bar-m" style="width:${sh.mobility * 100}%"></span></div>` : ""}
-    <p class="small muted">Gesamt <b>${F(wk.total.minutes)} min</b> · ${n(wk.total.sessions, "Einheit", "Einheiten")}${wk.restDays ? ` · ${n(wk.restDays, "Ruhetag", "Ruhetage")}` : ""}${wk.sickDays ? ` · ${n(wk.sickDays, "Krankheitstag", "Krankheitstage")}` : ""}${pc ? ` · ${shareText}` : ""}</p>
+    <p class="small muted">Gesamt <b class="nowrap">${F(wk.total.minutes)} min</b> · ${dots([n(wk.total.sessions, "Einheit", "Einheiten"), wk.restDays && n(wk.restDays, "Ruhetag", "Ruhetage"), wk.sickDays && n(wk.sickDays, "Krankheitstag", "Krankheitstage"), ...(pc ? shareText.split(" / ") : [])])}</p>
   </section>`;
 }
 
@@ -571,9 +527,9 @@ export function workoutsTab() {
       ${banner}
       ${activeBanner}
       ${notice()}
+      ${weekOverviewHtml(summaries, statuses, cardio, D.recoverySessions.recoveryMobility(allSessions()))}
       ${list}
     </section>
-    ${weekOverviewHtml(summaries, statuses, cardio, D.recoverySessions.recoveryMobility(allSessions()))}
     <section class="card card--training" id="workouts-calendar">
       <div class="card__head"><h3>Kalender</h3></div>
       ${calendarHtml(summaries, statuses, blocked)}

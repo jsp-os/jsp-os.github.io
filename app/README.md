@@ -4787,3 +4787,7 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Sleep → Erfassen: „Letzte Nacht und 7 Tage“ zeigt eine Nacht groß und sieben Tage als Balken (`D.sleepWeek`); Tippen wählt den Tag, leere Tage lassen sich nachtragen, die Pfeile blättern wochenweise. Die Karte „Einträge“ entfällt.
 - Recovery → Erfassen: Knopf „Anwendung erfassen“ springt zum Formular; „Anderen Tag erfassen“ entfällt, weil jeder Tag in „Einschätzungen“ steht (`D.everyDay`).
 - Knöpfe der drei Seiten mit Symbolen.
+
+## 1.379.1 (24.12.2026, PC 1.0.474): „Diese Woche“ über dem Wochenraster
+
+- Training → Einheiten: Die Summen der Woche (Kraft, Cardio, Mobilität, Gesamt, Zeitanteil, Vorwoche) stehen in der Karte „Trainingseinheiten“ direkt über den Wochen. Der Tagesstreifen Mo–So mit der Tagesauswahl entfällt, die Tage zeigt das Raster.

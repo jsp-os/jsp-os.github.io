@@ -130,12 +130,6 @@ export const trainingActions = {
     X.S.trainWeek = Math.min(0, (Number(X.S.trainWeek ?? 0) || 0) + Number(el.dataset.arg || 0));
     X.rerender();
   },
-  // Wochenübersicht: Tag anzeigen statt Einheit öffnen (1.285.0); erneutes Antippen schließt
-  "train-week-day": (el) => {
-    const d = el.dataset.arg || null;
-    X.S.trainWeekDay = d && X.S.trainWeekDay !== d ? d : null;
-    X.rerender();
-  },
   "train-cal-month": (el) => {
     const t = today();
     const cur = X.S.trainMonth ?? { year: Number(t.slice(0, 4)), month: Number(t.slice(5, 7)) };
