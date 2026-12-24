@@ -4797,3 +4797,9 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Health → Heart, „Gemessene Erholung heute“: Polars Einstufung als Karte (`polarRatingsHtml` in `heart.js`, `.prate`): Ring mit Nightly Recharge, daneben Nervensystem und Schlaf, darunter Belastungsstatus und Wachheit. Bis 360 px Breite steht das Band der Messwerte unter der Zeile.
 - Training → „Diese Woche“: Cardio mit MET-Minuten statt Ø Watt.
 - `wearabledata.js` aus `wearable.ts`, `wearableMore.ts`, `glucose.ts`, `nightInfo.ts` neu erzeugt.
+
+## 1.380.1 (24.12.2026, PC 1.0.476): Stoppuhr an Zeitfeldern, Gewichtsvergleich
+
+- `stopwatch.js` (Rechnung `src/domain/stopwatch.ts`): Felder mit Einheit s (Einbeinstand, Hocke halten, Hängen, Atem anhalten) haben im Feld eine Stoppuhr: 3-2-1, läuft, anhalten, weiter, verwerfen, übernehmen. Übernehmen löst `input` und `change` am Feld aus. Kasten des Felds: Klasse `sw-box`.
+- Insights → Empfehlungen: lädt 21 statt 14 Tage (`ADVICE_LOAD_DAYS`), damit „Abnahme je Woche“ vergleichen kann. Wochenkarten mit eigener Kennung (`weekSectionCardId`).
+- Nutrition: „Wasserhaushalt“ vor „Verlauf“. Herzfrequenz-Zonen bei 320 px ohne Überlauf.

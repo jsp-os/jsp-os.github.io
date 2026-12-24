@@ -3004,7 +3004,7 @@ html[data-theme="dark"] .plt-tag--caffeine { color: #c8956a; background: #3a2a1c
 /* Maximale Herzfrequenz & Trainingszonen (1.145.0, wie HeartFields am PC) */
 .heart-fields { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .heart-fields h4 { margin: 0 0 6px; font-size: 1rem; }
-.heart-fields .field { display: grid; gap: 3px; min-width: 0; }
+.heart-fields .field { display: grid; gap: 3px; min-width: 0; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
 .heart-fields .field > span:first-child { font-size: .8rem; font-weight: 600; color: var(--muted); }
 .heart-field--calc input::placeholder { color: var(--fg); opacity: .75; }
 .heart-field--calc > span:first-child::after { content: " *"; color: var(--orange-text); }
@@ -6489,4 +6489,23 @@ html[data-theme="dark"] .prate__head { background: var(--surface-2); border: 1px
   .rband__row > :nth-child(3) { grid-row: 2; grid-column: 1 / -1; }
   .rband__row--head > :nth-child(3) { display: none; }
   .wk__value { font-size: 1.45rem; }
+}
+
+/* 1.380.1 (wie PC 1.0.476): Stoppuhr im Zeitfeld – Knopf im Feld, laufend liegt sie über dem ganzen Feld */
+.sw-box { position: relative; }
+.sw-box--form { display: block; }
+.sw-slot { display: contents; }
+.sw { display: flex; align-items: center; gap: 2px; }
+.sw__button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 9px; background: none; color: var(--blue); cursor: pointer; }
+.sw--idle { position: absolute; left: 1px; top: 50%; transform: translateY(-50%); }
+.sw-box--form .sw--idle { left: auto; right: 3px; }
+.sw--lead, .sw--run, .sw--stop { position: absolute; z-index: 2; top: 50%; right: 0; transform: translateY(-50%); min-width: 100%; min-height: 46px; padding: 2px 3px 2px 12px; border: 2px solid var(--orange); border-radius: 12px; background: var(--surface); }
+.sw--stop { min-width: 196px; }
+.sw__time { flex: 1; font-size: 1.05rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--fg); }
+.sw--run .sw__button--main, .sw--stop .sw__button--main { background: var(--orange); color: #14284a; }
+@media (max-width: 360px) {
+  .sw--stop { min-width: 152px; padding-left: 8px; gap: 0; }
+  .sw--stop .sw__button { width: 32px; }
+  .sw--stop .sw__time { font-size: .95rem; }
+  .heart-fields .entry-row__input input, .heart-fields .field input { padding-left: 4px; padding-right: 4px; font-size: .84rem; }
 }

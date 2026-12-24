@@ -16899,6 +16899,7 @@ __export(insights_exports, {
   sleepQualitySeries: () => sleepQualitySeries,
   sleepSeries: () => sleepSeries,
   trainingLoadByDay: () => trainingLoadByDay,
+  weekSectionCardId: () => weekSectionCardId,
   weeklySummary: () => weeklySummary
 });
 var CAUSATION_NOTE = "Alles Beobachtungen in deinen Daten, kein Nachweis einer Ursache.";
@@ -17036,6 +17037,7 @@ function afterTrainingComparison(loads, values) {
     withoutMean: avg8(notAfter)
   };
 }
+var weekSectionCardId = (section) => `section-${section.id ?? section.area}`;
 var inRange = (date, from, to) => date >= from && date <= to;
 function countLabel(n3, total, one, many) {
   return `${n3} von ${total} ${total === 1 ? one : many}`;
@@ -17323,6 +17325,7 @@ function weeklySummary(data, weekFrom) {
   }
   if (steps.count + neatMinutes.count > 0) {
     sections2.push({
+      id: "activity",
       area: "training",
       title: "Alltagsbewegung",
       values: [steps, neatMinutes].filter((v) => v.count > 0).map((v) => v.item)
@@ -53635,6 +53638,7 @@ function incompleteText(count2) {
 var goalAdvice_exports = {};
 __export(goalAdvice_exports, {
   ADVICE_DAYS: () => ADVICE_DAYS,
+  ADVICE_LOAD_DAYS: () => ADVICE_LOAD_DAYS,
   AI_CONSENT_KEY: () => AI_CONSENT_KEY,
   CONSENT_TEXT: () => CONSENT_TEXT,
   CONSENT_VERSION: () => CONSENT_VERSION,
@@ -53804,6 +53808,7 @@ var SOURCES = {
   hrv: src("ultima5", "U5A-071", "Was solltest du zu \u201EHRV und Ruhepuls\u201C wissen?", [27])
 };
 var ADVICE_DAYS = 14;
+var ADVICE_LOAD_DAYS = Math.max(ADVICE_DAYS, WEIGHT_RATE.beforeFrom + 1);
 var MIN_DAYS = 4;
 var LIMITS = {
   proteinMinGPerKg: 1.6,
@@ -59652,6 +59657,50 @@ function gripTimingHint(w, now) {
   return {
     tone: "warn",
     text: `Dein Messfenster (${range}) ist f\xFCr heute vorbei. Eine Messung jetzt ist nur eingeschr\xE4nkt vergleichbar \u2013 besser morgen zwischen ${w.start} und ${w.end} Uhr.`
+  };
+}
+
+// src/domain/stopwatch.ts
+var stopwatch_exports = {};
+__export(stopwatch_exports, {
+  IDLE: () => IDLE,
+  LEAD_MS: () => LEAD_MS,
+  MAX_MS: () => MAX_MS,
+  isSecondsUnit: () => isSecondsUnit,
+  resumeWatch: () => resumeWatch,
+  startWatch: () => startWatch,
+  stopWatch: () => stopWatch,
+  watchView: () => watchView,
+  wholeSeconds: () => wholeSeconds
+});
+var LEAD_MS = 3e3;
+var MAX_MS = 60 * 60 * 1e3;
+var IDLE = { phase: "idle" };
+var isSecondsUnit = (unit) => ["s", "sek", "sek.", "sekunden"].includes((unit ?? "").trim().toLowerCase());
+var startWatch = (now) => ({ phase: "run", startAt: now + LEAD_MS });
+function stopWatch(w, now) {
+  if (w.phase !== "run") return w;
+  if (now < w.startAt) return IDLE;
+  return { phase: "stop", elapsedMs: Math.min(MAX_MS, now - w.startAt) };
+}
+var resumeWatch = (w, now) => w.phase === "stop" ? { phase: "run", startAt: now - w.elapsedMs } : w;
+var wholeSeconds = (ms6) => Math.max(0, Math.floor(ms6 / 1e3));
+function watchView(w, now) {
+  if (w.phase === "idle") return { phase: "idle", text: "", lead: null, value: null };
+  if (w.phase === "stop") {
+    const s = wholeSeconds(w.elapsedMs);
+    return { phase: "stop", text: `${s} s`, lead: null, value: String(s) };
+  }
+  if (now < w.startAt) {
+    const lead = Math.ceil((w.startAt - now) / 1e3);
+    return { phase: "lead", text: String(lead), lead, value: null };
+  }
+  const tenths = Math.floor((now - w.startAt) / 100);
+  return {
+    phase: "run",
+    text: `${Math.floor(tenths / 10)},${tenths % 10} s`,
+    lead: null,
+    value: null
   };
 }
 
@@ -82855,6 +82904,7 @@ var GROUP_OF = {
   "training-insights": "training",
   "connections-training": "training",
   "section-training": "training",
+  "section-activity": "training",
   "late-training": "training",
   "training-nutrition": "training",
   "connections-diet": "body",
@@ -98522,6 +98572,7 @@ export {
   stepEquivalent_exports as stepEquivalent,
   stepsByTime_exports as stepsByTime,
   stepsConfirm_exports as stepsConfirm,
+  stopwatch_exports as stopwatch,
   sumNutrients,
   sumOptional,
   superhumanTimeline_exports as superhumanTimeline,

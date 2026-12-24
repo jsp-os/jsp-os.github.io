@@ -97,7 +97,8 @@ import { initPainPrompt } from "./painprompt.js";
 import { measureHead, renderNav, rerenderKeepScroll } from "./navshell.js";
 import { stopSensor } from "./repsensor.js";
 import { readBackupFile, readMasterFile, setBackupRerender } from "./transferview.js";
-import { renderRest, unlockAudio, wakeLock } from "./resttimer.js";
+import { renderRest, tone, unlockAudio, wakeLock } from "./resttimer.js";
+import { initStopwatch } from "./stopwatch.js";
 import { applyPrefs, notify, startReminders, syncSections } from "./devsettings.js";
 import { accountsCard, applyPendingRename, renameActiveAccount, viewAccountNew } from "./accounts.js";
 import { loadFile } from "./catalogload.js";
@@ -741,6 +742,8 @@ initOff(moduleCtx);
 
 initOverview({ ...moduleCtx, S, today: todayIso });
 initPrimeCore({ ...moduleCtx, today: todayIso });
+// Läuft ein Training, bleibt der Bildschirm ohnehin an
+initStopwatch({ tone, wake: (on) => void (on || !S.active ? wakeLock(on) : null) });
 
 // Overview: Tag per Wischen wechseln (1.66.0); nie in die Zukunft
 // Zeilen wischen (1.94.0, Offene Daten): links = Aktion der Zeile, rechts = ganze Rubrik mit Rückfrage

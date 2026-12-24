@@ -171,6 +171,23 @@ export function beep() {
   navigator.vibrate?.([200, 100, 200]);
 }
 
+/** Einzelner kurzer Ton (Stoppuhr an Zeitfeldern, 1.380.1) */
+export function tone(frequency, seconds) {
+  try {
+    if (!audioCtx) return;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.frequency.value = frequency;
+    g.gain.setValueAtTime(0.4, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + seconds);
+    o.connect(g).connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + seconds);
+  } catch {
+    /* ohne Ton */
+  }
+}
+
 /** Wird einmal aufgerufen, wenn die Pause abläuft oder weggetippt wird (Bewegungssensor, 1.320.0). */
 export const restHooks = { onEnd: null };
 

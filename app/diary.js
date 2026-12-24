@@ -174,9 +174,9 @@ export const GROUPS_N = [
   ["totals", "Tagessumme", [["food-totals", "Tagessumme"]]],
   ["fiber", "Ballaststoffe", [["food-fiber", "Ballaststoffe"]]],
   ["micros", "Mikronährstoffe", [["food-micros", "Mikronährstoffe"]]],
-  ["history", "Verlauf", [["food-history", "Verlauf"]]],
-  // Auswertung Wasserhaushalt (1.332.0, wie PC 1.0.394)
+  // Auswertung Wasserhaushalt (1.332.0, wie PC 1.0.394), seit 1.380.1 vor dem Verlauf
   ["water", "Wasserhaushalt", [["water-review", "Wasserhaushalt"]]],
+  ["history", "Verlauf", [["food-history", "Verlauf"]]],
   [
     "databases",
     "Datenbanken",

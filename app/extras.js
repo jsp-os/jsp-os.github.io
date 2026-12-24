@@ -14,6 +14,7 @@ import * as L from "./logsdata.js";
 import * as GLD from "./glucosedata.js";
 import { buildDb, nutritionTabs, today } from "./diary.js";
 import { autoAttrs, autoSaveHtml, autosaveNow } from "./autosave.js";
+import { stopwatchHtml } from "./stopwatch.js";
 import { strapFor, strapOpen, strapPanelHtml } from "./cheststrap.js";
 import { heartProfile } from "./heartfields.js";
 import * as HD from "./healthdata.js";
@@ -292,7 +293,7 @@ export function viewQuickFill() {
           <div class="qf-info muted small">${
             m.lastDate ? `<span>zuletzt ${esc(F(m.lastValue ?? 0, m.decimals))} ${esc(m.unit)}</span><span>am ${esc(D.formatDate(m.lastDate))}</span>` : "<span>noch kein Wert</span>"
           }</div>
-          <div class="qf-value">${input(valueKey(m), 'inputmode="decimal"')}<span class="qf-unit muted small">${esc(m.unit)}</span></div>${err(valueKey(m))}</div>`,
+          <div class="qf-value sw-box">${input(valueKey(m), 'inputmode="decimal"')}${stopwatchHtml(m.unit, `qf-${valueKey(m)}`, m.name)}<span class="qf-unit muted small">${esc(m.unit)}</span></div>${err(valueKey(m))}</div>`,
         )
         .join("")}</div>`,
         )
@@ -703,7 +704,8 @@ export function goalAdviceCard(db, card, t = today()) {
       { wide: true },
     );
   }
-  const data = O.insightsFor(db, D.trends.shiftDays(t, -(G.ADVICE_DAYS - 1)), t);
+  // 1.380.1: 21 Tage, der Gewichtsvergleich braucht die Tage 14–20 davor
+  const data = O.insightsFor(db, D.trends.shiftDays(t, -(G.ADVICE_LOAD_DAYS - 1)), t);
   const advice = G.goalAdvice({
     goals,
     to: t,

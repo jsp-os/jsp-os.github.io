@@ -16,6 +16,7 @@ import { autoAttrs, autoSaveHtml } from "./autosave.js";
 import { gripActions, gripLatestText, gripPanelHtml, initGrip } from "./gripview.js";
 import { heartActions, heartFieldsHtml, initHeartFields } from "./heartfields.js";
 import { weightJumpNoteHtml } from "./connections.js";
+import { stopwatchHtml } from "./stopwatch.js";
 import { coreToggleHtml, dashActions, dashboardTabHtml } from "./bodydash.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
@@ -166,7 +167,7 @@ function formCard({ fixed = false } = {}) {
       <label class="field"><span>Uhrzeit (optional)</span><input type="time" data-bf="time" value="${esc(f.time)}"></label>
     </div>
     <label class="field"><span>${esc(m?.name ?? "Wert")}${m ? ` (${esc(m.unit)})` : ""}</span>
-      <input type="text" inputmode="decimal" data-bf="value" required value="${esc(f.value)}" placeholder="${m ? `${fmtNum(m.min_value, m.decimals)} – ${fmtNum(m.max_value, m.decimals)}` : ""}"></label>
+      <span class="sw-box sw-box--form"><input type="text" inputmode="decimal" data-bf="value" required value="${esc(f.value)}" placeholder="${m ? `${fmtNum(m.min_value, m.decimals)} – ${fmtNum(m.max_value, m.decimals)}` : ""}">${m ? stopwatchHtml(m.unit, "bf", m.name) : ""}</span></label>
     <label class="field"><span>Messmethode (optional)</span>
       <input type="text" data-bf="method" list="body-methods" value="${esc(f.method)}" placeholder="z. B. Waage, InBody, Labor"></label>
     <datalist id="body-methods">${methods.map((x) => `<option value="${esc(x)}">`).join("")}</datalist>
@@ -701,8 +702,8 @@ export function viewBodyEntry() {
                 return `<label class="entry-row" ${hint ? `title="${esc(hint)}"` : ""}>
                   <span class="entry-row__name"${d.date === today() ? ` data-open="metric:${esc(m.id)}"` : ""}>${esc(m.name)}${hint ? ` <span class="info" aria-hidden="true">ⓘ</span>` : ""}
                     ${last ? `<span class="muted small">zuletzt ${fmtNum(last.row.value, m.decimals)} (${fmtShort(last.row.date)})</span>` : ""}</span>
-                  <span class="entry-row__input"><input type="text" inputmode="decimal" enterkeyhint="next" data-bd="value" data-id="${esc(m.id)}"
-                    value="${esc(calc ? fmtNum(calc.value, m.decimals ?? 1) : (d.values[m.id] ?? ""))}" ${calc ? "disabled" : ""} ${d.errors[m.id] ? 'aria-invalid="true"' : ""} aria-label="${esc(m.name)}"><span class="unit">${esc(m.unit)}</span></span>
+                  <span class="entry-row__input sw-box"><input type="text" inputmode="decimal" enterkeyhint="next" data-bd="value" data-id="${esc(m.id)}"
+                    value="${esc(calc ? fmtNum(calc.value, m.decimals ?? 1) : (d.values[m.id] ?? ""))}" ${calc ? "disabled" : ""} ${d.errors[m.id] ? 'aria-invalid="true"' : ""} aria-label="${esc(m.name)}">${calc ? "" : stopwatchHtml(m.unit, `bd-${m.id}`, m.name)}<span class="unit">${esc(m.unit)}</span></span>
                   ${calc ? `<span class="muted small entry-row__err">${esc(calc.note)}</span>` : ""}
                   ${m.id === BODY_FAT_ID && fatHint ? `<span class="muted small entry-row__err">${esc(fatHint)}</span>` : ""}
                   ${normOf(m.id) ? `<span class="muted small entry-row__err entry-row__norm" title="${esc(`${normOf(m.id).note} Quelle: ${normOf(m.id).source}.`)}">${esc(normOf(m.id).text)}</span>` : ""}

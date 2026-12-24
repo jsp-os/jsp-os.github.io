@@ -435,9 +435,9 @@ export function viewInsights() {
     cards.push({ id: "weekly-analysis", node: weeklyAnalysisCards(db, week, weekEnd, weekData) });
     for (const sec of s.sections) {
       cards.push({
-        id: `section-${sec.area}`,
+        id: D.insights.weekSectionCardId(sec),
         empty: sec.values.length === 0,
-        node: card(`section-${sec.area}`, sec.title || AREA_TITLES[sec.area] || sec.area, "", rowsTable(sec.values, "change"), { area: sec.area }),
+        node: card(D.insights.weekSectionCardId(sec), sec.title || AREA_TITLES[sec.area] || sec.area, "", rowsTable(sec.values, "change"), { area: sec.area }),
       });
     }
     cards.push({
