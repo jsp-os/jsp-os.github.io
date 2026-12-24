@@ -11,6 +11,7 @@ import * as CF from "./caffeinedata.js";
 import * as FT from "./fastdata.js";
 import * as SP from "./supplements.js";
 import * as N from "./nutrition.js";
+import { icon } from "./nav.js";
 import { buildDb, nutrientCatalog, nowTime, today } from "./diary.js";
 
 let X = null; // { S, esc, toast, store, uuid, rerender }
@@ -119,7 +120,52 @@ async function save(it, db) {
   return `${stack.name} eingetragen.`;
 }
 
+// ------------------------------------------------ „Wie üblich um diese Zeit“ (1.381.0, wie PC 1.0.477)
+
+/** Was meist um diese Zeit eingetragen wird; heute schon Eingetragenes fehlt. */
+function usualList() {
+  if (!X?.S?.catalog) return [];
+  const db = buildDb();
+  const day = (date) => ({
+    date,
+    caffeine: CF.intakesOn(X.S.catalog, X.S.caffeine, date),
+    glasses: P.waterDay(db, date).glasses,
+    intakes: P.intakesOn(db, date),
+  });
+  const t = today();
+  return D.usualNow.usualNow({
+    history: D.usualNow.usualDates(t).map(day),
+    today: day(t),
+    time: nowTime(),
+    stacks: SP.stackChoices(SP.withPhoneStacks(X.S.catalog?.pc, X.S.supp)),
+  });
+}
+
+const USUAL_ICONS = { caffeine: "coffee", water: "water", stack: "pill" };
+
+export function usualHtml() {
+  const list = usualList();
+  if (!list.length) return "";
+  return `<div class="usual" role="group" aria-label="Wie üblich um diese Zeit">
+    <span class="one-input__label">Wie üblich um diese Zeit</span>
+    <div class="usual__list">${list
+      .map((s) => `<button class="usual__item" data-act="usual-add" data-arg="${esc(s.key)}" title="${esc(D.usualNow.usualHint(s))}">${icon(USUAL_ICONS[s.intent.kind])}<span class="usual__text"><span class="usual__name">${esc(s.label)}</span>${s.amount ? `<span class="usual__amount">${esc(s.amount)}</span>` : ""}</span></button>`)
+      .join("")}</div>
+  </div>`;
+}
+
 export const oneInputActions = {
+  "usual-add": async (el) => {
+    // neu gerechnet: Ein zweiter Tipp auf denselben Vorschlag trägt nichts doppelt ein
+    const s = usualList().find((x) => x.key === el.dataset.arg);
+    if (!s) return X.rerender();
+    try {
+      X.toast(await save(s.intent, buildDb()));
+    } catch (e) {
+      return X.toast(e.message, true);
+    }
+    X.rerender();
+  },
   "one-save": async () => {
     const p = parse(X.S.oneText);
     if (!p) return;

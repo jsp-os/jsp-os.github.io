@@ -1233,7 +1233,8 @@ body:not(.has-tabbar) .rest { bottom: calc(76px + env(safe-area-inset-bottom)); 
 .quick-backdrop.open { opacity: 1; pointer-events: auto; }
 .quick-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 24; background: var(--surface); border-radius: 22px 22px 0 0;
   padding: 18px max(16px, env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  display: grid; gap: 14px; transform: translateY(105%); transition: transform .2s ease-out; max-width: 640px; margin: 0 auto; }
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; transform: translateY(105%); transition: transform .2s ease-out; max-width: 640px; margin: 0 auto;
+  max-height: calc(100vh - env(safe-area-inset-top) - 12px); max-height: calc(100dvh - env(safe-area-inset-top) - 12px); overflow-y: auto; overscroll-behavior: contain; }
 .quick-sheet.open { transform: none; }
 .quick-sheet__title { margin: 0; }
 .quick-sheet__title::before { content: "/ "; color: #e07f00; }
@@ -2933,6 +2934,13 @@ html[data-theme="dark"] .plt-tag--caffeine { color: #c8956a; background: #3a2a1c
 .goal-suggest__row .btn { flex: none; }
 
 /* Schnellerfassung: „Eingabe für alles“ (1.141.0) */
+.usual { min-width: 0; margin: 0 0 14px; }
+.usual__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.usual__item { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: center; column-gap: 10px; min-width: 0; min-height: 52px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: inherit; font: inherit; text-align: left; }
+.usual__item svg { width: 20px; height: 20px; color: var(--blue); }
+.usual__text { display: grid; min-width: 0; }
+.usual__name { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: .92rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.usual__amount { color: var(--muted); font-size: .82rem; }
 .one-input { margin: 0 0 14px; }
 .one-input__label { display: block; font-weight: 650; margin-bottom: 6px; }
 .one-input__row { display: flex; gap: 8px; }

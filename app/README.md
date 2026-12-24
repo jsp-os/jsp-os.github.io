@@ -4803,3 +4803,9 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - `stopwatch.js` (Rechnung `src/domain/stopwatch.ts`): Felder mit Einheit s (Einbeinstand, Hocke halten, Hängen, Atem anhalten) haben im Feld eine Stoppuhr: 3-2-1, läuft, anhalten, weiter, verwerfen, übernehmen. Übernehmen löst `input` und `change` am Feld aus. Kasten des Felds: Klasse `sw-box`.
 - Insights → Empfehlungen: lädt 21 statt 14 Tage (`ADVICE_LOAD_DAYS`), damit „Abnahme je Woche“ vergleichen kann. Wochenkarten mit eigener Kennung (`weekSectionCardId`).
 - Nutrition: „Wasserhaushalt“ vor „Verlauf“. Herzfrequenz-Zonen bei 320 px ohne Überlauf.
+
+## 1.381.0 (24.12.2026, PC 1.0.477): „Wie üblich um diese Zeit“
+
+- `oneinput.js` (`usualHtml`, Aktion `usual-add`; Regel `src/domain/usualNow.ts`): Vorschläge oben im Blatt „Schnell erfassen“ für Koffein, Wasser und Stacks, die in den letzten 14 Tagen meist um diese Uhrzeit eingetragen wurden. Eintragen wie „Eingabe für alles“ (Entwurf, Speichern über die Leiste).
+- Tipps im Blatt laufen über `navshell.js`: neue Aktionen dort eintragen, sonst kommen sie nicht an.
+- Blatt „Schnell erfassen“: Höchsthöhe mit Bildlauf (ragte bei viel Inhalt oben aus dem Bild). Neues Symbol `pill`.

@@ -5,7 +5,7 @@ import * as D from "./pcdomain.js";
 import * as N from "./nutrition.js";
 import { bodyOpenEntry } from "./body.js";
 import { drawerHtml, QUICK, quickSheetHtml, SECTIONS, setPrimeHidden, tabbarHtml } from "./nav.js";
-import { oneInputHtml, oneInputInput } from "./oneinput.js";
+import { oneInputHtml, oneInputInput, usualHtml } from "./oneinput.js";
 import { newGutDraft } from "./microbiome.js";
 import { today as todayIso } from "./diary.js";
 import * as DP from "./devprefs.js";
@@ -62,7 +62,7 @@ export function renderNav() {
   setPrimeHidden(D.appMode.primeHiddenAreas(appMode(), hrtStage === "glow" || hrtStage === "alarm"));
   navRoot.innerHTML =
     drawerHtml({ view: S.view, arg: S.arg, open: S.menuOpen, esc, back: S.logEdit?.back ?? null, marks, mode: modeSwitchHtml() }) +
-    (bar ? tabbarHtml({ view: S.view, arg: S.arg, back: S.logEdit?.back ?? null, quickOpen: Boolean(S.quickOpen), slots: S.prefs.barSlots, sub: S.subMenu, marks }) + quickSheetHtml(Boolean(S.quickOpen), DP.quickItems(QUICK, S.prefs.quick), oneInputHtml() + (S.quickOpen ? ND.draftBarHtml(true) : "")) : "") +
+    (bar ? tabbarHtml({ view: S.view, arg: S.arg, back: S.logEdit?.back ?? null, quickOpen: Boolean(S.quickOpen), slots: S.prefs.barSlots, sub: S.subMenu, marks }) + quickSheetHtml(Boolean(S.quickOpen), DP.quickItems(QUICK, S.prefs.quick), (S.quickOpen ? usualHtml() : "") + oneInputHtml() + (S.quickOpen ? ND.draftBarHtml(true) : "")) : "") +
     // Warnung: Hormongabe seit 12 Stunden überfällig (1.113.0)
     hrtAlarmHtml(esc);
   document.body.classList.toggle("has-tabbar", bar);
@@ -194,6 +194,7 @@ navRoot.addEventListener("click", (ev) => {
   if (el.dataset.act === "gs-open") return actions["gs-open"](el);
   // „Eingabe für alles“ in der Schnellerfassung (1.141.0)
   if (el.dataset.act === "one-save") return actions["one-save"](el);
+  if (el.dataset.act === "usual-add") return actions["usual-add"](el);
   // Untermenü-Knopf (1.32.0): Fach mit den Reitern der Seite
   if (el.dataset.act === "tabs-fold") {
     S.quickOpen = false;
