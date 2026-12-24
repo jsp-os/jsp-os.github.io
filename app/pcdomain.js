@@ -23986,7 +23986,6 @@ __export(dashboard_exports, {
   MIN_EXTRA_DAYS: () => MIN_EXTRA_DAYS,
   MIN_OPEN_PROTEIN: () => MIN_OPEN_PROTEIN,
   MIN_REGULARITY_NIGHTS: () => MIN_REGULARITY_NIGHTS,
-  MODERATE_MET_VALUE: () => MODERATE_MET_VALUE,
   NO_WEEK_GOALS: () => NO_WEEK_GOALS,
   RECENT_VITAL_DAYS: () => RECENT_VITAL_DAYS,
   REMINDER_RULES: () => REMINDER_RULES,
@@ -24016,9 +24015,28 @@ __export(dashboard_exports, {
   streakOf: () => streakOf,
   streaks: () => streaks,
   weekGoalsFromInput: () => weekGoalsFromInput,
-  weekMetMinutes: () => weekMetMinutes,
   weeklyGoals: () => weeklyGoals
 });
+
+// src/domain/metMinutes.ts
+var MODERATE_MET_VALUE = 4;
+function weekMetMinutes(sessions2) {
+  let total = 0;
+  let device = 0;
+  let estimated = false;
+  for (const s of sessions2) {
+    if (s.metMinutes !== null && s.metMinutes !== void 0) {
+      total += s.metMinutes;
+      device += s.metMinutesDevice ?? 0;
+    } else if (s.durationSeconds > 0) {
+      total += s.durationSeconds / 60 * MODERATE_MET_VALUE;
+      estimated = true;
+    }
+  }
+  return { total, device, estimated };
+}
+
+// src/domain/dashboard.ts
 var BASELINE_DAYS = 28;
 var RECENT_VITAL_DAYS = 3;
 var HEADLINES = {
@@ -24149,24 +24167,8 @@ function readiness(data, today, sleepGoalMin, grip = []) {
 var CARDIO_WEEK_MINUTES = 150;
 var WEEK_MET_MINUTES = 600;
 var WEEK_MET_MINUTES_HIGH = 1200;
-var MODERATE_MET_VALUE = 4;
 var VIGOROUS_MET_VALUE = 8;
 var WEEK_STRENGTH_DAYS = 2;
-function weekMetMinutes(sessions2) {
-  let total = 0;
-  let device = 0;
-  let estimated = false;
-  for (const s of sessions2) {
-    if (s.metMinutes !== null && s.metMinutes !== void 0) {
-      total += s.metMinutes;
-      device += s.metMinutesDevice ?? 0;
-    } else if (s.durationSeconds > 0) {
-      total += s.durationSeconds / 60 * MODERATE_MET_VALUE;
-      estimated = true;
-    }
-  }
-  return { total, device, estimated };
-}
 function enduranceGoal(week, ownMinutes, strengthDays) {
   const { total, device } = weekMetMinutes(week);
   const reached = Math.round(total);
@@ -87964,15 +87966,13 @@ function summarizeWeek(monday2, workouts, cardio, statuses, recovery2 = []) {
     cardioBy.set(c.workoutId, list4);
   }
   const strength = { sessions: 0, minutes: 0, sets: 0, volumeKg: 0 };
-  const cardioSum = { sessions: 0, minutes: 0, distanceKm: 0, avgWatt: null };
+  const cardioSum = { sessions: 0, minutes: 0, distanceKm: 0, metMinutes: 0 };
   const mobility = { sessions: 0, minutes: 0, sets: 0, recoveryMinutes: 0 };
   const units = {
     strength: /* @__PURE__ */ new Set(),
     cardio: /* @__PURE__ */ new Set(),
     mobility: /* @__PURE__ */ new Set()
   };
-  let wattSum = 0;
-  let wattTime = 0;
   const entriesBy = /* @__PURE__ */ new Map();
   const sorted = [...workouts].filter((w) => inWeek2.has(w.date)).sort((a2, b) => a2.date.localeCompare(b.date));
   for (const w of sorted) {
@@ -88017,13 +88017,8 @@ function summarizeWeek(monday2, workouts, cardio, statuses, recovery2 = []) {
     if (hasCardio) {
       units.cardio.add(unit);
       cardioSum.minutes += cardioMin;
-      for (const c of blocks) {
-        cardioSum.distanceKm += Math.max(0, c.distanceM) / 1e3;
-        if (c.powerAvg !== null && c.durationSeconds > 0) {
-          wattSum += c.powerAvg * c.durationSeconds;
-          wattTime += c.durationSeconds;
-        }
-      }
+      cardioSum.metMinutes += weekMetMinutes(blocks).total;
+      for (const c of blocks) cardioSum.distanceKm += Math.max(0, c.distanceM) / 1e3;
     }
   }
   for (const r2 of recovery2) {
@@ -88046,7 +88041,7 @@ function summarizeWeek(monday2, workouts, cardio, statuses, recovery2 = []) {
   strength.sessions = units.strength.size;
   cardioSum.sessions = units.cardio.size;
   mobility.sessions = units.mobility.size;
-  cardioSum.avgWatt = wattTime > 0 ? Math.round(wattSum / wattTime) : null;
+  cardioSum.metMinutes = Math.round(cardioSum.metMinutes);
   const statusBy = new Map(statuses.filter((s) => inWeek2.has(s.date)).map((s) => [s.date, s.kind]));
   const days3 = dates.map((date, i) => ({
     date,

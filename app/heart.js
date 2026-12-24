@@ -5,6 +5,7 @@
 // wearable_recovery, wearable_exercise, wearable_day, wearable_sleepwise, wearable_biosensing (am PC
 // über Settings → Polar synchronisiert); Tageskontext aus caffeine_intake, meal, supplement_intake.
 
+import { ROW_ICONS } from "./rowicons.js";
 import * as D from "./pcdomain.js";
 import * as W from "./wearabledata.js";
 import { buildDb, today } from "./diary.js";
@@ -117,7 +118,25 @@ function contextOf(catalog) {
 const signed = (v, d = 0) => (v === null || v === undefined ? "–" : W.signedText(v, d));
 
 const RECOVERY_INFO =
-  "Je Messung: Wert, Lage im Normalbereich laut Polar (Band), dein Durchschnitt der 28 Tage davor (feiner Strich) und der Unterschied dazu (Δ Ø; ▲ günstig, ▼ ungünstig, ohne Pfeil ohne Wertung). Nur Messwerte deiner Uhr – keine Bewertung durch Jumyō Stark Prinzip. Unter 14 eigenen Vergleichstagen rechnet der Unterschied gegen das Polar-Mittel („Polar“). pNN50: Anteil aufeinanderfolgender Herzschläge mit mehr als 50 ms Unterschied.";
+  "Je Messung: Wert, Lage im Normalbereich laut Polar (Band), dein Durchschnitt der 28 Tage davor (feiner Strich) und der Unterschied dazu (Δ Ø; ▲ günstig, ▼ ungünstig, ohne Pfeil ohne Wertung). Nur Messwerte deiner Uhr – keine Bewertung durch Jumyō Stark Prinzip. Unter 14 eigenen Vergleichstagen rechnet der Unterschied gegen das Polar-Mittel („Polar“). pNN50: Anteil aufeinanderfolgender Herzschläge mit mehr als 50 ms Unterschied. Darunter Polars eigene Einstufung: Nightly Recharge (Stufe 1–6) aus Nervensystem und Schlaf (je 1–5, 3 = üblich), dazu Belastungsstatus und Wachheit.";
+
+const RATING_ICONS = { ans: ROW_ICONS.steps, sleep: ROW_ICONS.moon, load: ROW_ICONS.protein, alert: ROW_ICONS.sun };
+
+/** Polars Einstufung des Tages (Variante C, wie PolarRatings.tsx am PC): Ring, zwei Leisten, Kacheln */
+function polarRatingsHtml(ratings) {
+  const { head, parts, tiles } = W.ratingLayout(ratings);
+  if (!head && !tiles.length) return "";
+  const LEN = 2 * Math.PI * 44;
+  const GAP = 5;
+  const ring = (r) => {
+    const part = (LEN * 0.75 - (r.steps - 1) * GAP) / r.steps;
+    const arcs = Array.from({ length: r.steps }, (_, i) => `<circle class="prate__arc${i < r.step ? " is-on" : ""}" cx="54" cy="54" r="44" stroke-dasharray="${part.toFixed(2)} ${(LEN - part).toFixed(2)}" transform="rotate(${(135 + ((i * (part + GAP)) / LEN) * 360).toFixed(2)} 54 54)"/>`).join("");
+    return `<div class="prate__ring" role="img" aria-label="${esc(`${r.value}, Stufe ${r.step} von ${r.steps}`)}"><svg viewBox="0 0 108 100" aria-hidden="true">${arcs}</svg><span class="prate__result${r.value.length > 4 ? " is-long" : ""}"><b lang="de">${esc(r.value)}</b><small>${r.step} von ${r.steps}</small></span></div>`;
+  };
+  const partHtml = (r) => `<div class="prate__part"><span>${RATING_ICONS[r.key]} ${r.key === "ans" ? "Nervensystem" : "Schlaf"}</span><b>${esc(r.value)}</b><span class="prate__steps" role="img" aria-label="Stufe ${r.step} von ${r.steps}">${Array.from({ length: r.steps }, (_, i) => `<i${i < r.step ? ' class="is-on"' : ""}></i>`).join("")}</span></div>`;
+  const tile = (r) => `<div class="prate__tile prate__tile--${r.tone}"><span class="prate__icon">${RATING_ICONS[r.key]}</span><span class="prate__text"><small>${esc(r.label)}</small><b>${esc(r.value)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ""}</span></div>`;
+  return `<div class="prate">${head ? `<div class="prate__head">${ring(head)}<div class="prate__parts"><b>${esc(head.label)}</b>${parts.map(partHtml).join("")}</div></div>` : ""}${tiles.length ? `<div class="prate__tiles">${tiles.map(tile).join("")}</div>` : ""}</div>`;
+}
 
 /** Gemessene Erholung der letzten Nacht gegen den eigenen Durchschnitt (wie RecoveryTodayCard). */
 export function recoveryTodayHtml(w, day) {
@@ -139,7 +158,7 @@ export function recoveryTodayHtml(w, day) {
   return `<section class="card recovery-today"><div class="wo-head"><h3>Gemessene Erholung heute ${infoMark(RECOVERY_INFO)}</h3></div>
     ${IB.recoveryBandsHtml(withValue, { anyPolar, fmt: num, signed, range })}
     ${missing.length ? `<p class="muted small rband__missing">${pending ? "Noch nicht synchronisiert" : "Ohne Wert"}: ${missing.map((r) => esc(r.label)).join(", ")}</p>` : ""}
-    ${labels.length ? `<div class="rband__pills">${labels.map((l) => `<span class="pill">${esc(l.label)}: <strong>${esc(l.value)}</strong></span>`).join("")}</div>` : ""}
+    ${polarRatingsHtml(labels)}
   </section>`;
 }
 

@@ -4791,3 +4791,9 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 ## 1.379.1 (24.12.2026, PC 1.0.474): „Diese Woche“ über dem Wochenraster
 
 - Training → Einheiten: Die Summen der Woche (Kraft, Cardio, Mobilität, Gesamt, Zeitanteil, Vorwoche) stehen in der Karte „Trainingseinheiten“ direkt über den Wochen. Der Tagesstreifen Mo–So mit der Tagesauswahl entfällt, die Tage zeigt das Raster.
+
+## 1.380.0 (24.12.2026, PC 1.0.475): Polars Einstufung, MET-Minuten der Woche
+
+- Health → Heart, „Gemessene Erholung heute“: Polars Einstufung als Karte (`polarRatingsHtml` in `heart.js`, `.prate`): Ring mit Nightly Recharge, daneben Nervensystem und Schlaf, darunter Belastungsstatus und Wachheit. Bis 360 px Breite steht das Band der Messwerte unter der Zeile.
+- Training → „Diese Woche“: Cardio mit MET-Minuten statt Ø Watt.
+- `wearabledata.js` aus `wearable.ts`, `wearableMore.ts`, `glucose.ts`, `nightInfo.ts` neu erzeugt.

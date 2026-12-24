@@ -262,7 +262,7 @@ export function weekOverviewHtml(summaries, statuses, cardio, recovery = []) {
     <div class="wk__nav"><button class="btn sm" data-act="train-week" data-arg="-1">‹ Vorwoche</button>${offset < 0 ? `<button class="btn sm" data-act="train-week" data-arg="1">Folgewoche ›</button>` : ""}</div></div>
     <div class="wk__tiles">
       ${tile("strength", "Kraft", wk.strength.minutes, [n(wk.strength.sessions, "Einheit", "Einheiten"), `${F(wk.strength.volumeKg)} kg`])}
-      ${tile("cardio", "Cardio", wk.cardio.minutes, [n(wk.cardio.sessions, "Einheit", "Einheiten"), `${F(wk.cardio.distanceKm, 2)} km`, wk.cardio.avgWatt !== null && `Ø ${wk.cardio.avgWatt} W`])}
+      ${tile("cardio", "Cardio", wk.cardio.minutes, [n(wk.cardio.sessions, "Einheit", "Einheiten"), `${F(wk.cardio.distanceKm, 2)} km`, wk.cardio.metMinutes > 0 && `${F(wk.cardio.metMinutes)} MET-min`])}
       ${hasMob ? tile("mobility", "Mobilität", wk.mobility.minutes, [n(wk.mobility.sessions, "Einheit", "Einheiten"), n(wk.mobility.sets, "Satz", "Sätze"), wk.mobility.recoveryMinutes > 0 && `${F(wk.mobility.recoveryMinutes)} min aus Recovery`]) : ""}
     </div>
     ${pc ? `<div class="wk__bar" role="img" aria-label="Zeitanteil: ${esc(shareText)}"><span class="wk__bar-s" style="width:${sh.strength * 100}%"></span><span class="wk__bar-c" style="width:${sh.cardio * 100}%"></span><span class="wk__bar-m" style="width:${sh.mobility * 100}%"></span></div>` : ""}

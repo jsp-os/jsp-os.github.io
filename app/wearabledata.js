@@ -431,7 +431,11 @@ function describeAssociation(pairs, wording) {
     pairs.map((p) => p.y)
   );
   if (r === null) {
-    return { n, r, text: `Die Werte schwanken zu wenig f\xFCr eine Aussage (${n} Tage).` };
+    return {
+      n,
+      r,
+      text: `Die Werte schwanken zu wenig f\xFCr eine Aussage (${n} Tage).`
+    };
   }
   const rText = `r = ${formatNumber(r, 2)}, ${n} Tage${associationPeriod(pairs)}`;
   if (Math.abs(r) < MIN_ABS_R) {
@@ -750,24 +754,77 @@ function recoveryToday(r, today) {
   ];
   return rows.filter((row) => row.today !== null || row.baseline !== null);
 }
+var LOAD_TONE = {
+  DETRAINING: "low",
+  MAINTAINING: "mid",
+  PRODUCTIVE: "good",
+  // höchste Stufe, aber nicht die beste
+  OVERREACHING: "bad"
+};
+var ALERT_STEPS = ["WEAK", "FAIR", "STRONG", "EXCELLENT"];
+var stepTone = (step, middle) => step > middle ? "good" : step === middle ? "mid" : "low";
 function polarDayLabels(r, today) {
   const out = [];
   const rec = r.recovery.find((x) => x.date === today);
-  const recharge = rechargeStatusLabel(rec?.rechargeStatus ?? null);
-  if (recharge) out.push({ label: "Nightly Recharge", value: recharge });
-  const ans = usualLabel(rec?.ansChargeStatus ?? null);
-  if (ans) out.push({ label: "Erholung des Nervensystems (ANS)", value: ans });
-  const night = r.sleep.find((s) => s.date === today);
-  const charge = usualLabel(night?.sleepCharge ?? null);
-  if (charge) out.push({ label: "Sleep Charge", value: charge });
+  const rechargeStep = rec?.rechargeStatus ?? null;
+  const recharge = rechargeStatusLabel(rechargeStep);
+  if (recharge && rechargeStep !== null)
+    out.push({
+      key: "recharge",
+      label: "Nightly Recharge",
+      value: recharge,
+      note: null,
+      step: rechargeStep,
+      steps: 6,
+      tone: stepTone(rechargeStep, 4)
+    });
+  const usual = (key, label, step) => {
+    const value = usualLabel(step);
+    if (value && step !== null)
+      out.push({ key, label, value, note: null, step, steps: 5, tone: stepTone(step, 3) });
+  };
+  usual("ans", "Nervensystem (ANS)", rec?.ansChargeStatus ?? null);
+  usual("sleep", "Schlaf (Sleep Charge)", r.sleep.find((s) => s.date === today)?.sleepCharge ?? null);
   const day = [...r.days].reverse().find((d) => d.date <= today && d.cardioStatus);
   const status = polarLabel(day?.cardioStatus ?? null);
-  if (status && day?.cardioStatus !== "LOAD_STATUS_NOT_AVAILABLE")
-    out.push({ label: "Belastungsstatus", value: status });
-  const sw = r.sleepwise.find((x) => x.date === today);
-  const grade = polarLabel(sw?.gradeClass ?? null);
-  if (grade) out.push({ label: "Wachheit (SleepWise)", value: grade });
+  if (status && day?.cardioStatus !== "LOAD_STATUS_NOT_AVAILABLE") {
+    const parts = /^(.*) \((vorher .*)\)$/.exec(status);
+    const code = (day?.cardioStatus ?? "").toUpperCase().replace(/^LOAD_STATUS_/, "");
+    out.push({
+      key: "load",
+      label: "Belastungsstatus",
+      value: parts?.[1] ?? status,
+      note: parts?.[2] ?? null,
+      step: null,
+      steps: 4,
+      tone: LOAD_TONE[code.split("_")[0] ?? ""] ?? "mid"
+    });
+  }
+  const grade = r.sleepwise.find((x) => x.date === today)?.gradeClass ?? null;
+  const alert = polarLabel(grade);
+  if (alert) {
+    const at = ALERT_STEPS.indexOf((grade ?? "").toUpperCase().replace(/^GRADE_CLASSIFICATION_/, ""));
+    const step = at >= 0 ? at + 1 : null;
+    out.push({
+      key: "alert",
+      label: "Wachheit",
+      value: alert,
+      note: step !== null ? `SleepWise \xB7 ${step} von ${ALERT_STEPS.length}` : "SleepWise",
+      step,
+      steps: ALERT_STEPS.length,
+      tone: step === null ? "mid" : step > 2 ? "good" : "low"
+    });
+  }
   return out;
+}
+function ratingLayout(ratings) {
+  const head = ratings.find((x) => x.key === "recharge") ?? null;
+  const inHead = (x) => head !== null && (x.key === "ans" || x.key === "sleep");
+  return {
+    head,
+    parts: ratings.filter(inHead),
+    tiles: ratings.filter((x) => x !== head && !inHead(x))
+  };
 }
 function loadSeries(days) {
   return days.filter(
@@ -1720,6 +1777,7 @@ export {
   polarDayLabels,
   polarLabel,
   ppiNight,
+  ratingLayout,
   recentVsBaseline,
   rechargeBaselines,
   rechargeStatusLabel,
