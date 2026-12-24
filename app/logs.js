@@ -25,6 +25,7 @@ import { sleepAlcoholHtml } from "./alcoholview.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
 import { initChestStrap, strapActions, strapPanelHtml } from "./cheststrap.js";
 import { heartProfile } from "./heartfields.js";
+import { ROW_ICONS } from "./rowicons.js";
 import { initRecSessions, recSessionActions, recSessionInput, recSessionCards } from "./recsessview.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
@@ -229,9 +230,9 @@ export function viewSleep() {
         [365, "1 Jahr"],
       ], "Zeitraum")}
       ${entry ? `<div class="logs-actions">
-        <button class="btn primary" data-act="sleep-new">Nacht erfassen</button>
-        <button class="btn" data-act="nap-new">Nap erfassen</button>
-        <button class="btn" data-act="nap-goto">Powernap starten</button>
+        <button class="btn primary" data-act="sleep-new">${ROW_ICONS.moon} Nacht erfassen</button>
+        <button class="btn" data-act="nap-new">${ROW_ICONS.bed} Nap erfassen</button>
+        <button class="btn" data-act="nap-goto">${ROW_ICONS.alarm} Powernap starten</button>
       </div>` : ""}
       ${open ? `<p class="muted small">${open} ${open === 1 ? "Änderung" : "Änderungen"} bei Schlaf/Regeneration noch nicht am PC · <button class="linkbtn" data-go="send">An den PC senden</button></p>` : ""}
     </section>`;
@@ -239,17 +240,13 @@ export function viewSleep() {
   const vizCards = sleepVizCards(wearableOf(S.catalog), { from, to: t, logs, goalMin: goal?.sleepMin ?? null, pick: S.sleepHypno ?? null, pickPhase: S.sleepPhase ?? null });
   // Prime (1.219.0, wie PC 1.0.285): Kurzfassung „Letzte Nacht und 7 Tage“ ganz oben
   // seit 1.323.0 auch immer unter Erfassen (heutiger Stand, wie PC 1.0.385)
-  const cards = [...(isPrime() || entry ? [{ id: "prime-summary", node: primeSleepCard(logs, t, goal?.sleepMin ?? null) }] : []), ...vizCards];
-  // Hinweis ohne Einträge unter den Karten (1.359.2): der heutige Stand steht oben
-  let emptyHint = "";
-  if (!logs.length && entry) {
-    emptyHint = card("Keine Einträge in diesem Zeitraum", "", `<p class="muted">Erfasse eine Nacht mit „Nacht erfassen“. Als Datum gilt der Tag des Aufwachens.</p>`, "sleep");
-  } else {
+  const cards = [...(isPrime() || entry ? [{ id: "prime-summary", node: nightsCard(db, t, goal?.sleepMin ?? null) }] : []), ...vizCards];
+  if (logs.length || !entry) {
     cards.push({ id: "duration", node: card(
       "Schlafdauer je Nacht",
       `Mittel: ${avg !== null ? dur(avg) : "–"}${goal?.sleepMin != null ? ` · Ziel: ${dur(goal.sleepMin)}` : ""}`,
       `${barTrendSvg(chart, { color: COLOR.sleep, format: dur, height: 200, label: "Schlafdauer je Nacht im gewählten Zeitraum", ticks: [0, 240, 480, 720], tickFormat: (v) => `${v / 60} h` })}
-      ${note(`Schlafdauer = Zeit im Bett minus Einschlafdauer und Wachzeit (soweit angegeben), plus Nickerchen desselben Tages.${hasNaps ? " Tage mit Nickerchen sind in der Liste aufgeschlüsselt." : ""}`)}`,
+      ${note(`Schlafdauer = Zeit im Bett minus Einschlafdauer und Wachzeit (soweit angegeben), plus Nickerchen desselben Tages.${hasNaps ? " Unter Erfassen steht jeder Tag mit Nacht und Nickerchen einzeln." : ""}`)}`,
       "sleep",
     ) });
     cards.push({ id: "phases", node: phasesCard(logs) });
@@ -276,29 +273,93 @@ export function viewSleep() {
   // Verbindungen: Schlaf-Hebel am Vorabend und Alkohol (1.185.0, wie PC 1.0.254; auch in Insights)
   if (logs.length) cards.push({ id: "connections-sleep", node: connectionsCard((id, title, meta, body, o = {}) => card(title, meta, body, o.area ?? ""), "sleep", connData(db, t), t) });
   if (logs.length) cards.push({ id: "influence-matrix", node: influenceCard((id, title, meta, body, o = {}) => card(title, meta, body, o.area ?? ""), connData(db, t), t) });
-  if (logs.length || naps.length) cards.push({ id: "entries", node: entriesCard(logs, naps, napMin) });
-  out += arranged(db, "ui.sleep_layout", cards, "sleep") + emptyHint;
+  out += arranged(db, "ui.sleep_layout", cards, "sleep");
   return `${out}</main>`;
 }
 
-/** Sleep in Prime: letzte Nacht und Schnitt der letzten 7 Tage – nur Werte (wie PrimeSleepCard.tsx am PC). */
-function primeSleepCard(logs, t, goalMin) {
-  const s = D.primeView.primeSleep(logs, t);
-  const last = s.last;
-  const fig = (label, value, meta) =>
-    `<div class="prime-figure"><span class="prime-figure__label">${esc(label)}</span><span class="prime-figure__value">${esc(value)}</span><span class="prime-figure__meta">${esc(meta)}</span></div>`;
-  const weekMeta = `${s.week.nights} ${s.week.nights === 1 ? "Nacht" : "Nächte"}${s.week.avgQuality !== null ? ` · Qualität ${D.formatNumber(s.week.avgQuality, 1)} / 10` : ""}${goalMin !== null ? ` · Ziel ${dur(goalMin)}` : ""}`;
+/**
+ * Sleep → Erfassen (1.379.0, Variante C wie SleepNightsCard.tsx am PC): eine Nacht groß, darunter sieben Tage
+ * als Balken. Jeder Tag ist da; Tippen zeigt ihn oben, leere Tage lassen sich dort nachtragen.
+ */
+function nightsCard(db, t, goalMin) {
+  const S = X.S;
+  const W = D.sleepWeek;
+  const back = S.sleepBack ?? 0;
+  const to = shift(t, -7 * back);
+  const { logs, naps } = sleepData(db, shift(to, -6), to);
+  const week = W.sleepWeek(logs, naps, to, goalMin);
+  const shown = W.shownNight(week, S.sleepPick ?? null);
+  const title = back === 0 ? "Die letzten 7 Tage" : `${D.formatDate(week.from).slice(0, 6)}–${D.formatDate(week.to)}`;
+  const avg =
+    week.avgMin === null
+      ? "Keine Nacht erfasst"
+      : [`Ø ${dur(week.avgMin)}`, week.avgQuality !== null ? `Qualität ${F(week.avgQuality, 1)} / 10` : "", `${week.nights} ${week.nights === 1 ? "Nacht" : "Nächte"}`]
+          .filter(Boolean)
+          .map((x) => `<span class="nowrap">${esc(x)}</span>`)
+          .join(" · ");
+  const bars = week.days
+    .map((d) => {
+      const active = d.date === shown?.date;
+      const label = d.totalMin === null ? `${D.formatDate(d.date)}: kein Eintrag` : `${D.formatDate(d.date)}: ${dur(d.totalMin)}`;
+      const nightMin = d.log?.sleepMin ?? 0;
+      const seg = (key, grow) => `<i class="night-seg--${key}" style="flex-grow:${grow}"></i>`;
+      const fill =
+        d.totalMin === null
+          ? `<span class="night-bar__empty" aria-hidden="true">＋</span>`
+          : `<span class="night-bar__value">${W.clockDuration(d.totalMin)}</span><span class="night-bar__fill" style="height:${((d.totalMin / week.scaleMin) * 100).toFixed(1)}%">${
+              d.napMin > 0 ? seg("nap", d.napMin) : ""
+            }${d.shares ? d.shares.phases.map((p) => seg(p.key, ((nightMin * p.percent) / 100).toFixed(1))).join("") : nightMin > 0 ? seg("plain", nightMin) : ""}</span>`;
+      return `<button class="night-bar${active ? " is-active" : ""}" data-act="night-pick" data-arg="${d.date}" aria-pressed="${active}" aria-label="${esc(label)}"><span class="night-bar__plot">${fill}</span><span class="night-bar__foot"><b>${d.weekday}</b><small>${d.day}</small></span></button>`;
+    })
+    .join("");
+  const key = (cls, text) => `<li><i class="${cls}"></i> ${esc(text)}</li>`;
   return card(
     "Letzte Nacht und 7 Tage",
     "",
-    `<div class="prime-figures">${fig(
-      "Letzte Nacht",
-      last ? dur(last.sleepMin) : "–",
-      last ? `${D.formatDate(last.date)} · ${last.bedTime}–${last.wakeTime}${last.quality !== null ? ` · Qualität ${last.quality} / 10` : ""}` : "noch keine Nacht erfasst",
-    )}${fig("Schnitt 7 Tage", s.week.avgMin !== null ? dur(Math.round(s.week.avgMin)) : "–", weekMeta)}</div>
-    ${note("Schlafdauer der Nacht (Zeit im Bett ohne Einschlafdauer und Wachzeit), ohne Nickerchen. Alle Auswertungen zeigt die Ansicht „Charged“.")}`,
+    `${shown ? nightHtml(shown, t, goalMin) : ""}
+    <div class="nights__head"><h4>${esc(title)}</h4><span class="nights__nav"><button class="btn" data-act="night-week" data-arg="1" aria-label="7 Tage zurück">‹</button><button class="btn" data-act="night-week" data-arg="-1" aria-label="7 Tage weiter" ${back === 0 ? "disabled" : ""}>›</button></span></div>
+    <p class="muted small nights__avg">${avg}</p>
+    <div class="nights__chart">${goalMin !== null ? `<span class="nights__goal-area" aria-hidden="true"><span class="nights__goal" style="bottom:${((goalMin / week.scaleMin) * 100).toFixed(1)}%"></span></span>` : ""}${bars}</div>
+    <ul class="nights__legend">${D.sleep.SLEEP_PHASES.map((p) => key(`night-seg--${p.key}`, p.label)).join("")}${week.days.some((d) => d.napMin > 0) ? key("night-seg--nap", "Nickerchen") : ""}${goalMin !== null ? key("nights__goal-key", `Ziel ${dur(goalMin)}`) : ""}</ul>`,
     "sleep",
   );
+}
+
+/** Die gewählte Nacht mit allen Werten; „Nacht bearbeiten“ bzw. „Nacht nachtragen“ */
+function nightHtml(day, t, goalMin) {
+  const l = day.log;
+  const st = l ? isLocal("sleep", l.id) : "";
+  const fact = (label, value) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
+  const diff = l ? D.sleepWeek.goalDiffText(day.totalMin, goalMin) : "";
+  const phases = day.shares
+    ? `<div class="night__bar" aria-hidden="true">${day.shares.phases.map((p) => `<i class="night-seg--${p.key}" style="flex-grow:${p.percent}"></i>`).join("")}</div>
+      <ul class="night__phases">${day.shares.phases
+        .map((p) => `<li><i class="night-seg--${p.key}"></i><span>${esc(D.sleep.SLEEP_PHASES.find((x) => x.key === p.key)?.label ?? p.key)} <span class="nowrap">${Math.round(p.percent)} %</span><small>${dur(p.minutes)}</small></span></li>`)
+        .join("")}</ul>`
+    : "";
+  const naps = day.naps
+    .map((n) => {
+      const extra = [n.feel ? `Gefühl ${n.feel}/5` : "", D.napAdvice.napHrvText(n), n.notes, isLocal("naps", n.id)].filter(Boolean).join(" · ");
+      return `<button class="night__nap" data-act="nap-edit" data-arg="${esc(n.id)}">${ROW_ICONS.bed}<span>Nickerchen ${esc(n.startTime)}–${esc(n.endTime)} · <span class="nowrap">${dur(n.durationMin)}</span>${extra ? `<small>${esc(extra)}</small>` : ""}</span><span aria-hidden="true">›</span></button>`;
+    })
+    .join("");
+  return `<div class="night"><div class="night__head"><span>${day.date === t ? "Letzte Nacht" : "Nacht bis"} · ${day.weekday} ${day.day}</span>${
+    l && l.quality !== null ? `<span class="night__quality${l.quality >= 9 ? " is-good" : ""}">Qualität ${l.quality} / 10</span>` : ""
+  }</div>
+    <p class="night__total">${day.totalMin === null ? "–" : dur(day.totalMin)}</p>
+    <p class="night__sub">${l ? [`${l.bedTime}–${l.wakeTime} Uhr`, diff].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(" · ") : "Für diese Nacht ist nichts eingetragen."}</p>
+    ${phases}
+    ${
+      l
+        ? `<dl class="night__facts">${fact("Im Bett", dur(l.timeInBedMin))}${fact("Effizienz", l.efficiencyPct !== null ? `${l.efficiencyPct} %` : "–")}${fact("Wachphasen", l.awakenings !== null ? String(l.awakenings) : "–")}${fact("über 90 s", l.awakeningsLong != null ? String(l.awakeningsLong) : "–")}</dl>`
+        : ""
+    }
+    ${naps}${l?.notes ? `<p class="night__note">${esc(l.notes)}</p>` : ""}${st ? `<p class="night__note">${esc(st)}</p>` : ""}
+    ${
+      l
+        ? `<button class="btn night__edit" data-act="sleep-edit" data-arg="${esc(l.id)}">✎ Nacht bearbeiten</button>`
+        : `<button class="btn night__edit" data-act="night-add" data-arg="${day.date}">＋ Nacht nachtragen</button>`
+    }</div>`;
 }
 
 function phasesCard(logs) {
@@ -373,50 +434,6 @@ function napNightsCard(logs, naps) {
     ${measured.length ? `<p class="small"><strong>Powernap mit Brustgurt (${measured.length}×):</strong> Ø RMSSD ${F(avg(measured.map((n) => n.rmssdBefore)))} → ${F(avg(measured.map((n) => n.rmssdAfter)))} ms</p>` : ""}
     ${note("Vergleicht die Nächte nach einem Tag ohne Nickerchen, mit frühem Nap (Ende mindestens 7 h vor dem Zubettgehen) und mit spätem Nap. Ab etwa drei Nächten je Gruppe aussagekräftig – Beobachtung, keine Ursache.")}`,
     "sleep",
-  );
-}
-
-function entriesCard(logs, naps, napMin) {
-  const rows = D.sleep.sleepEntryRows(logs, naps);
-  return card(
-    "Einträge",
-    "",
-    `<div class="list logs-list">${rows
-      .map((row) => {
-        if (row.kind === "nap") {
-          const n = row.nap;
-          const st = isLocal("naps", n.id);
-          return `<button class="item nap-item" data-act="nap-edit" data-arg="${esc(n.id)}"><span class="main">
-            <b>${row.alone ? `${esc(D.formatDate(n.date))} · ` : ""}Nickerchen</b>
-            <span class="muted small">${esc(n.startTime)}–${esc(n.endTime)} Uhr · ${dur(n.durationMin)}${n.notes ? ` · ${esc(n.notes)}` : ""}</span>${
-              n.feel || D.napAdvice.napHrvText(n)
-                ? `<span class="muted small">${esc([n.feel ? `Gefühl ${n.feel}/5` : null, D.napAdvice.napHrvText(n)].filter(Boolean).join(" · "))}</span>`
-                : ""
-            }</span>
-            ${st ? `<span class="tag">${st}</span>` : `<span class="chev" aria-hidden="true">›</span>`}</button>`;
-        }
-        const l = row.log;
-        const nap = napMin.get(l.date);
-        const sh = D.sleep.phaseShares(l);
-        const st = isLocal("sleep", l.id);
-        return `<button class="item" data-act="sleep-edit" data-arg="${esc(l.id)}"><span class="main">
-          <b>${esc(D.formatDate(l.date))} · ${dur(D.sleep.sleepWithNaps(l, napMin))}</b>
-          <span class="muted small"><span class="nowrap">${esc(l.bedTime)}–${esc(l.wakeTime)} Uhr</span> · im Bett <span class="nowrap">${dur(l.timeInBedMin)}</span>${nap !== undefined ? ` · Nacht <span class="nowrap">${dur(l.sleepMin)}</span> + Nickerchen <span class="nowrap">${dur(nap)}</span>` : ""}</span>
-          <span class="muted small">${[
-            l.efficiencyPct !== null ? `Efficiency ${l.efficiencyPct} %` : "",
-            l.awakenings !== null ? `${l.awakenings} Wachphasen${l.awakeningsLong !== null ? ` (${l.awakeningsLong} über 90 s)` : ""}` : l.awakeningsLong !== null ? `${l.awakeningsLong} Wachphasen über 90 s` : "",
-            l.quality !== null ? `Qualität ${l.quality} / 10` : "",
-            l.method ?? "",
-          ]
-            .filter(Boolean)
-            .map((x) => `<span class="nowrap">${esc(x)}</span>`)
-            .join(" · ")}</span>
-          ${sh ? phaseBar(sh, D.formatDate(l.date)) : ""}
-          ${l.notes ? `<span class="muted small">${esc(l.notes)}</span>` : ""}</span>
-          ${st ? `<span class="tag">${st}</span>` : `<span class="chev" aria-hidden="true">›</span>`}</button>`;
-      })
-      .join("")}</div>
-    ${note("Nickerchen stehen unter der Nacht desselben Tages und werden zur Schlafdauer des Tages addiert (Diagramm, Liste und Trend). Tippen zum Bearbeiten.")}`,
   );
 }
 
@@ -761,9 +778,9 @@ export function viewRecovery() {
         [365, "1 Jahr"],
       ], "Zeitraum")}
       ${entry ? `<div class="logs-actions">
-        <button class="btn primary" data-act="rec-today">${todayLog ? "Heute bearbeiten" : "Heute einschätzen"}</button>
-        ${todayLog ? `<button class="btn" data-act="rec-other">Anderen Tag erfassen</button>` : ""}
-        <button class="btn" data-act="vitals-new">ANS-Werte erfassen</button>
+        <button class="btn primary" data-act="rec-today">${ROW_ICONS.battery} ${todayLog ? "Heute bearbeiten" : "Heute einschätzen"}</button>
+        <button class="btn" data-act="rs-goto">${ROW_ICONS.flame} Anwendung erfassen</button>
+        <button class="btn" data-act="vitals-new">${ROW_ICONS.heart} ANS-Werte erfassen</button>
       </div>` : ""}
       ${open ? `<p class="muted small">${open} ${open === 1 ? "Änderung" : "Änderungen"} noch nicht am PC · <button class="linkbtn" data-go="send">An den PC senden</button></p>` : ""}
     </section>${sorenessAdviceCard(db, t)}`;
@@ -776,10 +793,7 @@ export function viewRecovery() {
   // Belastung gegen Erholung über 8 Wochen (1.216.0, wie PC 1.0.282)
   cards.push({ id: "rc-load", node: loadRecoveryCard(card, db, t) });
   cards.push(...rc.slice(at + 1));
-  let emptyHint = "";
-  if (!logs.length) {
-    if (entry) emptyHint = card("Keine Einschätzungen in diesem Zeitraum", "", `<p class="muted card__note">Schätze täglich ein, wie erholt, müde, verkatert oder gestresst du dich fühlst. Es wird nichts berechnet oder bewertet.</p>`, "recovery");
-  } else {
+  if (logs.length) {
     cards.push({ id: "selfrating", node: card(
       "Selbsteinschätzung",
       "",
@@ -791,11 +805,11 @@ export function viewRecovery() {
     cards.push({ id: "compare", node: comparisonCard(data, scale, days) });
   }
   cards.push({ id: "vitals", node: vitalsCard(data) });
-  if (logs.length) cards.push({ id: "list", node: recoveryListCard(logs, data) });
+  cards.push({ id: "list", node: recoveryListCard(db, t) });
   // Anwendungen (Sauna, Kälte …) seit 1.323.0 als Karten im selben Raster (vorher eigener Block, über
   // dessen Grenze sich keine Karte verschieben ließ; wie PC 1.0.385)
   cards.push(...recSessionCards());
-  out += arranged(db, "ui.recovery_layout", cards, "recovery") + emptyHint;
+  out += arranged(db, "ui.recovery_layout", cards, "recovery");
   return `${out}</main>`;
 }
 
@@ -863,24 +877,32 @@ function vitalsCard(data) {
   return card(D.ANS_TITLE, "manuell erfasste Messwerte", `${body}${note("Einzelne Messwerte schwanken stark und werden nicht bewertet. Die App stellt keine Diagnosen und gibt keine medizinischen Empfehlungen.")}`, "recovery");
 }
 
-function recoveryListCard(logs, data) {
+/** Tage, die zuerst in der Liste stehen */
+const REC_LIST_DAYS = 10;
+
+/** Jeder Tag steht von selbst in der Liste (1.379.0, wie PC 1.0.473); leere Tage tragen nach. */
+function recoveryListCard(db, t) {
+  const from = shift(t, -((X.S.recListDays ?? REC_LIST_DAYS) - 1));
+  const data = O.insightsFor(db, from, t);
   const vital = (date, id) => data.measurements.find((m) => m.date === date && m.metricId === id);
+  const parts = (xs) => xs.filter(Boolean).map((x) => `<span class="nowrap">${esc(x)}</span>`).join(" · ");
   return card(
     "Einschätzungen",
     "",
-    tenRows(logs
-      .map((l) => {
-        const hr = vital(l.date, VITALS[0].id);
-        const hrv = vital(l.date, VITALS[1].id);
-        const ans = vital(l.date, ANS_STATUS);
-        const st = isLocal("recovery", l.id);
-        return `<button class="item" data-act="rec-edit" data-arg="${esc(l.id)}"><span class="main"><b>${esc(D.formatDate(l.date))}</b>
-          <span class="muted small">${D.recovery.RECOVERY_SCALES.map((x) => `${x.label} ${esc(D.recovery.formatScale(x.key, l[x.key]))}`).join(" · ")}</span>
-          ${hr || hrv || ans ? `<span class="muted small">${[hr ? `Ruhepuls ${F(hr.value)} bpm${BD.isEstimate(hr.method) ? " (Ersatzwert)" : ""}` : "", hrv ? `HRV ${F(hrv.value, 1)} ms${BD.isEstimate(hrv.method) ? " (Ersatzwert)" : ""}` : "", ans ? `ANS ${signed(ans.value)}` : ""].filter(Boolean).join(" · ")}</span>` : ""}
-          ${l.notes ? `<span class="muted small">${esc(l.notes)}</span>` : ""}</span>
-          <span class="tag">${st || "Bearbeiten"}</span></button>`;
+    `<div class="list logs-list">${D.everyDay
+      .everyDay(data.recovery, from, t)
+      .map(({ date, entry: l }) => {
+        const hr = vital(date, VITALS[0].id);
+        const hrv = vital(date, VITALS[1].id);
+        const ans = vital(date, ANS_STATUS);
+        const st = l ? isLocal("recovery", l.id) : "";
+        const measured = parts([hr && `Ruhepuls ${F(hr.value)} bpm${BD.isEstimate(hr.method) ? " (Ersatzwert)" : ""}`, hrv && `HRV ${F(hrv.value, 1)} ms${BD.isEstimate(hrv.method) ? " (Ersatzwert)" : ""}`, ans && `ANS ${signed(ans.value)}`]);
+        return `<button class="item${l ? "" : " rec-open"}" data-act="rec-day" data-arg="${date}"><span class="main"><span class="rec-day__head"><b>${esc(D.workoutDayGroups.dayGroupLabel(date, t))}</b><span class="tag">${st || (l ? "Bearbeiten" : "Eintragen")}</span></span>
+          ${l ? `<span class="muted small">${parts(D.recovery.RECOVERY_SCALES.map((x) => `${x.label} ${D.recovery.formatScale(x.key, l[x.key])}`))}</span>` : ""}
+          ${measured ? `<span class="muted small">${measured}</span>` : ""}
+          ${l?.notes ? `<span class="muted small">${esc(l.notes)}</span>` : ""}</span></button>`;
       })
-      .join(""), logs.length),
+      .join("")}</div><button class="btn sm block" data-act="rec-more">Weitere 30 Tage anzeigen</button>`,
     "",
     "status-recovery", // oranger Punkt, solange heute noch nicht eingeschätzt (1.167.0)
   );
@@ -891,6 +913,13 @@ function recoveryListCard(logs, data) {
 function openEdit(kind, draft, back) {
   X.S.logEdit = { kind, draft, errors: {}, back };
   X.go("log-edit");
+}
+
+/** Leeres Formular einer Nacht; Methode wie bei der letzten erfassten Nacht */
+function openNight(date) {
+  const last = [...buildDb().sleep].sort((a, b) => b.date.localeCompare(a.date)).find((s) => s.method);
+  const empty = ["bedTime", "wakeTime", "sleepLatencyMin", "awakeMin", "awakenings", "awakeningsLong", "quality", "notes", "efficiencyPct", "lightMin", "deepMin", "remMin"];
+  openEdit("sleep", { id: null, date, ...Object.fromEntries(empty.map((k) => [k, ""])), method: last?.method ?? "" }, "sleep");
 }
 
 function rowOf(kind, id) {
@@ -921,33 +950,20 @@ export const logsActions = {
     X.rerender();
   },
   "sleep-new": () => {
-    const db = buildDb();
     const t = today();
-    const hasToday = db.sleep.some((s) => s.date === t);
-    const last = [...db.sleep].sort((a, b) => b.date.localeCompare(a.date)).find((s) => s.method);
-    openEdit(
-      "sleep",
-      {
-        id: null,
-        date: hasToday ? shift(t, -1) : t,
-        bedTime: "",
-        wakeTime: "",
-        sleepLatencyMin: "",
-        awakeMin: "",
-        awakenings: "",
-        awakeningsLong: "",
-        quality: "",
-        notes: "",
-        efficiencyPct: "",
-        lightMin: "",
-        deepMin: "",
-        remMin: "",
-        // vorbelegt mit der Methode der letzten erfassten Nacht
-        method: last?.method ?? "",
-      },
-      "sleep",
-    );
+    openNight(buildDb().sleep.some((s) => s.date === t) ? shift(t, -1) : t);
   },
+  // Karte „Letzte Nacht und 7 Tage“ (1.379.0): Tag wählen, Woche blättern, leeren Tag nachtragen
+  "night-pick": (el) => {
+    X.S.sleepPick = el.dataset.arg;
+    X.rerender();
+  },
+  "night-week": (el) => {
+    X.S.sleepBack = Math.max(0, (X.S.sleepBack ?? 0) + Number(el.dataset.arg));
+    X.S.sleepPick = null;
+    X.rerender();
+  },
+  "night-add": (el) => openNight(el.dataset.arg),
   "sleep-edit": (el) => {
     const r = rowOf("sleep", el.dataset.arg);
     if (r) openEdit("sleep", sleepDraft(r), "sleep");
@@ -964,7 +980,15 @@ export const logsActions = {
     const r = buildDb().recovery.find((x) => x.date === t);
     openEdit("recovery", recDraft(r, t), "recovery");
   },
-  "rec-other": () => openEdit("recovery", recDraft(null, shift(today(), -1)), "recovery"),
+  // Jeder Tag der Liste (1.379.0, wie PC 1.0.473): vorhandene Einschätzung bearbeiten, sonst eintragen
+  "rec-day": (el) => {
+    const date = el.dataset.arg;
+    openEdit("recovery", recDraft(buildDb().recovery.find((x) => x.date === date) ?? null, date), "recovery");
+  },
+  "rec-more": () => {
+    X.S.recListDays = (X.S.recListDays ?? REC_LIST_DAYS) + 30;
+    X.rerender();
+  },
   "rec-edit": (el) => {
     const r = rowOf("recovery", el.dataset.arg);
     if (r) openEdit("recovery", recDraft(r, r.date), "recovery");

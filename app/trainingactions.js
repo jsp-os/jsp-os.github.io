@@ -9,7 +9,7 @@ import { lastWorkoutCoach, statsActions, statsChange } from "./trainingstats.js"
 import { dbActions, dbChange, dbInput } from "./trainingdb.js";
 import { offShift, openMove, planCalActions } from "./plancalendar.js";
 import { mobilityProgramActions } from "./mobprograms.js";
-import { adoptWorkout, applyDay, failed, fmtDate, groupOfTab, neatActDrafts, neatActListed, neatDraftNow, persistTrain, setNotice, sittingOf, TRAINING_GROUPS, updateNeatLive, X } from "./training.js";
+import { adoptWorkout, applyDay, failed, FIRST_WEEKS, fmtDate, groupOfTab, MORE_WEEKS, neatActDrafts, neatActListed, neatDraftNow, persistTrain, setNotice, sittingOf, TRAINING_GROUPS, updateNeatLive, X } from "./training.js";
 import * as BD from "./bodydata.js";
 import { addPlanExercise, isCardioCheck, planPickerResults, syncPlanInputs } from "./trainingplans.js";
 import { autosaveNow } from "./autosave.js";
@@ -154,9 +154,9 @@ export const trainingActions = {
   "train-open": (el) => X.openWorkout(el.dataset.arg),
   // „Verschieben“ über den Einheiten des Tages (1.358.0, wie PC 1.0.421)
   "train-move": () => openMove(today()),
-  // Ältere Tage der Liste (1.358.0): erst heute und gestern, dann je 7 Tage mehr
-  "train-more-days": () => {
-    X.S.trainDays = (X.S.trainDays ?? 2) + 7;
+  // Ältere Wochen der Liste (1.379.0, vorher Tage)
+  "train-more-weeks": () => {
+    X.S.trainWeeks = (X.S.trainWeeks ?? FIRST_WEEKS) + MORE_WEEKS;
     X.rerender();
   },
   // Herzfrequenz der Einheit ein-/ausklappen (1.44.0)

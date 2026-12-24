@@ -4780,3 +4780,10 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 
 - Herstellerpakete dürfen bis zu 60.000 Einträge und 64 MB haben (`vendor.js`, vorher 20.000 / 20 MB): das Eat and Drink Expansion Pack hat mit BILLA (komplett), MPREIS und dennree 24.184 Lebensmittel.
 - Die Paketliste (`pakete/index.json`) zeigt BILLA, MPREIS und dennree zusätzlich einzeln.
+
+## 1.379.0 (24.12.2026, PC 1.0.473): Training, Sleep und Recovery – jeder Tag ist da
+
+- Training → Erfassen → Einheiten: „Nächstes Training“ steht ganz oben, Verschieben/Restday/Krankheit darunter. Die abgeschlossenen Trainings stehen als Wochen (`D.workoutWeeks`), je Tag eine Zeile, jede Einheit ein farbiger Block (Kraft, Cardio, Mobilität). Leere Tage haben „Eintragen“.
+- Sleep → Erfassen: „Letzte Nacht und 7 Tage“ zeigt eine Nacht groß und sieben Tage als Balken (`D.sleepWeek`); Tippen wählt den Tag, leere Tage lassen sich nachtragen, die Pfeile blättern wochenweise. Die Karte „Einträge“ entfällt.
+- Recovery → Erfassen: Knopf „Anwendung erfassen“ springt zum Formular; „Anderen Tag erfassen“ entfällt, weil jeder Tag in „Einschätzungen“ steht (`D.everyDay`).
+- Knöpfe der drei Seiten mit Symbolen.

@@ -330,6 +330,12 @@ export const recSessionActions = {
     X.S.rsErrors = {};
     X.rerender();
   },
+  // Knopf „Anwendung erfassen“ oben (1.379.0, wie PC 1.0.473): springt zum Formular
+  "rs-goto": () => {
+    const form = document.querySelector(".rs-form");
+    form?.scrollIntoView({ block: "start", behavior: "smooth" });
+    form?.querySelector("#rs-kind")?.focus({ preventScroll: true });
+  },
   "rs-edit": (el) => {
     const s = sessionsOf(buildDb()).find((x) => x.id === el.dataset.arg);
     if (!s) return;

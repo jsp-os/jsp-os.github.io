@@ -676,15 +676,17 @@ button.water-glass:active { background: var(--c-sunken); border-color: var(--lin
 /* ------------------------------------------------------------ Sleep und Recovery (1.7.0) */
 .logs-toolbar { gap: 10px; }
 .logs-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
-.logs-actions .btn { min-height: 48px; }
+.logs-actions .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-left: 8px; padding-right: 8px; }
+.logs-actions .btn .srow-ic { flex: none; width: 18px; height: 18px; }
+.logs-actions .btn.primary { grid-column: 1 / -1; }
+.logs-actions .btn:not(.primary) { flex-direction: column; gap: 3px; min-height: 56px; padding: 7px 3px; font-size: .81rem; line-height: 1.2; }
+.logs-actions .btn.primary .srow-ic, .tw-block .srow-ic, .night .srow-ic { color: inherit; stroke: currentColor; }
 .logs-select { display: grid; gap: 4px; }
 .logs-select span { font-size: .84rem; color: var(--muted); }
 .logs-sub { margin: 6px 0 0; font-size: .9rem; font-weight: 650; }
 .logs-list { display: grid; gap: 8px; }
 .logs-list .item { align-items: flex-start; }
 .logs-list .item .main { gap: 3px; }
-.logs-list .nap-item { margin-left: 18px; width: calc(100% - 18px); background: var(--surface-2); }
-.logs-list .phase-bar { margin: 4px 0 0; height: 10px; }
 .logs-form { gap: 14px; }
 .logs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .logs-grid .field, .logs-form .field { min-width: 0; }
@@ -3328,10 +3330,11 @@ html[data-theme="dark"] .start-card__row select option { color: var(--fg); }
 .start-chip { padding: 3px 10px; border-radius: 999px; background: #fde3c2; color: #6b3a06; font-size: .78rem; font-weight: 700; }
 .start-chip--ready { background: #d6f0e2; color: #17553a; }
 /* 1.358.0 (wie PC 1.0.421): Verschieben · Restday · Krankheit über den Einheiten des Tages */
-.day-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+.day-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 10px; }
 .day-actions__label { grid-column: 1 / -1; font-size: .8rem; font-weight: 700; color: var(--muted); }
 .day-actions__btn { min-height: 52px; min-width: 0; padding: 6px 2px; font-weight: 700; font-size: .8rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.15; white-space: nowrap; }
 .day-actions__ic { font-size: 1rem; line-height: 1; }
+.day-actions__ic .srow-ic { display: block; width: 18px; height: 18px; }
 .day-actions__btn.is-on { border-color: var(--orange); color: var(--orange); }
 .day-units { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
 .day-unit { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 4px 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
@@ -3341,28 +3344,12 @@ html[data-theme="dark"] .start-card__row select option { color: var(--fg); }
 .day-unit__title b, .day-unit__title small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .day-unit__title small, .day-unit__done { color: var(--muted); font-size: .8rem; }
 .day-unit__actions, .day-unit__done { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
-.train-days__more { display: flex; justify-content: center; padding: 10px 0; }
 .move-dialog__units { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
 .move-dialog__unit { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
 .move-dialog__unit span { display: grid; min-width: 0; }
 .move-dialog__unit small { color: var(--muted); font-size: .8rem; }
 .move-dialog__unit.is-done { opacity: .6; }
 .move-dialog__chain { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
-/* 1.285.0: Bildlauf läuft am Listenanfang/-ende auf die Seite weiter (kein „contain“) und die Liste ist höchstens
-   70 % des Bildschirms hoch – so ist der Kopf „Trainingseinheiten“ durch Hochscrollen immer erreichbar. */
-.train-days.is-limited { overflow-y: auto; overscroll-behavior-y: auto; max-height: min(70vh, 70svh) !important; border-bottom: 1px solid var(--line); }
-.train-day + .train-day { margin-top: 12px; }
-.train-day__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 10px 0 4px; }
-.train-day__head h4 { margin: 0; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.train-day__head span { font-size: .74rem; color: var(--muted); }
-.train-days .train-list { display: grid; gap: 6px; margin: 0; }
-.train-days .train-row { align-items: center; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.train-days .train-row--day { padding: 8px 10px; background: var(--surface-2); }
-.train-row__open { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 1rem; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; min-height: 56px; padding: 8px 10px; border: 0; background: transparent; color: var(--fg); text-align: left; font: inherit; }
-.train-row__time { font-weight: 800; font-variant-numeric: tabular-nums; }
-.train-row__line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-.train-row__go { color: var(--muted); font-size: 1.2rem; }
-.train-row__hf { margin-right: 6px; }
 /* 1.185.0: Training → Einheiten mit einem Hauptknopf „Heute: … starten“ (wie PC 1.0.254) */
 .start-hero { display: grid; gap: 8px; margin: 6px 0 4px; }
 .start-hero__main { min-height: 56px; font-size: 1.05rem; white-space: normal; text-align: center; }
@@ -6384,3 +6371,96 @@ body.has-nd-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 160px); }
 .todo-shift__dots { display: block; height: 8px; font-size: 10px; line-height: 8px; color: var(--blue); overflow: hidden; }
 .todo-item.is-picked { background: var(--surface-2); }
 .todo-undo { margin: 4px 0 8px; }
+
+/* 1.379.0 (wie PC 1.0.473): abgeschlossene Trainings als Wochen – je Tag eine Zeile, Blöcke in der Farbe der Art */
+.tw { display: grid; gap: 18px; margin-top: 14px; }
+.tw-week__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; margin-bottom: 8px; }
+.tw-week__head h4 { margin: 0; font-size: .95rem; font-weight: 700; }
+.tw-week__head > span { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tw-days { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tw-day { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr); gap: 8px; align-items: stretch; padding: 6px; border-radius: 12px; background: var(--surface-2); }
+.tw-day.is-today { box-shadow: inset 0 0 0 1.5px var(--orange); }
+.tw-day__date { display: grid; align-content: center; justify-items: center; line-height: 1.2; }
+.tw-day__date small { color: var(--muted); font-size: .74rem; font-variant-numeric: tabular-nums; }
+.tw-day__rows { display: grid; gap: 6px; min-width: 0; }
+.tw-block { --block: var(--kind-strength); display: flex; align-items: stretch; min-width: 0; border-radius: 9px; background: var(--block); color: var(--surface); }
+.tw-block--cardio { --block: var(--kind-cardio-ink); }
+.tw-block--mobility { --block: var(--kind-mobility); }
+.tw-block--rest { --block: var(--kind-rest-fill); color: var(--kind-rest); }
+.tw-block--sick { --block: var(--kind-sick-fill); color: var(--kind-sick); }
+.tw-block__open { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 8px 10px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: left; }
+.tw-block__open .srow-ic { flex: none; width: 18px; height: 18px; }
+.tw-block__main { display: grid; gap: 1px; flex: 1 1 auto; min-width: 0; }
+.tw-block__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tw-block__top b { min-width: 0; line-height: 1.25; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+.tw-block__time { flex: none; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.tw-block__values { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: .88rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tw-block__meta { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.tw-block small { font-size: .76rem; }
+.tw-block__side { flex: none; min-width: 44px; padding: 0 10px; border: 0; border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent); background: none; color: inherit; font: inherit; font-size: .78rem; font-weight: 650; }
+.tw-add { min-height: 44px; border: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent); border-radius: 9px; background: none; color: var(--muted); font: inherit; font-size: .86rem; font-weight: 600; }
+.tw-legend, .nights__legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font-size: .78rem; color: var(--muted); }
+.tw-legend i, .nights__legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.tw-legend i { background: var(--kind-strength); }
+.tw-legend i.tw-block--cardio { background: var(--kind-cardio-ink); }
+.tw-legend i.tw-block--mobility { background: var(--kind-mobility); }
+.tw-more { display: flex; justify-content: center; }
+
+/* 1.379.0 (wie PC 1.0.473): Sleep → Erfassen, eine Nacht groß und sieben Tage als Balken */
+.night-seg--light { background: #a39be3; }
+.night-seg--deep { background: var(--night-deep, #2e2580); }
+.night-seg--rem { background: #2f86b8; }
+.night-seg--nap { background: #1aa6c4; }
+.night-seg--plain { background: color-mix(in srgb, var(--muted) 45%, transparent); }
+html[data-theme="dark"] { --night-deep: #6f62d6; }
+.night { --night-deep: #6052c4; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; border-radius: var(--radius); background: var(--ci-recovery); color: #c3d2e4; font-size: .86rem; }
+html[data-theme="dark"] .night { background: var(--surface-2); border: 1px solid var(--line); }
+.night__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-weight: 600; }
+.night__quality { padding: 2px 10px; border-radius: 999px; background: #fde3c2; color: #6b3a06; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.night__quality.is-good { background: #d6f0e2; color: #17553a; }
+.night .night__total { margin: 0; font-family: var(--display); font-size: 2.6rem; font-weight: 700; line-height: 1; color: #fff; }
+.night__sub, .night__note { margin: 0; overflow-wrap: anywhere; }
+.night__sub > span { white-space: nowrap; }
+.night__bar { display: flex; height: 12px; overflow: hidden; border-radius: 999px; }
+.night__bar > i { flex: 1 1 0; }
+.night__phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; color: #fff; }
+.night__phases li { display: flex; gap: 6px; }
+.night__phases i { flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 3px; }
+.night__phases small, .night__nap small { display: block; color: #c3d2e4; }
+.night .night__facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px; margin: 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .18); }
+.night__facts dt { font-size: .74rem; font-weight: 400; color: #c3d2e4; }
+.night .night__facts dd { margin: 0; font-family: var(--display); font-size: 1.25rem; font-weight: 700; color: #fff; white-space: nowrap; text-align: left; }
+.night__nap { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 10px; background: rgba(255, 255, 255, .07); color: #fff; font: inherit; text-align: left; }
+.night__nap .srow-ic { flex: none; }
+.night__nap > span:nth-of-type(1) { flex: 1 1 auto; min-width: 0; }
+.night .night__edit { min-height: 44px; border-color: rgba(255, 255, 255, .45); background: none; color: #fff; }
+.nights__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.nights__head h4 { margin: 0; font-size: .95rem; font-weight: 700; }
+.nights__nav { display: flex; gap: 6px; }
+.nights__nav .btn { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.3rem; line-height: 1; }
+.nights__avg { margin: 0; }
+.nights__chart { --foot: 2.6rem; --top: 1.4rem; position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; height: 15rem; }
+.nights__goal-area { position: absolute; inset: var(--top) 0 var(--foot); pointer-events: none; }
+.nights__goal { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--orange); }
+.night-bar { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) var(--foot); grid-template-columns: minmax(0, 1fr); min-width: 0; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--fg); font: inherit; }
+.night-bar.is-active { background: color-mix(in srgb, var(--orange) 16%, transparent); }
+.night-bar.is-active .night-bar__value { background: color-mix(in srgb, var(--orange) 16%, var(--surface)); }
+.night-bar__plot { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 0; padding-top: var(--top); }
+.night-bar__fill { display: flex; flex-direction: column; gap: 1px; width: calc(100% - 8px); overflow: hidden; border-radius: 5px 5px 0 0; }
+.night-bar__fill > i { flex: 1 1 0; min-height: 0; }
+.night-bar__value { padding: 0 3px; border-radius: 4px; background: var(--surface); height: 1.2rem; margin-top: -1.2rem; font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.night-bar__empty { display: grid; place-items: center; width: calc(100% - 8px); height: 3.2rem; border: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent); border-bottom: 0; border-radius: 5px 5px 0 0; color: var(--muted); }
+.night-bar__foot { display: grid; align-content: center; line-height: 1.2; font-size: .84rem; border-top: 1px solid var(--line); }
+.night-bar__foot small { font-size: .68rem; color: var(--muted); }
+.nights__legend .nights__goal-key { width: 18px; height: 0; border-top: 2px dashed var(--orange); border-radius: 0; vertical-align: middle; }
+.rec-open b { color: var(--muted); font-weight: 600; }
+.rec-open { background: none; border-style: dashed; }
+.rec-day__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tw-block__open > span { min-width: 0; }
+@media (max-width: 360px) {
+  .night .night__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tw-block--rest small, .tw-block--sick small { display: none; }
+  .tw-block--rest b, .tw-block--sick b { white-space: nowrap; font-size: .84rem; }
+  .tw-block--rest .tw-block__side, .tw-block--sick .tw-block__side { padding: 0 7px; font-size: .74rem; }
+  .day-actions__btn { font-size: .72rem; }
+}

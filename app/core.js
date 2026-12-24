@@ -11,7 +11,7 @@ import { appDay } from "./appday.js";
 
 export const FORMAT_NAME = "performance-os-export";
 export const FORMAT_VERSION = 2;
-export const MOBILE_VERSION = "1.378.7";
+export const MOBILE_VERSION = "1.379.0";
 
 // ------------------------------------------------------------------ IDs und Zeit
 

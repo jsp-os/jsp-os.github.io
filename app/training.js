@@ -27,6 +27,7 @@ import { layoutEditing } from "./layoutedit.js";
 import { activeGymSelectHtml, viewGymsTab } from "./gymsui.js";
 import * as GD from "./gymsdata.js";
 import { icon } from "./nav.js";
+import { ROW_ICONS } from "./rowicons.js";
 import { plansTab } from "./trainingplans.js";
 import { moveDialogHtml, shiftState, workoutKind } from "./plancalendar.js";
 import { allSessions, bridgeFormHtml, sessionRowsHtml, sessionsOn } from "./recsessview.js";
@@ -75,22 +76,67 @@ export const groupOfTab = (tab) => TRAINING_GROUPS.find(([, , subs]) => subs.som
 
 export const KIND_LABELS = { rest: "Restday", sick: "Krankheit" };
 
-/** Ältere Tage nachladen, sobald das Listenende beim Scrollen in Sicht kommt (1.358.0, nur auf echtes Scrollen) */
-let moreDaysWatched = false;
-function watchMoreDays() {
-  if (moreDaysWatched || typeof document === "undefined") return;
-  moreDaysWatched = true;
+/** Wochen beim Öffnen und je Nachladen (wie am PC) */
+export const FIRST_WEEKS = 2;
+export const MORE_WEEKS = 2;
+
+/** Ältere Wochen nachladen, sobald das Listenende beim Scrollen in Sicht kommt (nur auf echtes Scrollen) */
+let moreWeeksWatched = false;
+function watchMoreWeeks() {
+  if (moreWeeksWatched || typeof document === "undefined") return;
+  moreWeeksWatched = true;
   document.addEventListener(
     "scroll",
     () => {
-      const el = document.querySelector("[data-more-days]");
+      const el = document.querySelector("[data-more-weeks]");
       if (!el || el.getBoundingClientRect().top > window.innerHeight + 120) return;
-      el.removeAttribute("data-more-days");
-      X.S.trainDays = (X.S.trainDays ?? 2) + 7;
+      el.removeAttribute("data-more-weeks");
+      X.S.trainWeeks = (X.S.trainWeeks ?? FIRST_WEEKS) + MORE_WEEKS;
       X.rerender();
     },
     { capture: true, passive: true },
   );
+}
+
+/** Eine Woche: am Handy je Tag eine Zeile, neuester Tag oben (sieben Spalten wären zu schmal). */
+function weekHtml(week, opts) {
+  const days = week.days.filter((d) => !d.isFuture || d.rows.length).reverse();
+  return `<section class="tw-week" aria-label="${esc(week.label)}"><div class="tw-week__head"><h4>${esc(week.label)}</h4>${
+    week.summary ? `<span>${week.summary.split(" · ").map((x) => `<span class="nowrap">${esc(x)}</span>`).join(" · ")}</span>` : ""
+  }</div>
+    <ol class="tw-days">${days
+      .map(
+        (d) => `<li class="tw-day${d.isToday ? " is-today" : ""}"><span class="tw-day__date"><b>${esc(d.weekday)}</b><small>${esc(d.day)}</small></span>
+      <div class="tw-day__rows">${
+        d.rows.length
+          ? d.rows.map((r) => (r.kind === "day" ? statusBlock(r.status) : workoutBlock(r.workout, opts))).join("")
+          : `<button class="tw-add" data-act="train-backfill-on" data-arg="${esc(d.date)}" aria-label="${esc(`Einheit am ${fmtDate(d.date)} eintragen`)}">＋ Eintragen</button>`
+      }</div></li>`,
+      )
+      .join("")}</ol></section>`;
+}
+
+function statusBlock(st) {
+  const why = st.kind === "sick" ? "kein Training" : st.autoFilled ? "automatisch" : "Regeneration";
+  return `<div class="tw-block tw-block--${st.kind}"><button class="tw-block__open" data-act="train-backfill-on" data-arg="${esc(st.date)}" title="Einheit an diesem Tag eintragen">
+      ${st.kind === "rest" ? ROW_ICONS.sleep : ROW_ICONS.thermometer}<span><b>${KIND_LABELS[st.kind]}</b> <small class="nowrap">${why}</small></span></button>
+      <button class="tw-block__side" data-act="train-day-clear" data-arg="${esc(st.date)}">Entfernen</button></div>`;
+}
+
+function workoutBlock(w, { partsOf, kindLabel, wearable }) {
+  const WW = D.workoutWeeks;
+  const open = X.S.trainHeart === w.id;
+  const heart = w.status === "done" && wearable;
+  const place = [w.gymName, w.competition ? HX.describeCompetition(w.competition) : null].filter(Boolean).join(" · ");
+  const parts = (t) => t.split(" · ").filter(Boolean).map((x) => `<span class="nowrap">${esc(x)}</span>`).join(" ");
+  return `<div class="tw-block tw-block--${WW.blockKind(partsOf(w))}"><button class="tw-block__open" data-act="train-open" data-arg="${esc(w.id)}" aria-label="${esc(`${w.title}, ${kindLabel(w)}, öffnen`)}">
+      <span class="tw-block__main"><span class="tw-block__top"><b lang="de">${esc(w.title)}</b><span class="tw-block__time">${esc(w.startTime ?? "")}${w.status === "active" ? " · läuft" : ""}</span></span>
+      <span class="tw-block__values">${parts(WW.blockValues(w))}</span>
+      <small class="tw-block__meta">${parts(WW.blockSize(w))}</small>${place ? `<small>${esc(place)}</small>` : ""}</span></button>${
+        heart
+          ? `<button class="tw-block__side" data-act="train-heart" data-arg="${esc(w.id)}" aria-expanded="${open}" aria-label="Herzfrequenz der Einheit" title="Herzfrequenz">♥ HF</button>`
+          : ""
+      }</div>${open ? `<div class="train-heart">${workoutHeartHtml(workoutHeartOf(X.S.catalog, w))}</div>` : ""}`;
 }
 
 /** Meldung oben im Reiter (wie FormMessage am PC). */
@@ -381,12 +427,12 @@ export function workoutsTab() {
   // Restday und Krankheit in der Karte; darunter vier Kacheln (Plan-Tag, Frei, Nachtragen, Cardio).
   const rest = todayStatus?.kind === "rest";
   const sick = todayStatus?.kind === "sick";
-  // 1.358.0 (wie PC 1.0.421): Verschieben, Restday und Krankheit über den Einheiten des Tages
+  // 1.358.0 (wie PC 1.0.421): Verschieben, Restday und Krankheit unter dem nächsten Training (1.379.0)
   const dayBar = `<div class="day-actions" role="group" aria-label="Heute">
       <span class="day-actions__label">Heute, ${esc(fmtDate(day0))}</span>
-      <button class="btn day-actions__btn" data-act="train-move" title="Einheiten von heute auf einen späteren Tag verschieben – heute bleibt ein Trainingstag"><span class="day-actions__ic" aria-hidden="true">⇥</span><span>Verschieben</span></button>
-      <button class="btn day-actions__btn${rest ? " is-on" : ""}" data-act="train-day" data-arg="${rest ? "" : "rest"}" aria-pressed="${rest}" title="Heute kein Training – Regeneration; offene Einheiten rücken einen Tag weiter"><span class="day-actions__ic" aria-hidden="true">🛏</span><span>Restday</span></button>
-      <button class="btn day-actions__btn${sick ? " is-on" : ""}" data-act="train-day" data-arg="${sick ? "" : "sick"}" aria-pressed="${sick}" title="Heute kein Training wegen Krankheit; offene Einheiten rücken einen Tag weiter"><span class="day-actions__ic" aria-hidden="true">🌡</span><span>Krankheit</span></button>
+      <button class="btn day-actions__btn" data-act="train-move" title="Einheiten von heute auf einen späteren Tag verschieben – heute bleibt ein Trainingstag"><span class="day-actions__ic" aria-hidden="true">${ROW_ICONS.calendar}</span><span>Verschieben</span></button>
+      <button class="btn day-actions__btn${rest ? " is-on" : ""}" data-act="train-day" data-arg="${rest ? "" : "rest"}" aria-pressed="${rest}" title="Heute kein Training – Regeneration; offene Einheiten rücken einen Tag weiter"><span class="day-actions__ic" aria-hidden="true">${ROW_ICONS.sleep}</span><span>Restday</span></button>
+      <button class="btn day-actions__btn${sick ? " is-on" : ""}" data-act="train-day" data-arg="${sick ? "" : "sick"}" aria-pressed="${sick}" title="Heute kein Training wegen Krankheit; offene Einheiten rücken einen Tag weiter"><span class="day-actions__ic" aria-hidden="true">${ROW_ICONS.thermometer}</span><span>Krankheit</span></button>
     </div>`;
   // Alle geplanten Einheiten von heute: die nächste steht groß in der Karte, hier die übrigen
   let todayUnits = [];
@@ -479,8 +525,9 @@ export function workoutsTab() {
           : ""
       }
     </div>`;
-  const actions = `${dayBar}
-    ${hero}
+  // 1.379.0 (wie PC 1.0.473): das nächste Training ganz oben, Verschieben/Restday/Krankheit darunter
+  const actions = `${hero}
+    ${dayBar}
     ${unitsHtml}
     ${tiles}
     ${
@@ -506,44 +553,16 @@ export function workoutsTab() {
     ? `<div class="active-banner" role="status"><span><strong>${a.editOf ? "Bearbeitung" : "Training läuft"}:</strong> ${esc(a.title)}${a.startTime && !a.editOf ? ` · seit ${esc(a.startTime)} Uhr` : ""} · ${a.exercises.length} ${a.exercises.length === 1 ? "Übung" : "Übungen"}</span>
         <button class="btn sm primary" data-go="workout">${a.editOf ? "Weiter bearbeiten" : "Fortsetzen"}</button></div>`
     : "";
-  // Entwurf A (1.265.0, wie PC 1.0.328): nach Tagen gruppiert, ganze Zeile öffnet die Einheit
-  const WG = D.workoutDayGroups;
-  // 1.358.0 (wie PC 1.0.421): kein eigener Scrollbereich – erst heute und gestern, ältere Tage beim Weiterscrollen
-  const groups = rows.length ? WG.groupWorkoutDays(rows, day0) : [];
-  const shownDays = S.trainDays ?? 2;
-  watchMoreDays();
-  const list = rows.length
-    ? `<div class="train-days">${groups
-        .slice(0, shownDays)
-        .map(
-          (
-            g,
-          ) => `<section class="train-day" aria-label="${esc(g.label)}"><div class="train-day__head"><h4>${esc(g.label)}</h4>${g.summary ? `<span>${esc(g.summary)}</span>` : ""}</div>
-          <ul class="train-list">${g.rows
-            .map((row) => {
-              if (row.kind === "day") {
-                const st = row.status;
-                return `<li class="train-row train-row--day"><span class="train-row__main"><span class="day-pill day-pill--${st.kind}">${st.kind === "rest" ? "🛏" : "🌡"} ${KIND_LABELS[st.kind]}</span>
-              <span class="muted small">${st.kind === "rest" ? (st.autoFilled ? "automatisch – an diesem Tag kein Training eingetragen" : "kein Training – Regeneration") : "kein Training wegen Krankheit"}</span></span>
-              <button class="linkbtn" data-act="train-day-clear" data-arg="${esc(st.date)}">Entfernen</button></li>`;
-              }
-              const w = row.workout;
-              const heart = w.status === "done" && hasWearable(S.catalog);
-              return `<li class="train-row"><button class="train-row__open" data-act="train-open" data-arg="${esc(w.id)}" aria-label="${esc(`${w.title} öffnen`)}">
-              <span class="train-row__time">${esc(w.startTime ?? "–")}</span>
-              <span class="train-row__main"><strong>${esc(w.title)}${w.status === "active" ? ' <span class="status-pill status-pill--active">läuft</span>' : ""}</strong>
-                <span class="small train-row__gym">${esc([w.gymName, w.competition ? HX.describeCompetition(w.competition) : null].filter(Boolean).join(" · ") || "ohne Gym")}</span>
-                <span class="train-row__line"><span class="wo-kind wo-kind--${kindOf(w)}">${esc(kindLabel(w))}</span> <span class="muted small">${esc(WG.workoutLine(w))}</span></span></span>
-              <span class="train-row__go" aria-hidden="true">›</span></button>${
-                heart
-                  ? `<button class="linkbtn train-row__hf" data-act="train-heart" data-arg="${esc(w.id)}" aria-expanded="${S.trainHeart === w.id}" aria-label="Herzfrequenz der Einheit" title="Herzfrequenz">♥ HF</button>`
-                  : ""
-              }</li>${S.trainHeart === w.id ? `<li class="train-heart">${workoutHeartHtml(workoutHeartOf(S.catalog, w))}</li>` : ""}`;
-            })
-            .join("")}</ul></section>`,
-        )
-        .join("")}${groups.length > shownDays ? `<div class="train-days__more" data-more-days><button class="linkbtn" data-act="train-more-days">Ältere Einheiten anzeigen</button></div>` : ""}</div>`
-    : `<div class="empty-state"><p><strong>Noch keine Einheiten</strong></p><p class="muted small">Starte dein erstes Training mit „Freies Training“${dayOptions.length ? ", starte einen Trainingstag aus deinem Plan" : ""} oder trage eine frühere Einheit mit „Nachtragen“ ein.</p></div>`;
+  // Wochen Mo–So wie am PC (1.379.0, PC 1.0.473): jeder Tag ist da, jede Einheit ein Block in der Farbe ihrer Art
+  const weeks = D.workoutWeeks.trainingWeeks(rows, day0);
+  const shownWeeks = S.trainWeeks ?? FIRST_WEEKS;
+  watchMoreWeeks();
+  const list = `<div class="tw">${weeks
+    .slice(0, shownWeeks)
+    .map((w) => weekHtml(w, { partsOf, kindLabel, wearable: hasWearable(S.catalog) }))
+    .join("")}
+    <ul class="tw-legend" aria-label="Farben"><li><i class="tw-block--strength"></i> Kraft</li><li><i class="tw-block--cardio"></i> Cardio</li><li><i class="tw-block--mobility"></i> Mobilität</li></ul>
+    ${weeks.length > shownWeeks ? `<div class="tw-more" data-more-weeks><button class="linkbtn" data-act="train-more-weeks">Ältere Wochen anzeigen</button></div>` : ""}</div>`;
   // Kalender als eigener Bereich unter den Einheiten (1.257.0, wie PC 1.0.321)
   return `<section class="card card--training" id="workouts-title">
       <div class="card__head"><h3>Trainingseinheiten</h3></div>
