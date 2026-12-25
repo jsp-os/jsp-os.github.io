@@ -5229,6 +5229,7 @@ var MACHINE_NAME_PATTERNS = [
 function guessMachinePattern(name, namePatterns) {
   const n3 = name.trim();
   if (!n3) return null;
+  if (/cross-?\s?trainer/i.test(n3)) return { kind: "none" };
   const pat = (pattern, rule) => ({
     kind: "pattern",
     pattern,
@@ -10573,6 +10574,166 @@ var KLASSIKER_NO_PATTERN = [
   // Paramount – Total Chest – Incline / Decline / Flat (Plate Loaded)
 ];
 
+// src/domain/machinePatternsIsotonic.ts
+var ISOTONIC_PATTERNS = {
+  abduction: [
+    "technogym-isotonic-m412"
+    // Abductor Machine (M412)
+  ],
+  adduction: [
+    "technogym-isotonic-m411"
+    // Adductor Machine (M411)
+  ],
+  back_extension: [
+    "technogym-isotonic-p025",
+    // Lower Back Bench (P025)
+    "technogym-isotonic-hyperextension-bench",
+    // Hyperextension Bench
+    "technogym-isotonic-m458"
+    // Lower Back R.O.M. (M458)
+  ],
+  biceps_curl: [
+    "technogym-isotonic-p017",
+    // Scott Bench (P017)
+    "technogym-isotonic-m431"
+    // Arm Curl (M431)
+  ],
+  calf_seated: [
+    "technogym-isotonic-m408"
+    // Calf Machine – Sitting Position (M408)
+  ],
+  calf_standing: [
+    "technogym-isotonic-m409"
+    // Calf Machine – Standing Position (M409)
+  ],
+  crunch: [
+    "technogym-isotonic-abdominal-bench",
+    // Abdominal Bench
+    "technogym-isotonic-p015",
+    // Anatomical Bench (Crunch) (P015)
+    "technogym-isotonic-m457"
+    // Abdominal Crunch R.O.M. (M457)
+  ],
+  fly: [
+    "technogym-isotonic-m406"
+    // Pectoral Machine (M406)
+  ],
+  glute_kick: [
+    "technogym-isotonic-m430"
+    // Standing Gluteus (M430)
+  ],
+  hack_squat: [
+    "technogym-isotonic-hack-squat"
+    // Hack Squat
+  ],
+  lateral_raise: [
+    "technogym-isotonic-m415"
+    // Delt's Machine (M415)
+  ],
+  leg_curl_lying: [
+    "technogym-isotonic-m404",
+    // Leg Curl (M404)
+    "technogym-isotonic-m427"
+    // Standing Leg Curl (M427)
+  ],
+  leg_curl_seated: [
+    "technogym-isotonic-m455"
+    // Sitting Leg Curl R.O.M. (M455)
+  ],
+  leg_extension: [
+    "technogym-isotonic-m425",
+    // Leg Extension (M425)
+    "technogym-isotonic-leg-extension-r-o-m"
+    // Leg Extension R.O.M.
+  ],
+  leg_press: [
+    "technogym-isotonic-m456",
+    // Leg Press – Horizontal/Seated (M456)
+    "technogym-isotonic-motorized-leg-press-horizontal-seated",
+    // Motorized Leg Press – Horizontal/Seated
+    "technogym-isotonic-m460",
+    // Increased Leg Press – 400 kg High Performance (M460)
+    "technogym-isotonic-m428"
+    // Leg Press 45° (M428)
+  ],
+  press_decline: [
+    "technogym-isotonic-declined-bench"
+    // Declined Bench
+  ],
+  press_flat: [
+    "technogym-isotonic-p010",
+    // Horizontal Bench (P010)
+    "technogym-isotonic-m447"
+    // Chest Press (M447)
+  ],
+  press_incline: [
+    "technogym-isotonic-inclined-bench"
+    // Inclined Bench
+  ],
+  pulldown: [
+    "technogym-isotonic-m405",
+    // Lat Machine (M405)
+    "technogym-isotonic-m449"
+    // Vertical Traction (M449)
+  ],
+  pullover: [
+    "technogym-isotonic-m429",
+    // Pullover Machine (M429)
+    "technogym-isotonic-m423"
+    // Dorsi (M423)
+  ],
+  reverse_fly: [
+    "technogym-isotonic-m402"
+    // Rowing Torso (M402)
+  ],
+  rotation: [
+    "technogym-isotonic-m450"
+    // Rotary Torso (M450)
+  ],
+  row: [
+    "technogym-isotonic-m446",
+    // Vertical Row (M446)
+    "technogym-isotonic-m407"
+    // Pulley Machine (M407)
+  ],
+  shoulder_press: [
+    "technogym-isotonic-shoulder-bench",
+    // Shoulder Bench
+    "technogym-isotonic-m448"
+    // Shoulder Press (M448)
+  ],
+  triceps: [
+    "technogym-isotonic-m445"
+    // Triceps Press (M445)
+  ]
+};
+var ISOTONIC_COMBOS = {
+  "Klimmzug / Dips": [
+    ["technogym-isotonic-c010", "Combined Parallel (C010)"],
+    ["technogym-isotonic-m454", "Easy Power Station (M454)"]
+  ]
+};
+var ISOTONIC_NO_PATTERN = [
+  "technogym-isotonic-p020",
+  // Adjustable Bench (P020)
+  "technogym-isotonic-flat-fixed-bench",
+  // Flat Fixed Bench
+  "technogym-isotonic-a011",
+  // Supports (Squat Rack) (A011)
+  "technogym-isotonic-m113",
+  // Pek Dek (M113)
+  "technogym-isotonic-m053",
+  // Multipower (M053)
+  "technogym-isotonic-m418",
+  // Cross Cables (M418)
+  "technogym-isotonic-m459",
+  // Ercolina (M459)
+  "technogym-isotonic-double-ercolina",
+  // Double Ercolina
+  "technogym-isotonic-m124"
+  // Castle – Triceps 4 Stations (M124)
+];
+
 // src/domain/machinePatternsNautilus.ts
 var NAUTILUS_NO_PATTERN = [
   "nautilus-multi-station-dual-adjustable-pulley-cable-crossover-5-stack",
@@ -11272,6 +11433,8 @@ var SCHNELL_PATTERNS = {
     // Synchro Adduktion (76400)
   ],
   back_extension: [
+    "schnell-62250",
+    // Rücken- & Lateral-Bank (62250)
     "schnell-16200",
     // 4back Rücken (16200)
     "schnell-73100",
@@ -11366,6 +11529,12 @@ var SCHNELL_PATTERNS = {
     // Synchro Butterfly-Reverse (70900)
   ],
   rotation: [
+    "schnell-dla1",
+    // Rumpf – Lateral Flexion (DLA1)
+    "schnell-73300",
+    // Synchro Seitneige (73300)
+    "schnell-16300",
+    // 4back Seitneige (16300)
     "schnell-16400",
     // 4back Rotation (16400)
     "schnell-73400",
@@ -11393,23 +11562,20 @@ var SCHNELL_COMBOS = {
   "Bizeps / Trizeps": [["schnell-17700", "Biceps & Triceps (17700)"]],
   "Butterfly / Reverse Butterfly": [["schnell-12200", "Butterfly & Butterfly-Reverse (12200)"]],
   "H\xFCftbeugen / Dips": [["schnell-62600", "Beinhebe- & Dips-Station (62600)"]],
-  "Klimmzug / Dips": [["schnell-11400", "Klimmzug- & Dipsmaschine (11400)"]],
+  "Klimmzug / Dips": [
+    ["schnell-11400", "Klimmzug- & Dipsmaschine (11400)"],
+    ["schnell-106178", "Latzug & Dips (106178)"]
+  ],
   "Latzug / Rudern": [["schnell-69500", "Lat- & Ruder-Zugapparat (69500)"]],
   "Multi-Hip": [["schnell-19700", "H\xFCfttrainer multifunktional (19700)"]]
 };
 var SCHNELL_NO_PATTERN = [
   "schnell-10500",
   // Brustdrück & Ruder (10500)
-  "schnell-106178",
-  // Latzug & Dips (106178)
   "schnell-17800",
   // Pullover & Armhebe (17800)
-  "schnell-16300",
-  // 4back Seitneige (16300)
   "schnell-11300",
   // Multipress-Maschine (11300)
-  "schnell-73300",
-  // Synchro Seitneige (73300)
   "schnell-69150",
   // Zugapparat (69150)
   "schnell-69002",
@@ -11422,8 +11588,6 @@ var SCHNELL_NO_PATTERN = [
   // Seilzug Basic (105654)
   "schnell-69000",
   // Universal-Zugapparat doppelt (69000)
-  "schnell-62250",
-  // Rücken- & Lateral-Bank (62250)
   "schnell-60455",
   // Schrägbank (60455)
   "schnell-60550",
@@ -11432,10 +11596,8 @@ var SCHNELL_NO_PATTERN = [
   // Multipresse (65220)
   "schnell-32000",
   // Kniebeugenständer (32000)
-  "schnell-105981",
+  "schnell-105981"
   // Sprossenwand (105981)
-  "schnell-dla1"
-  // Rumpf – Lateral Flexion (DLA1)
 ];
 
 // src/domain/machinePatternsEllipse.ts
@@ -11503,6 +11665,8 @@ var ELLIPSE_PATTERNS = {
     // Chest Fly (SP 038C)
   ],
   glute_kick: [
+    "ellipse-pig-22",
+    // Hip Extension (PIG 22)
     "ellipse-sp-018",
     // Glute Machine (SP 018)
     "ellipse-spg-017",
@@ -11705,8 +11869,6 @@ var ELLIPSE_COMBOS = {
   ]
 };
 var ELLIPSE_NO_PATTERN = [
-  "ellipse-pig-22",
-  // Hip Extension (PIG 22)
   "ellipse-pig-24",
   // Squat Rack (PIG 24)
   "ellipse-sl-020",
@@ -15348,7 +15510,8 @@ function withConfirmed(listed) {
       ...RENEWFIT_PATTERNS[p2] ?? [],
       ...KINGSGYM_PATTERNS[p2] ?? [],
       ...SCHNELL_PATTERNS[p2] ?? [],
-      ...ELLIPSE_PATTERNS[p2] ?? []
+      ...ELLIPSE_PATTERNS[p2] ?? [],
+      ...ISOTONIC_PATTERNS[p2] ?? []
     ]);
   return out;
 }
@@ -15360,7 +15523,8 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...KINGSGYM_NO_PATTERN,
   ...SCHNELL_NO_PATTERN,
   ...ELLIPSE_NO_PATTERN,
-  ...NAUTILUS_NO_PATTERN
+  ...NAUTILUS_NO_PATTERN,
+  ...ISOTONIC_NO_PATTERN
 ]);
 var LISTED_COMBOS = [
   {
@@ -15734,7 +15898,8 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...RENEWFIT_COMBOS[c.label] ?? [],
     ...KINGSGYM_COMBOS[c.label] ?? [],
     ...SCHNELL_COMBOS[c.label] ?? [],
-    ...ELLIPSE_COMBOS[c.label] ?? []
+    ...ELLIPSE_COMBOS[c.label] ?? [],
+    ...ISOTONIC_COMBOS[c.label] ?? []
   ])
 }));
 var SITTING_WORDS = "(?:sitzend|sitzen|im sitzen|seated|sitting|abgeknickt|angewinkelt|gebeugt\\w*|gewinkelt|90 ?(?:\xB0|grad))";

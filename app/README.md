@@ -4831,3 +4831,9 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Meine Gyms: Entfernen wirkt auch bei Maschinen der Referenzliste, die am PC noch fehlen (`gymsdata.removeEntryRow`).
 - Klapp-Pfeil: immer oben rechts; in Karten mit inneren Blöcken an der Überschrift der Karte (`cardCollapseEngine.ts`).
 - Anzeige: Abschnitt „1.384.0“ am Ende von `app.css` (Cardio-Balken, Mengenfeld, Nährstoff-Felder, Tabellen, 320 px).
+
+## 1.385.0 (25.12.2026, PC 1.0.481): Technogym Isotonic Line, Muskelfokus der neuen Maschinen vollständig
+
+- Startpaket: 5.104 Maschinen (+51 Technogym Isotonic Line); Muskelgruppen von 11 heute angelegten Geräten berichtigt (vorher „Ganzkörper“ ohne Anteil auf der Körperkarte bzw. unvollständig).
+- Bewegungsmuster (`focusdata.js`, `pcdomain.js`): 51 Isotonic-Geräte, dazu Seitneigen, Rücken- & Lateral-Bank und Latzug & Dips von Schnell, Hip Extension (PIG 22) von Ellipse.
+- Crosstrainer mit „Crossover“ im Namen zeigen keine Butterfly-Verteilung mehr.
