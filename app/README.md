@@ -4814,3 +4814,11 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 
 - `posing.js` neu: große Figur (`poseBodySvg` aus `src/domain/poseBody.ts`), Figur/Mein Foto/Übereinander, „Üben“ als geführter Durchgang (`src/domain/posingRun.ts`), Woche. Speicher nur `ui.posing_phone` (in `SYNC_KEYS`), angezeigt wird die Summe mit `ui.posing` vom PC. Test `posing.test.mjs`.
 - `mealcontents.js` (neu): Pfeil neben „Wie immer“, „Oft gegessen“, „Wie gestern“ klappt die Lebensmittel mit Menge und kcal auf (`mealplate.js`, `diary.js`; Regel `usualContents` in `src/domain/mealBuilder.ts`).
+
+## 1.383.0 (25.12.2026, PC 1.0.479): Maschinendatenbank geprüft, Schnell, Ellipse, Icarian unter Precor
+
+- `trainingdb.js`: Filter „Art“, Sortieren, „Archivierte anzeigen“, „+ Übung an dieser Maschine“; die Suche zeichnet nur Treffer und Anzahl neu; „Fertig“ nach dem Bearbeiten einer Übung führt zurück zur Maschine.
+- `app.css`: Druck-Effekt nur noch auf kleinen Kacheln (die ganze Karte `.ov-card` schrumpfte, die Liste sprang unter dem Finger weg).
+- `autosave.js`: `restoreTyping` – Eingaben während des automatischen Speicherns gehen nicht mehr verloren (alle Formulare).
+- „+“ → Koffein öffnet das Formular im Tagebuch (`newCaffeineToday`, `diarycaffeine.js`), nicht mehr den Simulator. Test `schnellwege.test.mjs`.
+- `machinesync.js`: Art der Maschine (`kindFrom`) beim Aktualisieren und beim Master-Import; eigene Wahl bleibt. `startpaket.json`: 5.053 Maschinen mit richtiger Art (vorher alle „strength“).

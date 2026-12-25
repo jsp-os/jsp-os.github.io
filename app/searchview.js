@@ -15,7 +15,7 @@ import { SECTIONS, sectionHidden } from "./nav.js";
 import { TRAINING_TABS } from "./training.js";
 import { BODY_TABS, bodyActions } from "./body.js";
 import { TABS as SUPER_TABS, substances } from "./super.js";
-import { TABS as NUTRITION_TABS, X, buildDb, nutrientCatalog, today } from "./diary.js";
+import { TABS as NUTRITION_TABS, X, buildDb, newCaffeineToday, nutrientCatalog, today } from "./diary.js";
 import * as B from "./bodydata.js";
 import * as H from "./healthdata.js";
 import { machineModels } from "./trainingdb.js";
@@ -398,10 +398,6 @@ const SLEEP_FIELD = {
   "sleep-quality": "quality",
   "sleep-efficiency": "efficiencyPct",
 };
-const nowClock = () => {
-  const d = new Date();
-  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-};
 
 /** Eingabefeld aus `D.entryFields` öffnen (1.212.0): Formular aufmachen, Cursor ins Feld. */
 function openField(id) {
@@ -460,8 +456,7 @@ function openField(id) {
     return focusLater("#water-card");
   }
   if (id === "caffeine") {
-    S.diaryDate = today();
-    S.diaryCf = { id: null, date: today(), drinkId: "espresso", amount: "30", time: nowClock(), errors: {} };
+    newCaffeineToday();
     X.go("diary");
     return focusLater("#dcf-drink");
   }

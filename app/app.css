@@ -98,6 +98,12 @@ input:not([type]), input[type="text"], input[type="search"], input[type="number"
 textarea { min-height: 80px; resize: vertical; }
 .search { position: sticky; top: calc(var(--safe-top) + 59px); z-index: 5; background: var(--bg); padding: 4px 0 8px; display: grid; gap: 8px; }
 .search input { font-size: 1.15rem; min-height: 54px; }
+.machine-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 10px; }
+.machine-filters .field, .machine-sort { min-width: 0; }
+.machine-filters select, .machine-sort select { width: 100%; }
+#machines-title .toggle, #machines-title #machine-count { margin: 8px 0; }
+.machine-sort__row { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 8px; }
+.machine-sort__row .btn { width: 48px; padding: 0; font-size: 1.1rem; }
 .toggle { display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; color: var(--muted); }
 /* Rezepte teilen (1.244.0): Häkchen links neben dem Namen */
 .rcp-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -6232,7 +6238,8 @@ body.has-nd-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 160px); }
 :root[data-motion="full"] .is-rejected, :root[data-motion="full"] [aria-invalid="true"], :root[data-motion="full"] .field-error { animation: motion-shake .4s; }
 :root[data-motion="reduced"] .is-confirmed { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 45%, transparent); }
 :root[data-motion="full"] input[type="checkbox"]:checked { animation: motion-pop .35s cubic-bezier(.34,1.56,.64,1); }
-:root[data-motion="full"] :is(.dash-tile, .pose-tile, .ov-card):active { transform: scale(.98); transition: transform .12s; }
+/* nur kleine Kacheln: eine lange Karte (.ov-card) springt sonst beim Antippen unter dem Finger weg (1.382.1) */
+:root[data-motion="full"] :is(.dash-tile, .pose-tile):active { transform: scale(.98); transition: transform .12s; }
 :root[data-motion="full"] #app.view-enter > main, :root[data-motion="full"] #app.view-enter > .wrap { animation: motion-page-in .28s ease-out backwards; }
 @keyframes motion-pop { 0% { transform: scale(.92); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
 @keyframes motion-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 70%, transparent); } 100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--ok) 0%, transparent); } }

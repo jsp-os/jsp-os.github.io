@@ -105,7 +105,7 @@ function formHtml(f, esc) {
   const drink = C().findDrink(f.drinkId);
   const free = drink?.portionMl === null;
   const e = f.errors ?? {};
-  return `<div class="dcf-form" ${autoAttrs("dcf", f.id ? "edit" : "new")}>
+  return `<div class="dcf-form" id="dcf-form" ${autoAttrs("dcf", f.id ? "edit" : "new")}>
     <div class="field ${e.drinkId ? "has-error" : ""}"><label for="dcf-drink">Getränk</label><select id="dcf-drink" data-diary="dcf-drink">${C()
       .CAFFEINE_DRINKS.map((d) => `<option value="${esc(d.id)}" ${d.id === f.drinkId ? "selected" : ""}>${esc(d.label)}</option>`)
       .join("")}</select></div>
@@ -138,6 +138,13 @@ export function diaryCaffeineChange(el) {
     X.rerender();
   }
   return true;
+}
+
+/** Neuer Koffein-Eintrag für heute (1.382.1): Schnellerfassung und Suche öffnen das Formular im Tagebuch. */
+export function newCaffeineToday() {
+  const drinkId = "espresso";
+  X.S.diaryDate = today();
+  X.S.diaryCf = { id: null, date: today(), drinkId, amount: amountOf(drinkId), time: nowClock(), errors: {} };
 }
 
 export const diaryCaffeineActions = {

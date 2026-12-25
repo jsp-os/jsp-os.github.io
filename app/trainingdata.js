@@ -855,13 +855,14 @@ export function saveExercise(raw, local, input, { uuid, now = new Date(), all })
   const old = input.id ? rowsOf(raw, local, "exercise").find((e) => e.id === input.id) ?? null : null;
   if (input.id && !old) throw new Error("Die Übung gibt es nicht mehr.");
   // Seit PC Schema 88 ist der Name je Maschine eindeutig (dieselbe Übung an mehreren Maschinen), vorher überall
-  const machineId = old?.machine_id ?? null;
+  // neue Übung an einer Maschine (1.382.1, wie `createMachineExercise` am PC): `input.machineId`
+  const machineId = old?.machine_id ?? (input.id ? null : (input.machineId ?? null));
   const perMachine = sameNamePerMachine(raw);
   const lower = name.toLowerCase();
   const clash = all.find((e) => e.id !== input.id && String(e.name).toLowerCase() === lower && (!perMachine || (e.machine_id ?? null) === machineId));
   if (clash) throw new FieldError("name", machineId && perMachine ? `Eine Übung „${name}“ gibt es an dieser Maschine bereits.` : `Eine Übung „${name}“ gibt es bereits.`);
   const row = withColumns(raw, "exercise", {
-    ...(old ?? { machine_id: null, sport_id: null }),
+    ...(old ?? { machine_id: machineId, sport_id: null }),
     id: old?.id ?? uuid(),
     name,
     category: input.category,

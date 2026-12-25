@@ -3714,7 +3714,8 @@ var MACHINE_KIND_WORDS = [
   ["run", ["laufband", "treadmill", "skillmill", "lauf", "run"]]
 ];
 function machineCardioKind(m2) {
-  const text4 = ` ${[...m2.features ?? [], m2.displayName ?? "", m2.name].join(" ").toLowerCase()}`;
+  const features = (m2.features ?? []).filter((f2) => !f2.startsWith("Quelle:"));
+  const text4 = ` ${[...features, m2.displayName ?? "", m2.name].join(" ").toLowerCase()}`;
   for (const [kind, words4] of MACHINE_KIND_WORDS) {
     if (words4.some((w) => text4.includes(w))) return kind;
   }
@@ -10572,6 +10573,14 @@ var KLASSIKER_NO_PATTERN = [
   // Paramount – Total Chest – Incline / Decline / Flat (Plate Loaded)
 ];
 
+// src/domain/machinePatternsNautilus.ts
+var NAUTILUS_NO_PATTERN = [
+  "nautilus-multi-station-dual-adjustable-pulley-cable-crossover-5-stack",
+  // Dual Adjustable Pulley Cable Crossover 5 Stack Jungle Gym
+  "nautilus-multi-station-dual-pulley-adjustable-tower"
+  // Dual Pulley Adjustable Tower
+];
+
 // src/domain/machinePatternsRenewfit.ts
 var RENEWFIT_PATTERNS = {
   abduction: [
@@ -11250,6 +11259,518 @@ var RENEWFIT_NO_PATTERN = [
   // Technogym – Adjustable bench (P820)
   "technogym-selection-p824"
   // Technogym – Horizontal bench (P824)
+];
+
+// src/domain/machinePatternsSchnell.ts
+var SCHNELL_PATTERNS = {
+  abduction: [
+    "schnell-76500"
+    // Synchro Abduktion (76500)
+  ],
+  adduction: [
+    "schnell-76400"
+    // Synchro Adduktion (76400)
+  ],
+  back_extension: [
+    "schnell-16200",
+    // 4back Rücken (16200)
+    "schnell-73100",
+    // Synchro Rücken (73100)
+    "schnell-dex1"
+    // Rumpf – Extension (DEX1)
+  ],
+  biceps_curl: [
+    "schnell-70100",
+    // Synchro Biceps (70100)
+    "schnell-60850"
+    // Curlbank (60850)
+  ],
+  calf_seated: [
+    "schnell-14100"
+    // Waden (14100)
+  ],
+  crunch: [
+    "schnell-16100",
+    // 4back Bauch (16100)
+    "schnell-73200",
+    // Synchro Bauch (73200)
+    "schnell-62900",
+    // Bauchbank (62900)
+    "schnell-dfl1"
+    // Rumpf – Flexion (DFL1)
+  ],
+  dip: [
+    "schnell-11100",
+    // Dips (11100)
+    "schnell-70200"
+    // Synchro Dips (70200)
+  ],
+  fly: [
+    "schnell-70800"
+    // Synchro Butterfly (70800)
+  ],
+  glute_kick: [
+    "schnell-13300"
+    // Glutaeus (13300)
+  ],
+  leg_curl_lying: [
+    "schnell-19400"
+    // Beinbeuger liegend (19400)
+  ],
+  leg_curl_seated: [
+    "schnell-19300",
+    // Beinbeuger (19300)
+    "schnell-76200"
+    // Synchro Beinbeuger (76200)
+  ],
+  leg_extension: [
+    "schnell-19100",
+    // Beinstrecker (19100)
+    "schnell-76100"
+    // Synchro Beinstrecker (76100)
+  ],
+  leg_press: [
+    "schnell-13800",
+    // Beinpresse V4 (13800)
+    "schnell-13600",
+    // Beinpresse V5 (13600)
+    "schnell-76300",
+    // Synchro Beinpresse (76300)
+    "schnell-target-kompakt-line-beinpresse-45"
+    // Beinpresse 45°
+  ],
+  neck: [
+    "schnell-dhe1",
+    // HWS-Kombi (DHE1)
+    "schnell-dhr1"
+    // HWS-Rotation (DHR1)
+  ],
+  press_flat: [
+    "schnell-10300",
+    // 3D Brustdrück (10300)
+    "schnell-70500"
+    // Synchro Brustdrück (70500)
+  ],
+  pulldown: [
+    "schnell-10200",
+    // Latzug (10200)
+    "schnell-70700"
+    // Synchro Latzug (70700)
+  ],
+  pullover: [
+    "schnell-70300"
+    // Synchro Pull-Over (70300)
+  ],
+  reverse_fly: [
+    "schnell-70900"
+    // Synchro Butterfly-Reverse (70900)
+  ],
+  rotation: [
+    "schnell-16400",
+    // 4back Rotation (16400)
+    "schnell-73400",
+    // Synchro Rotation (73400)
+    "schnell-dro1"
+    // Rumpf – Rotation (DRO1)
+  ],
+  row: [
+    "schnell-10100",
+    // 3D Ruder (10100)
+    "schnell-70600"
+    // Synchro Ruder (70600)
+  ],
+  shoulder_press: [
+    "schnell-10400",
+    // Schulter- & Nackendrück (10400)
+    "schnell-70400"
+    // Synchro Schulterdrück (70400)
+  ]
+};
+var SCHNELL_COMBOS = {
+  "Adduktion / Abduktion": [["schnell-13000", "Abduktion & Adduktion (13000)"]],
+  "Bauch / R\xFCckenstrecker": [["schnell-16000", "4back Bauch & R\xFCcken (16000)"]],
+  "Beinstrecker / Beinbeuger sitzend": [["schnell-19200", "Beinbeuger & Beinstrecker (19200)"]],
+  "Bizeps / Trizeps": [["schnell-17700", "Biceps & Triceps (17700)"]],
+  "Butterfly / Reverse Butterfly": [["schnell-12200", "Butterfly & Butterfly-Reverse (12200)"]],
+  "H\xFCftbeugen / Dips": [["schnell-62600", "Beinhebe- & Dips-Station (62600)"]],
+  "Klimmzug / Dips": [["schnell-11400", "Klimmzug- & Dipsmaschine (11400)"]],
+  "Latzug / Rudern": [["schnell-69500", "Lat- & Ruder-Zugapparat (69500)"]],
+  "Multi-Hip": [["schnell-19700", "H\xFCfttrainer multifunktional (19700)"]]
+};
+var SCHNELL_NO_PATTERN = [
+  "schnell-10500",
+  // Brustdrück & Ruder (10500)
+  "schnell-106178",
+  // Latzug & Dips (106178)
+  "schnell-17800",
+  // Pullover & Armhebe (17800)
+  "schnell-16300",
+  // 4back Seitneige (16300)
+  "schnell-11300",
+  // Multipress-Maschine (11300)
+  "schnell-73300",
+  // Synchro Seitneige (73300)
+  "schnell-69150",
+  // Zugapparat (69150)
+  "schnell-69002",
+  // Cross-Over Zugstation (69002)
+  "schnell-106757",
+  // Dual Seilzug (106757)
+  "schnell-69552",
+  // Seilzug (69552)
+  "schnell-105654",
+  // Seilzug Basic (105654)
+  "schnell-69000",
+  // Universal-Zugapparat doppelt (69000)
+  "schnell-62250",
+  // Rücken- & Lateral-Bank (62250)
+  "schnell-60455",
+  // Schrägbank (60455)
+  "schnell-60550",
+  // Flachbank (60550)
+  "schnell-65220",
+  // Multipresse (65220)
+  "schnell-32000",
+  // Kniebeugenständer (32000)
+  "schnell-105981",
+  // Sprossenwand (105981)
+  "schnell-dla1"
+  // Rumpf – Lateral Flexion (DLA1)
+];
+
+// src/domain/machinePatternsEllipse.ts
+var ELLIPSE_PATTERNS = {
+  abduction: [
+    "ellipse-pig-10"
+    // Standing Hip Abductor (PIG 10)
+  ],
+  back_extension: [
+    "ellipse-sp-013",
+    // Low Back (SP 013)
+    "ellipse-spg-012",
+    // Low Back (SPG 012)
+    "ellipse-fgd-040"
+    // Roman Chair 45° (FGD 040)
+  ],
+  belt_squat: [
+    "ellipse-pig-09"
+    // Belt Squat (PIG 09)
+  ],
+  biceps_curl: [
+    "ellipse-sp-007",
+    // Biceps Curl (SP 007)
+    "ellipse-spg-009",
+    // Biceps Curl (SPG 009)
+    "ellipse-plg-016",
+    // Biceps (PLG 016)
+    "ellipse-pig-23",
+    // Biceps (PIG 23)
+    "ellipse-sl-016",
+    // Biceps (SL 016)
+    "ellipse-fgd-038"
+    // Scott Bench (FGD 038)
+  ],
+  calf_seated: [
+    "ellipse-pig-07",
+    // Calf Raise (PIG 07)
+    "ellipse-fgd-039"
+    // Calf Raise (FGD 039)
+  ],
+  calf_standing: [
+    "ellipse-sp-021",
+    // Standing Calf Machine (SP 021)
+    "ellipse-spg-019"
+    // Standing Calf (SPG 019)
+  ],
+  crunch: [
+    "ellipse-sp-012",
+    // Abdominal Machine (SP 012)
+    "ellipse-spg-011",
+    // Abdominal Machine (SPG 011)
+    "ellipse-plg-014",
+    // Abdominal Machine (PLG 014)
+    "ellipse-pig-21"
+    // Abdominal Machine (PIG 21)
+  ],
+  dip: [
+    "ellipse-plg-015"
+    // Seated Dip (PLG 015)
+  ],
+  fly: [
+    "ellipse-pig-13b",
+    // Chest Fly (PIG 13B)
+    "ellipse-sp-038c"
+    // Chest Fly (SP 038C)
+  ],
+  glute_kick: [
+    "ellipse-sp-018",
+    // Glute Machine (SP 018)
+    "ellipse-spg-017",
+    // Glute Machine (SPG 017)
+    "ellipse-plg-003"
+    // Rear Kick (PLG 003)
+  ],
+  hack_squat: [
+    "ellipse-plg-005",
+    // Hack Squat (PLG 005)
+    "ellipse-pig-06",
+    // Hack Squat (PIG 06)
+    "ellipse-sp-035"
+    // Hack Slide (SP 035)
+  ],
+  hip_flexion: [
+    "ellipse-fgd-047"
+    // Vertical Knees (FGD 047)
+  ],
+  hip_thrust: [
+    "ellipse-plg-017",
+    // Hip Trainer (PLG 017)
+    "ellipse-pig-08",
+    // Hip Trainer (PIG 08)
+    "ellipse-pig-10b"
+    // Standing Hip (PIG 10B)
+  ],
+  lateral_raise: [
+    "ellipse-sp-005",
+    // Deltoid Raise (SP 005)
+    "ellipse-spg-004"
+    // Delts Machine (SPG 004)
+  ],
+  leg_curl_lying: [
+    "ellipse-sp-015",
+    // Horizontal Leg Curl (SP 015)
+    "ellipse-spg-015",
+    // Horizontal Leg Curl (SPG 015)
+    "ellipse-plg-004",
+    // Unilateral Leg Curl (PLG 004)
+    "ellipse-pig-05",
+    // Prone Leg Curl (PIG 05)
+    "ellipse-pig-11",
+    // Nordic Curl (PIG 11)
+    "ellipse-sl-004"
+    // Standing Leg Curl (SL 004)
+  ],
+  leg_curl_seated: [
+    "ellipse-sp-014",
+    // Seated Leg Curl (SP 014)
+    "ellipse-spg-014"
+    // Seated Leg Curl (SPG 014)
+  ],
+  leg_extension: [
+    "ellipse-sp-016",
+    // Leg Extension (SP 016)
+    "ellipse-spg-016",
+    // Leg Extension (SPG 016)
+    "ellipse-plg-006",
+    // Unilateral Leg Extension (PLG 006)
+    "ellipse-pig-03",
+    // Leg Extension (PIG 03)
+    "ellipse-sl-006"
+    // Leg Extension (SL 006)
+  ],
+  leg_press: [
+    "ellipse-sp-020",
+    // Leg Press (SP 020)
+    "ellipse-spg-020",
+    // Leg Press (SPG 020)
+    "ellipse-plg-001",
+    // Power Leg Press (PLG 001)
+    "ellipse-pig-01",
+    // Power Leg Press (PIG 01)
+    "ellipse-sl-001",
+    // Leg Press (SL 001)
+    "ellipse-sl-002",
+    // Linear Leg Press (SL 002)
+    "ellipse-fgd-033"
+    // Leg Press (FGD 033)
+  ],
+  press_decline: [
+    "ellipse-fgd-035"
+    // Decline Bench (FGD 035)
+  ],
+  press_flat: [
+    "ellipse-sp-001",
+    // Chest Press (SP 001)
+    "ellipse-spg-001",
+    // Seated Chest Press (SPG 001)
+    "ellipse-plg-008",
+    // Chest Press (PLG 008)
+    "ellipse-pig-12",
+    // Chest Press (PIG 12)
+    "ellipse-pig-13",
+    // Horizontal Chest Press (PIG 13)
+    "ellipse-sl-008",
+    // Chest Press (SL 008)
+    "ellipse-fgd-034",
+    // Weight Bench (FGD 034)
+    "ellipse-sp-038a"
+    // Horizontal Bench Press - ISO (SP 038A)
+  ],
+  press_incline: [
+    "ellipse-fgd-036"
+    // Incline Bench (FGD 036)
+  ],
+  pulldown: [
+    "ellipse-sp-010",
+    // High Pully (SP 010)
+    "ellipse-spg-006",
+    // Lat Pull Down (SPG 006)
+    "ellipse-plg-011",
+    // Pull Down (PLG 011)
+    "ellipse-pig-16",
+    // Lat Pulldown (PIG 16)
+    "ellipse-pig-17",
+    // High Lat Pulldown (PIG 17)
+    "ellipse-sl-011"
+    // Pull Down (SL 011)
+  ],
+  pullover: [
+    "ellipse-pig-20"
+    // Pull-Over Machine (PIG 20)
+  ],
+  rotation: [
+    "ellipse-sp-011",
+    // Rotary Torso (SP 011)
+    "ellipse-spg-013"
+    // Rotary Torso (SPG 013)
+  ],
+  row: [
+    "ellipse-sp-006",
+    // Seated Row (SP 006)
+    "ellipse-spg-005",
+    // Seated Row (SPG 005)
+    "ellipse-plg-012",
+    // Row (PLG 012)
+    "ellipse-pig-18",
+    // Seated Row (PIG 18)
+    "ellipse-pig-19",
+    // T-Arm Row (PIG 19)
+    "ellipse-sl-012",
+    // Row (SL 012)
+    "ellipse-sp-043"
+    // Incline Level Row (SP 043)
+  ],
+  shoulder_press: [
+    "ellipse-sp-004",
+    // Shoulder Press (SP 004)
+    "ellipse-spg-003",
+    // Shoulder Press (SPG 003)
+    "ellipse-plg-010",
+    // Shoulder Press (PLG 010)
+    "ellipse-pig-15",
+    // Shoulder Press (PIG 15)
+    "ellipse-sl-010"
+    // Shoulder Press (SL 010)
+  ],
+  sissy_squat: [
+    "ellipse-sp-051"
+    // Sissy Bench (SP 051)
+  ],
+  triceps: [
+    "ellipse-sp-008",
+    // Triceps Press (SP 008)
+    "ellipse-spg-010"
+    // Triceps Press (SPG 010)
+  ]
+};
+var ELLIPSE_COMBOS = {
+  "Adduktion / Abduktion": [
+    ["ellipse-sp-017", "Adductor / Abductor (SP 017)"],
+    ["ellipse-spg-018", "Adductor / Abductor (SPG 018)"]
+  ],
+  "Beinpresse / Hack-Squat": [
+    ["ellipse-pig-02", "Leg Press / Hack Squat (PIG 02)"],
+    ["ellipse-sp-035e", "Hack Slide & Leg Press (SP 035E)"]
+  ],
+  "Beinstrecker / Beinbeuger sitzend": [
+    ["ellipse-sp-016b", "Leg Extension (SP 016B)"],
+    ["ellipse-spg-016b", "Leg Extension & Leg Curl (SPG 016B)"]
+  ],
+  "Brustpresse / Schulterpresse": [["ellipse-spg-001b", "Chest Press & Shoulder Press (SPG 001B)"]],
+  "Butterfly / Reverse Butterfly": [
+    ["ellipse-sp-003", "Pec Fly / Rear Delt (SP 003)"],
+    ["ellipse-spg-002", "Pec Fly / Rear Delt (SPG 002)"],
+    ["ellipse-pig-14", "Standing Multi Flight (PIG 14)"]
+  ],
+  "H\xFCftbeugen / Dips": [["ellipse-fgd-048", "Vertical Knees Up/Dip (FGD 048)"]],
+  "Klimmzug / Dips": [
+    ["ellipse-sp-009", "Upper Limbs (SP 009)"],
+    ["ellipse-spg-008", "Assisted Chin/Dip (SPG 008)"]
+  ],
+  "Latzug / Rudern": [["ellipse-spg-007", "Lat Pulldown / Low Row (SPG 007)"]],
+  "Multi-Hip": [["ellipse-sp-019", "Multi Hip (SP 019)"]],
+  "Squat / Wade": [
+    ["ellipse-plg-002", "Hack Squat & Calf (PLG 002)"],
+    ["ellipse-sl-005", "Hack Squat & Calf (SL 005)"]
+  ]
+};
+var ELLIPSE_NO_PATTERN = [
+  "ellipse-pig-22",
+  // Hip Extension (PIG 22)
+  "ellipse-pig-24",
+  // Squat Rack (PIG 24)
+  "ellipse-sl-020",
+  // Half Power (SL 020)
+  "ellipse-sl-020b",
+  // Half Power With Platform (SL 020B)
+  "ellipse-fgd-020",
+  // Multi Station (4) (FGD 020)
+  "ellipse-fgd-021",
+  // Multi Station (5) (FGD 021)
+  "ellipse-fgd-022",
+  // Multi Station (8) (FGD 022)
+  "ellipse-fgd-031",
+  // Smith Machine (FGD 031)
+  "ellipse-fgd-032",
+  // Squat Rack (FGD 032)
+  "ellipse-fgd-042",
+  // Flat Bench (FGD 042)
+  "ellipse-fgd-043",
+  // Adjustable Bench (FGD 043)
+  "ellipse-fgd-044",
+  // Adjustable Power Bench (FGD 044)
+  "ellipse-fgd-045",
+  // Utility Bench (FGD 045)
+  "ellipse-fgd-045a",
+  // Adjustable Decline Bench (FGD 045A)
+  "ellipse-fgd-046",
+  // Leg Squat Stand (FGD 046)
+  "ellipse-exe-01",
+  // Personal Station (EXE 01)
+  "ellipse-exe-04",
+  // Functional Trainer (EXE 04)
+  "ellipse-exe-06b",
+  // Adjustable Bench (EXE 06B)
+  "ellipse-exe-06c",
+  // Flat Bench (EXE 06C)
+  "ellipse-exe-10",
+  // Multi Gym (EXE 10)
+  "ellipse-fgd-030",
+  // Functional Trainer (FGD 030)
+  "ellipse-sp-029",
+  // Functional Cage (SP 029)
+  "ellipse-pce-01",
+  // Squat Rack (PCE 01)
+  "ellipse-pce-02",
+  // Squat Rack & Smith Machine (PCE 02)
+  "ellipse-pce-03",
+  // Squat Rack & Personal Training (PCE 03)
+  "ellipse-pce-04",
+  // Multi Rack Training (PCE 04)
+  "ellipse-pce-06",
+  // Power Cage & Functional Trainer (PCE 06)
+  "ellipse-pce-07",
+  // Power Cage - Functional Trainer & Smith Machine (PCE 07)
+  "ellipse-cr01",
+  // Cage Cross Area 1 (CR01)
+  "ellipse-cr02",
+  // Cage Cross Area 2 (CR02)
+  "ellipse-cr03",
+  // Cage Cross Area 3 (CR03)
+  "ellipse-cr04",
+  // Cage Cross Area 4 (CR04)
+  "ellipse-cr10"
+  // Competition Storage Rig (CR10)
 ];
 
 // src/domain/machinePatternsKingsgym.ts
@@ -14825,7 +15346,9 @@ function withConfirmed(listed) {
       ...HOIST_PATTERNS[p2] ?? [],
       ...KLASSIKER_PATTERNS[p2] ?? [],
       ...RENEWFIT_PATTERNS[p2] ?? [],
-      ...KINGSGYM_PATTERNS[p2] ?? []
+      ...KINGSGYM_PATTERNS[p2] ?? [],
+      ...SCHNELL_PATTERNS[p2] ?? [],
+      ...ELLIPSE_PATTERNS[p2] ?? []
     ]);
   return out;
 }
@@ -14834,7 +15357,10 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...NACHTRAG_NO_PATTERN,
   ...KLASSIKER_NO_PATTERN,
   ...RENEWFIT_NO_PATTERN,
-  ...KINGSGYM_NO_PATTERN
+  ...KINGSGYM_NO_PATTERN,
+  ...SCHNELL_NO_PATTERN,
+  ...ELLIPSE_NO_PATTERN,
+  ...NAUTILUS_NO_PATTERN
 ]);
 var LISTED_COMBOS = [
   {
@@ -15206,7 +15732,9 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...NACHTRAG_COMBOS[c.label] ?? [],
     ...KLASSIKER_COMBOS[c.label] ?? [],
     ...RENEWFIT_COMBOS[c.label] ?? [],
-    ...KINGSGYM_COMBOS[c.label] ?? []
+    ...KINGSGYM_COMBOS[c.label] ?? [],
+    ...SCHNELL_COMBOS[c.label] ?? [],
+    ...ELLIPSE_COMBOS[c.label] ?? []
   ])
 }));
 var SITTING_WORDS = "(?:sitzend|sitzen|im sitzen|seated|sitting|abgeknickt|angewinkelt|gebeugt\\w*|gewinkelt|90 ?(?:\xB0|grad))";
@@ -50193,7 +50721,7 @@ var SYNONYM_GROUPS = [
   ["kreuzheben", "deadlift", "rum\xE4nisches kreuzheben", "romanian deadlift"],
   ["adduktoren", "adduktion", "adductor", "hip adduction", "innenschenkel"],
   ["abduktoren", "abduktion", "abductor", "hip abduction", "au\xDFenschenkel"],
-  ["hip thrust", "glute bridge", "h\xFCftstrecken", "glute drive", "beckenheben"],
+  ["hip thrust", "hip trainer", "glute bridge", "h\xFCftstrecken", "glute drive", "beckenheben"],
   ["glute kickback", "kickback", "ges\xE4\xDFkick", "glute kick"],
   ["wadenheben", "calf raise", "waden", "calf press", "wade", "calf", "calves"],
   ["multipresse", "smith machine", "smith"],
@@ -50666,9 +51194,23 @@ var MANUFACTURER_ALIASES = { gym80: "Gym80" };
 function canonicalManufacturer(name) {
   return MANUFACTURER_ALIASES[name.trim().toLowerCase()] ?? name;
 }
+function fixedWords(words4) {
+  if (words4.length < 2) return [];
+  const groups = matchingGroups(words4.join(" "));
+  if (groups.length === 0) return [];
+  return words4.filter((_, i) => {
+    const rest = matchingGroups(words4.filter((__, j) => j !== i).join(" "));
+    return groups.every((g2) => rest.includes(g2));
+  });
+}
 function filterMachines(list4, f2) {
   const words4 = norm6(f2.query).split(/\s+/).filter(Boolean);
   const synonyms = synonymTerms(f2.query);
+  const fixed2 = fixedWords(words4);
+  const hits = matchMachines(list4, f2, words4, synonyms, fixed2);
+  return hits.length === 0 && fixed2.length > 0 ? matchMachines(list4, f2, words4, synonyms, []) : hits;
+}
+function matchMachines(list4, f2, words4, synonyms, fixed2) {
   return list4.filter((m2) => {
     if (f2.manufacturer && m2.manufacturer !== f2.manufacturer) return false;
     if (f2.category && m2.category !== f2.category) return false;
@@ -50678,6 +51220,7 @@ function filterMachines(list4, f2) {
     if (words4.length === 0) return true;
     const text4 = haystack(m2);
     if (words4.every((w) => text4.includes(w))) return true;
+    if (!fixed2.every((w) => text4.includes(w))) return false;
     const compact = compactSearch(text4);
     return synonyms.some(
       (t) => t.length >= 4 ? compact.includes(t) : text4.split(/[^a-z0-9]+/).includes(t)
@@ -69564,7 +70107,7 @@ __export(imageSearch_exports, {
   VISION_PRIVACY: () => VISION_PRIVACY,
   VISION_URL: () => VISION_URL,
   concepts: () => concepts,
-  matchMachines: () => matchMachines,
+  matchMachines: () => matchMachines2,
   parseWebDetection: () => parseWebDetection,
   scaledSize: () => scaledSize,
   searchTerms: () => searchTerms3,
@@ -69720,7 +70263,7 @@ function concepts(text4) {
   return out;
 }
 var overlap = (a2, b) => [...a2].some((x) => b.has(x));
-function matchMachines(det, machines, limit = 8) {
+function matchMachines2(det, machines, limit = 8) {
   const src3 = sources(det);
   if (!src3.length) return [];
   const makers = [...new Set(machines.map((m2) => words3(m2.manufacturer).join(" ")))].filter(

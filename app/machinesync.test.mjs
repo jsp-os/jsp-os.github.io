@@ -35,3 +35,17 @@ test("maschinen_master.json am Handy wie am PC lesen", () => {
   assert.match(MS.parseMaster("{}").error, /maschinen/);
   assert.equal(MS.machinesFromStartpaket({ tables: { machine: { c: ["id", "name"], r: [["x", "X"]] } } })[0].name, "X");
 });
+
+test("Art der Maschine (1.383.0): aus „art“ bzw. Kategorie, falsche Vorbelegung wird berichtigt, eigene Wahl bleibt", () => {
+  const text = JSON.stringify({ maschinen: [
+    { id: "a", hersteller: "X", kategorie: "Cardio", name: "Laufband", typ: "Cardio" },
+    { id: "b", hersteller: "X", kategorie: "Weight Stack", name: "Dehngerät", art: "mobility" },
+    { id: "c", hersteller: "X", kategorie: "Functional & Performance", name: "Rack" },
+    { id: "d", hersteller: "X", kategorie: "Basics", name: "Bank" },
+  ] });
+  const { machines } = MS.parseMaster(text);
+  assert.deepEqual(machines.map((m) => m.kind), ["cardio", "mobility", "functional", "strength"]);
+  const r = MS.mergeMachines([row("a", { kind: "strength" }), row("b", { kind: "functional" })], [row("a", { kind: "cardio" }), row("b", { kind: "strength" })]);
+  assert.deepEqual(r.machines.map((m) => m.kind), ["cardio", "functional"]);
+  assert.deepEqual([r.updated, r.unchanged], [1, 1]);
+});

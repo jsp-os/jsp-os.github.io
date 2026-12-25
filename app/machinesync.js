@@ -14,7 +14,18 @@ export const MACHINE_COLUMNS = [
 /** Felder, die am Handy gepflegt werden und beim Aktualisieren erhalten bleiben */
 const KEEP = ["own_number", "notes", "tags", "own_photo"];
 /** Felder, die beim Vergleich „geändert?“ zählen */
-const COMPARE = ["manufacturer", "folder", "article_number", "category", "series", "name", "display_name", "machine_type", "muscle_groups", "features", "images", "product_url", "gym_number", "archived"];
+const COMPARE = ["manufacturer", "folder", "article_number", "category", "series", "name", "display_name", "machine_type", "muscle_groups", "features", "images", "product_url", "gym_number", "archived", "kind"];
+
+const KINDS = { strength: "strength", kraft: "strength", cardio: "cardio", ausdauer: "cardio", mobility: "mobility", mobilität: "mobility", beweglichkeit: "mobility", dehnen: "mobility", functional: "functional", funktionell: "functional" };
+/** Art einer Maschine wie am PC (`parse_kind` / `derive_kind` in `repo/machine.rs`): Feld „art“, sonst aus Kategorie bzw. Typ */
+export function kindFrom(art, category, machineType) {
+  const own = KINDS[String(art ?? "").trim().toLowerCase()];
+  if (own) return own;
+  const t = `${category ?? ""} ${machineType ?? ""}`.toLowerCase();
+  if (t.includes("cardio")) return "cardio";
+  if (t.includes("mobil") || t.includes("stretch")) return "mobility";
+  return t.includes("functional") ? "functional" : "strength";
+}
 
 const blank = (v) => v === null || v === undefined || String(v).trim() === "" || v === "[]";
 
@@ -41,6 +52,8 @@ export function mergeMachines(current, incoming, { archiveMissing = false, now =
     }
     const next = { ...old, ...m };
     for (const k of KEEP) if (!blank(old[k])) next[k] = old[k];
+    // Gewählte Art bleibt; „strength“ war bis 24.12.2026 im Startpaket bei allen Maschinen falsch vorbelegt
+    if (!blank(old.kind) && (old.kind !== "strength" || blank(m.kind))) next.kind = old.kind;
     if (COMPARE.some((k) => String(next[k] ?? "") !== String(old[k] ?? ""))) {
       next.updated_at = iso;
       updated += 1;
@@ -133,6 +146,7 @@ export function parseMaster(text) {
       notes: clean(m.notiz),
       archived: 0,
       origin: "import",
+      kind: kindFrom(m.art, m.kategorie, m.typ),
     });
   }
   return { machines, skipped };

@@ -29,7 +29,7 @@ import * as AL from "./alcoholdata.js";
 import { timelineHtml } from "./mealtimeline.js";
 import { withCarbCycle } from "./carbcycle.js";
 export { initTimelineDrag, timelineActions, timelineChange, timelineInput } from "./mealtimeline.js";
-export { diaryCaffeineActions, diaryCaffeineChange } from "./diarycaffeine.js";
+export { diaryCaffeineActions, diaryCaffeineChange, newCaffeineToday } from "./diarycaffeine.js";
 export { viewFastEntry, viewSuppIntake } from "./diarysupp.js";
 export { diaryActions, diaryChange, diaryInput } from "./diaryactions.js";
 

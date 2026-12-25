@@ -36,6 +36,37 @@ export function formComplete(box) {
   return true;
 }
 
+const formFields = (box) => [...box.querySelectorAll("input, select, textarea")];
+
+/**
+ * Was der Nutzer während des Speicherns weitertippt, nach dem Neuzeichnen wieder einsetzen (1.382.1): Das Speichern
+ * eines Feldes zeichnet das Formular neu; Text, der inzwischen im nächsten Feld stand, ging dabei verloren.
+ * `typed`: während des Speicherns geänderte Felder, `focused`: Feld mit dem Fokus. Liefert die geänderten neuen Felder.
+ */
+export function restoreTyping(oldFields, newFields, typed, focused) {
+  const twin = (el) => {
+    if (el.id) return newFields.find((f) => f.id === el.id) ?? null;
+    return oldFields.length === newFields.length ? (newFields[oldFields.indexOf(el)] ?? null) : null;
+  };
+  const changed = [];
+  for (const el of typed) {
+    const t = twin(el);
+    if (!t || t.type === "checkbox" || t.type === "radio" || t.type === "file" || t.value === el.value) continue;
+    t.value = el.value;
+    changed.push(t);
+  }
+  const f = focused ? twin(focused) : null;
+  if (f) {
+    f.focus({ preventScroll: true });
+    try {
+      if (typeof focused.selectionStart === "number") f.setSelectionRange(focused.selectionStart, focused.selectionEnd);
+    } catch {
+      // Zahlen-, Datums- und Uhrzeitfelder haben keine Schreibmarke
+    }
+  }
+  return changed;
+}
+
 let ctx = null;
 const pendingBlur = new Set();
 
@@ -108,6 +139,17 @@ async function run(key) {
   let failed = false;
   busy = true;
   S.autosaving = true;
+  const oldFields = formFields(box);
+  const typed = new Set();
+  let focused = oldFields.includes(document.activeElement) ? document.activeElement : null;
+  const onInput = (ev) => {
+    if (oldFields.includes(ev.target)) typed.add(ev.target);
+  };
+  const onFocus = (ev) => {
+    focused = oldFields.includes(ev.target) ? ev.target : null;
+  };
+  document.addEventListener("input", onInput, true);
+  document.addEventListener("focusin", onFocus, true);
   store.watchWrites(async (k) => {
     if (!before.has(k)) before.set(k, await store.get(k));
   });
@@ -126,6 +168,18 @@ async function run(key) {
     toast.capture = null;
     S.autosaving = false;
     busy = false;
+    document.removeEventListener("input", onInput, true);
+    document.removeEventListener("focusin", onFocus, true);
+  }
+  // sofort nach dem Neuzeichnen: Getipptes und Fokus zurück, bevor der nächste Buchstabe kommt
+  if (!box.isConnected) {
+    const now = document.querySelector(`[data-autosave="${CSS.escape(key)}"]`);
+    if (now) {
+      for (const el of restoreTyping(oldFields, formFields(now), typed, focused)) {
+        // ein gesetzter Wert löst beim Verlassen kein „change“ aus: dann selbst speichern
+        el.addEventListener("blur", () => setTimeout(() => void run(key), 0), { once: true });
+      }
+    }
   }
   // nur melden, wenn sich wirklich etwas geändert hat (Feld nur betreten und verlassen: nichts)
   for (const [k, v] of [...before]) {
@@ -142,7 +196,7 @@ async function run(key) {
   if (focusId) {
     setTimeout(() => {
       const el = document.getElementById(focusId);
-      if (el && document.activeElement !== el) el.focus({ preventScroll: true });
+      if (el && (document.activeElement === document.body || !document.activeElement)) el.focus({ preventScroll: true });
     }, 0);
   }
   if (again.size) {

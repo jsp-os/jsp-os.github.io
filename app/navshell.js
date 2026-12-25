@@ -7,7 +7,7 @@ import { bodyOpenEntry } from "./body.js";
 import { drawerHtml, QUICK, quickSheetHtml, SECTIONS, setPrimeHidden, tabbarHtml } from "./nav.js";
 import { oneInputHtml, oneInputInput, usualHtml } from "./oneinput.js";
 import { newGutDraft } from "./microbiome.js";
-import { today as todayIso } from "./diary.js";
+import { newCaffeineToday, today as todayIso } from "./diary.js";
 import * as DP from "./devprefs.js";
 import { app, esc, go, render, S, toast } from "./appbase.js";
 import * as ND from "./nutridraft.js";
@@ -145,7 +145,13 @@ export function quickGo(id) {
     scrollToWhenReady("gut-form");
     return;
   }
-  if (id === "caffeine") S.icTab = "widgets";
+  if (id === "caffeine") {
+    // 1.382.1: direkt ins Formular „Koffein“ im Tagebuch (führte zur Koffein-Simulation, die nichts einträgt)
+    newCaffeineToday();
+    go("diary");
+    scrollToWhenReady("dcf-form");
+    return;
+  }
   if (id === "todo") {
     // To-do (1.145.0): Checklisten mit der To-do-Liste oben, Feld „Neue Aufgabe“ im Blick
     S.todoDate = t;
@@ -153,7 +159,7 @@ export function quickGo(id) {
     requestAnimationFrame(() => document.getElementById("todos-card")?.scrollIntoView({ block: "start" }));
     return;
   }
-  const view = { body: "body", training: "training", sleep: "sleep", recovery: "recovery", todo: "todos", caffeine: "icoach" }[id];
+  const view = { body: "body", training: "training", sleep: "sleep", recovery: "recovery", todo: "todos" }[id];
   return go(view ?? "home");
 }
 

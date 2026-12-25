@@ -179,6 +179,7 @@ function exerciseEditor() {
   const errors = S.trainErrors ?? {};
   return `<section class="card card--training" ${autoAttrs("train-ex", d.id ? "edit" : "new")}><h3>${d.id ? "Übung bearbeiten" : "Neue Übung"}</h3>
     ${notice()}
+    ${d.machineName ? `<p class="muted small">An der Maschine <b>${esc(d.machineName)}</b> – mit eigenem Verlauf und eigenen Bestleistungen, z. B. „Beinstrecker einbeinig“. Muskelgruppe leer lassen: Es gelten die der Maschine.</p>` : ""}
     <div class="field"><label for="ex-name">Name</label><input id="ex-name" type="text" maxlength="80" required value="${esc(d.name)}" data-exf="name">${fe(errors, "name")}</div>
     <div class="field"><label for="ex-category">Typ</label><select id="ex-category" data-exf="category" data-dbchange="exCategory">${D.labelsAll.EXERCISE_CATEGORIES.map((c) => `<option value="${c.value}" ${c.value === d.category ? "selected" : ""}>${esc(c.label)}</option>`).join("")}</select>${fe(errors, "category")}</div>
     ${
@@ -240,8 +241,12 @@ export function machineModels(catalog) {
     origin: m.origin ?? "import",
     updatedAt: m.updated_at ?? "",
     tags: list(m.tags),
+    kind: m.kind ?? undefined,
   }));
 }
+
+/** „Weight Stack · Selektorisiert“; gleiche Angaben nur einmal („Cardio“ statt „Cardio · Cardio“). */
+const kindText = (m) => [...new Set([m.category, m.machineType].filter(Boolean))].join(" · ");
 
 // Maschinen je Muskel (1.119.0, wie PC 1.0.195 / Verbesserung 29): Maschinen des aktiven Gyms
 function muscleMachinesCard() {
@@ -286,7 +291,7 @@ function muscleMachinesCard() {
 function machineList() {
   const S = X.S;
   const M = D.machinesDomain;
-  const machines = machineModels(S.catalog).filter((m) => !m.archived);
+  const machines = machineModels(S.catalog).filter((m) => S.trainMachineArchived || !m.archived);
   const { usage } = usageByExercise();
   const exByMachine = new Map();
   for (const e of [...S.catalog.exercises, ...(S.localExercises ?? [])]) {
@@ -301,9 +306,10 @@ function machineList() {
   if (onlyUsed) shown = shown.filter((m) => used(m) > 0);
   const qn = norm(f.query).trim();
   const exact = (m) => qn !== "" && [m.ownNumber, m.gymNumber].some((n) => n && norm(n) === qn);
-  shown = M.sortMachines ? M.sortMachines(shown, M.DEFAULT_MACHINE_SORT) : shown;
+  const sort = S.trainMachineSort ?? M.DEFAULT_MACHINE_SORT;
+  shown = M.sortMachines(shown, sort.key, sort.direction, new Map(machines.filter((m) => exByMachine.has(m.id)).map((m) => [m.id, used(m)])));
   shown = [...shown].sort((a, b) => Number(exact(b)) - Number(exact(a)));
-  return { machines, shown, exByMachine, usage, f, onlyUsed };
+  return { machines, shown, exByMachine, usage, f, onlyUsed, sort };
 }
 
 /**
@@ -314,7 +320,7 @@ export function machineNeighbor(delta) {
   const id = X.S.trainMachine;
   if (!id) return null;
   const { machines, shown } = machineList();
-  const list = shown.some((m) => m.id === id) ? shown : D.machinesDomain.sortMachines ? D.machinesDomain.sortMachines(machines, D.machinesDomain.DEFAULT_MACHINE_SORT) : machines;
+  const list = shown.some((m) => m.id === id) ? shown : D.machinesDomain.sortMachines(machines, "manufacturer", "asc");
   const i = list.findIndex((m) => m.id === id);
   if (i < 0) return null;
   const next = list[i + delta];
@@ -339,25 +345,49 @@ export function stepMachine(delta) {
 function machinesCard() {
   const S = X.S;
   const M = D.machinesDomain;
-  const { machines, shown, exByMachine, usage, f, onlyUsed } = machineList();
+  const { machines, shown, exByMachine, usage, f, sort } = machineList();
   const manufacturers = M.distinct(machines, (m) => m.manufacturer);
   const categories = M.distinct(machines, (m) => m.category);
   const muscles = M.distinct(machines, (m) => m.muscleGroups);
-  const filtered = f.query || f.manufacturer || f.category || f.muscle || onlyUsed;
   const sel = (id, label, key, options, extra = "") =>
-    `<div class="field"><label for="${id}">${label}</label><select id="${id}" data-mfilter="${key}"><option value="">Alle</option>${options.map(([v, l]) => `<option value="${esc(v)}" ${v === f[key] ? "selected" : ""}>${esc(l)}</option>`).join("")}${extra}</select></div>`;
+    `<div class="field"><label for="${id}">${label}</label><select id="${id}" data-mfilter="${key}"><option value="">Alle</option>${options.map(([v, l]) => `<option value="${esc(v)}" ${v === (f[key] ?? "") ? "selected" : ""}>${esc(l)}</option>`).join("")}${extra}</select></div>`;
   return `<details class="card ov-card card--training db-card" id="machines-title" data-card="db-machines"${cardOpen("db-machines") ? " open" : ""}><summary class="wo-head ov-card__head"><h3>Maschinendatenbank</h3></summary>
     <p class="muted small card-info">Maschinen kommen mit der Exportdatei vom PC bzw. (Konto ohne PC) unter Import/Export → „Maschinen aktualisieren“. Eigene Maschinen legst du hier an; bei allen Maschinen pflegst du eigene Nummer, Notiz und Schlagworte. Bilder und Doppelte zusammenführen gehen am PC.</p>
     <button class="btn sm primary" data-act="train-machine-new">Eigene Maschine anlegen</button>
     <div class="field"><label for="machine-search">Maschinen durchsuchen</label><input id="machine-search" type="search" placeholder="Name, Hersteller, Nummer, Muskelgruppe …" value="${esc(f.query)}" data-dbinput="machineQuery" autocomplete="off"></div>
-    ${sel("machine-manufacturer", "Hersteller", "manufacturer", manufacturers.map((x) => [x, x]))}
+    <div class="machine-filters">${sel("machine-manufacturer", "Hersteller", "manufacturer", manufacturers.map((x) => [x, x]))}
     ${sel("machine-category", "Kategorie", "category", categories.map((x) => [x, x]))}
-    ${sel("machine-muscle", "Muskelgruppe", "muscle", muscles.map((x) => [x, x]), `<option value="${M.NO_MUSCLE}" ${f.muscle === M.NO_MUSCLE ? "selected" : ""}>Ohne Muskelgruppe</option>`)}
-    <label class="toggle"><input type="checkbox" data-dbchange="machineUsed" ${onlyUsed ? "checked" : ""}> Nur im Training verwendete</label>
-    <p class="muted small" id="machine-count">${shown.length.toLocaleString("de-DE")} von ${machines.length.toLocaleString("de-DE")}${filtered ? ` · <button class="linkbtn" data-act="train-machine-reset">Filter zurücksetzen</button>` : ""}</p>
+    ${sel("machine-kind", "Art", "kind", M.MACHINE_KINDS.map((k) => [k.id, k.label]))}
+    ${sel("machine-muscle", "Muskelgruppe", "muscle", muscles.map((x) => [x, x]), `<option value="${M.NO_MUSCLE}" ${f.muscle === M.NO_MUSCLE ? "selected" : ""}>Ohne Muskelgruppe</option>`)}</div>
+    <label class="toggle"><input type="checkbox" data-dbchange="machineUsed" ${S.trainMachineUsed ? "checked" : ""}> Nur im Training verwendete</label>
+    <label class="toggle"><input type="checkbox" data-dbchange="machineArchived" ${S.trainMachineArchived ? "checked" : ""}> Archivierte anzeigen</label>
+    <div class="field machine-sort"><label for="machine-sort">Sortieren nach</label><span class="machine-sort__row"><select id="machine-sort" data-dbchange="machineSort">${Object.entries(M.MACHINE_SORT_LABELS)
+      .map(([k, l]) => `<option value="${k}" ${k === sort.key ? "selected" : ""}>${esc(l)}</option>`)
+      .join("")}</select><button class="btn sm" data-act="train-machine-sortdir" aria-label="Reihenfolge umkehren, jetzt ${sort.direction === "asc" ? "aufsteigend" : "absteigend"}">${sort.direction === "asc" ? "↑" : "↓"}</button></span></div>
+    <p class="muted small" id="machine-count" aria-live="polite">${machineCountHtml(shown.length, machines.length)}</p>
     ${machineDupHtml(machines)}
     <div id="machine-results">${machineRows(shown, exByMachine, usage)}</div>
   </details>`;
+}
+
+function machineCountHtml(shown, total) {
+  const f = X.S.trainMachineFilter ?? {};
+  const filtered = f.query || f.manufacturer || f.category || f.muscle || f.kind || X.S.trainMachineUsed;
+  return `${shown.toLocaleString("de-DE")} von ${total.toLocaleString("de-DE")}${filtered ? ` · <button class="linkbtn" data-act="train-machine-reset">Filter zurücksetzen</button>` : ""}`;
+}
+
+/** Nur Anzahl und Treffer erneuern (1.382.1): Das Suchfeld bleibt stehen, Tastatur und Schreibmarke auch. */
+let searchTimer = null;
+function refreshMachineResults() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const box = document.getElementById("machine-results");
+    const count = document.getElementById("machine-count");
+    if (!box || !count) return;
+    const { machines, shown, exByMachine, usage } = machineList();
+    count.innerHTML = machineCountHtml(shown.length, machines.length);
+    box.innerHTML = machineRows(shown, exByMachine, usage);
+  }, 150);
 }
 
 function machineRows(shown, exByMachine, usage) {
@@ -370,8 +400,8 @@ function machineRows(shown, exByMachine, usage) {
     .map((m) => {
       const exs = exByMachine.get(m.id) ?? [];
       const n = exs.reduce((a, e) => a + (usage.get(e.id) ?? 0), 0);
-      return `<li class="train-row" data-machine-row="${esc(m.id)}">${MI.thumbButton(m.id, [m.manufacturer, m.displayName].filter(Boolean).join(" · "))}<span class="train-row__main"><strong>${esc(m.displayName)}</strong>
-        <span class="muted small">${esc([m.manufacturer, m.series, [m.category, m.machineType].filter(Boolean).join(" · ")].filter(Boolean).join(" · "))}</span>
+      return `<li class="train-row" data-machine-row="${esc(m.id)}">${MI.thumbButton(m.id, [m.manufacturer, m.displayName].filter(Boolean).join(" · "))}<span class="train-row__main"><strong>${esc(m.displayName)}</strong>${m.archived || m.origin === "app" ? ` <span class="muted small">${[m.archived ? "Archiviert" : "", m.origin === "app" ? "Eigene" : ""].filter(Boolean).join(" · ")}</span>` : ""}
+        <span class="muted small">${esc([m.manufacturer, m.series, kindText(m)].filter(Boolean).join(" · "))}</span>
         <span class="small">${esc(m.muscleGroups.join(", ") || "–")}${M.numberLabel(m) ? ` · <strong>${esc(M.numberLabel(m))}</strong>` : ""}</span>
         ${exs.length ? `<span class="muted small">Im Training: ${esc(exs.map((e) => `${e.name} (${usage.get(e.id) ?? 0}×)`).join(", "))}</span>` : ""}</span>
         <span class="row-actions"><span class="tag">${n} ${n === 1 ? "Einheit" : "Einheiten"}</span><button class="linkbtn" data-act="train-machine-open" data-arg="${esc(m.id)}">Details</button></span></li>`;
@@ -406,7 +436,7 @@ function machineDetail() {
       }
     </div>
     ${pos && pos.total > 1 ? `<p class="muted small machine-nav__hint">Nach links oder rechts wischen: nächste bzw. vorige Maschine.</p>` : ""}
-    ${row("Hersteller", m.manufacturer)}${row("Serie", m.series)}${row("Kategorie · Typ", [m.category, m.machineType].filter(Boolean).join(" · "))}${row("Artikelnummer", m.articleNumber)}
+    ${row("Hersteller", m.manufacturer)}${row("Serie", m.series)}${row("Kategorie · Typ", kindText(m))}${row("Art", D.machinesDomain.MACHINE_KIND_LABELS[D.machinesDomain.machineKindOf(m)])}${row("Artikelnummer", m.articleNumber)}${row("Status", m.archived ? "Archiviert" : "")}
     ${row("Eigene Nummer", m.ownNumber)}${row("dasGym-Nummer", m.gymNumber)}${row("Muskelgruppen", m.muscleGroups.join(", "))}${row("Besonderheiten", m.features.join(", "))}
     ${focus.length ? row("Muskelfokus", focus.map(([mu, p]) => `${D.MUSCLE_LABELS[mu] ?? mu} ${F(p)} %`).join(", ")) : ""}
     ${row("Notiz", m.notes)}${row("Schlagworte", m.tags.join(", "))}${row("Bilder", m.images.length ? `${m.images.length} am PC${MI.has(m.id) ? ` · ${MI.countOf(m.id)} auf dem Handy` : " · aufs Handy unter Import/Export → Maschinenbilder"}` : "")}
@@ -419,6 +449,7 @@ function machineDetail() {
         ? `<ul class="train-list">${exs.map((e) => `<li class="train-row"><span class="train-row__main"><strong>${esc(e.name)}</strong><span class="muted small">${usage.get(e.id) ?? 0} ${(usage.get(e.id) ?? 0) === 1 ? "Einheit" : "Einheiten"}${e.muscle_group ? ` · ${esc(e.muscle_group)}` : ""}</span></span><button class="linkbtn" data-act="train-ex-edit" data-arg="${esc(e.id)}">Bearbeiten</button></li>`).join("")}</ul>`
         : `<p class="muted small">Noch keine Übung – sie entsteht, sobald du die Maschine im Training oder in einem Plan wählst.</p>`
     }
+    <div class="row-actions"><button class="btn sm" data-act="train-machine-ex-new" data-arg="${esc(m.id)}">+ Übung an dieser Maschine</button></div>
     <div class="row-actions"><button class="btn sm primary" data-act="train-machine-edit" data-arg="${esc(m.id)}">${m.origin === "app" ? "Bearbeiten" : "Nummer, Notiz, Schlagworte"}</button>${
       m.origin === "app" && !exs.length ? `<button class="btn sm danger" data-act="train-machine-delete" data-arg="${esc(m.id)}">Löschen</button>` : ""
     }</div>
@@ -829,7 +860,8 @@ export const dbActions = {
       profiles = [];
     }
     S.trainExEdit = { id: row.id, name: row.name, category: row.category ?? "strength", cardioKind: row.cardio_kind ?? "", muscleGroup: row.muscle_group ?? "", discipline: row.discipline ?? "", equipment: row.equipment ?? "", notes: row.notes ?? "", resistanceProfiles: Array.isArray(profiles) ? profiles : [], archived: Boolean(row.archived) };
-    S.trainMachine = null;
+    // Von der Maschine aus geöffnet: „Fertig“ führt zu ihr zurück (S.trainMachine bleibt, 1.382.1)
+    if (!el.closest(".machine-detail")) S.trainMachine = null;
     S.trainNotice = null;
     S.trainErrors = {};
     X.rerender();
@@ -853,7 +885,7 @@ export const dbActions = {
         if (!row) throw new Error("Die Übung gibt es nicht mehr.");
         await saveExerciseRow(row, patch);
       } else {
-        const row = TR.saveExercise(S.catalogRaw, S.train, { id: null, ...patch }, { uuid: X.uuid, now: new Date(), all: [...S.catalog.exercises, ...(S.localExercises ?? [])] });
+        const row = TR.saveExercise(S.catalogRaw, S.train, { id: null, machineId: d.machineId ?? null, ...patch }, { uuid: X.uuid, now: new Date(), all: [...S.catalog.exercises, ...(S.localExercises ?? [])] });
         await X.persistTrain();
         d.id = row?.id ?? null;
       }
@@ -909,7 +941,25 @@ export const dbActions = {
   "train-machine-reset": () => {
     X.S.trainMachineFilter = null;
     X.S.trainMachineUsed = false;
+    X.S.trainMachineLimit = 30;
     X.rerender();
+  },
+  "train-machine-sortdir": () => {
+    const s = X.S.trainMachineSort ?? D.machinesDomain.DEFAULT_MACHINE_SORT;
+    X.S.trainMachineSort = { key: s.key, direction: s.direction === "asc" ? "desc" : "asc" };
+    X.rerender();
+  },
+  /** Weitere Übung an der Maschine (1.382.1, wie am PC): eigener Verlauf, eigene Bestleistungen */
+  "train-machine-ex-new": (el) => {
+    const S = X.S;
+    const m = machineModels(S.catalog).find((x) => x.id === el.dataset.arg);
+    if (!m) return;
+    const cardio = D.machinesDomain.machineKindOf(m) === "cardio";
+    S.trainExEdit = { id: null, name: "", category: cardio ? "cardio" : "strength", cardioKind: "", muscleGroup: "", discipline: "", equipment: "", notes: "", resistanceProfiles: [], archived: false, machineId: m.id, machineName: m.displayName };
+    S.trainNotice = null;
+    S.trainErrors = {};
+    X.rerender();
+    window.scrollTo(0, 0);
   },
   "train-machine-open": (el) => {
     X.S.trainMachine = el.dataset.arg;
@@ -1215,14 +1265,8 @@ export function dbInput(el) {
     }
   } else if (k === "machineQuery") {
     S.trainMachineFilter = { ...(S.trainMachineFilter ?? {}), query: el.value };
-    const box = document.getElementById("machines-title");
-    if (box) {
-      const pos = el.selectionStart;
-      box.outerHTML = machinesCard();
-      const again = document.getElementById("machine-search");
-      again?.focus();
-      again?.setSelectionRange(pos, pos);
-    }
+    S.trainMachineLimit = 30;
+    refreshMachineResults();
   } else if (k === "sportQuery") {
     S.trainSportQuery = el.value;
     const box = document.getElementById("sports-title");
@@ -1241,6 +1285,7 @@ export function dbChange(el) {
   const S = X.S;
   if (el.dataset.mfilter) {
     S.trainMachineFilter = { ...(S.trainMachineFilter ?? {}), [el.dataset.mfilter]: el.value };
+    S.trainMachineLimit = 30;
     X.rerender();
     return true;
   }
@@ -1260,7 +1305,11 @@ export function dbChange(el) {
   else if (k === "exMethod") S.trainExMethod = el.value;
   else if (k === "exTool") S.trainExTool = el.value;
   else if (k === "exCategory") syncExercise();
-  else if (k === "machineUsed") S.trainMachineUsed = el.checked;
+  else if (k === "machineUsed") {
+    S.trainMachineUsed = el.checked;
+    S.trainMachineLimit = 30;
+  } else if (k === "machineArchived") S.trainMachineArchived = el.checked;
+  else if (k === "machineSort") S.trainMachineSort = { key: el.value, direction: "asc" };
   else if (k === "sportArchived") S.trainSportArchived = el.checked;
   else if (k === "sportCategory") S.trainSportCategory = el.value;
   else if (k === "ckBefore") S.trainBefore = el.value;
