@@ -76436,8 +76436,9 @@ function outerChild(card2, el) {
 }
 function headOf2(card2) {
   const own = card2.querySelector(HEAD2);
-  if (own && own.closest(".card") === card2) return outerChild(card2, own);
   const h = card2.querySelector("h2, h3");
+  const inner = own && h && own !== h && !own.contains(h) && !!(own.compareDocumentPosition(h) & 2);
+  if (own && !inner && own.closest(".card") === card2) return outerChild(card2, own);
   return h && h.closest(".card") === card2 ? outerChild(card2, h) : null;
 }
 function titleOf2(card2) {

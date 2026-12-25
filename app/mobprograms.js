@@ -118,6 +118,7 @@ export const mobilityProgramActions = {
       await adopt(el.dataset.arg);
     } catch (e) {
       setNotice("error", e?.message ?? String(e));
+      X.toast(e?.message ?? String(e), true);
     }
     X.rerender();
   },
@@ -134,8 +135,10 @@ export const mobilityProgramActions = {
       const day = plan?.days[0];
       if (day?.exercises.length) return X.startPlanDay(day.id);
       setNotice("error", NO_EXERCISES);
+      X.toast(NO_EXERCISES, true); // die Meldung oben ist beim Antippen weiter unten nicht zu sehen
     } catch (e) {
       setNotice("error", e?.message ?? String(e));
+      X.toast(e?.message ?? String(e), true);
     }
     X.rerender();
   },

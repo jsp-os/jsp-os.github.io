@@ -266,7 +266,10 @@ export const trainingActions = {
     // Formular stehen, bis sie vollständig ist – z. B. solange „von“ und „bis“ noch fehlen. Der Rest wird gespeichert.
     const listed = neatActListed(d.date);
     const fresh = all[listed] ?? null;
-    const hold = S.autosaving && fresh && !D.neatActivities.isEmptyActivity(fresh) && !(fresh.label.trim() && fresh.minutes.trim()) ? fresh : null;
+    // 1.384.0: auch „von“/MET zählen als begonnen (gingen sonst verloren); solange noch ein Feld der neuen
+    // Tätigkeit aktiv ist, bleibt sie offen – sonst klappte sie beim Wechsel von Minuten zu MET weg
+    const inForm = Boolean(document.activeElement?.closest?.(".neat-act--new"));
+    const hold = S.autosaving && TR.holdNewActivity(fresh, inForm) ? fresh : null;
     const hadErrors = Object.keys(S.trainErrors ?? {}).length > 0;
     const acts = hold ? all.slice(0, listed) : all;
     const filled = acts.filter((a) => !D.neatActivities.isEmptyActivity(a));

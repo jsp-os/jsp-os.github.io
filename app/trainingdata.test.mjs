@@ -494,3 +494,16 @@ test("withReferences: To-do einer eigenen Liste nimmt die Liste mit (Meldung 19.
   assert.deepEqual(out.todo_list, [list]);
   assert.equal(out.todo.length, 2);
 });
+
+test("Neue Tätigkeit: begonnene Angaben bleiben beim automatischen Speichern stehen (1.384.0)", () => {
+  const a = (o) => ({ label: "", minutes: "", met: "", metEstimated: false, start: "", end: "", ...o });
+  assert.equal(TR.holdNewActivity(a({}), true), false);
+  assert.equal(TR.holdNewActivity(null, true), false);
+  // nur MET oder nur „von“ eingetragen: ging vorher verloren
+  assert.equal(TR.holdNewActivity(a({ met: "12" }), false), true);
+  assert.equal(TR.holdNewActivity(a({ start: "09:00" }), false), true);
+  assert.equal(TR.holdNewActivity(a({ met: "3,3", metEstimated: true }), false), false);
+  // vollständig: erst übernehmen, wenn kein Feld der neuen Tätigkeit mehr aktiv ist
+  assert.equal(TR.holdNewActivity(a({ label: "Staubsaugen", minutes: "30" }), true), true);
+  assert.equal(TR.holdNewActivity(a({ label: "Staubsaugen", minutes: "30" }), false), false);
+});

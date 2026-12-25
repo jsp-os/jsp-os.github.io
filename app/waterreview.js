@@ -11,7 +11,11 @@ const H = () => D.hydration;
 const esc = (v) => X.esc(v);
 const fmt = (v, d = 0) => D.formatNumber(v, d);
 const pct = (v) => (v === null || v === undefined ? "–" : `${fmt(v * 100, 0)} %`);
-const signed = (v, d) => `${v > 0 ? "+" : v < 0 ? "−" : "±"}${fmt(Math.abs(v), d)}`;
+/** Mit Vorzeichen; auf null Gerundetes bekommt „±“ (nicht „−0,0“) */
+const signed = (v, d) => {
+  const r = Math.round(v * 10 ** d) / 10 ** d;
+  return `${r > 0 ? "+" : r < 0 ? "−" : "±"}${fmt(Math.abs(r), d)}`;
+};
 const WEEKDAY = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const weekday = (iso) => WEEKDAY[new Date(`${iso}T00:00:00Z`).getUTCDay()];
 const short = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;

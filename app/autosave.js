@@ -105,6 +105,14 @@ export function initAutosave(c) {
     // nach den übrigen Verarbeitungen der Änderung (die das Formular neu zeichnen können)
     setTimeout(() => void run(key), 0);
   });
+  // `data-autosave-leave` (1.384.0): Teilformular, das erst beim Verlassen übernommen wird (neue Tätigkeit)
+  document.addEventListener("focusout", (ev) => {
+    const part = ev.target.closest?.("[data-autosave-leave]");
+    const box = part?.closest("[data-autosave]");
+    if (!box || part.contains(ev.relatedTarget)) return;
+    const key = box.dataset.autosave;
+    setTimeout(() => void run(key), 0);
+  });
   // Knöpfe, die den Inhalt ändern (z. B. Supplement hinzufügen): danach ebenfalls speichern
   document.addEventListener("click", (ev) => {
     const el = ev.target.closest?.("[data-autosave-click]");

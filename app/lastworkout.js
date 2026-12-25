@@ -181,9 +181,9 @@ export function lastWorkoutHtml(S, db, log, exercises, machines, focus, rerender
     ${
       strength.length
         ? `<h4>Leistung gegenüber letztem Mal</h4>
-    <table class="lw-perf"><thead><tr><th>Übung</th><th>Δ e1RM</th><th>Δ Vol.</th><th>Verlauf</th><th>Ø Pause</th></tr></thead><tbody>
+    <div class="table-scroll"><table class="lw-perf"><thead><tr><th>Übung</th><th>Δ e1RM</th><th>Δ Vol.</th><th>Verlauf</th><th>Ø Pause</th></tr></thead><tbody>
       ${strength.map((e) => `<tr><td>${esc(e.name)}</td><td class="${tone(e.e1rmDeltaPct)}">${pct(e.e1rmDeltaPct)}</td><td class="${tone(e.volumeDeltaPct)}">${pct(e.volumeDeltaPct)}</td><td>${spark(e.trend.map((t) => t.value))}</td><td>${e.avgPause === null ? "–" : mmss(e.avgPause)}${e.targetPause ? `/${mmss(e.targetPause)}` : ""}</td></tr>`).join("")}
-    </tbody></table>`
+    </tbody></table></div>`
         : ""
     }
     <h4>Muskeln und Wochenstand</h4>
@@ -356,14 +356,14 @@ function zoneBarHtml(c) {
 function cardioTableHtml(c) {
   const C = D.cardioAnalysis;
   return `<h4>Cardio gegenüber letztem Mal</h4>
-    <table class="lw-perf"><thead><tr><th>Block</th><th>Ø</th><th>Je Schlag</th><th>Δ</th></tr></thead><tbody>
+    <div class="table-scroll"><table class="lw-perf"><thead><tr><th>Block</th><th>Ø</th><th>Je Schlag</th><th>Δ</th></tr></thead><tbody>
       ${c.blocks
         .map(
           (b) =>
             `<tr><td>${esc(b.name)}<br><span class="muted small">${mmss(b.durationSeconds)}</span></td><td>${b.powerAvg !== null ? `${b.powerAvg} W` : b.speedKmh !== null ? `${String(b.speedKmh).replace(".", ",")} km/h` : "–"}</td><td>${b.efficiency !== null ? `${String(b.efficiency.toFixed(2)).replace(".", ",")} ${b.unit}` : "–"}</td><td class="${tone(b.efficiencyDeltaPct)}">${pct(b.efficiencyDeltaPct)}</td></tr>`,
         )
         .join("")}
-    </tbody></table>
+    </tbody></table></div>
     <details class="lw-info"><summary aria-label="Erklärung Leistung je Herzschlag">ⓘ Je Schlag</summary><span class="small">${esc(C.EFFICIENCY_INFO)}</span></details>`;
 }
 

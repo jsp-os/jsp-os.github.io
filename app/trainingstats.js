@@ -34,6 +34,8 @@ export function initTrainingStats(ctx) {
 }
 
 const F = (v, d = 0) => D.formatNumber(v, d);
+/** Angaben mit „ · “ verbinden; fehlende fallen weg statt als „–“ stehen zu bleiben */
+const joined = (parts) => parts.filter(Boolean).join(" · ");
 const fmtDate = (d) => D.formatDate(d);
 const C = () => D.trainingCalc;
 
@@ -310,7 +312,7 @@ export function viewReviewTab() {
         .reverse()
         .map(
           (s) => `<li class="train-row"><span class="train-row__date">${fmtDate(s.date)}</span><span class="train-row__main"><strong>${esc(s.title)}</strong>
-            <span class="muted small">${s.exercises} Übungen · ${s.workingSets} Sätze · ${F(s.reps)} Wdh. · ${esc(fv(s.volumeKg))}</span></span></li>`,
+            <span class="muted small">${s.exercises} ${s.exercises === 1 ? "Übung" : "Übungen"} · ${s.workingSets} ${s.workingSets === 1 ? "Satz" : "Sätze"}${s.reps > 0 ? ` · ${F(s.reps)} Wdh.` : ""}${s.volumeKg > 0 ? ` · ${esc(fv(s.volumeKg))}` : ""}</span></span></li>`,
         )
         .join("")}</ul>
     </section>` },
@@ -409,7 +411,8 @@ function monthBarsSvg(values, year) {
   const top = Math.ceil(max / step) * step;
   const W = 360;
   const H = 200;
-  const left = 44;
+  // Platz für die längste Zahl der Achse (sonst wird „150.000“ links abgeschnitten)
+  const left = Math.max(44, F(top).length * 6.6 + 10);
   const bottom = 22;
   const plotW = W - left - 4;
   const plotH = H - bottom - 8;
@@ -613,9 +616,9 @@ export function viewProgressTab() {
     ${
       muscleWeeks.rows.length
         ? `<section class="card card--training"><div class="wo-head"><h3>Arbeitssätze je Muskelgruppe</h3><span class="tag">letzte 4 Wochen</span></div>
-          <div class="table-scroll"><table class="data-table"><thead><tr><th>Muskelgruppe</th>${muscleWeeks.weeks.map((w, i) => `<th class="num" title="${esc(`${fmtDate(w.start)} – ${fmtDate(w.end)}`)}">${esc(i === muscleWeeks.weeks.length - 1 ? `${w.label} (laufend)` : w.label)}</th>`).join("")}</tr></thead>
+          <div class="table-scroll table-scroll--slim"><table class="data-table"><thead><tr><th>Muskelgruppe</th>${muscleWeeks.weeks.map((w, i) => `<th class="num" title="${esc(`${fmtDate(w.start)} – ${fmtDate(w.end)}`)}">${esc(i === muscleWeeks.weeks.length - 1 ? `${w.label}*` : w.label)}</th>`).join("")}</tr></thead>
           <tbody>${muscleWeeks.rows.map((r) => `<tr><td>${esc(r.group)}</td>${r.sets.map((n, i) => `<td class="num">${n > 0 ? `${F(n, Number.isInteger(n) ? 0 : 1)}${(r.volumeKg[i] ?? 0) > 0 ? `<span class="sub">${esc(C().formatVolume(r.volumeKg[i] ?? 0))}</span>` : ""}` : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-          <p class="muted small card__note">Arbeitssätze von Kraftübungen je Kalenderwoche (Montag–Sonntag), darunter das Volumen. Verteilung wie in der Körperkarte: Fokus der Übung bzw. Maschine, sonst die Muskelgruppe aus der Übungsdatenbank; je Gruppe zählt der am stärksten belastete Teil.</p></section>`
+          <p class="muted small card__note">Arbeitssätze von Kraftübungen je Kalenderwoche (Montag–Sonntag; * = laufende Woche), darunter das Volumen. Verteilung wie in der Körperkarte: Fokus der Übung bzw. Maschine, sonst die Muskelgruppe aus der Übungsdatenbank; je Gruppe zählt der am stärksten belastete Teil.</p></section>`
         : ""
     }
     <section class="card"><div class="wo-head"><h3>Bestleistungen aller Übungen</h3><span class="tag">gemessen, nicht geschätzt</span></div>
@@ -805,7 +808,7 @@ export function viewCardioTab() {
   return `<section class="card card--training cardio-week">
       <h3 class="cardio-week__label">Diese Woche</h3>
       <p class="cardio-week__value">${dieseWoche > 0 ? esc(D.formatDuration(dieseWoche)) : "–"}<span class="cardio-week__unit">Cardio</span></p>
-      <div class="goal-bar" role="img" aria-label="${esc(`${dieseWoche} von ${R.WHO_MIN_MINUTES} Minuten der WHO-Empfehlung`)}"><span class="goal-bar__fill${dieseWoche >= R.WHO_MIN_MINUTES ? " is-reached" : ""}" style="width:${whoAnteil.toFixed(1)}%"></span></div>
+      <div class="goal-bar goal-bar--energy" role="img" aria-label="${esc(`${dieseWoche} von ${R.WHO_MIN_MINUTES} Minuten der WHO-Empfehlung`)}"><span class="goal-bar__fill" style="width:${whoAnteil.toFixed(1)}%;background:${dieseWoche >= R.WHO_MIN_MINUTES ? COLOR.recovery : COLOR.training}"></span></div>
       <p class="muted small">${
         dieseWoche >= R.WHO_MIN_MINUTES
           ? `WHO-Empfehlung erreicht (${R.WHO_MIN_MINUTES}–${R.WHO_MAX_MINUTES} min je Woche).`
@@ -823,7 +826,7 @@ export function viewCardioTab() {
       <p class="muted small card-info">Die gestrichelte Linie ist der Durchschnitt der letzten ${perWeek.length} Wochen; Wochen ohne Cardio zählen darin mit.${measure !== "sessions" ? ` Die Hilfslinien bei ${R.WHO_MIN_MINUTES} und ${R.WHO_MAX_MINUTES} Minuten zeigen die WHO-Empfehlung für moderate Ausdauer je Woche (bei intensiver Ausdauer reicht die Hälfte).` : ""}</p>
     </section>
     <section class="card card--training"><div class="wo-head"><h3>Zeit in Trainingszonen</h3><span class="tag">locker (bis Zone 2) ${percent(z.easyShare)} · intensiv (Zone 3–5) ${percent(z.hardShare)}</span></div>
-      ${z.withHr > 0 ? `<div class="goal-bar cardio-zonesplit" role="img" aria-label="${esc(`${percent(z.easyShare)} locker, ${percent(z.hardShare)} intensiv`)}"><span class="goal-bar__fill cardio-zonesplit__easy" style="width:${((z.easyShare ?? 0) * 100).toFixed(1)}%"></span><span class="goal-bar__fill cardio-zonesplit__hard" style="width:${((z.hardShare ?? 0) * 100).toFixed(1)}%"></span></div>` : ""}
+      ${z.withHr > 0 ? `<div class="goal-bar cardio-zonesplit" role="img" aria-label="${esc(`${percent(z.easyShare)} locker, ${percent(z.hardShare)} intensiv`)}"><span class="goal-bar__fill cardio-zonesplit__easy" style="background:${COLOR.recovery};width:${((z.easyShare ?? 0) * 100).toFixed(1)}%"></span><span class="goal-bar__fill cardio-zonesplit__hard" style="background:${COLOR.training};width:${((z.hardShare ?? 0) * 100).toFixed(1)}%"></span></div>` : ""}
       <ul class="zone-list">${D.heart.ZONE_TITLES.map((title, i) => {
         const sec = z.zones[i] ?? 0;
         const share = z.withHr > 0 ? sec / z.withHr : null;
@@ -851,13 +854,13 @@ export function viewCardioTab() {
     <section class="card card--training"><div class="wo-head"><h3>Cardio-Einheiten</h3><span class="tag">${shown.length} Einträge</span></div>
       ${
         shown.length
-          ? `<ul class="train-list">${[...shown]
+          ? `<ul class="train-list train-list--corner">${[...shown]
               .reverse()
               .map(
-                (s) => `<li class="train-row"><span class="train-row__date">${fmtDate(s.date)}</span><span class="train-row__main"><strong>${esc(s.exerciseName)}</strong> <span class="muted small">· ${esc(label(s.kind))}</span>
-                  <span class="small">${esc(D.cardio.formatDuration(s.durationSeconds) || "–")} · ${s.distanceM > 0 ? `${F(s.distanceM / 1000, 2)} km` : "–"} · ${esc(D.cardio.cardioPace(s.kind, s.durationSeconds, s.distanceM) ?? "–")}</span>
-                  <span class="muted small">Ø Puls ${s.hrAvg !== null ? F(s.hrAvg) : "–"} · Ø Watt ${s.powerAvg !== null ? F(s.powerAvg) : "–"} · ${s.kcal !== null ? `${F(s.kcal)} kcal` : "– kcal"}${s.deviceKcal !== null || s.deviceKcalNet !== null ? ` (Gerät ${[s.deviceKcal !== null ? `${F(s.deviceKcal)} brutto` : "", s.deviceKcalNet !== null ? `${F(s.deviceKcalNet)} netto` : ""].filter(Boolean).join(" / ")})` : ""}${s.metMinutes !== null && s.metMinutes !== undefined ? ` · ${F(s.metMinutes)} MET-min${s.metMinutesDevice > 0 ? " (Gerät)" : ""}` : ""}</span>
-                  <span class="muted small">${esc(s.methods.map(D.cardio.cardioMethodLabel).join(", ") || "–")}</span></span><span class="train-row__acts"><button class="linkbtn" data-act="edit-workout" data-arg="${esc(s.workoutId)}" aria-label="${esc(s.exerciseName)} vom ${fmtDate(s.date)} bearbeiten">Bearbeiten</button></span></li>`,
+                (s) => `<li class="train-row"><span class="train-row__date">${fmtDate(s.date)}</span><span class="train-row__main"><strong>${esc(s.exerciseName)}</strong> <span class="muted small">${esc(label(s.kind))}</span>
+                  <span class="small">${esc(joined([D.cardio.formatDuration(s.durationSeconds), s.distanceM > 0 ? `${F(s.distanceM / 1000, 2)} km` : "", D.cardio.cardioPace(s.kind, s.durationSeconds, s.distanceM)]) || "ohne Dauer und Strecke")}</span>
+                  <span class="muted small">${esc(joined([s.hrAvg !== null ? `Ø Puls ${F(s.hrAvg)}` : "", s.powerAvg !== null ? `Ø Watt ${F(s.powerAvg)}` : "", s.kcal !== null ? `${F(s.kcal)} kcal` : "ohne kcal"]))}${s.deviceKcal !== null || s.deviceKcalNet !== null ? ` (Gerät ${[s.deviceKcal !== null ? `${F(s.deviceKcal)} brutto` : "", s.deviceKcalNet !== null ? `${F(s.deviceKcalNet)} netto` : ""].filter(Boolean).join(" / ")})` : ""}${s.metMinutes !== null && s.metMinutes !== undefined ? ` · ${F(s.metMinutes)} MET-min${s.metMinutesDevice > 0 ? " (Gerät)" : ""}` : ""}</span>${s.methods.length ? `
+                  <span class="muted small">${esc(s.methods.map(D.cardio.cardioMethodLabel).join(", "))}</span>` : ""}</span><span class="train-row__acts"><button class="linkbtn" data-act="edit-workout" data-arg="${esc(s.workoutId)}" aria-label="${esc(s.exerciseName)} vom ${fmtDate(s.date)} bearbeiten">Bearbeiten</button></span></li>`,
               )
               .join("")}</ul>`
           : `<p class="muted">Keine Einträge im gewählten Zeitraum.</p>`

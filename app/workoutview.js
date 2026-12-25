@@ -143,7 +143,7 @@ export function viewWorkout() {
     ? `${fmtDate(w.date)} · bearbeiten`
     : `${fmtDate(w.date)} · seit ${C.localTime(new Date(w.startedAt))} Uhr`;
   return `${header(w.title, { back: "home", sub })}<main class="wrap">
-    <div class="wo-head"><span class="muted small">${w.exercises.length} Übungen · ${C.fmtNum(C.volumeKg(w), 0)} kg Volumen</span>${
+    <div class="wo-head"><span class="muted small">${w.exercises.length} ${w.exercises.length === 1 ? "Übung" : "Übungen"} · ${Math.round(C.volumeKg(w)).toLocaleString("de-DE")} kg Volumen</span>${
       edit ? `<span class="tag">${w.backfill ? "Nachtragen" : "Bearbeitung"}</span>` : `<span class="clock" data-clock>${fmtSec((Date.now() - new Date(w.startedAt)) / 1000)}</span>`
     }</div>
     ${cardioLiveHtml(w)}
@@ -982,7 +982,7 @@ export function viewFinish() {
         ? `<section class="card"><div class="field"><label for="wo-date">Datum</label><input id="wo-date" type="date" value="${esc(w.date ?? "")}" max="${esc(todayIso())}" data-wfield="date"></div>
            <div class="field"><label for="wo-start">Uhrzeit (optional)</label><input id="wo-start" type="time" value="${esc(w.startTime ?? "")}" data-wfield="startTime"></div>
            <div class="field"><label for="wo-duration">Dauer in Minuten${w.backfill ? " (optional)" : ""}</label><input id="wo-duration" type="text" inputmode="numeric" value="${w.durationMin ?? ""}" data-wfield="durationMin"></div>
-           <p class="muted small">${w.exercises.length} ${w.exercises.length === 1 ? "Übung" : "Übungen"} · ${C.fmtNum(C.volumeKg(w), 0)} kg Volumen. ${
+           <p class="muted small">${w.exercises.length} ${w.exercises.length === 1 ? "Übung" : "Übungen"} · ${Math.round(C.volumeKg(w)).toLocaleString("de-DE")} kg Volumen. ${
              w.backfill
                ? "Nach dem Speichern steht die Einheit unter Training → Einheiten; mit „An den PC senden“ und „Abgleichen (zweites Gerät)“ kommt sie an den PC."
                : "Nach dem Speichern zählt das Training wieder als „offen“ – mit „An den PC senden“ und „Abgleichen (zweites Gerät)“ übernimmt der PC die Änderungen, auch entfernte Sätze und Übungen."
@@ -993,11 +993,11 @@ export function viewFinish() {
       <div class="stat">
         <div><b>${fmtSec((Date.now() - new Date(w.startedAt)) / 1000)}</b><span>Dauer</span></div>
         <div><b>${w.exercises.length}</b><span>Übungen</span></div>
-        <div><b>${C.fmtNum(C.volumeKg(w), 0)}</b><span>kg Volumen</span></div>
+        <div><b>${Math.round(C.volumeKg(w)).toLocaleString("de-DE")}</b><span>kg Volumen</span></div>
       </div>
     </section>
     <section class="card">
-      <h3>Wie anstrengend war es? (1–10)</h3>
+      <h3>Wie anstrengend war es? (1&#8288;–&#8288;10)</h3>
       <div class="rpe-row">${Array.from({ length: 10 }, (_, i) => i + 1)
         .map((n) => `<button data-act="exertion" data-arg="${n}" class="${w.perceivedExertion === n ? "on" : ""}">${n}</button>`)
         .join("")}</div>
@@ -1042,7 +1042,7 @@ export function viewDetail() {
     <section class="card"><div class="stat">
       <div><b>${w.durationMin ?? "–"}</b><span>Minuten</span></div>
       <div><b>${w.perceivedExertion ?? "–"}</b><span>Anstrengung</span></div>
-      <div><b>${C.fmtNum(C.volumeKg(w), 0)}</b><span>kg Volumen</span></div>
+      <div><b>${Math.round(C.volumeKg(w)).toLocaleString("de-DE")}</b><span>kg Volumen</span></div>
     </div>${w.competition ? `<p class="small"><b>${esc(competitionText(w.competition))}</b></p>` : ""}${w.notes ? `<p class="small">${esc(w.notes)}</p>` : ""}
     <p class="muted small">${!own ? "Einheit vom PC." : w.exported ? "An den PC gesendet." : "Noch nicht an den PC gesendet."}</p></section>
     ${w.exercises

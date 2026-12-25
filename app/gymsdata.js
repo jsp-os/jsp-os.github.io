@@ -432,7 +432,8 @@ function removeEntryRow(catalog, local, row, at) {
   const own = local.entries[row.id];
   delete local.entries[row.id];
   const onPc = (catalog?.pc?.gym_machine ?? []).some((r) => r.id === row.id) || (row.gym_id === REFERENCE_ID && virtualEntries(catalog).some((r) => r.id === row.id));
-  if (onPc || own?.sent) local.deleted[`gym_machine:${row.id}`] = { table: "gym_machine", id: row.id, at, sent: false };
+  // ohne eigene Zeile stammt der Eintrag vom PC oder aus der Referenzliste (auch, wenn er am PC noch fehlt, 1.384.0)
+  if (onPc || !own || own.sent) local.deleted[`gym_machine:${row.id}`] = { table: "gym_machine", id: row.id, at, sent: false };
 }
 
 /**

@@ -885,8 +885,18 @@ ND.initDraft({
   write: (key, value) => store.setDirect(key, value),
   reload: (keys) => reloadKeys(keys),
   apply: (key, value) => FROM_VALUE[key]?.(value),
-  rerender: () => rerenderKeepScroll(),
+  rerender: () => (showDraftBarOnly() ? undefined : rerenderKeepScroll()),
 });
+/**
+ * Erste offene Änderung beim Tippen (1.384.0): nur die Leiste einfügen statt neu zu zeichnen – sonst verlor das Feld
+ * (z. B. „Name des Gerichts“) nach dem ersten Buchstaben den Fokus und der Rest des Wortes fehlte.
+ */
+function showDraftBarOnly() {
+  if (S.quickOpen || !document.activeElement?.matches?.("input, textarea")) return false;
+  if (!app.querySelector(".nd-bar")) app.insertAdjacentHTML("beforeend", ND.draftBarHtml());
+  document.body.classList.add("has-nd-bar");
+  return true;
+}
 store.setDraftHook(ND.intercept);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) void ND.persistNow();

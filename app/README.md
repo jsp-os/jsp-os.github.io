@@ -4822,3 +4822,12 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - `autosave.js`: `restoreTyping` – Eingaben während des automatischen Speicherns gehen nicht mehr verloren (alle Formulare).
 - „+“ → Koffein öffnet das Formular im Tagebuch (`newCaffeineToday`, `diarycaffeine.js`), nicht mehr den Simulator. Test `schnellwege.test.mjs`.
 - `machinesync.js`: Art der Maschine (`kindFrom`) beim Aktualisieren und beim Master-Import; eigene Wahl bleibt. `startpaket.json`: 5.053 Maschinen mit richtiger Art (vorher alle „strength“).
+
+## 1.384.0 (25.12.2026, PC 1.0.480): Training und Nutrition durchgeprüft
+
+- NEAT, neue Tätigkeit: begonnene Angaben (auch nur MET oder „von“) bleiben beim automatischen Speichern stehen (`trainingdata.holdNewActivity`); übernommen wird beim Verlassen des Teilformulars (`data-autosave-leave` in `autosave.js`).
+- Nutrition: Die Speichern-Leiste erscheint beim Tippen ohne Neuzeichnen (`showDraftBarOnly` in `app.js`), das Feld behält den Fokus. Tippen in einem Feld zählt als eine Änderung (`nutridraft.js`).
+- Alkohol: Knopf „Eintragen“ für vorausgefüllte Werte (auch am PC).
+- Meine Gyms: Entfernen wirkt auch bei Maschinen der Referenzliste, die am PC noch fehlen (`gymsdata.removeEntryRow`).
+- Klapp-Pfeil: immer oben rechts; in Karten mit inneren Blöcken an der Überschrift der Karte (`cardCollapseEngine.ts`).
+- Anzeige: Abschnitt „1.384.0“ am Ende von `app.css` (Cardio-Balken, Mengenfeld, Nährstoff-Felder, Tabellen, 320 px).

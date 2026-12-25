@@ -1284,3 +1284,14 @@ export function pruneTrain(raw, local) {
   }
   return l;
 }
+
+/**
+ * Bleibt die neue Tätigkeit beim automatischen Speichern als Entwurf im Formular? Ja, solange sie begonnen, aber
+ * unvollständig ist (Name und Minuten nötig) oder ein Feld davon noch aktiv ist (`inForm`).
+ */
+export function holdNewActivity(a, inForm) {
+  if (!a) return false;
+  const has = (v) => String(v ?? "").trim() !== "";
+  if (has(a.label) && has(a.minutes)) return Boolean(inForm);
+  return has(a.label) || has(a.minutes) || has(a.start) || has(a.end) || (has(a.met) && !a.metEstimated);
+}

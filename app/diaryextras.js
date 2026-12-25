@@ -107,7 +107,7 @@ export function extrasCard(db, date, open) {
         ? `<p class="muted">Dafür braucht es an mindestens 3 der letzten 7 Tage Mahlzeiten mit Lebensmitteln (bisher ${ex.days}).</p>`
         : `<ul class="readiness__factors">${ex.checks
             .map(
-              (c) => `<li><span class="readiness__dot readiness__dot--${c.level}" aria-hidden="true"></span><strong>${esc(c.label)}</strong>${infoMark(D.EXTRA_INFO?.[c.key])}: ${esc(c.value)}
+              (c) => `<li><span class="readiness__dot readiness__dot--${c.level}" aria-hidden="true"></span><strong>${esc(c.label)}</strong>${infoMark(D.EXTRA_INFO?.[c.key])} ${esc(c.value)}
             <span class="muted small"> · Richtwert ${esc(c.reference)}</span>${c.missingShare >= 0.2 ? `<span class="muted small"> · bei ${F(c.missingShare * 100)} % der Einträge ohne Angabe</span>` : ""}</li>`,
             )
             .join("")}</ul>`

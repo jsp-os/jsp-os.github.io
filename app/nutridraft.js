@@ -20,6 +20,8 @@ export const DRAFT_KEY = "nutritionDraft";
 
 let pending = new Map();
 let changes = 0;
+let lastField = null;
+let lastKey = "";
 let ctx = null; // { isActive(), isView(view), write(key, value), reload(keys), apply(key, value), rerender() }
 let saving = false;
 let persistTimer = null;
@@ -51,7 +53,11 @@ export function intercept(key, value) {
   if (saving || !ctx || !DRAFT_KEYS.has(key) || !ctx.isActive()) return false;
   const first = pending.size === 0;
   pending.set(key, clone(value));
-  changes += 1;
+  // Buchstabe für Buchstabe im selben Feld ist eine Änderung, nicht zehn (1.384.0)
+  const field = typeof document !== "undefined" && document.activeElement?.matches?.("input, textarea") ? document.activeElement : null;
+  if (first || !field || field !== lastField || key !== lastKey) changes += 1;
+  lastField = field;
+  lastKey = key;
   schedulePersist();
   // Die Leiste erscheint beim nächsten Zeichnen; beim ersten Mal sofort nachzeichnen
   if (first) queueMicrotask(() => ctx?.rerender());

@@ -126,3 +126,23 @@ test("Supplements und Schnellerfassung: selbst speichern, beim Verlassen fragen 
   assert.match(asked, /2 Änderungen in der Schnellerfassung sind nicht gespeichert/);
   assert.deepEqual(disk.get("supp"), { intakes: [1] });
 });
+
+test("Tippen in einem Feld zählt als eine Änderung (1.384.0)", () => {
+  setup();
+  const a = { matches: () => true };
+  const b = { matches: () => true };
+  globalThis.document = { activeElement: a };
+  try {
+    for (const name of ["S", "Sk", "Sky"]) ND.intercept("nutrition", { name });
+    assert.equal(ND.draftCount(), 1);
+    globalThis.document.activeElement = b;
+    ND.intercept("nutrition", { name: "Sky", servings: 2 });
+    assert.equal(ND.draftCount(), 2);
+    globalThis.document.activeElement = null;
+    ND.intercept("nutrition", { name: "x" });
+    ND.intercept("nutrition", { name: "y" });
+    assert.equal(ND.draftCount(), 4, "Knöpfe zählen wie bisher einzeln");
+  } finally {
+    delete globalThis.document;
+  }
+});

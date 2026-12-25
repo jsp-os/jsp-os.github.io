@@ -910,13 +910,13 @@ export function neatTab() {
     <section class="card card--training"><h3>Letzte ${HISTORY_DAYS} Tage</h3>
       ${
         history.length
-          ? `<ul class="train-list">${history
+          ? `<ul class="train-list train-list--tight">${history
               .map((d) => {
                 const p = D.neat.stepProgress(d.steps, P.goalFor(db, d.date)?.steps ?? null);
                 const acts = D.neat.minuteRows(d).map((r) => r.label).join(", ");
                 return `<li class="train-row ${d.date === date ? "is-selected" : ""}"><span class="train-row__date">${fmtDate(d.date)}</span>
                   <span class="train-row__main"><strong>${d.steps !== null ? `${F(d.steps)} Schritte` : "– Schritte"}</strong>${p.percent !== null && d.steps !== null ? ` <span class="muted small">${Math.round(p.percent)} % vom Ziel</span>` : ""}
-                  <span class="muted small">${d.totalMin > 0 ? esc(D.formatDuration(d.totalMin)) : "–"}${acts ? ` · ${esc(acts)}` : ""}</span></span>
+                  ${d.totalMin > 0 || acts ? `<span class="muted small">${esc([d.totalMin > 0 ? D.formatDuration(d.totalMin) : "", acts].filter(Boolean).join(" · "))}</span>` : ""}</span>
                   <button class="linkbtn" data-act="train-neat-pick" data-arg="${esc(d.date)}">Bearbeiten</button></li>`;
               })
               .join("")}</ul>`
@@ -1032,7 +1032,7 @@ export function neatActsHtml(acts, errors, listed = acts.length) {
   const list = acts.slice(0, listed);
   return (
     `<datalist id="neat-act-arten">${options}</datalist>` +
-    `<div class="neat-act neat-act--new" id="neat-acts">${neatActFields(fresh, listed, errors)}${recoveryOfferHtml(fresh, listed, date)}
+    `<div class="neat-act neat-act--new" id="neat-acts" data-autosave-leave>${neatActFields(fresh, listed, errors)}${recoveryOfferHtml(fresh, listed, date)}
       <div class="row-actions"><button class="btn sm primary" data-act="train-act-add" ${canAdd ? "" : "disabled"}>＋ Tätigkeit hinzufügen</button></div></div>` +
     (list.length
       ? `<ul class="neat-acts">${list

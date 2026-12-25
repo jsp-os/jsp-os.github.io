@@ -165,7 +165,7 @@ function exerciseRows(shown, total) {
     .slice(0, limit)
     .map(
       (e) => `<li class="train-row"><span class="train-row__main"><strong>${esc(e.name)}</strong>${e.archived ? ' <span class="pill">Archiviert</span>' : ""}
-        <span class="muted small">${esc([e.muscleGroup ?? "–", e.discipline ?? "–", D.labelsAll.exerciseCategoryLabel(e.category), e.equipment ?? "–"].join(" · "))} · ${e.usageCount} ${e.usageCount === 1 ? "Einheit" : "Einheiten"}</span>
+        <span class="muted small">${esc([e.muscleGroup, e.discipline, D.labelsAll.exerciseCategoryLabel(e.category), e.equipment].filter(Boolean).join(" · "))} · ${e.usageCount} ${e.usageCount === 1 ? "Einheit" : "Einheiten"}</span>
         ${e.resistanceProfiles.length ? `<span class="muted small">Profil: ${esc(e.resistanceProfiles.filter((k) => PROFILE_KEYS.includes(k)).map((k) => D.resistance.PROFILE_SHORT[k]).join(", "))}</span>` : ""}
         ${MG.guideFoldHtml(e, true, norm(e.name) === norm(X.S.trainExQuery ?? ""))}</span>
         <span class="row-actions"><button class="linkbtn" data-act="train-ex-edit" data-arg="${esc(e.id)}">Bearbeiten</button><button class="linkbtn danger" data-act="train-ex-delete" data-arg="${esc(e.id)}">Löschen</button></span></li>`,
@@ -781,7 +781,7 @@ export function viewCheckinsTab() {
         <p class="small"><strong>${esc(C.EXTRA_POSES_TITLE)}</strong></p>
         ${C.POSES.filter((p) => p.extra).map((p) => `<label class="toggle"><input type="radio" name="ck-pose" value="${p.pose}" data-ckpose ${draft.pose === p.pose ? "checked" : ""}> ${esc(p.label)}</label>`).join("")}
         ${C.isLegacyPose(draft.pose) ? `<label class="toggle"><input type="radio" name="ck-pose" value="${draft.pose}" data-ckpose checked> ${esc(C.POSE_LABELS[draft.pose])}</label>` : ""}
-        ${info ? `<p class="muted small pose-info">${esc(info).replace(/\n/g, "<br>")}</p>` : ""}
+        ${info ? `<p class="muted small pose-info">${esc(info).replace(/^\* /gm, "• ").replace(/\n/g, "<br>")}</p>` : ""}
         ${fe(errors, "pose")}</fieldset>
       <div class="field"><label for="ck-notes">Notiz (optional)</label><textarea id="ck-notes" rows="2" maxlength="500" data-ckf="notes">${esc(draft.notes)}</textarea>${fe(errors, "notes")}</div>
       ${autoSaveHtml("train-checkin-save", { mode: draft.id ? "edit" : "new", note: draft.id ? "Änderungen werden automatisch gespeichert." : "Wird automatisch gespeichert, sobald ein Foto gewählt ist." })}

@@ -363,3 +363,14 @@ test("Ausstattung (1.189.0, wie PC 1.0.257): speichern, prüfen, beim Zutrittsco
   assert.deepEqual(G.amenitiesOf({ amenities: "kaputt" }), []);
   assert.equal(G.checkAmenities(Array.from({ length: 81 }, (_, i) => `k${i}`)), null);
 });
+
+test("Entfernen geht auch bei Maschinen, die am PC in der Referenzliste noch fehlen (1.384.0)", () => {
+  const c = catalog();
+  c.machines.push({ id: "m9", name: "Neu", display_name: "Neu", own_number: null, gym_number: "99", builtin: 1 });
+  const local = G.emptyGymsLocal();
+  const has = () => G.gymEntries(c, local, REF).some((r) => r.machine_id === "m9");
+  assert.equal(has(), true, "Eintrag aus der Referenzliste");
+  G.removeMachine(c, local, REF, "m9");
+  assert.equal(has(), false);
+  assert.equal(G.gymTables(local).deleted_record.length, 1);
+});

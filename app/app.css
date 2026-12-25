@@ -1181,7 +1181,7 @@ main { padding-top: 14px; }
 .card.hl { border-color: var(--orange); border-left: 6px solid var(--orange); }
 .card > h3, .card .wo-head > h3, .card__head > h3, .card > .card__head h3 {
   font-family: var(--display); font-weight: 800; font-size: 1.22rem; letter-spacing: .04em; text-transform: uppercase; line-height: 1.15; }
-.card > h3::before, .card .wo-head > h3::before, .card__head > h3::before { content: "/ "; color: #e07f00; }
+.card > h3::before, .card .wo-head > h3::before, .card__head > h3::before { content: "/\00a0"; color: #e07f00; } /* geschütztes Leerzeichen: der Strich bleibt am ersten Wort */
 h2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: .03em; text-transform: uppercase; }
 
 /* Zahlen in Sportschrift */
@@ -1322,9 +1322,9 @@ body.sheet-open { overflow: hidden; }
 /* Tagesziele (1.28.0) */
 .goal-form .grid2 { align-items: start; }
 .goal-list { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.goal-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid var(--line, #cfdce7); border-radius: 12px; }
-.goal-list li > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.goal-list .row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.goal-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid var(--line, #cfdce7); border-radius: 12px; }
+.goal-list li > div { flex: 1 1 170px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.goal-list .row-actions { margin: 0 0 0 auto; display: flex; gap: 6px; flex-shrink: 0; }
 .goal-form label.goal-check { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-weight: 600; }
 .goal-form label.goal-check input { width: 22px; height: 22px; }
 
@@ -2911,12 +2911,12 @@ button.sum-card__more { display: inline-flex; align-items: center; gap: 4px; mar
 .plt-row__right { font-size: .82rem; text-align: right; white-space: nowrap; }
 .plt-row__x { width: 30px; height: 34px; border: 0; background: transparent; color: var(--muted); }
 .plt-row__edit { width: 8.6rem; }
-.plt-step { display: grid; grid-template-columns: 30px 3.2rem 2.4rem 30px; align-items: center; width: 8.6rem; height: 36px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.plt-step button { height: 100%; border: 0; background: color-mix(in srgb, var(--line) 50%, var(--surface)); color: var(--fg); font-size: 1rem; }
-.plt-step input { width: 100%; min-width: 0; height: 100%; padding: 0 2px; border: 0; background: transparent; text-align: right; font-weight: 600; font-size: .9rem; }
+.plt-step { display: grid; grid-template-columns: 36px minmax(2.6rem, 1fr) auto 36px; align-items: center; width: 10.2rem; max-width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.plt-step button { height: 100%; min-height: 0; padding: 0; border: 0; background: color-mix(in srgb, var(--line) 50%, var(--surface)); color: var(--fg); font-size: 1rem; }
+.plt-step input { width: 100%; min-width: 0; height: 100%; min-height: 0; padding: 0 2px; border: 0; background: transparent; text-align: right; font-weight: 600; font-size: .9rem; }
 .plt-step input:focus, .plt-step input:focus-visible { outline: none; }
 .plt-step:focus-within { outline: 2px solid var(--orange); outline-offset: 2px; }
-.plt-step span { overflow: hidden; padding-left: 3px; font-size: .7rem; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
+.plt-step span { overflow: hidden; max-width: 3rem; padding: 0 5px 0 3px; font-size: .7rem; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
 .plt-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 .plt-sum span { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .plt-sum b { font-size: 1.15rem; }
@@ -6600,3 +6600,91 @@ html[data-theme="dark"] .prate__head { background: var(--surface-2); border: 1px
   .sw--stop .sw__time { font-size: .95rem; }
   .heart-fields .entry-row__input input, .heart-fields .field input { padding-left: 4px; padding-right: 4px; font-size: .84rem; }
 }
+
+/* ---- 1.384.0: Durchsicht Training und Nutrition ---- */
+/* Pfeil zum Zuklappen immer oben rechts – vorher je nach Länge der Überschrift neben ihr, in der Mitte oder in eigener Zeile */
+html:not([data-arranging]) .card > [data-collapse-head] { position: relative; }
+html:not([data-arranging]) .card > [data-collapse-head]:not(:has(> .wo-head, > .card__head, > header)) { padding-right: 44px; }
+html:not([data-arranging]) .card > [data-collapse-head] > :is(header, .wo-head, .card__head):first-of-type { padding-right: 44px; }
+html:not([data-arranging]) .card > [data-collapse-head] > .card-collapse { position: absolute; top: -4px; right: -4px; margin: 0; }
+html:not([data-arranging]) .hydra-card > .hydra-head { padding-right: 72px; }
+html:not([data-arranging]) .hydra-info, html:not([data-arranging]) .hydra-info[open] > summary { top: 19px; right: 56px; }
+/* Erklärung hinter einem Wert: der Text danach bleibt in der Zeile (neuere Browser brachen um) */
+.vinfo:not([open])::details-content { display: none; }
+/* Cardio: Wochenkachel und Verteilung locker/intensiv (Farben fehlten am Handy) */
+.cardio-week__value { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 10px; font-size: 1.9rem; font-weight: 700; line-height: 1.05; }
+.cardio-week__unit { font-size: .9rem; font-weight: 400; color: var(--muted); }
+.cardio-zonesplit { margin: 8px 0 12px; }
+/* Datenbank-Karten: Abstand zwischen Knöpfen, Hinweis und Feldern */
+.db-card > .field, .db-card > p { margin-top: 10px; }
+.db-card > .row-actions { align-items: center; justify-content: space-between; }
+/* Lebensmitteldatenbank: der Name bekommt die ganze Breite, „Archivieren“ steht darunter */
+@media (max-width: 520px) {
+  .fdb-row { flex-wrap: wrap; justify-content: flex-end; }
+  .fdb-row > .fdb-row__main { flex: 1 1 100%; }
+}
+/* Bestleistungen je Übung: jede Zeile gleich aufgebaut */
+.record-list__item > dt, .record-list__item > dd { flex: 1 1 100%; }
+/* Nährstoff-Felder: Beschriftung, Feld und Hinweis nebeneinanderliegender Felder teilen sich die Zeilen (gleiche Höhe) */
+@supports (grid-template-rows: subgrid) {
+  .nf-grid { row-gap: 5px; }
+  .nf-grid > .field:not(.wide) { grid-row: span 3; align-content: start; }
+  .nf-grid > .field:not(.wide, :has(> :nth-child(4))) { grid-template-rows: subgrid; }
+  .nf-grid > :is(.wide, :not(.field)) { margin-bottom: 5px; }
+}
+.nf-grid .field label { align-self: end; min-height: 0; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+body.has-nd-bar .cmp-bar { bottom: calc(172px + env(safe-area-inset-bottom, 0px)); }
+.bf-row .field { align-content: end; }
+/* Zwischenüberschriften in Karten: Abstand kommt vom Raster der Karte, nicht doppelt vom Browser */
+:where(.card) h4 { margin: 8px 0 0; }
+/* Schmale erste Spalte, damit die letzte (Bilanz, laufende Woche) ohne Wischen zu sehen ist */
+.table-scroll--slim .data-table th:first-child, .table-scroll--slim .data-table td:first-child { min-width: 0; max-width: 5.6rem; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+.table-scroll--slim .data-table th, .table-scroll--slim .data-table td { padding-left: 3px; padding-right: 3px; }
+.table-scroll--date .data-table td:first-child, .table-scroll--date .data-table th:first-child { white-space: nowrap; overflow-wrap: normal; }
+/* NEAT-Tage: „Bearbeiten“ bleibt rechts neben den Schritten statt in eigener Zeile */
+.train-list--tight .train-row__main { flex-basis: 110px; }
+.train-list--tight .train-row__date { width: auto; font-size: .8rem; white-space: nowrap; padding-top: 2px; }
+.train-list--tight .train-row.is-selected { margin: 0 -6px; }
+/* Cardio-Einheiten: „Bearbeiten“ oben rechts neben dem Namen, die Werte nutzen die ganze Breite */
+.train-list--corner .train-row { position: relative; }
+.train-list--corner .train-row__main > strong { padding-right: 84px; }
+.train-list--corner .train-row__acts { position: absolute; top: 0; right: 0; }
+/* ⓘ hinter einer Überschrift bleibt beim letzten Wort (stand sonst allein in der nächsten Zeile) */
+:is(h2, h3):has(> .card-info__btn) { padding-right: 34px; }
+:is(h2, h3) > .card-info__btn { margin-right: -34px; }
+/* Kopf mit ⓘ und Knopf: passt beides nicht nebeneinander, rutscht der Knopf unter die Überschrift (nicht das ⓘ) */
+.wo-head:has(> h3 > .card-info__btn):has(> .btn) { flex-wrap: wrap !important; }
+/* Tagesverlauf am Handy: Name über die ganze Karte, darunter Uhrzeit und Balken – vorher „F…“ und „3853 k…“ */
+@media (max-width: 480px) {
+  .mtl-slot > .mtl-card:not(.mtl-card--planned) { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 3px 6px; padding: 7px 7px; }
+  .mtl-card:not(.mtl-card--planned) > .mtl-card__head { display: contents; }
+  .mtl-card:not(.mtl-card--planned) > .mtl-card__head > b { order: -1; grid-column: 1 / -1; font-size: .76rem; letter-spacing: -.01em; }
+  .mtl-card:not(.mtl-card--planned) > .small { grid-column: 1 / -1; font-size: .72rem; }
+}
+/* Gym-Kachel ohne Bild: Text links, Notiz und Entfernen immer am rechten Rand */
+.gym-mtile:has(> .gym-mtile__img:empty) { grid-template-columns: minmax(0, 1fr) auto; }
+/* Bühnen-Leitfaden: Untertitel immer in eigener Zeile */
+.stage-fold__head .muted { flex: 1 1 100%; padding-left: 1em; }
+.sdb-cmp { align-self: center; height: 44px; }
+/* Satz: „✕“ neben Aufwärmen, Fail und Unilateral statt in eigener Zeile (bei 390 px fehlte 1 px) */
+@media (max-width: 420px) { .chip[data-act="flag"] { padding-left: 9px; padding-right: 9px; } }
+/* Schmale Handys (320 px) und Reihen mit Knöpfen */
+.card > :is(h2, h3)[data-collapse-head]:has(> .card-info__btn) { padding-right: 78px !important; }
+@media (max-width: 345px) {
+  .card > h3, .card .wo-head > h3, .card__head > h3, .card > .card__head h3 { font-size: 1.02rem; letter-spacing: .02em; }
+  .rpe-row { gap: 3px; }
+}
+.rpe-row { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.rpe-row button { min-width: 0; padding: 0; }
+.table-scroll--slim:not(.table-scroll--date) .data-table :is(th, td):first-child { min-width: 4.6rem; }
+.neat-act__row { align-items: end; }
+.goal-form .grid2 { align-items: end; }
+.alc-row:has([data-armed="1"]) { grid-template-columns: 3.2em minmax(0, 1fr) auto; }
+.alc-row:has([data-armed="1"]) > [data-armed="1"] { grid-column: 1 / -1; }
+.plt-searchbar__row > .btn, .bc-typed > .btn { min-height: 50px; }
+.icon-actions { flex-wrap: wrap; min-width: 0; }
+/* Magazin-Karten: der Kopf ist ein Rasterteil ohne eigene Fläche – Pfeil an der Karte ausrichten */
+.magazine { position: relative; }
+html:not([data-arranging]) .magazine > .magazine__body > .card-collapse { top: 10px !important; right: 10px !important; }
+.magazine__body > p:first-child { padding-right: 38px; }
+@media (max-width: 345px) { .magazine__body h3 { font-size: .98rem; } .magazine__body > p:first-child { padding-right: 34px; font-size: .68rem; letter-spacing: 0; } }

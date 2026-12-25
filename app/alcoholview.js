@@ -139,8 +139,8 @@ function formHtml(f) {
     </div>
     <label class="check-row"><input type="checkbox" data-alcf="withFood" ${f.withFood ? "checked" : ""}> zum Essen getrunken</label>
     ${f.error ? `<p class="field-error">${esc(f.error)}</p>` : ""}
-    ${autoSaveHtml("alc-save", { mode })}
-    <div class="row">${f.id ? `<button class="btn sm primary" data-act="alc-done">Fertig</button>` : `<button class="btn sm" data-act="alc-cancel">Abbrechen</button>`}</div>
+    ${autoSaveHtml("alc-save", { mode, note: f.id ? null : "Wird beim Ändern eines Feldes automatisch eingetragen – oder gleich so:" })}
+    <div class="row">${f.id ? `<button class="btn sm primary" data-act="alc-done">Fertig</button>` : `<button class="btn sm primary" data-act="alc-save">Eintragen</button><button class="btn sm" data-act="alc-cancel">Abbrechen</button>`}</div>
   </div>`;
 }
 
