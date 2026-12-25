@@ -302,14 +302,15 @@ function machineList() {
   const used = (m) => (exByMachine.get(m.id) ?? []).reduce((a, e) => a + (usage.get(e.id) ?? 0), 0);
   const f = { ...M.EMPTY_FILTER, ...(S.trainMachineFilter ?? {}) };
   const onlyUsed = Boolean(S.trainMachineUsed);
-  let shown = M.filterMachines(machines, f);
+  const found = M.searchMachines(machines, f);
+  let shown = found.hits;
   if (onlyUsed) shown = shown.filter((m) => used(m) > 0);
   const qn = norm(f.query).trim();
   const exact = (m) => qn !== "" && [m.ownNumber, m.gymNumber].some((n) => n && norm(n) === qn);
   const sort = S.trainMachineSort ?? M.DEFAULT_MACHINE_SORT;
   shown = M.sortMachines(shown, sort.key, sort.direction, new Map(machines.filter((m) => exByMachine.has(m.id)).map((m) => [m.id, used(m)])));
   shown = [...shown].sort((a, b) => Number(exact(b)) - Number(exact(a)));
-  return { machines, shown, exByMachine, usage, f, onlyUsed, sort };
+  return { machines, shown, loose: found.loose, exByMachine, usage, f, onlyUsed, sort };
 }
 
 /**
@@ -345,7 +346,7 @@ export function stepMachine(delta) {
 function machinesCard() {
   const S = X.S;
   const M = D.machinesDomain;
-  const { machines, shown, exByMachine, usage, f, sort } = machineList();
+  const { machines, shown, loose, exByMachine, usage, f, sort } = machineList();
   const manufacturers = M.distinct(machines, (m) => m.manufacturer);
   const categories = M.distinct(machines, (m) => m.category);
   const muscles = M.distinct(machines, (m) => m.muscleGroups);
@@ -366,7 +367,7 @@ function machinesCard() {
       .join("")}</select><button class="btn sm" data-act="train-machine-sortdir" aria-label="Reihenfolge umkehren, jetzt ${sort.direction === "asc" ? "aufsteigend" : "absteigend"}">${sort.direction === "asc" ? "↑" : "↓"}</button></span></div>
     <p class="muted small" id="machine-count" aria-live="polite">${machineCountHtml(shown.length, machines.length)}</p>
     ${machineDupHtml(machines)}
-    <div id="machine-results">${machineRows(shown, exByMachine, usage)}</div>
+    <div id="machine-results">${machineRows(shown, exByMachine, usage, loose)}</div>
   </details>`;
 }
 
@@ -384,18 +385,19 @@ function refreshMachineResults() {
     const box = document.getElementById("machine-results");
     const count = document.getElementById("machine-count");
     if (!box || !count) return;
-    const { machines, shown, exByMachine, usage } = machineList();
+    const { machines, shown, loose, exByMachine, usage } = machineList();
     count.innerHTML = machineCountHtml(shown.length, machines.length);
-    box.innerHTML = machineRows(shown, exByMachine, usage);
+    box.innerHTML = machineRows(shown, exByMachine, usage, loose);
   }, 150);
 }
 
-function machineRows(shown, exByMachine, usage) {
+function machineRows(shown, exByMachine, usage, loose = false) {
   const M = D.machinesDomain;
   if (!shown.length) return `<p class="muted">Keine Maschine passt zu Suche und Filter.</p>`;
   const limit = X.S.trainMachineLimit ?? 30;
   const more = shown.length > limit ? `<button class="btn sm" data-act="train-db-more" data-arg="trainMachineLimit">Weitere anzeigen (${(shown.length - limit).toLocaleString("de-DE")})</button>` : "";
-  return `<ul class="train-list">${shown
+  const note = loose ? `<p class="muted small">Kein Gerät enthält alle Suchwörter – das sind die besten Treffer.</p>` : "";
+  return `${note}<ul class="train-list">${shown
     .slice(0, limit)
     .map((m) => {
       const exs = exByMachine.get(m.id) ?? [];

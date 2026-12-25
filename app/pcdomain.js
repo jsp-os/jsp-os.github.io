@@ -50262,6 +50262,7 @@ __export(machines_exports, {
   describeMerge: () => describeMerge,
   distinct: () => distinct,
   filterMachines: () => filterMachines,
+  isNameHit: () => isNameHit,
   machineEdit: () => machineEdit,
   machineForm: () => machineForm,
   machineFormErrors: () => machineFormErrors,
@@ -50270,6 +50271,7 @@ __export(machines_exports, {
   machinePickerOptions: () => machinePickerOptions,
   mergeTargets: () => mergeTargets,
   numberLabel: () => numberLabel,
+  searchMachines: () => searchMachines,
   sortMachines: () => sortMachines,
   splitList: () => splitList
 });
@@ -50861,7 +50863,15 @@ var SYNONYM_GROUPS = [
   ["ruderger\xE4t", "rowing machine", "rower", "ergometer rudern", "concept2"],
   ["schulterpresse", "shoulder press", "schulterdr\xFCcken", "overhead press", "military press"],
   ["seitheben", "lateral raise", "seitheben maschine", "side raise"],
-  ["bizepscurl", "biceps curl", "bizeps curl", "armbeuger", "preacher curl", "scott curl"],
+  [
+    "bizepscurl",
+    "biceps curl",
+    "bizeps curl",
+    "arm curl",
+    "armbeuger",
+    "preacher curl",
+    "scott curl"
+  ],
   [
     "trizepsdr\xFCcken",
     "triceps extension",
@@ -51047,6 +51057,77 @@ function matchingGroups(query) {
 function synonymTerms(query) {
   return matchingGroups(query).flatMap((i) => COMPACT_GROUPS[i]);
 }
+function fixedWords(words4) {
+  if (words4.length < 2) return [];
+  const groups = matchingGroups(words4.join(" "));
+  if (groups.length === 0) return [];
+  const inTerm = new Set(
+    searchUnits(words4.join(" ")).flatMap((u) => u.terms.length ? u.words : [])
+  );
+  return words4.filter((w, i) => {
+    if (inTerm.has(w)) return false;
+    const rest = matchingGroups(words4.filter((__, j) => j !== i).join(" "));
+    return groups.every((g2) => rest.includes(g2));
+  });
+}
+function searchDoc(text4, main) {
+  return {
+    words: normalizeSearch2(text4).split(/[^a-z0-9]+/).filter(Boolean),
+    compact: compactSearch(text4),
+    ...main === void 0 ? {} : { main: compactSearch(main) }
+  };
+}
+var docHas = (d, t) => t.length >= 4 && !/^[0-9]+$/.test(t) ? d.compact.includes(t) : d.words.some((w) => w === t);
+function searchUnits(query) {
+  const words4 = normalizeSearch2(query).split(/[^a-z0-9]+/).filter(Boolean);
+  const out = [];
+  for (let i = 0; i < words4.length; ) {
+    let len = Math.min(4, words4.length - i);
+    let terms2 = [];
+    for (; len > 0; len--) {
+      const text4 = words4.slice(i, i + len).join("");
+      terms2 = COMPACT_GROUPS.filter((g2) => g2.includes(text4)).flat();
+      if (terms2.length > 0) break;
+    }
+    const n3 = Math.max(1, len);
+    const part = words4.slice(i, i + n3);
+    out.push({ text: part.join(""), words: part, terms: terms2 });
+    i += n3;
+  }
+  return out;
+}
+function bestMatches(docs, query) {
+  const score2 = new Float64Array(docs.length);
+  let vocabulary2 = null;
+  for (const u of searchUnits(query)) {
+    const find = (terms2) => docs.flatMap((d, i) => terms2.some((t) => docHas(d, t)) ? [i] : []);
+    let hits = find([u.text, ...u.terms]);
+    if (hits.length === 0 && u.text.length >= 2) {
+      hits = docs.flatMap((d, i) => d.words.some((w) => w.startsWith(u.text)) ? [i] : []);
+    }
+    let typo = false;
+    if (hits.length === 0 && typoBudget(u.text.length) > 0) {
+      typo = true;
+      vocabulary2 ?? (vocabulary2 = [...new Set(docs.flatMap((d) => d.words))]);
+      const budget = typoBudget(u.text.length);
+      const near2 = new Set(
+        vocabulary2.filter((w) => w.length >= 4 && editDistance3(u.text, w, budget) <= budget)
+      );
+      hits = docs.flatMap((d, i) => d.words.some((w) => near2.has(w)) ? [i] : []);
+      if (hits.length === 0) hits = find(synonymTerms(u.text));
+    }
+    if (hits.length === 0) continue;
+    const weight = 1 + Math.log(docs.length / hits.length);
+    const inMain = [u.text, ...u.terms].filter((t) => t.length >= 3);
+    for (const i of hits) {
+      const main = docs[i].main;
+      const near2 = main === void 0 || typo || inMain.some((t) => main.includes(t));
+      score2[i] += near2 ? weight : weight * 0.3;
+    }
+  }
+  const top = score2.reduce((a2, b) => Math.max(a2, b), 0);
+  return top === 0 ? [] : docs.flatMap((_, i) => score2[i] >= top - 1e-9 ? [i] : []);
+}
 function relatedGroups(groups) {
   const names = new Set(groups.map((i) => SYNONYM_GROUPS[i][0]));
   const out = /* @__PURE__ */ new Set();
@@ -51069,12 +51150,14 @@ function prepare2(o) {
     // Nummern (z. B. Studionummer) sind auch Suchwörter
     words: [...hay.split(/[^a-z0-9]+/).filter(Boolean), ...exact],
     compact: compactSearch(hay),
+    main: compactSearch(`${o.label} ${o.detail ?? ""}`),
     exact
   };
 }
 var KIND_ORDER2 = { exact: 0, synonym: 1, related: 2, typo: 3 };
 function smartFilter(options, query, limit = 8) {
   const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
+  const parts2 = words4.flatMap((w) => w.split(/[^a-z0-9]+/).filter(Boolean));
   const q = compactSearch(query);
   const prepared = options.map(prepare2);
   const kinds = /* @__PURE__ */ new Map();
@@ -51084,8 +51167,9 @@ function smartFilter(options, query, limit = 8) {
   } else {
     for (const p2 of prepared) {
       const hay = p2.words.join(" ");
-      const wordOk = (w) => w.length <= 2 || SHORT_TERMS.has(w) ? p2.words.includes(w) : hay.includes(w);
-      if (words4.every(wordOk) || q.length >= 4 && p2.compact.includes(q)) {
+      const wordOk = (w, i) => w.length <= 2 || SHORT_TERMS.has(w) ? p2.words.includes(w) || // gerade getippter Anfang des nächsten Wortes („arm curl t…“) blendet nichts aus
+      i > 0 && i === parts2.length - 1 && !SHORT_TERMS.has(w) && hay.includes(` ${w}`) : hay.includes(w);
+      if (words4.every((w) => p2.exact.includes(w)) || parts2.length > 0 && parts2.every(wordOk) || q.length >= 4 && p2.compact.includes(q)) {
         kinds.set(p2, "exact");
       }
     }
@@ -51094,7 +51178,9 @@ function smartFilter(options, query, limit = 8) {
     synonyms = terms2(groups);
     const related2 = terms2(relatedGroups(groups));
     const has3 = (p2, t) => t.length >= 4 ? p2.compact.includes(t) : p2.words.includes(t);
-    for (const p2 of prepared) {
+    const fixed2 = fixedWords(parts2);
+    const candidates = fixed2.length === 0 ? prepared : prepared.filter((p2) => fixed2.every((w) => p2.words.some((x) => x.includes(w))));
+    for (const p2 of candidates) {
       if (kinds.has(p2)) continue;
       if (synonyms.some((t) => has3(p2, t))) kinds.set(p2, "synonym");
       else if (related2.some((t) => has3(p2, t))) kinds.set(p2, "related");
@@ -51104,13 +51190,16 @@ function smartFilter(options, query, limit = 8) {
       for (const p2 of prepared) {
         if (kinds.has(p2)) continue;
         const pairs = p2.words.slice(1).map((w, i) => p2.words[i] + w);
-        const candidates = [...p2.words, ...pairs];
+        const candidates2 = [...p2.words, ...pairs];
         const ok = words4.every((w) => {
           const budget = typoBudget(w.length);
-          return p2.words.some((x) => x.includes(w)) || budget > 0 && candidates.some((c) => editDistance3(w, c, budget) <= budget);
+          return p2.words.some((x) => x.includes(w)) || budget > 0 && candidates2.some((c) => editDistance3(w, c, budget) <= budget);
         });
-        const okCompact = q.length >= 4 && candidates.some((c) => editDistance3(q, c, typoBudget(q.length)) <= typoBudget(q.length));
+        const okCompact = q.length >= 4 && candidates2.some((c) => editDistance3(q, c, typoBudget(q.length)) <= typoBudget(q.length));
         if (ok || okCompact) kinds.set(p2, "typo");
+      }
+      if (kinds.size === 0) {
+        for (const i of bestMatches(prepared, query)) kinds.set(prepared[i], "typo");
       }
     }
   }
@@ -51359,21 +51448,24 @@ var MANUFACTURER_ALIASES = { gym80: "Gym80" };
 function canonicalManufacturer(name) {
   return MANUFACTURER_ALIASES[name.trim().toLowerCase()] ?? name;
 }
-function fixedWords(words4) {
-  if (words4.length < 2) return [];
-  const groups = matchingGroups(words4.join(" "));
-  if (groups.length === 0) return [];
-  return words4.filter((_, i) => {
-    const rest = matchingGroups(words4.filter((__, j) => j !== i).join(" "));
-    return groups.every((g2) => rest.includes(g2));
-  });
+function searchMachines(list4, f2) {
+  const words4 = norm6(f2.query).split(/\s+/).filter(Boolean);
+  const hits = matchMachines(list4, f2, words4, synonymTerms(f2.query), fixedWords(words4));
+  if (hits.length > 0 || words4.length === 0) return { hits, loose: false };
+  const rest = matchMachines(list4, f2, [], [], []);
+  const best = bestMatches(
+    rest.map((m2) => searchDoc(haystack(m2), nameText(m2))),
+    f2.query
+  ).map((i) => rest[i]);
+  return { hits: best, loose: best.length > 0 };
 }
 function filterMachines(list4, f2) {
-  const words4 = norm6(f2.query).split(/\s+/).filter(Boolean);
-  const synonyms = synonymTerms(f2.query);
-  const fixed2 = fixedWords(words4);
-  const hits = matchMachines(list4, f2, words4, synonyms, fixed2);
-  return hits.length === 0 && fixed2.length > 0 ? matchMachines(list4, f2, words4, synonyms, []) : hits;
+  return searchMachines(list4, f2).hits;
+}
+var nameText = (m2) => [m2.displayName, m2.name, m2.series, m2.manufacturer, m2.articleNumber, m2.ownNumber, m2.gymNumber].filter(Boolean).join(" ");
+function isNameHit(m2, query) {
+  const text4 = norm6(nameText(m2));
+  return norm6(query).split(/\s+/).every((w) => text4.includes(w));
 }
 function matchMachines(list4, f2, words4, synonyms, fixed2) {
   return list4.filter((m2) => {
@@ -75737,7 +75829,7 @@ var STOP6 = /* @__PURE__ */ new Set([
 ]);
 var COMPACT_GROUPS2 = SYNONYM_GROUPS.map((g2) => g2.map(compactSearch));
 var maker = (m2) => compactSearch(m2.manufacturer ?? "");
-function nameText(m2) {
+function nameText2(m2) {
   const base = m2.displayName?.trim() || [m2.series, m2.name].filter(Boolean).join(" ");
   const man = normalizeSearch2(m2.manufacturer ?? "");
   let t = normalizeSearch2(base);
@@ -75745,7 +75837,7 @@ function nameText(m2) {
   return t;
 }
 function nameTokens(m2) {
-  const text4 = nameText(m2);
+  const text4 = nameText2(m2);
   const words4 = text4.split(/[^a-z0-9]+/).filter((w) => w && !STOP6.has(w));
   const compact = compactSearch(text4);
   const groups = [];
@@ -75783,8 +75875,8 @@ function similarity(theirs, mine, sameNumber = false) {
   if (artA && artA === artB && makerOk) {
     return { id: mine.id, score: 100, reason: "gleiche Artikelnummer" };
   }
-  const ca = compactSearch(nameText(theirs));
-  const cb = compactSearch(nameText(mine));
+  const ca = compactSearch(nameText2(theirs));
+  const cb = compactSearch(nameText2(mine));
   let score2;
   let reason;
   if (ca && ca === cb) {

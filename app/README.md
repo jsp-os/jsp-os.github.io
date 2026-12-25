@@ -4837,3 +4837,8 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Startpaket: 5.104 Maschinen (+51 Technogym Isotonic Line); Muskelgruppen von 11 heute angelegten Geräten berichtigt (vorher „Ganzkörper“ ohne Anteil auf der Körperkarte bzw. unvollständig).
 - Bewegungsmuster (`focusdata.js`, `pcdomain.js`): 51 Isotonic-Geräte, dazu Seitneigen, Rücken- & Lateral-Bank und Latzug & Dips von Schnell, Hip Extension (PIG 22) von Ellipse.
 - Crosstrainer mit „Crossover“ im Namen zeigen keine Butterfly-Verteilung mehr.
+
+## 1.386.0 (25.12.2026, PC 1.0.482): Maschinensuche – je genauer, desto besser
+
+- Maschinenliste und Geräteauswahl (`machines.searchMachines`, `smartSearch.ts`): Hersteller, Linie und Nummer gelten auch bei übersetzten Begriffen; „Arm Curl“ gehört zu „Bizepscurl“.
+- Passt kein Gerät zu allen Wörtern (Tippfehler, unbekanntes Wort), erscheinen die besten Treffer mit Hinweis statt einer leeren Liste (`bestMatches`).
