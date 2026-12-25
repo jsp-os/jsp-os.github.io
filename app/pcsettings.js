@@ -78,6 +78,8 @@ export const SYNC_KEYS = [
   // Recovery → Anwendungen: Favoriten und Wochenziel Saunabesuche (1.293.0, wie PC 1.0.352)
   "ui.recovery_favorites",
   "ui.recovery_sauna_goal",
+  // Training → Stage → Posing: Durchgänge und Haken vom Handy (1.382.0; der PC schreibt `ui.posing`)
+  "ui.posing_phone",
   "ui.carb_cycling",
   "ui.lab_schedule",
   // Superhuman → Zyklus: Verhütung, Lebensphase, Diagnosen (1.213.0, wie PC 1.0.280)
@@ -242,6 +244,7 @@ export function settingLabel(key) {
   if (key === "ui.alcohol_free") return "Alkoholfrei";
   if (key === "ui.steps_goal_mode") return "Schrittziel zählt Cardio mit";
   if (key === "ui.recovery_favorites") return "Recovery: Favoriten";
+  if (key === "ui.posing_phone") return "Posing: Durchgänge";
   if (key === "ui.recovery_sauna_goal") return "Recovery: Wochenziel Sauna";
   if (key === "ui.microbiome_spice") return "Mikrobiom: Punkte je Gewürz";
   if (key === "ui.training_checked") return "Geplante Trainings (abgehakt)";

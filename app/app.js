@@ -70,6 +70,7 @@ import * as PS from "./pcsettings.js";
 import * as DP from "./devprefs.js";
 import { enhanceInfo, initInfoNotes } from "./infonotes.js";
 import { stageChange } from "./stage.js";
+import { posingChange } from "./posing.js";
 import { failed as trainFailed, initTraining, persistTrain, setNotice as trainSetNotice, trainingChange, trainingInput, viewTrainingSection } from "./training.js";
 import { initTrainingStats } from "./trainingstats.js";
 import { moveChange, promotePlannedRest, shiftState } from "./plancalendar.js";
@@ -549,6 +550,7 @@ app.addEventListener("change", async (ev) => {
   if (superChange(el)) return;
   if (GY.gymsChange(el)) return;
   if (stageChange(el)) return;
+  if (posingChange(el)) return;
   if (trainingChange(el)) return;
   if (el.dataset?.cfield && S.active?.competition) {
     const c = S.active.competition;

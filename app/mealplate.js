@@ -16,6 +16,7 @@ import * as SP from "./supplements.js";
 import * as FT from "./fastdata.js";
 import * as CF from "./caffeinedata.js";
 import * as QM from "./quickmeal.js";
+import { contentsHtml } from "./mealcontents.js";
 import * as RS from "./recipeshare.js";
 import { buildDb, nutrientCatalog } from "./diary.js";
 import { allergyLabels } from "./allergydata.js";
@@ -351,7 +352,8 @@ export function plateCardHtml() {
           const names = u.items.map((i) => foods.get(i.foodId)).filter(Boolean).map((f) => QM.Q.shortFoodName(f.name, 18));
           const kcal = u.items.reduce((a, i) => a + ((foods.get(i.foodId)?.energy_kcal ?? 0) * i.amount) / 100, 0);
           const on = Boolean(p.takenIds?.[u.key]) || p.taken === u.key;
-          return `<button class="plt-usual__card${on ? " is-taken" : ""}" data-act="plt-usual" data-arg="${esc(u.key)}"><span><b>${esc(u.label)}</b>${u.note ? ` <span class="muted">· ${esc(u.note)}</span>` : ""}<span class="muted small plt-usual__detail">${esc(names.join(", "))} · ${r0(kcal)} kcal</span></span><span class="plt-usual__act">${on ? "✓ Entfernen" : "+ Übernehmen"}</span></button>`;
+          const inh = contentsHtml(`plt|${s.mealType}|${u.key}`, u.items, foods);
+          return `<div class="plt-usual__item"><button class="plt-usual__card${on ? " is-taken" : ""}" data-act="plt-usual" data-arg="${esc(u.key)}"><span><b>${esc(u.label)}</b>${u.note ? ` <span class="muted">· ${esc(u.note)}</span>` : ""}<span class="muted small plt-usual__detail">${esc(names.join(", "))} · ${r0(kcal)} kcal</span></span><span class="plt-usual__act">${on ? "✓ Entfernen" : "+ Übernehmen"}</span></button>${inh.button}${inh.list}</div>`;
         })
         .join("")}</div>`
     : "";

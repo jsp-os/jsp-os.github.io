@@ -19,6 +19,7 @@ import { CATALOG, GROUPS } from "./nutrientcatalog.js";
 import { COLOR, compareHtml, dayGoalHtml, infoMark, macroBreakdownHtml } from "./pcview.js";
 import * as FT from "./fastdata.js";
 import * as QM from "./quickmeal.js";
+import { contentsHtml } from "./mealcontents.js";
 import * as GLD from "./glucosedata.js";
 import { fastCard, supplementsCard } from "./diarysupp.js";
 import { addonSlotHtml, caffeineSlotHtml } from "./diarycaffeine.js";
@@ -532,12 +533,15 @@ export function quickSlotHtml(quick, key, filled, current) {
   return `<div class="quick-meal">
     ${repeat
       .map(
-        (c) => `<button type="button" class="btn sm quick-meal__repeat" data-act="qm-repeat" data-arg="${esc(key)}|${c.kind}" title="${esc(QM.itemsName(c.items, foods))}">${esc(c.label)} <span class="muted">· ${c.items.length} Lebensmittel, ${esc(D.formatKcal(QM.itemsKcal(c.items, foods)))}</span></button>`,
+        (c) => {
+          const inh = contentsHtml(`qm|${key}|${c.kind}`, c.items, foods);
+          return `<div class="quick-meal__row"><button type="button" class="btn sm quick-meal__repeat" data-act="qm-repeat" data-arg="${esc(key)}|${c.kind}" title="${esc(QM.itemsName(c.items, foods))}">${esc(c.label)} <span class="muted">· ${c.items.length} Lebensmittel, ${esc(D.formatKcal(QM.itemsKcal(c.items, foods)))}</span></button>${inh.button}${inh.list}</div>`;
+        },
       )
       .join("")}
     ${
       sugg.length
-        ? `<p class="quick-meal__label muted small">Vorschläge (oft gegessen):</p><div class="chip-row">${sugg
+        ? `<div class="quick-meal__row"><p class="quick-meal__label muted small">Vorschläge (oft gegessen):</p>${sugg.map((x, n) => { const inh = contentsHtml(`qm|${key}|oft`, x.items, foods, `An ${x.count} Tagen`); return (n ? "" : inh.button) + inh.list; }).join("")}</div><div class="chip-row">${sugg
             .map(
               (x) => `<button type="button" class="chip" data-act="qm-suggest" data-arg="${esc(key)}|${x.i}">+ ${esc(QM.itemsName(x.items, foods))} <span class="muted">· ${esc(D.formatKcal(QM.itemsKcal(x.items, foods)))}</span></button>`,
             )

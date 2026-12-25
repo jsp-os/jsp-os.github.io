@@ -4809,3 +4809,8 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - `oneinput.js` (`usualHtml`, Aktion `usual-add`; Regel `src/domain/usualNow.ts`): Vorschläge oben im Blatt „Schnell erfassen“ für Koffein, Wasser und Stacks, die in den letzten 14 Tagen meist um diese Uhrzeit eingetragen wurden. Eintragen wie „Eingabe für alles“ (Entwurf, Speichern über die Leiste).
 - Tipps im Blatt laufen über `navshell.js`: neue Aktionen dort eintragen, sonst kommen sie nicht an.
 - Blatt „Schnell erfassen“: Höchsthöhe mit Bildlauf (ragte bei viel Inhalt oben aus dem Bild). Neues Symbol `pill`.
+
+## 1.382.0 (25.12.2026, PC 1.0.478): Posing-Bühne mit Durchgang, Inhalt der Vorschläge
+
+- `posing.js` neu: große Figur (`poseBodySvg` aus `src/domain/poseBody.ts`), Figur/Mein Foto/Übereinander, „Üben“ als geführter Durchgang (`src/domain/posingRun.ts`), Woche. Speicher nur `ui.posing_phone` (in `SYNC_KEYS`), angezeigt wird die Summe mit `ui.posing` vom PC. Test `posing.test.mjs`.
+- `mealcontents.js` (neu): Pfeil neben „Wie immer“, „Oft gegessen“, „Wie gestern“ klappt die Lebensmittel mit Menge und kcal auf (`mealplate.js`, `diary.js`; Regel `usualContents` in `src/domain/mealBuilder.ts`).

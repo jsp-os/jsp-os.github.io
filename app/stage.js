@@ -67,17 +67,6 @@ function tickButtons(storeKey, groups) {
 
 // ------------------------------------------------------------------ Posing: Zusatz je Pose
 
-/** Bewertung, Aufbau, Hauptfehler, Mobilität, Foto – für die Lernkarte (posing.js). */
-export function poseGuideParts(poseId) {
-  const g = G().poseGuideOf(poseId);
-  if (!g) return { before: "", mistake: "", after: "" };
-  return {
-    before: `<h4>Worauf die Kampfrichter achten</h4><p>${esc(g.judges)}</p><h4>Aufbau</h4><p>${esc(g.setup)}</p>`,
-    mistake: `<li><strong>Häufigster Fehler:</strong> ${esc(g.mainMistake)}</li>`,
-    after: `<h4>Mobilität als Voraussetzung</h4><p>${esc(g.mobility)}</p><h4>Für Fotos</h4><p>${esc(g.photo)}</p>`,
-  };
-}
-
 // ------------------------------------------------------------------ Posing-Leitfaden
 
 function kuerHtml() {

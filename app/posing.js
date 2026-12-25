@@ -1,18 +1,22 @@
-// Jumyō Stark Prinzip Mobil – Training → Stage → Posing (seit 1.230.0, vorher Body & Longevity) (1.229.0, wie PC 1.0.298 `PosingTab.tsx`; Wahl des
-// Nutzers 04.12.2026: A + B + C). Klassen-Bibliothek für Herren und Damen, Lernkarte mit Ausführung,
-// typischen Fehlern, Muskelkarte und „Gelernt“, Üben neben dem eigenen Check-In-Foto mit Checkliste
-// und Halte-Timer. Inhalte, Figuren und Regeln aus pcdomain.js (`D.posing` = src/domain/posing.ts).
+// Jumyō Stark Prinzip Mobil – Training → Stage → Posing (1.382.0, wie PC 1.0.478 `PosingTab.tsx` und
+// `PosingRun.tsx`; Wahl des Nutzers 25.12.2026: Entwürfe A „Bühne“ + B „Durchgang“). Große Figur mit
+// Nummern zu den Schritten, Kampfrichter-Blick, eigenes Check-In-Foto daneben oder darunter, geführter
+// Durchgang mit Ansage und Haltezeit, Woche. Inhalte aus pcdomain.js (`posing`, `poseBody`, `posingRun`).
+// Verlauf in der abgeglichenen Einstellung `ui.posing_phone` (der PC schreibt `ui.posing`).
 
 import * as D from "./pcdomain.js";
+import * as PS from "./pcsettings.js";
 import * as TR from "./trainingdata.js";
-import { X } from "./diary.js";
-import { heatmapHtml } from "./overview.js";
-import { poseGuideParts } from "./stage.js";
+import { X, buildDb, nowTime, today } from "./diary.js";
+import { tone, unlockAudio, wakeLock } from "./resttimer.js";
 
 const esc = (v) => X.esc(v);
 const P = () => D.posing;
+const B = () => D.poseBody;
+const R = () => D.posingRun;
 const SEX_KEY = "lifespan.posing.sex";
 const CLASS_KEY = "lifespan.posing.klasse";
+const RUN_KEY = "lifespan.posing.durchgang";
 
 const lsGet = (k) => {
   try {
@@ -29,108 +33,304 @@ const lsSet = (k, v) => {
   }
 };
 
-const learnedSet = () => P().parseLearned(lsGet(P().LEARNED_KEY));
-const sexNow = () => (X.S.posingSex ?? lsGet(SEX_KEY)) === "f" ? "f" : "m";
+const sexNow = () => ((X.S.posingSex ?? lsGet(SEX_KEY)) === "f" ? "f" : "m");
 function classNow() {
   const list = P().classesOf(sexNow());
   const id = X.S.posingClass ?? lsGet(CLASS_KEY);
   return list.find((c) => c.id === id) ?? list[0];
 }
-
-// Halte-Timer: läuft außerhalb des Neuzeichnens und schreibt nur die Anzeige
-let timer = null;
-function stopTimer() {
-  if (timer) clearInterval(timer.id);
-  timer = null;
+function poseNow() {
+  const poses = P().posesOf(classNow());
+  return poses.find((p) => p.id === X.S.posingOpen) ?? poses[0];
 }
-function timerText(left) {
-  return left === 0 ? "Geschafft" : `${left} s`;
-}
+/** „Front Pose (Men’s Physique)“ → „Front Pose“ */
+const shortName = (p) => p.name.replace(/\s*\(.*\)$/, "");
+const figure = (pose, opt = {}) => B().poseBodySvg(pose, sexNow(), opt);
 
-function cardHtml(cls, pose, index, count, sex) {
+// ------------------------------------------------------------------ Verlauf (abgeglichen)
+
+/** Eigener Stand (nur das Handy schreibt ihn) und die Summe mit dem PC */
+function logs() {
+  const get = (k) => buildDb().settings.get(k) ?? null;
+  const own = R().parsePosingLog(get(R().POSING_KEY_PHONE));
+  // Haken aus der Zeit vor 1.382.0 zählen sofort; gespeichert werden sie mit der nächsten Änderung
+  const adopted = R().adoptLearned(own, lsGet(P().LEARNED_KEY)) ?? own;
+  return { own: adopted, all: R().mergePosingLogs(adopted, R().parsePosingLog(get(R().POSING_KEY_PC))) };
+}
+async function update(change) {
   const S = X.S;
-  const p = P();
-  const learned = learnedSet().has(p.learnedKey(cls.id, pose.id));
-  const variant = p.variantOf(pose, cls);
-  const lv = p.focusLevels(pose);
-  const levels = Object.fromEntries(D.muscleMapAll.MUSCLE_IDS.map((m) => [m, lv[m] ?? 0]));
-  const label = (m) => D.muscleMapAll.MUSCLE_LABELS[m] ?? m;
-  const practice = S.posingPractice === pose.id;
-  const ticks = new Set(S.posingTicks ?? []);
+  const key = R().POSING_KEY_PHONE;
+  const next = R().serializePosingLog(change(logs().own));
+  S.pcsettings = PS.normSync(S.pcsettings);
+  if (PS.setSetting(S.pcsettings, key, next, buildDb().settings.get(key) ?? null)) await X.store.set("pcsettings", S.pcsettings);
+}
+
+function prefs() {
+  const base = { hold: 20, rounds: 2, mixed: false, voice: true };
+  try {
+    const o = JSON.parse(lsGet(RUN_KEY) ?? "{}");
+    return {
+      hold: P().HOLD_SECONDS.includes(o.hold) ? o.hold : base.hold,
+      rounds: R().RUN_ROUNDS.includes(o.rounds) ? o.rounds : base.rounds,
+      mixed: o.mixed === true,
+      voice: o.voice !== false,
+    };
+  } catch {
+    return base;
+  }
+}
+const setPrefs = (change) => lsSet(RUN_KEY, JSON.stringify({ ...prefs(), ...change }));
+
+const seg = (label, act, value, options) =>
+  `<div class="segmented" role="group" aria-label="${esc(label)}">${options
+    .map(([v, l]) => `<button type="button" data-act="${act}" data-arg="${esc(v)}" class="${value === v ? "is-active" : ""}" aria-pressed="${value === v}">${esc(l)}</button>`)
+    .join("")}</div>`;
+
+// ------------------------------------------------------------------ Durchgang
+
+/** läuft außerhalb des Neuzeichnens: { run, base, since, paused, held, index, id, classId, count } */
+let live = null;
+const elapsed = () => live.base + (live.paused ? 0 : (Date.now() - live.since) / 1000);
+
+function say(text, lang) {
+  try {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    speechSynthesis.speak(u);
+  } catch {
+    /* ohne Stimme bleiben Ton und Anzeige */
+  }
+}
+const hush = () => {
+  try {
+    speechSynthesis.cancel();
+  } catch {
+    /* keine Stimme */
+  }
+};
+
+/** Ansage und Ton beim Wechsel der Phase */
+function announce(v) {
+  hush();
+  const voice = prefs().voice;
+  if (v.phase.kind === "hold") {
+    tone(880, 0.5);
+    navigator.vibrate?.(200);
+    if (voice) say("Halten", "de-DE");
+  } else {
+    tone(440, 0.2);
+    if (voice) say(shortName(P().poseById(v.phase.poseId)).replace("&", "and"), "en-US");
+  }
+}
+
+function endRun() {
+  if (!live) return;
+  const l = live;
+  live = null;
+  clearInterval(l.id);
+  hush();
+  void wakeLock(false);
+  const holds = [...l.held]
+    .sort((a, b) => a[0] - b[0])
+    .map(([i, s]) => ({ poseId: l.run[i].poseId, seconds: Math.round(s) }))
+    .filter((h) => h.seconds >= R().MIN_HOLD);
+  const id = X.uuid();
+  X.S.posingResult = { id, holds };
+  if (holds.length) void update((o) => R().withSession(o, { id, date: today(), time: nowTime(), classId: l.classId, holds })).then(() => X.rerender());
+  else X.rerender();
+}
+
+function tick() {
+  if (!live || live.paused) return;
+  const t = elapsed();
+  const v = R().runView(live.run, t);
+  if (v.phase.kind === "hold") live.held.set(v.index, Math.max(live.held.get(v.index) ?? 0, Math.min(v.phase.seconds, t - v.phase.from)));
+  const prev = live.run[v.index - 1];
+  // letzte Bruchteile der vorigen Pose; nach einer Unterbrechung (Bildschirm aus) zählt sie nicht als voll
+  if (prev?.kind === "hold" && live.held.has(v.index - 1) && t - v.phase.from < 1) live.held.set(v.index - 1, Math.max(live.held.get(v.index - 1), prev.seconds));
+  if (v.done) return endRun();
+  const box = document.getElementById("ps-run");
+  // Bereich verlassen: Gehaltenes sichern
+  if (!box) return endRun();
+  if (v.index !== live.index) {
+    live.index = v.index;
+    live.count = 0;
+    announce(v);
+    return X.rerender();
+  }
+  const count = v.phase.kind === "hold" && v.left <= 3 ? v.left : 0;
+  if (count && count !== live.count) tone(560, 0.12);
+  live.count = count;
+  paint(box, v, t);
+}
+
+function paint(box, v, t) {
+  const set = (id, text) => {
+    const el = box.querySelector(id);
+    if (el && el.textContent !== text) el.textContent = text;
+  };
+  const held = v.phase.kind === "hold" ? t - v.phase.from : 0;
+  set("[data-r=left]", `${v.left} s`);
+  set("[data-r=total]", `noch ${R().runTime(v.total)}`);
+  set("[data-r=cue]", R().cueAt(P().poseById(v.phase.poseId), held));
+  const bar = box.querySelector("[data-r=bar]");
+  if (bar) bar.style.width = `${v.phase.kind === "hold" ? Math.min(100, (held / v.phase.seconds) * 100) : 0}%`;
+}
+
+function jump(t) {
+  live.base = t;
+  live.since = Date.now();
+  const v = R().runView(live.run, t);
+  if (v.done) return endRun();
+  if (v.index !== live.index) announce(v);
+  live.index = v.index;
+  live.count = 0;
+  X.rerender();
+}
+
+function runHtml() {
+  const t = elapsed();
+  const v = R().runView(live.run, t);
+  const pose = P().poseById(v.phase.poseId);
+  const kind = v.phase.kind;
+  const held = kind === "hold" ? t - v.phase.from : 0;
+  const rounds = live.run[live.run.length - 1].round;
+  const items = live.run
+    .map((p, i) => ({ p, i }))
+    .filter((x) => x.p.kind === "hold" && x.p.round === v.phase.round)
+    .map(({ p, i }) => {
+      const now = i === v.index || i === v.index + 1;
+      const s = Math.round(live.held.get(i) ?? 0);
+      const x = P().poseById(p.poseId);
+      const text = i < v.index ? (s >= R().MIN_HOLD ? `${s} s gehalten` : "übersprungen") : now ? "jetzt" : `${p.seconds} s`;
+      return `<li class="${now ? "is-now" : ""}">${figure(x)}<span><strong>${esc(shortName(x))}</strong><span class="muted small">${text}</span></span></li>`;
+    })
+    .join("");
+  const voice = prefs().voice;
+  return `<section class="card posing-run" id="ps-run">
+    <div class="posing-run__head"><strong>Durchgang · Runde ${v.phase.round} von ${rounds}</strong><span class="muted small" data-r="total">noch ${R().runTime(v.total)}</span></div>
+    <div class="posing-run__now is-${kind} ${live.paused ? "is-paused" : ""}">
+      <div class="posing-run__figure">${figure(pose)}</div>
+      <div class="posing-run__text">
+        <span class="posing-run__state" aria-live="polite">${live.paused ? "Pause" : kind === "hold" ? "Jetzt halten" : kind === "ready" ? "Gleich geht es los" : "Wechseln"}</span>
+        <span class="posing-run__name">${esc(shortName(pose))}</span>
+        <span class="posing-run__time" data-r="left">${v.left} s</span>
+        <span class="posing-run__bar" aria-hidden="true"><span data-r="bar" style="width:${kind === "hold" ? Math.min(100, (held / v.phase.seconds) * 100) : 0}%"></span></span>
+        <span class="posing-run__cue" data-r="cue">${esc(R().cueAt(pose, held))}</span>
+      </div>
+    </div>
+    <div class="posing-run__actions">
+      <button class="btn primary" data-act="ps-pause">${live.paused ? "Weiter" : "Pause"}</button>
+      <button class="btn" data-act="ps-run-end">Beenden</button>
+      <button class="btn" data-act="ps-skip" data-arg="-1">‹ Zurück</button>
+      <button class="btn" data-act="ps-skip" data-arg="1">Nächste ›</button>
+    </div>
+    <button type="button" class="chip ${voice ? "on" : ""}" data-act="ps-voice" aria-pressed="${voice}">Ansage ${voice ? "an" : "aus"}</button>
+    <ol class="posing-run__list">${items}</ol>
+  </section>`;
+}
+
+function resultHtml() {
+  const r = X.S.posingResult;
+  if (!r) return "";
+  const ids = [...new Set(r.holds.map((h) => h.poseId))];
+  const sum = r.holds.reduce((n, h) => n + h.seconds, 0);
+  return `<div class="posing-result" role="status"><strong>${r.holds.length ? `Geschafft: ${R().runTime(sum)} gehalten` : "Keine Pose lange genug gehalten, nichts gespeichert."}</strong>
+    ${ids.map((id) => `<span class="small">${esc(shortName(P().poseById(id)))}: ${r.holds.filter((h) => h.poseId === id).map((h) => `${h.seconds} s`).join(" · ")}</span>`).join("")}
+    <div class="row-actions"><button class="btn sm" data-act="ps-result-ok">Fertig</button>${r.holds.length ? `<button class="btn sm" data-act="ps-result-drop">Nicht speichern</button>` : ""}</div></div>`;
+}
+
+// ------------------------------------------------------------------ Bühne
+
+function ownPhotoHtml(pose, overlay) {
   let own = null;
-  if (practice && pose.checkin) {
+  if (pose.checkin) {
     try {
-      const list = D.checkin.chronological(TR.checkinsOf(S.catalogRaw, S.train).filter((c) => c.pose === pose.checkin));
+      const list = D.checkin.chronological(TR.checkinsOf(X.S.catalogRaw, X.S.train).filter((c) => c.pose === pose.checkin));
       own = list[list.length - 1] ?? null;
     } catch {
       own = null;
     }
   }
-  const hold = S.posingHold ?? 30;
-  // 1.230.0: Bewertung, Aufbau, Mobilität und Foto-Tipp je Pflichtpose (wie PC 1.0.299)
-  const guide = poseGuideParts(pose.id);
-  return `<section class="card posing-card" id="posing-card">
-    <div class="wo-head"><h3>${esc(pose.name)}</h3><button class="btn sm" data-act="ps-open" data-arg="">Schließen</button></div>
-    <p class="muted small">${esc(pose.subtitle)} · ${pose.kind === "pflicht" ? "Pflichtpose" : "Vierteldrehung"} · ${esc(cls.name)}</p>
-    ${variant ? `<p class="notice small">${esc(variant)}</p>` : ""}
-    <div class="posing-card__figure">${p.poseFigureSvg(pose, sex, `Figur: ${pose.name}`)}</div>
-    ${guide.before}<h4>Ausführung</h4><ol class="posing-steps">${pose.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-    <h4>Typische Fehler</h4><ul class="posing-mistakes">${guide.mistake}${pose.mistakes.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>${guide.after}
-    <h4>Fokus</h4><p class="posing-focus">${pose.focus.map((m) => `<span class="chip is-strong">${esc(label(m))}</span>`).join("")}${pose.support.map((m) => `<span class="chip">${esc(label(m))}</span>`).join("")}</p>
-    <details class="posing-card__map"><summary>Muskelkarte: Fokus dieser Pose</summary>
-      ${heatmapHtml({ levels, describe: (m) => `${label(m)}${levels[m] === 5 ? " · Hauptfokus" : levels[m] === 3 ? " · Mitspieler" : ""}`, sex: sex === "f" ? "female" : "male", act: "ps-muscle", legend: ["", "", "Mitspieler", "", "Hauptfokus"], soreness: null })}</details>
-    <div class="row-actions posing-card__actions">
-      <button class="btn ${learned ? "" : "primary"}" data-act="ps-learned" data-arg="${esc(pose.id)}">${learned ? "✓ Gelernt – zurücknehmen" : "Als gelernt markieren"}</button>
-      <button class="btn" data-act="ps-practice" data-arg="${esc(pose.id)}">${practice ? "Üben schließen" : "Mit meinem Foto üben"}</button>
-    </div>
-    <div class="row-actions posing-card__nav">
-      <button class="btn sm" data-act="ps-step" data-arg="-1" ${index === 0 ? "disabled" : ""}>‹ Vorige Pose</button>
-      <span class="muted small">${index + 1} von ${count}</span>
-      <button class="btn sm" data-act="ps-step" data-arg="1" ${index >= count - 1 ? "disabled" : ""}>Nächste Pose ›</button>
-    </div>
+  if (!own) return `<p class="muted small posing-practice__empty">Noch kein eigenes Foto in dieser Pose. Unter „Check-Ins“ die passende Kachel antippen und ein Foto aufnehmen – dann steht es hier.</p>`;
+  const size = X.S.posingSize ?? 90;
+  const shift = X.S.posingShift ?? 0;
+  return `<figure class="posing-practice__photo"><span class="posing-practice__frame"><img src="data:${esc(own.mime)};base64,${esc(own.imageData || own.thumbData)}" alt="Eigenes Check-In-Foto">
+    ${overlay ? `<span class="posing-practice__overlay" style="transform:translateY(${shift}%) scale(${size / 100})">${figure(pose)}</span>` : ""}</span>
     ${
-      practice
-        ? `<div class="posing-practice">
-        <div class="posing-practice__compare">
-          <figure class="posing-practice__ref">${p.poseFigureSvg(pose, sex, "Vorlage")}<figcaption class="muted small">Vorlage</figcaption></figure>
-          ${
-            own
-              ? `<figure class="posing-practice__photo"><img src="data:${esc(own.mime)};base64,${esc(own.imageData || own.thumbData)}" alt="Eigenes Check-In-Foto"><figcaption class="muted small">Dein Foto vom ${esc(D.formatDate(own.date))}</figcaption></figure>`
-              : `<p class="muted small">Noch kein eigenes Foto in dieser Pose. Unter „Check-Ins“ die passende Kachel antippen und ein Foto aufnehmen – dann steht es hier neben der Vorlage.</p>`
-          }
-        </div>
-        <h4>Checkliste</h4>
-        <div class="posing-checklist">${pose.steps
-          .map((s, i) => `<button type="button" class="posing-check ${ticks.has(i) ? "is-on" : ""}" data-act="ps-tick" data-arg="${i}" aria-pressed="${ticks.has(i)}"><span class="posing-check__box" aria-hidden="true">${ticks.has(i) ? "✓" : ""}</span><span>${esc(s)}</span></button>`)
-          .join("")}</div>
-        <p class="muted small">${ticks.size} von ${pose.steps.length} Punkten sitzen.</p>
-        <div class="posing-timer"><span class="posing-timer__label">Halten</span>
-          <div class="segmented" role="group" aria-label="Haltedauer">${p.HOLD_SECONDS.map((s) => `<button type="button" data-act="ps-hold" data-arg="${s}" class="${hold === s ? "is-active" : ""}" aria-pressed="${hold === s}">${s} s</button>`).join("")}</div>
-          <span class="posing-timer__time" id="ps-timer" aria-live="polite">${timerText(timer ? timer.left : hold)}</span>
-          <button type="button" class="btn sm" data-act="ps-timer" id="ps-timer-btn">${timer?.running ? "Anhalten" : "Start"}</button></div>
-      </div>`
+      overlay
+        ? `<span class="posing-practice__fit"><button class="btn sm" data-act="ps-fit" data-arg="size:-5" aria-label="Figur kleiner">−</button><span>Größe</span><button class="btn sm" data-act="ps-fit" data-arg="size:5" aria-label="Figur größer">+</button>
+      <button class="btn sm" data-act="ps-fit" data-arg="shift:-3" aria-label="Figur höher">↑</button><span>Höhe</span><button class="btn sm" data-act="ps-fit" data-arg="shift:3" aria-label="Figur tiefer">↓</button></span>`
         : ""
     }
-  </section>`;
+    <figcaption class="muted small">Dein Foto vom ${esc(D.formatDate(own.date))}</figcaption></figure>`;
+}
+
+function infoHtml(cls, pose) {
+  const S = X.S;
+  const part = S.posingPart ?? "steps";
+  const guide = D.stageGuide.poseGuideOf(pose.id);
+  const ticks = new Set(S.posingTicks ?? []);
+  const label = (m) => D.muscleMapAll.MUSCLE_LABELS[m] ?? m;
+  const tabs = seg("Bereich", "ps-part", part, [["steps", "Ausführung"], ["judges", "Kampfrichter"], ["more", "Mehr"]]);
+  if (part === "judges")
+    return `${tabs}<div class="posing-text"><h4>Worauf die Kampfrichter achten</h4><p>${esc(guide?.judges ?? cls.judged)}</p>
+      ${guide ? `<h4>Aufbau</h4><p>${esc(guide.setup)}</p>` : ""}<h4>Typische Fehler</h4><ul>${pose.mistakes.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></div>`;
+  if (part === "more")
+    return `${tabs}<div class="posing-text">${guide ? `<h4>Mobilität als Voraussetzung</h4><p>${esc(guide.mobility)}</p><h4>Für Fotos</h4><p>${esc(guide.photo)}</p>` : ""}
+      <h4>Muskeln</h4><p class="posing-focus">${pose.focus.map((m) => `<span class="chip is-strong">${esc(label(m))}</span>`).join("")}${pose.support.map((m) => `<span class="chip">${esc(label(m))}</span>`).join("")}</p></div>`;
+  return `${tabs}<ol class="posing-points">${pose.steps
+    .map((s, i) => `<li><button type="button" class="posing-point ${ticks.has(i) ? "is-done" : ""}" data-act="ps-tick" data-arg="${i}" aria-pressed="${ticks.has(i)}"><span class="posing-point__no" aria-hidden="true">${ticks.has(i) ? "✓" : i + 1}</span><span>${esc(s)}</span></button></li>`)
+    .join("")}</ol>
+    <p class="posing-warn small"><strong>Häufigster Fehler:</strong> ${esc(guide?.mainMistake ?? pose.mistakes[0])}</p>`;
+}
+
+function plan() {
+  const pr = prefs();
+  const one = X.S.posingScope === "one";
+  return R().buildRun({
+    poses: one ? [poseNow()] : P().posesOf(classNow()),
+    hold: pr.hold,
+    rounds: pr.rounds,
+    shuffle: pr.mixed && !one ? Math.random : null,
+  });
+}
+
+function startHtml(count) {
+  const pr = prefs();
+  const scope = X.S.posingScope ?? "all";
+  return `<section class="posing-start"><h4>Üben</h4>
+    ${seg("Welche Posen", "ps-scope", scope, [["all", `Alle ${count} Posen`], ["one", "Nur diese"]])}
+    <div class="posing-start__field"><span>Halten</span>${seg("Haltezeit", "ps-hold", pr.hold, P().HOLD_SECONDS.map((s) => [s, `${s} s`]))}</div>
+    <div class="posing-start__field"><span>Runden</span>${seg("Runden", "ps-rounds", pr.rounds, R().RUN_ROUNDS.map((r) => [r, String(r)]))}</div>
+    <div class="chip-row"><button type="button" class="chip ${pr.mixed ? "on" : ""}" data-act="ps-mixed" aria-pressed="${pr.mixed}" ${scope === "one" ? "disabled" : ""}>gemischte Reihenfolge</button>
+      <button type="button" class="chip ${pr.voice ? "on" : ""}" data-act="ps-voice" aria-pressed="${pr.voice}">Ansage</button></div>
+    <button class="btn primary block" data-act="ps-start">Üben (${R().runTime(R().runSeconds(plan()))})</button></section>`;
+}
+
+function weekHtml(all, stats) {
+  const w = R().posingWeek(all, today());
+  return `<section class="card posing-week"><div class="wo-head"><h3>Diese Woche</h3><label class="posing-week__goal small">Ziel <select data-ps="goal">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<option value="${n}" ${n === w.goalDays ? "selected" : ""}>${n} ${n === 1 ? "Tag" : "Tage"}</option>`).join("")}</select></label></div>
+    <p><strong>${w.days} von ${w.goalDays}</strong> Übungstagen · ${R().runTime(w.seconds)} gehalten</p>
+    <ul class="posing-week__poses">${stats
+      .map((s) => `<li><span class="posing-week__name">${esc(shortName(s.pose))}</span><span class="muted small">${s.best ? `längste ${s.best} s` : "noch nicht geübt"}</span><span class="evolve-meter" aria-hidden="true"><span style="width:${Math.min(100, (s.best / R().HOLD_GOAL) * 100)}%"></span></span></li>`)
+      .join("")}</ul>
+    <p class="muted small">Längste Haltezeit der letzten ${R().BEST_DAYS} Tage, voller Balken ab ${R().HOLD_GOAL} s. Handy und PC zusammen.</p></section>`;
 }
 
 /** Reiter „Posing“ in Training → Stage (Leitfaden darunter aus stage.js). */
 export function posingTabHtml() {
+  if (live) return runHtml();
   const p = P();
   const S = X.S;
   const sex = sexNow();
   const cls = classNow();
   const poses = p.posesOf(cls);
-  const learned = learnedSet();
-  const prog = p.classProgress(cls, learned);
-  const openIndex = poses.findIndex((x) => x.id === S.posingOpen);
-  const open = openIndex >= 0 ? poses[openIndex] : null;
-  const seg = `<div class="segmented" role="group" aria-label="Herren oder Damen">${[
-    ["m", "Herren"],
-    ["f", "Damen"],
-  ]
-    .map(([s, l]) => `<button type="button" data-act="ps-sex" data-arg="${s}" class="${sex === s ? "is-active" : ""}" aria-pressed="${sex === s}">${l}</button>`)
-    .join("")}</div>`;
+  const pose = poseNow();
+  const index = poses.indexOf(pose);
+  const { all } = logs();
+  const learned = R().learnedOf(all);
+  const stats = R().poseStats(all, cls, poses, today());
   const chips = p
     .classesOf(sex)
     .map((c) => {
@@ -138,76 +338,77 @@ export function posingTabHtml() {
       return `<button type="button" class="chip ${c.id === cls.id ? "is-active" : ""}" data-act="ps-class" data-arg="${esc(c.id)}" aria-pressed="${c.id === cls.id}">${esc(c.name)}${pr.done ? ` <span class="posing-classes__count">${pr.done}/${pr.total}</span>` : ""}</button>`;
     })
     .join("");
-  const tiles = poses
-    .map((x, i) => {
-      const done = learned.has(p.learnedKey(cls.id, x.id));
-      return `<li><button type="button" class="posing-tile ${done ? "is-learned" : ""} ${open?.id === x.id ? "is-active" : ""}" data-act="ps-open" data-arg="${esc(x.id)}" aria-pressed="${open?.id === x.id}">
-        <span class="posing-tile__fig">${p.poseFigureSvg(x, sex)}<span class="pose-tile__no" aria-hidden="true">${i + 1}</span>${done ? `<span class="posing-tile__done" aria-label="gelernt">✓</span>` : ""}</span>
-        <span class="posing-tile__name">${esc(x.name)}</span><span class="posing-tile__meta">${x.kind === "pflicht" ? "Pflichtpose" : "Vierteldrehung"}</span></button></li>`;
-    })
+  const rail = stats
+    .map(({ pose: x, state }) => `<li><button type="button" class="posing-tile is-${state} ${x === pose ? "is-active" : ""}" data-act="ps-open" data-arg="${esc(x.id)}" aria-pressed="${x === pose}">
+        <span class="posing-tile__fig">${figure(x)}</span><span class="posing-tile__name">${esc(shortName(x))}</span>${state === "neu" ? "" : `<span class="posing-tile__meta">${R().POSE_STATE_LABEL[state]}</span>`}</button></li>`)
     .join("");
-  return `<section class="card" id="posing-top"><div class="wo-head"><h3>Posing</h3>${seg}</div>
+  const view = S.posingView ?? "figur";
+  const sits = stats[index].state === "sitzt";
+  const variant = p.variantOf(pose, cls);
+  const ticks = new Set(S.posingTicks ?? []);
+  return `<section class="card" id="posing-top"><div class="wo-head"><h3>Posing</h3>${seg("Herren oder Damen", "ps-sex", sex, [["m", "Herren"], ["f", "Damen"]])}</div>
       <div class="posing-classes" role="group" aria-label="Klasse">${chips}</div>
-      <p class="posing-judged small">${esc(cls.judged)}</p>
-      ${cls.note ? `<p class="muted small">${esc(cls.note)}</p>` : ""}
-      <div class="evolve-progress"><span class="small">Gelernt: <strong>${prog.done}/${prog.total}</strong></span><span class="evolve-meter" role="progressbar" aria-label="Gelernte Posen ${esc(cls.name)}" aria-valuemin="0" aria-valuemax="${prog.total}" aria-valuenow="${prog.done}"><span style="width:${prog.percent}%"></span></span></div>
-      <ul class="posing-grid">${tiles}</ul>
-      <p class="muted small">${esc(p.POSING_SOURCE)}</p>
+      <p class="posing-judged small">${esc(cls.judged)}${cls.note ? ` <span class="muted">${esc(cls.note)}</span>` : ""}</p>
+      ${resultHtml()}
+      <ul class="posing-rail">${rail}</ul>
+      <div class="posing-figure" id="posing-card"><div class="posing-figure__box">${view === "figur" ? figure(pose, { pins: true, ticked: ticks }) : ownPhotoHtml(pose, view === "beides")}</div>
+        ${seg("Anzeige", "ps-view", view, [["figur", "Figur"], ["foto", "Mein Foto"], ["beides", "Übereinander"]])}
+        <p class="posing-legend muted small"><span class="posing-legend__dot is-focus" aria-hidden="true"></span> Hauptfokus <span class="posing-legend__dot is-support" aria-hidden="true"></span> Mitspieler</p></div>
+      <div class="posing-info__head"><button class="btn sm" data-act="ps-step" data-arg="-1" aria-label="Vorige Pose" ${index === 0 ? "disabled" : ""}>‹</button>
+        <div><h3>${esc(shortName(pose))}</h3><p class="muted small">${esc(pose.subtitle)} · ${pose.kind === "pflicht" ? "Pflichtpose" : "Vierteldrehung"}</p></div>
+        <button class="btn sm" data-act="ps-step" data-arg="1" aria-label="Nächste Pose" ${index >= poses.length - 1 ? "disabled" : ""}>›</button></div>
+      ${variant ? `<p class="notice small">${esc(variant)}</p>` : ""}
+      ${infoHtml(cls, pose)}
+      <button class="btn block" data-act="ps-learned" data-arg="${esc(pose.id)}" aria-pressed="${sits}">${sits ? "✓ Sitzt – zurücknehmen" : "Als „sitzt“ markieren"}</button>
+      ${startHtml(poses.length)}
     </section>
-    ${open ? cardHtml(cls, open, openIndex, poses.length, sex) : ""}`;
+    ${weekHtml(all, stats)}
+    <p class="muted small">${esc(p.POSING_SOURCE)}</p>`;
 }
 
-const scrollToCard = () => requestAnimationFrame(() => document.getElementById("posing-card")?.scrollIntoView({ block: "start", behavior: "smooth" }));
+/** Ziel-Tage je Woche (Auswahlfeld); true = behandelt */
+export function posingChange(el) {
+  if (el.dataset?.ps !== "goal") return false;
+  void update((o) => R().withGoal(o, Number(el.value), new Date().toISOString())).then(() => X.rerender());
+  return true;
+}
+
+const pick = (sex, id) => {
+  X.S.posingSex = sex;
+  X.S.posingClass = id;
+  X.S.posingOpen = null;
+  X.S.posingTicks = [];
+  X.S.posingResult = null;
+  lsSet(SEX_KEY, sex);
+  lsSet(CLASS_KEY, id);
+  X.rerender();
+};
+const setState = (key) => (el) => {
+  X.S[key] = el.dataset.arg;
+  X.rerender();
+};
+const openPose = (id) => {
+  X.S.posingOpen = id;
+  X.S.posingTicks = [];
+  X.rerender();
+};
 
 export const posingActions = {
-  "ps-sex": (el) => {
-    const s = el.dataset.arg === "f" ? "f" : "m";
-    X.S.posingSex = s;
-    lsSet(SEX_KEY, s);
-    const first = P().classesOf(s)[0];
-    X.S.posingClass = first?.id ?? null;
-    if (first) lsSet(CLASS_KEY, first.id);
-    X.S.posingOpen = null;
-    stopTimer();
-    X.rerender();
-  },
-  "ps-class": (el) => {
-    X.S.posingClass = el.dataset.arg;
-    lsSet(CLASS_KEY, el.dataset.arg);
-    X.S.posingOpen = null;
-    stopTimer();
-    X.rerender();
-  },
-  "ps-open": (el) => {
-    const id = el.dataset.arg || null;
-    X.S.posingOpen = X.S.posingOpen === id ? null : id;
-    X.S.posingPractice = null;
-    X.S.posingTicks = [];
-    stopTimer();
-    X.rerender();
-    if (X.S.posingOpen) scrollToCard();
-  },
+  "ps-sex": (el) => pick(el.dataset.arg === "f" ? "f" : "m", P().classesOf(el.dataset.arg === "f" ? "f" : "m")[0].id),
+  "ps-class": (el) => pick(sexNow(), el.dataset.arg),
+  "ps-open": (el) => openPose(el.dataset.arg),
   "ps-step": (el) => {
     const poses = P().posesOf(classNow());
-    const i = poses.findIndex((x) => x.id === X.S.posingOpen);
-    const next = poses[i + Number(el.dataset.arg)];
-    if (!next) return;
-    X.S.posingOpen = next.id;
-    X.S.posingPractice = null;
-    X.S.posingTicks = [];
-    stopTimer();
-    X.rerender();
-    scrollToCard();
+    const next = poses[poses.indexOf(poseNow()) + Number(el.dataset.arg)];
+    if (next) openPose(next.id);
   },
-  "ps-learned": (el) => {
-    const next = P().toggleLearned(learnedSet(), classNow().id, el.dataset.arg);
-    lsSet(P().LEARNED_KEY, P().serializeLearned(next));
-    X.rerender();
-  },
-  "ps-practice": (el) => {
-    X.S.posingPractice = X.S.posingPractice === el.dataset.arg ? null : el.dataset.arg;
-    X.S.posingTicks = [];
-    stopTimer();
+  "ps-view": setState("posingView"),
+  "ps-part": setState("posingPart"),
+  "ps-scope": setState("posingScope"),
+  "ps-fit": (el) => {
+    const [what, by] = el.dataset.arg.split(":");
+    if (what === "size") X.S.posingSize = Math.min(140, Math.max(40, (X.S.posingSize ?? 90) + Number(by)));
+    else X.S.posingShift = Math.min(40, Math.max(-40, (X.S.posingShift ?? 0) + Number(by)));
     X.rerender();
   },
   "ps-tick": (el) => {
@@ -218,37 +419,59 @@ export const posingActions = {
     X.S.posingTicks = [...t];
     X.rerender();
   },
-  "ps-hold": (el) => {
-    X.S.posingHold = Number(el.dataset.arg) || 30;
-    stopTimer();
+  "ps-learned": async (el) => {
+    const key = P().learnedKey(classNow().id, el.dataset.arg);
+    const on = !R().learnedOf(logs().all).has(key);
+    await update((o) => R().withLearned(o, key, on, new Date().toISOString()));
     X.rerender();
   },
-  "ps-timer": () => {
-    const show = () => {
-      const out = document.getElementById("ps-timer");
-      const btn = document.getElementById("ps-timer-btn");
-      if (out && timer) out.textContent = timerText(timer.left);
-      if (btn) btn.textContent = timer?.running ? "Anhalten" : "Start";
-    };
-    if (timer?.running) {
-      clearInterval(timer.id);
-      timer.running = false;
-      return show();
-    }
-    const left = timer && timer.left > 0 ? timer.left : (X.S.posingHold ?? 30);
-    timer = { left, running: true, id: 0 };
-    timer.id = setInterval(() => {
-      if (!timer) return;
-      timer.left = Math.max(0, timer.left - 1);
-      if (timer.left === 0) {
-        clearInterval(timer.id);
-        timer.running = false;
-        navigator.vibrate?.(200);
-      }
-      show();
-    }, 1000);
-    show();
+  "ps-hold": (el) => {
+    setPrefs({ hold: Number(el.dataset.arg) });
+    X.rerender();
   },
-  // Antippen eines Muskels in der Karte: nur Anzeige, keine weitere Aktion
-  "ps-muscle": () => {},
+  "ps-rounds": (el) => {
+    setPrefs({ rounds: Number(el.dataset.arg) });
+    X.rerender();
+  },
+  "ps-mixed": () => {
+    setPrefs({ mixed: !prefs().mixed });
+    X.rerender();
+  },
+  "ps-voice": () => {
+    if (prefs().voice) hush();
+    setPrefs({ voice: !prefs().voice });
+    X.rerender();
+  },
+  "ps-start": () => {
+    unlockAudio();
+    X.S.posingResult = null;
+    live = { run: plan(), base: 0, since: Date.now(), paused: false, held: new Map(), index: 0, count: 0, classId: classNow().id, id: 0 };
+    live.id = setInterval(tick, 100);
+    void wakeLock(true);
+    announce(R().runView(live.run, 0));
+    X.rerender();
+    requestAnimationFrame(() => document.getElementById("ps-run")?.scrollIntoView({ block: "start" }));
+  },
+  "ps-pause": () => {
+    if (!live) return;
+    if (live.paused) live.since = Date.now();
+    else live.base = elapsed();
+    live.paused = !live.paused;
+    hush();
+    X.rerender();
+  },
+  "ps-skip": (el) => {
+    if (live) jump(R().skipTo(live.run, elapsed(), Number(el.dataset.arg) > 0 ? 1 : -1));
+  },
+  "ps-run-end": () => endRun(),
+  "ps-result-ok": () => {
+    X.S.posingResult = null;
+    X.rerender();
+  },
+  "ps-result-drop": async () => {
+    const id = X.S.posingResult?.id;
+    X.S.posingResult = null;
+    await update((o) => ({ ...o, sessions: o.sessions.filter((s) => s.id !== id) }));
+    X.rerender();
+  },
 };

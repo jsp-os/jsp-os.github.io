@@ -593,11 +593,11 @@ function stats(values) {
 }
 function groupByPeriod(points2, period) {
   const groups = /* @__PURE__ */ new Map();
-  for (const p of points2) {
-    if (!Number.isFinite(p.value)) continue;
-    const info = periodOf(p.date, period);
+  for (const p2 of points2) {
+    if (!Number.isFinite(p2.value)) continue;
+    const info = periodOf(p2.date, period);
     const g2 = groups.get(info.key) ?? { info, values: [] };
-    g2.values.push(p.value);
+    g2.values.push(p2.value);
     groups.set(info.key, g2);
   }
   return [...groups.values()].sort((a2, b) => a2.info.start.localeCompare(b.info.start)).map(({ info, values }) => ({
@@ -608,12 +608,12 @@ function groupByPeriod(points2, period) {
 }
 function rangeStats(points2, from, to) {
   if (from > to) throw new Error("Der Beginn des Zeitraums muss vor dem Ende liegen.");
-  const inside = points2.filter((p) => p.date >= from && p.date <= to && Number.isFinite(p.value)).sort((a2, b) => a2.date.localeCompare(b.date));
+  const inside = points2.filter((p2) => p2.date >= from && p2.date <= to && Number.isFinite(p2.value)).sort((a2, b) => a2.date.localeCompare(b.date));
   const days3 = daysBetween(from, to);
   if (inside.length === 0) {
     return { from, to, days: days3, count: 0, mean: null, min: null, max: null, first: null, last: null };
   }
-  const s = stats(inside.map((p) => p.value));
+  const s = stats(inside.map((p2) => p2.value));
   return {
     from,
     to,
@@ -648,16 +648,16 @@ var RANGE_PRESETS = [
   { value: "12m", label: "12 Monate", days: 364 }
 ];
 function presetRanges(preset, today) {
-  const p = RANGE_PRESETS.find((r2) => r2.value === preset);
-  if (!p) throw new Error(`Unbekannter Zeitraum: ${preset}`);
-  const from = shiftDays(today, -(p.days - 1));
+  const p2 = RANGE_PRESETS.find((r2) => r2.value === preset);
+  if (!p2) throw new Error(`Unbekannter Zeitraum: ${preset}`);
+  const from = shiftDays(today, -(p2.days - 1));
   return {
     current: { from, to: today },
-    previous: { from: shiftDays(from, -p.days), to: shiftDays(from, -1) }
+    previous: { from: shiftDays(from, -p2.days), to: shiftDays(from, -1) }
   };
 }
 function dailySeries(points2, from, to) {
-  const byDate3 = new Map(points2.map((p) => [p.date, p.value]));
+  const byDate3 = new Map(points2.map((p2) => [p2.date, p2.value]));
   const n3 = daysBetween(from, to);
   const out = [];
   for (let i = 0; i < n3; i++) {
@@ -875,7 +875,7 @@ function macroDetail(input, key) {
     };
   }).filter((m2) => m2.grams > 0);
   const sub = partValues(subDefs, items, input, key, totalG).filter(
-    (p) => p.grams > 0 || p.missing.length < items.length
+    (p2) => p2.grams > 0 || p2.missing.length < items.length
   );
   return {
     key,
@@ -883,7 +883,7 @@ function macroDetail(input, key) {
     energyPct: input.energyKcal > 0 ? totalG * KCAL_PER_G[key] / input.energyKcal * 100 : null,
     perKg: key === "protein" && input.weightKg && input.weightKg > 0 ? totalG / input.weightKg : null,
     parts: partValues(defs, items, input, key, totalG),
-    subParts: sub.filter((p) => p.grams > 0),
+    subParts: sub.filter((p2) => p2.grams > 0),
     sources: sources2,
     meals,
     supplementsG,
@@ -891,8 +891,8 @@ function macroDetail(input, key) {
   };
 }
 function omegaRatio(d) {
-  const n3 = d.subParts.find((p) => p.key === "omega3")?.grams ?? 0;
-  const n6 = d.subParts.find((p) => p.key === "omega6")?.grams ?? 0;
+  const n3 = d.subParts.find((p2) => p2.key === "omega3")?.grams ?? 0;
+  const n6 = d.subParts.find((p2) => p2.key === "omega6")?.grams ?? 0;
   return n3 > 0 && n6 > 0 ? n6 / n3 : null;
 }
 var OMEGA_REFERENCE_MAX = 5;
@@ -932,9 +932,9 @@ function macroHistory(days3, date, key, foods, bls) {
     const totalG = items.reduce((a2, i) => a2 + i[field2], 0);
     const values = {};
     let known = 0;
-    for (const p of defs) {
-      const g2 = items.reduce((a2, i) => a2 + (partOf(i, p, foods, bls) ?? 0), 0);
-      values[p.key] = g2;
+    for (const p2 of defs) {
+      const g2 = items.reduce((a2, i) => a2 + (partOf(i, p2, foods, bls) ?? 0), 0);
+      values[p2.key] = g2;
       known += g2;
     }
     values.rest = Math.max(0, totalG - known);
@@ -952,8 +952,8 @@ function dayCompleteness(meals, foods, bls) {
   for (const i of items) {
     totalAmount += i.amount;
     const missing = [];
-    const known = (p) => partOf(i, p, foods, bls) !== null;
-    if (i.fatG > 0 && !FAT_PARTS.filter((p) => p.bls !== null).every(known))
+    const known = (p2) => partOf(i, p2, foods, bls) !== null;
+    if (i.fatG > 0 && !FAT_PARTS.filter((p2) => p2.bls !== null).every(known))
       missing.push("Fetts\xE4uren");
     if (i.carbsG > 0 && !CARB_PARTS.every(known)) missing.push("Zucker/St\xE4rke");
     if (!known(FIBER_PART)) missing.push("Ballaststoffe");
@@ -1257,10 +1257,10 @@ var CARB_CYCLE_PERCENTS = [10, 20, 30];
 function parseCarbCycle(raw) {
   try {
     const d = JSON.parse(raw ?? "null");
-    const p = Number(d?.percent);
+    const p2 = Number(d?.percent);
     return {
       on: d?.on === true,
-      percent: Number.isFinite(p) && p >= 5 && p <= 50 ? Math.round(p) : DEFAULT_CARB_CYCLE.percent
+      percent: Number.isFinite(p2) && p2 >= 5 && p2 <= 50 ? Math.round(p2) : DEFAULT_CARB_CYCLE.percent
     };
   } catch {
     return DEFAULT_CARB_CYCLE;
@@ -1301,12 +1301,12 @@ function energyGoalView(totals4, goalKcal, planned = []) {
     { key: "carbs", kcal: macroKcal.carbs * scale3 },
     { key: "fat", kcal: macroKcal.fat * scale3 }
   ];
-  const other = consumed - parts2.reduce((s, p) => s + p.kcal, 0);
+  const other = consumed - parts2.reduce((s, p2) => s + p2.kcal, 0);
   if (other > 0.5) parts2.push({ key: "other", kcal: other });
-  const plannedValues = planned.map((p) => Math.max(0, p.energyKcal)).filter((v) => v > 0);
+  const plannedValues = planned.map((p2) => Math.max(0, p2.energyKcal)).filter((v) => v > 0);
   const plannedKcal = plannedValues.reduce((s, v) => s + v, 0);
   const base = Math.max(goalKcal, consumed + plannedKcal);
-  const segments2 = parts2.filter((p) => p.kcal > 0).map((p) => ({ ...p, percent: base > 0 ? p.kcal / base * 100 : 0 }));
+  const segments2 = parts2.filter((p2) => p2.kcal > 0).map((p2) => ({ ...p2, percent: base > 0 ? p2.kcal / base * 100 : 0 }));
   const diff = Math.round(goalKcal - consumed);
   const balance2 = diff > 0 ? { kind: "deficit", kcal: diff } : diff < 0 ? { kind: "surplus", kcal: -diff } : { kind: "exact" };
   return {
@@ -1343,8 +1343,8 @@ function macroGoalRows(totals4, goals, planned = [], minimums = {}) {
     const remaining = Math.round((goal - actual) * 10) / 10;
     let used = Math.min(100, actual / goal * 100);
     const segs = [];
-    for (const p of planned) {
-      const value3 = Math.max(0, m2.actual({ ...totals4, ...p }));
+    for (const p2 of planned) {
+      const value3 = Math.max(0, m2.actual({ ...totals4, ...p2 }));
       if (value3 <= 0) continue;
       const percent = Math.min(value3 / goal * 100, 100 - used);
       used += percent;
@@ -1475,19 +1475,19 @@ function dayMacroGoals(goal, need, energy = null) {
   const row2 = (key) => rows3.find((r2) => r2.key === key);
   let carbsRest = null;
   if (goal.carbsRest) {
-    const p = row2("protein");
+    const p2 = row2("protein");
     const f2 = row2("fat");
     const restGrams = (kcal3, pg, fg) => kcal3 === null ? null : Math.max(0, Math.round((kcal3 - (pg ?? 0) * 4 - (fg ?? 0) * 9) / 4));
-    const grams = restGrams(needKcal, p?.grams ?? null, f2?.grams ?? null);
-    const minimum = restGrams(baseKcal, p?.minimum ?? null, f2?.minimum ?? null);
+    const grams = restGrams(needKcal, p2?.grams ?? null, f2?.grams ?? null);
+    const minimum = restGrams(baseKcal, p2?.minimum ?? null, f2?.minimum ?? null);
     const restRow = { key: "carbs", set: 0, unit: "rest", grams, minimum };
     rows3.splice(
       0,
       rows3.length,
-      ...[p, restRow, f2].filter((r2) => r2 !== void 0)
+      ...[p2, restRow, f2].filter((r2) => r2 !== void 0)
     );
     if (needKcal !== null) {
-      const proteinKcal = (p?.grams ?? 0) * KCAL_PER_GRAM.protein;
+      const proteinKcal = (p2?.grams ?? 0) * KCAL_PER_GRAM.protein;
       const fatKcal = (f2?.grams ?? 0) * KCAL_PER_GRAM.fat;
       const restKcal = needKcal - proteinKcal - fatKcal;
       carbsRest = { proteinKcal, fatKcal, restKcal: Math.max(0, restKcal), over: restKcal < 0 };
@@ -1536,7 +1536,7 @@ function dayMacroGoalsForPoint(goal, point) {
 }
 function macroTargetsByDate(goal, points2) {
   if (!goal) return () => null;
-  const byDate3 = new Map(points2.map((p) => [p.date, p]));
+  const byDate3 = new Map(points2.map((p2) => [p2.date, p2]));
   const cache = /* @__PURE__ */ new Map();
   return (date) => {
     let m2 = cache.get(date);
@@ -1762,17 +1762,17 @@ function goalProgress(goal, actual, decimals) {
   if (diff === 0) return { kind: "reached" };
   return { kind: "over", value: -diff };
 }
-function describeGoalProgress(p, unit) {
+function describeGoalProgress(p2, unit) {
   const fmt8 = (v) => unit === "kcal" ? formatKcal(v) : formatGrams(v);
-  switch (p.kind) {
+  switch (p2.kind) {
     case "none":
       return "";
     case "remaining":
-      return `noch ${fmt8(p.value)}`;
+      return `noch ${fmt8(p2.value)}`;
     case "reached":
       return "Ziel erreicht";
     case "over":
-      return `${fmt8(p.value)} \xFCber dem Ziel`;
+      return `${fmt8(p2.value)} \xFCber dem Ziel`;
   }
 }
 
@@ -1800,16 +1800,16 @@ function fastToDraft(entry3) {
   return { date: entry3.date, exists: true, notes: entry3.notes ?? "", values };
 }
 function fastDraftToInput(d) {
-  const p = new FormParser();
+  const p2 = new FormParser();
   const values = {};
   for (const [key, text4] of Object.entries(d.values)) {
-    const v = p.decimal(`values.${key}`, text4);
+    const v = p2.decimal(`values.${key}`, text4);
     if (v !== null) values[key] = v;
   }
-  if (p.ok && Object.keys(values).length === 0) {
-    p.error("values", "Bitte mindestens einen Wert eintragen.");
+  if (p2.ok && Object.keys(values).length === 0) {
+    p2.error("values", "Bitte mindestens einen Wert eintragen.");
   }
-  return p.ok ? { ok: true, input: { date: d.date, notes: textOrNull(d.notes), values } } : { ok: false, errors: p.errors };
+  return p2.ok ? { ok: true, input: { date: d.date, notes: textOrNull(d.notes), values } } : { ok: false, errors: p2.errors };
 }
 function fastNutrients(entry3) {
   const v = (key) => entry3?.values[key] ?? 0;
@@ -2750,16 +2750,16 @@ var SET_KIND_NAME = {
 function parseParts(json2) {
   if (!json2) return null;
   try {
-    const p = JSON.parse(json2);
-    if (p.k !== "rp" && p.k !== "drop" || !Array.isArray(p.r) || p.r.length < 2) return null;
-    const w = Array.isArray(p.w) && p.w.length === p.r.length ? p.w : p.r.map(() => null);
-    return { k: p.k, r: p.r.map((n3) => Math.max(0, Math.round(Number(n3) || 0))), w };
+    const p2 = JSON.parse(json2);
+    if (p2.k !== "rp" && p2.k !== "drop" || !Array.isArray(p2.r) || p2.r.length < 2) return null;
+    const w = Array.isArray(p2.w) && p2.w.length === p2.r.length ? p2.w : p2.r.map(() => null);
+    return { k: p2.k, r: p2.r.map((n3) => Math.max(0, Math.round(Number(n3) || 0))), w };
   } catch {
     return null;
   }
 }
-function partsToJson(p) {
-  return p ? JSON.stringify({ k: p.k, r: p.r, w: p.w }) : null;
+function partsToJson(p2) {
+  return p2 ? JSON.stringify({ k: p2.k, r: p2.r, w: p2.w }) : null;
 }
 var num2 = (s) => Number(s.trim().replace(",", "."));
 function splitPlus(text4) {
@@ -2811,31 +2811,31 @@ function readSetEntry(repsText3, weightText, forced = null) {
     hint: null
   };
 }
-function repsText(p) {
-  return p.r.join("+");
+function repsText(p2) {
+  return p2.r.join("+");
 }
-function weightsText(p, fallback) {
-  const ws = p.w.map((w) => w ?? fallback);
+function weightsText(p2, fallback) {
+  const ws = p2.w.map((w) => w ?? fallback);
   const w0 = ws[0] ?? null;
-  if (p.k === "rp" && ws.every((w) => w === w0)) return w0 === null ? "" : fmtKg(w0);
+  if (p2.k === "rp" && ws.every((w) => w === w0)) return w0 === null ? "" : fmtKg(w0);
   return ws.map((w) => w === null ? "?" : fmtKg(w)).join("+");
 }
 var fmtKg = (v) => String(Math.round(v * 100) / 100).replace(".", ",");
-function totalReps(p, reps) {
-  return p ? p.r.reduce((a2, b) => a2 + b, 0) : reps ?? 0;
+function totalReps(p2, reps) {
+  return p2 ? p2.r.reduce((a2, b) => a2 + b, 0) : reps ?? 0;
 }
-function extraVolume(p, weight) {
-  if (!p) return 0;
+function extraVolume(p2, weight) {
+  if (!p2) return 0;
   let v = 0;
-  for (let i = 1; i < p.r.length; i++) v += (p.r[i] ?? 0) * (p.w[i] ?? weight ?? 0);
+  for (let i = 1; i < p2.r.length; i++) v += (p2.r[i] ?? 0) * (p2.w[i] ?? weight ?? 0);
   return v;
 }
 function dropWeight(weight, pct3) {
   if (weight === null || !Number.isFinite(weight)) return null;
   return Math.max(0, Math.round(weight * (1 - pct3 / 100) / 2.5) * 2.5);
 }
-function addBlock(p, kind, reps, weight, timing) {
-  const base = p ?? { k: kind, r: [reps ?? 0], w: [weight] };
+function addBlock(p2, kind, reps, weight, timing) {
+  const base = p2 ?? { k: kind, r: [reps ?? 0], w: [weight] };
   const lastW = base.w[base.w.length - 1] ?? weight;
   const nextW = kind === "drop" ? dropWeight(lastW, timing.dropPct) : lastW;
   return {
@@ -3518,7 +3518,7 @@ function parseFinishTime(text4) {
   const t = text4.trim();
   if (t === "") return null;
   const parts2 = t.split(":");
-  if (parts2.length < 2 || parts2.length > 3 || parts2.some((p) => !/^\d{1,2}$/.test(p))) return NaN;
+  if (parts2.length < 2 || parts2.length > 3 || parts2.some((p2) => !/^\d{1,2}$/.test(p2))) return NaN;
   const nums = parts2.map(Number);
   const [h, m2, s] = nums.length === 3 ? nums : [0, nums[0], nums[1]];
   if (m2 > 59 || s > 59) return NaN;
@@ -3634,8 +3634,8 @@ function parseDuration(text4) {
   if (t === "") return null;
   if (t.includes(":")) {
     const parts2 = t.split(":");
-    if (parts2.length > 3 || parts2.some((p) => !/^\d+$/.test(p.trim()))) return NaN;
-    const nums = parts2.map((p) => Number(p.trim()));
+    if (parts2.length > 3 || parts2.some((p2) => !/^\d+$/.test(p2.trim()))) return NaN;
+    const nums = parts2.map((p2) => Number(p2.trim()));
     if (nums.slice(1).some((n3) => n3 >= 60)) return NaN;
     const [a2 = 0, b = 0, c = 0] = nums;
     return parts2.length === 3 ? a2 * 3600 + b * 60 + c : a2 * 60 + b;
@@ -4046,123 +4046,123 @@ function workoutToDraft(w) {
     }))
   };
 }
-function parseProfile(p, f2, rp) {
+function parseProfile(p2, f2, rp) {
   const weights = {};
   for (const k of PROFILE_KEYS) {
-    weights[PROFILE_FIELDS[k]] = p.decimal(f2(PROFILE_FIELDS[k]), rp[k]);
+    weights[PROFILE_FIELDS[k]] = p2.decimal(f2(PROFILE_FIELDS[k]), rp[k]);
   }
   return weights;
 }
-function parseDurationField(p, field2, text4) {
+function parseDurationField(p2, field2, text4) {
   const seconds2 = parseDuration(text4);
   if (seconds2 !== null && Number.isNaN(seconds2)) {
-    p.error(field2, "Bitte Minuten (z. B. 32,5) oder m:ss bzw. h:mm:ss (z. B. 32:30) eingeben.");
+    p2.error(field2, "Bitte Minuten (z. B. 32,5) oder m:ss bzw. h:mm:ss (z. B. 32:30) eingeben.");
     return null;
   }
   return seconds2;
 }
-function parseCardio(p, f2, c) {
-  const lim = (name, value3) => enforceRange(value3, SET_LIMITS[name], (m2) => p.error(f2(name), m2));
+function parseCardio(p2, f2, c) {
+  const lim = (name, value3) => enforceRange(value3, SET_LIMITS[name], (m2) => p2.error(f2(name), m2));
   return {
-    hrAvg: lim("hrAvg", p.integer(f2("hrAvg"), c.hrAvg)),
-    hrMax: lim("hrMax", p.integer(f2("hrMax"), c.hrMax)),
-    powerW: lim("powerW", p.decimal(f2("powerW"), c.powerW)),
-    inclinePct: p.decimal(f2("inclinePct"), c.inclinePct),
-    elevationM: p.decimal(f2("elevationM"), c.elevationM),
-    cadence: lim("cadence", p.integer(f2("cadence"), c.cadence)),
-    level: lim("level", p.decimal(f2("level"), c.level)),
-    deviceKcal: lim("deviceKcal", p.integer(f2("deviceKcal"), c.deviceKcal)),
-    deviceKcalNet: lim("deviceKcalNet", p.integer(f2("deviceKcalNet"), c.deviceKcalNet)),
-    deviceMetMin: lim("deviceMetMin", p.decimal(f2("deviceMetMin"), c.deviceMetMin)),
-    powerMaxW: lim("powerMaxW", p.decimal(f2("powerMaxW"), c.powerMaxW)),
-    cadenceMax: lim("cadenceMax", p.integer(f2("cadenceMax"), c.cadenceMax))
+    hrAvg: lim("hrAvg", p2.integer(f2("hrAvg"), c.hrAvg)),
+    hrMax: lim("hrMax", p2.integer(f2("hrMax"), c.hrMax)),
+    powerW: lim("powerW", p2.decimal(f2("powerW"), c.powerW)),
+    inclinePct: p2.decimal(f2("inclinePct"), c.inclinePct),
+    elevationM: p2.decimal(f2("elevationM"), c.elevationM),
+    cadence: lim("cadence", p2.integer(f2("cadence"), c.cadence)),
+    level: lim("level", p2.decimal(f2("level"), c.level)),
+    deviceKcal: lim("deviceKcal", p2.integer(f2("deviceKcal"), c.deviceKcal)),
+    deviceKcalNet: lim("deviceKcalNet", p2.integer(f2("deviceKcalNet"), c.deviceKcalNet)),
+    deviceMetMin: lim("deviceMetMin", p2.decimal(f2("deviceMetMin"), c.deviceMetMin)),
+    powerMaxW: lim("powerMaxW", p2.decimal(f2("powerMaxW"), c.powerMaxW)),
+    cadenceMax: lim("cadenceMax", p2.integer(f2("cadenceMax"), c.cadenceMax))
   };
 }
-function parseSetWeight(p, field2, text4) {
-  const value3 = p.decimal(field2, text4);
-  return enforceRange(value3, SET_LIMITS.weightKg, (m2) => p.error(field2, m2));
+function parseSetWeight(p2, field2, text4) {
+  const value3 = p2.decimal(field2, text4);
+  return enforceRange(value3, SET_LIMITS.weightKg, (m2) => p2.error(field2, m2));
 }
 var noDefaults = () => [];
 function activeProfiles(e, defaults = noDefaults) {
   return visibleProfiles(e.profiles, defaults(e.exerciseId), e.sets);
 }
 function draftToInput(d, defaults = noDefaults) {
-  const p = new FormParser();
+  const p2 = new FormParser();
   const input = {
     id: d.id,
-    date: p.required("date", d.date, "Bitte ein Datum angeben."),
+    date: p2.required("date", d.date, "Bitte ein Datum angeben."),
     startTime: textOrNull(d.startTime),
-    durationMin: p.integer("durationMin", d.durationMin),
+    durationMin: p2.integer("durationMin", d.durationMin),
     title: d.title,
     planDayId: d.planDayId,
     perceivedExertion: enforceRange(
-      p.integer("perceivedExertion", d.perceivedExertion),
+      p2.integer("perceivedExertion", d.perceivedExertion),
       EXERTION_LIMIT,
-      (m2) => p.error("perceivedExertion", m2)
+      (m2) => p2.error("perceivedExertion", m2)
     ),
     notes: textOrNull(d.notes),
     status: d.status,
-    competition: d.competition ? parseCompetition(p, d.competition) : null,
+    competition: d.competition ? parseCompetition(p2, d.competition) : null,
     gymId: d.gymId || null,
     exercises: d.exercises.map((e, i) => ({
       id: e.id,
-      exerciseId: p.required(`exercises.${i}.exerciseId`, e.exerciseId, "Bitte eine \xDCbung w\xE4hlen."),
+      exerciseId: p2.required(`exercises.${i}.exerciseId`, e.exerciseId, "Bitte eine \xDCbung w\xE4hlen."),
       notes: textOrNull(e.notes),
       settings: settingsToInput(e.settings),
-      restSeconds: p.integer(`exercises.${i}.restSeconds`, e.restSeconds),
+      restSeconds: p2.integer(`exercises.${i}.restSeconds`, e.restSeconds),
       machineId: e.machineId || null,
       sets: e.sets.map((s, j) => {
         const f2 = (name) => `exercises.${i}.sets.${j}.${name}`;
-        const profile = parseProfile(p, f2, s.rp);
+        const profile = parseProfile(p2, f2, s.rp);
         const computed = activeProfiles(e, defaults).length > 0;
         const entry3 = readSetEntry(s.reps, s.weightKg, s.kind ?? null);
-        if (entry3.hint) p.error(f2("reps"), entry3.hint);
-        const weightKg = computed ? profileTotal(profile) : parseSetWeight(p, f2("weightKg"), entry3.weight);
-        if (!profileSumMatches(weightKg, profile)) p.error(f2("weightKg"), SUM_MESSAGE);
+        if (entry3.hint) p2.error(f2("reps"), entry3.hint);
+        const weightKg = computed ? profileTotal(profile) : parseSetWeight(p2, f2("weightKg"), entry3.weight);
+        if (!profileSumMatches(weightKg, profile)) p2.error(f2("weightKg"), SUM_MESSAGE);
         return {
           id: s.id,
-          reps: p.integer(f2("reps"), entry3.reps),
+          reps: p2.integer(f2("reps"), entry3.reps),
           weightKg,
           parts: entry3.hint ? null : partsToJson(entry3.parts),
-          durationSeconds: parseDurationField(p, f2("durationSeconds"), s.duration),
-          distanceM: p.kmToMeters(f2("distanceM"), s.distance),
+          durationSeconds: parseDurationField(p2, f2("durationSeconds"), s.duration),
+          distanceM: p2.kmToMeters(f2("distanceM"), s.distance),
           rpe: enforceRange(
-            p.decimal(f2("rpe"), s.rpe),
+            p2.decimal(f2("rpe"), s.rpe),
             SET_LIMITS.rpe,
-            (m2) => p.error(f2("rpe"), m2)
+            (m2) => p2.error(f2("rpe"), m2)
           ),
           isWarmup: s.isWarmup,
           isUnilateral: s.isUnilateral,
           side: s.side ?? null,
           // Wiederholungen je Seite (1.0.386) nur bei unilateralen Sätzen
-          repsRight: s.isUnilateral ? p.integer(f2("repsRight"), s.repsRight ?? "") : null,
-          repsLeft: s.isUnilateral ? p.integer(f2("repsLeft"), s.repsLeft ?? "") : null,
+          repsRight: s.isUnilateral ? p2.integer(f2("repsRight"), s.repsRight ?? "") : null,
+          repsLeft: s.isUnilateral ? p2.integer(f2("repsLeft"), s.repsLeft ?? "") : null,
           notes: textOrNull(s.notes),
           isDone: s.isDone,
           isFailure: s.isFailure,
           doneAt: s.isDone ? s.doneAt ?? null : null,
           ...profile,
-          ...parseCardio(p, f2, s.cardio)
+          ...parseCardio(p2, f2, s.cardio)
         };
       })
     }))
   };
-  return p.ok ? { ok: true, input } : { ok: false, errors: p.errors };
+  return p2.ok ? { ok: true, input } : { ok: false, errors: p2.errors };
 }
-function parseCompetition(p, c) {
+function parseCompetition(p2, c) {
   const finish2 = parseFinishTime(c.finish);
   if (Number.isNaN(finish2)) {
-    p.error("competition.finishSeconds", "Bitte die Endzeit als h:mm:ss angeben, z. B. 1:28:12.");
+    p2.error("competition.finishSeconds", "Bitte die Endzeit als h:mm:ss angeben, z. B. 1:28:12.");
   }
   return {
     kind: "hyrox",
     division: textOrNull(c.division),
     location: textOrNull(c.location),
     ageGroup: textOrNull(c.ageGroup),
-    rank: p.integer("competition.rank", c.rank),
-    field: p.integer("competition.field", c.field),
-    rankAge: p.integer("competition.rankAge", c.rankAge),
-    fieldAge: p.integer("competition.fieldAge", c.fieldAge),
+    rank: p2.integer("competition.rank", c.rank),
+    field: p2.integer("competition.field", c.field),
+    rankAge: p2.integer("competition.rankAge", c.rankAge),
+    fieldAge: p2.integer("competition.fieldAge", c.fieldAge),
     finishSeconds: finish2 === null || Number.isNaN(finish2) ? null : finish2
   };
 }
@@ -5012,7 +5012,7 @@ function e1rmBySession(log) {
 }
 function bestE1RM(log) {
   return e1rmBySession(log).reduce(
-    (best, p) => best === null || p.value > best.value ? p : best,
+    (best, p2) => best === null || p2.value > best.value ? p2 : best,
     null
   );
 }
@@ -5240,7 +5240,7 @@ function guessMachinePattern(name, namePatterns) {
   for (const [rule, pattern] of SPECIFIC) {
     if (!rule.test(n3)) continue;
     if (pattern === "calf_standing") {
-      for (const [r2, p] of namePatterns) if (r2.test(n3)) return pat(p, "name");
+      for (const [r2, p2] of namePatterns) if (r2.test(n3)) return pat(p2, "name");
     }
     return pat(pattern, "machine");
   }
@@ -14817,15 +14817,15 @@ var PATTERN_MACHINE_IDS = withConfirmed(
 );
 function withConfirmed(listed) {
   const out = { ...listed };
-  for (const p of Object.keys(listed))
-    out[p] = /* @__PURE__ */ new Set([
-      ...listed[p],
-      ...CONFIRMED_PATTERNS[p] ?? [],
-      ...NACHTRAG_PATTERNS[p] ?? [],
-      ...HOIST_PATTERNS[p] ?? [],
-      ...KLASSIKER_PATTERNS[p] ?? [],
-      ...RENEWFIT_PATTERNS[p] ?? [],
-      ...KINGSGYM_PATTERNS[p] ?? []
+  for (const p2 of Object.keys(listed))
+    out[p2] = /* @__PURE__ */ new Set([
+      ...listed[p2],
+      ...CONFIRMED_PATTERNS[p2] ?? [],
+      ...NACHTRAG_PATTERNS[p2] ?? [],
+      ...HOIST_PATTERNS[p2] ?? [],
+      ...KLASSIKER_PATTERNS[p2] ?? [],
+      ...RENEWFIT_PATTERNS[p2] ?? [],
+      ...KINGSGYM_PATTERNS[p2] ?? []
     ]);
   return out;
 }
@@ -15343,11 +15343,11 @@ function gripPatternOf(machineId, exerciseName, machineNames = []) {
     const pattern = PATTERN_OF.get(machineId);
     if (pattern && machineNames.length > 0) {
       const own = nameHint(exerciseName, machineNames);
-      for (const [rule, p] of NAME_PATTERNS) {
+      for (const [rule, p2] of NAME_PATTERNS) {
         if (!rule.test(own)) continue;
-        if (p === "biceps_curl" && pattern.startsWith("leg_curl")) return pattern;
-        if (keepsMachineVariant(pattern, p, own)) return pattern;
-        return p;
+        if (p2 === "biceps_curl" && pattern.startsWith("leg_curl")) return pattern;
+        if (keepsMachineVariant(pattern, p2, own)) return pattern;
+        return p2;
       }
     }
     if (pattern) return pattern;
@@ -15387,7 +15387,7 @@ function machineNamePattern(exerciseName, machineNames) {
     const combo = COMBO_MACHINES.find((c) => c.label === g2.label);
     if (!combo) return null;
     const hint = nameHint(exerciseName, machineNames);
-    for (const [rule, p] of combo.rules) if (rule.test(hint)) return p;
+    for (const [rule, p2] of combo.rules) if (rule.test(hint)) return p2;
     return combo.fallback;
   }
   return null;
@@ -16035,7 +16035,7 @@ function parseMuscleMapSettings(json2) {
     const legacy = /* @__PURE__ */ new Map();
     for (const [old, parts2] of Object.entries(LEGACY_MUSCLES)) {
       const t = v.targets?.[old];
-      if (t) for (const p of parts2) legacy.set(p, t);
+      if (t) for (const p2 of parts2) legacy.set(p2, t);
     }
     for (const m2 of MUSCLE_IDS) {
       const t = v.targets?.[m2] ?? legacy.get(m2);
@@ -16199,13 +16199,13 @@ function dashboardTile(decimals, values, { today, range }) {
   const latest = all[all.length - 1];
   if (!latest) return null;
   const from = rangeStart(range, today);
-  const inRange9 = from ? all.filter((p) => p.date >= from) : all;
+  const inRange9 = from ? all.filter((p2) => p2.date >= from) : all;
   const used = inRange9.length ? inRange9 : [latest];
   const first = used[0] ?? latest;
   const change2 = used.length > 1 ? { delta: round(latest.value - first.value, decimals), since: first.date } : null;
   const step2 = 10 ** -Math.max(0, decimals);
   const trend = change2 ? Math.abs(change2.delta) < step2 / 2 ? "flat" : change2.delta > 0 ? "up" : "down" : null;
-  const nums = used.map((p) => p.value);
+  const nums = used.map((p2) => p2.value);
   return {
     latest,
     change: change2,
@@ -16224,8 +16224,8 @@ function sparkline(points2, width, height, pad15 = 3) {
   if (points2.length < 2 || !p0 || !pn) return null;
   const t0 = toDay(p0.date);
   const t1 = toDay(pn.date);
-  let lo = Math.min(...points2.map((p) => p.value));
-  let hi = Math.max(...points2.map((p) => p.value));
+  let lo = Math.min(...points2.map((p2) => p2.value));
+  let hi = Math.max(...points2.map((p2) => p2.value));
   if (hi === lo) {
     lo -= 1;
     hi += 1;
@@ -16233,7 +16233,7 @@ function sparkline(points2, width, height, pad15 = 3) {
   const x = (d) => pad15 + (t1 === t0 ? 0.5 : (toDay(d) - t0) / (t1 - t0)) * (width - 2 * pad15);
   const y = (v) => pad15 + (1 - (v - lo) / (hi - lo)) * (height - 2 * pad15);
   const f2 = (n3) => Math.round(n3 * 10) / 10;
-  const xy = points2.map((p) => [f2(x(p.date)), f2(y(p.value))]);
+  const xy = points2.map((p2) => [f2(x(p2.date)), f2(y(p2.value))]);
   const line = xy.map(([a2, b], i) => `${i ? "L" : "M"}${a2} ${b}`).join(" ");
   const base = f2(height - pad15);
   const [fx] = xy[0] ?? [0, 0];
@@ -16283,9 +16283,9 @@ function dashboardGroups(sections2, coreIds) {
       label: g2.label === "Weitere" || !g2.label ? `${s.label} \u2013 weitere` : g2.label,
       metrics: g2.metrics
     })) : [{ key: s.category, label: s.label, metrics: s.groups.flatMap((g2) => g2.metrics) }];
-    for (const p of parts2) {
-      const metrics = p.metrics.filter((m2) => !isCore.has(m2.id));
-      if (metrics.length) groups.push({ ...p, metrics });
+    for (const p2 of parts2) {
+      const metrics = p2.metrics.filter((m2) => !isCore.has(m2.id));
+      if (metrics.length) groups.push({ ...p2, metrics });
     }
   }
   return { core, groups };
@@ -16516,10 +16516,10 @@ function painRegionsFor(exerciseName, date, pain) {
   const from = shiftDays(date, -PAIN_LOOKBACK_DAYS);
   const name = exerciseName.trim().toLowerCase();
   const out = [];
-  for (const p of pain) {
-    if (p.date < from || p.date > date) continue;
-    const same3 = Boolean(p.exercise) && p.exercise?.trim().toLowerCase() === name;
-    const region = p.region ?? (same3 ? "Schmerz" : null);
+  for (const p2 of pain) {
+    if (p2.date < from || p2.date > date) continue;
+    const same3 = Boolean(p2.exercise) && p2.exercise?.trim().toLowerCase() === name;
+    const region = p2.region ?? (same3 ? "Schmerz" : null);
     if (!region) continue;
     if (same3 || regionInvolved(region, exerciseName)) {
       if (!out.includes(region)) out.push(region);
@@ -16973,14 +16973,14 @@ function correlationWords(r2) {
   return `${strength} ${r2 > 0 ? "gleichl\xE4ufiger" : "gegenl\xE4ufiger"} Zusammenhang`;
 }
 function pairByDate(x, y, lagDays = 0) {
-  const xs = new Map(x.map((p) => [p.date, p.value]));
-  return y.flatMap((p) => {
-    const v = xs.get(shiftDays(p.date, -lagDays));
-    return v === void 0 ? [] : [{ date: p.date, x: v, y: p.value }];
+  const xs = new Map(x.map((p2) => [p2.date, p2.value]));
+  return y.flatMap((p2) => {
+    const v = xs.get(shiftDays(p2.date, -lagDays));
+    return v === void 0 ? [] : [{ date: p2.date, x: v, y: p2.value }];
   });
 }
 function associationPeriod(pairs) {
-  const dates = pairs.map((p) => p.date).filter((d) => typeof d === "string");
+  const dates = pairs.map((p2) => p2.date).filter((d) => typeof d === "string");
   if (dates.length !== pairs.length || dates.length === 0) return "";
   const sorted = [...dates].sort();
   const first = sorted[0];
@@ -16997,8 +16997,8 @@ function describeAssociation(pairs, wording) {
     };
   }
   const r2 = pearson(
-    pairs.map((p) => p.x),
-    pairs.map((p) => p.y)
+    pairs.map((p2) => p2.x),
+    pairs.map((p2) => p2.y)
   );
   if (r2 === null) {
     return {
@@ -17838,7 +17838,7 @@ function nightCaffeineLevels(evening, night, ts, halfLifeH) {
       const c = parseClock(i.time);
       return { offset: c === null ? null : c + DAY_MIN, mg: i.mg };
     })
-  ].filter((p) => p.offset !== null && p.mg > 0);
+  ].filter((p2) => p2.offset !== null && p2.mg > 0);
   return ts.map((t) => levelAt(points2, t + DAY_MIN, halfLifeH));
 }
 function minuteOfDay(date, now) {
@@ -18131,8 +18131,8 @@ function supplementBars(rows3, metric) {
 }
 function recoveryBand(row2) {
   if (row2.today === null) return null;
-  const p = row2.polar ?? null;
-  const refs = [row2.baseline, p?.low ?? null, p?.high ?? null, p?.mean ?? null].filter(
+  const p2 = row2.polar ?? null;
+  const refs = [row2.baseline, p2?.low ?? null, p2?.high ?? null, p2?.mean ?? null].filter(
     (v) => v !== null && Number.isFinite(v)
   );
   if (refs.length === 0) return null;
@@ -18144,15 +18144,15 @@ function recoveryBand(row2) {
   lo -= pad15;
   hi += pad15;
   const at2 = (v) => Math.round((v - lo) / (hi - lo) * 1e3) / 10;
-  const hasBand = p !== null && p.low !== null && p.high !== null;
+  const hasBand = p2 !== null && p2.low !== null && p2.high !== null;
   const step2 = 10 ** -row2.digits;
   const d = row2.difference;
   const tone = d === null ? null : row2.higherIs === "neutral" || Math.abs(d) < step2 / 2 ? "neutral" : d > 0 === (row2.higherIs === "better") ? "better" : "worse";
   return {
     marker: at2(row2.today),
     baseline: row2.baseline !== null ? at2(row2.baseline) : null,
-    bandFrom: hasBand ? at2(Math.min(p.low, p.high)) : null,
-    bandTo: hasBand ? at2(Math.max(p.low, p.high)) : null,
+    bandFrom: hasBand ? at2(Math.min(p2.low, p2.high)) : null,
+    bandTo: hasBand ? at2(Math.max(p2.low, p2.high)) : null,
     tone
   };
 }
@@ -18213,7 +18213,7 @@ function formatCount(value3, decimals, grouped) {
   });
   return value3 < 0 ? `\u2212${s}` : s;
 }
-var easeOut = (p) => 1 - (1 - p) ** 3;
+var easeOut = (p2) => 1 - (1 - p2) ** 3;
 var COUNT_SELECTOR = [
   "[data-countup]",
   ".metric__value",
@@ -18253,10 +18253,10 @@ function countUp(el) {
   const text4 = node;
   const step2 = (now) => {
     if (text4.textContent !== last) return;
-    const p = Math.min(1, (now - t0) / dur);
-    last = p >= 1 ? target : `${lead}${formatCount(parsed.value * easeOut(p), parsed.decimals, grouped)}${tail}`;
+    const p2 = Math.min(1, (now - t0) / dur);
+    last = p2 >= 1 ? target : `${lead}${formatCount(parsed.value * easeOut(p2), parsed.decimals, grouped)}${tail}`;
     text4.textContent = last;
-    if (p < 1) requestAnimationFrame(step2);
+    if (p2 < 1) requestAnimationFrame(step2);
   };
   text4.textContent = last = `${lead}${formatCount(0, parsed.decimals, grouped)}${tail}`;
   requestAnimationFrame(step2);
@@ -18553,11 +18553,11 @@ function installMotion(opts = {}) {
       seen.add(svg);
       io?.observe(svg);
     }
-    for (const p of [
+    for (const p2 of [
       ...root instanceof HTMLElement && root.matches("p.muted") ? [root] : [],
       ...root.querySelectorAll("p.muted")
     ])
-      if (LOADING_TEXT.test(p.textContent ?? "")) p.classList.add("motion-loading");
+      if (LOADING_TEXT.test(p2.textContent ?? "")) p2.classList.add("motion-loading");
     for (const g2 of [
       ...root instanceof HTMLElement && root.matches(GLIDE_SELECTOR) ? [root] : [],
       ...root.querySelectorAll(GLIDE_SELECTOR)
@@ -18582,8 +18582,8 @@ function installMotion(opts = {}) {
       queued = false;
       for (const n3 of pending) scan2(n3);
       pending.clear();
-      for (const p of document.querySelectorAll(".motion-loading"))
-        if (!LOADING_TEXT.test(p.textContent ?? "")) p.classList.remove("motion-loading");
+      for (const p2 of document.querySelectorAll(".motion-loading"))
+        if (!LOADING_TEXT.test(p2.textContent ?? "")) p2.classList.remove("motion-loading");
     });
   });
   mo.observe(document.body, {
@@ -19796,8 +19796,8 @@ function dayProgress(s, day2) {
   return { done: (s.done[String(day2)] ?? []).length, total: dayItems(d).length };
 }
 function dayComplete(s, day2) {
-  const p = dayProgress(s, day2);
-  return p.total > 0 && p.done >= p.total;
+  const p2 = dayProgress(s, day2);
+  return p2.total > 0 && p2.done >= p2.total;
 }
 function dateOfDay(s, day2) {
   return iso(ms2(s.start) + (day2 - 1) * DAY_MS2);
@@ -19807,12 +19807,12 @@ function challengeTodo(s, date) {
   const day2 = daysBetween3(s.start, date) + 1;
   const d = challengeDay(day2);
   if (!d) return null;
-  const p = dayProgress(s, day2);
+  const p2 = dayProgress(s, day2);
   return {
     day: day2,
     title: `${CHALLENGE_TODO_TITLE} \u2013 Tag ${day2}`,
-    detail: `${d.testLabel ?? "\xDCben"} \xB7 ${p.done}/${p.total}`,
-    done: p.done >= p.total
+    detail: `${d.testLabel ?? "\xDCben"} \xB7 ${p2.done}/${p2.total}`,
+    done: p2.done >= p2.total
   };
 }
 function firstLast(line, start) {
@@ -21153,13 +21153,13 @@ function stampChanges(prev, next, now, old = isObj(prev) ? readStamps(prev) : {}
   const a2 = protocolParts(prev);
   const b = protocolParts(next);
   const out = { ...old };
-  for (const p of /* @__PURE__ */ new Set([...a2.keys(), ...b.keys()])) if (a2.get(p) !== b.get(p)) out[p] = now;
+  for (const p2 of /* @__PURE__ */ new Set([...a2.keys(), ...b.keys()])) if (a2.get(p2) !== b.get(p2)) out[p2] = now;
   return out;
 }
-var related = (p, q) => p === q || p.startsWith(`${q}/`) || q.startsWith(`${p}/`);
-function eff(stamps, p) {
+var related = (p2, q) => p2 === q || p2.startsWith(`${q}/`) || q.startsWith(`${p2}/`);
+function eff(stamps, p2) {
   let best = "";
-  for (const [q, t] of Object.entries(stamps)) if (related(p, q) && newer(t, best)) best = t;
+  for (const [q, t] of Object.entries(stamps)) if (related(p2, q) && newer(t, best)) best = t;
   return best;
 }
 function newer(a2, b) {
@@ -21212,17 +21212,17 @@ function mergeProtocolRaw(base, other) {
   const stamps = { ...sa };
   let changed = false;
   const paths = Object.keys(sb).sort((x, y) => x.split("/").length - y.split("/").length);
-  for (const p of paths) {
-    const t = sb[p] ?? "";
-    if (!newer(t, eff(stamps, p))) continue;
+  for (const p2 of paths) {
+    const t = sb[p2] ?? "";
+    if (!newer(t, eff(stamps, p2))) continue;
     changed = true;
-    const path = p.split("/");
-    const whole = WHOLE.has(p);
-    const val = whole ? b[p] ?? null : getPath(b, path);
-    if (whole) out[p] = structuredClone(val);
+    const path = p2.split("/");
+    const whole = WHOLE.has(p2);
+    const val = whole ? b[p2] ?? null : getPath(b, path);
+    if (whole) out[p2] = structuredClone(val);
     else setPath(out, path, val, b);
-    for (const q of Object.keys(stamps)) if (q.startsWith(`${p}/`)) delete stamps[q];
-    for (const [q, tq] of Object.entries(sb)) if (q === p || q.startsWith(`${p}/`)) stamps[q] = tq;
+    for (const q of Object.keys(stamps)) if (q.startsWith(`${p2}/`)) delete stamps[q];
+    for (const [q, tq] of Object.entries(sb)) if (q === p2 || q.startsWith(`${p2}/`)) stamps[q] = tq;
   }
   if (!changed) return base;
   out.stamps = stamps;
@@ -23067,17 +23067,17 @@ function parseProtocolState(raw) {
   }
   if (!v || typeof v !== "object") return out;
   const o = v;
-  if (typeof o.active === "string" && (PROTOCOLS.some((p) => p.id === o.active) || EXTRA_TILES.includes(o.active)))
+  if (typeof o.active === "string" && (PROTOCOLS.some((p2) => p2.id === o.active) || EXTRA_TILES.includes(o.active)))
     out.active = o.active;
   if (o.done && typeof o.done === "object") {
-    for (const p of PROTOCOLS) {
-      const list4 = o.done[p.id];
+    for (const p2 of PROTOCOLS) {
+      const list4 = o.done[p2.id];
       if (!Array.isArray(list4)) continue;
-      const valid2 = new Set(p.start.flatMap((s) => s.items.map((i) => i.id)));
+      const valid2 = new Set(p2.start.flatMap((s) => s.items.map((i) => i.id)));
       const ids2 = [
         ...new Set(list4.filter((x) => typeof x === "string" && valid2.has(x)))
       ];
-      if (ids2.length) out.done[p.id] = ids2;
+      if (ids2.length) out.done[p2.id] = ids2;
     }
   }
   if (o.dozen && typeof o.dozen === "object") {
@@ -23144,10 +23144,10 @@ function toggleStartItem(s, protocolId, itemId) {
   else delete done[protocolId];
   return { ...s, done };
 }
-function startProgress(p, s) {
-  const total = p.start.reduce((n3, st) => n3 + st.items.length, 0);
-  const set = new Set(s.done[p.id] ?? []);
-  const done = p.start.reduce((n3, st) => n3 + st.items.filter((i) => set.has(i.id)).length, 0);
+function startProgress(p2, s) {
+  const total = p2.start.reduce((n3, st) => n3 + st.items.length, 0);
+  const set = new Set(s.done[p2.id] ?? []);
+  const done = p2.start.reduce((n3, st) => n3 + st.items.filter((i) => set.has(i.id)).length, 0);
   return { done, total };
 }
 function setDozen(s, day2, key, count2) {
@@ -23180,12 +23180,12 @@ var EXTRA_INFO2 = {
 var MATCHA_ACTIVE_DAYS = 14;
 function runningProtocols(state, today) {
   const out = [];
-  for (const p of PROTOCOLS) {
-    const pr = startProgress(p, state);
+  for (const p2 of PROTOCOLS) {
+    const pr = startProgress(p2, state);
     if (pr.done > 0 && pr.done < pr.total) {
       out.push({
-        id: p.id,
-        name: p.name,
+        id: p2.id,
+        name: p2.name,
         progress: `7-Wochen-Start \xB7 ${pr.done} von ${pr.total} abgehakt`,
         pct: Math.round(pr.done / pr.total * 100),
         paused: false
@@ -23307,22 +23307,22 @@ function phaseShares(values) {
     deep: values.deepMin,
     rem: values.remMin
   };
-  if (SLEEP_PHASES.some((p) => minutes6[p.key] == null || Number.isNaN(minutes6[p.key]))) {
+  if (SLEEP_PHASES.some((p2) => minutes6[p2.key] == null || Number.isNaN(minutes6[p2.key]))) {
     return null;
   }
-  const totalMin = SLEEP_PHASES.reduce((s, p) => s + minutes6[p.key], 0);
+  const totalMin = SLEEP_PHASES.reduce((s, p2) => s + minutes6[p2.key], 0);
   if (totalMin <= 0) return null;
   return {
     totalMin,
-    phases: SLEEP_PHASES.map((p) => {
-      const m2 = minutes6[p.key];
+    phases: SLEEP_PHASES.map((p2) => {
+      const m2 = minutes6[p2.key];
       const percent = m2 / totalMin * 100;
       const rounded = Math.round(percent);
       return {
-        key: p.key,
+        key: p2.key,
         minutes: m2,
         percent,
-        typical: rounded >= p.typicalMin && rounded <= p.typicalMax
+        typical: rounded >= p2.typicalMin && rounded <= p2.typicalMax
       };
     })
   };
@@ -23860,12 +23860,12 @@ function roundTo(value3, digits) {
 function windowMean(points2, endDate, days3) {
   const end = Date.parse(`${endDate}T00:00:00Z`);
   const start = end - (days3 - 1) * 864e5;
-  const inside = points2.filter((p) => {
-    const t = Date.parse(`${p.date}T00:00:00Z`);
+  const inside = points2.filter((p2) => {
+    const t = Date.parse(`${p2.date}T00:00:00Z`);
     return t >= start && t <= end;
   });
   if (inside.length === 0) return null;
-  return { mean: mean3(inside.map((p) => p.value)), count: inside.length };
+  return { mean: mean3(inside.map((p2) => p2.value)), count: inside.length };
 }
 
 // src/domain/energy.ts
@@ -23969,10 +23969,10 @@ function describeCalibration(e) {
   return `Kalibriert mit Faktor ${formatNumber(c.factor, 2)} aus ${c.daysUsed} Tagen: \xD8 ${formatNumber(c.avgIntakeKcal, 0)} kcal gegessen, Gewichtstrend ${sign}${formatNumber(Math.abs(change2), 1)} kg \u2192 tats\xE4chlich ca. ${formatNumber(c.measuredKcal, 0)} kcal statt berechnet ${formatNumber(c.avgFormulaKcal, 0)} kcal je Tag.` + (c.limited ? " Der Faktor wurde auf 0,75\u20131,25 begrenzt \u2013 bitte Erfassung pr\xFCfen." : "");
 }
 function weightTrendSeries(points2, days3 = TREND_WINDOW_DAYS) {
-  return points2.map((p) => ({
-    date: p.date,
-    value: p.value,
-    average: windowMean(points2, p.date, days3)?.mean ?? null
+  return points2.map((p2) => ({
+    date: p2.date,
+    value: p2.value,
+    average: windowMean(points2, p2.date, days3)?.mean ?? null
   }));
 }
 
@@ -24884,7 +24884,7 @@ function nightSeries(json2) {
   return out.sort((a2, b) => order(a2.minute) - order(b.minute));
 }
 function nightLowestHr(s) {
-  const values = nightSeries(s.hrSamples).map((p) => p.value).filter((v) => v >= 25 && v <= 250);
+  const values = nightSeries(s.hrSamples).map((p2) => p2.value).filter((v) => v >= 25 && v <= 250);
   return values.length ? Math.min(...values) : null;
 }
 function measuredSleepMin(s) {
@@ -25008,20 +25008,20 @@ function sleepHrvScatter(sleep2, recovery2) {
     (n3) => n3.hrvMs === null || n3.sleepMin <= 0 ? [] : [{ date: n3.date, x: n3.sleepMin, y: n3.hrvMs }]
   );
   const r2 = points2.length >= MIN_PAIRS ? pearson(
-    points2.map((p) => p.x),
-    points2.map((p) => p.y)
+    points2.map((p2) => p2.x),
+    points2.map((p2) => p2.y)
   ) : null;
   return { points: points2, r: r2, minPairs: MIN_PAIRS };
 }
 function fitLine(points2) {
   if (points2.length < 2) return null;
-  const mx = points2.reduce((a2, p) => a2 + p.x, 0) / points2.length;
-  const my = points2.reduce((a2, p) => a2 + p.y, 0) / points2.length;
+  const mx = points2.reduce((a2, p2) => a2 + p2.x, 0) / points2.length;
+  const my = points2.reduce((a2, p2) => a2 + p2.y, 0) / points2.length;
   let sxy = 0;
   let sxx = 0;
-  for (const p of points2) {
-    sxy += (p.x - mx) * (p.y - my);
-    sxx += (p.x - mx) ** 2;
+  for (const p2 of points2) {
+    sxy += (p2.x - mx) * (p2.y - my);
+    sxx += (p2.x - mx) ** 2;
   }
   if (sxx === 0) return null;
   const slope = sxy / sxx;
@@ -25909,18 +25909,18 @@ function neatToDraft(d) {
   };
 }
 function neatDraftToInput(d, hasActivities = false) {
-  const p = new FormParser();
-  const steps = p.integer("steps", d.steps.replace(/\./g, ""));
+  const p2 = new FormParser();
+  const steps = p2.integer("steps", d.steps.replace(/\./g, ""));
   const minutes6 = {};
-  for (const a2 of MINUTE_ACTIVITIES) minutes6[a2.key] = p.integer(a2.key, d.minutes[a2.key]);
-  if (p.ok && !hasActivities && steps === null && Object.values(minutes6).every((m2) => m2 === null)) {
-    p.error("steps", "Bitte Schritte, eine T\xE4tigkeit oder eine Minutenangabe eintragen.");
+  for (const a2 of MINUTE_ACTIVITIES) minutes6[a2.key] = p2.integer(a2.key, d.minutes[a2.key]);
+  if (p2.ok && !hasActivities && steps === null && Object.values(minutes6).every((m2) => m2 === null)) {
+    p2.error("steps", "Bitte Schritte, eine T\xE4tigkeit oder eine Minutenangabe eintragen.");
   }
   const total = Object.values(minutes6).reduce((s, m2) => s + (m2 ?? 0), 0);
-  if (p.ok && total > 1440) {
-    p.error("standingMin", "Zusammen h\xF6chstens 1.440 Minuten (24 Stunden) je Tag.");
+  if (p2.ok && total > 1440) {
+    p2.error("standingMin", "Zusammen h\xF6chstens 1.440 Minuten (24 Stunden) je Tag.");
   }
-  if (!p.ok) return { ok: false, errors: p.errors };
+  if (!p2.ok) return { ok: false, errors: p2.errors };
   return {
     ok: true,
     input: {
@@ -26081,24 +26081,24 @@ function isEmptyActivity(d) {
   return d.label.trim() === "" && d.minutes.trim() === "";
 }
 function activityDraftsToInput(drafts) {
-  const p = new FormParser();
+  const p2 = new FormParser();
   const items = [];
   drafts.forEach((d, i) => {
     if (isEmptyActivity(d)) return;
     const field2 = `activity${i}`;
     const label = d.label.trim();
-    if (label === "") p.error(field2, "Bitte eine T\xE4tigkeit eingeben.");
-    const minutes6 = p.requiredInteger(field2, d.minutes, "die Minuten");
-    if (p.errors[field2] === void 0 && minutes6 < 1) {
-      p.error(field2, "Bitte mindestens 1 Minute eintragen.");
+    if (label === "") p2.error(field2, "Bitte eine T\xE4tigkeit eingeben.");
+    const minutes6 = p2.requiredInteger(field2, d.minutes, "die Minuten");
+    if (p2.errors[field2] === void 0 && minutes6 < 1) {
+      p2.error(field2, "Bitte mindestens 1 Minute eintragen.");
     }
-    const met = d.met.trim() === "" ? matchActivity(label).met : p.decimal(field2, d.met) ?? 0;
-    if (p.errors[field2] === void 0 && (met < 0.8 || met > 20)) {
-      p.error(field2, "Der MET-Wert muss zwischen 0,8 und 20 liegen.");
+    const met = d.met.trim() === "" ? matchActivity(label).met : p2.decimal(field2, d.met) ?? 0;
+    if (p2.errors[field2] === void 0 && (met < 0.8 || met > 20)) {
+      p2.error(field2, "Der MET-Wert muss zwischen 0,8 und 20 liegen.");
     }
     const start = d.start.trim() === "" ? null : clockMinute2(d.start);
-    if (p.errors[field2] === void 0 && d.start.trim() !== "" && start === null) {
-      p.error(field2, "Bitte bei \u201Evon\u201C eine Uhrzeit wie 08:15 angeben.");
+    if (p2.errors[field2] === void 0 && d.start.trim() !== "" && start === null) {
+      p2.error(field2, "Bitte bei \u201Evon\u201C eine Uhrzeit wie 08:15 angeben.");
     }
     items.push({
       id: d.id,
@@ -26110,10 +26110,10 @@ function activityDraftsToInput(drafts) {
       startTime: start === null ? null : minuteClock(start)
     });
   });
-  if (p.ok && activityMinutes(drafts) > 1440) {
-    p.error("activity0", "Zusammen h\xF6chstens 1.440 Minuten (24 Stunden) je Tag.");
+  if (p2.ok && activityMinutes(drafts) > 1440) {
+    p2.error("activity0", "Zusammen h\xF6chstens 1.440 Minuten (24 Stunden) je Tag.");
   }
-  return p.ok ? { ok: true, items } : { ok: false, errors: p.errors };
+  return p2.ok ? { ok: true, items } : { ok: false, errors: p2.errors };
 }
 
 // src/domain/neatTime.ts
@@ -26415,28 +26415,28 @@ var isHormonal = (c) => HORMONAL.has(c);
 function parseCycleProfile(raw) {
   if (!raw) return { ...EMPTY_PROFILE };
   try {
-    const p = JSON.parse(raw);
+    const p2 = JSON.parse(raw);
     const num16 = (v, min2, max) => typeof v === "number" && Number.isFinite(v) && v >= min2 && v <= max ? Math.round(v) : null;
     const str7 = (v) => typeof v === "string" ? v : "";
     const date = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "";
     return {
-      show: p.show === "on" || p.show === "off" ? p.show : "auto",
-      lifeStage: str7(p.lifeStage) in LIFE_STAGE_LABELS ? p.lifeStage : "",
-      contraception: str7(p.contraception) in CONTRACEPTION_LABELS ? p.contraception : "",
-      packStart: date(p.packStart),
-      scheme: str7(p.scheme) in SCHEME_LABELS ? p.scheme : "",
-      lastChange: date(p.lastChange),
-      changeDue: date(p.changeDue),
-      diagnoses: Array.isArray(p.diagnoses) ? p.diagnoses.filter((d) => DIAGNOSES.some((x) => x.key === d)) : [],
-      typicalCycle: num16(p.typicalCycle, 15, 90),
-      typicalPeriod: num16(p.typicalPeriod, 1, 15)
+      show: p2.show === "on" || p2.show === "off" ? p2.show : "auto",
+      lifeStage: str7(p2.lifeStage) in LIFE_STAGE_LABELS ? p2.lifeStage : "",
+      contraception: str7(p2.contraception) in CONTRACEPTION_LABELS ? p2.contraception : "",
+      packStart: date(p2.packStart),
+      scheme: str7(p2.scheme) in SCHEME_LABELS ? p2.scheme : "",
+      lastChange: date(p2.lastChange),
+      changeDue: date(p2.changeDue),
+      diagnoses: Array.isArray(p2.diagnoses) ? p2.diagnoses.filter((d) => DIAGNOSES.some((x) => x.key === d)) : [],
+      typicalCycle: num16(p2.typicalCycle, 15, 90),
+      typicalPeriod: num16(p2.typicalPeriod, 1, 15)
     };
   } catch {
     return { ...EMPTY_PROFILE };
   }
 }
-function serializeCycleProfile(p) {
-  return JSON.stringify(p);
+function serializeCycleProfile(p2) {
+  return JSON.stringify(p2);
 }
 function cycleTabVisible(sex, profile) {
   if (profile.show === "on") return true;
@@ -26596,16 +26596,16 @@ function detectOvulation(inCycle, end) {
 function cycles(days3) {
   const ps = periods(days3);
   const sorted = [...days3].sort((a2, b) => a2.date.localeCompare(b.date));
-  return ps.map((p, i) => {
+  return ps.map((p2, i) => {
     const next = ps[i + 1];
     const end = next ? addDays3(next.start, -1) : null;
-    const inCycle = sorted.filter((d) => d.date >= p.start && (end === null || d.date <= end));
+    const inCycle = sorted.filter((d) => d.date >= p2.start && (end === null || d.date <= end));
     const ov = detectOvulation(inCycle, end);
     return {
-      start: p.start,
+      start: p2.start,
       end,
-      length: next ? daysBetween5(p.start, next.start) : null,
-      period: p,
+      length: next ? daysBetween5(p2.start, next.start) : null,
+      period: p2,
       ovulation: ov?.day ?? null,
       ovulationSource: ov?.source ?? null,
       lutealDays: end && ov && ov.source !== "estimate" ? daysBetween5(ov.day, end) : null
@@ -26787,19 +26787,19 @@ function cycleFlags(input) {
   return out;
 }
 var de = (d) => d.split("-").reverse().join(".");
-function contraceptionStatus(p, today) {
-  const c = p.contraception;
+function contraceptionStatus(p2, today) {
+  const c = p2.contraception;
   if (c === "" || c === "none") return null;
   const label = CONTRACEPTION_LABELS[c];
-  if ((c === "pill_combined" || c === "pill_progestin") && p.packStart) {
-    if (c === "pill_progestin" || p.scheme === "28_0" || p.scheme === "extended")
+  if ((c === "pill_combined" || c === "pill_progestin") && p2.packStart) {
+    if (c === "pill_progestin" || p2.scheme === "28_0" || p2.scheme === "extended")
       return {
-        text: `${label}: t\xE4glich ohne Pause (seit ${de(p.packStart)}).`,
+        text: `${label}: t\xE4glich ohne Pause (seit ${de(p2.packStart)}).`,
         due: null,
         dueDate: null
       };
-    const active = p.scheme === "24_4" ? 24 : 21;
-    const d = (daysBetween5(p.packStart, today) % 28 + 28) % 28 + 1;
+    const active = p2.scheme === "24_4" ? 24 : 21;
+    const d = (daysBetween5(p2.packStart, today) % 28 + 28) % 28 + 1;
     const nextPack = addDays3(today, 28 - d + 1);
     if (d <= active)
       return {
@@ -26813,8 +26813,8 @@ function contraceptionStatus(p, today) {
       dueDate: nextPack
     };
   }
-  if ((c === "ring" || c === "patch") && p.packStart) {
-    const d = (daysBetween5(p.packStart, today) % 28 + 28) % 28 + 1;
+  if ((c === "ring" || c === "patch") && p2.packStart) {
+    const d = (daysBetween5(p2.packStart, today) % 28 + 28) % 28 + 1;
     const next = addDays3(today, 28 - d + 1);
     if (c === "ring")
       return d <= 21 ? {
@@ -26841,21 +26841,21 @@ function contraceptionStatus(p, today) {
       dueDate: next
     };
   }
-  if (c === "injection" && p.lastChange) {
-    const due = addDays3(p.lastChange, 84);
+  if (c === "injection" && p2.lastChange) {
+    const due = addDays3(p2.lastChange, 84);
     const left = daysBetween5(today, due);
     return {
-      text: `${label}: letzte Gabe am ${de(p.lastChange)}.`,
+      text: `${label}: letzte Gabe am ${de(p2.lastChange)}.`,
       due: left < 0 ? `N\xE4chste Spritze war am ${de(due)} f\xE4llig (${-left} Tage \xFCberf\xE4llig).` : `N\xE4chste Spritze am ${de(due)} (in ${left} Tagen).`,
       dueDate: due
     };
   }
-  if ((c === "implant" || c === "iud_hormonal" || c === "iud_copper") && (p.lastChange || p.changeDue)) {
-    const left = p.changeDue ? daysBetween5(today, p.changeDue) : null;
+  if ((c === "implant" || c === "iud_hormonal" || c === "iud_copper") && (p2.lastChange || p2.changeDue)) {
+    const left = p2.changeDue ? daysBetween5(today, p2.changeDue) : null;
     return {
-      text: `${label}${p.lastChange ? `: eingesetzt am ${de(p.lastChange)}` : ""}.`,
-      due: p.changeDue ? left !== null && left < 0 ? `Wechsel war am ${de(p.changeDue)} f\xE4llig.` : `Wechsel f\xE4llig am ${de(p.changeDue)}${left !== null && left <= 90 ? ` (in ${left} Tagen)` : ""}.` : null,
-      dueDate: p.changeDue || null
+      text: `${label}${p2.lastChange ? `: eingesetzt am ${de(p2.lastChange)}` : ""}.`,
+      due: p2.changeDue ? left !== null && left < 0 ? `Wechsel war am ${de(p2.changeDue)} f\xE4llig.` : `Wechsel f\xE4llig am ${de(p2.changeDue)}${left !== null && left <= 90 ? ` (in ${left} Tagen)` : ""}.` : null,
+      dueDate: p2.changeDue || null
     };
   }
   return { text: `${label}.`, due: null, dueDate: null };
@@ -26885,9 +26885,9 @@ function meansByPhase(series2, cs, prediction) {
     ovulatory: [],
     luteal: []
   };
-  for (const p of series2) {
-    const info = dayInfo(p.date, cs, prediction);
-    if (info.phase) groups[info.phase].push(p.value);
+  for (const p2 of series2) {
+    const info = dayInfo(p2.date, cs, prediction);
+    if (info.phase) groups[info.phase].push(p2.value);
   }
   return Object.keys(groups).map((phase) => ({
     phase,
@@ -26918,7 +26918,7 @@ function phaseByDate(days3, profile, from, to) {
   return out;
 }
 function phaseBands(phases, phase = "luteal") {
-  const days3 = [...phases.entries()].filter(([, p]) => p === phase).map(([d]) => d).sort();
+  const days3 = [...phases.entries()].filter(([, p2]) => p2 === phase).map(([d]) => d).sort();
   const out = [];
   for (const d of days3) {
     const last = out[out.length - 1];
@@ -27158,7 +27158,7 @@ function regionText(r2) {
 function loadedRegions(values, minSets = 0.5) {
   const out = /* @__PURE__ */ new Set();
   for (const r2 of SORENESS_REGIONS)
-    if (r2.parts.some((p) => (values[p] ?? 0) >= minSets)) out.add(r2.id);
+    if (r2.parts.some((p2) => (values[p2] ?? 0) >= minSets)) out.add(r2.id);
   return out;
 }
 function sessionConflicts(advice, loaded) {
@@ -27170,7 +27170,7 @@ function soreBlockedParts(regions) {
   const out = /* @__PURE__ */ new Set();
   for (const r2 of regions) {
     if (r2.kind !== "doms" || r2.value < SORE_BLOCKS_FROM) continue;
-    for (const p of REGION_BY_ID.get(r2.region)?.parts ?? []) out.add(p);
+    for (const p2 of REGION_BY_ID.get(r2.region)?.parts ?? []) out.add(p2);
   }
   return out;
 }
@@ -27292,8 +27292,8 @@ function sorenessByPart(regions) {
   for (const r2 of regions) {
     const reg = REGION_BY_ID.get(r2.region);
     if (!reg) continue;
-    for (const p of reg.parts)
-      out[p] = { region: r2.region, value: r2.value, kind: r2.kind, side: r2.side };
+    for (const p2 of reg.parts)
+      out[p2] = { region: r2.region, value: r2.value, kind: r2.kind, side: r2.side };
   }
   return out;
 }
@@ -27302,9 +27302,9 @@ function soreOnSide(part, side) {
   if (part.side === null) return part;
   return (part.side === "left" ? "L" : "R") === side ? part : null;
 }
-function sorePartText(p) {
-  const side = p.side ? ` (${SORENESS_SIDE_LABELS[p.side]})` : "";
-  return `${SORENESS_KIND_LABELS[p.kind]} ${p.value}${side}`;
+function sorePartText(p2) {
+  const side = p2.side ? ` (${SORENESS_SIDE_LABELS[p2.side]})` : "";
+  return `${SORENESS_KIND_LABELS[p2.kind]} ${p2.value}${side}`;
 }
 var soreStroke = (value3) => 2 + Math.round((Math.min(10, Math.max(1, value3)) - 1) * (4 / 9) * 10) / 10;
 
@@ -27697,9 +27697,9 @@ function contribution(event, days3) {
   if (!s) return 0;
   const rates = ratesFor(s.halfLifeDays, s.tmaxDays);
   if (s.delivery === "patch") {
-    const wear = event.wearDays ?? 0;
-    if (wear <= 0) return 0;
-    return event.effective * (unitCurveCumulative(days3, rates) - unitCurveCumulative(days3 - wear, rates));
+    const wear2 = event.wearDays ?? 0;
+    if (wear2 <= 0) return 0;
+    return event.effective * (unitCurveCumulative(days3, rates) - unitCurveCumulative(days3 - wear2, rates));
   }
   return event.effective * unitCurve(days3, rates);
 }
@@ -27778,14 +27778,14 @@ function levelSeries(events, measurand, nowMs, rangeDays) {
     return s ? levelAt2(own, e.atMs + s.tmaxDays * MS_PER_DAY) : 0;
   });
   const nowValue = levelAt2(own, nowMs);
-  const peak = Math.max(0, ...raw.map((p) => p.value), ...peakCandidates, nowValue);
+  const peak = Math.max(0, ...raw.map((p2) => p2.value), ...peakCandidates, nowValue);
   const pct3 = (v) => peak > 0 ? Math.min(100, v / peak * 100) : 0;
   return {
     measurand,
     fromMs,
     toMs,
     nowMs,
-    points: raw.map((p) => ({ atMs: p.atMs, percent: pct3(p.value) })),
+    points: raw.map((p2) => ({ atMs: p2.atMs, percent: pct3(p2.value) })),
     doses: inRange9.map((event) => ({ event, percent: pct3(levelAt2(own, event.atMs)) })),
     nowPercent: own.length > 0 && peak > 0 ? pct3(nowValue) : null,
     peak
@@ -27804,20 +27804,20 @@ function substancesIn(events, measurand) {
   return SUBSTANCES.filter((s) => ids2.has(s.id));
 }
 function fitCalibration(pairs) {
-  const p = pairs.filter((x) => x.model > 1e-9 && Number.isFinite(x.measured));
-  if (p.length === 0) return null;
-  const only = p[0];
-  if (p.length === 1 && only) return { factor: only.measured / only.model, basal: 0, count: 1 };
-  const n3 = p.length;
-  const mx = p.reduce((s, x) => s + x.model, 0) / n3;
-  const my = p.reduce((s, x) => s + x.measured, 0) / n3;
-  const sxx = p.reduce((s, x) => s + (x.model - mx) ** 2, 0);
-  const sxy = p.reduce((s, x) => s + (x.model - mx) * (x.measured - my), 0);
+  const p2 = pairs.filter((x) => x.model > 1e-9 && Number.isFinite(x.measured));
+  if (p2.length === 0) return null;
+  const only = p2[0];
+  if (p2.length === 1 && only) return { factor: only.measured / only.model, basal: 0, count: 1 };
+  const n3 = p2.length;
+  const mx = p2.reduce((s, x) => s + x.model, 0) / n3;
+  const my = p2.reduce((s, x) => s + x.measured, 0) / n3;
+  const sxx = p2.reduce((s, x) => s + (x.model - mx) ** 2, 0);
+  const sxy = p2.reduce((s, x) => s + (x.model - mx) * (x.measured - my), 0);
   let factor = sxx > 0 ? sxy / sxx : my / mx;
   let basal = my - factor * mx;
   if (basal < 0 || factor <= 0) {
     basal = 0;
-    factor = p.reduce((s, x) => s + x.model * x.measured, 0) / p.reduce((s, x) => s + x.model * x.model, 0);
+    factor = p2.reduce((s, x) => s + x.model * x.measured, 0) / p2.reduce((s, x) => s + x.model * x.model, 0);
   }
   return { factor, basal, count: n3 };
 }
@@ -27931,10 +27931,10 @@ function parseLabValue(text4) {
 function parseRange(text4) {
   const t = text4.trim().replace(/[–—]/g, "-").replace(/≤|<=/g, "<").replace(/≥|>=/g, ">");
   if (t === "") return { low: null, high: null };
-  const both = new RegExp(`^(${NUMBER})\\s*(?:-|bis)\\s*(${NUMBER})$`, "i").exec(t);
-  if (both) {
-    const low3 = toNumber(both[1] ?? "");
-    const high = toNumber(both[2] ?? "");
+  const both2 = new RegExp(`^(${NUMBER})\\s*(?:-|bis)\\s*(${NUMBER})$`, "i").exec(t);
+  if (both2) {
+    const low3 = toNumber(both2[1] ?? "");
+    const high = toNumber(both2[2] ?? "");
     if (low3 !== null && high !== null && low3 < high) return { low: low3, high };
     return null;
   }
@@ -27971,17 +27971,17 @@ function seriesFor(draws, analyte) {
   return points2.sort((a2, b) => (a2.date + (a2.time ?? "")).localeCompare(b.date + (b.time ?? "")));
 }
 function commonRange(points2) {
-  const withRange = points2.filter((p) => p.range.low !== null || p.range.high !== null);
+  const withRange = points2.filter((p2) => p2.range.low !== null || p2.range.high !== null);
   const first = withRange[0];
   if (!first) return null;
   const same3 = withRange.every(
-    (p) => p.range.low === first.range.low && p.range.high === first.range.high
+    (p2) => p2.range.low === first.range.low && p2.range.high === first.range.high
   );
   return same3 ? first.range : null;
 }
 function mainUnit(points2) {
   const counts = /* @__PURE__ */ new Map();
-  for (const p of points2) counts.set(p.unit, (counts.get(p.unit) ?? 0) + 1);
+  for (const p2 of points2) counts.set(p2.unit, (counts.get(p2.unit) ?? 0) + 1);
   let best = "";
   let n3 = -1;
   for (const [unit, c] of counts) {
@@ -28034,7 +28034,7 @@ function drawMarkers(draws, measurand, fromMs, toMs, measurandLabel = "") {
       d.lab,
       d.fasting === null ? null : d.fasting ? "n\xFCchtern" : "nicht n\xFCchtern",
       value3 ? `${measurandLabel ? `${measurandLabel} ` : ""}${formatLabNumber(value3.value)} ${value3.unit}` : d.results.length === 0 ? "noch keine Werte" : null
-    ].filter((p) => Boolean(p));
+    ].filter((p2) => Boolean(p2));
     const [, m2, day2] = d.date.split("-");
     return {
       id: d.id,
@@ -28404,9 +28404,9 @@ var LAB_PANELS = [
     analyteIds: ids(101, 103, 108, 159, 161, 162, 135, 118, 119, 120, 122, 121, 139, 124)
   }
 ];
-var panelLabel = (p) => `${p.provider} \xB7 ${p.name}`;
+var panelLabel = (p2) => `${p2.provider} \xB7 ${p2.name}`;
 function panelsFor(sex) {
-  return LAB_PANELS.filter((p) => !sex || p.sex === null || p.sex === sex);
+  return LAB_PANELS.filter((p2) => !sex || p2.sex === null || p2.sex === sex);
 }
 function panelAnalytes(panel, analytes) {
   const byId = new Map(analytes.map((a2) => [a2.id, a2]));
@@ -28425,12 +28425,12 @@ var PANEL_MATCH_SHARE = 0.8;
 function assignPanelGroups(rows3, panels, analytes) {
   const out = rows3.map((r2) => ({ ...r2 }));
   const present = new Set(rows3.map((r2) => r2.analyteId).filter(Boolean));
-  for (const p of panels) {
-    const ids2 = panelAnalytes(p, analytes).found.map((a2) => a2.id);
+  for (const p2 of panels) {
+    const ids2 = panelAnalytes(p2, analytes).found.map((a2) => a2.id);
     if (ids2.length === 0) continue;
     const hit2 = ids2.filter((id6) => present.has(id6)).length;
     if (hit2 / ids2.length < PANEL_MATCH_SHARE) continue;
-    const label = panelLabel(p);
+    const label = panelLabel(p2);
     for (const r2 of out) if (!r2.group && ids2.includes(r2.analyteId)) r2.group = label;
   }
   return out;
@@ -29301,11 +29301,11 @@ function substanceToDraft(s) {
   };
 }
 function substanceDraftToInput(d) {
-  const p = new FormParser();
-  const name = p.required("name", d.name, "Bitte einen Namen eingeben.");
-  const vialVolumeMl = p.decimal("vialVolumeMl", d.vialVolumeMl);
-  const concentrationMgMl = p.decimal("concentrationMgMl", d.concentrationMgMl);
-  return p.ok ? {
+  const p2 = new FormParser();
+  const name = p2.required("name", d.name, "Bitte einen Namen eingeben.");
+  const vialVolumeMl = p2.decimal("vialVolumeMl", d.vialVolumeMl);
+  const concentrationMgMl = p2.decimal("concentrationMgMl", d.concentrationMgMl);
+  return p2.ok ? {
     ok: true,
     input: {
       id: d.id,
@@ -29321,7 +29321,7 @@ function substanceDraftToInput(d) {
       vialVolumeMl,
       concentrationMgMl
     }
-  } : { ok: false, errors: p.errors };
+  } : { ok: false, errors: p2.errors };
 }
 function emptyEntryDraft(date, time2 = "") {
   return {
@@ -29393,18 +29393,18 @@ function substanceExpiryNote(date, expiryDate) {
   return expiryDate < date ? "Das Verfallsdatum der Substanz liegt vor dem Datum der Einnahme." : null;
 }
 function entryDraftToInput(d, substance) {
-  const p = new FormParser();
-  const substanceId = p.required("substanceId", d.substanceId, "Bitte eine Substanz w\xE4hlen.");
-  const date = p.required("date", d.date, "Bitte ein Datum angeben.");
+  const p2 = new FormParser();
+  const substanceId = p2.required("substanceId", d.substanceId, "Bitte eine Substanz w\xE4hlen.");
+  const date = p2.required("date", d.date, "Bitte ein Datum angeben.");
   const injection = isInjection(d.route);
-  const volumeMl = injection ? p.decimal("volumeMl", d.volumeMl) : null;
+  const volumeMl = injection ? p2.decimal("volumeMl", d.volumeMl) : null;
   const computed = entryComputedAmount(d, substance);
   let amount = computed ?? 0;
   if (computed === null) {
-    amount = p.requiredDecimal("amount", d.amount, "die Menge");
-    if (p.ok && amount <= 0) p.error("amount", "Die Menge muss gr\xF6\xDFer als 0 sein.");
+    amount = p2.requiredDecimal("amount", d.amount, "die Menge");
+    if (p2.ok && amount <= 0) p2.error("amount", "Die Menge muss gr\xF6\xDFer als 0 sein.");
   }
-  return p.ok ? {
+  return p2.ok ? {
     ok: true,
     input: {
       id: d.id,
@@ -29420,7 +29420,7 @@ function entryDraftToInput(d, substance) {
       needle: injection ? textOrNull(d.needle) : null,
       reaction: textOrNull(d.reaction)
     }
-  } : { ok: false, errors: p.errors };
+  } : { ok: false, errors: p2.errors };
 }
 function summarize(entries) {
   const by = /* @__PURE__ */ new Map();
@@ -29604,38 +29604,38 @@ function prefillFromLast(draft, entries) {
     prescription: from.prescription
   };
 }
-function productLabel(p) {
-  return [p.hormone, p.manufacturer, p.batch ? `Ch.-B. ${p.batch}` : null].filter(Boolean).join(" \xB7 ");
+function productLabel(p2) {
+  return [p2.hormone, p2.manufacturer, p2.batch ? `Ch.-B. ${p2.batch}` : null].filter(Boolean).join(" \xB7 ");
 }
 var same = (a2, b) => (a2 ?? "").trim().toLocaleLowerCase("de") === b.trim().toLocaleLowerCase("de");
 function matchingProduct(d, products) {
   if (!d.hormone.trim()) return null;
   return products.find(
-    (p) => same(p.hormone, d.hormone) && same(p.manufacturer, d.manufacturer) && same(p.batch, d.batch)
+    (p2) => same(p2.hormone, d.hormone) && same(p2.manufacturer, d.manufacturer) && same(p2.batch, d.batch)
   ) ?? null;
 }
-function applyProduct(d, p) {
+function applyProduct(d, p2) {
   return {
     ...d,
-    hormone: p.hormone,
-    manufacturer: p.manufacturer ?? "",
-    batch: p.batch ?? "",
-    expiryDate: p.expiryDate ?? "",
-    vialVolumeMl: num5(p.vialVolumeMl, 2),
-    concentrationMgMl: num5(p.concentrationMgMl),
-    productNotes: p.notes ?? ""
+    hormone: p2.hormone,
+    manufacturer: p2.manufacturer ?? "",
+    batch: p2.batch ?? "",
+    expiryDate: p2.expiryDate ?? "",
+    vialVolumeMl: num5(p2.vialVolumeMl, 2),
+    concentrationMgMl: num5(p2.concentrationMgMl),
+    productNotes: p2.notes ?? ""
   };
 }
 function productFromDraft(d, id6 = null, keepNotes = null) {
-  const p = new FormParser();
-  const hormone = p.required(
+  const p2 = new FormParser();
+  const hormone = p2.required(
     "hormone",
     d.hormone,
     "Bitte die Art (Hormon bzw. Pr\xE4parat) eingeben."
   );
-  const vialVolumeMl = p.decimal("vialVolumeMl", d.vialVolumeMl);
-  const concentrationMgMl = p.decimal("concentrationMgMl", d.concentrationMgMl);
-  return p.ok ? {
+  const vialVolumeMl = p2.decimal("vialVolumeMl", d.vialVolumeMl);
+  const concentrationMgMl = p2.decimal("concentrationMgMl", d.concentrationMgMl);
+  return p2.ok ? {
     ok: true,
     input: {
       id: id6,
@@ -29647,33 +29647,33 @@ function productFromDraft(d, id6 = null, keepNotes = null) {
       concentrationMgMl,
       notes: d.productNotes === void 0 || d.productNotes === null ? keepNotes : textOrNull(d.productNotes)
     }
-  } : { ok: false, errors: p.errors };
+  } : { ok: false, errors: p2.errors };
 }
 function hrtDraftToInput(d) {
-  const p = new FormParser();
-  const date = p.required("date", d.date, "Bitte ein Datum angeben.");
-  const hormone = p.required(
+  const p2 = new FormParser();
+  const date = p2.required("date", d.date, "Bitte ein Datum angeben.");
+  const hormone = p2.required(
     "hormone",
     d.hormone,
     "Bitte die Art (Hormon bzw. Pr\xE4parat) eingeben."
   );
-  const vialVolumeMl = p.decimal("vialVolumeMl", d.vialVolumeMl);
-  const concentrationMgMl = p.decimal("concentrationMgMl", d.concentrationMgMl);
-  const volumeMl = p.decimal("volumeMl", d.volumeMl);
+  const vialVolumeMl = p2.decimal("vialVolumeMl", d.vialVolumeMl);
+  const concentrationMgMl = p2.decimal("concentrationMgMl", d.concentrationMgMl);
+  const volumeMl = p2.decimal("volumeMl", d.volumeMl);
   const computed = computedAmount(d);
   let amount = computed ?? 0;
   if (computed === null) {
     if (d.amount.trim() === "") {
-      p.error(
+      p2.error(
         "amount",
         "Bitte Injektionsvolumen und Wirkstoffkonzentration angeben oder die Wirkstoffmenge eintragen."
       );
     } else {
-      amount = p.decimal("amount", d.amount) ?? 0;
-      if (p.ok && amount <= 0) p.error("amount", "Die Wirkstoffmenge muss gr\xF6\xDFer als 0 sein.");
+      amount = p2.decimal("amount", d.amount) ?? 0;
+      if (p2.ok && amount <= 0) p2.error("amount", "Die Wirkstoffmenge muss gr\xF6\xDFer als 0 sein.");
     }
   }
-  return p.ok ? {
+  return p2.ok ? {
     ok: true,
     input: {
       id: d.id,
@@ -29696,7 +29696,7 @@ function hrtDraftToInput(d) {
       reaction: textOrNull(d.reaction),
       notes: textOrNull(d.notes)
     }
-  } : { ok: false, errors: p.errors };
+  } : { ok: false, errors: p2.errors };
 }
 function doseFromVolume(concentrationMgMl, volumeMl) {
   if (concentrationMgMl === null || volumeMl === null) return null;
@@ -30652,7 +30652,7 @@ function sliceRanges(gray, w, h, maxHeight = 2400) {
 function combinePasses(passes2) {
   const first = passes2[0] ?? [];
   return first.map((base, i) => {
-    const every2 = passes2.map((p) => p[i]).filter((x) => x !== void 0);
+    const every2 = passes2.map((p2) => p2[i]).filter((x) => x !== void 0);
     const paired = every2.some((x) => x.ok && x.value !== null && !x.single);
     const all = paired ? every2.filter((x) => !x.single) : every2;
     const good = all.filter((x) => x.ok && x.value !== null);
@@ -31723,7 +31723,7 @@ var SPIRO_PROTOCOL_LABELS = {
 };
 var SPIRO_METHOD = "Spiroergometrie";
 var VO2MAX_METRIC_ID = "00000000-0000-7000-8000-000000000016";
-var loadUnit = (p) => p === "treadmill" ? "km/h" : "W";
+var loadUnit = (p2) => p2 === "treadmill" ? "km/h" : "W";
 var SPIRO_LIMITS = {
   weightKg: [20, 400],
   vo2maxMlKg: [5, 100],
@@ -31908,9 +31908,9 @@ function fatShareAtHr(a2, hr) {
     const last = pts[pts.length - 1];
     if (hr >= last.hr) return last.f;
     for (let i = 1; i < pts.length; i++) {
-      const p = pts[i - 1];
+      const p2 = pts[i - 1];
       const q = pts[i];
-      if (hr <= q.hr) return q.hr === p.hr ? q.f : lerp(p.f, q.f, (hr - p.hr) / (q.hr - p.hr));
+      if (hr <= q.hr) return q.hr === p2.hr ? q.f : lerp(p2.f, q.f, (hr - p2.hr) / (q.hr - p2.hr));
     }
   }
   if (a2.crossover?.hr) {
@@ -31922,13 +31922,13 @@ function vo2AtHrFit(a2) {
   const pts = a2.stages.filter((s) => s.hr !== null && s.vo2 !== null).map((s) => [s.hr, s.vo2]);
   if (pts.length < 3) return null;
   const n3 = pts.length;
-  const mx = pts.reduce((s, p) => s + p[0], 0) / n3;
-  const my = pts.reduce((s, p) => s + p[1], 0) / n3;
-  const sxx = pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0);
+  const mx = pts.reduce((s, p2) => s + p2[0], 0) / n3;
+  const my = pts.reduce((s, p2) => s + p2[1], 0) / n3;
+  const sxx = pts.reduce((s, p2) => s + (p2[0] - mx) ** 2, 0);
   if (sxx <= 0) return null;
-  const slope = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / sxx;
+  const slope = pts.reduce((s, p2) => s + (p2[0] - mx) * (p2[1] - my), 0) / sxx;
   if (slope <= 0) return null;
-  const floor = Math.min(...pts.map((p) => p[1])) * 0.5;
+  const floor = Math.min(...pts.map((p2) => p2[1])) * 0.5;
   return (hr) => Math.max(floor, my + slope * (hr - mx));
 }
 function spiroZones(t) {
@@ -32442,9 +32442,9 @@ function labRows(draws, analytes, from, to) {
       let previous = null;
       for (const older of sorted) {
         if (key(older) >= key(d)) continue;
-        const p = older.results.find((x) => x.analyteId === r2.analyteId && x.unit === r2.unit);
-        if (p) {
-          previous = { date: older.date, value: p.value, comparator: p.comparator };
+        const p2 = older.results.find((x) => x.analyteId === r2.analyteId && x.unit === r2.unit);
+        if (p2) {
+          previous = { date: older.date, value: p2.value, comparator: p2.comparator };
           break;
         }
       }
@@ -32796,12 +32796,12 @@ function checklistPdf(doc) {
   }
   pages.push(ops);
   const total = pages.length;
-  const contents = pages.map((p, i) => {
+  const contents = pages.map((p2, i) => {
     const foot = [
       `0.5 g BT /F1 8 Tf ${MARGIN} 30 Td (${pdfText(doc.footer ?? "")}) Tj ET`,
       `BT /F1 8 Tf ${PAGE_W - MARGIN - 50} 30 Td (${pdfText(`Seite ${i + 1} von ${total}`)}) Tj ET 0 g`
     ];
-    return [...p, ...foot].join("\n");
+    return [...p2, ...foot].join("\n");
   });
   const objects = [];
   objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
@@ -33450,9 +33450,9 @@ var PdfDoc = class {
   }
   /** `landscape` (1.0.405): diese Seite im A4-Querformat. */
   addPage(landscape = false) {
-    const p = landscape ? new PdfPage(A4_H, A4_W) : new PdfPage();
-    this.pages.push(p);
-    return p;
+    const p2 = landscape ? new PdfPage(A4_H, A4_W) : new PdfPage();
+    this.pages.push(p2);
+    return p2;
   }
   /** PDF-Datei als Bytes. `title` landet in den Dokumenteigenschaften. */
   toBytes(title) {
@@ -33482,10 +33482,10 @@ ${latin12(img.data)}
 endstream`;
     });
     const xobjects = this.images.length > 0 ? ` /XObject << ${this.images.map((_, i) => `/Im${i + 1} ${imageBase + i} 0 R`).join(" ")} >> /ExtGState << /GSmul << /Type /ExtGState /BM /Multiply >> >>` : "";
-    this.pages.forEach((p, i) => {
+    this.pages.forEach((p2, i) => {
       const id6 = 6 + i * 2;
-      const content = p.ops.join("\n");
-      objects[id6] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${num7(p.width)} ${num7(p.height)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xobjects} >> /Contents ${id6 + 1} 0 R >>`;
+      const content = p2.ops.join("\n");
+      objects[id6] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${num7(p2.width)} ${num7(p2.height)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xobjects} >> /Contents ${id6 + 1} 0 R >>`;
       objects[id6 + 1] = `<< /Length ${content.length} >>
 stream
 ${content}
@@ -33525,10 +33525,10 @@ function mergePdfDocs(first, second) {
   for (const img of first.images) out.images.push(img);
   const offset = first.images.length;
   for (const img of second.images) out.images.push(img);
-  for (const p of first.pages) out.pages.push(p);
-  for (const p of second.pages) {
-    const copy = new PdfPage(p.width, p.height);
-    for (const op2 of p.ops) {
+  for (const p2 of first.pages) out.pages.push(p2);
+  for (const p2 of second.pages) {
+    const copy = new PdfPage(p2.width, p2.height);
+    for (const op2 of p2.ops) {
       copy.ops.push(op2.replace(/\/Im(\d+) Do/g, (_, n3) => `/Im${Number(n3) + offset} Do`));
     }
     out.pages.push(copy);
@@ -33657,11 +33657,11 @@ var Layout = class {
 };
 var sexLabel = (s) => s === "male" ? "m\xE4nnlich" : s === "female" ? "weiblich" : null;
 function header(l, r2, createdAt) {
-  const p = l.page;
-  p.rect(0, 0, A4_W, 120, { fill: NAVY });
-  p.text(M2, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint(NAVY, 0.6) });
-  p.text(M2, 64, TITLE, { size: 24, bold: true, color: WHITE });
-  p.text(M2, 86, `Zeitraum ${formatDate(r2.from)} \u2013 ${formatDate(r2.to)} (${r2.dayCount} Tage)`, {
+  const p2 = l.page;
+  p2.rect(0, 0, A4_W, 120, { fill: NAVY });
+  p2.text(M2, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint(NAVY, 0.6) });
+  p2.text(M2, 64, TITLE, { size: 24, bold: true, color: WHITE });
+  p2.text(M2, 86, `Zeitraum ${formatDate(r2.from)} \u2013 ${formatDate(r2.to)} (${r2.dayCount} Tage)`, {
     size: 11,
     color: tint(NAVY, 0.85)
   });
@@ -33671,7 +33671,7 @@ function header(l, r2, createdAt) {
     sexLabel(r2.person.sex),
     r2.person.heightCm ? `${formatNumber(r2.person.heightCm, 0)} cm` : null
   ].filter(Boolean).join(" \xB7 ") : "";
-  p.text(M2, 104, `${person ? `${person} \xB7 ` : ""}erstellt am ${createdAt}`, {
+  p2.text(M2, 104, `${person ? `${person} \xB7 ` : ""}erstellt am ${createdAt}`, {
     size: 9,
     color: tint(NAVY, 0.6)
   });
@@ -33947,9 +33947,9 @@ function spiroSection(l, r2) {
 }
 function footers(doc) {
   const n3 = doc.pages.length;
-  doc.pages.forEach((p, i) => {
-    p.line(M2, A4_H - 36, A4_W - M2, A4_H - 36, LINE2, 0.5);
-    p.text(
+  doc.pages.forEach((p2, i) => {
+    p2.line(M2, A4_H - 36, A4_W - M2, A4_H - 36, LINE2, 0.5);
+    p2.text(
       M2,
       A4_H - 24,
       `Jumy\u014D Stark Prinzip \xB7 ${TITLE} \xB7 selbst erfasste Daten, keine Diagnose und keine Bewertung`,
@@ -33958,7 +33958,7 @@ function footers(doc) {
         color: SUBTLE
       }
     );
-    p.text(A4_W - M2, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
+    p2.text(A4_W - M2, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
       size: 7,
       color: SUBTLE,
       align: "right"
@@ -34715,11 +34715,11 @@ function parseChecklistText(text4, fallbackName) {
   });
   let name = fallbackName.trim();
   const first = parsed[0];
-  if (first && (first.heading || !first.marked && parsed.slice(1).some((p) => p.marked))) {
+  if (first && (first.heading || !first.marked && parsed.slice(1).some((p2) => p2.marked))) {
     name = first.text;
     parsed.shift();
   }
-  const items = parsed.filter((p) => p.text !== "" && !p.heading).map((p) => ({ text: clip(p.text, notes), done: p.done }));
+  const items = parsed.filter((p2) => p2.text !== "" && !p2.heading).map((p2) => ({ text: clip(p2.text, notes), done: p2.done }));
   return { name: name || "Importierte Checkliste", items, notes };
 }
 function parseCsv(text4) {
@@ -34831,19 +34831,19 @@ function listZip(bytes2, what = "Excel-Datei") {
   }
   if (end < 0) throw new Error(`Die Datei ist keine g\xFCltige ${what} (kein ZIP-Archiv).`);
   const count2 = u16(bytes2, end + 10);
-  let p = u32(bytes2, end + 16);
+  let p2 = u32(bytes2, end + 16);
   const entries = [];
   for (let n3 = 0; n3 < count2; n3++) {
-    if (u32(bytes2, p) !== SIG_CENTRAL) throw new Error(`Die ${what} ist besch\xE4digt.`);
-    const method = u16(bytes2, p + 10);
-    const compressedSize = u32(bytes2, p + 20);
-    const size = u32(bytes2, p + 24);
-    const nameLen = u16(bytes2, p + 28);
-    const extraLen = u16(bytes2, p + 30);
-    const commentLen = u16(bytes2, p + 32);
-    const localOffset = u32(bytes2, p + 42);
-    const name = utf8.decode(bytes2.subarray(p + 46, p + 46 + nameLen));
-    p += 46 + nameLen + extraLen + commentLen;
+    if (u32(bytes2, p2) !== SIG_CENTRAL) throw new Error(`Die ${what} ist besch\xE4digt.`);
+    const method = u16(bytes2, p2 + 10);
+    const compressedSize = u32(bytes2, p2 + 20);
+    const size = u32(bytes2, p2 + 24);
+    const nameLen = u16(bytes2, p2 + 28);
+    const extraLen = u16(bytes2, p2 + 30);
+    const commentLen = u16(bytes2, p2 + 32);
+    const localOffset = u32(bytes2, p2 + 42);
+    const name = utf8.decode(bytes2.subarray(p2 + 46, p2 + 46 + nameLen));
+    p2 += 46 + nameLen + extraLen + commentLen;
     if (u32(bytes2, localOffset) !== SIG_LOCAL) throw new Error(`Die ${what} ist besch\xE4digt.`);
     const start = localOffset + 30 + u16(bytes2, localOffset + 26) + u16(bytes2, localOffset + 28);
     if (name.endsWith("/")) continue;
@@ -35165,13 +35165,13 @@ function matchPlannedDone(planned, done) {
     (a2, b) => a2.date.localeCompare(b.date) || (a2.time ?? "99").localeCompare(b.time ?? "99")
   );
   for (const pass of ["day", "name"]) {
-    for (const p of sorted) {
-      if (out.has(p.key)) continue;
+    for (const p2 of sorted) {
+      if (out.has(p2.key)) continue;
       const hit2 = done.find(
-        (w) => !used.has(w.id) && w.date === p.date && (pass === "day" ? w.planDayId === p.dayId : sameName(w.title, p.dayName))
+        (w) => !used.has(w.id) && w.date === p2.date && (pass === "day" ? w.planDayId === p2.dayId : sameName(w.title, p2.dayName))
       );
       if (!hit2) continue;
-      out.set(p.key, hit2.id);
+      out.set(p2.key, hit2.id);
       used.add(hit2.id);
     }
   }
@@ -35284,20 +35284,20 @@ function buildSchedule(input) {
   const planned = plannedTrainings(input.plans, input.days);
   const shown = input.workouts.filter((w) => inRange9.has(w.date));
   const match = matchPlannedDone(
-    planned.map((p) => ({
-      key: p.key,
-      date: p.date,
-      dayId: p.planDayId ?? "",
-      dayName: p.title,
-      time: p.time
+    planned.map((p2) => ({
+      key: p2.key,
+      date: p2.date,
+      dayId: p2.planDayId ?? "",
+      dayName: p2.title,
+      time: p2.time
     })),
     shown
   );
   const planOf = /* @__PURE__ */ new Map();
-  for (const p of planned) {
-    const id6 = match.get(p.key);
-    if (id6) planOf.set(id6, p.detail);
-    else items.push(p);
+  for (const p2 of planned) {
+    const id6 = match.get(p2.key);
+    if (id6) planOf.set(id6, p2.detail);
+    else items.push(p2);
   }
   for (const w of shown) {
     const plan = planOf.get(w.id);
@@ -35793,7 +35793,7 @@ function describePages(pages) {
   const sorted = [...new Set(pages)].sort((a2, b) => a2 - b);
   const first = sorted[0];
   const last = sorted[sorted.length - 1];
-  const contiguous = sorted.every((p, i) => p === first + i);
+  const contiguous = sorted.every((p2, i) => p2 === first + i);
   if (sorted.length === 1) return `Buch S. ${first}`;
   return contiguous ? `Buch S. ${first}\u2013${last}` : `Buch S. ${sorted.join(", ")}`;
 }
@@ -35958,7 +35958,7 @@ var DOWNLOAD_BOOKS = BOOK_ORDER.filter((b) => !BOOKS[b].noPdf);
 var BOOK = BOOKS.ultima1;
 function firstPage(pages, book = "ultima1") {
   const max = BOOKS[book].pages;
-  const valid2 = pages.filter((p) => Number.isInteger(p) && p >= 1 && p <= max);
+  const valid2 = pages.filter((p2) => Number.isInteger(p2) && p2 >= 1 && p2 <= max);
   return valid2.length ? Math.min(...valid2) : null;
 }
 
@@ -36149,18 +36149,18 @@ function parsePackageIndex(raw) {
     throw new Error("Die Paketliste hat nicht das erwartete Format.");
   }
   const parts2 = d.parts.filter(
-    (p) => !!p && typeof p.file === "string" && SAFE_PART.test(p.file) && typeof p.module === "string" && Number.isFinite(p.count) && Number.isFinite(p.bytes)
+    (p2) => !!p2 && typeof p2.file === "string" && SAFE_PART.test(p2.file) && typeof p2.module === "string" && Number.isFinite(p2.count) && Number.isFinite(p2.bytes)
   );
   return {
     version: Number(d.version) || 1,
     created: String(d.created ?? ""),
-    files: Number(d.files) || parts2.reduce((n3, p) => n3 + p.count, 0),
-    bytes: Number(d.bytes) || parts2.reduce((n3, p) => n3 + p.bytes, 0),
+    files: Number(d.files) || parts2.reduce((n3, p2) => n3 + p2.count, 0),
+    bytes: Number(d.bytes) || parts2.reduce((n3, p2) => n3 + p2.bytes, 0),
     parts: parts2
   };
 }
 function partsOf(index, moduleId) {
-  return moduleId ? index.parts.filter((p) => p.module === moduleId) : index.parts;
+  return moduleId ? index.parts.filter((p2) => p2.module === moduleId) : index.parts;
 }
 function formatMb(bytes2) {
   return `${(bytes2 / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}\xA0MB`;
@@ -36187,7 +36187,7 @@ function parsePackage(raw) {
 }
 function moduleLoaded(index, moduleId, loaded) {
   const own = partsOf(index, moduleId);
-  return own.length > 0 && own.every((p) => loaded.has(p.file));
+  return own.length > 0 && own.every((p2) => loaded.has(p2.file));
 }
 function parseQuiz(raw) {
   let d;
@@ -38107,7 +38107,7 @@ var ms5 = (iso6) => Date.parse(`${iso6}T12:00:00Z`);
 var iso4 = (t) => new Date(t).toISOString().slice(0, 10);
 var daysBetween7 = (a2, b) => Math.round((ms5(b) - ms5(a2)) / DAY_MS7);
 var besserDay = (n3) => BESSER.days.find((d) => d.day === n3) ?? null;
-var besserPart = (n3) => BESSER.parts.find((p) => p.days.includes(n3)) ?? null;
+var besserPart = (n3) => BESSER.parts.find((p2) => p2.days.includes(n3)) ?? null;
 var startBesser = (start) => ({
   start,
   pausedAt: null,
@@ -38176,10 +38176,10 @@ function besserKpis(s, today) {
   };
 }
 function partProgress(s) {
-  return BESSER.parts.map((p) => ({
-    part: p.part,
-    total: p.days.length,
-    done: p.days.filter((n3) => dayEntry2(s, n3).exerciseDone).length
+  return BESSER.parts.map((p2) => ({
+    part: p2.part,
+    total: p2.days.length,
+    done: p2.days.filter((n3) => dayEntry2(s, n3).exerciseDone).length
   }));
 }
 function moodSeries2(s) {
@@ -38282,7 +38282,7 @@ var E = (x, y, rx, ry, fill, x2 = "") => `<ellipse cx="${f(x)}" cy="${f(y)}" rx=
 var P = (d, fill, x2 = "") => `<path d="${d}" fill="${fill}"${at(x2)}/>`;
 var S = (d, st, w, x2 = "") => `<path d="${d}" fill="none" stroke="${st}" stroke-width="${f(Math.max(0.3, w))}" stroke-linecap="round" stroke-linejoin="round"${at(x2)}/>`;
 var B = (x, y, w, h, fill, rx = 0, x2 = "") => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"${rx ? ` rx="${f(rx)}"` : ""} fill="${fill}"${at(x2)}/>`;
-var G = (p, fill, x2 = "") => `<polygon points="${p.map(f).join(" ")}" fill="${fill}"${at(x2)}/>`;
+var G = (p2, fill, x2 = "") => `<polygon points="${p2.map(f).join(" ")}" fill="${fill}"${at(x2)}/>`;
 var m = (x, y) => `${f(x)} ${f(y)}`;
 function rng(seed2) {
   let a2 = seed2 >>> 0;
@@ -38555,13 +38555,13 @@ var K = class {
   }
   aurora() {
     for (let b = 0; b < 3; b++) {
-      const y0 = this.rnd(0.08, 0.2) * this.H, h = this.rnd(0.22, 0.34) * this.H, p = this.rnd(0, 6);
+      const y0 = this.rnd(0.08, 0.2) * this.H, h = this.rnd(0.22, 0.34) * this.H, p2 = this.rnd(0, 6);
       let top = "", bot = "";
       const n3 = 24;
       for (let i = 0; i <= n3; i++) {
-        const x = i / n3 * this.W * 1.1 - this.W * 0.05, y = y0 + Math.sin(i * 0.55 + p) * 5 * this.u + Math.sin(i * 1.3 + p) * 2 * this.u;
+        const x = i / n3 * this.W * 1.1 - this.W * 0.05, y = y0 + Math.sin(i * 0.55 + p2) * 5 * this.u + Math.sin(i * 1.3 + p2) * 2 * this.u;
         top += `${i ? "L" : "M"}${m(x, y)}`;
-        bot = `L${m(x, y + h + Math.sin(i * 0.9 + p) * 3 * this.u)}` + bot;
+        bot = `L${m(x, y + h + Math.sin(i * 0.9 + p2) * 3 * this.u)}` + bot;
       }
       this.add(
         this.an(
@@ -38611,12 +38611,12 @@ var K = class {
           fy * H2 - amp * H2 * (i % 2 ? this.rnd(0.6, 1) : this.rnd(0.05, 0.3)) + tilt * H2 * (i / n3 - 0.5)
         ]);
     } else {
-      const n3 = Math.max(12, this.cnt(30)), p = [this.rnd(0, 6.3), this.rnd(0, 6.3), this.rnd(0, 6.3)];
+      const n3 = Math.max(12, this.cnt(30)), p2 = [this.rnd(0, 6.3), this.rnd(0, 6.3), this.rnd(0, 6.3)];
       for (let i = 0; i <= n3; i++) {
         const t = i / n3;
         pts.push([
           t * W,
-          fy * H2 - amp * H2 * (0.5 + 0.3 * Math.sin(t * 4.7 + p[0]) + 0.14 * Math.sin(t * 10.3 + p[1]) + 0.06 * Math.sin(t * 21.1 + p[2])) + tilt * H2 * (t - 0.5)
+          fy * H2 - amp * H2 * (0.5 + 0.3 * Math.sin(t * 4.7 + p2[0]) + 0.14 * Math.sin(t * 10.3 + p2[1]) + 0.06 * Math.sin(t * 21.1 + p2[2])) + tilt * H2 * (t - 0.5)
         ]);
       }
     }
@@ -38769,7 +38769,7 @@ var K = class {
     const a2 = [];
     for (let i = 0; i < this.cnt(n3); i++)
       a2.push([this.rnd(fx0, fx1) * this.W, this.rnd(fy0, fy1) * this.H]);
-    a2.sort((p, q) => p[1] - q[1]).forEach(
+    a2.sort((p2, q) => p2[1] - q[1]).forEach(
       ([x, y]) => fn(x, y, 0.55 + 0.9 * ((y / this.H - fy0) / (fy1 - fy0 || 1)))
     );
   }
@@ -38965,14 +38965,14 @@ var K = class {
   }
   smoke(x, y, s, col4 = "#fff") {
     const u = this.u * s;
-    const p = S(
+    const p2 = S(
       `M${m(x, y)}q${f(-1.2 * u)} ${f(-1.6 * u)} 0 ${f(-3.2 * u)}q${f(1.2 * u)} ${f(-1.6 * u)} 0 ${f(-3.2 * u)}q${f(-1 * u)} ${f(-1.4 * u)} 0 ${f(-2.8 * u)}`,
       col4,
       0.55 * u,
       op(0.5)
     );
     this.add(
-      this.an("up", p, 6, `--y:${this.px(3 * s)};--d:0s`) + this.an("up", p, 6, `--y:${this.px(3 * s)};--d:-3s`)
+      this.an("up", p2, 6, `--y:${this.px(3 * s)};--d:0s`) + this.an("up", p2, 6, `--y:${this.px(3 * s)};--d:-3s`)
     );
   }
   tent(x, y, s, col4 = "#F28C28") {
@@ -43590,8 +43590,8 @@ var fmtDay = (iso6) => `${iso6.slice(8, 10)}.${iso6.slice(5, 7)}.`;
 var magHref;
 var mag = (id6, label, page) => magHref ? `<a class="linkbtn bs-mag" href="${esc(magHref(id6, page))}">\u{1F4D6} ${esc(label)} \u2192</a>` : `<a class="linkbtn bs-mag" href="${esc(MEDIA + encodeURIComponent(id6) + ".pdf" + (page ? `#page=${page}` : ""))}" target="_blank" rel="noopener">\u{1F4D6} ${esc(label)} \u2192</a>`;
 function heroColors(part) {
-  const p = BESSER.parts.find((x) => x.part === part);
-  return p ? { a: p.color, sun: p.sun } : { a: BESSER.finalColor, sun: BESSER.finalSun };
+  const p2 = BESSER.parts.find((x) => x.part === part);
+  return p2 ? { a: p2.color, sun: p2.sun } : { a: BESSER.finalColor, sun: BESSER.finalSun };
 }
 function station(n3, label, status, sel, x, y, act = "bs-day", title = `Tag ${n3}`) {
   return `<button class="bs-st is-${status}${sel ? " is-selected" : ""}" style="left:${x}%;top:${y}px" data-act="${act}" data-arg="${n3}" aria-pressed="${sel}" aria-label="${esc(title)}"><span>${esc(label)}</span></button>`;
@@ -43604,15 +43604,15 @@ function weg(s, o, part, sel) {
     const prog = partProgress(s);
     const lay2 = wegLayout(BESSER.parts.length + 1, variant, height);
     const st = prog.map(
-      (p, i) => station(
-        p.part,
-        `T${p.part}`,
-        p.done === p.total ? "done" : p.done ? "missed" : "open",
+      (p2, i) => station(
+        p2.part,
+        `T${p2.part}`,
+        p2.done === p2.total ? "done" : p2.done ? "missed" : "open",
         false,
         lay2.points[i].x,
         lay2.points[i].y,
         "bs-part",
-        `Teil ${p.part}: ${p.done} von ${p.total} erledigt`
+        `Teil ${p2.part}: ${p2.done} von ${p2.total} erledigt`
       )
     );
     const last = lay2.points[lay2.points.length - 1];
@@ -43631,7 +43631,7 @@ function weg(s, o, part, sel) {
     );
     return { lay: lay2, html: st.join("") };
   }
-  const days3 = BESSER.parts.find((p) => p.part === part).days;
+  const days3 = BESSER.parts.find((p2) => p2.part === part).days;
   const lay = wegLayout(days3.length, variant, height);
   return {
     lay,
@@ -43673,9 +43673,9 @@ function curve(s) {
     (m2) => `<line class="bs-curve__grid" x1="20" x2="${W - 10}" y1="${y(m2)}" y2="${y(m2)}"/><text class="bs-curve__axis" x="6" y="${y(m2) + 3}">${m2}</text>`
   ).join("");
   const bands = BESSER.parts.map(
-    (p) => `<rect x="${x(p.days[0] - 0.5)}" width="${x(p.days[p.days.length - 1] + 0.5) - x(p.days[0] - 0.5)}" y="${H2 - 6}" height="4" rx="2" fill="${p.color}"><title>Teil ${p.part}</title></rect>`
+    (p2) => `<rect x="${x(p2.days[0] - 0.5)}" width="${x(p2.days[p2.days.length - 1] + 0.5) - x(p2.days[0] - 0.5)}" y="${H2 - 6}" height="4" rx="2" fill="${p2.color}"><title>Teil ${p2.part}</title></rect>`
   ).join("");
-  return `<svg class="bs-curve" viewBox="0 0 ${W} ${H2}" role="img" aria-label="Stimmung je Tag">${grid}${bands}<polyline class="bs-curve__line" points="${pts.map((p) => `${x(p.day)},${y(p.mood)}`).join(" ")}"/>${pts.map((p) => `<circle class="bs-curve__dot" cx="${x(p.day)}" cy="${y(p.mood)}" r="3"><title>Tag ${p.day}</title></circle>`).join("")}</svg>`;
+  return `<svg class="bs-curve" viewBox="0 0 ${W} ${H2}" role="img" aria-label="Stimmung je Tag">${grid}${bands}<polyline class="bs-curve__line" points="${pts.map((p2) => `${x(p2.day)},${y(p2.mood)}`).join(" ")}"/>${pts.map((p2) => `<circle class="bs-curve__dot" cx="${x(p2.day)}" cy="${y(p2.mood)}" r="3"><title>Tag ${p2.day}</title></circle>`).join("")}</svg>`;
 }
 function checkBars(s) {
   const res = checkResults(s);
@@ -43719,7 +43719,7 @@ function besserHtml(s, o) {
     return `<section class="${cls}" id="besser"><div class="wo-head"><h3>${esc(BESSER.title)}</h3></div>
       <div class="bs-teaser">${bild(1)}<span>Eine Reise in 50 Etappen: vom Tal \xFCber D\xF6rfer, K\xFCste und W\xFCste bis auf den Gipfel. Jeden Tag ein neues Bild.</span></div>
       <p class="muted small card-info">${esc(BESSER.subtitle)}. Vier Teile und ein Abschlusstag, dazu Stimmung und an Tag ${CHECK.days.join(", ")} ein kurzer Standort-Check.</p>
-      <ul class="prot-ul small">${BESSER.parts.map((p) => `<li><b>Teil ${p.part} \xB7 Tag ${p.days[0]}\u2013${p.days[p.days.length - 1]}:</b> ${esc(p.title)}</li>`).join("")}<li><b>Tag ${BESSER_DAYS}:</b> Abschluss mit R\xFCckblick</li></ul>
+      <ul class="prot-ul small">${BESSER.parts.map((p2) => `<li><b>Teil ${p2.part} \xB7 Tag ${p2.days[0]}\u2013${p2.days[p2.days.length - 1]}:</b> ${esc(p2.title)}</li>`).join("")}<li><b>Tag ${BESSER_DAYS}:</b> Abschluss mit R\xFCckblick</li></ul>
       <p class="bs-safety small">${esc(SAFETY_TEXT2)}</p>
       <div class="btm-start"><label class="small">Start am <input type="date" data-bs="start" value="${t}" max="${t}"></label><button class="btn primary" data-act="bs-start">\u25B6 Protokoll starten</button></div>
       ${mag("50-tage-besser", "Begleitheft lesen")}</section>`;
@@ -43742,7 +43742,7 @@ function besserHtml(s, o) {
   const kicker = `${o.wide && selPart ? `Teil ${selPart.part} \xB7 ` : ""}${selPart ? esc(selPart.title) : "Abschluss"} \xB7 Tag ${sel}${late ? ` <span class="bs-pill bs-pill--late">nachholen</span>` : ""}`;
   const prog = partProgress(s);
   const rail = `<div class="bs-rail" role="tablist" aria-label="Etappen">${BESSER.parts.map(
-    (p, i) => `<button class="bs-rail__seg${shown === p.part ? " is-shown" : ""}" style="flex:${p.days.length};--bs-c:${p.color}" data-act="bs-part" data-arg="${p.part}" role="tab" aria-selected="${shown === p.part}"><i style="width:${Math.round(prog[i].done / prog[i].total * 100)}%"></i><span><b>${p.part}</b>${o.wide ? ` ${esc(p.title)}` : ""} <em>${prog[i].done}/${prog[i].total}</em></span></button>`
+    (p2, i) => `<button class="bs-rail__seg${shown === p2.part ? " is-shown" : ""}" style="flex:${p2.days.length};--bs-c:${p2.color}" data-act="bs-part" data-arg="${p2.part}" role="tab" aria-selected="${shown === p2.part}"><i style="width:${Math.round(prog[i].done / prog[i].total * 100)}%"></i><span><b>${p2.part}</b>${o.wide ? ` ${esc(p2.title)}` : ""} <em>${prog[i].done}/${prog[i].total}</em></span></button>`
   ).join(
     ""
   )}<button class="bs-rail__seg bs-rail__seg--goal${shown === null ? " is-shown" : ""}" style="flex:${o.wide ? 3 : 4};--bs-c:${BESSER.finalColor}" data-act="bs-part" data-arg="0" role="tab" aria-selected="${shown === null}"><i style="width:${dayEntry2(s, BESSER_DAYS).exerciseDone ? 100 : 0}%"></i><span>\u2691 Ziel</span></button></div>`;
@@ -44421,19 +44421,19 @@ var esc2 = (s) => String(s ?? "").replace(
   (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
 );
 function heroData(id6, state, today) {
-  const p = PROTOCOLS.find((x) => x.id === id6);
-  if (p) {
-    const pr = startProgress(p, state);
-    const done = new Set(state.done[p.id] ?? []);
-    const next = p.start.flatMap((st) => st.items).find((i) => !done.has(i.id));
+  const p2 = PROTOCOLS.find((x) => x.id === id6);
+  if (p2) {
+    const pr = startProgress(p2, state);
+    const done = new Set(state.done[p2.id] ?? []);
+    const next = p2.start.flatMap((st) => st.items).find((i) => !done.has(i.id));
     return {
       id: id6,
-      name: p.name,
-      over: `${p.author} \xB7 ${p.book}`,
-      line: p.tagline,
+      name: p2.name,
+      over: `${p2.author} \xB7 ${p2.book}`,
+      line: p2.tagline,
       kpis: [
-        { value: p.keyFigure.value, label: "Kernzahl" },
-        ...p.rules.slice(0, 3).map((r2) => ({ value: r2.value, label: r2.label }))
+        { value: p2.keyFigure.value, label: "Kernzahl" },
+        ...p2.rules.slice(0, 3).map((r2) => ({ value: r2.value, label: r2.label }))
       ],
       progress: pr.done > 0 ? `7-Wochen-Start \xB7 ${pr.done} von ${pr.total}` : null,
       pct: pr.total ? Math.round(pr.done / pr.total * 100) : 0,
@@ -45891,7 +45891,7 @@ var PLANTS = PLANT_GROUPS.flatMap(
     return { id: id6, name, group, de: d, en: e, keys: [...d, ...e.filter((k) => !d.includes(k))] };
   })
 );
-var PLANT_BY_ID = new Map(PLANTS.map((p) => [p.id, p]));
+var PLANT_BY_ID = new Map(PLANTS.map((p2) => [p2.id, p2]));
 var GENERIC_MEMBERS = {
   mushroom: [
     "champignon",
@@ -46077,9 +46077,9 @@ var MIXES = MIX_RAW.map(([keys, ids2, unless]) => ({
   unless,
   keys: terms(keys),
   plants: ids2.split(",").map((id6) => {
-    const p = PLANT_BY_ID.get(id6.trim());
-    if (!p) throw new Error(`Mischung: unbekannte Pflanze ${id6}`);
-    return p;
+    const p2 = PLANT_BY_ID.get(id6.trim());
+    if (!p2) throw new Error(`Mischung: unbekannte Pflanze ${id6}`);
+    return p2;
   })
 }));
 var SUGGESTIONS = {
@@ -46548,7 +46548,7 @@ function scan(text4, mixes = true) {
       const startOk = k.start === 0 || !isLetter(before) && (k.start === 1 || before !== MASK);
       if (startOk && (!k.end || wordEnd(t, i + k.key.length))) {
         if (k.unless) soft.push(k);
-        else if (mixes || !k.mix) for (const p of k.plants) found.set(p.id, p);
+        else if (mixes || !k.mix) for (const p2 of k.plants) found.set(p2.id, p2);
         t = t.slice(0, i) + MASK.repeat(k.key.length) + t.slice(i + k.key.length);
       }
       i = t.indexOf(k.key, i + 1);
@@ -46556,15 +46556,15 @@ function scan(text4, mixes = true) {
   }
   if (mixes)
     for (const k of soft) {
-      if ([...found.values()].some((p) => p.group === k.unless && !GROUP_WIDE.has(p.id))) continue;
-      for (const p of k.plants) found.set(p.id, p);
+      if ([...found.values()].some((p2) => p2.group === k.unless && !GROUP_WIDE.has(p2.id))) continue;
+      for (const p2 of k.plants) found.set(p2.id, p2);
     }
   return found;
 }
 function dropGenerics(found) {
   for (const [id6, members] of Object.entries(GENERIC_MEMBERS)) {
     if (!found.has(id6)) continue;
-    const hit2 = typeof members === "string" ? [...found.values()].some((p) => p.group === members && !GROUP_WIDE.has(p.id)) : members.some((m2) => found.has(m2));
+    const hit2 = typeof members === "string" ? [...found.values()].some((p2) => p2.group === members && !GROUP_WIDE.has(p2.id)) : members.some((m2) => found.has(m2));
     if (hit2) found.delete(id6);
   }
 }
@@ -46956,10 +46956,10 @@ function analyzeFood(food, spicePoint = DEFAULT_SPICE_POINT) {
   const listOnly = SPICE_CATEGORIES.has(category) && ingredients !== null;
   const found = /* @__PURE__ */ new Map();
   if (!noPlants) {
-    for (const p of scan(prepare(named, true), ingredients === null).values())
-      if ((!supplement || p.group === "grain") && (!chocolate || p.group === "nut") && (!listOnly || p.group === "herb"))
-        found.set(p.id, p);
-    if (ingredients) for (const p of scan(prepare(ingredients, true)).values()) found.set(p.id, p);
+    for (const p2 of scan(prepare(named, true), ingredients === null).values())
+      if ((!supplement || p2.group === "grain") && (!chocolate || p2.group === "nut") && (!listOnly || p2.group === "herb"))
+        found.set(p2.id, p2);
+    if (ingredients) for (const p2 of scan(prepare(ingredients, true)).values()) found.set(p2.id, p2);
     const spicePaprika = PLANT_BY_ID.get("paprikaspice");
     if (SPICE_CATEGORIES.has(category) && found.has("pepper") && spicePaprika && all.includes("paprika")) {
       found.delete("pepper");
@@ -47091,11 +47091,11 @@ function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT, avoid =
     }
   const order = (a2, b) => b.days - a2.days || a2.plant.name.localeCompare(b.plant.name, "de");
   const plants = [...byPlant.values()].sort(order);
-  const plantPoints = plants.reduce((a2, p) => a2 + p.weight, 0);
+  const plantPoints = plants.reduce((a2, p2) => a2 + p2.weight, 0);
   const groups = PLANT_GROUPS.map((group) => ({
     group,
     label: PLANT_GROUP_LABELS[group],
-    plants: plants.filter((p) => p.plant.group === group)
+    plants: plants.filter((p2) => p2.plant.group === group)
   }));
   const groupsHit = groups.filter((g2) => g2.plants.length > 0).length;
   const fed = week.filter((d) => d.hasFood);
@@ -47108,8 +47108,8 @@ function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT, avoid =
   const alcoholDays = count2((d) => d.alcohol);
   const upfDays = count2((d) => d.upf.length > 0);
   const hadBefore = analyzed.some((d) => d.date < from && d.hasFood);
-  const newPlants = hadBefore ? plants.filter((p) => p.isNew) : [];
-  if (!hadBefore) for (const p of plants) p.isNew = false;
+  const newPlants = hadBefore ? plants.filter((p2) => p2.isNew) : [];
+  if (!hadBefore) for (const p2 of plants) p2.isNew = false;
   const dig = entries.filter(
     (e) => e.kind === "digestion" && e.date >= from && e.date <= date && (e.bristol !== null || e.bloating !== null || e.pain)
   );
@@ -47202,7 +47202,7 @@ function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT, avoid =
   ];
   const digestionCounted = digestion !== null;
   const raw = parts2.reduce(
-    (a2, p) => a2 + (p.key === "digestion" && !digestionCounted ? 0 : p.points),
+    (a2, p2) => a2 + (p2.key === "digestion" && !digestionCounted ? 0 : p2.points),
     0
   );
   const base = digestionCounted ? raw : raw * 100 / 95;
@@ -47214,7 +47214,7 @@ function gutWeek(days3, entries, date, spicePoint = DEFAULT_SPICE_POINT, avoid =
   for (let round20 = 0; round20 < 3 && suggestions.length < 6; round20++)
     for (const g2 of byFew) {
       const next = SUGGESTIONS[g2.group].map((id6) => PLANT_BY_ID.get(id6)).filter(
-        (p) => !!p && !seen.has(p.id) && !suggestions.includes(p) && !avoid?.blocks(`${p.name} ${p.de.join(" ")}`)
+        (p2) => !!p2 && !seen.has(p2.id) && !suggestions.includes(p2) && !avoid?.blocks(`${p2.name} ${p2.de.join(" ")}`)
       )[0];
       if (next && suggestions.length < 6) suggestions.push(next);
     }
@@ -47262,13 +47262,13 @@ function todayOf(analyzed, date, last) {
   return {
     date,
     plants: plants.length,
-    points: plants.reduce((a2, p) => a2 + p.weight, 0),
+    points: plants.reduce((a2, p2) => a2 + p2.weight, 0),
     fiberG: last?.fiberG ?? 0,
     hasFood: last?.hasFood ?? false,
     groups: PLANT_GROUPS.map((group) => ({
       group,
       label: PLANT_GROUP_LABELS[group],
-      plants: plants.filter((p) => p.plant.group === group)
+      plants: plants.filter((p2) => p2.plant.group === group)
     })),
     fermented: last?.fermented ?? [],
     prebiotic: last?.prebiotic ?? [],
@@ -47293,7 +47293,7 @@ function gutMonth(days3, month2, today, spicePoint = DEFAULT_SPICE_POINT) {
       const day2 = {
         date: cur,
         plants: a2?.plants.size ?? 0,
-        points: a2 ? [...a2.plants.values()].reduce((s, p) => s + p.weight, 0) : 0,
+        points: a2 ? [...a2.plants.values()].reduce((s, p2) => s + p2.weight, 0) : 0,
         hasFood: a2?.hasFood ?? false,
         inMonth
       };
@@ -47444,10 +47444,10 @@ function vegGramsOf(item2, food) {
   const name = food?.name ?? item2.foodName;
   if (EXCLUDE.test(name) || EXCLUDE.test(food?.category ?? "")) return 0;
   const plants = analyzeFood({ ...food ?? {}, name }).plants.filter(
-    (p) => p.plant.group !== "herb"
+    (p2) => p2.plant.group !== "herb"
   );
   if (plants.length === 0) return 0;
-  const counted = plants.filter((p) => COUNTS.has(p.plant.group)).length;
+  const counted = plants.filter((p2) => COUNTS.has(p2.plant.group)).length;
   return item2.amount * counted / plants.length;
 }
 function veg800Day(items, foodOf = () => null) {
@@ -47736,7 +47736,7 @@ function underTargetMuscles(log, exercises, machines, targets, today, focus = NO
   const weeksWithTraining = maps.filter((m2) => m2.totalSets > 0).length;
   if (weeksWithTraining < weeksCount) return { kind: "insufficient", weeksWithTraining, weeks };
   const groupLabel2 = /* @__PURE__ */ new Map();
-  for (const g2 of MUSCLE_GROUPS) for (const p of g2.parts) groupLabel2.set(p, g2.label);
+  for (const g2 of MUSCLE_GROUPS) for (const p2 of g2.parts) groupLabel2.set(p2, g2.label);
   const below = [];
   const untrained = [];
   for (const id6 of MUSCLE_IDS) {
@@ -48103,15 +48103,15 @@ function analyzeCardio(input) {
     let prev = null;
     let prevEff = null;
     for (let j = i - 1; j >= 0; j--) {
-      const p = sessions2[j];
-      if (p.workoutId === input.workoutId || p.kind !== s.kind || p.date > input.date) continue;
-      const pe = efficiencyOf(p);
+      const p2 = sessions2[j];
+      if (p2.workoutId === input.workoutId || p2.kind !== s.kind || p2.date > input.date) continue;
+      const pe = efficiencyOf(p2);
       if (eff2 && pe && pe.unit === eff2.unit) {
-        prev = p;
+        prev = p2;
         prevEff = pe;
         break;
       }
-      if (!eff2 && !prev) prev = p;
+      if (!eff2 && !prev) prev = p2;
     }
     const speedKmh = s.distanceM > 0 && s.durationSeconds > 0 ? round12(s.distanceM / 1e3 / (s.durationSeconds / 3600)) : null;
     return {
@@ -48223,17 +48223,17 @@ function parseZone(text4) {
   if (!m2) return "invalid";
   return { from: Number(m2[1]), to: Number(m2[2]) };
 }
-function heartToDraft(p) {
+function heartToDraft(p2) {
   return {
-    max: p?.maxCustom != null ? String(p.maxCustom) : "",
-    zones: Array.from({ length: 5 }, (_, i) => formatZone(p?.zones[i]?.custom))
+    max: p2?.maxCustom != null ? String(p2.maxCustom) : "",
+    zones: Array.from({ length: 5 }, (_, i) => formatZone(p2?.zones[i]?.custom))
   };
 }
-function heartPreview(p, draft) {
+function heartPreview(p2, draft) {
   const typed = Number(draft.max.trim());
   const ownMax = draft.max.trim() !== "" && Number.isInteger(typed) && typed > 0 ? typed : null;
-  const max = ownMax ?? p?.maxCalculated ?? null;
-  const resting = p?.resting ?? null;
+  const max = ownMax ?? p2?.maxCalculated ?? null;
+  const resting = p2?.resting ?? null;
   const zones = max !== null && resting !== null ? karvonen(max, resting) : null;
   return {
     max,
@@ -48242,26 +48242,26 @@ function heartPreview(p, draft) {
   };
 }
 function heartInput(draft) {
-  const p = new FormParser();
-  const max = p.integer("heartMax", draft.max);
+  const p2 = new FormParser();
+  const max = p2.integer("heartMax", draft.max);
   const zones = draft.zones.map((text4, i) => {
     const z = parseZone(text4);
     if (z === "invalid") {
-      p.error(`heartZone${i + 1}`, "Bitte als \u201Evon-bis\u201C eingeben, z. B. 120-135.");
+      p2.error(`heartZone${i + 1}`, "Bitte als \u201Evon-bis\u201C eingeben, z. B. 120-135.");
       return null;
     }
     if (z && z.from >= z.to) {
-      p.error(`heartZone${i + 1}`, "Der erste Wert muss kleiner als der zweite sein.");
+      p2.error(`heartZone${i + 1}`, "Der erste Wert muss kleiner als der zweite sein.");
       return null;
     }
     return z;
   });
-  if (!p.ok) return { ok: false, errors: p.errors };
+  if (!p2.ok) return { ok: false, errors: p2.errors };
   return { ok: true, input: { max, zones: zones.some((z) => z !== null) ? zones : [] } };
 }
-function describeMaxFormula(p) {
-  if (!p || p.age === null || p.formula === null) return null;
-  return p.formula === "gulati" ? `Gulati (Frauen): 206 \u2212 0,88 \xD7 ${p.age} Jahre` : `Tanaka (M\xE4nner): 208 \u2212 0,7 \xD7 ${p.age} Jahre`;
+function describeMaxFormula(p2) {
+  if (!p2 || p2.age === null || p2.formula === null) return null;
+  return p2.formula === "gulati" ? `Gulati (Frauen): 206 \u2212 0,88 \xD7 ${p2.age} Jahre` : `Tanaka (M\xE4nner): 208 \u2212 0,7 \xD7 ${p2.age} Jahre`;
 }
 
 // src/domain/cardioMuscles.ts
@@ -48822,12 +48822,12 @@ function compile(profile) {
   return out;
 }
 var compiled = /* @__PURE__ */ new Map();
-var sharesOf = (p) => {
-  if (!p) return null;
-  let s = compiled.get(p);
+var sharesOf = (p2) => {
+  if (!p2) return null;
+  let s = compiled.get(p2);
   if (!s) {
-    s = compile(p);
-    compiled.set(p, s);
+    s = compile(p2);
+    compiled.set(p2, s);
   }
   return s;
 };
@@ -48835,9 +48835,9 @@ var ALL_CARDIO_PROFILES = [
   ...Object.values(KIND_PROFILES),
   ...Object.values(CATEGORY_PROFILES),
   ...Object.values(SPORT_PROFILES)
-].filter((p) => p !== null);
-function compileCardioProfile(p) {
-  return compile(p);
+].filter((p2) => p2 !== null);
+function compileCardioProfile(p2) {
+  return compile(p2);
 }
 function sharesForMachine(machine, focus) {
   if (!machine) return null;
@@ -49199,7 +49199,7 @@ function checkPlanDay(day2, defaults = () => []) {
   };
 }
 function planDraftToInput(d, defaults = () => []) {
-  const p = new FormParser();
+  const p2 = new FormParser();
   const errors = {};
   const input = {
     id: d.id,
@@ -49222,19 +49222,19 @@ function planDraftToInput(d, defaults = () => []) {
           const f2 = (name) => `days.${i}.slots.${j}.${name}`;
           const time2 = textOrNull(s.time);
           if (time2 !== null && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time2)) {
-            p.error(f2("time"), "Bitte eine Uhrzeit wie 18:30 angeben.");
+            p2.error(f2("time"), "Bitte eine Uhrzeit wie 18:30 angeben.");
           }
           if (s.kind === "weekday") {
-            const weekday3 = p.integer(f2("weekday"), s.weekday);
+            const weekday3 = p2.integer(f2("weekday"), s.weekday);
             return { weekday: weekday3, date: null, time: time2 };
           }
-          const date = p.required(f2("date"), s.date, "Bitte ein Datum w\xE4hlen.");
+          const date = p2.required(f2("date"), s.date, "Bitte ein Datum w\xE4hlen.");
           return { weekday: null, date, time: time2 };
         })
       };
     })
   };
-  const all = { ...p.errors, ...errors };
+  const all = { ...p2.errors, ...errors };
   return Object.keys(all).length === 0 ? { ok: true, input } : { ok: false, errors: all };
 }
 var NO_SAVED_IDS = { plan: null, byKey: {} };
@@ -49422,15 +49422,15 @@ var LEGACY_LABELS = {
   back: "Hinten (fr\xFChere Ansicht)",
   other: "Sonstige (fr\xFChere Ansicht)"
 };
-var isLegacyPose = (p) => p in LEGACY_LABELS;
+var isLegacyPose = (p2) => p2 in LEGACY_LABELS;
 var POSE_LABELS = {
-  ...Object.fromEntries(POSES.map((p) => [p.pose, p.label])),
+  ...Object.fromEntries(POSES.map((p2) => [p2.pose, p2.label])),
   ...LEGACY_LABELS
 };
-var poseInfo = (p) => POSES.find((x) => x.pose === p)?.info ?? null;
+var poseInfo = (p2) => POSES.find((x) => x.pose === p2)?.info ?? null;
 var poseOptions = (used = []) => [
-  ...POSES.map((p) => ({ value: p.pose, label: p.label })),
-  ...Object.keys(LEGACY_LABELS).filter((p) => used.includes(p)).map((p) => ({ value: p, label: LEGACY_LABELS[p] }))
+  ...POSES.map((p2) => ({ value: p2.pose, label: p2.label })),
+  ...Object.keys(LEGACY_LABELS).filter((p2) => used.includes(p2)).map((p2) => ({ value: p2, label: LEGACY_LABELS[p2] }))
 ];
 var CHECKIN_INFO = "F\xFCr eine vollst\xE4ndige Bodybuilding-Formanalyse ben\xF6tigt ein Coach standardisierte Check-in-Bilder, mit denen er Muskelmasse, Symmetrie, Proportionen, Schwachstellen, K\xF6rperfettverteilung und die Gesamt\xE4sthetik beurteilen kann.";
 var PHOTO_GUIDE = {
@@ -50051,8 +50051,8 @@ function exactWords(list4) {
     const full2 = normalizeSearch2(raw);
     if (full2) out.add(full2);
     for (const part of raw.split("/")) {
-      const p = normalizeSearch2(part);
-      if (p) out.add(p);
+      const p2 = normalizeSearch2(part);
+      if (p2) out.add(p2);
     }
   }
   return [...out];
@@ -50104,7 +50104,7 @@ var PLAIN_EXTRA = /* @__PURE__ */ new Set([
 function onlyPlainExtra(label, words4) {
   if (!words4.length) return false;
   const parts2 = label.split(/[\s,()]+/).filter(Boolean);
-  return parts2.every((p) => words4.some((w) => p === w || p.startsWith(w)) || PLAIN_EXTRA.has(p));
+  return parts2.every((p2) => words4.some((w) => p2 === w || p2.startsWith(w)) || PLAIN_EXTRA.has(p2));
 }
 function filterOptions(options, query, limit = 8) {
   const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
@@ -50387,47 +50387,47 @@ function smartFilter(options, query, limit = 8) {
   const kinds = /* @__PURE__ */ new Map();
   let synonyms = [];
   if (words4.length === 0) {
-    for (const p of prepared) kinds.set(p, "exact");
+    for (const p2 of prepared) kinds.set(p2, "exact");
   } else {
-    for (const p of prepared) {
-      const hay = p.words.join(" ");
-      const wordOk = (w) => w.length <= 2 || SHORT_TERMS.has(w) ? p.words.includes(w) : hay.includes(w);
-      if (words4.every(wordOk) || q.length >= 4 && p.compact.includes(q)) {
-        kinds.set(p, "exact");
+    for (const p2 of prepared) {
+      const hay = p2.words.join(" ");
+      const wordOk = (w) => w.length <= 2 || SHORT_TERMS.has(w) ? p2.words.includes(w) : hay.includes(w);
+      if (words4.every(wordOk) || q.length >= 4 && p2.compact.includes(q)) {
+        kinds.set(p2, "exact");
       }
     }
     const groups = matchingGroups(query);
     const terms2 = (idx) => idx.flatMap((i) => COMPACT_GROUPS[i]);
     synonyms = terms2(groups);
     const related2 = terms2(relatedGroups(groups));
-    const has3 = (p, t) => t.length >= 4 ? p.compact.includes(t) : p.words.includes(t);
-    for (const p of prepared) {
-      if (kinds.has(p)) continue;
-      if (synonyms.some((t) => has3(p, t))) kinds.set(p, "synonym");
-      else if (related2.some((t) => has3(p, t))) kinds.set(p, "related");
+    const has3 = (p2, t) => t.length >= 4 ? p2.compact.includes(t) : p2.words.includes(t);
+    for (const p2 of prepared) {
+      if (kinds.has(p2)) continue;
+      if (synonyms.some((t) => has3(p2, t))) kinds.set(p2, "synonym");
+      else if (related2.some((t) => has3(p2, t))) kinds.set(p2, "related");
     }
     const found = [...kinds.values()].some((k) => k === "exact" || k === "synonym");
     if (!found) {
-      for (const p of prepared) {
-        if (kinds.has(p)) continue;
-        const pairs = p.words.slice(1).map((w, i) => p.words[i] + w);
-        const candidates = [...p.words, ...pairs];
+      for (const p2 of prepared) {
+        if (kinds.has(p2)) continue;
+        const pairs = p2.words.slice(1).map((w, i) => p2.words[i] + w);
+        const candidates = [...p2.words, ...pairs];
         const ok = words4.every((w) => {
           const budget = typoBudget(w.length);
-          return p.words.some((x) => x.includes(w)) || budget > 0 && candidates.some((c) => editDistance3(w, c, budget) <= budget);
+          return p2.words.some((x) => x.includes(w)) || budget > 0 && candidates.some((c) => editDistance3(w, c, budget) <= budget);
         });
         const okCompact = q.length >= 4 && candidates.some((c) => editDistance3(q, c, typoBudget(q.length)) <= typoBudget(q.length));
-        if (ok || okCompact) kinds.set(p, "typo");
+        if (ok || okCompact) kinds.set(p2, "typo");
       }
     }
   }
   const first = words4[0] ?? "";
-  return [...kinds.entries()].map(([p, kind]) => ({
-    p,
+  return [...kinds.entries()].map(([p2, kind]) => ({
+    p: p2,
     kind,
-    hit: words4.some((w) => p.exact.includes(w)) ? 0 : 1,
-    rank: first === "" ? 2 : p.label.startsWith(first) || // Übersetzung im Namen („Po“ → „Gluteus Kick“) vor Geräten, die den Muskel nur nebenbei nennen
-    kind === "synonym" && synonyms.some((t) => t.length >= 4 && compactSearch(p.label).includes(t)) ? 0 : p.label.includes(` ${first}`) ? 1 : 2
+    hit: words4.some((w) => p2.exact.includes(w)) ? 0 : 1,
+    rank: first === "" ? 2 : p2.label.startsWith(first) || // Übersetzung im Namen („Po“ → „Gluteus Kick“) vor Geräten, die den Muskel nur nebenbei nennen
+    kind === "synonym" && synonyms.some((t) => t.length >= 4 && compactSearch(p2.label).includes(t)) ? 0 : p2.label.includes(` ${first}`) ? 1 : 2
   })).sort(
     (a2, b) => a2.hit - b.hit || KIND_ORDER2[a2.kind] - KIND_ORDER2[b.kind] || (a2.p.o.priority ?? 0) - (b.p.o.priority ?? 0) || (b.p.o.usage ?? 0) - (a2.p.o.usage ?? 0) || a2.rank - b.rank || a2.p.label.localeCompare(b.p.label, "de")
   ).slice(0, limit).map((x) => ({ option: x.p.o, kind: x.kind }));
@@ -50825,25 +50825,25 @@ function modeParts(mode) {
   };
 }
 function combineBodyMap(mode, input) {
-  const p = modeParts(mode);
+  const p2 = modeParts(mode);
   const zero2 = emptyMuscleValues();
-  const strength = p.strength ? input.strength : zero2;
-  const cardio = p.cardio && input.cardio ? input.cardio : zero2;
-  const mobility = p.mobility && input.mobility ? input.mobility : zero2;
+  const strength = p2.strength ? input.strength : zero2;
+  const cardio = p2.cardio && input.cardio ? input.cardio : zero2;
+  const mobility = p2.mobility && input.mobility ? input.mobility : zero2;
   const values = emptyMuscleValues();
   for (const m2 of MUSCLE_IDS) values[m2] = strength[m2] + cardio[m2] + mobility[m2];
   const hasData = MUSCLE_IDS.some((m2) => values[m2] > 0);
-  const mixed = p.cardio && (p.strength || p.mobility);
-  const cardioShare = mixed && MUSCLE_IDS.some((m2) => cardio[m2] > 0) ? Object.fromEntries(MUSCLE_IDS.map((m2) => [m2, values[m2] > 0 ? cardio[m2] / values[m2] : 0])) : void 0;
+  const mixed2 = p2.cardio && (p2.strength || p2.mobility);
+  const cardioShare = mixed2 && MUSCLE_IDS.some((m2) => cardio[m2] > 0) ? Object.fromEntries(MUSCLE_IDS.map((m2) => [m2, values[m2] > 0 ? cardio[m2] / values[m2] : 0])) : void 0;
   return { values, cardioShare, strength, cardio, mobility, hasData };
 }
 function partsDetail(mode, r2, m2, fmt8) {
-  const p = modeParts(mode);
-  const several = [p.strength, p.cardio, p.mobility].filter(Boolean).length > 1;
+  const p2 = modeParts(mode);
+  const several = [p2.strength, p2.cardio, p2.mobility].filter(Boolean).length > 1;
   if (!several) return "";
   const parts2 = [];
-  if (p.cardio && r2.cardio[m2] >= 0.05) parts2.push(`Cardio ${fmt8(r2.cardio[m2])}`);
-  if (p.mobility && r2.mobility[m2] >= 0.05) parts2.push(`Mobility ${fmt8(r2.mobility[m2])}`);
+  if (p2.cardio && r2.cardio[m2] >= 0.05) parts2.push(`Cardio ${fmt8(r2.cardio[m2])}`);
+  if (p2.mobility && r2.mobility[m2] >= 0.05) parts2.push(`Mobility ${fmt8(r2.mobility[m2])}`);
   return parts2.length > 0 ? ` (davon ${parts2.join(" \xB7 ")})` : "";
 }
 function modeNote(mode) {
@@ -51179,7 +51179,7 @@ __export(weeklyNutritionDetail_exports, {
   NUTRITION_DETAIL_NOTE: () => NUTRITION_DETAIL_NOTE,
   weeklyNutritionDetail: () => weeklyNutritionDetail
 });
-var LEUCINE = AMINO_PARTS.find((p) => p.key === "leucine");
+var LEUCINE = AMINO_PARTS.find((p2) => p2.key === "leucine");
 var g = (v) => `${formatNumber(v, v < 10 ? 1 : 0)} g`;
 var pct = (v) => `${formatNumber(v * 100, 0)} %`;
 function leucineOf(i, foods, bls) {
@@ -51215,11 +51215,11 @@ function weeklyNutritionDetail(days3, foods, bls) {
     let missing = 0;
     for (const d of details) {
       const m2 = pick3(d);
-      const p = (sub ? m2.subParts : m2.parts).find((x) => x.key === key);
+      const p2 = (sub ? m2.subParts : m2.parts).find((x) => x.key === key);
       total += m2.totalG;
-      if (p) {
-        grams += p.grams;
-        missing += p.missingMacroG;
+      if (p2) {
+        grams += p2.grams;
+        missing += p2.missingMacroG;
       } else missing += m2.totalG;
     }
     return { grams, covered: total > 0 ? Math.max(0, 1 - missing / total) : 0 };
@@ -51257,11 +51257,11 @@ function weeklyNutritionDetail(days3, foods, bls) {
     MACRO_REFERENCES.poly ?? ""
   );
   const n32 = details.reduce(
-    (a2, d) => a2 + (d.fat.subParts.find((p) => p.key === "omega3")?.grams ?? 0),
+    (a2, d) => a2 + (d.fat.subParts.find((p2) => p2.key === "omega3")?.grams ?? 0),
     0
   );
   const n6 = details.reduce(
-    (a2, d) => a2 + (d.fat.subParts.find((p) => p.key === "omega6")?.grams ?? 0),
+    (a2, d) => a2 + (d.fat.subParts.find((p2) => p2.key === "omega6")?.grams ?? 0),
     0
   );
   if (n32 > 0)
@@ -51373,9 +51373,9 @@ var NUTRITION_DETAIL_NOTE = "Aus den Lebensmitteln der Mahlzeiten (eigene Angabe
 var FONT = 7.5;
 function niceMax(v) {
   if (v <= 0) return 1;
-  const p = 10 ** Math.floor(Math.log10(v));
-  for (const f2 of [1, 2, 2.5, 5, 10]) if (v <= f2 * p) return f2 * p;
-  return 10 * p;
+  const p2 = 10 ** Math.floor(Math.log10(v));
+  for (const f2 of [1, 2, 2.5, 5, 10]) if (v <= f2 * p2) return f2 * p2;
+  return 10 * p2;
 }
 function axis2(min2, max) {
   if (!Number.isFinite(min2) || !Number.isFinite(max)) return { lo: 0, hi: 1, step: 0.25 };
@@ -51393,11 +51393,11 @@ var text = (x, y, t, anchor = "middle", c = "muted", size = FONT, bold = false) 
 function segments(points2) {
   const out = [];
   let cur = [];
-  for (const p of points2) {
-    if (p === null) {
+  for (const p2 of points2) {
+    if (p2 === null) {
       if (cur.length) out.push(cur);
       cur = [];
-    } else cur.push([p[0], p[1]]);
+    } else cur.push([p2[0], p2[1]]);
   }
   if (cur.length) out.push(cur);
   return out;
@@ -51474,8 +51474,8 @@ function hrvChart(hrv2, rhr, width = 480) {
       c: "band"
     });
   }
-  const hv = hrv2.flatMap((p) => p.value === null ? [] : [p.value]);
-  const rv = rhr.flatMap((p) => p.value === null ? [] : [p.value]);
+  const hv = hrv2.flatMap((p2) => p2.value === null ? [] : [p2.value]);
+  const rv = rhr.flatMap((p2) => p2.value === null ? [] : [p2.value]);
   if (hv.length + rv.length === 0) {
     shapes.push(text(width / 2, h / 2, "Keine HRV- und Ruhepuls-Werte erfasst", "middle"));
     return { w: width, h, shapes };
@@ -51487,14 +51487,14 @@ function hrvChart(hrv2, rhr, width = 480) {
   const yA = (v) => box2.y + box2.h - (v - a2.lo) / (a2.hi - a2.lo) * box2.h;
   const yB = (v) => box2.y + box2.h - (v - b.lo) / (b.hi - b.lo) * box2.h;
   const draw = (pts, y, c) => {
-    const coords = pts.map((p, i) => p.value === null ? null : [xAt(i), y(p.value)]);
+    const coords = pts.map((p2, i) => p2.value === null ? null : [xAt(i), y(p2.value)]);
     for (const s of segments(coords))
       if (s.length > 1) shapes.push({ k: "poly", pts: s, c, w: 1.6 });
-    for (const p of coords) if (p) shapes.push({ k: "dot", x: p[0], y: p[1], r: 2.2, c });
+    for (const p2 of coords) if (p2) shapes.push({ k: "dot", x: p2[0], y: p2[1], r: 2.2, c });
   };
   if (hv.length) draw(hrv2, yA, "blue");
   if (rv.length) draw(rhr, yB, "orange");
-  hrv2.forEach((p, i) => shapes.push(text(xAt(i), box2.y + box2.h + 12, dayMonth(p.date), "middle")));
+  hrv2.forEach((p2, i) => shapes.push(text(xAt(i), box2.y + box2.h + 12, dayMonth(p2.date), "middle")));
   if (hv.length) shapes.push(text(4, box2.y - 8, "HRV (ms)", "start"));
   if (rv.length) shapes.push(text(width - 4, box2.y - 8, "Ruhepuls (bpm)", "end"));
   legend(shapes, box2.x, h - 6, [
@@ -51545,11 +51545,11 @@ function gripChart(points2, weekStart5, width = 230) {
     shapes.push(text(width / 2, h / 2, "Keine Griffkraft gemessen", "middle"));
     return { w: width, h, shapes };
   }
-  const all = points2.flatMap((p) => [p.left, p.right]);
+  const all = points2.flatMap((p2) => [p2.left, p2.right]);
   const a2 = axis2(Math.min(...all), Math.max(...all));
   const n3 = points2.length;
   const xAt = (i) => box2.x + (n3 <= 1 ? box2.w / 2 : i / (n3 - 1) * box2.w);
-  const first = points2.findIndex((p) => p.date >= weekStart5);
+  const first = points2.findIndex((p2) => p2.date >= weekStart5);
   if (first >= 0) {
     const x0 = first === 0 ? box2.x : (xAt(first - 1) + xAt(first)) / 2;
     shapes.push({ k: "rect", x: x0, y: box2.y, w: box2.x + box2.w - x0, h: box2.h, c: "band" });
@@ -51560,15 +51560,15 @@ function gripChart(points2, weekStart5, width = 230) {
     ["right", "blue"],
     ["left", "gray"]
   ]) {
-    const pts = points2.map((p, i) => [xAt(i), y(p[key])]);
+    const pts = points2.map((p2, i) => [xAt(i), y(p2[key])]);
     if (pts.length > 1) shapes.push({ k: "poly", pts, c, w: 1.6 });
     for (const [px, py] of pts) shapes.push({ k: "dot", x: px, y: py, r: 2, c });
   }
   let lastX = -Infinity;
-  points2.forEach((p, i) => {
+  points2.forEach((p2, i) => {
     const px = xAt(i);
     if (px - lastX < 30) return;
-    shapes.push(text(px, box2.y + box2.h + 11, dayMonth(p.date), "middle"));
+    shapes.push(text(px, box2.y + box2.h + 11, dayMonth(p2.date), "middle"));
     lastX = px;
   });
   shapes.push(text(4, box2.y - 10, "kg", "start"));
@@ -51583,7 +51583,7 @@ function energyChart(days3, weight, width = 480) {
   const box2 = { x: 36, y: 22, w: width - 76, h: 118 };
   const shapes = [];
   const kcals = days3.flatMap((d) => d.kcal === null ? [] : [d.kcal]);
-  const wv = weight.flatMap((p) => p.value === null ? [] : [p.value]);
+  const wv = weight.flatMap((p2) => p2.value === null ? [] : [p2.value]);
   const a2 = axis2(0, Math.max(1e3, ...kcals));
   const ax = { ...a2, lo: 0 };
   const slot = box2.w / Math.max(days3.length, 1);
@@ -51609,11 +51609,11 @@ function energyChart(days3, weight, width = 480) {
     yGrid(shapes, b, box2, "right", 0, false);
     const yw = (v) => box2.y + box2.h - (v - b.lo) / (b.hi - b.lo) * box2.h;
     const coords = weight.map(
-      (p, i) => p.value === null ? null : [box2.x + i * slot + slot / 2, yw(p.value)]
+      (p2, i) => p2.value === null ? null : [box2.x + i * slot + slot / 2, yw(p2.value)]
     );
     for (const s of segments(coords))
       if (s.length > 1) shapes.push({ k: "poly", pts: s, c: "orange", w: 1.6 });
-    for (const p of coords) if (p) shapes.push({ k: "dot", x: p[0], y: p[1], r: 2.2, c: "orange" });
+    for (const p2 of coords) if (p2) shapes.push({ k: "dot", x: p2[0], y: p2[1], r: 2.2, c: "orange" });
     shapes.push(text(width - 4, box2.y - 8, "Gewicht (kg)", "end"));
   }
   shapes.push(text(4, box2.y - 8, "kcal", "start"));
@@ -51704,7 +51704,7 @@ function checkText(c, linkOf2) {
   const href = c.ref && linkOf2 ? linkOf2(c.ref) : null;
   return href ? `${esc3(c.text)} <a class="wr-fix" href="${esc3(href)}">\xD6ffnen</a>` : esc3(c.text);
 }
-var prioClass = (p) => p === "HOCH" ? "wr-prio wr-prio--high" : "wr-prio";
+var prioClass = (p2) => p2 === "HOCH" ? "wr-prio wr-prio--high" : "wr-prio";
 function weeklyReportHtml(r2, opts) {
   const kw = `KW ${r2.week}`;
   const next = isoWeek(shiftDays(r2.weekStart, 7)).week;
@@ -51909,28 +51909,28 @@ var Writer = class {
   cover() {
     const r2 = this.r;
     this.page = this.doc.addPage();
-    const p = this.page;
+    const p2 = this.page;
     const bandY = 330;
     if (this.logoName) this.logo((A4_W - 250) / 2, 50, 250);
     else
-      p.text(A4_W / 2, 180, "Jumy\u014D Stark Prinzip", {
+      p2.text(A4_W / 2, 180, "Jumy\u014D Stark Prinzip", {
         size: 34,
         bold: true,
         color: C2.navy,
         align: "center"
       });
-    p.rect(0, bandY, A4_W, A4_H - bandY, { fill: C2.navy });
+    p2.rect(0, bandY, A4_W, A4_H - bandY, { fill: C2.navy });
     this.gradient(0, bandY, A4_W, 3);
     let y = bandY + 50;
-    p.text(M3 + 10, y, safe(`WOCHENBERICHT \xB7 KW ${r2.week}`), {
+    p2.text(M3 + 10, y, safe(`WOCHENBERICHT \xB7 KW ${r2.week}`), {
       size: 8.5,
       bold: true,
       color: C2.orange
     });
     y += 34;
-    p.text(M3 + 10, y, "Fitness \xB7 Ern\xE4hrung \xB7 Schlaf", { size: 26, bold: true, color: C2.white });
+    p2.text(M3 + 10, y, "Fitness \xB7 Ern\xE4hrung \xB7 Schlaf", { size: 26, bold: true, color: C2.white });
     y += 30;
-    p.text(M3 + 10, y, "& Erholung", { size: 26, bold: true, color: C2.white });
+    p2.text(M3 + 10, y, "& Erholung", { size: 26, bold: true, color: C2.white });
     y += 24;
     const next = isoWeek(shiftDays(r2.weekStart, 7)).week;
     for (const line of wrapToWidth(
@@ -51940,7 +51940,7 @@ var Writer = class {
       CW - 120,
       10.5
     )) {
-      p.text(M3 + 10, y, line, { size: 10.5, color: C2.white });
+      p2.text(M3 + 10, y, line, { size: 10.5, color: C2.white });
       y += 15;
     }
     y += 30;
@@ -51953,18 +51953,18 @@ var Writer = class {
     const colW = (CW - 20) / 4;
     stats2.forEach(([label, value3, unit], i) => {
       const x = M3 + 10 + i * colW;
-      p.line(x, y, x + colW - 12, y, hex("#3A5680"), 0.6);
-      p.text(x, y + 14, label, { size: 6.5, color: hex("#A9C1DD") });
-      p.text(x, y + 34, value3, { size: 16, bold: true, color: C2.white });
-      p.text(x + textWidth(value3, 16, true) + 4, y + 34, unit, { size: 8, color: hex("#C9DCEB") });
+      p2.line(x, y, x + colW - 12, y, hex("#3A5680"), 0.6);
+      p2.text(x, y + 14, label, { size: 6.5, color: hex("#A9C1DD") });
+      p2.text(x, y + 34, value3, { size: 16, bold: true, color: C2.white });
+      p2.text(x + textWidth(value3, 16, true) + 4, y + 34, unit, { size: 8, color: hex("#C9DCEB") });
     });
     const footY = A4_H - 45;
-    p.line(M3 + 10, footY - 16, A4_W - M3 - 10, footY - 16, hex("#3A5680"), 0.6);
+    p2.line(M3 + 10, footY - 16, A4_W - M3 - 10, footY - 16, hex("#3A5680"), 0.6);
     if (r2.person) {
       const who = `Erstellt f\xFCr ${r2.person.name}${r2.person.age !== null ? ` \xB7 ${r2.person.age} Jahre` : ""}${r2.person.heightCm ? ` \xB7 ${formatNumber(r2.person.heightCm, 0)} cm` : ""}`;
-      p.text(M3 + 10, footY, safe(who), { size: 7.5, color: hex("#C9DCEB") });
+      p2.text(M3 + 10, footY, safe(who), { size: 7.5, color: hex("#C9DCEB") });
     }
-    p.text(
+    p2.text(
       A4_W - M3 - 10,
       footY,
       safe(
@@ -51975,19 +51975,19 @@ var Writer = class {
   }
   newPage() {
     this.page = this.doc.addPage();
-    const p = this.page;
+    const p2 = this.page;
     this.logo(M3, 16, 30);
-    p.text(M3 + (this.logoName ? 36 : 0), 36, "Jumy\u014D Stark Prinzip", {
+    p2.text(M3 + (this.logoName ? 36 : 0), 36, "Jumy\u014D Stark Prinzip", {
       size: 9,
       bold: true,
       color: C2.navy
     });
-    p.text(A4_W - M3, 36, safe(weeklyReportTitle(this.r)), {
+    p2.text(A4_W - M3, 36, safe(weeklyReportTitle(this.r)), {
       size: 7.5,
       color: C2.muted,
       align: "right"
     });
-    p.line(0, 50, A4_W, 50, C2.line, 0.6);
+    p2.line(0, 50, A4_W, 50, C2.line, 0.6);
     this.y = TOP;
   }
   /** Verlaufslinie Blau → Orange. */
@@ -52003,16 +52003,16 @@ var Writer = class {
   }
   footers() {
     const total = this.doc.pages.length;
-    this.doc.pages.forEach((p, i) => {
+    this.doc.pages.forEach((p2, i) => {
       if (i === 0) return;
       const save = this.page;
-      this.page = p;
+      this.page = p2;
       this.gradient(0, A4_H - 38, A4_W, 2);
-      p.text(M3, A4_H - 22, "Jumy\u014D Stark Prinzip \xB7 Power to the People", {
+      p2.text(M3, A4_H - 22, "Jumy\u014D Stark Prinzip \xB7 Power to the People", {
         size: 7.5,
         color: C2.muted
       });
-      p.text(A4_W - M3, A4_H - 22, `${i + 1}`, {
+      p2.text(A4_W - M3, A4_H - 22, `${i + 1}`, {
         size: 8,
         bold: true,
         color: C2.navy,
@@ -52028,10 +52028,10 @@ var Writer = class {
   // ------------------------------------------------------------ Bausteine
   section(num16, title, sub) {
     this.newPage();
-    const p = this.page;
-    p.text(M3, this.y + 30, num16, { size: 32, bold: true, color: C2.orange });
-    p.text(M3 + 56, this.y + 16, safe(title), { size: 18, bold: true, color: C2.navy });
-    p.text(M3 + 56, this.y + 30, safe(sub), { size: 8.5, color: C2.muted });
+    const p2 = this.page;
+    p2.text(M3, this.y + 30, num16, { size: 32, bold: true, color: C2.orange });
+    p2.text(M3 + 56, this.y + 16, safe(title), { size: 18, bold: true, color: C2.navy });
+    p2.text(M3 + 56, this.y + 30, safe(sub), { size: 8.5, color: C2.muted });
     this.y += 50;
   }
   sub(title) {
@@ -52064,11 +52064,11 @@ var Writer = class {
     return 30 + (items.length ? this.bullets(items, 0, 0, w - 24, C2.blue, false, numbered) : 12) + 6;
   }
   box(x, y, w, h, title, items, kind, numbered = false, empty3 = "\u2013") {
-    const p = this.page;
+    const p2 = this.page;
     const fill = kind === "insight" ? C2.band : kind === "tip" ? C2.orangeSoft : C2.card;
-    p.rect(x, y, w, h, { fill, stroke: kind === "plain" ? C2.line : void 0, radius: 6 });
-    if (kind !== "plain") p.rect(x, y, 3, h, { fill: kind === "insight" ? C2.blue : C2.orange });
-    p.text(x + 12, y + 19, safe(title), {
+    p2.rect(x, y, w, h, { fill, stroke: kind === "plain" ? C2.line : void 0, radius: 6 });
+    if (kind !== "plain") p2.rect(x, y, 3, h, { fill: kind === "insight" ? C2.blue : C2.orange });
+    p2.text(x + 12, y + 19, safe(title), {
       size: 10.5,
       bold: true,
       color: kind === "tip" ? C2.orangeText : C2.navy
@@ -52083,7 +52083,7 @@ var Writer = class {
         true,
         numbered
       );
-    else p.text(x + 12, y + 38, safe(empty3), { size: 8.3, color: C2.muted });
+    else p2.text(x + 12, y + 38, safe(empty3), { size: 8.3, color: C2.muted });
   }
   /** Zwei Kästen nebeneinander. */
   boxes(left, right) {
@@ -52114,27 +52114,27 @@ var Writer = class {
     const noteLines = note ? this.linesOf(note, inner, 7.3) : [];
     const h = 32 + chart.h * scale3 + (noteLines.length ? noteLines.length * 9.5 + 8 : 6);
     if (!sideBySide) this.ensure(h + 10);
-    const p = this.page;
+    const p2 = this.page;
     const y = this.y;
-    p.rect(x, y, w, h, { stroke: C2.line, width: 0.6, radius: 6, fill: C2.white });
-    p.text(x + 12, y + 19, safe(title), { size: 10, bold: true, color: C2.navy });
+    p2.rect(x, y, w, h, { stroke: C2.line, width: 0.6, radius: 6, fill: C2.white });
+    p2.text(x + 12, y + 19, safe(title), { size: 10, bold: true, color: C2.navy });
     this.drawChart(chart, x + 12, y + 28, scale3);
     noteLines.forEach(
-      (l, i) => p.text(x + 12, y + 32 + chart.h * scale3 + 8 + i * 9.5, l, { size: 7.3, color: C2.muted })
+      (l, i) => p2.text(x + 12, y + 32 + chart.h * scale3 + 8 + i * 9.5, l, { size: 7.3, color: C2.muted })
     );
     if (!sideBySide) this.y += h + 12;
     return h;
   }
   drawChart(chart, ox, oy, s) {
-    const p = this.page;
+    const p2 = this.page;
     for (const sh of chart.shapes) {
       switch (sh.k) {
         case "rect":
           if (sh.h > 0 && sh.w > 0)
-            p.rect(ox + sh.x * s, oy + sh.y * s, sh.w * s, sh.h * s, { fill: PAINT[sh.c] });
+            p2.rect(ox + sh.x * s, oy + sh.y * s, sh.w * s, sh.h * s, { fill: PAINT[sh.c] });
           break;
         case "line":
-          p.line(
+          p2.line(
             ox + sh.x1 * s,
             oy + sh.y1 * s,
             ox + sh.x2 * s,
@@ -52145,17 +52145,17 @@ var Writer = class {
           );
           break;
         case "poly":
-          p.polyline(
+          p2.polyline(
             sh.pts.map(([x, y]) => [ox + x * s, oy + y * s]),
             PAINT[sh.c],
             sh.w * s
           );
           break;
         case "dot":
-          p.circle(ox + sh.x * s, oy + sh.y * s, sh.r * s, PAINT[sh.c]);
+          p2.circle(ox + sh.x * s, oy + sh.y * s, sh.r * s, PAINT[sh.c]);
           break;
         case "text":
-          p.text(ox + sh.x * s, oy + sh.y * s, safe(sh.t), {
+          p2.text(ox + sh.x * s, oy + sh.y * s, safe(sh.t), {
             size: sh.size * s,
             bold: sh.bold,
             color: PAINT[sh.c],
@@ -52281,24 +52281,24 @@ function weeklyReportDoc(r2, opts) {
       const row2 = Math.floor(i / 4);
       const x = M3 + col4 * (cw + gap);
       const y = w.y + row2 * (ch + gap);
-      const p2 = w.page;
-      p2.rect(x, y, cw, ch, { stroke: C2.line, width: 0.6, radius: 6, fill: C2.white });
-      p2.text(x + 9, y + 14, safe(k.label.toUpperCase()), { size: 6.3, bold: true, color: C2.muted });
-      if (k.status) p2.circle(x + cw - 10, y + 11, 3, k.status === "reached" ? C2.green : C2.orange);
-      p2.text(x + 9, y + 36, safe(k.value), { size: 17, bold: true, color: C2.navy });
+      const p3 = w.page;
+      p3.rect(x, y, cw, ch, { stroke: C2.line, width: 0.6, radius: 6, fill: C2.white });
+      p3.text(x + 9, y + 14, safe(k.label.toUpperCase()), { size: 6.3, bold: true, color: C2.muted });
+      if (k.status) p3.circle(x + cw - 10, y + 11, 3, k.status === "reached" ? C2.green : C2.orange);
+      p3.text(x + 9, y + 36, safe(k.value), { size: 17, bold: true, color: C2.navy });
       if (k.unit)
-        p2.text(x + 12 + textWidth(safe(k.value), 17, true), y + 36, safe(k.unit), {
+        p3.text(x + 12 + textWidth(safe(k.value), 17, true), y + 36, safe(k.unit), {
           size: 8,
           color: C2.navy
         });
-      w.linesOf(k.sub, cw - 16, 6.5).slice(0, 2).forEach((l, j) => p2.text(x + 9, y + 47 + j * 8, l, { size: 6.5, color: C2.muted }));
+      w.linesOf(k.sub, cw - 16, 6.5).slice(0, 2).forEach((l, j) => p3.text(x + 9, y + 47 + j * 8, l, { size: 6.5, color: C2.muted }));
     });
     w.y += Math.ceil(r2.kpis.length / 4) * (ch + gap) + 2;
-    const p = w.page;
-    p.circle(M3 + 3, w.y + 4, 3, C2.green);
-    p.text(M3 + 10, w.y + 6.5, "eigenes Ziel erreicht", { size: 7, color: C2.muted });
-    p.circle(M3 + 95, w.y + 4, 3, C2.orange);
-    p.text(M3 + 102, w.y + 6.5, "eigenes Ziel nicht erreicht \xB7 ohne Punkt: kein Ziel hinterlegt", {
+    const p2 = w.page;
+    p2.circle(M3 + 3, w.y + 4, 3, C2.green);
+    p2.text(M3 + 10, w.y + 6.5, "eigenes Ziel erreicht", { size: 7, color: C2.muted });
+    p2.circle(M3 + 95, w.y + 4, 3, C2.orange);
+    p2.text(M3 + 102, w.y + 6.5, "eigenes Ziel nicht erreicht \xB7 ohne Punkt: kein Ziel hinterlegt", {
       size: 7,
       color: C2.muted
     });
@@ -52373,29 +52373,29 @@ function weeklyReportDoc(r2, opts) {
       for (let j = i; j < Math.min(i + 2, levers.length); j++) {
         const h = levers[j];
         const x = M3 + (j - i) * (lw + 12);
-        const p = w.page;
-        p.rect(x, w.y, lw, lh, { stroke: C2.line, width: 0.6, radius: 6, fill: C2.white });
-        p.circle(x + 24, w.y + lh / 2, 13, C2.navy);
-        p.text(x + 24, w.y + lh / 2 + 4.5, String(j + 1), {
+        const p2 = w.page;
+        p2.rect(x, w.y, lw, lh, { stroke: C2.line, width: 0.6, radius: 6, fill: C2.white });
+        p2.circle(x + 24, w.y + lh / 2, 13, C2.navy);
+        p2.text(x + 24, w.y + lh / 2 + 4.5, String(j + 1), {
           size: 12,
           bold: true,
           color: C2.white,
           align: "center"
         });
-        p.text(x + 46, w.y + 18, safe(h.title), { size: 10, bold: true, color: C2.navy });
+        p2.text(x + 46, w.y + 18, safe(h.title), { size: 10, bold: true, color: C2.navy });
         const tx = x + 52 + textWidth(safe(h.title), 10, true);
         const high = h.priority === "HOCH";
-        p.rect(tx, w.y + 9, textWidth(h.priority, 6.5, true) + 10, 11, {
+        p2.rect(tx, w.y + 9, textWidth(h.priority, 6.5, true) + 10, 11, {
           fill: high ? hex("#FDECEA") : C2.orangeSoft,
           radius: 3
         });
-        p.text(tx + 5, w.y + 17, h.priority, {
+        p2.text(tx + 5, w.y + 17, h.priority, {
           size: 6.5,
           bold: true,
           color: high ? C2.red : C2.orangeText
         });
         w.linesOf(h.measure, lw - 64, 8.3).forEach(
-          (l, k) => p.text(x + 46, w.y + 32 + k * 11, l, { size: 8.3, color: C2.ink })
+          (l, k) => p2.text(x + 46, w.y + 32 + k * 11, l, { size: 8.3, color: C2.ink })
         );
       }
       w.y += lh + 10;
@@ -52453,12 +52453,12 @@ function weeklyReportDoc(r2, opts) {
     const y0 = w.y;
     const h1 = w.chartCard("Makros je Tag (kcal)", macroChart(r2.nutrition.macros), "", M3, hw, true);
     const x = M3 + hw + 12;
-    const p = w.page;
+    const p2 = w.page;
     const rows3 = r2.nutrition.body;
     const th = 30 + 20 + rows3.length * 18 + (rows3.length ? 6 : 20);
     const h = Math.max(h1, th);
-    p.rect(x, y0, hw, h, { stroke: C2.line, width: 0.6, radius: 6, fill: C2.white });
-    p.text(x + 12, y0 + 19, "K\xF6rper (Wochenmittel)", { size: 10, bold: true, color: C2.navy });
+    p2.rect(x, y0, hw, h, { stroke: C2.line, width: 0.6, radius: 6, fill: C2.white });
+    p2.text(x + 12, y0 + 19, "K\xF6rper (Wochenmittel)", { size: 10, bold: true, color: C2.navy });
     if (rows3.length) {
       w.y = y0 + 28;
       w.table(
@@ -52471,7 +52471,7 @@ function weeklyReportDoc(r2, opts) {
         }
       );
     } else
-      p.text(x + 12, y0 + 40, "Keine K\xF6rpermesswerte in den beiden Wochen.", {
+      p2.text(x + 12, y0 + 40, "Keine K\xF6rpermesswerte in den beiden Wochen.", {
         size: 8,
         color: C2.muted
       });
@@ -52619,16 +52619,16 @@ function weeklyReportDoc(r2, opts) {
     w.ensure(74);
     r2.highlights.forEach((h, i) => {
       const x = M3 + i * (hw + 10);
-      const p = w.page;
-      p.rect(x, w.y, hw, 66, { stroke: C2.line, width: 0.6, radius: 6, fill: C2.white });
-      p.text(x + 10, w.y + 15, safe(h.label.toUpperCase()), {
+      const p2 = w.page;
+      p2.rect(x, w.y, hw, 66, { stroke: C2.line, width: 0.6, radius: 6, fill: C2.white });
+      p2.text(x + 10, w.y + 15, safe(h.label.toUpperCase()), {
         size: 6.3,
         bold: true,
         color: C2.muted
       });
       const title = w.linesOf(h.title, hw - 20, 12, true)[0] ?? "";
-      p.text(x + 10, w.y + 33, title, { size: 12, bold: true, color: C2.navy });
-      w.linesOf(h.text, hw - 20, 7).slice(0, 2).forEach((t, k) => p.text(x + 10, w.y + 46 + k * 9, t, { size: 7, color: C2.muted }));
+      p2.text(x + 10, w.y + 33, title, { size: 12, bold: true, color: C2.navy });
+      w.linesOf(h.text, hw - 20, 7).slice(0, 2).forEach((t, k) => p2.text(x + 10, w.y + 46 + k * 9, t, { size: 7, color: C2.muted }));
     });
     w.y += 80;
   }
@@ -53516,8 +53516,8 @@ function decodeBarcode(luma, width, height, lines2 = 15) {
 }
 function lumaOf(rgba, width, height) {
   const out = new Uint8Array(width * height);
-  for (let i = 0, p = 0; i < out.length; i += 1, p += 4) {
-    out[i] = rgba[p] * 77 + rgba[p + 1] * 150 + rgba[p + 2] * 29 >> 8;
+  for (let i = 0, p2 = 0; i < out.length; i += 1, p2 += 4) {
+    out[i] = rgba[p2] * 77 + rgba[p2 + 1] * 150 + rgba[p2 + 2] * 29 >> 8;
   }
   return out;
 }
@@ -53895,8 +53895,8 @@ function balance(input, inside) {
   });
   return {
     n: pairs.length,
-    diff: mean7(pairs.map((p) => p.intake - p.total)),
-    total: mean7(pairs.map((p) => p.total))
+    diff: mean7(pairs.map((p2) => p2.intake - p2.total)),
+    total: mean7(pairs.map((p2) => p2.total))
   };
 }
 function energyAdvice(input, inside) {
@@ -54630,7 +54630,7 @@ var AUTO_SHARES = [0.25, 0.5, 0.75];
 function exerciseSeries(log, exerciseId, kind) {
   const own = log.filter((s) => s.exerciseId === exerciseId);
   if (kind === "exercise_e1rm") {
-    return e1rmBySession(own).map((p) => ({ date: p.date, value: p.value })).sort((a2, b) => a2.date.localeCompare(b.date));
+    return e1rmBySession(own).map((p2) => ({ date: p2.date, value: p2.value })).sort((a2, b) => a2.date.localeCompare(b.date));
   }
   const best = /* @__PURE__ */ new Map();
   for (const s of own) {
@@ -54673,8 +54673,8 @@ function median(xs) {
   return s.length % 2 ? s[m2] : (s[m2 - 1] + s[m2]) / 2;
 }
 function goalProgress2(goal, series2, today, decimals = 1) {
-  const before = series2.filter((p) => p.date <= goal.startDate);
-  const after = series2.filter((p) => p.date >= goal.startDate);
+  const before = series2.filter((p2) => p2.date <= goal.startDate);
+  const after = series2.filter((p2) => p2.date >= goal.startDate);
   let start = goal.startValue;
   let startSource = start !== null ? "saved" : null;
   if (start === null) {
@@ -54689,16 +54689,16 @@ function goalProgress2(goal, series2, today, decimals = 1) {
   const reached = (v, m2) => direction === "up" ? v >= m2 : v <= m2;
   const better2 = (a2, b) => direction === "up" ? a2 > b : a2 < b;
   let best = null;
-  for (const p of after) if (!best || better2(p.value, best.value)) best = p;
+  for (const p2 of after) if (!best || better2(p2.value, best.value)) best = p2;
   const current2 = after[after.length - 1] ?? before[before.length - 1] ?? null;
   const milestones = start === null ? [{ value: target, share: 1, reachedOn: null, isTarget: true }] : milestoneValues(start, target, goal.milestones, decimals).map((value3, i, all) => ({
     value: value3,
     share: target === start ? 1 : (value3 - start) / (target - start),
-    reachedOn: after.find((p) => reached(p.value, value3))?.date ?? null,
+    reachedOn: after.find((p2) => reached(p2.value, value3))?.date ?? null,
     isTarget: i === all.length - 1
   }));
   const reachedOn = milestones[milestones.length - 1]?.reachedOn ?? null;
-  const recent = (after.length ? after : before).slice(-STALE_LEVEL_POINTS).map((p) => p.value);
+  const recent = (after.length ? after : before).slice(-STALE_LEVEL_POINTS).map((p2) => p2.value);
   const level2 = recent.length ? median(recent) : null;
   const startStale = startSource === "saved" && start !== null && start !== 0 && level2 !== null && !reachedOn && (direction === "up" ? level2 < start * (1 - STALE_START_SHARE) : level2 > start * (1 + STALE_START_SHARE));
   let share2 = null;
@@ -58495,7 +58495,7 @@ function sourceText(s) {
 var SUGGEST_WEEKS = 12;
 var LEVEL_SESSIONS = 3;
 function recentE1RM(log) {
-  const pts = e1rmBySession(log).sort((a2, b) => a2.date.localeCompare(b.date)).slice(-LEVEL_SESSIONS).map((p) => p.value).sort((a2, b) => a2 - b);
+  const pts = e1rmBySession(log).sort((a2, b) => a2.date.localeCompare(b.date)).slice(-LEVEL_SESSIONS).map((p2) => p2.value).sort((a2, b) => a2 - b);
   if (!pts.length) return null;
   const m2 = Math.floor(pts.length / 2);
   const v = pts.length % 2 ? pts[m2] : (pts[m2 - 1] + pts[m2]) / 2;
@@ -58581,11 +58581,11 @@ function goalSuggestions(i) {
   return out;
 }
 var COMPOUND_PATTERNS = new Set(
-  TRAINING_CATALOG.patterns.filter((p) => p.joints === "mehrgelenkig").map((p) => p.pattern)
+  TRAINING_CATALOG.patterns.filter((p2) => p2.joints === "mehrgelenkig").map((p2) => p2.pattern)
 );
 function isCompound(e) {
-  const p = gripPatternOf(e.machineId ?? null, e.exerciseName);
-  return p !== null && COMPOUND_PATTERNS.has(p);
+  const p2 = gripPatternOf(e.machineId ?? null, e.exerciseName);
+  return p2 !== null && COMPOUND_PATTERNS.has(p2);
 }
 function leadExercise(log, today) {
   const since = shiftDays(today, -84);
@@ -59080,7 +59080,7 @@ function stepAmount(current2, delta) {
   const next = Math.round((base + delta) * 10) / 10;
   return Math.min(MAX_AMOUNT, Math.max(1, next));
 }
-var portionLabel = (p) => p === 0.5 ? "\xBD" : String(p).replace(".", ",");
+var portionLabel = (p2) => p2 === 0.5 ? "\xBD" : String(p2).replace(".", ",");
 var UNITS2 = {
   g: 1,
   gr: 1,
@@ -59509,6 +59509,7 @@ __export(mealBuilder_exports, {
   quickFromValues: () => quickFromValues,
   quickIsEmpty: () => quickIsEmpty,
   recipeFromPlate: () => recipeFromPlate,
+  usualContents: () => usualContents,
   usualMeals: () => usualMeals
 });
 var QUICK_FIELDS = [
@@ -59636,6 +59637,25 @@ function usualMeals(history, key, today, limit = 3) {
   );
   for (const r2 of repeatChoices(history, today, key)) {
     push({ key: r2.kind, label: r2.label, note: "", items: r2.items });
+  }
+  return out;
+}
+function usualContents(items, foodOf) {
+  const out = { rows: [], kcal: 0, protein: 0, carbs: 0, fat: 0 };
+  for (const { foodId, amount } of items) {
+    const f2 = foodOf(foodId);
+    if (!f2) continue;
+    const share2 = amount / 100;
+    out.rows.push({
+      foodId,
+      name: f2.name,
+      amount: formatAmount(amount, f2.unit),
+      kcal: f2.kcal * share2
+    });
+    out.kcal += f2.kcal * share2;
+    out.protein += f2.protein * share2;
+    out.carbs += f2.carbs * share2;
+    out.fat += f2.fat * share2;
   }
   return out;
 }
@@ -60149,7 +60169,7 @@ function tokens(text4) {
 }
 function matchesAt(words4, i, keyword) {
   const parts2 = keyword.split(" ");
-  if (parts2.length > 1) return parts2.every((p, k) => words4[i + k] === p);
+  if (parts2.length > 1) return parts2.every((p2, k) => words4[i + k] === p2);
   const w = words4[i];
   if (keyword.length < 4) return w === keyword || new RegExp(`^${keyword}\\d+$`).test(w);
   return w === keyword || w.startsWith(keyword);
@@ -60471,7 +60491,7 @@ var P72 = [5, 10, 25, 50, 75, 90, 95];
 var rows = (ageMin, ageMax, values) => ({
   ageMin,
   ageMax,
-  points: P72.map((p, i) => [p, values[i] ?? NaN])
+  points: P72.map((p2, i) => [p2, values[i] ?? NaN])
 });
 var VO2MAX_NORMS = {
   key: "vo2max",
@@ -60530,7 +60550,7 @@ var hrv = (ageMin, ageMax, p2, median10, p98) => {
     ageMax,
     points: [
       [2, p2],
-      ...P72.map((p, i) => [p, values[i] ?? NaN]),
+      ...P72.map((p3, i) => [p3, values[i] ?? NaN]),
       [98, p98]
     ]
   };
@@ -60644,7 +60664,7 @@ function assess(table2, sex, age, value3) {
   if (!band2) return null;
   const { percentile, clamped } = percentileOf(band2.points, value3);
   const betterThan = table2.higherIsBetter ? percentile : 100 - percentile;
-  const median10 = band2.points.find(([p]) => p === 50)?.[1] ?? NaN;
+  const median10 = band2.points.find(([p2]) => p2 === 50)?.[1] ?? NaN;
   return { percentile, betterThan, level: levelOfRank(betterThan), band: band2, median: median10, clamped };
 }
 function rankText(result, sex) {
@@ -63334,7 +63354,7 @@ function pickChoices(machines) {
     manufacturers: sort(makers),
     muscles: sort(muscles),
     builds: BUILDS.filter((b) => builds.has(b)),
-    patterns: PATTERNS.filter((p) => patterns.has(p))
+    patterns: PATTERNS.filter((p2) => patterns.has(p2))
   };
 }
 function hasFilter(f2) {
@@ -63422,22 +63442,22 @@ function variants(m2) {
   const pats = /* @__PURE__ */ new Set();
   const combo = COMBO_MACHINES.find((c) => c.machines.has(m2.id));
   if (combo) {
-    for (const [, p] of combo.rules) pats.add(p);
+    for (const [, p2] of combo.rules) pats.add(p2);
     pats.add(combo.fallback);
   } else {
-    const p = gripPatternOf(m2.id, null, names) ?? names.map((n3) => gripPatternOf(null, n3)).find(Boolean);
-    if (p) pats.add(p);
+    const p2 = gripPatternOf(m2.id, null, names) ?? names.map((n3) => gripPatternOf(null, n3)).find(Boolean);
+    if (p2) pats.add(p2);
   }
   const out = [];
-  for (const p of pats) {
-    const pr = GRIP_PROFILES[p];
-    if (pr.standard) out.push({ pattern: p, grip: null, source: "pattern", profile: pr.standard });
+  for (const p2 of pats) {
+    const pr = GRIP_PROFILES[p2];
+    if (pr.standard) out.push({ pattern: p2, grip: null, source: "pattern", profile: pr.standard });
     for (const w of ["narrow", "wide"])
       for (const pos of ["supinated", "neutral", "pronated"]) {
         const prof2 = pr[w]?.[pos];
         if (!prof2) continue;
         out.push({
-          pattern: p,
+          pattern: p2,
           grip: `${w === "narrow" ? "eng" : "weit"}, ${POS[pos]}`,
           source: "pattern",
           profile: prof2
@@ -63449,9 +63469,9 @@ function variants(m2) {
   const prof = Object.entries(factors).filter(([, v]) => (v ?? 0) > 0).map(([k, v]) => ({ muscle: k, percent: (v ?? 0) * 100 }));
   return prof.length ? [{ pattern: null, grip: null, source: "text", profile: prof }] : [];
 }
-function shareOf(p, mu) {
-  const tot = p.reduce((a2, e2) => a2 + e2.percent, 0);
-  const e = p.find((x) => x.muscle === mu);
+function shareOf(p2, mu) {
+  const tot = p2.reduce((a2, e2) => a2 + e2.percent, 0);
+  const e = p2.find((x) => x.muscle === mu);
   return e && tot > 0 ? e.percent / tot : 0;
 }
 var EPS = 1e-9;
@@ -63726,11 +63746,11 @@ var Layout2 = class {
   newPage(first = false) {
     this.page = this.doc.addPage();
     if (first) {
-      const p = this.page;
-      p.rect(0, 0, A4_W, 92, { fill: NAVY2 });
-      p.rect(0, 92, A4_W, 3, { fill: ORANGE });
-      p.text(M4, 40, "MASCHINENLISTE", { size: 9, bold: true, color: ORANGE });
-      p.text(M4, 62, this.fit(this.input.gymName, A4_W - 2 * M4, 20, true), {
+      const p2 = this.page;
+      p2.rect(0, 0, A4_W, 92, { fill: NAVY2 });
+      p2.rect(0, 92, A4_W, 3, { fill: ORANGE });
+      p2.text(M4, 40, "MASCHINENLISTE", { size: 9, bold: true, color: ORANGE });
+      p2.text(M4, 62, this.fit(this.input.gymName, A4_W - 2 * M4, 20, true), {
         size: 20,
         bold: true,
         color: [1, 1, 1]
@@ -63741,7 +63761,7 @@ var Layout2 = class {
         `${count2} ${count2 === 1 ? "Maschine" : "Maschinen"}`,
         `erstellt ${this.input.createdAt}`
       ].filter(Boolean).join(" \xB7 ");
-      p.text(M4, 80, this.fit(sub, A4_W - 2 * M4, 9), { size: 9, color: [0.85, 0.88, 0.93] });
+      p2.text(M4, 80, this.fit(sub, A4_W - 2 * M4, 9), { size: 9, color: [0.85, 0.88, 0.93] });
       this.y = 118;
     } else {
       this.page.text(M4, 30, this.fit(gymPdfTitle(this.input.gymName), A4_W - 2 * M4, 9, true), {
@@ -63784,17 +63804,17 @@ var Layout2 = class {
     const textH = lines2.reduce((h2, l) => h2 + lineHeight(l), 0);
     const h = Math.max(f2.image ? IMG : 0, textH) + 14;
     this.ensure(h);
-    const p = this.page;
+    const p2 = this.page;
     const top = this.y;
-    if (f2.image) p.rect(M4, top, IMG, IMG, { fill: SOFT2, stroke: LINE3, radius: 6 });
+    if (f2.image) p2.rect(M4, top, IMG, IMG, { fill: SOFT2, stroke: LINE3, radius: 6 });
     if (!f2.image) {
     } else if (e.image && e.image.width > 0 && e.image.height > 0) {
       const scale3 = Math.min((IMG - 6) / e.image.width, (IMG - 6) / e.image.height);
       const w = e.image.width * scale3;
       const ih = e.image.height * scale3;
-      p.image(this.imageName(e.image), M4 + (IMG - w) / 2, top + (IMG - ih) / 2, w, ih);
+      p2.image(this.imageName(e.image), M4 + (IMG - w) / 2, top + (IMG - ih) / 2, w, ih);
     } else {
-      p.text(M4 + IMG / 2, top + IMG / 2 + 3, "kein Bild", {
+      p2.text(M4 + IMG / 2, top + IMG / 2 + 3, "kein Bild", {
         size: 8,
         color: MUTED2,
         align: "center"
@@ -63803,26 +63823,26 @@ var Layout2 = class {
     let y = top;
     for (const l of lines2) {
       y += lineHeight(l);
-      p.text(textX, y - l.size * 0.3, l.text, {
+      p2.text(textX, y - l.size * 0.3, l.text, {
         size: l.size,
         bold: l.bold,
         color: l.color ?? INK2
       });
     }
     this.y = top + h;
-    p.line(M4, this.y - 7, A4_W - M4, this.y - 7, LINE3);
+    p2.line(M4, this.y - 7, A4_W - M4, this.y - 7, LINE3);
   }
   footers() {
     const n3 = this.doc.pages.length;
     this.doc.pages.forEach(
-      (p, i) => p.text(A4_W - M4, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
+      (p2, i) => p2.text(A4_W - M4, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
         size: 8,
         color: MUTED2,
         align: "right"
       })
     );
     this.doc.pages.forEach(
-      (p) => p.text(M4, A4_H - 24, "Jumy\u014D Stark Prinzip \xB7 nur deine eigenen Eintr\xE4ge", {
+      (p2) => p2.text(M4, A4_H - 24, "Jumy\u014D Stark Prinzip \xB7 nur deine eigenen Eintr\xE4ge", {
         size: 8,
         color: MUTED2
       })
@@ -63872,25 +63892,25 @@ function splitPoseLabel(label) {
 }
 function poseTiles(all) {
   const sorted = chronological(all);
-  return POSES.map((p) => {
-    const list4 = sorted.filter((c) => c.pose === p.pose);
-    const { number, short: short3 } = splitPoseLabel(p.label);
+  return POSES.map((p2) => {
+    const list4 = sorted.filter((c) => c.pose === p2.pose);
+    const { number, short: short3 } = splitPoseLabel(p2.label);
     return {
-      pose: p.pose,
-      label: p.label,
+      pose: p2.pose,
+      label: p2.label,
       short: short3,
       number,
-      extra: p.extra,
+      extra: p2.extra,
       last: list4[list4.length - 1] ?? null,
       count: list4.length
     };
   });
 }
 function sessionPoses(withExtra = false) {
-  return POSES.filter((p) => withExtra || !p.extra).map((p) => p.pose);
+  return POSES.filter((p2) => withExtra || !p2.extra).map((p2) => p2.pose);
 }
 function nextSessionPose(poses, done) {
-  return poses.find((p) => !done.includes(p)) ?? null;
+  return poses.find((p2) => !done.includes(p2)) ?? null;
 }
 function daysSince(date, today) {
   const a2 = Date.parse(`${date}T00:00:00Z`);
@@ -63906,14 +63926,14 @@ function agoText(date, today) {
 function valueNear(points2, metricId, date, maxDays = 3) {
   let best = null;
   let bestGap = Infinity;
-  for (const p of points2) {
-    if (p.metricId !== metricId) continue;
-    const signed = daysSince(p.date, date);
+  for (const p2 of points2) {
+    if (p2.metricId !== metricId) continue;
+    const signed = daysSince(p2.date, date);
     const gap = Math.abs(signed);
     if (gap > maxDays) continue;
     const better2 = gap < bestGap || gap === bestGap && best !== null && daysSince(best.date, date) < signed;
     if (better2) {
-      best = p;
+      best = p2;
       bestGap = gap;
     }
   }
@@ -63949,8 +63969,6 @@ __export(posing_exports, {
   learnedKey: () => learnedKey,
   parseLearned: () => parseLearned,
   poseById: () => poseById,
-  poseFigure: () => poseFigure,
-  poseFigureSvg: () => poseFigureSvg,
   posesOf: () => posesOf,
   serializeLearned: () => serializeLearned,
   toggleLearned: () => toggleLearned,
@@ -63958,83 +63976,13 @@ __export(posing_exports, {
 });
 var ARM_DOWN = { upper: 10, fore: 6 };
 var LEG_STAND = { upper: 6, fore: 3 };
-var rad = (deg) => deg * Math.PI / 180;
-var r13 = (v) => Math.round(v * 10) / 10;
-function tip(x, y, len, deg, side) {
-  return [r13(x + side * Math.sin(rad(deg)) * len), r13(y + Math.cos(rad(deg)) * len)];
-}
-function poseFigure(pose, sex) {
-  const f2 = pose.figure;
-  const female = sex === "f";
-  const side = pose.view === "side";
-  const lats = f2.lats ?? 0;
-  const sh = (side ? 20 : female ? 27 : 32) + lats * 7;
-  const waist = side ? 14 : female ? 15 : 17;
-  const hip = side ? 16 : female ? 24 : 20;
-  const cx = 100;
-  const shY = 74;
-  const waistY = 140;
-  const hipY = 168;
-  const out = [];
-  const belly = f2.vacuum ? 4 : 0;
-  out.push({
-    kind: "path",
-    part: "torso",
-    d: `M ${cx - sh} ${shY} Q ${cx} ${shY - 10} ${cx + sh} ${shY} L ${cx + waist - belly} ${waistY} Q ${cx + hip} ${hipY - 12} ${cx + hip} ${hipY} L ${cx - hip} ${hipY} Q ${cx - hip} ${hipY - 12} ${cx - waist + belly} ${waistY} Z`
-  });
-  if (pose.view === "front") {
-    out.push({
-      kind: "path",
-      part: "detail",
-      d: `M ${cx - sh * 0.55} ${shY + 22} Q ${cx} ${shY + 32} ${cx + sh * 0.55} ${shY + 22} M ${cx} ${shY + 36} L ${cx} ${waistY + 10}`
-    });
-  } else if (pose.view === "back") {
-    out.push({ kind: "path", part: "detail", d: `M ${cx} ${shY + 4} L ${cx} ${hipY - 6}` });
-  }
-  out.push({ kind: "circle", cx, cy: 42, r: 17, part: "head" });
-  if (female) out.push({ kind: "circle", cx: cx + (side ? -16 : 0), cy: 24, r: 8, part: "hair" });
-  out.push({ kind: "limb", x1: cx, y1: 56, x2: cx, y2: shY - 2, width: 12 });
-  const arm = (spec, s) => {
-    const x0 = cx + s * (sh - 4);
-    const y0 = shY + 4;
-    const [ex, ey] = tip(x0, y0, 44, spec.upper, s);
-    const [hx, hy] = tip(ex, ey, 40, spec.fore, s);
-    out.push({ kind: "limb", x1: x0, y1: y0, x2: ex, y2: ey, width: female ? 13 : 16 });
-    out.push({ kind: "limb", x1: ex, y1: ey, x2: hx, y2: hy, width: female ? 11 : 13 });
-    out.push({ kind: "circle", cx: hx, cy: hy, r: 6, part: "joint" });
-  };
-  arm(f2.armL, -1);
-  arm(f2.armR, 1);
-  const leg = (spec, s) => {
-    const x0 = cx + s * (hip - 9);
-    const y0 = hipY - 4;
-    const [kx, ky] = tip(x0, y0, 60, spec.upper, s);
-    const [fx, fy] = tip(kx, ky, 58, spec.fore, s);
-    out.push({ kind: "limb", x1: x0, y1: y0, x2: kx, y2: ky, width: female ? 19 : 20 });
-    out.push({ kind: "limb", x1: kx, y1: ky, x2: fx, y2: fy, width: 15 });
-  };
-  leg(f2.legL, -1);
-  leg(f2.legR, 1);
-  return out;
-}
-var esc4 = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-function poseFigureSvg(pose, sex, title = pose.name) {
-  const body = poseFigure(pose, sex).map((s) => {
-    if (s.kind === "circle")
-      return `<circle class="pose-fig__${s.part}" cx="${s.cx}" cy="${s.cy}" r="${s.r}"/>`;
-    if (s.kind === "limb")
-      return `<line class="pose-fig__limb" x1="${s.x1}" y1="${s.y1}" x2="${s.x2}" y2="${s.y2}" stroke-width="${s.width}"/>`;
-    return `<path class="pose-fig__${s.part}" d="${s.d}"/>`;
-  }).join("");
-  return `<svg class="pose-fig" viewBox="0 0 200 300" role="img" aria-label="${esc4(title)}"><title>${esc4(title)}</title>${body}</svg>`;
-}
 function focusLevels(pose) {
   const out = {};
   for (const m2 of pose.support) out[m2] = 3;
   for (const m2 of pose.focus) out[m2] = 5;
   return out;
 }
-var UP_BICEPS = { upper: 95, fore: 190 };
+var UP_BICEPS = { upper: 101, fore: 193 };
 var HAND_ON_WAIST = { upper: 38, fore: -55 };
 var HAND_ON_HIP = { upper: 30, fore: -40 };
 var BEHIND_HEAD = { upper: 150, fore: 255 };
@@ -64656,7 +64604,7 @@ var POSING_CLASSES = [
 ];
 var POSING_SOURCE = "Grundlage: Regeln der IFBB Pro League / NPC und der IFBB (Ausgabe 2026). Verb\xE4nde und Wettk\xE4mpfe weichen im Detail ab \u2013 ma\xDFgeblich ist die Ausschreibung deines Wettkampfs.";
 function poseById(id6) {
-  return POSING_POSES.find((p) => p.id === id6) ?? null;
+  return POSING_POSES.find((p2) => p2.id === id6) ?? null;
 }
 function classById(id6) {
   return POSING_CLASSES.find((c) => c.id === id6) ?? null;
@@ -64665,7 +64613,7 @@ function classesOf(sex) {
   return POSING_CLASSES.filter((c) => c.sex === sex);
 }
 function posesOf(cls) {
-  return cls.poses.map(poseById).filter((p) => p !== null);
+  return cls.poses.map(poseById).filter((p2) => p2 !== null);
 }
 function variantOf(pose, cls) {
   return pose.variants?.[cls.id] ?? null;
@@ -64680,8 +64628,8 @@ function parseLearned(raw) {
     return new Set(
       data.filter(
         (x) => typeof x === "string" && (() => {
-          const [c, p] = x.split("/");
-          return !!c && !!p && classById(c) !== null && poseById(p) !== null;
+          const [c, p2] = x.split("/");
+          return !!c && !!p2 && classById(c) !== null && poseById(p2) !== null;
         })()
       )
     );
@@ -64699,10 +64647,857 @@ function toggleLearned(learned, classId, poseId) {
 }
 function classProgress(cls, learned) {
   const total = cls.poses.length;
-  const done = cls.poses.filter((p) => learned.has(learnedKey(cls.id, p))).length;
+  const done = cls.poses.filter((p2) => learned.has(learnedKey(cls.id, p2))).length;
   return { done, total, percent: total ? Math.floor(done / total * 100) : 0 };
 }
 var HOLD_SECONDS = [10, 20, 30, 45, 60];
+
+// src/domain/poseBody.ts
+var poseBody_exports = {};
+__export(poseBody_exports, {
+  BODY_VIEW: () => BODY_VIEW,
+  BODY_VIEW_PINS: () => BODY_VIEW_PINS,
+  PIN_SPOTS: () => PIN_SPOTS,
+  bodyClass: () => bodyClass,
+  poseBody: () => poseBody,
+  poseBodySvg: () => poseBodySvg
+});
+var PIN_SPOTS = {
+  front_relaxed: ["foot", "thigh", "lat", "abs", "head"],
+  side_relaxed: ["head", "thigh", "chest", "arm", "abs"],
+  back_relaxed: ["foot", "calf", "lat", "glute", "head"],
+  front_double_biceps: ["thigh", "elbow", "arm", "lat", "chest"],
+  front_lat_spread: ["thigh", "hand", "elbow", "chest", "abs"],
+  side_chest: ["calf", "hand", "chest", "arm", "abs"],
+  back_double_biceps: ["calf", "elbow", "back", "lat", "head"],
+  back_lat_spread: ["calf", "hand", "lat", "shoulder", "glute"],
+  side_triceps: ["thigh", "hand", "arm", "chest", "abs"],
+  abs_thighs: ["thigh", "elbow", "abs", "lat", "chest"],
+  most_muscular: ["thigh", "hand", "chest", "abs"],
+  classic_favorite: ["chest", "elbow", "abs", "thigh"],
+  mp_front: ["hand", "lat", "thigh", "abs", "head"],
+  mp_side: ["chest", "thigh", "shoulder", "abs"],
+  mp_back: ["hand", "lat", "calf", "head"],
+  figure_front: ["foot", "lat", "shoulder", "thigh", "head"],
+  figure_back: ["foot", "lat", "glute", "head"],
+  side_quarter_f: ["chest", "thigh", "hand", "glute", "head"],
+  bikini_front: ["hand", "thigh", "hip", "abs", "head"],
+  bikini_back: ["foot", "glute", "lat", "arm"],
+  wellness_front: ["hand", "thigh", "hip", "shoulder"],
+  wellness_back: ["foot", "glute", "arm", "calf"]
+};
+var f1 = (v) => String(Math.round(v * 10) / 10);
+var p = (x, y) => `${f1(x)} ${f1(y)}`;
+function capsule(a2, ra, b, rb) {
+  const dx = b[0] - a2[0];
+  const dy = b[1] - a2[1];
+  const d = Math.max(1, Math.hypot(dx, dy));
+  const t = Math.atan2(dy, dx);
+  const k = Math.acos(Math.max(-1, Math.min(1, (ra - rb) / d)));
+  const at2 = (c, r2, w) => p(c[0] + r2 * Math.cos(w), c[1] + r2 * Math.sin(w));
+  return `M${at2(a2, ra, t + k)}L${at2(b, rb, t + k)}A${f1(rb)} ${f1(rb)} 0 0 0 ${at2(b, rb, t - k)}L${at2(a2, ra, t - k)}A${f1(ra)} ${f1(ra)} 0 ${ra > rb ? 1 : 0} 0 ${at2(a2, ra, t + k)}Z`;
+}
+function belly(a2, b, at2, off, len, wide2) {
+  const dx = b[0] - a2[0];
+  const dy = b[1] - a2[1];
+  const d = Math.max(1, Math.hypot(dx, dy));
+  const ux = dx / d;
+  const uy = dy / d;
+  const cx = a2[0] + dx * at2 - uy * off;
+  const cy = a2[1] + dy * at2 + ux * off;
+  const h = len / 2;
+  const q = (l, w) => p(cx + ux * l - uy * w, cy + uy * l + ux * w);
+  return `M${q(-h, 0)}C${q(-h * 0.55, wide2)} ${q(h * 0.45, wide2)} ${q(h, 0)}C${q(h * 0.45, -wide2)} ${q(-h * 0.55, -wide2)} ${q(-h, 0)}Z`;
+}
+var oval = (x, y, rx, ry) => `M${p(x - rx, y)}A${f1(rx)} ${f1(ry)} 0 1 1 ${p(x + rx, y)}A${f1(rx)} ${f1(ry)} 0 1 1 ${p(x - rx, y)}Z`;
+var rad = (deg) => deg * Math.PI / 180;
+var tip = (o, len, deg, s) => [
+  o[0] + s * Math.sin(rad(deg)) * len,
+  o[1] + Math.cos(rad(deg)) * len
+];
+function buildOf(pose, sex) {
+  if (sex === "m") {
+    return pose.id.startsWith("mp_") ? { sh: 36, waist: 18, hip: 21, arm: 0.95, leg: 0.95 } : { sh: 38, waist: 18, hip: 22, arm: 1.1, leg: 1.12 };
+  }
+  if (pose.id.startsWith("bikini")) return { sh: 27, waist: 14, hip: 25, arm: 0.7, leg: 0.95 };
+  if (pose.id.startsWith("wellness")) return { sh: 27, waist: 14, hip: 28, arm: 0.72, leg: 1.15 };
+  return { sh: 31, waist: 15, hip: 24, arm: 0.84, leg: 1 };
+}
+var SIDE_ARMS = {
+  side_relaxed: {
+    near: [
+      [93, 116],
+      [103, 153]
+    ],
+    far: [
+      [122, 114],
+      [127, 150]
+    ]
+  },
+  mp_side: {
+    near: [
+      [91, 116],
+      [98, 154]
+    ],
+    far: [
+      [121, 114],
+      [125, 151]
+    ]
+  },
+  side_chest: {
+    near: [
+      [88, 116],
+      [127, 121]
+    ],
+    far: [
+      [134, 104],
+      [130, 124]
+    ]
+  },
+  side_triceps: {
+    near: [
+      [84, 116],
+      [74, 154]
+    ],
+    far: [
+      [70, 124],
+      [73, 152]
+    ],
+    farBehind: true
+  },
+  side_quarter_f: {
+    near: [
+      [92, 114],
+      [106, 149]
+    ],
+    far: [
+      [131, 110],
+      [116, 142]
+    ]
+  }
+};
+function joints(pose, b) {
+  const f2 = pose.figure;
+  if (pose.view === "side") {
+    const s = SIDE_ARMS[pose.id] ?? SIDE_ARMS.side_relaxed;
+    return {
+      head: [103, 29],
+      shL: [97, 77],
+      shR: [109, 78],
+      elL: s.near[0],
+      haL: s.near[1],
+      elR: s.far[0],
+      haR: s.far[1],
+      hiL: [94, 168],
+      hiR: [106, 168],
+      knL: [91, 222],
+      knR: [117, 219],
+      anL: [87, 277],
+      anR: [107, 273]
+    };
+  }
+  const y = 76;
+  const x = b.sh + (f2.lats ?? 0) * 2 - 6;
+  const arm = (spec, s) => {
+    const o = [100 + s * x, y];
+    const e = tip(o, 43, spec.upper, s);
+    return [o, e, tip(e, 40, spec.fore, s)];
+  };
+  const leg = (spec, s) => {
+    const o = [100 + s * (b.hip - 10), 168];
+    const forward = spec.fore < -8;
+    const k = tip(o, 54, forward ? 3 : spec.upper, s);
+    return [o, k, tip(k, forward ? 60 : 55, forward ? 1 : spec.fore, s)];
+  };
+  const [shL, elL, haL] = arm(f2.armL, -1);
+  const [shR, elR, haR] = arm(f2.armR, 1);
+  const [hiL, knL, anL] = leg(f2.legL, -1);
+  const [hiR, knR, anR] = leg(f2.legR, 1);
+  return { head: [100, 29], shL, elL, haL, shR, elR, haR, hiL, knL, anL, hiR, knR, anR };
+}
+var both = (draw) => [
+  draw((v) => 100 - v),
+  draw((v) => 100 + v)
+];
+function torso(f2, b) {
+  const lat = f2.lats ?? 0;
+  const s = b.sh;
+  const w = b.waist - (f2.vacuum ? 3 : 0);
+  const h = b.hip;
+  const l = s - 5 + lat * 5;
+  const side = (x) => ({
+    neck: p(x(7.5), 44),
+    trap: `${p(x(8), 56)} ${p(x(s * 0.45), 60)} ${p(x(s - 4), 65)}`,
+    lat: `${p(x(s + 1), 72)} ${p(x(l + 2), 92)} ${p(x(l - 3), 106)}`,
+    waist: `${p(x(l - 8), 122)} ${p(x(w), 128)} ${p(x(w), 141)}`,
+    hip: `${p(x(w + 1), 152)} ${p(x(h), 154)} ${p(x(h + 1), 170)}`
+  });
+  const R = side((v) => 100 + v);
+  const L2 = (v) => 100 - v;
+  return `M${R.neck}C${R.trap}C${R.lat}C${R.waist}C${R.hip}L${p(L2(h + 1), 170)}C${p(L2(h), 154)} ${p(L2(w + 1), 152)} ${p(L2(w), 141)}C${p(L2(w), 128)} ${p(L2(l - 8), 122)} ${p(L2(l - 3), 106)}C${p(L2(l + 2), 92)} ${p(L2(s + 1), 72)} ${p(L2(s - 4), 65)}C${p(L2(s * 0.45), 60)} ${p(L2(8), 56)} ${p(L2(7.5), 44)}Z`;
+}
+var SIDE_TORSO = "M94 44L93 55C84 61 78 72 78 88C78 104 85 116 87 130C88 142 80 150 80 164C80 172 84 176 90 178L112 178C116 172 117 160 115 146C114 132 122 116 125 102C127 86 122 68 110 58L109 44Z";
+function poseBody(pose, sex) {
+  const b = buildOf(pose, sex);
+  const j = joints(pose, b);
+  const f2 = pose.figure;
+  const front = pose.view === "front";
+  const side = pose.view === "side";
+  const out = [];
+  const skin = (d, behind = false) => out.push({ d, part: behind ? "back" : "skin" });
+  const edged = (draw) => {
+    const from = out.length;
+    draw();
+    const parts2 = out.slice(from).filter((_, i) => i !== 4);
+    out.splice(from, 0, ...parts2.map((x) => ({ d: x.d, part: "edge" })));
+  };
+  const focus = new Set(pose.focus);
+  const support = new Set(pose.support);
+  const muscle = (id6, ...ds) => {
+    for (const d of ds) {
+      out.push({
+        d,
+        part: "muscle",
+        muscle: id6,
+        level: focus.has(id6) ? 2 : support.has(id6) ? 1 : 0
+      });
+    }
+  };
+  const line = (d) => out.push({ d, part: "line" });
+  const armSkin = (sh, el, ha, behind = false) => {
+    const k = b.arm;
+    const up = el[1] < sh[1] + 6;
+    skin(capsule(el, 7.4 * k + 0.8, ha, 4.4 * k + 0.6), behind);
+    skin(belly(el, ha, 0.3, 0, 30, 9.6 * k), behind);
+    skin(capsule(sh, 10.5 * k + 1, el, 7.2 * k + 0.8), behind);
+    skin(belly(sh, el, 0.55, 0, 40, (up ? 15 : 13) * k), behind);
+    skin(oval(sh[0], sh[1], 11 * k + 1.5, 12 * k + 1.5), behind);
+    skin(oval(ha[0], ha[1], 5.6, 6.2), behind);
+  };
+  const armMuscles = (sh, el, ha, out1) => {
+    const k = b.arm;
+    const up = el[1] < sh[1] + 6;
+    if (side) {
+      muscle("triceps_long", belly(sh, el, 0.5, 5 * k, 32, 5.5 * k));
+      muscle("triceps_lateral", belly(sh, el, 0.52, 0.5 * k, 28, 4.6 * k));
+      muscle("biceps", belly(sh, el, 0.56, -6 * k, 28, 5.6 * k));
+      muscle("forearm_flexors", belly(el, ha, 0.32, 0, 26, 6.4 * k));
+      muscle("side_delts", oval(sh[0], sh[1] + 1, 7 * k, 11 * k));
+      muscle("front_delts", oval(sh[0] + 8 * k, sh[1] + 1, 4.2 * k, 9.5 * k));
+      return;
+    }
+    if (up) {
+      const top = out1;
+      muscle("biceps", belly(sh, el, 0.56, top * 6 * k, 32, 7.4 * k));
+      muscle("brachialis", belly(sh, el, 0.76, top * 0.5 * k, 17, 3.6 * k));
+      muscle("triceps_long", belly(sh, el, 0.48, -top * 6.5 * k, 33, 6 * k));
+    } else if (front) {
+      muscle("biceps", belly(sh, el, 0.58, -out1 * 2.5 * k, 30, 6.6 * k));
+      muscle("brachialis", belly(sh, el, 0.74, out1 * 5.5 * k, 18, 3.4 * k));
+    } else {
+      muscle("triceps_long", belly(sh, el, 0.5, -out1 * 4 * k, 31, 5.2 * k));
+      muscle("triceps_lateral", belly(sh, el, 0.5, out1 * 4.5 * k, 29, 5 * k));
+    }
+    muscle(front ? "forearm_flexors" : "forearm_extensors", belly(el, ha, 0.32, 0, 27, 6.4 * k));
+    const s = sh[0] < 100 ? -1 : 1;
+    muscle("side_delts", oval(sh[0] + s * 5 * k, sh[1], 5.6 * k, 10.5 * k));
+    muscle(
+      front ? "front_delts" : "rear_delts",
+      oval(sh[0] - s * 4 * k, sh[1] + 1, 5 * k, 9.5 * k)
+    );
+  };
+  const legSkin = (hi, kn, an, s, behind = false) => {
+    const k = b.leg;
+    skin(capsule(kn, 8 * k, an, 4.8), behind);
+    skin(belly(kn, an, 0.34, side ? 3 : s * -1, 42, 11.5 * k), behind);
+    skin(capsule(hi, 13.5 * k, kn, 8.2 * k), behind);
+    skin(belly(hi, kn, 0.45, 0, 60, 17 * k), behind);
+    if (side)
+      skin(
+        `M${p(an[0] - 6, an[1] + 7)}Q${p(an[0] - 5, an[1] - 4)} ${p(an[0] + 5, an[1] - 2)}L${p(an[0] + 17, an[1] + 6)}Q${p(an[0] + 18, an[1] + 10)} ${p(an[0] + 13, an[1] + 10)}L${p(an[0] - 4, an[1] + 10)}Z`,
+        behind
+      );
+    else skin(oval(an[0] + s * 3, an[1] + 7, 7.5, 5), behind);
+  };
+  const legMuscles = (hi, kn, an, s) => {
+    const k = b.leg;
+    if (side) {
+      muscle("vastus_lateralis", belly(hi, kn, 0.52, -2 * k, 46, 7 * k));
+      muscle("rectus_femoris", belly(hi, kn, 0.45, -10 * k, 44, 4.4 * k));
+      muscle("hamstrings_lateral", belly(hi, kn, 0.55, 9 * k, 42, 5 * k));
+      muscle("gastrocnemius", belly(kn, an, 0.34, 6 * k, 34, 5.6 * k));
+      muscle("tibialis", belly(kn, an, 0.38, -5 * k, 36, 3 * k));
+      return;
+    }
+    const o = -s;
+    if (front) {
+      muscle("vastus_lateralis", belly(hi, kn, 0.52, o * 9.5 * k, 46, 5.4 * k));
+      muscle("rectus_femoris", belly(hi, kn, 0.45, o * 1.5 * k, 48, 5.6 * k));
+      muscle("vastus_medialis", belly(hi, kn, 0.76, -o * 6.5 * k, 24, 5.6 * k));
+      muscle("adductors", belly(hi, kn, 0.28, -o * 9 * k, 30, 4.4 * k));
+      muscle("gastrocnemius", belly(kn, an, 0.32, -o * 7 * k, 32, 3.8 * k));
+      muscle("tibialis", belly(kn, an, 0.36, o * 3 * k, 38, 4 * k));
+    } else {
+      muscle("hamstrings_lateral", belly(hi, kn, 0.58, o * 6 * k, 42, 5.6 * k));
+      muscle("hamstrings_medial", belly(hi, kn, 0.58, -o * 5.5 * k, 42, 5.2 * k));
+      muscle(
+        "gastrocnemius",
+        belly(kn, an, 0.3, o * 5 * k, 32, 5 * k),
+        belly(kn, an, 0.32, -o * 5 * k, 35, 5 * k)
+      );
+    }
+  };
+  const behindHead = !side && j.elL[1] < 60 && f2.armL.fore > 200;
+  const hair = () => {
+    if (sex !== "f") return;
+    if (side)
+      out.push({
+        d: "M103 11C90 9 84 18 86 30C84 42 80 52 82 62C88 58 92 48 93 38C95 28 100 22 112 20C114 14 109 11 103 11Z",
+        part: "hair"
+      });
+    else if (front)
+      out.push({
+        d: "M100 11C85 11 84 26 86 38C87 46 84 52 82 58C89 58 92 52 91 42C90 32 94 24 100 23C106 24 110 32 109 42C108 52 111 58 118 58C116 52 113 46 114 38C116 26 115 11 100 11Z",
+        part: "hair"
+      });
+    else
+      out.push({
+        d: "M100 11C85 11 85 28 88 40C89 54 90 72 100 86C110 72 111 54 112 40C115 28 115 11 100 11Z",
+        part: "hair"
+      });
+  };
+  if (side) {
+    const far = SIDE_ARMS[pose.id] ?? SIDE_ARMS.side_relaxed;
+    armSkin(j.shR, j.elR, j.haR, true);
+    legSkin(j.hiL, j.knL, j.anL, -1, true);
+    legMuscles(j.hiL, j.knL, j.anL, -1);
+    skin(SIDE_TORSO);
+    skin(oval(j.head[0], j.head[1], 11.5, 14.5));
+    skin("M112 25L117 32L113 34Z");
+    muscle("chest_upper", "M108 72C116 72 122 78 123 87C117 88 111 86 107 82Z");
+    muscle(
+      "chest_lower",
+      "M106 85C112 89 119 91 125 90C126 100 120 106 112 105C107 101 105 93 106 85Z"
+    );
+    muscle("lats", "M81 92C88 94 94 101 95 112C93 122 90 127 88 129C86 116 80 106 81 92Z");
+    muscle("serratus", belly([104, 106], [96, 122], 0.5, 0, 18, 3.4));
+    muscle(
+      "obliques",
+      "M97 122C104 120 109 124 109 134C109 144 106 150 99 151C93 146 91 132 97 122Z"
+    );
+    muscle("abs_upper", "M112 110C117 109 119 111 118 116L114 130L109 129Z");
+    muscle("abs_lower", "M109 132L114 133C115 142 115 148 114 154L108 153Z");
+    muscle("glutes", "M84 151C93 150 98 157 97 166C95 174 88 176 83 171C80 165 80 156 84 151Z");
+    legSkin(j.hiR, j.knR, j.anR, 1);
+    legMuscles(j.hiR, j.knR, j.anR, 1);
+    hair();
+    if (far.farBehind) skin(oval(j.haR[0], j.haR[1], 6, 6.5), true);
+    wear(out, pose, sex, b, j);
+    edged(() => armSkin(j.shL, j.elL, j.haL));
+    armMuscles(j.shL, j.elL, j.haL, 1);
+    if (pose.id === "side_chest") skin(oval(129, 121, 6.5, 6));
+  } else {
+    if (behindHead) {
+      for (const [el, ha] of [
+        [j.elL, j.haL],
+        [j.elR, j.haR]
+      ])
+        skin(capsule(el, 7.6 * b.arm, ha, 5), true);
+    }
+    legSkin(j.hiL, j.knL, j.anL, -1);
+    legMuscles(j.hiL, j.knL, j.anL, -1);
+    legSkin(j.hiR, j.knR, j.anR, 1);
+    legMuscles(j.hiR, j.knR, j.anR, 1);
+    skin(torso(f2, b));
+    skin(oval(100, 29, 11.5, 14.8));
+    const s = b.sh;
+    const w = b.waist - (f2.vacuum ? 3 : 0);
+    const l = s - 5 + (f2.lats ?? 0) * 5;
+    muscle(
+      "traps_upper",
+      ...both(
+        (x) => `M${p(x(8), 51)}C${p(x(9), 58)} ${p(x(s * 0.45), 61)} ${p(x(s * 0.62), 63)}L${p(x(5), 66)}Z`
+      )
+    );
+    if (front) {
+      muscle(
+        "chest_upper",
+        ...both(
+          (x) => `M${p(x(1.5), 72)}C${p(x(10), 68)} ${p(x(s * 0.55), 68)} ${p(x(s - 11), 73)}L${p(x(s - 11), 80)}C${p(x(s * 0.45), 79)} ${p(x(8), 80)} ${p(x(1.5), 82)}Z`
+        )
+      );
+      muscle(
+        "chest_lower",
+        ...both(
+          (x) => `M${p(x(1.5), 83.5)}C${p(x(8), 81.5)} ${p(x(s * 0.45), 80.5)} ${p(x(s - 11), 81.5)}C${p(x(s - 10), 93)} ${p(x(s * 0.4), 99)} ${p(x(1.5), 94)}Z`
+        )
+      );
+      muscle(
+        "lats",
+        ...both(
+          (x) => `M${p(x(s - 8), 88)}C${p(x(l), 94)} ${p(x(l - 2), 106)} ${p(x(w + 5), 122)}C${p(x(w + 3), 112)} ${p(x(s - 13), 104)} ${p(x(s - 8), 88)}Z`
+        )
+      );
+      muscle(
+        "serratus",
+        ...both(
+          (x) => [98, 105, 112].map(
+            (y, i) => `M${p(x(s - 13 - i * 2.5), y)}L${p(x(s - 19 - i * 1.5), y + 3)}L${p(x(s - 14 - i * 2.5), y + 5.5)}Z`
+          ).join("")
+        )
+      );
+      muscle(
+        "obliques",
+        ...both(
+          (x) => `M${p(x(11.5), 116)}L${p(x(w + 2), 122)}C${p(x(w - 1), 132)} ${p(x(w - 1), 142)} ${p(x(w), 150)}L${p(x(10.5), 152)}Z`
+        )
+      );
+      const abs = (y, h) => both(
+        (x) => `M${p(x(1.2), y)}L${p(x(9), y + 0.6)}Q${p(x(10.5), y + h / 2)} ${p(x(9), y + h)}L${p(x(1.2), y + h)}Z`
+      );
+      muscle("abs_upper", ...abs(101, 9.5), ...abs(112, 10), ...abs(123.5, 10.5));
+      muscle(
+        "abs_lower",
+        ...both(
+          (x) => `M${p(x(1.2), 136)}L${p(x(9), 136.5)}C${p(x(9), 148)} ${p(x(6), 156)} ${p(x(1.2), 161)}Z`
+        )
+      );
+      muscle(
+        "glute_medius",
+        ...both(
+          (x) => `M${p(x(w + 1), 150)}C${p(x(b.hip), 153)} ${p(x(b.hip + 1), 160)} ${p(x(b.hip), 168)}C${p(x(b.hip - 5), 164)} ${p(x(w), 158)} ${p(x(w + 1), 150)}Z`
+        )
+      );
+      if (f2.vacuum) line(`M${p(100 - w, 124)}Q${p(100, 108)} ${p(100 + w, 124)}`);
+      line(`M${p(92, 66)}L${p(98.5, 69)}M${p(108, 66)}L${p(101.5, 69)}`);
+    } else {
+      muscle(
+        "traps_middle",
+        ...both(
+          (x) => `M${p(x(1), 66)}L${p(x(s * 0.6), 66)}C${p(x(14), 74)} ${p(x(9), 82)} ${p(x(1), 88)}Z`
+        )
+      );
+      muscle(
+        "traps_lower",
+        ...both(
+          (x) => `M${p(x(1), 90)}C${p(x(7), 86)} ${p(x(10), 82)} ${p(x(12), 80)}C${p(x(9), 96)} ${p(x(5), 106)} ${p(x(1), 114)}Z`
+        )
+      );
+      muscle(
+        "infraspinatus",
+        ...both(
+          (x) => `M${p(x(14), 78)}C${p(x(20), 71)} ${p(x(s - 12), 71)} ${p(x(s - 10), 75)}C${p(x(s - 12), 86)} ${p(x(18), 89)} ${p(x(13), 88)}Z`
+        )
+      );
+      muscle(
+        "teres",
+        ...both(
+          (x) => `M${p(x(16), 90)}C${p(x(22), 88)} ${p(x(s - 9), 82)} ${p(x(s - 7), 79)}C${p(x(s - 5), 88)} ${p(x(s - 12), 94)} ${p(x(19), 95)}Z`
+        )
+      );
+      muscle(
+        "lats",
+        ...both(
+          (x) => `M${p(x(12), 92)}C${p(x(18), 98)} ${p(x(l - 6), 96)} ${p(x(l - 2), 92)}C${p(x(l), 106)} ${p(x(w + 4), 120)} ${p(x(w), 130)}C${p(x(11), 134)} ${p(x(5), 128)} ${p(x(4), 120)}C${p(x(7), 110)} ${p(x(10), 102)} ${p(x(12), 92)}Z`
+        )
+      );
+      muscle("lower_back", ...both((x) => belly([x(5.5), 124], [x(6), 152], 0.5, 0, 30, 4)));
+      muscle(
+        "obliques",
+        ...both(
+          (x) => `M${p(x(w), 132)}C${p(x(w), 142)} ${p(x(w), 146)} ${p(x(w + 2), 150)}L${p(x(11), 150)}L${p(x(11), 136)}Z`
+        )
+      );
+      muscle(
+        "glute_medius",
+        ...both(
+          (x) => `M${p(x(9), 151)}C${p(x(w + 1), 149)} ${p(x(b.hip), 153)} ${p(x(b.hip), 162)}C${p(x(15), 158)} ${p(x(11), 156)} ${p(x(9), 151)}Z`
+        )
+      );
+      muscle(
+        "glutes",
+        ...both(
+          (x) => `M${p(x(1.2), 157)}C${p(x(8), 154)} ${p(x(b.hip + 1), 158)} ${p(x(b.hip + 1), 170)}C${p(x(b.hip), 183)} ${p(x(8), 187)} ${p(x(1.2), 179)}Z`
+        )
+      );
+      line(`M100 60V152`);
+    }
+    wear(out, pose, sex, b, j);
+    for (const [sh, el, ha, o] of [
+      [j.shL, j.elL, j.haL, 1],
+      [j.shR, j.elR, j.haR, -1]
+    ]) {
+      if (behindHead) {
+        skin(capsule(sh, 11 * b.arm, el, 7.6 * b.arm));
+        skin(belly(sh, el, 0.5, 0, 40, 13 * b.arm));
+        armMuscles(sh, el, el, o);
+        out.pop();
+      } else {
+        edged(() => armSkin(sh, el, ha));
+        armMuscles(sh, el, ha, o);
+      }
+    }
+    if (behindHead) skin(oval(100, 29, 11.5, 14.8));
+    hair();
+  }
+  return { shapes: out, pins: pinsOf(pose, j, b) };
+}
+function wear(out, pose, sex, b, j) {
+  const add = (d) => out.push({ d, part: "wear" });
+  const h = b.hip + 1.5;
+  const L2 = 100 - h;
+  const R = 100 + h;
+  if (pose.id.startsWith("mp_")) {
+    if (pose.view === "side")
+      return add(
+        "M83 152L116 151C120 166 123 182 125 202L103 206L99 192L95 206L76 203C76 184 78 166 83 152Z"
+      );
+    const out1 = (hi, kn, s) => hi[0] + (kn[0] - hi[0]) * 0.7 + s * 17;
+    const xl = Math.min(out1(j.hiL, j.knL, -1), L2 - 2);
+    const xr = Math.max(out1(j.hiR, j.knR, 1), R + 2);
+    return add(
+      `M${p(L2 + 3, 150)}Q${p(100, 155)} ${p(R - 3, 150)}L${p(xr, 204)}L${p(103, 207)}L${p(100, 184)}L${p(97, 207)}L${p(xl, 204)}Z`
+    );
+  }
+  if (pose.view === "side") {
+    add("M81 158C92 161 106 161 116 157L116 166C108 170 103 176 101 182C96 176 88 172 80 170Z");
+    if (sex === "f")
+      add(
+        "M104 90C112 94 120 94 126 91C127 99 121 105 113 104C108 102 104 97 104 90ZM82 96L104 92L104 96L82 100Z"
+      );
+    return;
+  }
+  if (pose.view === "front") {
+    add(
+      `M${p(L2 + 1, 158)}Q${p(100, 168)} ${p(R - 1, 158)}L${p(R - 1, 163)}C${p(110, 170)} ${p(104, 176)} ${p(102, 184)}H98C${p(96, 176)} ${p(90, 170)} ${p(L2 + 1, 163)}Z`
+    );
+    if (sex === "f")
+      for (const s of [-1, 1])
+        add(
+          `M${p(100 + s * 2, 90)}C${p(100 + s * 5, 80)} ${p(100 + s * 16, 80)} ${p(100 + s * 20, 90)}C${p(100 + s * 18, 99)} ${p(100 + s * 7, 99)} ${p(100 + s * 2, 90)}Z`
+        );
+  } else {
+    add(
+      `M${p(L2, 157)}Q${p(100, 165)} ${p(R, 157)}L${p(R, 162)}C${p(114, 168)} ${p(106, 174)} ${p(102, 184)}H98C${p(94, 174)} ${p(86, 168)} ${p(L2, 162)}Z`
+    );
+    if (sex === "f")
+      add(
+        `M${p(100 - b.sh + 6, 96)}Q100 101 ${p(100 + b.sh - 6, 96)}V100Q100 105 ${p(100 - b.sh + 6, 100)}Z`
+      );
+  }
+}
+var PIN_GAP = 25;
+function pinsOf(pose, j, b) {
+  const spots = PIN_SPOTS[pose.id] ?? [];
+  const side = pose.view === "side";
+  const mid = (a2, c, t = 0.5) => [a2[0] + (c[0] - a2[0]) * t, a2[1] + (c[1] - a2[1]) * t];
+  const handLeft = Math.abs(j.haL[0] - 100) <= Math.abs(j.haR[0] - 100);
+  const at2 = side ? {
+    head: [110, 25],
+    shoulder: [94, 74],
+    chest: [120, 92],
+    lat: [85, 104],
+    abs: [114, 130],
+    back: [82, 92],
+    arm: mid(j.shL, j.elL, 0.6),
+    elbow: j.elL,
+    hand: j.haL,
+    hip: [96, 158],
+    glute: [83, 163],
+    thigh: mid(j.hiR, j.knR, 0.55),
+    calf: mid(j.knL, j.anL, 0.3),
+    foot: [j.anR[0] + 8, j.anR[1] + 6]
+  } : {
+    head: [107, 26],
+    shoulder: [j.shR[0], j.shR[1] - 5],
+    chest: [112, 88],
+    lat: [100 + b.sh - 5, 100],
+    abs: [105, 124],
+    back: [112, 84],
+    arm: mid(j.shR, j.elR, 0.6),
+    elbow: handLeft ? j.elR : j.elL,
+    hand: handLeft ? j.haL : j.haR,
+    hip: [100 - b.hip, 160],
+    glute: [90, 170],
+    thigh: mid(j.hiL, j.knL, 0.5),
+    calf: mid(j.knL, j.anL, 0.32),
+    foot: [j.anR[0] + 3, j.anR[1] + 6]
+  };
+  const list4 = spots.map((s, step2) => ({ step: step2, spot: s, t: at2[s] }));
+  const place = (group, x) => {
+    const sorted = [...group].sort((a2, c) => a2.t[1] - c.t[1]);
+    const ys = sorted.map((g2) => Math.min(285, Math.max(15, g2.t[1])));
+    for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + PIN_GAP);
+    const over = (ys[ys.length - 1] ?? 0) - 285;
+    if (over > 0) for (let i = 0; i < ys.length; i++) ys[i] -= over;
+    return sorted.map((g2, i) => ({
+      step: g2.step,
+      x,
+      y: Math.round(ys[i]),
+      tx: Math.round(g2.t[0]),
+      ty: Math.round(g2.t[1])
+    }));
+  };
+  const left = list4.filter((g2) => g2.t[0] < 100);
+  const right = list4.filter((g2) => g2.t[0] >= 100);
+  return [...place(left, -14), ...place(right, 214)].sort((a2, c) => a2.step - c.step);
+}
+var esc4 = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+var BODY_VIEW = "14 6 172 290";
+var BODY_VIEW_PINS = "-28 4 256 292";
+var bodyClass = (s) => `pose-body__${s.part}${s.level === 2 ? " is-focus" : s.level === 1 ? " is-support" : ""}`;
+function poseBodySvg(pose, sex, {
+  title = pose.name,
+  pins = false,
+  ticked
+} = {}) {
+  const b = poseBody(pose, sex);
+  const shapes = b.shapes.map((s) => `<path class="${bodyClass(s)}" d="${s.d}"/>`).join("");
+  const marks = pins ? b.pins.map(
+    (n3) => `<g class="pose-body__pin${ticked?.has(n3.step) ? " is-done" : ""}"><line x1="${n3.x}" y1="${n3.y}" x2="${n3.tx}" y2="${n3.ty}"/><circle class="pose-body__dot" cx="${n3.tx}" cy="${n3.ty}" r="2.2"/><circle class="pose-body__no" cx="${n3.x}" cy="${n3.y}" r="10.5"/><text x="${n3.x}" y="${n3.y + 4}">${ticked?.has(n3.step) ? "\u2713" : n3.step + 1}</text></g>`
+  ).join("") : "";
+  return `<svg class="pose-body" viewBox="${pins ? BODY_VIEW_PINS : BODY_VIEW}" role="img" aria-label="${esc4(title)}">${shapes}${marks}</svg>`;
+}
+
+// src/domain/posingRun.ts
+var posingRun_exports = {};
+__export(posingRun_exports, {
+  BEST_DAYS: () => BEST_DAYS,
+  CHANGE_SECONDS: () => CHANGE_SECONDS,
+  DEFAULT_GOAL_DAYS: () => DEFAULT_GOAL_DAYS,
+  EMPTY_LOG: () => EMPTY_LOG,
+  HOLD_GOAL: () => HOLD_GOAL,
+  KEEP_SESSIONS: () => KEEP_SESSIONS,
+  MIN_HOLD: () => MIN_HOLD,
+  POSE_STATE_LABEL: () => POSE_STATE_LABEL,
+  POSING_KEY_PC: () => POSING_KEY_PC,
+  POSING_KEY_PHONE: () => POSING_KEY_PHONE,
+  READY_SECONDS: () => READY_SECONDS,
+  RUN_ROUNDS: () => RUN_ROUNDS,
+  adoptLearned: () => adoptLearned,
+  buildRun: () => buildRun,
+  cueAt: () => cueAt,
+  learnedOf: () => learnedOf,
+  mergePosingLogs: () => mergePosingLogs,
+  mondayOf: () => mondayOf,
+  parsePosingLog: () => parsePosingLog,
+  poseStats: () => poseStats,
+  posingWeek: () => posingWeek,
+  runSeconds: () => runSeconds,
+  runTime: () => runTime,
+  runView: () => runView,
+  serializePosingLog: () => serializePosingLog,
+  shortStep: () => shortStep,
+  skipTo: () => skipTo,
+  withGoal: () => withGoal,
+  withLearned: () => withLearned,
+  withSession: () => withSession
+});
+var POSING_KEY_PC = "ui.posing";
+var POSING_KEY_PHONE = "ui.posing_phone";
+var READY_SECONDS = 5;
+var CHANGE_SECONDS = 5;
+var RUN_ROUNDS = [1, 2, 3, 5];
+function mixed(list4, random) {
+  const out = [...list4];
+  for (let i = out.length - 1; i > 0; i--) {
+    const k = Math.min(i, Math.floor(random() * (i + 1)));
+    [out[i], out[k]] = [out[k], out[i]];
+  }
+  return out;
+}
+function buildRun({ poses, hold, rounds, shuffle }) {
+  const out = [];
+  let from = 0;
+  const add = (kind, poseId, round20, seconds2) => {
+    out.push({ kind, poseId, round: round20, seconds: seconds2, from });
+    from += seconds2;
+  };
+  for (let r2 = 1; r2 <= rounds; r2++) {
+    for (const p2 of shuffle ? mixed(poses, shuffle) : poses) {
+      add(out.length ? "change" : "ready", p2.id, r2, out.length ? CHANGE_SECONDS : READY_SECONDS);
+      add("hold", p2.id, r2, hold);
+    }
+  }
+  return out;
+}
+var runSeconds = (run) => {
+  const last = run[run.length - 1];
+  return last ? last.from + last.seconds : 0;
+};
+function runView(run, elapsed) {
+  if (!run.length) return null;
+  const end = runSeconds(run);
+  const t = Math.max(0, elapsed);
+  const at2 = run.findIndex((p2) => t < p2.from + p2.seconds);
+  const index = at2 < 0 ? run.length - 1 : at2;
+  const phase = run[index];
+  return {
+    index,
+    phase,
+    left: at2 < 0 ? 0 : Math.ceil(phase.from + phase.seconds - t),
+    total: Math.max(0, Math.ceil(end - t)),
+    done: at2 < 0
+  };
+}
+function skipTo(run, elapsed, dir) {
+  const v = runView(run, elapsed);
+  if (!v) return 0;
+  if (dir > 0) return v.phase.from + v.phase.seconds;
+  const start = v.phase.kind === "hold" ? v.index - 1 : v.index;
+  const own = run[start]?.from ?? 0;
+  return elapsed - own > 3 ? own : run[start - 2]?.from ?? 0;
+}
+var MIN_HOLD = 3;
+function runTime(seconds2) {
+  const s = Math.max(0, Math.round(seconds2));
+  return s < 60 ? `${s} s` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} min`;
+}
+var EMPTY_LOG = { sessions: [], learned: {}, goal: null };
+var DEFAULT_GOAL_DAYS = 3;
+var KEEP_SESSIONS = 400;
+var isObj2 = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+var DAY3 = /^\d{4}-\d{2}-\d{2}$/;
+var validKey = (k) => {
+  const [c, p2] = k.split("/");
+  return !!c && !!p2 && classById(c) !== null && poseById(p2) !== null;
+};
+var validGoal2 = (n3) => typeof n3 === "number" && Number.isInteger(n3) && n3 >= 1 && n3 <= 7;
+function parsePosingLog(raw) {
+  const out = { sessions: [], learned: {}, goal: null };
+  let o = null;
+  try {
+    o = raw ? JSON.parse(raw) : null;
+  } catch {
+    return out;
+  }
+  if (!isObj2(o)) return out;
+  for (const s of Array.isArray(o.s) ? o.s : []) {
+    if (!isObj2(s) || typeof s.id !== "string" || typeof s.d !== "string" || !DAY3.test(s.d))
+      continue;
+    const holds = (Array.isArray(s.h) ? s.h : []).flatMap(
+      (h) => Array.isArray(h) && typeof h[0] === "string" && typeof h[1] === "number" && h[1] > 0 ? [{ poseId: h[0], seconds: h[1] }] : []
+    );
+    if (!holds.length) continue;
+    out.sessions.push({
+      id: s.id,
+      date: s.d,
+      time: typeof s.t === "string" ? s.t : "",
+      classId: typeof s.c === "string" ? s.c : "",
+      holds
+    });
+  }
+  if (isObj2(o.l)) {
+    for (const [k, v] of Object.entries(o.l)) {
+      if (validKey(k) && isObj2(v) && typeof v.at === "string")
+        out.learned[k] = { on: v.on === true, at: v.at };
+    }
+  }
+  if (isObj2(o.g) && validGoal2(o.g.n) && typeof o.g.at === "string")
+    out.goal = { days: o.g.n, at: o.g.at };
+  return out;
+}
+function serializePosingLog(log) {
+  return JSON.stringify({
+    v: 1,
+    s: log.sessions.slice(-KEEP_SESSIONS).map((s) => ({
+      id: s.id,
+      d: s.date,
+      t: s.time,
+      c: s.classId,
+      h: s.holds.map((h) => [h.poseId, h.seconds])
+    })),
+    l: log.learned,
+    ...log.goal ? { g: { n: log.goal.days, at: log.goal.at } } : {}
+  });
+}
+function mergePosingLogs(...logs) {
+  const sessions2 = /* @__PURE__ */ new Map();
+  const learned = {};
+  let goal = null;
+  for (const l of logs) {
+    for (const s of l.sessions) sessions2.set(s.id, s);
+    for (const [k, v] of Object.entries(l.learned)) {
+      const old = learned[k];
+      if (!old || v.at > old.at) learned[k] = v;
+    }
+    if (l.goal && (!goal || l.goal.at > goal.at)) goal = l.goal;
+  }
+  return {
+    sessions: [...sessions2.values()].sort(
+      (a2, b) => `${a2.date} ${a2.time}`.localeCompare(`${b.date} ${b.time}`)
+    ),
+    learned,
+    goal
+  };
+}
+var learnedOf = (log) => new Set(Object.entries(log.learned).flatMap(([k, v]) => v.on ? [k] : []));
+var withLearned = (log, key, on2, at2) => ({
+  ...log,
+  learned: { ...log.learned, [key]: { on: on2, at: at2 } }
+});
+var withSession = (log, s) => ({
+  ...log,
+  sessions: [...log.sessions.filter((x) => x.id !== s.id), s].slice(-KEEP_SESSIONS)
+});
+var withGoal = (log, days3, at2) => ({
+  ...log,
+  goal: { days: Math.min(7, Math.max(1, Math.round(days3))), at: at2 }
+});
+function adoptLearned(log, raw) {
+  const add = [...parseLearned(raw)].filter((k) => !log.learned[k]);
+  if (!add.length) return null;
+  return add.reduce((l, k) => withLearned(l, k, true, "2026-12-04T00:00:00.000Z"), log);
+}
+function mondayOf(date) {
+  const day2 = (/* @__PURE__ */ new Date(`${date}T12:00:00Z`)).getUTCDay();
+  return shiftDays(date, -((day2 + 6) % 7));
+}
+function posingWeek(log, today) {
+  const from = mondayOf(today);
+  const list4 = log.sessions.filter((s) => s.date >= from && s.date <= today);
+  return {
+    days: new Set(list4.map((s) => s.date)).size,
+    goalDays: log.goal?.days ?? DEFAULT_GOAL_DAYS,
+    sessions: list4.length,
+    seconds: list4.reduce((n3, s) => n3 + s.holds.reduce((m2, h) => m2 + h.seconds, 0), 0)
+  };
+}
+var BEST_DAYS = 28;
+var HOLD_GOAL = 30;
+var POSE_STATE_LABEL = {
+  neu: "neu",
+  uebung: "in \xDCbung",
+  sitzt: "sitzt"
+};
+function poseStats(log, cls, poses, today) {
+  const from = shiftDays(today, -(BEST_DAYS - 1));
+  const learned = learnedOf(log);
+  const recent = log.sessions.filter((s) => s.date >= from && s.date <= today);
+  return poses.map((pose) => {
+    const holds = recent.flatMap((s) => s.holds.filter((h) => h.poseId === pose.id));
+    const ever = log.sessions.some((s) => s.holds.some((h) => h.poseId === pose.id));
+    return {
+      pose,
+      state: learned.has(`${cls.id}/${pose.id}`) ? "sitzt" : ever ? "uebung" : "neu",
+      best: holds.reduce((m2, h) => Math.max(m2, h.seconds), 0),
+      seconds: holds.reduce((n3, h) => n3 + h.seconds, 0)
+    };
+  });
+}
+var shortStep = (step2) => {
+  const parts2 = step2.replace(/^\S+: /, "").split(/[;:–(.]|, (?=damit|dabei|aber)|, um /)[0].trim().split(", ");
+  let out = parts2[0];
+  for (const part of parts2.slice(1)) {
+    if (`${out}, ${part}`.length > 46) break;
+    out += `, ${part}`;
+  }
+  return out;
+};
+function cueAt(pose, held, every2 = 6) {
+  const i = Math.floor(Math.max(0, held) / every2) % Math.max(1, pose.steps.length);
+  return shortStep(pose.steps[i] ?? "");
+}
 
 // src/domain/stageGuide.ts
 var stageGuide_exports = {};
@@ -65059,10 +65854,10 @@ function weeksUntil(showIso, todayIso2) {
   return Math.max(1, Math.floor(days3 / 7));
 }
 function practicePhase(weeksOut) {
-  if (weeksOut <= 0) return PRACTICE_PHASES.find((p) => p.id === "day");
+  if (weeksOut <= 0) return PRACTICE_PHASES.find((p2) => p2.id === "day");
   if (weeksOut > 12) return PRACTICE_PHASES[0];
-  if (weeksOut <= 1) return PRACTICE_PHASES.find((p) => p.id === "w2");
-  return PRACTICE_PHASES.find((p) => weeksOut <= p.weeks[0] && weeksOut >= p.weeks[1]);
+  if (weeksOut <= 1) return PRACTICE_PHASES.find((p2) => p2.id === "w2");
+  return PRACTICE_PHASES.find((p2) => weeksOut <= p2.weeks[0] && weeksOut >= p2.weeks[1]);
 }
 function holdVerdict(phase, ownSeconds) {
   if (ownSeconds === null || !Number.isFinite(ownSeconds) || ownSeconds <= 0) {
@@ -65975,11 +66770,11 @@ function nightOf(ts) {
   return s < 12 * 3600 ? d : addDays6(d, 1);
 }
 function minuteOfDay2(t) {
-  const p = t.trim().split(":");
-  if (p.length < 2 || !/^\d+$/.test(p[0]) || !/^\d+$/.test(p[1])) return null;
-  const h = Number(p[0]);
-  const m2 = Number(p[1]);
-  if (p.length > 2 && !(/^\d+$/.test(p[2]) && Number(p[2]) <= 59)) return null;
+  const p2 = t.trim().split(":");
+  if (p2.length < 2 || !/^\d+$/.test(p2[0]) || !/^\d+$/.test(p2[1])) return null;
+  const h = Number(p2[0]);
+  const m2 = Number(p2[1]);
+  if (p2.length > 2 && !(/^\d+$/.test(p2[2]) && Number(p2[2]) <= 59)) return null;
   return h < 24 && m2 < 60 ? h * 60 + m2 : null;
 }
 function exportKind(name) {
@@ -65998,7 +66793,7 @@ function exportKind(name) {
     ["fitness-test-results", "fitness_test"],
     ["calendar-items", "calendar"]
   ];
-  return kinds.find(([p]) => base.startsWith(p))?.[1] ?? null;
+  return kinds.find(([p2]) => base.startsWith(p2))?.[1] ?? null;
 }
 function exportKindOrder(kind) {
   const order = {
@@ -66138,7 +66933,7 @@ function sleepResult(v, out) {
       obj(obj(obj(night.sleepResultBackup).backupSleepCycles).cycles)
     ).sleepCycleModels;
     const cycles2 = Array.isArray(cyc) && cyc.length <= 30 ? cyc.length : null;
-    const p = obj(e.phaseDurations);
+    const p2 = obj(e.phaseDurations);
     const intr = obj(e.interruptions);
     const analysis = obj(e.analysis);
     const [ic, il, is] = interruptionCounts(intr);
@@ -66149,10 +66944,10 @@ function sleepResult(v, out) {
       source: POLAR_SOURCE,
       sleep_start: start,
       sleep_end: end,
-      light_s: secs(p.light),
-      deep_s: secs(p.deep),
-      rem_s: secs(p.rem),
-      unrecognized_s: secs(p.unknown),
+      light_s: secs(p2.light),
+      deep_s: secs(p2.deep),
+      rem_s: secs(p2.rem),
+      unrecognized_s: secs(p2.unknown),
       interruption_s: secs(intr.totalDuration),
       continuity: within(analysis.continuityIndex, 0, 10),
       cycles: cycles2,
@@ -66557,11 +67352,11 @@ function dateOf(v) {
   return validDate2(d) ? d : null;
 }
 function minuteOfDay3(t) {
-  const p = t.trim().split(":");
-  if (p.length < 2 || !/^\d+$/.test(p[0]) || !/^\d+$/.test(p[1])) return null;
-  if (p.length > 2 && !(/^\d+$/.test(p[2]) && Number(p[2]) <= 59)) return null;
-  const h = Number(p[0]);
-  const m2 = Number(p[1]);
+  const p2 = t.trim().split(":");
+  if (p2.length < 2 || !/^\d+$/.test(p2[0]) || !/^\d+$/.test(p2[1])) return null;
+  if (p2.length > 2 && !(/^\d+$/.test(p2[2]) && Number(p2[2]) <= 59)) return null;
+  const h = Number(p2[0]);
+  const m2 = Number(p2[1]);
   return h < 24 && m2 < 60 ? h * 60 + m2 : null;
 }
 function objectJson(v) {
@@ -66750,7 +67545,7 @@ function secondOfDay(ts) {
   const clock9 = t.length >= 8 && t[5] === ":" ? t.slice(0, 8) : t.length >= 5 ? t.slice(0, 5) : null;
   if (clock9 === null) return null;
   const parts2 = clock9.split(":");
-  if (!parts2.every((p) => /^\d+$/.test(p))) return null;
+  if (!parts2.every((p2) => /^\d+$/.test(p2))) return null;
   const [h, m2, s] = parts2.map(Number);
   if (parts2.length === 3 && h < 24 && m2 < 60 && s < 60) return h * 3600 + m2 * 60 + s;
   if (parts2.length === 2 && h < 24 && m2 < 60) return h * 3600 + m2 * 60;
@@ -66968,16 +67763,16 @@ __export(sittingField_exports, {
 var SITTING_MIN = 0;
 var SITTING_MAX = 24;
 var SITTING_HINT = "Sitzen au\xDFerhalb der Arbeit (z. B. Sofa, Auto, Essen) \u2013 Sitzen im B\xFCro steht unter \u201EArbeit (B\xFCro)\u201C. Z\xE4hlt zur verteilten Zeit. Body & Longevity zeigt die Summe aus beiden.";
-var r14 = (v) => Math.round(v * 10) / 10;
+var r13 = (v) => Math.round(v * 10) / 10;
 function privateSittingHours(total, officeMin) {
   if (total === null || total === void 0 || !Number.isFinite(total)) return null;
   const office = Math.max(0, officeMin ?? 0) / 60;
-  return Math.max(0, r14(total - office));
+  return Math.max(0, r13(total - office));
 }
 function totalSittingHours(priv, officeMin) {
   if (priv === null) return null;
   const office = Math.max(0, officeMin ?? 0) / 60;
-  return Math.min(SITTING_MAX, r14(priv + office));
+  return Math.min(SITTING_MAX, r13(priv + office));
 }
 function minutesOf4(text4) {
   const v = Number.parseInt(String(text4 ?? "").trim(), 10);
@@ -67336,7 +68131,7 @@ function superhumanTimeline(input) {
   const inRange9 = (d) => d >= input.from && d <= input.to;
   const doses = [
     ...input.hrt.filter((h) => inRange9(h.date) && h.status === "taken").map((h) => ({ date: h.date, label: `${h.hormone} ${h.amount} ${h.unit}` })),
-    ...input.protocol.filter((p) => inRange9(p.date)).map((p) => ({ date: p.date, label: `${p.substanceName} ${p.amount} ${p.unit}` }))
+    ...input.protocol.filter((p2) => inRange9(p2.date)).map((p2) => ({ date: p2.date, label: `${p2.substanceName} ${p2.amount} ${p2.unit}` }))
   ].sort((a2, b) => a2.date.localeCompare(b.date));
   const draws = input.draws.filter((d) => inRange9(d.date));
   const analytes = /* @__PURE__ */ new Map();
@@ -67560,13 +68355,13 @@ function minutesOf5(measuredAt, date) {
 function mealGlucose(date, time2, readings) {
   const start = minutesOfDay(time2);
   if (start === null) return null;
-  const points2 = readings.map((r2) => ({ at: minutesOf5(r2.measuredAt, date), v: r2.mgDl })).filter((p) => p.at !== null).sort((a2, b) => a2.at - b.at);
-  const before = points2.filter((p) => p.at >= start - BASE_WINDOW && p.at <= start);
-  const after = points2.filter((p) => p.at > start && p.at <= start + AFTER_WINDOW);
+  const points2 = readings.map((r2) => ({ at: minutesOf5(r2.measuredAt, date), v: r2.mgDl })).filter((p2) => p2.at !== null).sort((a2, b) => a2.at - b.at);
+  const before = points2.filter((p2) => p2.at >= start - BASE_WINDOW && p2.at <= start);
+  const after = points2.filter((p2) => p2.at > start && p2.at <= start + AFTER_WINDOW);
   if (after.length < MIN_READINGS) return null;
   const base = before.length ? before[before.length - 1].v : null;
   const peakPoint = after.reduce((a2, b) => b.v > a2.v ? b : a2);
-  const near2 = points2.filter((p) => Math.abs(p.at - (start + 120)) <= TWO_HOUR_TOLERANCE);
+  const near2 = points2.filter((p2) => Math.abs(p2.at - (start + 120)) <= TWO_HOUR_TOLERANCE);
   const twoHours = near2.length ? near2.reduce(
     (a2, b) => Math.abs(b.at - (start + 120)) < Math.abs(a2.at - (start + 120)) ? b : a2
   ).v : null;
@@ -67682,7 +68477,7 @@ function recordHistory(log) {
 
 // src/domain/sleepRegularity.ts
 var MIN_NIGHTS2 = 3;
-var DAY3 = 1440;
+var DAY4 = 1440;
 var NOON = 720;
 function clock5(time2) {
   const m2 = /^(\d{1,2}):(\d{2})$/.exec(time2.trim());
@@ -67694,10 +68489,10 @@ function clock5(time2) {
 }
 function bedAxis(time2) {
   const c = clock5(time2);
-  return c === null ? null : (c - NOON + DAY3) % DAY3;
+  return c === null ? null : (c - NOON + DAY4) % DAY4;
 }
 function axisClock(value3) {
-  const total = ((Math.round(value3) + NOON) % DAY3 + DAY3) % DAY3;
+  const total = ((Math.round(value3) + NOON) % DAY4 + DAY4) % DAY4;
   const pad15 = (n3) => String(n3).padStart(2, "0");
   return `${pad15(Math.floor(total / 60))}:${pad15(total % 60)}`;
 }
@@ -67737,16 +68532,16 @@ function regularity(nights) {
     const b = pts[i];
     if (dayNumber7(b.date) - dayNumber7(a2.date) === 1) shifts.push(Math.abs(b.bed - a2.bed));
   }
-  const weekend = pts.filter((p) => weekday(p.date) >= 5).map((p) => p.mid);
-  const workdays = pts.filter((p) => weekday(p.date) < 5).map((p) => p.mid);
+  const weekend = pts.filter((p2) => weekday(p2.date) >= 5).map((p2) => p2.mid);
+  const workdays = pts.filter((p2) => weekday(p2.date) < 5).map((p2) => p2.mid);
   return {
     nights: pts.length,
-    meanBed: axisClock(mean9(pts.map((p) => p.bed))),
-    meanWake: axisClock(mean9(pts.map((p) => p.wake))),
-    meanMid: axisClock(mean9(pts.map((p) => p.mid))),
-    sdBedMin: round17(sampleSd(pts.map((p) => p.bed))),
-    sdWakeMin: round17(sampleSd(pts.map((p) => p.wake))),
-    sdMidMin: round17(sampleSd(pts.map((p) => p.mid))),
+    meanBed: axisClock(mean9(pts.map((p2) => p2.bed))),
+    meanWake: axisClock(mean9(pts.map((p2) => p2.wake))),
+    meanMid: axisClock(mean9(pts.map((p2) => p2.mid))),
+    sdBedMin: round17(sampleSd(pts.map((p2) => p2.bed))),
+    sdWakeMin: round17(sampleSd(pts.map((p2) => p2.wake))),
+    sdMidMin: round17(sampleSd(pts.map((p2) => p2.mid))),
     meanShiftMin: shifts.length ? round17(mean9(shifts)) : null,
     socialJetlagMin: weekend.length && workdays.length ? round17(mean9(weekend) - mean9(workdays)) : null
   };
@@ -67989,18 +68784,18 @@ var Writer2 = class {
 };
 function periodReviewToPdf(r2, opts) {
   const w = new Writer2(r2.range.title);
-  const p = w.page;
-  p.rect(0, 0, A4_W, 120, { fill: NAVY3 });
-  p.rect(0, 116, A4_W, 4, { fill: ORANGE2 });
-  p.text(M5, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: LIGHT });
-  p.text(M5, 68, r2.range.title, { size: 26, bold: true, color: WHITE2 });
-  p.text(
+  const p2 = w.page;
+  p2.rect(0, 0, A4_W, 120, { fill: NAVY3 });
+  p2.rect(0, 116, A4_W, 4, { fill: ORANGE2 });
+  p2.text(M5, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: LIGHT });
+  p2.text(M5, 68, r2.range.title, { size: 26, bold: true, color: WHITE2 });
+  p2.text(
     M5,
     92,
     `${formatDate(r2.range.from)} \u2013 ${formatDate(r2.range.to)} \xB7 Vergleich mit ${r2.range.prevLabel}`,
     { size: 11, color: LIGHT }
   );
-  p.text(M5, 108, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
+  p2.text(M5, 108, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
     size: 8.5,
     color: LIGHT
   });
@@ -68129,7 +68924,7 @@ __export(duplicates_exports, {
   sameMachineAs: () => sameMachineAs
 });
 function duplicateKey(...parts2) {
-  const cleaned = parts2.map((p) => normalizeSearch2(p ?? "").replace(/[^a-z0-9]+/g, ""));
+  const cleaned = parts2.map((p2) => normalizeSearch2(p2 ?? "").replace(/[^a-z0-9]+/g, ""));
   return cleaned.every((c) => c === "") ? "" : cleaned.join("|");
 }
 function duplicateGroups(items, keyOf) {
@@ -68797,7 +69592,7 @@ function parseWebDetection(text4) {
   const list4 = (k) => Array.isArray(wd[k]) ? wd[k] : [];
   const bestGuess = list4("bestGuessLabels").map((l) => str4(l.label)).filter(Boolean);
   const entities = list4("webEntities").map((e) => ({ description: str4(e.description), score: Number(e.score) || 0 })).filter((e) => e.description).sort((a2, b) => b.score - a2.score);
-  const pages = list4("pagesWithMatchingImages").map((p) => ({ url: str4(p.url), title: plain(str4(p.pageTitle)) })).filter((p) => /^https?:\/\//.test(p.url));
+  const pages = list4("pagesWithMatchingImages").map((p2) => ({ url: str4(p2.url), title: plain(str4(p2.pageTitle)) })).filter((p2) => /^https?:\/\//.test(p2.url));
   const images = [...list4("fullMatchingImages"), ...list4("visuallySimilarImages")].map((i) => str4(i.url)).filter((u) => /^https?:\/\//.test(u));
   return { bestGuess, entities, pages, images: [...new Set(images)].slice(0, 12) };
 }
@@ -68840,7 +69635,7 @@ function sources(det) {
   };
   for (const l of det.bestGuess) add(l, 3);
   for (const e of det.entities.slice(0, 15)) add(e.description, 1 + Math.min(2, e.score));
-  for (const p of det.pages.slice(0, 10)) add(p.title, 1);
+  for (const p2 of det.pages.slice(0, 10)) add(p2.title, 1);
   return out;
 }
 function searchTerms3(det, max = 8) {
@@ -68915,7 +69710,7 @@ function concepts(text4) {
   for (const g2 of GROUP_TERMS) {
     if (g2.terms.some((t) => ws.has(t) || t.length >= 5 && compact.includes(t))) out.add(g2.id);
   }
-  for (const p of POS_TERMS) if ([...ws].some((w) => p.terms.has(w))) out.add(p.id);
+  for (const p2 of POS_TERMS) if ([...ws].some((w) => p2.terms.has(w))) out.add(p2.id);
   for (const m2 of MOVE_TERMS) {
     if ([...ws].some(
       (w) => m2.terms.some((t) => w === t || t.length >= 5 && (w.endsWith(t) || w.startsWith(t)))
@@ -69032,7 +69827,7 @@ function textAndPages(doc) {
   const pages = [];
   const addPage = (url, title) => {
     const u = str5(url);
-    if (/^https?:\/\//.test(u) && !pages.some((p) => p.url === u))
+    if (/^https?:\/\//.test(u) && !pages.some((p2) => p2.url === u))
       pages.push({ url: u, title: str5(title) });
   };
   const readContent = (content) => {
@@ -69050,7 +69845,7 @@ function textAndPages(doc) {
   const cand = Array.isArray(doc.candidates) ? doc.candidates[0] : null;
   if (cand) {
     const content = cand.content;
-    for (const p of content?.parts ?? []) parts2.push(str5(p.text));
+    for (const p2 of content?.parts ?? []) parts2.push(str5(p2.text));
     const chunks = cand.groundingMetadata?.groundingChunks;
     for (const ch of Array.isArray(chunks) ? chunks : [])
       addPage(ch.web?.uri, ch.web?.title);
@@ -69100,11 +69895,11 @@ function parseGemini(text4) {
 }
 function labelOf2(m2) {
   const parts2 = [];
-  for (const p of [m2.manufacturer, m2.series, m2.model]) {
-    if (!p) continue;
+  for (const p2 of [m2.manufacturer, m2.series, m2.model]) {
+    if (!p2) continue;
     const joined = parts2.join(" ").toLowerCase();
-    if (joined && p.toLowerCase().includes(joined)) parts2.splice(0, parts2.length, p);
-    else if (!joined.includes(p.toLowerCase())) parts2.push(p);
+    if (joined && p2.toLowerCase().includes(joined)) parts2.splice(0, parts2.length, p2);
+    else if (!joined.includes(p2.toLowerCase())) parts2.push(p2);
   }
   return parts2.join(" ").trim();
 }
@@ -69132,7 +69927,7 @@ function mergeDetections(a2, b) {
   return {
     bestGuess: uniq([...a2.bestGuess, ...b.bestGuess], (s) => s),
     entities: uniq([...a2.entities, ...b.entities], (e) => e.description),
-    pages: uniq([...a2.pages, ...b.pages], (p) => p.url),
+    pages: uniq([...a2.pages, ...b.pages], (p2) => p2.url),
     images: uniq([...a2.images, ...b.images], (s) => s)
   };
 }
@@ -69227,7 +70022,7 @@ function clampPage(page) {
 }
 function firstOpenPage(progress2) {
   const open = new Set(progress2.steps.filter((s) => !s.done).map((s) => s.id));
-  const i = SETUP_PAGES.findIndex((p) => p.steps.some((id6) => open.has(id6)));
+  const i = SETUP_PAGES.findIndex((p2) => p2.steps.some((id6) => open.has(id6)));
   return i < 0 ? SETUP_PAGES.length - 1 : i;
 }
 var IDS2 = new Set(SETUP_STEPS.map((s) => s.id));
@@ -69466,10 +70261,10 @@ function changeOf(series2) {
   let min2 = first;
   let max = first;
   let sum = 0;
-  for (const p of pts) {
-    if (p.value < min2.value) min2 = p;
-    if (p.value > max.value) max = p;
-    sum += p.value;
+  for (const p2 of pts) {
+    if (p2.value < min2.value) min2 = p2;
+    if (p2.value > max.value) max = p2;
+    sum += p2.value;
   }
   const mean18 = sum / pts.length;
   let change2 = null;
@@ -69487,8 +70282,8 @@ function changeOf(series2) {
       const half = Math.floor(pts.length / 2);
       const a2 = pts.slice(0, half);
       const b = pts.slice(pts.length - half);
-      const ma = a2.reduce((s, p) => s + p.value, 0) / a2.length;
-      const mb = b.reduce((s, p) => s + p.value, 0) / b.length;
+      const ma = a2.reduce((s, p2) => s + p2.value, 0) / a2.length;
+      const mb = b.reduce((s, p2) => s + p2.value, 0) / b.length;
       change2 = mb - ma;
       base = ma;
     }
@@ -69647,11 +70442,11 @@ function buildReport(data, wanted) {
       );
     }
     for (const n3 of data.neat ?? []) {
-      const p = [
+      const p2 = [
         n3.steps !== null ? `${fmt5(n3.steps)} Schritte` : null,
         n3.totalMin > 0 ? `${formatDuration(n3.totalMin)} Alltagsbewegung` : null
       ].filter(Boolean);
-      if (p.length > 0) add(n3.date, "training", `NEAT: ${p.join(" \xB7 ")}`);
+      if (p2.length > 0) add(n3.date, "training", `NEAT: ${p2.join(" \xB7 ")}`);
     }
     const days4 = [...perDay.entries()].sort(([a2], [b]) => a2.localeCompare(b));
     all.push(
@@ -69719,14 +70514,14 @@ function buildReport(data, wanted) {
   }
   if (has3("sleep")) {
     for (const s of data.sleep) {
-      const p = [
+      const p2 = [
         `${formatDuration(s.sleepMin)} (${s.bedTime}\u2013${s.wakeTime})`,
         s.quality !== null ? `Qualit\xE4t ${s.quality}/10` : null,
         s.efficiencyPct !== null ? `Effizienz ${s.efficiencyPct} %` : null,
         s.deepMin !== null ? `Tiefschlaf ${formatDuration(s.deepMin)}` : null,
         s.remMin !== null ? `REM ${formatDuration(s.remMin)}` : null
       ].filter(Boolean);
-      add(s.date, "sleep", p.join(" \xB7 "));
+      add(s.date, "sleep", p2.join(" \xB7 "));
     }
     for (const n3 of data.naps)
       add(
@@ -69785,13 +70580,13 @@ function buildReport(data, wanted) {
   }
   if (has3("recovery")) {
     for (const r2 of data.recovery) {
-      const p = [
+      const p2 = [
         r2.readiness !== null ? `Erholung ${r2.readiness}/10` : null,
         r2.fatigue !== null ? `M\xFCdigkeit ${r2.fatigue}/10` : null,
         r2.soreness !== null ? `Muskelkater ${r2.soreness}/10` : null,
         r2.stress !== null ? `Stress ${r2.stress}/10` : null
       ].filter(Boolean);
-      if (p.length > 0) add(r2.date, "recovery", p.join(" \xB7 "));
+      if (p2.length > 0) add(r2.date, "recovery", p2.join(" \xB7 "));
       if (r2.notes) add(r2.date, "recovery", `Notiz: ${r2.notes}`);
     }
     all.push(
@@ -70056,23 +70851,23 @@ function fitText(text4, max, size, bold = false) {
   return `${t.trimEnd()}\u2026`;
 }
 function header2(l, report, opts) {
-  const p = l.page;
-  p.rect(0, 0, A4_W, 132, { fill: NAVY4 });
+  const p2 = l.page;
+  p2.rect(0, 0, A4_W, 132, { fill: NAVY4 });
   const w = A4_W / Math.max(1, report.areas.length);
-  report.areas.forEach((a2, i) => p.rect(i * w, 128, w, 4, { fill: areaColor(a2) }));
-  p.text(M6, 38, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint2(NAVY4, 0.6) });
-  p.text(M6, 70, "Datenauszug", { size: 28, bold: true, color: WHITE3 });
-  p.text(
+  report.areas.forEach((a2, i) => p2.rect(i * w, 128, w, 4, { fill: areaColor(a2) }));
+  p2.text(M6, 38, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint2(NAVY4, 0.6) });
+  p2.text(M6, 70, "Datenauszug", { size: 28, bold: true, color: WHITE3 });
+  p2.text(
     M6,
     94,
     `${formatDate(report.from)} \u2013 ${formatDate(report.to)} \xB7 ${report.dayCount} ${report.dayCount === 1 ? "Tag" : "Tage"}, davon ${report.days.length} mit Eintr\xE4gen`,
     { size: 11, color: tint2(NAVY4, 0.85) }
   );
-  p.text(M6, 112, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
+  p2.text(M6, 112, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
     size: 9,
     color: tint2(NAVY4, 0.6)
   });
-  p.text(A4_W - M6, 112, report.areas.map(areaLabel).join(" \xB7 "), {
+  p2.text(A4_W - M6, 112, report.areas.map(areaLabel).join(" \xB7 "), {
     size: 8,
     color: tint2(NAVY4, 0.6),
     align: "right"
@@ -70177,7 +70972,7 @@ function dailySection(l, report) {
     l.y = y + 2;
   });
 }
-function sparkline2(p, c, from, to, x, y, w, h, color) {
+function sparkline2(p2, c, from, to, x, y, w, h, color) {
   const t0 = Date.parse(from);
   const t1 = Date.parse(to);
   const span3 = Math.max(1, t1 - t0);
@@ -70187,42 +70982,42 @@ function sparkline2(p, c, from, to, x, y, w, h, color) {
   const range = hi - lo || Math.max(1, Math.abs(hi) * 0.1);
   const px = (d) => x + (Date.parse(d) - t0) / span3 * w;
   const py = (v) => hi === lo ? y + h / 2 : y + h - (v - lo) / range * h;
-  p.line(x, y + h, x + w, y + h, LINE5, 0.5);
+  p2.line(x, y + h, x + w, y + h, LINE5, 0.5);
   const coords = pts.map((pt) => [px(pt.date), py(pt.value)]);
   if (coords.length === 1) {
-    p.circle(coords[0][0], coords[0][1], 2.4, color);
+    p2.circle(coords[0][0], coords[0][1], 2.4, color);
     return;
   }
-  p.polyline(coords, color, 1.4, { baseY: y + h, fill: tint2(color, 0.85) });
-  p.circle(px(c.min.date), py(c.min.value), 1.8, tint2(color, 0.3));
-  p.circle(px(c.max.date), py(c.max.value), 1.8, tint2(color, 0.3));
+  p2.polyline(coords, color, 1.4, { baseY: y + h, fill: tint2(color, 0.85) });
+  p2.circle(px(c.min.date), py(c.min.value), 1.8, tint2(color, 0.3));
+  p2.circle(px(c.max.date), py(c.max.value), 1.8, tint2(color, 0.3));
   const last = coords[coords.length - 1];
-  p.circle(last[0], last[1], 2.6, color);
+  p2.circle(last[0], last[1], 2.6, color);
 }
 function changeCard(l, c, report, x, y, w, h) {
-  const p = l.page;
+  const p2 = l.page;
   const color = areaColor(c.series.area);
-  p.rect(x, y, w, h, { fill: WHITE3, stroke: LINE5, width: 0.6, radius: 8 });
+  p2.rect(x, y, w, h, { fill: WHITE3, stroke: LINE5, width: 0.6, radius: 8 });
   const title = wrapToWidth(c.series.label, w - 24, 9, true)[0] ?? c.series.label;
-  p.text(x + 12, y + 17, title, { size: 9, bold: true, color: INK4 });
+  p2.text(x + 12, y + 17, title, { size: 9, bold: true, color: INK4 });
   if (c.series.group)
-    p.text(x + w - 12, y + 17, c.series.group, { size: 7, color: SUBTLE2, align: "right" });
+    p2.text(x + w - 12, y + 17, c.series.group, { size: 7, color: SUBTLE2, align: "right" });
   const isLevel = c.series.kind === "level";
   const main = isLevel ? formatValue(c.series, c.last.value) : `\xD8 ${formatValue(c.series, c.mean)}`;
-  p.text(x + 12, y + 40, main, { size: 16, bold: true, color: INK4 });
+  p2.text(x + 12, y + 40, main, { size: 16, bold: true, color: INK4 });
   const sub = isLevel ? `zuletzt am ${formatDate(c.last.date)}` : `Mittel aus ${c.count} ${c.count === 1 ? "Tag" : "Tagen"}`;
-  p.text(x + 12, y + 52, sub, { size: 7.5, color: MUTED4 });
+  p2.text(x + 12, y + 52, sub, { size: 7.5, color: MUTED4 });
   const pill = formatChange(c);
   const pw = Math.min(w / 2 - 6, textWidth(pill, 8, true) + (c.change !== null ? 22 : 14));
   const pxr = x + w - 12 - pw;
   const up = (c.change ?? 0) > 0;
   const flat = c.change === null || Math.abs(c.change) < 10 ** -c.series.decimals / 2;
-  p.rect(pxr, y + 29, pw, 16, { fill: c.change === null ? SOFT4 : tint2(color, 0.88), radius: 8 });
+  p2.rect(pxr, y + 29, pw, 16, { fill: c.change === null ? SOFT4 : tint2(color, 0.88), radius: 8 });
   if (!flat) {
     const ax = pxr + 9;
     const ay = y + 37;
     if (up)
-      p.triangle(
+      p2.triangle(
         [
           [ax - 3.5, ay + 2.5],
           [ax + 3.5, ay + 2.5],
@@ -70231,7 +71026,7 @@ function changeCard(l, c, report, x, y, w, h) {
         color
       );
     else
-      p.triangle(
+      p2.triangle(
         [
           [ax - 3.5, ay - 2.5],
           [ax + 3.5, ay - 2.5],
@@ -70241,12 +71036,12 @@ function changeCard(l, c, report, x, y, w, h) {
       );
   }
   const shown = wrapToWidth(pill, pw - (flat ? 12 : 20), 8, true)[0] ?? pill;
-  p.text(pxr + (flat ? 7 : 16), y + 40, shown, {
+  p2.text(pxr + (flat ? 7 : 16), y + 40, shown, {
     size: 8,
     bold: true,
     color: c.change === null ? MUTED4 : color
   });
-  p.text(
+  p2.text(
     x + w - 12,
     y + 52,
     c.change === null ? "" : c.series.kind === "level" ? "letzter vs. erster Wert" : "2. vs. 1. H\xE4lfte der Tage",
@@ -70256,9 +71051,9 @@ function changeCard(l, c, report, x, y, w, h) {
       align: "right"
     }
   );
-  sparkline2(p, c, report.from, report.to, x + 12, y + 60, w - 24, h - 82, color);
+  sparkline2(p2, c, report.from, report.to, x + 12, y + 60, w - 24, h - 82, color);
   const foot = `${c.count} ${c.count === 1 ? "Wert" : "Werte"} \xB7 min ${formatValue(c.series, c.min.value)} \xB7 max ${formatValue(c.series, c.max.value)}`;
-  p.text(x + 12, y + h - 9, wrapToWidth(foot, w - 24, 7)[0] ?? foot, { size: 7, color: MUTED4 });
+  p2.text(x + 12, y + h - 9, wrapToWidth(foot, w - 24, 7)[0] ?? foot, { size: 7, color: MUTED4 });
 }
 function changesSection(l, report) {
   l.newPage();
@@ -70299,13 +71094,13 @@ function changesSection(l, report) {
 }
 function footers2(doc, title) {
   const n3 = doc.pages.length;
-  doc.pages.forEach((p, i) => {
-    p.line(M6, A4_H - 36, A4_W - M6, A4_H - 36, LINE5, 0.5);
-    p.text(M6, A4_H - 24, `Jumy\u014D Stark Prinzip \xB7 ${title} \xB7 nur eigene Eintr\xE4ge, keine Diagnose`, {
+  doc.pages.forEach((p2, i) => {
+    p2.line(M6, A4_H - 36, A4_W - M6, A4_H - 36, LINE5, 0.5);
+    p2.text(M6, A4_H - 24, `Jumy\u014D Stark Prinzip \xB7 ${title} \xB7 nur eigene Eintr\xE4ge, keine Diagnose`, {
       size: 7,
       color: SUBTLE2
     });
-    p.text(A4_W - M6, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
+    p2.text(A4_W - M6, A4_H - 24, `Seite ${i + 1} von ${n3}`, {
       size: 7,
       color: SUBTLE2,
       align: "right"
@@ -70475,12 +71270,12 @@ function buildDiaryExportDay(input, catalog, profile = null) {
   const microGroups = groupedValues(catalog, { values: micro }).map((g2) => ({
     label: g2.label,
     items: g2.items.map(({ def, value: value3 }) => {
-      const p = nutrientPercents(def.key, value3, def.unit, refGroup);
+      const p2 = nutrientPercents(def.key, value3, def.unit, refGroup);
       return {
         label: def.label,
         value: formatNutrient(value3, def.unit),
-        reference: formatPercent(p.reference.percent),
-        limit: formatPercent(p.limit.percent)
+        reference: formatPercent(p2.reference.percent),
+        limit: formatPercent(p2.limit.percent)
       };
     })
   }));
@@ -70580,7 +71375,7 @@ function averageTotals(days3) {
     days: n3
   };
 }
-var percentText2 = (p) => `${formatNumber(p, 0)} %`;
+var percentText2 = (p2) => `${formatNumber(p2, 0)} %`;
 function energyBalance(d) {
   return d.hasEntries && d.need ? d.need.consumed - d.need.kcal : null;
 }
@@ -70694,20 +71489,20 @@ var Layout4 = class {
   }
 };
 function cover(l, days3, opts) {
-  const p = l.page;
-  p.rect(0, 0, A4_W, 124, { fill: NAVY5 });
-  p.rect(0, 120, A4_W, 4, { fill: ACCENT2 });
-  p.text(M7, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint3(NAVY5, 0.6) });
-  p.text(M7, 68, "Ern\xE4hrungstagebuch", { size: 26, bold: true, color: WHITE4 });
+  const p2 = l.page;
+  p2.rect(0, 0, A4_W, 124, { fill: NAVY5 });
+  p2.rect(0, 120, A4_W, 4, { fill: ACCENT2 });
+  p2.text(M7, 36, "Jumy\u014D Stark Prinzip", { size: 9, bold: true, color: tint3(NAVY5, 0.6) });
+  p2.text(M7, 68, "Ern\xE4hrungstagebuch", { size: 26, bold: true, color: WHITE4 });
   const used = days3.filter((d) => d.hasEntries).length;
   const range = opts.from === opts.to ? formatDate(opts.from) : `${formatDate(opts.from)} \u2013 ${formatDate(opts.to)}`;
-  p.text(
+  p2.text(
     M7,
     90,
     `${range} \xB7 ${days3.length} ${days3.length === 1 ? "Tag" : "Tage"}, davon ${used} mit Eintr\xE4gen`,
     { size: 11, color: tint3(NAVY5, 0.85) }
   );
-  p.text(M7, 108, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
+  p2.text(M7, 108, `${opts.person ? `${opts.person} \xB7 ` : ""}erstellt am ${opts.createdAt}`, {
     size: 9,
     color: tint3(NAVY5, 0.6)
   });
@@ -70881,14 +71676,14 @@ function needBlock(l, d) {
   l.ensure(h + 16);
   l.y += 10;
   const top = l.y;
-  const p = l.page;
-  p.rect(M7, top, CONTENT_W3, h, { fill: tint3(NAVY5, 0.94), radius: 6 });
-  p.text(M7 + 12, top + 18, `${n3.label} und Tagessumme`, { size: 10.5, bold: true, color: INK5 });
+  const p2 = l.page;
+  p2.rect(M7, top, CONTENT_W3, h, { fill: tint3(NAVY5, 0.94), radius: 6 });
+  p2.text(M7 + 12, top + 18, `${n3.label} und Tagessumme`, { size: 10.5, bold: true, color: INK5 });
   const status = n3.diff > 0 ? `noch ${formatKcal(n3.diff)} bis zum Bedarf` : n3.diff < 0 ? `\xDCberschuss: ${formatKcal(-n3.diff)} \xFCber dem Bedarf` : "Bedarf genau erreicht";
   const statusColor = n3.diff < 0 ? ACCENT2 : NAVY5;
   const sw = textWidth(status, 8.5, true) + 16;
-  p.rect(M7 + CONTENT_W3 - 12 - sw, top + 7, sw, 16, { fill: tint3(statusColor, 0.85), radius: 8 });
-  p.text(M7 + CONTENT_W3 - 12 - sw / 2, top + 18.5, status, {
+  p2.rect(M7 + CONTENT_W3 - 12 - sw, top + 7, sw, 16, { fill: tint3(statusColor, 0.85), radius: 8 });
+  p2.text(M7 + CONTENT_W3 - 12 - sw / 2, top + 18.5, status, {
     size: 8.5,
     bold: true,
     color: statusColor,
@@ -70902,28 +71697,28 @@ function needBlock(l, d) {
   const scale3 = (pct3) => barW * pct3 / 100;
   const needY = top + 34;
   const intakeY = top + 56;
-  p.text(M7 + 12, needY + 9.5, n3.label, { size: 8.5, bold: true, color: MUTED5 });
-  p.rect(barX, needY, barW, barH, { fill: WHITE4, radius: 3 });
-  p.rect(barX, needY, Math.max(6, scale3(n3.markerPercent)), barH, {
+  p2.text(M7 + 12, needY + 9.5, n3.label, { size: 8.5, bold: true, color: MUTED5 });
+  p2.rect(barX, needY, barW, barH, { fill: WHITE4, radius: 3 });
+  p2.rect(barX, needY, Math.max(6, scale3(n3.markerPercent)), barH, {
     fill: tint3(NAVY5, 0.45),
     radius: 3
   });
-  p.text(M7 + CONTENT_W3 - 12, needY + 10, formatKcal(n3.kcal), {
+  p2.text(M7 + CONTENT_W3 - 12, needY + 10, formatKcal(n3.kcal), {
     size: 10,
     bold: true,
     color: INK5,
     align: "right"
   });
-  p.text(M7 + 12, intakeY + 9.5, "Aufgenommen", { size: 8.5, bold: true, color: MUTED5 });
-  p.rect(barX, intakeY, barW, barH, { fill: WHITE4, radius: 3 });
+  p2.text(M7 + 12, intakeY + 9.5, "Aufgenommen", { size: 8.5, bold: true, color: MUTED5 });
+  p2.rect(barX, intakeY, barW, barH, { fill: WHITE4, radius: 3 });
   let x = barX;
   for (const seg of n3.segments) {
     const w = scale3(seg.percent);
     if (w <= 0) continue;
-    p.rect(x, intakeY, w, barH, { fill: MACRO_COLORS[seg.key] ?? MUTED5 });
+    p2.rect(x, intakeY, w, barH, { fill: MACRO_COLORS[seg.key] ?? MUTED5 });
     x += w;
   }
-  p.text(
+  p2.text(
     M7 + CONTENT_W3 - 12,
     intakeY + 10,
     `${formatKcal(n3.consumed)} \xB7 ${percentText2(n3.percent)}`,
@@ -70935,18 +71730,18 @@ function needBlock(l, d) {
     }
   );
   const mx = barX + scale3(n3.markerPercent);
-  p.line(mx, needY - 3, mx, intakeY + barH + 3, INK5, 1, 2);
+  p2.line(mx, needY - 3, mx, intakeY + barH + 3, INK5, 1, 2);
   let lx = barX;
   const ly = intakeY + barH + 15;
   for (const seg of n3.segments) {
     const text4 = `${MACRO_NAMES[seg.key] ?? seg.key} ${formatKcal(seg.kcal)}`;
-    p.rect(lx, ly - 6.5, 7, 7, { fill: MACRO_COLORS[seg.key] ?? MUTED5, radius: 1.5 });
-    p.text(lx + 10, ly, text4, { size: 7.5, color: MUTED5 });
+    p2.rect(lx, ly - 6.5, 7, 7, { fill: MACRO_COLORS[seg.key] ?? MUTED5, radius: 1.5 });
+    p2.text(lx + 10, ly, text4, { size: 7.5, color: MUTED5 });
     lx += 10 + textWidth(text4, 7.5) + 12;
   }
-  p.line(lx, ly - 7, lx, ly + 1, INK5, 1, 2);
-  p.text(lx + 5, ly, n3.label, { size: 7.5, color: MUTED5 });
-  p.text(M7 + 12, top + h - 9, fit3(n3.detail, CONTENT_W3 - 24, 8), { size: 8, color: MUTED5 });
+  p2.line(lx, ly - 7, lx, ly + 1, INK5, 1, 2);
+  p2.text(lx + 5, ly, n3.label, { size: 7.5, color: MUTED5 });
+  p2.text(M7 + 12, top + h - 9, fit3(n3.detail, CONTENT_W3 - 24, 8), { size: 8, color: MUTED5 });
   l.y = top + h + 2;
 }
 var WATER_SIZE = 12;
@@ -71245,9 +72040,9 @@ function nutritionExportDoc(days3, opts) {
     supplementsBlock(l, d);
   }
   const total = l.doc.pages.length;
-  l.doc.pages.forEach((p, i) => {
-    p.line(M7, A4_H - 34, A4_W - M7, A4_H - 34, LINE6, 0.4);
-    p.text(
+  l.doc.pages.forEach((p2, i) => {
+    p2.line(M7, A4_H - 34, A4_W - M7, A4_H - 34, LINE6, 0.4);
+    p2.text(
       M7,
       A4_H - 22,
       "Jumy\u014D Stark Prinzip \xB7 Ern\xE4hrungstagebuch \xB7 Werte wie eingetragen, keine Bewertung",
@@ -71256,7 +72051,7 @@ function nutritionExportDoc(days3, opts) {
         color: MUTED5
       }
     );
-    p.text(A4_W - M7, A4_H - 22, `Seite ${i + 1} von ${total}`, {
+    p2.text(A4_W - M7, A4_H - 22, `Seite ${i + 1} von ${total}`, {
       size: 7.5,
       color: MUTED5,
       align: "right"
@@ -71266,8 +72061,8 @@ function nutritionExportDoc(days3, opts) {
     const name = l.doc.addImage(opts.watermark);
     const w = A4_W * 0.8;
     const h = w * opts.watermark.height / opts.watermark.width;
-    for (const p of l.doc.pages)
-      p.image(name, (A4_W - w) / 2, (A4_H - h) / 2 + 20, w, h, { multiply: true });
+    for (const p2 of l.doc.pages)
+      p2.image(name, (A4_W - w) / 2, (A4_H - h) / 2 + 20, w, h, { multiply: true });
   }
   return l.doc;
 }
@@ -73247,10 +74042,10 @@ function openItems(input) {
       ...r2.anchor ? { anchor: r2.anchor } : {}
     });
   }
-  for (const p of input.planned.slice(input.workoutsToday)) {
-    const label = `Training \u201E${p.title}\u201C${p.time ? ` um ${p.time} Uhr` : ""}`;
-    out.push({ key: `plan-${p.key}`, label, section: "checklists" });
-    out.push({ key: `train-${p.key}`, label, section: "training", tab: "plans" });
+  for (const p2 of input.planned.slice(input.workoutsToday)) {
+    const label = `Training \u201E${p2.title}\u201C${p2.time ? ` um ${p2.time} Uhr` : ""}`;
+    out.push({ key: `plan-${p2.key}`, label, section: "checklists" });
+    out.push({ key: `train-${p2.key}`, label, section: "training", tab: "plans" });
   }
   for (const t of input.todos) {
     out.push({ key: `todo-${t.id}`, label: `To-do: ${t.text}`, section: "checklists" });
@@ -73803,9 +74598,9 @@ function positionOf(value3, low3, high) {
 function normalRange(points2, today, days3 = NORMAL_DAYS) {
   const from = shiftDays(today, -(days3 - 1));
   const byDate3 = /* @__PURE__ */ new Map();
-  for (const p of points2) {
-    if (p.date < from || p.date > today || !Number.isFinite(p.value)) continue;
-    byDate3.set(p.date, p);
+  for (const p2 of points2) {
+    if (p2.date < from || p2.date > today || !Number.isFinite(p2.value)) continue;
+    byDate3.set(p2.date, p2);
   }
   const window2 = [...byDate3.values()].sort((a2, b) => a2.date.localeCompare(b.date));
   const latest = window2[window2.length - 1];
@@ -73813,7 +74608,7 @@ function normalRange(points2, today, days3 = NORMAL_DAYS) {
   const condition = usualCondition(window2);
   const same3 = sameCondition(window2, condition);
   if (same3.length < NORMAL_MIN_N) return null;
-  const values = same3.map((p) => p.value);
+  const values = same3.map((p2) => p2.value);
   const med2 = median3(values);
   const sd3 = sampleSd2(values);
   const low3 = med2 - sd3;
@@ -73987,10 +74782,10 @@ function adaptiveTdee(days3, weights, today, windowDays = TDEE_WINDOW_DAYS) {
   if (spanDays < TDEE_MIN_SPAN || food.length < TDEE_MIN_FOOD_DAYS || pts.length < TDEE_MIN_WEIGHINS) {
     return { kind: "insufficient", spanDays, foodDays: food.length, weighIns: pts.length };
   }
-  const mx = pts.reduce((a2, p) => a2 + p.x, 0) / pts.length;
-  const my = pts.reduce((a2, p) => a2 + p.y, 0) / pts.length;
-  const sxx = pts.reduce((a2, p) => a2 + (p.x - mx) ** 2, 0);
-  const slope = sxx > 0 ? pts.reduce((a2, p) => a2 + (p.x - mx) * (p.y - my), 0) / sxx : 0;
+  const mx = pts.reduce((a2, p2) => a2 + p2.x, 0) / pts.length;
+  const my = pts.reduce((a2, p2) => a2 + p2.y, 0) / pts.length;
+  const sxx = pts.reduce((a2, p2) => a2 + (p2.x - mx) ** 2, 0);
+  const slope = sxx > 0 ? pts.reduce((a2, p2) => a2 + (p2.x - mx) * (p2.y - my), 0) / sxx : 0;
   const intakeAvg = food.reduce((a2, d) => a2 + d.energyKcal, 0) / food.length;
   const tdee = Math.round(intakeAvg - slope * KCAL_PER_KG);
   return {
@@ -74065,8 +74860,8 @@ function labPlan(doses, draws, today, settings = DEFAULT_LAB_SCHEDULE) {
   const after = draws.filter((d) => d.date >= shiftDays(firstCheck, -7)).sort((a2, b) => a2.date.localeCompare(b.date));
   const lastDraw = after.at(-1) ?? null;
   const due = lastDraw ? monthsLater(lastDraw.date, settings.months) : firstCheck;
-  const missing = lastDraw ? LAB_PANEL.filter((p) => !lastDraw.results.some((r2) => p.match.test(r2.analyteName))).map(
-    (p) => p.label
+  const missing = lastDraw ? LAB_PANEL.filter((p2) => !lastDraw.results.some((r2) => p2.match.test(r2.analyteName))).map(
+    (p2) => p2.label
   ) : [];
   return {
     anchor,
@@ -74646,19 +75441,19 @@ function startArranger(o) {
   const page = () => pageKey(o.route(), o.tabs());
   const entry3 = () => cache.get(page());
   const setEntry = (e, store) => {
-    const p = page();
-    const clean2 = withPage({}, p, e)[p];
-    cache.set(p, clean2);
-    if (store) o.save(p, clean2 ?? null);
+    const p2 = page();
+    const clean2 = withPage({}, p2, e)[p2];
+    cache.set(p2, clean2);
+    if (store) o.save(p2, clean2 ?? null);
   };
   function apply() {
-    const p = page();
-    if (!cache.has(p) && !requested.has(p)) {
-      requested.add(p);
-      o.fetch(p).then((e2) => {
-        if (!cache.has(p)) cache.set(p, e2);
+    const p2 = page();
+    if (!cache.has(p2) && !requested.has(p2)) {
+      requested.add(p2);
+      o.fetch(p2).then((e2) => {
+        if (!cache.has(p2)) cache.set(p2, e2);
         schedule();
-      }).catch(() => cache.set(p, void 0));
+      }).catch(() => cache.set(p2, void 0));
     }
     const e = entry3();
     for (const g2 of collectGroups(o.root)) {
@@ -74957,17 +75752,17 @@ function startArranger(o) {
     if (onScrollbar(ev.target, ev.clientX, ev.clientY)) return;
     cancelPending();
     html.dataset.arrangePending = "1";
-    const p = { unit: hit2.unit, x: ev.clientX, y: ev.clientY, id: ev.pointerId, timer: 0 };
-    p.timer = window.setTimeout(() => {
-      if (pending !== p) return;
+    const p2 = { unit: hit2.unit, x: ev.clientX, y: ev.clientY, id: ev.pointerId, timer: 0 };
+    p2.timer = window.setTimeout(() => {
+      if (pending !== p2) return;
       pending = null;
       delete html.dataset.arrangePending;
       window.getSelection?.()?.removeAllRanges();
       enter();
-      const now = unitAt(p.unit.el);
-      if (now) beginDrag(now.unit, now.group, p.id, p.x, p.y);
+      const now = unitAt(p2.unit.el);
+      if (now) beginDrag(now.unit, now.group, p2.id, p2.x, p2.y);
     }, holdMs);
-    pending = p;
+    pending = p2;
   };
   const onMove = (ev) => {
     if (pending && ev.pointerId === pending.id) {
@@ -75775,12 +76570,12 @@ function trainingRuleHits(log, today, rules = TRAINING_RULES, minSessions = RULE
   const sessions2 = /* @__PURE__ */ new Map();
   for (const s of log) {
     if (s.isWarmup || s.date > today) continue;
-    const p = patternOfSet(s);
-    if (!p) continue;
+    const p2 = patternOfSet(s);
+    if (!p2) continue;
     const entry3 = sessions2.get(s.workoutId) ?? { date: s.date, patterns: /* @__PURE__ */ new Map() };
-    const names = entry3.patterns.get(p) ?? /* @__PURE__ */ new Set();
+    const names = entry3.patterns.get(p2) ?? /* @__PURE__ */ new Set();
     names.add(s.exerciseName);
-    entry3.patterns.set(p, names);
+    entry3.patterns.set(p2, names);
     sessions2.set(s.workoutId, entry3);
   }
   const ordered2 = [...sessions2.entries()].sort(
@@ -75894,8 +76689,8 @@ function parseTrainingProfile(raw) {
   const L2 = PROFILE_LIMITS;
   const groups = new Set(MUSCLE_GROUPS.map((g2) => g2.id));
   const seen = /* @__PURE__ */ new Set();
-  const priorities = (Array.isArray(o.priorities) ? o.priorities : []).flatMap((p) => {
-    const x = p ?? {};
+  const priorities = (Array.isArray(o.priorities) ? o.priorities : []).flatMap((p2) => {
+    const x = p2 ?? {};
     const group = typeof x.group === "string" ? x.group : "";
     const level2 = x.level === "high" || x.level === "low" ? x.level : null;
     if (!groups.has(group) || !level2 || seen.has(group)) return [];
@@ -75909,8 +76704,8 @@ function parseTrainingProfile(raw) {
       )
     )
   ].slice(0, 200);
-  const limitations = (Array.isArray(o.limitations) ? o.limitations : []).flatMap((p) => {
-    const x = p ?? {};
+  const limitations = (Array.isArray(o.limitations) ? o.limitations : []).flatMap((p2) => {
+    const x = p2 ?? {};
     const region = text3(x.region, 60);
     if (!region) return [];
     const date = (v) => typeof v === "string" && ISO12.test(v) ? v : null;
@@ -75931,7 +76726,7 @@ function parseTrainingProfile(raw) {
     recoverySetsPerDay: typeof o.recoverySetsPerDay === "number" && o.recoverySetsPerDay >= L2.recoveryMin && o.recoverySetsPerDay <= L2.recoveryMax ? Math.round(o.recoverySetsPerDay * 10) / 10 : null
   };
 }
-var serializeTrainingProfile = (p) => JSON.stringify(parseTrainingProfile(JSON.stringify(p)));
+var serializeTrainingProfile = (p2) => JSON.stringify(parseTrainingProfile(JSON.stringify(p2)));
 function effectiveGoals(profile, mainGoals = []) {
   if (profile.goal) return [profile.goal];
   const map2 = {
@@ -75962,23 +76757,23 @@ var LIMITATION_REGIONS = [
   "Sprunggelenk",
   "Achillessehne"
 ];
-function profileToInput(p) {
+function profileToInput(p2) {
   return {
-    goal: p.goal ?? "",
-    phase: p.phase ?? "",
-    experience: p.experience ?? "",
-    daysPerWeek: p.daysPerWeek === null ? "" : String(p.daysPerWeek),
-    minutesPerSession: p.minutesPerSession === null ? "" : String(p.minutesPerSession),
-    priorities: Object.fromEntries(p.priorities.map((x) => [x.group, x.level])),
-    excludedExerciseIds: [...p.excludedExerciseIds],
-    limitations: p.limitations.map((l) => ({
+    goal: p2.goal ?? "",
+    phase: p2.phase ?? "",
+    experience: p2.experience ?? "",
+    daysPerWeek: p2.daysPerWeek === null ? "" : String(p2.daysPerWeek),
+    minutesPerSession: p2.minutesPerSession === null ? "" : String(p2.minutesPerSession),
+    priorities: Object.fromEntries(p2.priorities.map((x) => [x.group, x.level])),
+    excludedExerciseIds: [...p2.excludedExerciseIds],
+    limitations: p2.limitations.map((l) => ({
       region: l.region,
       text: l.text,
       from: l.from ?? "",
       to: l.to ?? ""
     })),
-    preExhaustion: p.preExhaustion,
-    recoverySetsPerDay: p.recoverySetsPerDay === null ? "" : String(p.recoverySetsPerDay).replace(".", ",")
+    preExhaustion: p2.preExhaustion,
+    recoverySetsPerDay: p2.recoverySetsPerDay === null ? "" : String(p2.recoverySetsPerDay).replace(".", ",")
   };
 }
 function profileFromInput(i) {
@@ -76051,7 +76846,7 @@ function withPhaseSince(prev, next, today) {
   if (prev.phase === next.phase) return { ...next, phaseSince: prev.phaseSince ?? today };
   return { ...next, phaseSince: today };
 }
-var isEmptyProfile = (p) => serializeTrainingProfile(p) === serializeTrainingProfile(EMPTY_TRAINING_PROFILE);
+var isEmptyProfile = (p2) => serializeTrainingProfile(p2) === serializeTrainingProfile(EMPTY_TRAINING_PROFILE);
 
 // src/domain/trainingAdvisor.ts
 var trainingAdvisor_exports = {};
@@ -76259,7 +77054,7 @@ function rpeSetWeight(rpe) {
 }
 function groupLoads(values) {
   const out = {};
-  for (const g2 of MUSCLE_GROUPS) out[g2.id] = Math.max(0, ...g2.parts.map((p) => values[p] ?? 0));
+  for (const g2 of MUSCLE_GROUPS) out[g2.id] = Math.max(0, ...g2.parts.map((p2) => values[p2] ?? 0));
   return out;
 }
 function sessionTime(date, time2) {
@@ -76309,12 +77104,12 @@ function muscleRecovery(log, exercises, machines, workouts, now, focus = NO_FOCU
     const add = sessionMuscleSets(x.sets, exercises, machines, x.rpe, focus);
     const cardio = opts.cardio ? opts.cardio(x.sets) : {};
     const parts2 = /* @__PURE__ */ new Set([...Object.keys(add), ...Object.keys(cardio)]);
-    for (const p of parts2) {
-      const v = (add[p] ?? 0) + (cardio[p] ?? 0);
+    for (const p2 of parts2) {
+      const v = (add[p2] ?? 0) + (cardio[p2] ?? 0);
       if (v <= 0) continue;
-      const prev = balance2.get(p);
+      const prev = balance2.get(p2);
       const rest = prev ? Math.max(0, prev.value - rate * (x.at - prev.at) / DAY_MS10) : 0;
-      balance2.set(p, { value: rest + v, at: x.at });
+      balance2.set(p2, { value: rest + v, at: x.at });
     }
   }
   const openAt = (part) => {
@@ -76325,7 +77120,7 @@ function muscleRecovery(log, exercises, machines, workouts, now, focus = NO_FOCU
   return MUSCLE_GROUPS.map((g2) => {
     const load2 = Math.max(0, ...g2.parts.map(openAt));
     const fit5 = load2 <= FIT_REST_SETS;
-    const soreBlocked = g2.parts.some((p) => sore.has(p));
+    const soreBlocked = g2.parts.some((p2) => sore.has(p2));
     const pct3 = fit5 ? 100 : Math.round(clamp(100 * (1 - load2 / MUSCLE_FULL_LOAD), 0, 99));
     return {
       id: g2.id,
@@ -76611,7 +77406,7 @@ var ADVISOR_MORE = {
   baselineDays: 14
 };
 var ISOLATION2 = new Set(
-  TRAINING_CATALOG.patterns.filter((p) => (p.joints ?? "").startsWith("eingelenkig")).map((p) => p.pattern)
+  TRAINING_CATALOG.patterns.filter((p2) => (p2.joints ?? "").startsWith("eingelenkig")).map((p2) => p2.pattern)
 );
 var clock7 = (sec2) => `${Math.floor(sec2 / 60)}:${String(Math.round(sec2 % 60)).padStart(2, "0")} min`;
 var diffDays = (a2, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a2}T12:00:00Z`)) / 864e5);
@@ -76679,22 +77474,22 @@ function restHits(m2) {
     for (const e of m2.exercises.values()) {
       const pattern = e.sessions[0]?.[0]?.pattern;
       if (!pattern || !kinds.has(pattern)) continue;
-      const timed = e.sessions.map(restPairs).filter((p) => p.length > 0);
+      const timed = e.sessions.map(restPairs).filter((p2) => p2.length > 0);
       if (timed.length < A.restSessions) continue;
       const med2 = median5(
-        timed.slice(0, A.restSessions).flat().map((p) => p.sec)
+        timed.slice(0, A.restSessions).flat().map((p2) => p2.sec)
       );
       if (med2 !== null && med2 < limit) items.push(`${e.name}: Median ${clock7(med2)}`);
     }
     return items.sort((a2, b) => a2.localeCompare(b, "de"));
   };
-  const r15 = approvedRule("TR-PA-001");
-  if (r15) {
+  const r14 = approvedRule("TR-PA-001");
+  if (r14) {
     const items = short3(COMPOUND, A.compoundRestSec);
     if (items.length)
       m2.out.push(
         hit(
-          r15,
+          r14,
           `In den letzten ${A.restSessions} Einheiten mit Satz-Zeitpunkten lag die Satzpause bei Mehrgelenks\xFCbungen im Median unter ${A.compoundRestSec / 60} Minuten.`,
           items
         )
@@ -76718,7 +77513,7 @@ function restHits(m2) {
     for (const e of m2.exercises.values()) {
       const drops = e.sessions.slice(0, A.restSessions).map(
         (sets2) => restPairs(sets2).find(
-          (p) => p.a.weightKg !== null && p.a.weightKg === p.b.weightKg && (p.a.reps ?? 0) - (p.b.reps ?? 0) > A.repDrop && (p.b.reps ?? 0) > 0
+          (p2) => p2.a.weightKg !== null && p2.a.weightKg === p2.b.weightKg && (p2.a.reps ?? 0) - (p2.b.reps ?? 0) > A.repDrop && (p2.b.reps ?? 0) > 0
         )
       );
       if (drops.length < A.restSessions || drops.some((d2) => !d2)) continue;
@@ -76755,11 +77550,11 @@ function restHits(m2) {
 function progressionHits(m2, stalled) {
   const A = ADVISOR_MORE;
   const { c } = m2;
-  const r15 = approvedRule("TR-PR-001");
-  if (r15 && stalled.length)
+  const r14 = approvedRule("TR-PR-001");
+  if (r14 && stalled.length)
     m2.out.push(
       hit(
-        r15,
+        r14,
         `Bei ${stalled.length === 1 ? "einer \xDCbung" : `${stalled.length} \xDCbungen`} lag Last \xD7 Wiederholungen im ersten Arbeitssatz in den letzten ${A.stallSessions} Einheiten nie \xFCber der Einheit davor.`,
         stalled.map((s) => s.text)
       )
@@ -76834,14 +77629,14 @@ function progressionHits(m2, stalled) {
     );
   const r2 = approvedRule("TR-PR-002");
   if (r2) {
-    const plans = (c.inp.plans ?? []).filter((p) => /^\d{4}-\d{2}-\d{2}/.test(p.createdAt)).map((p) => ({ name: p.name, date: p.createdAt.slice(0, 10) })).filter((p) => p.date <= m2.today).sort((a2, b) => a2.date.localeCompare(b.date));
+    const plans = (c.inp.plans ?? []).filter((p2) => /^\d{4}-\d{2}-\d{2}/.test(p2.createdAt)).map((p2) => ({ name: p2.name, date: p2.createdAt.slice(0, 10) })).filter((p2) => p2.date <= m2.today).sort((a2, b) => a2.date.localeCompare(b.date));
     const programs = [];
-    for (const p of plans) {
+    for (const p2 of plans) {
       const cur = programs.at(-1);
-      if (cur && diffDays(cur.last, p.date) <= A.planGroupDays) {
-        cur.names.push(p.name);
-        cur.last = p.date;
-      } else programs.push({ start: p.date, last: p.date, names: [p.name] });
+      if (cur && diffDays(cur.last, p2.date) <= A.planGroupDays) {
+        cur.names.push(p2.name);
+        cur.last = p2.date;
+      } else programs.push({ start: p2.date, last: p2.date, names: [p2.name] });
     }
     const now = programs.at(-1);
     const before = programs.at(-2);
@@ -76864,12 +77659,12 @@ function progressionHits(m2, stalled) {
 function warmupHits(m2) {
   const A = ADVISOR_MORE;
   const strength = m2.raw.filter((s) => s.entries.some((e) => e.exerciseCategory === "strength"));
-  const r15 = approvedRule("TR-AW-001");
-  if (r15) {
+  const r14 = approvedRule("TR-AW-001");
+  if (r14) {
     const cold = strength.map((s) => {
       const first = s.entries.find((e) => {
-        const p = e.exerciseCategory === "strength" ? patternOf(e) : null;
-        return p !== null && COMPOUND.has(p);
+        const p2 = e.exerciseCategory === "strength" ? patternOf(e) : null;
+        return p2 !== null && COMPOUND.has(p2);
       });
       if (!first) return null;
       const warm = s.entries.some((e) => e.exerciseId === first.exerciseId && e.isWarmup);
@@ -76878,7 +77673,7 @@ function warmupHits(m2) {
     if (cold.length === A.warmupSessions && cold.every((x) => !x.warm))
       m2.out.push(
         hit(
-          r15,
+          r14,
           `In den letzten ${A.warmupSessions} Einheiten hatte die erste Mehrgelenks\xFCbung keinen Satz mit \u201EAufw\xE4rmen\u201C.`,
           cold.map((x) => `${formatDate(x.date)}: ${x.name}`)
         )
@@ -76907,8 +77702,8 @@ function planHits(m2) {
   const A = ADVISOR_MORE;
   const { c } = m2;
   const profile = c.inp.profile;
-  const r15 = approvedRule("TR-PL-001");
-  if (r15 && !profile.preExhaustion) {
+  const r14 = approvedRule("TR-PL-001");
+  if (r14 && !profile.preExhaustion) {
     const found = c.sessions.map((s) => {
       const order = [...new Map(s.sets.map((x) => [x.exerciseId, x])).values()];
       for (let i = 0; i < order.length; i += 1) {
@@ -76919,17 +77714,17 @@ function planHits(m2) {
         if (comp)
           return `${formatDate(s.date)}: ${iso6.exerciseName} vor ${comp.exerciseName} (${groupLabel(group)})`;
       }
-      const both = order.some(
+      const both2 = order.some(
         (x) => x.pattern && ISOLATION2.has(x.pattern) && order.some(
           (y) => y.pattern && COMPOUND.has(y.pattern) && m2.mainGroup(y) === m2.mainGroup(x)
         )
       );
-      return both ? "" : null;
+      return both2 ? "" : null;
     }).filter((x) => x !== null).slice(0, A.orderSessions);
     if (found.length === A.orderSessions && found.every((x) => x !== ""))
       m2.out.push(
         hit(
-          r15,
+          r14,
           `In den letzten ${A.orderSessions} Einheiten mit Eingelenks- und Mehrgelenks\xFCbung f\xFCr denselben Muskel stand die Eingelenks\xFCbung davor.`,
           found
         )
@@ -77001,14 +77796,14 @@ function cardioMinutesByWeek(m2, blocks, count2) {
 function cardioHits(m2, blocks) {
   const A = ADVISOR_MORE;
   const { c } = m2;
-  const r15 = approvedRule("TR-CA-001");
-  if (r15) {
+  const r14 = approvedRule("TR-CA-001");
+  if (r14) {
     const weeks = cardioMinutesByWeek(m2, blocks, A.cardioWeeks);
     const eq = (w) => w.moderate + A.intenseFactor * w.intense;
     if (weeks.length === A.cardioWeeks && weeks.every((w) => eq(w) < A.cardioMinMinutes))
       m2.out.push(
         hit(
-          r15,
+          r14,
           `In den letzten ${A.cardioWeeks} vollen Wochen lagen die erfassten Cardio-Minuten unter ${A.cardioMinMinutes} je Woche (intensive Minuten in Zone 4\u20135 z\xE4hlen doppelt).`,
           [...weeks].reverse().map(
             (w) => `${formatDate(w.start)} bis ${formatDate(w.end)}: ${F2(w.moderate, 0)} min moderat, ${F2(w.intense, 0)} min intensiv`
@@ -77018,7 +77813,7 @@ function cardioHits(m2, blocks) {
   }
   const r2 = approvedRule("TR-CA-002");
   if (r2) {
-    const mixed = m2.raw.map((s) => {
+    const mixed2 = m2.raw.map((s) => {
       const firstStrength = s.entries.findIndex(
         (e) => e.exerciseCategory === "strength" && !e.isWarmup
       );
@@ -77031,12 +77826,12 @@ function cardioHits(m2, blocks) {
       const before = ts !== null && tc !== null ? tc < ts : cardio < firstStrength;
       return { date: s.date, name: s.entries[cardio].exerciseName, before };
     }).filter((x) => x !== null).slice(0, A.cardioFirstSessions);
-    if (mixed.length === A.cardioFirstSessions && mixed.every((x) => x.before))
+    if (mixed2.length === A.cardioFirstSessions && mixed2.every((x) => x.before))
       m2.out.push(
         hit(
           r2,
           `In den letzten ${A.cardioFirstSessions} Einheiten mit Cardio und Kraft stand der Cardio-Block (ab ${A.cardioFirstMinMinutes} Minuten, ohne Aufw\xE4rmen) vor dem ersten Kraftsatz.`,
-          mixed.map((x) => `${formatDate(x.date)}: ${x.name}`)
+          mixed2.map((x) => `${formatDate(x.date)}: ${x.name}`)
         )
       );
   }
@@ -77150,13 +77945,13 @@ function loadHits(m2, stalled, returning) {
 var sleepText = (hours) => formatDuration(hours * 60);
 var recentPain = (m2, days3) => {
   const from = shiftDays(m2.today, -(days3 - 1));
-  return (m2.c.inp.pain ?? []).filter((p) => p.date >= from && p.date <= m2.today);
+  return (m2.c.inp.pain ?? []).filter((p2) => p2.date >= from && p2.date <= m2.today);
 };
-var painText = (p) => [
-  formatDate(p.date),
-  p.exercise ?? p.source,
-  [p.region, p.side].filter(Boolean).join(" ") || null,
-  p.effective !== null ? `Stufe ${p.effective}${p.level === null ? " (mindestens, aus \u201Estark\u201C o. \xE4.)" : ""}` : "ohne Einordnung"
+var painText = (p2) => [
+  formatDate(p2.date),
+  p2.exercise ?? p2.source,
+  [p2.region, p2.side].filter(Boolean).join(" ") || null,
+  p2.effective !== null ? `Stufe ${p2.effective}${p2.level === null ? " (mindestens, aus \u201Estark\u201C o. \xE4.)" : ""}` : "ohne Einordnung"
 ].filter(Boolean).join(" \xB7 ");
 function painHits(m2) {
   const A = ADVISOR_MORE;
@@ -77165,8 +77960,8 @@ function painHits(m2) {
   const recent = recentPain(m2, A.painDays);
   const r2 = approvedRule("TR-VE-002");
   if (r2 && recent.length) {
-    const top = Math.max(...recent.map((p) => p.effective ?? 0));
-    const open = recent.filter((p) => p.effective === null).length;
+    const top = Math.max(...recent.map((p2) => p2.effective ?? 0));
+    const open = recent.filter((p2) => p2.effective === null).length;
     const stage = top > A.painReduce ? `h\xF6chste Stufe ${top} (\xFCber ${A.painReduce}: reduzieren)` : top >= A.painHold ? `h\xF6chste Stufe ${top} (${A.painHold}\u2013${A.painReduce}: Belastung halten, wenn es bis zum n\xE4chsten Morgen abklingt)` : top > 0 ? `h\xF6chste Stufe ${top} (0\u20132: weiter und langsam steigern)` : "noch ohne Einordnung";
     m2.out.push(
       hit(
@@ -77179,12 +77974,12 @@ function painHits(m2) {
   const r32 = approvedRule("TR-VE-003");
   if (r32) {
     const items = [];
-    const rest = recent.filter((p) => p.atRest);
-    for (const p of rest) items.push(`Schmerz in Ruhe bzw. nachts: ${painText(p)}`);
+    const rest = recent.filter((p2) => p2.atRest);
+    for (const p2 of rest) items.push(`Schmerz in Ruhe bzw. nachts: ${painText(p2)}`);
     const byRegion = /* @__PURE__ */ new Map();
-    for (const p of all)
-      if (p.region && p.date <= m2.today)
-        byRegion.set(p.region, [...byRegion.get(p.region) ?? [], p]);
+    for (const p2 of all)
+      if (p2.region && p2.date <= m2.today)
+        byRegion.set(p2.region, [...byRegion.get(p2.region) ?? [], p2]);
     for (const [region, list4] of byRegion) {
       const first = list4[0];
       const lastOne = list4.at(-1);
@@ -77214,8 +78009,8 @@ function fatLossHits(m2, stalled, blocks) {
   if (!inDietOrFatLoss(c)) return;
   const profile = c.inp.profile;
   const why = hasGoal(c, "fat_loss") ? "Ziel Fettabbau" : profile.phase === "diet" ? "Phase Di\xE4t im Trainingsprofil" : "Di\xE4t aus Gewichtsverlauf und Energiebilanz erkannt";
-  const r15 = approvedRule("TR-FA-001");
-  if (r15) {
+  const r14 = approvedRule("TR-FA-001");
+  if (r14) {
     const weeks = completeWeeks(m2.today, A.dietStrengthWeeks).map((w) => ({
       ...w,
       n: c.sessions.filter((s) => s.date >= w.start && s.date <= w.end).length
@@ -77223,7 +78018,7 @@ function fatLossHits(m2, stalled, blocks) {
     if (weeks.every((w) => w.n < A.dietStrengthPerWeek))
       m2.out.push(
         hit(
-          r15,
+          r14,
           `${why}; in den letzten ${A.dietStrengthWeeks} vollen Wochen gab es weniger als ${A.dietStrengthPerWeek} Krafteinheiten je Woche.`,
           [...weeks].reverse().map((w) => `${formatDate(w.start)} bis ${formatDate(w.end)}: ${w.n}`)
         )
@@ -77501,7 +78296,7 @@ var hit = (rule, basis, items = []) => ({
 });
 var hasGoal = (c, g2) => c.goals.includes(g2);
 var hasModel = (c, id6) => c.models.some((m2) => m2.id === id6);
-var labels = (patterns) => patterns.map((p) => PATTERN_LABELS[p]).join(", ");
+var labels = (patterns) => patterns.map((p2) => PATTERN_LABELS[p2]).join(", ");
 var LENGTHENED_HAMSTRING_NAMES = /nordic|glute[- ]?ham|\bghr\b|\bghd\b|inverse[- ]?(leg[- ]?)?curl/i;
 var QUAD = ["leg_press", "hack_squat", "belt_squat"];
 var CHEST_PRESS = ["press_flat", "press_incline", "press_decline"];
@@ -77641,21 +78436,21 @@ function varietyHits(c) {
     if (!spec.missing.some(c.possible)) continue;
     const list4 = lastWith(c, spec.group, n3);
     if (!list4) continue;
-    if (spec.has.length && !list4.every((s) => spec.has.some((p) => s.patterns.has(p)))) continue;
+    if (spec.has.length && !list4.every((s) => spec.has.some((p2) => s.patterns.has(p2)))) continue;
     const from = list4.map((s) => s.date).sort()[0] ?? "";
     const since = c.sessions.filter((s) => s.date >= from);
-    if (since.some((s) => spec.missing.some((p) => s.patterns.has(p)))) continue;
+    if (since.some((s) => spec.missing.some((p2) => s.patterns.has(p2)))) continue;
     const named = spec.missingNames;
     if (named && since.some((s) => [...s.patterns.values()].some((l) => [...l].some((n4) => named.test(n4)))))
       continue;
     const used = [
       ...new Set(
         list4.flatMap(
-          (s) => (spec.has.length ? spec.has : spec.group).flatMap((p) => [...s.patterns.get(p) ?? []])
+          (s) => (spec.has.length ? spec.has : spec.group).flatMap((p2) => [...s.patterns.get(p2) ?? []])
         )
       )
     ].sort((a2, b) => a2.localeCompare(b, "de"));
-    for (const p of spec.missing) missing.add(p);
+    for (const p2 of spec.missing) missing.add(p2);
     hits.push(
       hit(
         rule,
@@ -77686,23 +78481,23 @@ function stretchHits(c, covered2) {
   const rule = approvedRule("TR-UE-015");
   if (!rule || !hasGoal(c, "muscle")) return [];
   const families = /* @__PURE__ */ new Map();
-  for (const p of TRAINING_CATALOG.patterns) {
-    const family = (p.variantGroup ?? "").split(":")[0]?.trim() ?? "";
+  for (const p2 of TRAINING_CATALOG.patterns) {
+    const family = (p2.variantGroup ?? "").split(":")[0]?.trim() ?? "";
     if (!family) continue;
     const f2 = families.get(family) ?? { all: [], stretch: [] };
-    f2.all.push(p.pattern);
-    if ((p.stretch ?? "").startsWith("ja")) f2.stretch.push(p.pattern);
+    f2.all.push(p2.pattern);
+    if ((p2.stretch ?? "").startsWith("ja")) f2.stretch.push(p2.pattern);
     families.set(family, f2);
   }
   const out = [];
   for (const [family, f2] of families) {
-    if (!f2.stretch.length || f2.stretch.some((p) => covered2.has(p))) continue;
+    if (!f2.stretch.length || f2.stretch.some((p2) => covered2.has(p2))) continue;
     const can = f2.stretch.filter(c.possible);
     if (!can.length) continue;
     const list4 = lastWith(c, f2.all, ADVISOR.varietySessions);
     if (!list4) continue;
     const from = list4.map((s) => s.date).sort()[0] ?? "";
-    if (c.sessions.some((s) => s.date >= from && f2.stretch.some((p) => s.patterns.has(p))))
+    if (c.sessions.some((s) => s.date >= from && f2.stretch.some((p2) => s.patterns.has(p2))))
       continue;
     out.push(
       hit(
@@ -77881,15 +78676,15 @@ function intensityHits(c) {
   const out = [];
   const exercises = byExercise(c);
   const equipment = new Map(c.inp.exercises.map((e) => [e.id, e.equipment]));
-  const r15 = approvedRule("TR-IN-001");
-  if (r15 && hasGoal(c, "muscle")) {
+  const r14 = approvedRule("TR-IN-001");
+  if (r14 && hasGoal(c, "muscle")) {
     const from = shiftDays(c.inp.today, -(A.lowRpeDays - 1));
     const rated = c.sessions.filter((s) => s.date >= from).flatMap((s) => s.sets.filter((x) => x.rpe !== null && x.rpe !== void 0));
     const low3 = rated.filter((x) => (x.rpe ?? 10) <= A.lowRpe).length;
     if (rated.length >= A.lowRpeMinSets && low3 / rated.length > A.lowRpeShare)
       out.push(
         hit(
-          r15,
+          r14,
           `In den letzten ${A.lowRpeDays} Tagen hatten ${low3} von ${rated.length} Arbeitss\xE4tzen mit RPE-Angabe h\xF6chstens RPE ${A.lowRpe} (${F3(low3 / rated.length * 100)} %).`
         )
       );
@@ -77968,7 +78763,7 @@ function intensityHits(c) {
   return out;
 }
 var COMPOUND = new Set(
-  TRAINING_CATALOG.patterns.filter((p) => p.joints === "mehrgelenkig").map((p) => p.pattern)
+  TRAINING_CATALOG.patterns.filter((p2) => p2.joints === "mehrgelenkig").map((p2) => p2.pattern)
 );
 function modelStats(c) {
   const A = ADVISOR;
@@ -78048,8 +78843,8 @@ function detectModels(c, stats2) {
 function modelHits(c) {
   const A = ADVISOR;
   const out = [];
-  const r15 = approvedRule("TR-MO-001");
-  if (r15 && hasModel(c, "HIT")) {
+  const r14 = approvedRule("TR-MO-001");
+  if (r14 && hasModel(c, "HIT")) {
     const items = /* @__PURE__ */ new Map();
     for (const s of c.sessions.slice(0, A.hitSessions)) {
       const count2 = /* @__PURE__ */ new Map();
@@ -78064,7 +78859,7 @@ function modelHits(c) {
     if (items.size)
       out.push(
         hit(
-          r15,
+          r14,
           `HIT-Modell erkannt; in den letzten ${A.hitSessions} Einheiten hatten \xDCbungen mehr als ${A.hitSetsMax} Arbeitss\xE4tze.`,
           [...items].sort((a2, b) => a2[0].localeCompare(b[0], "de")).map(([name, n3]) => `${name}: ${n3} Arbeitss\xE4tze`)
         )
@@ -78097,8 +78892,8 @@ function kindOf(c, s, base) {
     return `part:${top.id}`;
   const arms = share2(["arms", "forearms"]);
   const legs = share2(LEGS);
-  const torso = share2(["chest", "back", "shoulders"]);
-  if (torso >= 0.7 && arms <= 0.2 && legs <= 0.2 && type === "upper") return "torso";
+  const torso2 = share2(["chest", "back", "shoulders"]);
+  if (torso2 >= 0.7 && arms <= 0.2 && legs <= 0.2 && type === "upper") return "torso";
   if (arms + legs >= 0.7 && arms >= 0.2 && legs >= 0.2) return "limbs";
   return type;
 }
@@ -78172,12 +78967,12 @@ function trainingAdvice(inp) {
   const own = /* @__PURE__ */ new Map();
   for (const e of inp.exercises) {
     if (e.archived || e.category !== "strength") continue;
-    const p = resolve2(e.machineId ?? null, e.id, e.name);
-    if (!p) continue;
-    const n3 = own.get(p) ?? { all: 0, out: 0 };
+    const p2 = resolve2(e.machineId ?? null, e.id, e.name);
+    if (!p2) continue;
+    const n3 = own.get(p2) ?? { all: 0, out: 0 };
     n3.all += 1;
     if (excludedIds.has(e.id)) n3.out += 1;
-    own.set(p, n3);
+    own.set(p2, n3);
   }
   const gym = inp.gymPatterns ?? null;
   const c = {
@@ -78188,11 +78983,11 @@ function trainingAdvice(inp) {
     split: null,
     models: [],
     groupSets,
-    low: new Set(inp.profile.priorities.filter((p) => p.level === "low").map((p) => p.group)),
-    high: new Set(inp.profile.priorities.filter((p) => p.level === "high").map((p) => p.group)),
-    possible: (p) => {
-      const n3 = own.get(p);
-      return (!gym || gym.has(p)) && !(n3 && n3.out === n3.all);
+    low: new Set(inp.profile.priorities.filter((p2) => p2.level === "low").map((p2) => p2.group)),
+    high: new Set(inp.profile.priorities.filter((p2) => p2.level === "high").map((p2) => p2.group)),
+    possible: (p2) => {
+      const n3 = own.get(p2);
+      return (!gym || gym.has(p2)) && !(n3 && n3.out === n3.all);
     }
   };
   c.split = detectSplit(c);
@@ -78218,13 +79013,13 @@ function gymPatternSet(gymMachineIds, machines, exercises) {
   const names = new Map(machines.map((m2) => [m2.id, m2.name ?? null]));
   const out = /* @__PURE__ */ new Set();
   for (const id6 of gymMachineIds) {
-    const p = gripPatternOf(id6, names.get(id6) ?? null);
-    if (p) out.add(p);
+    const p2 = gripPatternOf(id6, names.get(id6) ?? null);
+    if (p2) out.add(p2);
   }
   for (const e of exercises) {
     if (e.archived || e.machineId || e.category !== "strength") continue;
-    const p = gripPatternOf(null, e.name);
-    if (p) out.add(p);
+    const p2 = gripPatternOf(null, e.name);
+    if (p2) out.add(p2);
   }
   return out;
 }
@@ -78273,7 +79068,7 @@ function nextDayRecovery(workouts, series2, today, count2 = 8) {
   return [...days3.entries()].sort((a2, b) => b[0].localeCompare(a2[0])).slice(0, count2).map(([date, list4]) => {
     const next = shiftDays(date, 1);
     const from = shiftDays(date, -HRV_BASELINE_DAYS);
-    const base = series2.hrv.filter((p) => p.date >= from && p.date < date).map((p) => p.value);
+    const base = series2.hrv.filter((p2) => p2.date >= from && p2.date < date).map((p2) => p2.value);
     const h = hrv2.get(next) ?? null;
     const ref2 = base.length >= HRV_BASELINE_MIN ? median6(base) : null;
     return {
@@ -78521,10 +79316,10 @@ function parseFit(bytes2) {
       if (!def) return null;
       if (def.global === 18) {
         const f2 = /* @__PURE__ */ new Map();
-        let p = off;
+        let p2 = off;
         for (const fd of def.fields) {
-          f2.set(fd.num, readUint(v, p, fd.size, def.little));
-          p += fd.size;
+          f2.set(fd.num, readUint(v, p2, fd.size, def.little));
+          p2 += fd.size;
         }
         const get2 = (k) => f2.get(k) ?? null;
         const start = get2(2);
@@ -78715,14 +79510,14 @@ var ROTATION_DAYS = 28;
 var norm9 = (t) => t.trim().toLowerCase();
 var usableDays = (plan) => plan.days.filter((d) => d.exercises.length > 0);
 function dayLabel3(plans, plan, day2) {
-  const many = plans.filter((p) => usableDays(p).length > 0).length > 1;
+  const many = plans.filter((p2) => usableDays(p2).length > 0).length > 1;
   return many && !norm9(day2.name).includes(norm9(plan.name)) ? `${plan.name} \u2013 ${day2.name}` : day2.name;
 }
 function titleMatches(plan, day2, title) {
   const t = norm9(title).replace(/\s*\(leicht\)$/, "");
   const d = norm9(day2.name);
-  const p = norm9(plan.name);
-  return t !== "" && (t === d || t === `${p} \u2013 ${d}` || t === `${p} - ${d}` || t === `${p} ${d}`);
+  const p2 = norm9(plan.name);
+  return t !== "" && (t === d || t === `${p2} \u2013 ${d}` || t === `${p2} - ${d}` || t === `${p2} ${d}`);
 }
 var when = (w) => `${w.date}T${w.startTime ?? ""}`;
 function suggestion(plans, plan, day2, lead, reason) {
@@ -78743,7 +79538,7 @@ function todayStart(plans, next, today, workouts = []) {
   const lead = done.some((w) => w.date === today) ? "N\xE4chstes Training" : "Heute";
   const named = byTitle(plans, done, lead, today);
   if (next) {
-    const plan = plans.find((p) => p.id === next.planId);
+    const plan = plans.find((p2) => p2.id === next.planId);
     const day2 = plan?.days.find((d) => d.id === next.dayId);
     const newerByName = named !== null && next.scheduledDate === null && named.date > (next.previousDate ?? "");
     if (plan && day2 && !newerByName) {
@@ -79037,7 +79832,7 @@ function metricByDay(measurements, metricId) {
     byDay2.set(m2.date, m2.value);
   return [...byDay2].map(([date, value3]) => ({ date, value: value3 })).sort((a2, b) => a2.date < b.date ? -1 : 1);
 }
-var valuesIn = (points2, from, to) => points2.filter((p) => p.date >= from && p.date <= to).map((p) => p.value);
+var valuesIn = (points2, from, to) => points2.filter((p2) => p2.date >= from && p2.date <= to).map((p2) => p2.value);
 function minutesOf7(time2) {
   const m2 = /^(\d{1,2}):(\d{2})/.exec(time2 ?? "");
   if (!m2) return null;
@@ -79117,11 +79912,11 @@ var TREND_LABELS = {
 function trendBefore(points2, date, flatPerWeek = JUMP_LIMITS.trendFlatKgWeek) {
   const lim = JUMP_LIMITS;
   const from = shiftDays(date, -lim.trendMaxDays);
-  const inWindow2 = points2.filter((p) => p.date >= from && p.date < date);
+  const inWindow2 = points2.filter((p2) => p2.date >= from && p2.date < date);
   if (inWindow2.length < lim.trendWeighIns) return { trend: null, found: inWindow2.length };
   const used = inWindow2.slice(-lim.trendWeighIns);
-  const xs = used.map((p) => -(daysBetween(p.date, date) - 1));
-  const ys = used.map((p) => p.value);
+  const xs = used.map((p2) => -(daysBetween(p2.date, date) - 1));
+  const ys = used.map((p2) => p2.value);
   const mx = xs.reduce((a2, b) => a2 + b, 0) / xs.length;
   const my = ys.reduce((a2, b) => a2 + b, 0) / ys.length;
   let sxy = 0;
@@ -79153,7 +79948,7 @@ var hm4 = (minutes6) => {
 var foodsText = (list4, unit, digits = 0) => list4.map((f2) => `${f2.name} (${F4(f2.value, digits)} ${unit})`).join(", ");
 function compValue(inp, metricId, date, flat) {
   const points2 = metricByDay(inp.measurements, metricId);
-  const today = points2.find((p) => p.date === date);
+  const today = points2.find((p2) => p2.date === date);
   if (!today) return null;
   const prior = valuesIn(points2, shiftDays(date, -7), shiftDays(date, -1));
   const mean18 = prior.length >= JUMP_LIMITS.compMinValues ? avg6(prior) : null;
@@ -79889,10 +80684,10 @@ function bloodPressure(inp) {
   const t = inp.today;
   const from = shiftDays(t, -(BP.days - 1));
   const sys = metricByDay(inp.measurements, BP_SYSTOLIC_METRIC_ID).filter(
-    (p) => p.date >= from && p.date <= t
+    (p2) => p2.date >= from && p2.date <= t
   );
   const dia = metricByDay(inp.measurements, BP_DIASTOLIC_METRIC_ID).filter(
-    (p) => p.date >= from && p.date <= t
+    (p2) => p2.date >= from && p2.date <= t
   );
   const recentSys = valuesIn(sys, shiftDays(t, -13), t);
   const recentDia = valuesIn(dia, shiftDays(t, -13), t);
@@ -79916,10 +80711,10 @@ function bloodPressure(inp) {
   );
   const high = [];
   const low3 = [];
-  for (const p of sys) {
-    const s = salt.get(shiftDays(p.date, -1));
+  for (const p2 of sys) {
+    const s = salt.get(shiftDays(p2.date, -1));
     if (s === void 0) continue;
-    (s >= BP.saltG ? high : low3).push(p.value);
+    (s >= BP.saltG ? high : low3).push(p2.value);
   }
   let saltDiff = null;
   if (high.length >= BP.minDays && low3.length >= BP.minDays) {
@@ -79933,10 +80728,10 @@ function bloodPressure(inp) {
       parts2.push(`nach salzreichen Tagen ${formatSigned(saltDiff, 0)} mmHg systolisch`);
   }
   const weight = new Map(
-    metricByDay(inp.measurements, WEIGHT_METRIC_ID).map((p) => [p.date, p.value])
+    metricByDay(inp.measurements, WEIGHT_METRIC_ID).map((p2) => [p2.date, p2.value])
   );
   const pairs = sys.flatMap(
-    (p) => weight.has(p.date) ? [[weight.get(p.date), p.value]] : []
+    (p2) => weight.has(p2.date) ? [[weight.get(p2.date), p2.value]] : []
   );
   if (pairs.length >= BP.minPairs) {
     const r2 = pearson(
@@ -80014,8 +80809,8 @@ function microGapList(inp) {
     if (pct3 === null || pct3 >= MICRO_GAPS.share) continue;
     const foods = (inp.ownFoods ?? []).flatMap((f2) => {
       const v = f2.values[key] ?? 0;
-      const p = v > 0 ? nutrientPercents(key, v, info.unit, group).reference.percent : null;
-      return p !== null && p >= 5 ? [{ name: f2.name, amount: f2.amount, unit: f2.unit, percent: p }] : [];
+      const p2 = v > 0 ? nutrientPercents(key, v, info.unit, group).reference.percent : null;
+      return p2 !== null && p2 >= 5 ? [{ name: f2.name, amount: f2.amount, unit: f2.unit, percent: p2 }] : [];
     }).sort((a2, b) => b.percent - a2.percent).slice(0, MICRO_GAPS.maxFoods);
     gaps.push({ key, label: info.label, unit: info.unit, mean: mean18, percent: pct3, foods });
   }
@@ -80238,9 +81033,9 @@ function alcoholNights(inp) {
       base,
       `Im Tagebuch stehen an ${drinkDays.length} Tagen mindestens ${ALCOHOL.gramsMin} g Alkohol (Getr\xE4nke und Lebensmittel mit BLS-Bezug) \u2013 f\xFCr einen Vergleich braucht es ${ALCOHOL.minNights}.`
     );
-  const hrv2 = new Map(metricByDay(inp.measurements, HRV_METRIC_ID).map((p) => [p.date, p.value]));
+  const hrv2 = new Map(metricByDay(inp.measurements, HRV_METRIC_ID).map((p2) => [p2.date, p2.value]));
   const rhr = new Map(
-    metricByDay(inp.measurements, RESTING_HR_METRIC_ID).map((p) => [p.date, p.value])
+    metricByDay(inp.measurements, RESTING_HR_METRIC_ID).map((p2) => [p2.date, p2.value])
   );
   const logged = new Set(inp.micro.map((d) => d.date));
   const group = (drank) => {
@@ -80383,10 +81178,10 @@ function weeklyGroupSets(inp, count2) {
 function appGroupWeeks(inp, count2) {
   const g2 = weeklyGroupSets(inp, count2);
   const labels2 = weeklyMuscleSets([], [], inp.today, count2).weeks;
-  const r15 = (v) => Math.round(v * 10) / 10;
+  const r14 = (v) => Math.round(v * 10) / 10;
   return {
     weeks: labels2,
-    rows: g2.rows.filter((r2) => r2.sets.some((v) => v > 0)).map((r2) => ({ group: r2.label, sets: r2.sets.map(r15), volumeKg: r2.volumeKg.map(Math.round) }))
+    rows: g2.rows.filter((r2) => r2.sets.some((v) => v > 0)).map((r2) => ({ group: r2.label, sets: r2.sets.map(r14), volumeKg: r2.volumeKg.map(Math.round) }))
   };
 }
 function restPairs2(log, from, to) {
@@ -80486,26 +81281,26 @@ function plateau(inp) {
   const weights = metricByDay(inp.measurements, WEIGHT_METRIC_ID);
   const rows3 = [];
   const levers = /* @__PURE__ */ new Set();
-  for (const p of list4) {
-    const from = p.peak.date > shiftDays(t, -27) ? shiftDays(p.peak.date, 1) : shiftDays(t, -27);
+  for (const p2 of list4) {
+    const from = p2.peak.date > shiftDays(t, -27) ? shiftDays(p2.peak.date, 1) : shiftDays(t, -27);
     const causes = [];
     const add = (flag, text4, lever) => {
       if (!flag) return;
       causes.push(text4);
       levers.add(lever);
     };
-    const sets2 = weeks.rows.find((r2) => r2.id === weeks.mainGroup.get(p.exerciseId));
+    const sets2 = weeks.rows.find((r2) => r2.id === weeks.mainGroup.get(p2.exerciseId));
     const perWeek = sets2 ? avg6(sets2.sets) ?? 0 : null;
     if (sets2 && perWeek !== null) {
       const group = sets2.label;
       add(perWeek < PLATEAU.setsMin, `${group} nur ${F8(perWeek, 1)} S\xE4tze je Woche`, "volume-low");
       add(perWeek > PLATEAU.setsMax, `${group} ${F8(perWeek, 1)} S\xE4tze je Woche`, "volume-high");
     }
-    const rests = restPairs2(inp.setLog, from, t).filter((r2) => r2.exerciseId === p.exerciseId).map((r2) => r2.restSeconds);
+    const rests = restPairs2(inp.setLog, from, t).filter((r2) => r2.exerciseId === p2.exerciseId).map((r2) => r2.restSeconds);
     const rest = rests.length >= 3 ? med(rests) : null;
     if (rest !== null) add(rest < PLATEAU.restSeconds, `Pausen im Median ${clock8(rest)}`, "rest");
     const rpes = workSets(inp.setLog, from, t).flatMap(
-      (s) => s.exerciseId === p.exerciseId && s.rpe !== null ? [s.rpe] : []
+      (s) => s.exerciseId === p2.exerciseId && s.rpe !== null ? [s.rpe] : []
     );
     const rpe = rpes.length >= 3 ? avg6(rpes) : null;
     if (rpe !== null) add(rpe < PLATEAU.rpeMin, `RPE im Mittel ${F8(rpe, 1)}`, "rpe");
@@ -80532,9 +81327,9 @@ function plateau(inp) {
         "sleep"
       );
     rows3.push({
-      label: p.name,
-      value: `seit ${formatDate(p.peak.date)} kein Bestwert`,
-      note: `${p.sessionsSince} Einheiten, bester Wert seither ${F8(p.bestSince, 1)} kg gegen\xFCber ${F8(p.peak.value, 1)} kg${causes.length ? ` \xB7 auff\xE4llig: ${causes.join(", ")}` : " \xB7 nichts Erfasstes auff\xE4llig"}`
+      label: p2.name,
+      value: `seit ${formatDate(p2.peak.date)} kein Bestwert`,
+      note: `${p2.sessionsSince} Einheiten, bester Wert seither ${F8(p2.bestSince, 1)} kg gegen\xFCber ${F8(p2.peak.value, 1)} kg${causes.length ? ` \xB7 auff\xE4llig: ${causes.join(", ")}` : " \xB7 nichts Erfasstes auff\xE4llig"}`
     });
   }
   const LEVER_TEXT = {
@@ -80548,7 +81343,7 @@ function plateau(inp) {
   };
   const order = ["volume-low", "volume-high", "rest", "rpe", "kcal", "protein", "sleep"];
   const todo = order.filter((k) => levers.has(k)).map((k) => LEVER_TEXT[k] ?? k);
-  const names = list4.map((p) => p.name).join(", ");
+  const names = list4.map((p2) => p2.name).join(", ");
   return {
     ...base,
     status: todo.length ? "act" : "info",
@@ -80581,7 +81376,7 @@ function restEffect(inp) {
   };
   const t = inp.today;
   const pairs = restPairs2(inp.setLog, shiftDays(t, -(REST_EFFECT.days - 1)), t).filter(
-    (p) => p.sameWeight
+    (p2) => p2.sameWeight
   );
   if (pairs.length < REST_EFFECT.minPairs)
     return noData(
@@ -80589,8 +81384,8 @@ function restEffect(inp) {
       `Noch zu wenige Satzpaare mit Zeitpunkt (${pairs.length} von ${REST_EFFECT.minPairs}). Sie entstehen beim Abhaken der S\xE4tze im laufenden Training.`
     );
   const buckets = REST_BUCKETS.map((b) => {
-    const list4 = pairs.filter((p) => p.restSeconds >= b.from && p.restSeconds < b.to);
-    return { ...b, n: list4.length, drop: avg6(list4.map((p) => p.reps - p.nextReps)) };
+    const list4 = pairs.filter((p2) => p2.restSeconds >= b.from && p2.restSeconds < b.to);
+    return { ...b, n: list4.length, drop: avg6(list4.map((p2) => p2.reps - p2.nextReps)) };
   });
   const rows3 = buckets.filter((b) => b.n > 0).map((b) => ({
     label: `Pause ${b.label}`,
@@ -80598,20 +81393,20 @@ function restEffect(inp) {
     note: `${b.n} Satzpaare`
   }));
   const byEx = /* @__PURE__ */ new Map();
-  for (const p of pairs) byEx.set(p.exerciseName, [...byEx.get(p.exerciseName) ?? [], p]);
+  for (const p2 of pairs) byEx.set(p2.exerciseName, [...byEx.get(p2.exerciseName) ?? [], p2]);
   for (const [name, list4] of [...byEx].sort((a2, b) => b[1].length - a2[1].length).slice(0, 3)) {
     if (list4.length < REST_EFFECT.minBucket) continue;
     rows3.push({
       label: name,
-      value: `${formatSigned(-(avg6(list4.map((p) => p.reps - p.nextReps)) ?? 0), 1)} Wdh.`,
-      note: `Pause im Median ${clock8(med(list4.map((p) => p.restSeconds)) ?? 0)}, ${list4.length} Satzpaare`
+      value: `${formatSigned(-(avg6(list4.map((p2) => p2.reps - p2.nextReps)) ?? 0), 1)} Wdh.`,
+      note: `Pause im Median ${clock8(med(list4.map((p2) => p2.restSeconds)) ?? 0)}, ${list4.length} Satzpaare`
     });
   }
   const rated = buckets.filter((b) => b.n >= REST_EFFECT.minBucket && b.drop !== null);
   const most = [...rated].sort((a2, b) => b.n - a2.n)[0];
   const enough = rated.find((b) => (b.drop ?? 99) <= REST_EFFECT.okDrop);
-  const all = avg6(pairs.map((p) => p.reps - p.nextReps)) ?? 0;
-  const summary = `Im Mittel ${formatSigned(-all, 1)} Wiederholungen von Satz zu Satz bei gleichem Gewicht (${pairs.length} Satzpaare, Pause im Median ${clock8(med(pairs.map((p) => p.restSeconds)) ?? 0)}).`;
+  const all = avg6(pairs.map((p2) => p2.reps - p2.nextReps)) ?? 0;
+  const summary = `Im Mittel ${formatSigned(-all, 1)} Wiederholungen von Satz zu Satz bei gleichem Gewicht (${pairs.length} Satzpaare, Pause im Median ${clock8(med(pairs.map((p2) => p2.restSeconds)) ?? 0)}).`;
   if (most && (most.drop ?? 0) > REST_EFFECT.highDrop)
     return {
       ...base,
@@ -80850,7 +81645,7 @@ function sessionPerformance(inp, from) {
     e.sessions.forEach((s, i) => {
       if (i < 2 || s.date < from) return;
       const prev = e.sessions.slice(Math.max(0, i - 3), i);
-      const ref2 = avg6(prev.map((p) => p.value));
+      const ref2 = avg6(prev.map((p2) => p2.value));
       if (!ref2) return;
       const w = perWorkout.get(s.workoutId) ?? { date: s.date, ratios: [] };
       w.ratios.push((s.value / ref2 - 1) * 100);
@@ -81079,9 +81874,9 @@ var OUTCOMES = [
   { id: "rhr", label: "Ruhepuls am Morgen", unit: "/min", better: "lower", notable: 2 }
 ];
 function nightsOf2(inp, from) {
-  const hrv2 = new Map(metricByDay(inp.measurements, HRV_METRIC_ID).map((p) => [p.date, p.value]));
+  const hrv2 = new Map(metricByDay(inp.measurements, HRV_METRIC_ID).map((p2) => [p2.date, p2.value]));
   const rhr = new Map(
-    metricByDay(inp.measurements, RESTING_HR_METRIC_ID).map((p) => [p.date, p.value])
+    metricByDay(inp.measurements, RESTING_HR_METRIC_ID).map((p2) => [p2.date, p2.value])
   );
   const byDate3 = /* @__PURE__ */ new Map();
   const get2 = (date) => {
@@ -81244,8 +82039,8 @@ function factorsOf(inp, nights, extra) {
         detail: "Lutealphase (nach dem Eisprung) gegen Periode und Follikelphase; Tage um den Eisprung z\xE4hlen nicht"
       },
       (_n, eve) => {
-        const p = ph.get(eve);
-        return p === void 0 || p === "ovulatory" ? null : p === "luteal";
+        const p2 = ph.get(eve);
+        return p2 === void 0 || p2 === "ovulatory" ? null : p2 === "luteal";
       }
     );
   }
@@ -83256,7 +84051,7 @@ var P112 = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95];
 var band = (ageMin, ageMax, values) => ({
   ageMin,
   ageMax,
-  points: P112.map((p, i) => [p, values[i] ?? Number.NaN])
+  points: P112.map((p2, i) => [p2, values[i] ?? Number.NaN])
 });
 var SIT_REACH_NORMS = {
   key: "sit_reach",
@@ -83371,7 +84166,7 @@ var SRT_REFERENCE_SOURCE = "Ara\xFAjo et al., Eur J Prev Cardiol 2020 (Referenzw
 var SEX_LABEL = { male: "M\xE4nner", female: "Frauen" };
 var ageLabel = (min2, max) => max === null ? `${min2}+ Jahre` : `${min2}\u2013${max - 1} Jahre`;
 function pointAt(band2, percentile) {
-  const hit2 = band2?.points.find(([p]) => p === percentile);
+  const hit2 = band2?.points.find(([p2]) => p2 === percentile);
   return hit2 && Number.isFinite(hit2[1]) ? hit2[1] : null;
 }
 function hintText(h) {
@@ -84169,22 +84964,22 @@ function strapBeats(packets) {
   const out = [];
   let lastT = null;
   let broken = false;
-  for (const p of packets) {
-    const h = parseHeartRate(p.bytes);
+  for (const p2 of packets) {
+    const h = parseHeartRate(p2.bytes);
     if (!h) continue;
     if (h.contact === false) {
       broken = true;
-      lastT = p.tMs;
+      lastT = p2.tMs;
       continue;
     }
     if (h.rr.length === 0) continue;
     const expected = h.rr.reduce((a2, b) => a2 + b, 0);
-    const lost = lastT !== null && p.tMs - lastT - expected > STRAP.lossMs;
+    const lost = lastT !== null && p2.tMs - lastT - expected > STRAP.lossMs;
     h.rr.forEach((rr, i) => {
-      out.push({ tMs: p.tMs, rr, gap: i === 0 && (lost || broken) });
+      out.push({ tMs: p2.tMs, rr, gap: i === 0 && (lost || broken) });
     });
     broken = false;
-    lastT = p.tMs;
+    lastT = p2.tMs;
   }
   return out;
 }
@@ -84315,8 +85110,8 @@ function strapLive(packets) {
   let bpm = null;
   let contact = null;
   let beats = 0;
-  for (const p of packets) {
-    const h = parseHeartRate(p.bytes);
+  for (const p2 of packets) {
+    const h = parseHeartRate(p2.bytes);
     if (!h) continue;
     bpm = h.bpm > 0 ? h.bpm : bpm;
     contact = h.contact;
@@ -84558,15 +85353,15 @@ function liveCardio(packets) {
   let weighted = 0;
   let weight = 0;
   const points2 = [];
-  for (const p of packets) {
-    const h = parseHeartRate(p.bytes);
+  for (const p2 of packets) {
+    const h = parseHeartRate(p2.bytes);
     if (!h) continue;
     contact = h.contact;
     if (h.contact === false || h.bpm < LIVE_BPM_MIN || h.bpm > LIVE_BPM_MAX) continue;
     bpm = h.bpm;
     valid2 += 1;
     max = max === null ? h.bpm : Math.max(max, h.bpm);
-    points2.push({ t: p.tMs / 1e3, bpm: h.bpm });
+    points2.push({ t: p2.tMs / 1e3, bpm: h.bpm });
   }
   for (let i = 0; i < points2.length; i += 1) {
     const cur = points2[i];
@@ -84789,12 +85584,12 @@ function holidayOn(date, s) {
   return holidaysOfYear(Number(date.slice(0, 4)), s).find((h) => h.date === date) ?? null;
 }
 function holidayLabel(h) {
-  const names = [...new Set(h.parts.map((p) => p.name))];
+  const names = [...new Set(h.parts.map((p2) => p2.name))];
   if (names.length === 1) {
-    const note = h.parts.find((p) => p.note)?.note;
-    return `${names[0]} (${h.parts.map((p) => p.country).join(" \xB7 ")})${note ? ` \u2013 ${note}` : ""}`;
+    const note = h.parts.find((p2) => p2.note)?.note;
+    return `${names[0]} (${h.parts.map((p2) => p2.country).join(" \xB7 ")})${note ? ` \u2013 ${note}` : ""}`;
   }
-  return h.parts.map((p) => `${p.name} (${p.country}${p.note ? `, ${p.note}` : ""})`).join(" \xB7 ");
+  return h.parts.map((p2) => `${p2.name} (${p2.country}${p2.note ? `, ${p2.note}` : ""})`).join(" \xB7 ");
 }
 function holidayTomorrow(today, s) {
   return holidayOn(shift5(today, 1), s);
@@ -85137,10 +85932,10 @@ var DayCollector = class {
 
 // src/domain/wearables/apple.ts
 function localStamp(d) {
-  const p = (n3) => String(n3).padStart(2, "0");
-  const date = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  const p2 = (n3) => String(n3).padStart(2, "0");
+  const date = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
   return {
-    at: `${date}T${p(d.getHours())}:${p(d.getMinutes())}`,
+    at: `${date}T${p2(d.getHours())}:${p2(d.getMinutes())}`,
     date,
     minute: d.getHours() * 60 + d.getMinutes()
   };
@@ -85665,26 +86460,26 @@ async function parseHuawei(files) {
       if (!rec || typeof rec !== "object") continue;
       const r2 = rec;
       const points2 = Array.isArray(r2.samplePoints) ? r2.samplePoints : [];
-      for (const p of points2) {
-        const key = String(p.key ?? "");
-        const start = toDate(p.startTime);
+      for (const p2 of points2) {
+        const key = String(p2.key ?? "");
+        const start = toDate(p2.startTime);
         if (!start) continue;
         if (r2.type === 9 || key.startsWith("PROFESSIONAL_SLEEP")) {
           const stage = stageOf(key);
-          const end = toDate(p.endTime);
+          const end = toDate(p2.endTime);
           if (stage && end) {
             segments2.push({ start, end, stage });
             any = true;
           }
         } else if (r2.type === 10006 || key === "WEIGHT_BODYFAT_BROAD") {
-          const v = valueObj(p.value);
+          const v = valueObj(p2.value);
           const w = num13(v?.bodyWeight);
           if (w !== null) {
             c.addWeight(localDate(start), w, start.getTime());
             any = true;
           }
         } else if (/REST/i.test(key) && /HEART/i.test(key)) {
-          const v = num13(p.value) ?? num13(valueObj(p.value)?.value);
+          const v = num13(p2.value) ?? num13(valueObj(p2.value)?.value);
           if (v !== null && v >= 25 && v <= 150) {
             c.addRestingHr(localDate(start), v);
             any = true;
@@ -86159,19 +86954,19 @@ async function listZip2(blob) {
   const cd = await bytes(blob, cdOffset, cdOffset + cdSize);
   const decoder = new TextDecoder("utf-8");
   const entries = [];
-  let p = 0;
-  for (let n3 = 0; n3 < count2 && p + 46 <= cd.byteLength; n3++) {
-    if (cd.getUint32(p, true) !== CENTRAL) break;
-    const flags = cd.getUint16(p + 8, true);
-    const method = cd.getUint16(p + 10, true);
-    let compressedSize = cd.getUint32(p + 20, true);
-    let size = cd.getUint32(p + 24, true);
-    const nameLen = cd.getUint16(p + 28, true);
-    const extraLen = cd.getUint16(p + 30, true);
-    const commentLen = cd.getUint16(p + 32, true);
-    let localOffset = cd.getUint32(p + 42, true);
-    const name = decoder.decode(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nameLen));
-    let e = p + 46 + nameLen;
+  let p2 = 0;
+  for (let n3 = 0; n3 < count2 && p2 + 46 <= cd.byteLength; n3++) {
+    if (cd.getUint32(p2, true) !== CENTRAL) break;
+    const flags = cd.getUint16(p2 + 8, true);
+    const method = cd.getUint16(p2 + 10, true);
+    let compressedSize = cd.getUint32(p2 + 20, true);
+    let size = cd.getUint32(p2 + 24, true);
+    const nameLen = cd.getUint16(p2 + 28, true);
+    const extraLen = cd.getUint16(p2 + 30, true);
+    const commentLen = cd.getUint16(p2 + 32, true);
+    let localOffset = cd.getUint32(p2 + 42, true);
+    const name = decoder.decode(new Uint8Array(cd.buffer, cd.byteOffset + p2 + 46, nameLen));
+    let e = p2 + 46 + nameLen;
     const extraEnd = e + extraLen;
     while (e + 4 <= extraEnd) {
       const id6 = cd.getUint16(e, true);
@@ -86200,7 +86995,7 @@ async function listZip2(blob) {
         encrypted: (flags & 1) === 1
       });
     }
-    p = extraEnd + commentLen;
+    p2 = extraEnd + commentLen;
   }
   return entries;
 }
@@ -86322,24 +87117,24 @@ var ORDER4 = [
 async function parseWearableFiles(picked, progress2) {
   const sources2 = [];
   const errors = [];
-  for (const p of picked) {
-    if (isZipName(p.name)) {
-      progress2?.(`Inhalt von \u201E${p.name}\u201C wird gelesen \u2026`);
+  for (const p2 of picked) {
+    if (isZipName(p2.name)) {
+      progress2?.(`Inhalt von \u201E${p2.name}\u201C wird gelesen \u2026`);
       try {
-        for (const e of await listZip2(p.blob)) {
+        for (const e of await listZip2(p2.blob)) {
           if (e.encrypted) {
             errors.push(
-              `${p.name}: \u201E${e.name}\u201C ist mit einem Passwort gesch\xFCtzt \u2013 bitte die ZIP-Datei vorher entpacken und die Dateien direkt w\xE4hlen.`
+              `${p2.name}: \u201E${e.name}\u201C ist mit einem Passwort gesch\xFCtzt \u2013 bitte die ZIP-Datei vorher entpacken und die Dateien direkt w\xE4hlen.`
             );
             continue;
           }
-          sources2.push(zipSource(p.blob, e));
+          sources2.push(zipSource(p2.blob, e));
         }
       } catch (err) {
-        errors.push(`${p.name}: ${err instanceof Error ? err.message : String(err)}`);
+        errors.push(`${p2.name}: ${err instanceof Error ? err.message : String(err)}`);
       }
     } else {
-      sources2.push(fileSource(p.name, p.blob));
+      sources2.push(fileSource(p2.name, p2.blob));
     }
   }
   const groups = /* @__PURE__ */ new Map();
@@ -87894,9 +88689,9 @@ var HEADER_PORTION = new RegExp(String.raw`(pro|je|per)\s+(${PORTION_WORDS})`, "
 function portionColumnFirst(rawRows) {
   for (const raw of rawRows) {
     const row2 = normalizeRow(raw);
-    const p = HEADER_PORTION.exec(row2);
+    const p2 = HEADER_PORTION.exec(row2);
     const h = HEADER_100.exec(row2);
-    if (p && h) return p.index < h.index;
+    if (p2 && h) return p2.index < h.index;
   }
   return false;
 }
@@ -88069,7 +88864,7 @@ function guessFoodInput(g2, today) {
 var weekOverview_exports = {};
 __export(weekOverview_exports, {
   WEEK_KIND_LABELS: () => WEEK_KIND_LABELS,
-  mondayOf: () => mondayOf,
+  mondayOf: () => mondayOf2,
   partsKind: () => partsKind,
   partsLabel: () => partsLabel,
   summarizeWeek: () => summarizeWeek,
@@ -88092,13 +88887,13 @@ function workoutParts(w, cardioBlocks2) {
   return parts2.length ? parts2 : ["strength"];
 }
 function partsLabel(parts2) {
-  return parts2.map((p) => PART_LABELS[p]).join(" + ");
+  return parts2.map((p2) => PART_LABELS[p2]).join(" + ");
 }
 function partsKind(parts2) {
   return parts2.length === 1 ? parts2[0] ?? "strength" : "mixed";
 }
 var WEEKDAYS4 = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-function mondayOf(iso6) {
+function mondayOf2(iso6) {
   const [y, m2, d] = iso6.split("-").map(Number);
   const date = new Date(y ?? 2e3, (m2 ?? 1) - 1, d ?? 1);
   const back = (date.getDay() + 6) % 7;
@@ -88232,7 +89027,7 @@ var WEEK_KIND_LABELS = {
 };
 function trainingMobility(workouts, cardio, from, to) {
   const mondays = new Set(
-    workouts.filter((w) => w.date >= from && w.date <= to).map((w) => mondayOf(w.date))
+    workouts.filter((w) => w.date >= from && w.date <= to).map((w) => mondayOf2(w.date))
   );
   const out = [];
   for (const monday2 of mondays) {
@@ -88297,18 +89092,18 @@ function serializePlannedChecks(checks) {
   return Object.keys(checks).length ? JSON.stringify(checks) : null;
 }
 function plannedTodos(planned, workouts, checks, date) {
-  const day2 = planned.filter((p) => p.date === date);
+  const day2 = planned.filter((p2) => p2.date === date);
   const match = matchPlannedDone(day2, workouts);
   const manual = new Set(checks[date] ?? []);
-  return [...day2].sort((a2, b) => (a2.time ?? "99").localeCompare(b.time ?? "99")).map((p) => {
-    const workoutId = match.get(p.key) ?? null;
+  return [...day2].sort((a2, b) => (a2.time ?? "99").localeCompare(b.time ?? "99")).map((p2) => {
+    const workoutId = match.get(p2.key) ?? null;
     return {
-      key: p.key,
-      date: p.date,
-      dayName: p.dayName,
-      planName: p.planName,
-      time: p.time,
-      done: workoutId !== null || manual.has(p.key),
+      key: p2.key,
+      date: p2.date,
+      dayName: p2.dayName,
+      planName: p2.planName,
+      time: p2.time,
+      done: workoutId !== null || manual.has(p2.key),
       auto: workoutId !== null,
       workoutId
     };
@@ -88489,19 +89284,19 @@ function tokenOf(d) {
 var same2 = (a2, b) => a2.t === b.t && (a2.t !== "train" || b.t === "train" && a2.keys.join("|") === b.keys.join("|"));
 function bestPeriod(seq, eq, skip, maxP, minShare) {
   let best = null;
-  for (let p = 2; p <= maxP && p * 2 <= seq.length; p++) {
+  for (let p2 = 2; p2 <= maxP && p2 * 2 <= seq.length; p2++) {
     let compared = 0;
     let hits = 0;
-    for (let i = p; i < seq.length; i++) {
+    for (let i = p2; i < seq.length; i++) {
       const a2 = seq[i];
-      const b = seq[i - p];
+      const b = seq[i - p2];
       if (skip(a2) || skip(b)) continue;
       compared += 1;
       if (eq(a2, b)) hits += 1;
     }
-    if (compared < p) continue;
+    if (compared < p2) continue;
     const share2 = hits / compared;
-    if (share2 >= minShare && (!best || share2 > best.share + 1e-9)) best = { p, share: share2 };
+    if (share2 >= minShare && (!best || share2 > best.share + 1e-9)) best = { p: p2, share: share2 };
   }
   return best?.p ?? null;
 }
@@ -88533,14 +89328,14 @@ function detectScheme(history, planDays, start, {
   const seq = (first < 0 ? [] : hist.slice(first)).map(tokenOf);
   const dates = Array.from({ length: days3 }, (_, i) => addDays7(start, i));
   const free = dates.filter((d) => !occupied.has(d));
-  const p = bestPeriod(seq, same2, (a2) => a2.t === "unknown", 28, 0.8);
-  if (p !== null && seq.some((x) => x.t === "train")) {
+  const p2 = bestPeriod(seq, same2, (a2) => a2.t === "unknown", 28, 0.8);
+  if (p2 !== null && seq.some((x) => x.t === "train")) {
     const entries2 = [];
     const n3 = seq.length;
     for (const date of free) {
       const t = n3 + dates.indexOf(date);
       let tok = null;
-      for (let j = t - p; j >= 0; j -= p) {
+      for (let j = t - p2; j >= 0; j -= p2) {
         const x = seq[j];
         if (x && x.t !== "unknown") {
           tok = x;
@@ -88552,12 +89347,12 @@ function detectScheme(history, planDays, start, {
         tok.t === "train" ? { date, keys: [...tok.keys], rest: false } : { date, keys: [], rest: true }
       );
     }
-    const cycle = seq.slice(n3 - p).map(
+    const cycle = seq.slice(n3 - p2).map(
       (x) => x.t === "train" ? x.keys.map((k) => label.get(k) ?? k).join(" + ") : x.t === "rest" ? "Restday" : "frei"
     );
     return {
       kind: "period",
-      summary: `Wiederkehrende Folge \xFCber ${p} Tage: ${cycle.join(" \u2192 ")}.`,
+      summary: `Wiederkehrende Folge \xFCber ${p2} Tage: ${cycle.join(" \u2192 ")}.`,
       entries: entries2
     };
   }
@@ -88724,7 +89519,7 @@ var NEAT_PERIODS = [
 ];
 var DEFAULT_NEAT_PERIOD = "14d";
 function neatPeriod(key) {
-  return NEAT_PERIODS.find((p) => p.key === key) ?? NEAT_PERIODS[1];
+  return NEAT_PERIODS.find((p2) => p2.key === key) ?? NEAT_PERIODS[1];
 }
 function periodFrom(today, period) {
   return addDaysIso(today, -(period.days - 1));
@@ -88754,7 +89549,7 @@ function stepSeries2(days3, today, period) {
   const sums = new Map(starts.map((d) => [d, { sum: 0, days: 0 }]));
   let total = 0;
   let counted = 0;
-  let withGoal = 0;
+  let withGoal2 = 0;
   let goalReached = 0;
   const goalCount = /* @__PURE__ */ new Map();
   for (const d of days3) {
@@ -88767,7 +89562,7 @@ function stepSeries2(days3, today, period) {
     total += d.steps;
     counted += 1;
     if (d.goal !== null && d.goal !== void 0 && d.goal > 0) {
-      withGoal += 1;
+      withGoal2 += 1;
       if (d.steps >= d.goal) goalReached += 1;
       goalCount.set(d.goal, (goalCount.get(d.goal) ?? 0) + 1);
     }
@@ -88783,8 +89578,8 @@ function stepSeries2(days3, today, period) {
     bucket: period.bucket,
     average: counted > 0 ? Math.round(total / counted) : null,
     total,
-    withData: points2.filter((p) => p.entries > 0).length,
-    withGoal,
+    withData: points2.filter((p2) => p2.entries > 0).length,
+    withGoal: withGoal2,
     goalReached,
     goal,
     from,
@@ -88816,13 +89611,13 @@ function cardioSeries(entries, today, period, measure = "minutes") {
     const value3 = measure === "sessions" ? slot.workouts.size : Math.round(slot.seconds / 60);
     return { date, value: value3, entries: slot.workouts.size };
   });
-  const total = points2.reduce((a2, p) => a2 + p.value, 0);
+  const total = points2.reduce((a2, p2) => a2 + p2.value, 0);
   return {
     points: points2,
     bucket,
     average: points2.length > 0 ? Math.round(total / points2.length) : null,
     total,
-    withData: points2.filter((p) => p.value > 0).length,
+    withData: points2.filter((p2) => p2.value > 0).length,
     withGoal: 0,
     goalReached: 0,
     goal: null,
@@ -89133,11 +89928,11 @@ var PARTS2 = {
   added_sugar: "carbs"
 };
 function macroEnergy(v) {
-  const p = v.get("protein");
+  const p2 = v.get("protein");
   const c = v.get("carbs");
   const f2 = v.get("fat");
-  if (p === void 0 || c === void 0 || f2 === void 0) return null;
-  return 4 * p + 4 * c + 9 * f2 + 2 * (v.get("fiber") ?? 0) + 7 * (v.get("alcohol") ?? 0);
+  if (p2 === void 0 || c === void 0 || f2 === void 0) return null;
+  return 4 * p2 + 4 * c + 9 * f2 + 2 * (v.get("fiber") ?? 0) + 7 * (v.get("alcohol") ?? 0);
 }
 function checkPlausible(lines2) {
   const out = lines2.map((l) => ({ ...l }));
@@ -89729,15 +90524,15 @@ var CURVE_SOURCE_LABELS = {
 };
 function minuteHr(hr) {
   const by = /* @__PURE__ */ new Map();
-  for (const p of hr) {
-    if (!Number.isFinite(p.bpm) || p.bpm < 25 || p.bpm > 250) continue;
-    const m2 = Math.floor(p.second / 60);
-    by.set(m2, [...by.get(m2) ?? [], p.bpm]);
+  for (const p2 of hr) {
+    if (!Number.isFinite(p2.bpm) || p2.bpm < 25 || p2.bpm > 250) continue;
+    const m2 = Math.floor(p2.second / 60);
+    by.set(m2, [...by.get(m2) ?? [], p2.bpm]);
   }
   return [...by.entries()].sort((a2, b) => a2[0] - b[0]).map(([minute, list4]) => ({ minute, bpm: list4.reduce((s, v) => s + v, 0) / list4.length }));
 }
-function fatShare(x, p) {
-  const c = p - CURVE_WIDTH * Math.log(FAT_CEILING / 0.5 - 1);
+function fatShare(x, p2) {
+  const c = p2 - CURVE_WIDTH * Math.log(FAT_CEILING / 0.5 - 1);
   return FAT_CEILING / (1 + Math.exp((x - c) / CURVE_WIDTH));
 }
 var median8 = (xs) => {
@@ -89804,8 +90599,8 @@ function energyCurve(input) {
   const kcal3 = input.kcal && input.kcal > 0 ? input.kcal : null;
   if (!kcal3) return null;
   const kcalOf = (r2) => kcal3 * r2.vo2 / totalVo2;
-  const fatOf = (p2) => rel.reduce((s, r2) => s + kcalOf(r2) * fatShare(r2.x, p2), 0) / kcal3;
-  let p;
+  const fatOf = (p3) => rel.reduce((s, r2) => s + kcalOf(r2) * fatShare(r2.x, p3), 0) / kcal3;
+  let p2;
   let source;
   let clamped = false;
   const carb = input.carbPct ?? null;
@@ -89815,10 +90610,10 @@ function energyCurve(input) {
     let lo = 0.1;
     let hi = 1;
     if (fatOf(lo) > target) {
-      p = lo;
+      p2 = lo;
       clamped = true;
     } else if (fatOf(hi) < target) {
-      p = hi;
+      p2 = hi;
       clamped = true;
     } else {
       for (let k = 0; k < 60; k++) {
@@ -89826,17 +90621,17 @@ function energyCurve(input) {
         if (fatOf(midP) < target) lo = midP;
         else hi = midP;
       }
-      p = (lo + hi) / 2;
+      p2 = (lo + hi) / 2;
     }
     source = "watch";
   } else {
     const h = median8(input.history ?? []);
-    p = h ?? DEFAULT_CROSSOVER;
+    p2 = h ?? DEFAULT_CROSSOVER;
     source = h !== null ? "history" : "literature";
   }
   const minutes6 = rel.map((r2) => {
     const k = kcalOf(r2);
-    const f2 = fatShare(r2.x, p);
+    const f2 = fatShare(r2.x, p2);
     return {
       minute: r2.minute,
       bpm: r2.bpm,
@@ -89845,9 +90640,9 @@ function energyCurve(input) {
       carbs: k * (1 - pr) * (1 - f2)
     };
   });
-  const i = (p * vo2max - REST_VO2) / (vo2max - REST_VO2);
+  const i = (p2 * vo2max - REST_VO2) / (vo2max - REST_VO2);
   const crossoverHr = i > 0 && i < 1 ? Math.round(rest + i * (max - rest)) : null;
-  return finish(minutes6, source, p, crossoverHr, clamped, kcal3);
+  return finish(minutes6, source, p2, crossoverHr, clamped, kcal3);
 }
 function finish(minutes6, source, crossover, crossoverHr, clamped, watchKcal) {
   const sum = (k) => minutes6.reduce((s, m2) => s + m2[k], 0);
@@ -89992,11 +90787,11 @@ var round11 = (v, decimals) => {
   return Math.round(v * f2) / f2;
 };
 function splitAmount(amount, pct3, decimals = 1) {
-  const p = clampPct(pct3);
+  const p2 = clampPct(pct3);
   if (!Number.isFinite(amount) || amount <= 0) return { part: 0, rest: 0 };
-  if (p >= 100) return { part: round11(amount, decimals), rest: 0 };
-  if (p <= 0) return { part: 0, rest: round11(amount, decimals) };
-  const part = round11(amount * p / 100, decimals);
+  if (p2 >= 100) return { part: round11(amount, decimals), rest: 0 };
+  if (p2 <= 0) return { part: 0, rest: round11(amount, decimals) };
+  const part = round11(amount * p2 / 100, decimals);
   return { part, rest: round11(amount - part, decimals) };
 }
 function splitValues(values, pct3) {
@@ -90019,9 +90814,9 @@ function splitShares(keys, checked, master, overrides) {
 var validSplitTime = (time2) => /^([01]\d|2[0-3]):[0-5]\d$/.test(time2.trim());
 function splitDish(dish, pct3) {
   if (!dish) return { part: null, rest: null };
-  const p = clampPct(pct3) / 100;
+  const p2 = clampPct(pct3) / 100;
   const round20 = (v) => Math.round(v * 1e3) / 1e3;
-  const partPortions = round20(dish.portions * p);
+  const partPortions = round20(dish.portions * p2);
   const restPortions = round20(dish.portions - partPortions);
   return {
     part: partPortions > 0 ? { key: `${dish.key}-s`, name: dish.name, portions: partPortions } : null,
@@ -90366,7 +91161,7 @@ var list3 = (xs) => xs.length <= 1 ? xs[0] ?? "" : `${xs.slice(0, -1).join(", ")
 function gutNextSteps(w) {
   const scale3 = w.digestionCounted ? 1 : 100 / 95;
   const out = [];
-  const suggest = w.suggestions.map((p) => p.name);
+  const suggest = w.suggestions.map((p2) => p2.name);
   if (w.daysWithFood < 7)
     out.push({
       key: "diary",
@@ -90378,13 +91173,13 @@ function gutNextSteps(w) {
         "Bei Gerichten die Zutaten in die Notiz schreiben (\u201EZutaten: \u2026\u201C), sonst erkennt die App die Pflanzen nicht."
       ]
     });
-  for (const p of w.parts) {
-    const open = p.max - p.points;
-    if (p.key === "digestion") {
+  for (const p2 of w.parts) {
+    const open = p2.max - p2.points;
+    if (p2.key === "digestion") {
       if (!w.digestionCounted) {
         out.push({
           key: "digestion",
-          label: p.label,
+          label: p2.label,
           gain: null,
           status: "Noch nicht gewertet \u2013 es fehlt das Verdauungstagebuch.",
           steps: [
@@ -90395,9 +91190,9 @@ function gutNextSteps(w) {
       } else if (open >= 0.25) {
         out.push({
           key: "digestion",
-          label: p.label,
+          label: p2.label,
           gain: round19(open * scale3),
-          status: `${p.value}.`,
+          status: `${p2.value}.`,
           steps: [
             "Ballaststoffe langsam steigern und genug trinken (etwa 30\u201335 ml je kg K\xF6rpergewicht).",
             TRIGGERS_STEP
@@ -90408,12 +91203,12 @@ function gutNextSteps(w) {
     }
     if (open < 0.25) continue;
     const gain = round19(open * scale3);
-    switch (p.key) {
+    switch (p2.key) {
       case "variety": {
         const miss = Math.max(0, PLANT_TARGET - w.plantPoints);
         out.push({
-          key: p.key,
-          label: p.label,
+          key: p2.key,
+          label: p2.label,
           gain,
           status: `${pointsText(w.plantPoints)} von ${PLANT_TARGET} Pflanzenpunkten \u2013 noch ${pointsText(miss)}.`,
           steps: [
@@ -90427,10 +91222,10 @@ function gutNextSteps(w) {
       case "breadth": {
         const missing = w.groups.filter((g2) => g2.plants.length === 0).map((g2) => g2.label);
         out.push({
-          key: p.key,
-          label: p.label,
+          key: p2.key,
+          label: p2.label,
           gain,
-          status: `${p.value} Gruppen dabei.`,
+          status: `${p2.value} Gruppen dabei.`,
           steps: missing.length ? [`Es fehlen: ${list3(missing)} \u2013 je eine Pflanze daraus reicht.`] : []
         });
         break;
@@ -90438,10 +91233,10 @@ function gutNextSteps(w) {
       case "fiber": {
         const gap = w.fiberAvgG === null ? FIBER_TARGET_G : Math.max(0, FIBER_TARGET_G - w.fiberAvgG);
         out.push({
-          key: p.key,
-          label: p.label,
+          key: p2.key,
+          label: p2.label,
           gain,
-          status: w.fiberAvgG === null ? "Keine Ballaststoffwerte in den Eintr\xE4gen." : `${p.value} \u2013 noch etwa ${Math.round(gap)} g pro Tag.`,
+          status: w.fiberAvgG === null ? "Keine Ballaststoffwerte in den Eintr\xE4gen." : `${p2.value} \u2013 noch etwa ${Math.round(gap)} g pro Tag.`,
           steps: [
             "Beispiele: 40 g Haferflocken \u2248 4 g, 150 g gekochte Linsen \u2248 12 g, 1 EL Leinsamen \u2248 3 g, 1 Apfel \u2248 4 g.",
             "Langsam steigern und mehr trinken."
@@ -90452,12 +91247,12 @@ function gutNextSteps(w) {
       case "fermented":
       case "prebiotic":
       case "polyphenol": {
-        const days3 = p.key === "fermented" ? w.fermentedDays : p.key === "prebiotic" ? w.prebioticDays : w.polyphenolDays;
+        const days3 = p2.key === "fermented" ? w.fermentedDays : p2.key === "prebiotic" ? w.prebioticDays : w.polyphenolDays;
         const need = Math.max(0, FLAG_DAYS_TARGET - days3);
-        const foods = p.key === "fermented" ? "Naturjoghurt, Kefir, Sauerkraut, Kimchi oder Miso" : p.key === "prebiotic" ? "Zwiebel, Knoblauch, Lauch, Spargel, Haferflocken oder abgek\xFChlte Kartoffeln" : "Beeren, Kakao (\u2265 85 %), gr\xFCner Tee, Kaffee, Oliven\xF6l extra vergine oder N\xFCsse";
+        const foods = p2.key === "fermented" ? "Naturjoghurt, Kefir, Sauerkraut, Kimchi oder Miso" : p2.key === "prebiotic" ? "Zwiebel, Knoblauch, Lauch, Spargel, Haferflocken oder abgek\xFChlte Kartoffeln" : "Beeren, Kakao (\u2265 85 %), gr\xFCner Tee, Kaffee, Oliven\xF6l extra vergine oder N\xFCsse";
         out.push({
-          key: p.key,
-          label: p.label,
+          key: p2.key,
+          label: p2.label,
           gain,
           status: `An ${tage(days3)} von 7 \u2013 noch an ${tage(need)}.`,
           steps: [`T\xE4glich eine Portion ${foods}.`]
@@ -90467,10 +91262,10 @@ function gutNextSteps(w) {
       case "new": {
         const need = Math.max(0, NEW_TARGET - w.newPlants.length);
         out.push({
-          key: p.key,
-          label: p.label,
+          key: p2.key,
+          label: p2.label,
           gain,
-          status: `${p.value} \u2013 noch ${need} diese Woche.`,
+          status: `${p2.value} \u2013 noch ${need} diese Woche.`,
           steps: [
             "Neu hei\xDFt: in den 4 Wochen davor nicht gegessen.",
             ...suggest.length ? [`Zum Beispiel ${list3(suggest.slice(0, 3))}.`] : []
@@ -90481,8 +91276,8 @@ function gutNextSteps(w) {
       case "regular": {
         const need = 7 - w.regularDays;
         out.push({
-          key: p.key,
-          label: p.label,
+          key: p2.key,
+          label: p2.label,
           gain,
           status: `An ${tage(need)} weniger als 5 verschiedene Pflanzen.`,
           steps: [
@@ -91848,13 +92643,13 @@ function dayTimeline(input) {
       detail: `${kg3(h.amount)} ${h.unit}${h.route ? ` \xB7 ${ROUTE_LABELS[h.route]}` : ""}${h.site ? ` \xB7 ${h.site}` : ""}`
     });
   }
-  for (const p of input.protocol ?? []) {
-    if (p.date !== date) continue;
+  for (const p2 of input.protocol ?? []) {
+    if (p2.date !== date) continue;
     ev.push({
-      time: p.time,
+      time: p2.time,
       kind: "protocol",
-      title: p.substanceName,
-      detail: `${kg3(p.amount)} ${p.unit}${p.route ? ` \xB7 ${ROUTE_LABELS[p.route]}` : ""}`
+      title: p2.substanceName,
+      detail: `${kg3(p2.amount)} ${p2.unit}${p2.route ? ` \xB7 ${ROUTE_LABELS[p2.route]}` : ""}`
     });
   }
   const valid2 = (t) => minutesOfDay(t) === null ? null : t;
@@ -92190,7 +92985,7 @@ var RepCounter = class {
     const firstMove = this.current.findIndex((x) => x.phase !== "hold");
     const lastMove = this.current.reduce((n3, x, i) => x.phase !== "hold" ? i : n3, -1);
     const core = this.current.slice(firstMove, lastMove + 1);
-    const sum = (p) => core.filter((x) => x.phase === p).reduce((n3, x) => n3 + x.ms, 0);
+    const sum = (p2) => core.filter((x) => x.phase === p2).reduce((n3, x) => n3 + x.ms, 0);
     this.liveTimings.push({
       downS: round110(sum("down") / 1e3),
       holdS: round110(sum("hold") / 1e3),
@@ -92601,8 +93396,8 @@ function ganttRows(a2) {
     block.setIdx.forEach((si, n3) => {
       const s = a2.sets[si];
       if (!s) return;
-      const p = n3 > 0 ? a2.pauses[si - 1] : void 0;
-      if (p) items.push({ kind: "pause", start: p.start, end: p.end, index: si - 1 });
+      const p2 = n3 > 0 ? a2.pauses[si - 1] : void 0;
+      if (p2) items.push({ kind: "pause", start: p2.start, end: p2.end, index: si - 1 });
       items.push({ kind: "set", start: s.start, end: s.end, index: si });
     });
     return { block, switchBefore: k > 0 ? a2.switches[k - 1] ?? null : null, items };
@@ -92659,9 +93454,9 @@ function localMs(date, hhmm4) {
 }
 function hrAt(points2, sec2, tol) {
   let best = null;
-  for (const p of points2) {
-    const d = Math.abs(p[0] - sec2);
-    if (d <= tol && (!best || d < Math.abs(best[0] - sec2))) best = p;
+  for (const p2 of points2) {
+    const d = Math.abs(p2[0] - sec2);
+    if (d <= tol && (!best || d < Math.abs(best[0] - sec2))) best = p2;
   }
   return best ? best[1] : null;
 }
@@ -92718,7 +93513,7 @@ function soreGroupsOf(soreness, groups) {
     const def = MUSCLE_GROUPS.find((m2) => m2.id === g2.id);
     if (!def) continue;
     const regionIds = new Set(
-      def.parts.map((p) => regionOfPart(p)?.id).filter((x) => !!x)
+      def.parts.map((p2) => regionOfPart(p2)?.id).filter((x) => !!x)
     );
     for (const e of use) {
       const hits = e.regions.filter((r2) => regionIds.has(r2.region) && relevantSore(r2));
@@ -92828,7 +93623,7 @@ function analyzeWorkout(input) {
   }
   const totalSeconds = noTimes ? (w.durationMin ?? 0) * 60 : Math.max(1, prevEnd ?? 1);
   const workSeconds = sets2.reduce((a2, s) => a2 + (s.end - s.start), 0);
-  const pauseSeconds = pauses.reduce((a2, p) => a2 + p.seconds, 0);
+  const pauseSeconds = pauses.reduce((a2, p2) => a2 + p2.seconds, 0);
   const volumeKg = own.reduce((a2, s) => a2 + setVolumeKg(s), 0);
   const workingSets = own.filter((s) => !s.isWarmup).length;
   const performances = w.exercises.map((e, i) => {
@@ -92857,7 +93652,7 @@ function analyzeWorkout(input) {
       if (v !== null) trend.push({ date: list4[0]?.date ?? w.date, value: v });
     }
     const exPauses = pauses.filter(
-      (p, k) => p.status !== "switch" && sets2[k + 1]?.exerciseIndex === i
+      (p2, k) => p2.status !== "switch" && sets2[k + 1]?.exerciseIndex === i
     );
     return {
       exerciseId: e.exerciseId,
@@ -92871,7 +93666,7 @@ function analyzeWorkout(input) {
       prevVolumeKg: prevVol === null ? null : Math.round(prevVol),
       volumeDeltaPct: prevVol !== null && prevVol > 0 ? pct2(vol, prevVol) : null,
       trend,
-      avgPause: exPauses.length ? Math.round(exPauses.reduce((a2, p) => a2 + p.seconds, 0) / exPauses.length) : null,
+      avgPause: exPauses.length ? Math.round(exPauses.reduce((a2, p2) => a2 + p2.seconds, 0) / exPauses.length) : null,
       targetPause: e.restSeconds
     };
   });
@@ -92888,19 +93683,19 @@ function analyzeWorkout(input) {
   const muscles = MUSCLE_GROUPS.map((g2) => ({
     id: g2.id,
     label: g2.label,
-    sets: round111(g2.parts.reduce((a2, p) => a2 + map2.sets[p], 0))
+    sets: round111(g2.parts.reduce((a2, p2) => a2 + map2.sets[p2], 0))
   })).filter((g2) => g2.sets > 0);
   const week = MUSCLE_GROUPS.map((g2) => ({
     id: g2.id,
     label: g2.label,
-    sets: round111(g2.parts.reduce((a2, p) => a2 + weekMap.sets[p], 0)),
+    sets: round111(g2.parts.reduce((a2, p2) => a2 + weekMap.sets[p2], 0)),
     // Ziel der Gruppe: das größte Aufbau-Ziel ihrer Teile (Sätze wirken auf die ganze Gruppe)
-    target: Math.max(0, ...g2.parts.map((p) => input.targets[p]?.build ?? 0))
+    target: Math.max(0, ...g2.parts.map((p2) => input.targets[p2]?.build ?? 0))
   })).filter((g2) => g2.target > 0 && (g2.sets > 0 || muscles.some((m2) => m2.id === g2.id)));
   const heart = input.heart ? {
     points: hrPoints2,
-    avg: input.heart.hrAvg ?? (hrPoints2.length ? Math.round(hrPoints2.reduce((a2, p) => a2 + p[1], 0) / hrPoints2.length) : null),
-    max: input.heart.hrMax ?? (hrPoints2.length ? Math.max(...hrPoints2.map((p) => p[1])) : null),
+    avg: input.heart.hrAvg ?? (hrPoints2.length ? Math.round(hrPoints2.reduce((a2, p2) => a2 + p2[1], 0) / hrPoints2.length) : null),
+    max: input.heart.hrMax ?? (hrPoints2.length ? Math.max(...hrPoints2.map((p2) => p2[1])) : null),
     coarse
   } : null;
   const density = totalSeconds > 0 ? Math.min(1, workSeconds / totalSeconds) : 0;
@@ -92960,18 +93755,18 @@ function analyzeWorkout(input) {
 var mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 function fazitOf(a2) {
   const out = [];
-  const rated = a2.pauses.filter((p) => p.status !== "switch" && p.target !== null);
+  const rated = a2.pauses.filter((p2) => p2.status !== "switch" && p2.target !== null);
   if (rated.length) {
-    const ok = rated.filter((p) => p.status === "ok").length;
-    const long = rated.filter((p) => p.status === "long");
-    const short3 = rated.filter((p) => p.status === "short");
+    const ok = rated.filter((p2) => p2.status === "ok").length;
+    const long = rated.filter((p2) => p2.status === "long");
+    const short3 = rated.filter((p2) => p2.status === "short");
     if (ok === rated.length)
       out.push({ tone: "good", text: `Alle ${rated.length} Satzpausen lagen im Ziel.` });
     else {
       if (long.length)
         out.push({
           tone: "warn",
-          text: `${long.length} von ${rated.length} ${long.length === 1 ? "Pause war" : "Pausen waren"} zu lang (im Mittel ${mmss(long.reduce((x, p) => x + (p.seconds - (p.target ?? 0)), 0) / long.length)} \xFCber dem Ziel).`
+          text: `${long.length} von ${rated.length} ${long.length === 1 ? "Pause war" : "Pausen waren"} zu lang (im Mittel ${mmss(long.reduce((x, p2) => x + (p2.seconds - (p2.target ?? 0)), 0) / long.length)} \xFCber dem Ziel).`
         });
       if (short3.length)
         out.push({
@@ -92999,7 +93794,7 @@ function fazitOf(a2) {
       text: `Dichte ${d} %: ${mmss(a2.workSeconds)} Satzzeit in ${mmss(a2.totalSeconds)}.`
     });
   }
-  const recov = a2.pauses.map((p) => p.hrDrop60).filter((v) => v !== null);
+  const recov = a2.pauses.map((p2) => p2.hrDrop60).filter((v) => v !== null);
   if (recov.length >= 3) {
     const first = recov.slice(0, Math.ceil(recov.length / 2));
     const last = recov.slice(Math.ceil(recov.length / 2));
@@ -93069,7 +93864,7 @@ function coachText(a2) {
   if (good.length) parts2.push(`Gut gelaufen: ${good.map((t) => t.replace(/\.$/, "")).join("; ")}.`);
   if (warn.length)
     parts2.push(`Darauf achten: ${warn.map((t) => t.replace(/\.$/, "")).join("; ")}.`);
-  const long = a2.pauses.filter((p) => p.status === "long").length;
+  const long = a2.pauses.filter((p2) => p2.status === "long").length;
   const best = [...a2.exercises].filter((e) => e.e1rmDeltaPct !== null).sort((x, y) => (y.e1rmDeltaPct ?? 0) - (x.e1rmDeltaPct ?? 0))[0];
   const tips2 = [];
   if (long >= 2)
@@ -96477,8 +97272,8 @@ var goalAmountMl = (d) => drunkMl(d) + (d.foodInGoal ? d.foodWaterMl : 0);
 var isLogged = (d) => drunkMl(d) > 0;
 function dayStatus2(d) {
   if (!d || !isLogged(d) || !d.goalMl) return "none";
-  const p = goalAmountMl(d) / d.goalMl;
-  return p >= 1 ? "good" : p >= 0.8 ? "close" : "low";
+  const p2 = goalAmountMl(d) / d.goalMl;
+  return p2 >= 1 ? "good" : p2 >= 0.8 ? "close" : "low";
 }
 var DAY_STATUS_LABELS = {
   good: "Ziel erreicht",
@@ -96519,7 +97314,7 @@ function lateMl(sips, bedMin2, hours) {
 var mean17 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
 function hydrationKpis(days3, nights, dayStart, sleepGoalMin, hours) {
   const logged = days3.filter(isLogged);
-  const withGoal = logged.filter((d) => d.goalMl);
+  const withGoal2 = logged.filter((d) => d.goalMl);
   let timed = 0;
   let late = 0;
   let morning = 0;
@@ -96537,8 +97332,8 @@ function hydrationKpis(days3, nights, dayStart, sleepGoalMin, hours) {
   return {
     loggedDays: logged.length,
     avgMl: mean17(logged.map(drunkMl)),
-    goalDays: withGoal.filter((d) => dayStatus2(d) === "good").length,
-    goalTotal: withGoal.length,
+    goalDays: withGoal2.filter((d) => dayStatus2(d) === "good").length,
+    goalTotal: withGoal2.length,
     avgGapMin: mean17(
       logged.map((d) => longestGap(d.sips)?.min).filter((m2) => m2 !== void 0)
     ),
@@ -96575,8 +97370,8 @@ function bodyWater(icw, ecw, weight) {
   const i = dailyLast(icw);
   const e = dailyLast(ecw);
   const w = dailyLast(weight);
-  const both = e.filter((x) => i.some((y) => y.date === x.date));
-  const last = both.at(-1);
+  const both2 = e.filter((x) => i.some((y) => y.date === x.date));
+  const last = both2.at(-1);
   let ratio = null;
   if (last) {
     const iv = i.find((y) => y.date === last.date).value;
@@ -96853,9 +97648,9 @@ function recordingType(isSupported) {
 }
 var recordingExt = (mime) => /mp4|quicktime/i.test(mime) ? "mp4" : "webm";
 function recordingName(start, exerciseName, mime) {
-  const p = (n3) => String(n3).padStart(2, "0");
-  const date = `${start.getFullYear()}-${p(start.getMonth() + 1)}-${p(start.getDate())}`;
-  const time2 = `${p(start.getHours())}${p(start.getMinutes())}${p(start.getSeconds())}`;
+  const p2 = (n3) => String(n3).padStart(2, "0");
+  const date = `${start.getFullYear()}-${p2(start.getMonth() + 1)}-${p2(start.getDate())}`;
+  const time2 = `${p2(start.getHours())}${p2(start.getMinutes())}${p2(start.getSeconds())}`;
   const clean2 = exerciseName.replace(/[^\p{L}\p{N}_]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "") || "Training";
   return { date, time: time2, fileName: `${date}_${time2}_${clean2}.${recordingExt(mime)}` };
 }
@@ -97084,9 +97879,9 @@ function planToPdf(plan, o, createdAt, images = /* @__PURE__ */ new Map()) {
   if (landscape) protocolLayout(ctx, days3);
   else cardsLayout(ctx, days3);
   const n3 = doc.pages.length;
-  doc.pages.forEach((p, i) => {
-    p.text(W - M9, H2 - 14, `Seite ${i + 1} von ${n3}`, { size: 7.5, color: MUTED7, align: "right" });
-    p.text(M9, H2 - 14, fit4(plan.name, W / 2, 7.5), { size: 7.5, color: MUTED7 });
+  doc.pages.forEach((p2, i) => {
+    p2.text(W - M9, H2 - 14, `Seite ${i + 1} von ${n3}`, { size: 7.5, color: MUTED7, align: "right" });
+    p2.text(M9, H2 - 14, fit4(plan.name, W / 2, 7.5), { size: 7.5, color: MUTED7 });
   });
   return doc.toBytes(`Trainingsplan ${plan.name}`);
 }
@@ -97593,11 +98388,11 @@ function angleAt(a2, b, c) {
   return Math.acos(cos) * 180 / Math.PI;
 }
 function sideAngle(points2, idx) {
-  const p = idx.map((i) => points2[i]);
-  if (p.some((x) => !x)) return null;
-  const vis = Math.min(...p.map((x) => x.visibility ?? 1));
+  const p2 = idx.map((i) => points2[i]);
+  if (p2.some((x) => !x)) return null;
+  const vis = Math.min(...p2.map((x) => x.visibility ?? 1));
   if (vis < MIN_VIS) return null;
-  const a2 = angleAt(p[0], p[1], p[2]);
+  const a2 = angleAt(p2[0], p2[1], p2[2]);
   return Number.isFinite(a2) ? { angle: a2, vis } : null;
 }
 function angleSeries(frames, joint) {
@@ -97698,16 +98493,16 @@ function analyzeAngles(series2, ex) {
     const first = Math.max(0, s[h0].t - s[m0].t);
     const hold = Math.max(0, s[h1].t - s[h0].t);
     const second = Math.max(0, s[m1].t - s[h1].t);
-    const r15 = (x) => Math.round(x * 10) / 10;
+    const r14 = (x) => Math.round(x * 10) / 10;
     reps.push({
-      eccentricS: r15(firstIsConcentric ? second : first),
-      holdS: r15(hold),
-      concentricS: r15(firstIsConcentric ? first : second),
+      eccentricS: r14(firstIsConcentric ? second : first),
+      holdS: r14(hold),
+      concentricS: r14(firstIsConcentric ? first : second),
       minAngle: Math.round(lo),
       maxAngle: Math.round(hi),
       romDeg: Math.round(hi - lo),
-      start: r15(s[m0].t),
-      end: r15(s[m1].t)
+      start: r14(s[m0].t),
+      end: r14(s[m1].t)
     });
     k += 1;
   }
@@ -98085,9 +98880,9 @@ var MOBILITY_PROGRAMS = [
   }
 ];
 var PROGRAM_PLAN_PREFIX = "Mobility \xB7 ";
-var programPlanName = (p) => `${PROGRAM_PLAN_PREFIX}${p.name}`;
+var programPlanName = (p2) => `${PROGRAM_PLAN_PREFIX}${p2.name}`;
 function programOfPlanName(name) {
-  return MOBILITY_PROGRAMS.find((p) => programPlanName(p) === name.trim()) ?? null;
+  return MOBILITY_PROGRAMS.find((p2) => programPlanName(p2) === name.trim()) ?? null;
 }
 var programItemNote = (item2) => item2.dose;
 function parseDose(dose) {
@@ -98095,22 +98890,22 @@ function parseDose(dose) {
   const seconds2 = m2 ? Math.round(Number(m2[1].replace(",", ".")) * 60) : null;
   return { seconds: seconds2, unilateral: /je Seite/.test(dose) };
 }
-function programPlanInput(p, exerciseId, blank) {
-  const duration2 = p.weeks ? `${p.weeks} Wochen, ${p.when}` : p.when;
+function programPlanInput(p2, exerciseId, blank) {
+  const duration2 = p2.weeks ? `${p2.weeks} Wochen, ${p2.when}` : p2.when;
   return {
     id: null,
-    name: programPlanName(p),
-    description: `${p.goal} ${duration2}. Nach jeder Mobilisation kurz nachtesten: besser, gleich oder schlechter.`,
+    name: programPlanName(p2),
+    description: `${p2.goal} ${duration2}. Nach jeder Mobilisation kurz nachtesten: besser, gleich oder schlechter.`,
     icon: null,
     gymId: null,
     archived: false,
     days: [
       {
         id: null,
-        name: p.name,
+        name: p2.name,
         notes: duration2,
-        slots: p.weekdays.map((weekday3) => ({ weekday: weekday3, date: null, time: null })),
-        exercises: p.items.filter((i) => exerciseId.has(i.name)).map((i) => {
+        slots: p2.weekdays.map((weekday3) => ({ weekday: weekday3, date: null, time: null })),
+        exercises: p2.items.filter((i) => exerciseId.has(i.name)).map((i) => {
           const d = parseDose(i.dose);
           return {
             ...blank(),
@@ -98139,47 +98934,47 @@ function programPlanInput(p, exerciseId, blank) {
     ]
   };
 }
-function missingItems(p, names) {
-  return p.items.filter((i) => !names.has(i.name)).map((i) => i.name);
+function missingItems(p2, names) {
+  return p2.items.filter((i) => !names.has(i.name)).map((i) => i.name);
 }
-var DAY4 = 864e5;
+var DAY5 = 864e5;
 var isoDay2 = (ms6) => new Date(ms6).toISOString().slice(0, 10);
 var dayMs2 = (iso6) => Date.parse(`${iso6}T00:00:00Z`);
-function weekBars(p, startDate, doneDates, today) {
+function weekBars(p2, startDate, doneDates, today) {
   const start = dayMs2(startDate);
   const now = dayMs2(today);
-  const elapsed = Math.max(0, Math.floor((now - start) / (7 * DAY4)));
-  const first = p.weeks === null ? Math.max(0, elapsed - 3) : 0;
-  const count2 = p.weeks === null ? Math.min(4, elapsed + 1) : p.weeks;
+  const elapsed = Math.max(0, Math.floor((now - start) / (7 * DAY5)));
+  const first = p2.weeks === null ? Math.max(0, elapsed - 3) : 0;
+  const count2 = p2.weeks === null ? Math.min(4, elapsed + 1) : p2.weeks;
   const bars = [];
   for (let i = first; i < first + count2; i += 1) {
-    const from = start + i * 7 * DAY4;
-    const to = from + 6 * DAY4;
+    const from = start + i * 7 * DAY5;
+    const to = from + 6 * DAY5;
     const done = new Set(doneDates.filter((d) => dayMs2(d) >= from && dayMs2(d) <= to)).size;
     bars.push({
       week: i + 1,
       from: isoDay2(from),
       to: isoDay2(to),
       done,
-      target: p.perWeek,
+      target: p2.perWeek,
       current: now >= from && now <= to,
       future: now < from
     });
   }
   return bars;
 }
-function programFinished(p, startDate, today) {
-  if (p.weeks === null) return false;
-  return dayMs2(today) > dayMs2(startDate) + (p.weeks * 7 - 1) * DAY4;
+function programFinished(p2, startDate, today) {
+  if (p2.weeks === null) return false;
+  return dayMs2(today) > dayMs2(startDate) + (p2.weeks * 7 - 1) * DAY5;
 }
-function beforeAfter(p, startDate, series2) {
+function beforeAfter(p2, startDate, series2) {
   const out = [];
-  for (const key of p.tests) {
+  for (const key of p2.tests) {
     const test = mobilityTest(key);
     test.metrics.forEach((id6, i) => {
       const list4 = dailyBest(series2.get(id6) ?? []);
       const until = list4.filter((v) => v.date <= startDate);
-      const week = isoDay2(dayMs2(startDate) + 7 * DAY4);
+      const week = isoDay2(dayMs2(startDate) + 7 * DAY5);
       const before = until.at(-1) ?? list4.find((v) => v.date > startDate && v.date <= week) ?? null;
       const later = list4.filter((v) => before && v.date > before.date);
       const label = test.metrics.length === 2 ? `${test.label} ${i === 0 ? "links" : "rechts"}` : test.label;
@@ -98597,7 +99392,9 @@ export {
   polarExportRows_exports as polarExportRows,
   polarV3Rows_exports as polarV3Rows,
   portionsFromAmount,
+  poseBody_exports as poseBody,
   posing_exports as posing,
+  posingRun_exports as posingRun,
   previousMean,
   primeView_exports as primeView,
   profileToDraft2 as profileToDraft,
