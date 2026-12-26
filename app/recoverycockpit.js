@@ -106,13 +106,13 @@ export function trendSvg(points, { unit = "", digits = 0, band = null, label = "
   </svg><p class="muted small chart-readout" aria-live="polite">Antippen zeigt den Wert.</p></div>`;
 }
 
-function ringSvg(score) {
+function ringSvg(score, label = "Erholung") {
   const r = 92;
   const len = 2 * Math.PI * r;
-  return `<div class="rc-ring"><svg viewBox="0 0 220 220" role="img" aria-label="Erholung ${score} von 100">
+  return `<div class="rc-ring"><svg viewBox="0 0 220 220" role="img" aria-label="${label} ${score} von 100">
       <circle class="rc-ring__track" cx="110" cy="110" r="${r}" />
       <circle class="rc-ring__value ${BAND_CLASS[RC().scoreBand(score)]}" cx="110" cy="110" r="${r}" stroke-dasharray="${((len * score) / 100).toFixed(1)} ${len.toFixed(1)}" transform="rotate(-90 110 110)" />
-    </svg><div class="rc-ring__label"><strong>${score}</strong><span>Erholung · von 100</span></div></div>`;
+    </svg><div class="rc-ring__label"><strong>${score}</strong><span>${label} · von 100</span></div></div>`;
 }
 
 /** Eingaben wie `loadCockpit` am PC: 90 Tage Tagebuch, Uhr-Daten, Sätze, Übungen, Maschinen, Griffkraft, Labor. */
@@ -142,6 +142,7 @@ export function cockpitData(db, today) {
   const effects = RC().factorEffects({ ...inputs, context: w.context ?? [], workouts: insights.workouts }, sh(today, -89), today);
   return {
     today,
+    naps: (db.naps ?? []).filter((r) => r.date === today).map(O.sleepNap),
     days: RC().recoveryDays(inputs, sh(today, -41), today),
     inputs,
     workouts: insights.workouts,
@@ -154,6 +155,18 @@ export function cockpitData(db, today) {
   };
 }
 
+/** „Am Morgen → Jetzt“ nach einem Nickerchen (1.388.0, wie PC 1.0.484 `NapNow`) */
+function napNowHtml(r) {
+  const pts = (v) => (v === 0 ? "±0" : D.formatSigned(v, 0));
+  const row = (text, value, muted = false) => `<div><dt>${esc(text)}</dt><dd${muted ? ' class="muted"' : ""}>${esc(value)}</dd></div>`;
+  const strap = r.strap
+    ? [r.strap.hrv ? `HRV ${r.strap.hrv[0]} → ${r.strap.hrv[1]} ms` : null, r.strap.hr ? `Puls ${r.strap.hr[0]} → ${r.strap.hr[1]}` : null].filter(Boolean).join(", ")
+    : "";
+  return `<div class="rc-now"><p class="rc-now__head">Am Morgen <strong>${r.morning}</strong> → Jetzt <strong>${r.now}</strong><span class="muted small"> nach ${esc(D.formatDuration(r.napMin))} Nickerchen</span></p><dl class="rc-now__rows">${
+    r.sleep ? row(`Schlaf ${D.formatDuration(r.sleep.nightMin)} + ${D.formatDuration(r.napMin)}, Ziel ${D.formatDuration(r.sleep.targetMin)}`, pts(r.sleep.points)) : ""
+  }${r.feel ? row(`Gefühl nach dem Aufwachen ${r.feel.value}/5`, pts(r.feel.points)) : ""}${strap ? row(`Brustgurt: ${strap}`, "nur Anzeige", true) : ""}</dl></div>`;
+}
+
 function heroCard(c, verdict) {
   const { days, today, next, groups, muscles } = c;
   const RCx = RC();
@@ -161,6 +174,7 @@ function heroCard(c, verdict) {
   const last = [...days].reverse().find((d) => d.score !== null) ?? null;
   const shown = day && day.score !== null ? day : last;
   const avg = shown ? RCx.scoreAverageBefore(days, shown.date) : null;
+  const nap = RCx.napRecovery(day, c.naps ?? [], c.inputs?.sleepTargetMin ?? null);
   const facts = [];
   if (shown) {
     const hp = RCx.pctFromBase(shown.hrv, shown.hrvBase);
@@ -179,16 +193,17 @@ function heroCard(c, verdict) {
   const body =
     !shown || shown.score === null
       ? `<p class="muted">Für den Erholungswert braucht es mindestens zwei von vier Angaben: HRV oder Ruhepuls (mit 5 Werten der 28 Tage davor), Schlafdauer oder deine Selbsteinschätzung.</p>`
-      : `<div class="rc-hero__body">${ringSvg(shown.score)}<div class="rc-hero__text">
+      : `<div class="rc-hero__body">${ringSvg(nap?.now ?? shown.score, nap ? "Jetzt" : "Erholung")}<div class="rc-hero__text">
           <span class="rc-pill ${BAND_CLASS[band]}">${esc(RCx.BAND_LABELS[band])}${avg !== null ? ` · Schnitt der 28 Tage davor: ${avg}` : ""}</span>
           ${verdict && shown.date === today ? verdictBlockHtml(verdict) : ""}
+          ${nap ? napNowHtml(nap) : ""}
           <h3 class="rc-hero__headline">${esc(headline)}</h3>
           ${facts.length ? `<p class="rc-hero__facts">${esc(facts.join(" · "))}</p>` : ""}
           ${next && plannedToday && groups.length ? `<p class="rc-hero__facts">${esc(weak.length === 0 ? "Die beteiligten Muskelgruppen sind fit." : `Noch nicht fit: ${weak.map(muscleState).join(", ")}.`)}</p>` : ""}
         </div></div>`;
   return `<section class="card card--recovery rc-hero" aria-labelledby="rc-hero-title">${head("rc-hero-title", "Erholung heute", shown && shown.date !== today ? `letzter Wert ${D.formatDate(shown.date)}` : "")}
     ${body}
-    <p class="card__note">Erholungswert 0–100 aus HRV und Ruhepuls (je gegen deinen Normalbereich der 28 Tage davor), Schlafdauer (gegen dein Schlafziel, ohne Ziel 8 h) und Selbsteinschätzung; Gewichte 35 / 20 / 25 / 20 %, fehlende Angaben zählen nicht. Eine Beschreibung deiner Daten, keine Diagnose. Die Stufe ist die Tagesaussage, die auch Overview und Insights zeigen: Sie richtet sich nach dem Erholungswert; die HRV-Regel (heute mehr als 20 % unter dem Mittel der 7 Vortage), eine hohe Belastung der letzten 3 Tage oder schwache Griffkraft senken sie.</p>
+    <p class="card__note">Erholungswert 0–100 aus HRV und Ruhepuls (je gegen deinen Normalbereich der 28 Tage davor), Schlafdauer (gegen dein Schlafziel, ohne Ziel 8 h) und Selbsteinschätzung; Gewichte 35 / 20 / 25 / 20 %, fehlende Angaben zählen nicht. Eine Beschreibung deiner Daten, keine Diagnose. Die Stufe ist die Tagesaussage, die auch Overview und Insights zeigen: Sie richtet sich nach dem Erholungswert; die HRV-Regel (heute mehr als 20 % unter dem Mittel der 7 Vortage), eine hohe Belastung der letzten 3 Tage oder schwache Griffkraft senken sie.${nap ? " „Jetzt“ rechnet dein Nickerchen zum Schlaf (höchstens bis zum Ziel) und dein Gefühl nach dem Aufwachen statt Erholung und Müdigkeit vom Morgen. Tagesaussage und Verlauf bleiben beim Morgenwert." : ""}</p>
   </section>`;
 }
 

@@ -4853,3 +4853,12 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Bewegungsmuster (`focusdata.js`, `pcdomain.js`): 34 David-Kraftgeräte.
 - Übungen mit „Innenrotation“ zeigen nicht mehr die Verteilung der Rumpfdrehung.
 - Supplement-Stacks: Wer einen Stack in einer Mahlzeit eingetragen hat, bekommt ihn überall als genommen angezeigt (Auswahl, Erinnerung, „Wie üblich“); „Eingabe für alles“ trägt ihn nicht doppelt ein. Erkannt am Inhalt (`stacksTakenOn(intakes, stacks)`).
+
+## 1.388.0 (26.12.2026): Mahlzeit erfassen
+
+- Menge ändern rechnet kcal, Nährwerte und Summe sofort beim Tippen neu (`refreshValues` in `mealplate.js`); vorher blieben sie stehen.
+- „Fertig“ ist immer da: Suchfeld, „Fertig“ und Teller-Zeile bleiben beim Blättern durch die Treffer oben stehen; beides springt zu den Mengen.
+- Schmale Handys: Suchfeld in voller Breite, kcal unter der Menge.
+- Supplements einzeln erfassen: „Fertig“ steht immer unter dem Formular.
+- Erholung heute: nach einem Nickerchen „Am Morgen → Jetzt“ (`napNowHtml` in `recoverycockpit.js`, Rechnung `napRecovery` aus `pcdomain.js`).
+- Startpaket: 5.144 Maschinen (+ Schnell Wadenheben); Bild im Nachtrag zum Bilderpaket.

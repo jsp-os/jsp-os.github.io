@@ -77896,6 +77896,7 @@ __export(recoveryCockpit_exports, {
   hrvBaselineUntil: () => hrvBaselineUntil,
   hrvForecast: () => hrvForecast,
   muscleRecovery: () => muscleRecovery,
+  napRecovery: () => napRecovery,
   pctFromBase: () => pctFromBase,
   plannedGroups: () => plannedGroups,
   recoveryDays: () => recoveryDays,
@@ -77953,6 +77954,19 @@ function selfPart(r2) {
   if (r2.stress !== null) xs.push((10 - r2.stress) * 10);
   return xs.length ? clamp(mean12(xs)) : null;
 }
+function scoreOf(parts2) {
+  let sum = 0;
+  let weight = 0;
+  let n3 = 0;
+  for (const k of Object.keys(SCORE_WEIGHTS)) {
+    const v = parts2[k];
+    if (v === null) continue;
+    sum += v * SCORE_WEIGHTS[k];
+    weight += SCORE_WEIGHTS[k];
+    n3 += 1;
+  }
+  return n3 >= 2 ? Math.round(sum / weight) : null;
+}
 function recoveryDays(inp, from, to) {
   const { hrv: hrv2, rhr } = dailyValues(inp);
   const logs = byDate(inp.recoveryLogs);
@@ -77992,16 +78006,6 @@ function recoveryDays(inp, from, to) {
       sleep: sleepMin !== null && sleepMin > 0 ? clamp(sleepMin / target * 100) : null,
       self: selfPart(self)
     };
-    let sum = 0;
-    let weight = 0;
-    let n3 = 0;
-    for (const k of Object.keys(SCORE_WEIGHTS)) {
-      const v = parts2[k];
-      if (v === null) continue;
-      sum += v * SCORE_WEIGHTS[k];
-      weight += SCORE_WEIGHTS[k];
-      n3 += 1;
-    }
     out.push({
       date: d,
       hrv: h,
@@ -78012,10 +78016,49 @@ function recoveryDays(inp, from, to) {
       hrvBase: hb,
       restingHrBase: rb,
       parts: parts2,
-      score: n3 >= 2 ? Math.round(sum / weight) : null
+      score: scoreOf(parts2)
     });
   }
   return out;
+}
+function napRecovery(day2, naps, sleepTargetMin) {
+  if (!day2 || day2.score === null) return null;
+  const own = naps.filter((n3) => n3.date === day2.date && n3.durationMin > 0).sort((a2, b) => a2.startTime.localeCompare(b.startTime));
+  if (!own.length) return null;
+  const napMin = own.reduce((s, n3) => s + n3.durationMin, 0);
+  const targetMin = sleepTargetMin && sleepTargetMin > 0 ? sleepTargetMin : DEFAULT_SLEEP_TARGET;
+  const parts2 = { ...day2.parts };
+  let sleep2 = null;
+  let now = day2.score;
+  if (day2.sleepMin !== null && parts2.sleep !== null) {
+    parts2.sleep = clamp((day2.sleepMin + napMin) / targetMin * 100);
+    const next = scoreOf(parts2) ?? now;
+    sleep2 = { nightMin: day2.sleepMin, targetMin, points: next - now };
+    now = next;
+  }
+  let feel = null;
+  const felt = [...own].reverse().find((n3) => n3.feel != null)?.feel ?? null;
+  const self = day2.self;
+  if (felt !== null && self && (self.readiness !== null || self.fatigue !== null)) {
+    parts2.self = selfPart({
+      ...self,
+      readiness: self.readiness !== null ? felt * 2 : null,
+      fatigue: self.fatigue !== null ? 10 - felt * 2 : null
+    });
+    const next = scoreOf(parts2) ?? now;
+    feel = { value: felt, points: next - now };
+    now = next;
+  }
+  const measured = [...own].reverse().find((n3) => pairOf(n3.rmssdBefore, n3.rmssdAfter) !== null);
+  const hrNap = measured ?? [...own].reverse().find((n3) => pairOf(n3.hrBefore, n3.hrAfter) !== null) ?? null;
+  const strap = hrNap ? {
+    hrv: pairOf(hrNap.rmssdBefore, hrNap.rmssdAfter),
+    hr: pairOf(hrNap.hrBefore, hrNap.hrAfter)
+  } : null;
+  return { morning: day2.score, now, napMin, sleep: sleep2, feel, strap };
+}
+function pairOf(a2, b) {
+  return a2 != null && b != null ? [Math.round(a2), Math.round(b)] : null;
 }
 function scoreBand(score2) {
   return score2 >= 70 ? "high" : score2 >= 50 ? "normal" : "low";
@@ -83246,7 +83289,7 @@ function fitCandidates(history, today, foods, mealKeys) {
   return out;
 }
 var KCAL = { protein: 4, carbs: 4, fat: 9 };
-function scoreOf(rest, n3) {
+function scoreOf2(rest, n3) {
   const restKcal = rest.energyKcal ?? 0;
   const over = Math.max(0, n3.energyKcal - restKcal);
   const under = Math.max(0, restKcal - n3.energyKcal);
@@ -83268,7 +83311,7 @@ function fitSuggestions(rest, candidates, limit = FIT.limit) {
     for (const factor of FIT.factors) {
       const n3 = scaleNutrients(c.nutrients, factor);
       if (n3.energyKcal < FIT.minKcal || n3.energyKcal > restKcal * (1 + FIT.overShare)) continue;
-      const score2 = scoreOf(rest, n3);
+      const score2 = scoreOf2(rest, n3);
       if (best && best.score <= score2) continue;
       best = {
         candidate: c,

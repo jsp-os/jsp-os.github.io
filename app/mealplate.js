@@ -374,7 +374,7 @@ export function plateCardHtml() {
   const search = `<div class="plt-searchbar"><div class="plt-searchbar__row"><input id="food-q" type="search" placeholder="${planned ? "Lebensmittel oder Gericht suchen" : "Lebensmittel, Gericht, Supplement, Koffein …"}" value="${esc(s.query)}" autocomplete="off" enterkeyhint="search"><button type="button" class="btn sm plt-scan plt-newfood ${s.quickFood ? "is-active" : ""}" data-act="pqf-open" aria-expanded="${!!s.quickFood}" aria-label="Neues Lebensmittel anlegen (nicht in der Datenbank)" title="Neues Lebensmittel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></button>${planned ? "" : `<button type="button" class="btn sm plt-scan ${s.scanMenu ? "is-active" : ""}" data-act="plt-scan" aria-expanded="${!!s.scanMenu}" aria-label="Scannen: Strichcode, Mahlzeit-Foto mit KI oder Etikett" title="Scannen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button>`}<button type="button" class="btn sm plt-searchbar__done" data-act="plt-search-done">Fertig</button></div>
       ${s.quickFood ? quickFoodHtml(s.quickFood) : ""}
       ${!planned && s.scanMenu ? scanMenuHtml() : ""}
-      <div id="plt-mini" class="plt-mini">${miniHtml(p)}</div></div>
+      <div id="plt-mini" class="plt-mini" data-act="plt-search-done" role="button" aria-label="Zu den Mengen springen">${miniHtml(p)}</div></div>
       ${!planned ? valuesImportHtml(N.parseMealKey(s.mealType).name ?? N.mealLabel(s.mealType)) : ""}
       <div id="plt-favs" ${String(s.query ?? "").trim() ? "hidden" : ""}>${favHtml}</div>
       <div class="list" id="food-results">${H.foodResults(s.query, "plt-add")}</div>
@@ -445,6 +445,12 @@ function endSearch() {
   document.body.classList.remove("is-searching", "is-typing");
   H.X.rerender();
   requestAnimationFrame(() => document.getElementById("plt-head")?.scrollIntoView({ block: "start", behavior: "smooth" }));
+  // Schließt dabei die Tastatur, bricht iOS das Gleiten ab: danach einmal nachsetzen (1.388.0)
+  setTimeout(() => {
+    const head = document.getElementById("plt-head");
+    const y = head?.getBoundingClientRect().top;
+    if (y !== undefined && (y < 0 || y > window.innerHeight * 0.5) && !document.body.classList.contains("is-typing")) head.scrollIntoView({ block: "start" });
+  }, 700);
 }
 
 // Antippen in der Suche lässt das Suchfeld (und die Tastatur) offen und markiert den Treffer kurz.
@@ -483,6 +489,38 @@ const refreshPlate = () => {
   const btn = document.querySelector('[data-act="plt-save"]');
   if (btn) btn.disabled = plateEmpty(P());
 };
+
+/**
+ * Neuen Stand in die vorhandenen Elemente übertragen, ohne das Feld zu ersetzen, in dem gerade getippt
+ * wird (sonst schließt die Tastatur). Nur Texte, Feldwerte und geänderte Teile (1.388.0).
+ */
+function syncNodes(old, next) {
+  const a = [...old.childNodes];
+  const b = [...next.childNodes];
+  if (a.length !== b.length || a.some((x, i) => x.nodeName !== b[i].nodeName)) {
+    if (!old.contains(document.activeElement)) old.replaceChildren(...b);
+    return;
+  }
+  a.forEach((x, i) => {
+    const y = b[i];
+    if (x.nodeType === 3) {
+      if (x.nodeValue !== y.nodeValue) x.nodeValue = y.nodeValue;
+    } else if (x.nodeName === "INPUT") {
+      if (x !== document.activeElement && x.type === "text" && x.value !== y.value) x.value = y.value;
+    } else syncNodes(x, y);
+  });
+}
+
+/** Mengen getippt: kcal, Nährwerte und Summe sofort neu, das Feld behält den Fokus (1.388.0). */
+function refreshValues() {
+  const box = document.getElementById("plt-plate");
+  if (!box) return;
+  const next = document.createElement("div");
+  next.innerHTML = plateHtml(P());
+  syncNodes(box, next);
+  const mini = document.getElementById("plt-mini");
+  if (mini) mini.innerHTML = miniHtml(P());
+}
 
 // ------------------------------------------------------------------ Teller füllen
 
@@ -1255,6 +1293,8 @@ export function plateInput(el) {
     } else if (kind === "i" && p.items[Number(i)]) p.items[Number(i)].amount = el.value;
     else if (kind === "c" && p.extras[Number(i)]) p.extras[Number(i)].portions = el.value;
     else if (kind === "s" && p.extras[Number(i)]) p.extras[Number(i)].amount = el.value;
+    // Fehler aus dem Video 26.12.2026: kcal und Summe blieben beim Tippen stehen
+    refreshValues();
     return true;
   }
   if (el.dataset.pltc) {
