@@ -4842,3 +4842,7 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 
 - Maschinenliste und Geräteauswahl (`machines.searchMachines`, `smartSearch.ts`): Hersteller, Linie und Nummer gelten auch bei übersetzten Begriffen; „Arm Curl“ gehört zu „Bizepscurl“.
 - Passt kein Gerät zu allen Wörtern (Tippfehler, unbekanntes Wort), erscheinen die besten Treffer mit Hinweis statt einer leeren Liste (`bestMatches`).
+
+## 1.386.1 (26.12.2026): Muskelfokus für ältere Racks, Multipressen und Seilzüge
+
+- Startpaket: 176 ältere Geräte haben echte Muskelgruppen statt „Ganzkörper“ bzw. einer leeren Angabe und zählen damit auf der Körperkarte. Am Handy über „Maschinen aktualisieren“.
