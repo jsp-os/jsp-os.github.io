@@ -68,3 +68,15 @@ export function dayStartMinutesOn(date) {
   const m = found === null ? null : minutesOf(found);
   return m ?? dayStartMin;
 }
+
+/**
+ * Tag gewechselt, während die App offen war (1.391.0): Ansichten, die auf dem alten „heute“ standen, gehen auf das
+ * neue. Sonst landen Einträge am Morgen noch am Vortag. Bewusst gewählte andere Tage bleiben. `state`: Zustand der
+ * App, `alt`/`neu`: „heute“ vorher und jetzt. Liefert die geänderten Schlüssel.
+ */
+export function rollDay(state, alt, neu) {
+  if (!alt || alt === neu) return [];
+  const keys = Object.keys(state).filter((k) => /(Date|Day)$/.test(k) && state[k] === alt);
+  for (const k of keys) state[k] = neu;
+  return keys;
+}

@@ -284,7 +284,7 @@ export function visionSettingsCard() {
       // Sofort speichern (1.359.5, wie PC 1.0.428): Schlüssel beim Verlassen des Feldes
       editor: `<div class="vision-key" ${autoAttrs(`vision-${arg}`, "new")}><label class="field"><span class="muted small">${has ? "Neuen Schlüssel eintragen (ersetzt den alten)" : "API-Schlüssel"}</span><input id="${id}" type="password" autocomplete="off" required placeholder="AIza… oder AQ.…"></label>
         <p class="muted small">${esc(hint)}</p>
-        ${autoSaveHtml("vision-key-save", { mode: "new", attrs: `data-arg="${arg}"`, note: "" })}${has ? `<div class="row-actions"><button class="btn" data-act="vision-key-delete" data-arg="${arg}">Schlüssel löschen</button></div>` : ""}</div>`,
+        ${autoSaveHtml("vision-key-save", { finish: false, mode: "new", attrs: `data-arg="${arg}"`, note: "" })}${has ? `<div class="row-actions"><button class="btn" data-act="vision-key-delete" data-arg="${arg}">Schlüssel löschen</button></div>` : ""}</div>`,
     });
   return `<section class="card" id="set-vision">
     <h3>Bildersuche (Google)</h3>

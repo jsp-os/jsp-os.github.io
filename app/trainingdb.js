@@ -786,7 +786,7 @@ export function viewCheckinsTab() {
         ${info ? `<p class="muted small pose-info">${esc(info).replace(/^\* /gm, "• ").replace(/\n/g, "<br>")}</p>` : ""}
         ${fe(errors, "pose")}</fieldset>
       <div class="field"><label for="ck-notes">Notiz (optional)</label><textarea id="ck-notes" rows="2" maxlength="500" data-ckf="notes">${esc(draft.notes)}</textarea>${fe(errors, "notes")}</div>
-      ${autoSaveHtml("train-checkin-save", { mode: draft.id ? "edit" : "new", note: draft.id ? "Änderungen werden automatisch gespeichert." : "Wird automatisch gespeichert, sobald ein Foto gewählt ist." })}
+      ${autoSaveHtml("train-checkin-save", { finish: false, mode: draft.id ? "edit" : "new", note: draft.id ? "Änderungen werden automatisch gespeichert." : "Wird automatisch gespeichert, sobald ein Foto gewählt ist." })}
       ${draft.id ? `<div class="row-actions"><button class="btn" data-act="train-checkin-cancel">Fertig</button></div>` : ""}
     </section>
     <section class="card card--training" id="checkin-compare-title"><div class="wo-head"><h3>Vorher / nachher</h3>${before && after ? `<span class="tag">${C.daysApart(before, after)} ${C.daysApart(before, after) === 1 ? "Tag" : "Tage"} dazwischen</span>` : ""}</div>

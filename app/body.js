@@ -175,7 +175,7 @@ function formCard({ fixed = false } = {}) {
     <label class="field"><span>Notiz (optional)</span><input type="text" data-bf="notes" value="${esc(f.notes)}"></label>
     <p class="muted small card__note">Je Messgröße und Tag gilt ein Wert – ein vorhandener Wert dieses Tages wird ersetzt.</p>
     ${autoSaveHtml("body-save", { mode: f.editId ? "edit" : "new" })}
-    ${f.editId ? `<button class="btn ghost block" data-act="body-cancel">${f.auto ? "Neuer Wert" : "Fertig"}</button>` : ""}
+    ${f.editId ? `<button class="btn ghost block" data-act="body-cancel">Fertig</button>` : ""}
   </section>`;
 }
 

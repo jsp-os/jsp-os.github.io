@@ -855,10 +855,14 @@ function openTarget(target) {
     }
   };
   if (library) apply();
-  else loadLibrary().then(() => {
-    apply();
-    X.rerender();
-  });
+  else
+    loadLibrary()
+      .then(() => {
+        apply();
+        X.rerender();
+      })
+      // ohne Internet: die Ansicht „Ask“ zeigt den Hinweis selbst (1.391.0, vorher Programmfehler)
+      .catch(() => {});
 }
 
 // ------------------------------------------------------------------ Downloads

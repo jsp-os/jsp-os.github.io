@@ -590,12 +590,13 @@ function calendarHtml(summaries, statuses, blocked) {
   const statusOf = new Map(statuses.map((s) => [s.date, s]));
   const prefix = `${ym.year}-${pad2(ym.month)}`;
   const count = summaries.filter((w) => w.date.startsWith(prefix)).length;
-  const sel = S.trainCalDay && S.trainCalDay.startsWith(prefix) ? S.trainCalDay : null;
+  const grid = monthGrid(ym.year, ym.month).flat();
+  // auch die Randtage des Nachbarmonats lassen sich öffnen (1.391.0, vorher tat das Antippen dort nichts)
+  const sel = grid.some((c) => c.date === S.trainCalDay) ? S.trainCalDay : null;
   // Rubrik-Farben wie im Pläne-Kalender (1.116.0 wie PC 1.0.192): Ergometer = Cardio
   const db = buildDb();
   const kindOf = (w) => workoutKind(db, w);
-  const cells = monthGrid(ym.year, ym.month)
-    .flat()
+  const cells = grid
     .map((c) => {
       const list = byDate.get(c.date) ?? [];
       const st = statusOf.get(c.date);

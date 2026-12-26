@@ -4875,3 +4875,14 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 
 - Startpaket: 5.807 Maschinen (+137 Teca Fitness in 11 Serien, +1 TRUE Stretch Cage als Mobility).
 - Bewegungsmuster (`focusdata.js`, `pcdomain.js`): 137 Teca-Geräte, davon 118 mit Muster.
+
+## 1.391.0 (26.12.2026, PC 1.0.487): Funktionsprüfung, „Fertig“ in allen Formularen, FLAME SPORT
+
+- Neue Einträge haben in allen Formularen mit automatischem Speichern einen sichtbaren Knopf „Fertig“ (`autosave.js`,
+  `finishForm`); vorher gab es in rund 20 Formularen nur „Abbrechen“. Fehlt eine Pflichtangabe, steht dort welche.
+- „Fertig“, während noch im Feld getippt wird, speichert zuerst das Feld. Zeigt ein Feld eine Fehlermeldung, schließt
+  „Fertig“ erst beim zweiten Druck.
+- Tageswechsel bei offener App (`appday.js`, `rollDay`): Ansichten auf „heute“ gehen auf den neuen Tag.
+- Kalender: Tage der Nachbarmonate lassen sich öffnen. iCoach.me ohne Internet: kein Programmfehler mehr.
+- Startpaket: 5.950 Maschinen (+143 FLAME SPORT). Muster: 121 mit, 22 ohne.
+- Funktionsprüfung: `scripts/27-funktion-pruefen.cmd`, Werkzeuge in `scripts/tools/funktion/`.

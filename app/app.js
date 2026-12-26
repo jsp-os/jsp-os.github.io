@@ -29,6 +29,7 @@ import { hydraChange, viewWaterReview } from "./waterreview.js";
 import { afterRenderSensorik, sensorikChange, sensorikInput } from "./sensorik.js";
 import { planPdfChange } from "./planpdf.js";
 import { stopRecordingIfLeft } from "./videorec.js";
+import { rollDay } from "./appday.js";
 import { setNutritionMarks, diaryCaffeineChange, diaryChange, diaryInput, initDiary, initTimelineDrag, timelineChange, timelineInput, today as todayIso, viewDiary, viewFastEntry, viewFoodFiber, viewFoodMicros, viewFoodTotals, viewNutritionHistory, viewSuppIntake } from "./diary.js";
 import * as FT from "./fastdata.js";
 import * as SP from "./supplements.js";
@@ -215,7 +216,12 @@ function magazineSpot() {
   return null;
 }
 
+let heute = null;
+
 function renderApp() {
+  const neu = todayIso();
+  rollDay(S, heute, neu);
+  heute = neu;
   if (!S.catalog && S.view !== "help" && S.view !== "account-new") S.view = "setup";
   syncSections();
   syncPageView();
@@ -900,6 +906,8 @@ function showDraftBarOnly() {
 store.setDraftHook(ND.intercept);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) void ND.persistNow();
+  // am nächsten Tag wieder geöffnet: Ansicht auf den neuen Tag stellen (1.391.0)
+  else if (heute && heute !== todayIso() && !document.activeElement?.matches?.("input, textarea, select")) rerenderKeepScroll();
 });
 window.addEventListener("pagehide", () => void ND.persistNow());
 

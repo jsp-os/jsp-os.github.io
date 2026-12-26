@@ -11907,6 +11907,355 @@ var SCHNELL_NO_PATTERN = [
   // Sprossenwand (105981)
 ];
 
+// src/domain/machinePatternsFlame.ts
+var FLAME_PATTERNS = {
+  abduction: [
+    "flame-3vx"
+    // Glute / Abductor Machine (3VX)
+  ],
+  back_extension: [
+    "flame-4ly",
+    // Standing Good Morning Machine (4LY)
+    "flame-3lb"
+    // Hyper Extension Machine (3LB)
+  ],
+  belt_squat: [
+    "flame-8dx",
+    // Belt Squat Maschine (8DX)
+    "flame-8dxx"
+    // Belt Squat Maschine (8DXX)
+  ],
+  biceps_curl: [
+    "flame-3fxx",
+    // Scott-Curls Maschine mit EZ Curl Bar (3FXX)
+    "flame-4f",
+    // Bizeps- / Scott-Curls Maschine DUAL (4F)
+    "flame-3fx"
+    // Scott-Curls Machine (3FX)
+  ],
+  calf_seated: [
+    "flame-1o"
+    // Wadenmaschine sitzend (1o)
+  ],
+  calf_standing: [
+    "flame-3o",
+    // Wadenmaschine stehend (3o)
+    "flame-2o"
+    // Donkey Calf Raise (2o)
+  ],
+  crunch: [
+    "flame-2e"
+    // Bauchmuskelmaschine (2E)
+  ],
+  dip: [
+    "flame-6kx"
+    // Trizepstrainer / Dips im Sitzen (6KX)
+  ],
+  fly: [
+    "flame-9mx"
+    // Butterfly / Pec Deck Fly (9MX)
+  ],
+  forearm: [
+    "flame-1ix",
+    // Armwrestling Machine (1iX)
+    "flame-2i",
+    // Grip Machine (2i)
+    "flame-3i",
+    // Wrist and Forearm Machine (3i)
+    "flame-3ix",
+    // Forearm, Wrist & Grip Machine 2 in 1 (3iX)
+    "flame-1ixxx",
+    // Armwrestling and Grip Machine mit Kabelzug (1iXXX)
+    "flame-1ip",
+    // Professional Arm Wrestling Table with Platforms (1iP)
+    "flame-1ixx"
+    // Armwrestling and Grip Machine (1iXX)
+  ],
+  glute_kick: [
+    "flame-2v"
+    // Gluteusmaschine / Kickmaschine (2V)
+  ],
+  hack_squat: [
+    "flame-1d",
+    // Hackenschmidt Maschine (1D)
+    "flame-1dx",
+    // Hackenschmidt Maschine mit verstellbarer Plattform (1DX)
+    "flame-4r",
+    // Tru Squat Machine (4R)
+    "flame-3r",
+    // Pendulum Squat (3R)
+    "flame-1dxx",
+    // Seated Hack Squat / Hack Press (1DXX)
+    "flame-1r",
+    // Kniebeugemaschine Back & Front Squat (1R)
+    "flame-5bxp",
+    // Smith Squat Machine (5BXP)
+    "flame-3rx",
+    // Pendulum Squat mit verstellbarer Plattform (3RX)
+    "flame-3rx-2",
+    // Pendulum Squat mit verstellbarer Plattform und Power-Band-Vorrichtung (3RX-2)
+    "flame-8d"
+    // Kniebeugenständer (8D)
+  ],
+  hip_thrust: [
+    "flame-16zxx",
+    // Hip Thrust Machine (16ZXX)
+    "flame-16zxg",
+    // Standing Hip Thrust Machine (16ZXG)
+    "flame-16zxxx",
+    // Hip Thrust Machine (16ZXXX)
+    "flame-16zx",
+    // Hip Thrust / Glute Bridge Machine (16ZX)
+    "flame-16zy",
+    // Hip Thrust Machine (16ZY)
+    "flame-16zxb"
+    // Standing Hip Thrust Machine (16ZXB)
+  ],
+  lateral_raise: [
+    "flame-3plx",
+    // Seithebemaschine (3PLX)
+    "flame-4p",
+    // Schulter- / Seithebemaschine (4P)
+    "flame-3p",
+    // Seitheber DUAL (3P)
+    "flame-3p-wand",
+    // Seitheber DUAL, Wandmontage (3P)
+    "flame-3px",
+    // Seithebemaschine (3PX)
+    "flame-3plx2",
+    // Seithebemaschine DUAL (3PLX2)
+    "flame-3p-2",
+    // Seitheber DUAL mit Kopfstütze (3P-2)
+    "flame-3pxx"
+    // Seithebemaschine (3PXX)
+  ],
+  leg_curl_lying: [
+    "flame-4lx",
+    // Inverse Curl Machine (4LX)
+    "flame-5dx",
+    // Kneeling Leg Curl Machine DUAL (5DX)
+    "flame-6mx"
+    // Beinbeuger stehend (6MX)
+  ],
+  leg_extension: [
+    "flame-6d",
+    // Beinstreckmaschine DUAL (6D)
+    "flame-8mx"
+    // Beinstreckmaschine (8MX)
+  ],
+  leg_press: [
+    "flame-4d",
+    // Beinpresse sitzend, horizontal DUAL (4D)
+    "flame-3dx",
+    // Beinpresse 45° mit trennbarer Plattform DUAL (3DX)
+    "flame-2d",
+    // Beinpresse 45° (2D)
+    "flame-7dx",
+    // Beinpresse vertikal (7DX)
+    "flame-3d",
+    // Beinpresse 45° (3D)
+    "flame-7d"
+    // Beinpresse vertikal (7D)
+  ],
+  press_decline: [
+    "flame-3ax"
+    // Brustpresse negativ geneigt (3AX)
+  ],
+  press_flat: [
+    "flame-1axx",
+    // Brustpresse horizontal (1AXX)
+    "flame-6axx2",
+    // Brustpresse DUAL, enger Griff, verstellbare Rückenlehne und Sitztiefe (6AXX2)
+    "flame-6axxx2",
+    // Brustpresse sitzend, verstellbare Sitztiefe DUAL (6AXXX2)
+    "flame-6a",
+    // Brustpresse stehend (6A)
+    "flame-6axx"
+    // Brustpresse DUAL, verstellbare Sitztiefe (6AXX)
+  ],
+  press_incline: [
+    "flame-2axx"
+    // Brustpresse geneigt DUAL, enger Griff (2AXX)
+  ],
+  pulldown: [
+    "flame-8lp",
+    // High Row / Lat Pull-Down DUAL (8Lp)
+    "flame-8lx",
+    // Lat Pulldown DUAL (8LX)
+    "flame-8lxx",
+    // Lat Pulldown DUAL (8LXX)
+    "flame-1mxp",
+    // Latzugmaschine vertikal (1MXp)
+    "flame-8lxxx",
+    // Lat Pulldown (8LXXX)
+    "flame-1mx",
+    // Latzugmaschine vertikal (1MX)
+    "flame-4m"
+    // Latrudermaschine sitzend (4M)
+  ],
+  pullover: [
+    "flame-7a",
+    // Pullover Maschine (7A)
+    "flame-7ax"
+    // Pullover Maschine DUAL (7AX)
+  ],
+  reverse_fly: [
+    "flame-4px"
+    // Rear Delt Machine liegend DUAL (4PX)
+  ],
+  reverse_hyper: [
+    "flame-1v"
+    // Reverse Hyperextension Machine (1V)
+  ],
+  rotation: [
+    "flame-3eb"
+    // Torso Rotation Machine (3EB)
+  ],
+  row: [
+    "flame-1lxx",
+    // T-Bar Row Machine (1LXX)
+    "flame-7lxy",
+    // Row Machine DUAL (7LXY)
+    "flame-7l",
+    // Latrudermaschine mit Bruststütze DUAL (7L)
+    "flame-1l",
+    // Rudergerät mit Brustauflage / T-Bar (1L)
+    "flame-7lx",
+    // Latrudermaschine mit Bruststütze DUAL (7LX)
+    "flame-7ly",
+    // Linear Row Machine DUAL (7LY)
+    "flame-7lyx",
+    // T-Bar Linear Row mit Startpedal (7LYX)
+    "flame-9l",
+    // Low Row Machine DUAL (9L)
+    "flame-2l",
+    // Bodenhantel T-Bar (2L)
+    "flame-5lx",
+    // Seal Row Machine / Rückenbank (5LX)
+    "flame-7lxx",
+    // Latrudermaschine mit Bruststütze (7LXX)
+    "flame-1m",
+    // Ruderzugmaschine (1M)
+    "flame-1m-2"
+    // Ruderzugmaschine DUAL (1M-2)
+  ],
+  shoulder_press: [
+    "flame-1p",
+    // Schulterpresse (1P)
+    "flame-2p",
+    // Shoulder Press / Viking Machine (2P)
+    "flame-1pxx",
+    // Schulterpresse DUAL (1PXX)
+    "flame-1pxl",
+    // Nackendrückmaschine / Schulterpresse (1PXL)
+    "flame-1px"
+    // Schulterpresse (1PX)
+  ],
+  shrug: [
+    "flame-1g",
+    // Shrug Machine stehend (1G)
+    "flame-3g",
+    // Shrug Machine stehend (3G)
+    "flame-1gx",
+    // Shrug Machine sitzend (1GX)
+    "flame-2g"
+    // Shrug Machine sitzend mit Rückenlehne (2G)
+  ],
+  step_up: [
+    "flame-4dx"
+    // Power Runner Maschine (4DX)
+  ],
+  tibialis: [
+    "flame-4s"
+    // Tibia Dorsi Calf Machine (4S)
+  ],
+  triceps: [
+    "flame-3mx",
+    // Trizepskabelzug (3MX)
+    "flame-3m"
+    // Trizepskabelzug (3M)
+  ]
+};
+var FLAME_COMBOS = {
+  "Adduktion / Abduktion": [["flame-3v", "Abduktoren- und Adduktorenmaschine (3V)"]],
+  "Beinpresse / Hack-Squat": [["flame-1d-2d", "Beinpresse und Hackenschmidt 2 in 1 (1D-2D)"]],
+  "Beinstrecker / Beinbeuger liegend": [
+    ["flame-8mxx", "Beinstrecker sitzend / Beinbeuger liegend (8MXX)"],
+    ["flame-8m", "Beinstrecker sitzend / Beinbeuger liegend (8M)"]
+  ],
+  "Beinstrecker / Beinbeuger sitzend": [
+    ["flame-8mxxx", "Beinstrecker / Beinbeuger sitzend (8MXXX)"],
+    ["flame-8mxx2", "Beinstrecker / Beinbeuger sitzend 2 in 1 (8MXX2)"]
+  ],
+  "Bizeps / Trizeps": [["flame-3f", "Scott Curls & Triceps Machine 2 in 1 (3F)"]],
+  "Brustpresse / Schulterpresse": [
+    ["flame-6axx2p", "Brustpresse & Schulterpresse 2 in 1 DUAL (6AXX2P)"],
+    ["flame-6axxp", "Brustpresse & Schulterpresse DUAL (6AXXP)"]
+  ],
+  "Butterfly / Reverse Butterfly": [
+    ["flame-8ax", "Incline Chest Fly / Rear Delts Machine (8AX)"],
+    ["flame-8axx", "Chest Fly / Rear Delt Fly mit verstellbarem Griffwinkel (8AXX)"],
+    ["flame-9m", "Butterfly / Butterfly Reverse (9M)"]
+  ],
+  "Klimmzug / Dips": [["flame-3kp", "Klimmzugmaschine & Dip Station (3KP)"]],
+  "Latzug / Rudern": [
+    ["flame-5mx", "Latzug- / Ruderzugmaschine (5MX)"],
+    ["flame-5m", "Latzug- / Ruderzugmaschine (5M)"]
+  ],
+  "Multi-Hip": [["flame-4v", "Kickmaschine / H\xFCftpendel (4V)"]],
+  "Seitheben / hintere Schulter": [
+    ["flame-3plxx", "Seithebemaschine DUAL / Standing Multi Flight (3PLXX)"]
+  ],
+  "Squat / Wade": [["flame-2r", "Kniebeugemaschine (2R)"]],
+  "Wade / Tibialis": [["flame-1ox", "Wadenmaschine mit Schienbeinmuskeltrainer (1OX)"]]
+};
+var FLAME_NO_PATTERN = [
+  "flame-5bxx",
+  // Smith Machine DUAL (5BXX)
+  "flame-5bx",
+  // Smith Maschine (5BX)
+  "flame-6axl",
+  // Chest Press and Lat Pull Down Machine DUAL (6AXL)
+  "flame-5b",
+  // Smith Machine und Squat Rack 2 in 1 (5B)
+  "flame-1g-6kx",
+  // Multifunctional Machine DUAL (1G-6KX)
+  "flame-9bx",
+  // Kraftstation mit Half Rack und Latzugmaschine (9BX)
+  "flame-5bx2",
+  // Smith Maschine mit Gegengewicht (5BX2)
+  "flame-07zx",
+  // Gewichtsschlitten (07ZX)
+  "flame-4dxx",
+  // Scrum Machine / Gedränge Maschine (4DXX)
+  "flame-07z",
+  // Gewichtsschlitten (07Z)
+  "flame-4dxx2",
+  // Scrum Sled / Gedränge Gerät (4DXX2)
+  "flame-2knz",
+  // Functional Training Machine (2KNZ)
+  "flame-2cxx",
+  // Kabelzug mit verstellbaren Laufrollen (2CXX)
+  "flame-2m",
+  // Vier Stationen Turm (2M)
+  "flame-2cx",
+  // Kabelzugstation mit verstellbaren Laufrollen (2CX)
+  "flame-2c",
+  // Kabelzugstation mit verstellbaren Laufrollen (2C)
+  "flame-2mp",
+  // Vier Stationen Turm (2MP)
+  "flame-11b",
+  // Ultimate Power Rack 3 in 1 (11B)
+  "flame-7mx",
+  // Acht Turm Station (7MX)
+  "flame-2mk",
+  // Acht Turm Station (2MK)
+  "flame-2cx2",
+  // Kabelzugstation / Seilzug V-Station mit Lehne (2CX2)
+  "flame-9b"
+  // Multifunktionaler Power Rack (9B)
+];
+
 // src/domain/machinePatternsTeca.ts
 var TECA_PATTERNS = {
   abduction: [
@@ -17176,6 +17525,7 @@ function withConfirmed(listed) {
       ...DAVID_PATTERNS[p2] ?? [],
       ...DHZ_PATTERNS[p2] ?? [],
       ...TECA_PATTERNS[p2] ?? [],
+      ...FLAME_PATTERNS[p2] ?? [],
       ...PRUEFUNG_PATTERNS[p2] ?? []
     ]);
   return out;
@@ -17193,6 +17543,7 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...DAVID_NO_PATTERN,
   ...DHZ_NO_PATTERN,
   ...TECA_NO_PATTERN,
+  ...FLAME_NO_PATTERN,
   ...PRUEFUNG_NO_PATTERN
 ]);
 var LISTED_COMBOS = [
@@ -17570,6 +17921,7 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...ELLIPSE_COMBOS[c.label] ?? [],
     ...DHZ_COMBOS[c.label] ?? [],
     ...TECA_COMBOS[c.label] ?? [],
+    ...FLAME_COMBOS[c.label] ?? [],
     ...PRUEFUNG_COMBOS[c.label] ?? [],
     ...ISOTONIC_COMBOS[c.label] ?? []
   ])

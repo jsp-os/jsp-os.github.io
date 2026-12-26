@@ -15,15 +15,17 @@ export function autoAttrs(key, mode = "edit") {
 
 /**
  * Versteckter Speichern-Knopf (die bisherige Aktion) und ein Hinweis an seiner Stelle.
- * `attrs`: weitere Merkmale des Knopfes (z. B. data-arg).
+ * `attrs`: weitere Merkmale des Knopfes (z. B. data-arg). Neue Einträge bekommen immer ein sichtbares „Fertig“
+ * (1.391.0, Funktionsprüfung): Vorher stand dort bis zum ersten Speichern nur „Abbrechen“. `finish: false` nur, wenn
+ * das Formular selbst „Fertig“ oder „Eintragen“ zeigt.
  */
-export function autoSaveHtml(act, { mode = "edit", attrs = "", note = null } = {}) {
+export function autoSaveHtml(act, { mode = "edit", attrs = "", note = null, finish = mode === "new" } = {}) {
   const text =
     note ??
     (mode === "new"
       ? "Wird automatisch gespeichert, sobald alle Pflichtfelder ausgefüllt sind."
       : "Änderungen werden automatisch gespeichert.");
-  return `<button type="button" hidden data-autosave-btn data-act="${act}" ${attrs}></button>${text ? `<p class="autosave-note muted small">${text}</p>` : ""}`;
+  return `<button type="button" hidden data-autosave-btn data-act="${act}" ${attrs}></button>${text ? `<p class="autosave-note muted small">${text}</p>` : ""}${finish ? `<button type="button" class="btn primary block autosave-finish" data-act="autosave-finish">Fertig</button>` : ""}`;
 }
 
 /** Pflichtfelder ausgefüllt und alle Felder gültig? */
@@ -113,6 +115,59 @@ export function initAutosave(c) {
     const key = box.dataset.autosave;
     setTimeout(() => void run(key), 0);
   });
+  // Knopf gedrückt, während noch im Feld getippt wird (1.391.0): Das Feld hat die Änderung noch nicht gemeldet,
+  // und schließt der Knopf das Formular („Fertig“), ginge der Text verloren. Erst speichern, dann den Knopf ausführen.
+  const offen = new WeakSet();
+  document.addEventListener("input", (ev) => offen.add(ev.target), true);
+  document.addEventListener("change", (ev) => offen.delete(ev.target), true);
+  document.addEventListener(
+    "click",
+    (ev) => {
+      const btn = ev.target.closest?.("button");
+      const feld = document.activeElement;
+      const box = feld?.closest?.("[data-autosave]");
+      if (!btn || !box || !offen.has(feld) || feld.closest("[data-autosave-skip]") || !formFields(box).includes(feld)) return;
+      if (/^(Abbrechen|Verwerfen)$/.test(btn.textContent.trim())) return;
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      offen.delete(feld);
+      feld.blur();
+      void (async () => {
+        await new Promise((r) => setTimeout(r, 30));
+        for (let i = 0; i < 100 && busy; i++) await new Promise((r) => setTimeout(r, 30));
+        // das Speichern kann das Formular neu gezeichnet haben: denselben Knopf wieder suchen
+        const { act, arg } = btn.dataset;
+        const same = btn.isConnected ? btn : act ? [...document.querySelectorAll(`[data-act="${CSS.escape(act)}"]`)].find((b) => b.dataset.arg === arg) : null;
+        same?.click();
+      })();
+    },
+    true,
+  );
+  // „Fertig“ bei einem schon gespeicherten Eintrag, während ein Feld eine Fehlermeldung zeigt (1.391.0): Solange der
+  // Fehler besteht, wurde seit der letzten gültigen Eingabe nichts gespeichert. Nicht still schließen, sondern sagen;
+  // ein zweiter Druck schließt ohne die offenen Änderungen.
+  let gewarnt = "";
+  document.addEventListener(
+    "click",
+    (ev) => {
+      const btn = ev.target.closest?.("button");
+      const box = btn?.closest("[data-autosave]");
+      if (!box || box.dataset.autosaveMode !== "edit" || !/^(✓ )?Fertig$/.test(btn.textContent.trim())) return;
+      const err = [...box.querySelectorAll(".err, .field-error")].find((e) => e.checkVisibility?.() !== false && e.textContent.trim());
+      const text = err ? `${box.dataset.autosave}|${err.textContent}` : "";
+      if (!err || gewarnt === text) {
+        gewarnt = "";
+        return;
+      }
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      gewarnt = text;
+      err.scrollIntoView({ block: "center" });
+      ctx.toast(`Noch nicht gespeichert: ${err.textContent.trim().slice(0, 90)} – nochmal „Fertig“ verwirft diese Änderung.`, true);
+    },
+    true,
+  );
+  c.actions["autosave-finish"] = (el) => finishForm(el.closest("[data-autosave]")?.dataset.autosave ?? "");
   // Knöpfe, die den Inhalt ändern (z. B. Supplement hinzufügen): danach ebenfalls speichern
   document.addEventListener("click", (ev) => {
     const el = ev.target.closest?.("[data-autosave-click]");
@@ -121,6 +176,34 @@ export function initAutosave(c) {
     const key = box.dataset.autosave;
     setTimeout(() => void run(key), 0);
   });
+}
+
+/**
+ * „Fertig“ bei einem neuen Eintrag: erst das laufende automatische Speichern abwarten. Ist der Eintrag damit schon
+ * angelegt, nur noch schließen, sonst mit der eigentlichen Aktion speichern – sie meldet, was noch fehlt.
+ */
+export async function finishForm(key) {
+  await new Promise((r) => setTimeout(r, 30));
+  for (let i = 0; i < 100 && busy; i++) await new Promise((r) => setTimeout(r, 30));
+  const box = document.querySelector(`[data-autosave="${CSS.escape(key)}"]`);
+  if (!box) return;
+  if (box.dataset.autosaveMode !== "new") {
+    [...box.querySelectorAll("button")].find((b) => /^(✓ )?Fertig$/.test(b.textContent.trim()))?.click();
+    return;
+  }
+  const empty = formFields(box).find((f) => f.required && !f.disabled && !String(f.value ?? "").trim());
+  if (empty) {
+    const name = (empty.labels?.[0]?.textContent ?? empty.getAttribute("aria-label") ?? empty.placeholder ?? "").replace(/\s+/g, " ").replace(/\*/g, "").trim();
+    ctx.toast(name ? `Bitte noch ausfüllen: ${name.slice(0, 60)}` : "Bitte noch das Pflichtfeld ausfüllen.", true);
+    empty.focus();
+    return;
+  }
+  const btn = box.querySelector("[data-autosave-btn]");
+  try {
+    await ctx.actions[btn.dataset.act]?.(btn);
+  } catch (e) {
+    ctx.toast(e.message || "Speichern ging nicht.", true);
+  }
 }
 
 /** Formular jetzt speichern (z. B. nach dem Ziehen eines Balkens) */

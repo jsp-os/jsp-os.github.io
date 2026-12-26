@@ -113,7 +113,7 @@ function formHtml(f, esc) {
       <div class="field ${e.amount ? "has-error" : ""}"><label for="dcf-amount">${free ? "Koffein (mg)" : "Menge (ml)"}</label><input id="dcf-amount" type="text" inputmode="decimal" data-dcf="amount" required value="${esc(f.amount)}">${e.amount ? `<p class="field-error">${esc(e.amount)}</p>` : ""}</div>
       <div class="field ${e.time ? "has-error" : ""}"><label for="dcf-time">Uhrzeit</label><input id="dcf-time" type="time" data-dcf="time" required value="${esc(f.time)}">${e.time ? `<p class="field-error">${esc(e.time)}</p>` : ""}</div>
     </div>
-    ${autoSaveHtml("dcf-save", { mode: f.id ? "edit" : "new", note: f.id ? "Änderungen werden automatisch gespeichert." : "Wird beim Ändern eines Feldes automatisch eingetragen – oder gleich so:" })}
+    ${autoSaveHtml("dcf-save", { finish: false, mode: f.id ? "edit" : "new", note: f.id ? "Änderungen werden automatisch gespeichert." : "Wird beim Ändern eines Feldes automatisch eingetragen – oder gleich so:" })}
     <div class="row">${f.id ? "" : `<button class="btn sm primary" data-act="dcf-save">Eintragen</button>`}<button class="btn sm" data-act="dcf-cancel">${f.id ? "Fertig" : "Abbrechen"}</button></div>
   </div>`;
 }

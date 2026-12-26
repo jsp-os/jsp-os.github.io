@@ -124,7 +124,7 @@ export function viewSuppIntake() {
       <div class="field"><label for="supp-notes">Notizen (optional)</label>
         <textarea id="supp-notes" rows="2" maxlength="1000" data-diary="supp-notes">${esc(d.notes)}</textarea></div>
       ${st.error ? `<p class="field-error">${esc(st.error)}</p>` : ""}
-      ${autoSaveHtml("supp-save", { mode: d.id ? "edit" : "new", note: d.id ? "Änderungen werden automatisch gespeichert." : "Wird automatisch gespeichert, sobald ein Supplement gewählt ist." })}
+      ${autoSaveHtml("supp-save", { finish: false, mode: d.id ? "edit" : "new", note: d.id ? "Änderungen werden automatisch gespeichert." : "Wird automatisch gespeichert, sobald ein Supplement gewählt ist." })}
       <button class="btn block primary" data-act="supp-save">Fertig</button>
       ${d.id ? `<button class="btn block ghost danger" data-act="supp-delete">Vom Tag entfernen</button>` : ""}
     </section>

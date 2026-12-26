@@ -443,7 +443,7 @@ function formCard() {
     </div>
     ${warn("sum")}
     ${s.text ? `<details><summary class="muted small">Erkannter Text</summary><pre class="ocr-raw">${esc(s.text)}</pre></details>` : ""}
-    ${autoSaveHtml("food-save", { mode: f.id ? "edit" : "new", note: f.id ? "Änderungen werden automatisch gespeichert." : "Wird automatisch gespeichert, sobald Name, kcal, Eiweiß, Kohlenhydrate und Fett eingetragen sind – erkannte Werte gleich so:" })}
+    ${autoSaveHtml("food-save", { finish: false, mode: f.id ? "edit" : "new", note: f.id ? "Änderungen werden automatisch gespeichert." : "Wird automatisch gespeichert, sobald Name, kcal, Eiweiß, Kohlenhydrate und Fett eingetragen sind – erkannte Werte gleich so:" })}
     ${f.id ? `<button class="btn block" data-act="food-form-done">Fertig</button>` : `<button class="btn primary block" data-act="food-save">Als Lebensmittel speichern</button>`}
   </section>`;
 }
