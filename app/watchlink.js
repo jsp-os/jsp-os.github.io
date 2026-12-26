@@ -83,6 +83,8 @@ export async function assignWatch(watchId, workoutId) {
   let target = workoutId;
   if (target === null) {
     const w = autoWorkoutFor(raw, db);
+    // „Zuordnung lösen“ ist Absicht: als geändert merken, damit `mergeWatchDoubles` sie nicht wieder zuordnet
+    w.updatedAt = C.isoNow(new Date(Date.now() + 1000));
     S.workouts.push(w);
     target = w.id;
     res.created = w.id;
@@ -128,6 +130,59 @@ export async function autoAdoptNew(ids) {
   await saveNow();
   refreshCatalog();
   return rep;
+}
+
+/** Vor dem Löschen einer doppelten Einheit: ihre Trainings der Uhr der verbleibenden zuordnen (1.389.0). */
+export async function moveWatchTo(fromId, toId) {
+  const ids = (X.S.catalog?.pc?.wearable_exercise ?? []).filter((r) => r.id && r.workout_id === fromId).map((r) => r.id);
+  for (const id of ids) await assignWatch(id, toId);
+}
+
+/** So weit zurück räumt `mergeWatchDoubles` auf (Tage) */
+const DOUBLE_DAYS = 60;
+
+/**
+ * Trainings der Uhr, die als eigene automatische Einheit neben der selbst eingetragenen stehen, dieser zuordnen
+ * (1.389.0, Meldung 26.12.2026: „Cycling (Polar)“ neben der Morgenroutine). Der Abgleich beim Abruf findet sie
+ * nur, wenn die Einheit da schon eingetragen ist. Entfernt werden nur unveränderte automatische Einheiten.
+ * Rückgabe: Anzahl der zugeordneten Trainings.
+ */
+export async function mergeWatchDoubles(now = new Date()) {
+  const S = X.S;
+  const rows = S.catalog?.pc?.wearable_exercise ?? [];
+  if (!rows.length) return 0;
+  const DW = D.workoutDuplicates;
+  const from = D.trends.shiftDays(C.localDate(now), -DOUBLE_DAYS);
+  const db = buildDb();
+  const recent = (db.workouts ?? []).filter((w) => w.date >= from);
+  const autoIds = new Set(recent.filter((w) => L().isAutoWorkout(metaOf(w))).map((w) => w.id));
+  if (!autoIds.size) return 0;
+  const byId = new Map(recent.map((w) => [w.id, w]));
+  const trainings = rows
+    .filter((r) => r.id && !r.hidden && r.date >= from && autoIds.has(r.workout_id))
+    .map((r) => ({ id: r.id, date: r.date, start: L().startClock(r.start_time), workoutId: r.workout_id, workoutAuto: L().isUntouchedAuto(metaOf(byId.get(r.workout_id))) }));
+  const workouts = recent.map((w) => ({ id: w.id, date: w.date, title: w.title ?? "", startTime: w.start_time ?? null, durationMin: w.duration_min ?? null, status: w.status ?? "done" }));
+  const own = DW.parseIdList(db.settings?.get?.(DW.WATCH_OWN_SETTING));
+  // die gerade geöffnete Einheit bleibt, wie sie ist
+  const open = S.active?.editOf ?? null;
+  let n = 0;
+  for (const x of DW.watchDoubles(trainings, workouts, autoIds, own)) {
+    const t = trainings.find((y) => y.id === x.trainingId);
+    if (open !== null && open === t?.workoutId) continue;
+    await assignWatch(x.trainingId, x.workoutId);
+    n += 1;
+  }
+  return n;
+}
+
+/** Aufräumen mit Text für die Meldung („“ = nichts zu tun, auch bei einem Fehler). */
+export async function mergeDoublesText() {
+  try {
+    const n = await mergeWatchDoubles();
+    return n ? `${n} ${n === 1 ? "Training der Uhr" : "Trainings der Uhr"} der eingetragenen Einheit zugeordnet` : "";
+  } catch {
+    return "";
+  }
 }
 
 /** Text für den Bericht des Datenexports. */

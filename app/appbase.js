@@ -116,6 +116,17 @@ export function saveSoon() {
   saveTimer = setTimeout(saveNow, 250);
 }
 
+/** Dieselbe Einheit (Tag, Titel, Beginn) unter anderer Kennung, vom PC oder vom Handy (1.389.0) – sonst null. */
+export function sameWorkoutAs(w) {
+  const id = w.editOf ?? w.id;
+  const gone = new Set(S.train ? TR.deletedWorkoutIds(S.train) : []);
+  const pc = (S.catalog?.pc?.workout ?? [])
+    .filter((r) => r.date === w.date && r.status !== "active" && !gone.has(r.id))
+    .map((r) => ({ id: r.id, date: r.date, title: r.title ?? "", startTime: r.start_time ?? null, durationMin: r.duration_min ?? null }));
+  const me = { id, date: w.date, title: w.title ?? "", startTime: w.startTime ?? null, durationMin: w.durationMin ?? null };
+  return [...S.workouts.filter((x) => x.date === w.date), ...pc].find((x) => D.workoutDuplicates.isSameWorkout(me, { ...x, title: x.title ?? "" })) ?? null;
+}
+
 /**
  * Sofort speichern (1.359.4, wie PC 1.0.428): Beim Bearbeiten oder Nachtragen einer Einheit geht
  * jede gültige Änderung gleich in die Trainingsliste; „Fertig“ schließt nur noch ab (Uhr zuordnen,
@@ -130,13 +141,16 @@ function commitEditNow() {
   if (a.startTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(a.startTime)) return;
   const d = a.durationMin;
   if (d !== null && d !== undefined && (!Number.isFinite(d) || d < 1 || d > 1440)) return;
-  const { pcOriginal, backfill, watchLink, cardioPick, ...edited } = a;
+  const { pcOriginal, backfill, watchLink, cardioPick, before, ...edited } = a;
+  void before;
   void watchLink;
   void cardioPick;
   if (backfill && !edited.exercises.some((e) => e.sets.length)) return;
   const i = S.workouts.findIndex((x) => x.id === a.editOf);
   const original = i >= 0 ? S.workouts[i] : pcOriginal;
   if (!original) return;
+  // Steht die Einheit an dem Tag schon, fragt erst „Fertig“ nach (1.389.0)
+  if (backfill && i < 0 && sameWorkoutAs(a)) return;
   const saved = C.saveEdit(original, edited, new Date(), opts);
   // Zwischenstände: wieder vorhandene Sätze/Übungen dürfen keinen Löschvermerk behalten
   const alive = new Set(saved.exercises.flatMap((e) => [e.id, ...e.sets.map((x) => x.id)]));

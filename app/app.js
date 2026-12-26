@@ -88,7 +88,7 @@ import { imageSearchChange } from "./imagesearch.js";
 import { reviewChange } from "./reviewparity.js";
 import { pdfParityChange } from "./pdfparity.js";
 import { watchParityChange } from "./watchparity.js";
-import { watchLinkChange } from "./watchlink.js";
+import { mergeDoublesText, watchLinkChange } from "./watchlink.js";
 import { cardioPickChange } from "./cardiolive.js";
 import { app, esc, go, header, refreshCatalog, render, restEl, S, saveNow, saveSoon, setRender, toast } from "./appbase.js";
 import { foldTabs, sheetRoot } from "./sheets.js";
@@ -1073,6 +1073,14 @@ async function boot() {
     }
     void scrollToPlace(back);
   } else render();
+  // Trainings der Uhr, die schon in einer Einheit stecken, dieser zuordnen (1.389.0)
+  if (S.catalog)
+    setTimeout(async () => {
+      const text = await mergeDoublesText();
+      if (!text) return;
+      toast(`${text}.`);
+      if (!S.active && ["home", "training"].includes(S.view)) render();
+    }, 1200);
   startCardArrange();
   startCardCollapse();
   startReminders();

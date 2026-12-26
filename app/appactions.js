@@ -15,7 +15,7 @@ import { searchActions } from "./searchview.js";
 import { imageSearchActions } from "./imagesearch.js";
 import { pdfParityActions } from "./pdfparity.js";
 import { activityImportActions, watchParityActions } from "./watchparity.js";
-import { applyPendingWatch, watchLinkActions, watchLinkedTo } from "./watchlink.js";
+import { applyPendingWatch, mergeDoublesText, watchLinkActions, watchLinkedTo } from "./watchlink.js";
 import { cardioLiveActions, endLive } from "./cardiolive.js";
 import { polarExportActions, wearableActions } from "./wearableui.js";
 import { polarRelayActions } from "./polarrelay.js";
@@ -60,7 +60,7 @@ import * as N from "./nutrition.js";
 import * as HX from "./hyrox.js";
 import * as GY from "./gymsui.js";
 import { extrasActions } from "./extras.js";
-import { exById, go, refreshCatalog, render, S, saveNow, saveSoon, toast } from "./appbase.js";
+import { exById, go, refreshCatalog, render, S, sameWorkoutAs, saveNow, saveSoon, toast } from "./appbase.js";
 import { foldTabs, jumpTargets } from "./sheets.js";
 import { quickGo, renderNav, rerenderKeepScroll, setMenu } from "./navshell.js";
 import { adjustRest, restHooks, startRest, stopRest, wakeLock } from "./resttimer.js";
@@ -530,10 +530,18 @@ export const actions = {
     const editOf = S.active?.editOf ?? null;
     if (!confirmTwice(el, editOf ? "Nochmal tippen: Änderungen verwerfen" : "Nochmal tippen: Training wirklich verwerfen")) return;
     await endLive();
+    // Seit 1.359.4 steht jede Änderung sofort in der Liste: beim Verwerfen den Stand davor zurückholen bzw. den
+    // Nachtrag wieder entfernen (1.389.0) – sonst blieb er stehen und die Einheit gab es danach doppelt
+    if (editOf && S.active.before !== undefined) {
+      const i = S.workouts.findIndex((w) => w.id === editOf);
+      if (i >= 0 && S.active.before) S.workouts[i] = S.active.before;
+      else if (i >= 0) S.workouts.splice(i, 1);
+    }
     S.active = null;
     stopRest();
     wakeLock(false);
     await saveNow();
+    refreshCatalog();
     toast(editOf ? "Änderungen verworfen" : "Training verworfen");
     if (editOf && (S.workouts.some((w) => w.id === editOf) || pcWorkout(editOf))) go("detail", editOf);
     else go("training");
@@ -552,6 +560,13 @@ export const actions = {
   finish: async () => {
     const opts = { keepUnticked: S.prefs.keepUnticked, allowEmpty: watchLinkedTo(S.active) };
     if (C.checkWorkout(S.active, opts).length) return render();
+    // Steht dieselbe Einheit an dem Tag schon? (1.389.0, Meldung 26.12.2026) Erst nach einem zweiten Tippen speichern
+    const twin = !S.active.editOf || S.active.backfill ? sameWorkoutAs(S.active) : null;
+    if (twin && S.twinOk !== S.active.id) {
+      S.twinOk = S.active.id;
+      return toast(`„${S.active.title}“ um ${twin.startTime} Uhr steht an diesem Tag schon${twin.durationMin ? ` (${twin.durationMin} min)` : ""}. Nochmal tippen, um sie trotzdem zusätzlich zu speichern.`, true);
+    }
+    S.twinOk = null;
     if (S.active.editOf) {
       const d = S.active.durationMin;
       if (d !== null && (!Number.isFinite(d) || d < 1 || d > 1440)) return render();
@@ -563,7 +578,8 @@ export const actions = {
         toast("Das ursprüngliche Training gibt es nicht mehr.", true);
         return;
       }
-      const { pcOriginal, backfill, watchLink, cardioPick, ...edited } = S.active;
+      const { pcOriginal, backfill, watchLink, cardioPick, before, ...edited } = S.active;
+      void before;
       void pcOriginal;
       void cardioPick;
       // Mit einem Training der Uhr (1.257.0) darf eine nachgetragene Einheit ohne eigene Übung sein
@@ -578,7 +594,7 @@ export const actions = {
       stopRest();
       wakeLock(false);
       await saveNow();
-      const linkText = await applyPendingWatch(watchLink, saved.id);
+      const linkText = (await applyPendingWatch(watchLink, saved.id)) || (await mergeDoublesText());
       toast(`${backfill ? "Einheit gespeichert" : "Änderungen gespeichert"}${linkText ? `. ${linkText}` : ""}`);
       go("detail", saved.id);
       return;
@@ -605,7 +621,7 @@ export const actions = {
         adoptText = ` ${e.message}`;
       }
     }
-    const linkText = await applyPendingWatch(watchLink, done.id);
+    const linkText = (await applyPendingWatch(watchLink, done.id)) || (await mergeDoublesText());
     toast(`Training gespeichert${linkText ? `. ${linkText}` : ""}.${adoptText}`);
     go("detail", done.id);
   },
@@ -634,7 +650,7 @@ export const actions = {
     const own = S.workouts.find((x) => x.id === el.dataset.arg);
     const w = own ?? pcWorkout(el.dataset.arg);
     if (!w) return;
-    S.active = own ? C.startEdit(w) : { ...C.startEdit(w), pcOriginal: w };
+    S.active = own ? { ...C.startEdit(w), before: JSON.parse(JSON.stringify(w)) } : { ...C.startEdit(w), pcOriginal: w, before: null };
     await saveNow();
     go("workout");
   },

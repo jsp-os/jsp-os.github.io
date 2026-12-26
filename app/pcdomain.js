@@ -1320,6 +1320,10 @@ function energyGoalView(totals4, goalKcal, planned = []) {
     plannedKcal
   };
 }
+var PROTEIN_TOLERANCE = 0.05;
+function proteinReached(actualG, targetG) {
+  return actualG >= targetG * (1 - PROTEIN_TOLERANCE) - 0.05;
+}
 function macroLevel(actual, goal, minimum) {
   if (actual >= goal - 0.05) return "goal";
   if (minimum !== null && actual >= minimum - 0.05) return "minimum";
@@ -1350,6 +1354,7 @@ function macroGoalRows(totals4, goals, planned = [], minimums = {}) {
       used += percent;
       segs.push({ value: value3, percent });
     }
+    const reached = m2.key === "protein" ? proteinReached(actual, goal) : remaining <= 0;
     const min2 = minimums[m2.key] ?? null;
     const minimum = min2 !== null && min2 > 0 && min2 < goal - 0.5 ? min2 : null;
     return [
@@ -1359,13 +1364,13 @@ function macroGoalRows(totals4, goals, planned = [], minimums = {}) {
         actual,
         goal,
         percent: actual / goal * 100,
-        reached: remaining <= 0,
+        reached,
         remaining,
         planned: segs,
         plannedG: segs.reduce((s, x) => s + x.value, 0),
         minimum,
         minimumPercent: minimum !== null ? minimum / goal * 100 : null,
-        minimumReached: minimum !== null ? actual >= minimum - 0.05 : remaining <= 0
+        minimumReached: minimum !== null ? actual >= minimum - 0.05 : reached
       }
     ];
   });
@@ -10913,6 +10918,135 @@ var NAUTILUS_NO_PATTERN = [
   // Dual Pulley Adjustable Tower
 ];
 
+// src/domain/machinePatternsPruefung.ts
+var PRUEFUNG_PATTERNS = {
+  press_flat: [
+    "precor-discovery-benches-racks-dbr0408",
+    // Olympic Flat Bench
+    "precor-discovery-benches-racks-dbr0412",
+    // Olympic Spotter Bench
+    "technogym-selection-m970"
+    // Technogym – Chest press (M970)
+  ],
+  press_incline: [
+    "precor-discovery-benches-racks-dbr0410",
+    // Olympic Incline Bench
+    "technogym-selection-m965"
+    // Chest incline (M965)
+  ],
+  press_decline: ["precor-discovery-benches-racks-dbr0411"],
+  // Olympic Decline Bench
+  shoulder_press: [
+    "precor-discovery-benches-racks-dbr0507",
+    // Olympic Shoulder Press Bench
+    "technogym-selection-m969"
+    // Technogym – Shoulder press (M969)
+  ],
+  leg_curl_lying: ["precor-discovery-benches-racks-dbr0706"],
+  // GHD Bench
+  crunch: [
+    "precor-vitality-benches-racks-vbr6100",
+    // Ab-X
+    "precor-vitality-benches-racks-vbr6113",
+    // Decline Ab Bench
+    "technogym-selection-m957",
+    // Technogym – Abdominal crunch (M957)
+    "technogym-selection-m983"
+    // Technogym – Total abdominal (M983)
+  ],
+  hip_thrust: ["hoist-commercial-freeweight-cf-3416"],
+  // Glute Thrust
+  abduction: [
+    "technogym-selection-m918"
+    // Technogym – Abductor (M918)
+  ],
+  adduction: [
+    "technogym-selection-m917"
+    // Technogym – Adductor (M917)
+  ],
+  biceps_curl: [
+    "technogym-selection-m992"
+    // Technogym – Arm curl (M992)
+  ],
+  triceps: [
+    "technogym-selection-m945"
+    // Technogym – Arm extension (M945)
+  ],
+  lateral_raise: [
+    "technogym-selection-m993"
+    // Technogym – Delts machine (M993)
+  ],
+  glute_kick: [
+    "technogym-selection-m979"
+    // Technogym – Glute (M979)
+  ],
+  pulldown: [
+    "technogym-selection-m912",
+    // Technogym – Lat machine (M912)
+    "technogym-selection-m949",
+    // Technogym – Pulldown (M949)
+    "technogym-selection-m971",
+    // Technogym – Vertical traction (M971)
+    "cybex-vr3-12130"
+    // Cybex – Lat pull (12130)
+  ],
+  leg_curl_seated: [
+    "technogym-selection-m990"
+    // Technogym – Leg curl (M990)
+  ],
+  leg_extension: [
+    "technogym-selection-m991"
+    // Technogym – Leg extension (M991)
+  ],
+  leg_press: [
+    "technogym-selection-m951"
+    // Technogym – Leg press (M951)
+  ],
+  row: [
+    "technogym-selection-m980",
+    // Technogym – Low row (M980)
+    "technogym-selection-m914",
+    // Technogym – Pulley (M914)
+    "technogym-selection-m946"
+    // Technogym – Upper back (M946)
+  ],
+  back_extension: [
+    "technogym-selection-m958"
+    // Technogym – Lower back (M958)
+  ],
+  fly: [
+    "technogym-selection-m913"
+    // Technogym – Pectoral (M913)
+  ],
+  calf_standing: [
+    "technogym-selection-m915"
+    // Technogym – Rotary calf (M915)
+  ],
+  rotation: [
+    "technogym-selection-m950"
+    // Technogym – Rotary torso (M950)
+  ],
+  hack_squat: [
+    "hammerstrength-ground-base-gbsl"
+    // Hammer Strength – Ground Base Squat lunge (GBSL)
+  ]
+};
+var PRUEFUNG_COMBOS = {
+  "Brustpresse / Schulterpresse": [["precor-vitality-vsl024bp", "Multi Press (VSL024BP)"]],
+  "Multi-Hip": [["technogym-selection-m967", "Multi hip (M967)"]],
+  "Klimmzug / Dips": [["technogym-selection-m987", "Easy chin/dip (M987)"]]
+};
+var PRUEFUNG_NO_PATTERN = [
+  "lifefitness-signature-cmcc",
+  // Life Fitness – Cable column (CMCC)
+  "technogym-selection-m953",
+  // Technogym – Multipower (M953)
+  "technogym-element-multipower-mb800",
+  // Technogym – Multipower (MB800)
+  "hammerstrength-hd-elite-hdlmr"
+  // Hammer Strength – Multi rack (HDLMR)
+];
+
 // src/domain/machinePatternsRenewfit.ts
 var RENEWFIT_PATTERNS = {
   abduction: [
@@ -11769,6 +11903,1022 @@ var SCHNELL_NO_PATTERN = [
   // Kniebeugenständer (32000)
   "schnell-105981"
   // Sprossenwand (105981)
+];
+
+// src/domain/machinePatternsDhz.ts
+var DHZ_PATTERNS = {
+  abduction: [
+    "dhz-sm5021",
+    // Hip Abduction (SM5021)
+    "dhz-t947",
+    // Standing Abductor (T947)
+    "dhz-d982-g02",
+    // Standing Abductor (D982-G02)
+    "dhz-a604"
+    // Multi Abductor (A604)
+  ],
+  adduction: [
+    "dhz-sm5022"
+    // Hip Adduction (SM5022)
+  ],
+  back_extension: [
+    "dhz-sm5031",
+    // Back Extension (SM5031)
+    "dhz-sm3016",
+    // Back Extension (SM3016)
+    "dhz-y975zag",
+    // Back Extension (Y975ZAG)
+    "dhz-u2031",
+    // Back Extension (U2031)
+    "dhz-u2045",
+    // Back Extension (U2045)
+    "dhz-t935",
+    // Back Extension (T935)
+    "dhz-e7045-fusion",
+    // Back Extension (E7045)
+    "dhz-e7045-prestige",
+    // Back Extension (E7045)
+    "dhz-e7031",
+    // Back Extension (E7031)
+    "dhz-e7031a",
+    // Back Extension (E7031A)
+    "dhz-a3045",
+    // Back Extension (A3045)
+    "dhz-a3031"
+    // Back Extension (A3031)
+  ],
+  belt_squat: [
+    "dhz-pm2036",
+    // Belt Squat (PM2036)
+    "dhz-pm2036l",
+    // Belt Squat Pro (PM2036L)
+    "dhz-a607",
+    // Belt Squat (A607)
+    "dhz-d601"
+    // Belt Squat (D601)
+  ],
+  biceps_curl: [
+    "dhz-pm2033",
+    // Seated Biceps (PM2033)
+    "dhz-sm3018",
+    // Seated Arm Curl (SM3018)
+    "dhz-sm5030",
+    // Biceps Curl (SM5030)
+    "dhz-y976zag",
+    // Seated Preacher Curl (Y976ZAG)
+    "dhz-y970",
+    // Biceps Curl (Y970)
+    "dhz-y970zag",
+    // Biceps Curl (Y970ZAG)
+    "dhz-u2030",
+    // Biceps Curl (U2030)
+    "dhz-u2044",
+    // Seated Preacher Curl (U2044)
+    "dhz-t934",
+    // Preacher Curl Bench (T934)
+    "dhz-t908",
+    // Alternate Curling Machine (T908)
+    "dhz-e7044-fusion",
+    // Seated Preacher Curl (E7044)
+    "dhz-e7044-prestige",
+    // Seated Preacher Curl (E7044)
+    "dhz-e7030",
+    // Camber Curl (E7030)
+    "dhz-e7030a",
+    // Camber Curl (E7030A)
+    "dhz-a3044",
+    // Seated Preacher Curl (A3044)
+    "dhz-a3030"
+    // Camber Curl (A3030)
+  ],
+  calf_seated: [
+    "dhz-pm2025",
+    // Seated Calf Raise (PM2025)
+    "dhz-u2062",
+    // Seated Calf (U2062)
+    "dhz-t937",
+    // Seated Calf (T937)
+    "dhz-e7062-fusion",
+    // Seated Calf (E7062)
+    "dhz-e7062-prestige",
+    // Seated Calf (E7062)
+    "dhz-a3062"
+    // Seated Calf (A3062)
+  ],
+  calf_standing: [
+    "dhz-pm2026",
+    // Super Horizontal Calf (PM2026)
+    "dhz-y945",
+    // Calf (Y945)
+    "dhz-e7010",
+    // Standing Calf (E7010)
+    "dhz-e7010a"
+    // Standing Calf (E7010A)
+  ],
+  crunch: [
+    "dhz-pm2035",
+    // Abdominal Oblique Crunch (PM2035)
+    "dhz-sm5014",
+    // Abdominal Crunch (SM5014)
+    "dhz-sm3006",
+    // Decline / Abdominal Bench (SM3006)
+    "dhz-sm3002",
+    // Abdominal Board (SM3002)
+    "dhz-u2073",
+    // Abdominal Isolator (U2073)
+    "dhz-u2037",
+    // Decline Bench (U2037)
+    "dhz-t926",
+    // Abdominal Crunch (T926)
+    "dhz-e7073",
+    // Abdominal Isolator (E7073)
+    "dhz-e7073a",
+    // Abdominal Isolator (E7073A)
+    "dhz-e7037-fusion",
+    // Decline Abdominal Bench (E7037)
+    "dhz-e7037-prestige",
+    // Decline Abdominal Bench (E7037)
+    "dhz-d604",
+    // Abdominal Crunch (D604)
+    "dhz-a3070",
+    // Abdominal Trainer (A3070)
+    "dhz-a3073",
+    // Abdominal Isolator (A3073)
+    "dhz-a3037"
+    // Decline Bench (A3037)
+  ],
+  deadlift: [
+    "dhz-a621",
+    // Deadlift Elite (A621)
+    "dhz-t918",
+    // Double Deadlift (T918)
+    "dhz-d607"
+    // Double Deadlift (D607)
+  ],
+  dip: [
+    "dhz-pm2018",
+    // Seated Dip (PM2018)
+    "dhz-y965",
+    // Seated Dip (Y965)
+    "dhz-y965zag",
+    // Seated Dip (Y965ZAG)
+    "dhz-u2026",
+    // Seated Dip (U2026)
+    "dhz-t913",
+    // Dips Press Dual System (T913)
+    "dhz-e7026",
+    // Seated Dip (E7026)
+    "dhz-e7026a",
+    // Seated Dip (E7026A)
+    "dhz-a614",
+    // Dual Triceps Extension / Dip (A614)
+    "dhz-a3026"
+    // Seated Dip (A3026)
+  ],
+  fly: [
+    "dhz-sm5004",
+    // Pectoral Fly (SM5004)
+    "dhz-t952",
+    // Angled Butterfly (T952)
+    "dhz-u2004",
+    // Pectoral Machine (U2004)
+    "dhz-t921",
+    // Incline Fly (T921)
+    "dhz-d608",
+    // Chest Butterfly (D608)
+    "dhz-a612",
+    // Incline Fly (A612)
+    "dhz-a3004"
+    // Pectoral Machine (A3004)
+  ],
+  glute_kick: [
+    "dhz-sm5011",
+    // Hip and Glute (SM5011)
+    "dhz-y940",
+    // Rear Kick (Y940)
+    "dhz-y940zag",
+    // Rear Kick (Y940ZAG)
+    "dhz-u2024",
+    // Glute Isolator (U2024)
+    "dhz-e7024",
+    // Glute Isolator (E7024)
+    "dhz-e7024a",
+    // Glute Isolator (E7024A)
+    "dhz-a619",
+    // Glute Kickback (A619)
+    "dhz-a3024"
+    // Glute Isolator (A3024)
+  ],
+  hack_squat: [
+    "dhz-pm2029",
+    // Squat High Pull (PM2029)
+    "dhz-pm2030",
+    // Pendulum-X Squat (PM2030)
+    "dhz-pm2020",
+    // Open Stance Multi-Squat (PM2020)
+    "dhz-pm2023",
+    // Hack Squat (PM2023)
+    "dhz-u2057s",
+    // Hack Slide (U2057S)
+    "dhz-u2065",
+    // Super Squat (U2065)
+    "dhz-t911",
+    // Power Squat (T911)
+    "dhz-t912",
+    // Super Squat Machine (T912)
+    "dhz-t916",
+    // Pendulum Squat (T916)
+    "dhz-e7057-fusion",
+    // Hack Slide (E7057)
+    "dhz-e7057-prestige",
+    // Hack Slide (E7057)
+    "dhz-e7065-fusion",
+    // Super Squat (E7065)
+    "dhz-e7065-prestige",
+    // Super Squat (E7065)
+    "dhz-a610",
+    // Pendulum Squat (A610)
+    "dhz-a3065",
+    // Super Squat (A3065)
+    "dhz-a601",
+    // Power Squat (A601)
+    "dhz-a601-l",
+    // Power Squat (A601 L)
+    "dhz-a3057"
+    // Hack Slide (A3057)
+  ],
+  hip_flexion: [
+    "dhz-a623"
+    // V-Crunch Abdominal Trainer (A623)
+  ],
+  hip_thrust: [
+    "dhz-y984zag",
+    // Hip Thrust (Y984ZAG)
+    "dhz-t925",
+    // Roller Hip Thrust (T925)
+    "dhz-a602",
+    // Hip Thrust Walk-Through (A602)
+    "dhz-a605l",
+    // Standing Hip Thrust (A605L)
+    "dhz-a608",
+    // Belt Hip Thrust (A608)
+    "dhz-a609",
+    // 3D Smith Hip Thrust (A609)
+    "dhz-a3092",
+    // Glute Maker (A3092)
+    "dhz-a3092-evost"
+    // Roller Hip Thrust (A3092)
+  ],
+  lateral_raise: [
+    "dhz-pm2016",
+    // Lateral Raise (PM2016)
+    "dhz-sm5005",
+    // Lateral Raise (SM5005)
+    "dhz-u2005",
+    // Lateral Raise (U2005)
+    "dhz-e7005",
+    // Lateral Raise (E7005)
+    "dhz-e7005a",
+    // Lateral Raise (E7005A)
+    "dhz-a3005"
+    // Lateral Raise (A3005)
+  ],
+  leg_curl_lying: [
+    "dhz-pm2031",
+    // Split-Move Kneeling Leg Curl (PM2031)
+    "dhz-pm2021",
+    // Split-Move Leg Curl (PM2021)
+    "dhz-t953",
+    // Standing Alternate Leg Curl (T953)
+    "dhz-y955",
+    // Standing Leg Curl (Y955)
+    "dhz-u2001",
+    // Prone Leg Curl (U2001)
+    "dhz-t907",
+    // Alternate Leg Curling (T907)
+    "dhz-e7001",
+    // Prone Leg Curl (E7001)
+    "dhz-e7001a",
+    // Prone Leg Curl (E7001A)
+    "dhz-a3001"
+    // Prone Leg Curl (A3001)
+  ],
+  leg_curl_seated: [
+    "dhz-sm5023",
+    // Seated Leg Curl (SM5023)
+    "dhz-u2023",
+    // Seated Leg Curl (U2023)
+    "dhz-e7023",
+    // Seated Leg Curl (E7023)
+    "dhz-e7023a",
+    // Seated Leg Curl (E7023A)
+    "dhz-a3023"
+    // Seated Leg Curl (A3023)
+  ],
+  leg_extension: [
+    "dhz-pm2022",
+    // Split-Move Leg Extension (PM2022)
+    "dhz-pm2024",
+    // Leg Extension (PM2024)
+    "dhz-sm5002",
+    // Leg Extension (SM5002)
+    "dhz-y960",
+    // Leg Extension (Y960)
+    "dhz-y960zag",
+    // Leg Extension (Y960ZAG)
+    "dhz-y961zag",
+    // Leg Extension (Y961ZAG)
+    "dhz-u2002",
+    // Leg Extension (U2002)
+    "dhz-t906",
+    // Alternate Leg Extension (T906)
+    "dhz-e7002",
+    // Leg Extension (E7002)
+    "dhz-e7002a",
+    // Leg Extension (E7002A)
+    "dhz-a3002"
+    // Leg Extension (A3002)
+  ],
+  leg_press: [
+    "dhz-pm2034",
+    // Linear Leg Press (PM2034)
+    "dhz-pm2051",
+    // Super Squat Press (PM2051)
+    "dhz-sm5003",
+    // Seated Leg Press (SM5003)
+    "dhz-t948",
+    // Super Horizontal Alternate Leg Press (T948)
+    "dhz-y950",
+    // Leg Press (Y950)
+    "dhz-y950zag",
+    // Leg Press (Y950ZAG)
+    "dhz-u2056s",
+    // Angled Leg Press (U2056S)
+    "dhz-u2003",
+    // Leg Press (U2003)
+    "dhz-t915",
+    // Leg Press Bridge (T915)
+    "dhz-t919",
+    // Vertical Leg Press (T919)
+    "dhz-e7056-fusion",
+    // Angled Leg Press (E7056)
+    "dhz-e7056-prestige",
+    // Angled Leg Press (E7056)
+    "dhz-e7003",
+    // Leg Press (E7003)
+    "dhz-e7003a",
+    // Leg Press (E7003A)
+    "dhz-a616",
+    // Adjustable Vertical Leg Press Machine (A616)
+    "dhz-a3056",
+    // Angled Leg Press (A3056)
+    "dhz-a3003"
+    // Leg Press (A3003)
+  ],
+  press_decline: [
+    "dhz-pm2003",
+    // Split-Move Decline Chest Press (PM2003)
+    "dhz-sm3014",
+    // Olympic Decline Bench (SM3014)
+    "dhz-y973zag",
+    // Olympic Decline Bench (Y973ZAG)
+    "dhz-y910",
+    // Wide Chest Press (Y910)
+    "dhz-y910l",
+    // Wide Chest Press Foot Assist (Y910L)
+    "dhz-y910zag",
+    // Low Chest Press (Y910ZAG)
+    "dhz-u2041",
+    // Olympic Decline Bench (U2041)
+    "dhz-t931",
+    // Olympic Decline Bench (T931)
+    "dhz-t905",
+    // Super Declined Chest Press (T905)
+    "dhz-e7041-fusion",
+    // Olympic Bench Decline (E7041)
+    "dhz-e7041-prestige",
+    // Olympic Bench Decline (E7041)
+    "dhz-a3041"
+    // Olympic Decline Bench (A3041)
+  ],
+  press_flat: [
+    "dhz-pm2032",
+    // Split-Move Bench Press (PM2032)
+    "dhz-pm2014",
+    // Split-Move Wide Chest (PM2014)
+    "dhz-pm2002",
+    // Split-Move Chest / Back (PM2002)
+    "dhz-sm5008",
+    // Chest Press (SM5008)
+    "dhz-sm3012",
+    // Olympic Flat Bench (SM3012)
+    "dhz-t946",
+    // Power Dual Smith Chest (T946)
+    "dhz-a701l",
+    // Chest Press (A701L)
+    "dhz-y972zag",
+    // Olympic Flat Bench (Y972ZAG)
+    "dhz-y905",
+    // Chest Press (Y905)
+    "dhz-y905l",
+    // Chest Press Foot Assist (Y905L)
+    "dhz-y905zag",
+    // Chest Press (Y905ZAG)
+    "dhz-u2043",
+    // Olympic Bench (U2043)
+    "dhz-u2008",
+    // Vertical Press (U2008)
+    "dhz-t933",
+    // Olympic Flat Bench (T933)
+    "dhz-t933p",
+    // Olympic Flat Bench (T933P)
+    "dhz-t914",
+    // Super Vertical Chest Press (T914)
+    "dhz-e7043-fusion",
+    // Olympic Bench (E7043)
+    "dhz-e7043-prestige",
+    // Olympic Bench (E7043)
+    "dhz-e7008",
+    // Vertical Press (E7008)
+    "dhz-e7008a",
+    // Vertical Press (E7008A)
+    "dhz-a615",
+    // Precision Chest Press (A615)
+    "dhz-a3043",
+    // Olympic Bench (A3043)
+    "dhz-a3008"
+    // Vertical Press (A3008)
+  ],
+  press_incline: [
+    "dhz-pm2053",
+    // Split-Move Incline Press (PM2053)
+    "dhz-pm2013",
+    // Split-Move Super Incline Press (PM2013)
+    "dhz-sm3013",
+    // Olympic Incline Bench (SM3013)
+    "dhz-a702l",
+    // Incline Chest Press (A702L)
+    "dhz-y971zag",
+    // Olympic Incline Bench (Y971ZAG)
+    "dhz-y915",
+    // Incline Chest Press (Y915)
+    "dhz-y915l",
+    // Incline Chest Press Foot Assist (Y915L)
+    "dhz-y915zag",
+    // Incline Chest Press (Y915ZAG)
+    "dhz-u2042",
+    // Olympic Incline Bench (U2042)
+    "dhz-u2013",
+    // Incline Press (U2013)
+    "dhz-t932",
+    // Olympic Incline Bench (T932)
+    "dhz-t910",
+    // Super Inclined Bench Press (T910)
+    "dhz-t903",
+    // Super Inclined Chest Press (T903)
+    "dhz-e7042-fusion",
+    // Olympic Bench Incline (E7042)
+    "dhz-e7042-prestige",
+    // Olympic Bench Incline (E7042)
+    "dhz-a3042",
+    // Olympic Incline Bench (A3042)
+    "dhz-a3013"
+    // Incline Press (A3013)
+  ],
+  pulldown: [
+    "dhz-pm2015",
+    // Split-Move Wide Pulldown (PM2015)
+    "dhz-pm2005",
+    // Split-Move Front Lat Pulldown (PM2005)
+    "dhz-sm5012",
+    // Lat Pulldown (SM5012)
+    "dhz-sm5035",
+    // Fixed Pulldown (SM5035)
+    "dhz-a622",
+    // Lat Pulldown Circular (A622)
+    "dhz-a705l",
+    // Lat Pulldown (A705L)
+    "dhz-t949",
+    // Super Circular Lat Pull (T949)
+    "dhz-y920",
+    // Pull Down (Y920)
+    "dhz-y920l",
+    // Pull Down Foot Assist (Y920L)
+    "dhz-y920zag",
+    // Pull Down (Y920ZAG)
+    "dhz-u2035",
+    // Pulldown (U2035)
+    "dhz-e7035",
+    // Pulldown (E7035)
+    "dhz-e7035a",
+    // Pulldown (E7035A)
+    "dhz-e7012",
+    // Lat Pull (E7012)
+    "dhz-e7012a",
+    // Lat Pull (E7012A)
+    "dhz-d610",
+    // Circular Lat Pulldown (D610)
+    "dhz-a3035"
+    // Pulldown (A3035)
+  ],
+  pullover: [
+    "dhz-pm2017",
+    // Pullover (PM2017)
+    "dhz-y983zag",
+    // Pull Over (Y983ZAG)
+    "dhz-t920"
+    // Pull Over (T920)
+  ],
+  reverse_fly: [
+    "dhz-a618"
+    // Seated Deltoid Fly (A618)
+  ],
+  reverse_hyper: [
+    "dhz-a627",
+    // 45 Hip Extension (A627)
+    "dhz-t936",
+    // Dual 45 Hip Extension (T936)
+    "dhz-t924",
+    // Reverse Hyperextension (T924)
+    "dhz-a613"
+    // Reverse Hyperextension (A613)
+  ],
+  rotation: [
+    "dhz-u2018",
+    // Rotary Torso (U2018)
+    "dhz-e7018",
+    // Rotary Torso (E7018)
+    "dhz-e7018a",
+    // Rotary Torso (E7018A)
+    "dhz-a3018"
+    // Rotary Torso (A3018)
+  ],
+  row: [
+    "dhz-pm2009",
+    // Split-Move Low Row (PM2009)
+    "dhz-pm2011",
+    // Split-Move Row (PM2011)
+    "dhz-pm2004",
+    // Split-Move D.Y. Row (PM2004)
+    "dhz-pm2006",
+    // Split-Move High Row (PM2006)
+    "dhz-sm5034",
+    // Seated Row (SM5034)
+    "dhz-a624",
+    // Supported Angle Row (A624)
+    "dhz-a704l",
+    // Mid Row (A704L)
+    "dhz-t950",
+    // Super Row Circular (T950)
+    "dhz-t951",
+    // Super High Row (T951)
+    "dhz-y925",
+    // Low Row (Y925)
+    "dhz-y925l",
+    // Low Row Foot Assist (Y925L)
+    "dhz-y925zag",
+    // Low Row (Y925ZAG)
+    "dhz-y930",
+    // Row (Y930)
+    "dhz-y930l",
+    // Row Foot Assist (Y930L)
+    "dhz-y930zag",
+    // Row (Y930ZAG)
+    "dhz-u2061",
+    // Incline Level Row (U2061)
+    "dhz-u2033",
+    // Long Pull (U2033)
+    "dhz-u2034",
+    // Vertical Row (U2034)
+    "dhz-t917",
+    // Standing T-Bar Row (T917)
+    "dhz-t922",
+    // High Row (T922)
+    "dhz-t923",
+    // Incline Linear Row (T923)
+    "dhz-t901",
+    // High Row (T901)
+    "dhz-t902",
+    // Rowing Machine (T902)
+    "dhz-t904",
+    // Super Low Row (T904)
+    "dhz-e7061-fusion",
+    // Incline Level Row (E7061)
+    "dhz-e7061-prestige",
+    // Incline Level Row (E7061)
+    "dhz-e7033",
+    // Long Pull (E7033)
+    "dhz-e7033a",
+    // Long Pull (E7033A)
+    "dhz-e7034",
+    // Vertical Row (E7034)
+    "dhz-e7034a",
+    // Vertical Row (E7034A)
+    "dhz-d606",
+    // High Row (D606)
+    "dhz-a611",
+    // Incline Linear Row (A611)
+    "dhz-a617",
+    // Standing T-Bar Row (A617)
+    "dhz-a3034",
+    // Vertical Row (A3034)
+    "dhz-a3061",
+    // Incline Level Row (A3061)
+    "dhz-a3033"
+    // Long Pull (A3033)
+  ],
+  shoulder_press: [
+    "dhz-sm5006",
+    // Shoulder Press (SM5006)
+    "dhz-pm2012",
+    // Split-Move Shoulder Press (PM2012)
+    "dhz-a703l",
+    // Shoulder Press (A703L)
+    "dhz-y935l",
+    // Shoulder Press Foot Assist (Y935L)
+    "dhz-y935zag",
+    // Shoulder Press (Y935ZAG)
+    "dhz-y974zag",
+    // Olympic Military Bench (Y974ZAG)
+    "dhz-y935",
+    // Shoulder Press (Y935)
+    "dhz-u2051",
+    // Olympic Seated Bench (U2051)
+    "dhz-u2006",
+    // Shoulder Press (U2006)
+    "dhz-t909",
+    // Super Deltoid Press (T909)
+    "dhz-e7051-fusion",
+    // Olympic Seated Bench (E7051)
+    "dhz-e7051-prestige",
+    // Olympic Seated Bench (E7051)
+    "dhz-e7006",
+    // Shoulder Press (E7006)
+    "dhz-e7006a",
+    // Shoulder Press (E7006A)
+    "dhz-a3051",
+    // Olympic Seated Bench (A3051)
+    "dhz-a3006"
+    // Shoulder Press (A3006)
+  ],
+  shrug: [
+    "dhz-pm2052"
+    // Seated / Standing Shrug (PM2052)
+  ],
+  triceps: [
+    "dhz-sm5028",
+    // Triceps Extension (SM5028)
+    "dhz-u2027",
+    // Seated Triceps Flat (U2027)
+    "dhz-u2028",
+    // Triceps Extension (U2028)
+    "dhz-a3027",
+    // Seated Triceps Flat (A3027)
+    "dhz-a3028"
+    // Triceps Extension (A3028)
+  ]
+};
+var DHZ_COMBOS = {
+  "Adduktion / Abduktion": [
+    ["dhz-sm5089", "Adductor/Abductor (SM5089)"],
+    ["dhz-u2021", "Abductor & Adductor (U2021)"],
+    ["dhz-e7021", "Abductor & Adductor (E7021)"],
+    ["dhz-e7021a", "Abductor & Adductor (E7021A)"],
+    ["dhz-a3089", "Abductor & Adductor (A3089)"]
+  ],
+  "Bauch / R\xFCckenstrecker": [
+    ["dhz-u2088", "Abdominal Isolator & Back Extension (U2088)"],
+    ["dhz-a3088", "Abdominal Isolator & Back Extension (A3088)"]
+  ],
+  "Beinstrecker / Beinbeuger liegend": [["dhz-sm5090", "Leg Curl Prone/Leg Extension (SM5090)"]],
+  "Beinstrecker / Beinbeuger sitzend": [
+    ["dhz-sm5086", "Leg Curl/Leg Extension (SM5086)"],
+    ["dhz-u2086", "Leg Extension & Leg Curl (U2086)"],
+    ["dhz-a3086", "Leg Extension & Leg Curl (A3086)"]
+  ],
+  "Bizeps / Trizeps": [
+    ["dhz-sm5087", "Biceps/Triceps (SM5087)"],
+    ["dhz-u2087", "Camber Curl & Triceps (U2087)"],
+    ["dhz-a3087", "Camber Curl & Triceps (A3087)"]
+  ],
+  "Brustpresse / Schulterpresse": [
+    ["dhz-sm5084", "Multi Press (SM5084)"],
+    ["dhz-u2084", "Chest & Shoulder Press (U2084)"],
+    ["dhz-a3084", "Chest & Shoulder Press (A3084)"]
+  ],
+  "Butterfly / Reverse Butterfly": [
+    ["dhz-sm5007", "Pectoral Fly/Rear Deltoid (SM5007)"],
+    ["dhz-u2007", "Rear Delt Pec Fly (U2007)"],
+    ["dhz-e7007", "Rear Delt Pec Fly (E7007)"],
+    ["dhz-e7007a", "Rear Delt Pec Fly (E7007A)"],
+    ["dhz-a3007", "Rear Delt Pec Fly (A3007)"]
+  ],
+  "H\xFCftbeugen / Dips": [
+    ["dhz-u2047", "Vertical Knees Up / Dip (U2047)"],
+    ["dhz-e7047-fusion", "Vertical Knees Up / Dip (E7047)"],
+    ["dhz-e7047-prestige", "Vertical Knees Up / Dip (E7047)"],
+    ["dhz-a3047", "Vertical Knees Up / Dip (A3047)"]
+  ],
+  "Klimmzug / Dips": [
+    ["dhz-sm5009", "Assist Dip Chin (SM5009)"],
+    ["dhz-u2009", "Dip Chin Assist (U2009)"],
+    ["dhz-e7009", "Dip Chin Assist (E7009)"],
+    ["dhz-e7009a", "Dip Chin Assist (E7009A)"],
+    ["dhz-a3009", "Dip Chin Assist (A3009)"]
+  ],
+  "Latzug / Rudern": [
+    ["dhz-sm5085", "Lat Pulldown/Seated Row (SM5085)"],
+    ["dhz-u2085", "Lat & Pull (U2085)"],
+    ["dhz-a3085", "Lat & Pull (A3085)"]
+  ]
+};
+var DHZ_NO_PATTERN = [
+  "dhz-pm2028",
+  // Ground Base Jammer (PM2028)
+  "dhz-sm3003",
+  // Incline Bench-30 Degree (SM3003)
+  "dhz-sm3004",
+  // Incline Bench-55 Degree (SM3004)
+  "dhz-sm3005",
+  // Utility Bench-75 Degree (SM3005)
+  "dhz-sm3007",
+  // Multi-Adjustable Bench (SM3007)
+  "dhz-sm3008",
+  // Adjustable Decline Bench (SM3008)
+  "dhz-sm3015",
+  // Barbell Rack (SM3015)
+  "dhz-sm3019",
+  // Deluxe Weight Tree (SM3019)
+  "dhz-a625",
+  // Vertical Plate Tree (A625)
+  "dhz-y977zag",
+  // Adjustable Decline Bench (Y977ZAG)
+  "dhz-y978zag",
+  // Super Bench (Y978ZAG)
+  "dhz-y980zag",
+  // Flat Bench (Y980ZAG)
+  "dhz-y981zag",
+  // Barbell Rack (Y981ZAG)
+  "dhz-sm3001",
+  // Flat Bench (SM3001)
+  "dhz-u3058",
+  // Core Circle XL Hexagon with 6 Benches (U3058)
+  "dhz-u3058l",
+  // Core Circle XL Corner with 6 Benches (U3058L)
+  "dhz-u3058lj",
+  // Core Circle L Corner with 4 Benches (U3058LJ)
+  "dhz-u3058p",
+  // Core Circle XL Square with 6 Benches (U3058P)
+  "dhz-u3058pj",
+  // Core Circle Square with 4 Benches (U3058PJ)
+  "dhz-u3058s",
+  // Core Circle XL Line with 6 Benches (U3058S)
+  "dhz-u3058sj",
+  // Core Circle L Line with 4 Benches (U3058SJ)
+  "dhz-u2063",
+  // Smith Machine (U2063)
+  "dhz-u2066",
+  // 5 Station Cable Tower (U2066)
+  "dhz-u2066p",
+  // 6 Station Cable Tower (U2066P)
+  "dhz-u2066pa",
+  // 8 Station Cable Tower (U2066PA)
+  "dhz-u2066pc",
+  // 13 Station Cable Tower (U2066PC)
+  "dhz-u2066pd",
+  // 13 Station Cable Tower (U2066PD)
+  "dhz-u2066pe",
+  // 10 Station Cable Tower (U2066PE)
+  "dhz-u2066pf",
+  // 8 Station Cable Tower (U2066PF)
+  "dhz-u2077",
+  // 10 Sets Dumbbell Rack (U2077)
+  "dhz-u2077s",
+  // 5 Sets Dumbbell Rack (U2077S)
+  "dhz-u2036",
+  // Flat Bench (U2036)
+  "dhz-u2038",
+  // Seated Bench (U2038)
+  "dhz-u2039",
+  // Super Bench (U2039)
+  "dhz-u2046",
+  // Multifunctional (U2046)
+  "dhz-u2050",
+  // Squat Rack (U2050)
+  "dhz-u2054",
+  // Vertical Plate Tree (U2054)
+  "dhz-u2055",
+  // Barbell Rack (U2055)
+  "dhz-u2016",
+  // Cable Crossover (U2016)
+  "dhz-u2017",
+  // Cable Crossover (U2017)
+  "dhz-u2017c",
+  // Functional Trainer (U2017C)
+  "dhz-u2029",
+  // 4 Station Cable Tower (U2029)
+  "dhz-t927",
+  // Adjustable Bench (T927)
+  "dhz-t928",
+  // Flat Bench (T928)
+  "dhz-t929",
+  // Adjustable Decline Bench (T929)
+  "dhz-t930",
+  // Multi-Purpose Bench (T930)
+  "dhz-t938",
+  // Smith Squat Rack (T938)
+  "dhz-t942",
+  // Barbell Rack (T942)
+  "dhz-t943",
+  // Dumbbell Rack (T943)
+  "dhz-t944",
+  // 3-Tier Dumbbell Rack (T944)
+  "dhz-t945",
+  // Deluxe Weight Tree (T945)
+  "dhz-e7077s-fusion",
+  // Dumbbell Rack (E7077S)
+  "dhz-e7077s-prestige",
+  // Dumbbell Rack (E7077S)
+  "dhz-emi1000",
+  // Dual Cable Cross (EMI1000)
+  "dhz-fs300p",
+  // Rollbarer Standventilator (FS300P)
+  "dhz-gks010",
+  // Rasenstrecke 10 (GKS010)
+  "dhz-gks015",
+  // Rasenstrecke 15 (GKS015)
+  "dhz-jn2063",
+  // Power Rack Smith Machine Combo (JN2063)
+  "dhz-e7055-fusion",
+  // Barbell Rack (E7055)
+  "dhz-e7055-prestige",
+  // Barbell Rack (E7055)
+  "dhz-e7063-fusion",
+  // Smith Machine (E7063)
+  "dhz-e7063-prestige",
+  // Smith Machine (E7063)
+  "dhz-e7067-fusion",
+  // Dumbbell Rack (E7067)
+  "dhz-e7067-prestige",
+  // Dumbbell Rack (E7067)
+  "dhz-e7077-fusion",
+  // Dumbbell Rack (E7077)
+  "dhz-e7077-prestige",
+  // Dumbbell Rack (E7077)
+  "dhz-e7039-fusion",
+  // Super Bench (E7039)
+  "dhz-e7039-prestige",
+  // Super Bench (E7039)
+  "dhz-e7050-fusion",
+  // Squat Rack (E7050)
+  "dhz-e7050-prestige",
+  // Squat Rack (E7050)
+  "dhz-e7054-fusion",
+  // Vertical Plate Tree (E7054)
+  "dhz-e7054-prestige",
+  // Vertical Plate Tree (E7054)
+  "dhz-e7036-fusion",
+  // Flat Bench (E7036)
+  "dhz-e7036-prestige",
+  // Flat Bench (E7036)
+  "dhz-e7038-fusion",
+  // Multi Purpose Bench (E7038)
+  "dhz-e7038-prestige",
+  // Multi Purpose Bench (E7038)
+  "dhz-e7016",
+  // Cable Cross (E7016)
+  "dhz-e7017",
+  // Cable Cross (E7017)
+  "dhz-e6252ap-a",
+  // Powerflex Half Rack Combi (E6252AP-A)
+  "dhz-e6252b",
+  // Powerflex Half Rack (E6252B)
+  "dhz-e6252b-a",
+  // Powerflex Half Rack (E6252B-A)
+  "dhz-e6252bp",
+  // Powerflex Half Rack Combi (Selectorized) (E6252BP)
+  "dhz-e6252bp-a",
+  // Powerflex Half Rack Combi (Selectorized) (E6252BP-A)
+  "dhz-e6253a",
+  // Powerflex Rack (Plate Loaded) (E6253A)
+  "dhz-e6253a-a",
+  // Powerflex Rack (Plate Loaded) (E6253A-A)
+  "dhz-e6253b",
+  // Powerflex Rack (Selectorized) (E6253B)
+  "dhz-e6253b-a",
+  // Powerflex Rack (Selectorized) (E6253B-A)
+  "dhz-e6254p",
+  // Half Rack Combi (E6254P)
+  "dhz-e6255",
+  // Powerflex Power System (E6255)
+  "dhz-e6255-a",
+  // Powerflex Power System (E6255-A)
+  "dhz-e6241",
+  // Power Half Combo Rack (E6241)
+  "dhz-e6242",
+  // Dual Half Rack (E6242)
+  "dhz-e6243",
+  // Multi Rack (E6243)
+  "dhz-e6244p",
+  // Half Rack Big Screws Combi (E6244P)
+  "dhz-e6245",
+  // Crosstraining Storage Rack (E6245)
+  "dhz-e6246",
+  // Crosstraining Storage Power Rack (E6246)
+  "dhz-e6247",
+  // Functional Smith Machine (E6247)
+  "dhz-e6247-hw",
+  // Functional Smith Machine (E6247-HW)
+  "dhz-e6248",
+  // Double Storage (E6248)
+  "dhz-e6250",
+  // Multi Power Station (E6250)
+  "dhz-e6251a",
+  // Functional Smith Machine (E6251A)
+  "dhz-e6251b",
+  // Functional Smith Machine (E6251B)
+  "dhz-e6251b-hw",
+  // Functional Smith Machine (E6251B-HW)
+  "dhz-e6252a",
+  // Powerflex Half Rack (E6252A)
+  "dhz-e6252a-a",
+  // Powerflex Half Rack (E6252A-A)
+  "dhz-e6252ap",
+  // Powerflex Half Rack Combi (E6252AP)
+  "dhz-e360h",
+  // Functional Tower 360H (E360H)
+  "dhz-e6204",
+  // Crosstraining Classic Tower (E6204)
+  "dhz-e6205",
+  // Crosstraining Tower (E6205)
+  "dhz-e6206",
+  // Crosstraining Basic Tower (E6206)
+  "dhz-e6207",
+  // Crosstraining Full Tower (E6207)
+  "dhz-e6208",
+  // Crosstraining Mega Tower (E6208)
+  "dhz-e6212b",
+  // Lever Arm Rack (E6212B)
+  "dhz-e6213",
+  // Lever Arm Triple Rack (E6213)
+  "dhz-e6215",
+  // Lever Arm Combo Rack (E6215)
+  "dhz-e6221p",
+  // Half Rack Combi (E6221P)
+  "dhz-e6222",
+  // Combo Rack with Cable (E6222)
+  "dhz-e6223",
+  // Combo Rack (E6223)
+  "dhz-e6224p",
+  // Combo Rack Combi (E6224P)
+  "dhz-e6225p",
+  // Multi Rack Combi (E6225P)
+  "dhz-e6226",
+  // Multi Rack (E6226)
+  "dhz-e6227p",
+  // Half Rack Combi (E6227P)
+  "dhz-d605",
+  // Max II Dual Cable Cross (D605)
+  "dhz-e360a",
+  // Functional Tower 360A (E360A)
+  "dhz-e360b",
+  // Functional Tower 360B (E360B)
+  "dhz-e360c",
+  // Functional Tower 360C (E360C)
+  "dhz-e360d",
+  // Functional Tower 360D (E360D)
+  "dhz-e360e",
+  // Functional Tower 360E (E360E)
+  "dhz-e360f",
+  // Functional Tower 360F (E360F)
+  "dhz-e360g",
+  // Functional Tower 360G (E360G)
+  "dhz-d602",
+  // Power Smith Machine Dual System (D602)
+  "dhz-a3063",
+  // Smith Machine (A3063)
+  "dhz-a3064",
+  // Multistation (A3064)
+  "dhz-a30641",
+  // Multistation (A30641)
+  "dhz-a3077",
+  // Dumbbell Rack (A3077)
+  "dhz-a3077s",
+  // 5 Sets Dumbbell Rack (A3077S)
+  "dhz-a3036",
+  // Flat Bench (A3036)
+  "dhz-a3038",
+  // Seated Bench (A3038)
+  "dhz-a3039",
+  // Super Bench (A3039)
+  "dhz-a3050",
+  // Squat Rack (A3050)
+  "dhz-a3053",
+  // Handle Rack (A3053)
+  "dhz-a3054",
+  // Vertical Plate Tree (A3054)
+  "dhz-a3055"
+  // Barbell Rack (A3055)
 ];
 
 // src/domain/machinePatternsEllipse.ts
@@ -15683,7 +16833,9 @@ function withConfirmed(listed) {
       ...SCHNELL_PATTERNS[p2] ?? [],
       ...ELLIPSE_PATTERNS[p2] ?? [],
       ...ISOTONIC_PATTERNS[p2] ?? [],
-      ...DAVID_PATTERNS[p2] ?? []
+      ...DAVID_PATTERNS[p2] ?? [],
+      ...DHZ_PATTERNS[p2] ?? [],
+      ...PRUEFUNG_PATTERNS[p2] ?? []
     ]);
   return out;
 }
@@ -15697,7 +16849,9 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...ELLIPSE_NO_PATTERN,
   ...NAUTILUS_NO_PATTERN,
   ...ISOTONIC_NO_PATTERN,
-  ...DAVID_NO_PATTERN
+  ...DAVID_NO_PATTERN,
+  ...DHZ_NO_PATTERN,
+  ...PRUEFUNG_NO_PATTERN
 ]);
 var LISTED_COMBOS = [
   {
@@ -16072,6 +17226,8 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...KINGSGYM_COMBOS[c.label] ?? [],
     ...SCHNELL_COMBOS[c.label] ?? [],
     ...ELLIPSE_COMBOS[c.label] ?? [],
+    ...DHZ_COMBOS[c.label] ?? [],
+    ...PRUEFUNG_COMBOS[c.label] ?? [],
     ...ISOTONIC_COMBOS[c.label] ?? []
   ])
 }));
@@ -16264,7 +17420,8 @@ function machineNamePattern(exerciseName, machineNames) {
 }
 var MACHINE_DEFAULT_WIDTH = /* @__PURE__ */ new Map([
   ["technogym-mn1p", "wide"],
-  ["technogym-c94600-anvk", "wide"]
+  ["technogym-c94600-anvk", "wide"],
+  ["technogym-selection-m946", "wide"]
 ]);
 function gripWidthChoice(text4) {
   const t = (text4 ?? "").trim().toLowerCase();
@@ -20558,7 +21715,7 @@ var bedMin = (t) => {
   const v = clockMin(t);
   return v === null ? null : v < 12 * 60 ? v + 1440 : v;
 };
-function sleepRulesKept(sleep2, date, sleepGoalMin) {
+function sleepRulesKept(sleep2, date, sleepGoalMin, napMin = 0) {
   const night = sleep2.find((s) => s.date === date);
   if (!night) return false;
   const from = iso(ms2(date) - 14 * DAY_MS2);
@@ -20571,7 +21728,7 @@ function sleepRulesKept(sleep2, date, sleepGoalMin) {
     const avg8 = (xs) => xs.reduce((a2, x) => a2 + x, 0) / xs.length;
     return Math.abs(b - avg8(beds2)) <= SLEEP_RULE_TOLERANCE_MIN && Math.abs(w - avg8(wakes)) <= SLEEP_RULE_TOLERANCE_MIN;
   }
-  return sleepGoalMin !== null && sleepGoalMin > 0 && night.sleepMin >= sleepGoalMin;
+  return sleepGoalMin !== null && sleepGoalMin > 0 && night.sleepMin + napMin >= sleepGoalMin;
 }
 var FLOOR_SIT_MIN = 30;
 var isFloorSitting = (label) => /boden\s*sitz|bodensitz|floor sitting/i.test(label);
@@ -25195,11 +26352,11 @@ function weeklyGoals(input) {
     const weekDays2 = data.nutrition.filter((n3) => inWeek2(n3.date));
     const met = weekDays2.filter((n3) => {
       const t = targetOf(n3.date);
-      return t !== null && n3.proteinG >= t.target - 0.05;
+      return t !== null && proteinReached(n3.proteinG, t.target);
     }).length;
     const onlyMin = weekDays2.filter((n3) => {
       const t = targetOf(n3.date);
-      return t !== null && n3.proteinG < t.target - 0.05 && n3.proteinG >= t.minimum - 0.05;
+      return t !== null && !proteinReached(n3.proteinG, t.target) && n3.proteinG >= t.minimum - 0.05;
     }).length;
     const proteinDays = own.proteinDays ?? elapsed;
     const minText = todayTarget.minimum < todayTarget.target - 0.5 ? ` (Minimum ${formatNumber(todayTarget.minimum, 0)} g)` : "";
@@ -25208,19 +26365,21 @@ function weeklyGoals(input) {
       label: "Protein",
       share: Math.min(1, met / proteinDays),
       value: `${met} von ${proteinDays} ${proteinDays === 1 ? "Tag" : "Tagen"}`,
-      note: (own.proteinDays !== null ? `Eigenes Ziel: ${proteinDays} ${proteinDays === 1 ? "Tag" : "Tage"} je Woche mit Tagesziel (heute ${formatNumber(todayTarget.target, 0)} g${minText})` : `Tage mit Tagesziel (heute ${formatNumber(todayTarget.target, 0)} g${minText})`) + (onlyMin > 0 ? ` \xB7 ${onlyMin} ${onlyMin === 1 ? "Tag" : "Tage"} nur Minimum` : "")
+      note: (own.proteinDays !== null ? `Eigenes Ziel: ${proteinDays} ${proteinDays === 1 ? "Tag" : "Tage"} je Woche mit Tagesziel (heute ${formatNumber(todayTarget.target, 0)} g \xB1 5 %${minText})` : `Tage mit Tagesziel (heute ${formatNumber(todayTarget.target, 0)} g \xB1 5 %${minText})`) + (onlyMin > 0 ? ` \xB7 ${onlyMin} ${onlyMin === 1 ? "Tag" : "Tage"} nur Minimum` : "")
     });
   }
   const sleepGoal = own.sleepMin ?? data.goal?.sleepMin ?? null;
   const nights = data.sleep.filter((s) => inWeek2(s.date));
   if (sleepGoal) {
-    const avg8 = nights.length > 0 ? mean3(nights.map((s) => s.sleepMin)) : 0;
+    const naps = napMinutesByDate(data.naps ?? []);
+    const withNaps = nights.some((s) => naps.has(s.date));
+    const avg8 = nights.length > 0 ? mean3(nights.map((s) => sleepWithNaps(s, naps))) : 0;
     out.push({
       key: "sleep",
       label: "Schlaf",
       share: Math.min(1, avg8 / sleepGoal),
       value: nights.length > 0 ? `\xD8 ${formatDuration(Math.round(avg8))}` : "noch keine Nacht",
-      note: `${own.sleepMin !== null ? "Eigenes Ziel" : "Ziel"} ${formatDuration(sleepGoal)} \xB7 ${nights.length} ${nights.length === 1 ? "Nacht" : "N\xE4chte"}`
+      note: `${own.sleepMin !== null ? "Eigenes Ziel" : "Ziel"} ${formatDuration(sleepGoal)} \xB7 ${nights.length} ${nights.length === 1 ? "Nacht" : "N\xE4chte"}${withNaps ? " \xB7 mit Nickerchen" : ""}`
     });
   }
   return out;
@@ -25268,17 +26427,17 @@ function streaks(input) {
     out.push({
       key: "protein",
       label: "Proteinziel",
-      goal: `Tagesziel (heute ${g2(proteinToday.target)})${minNote}`,
+      goal: `Tagesziel (heute ${g2(proteinToday.target)} \xB1 5 %)${minNote}`,
       ...streakOf(
         (d) => {
           const t = targetOf(d);
-          return t !== null && value3(d) >= t.target - 0.05;
+          return t !== null && proteinReached(value3(d), t.target);
         },
         today,
         days3
       ),
-      todayShare: Math.max(0, Math.min(1, now / proteinToday.target)),
-      todayText: now < proteinToday.target - 0.05 && now >= proteinToday.minimum - 0.05 ? `heute ${g2(now)} von ${g2(proteinToday.target)} \xB7 Minimum erreicht` : `heute ${g2(now)} von ${g2(proteinToday.target)}`
+      todayShare: proteinReached(now, proteinToday.target) ? 1 : Math.max(0, now / proteinToday.target),
+      todayText: !proteinReached(now, proteinToday.target) && now >= proteinToday.minimum - 0.05 ? `heute ${g2(now)} von ${g2(proteinToday.target)} \xB7 Minimum erreicht` : `heute ${g2(now)} von ${g2(proteinToday.target)}`
     });
   }
   const waterL = goal?.waterL ?? null;
@@ -25318,11 +26477,12 @@ function streaks(input) {
   }
   const sleepGoal = goal?.sleepMin ?? null;
   if (sleepGoal !== null && sleepGoal > 0) {
-    const byDate3 = new Map(data.sleep.map((s) => [s.date, s.sleepMin]));
+    const naps = napMinutesByDate(data.naps ?? []);
+    const byDate3 = new Map(data.sleep.map((s) => [s.date, sleepWithNaps(s, naps)]));
     add(
       "sleep",
       "Schlafziel",
-      `mindestens ${formatDuration(sleepGoal)}`,
+      `mindestens ${formatDuration(sleepGoal)}${naps.size > 0 ? " mit Nickerchen" : ""}`,
       (d) => byDate3.get(d) ?? 0,
       sleepGoal,
       (v) => formatDuration(Math.round(v))
@@ -38100,6 +39260,7 @@ function habitDays(input, dates) {
   const goal = insights.goal;
   const neat2 = new Map((insights.neat ?? []).map((n3) => [n3.date, n3]));
   const food = new Map(insights.nutrition.map((n3) => [n3.date, n3]));
+  const naps = napMinutesByDate(insights.naps ?? []);
   const night = new Map(insights.sleep.map((s) => [s.date, s]));
   const targetOf = proteinTargetsFor(goal, input.weightKg, insights.energy, today);
   const stepGoal = goal?.steps ?? null;
@@ -38118,8 +39279,13 @@ function habitDays(input, dates) {
       proteinTarget: t?.target ?? null,
       sleepMin: night.get(date)?.sleepMin ?? null,
       stepsReached: stepGoal !== null && stepGoal > 0 && (steps ?? 0) >= stepGoal,
-      proteinReached: t !== null && proteinG !== null && proteinG >= t.target - 0.05,
-      sleepRegular: sleepRulesKept(insights.sleep, date, goal?.sleepMin ?? null),
+      proteinReached: t !== null && proteinG !== null && proteinReached(proteinG, t.target),
+      sleepRegular: sleepRulesKept(
+        insights.sleep,
+        date,
+        goal?.sleepMin ?? null,
+        naps.get(date) ?? 0
+      ),
       standingMinutes: (n3?.standingMin ?? 0) + (n3?.fidgetingMin ?? 0)
     });
   }
@@ -74263,7 +75429,7 @@ var APP_FAQ = [
     area: "Ern\xE4hrung",
     device: "beide",
     question: "Was bedeuten Minimum und Tagesziel bei Protein, Kohlenhydraten und Fett?",
-    answer: "Das Minimum ist dein Grundbedarf aus Settings \u2192 Tagesziele (Strich in der Leiste). Das Tagesziel w\xE4chst mit Training und Alltagsbewegung mit und deckt den ganzen Tag (Ende der Leiste). Wochenziele und Streaks z\xE4hlen einen Tag erst mit dem Tagesziel als erf\xFCllt; \u201EMinimum erreicht\u201C steht orange dabei. Die Herleitung steht im \u24D8.",
+    answer: "Das Minimum ist dein Grundbedarf aus Settings \u2192 Tagesziele (Strich in der Leiste). Das Tagesziel w\xE4chst mit Training und Alltagsbewegung mit und deckt den ganzen Tag (Ende der Leiste). Wochenziele und Streaks z\xE4hlen einen Tag erst mit dem Tagesziel als erf\xFCllt, beim Protein gen\xFCgt eine Abweichung von h\xF6chstens 5 %; \u201EMinimum erreicht\u201C steht orange dabei. Die Herleitung steht im \u24D8.",
     keywords: [
       "minimum",
       "tagesziel",
@@ -75333,7 +76499,7 @@ function foodLine(i) {
   const kcal3 = i.kcal ?? 0;
   const kcalText2 = i.kcalTarget !== null ? `${F(kcal3)} / ${F(i.kcalTarget)} kcal` : `${F(kcal3)} kcal`;
   const protein = i.proteinTarget !== null ? `Protein ${F(i.proteinG ?? 0)} / ${F(i.proteinTarget)} g` : i.proteinG !== null ? `Protein ${F(i.proteinG)} g` : null;
-  const reached = i.proteinTarget !== null && (i.proteinG ?? 0) >= i.proteinTarget ? " \u2713" : i.proteinMinimum !== null && (i.proteinG ?? 0) >= i.proteinMinimum ? " (Minimum \u2713)" : "";
+  const reached = i.proteinTarget !== null && proteinReached(i.proteinG ?? 0, i.proteinTarget) ? " \u2713" : i.proteinMinimum !== null && (i.proteinG ?? 0) >= i.proteinMinimum ? " (Minimum \u2713)" : "";
   return {
     key: "food",
     label: "Kalorien und Protein",
@@ -84974,7 +86140,7 @@ function coreValues(i) {
     value: ate ? `${formatNumber(i.proteinG ?? 0, 0)}${i.proteinTarget ? ` / ${formatNumber(i.proteinTarget, 0)}` : ""} g` : OPEN,
     meta: ate ? "aus dem Tagebuch" : "noch keine Mahlzeit",
     ok: ate,
-    partial: ate && i.proteinTarget !== null && i.proteinTarget > 0 && (i.proteinG ?? 0) < i.proteinTarget,
+    partial: ate && i.proteinTarget !== null && i.proteinTarget > 0 && !proteinReached(i.proteinG ?? 0, i.proteinTarget),
     edit: null,
     link: { section: "nutrition" }
   });
@@ -86366,6 +87532,80 @@ function dayTrainingOf(row2, workout) {
     workoutTitle: workout?.title ?? null,
     workoutAuto: workout?.auto ?? false
   };
+}
+
+// src/domain/workoutDuplicates.ts
+var workoutDuplicates_exports = {};
+__export(workoutDuplicates_exports, {
+  DUPLICATE_KEEP_SETTING: () => DUPLICATE_KEEP_SETTING,
+  SAME_START_MINUTES: () => SAME_START_MINUTES,
+  WATCH_OWN_SETTING: () => WATCH_OWN_SETTING,
+  duplicateGroups: () => duplicateGroups2,
+  groupKey: () => groupKey,
+  isSameWorkout: () => isSameWorkout,
+  parseIdList: () => parseIdList,
+  watchDoubles: () => watchDoubles
+});
+var SAME_START_MINUTES = 5;
+var DUPLICATE_KEEP_SETTING = "ui.workout_double_keep";
+var WATCH_OWN_SETTING = "ui.watch_own";
+var minuteOf5 = (t) => {
+  const m2 = /^([01]\d|2[0-3]):([0-5]\d)/.exec(t ?? "");
+  return m2 ? Number(m2[1]) * 60 + Number(m2[2]) : null;
+};
+var titleOf3 = (t) => t.trim().toLocaleLowerCase("de");
+function isSameWorkout(a2, b) {
+  if (a2.id === b.id || a2.date !== b.date || titleOf3(a2.title) !== titleOf3(b.title)) return false;
+  const x = minuteOf5(a2.startTime);
+  const y = minuteOf5(b.startTime);
+  return x !== null && y !== null && Math.abs(x - y) <= SAME_START_MINUTES;
+}
+var groupKey = (list4) => list4.map((w) => w.id).sort().join("+");
+function duplicateGroups2(workouts, keep = []) {
+  const done = workouts.filter((w) => w.status !== "active");
+  const byDay2 = /* @__PURE__ */ new Map();
+  for (const w of done) byDay2.set(w.date, [...byDay2.get(w.date) ?? [], w]);
+  const out = [];
+  for (const [, list4] of [...byDay2].sort((a2, b) => b[0].localeCompare(a2[0]))) {
+    const used = /* @__PURE__ */ new Set();
+    for (const w of list4) {
+      if (used.has(w.id)) continue;
+      const group = [w, ...list4.filter((x) => !used.has(x.id) && isSameWorkout(w, x))];
+      for (const g2 of group) used.add(g2.id);
+      if (group.length > 1 && !keep.includes(groupKey(group))) out.push(group);
+    }
+  }
+  return out;
+}
+function parseIdList(raw) {
+  try {
+    const v = JSON.parse(raw ?? "[]");
+    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+function watchDoubles(trainings, workouts, autoIds, own = []) {
+  const out = [];
+  for (const t of trainings) {
+    if (!t.workoutAuto || t.workoutId === null || own.includes(t.id)) continue;
+    const s = minuteOf5(t.start);
+    if (s === null) continue;
+    let best = null;
+    for (const w of workouts) {
+      if (w.date !== t.date || w.id === t.workoutId || autoIds.has(w.id)) continue;
+      if (w.status === "active") continue;
+      const b = minuteOf5(w.startTime);
+      if (b === null) continue;
+      const near2 = Math.abs(b - s) <= MATCH_MINUTES;
+      const inside = w.durationMin !== null && s >= b && s < b + w.durationMin;
+      if (!near2 && !inside) continue;
+      const d = Math.abs(b - s);
+      if (best === null || d < best.d) best = { id: w.id, d };
+    }
+    if (best) out.push({ trainingId: t.id, workoutId: best.id });
+  }
+  return out;
 }
 
 // src/domain/cardioLive.ts
@@ -100093,6 +101333,7 @@ export {
   PATTERN_LABELS,
   PLAN_ICONS,
   PLAN_SLOTS,
+  PROTEIN_TOLERANCE,
   REFERENCE_SOURCE,
   REFERENCE_URL,
   REMINDER_KINDS,
@@ -100438,6 +101679,7 @@ export {
   primeView_exports as primeView,
   profileToDraft2 as profileToDraft,
   progressText,
+  proteinReached,
   protocol_exports as protocol,
   protocolMerge_exports as protocolMerge,
   protocolOverview_exports as protocolOverview,
@@ -100575,6 +101817,7 @@ export {
   workoutAutoTime_exports as workoutAutoTime,
   workoutDayGroups_exports as workoutDayGroups,
   workoutDraft_exports as workoutDraft,
+  workoutDuplicates_exports as workoutDuplicates,
   workoutList_exports as workoutList,
   workoutTimeline_exports as workoutTimeline,
   workoutWeeks_exports as workoutWeeks,

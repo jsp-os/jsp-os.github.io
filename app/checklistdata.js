@@ -176,9 +176,24 @@ export function deleteChecklist(catalog, local, id, now = new Date()) {
 
 // ------------------------------------------------------------------ Tageshinweise (Restday/Krank)
 
+/**
+ * Je Tag gilt genau ein Hinweis (am PC eindeutig je Datum). PC und Handy können denselben Tag aber unter
+ * verschiedenen Kennungen eintragen (PC füllt Restdays selbst auf) – dann stand er doppelt da (1.389.0,
+ * Meldung 26.12.2026). Eigene Angabe vor automatischer, sonst die neuere.
+ */
+function statusPerDay(rows) {
+  const byDate = new Map();
+  for (const s of rows) {
+    const old = byDate.get(s.date);
+    const auto = (x) => (Number(x.auto_filled) === 1 ? 1 : 0);
+    if (!old || auto(s) < auto(old) || (auto(s) === auto(old) && String(s.updated_at ?? "") > String(old.updated_at ?? ""))) byDate.set(s.date, s);
+  }
+  return [...byDate.values()];
+}
+
 /** Tageshinweise im Zeitraum wie `day_status::list` (nach Datum). */
 export function dayStatusOf(catalog, local, from, to) {
-  return merged(catalog, local, "status")
+  return statusPerDay(merged(catalog, local, "status"))
     .filter((s) => s.date >= from && s.date <= to)
     .sort((a, b) => a.date.localeCompare(b.date))
     // autoFilled: vom PC automatisch eingetragener Restday (Tag ohne Training, seit PC 1.0.293 / Handy 1.226.0)
@@ -189,9 +204,11 @@ export function dayStatusOf(catalog, local, from, to) {
 export function setDayStatus(catalog, local, date, kind, { uuid, now = new Date() }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? "")) throw new Error("Bitte ein gültiges Datum wählen.");
   const iso = now.toISOString();
-  const old = merged(catalog, local, "status").find((s) => s.date === date);
+  const all = merged(catalog, local, "status").filter((s) => s.date === date);
+  const old = statusPerDay(all)[0];
   if (!kind) {
-    if (old) remove(catalog, local, "status", old.id, iso);
+    // alle Einträge des Tages, sonst käme ein doppelter wieder zum Vorschein
+    for (const s of all) remove(catalog, local, "status", s.id, iso);
     return;
   }
   if (!STATUS_KINDS.includes(kind)) throw new Error("Unbekannte Angabe für den Tag.");

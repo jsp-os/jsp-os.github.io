@@ -4862,3 +4862,11 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Supplements einzeln erfassen: „Fertig“ steht immer unter dem Formular.
 - Erholung heute: nach einem Nickerchen „Am Morgen → Jetzt“ (`napNowHtml` in `recoverycockpit.js`, Rechnung `napRecovery` aus `pcdomain.js`).
 - Startpaket: 5.144 Maschinen (+ Schnell Wadenheben); Bild im Nachtrag zum Bilderpaket.
+
+## 1.389.0 (26.12.2026, PC 1.0.485): Hersteller DHZ Fitness
+
+- Startpaket: 5.669 Maschinen (+493 DHZ Fitness in 23 Serien, +32 aus renewfit.com, davon 26 klassische Technogym Selection).
+- Bewegungsmuster (`focusdata.js`, `pcdomain.js`): 480 DHZ-Einträge ohne Cardio, davon 337 mit Muster.
+- Schlafziel mit Nickerchen: Wochenziele, Streak, Weekly Report und Challenge zählen Nacht und Nickerchen zusammen. Morgenwert und Tagesaussage bleiben beim Nachtschlaf.
+- Proteinziel: erreicht ab 95 % (`dayGoal.proteinReached`, ± 5 %), auch über + 5 %.
+- Doppelte Einheiten (`workoutDuplicates.ts`): Hinweis unter „Training“ mit „Löschen“ und „Beide behalten“, Rückfrage beim Speichern; Trainings der Uhr neben einer eingetragenen Einheit werden dieser zugeordnet (`mergeWatchDoubles`); je Tag nur ein Restday. „Verwerfen“ holt den Stand davor zurück bzw. entfernt den Nachtrag. „NaN min“ und „0 min“ in den Sätzen behoben.

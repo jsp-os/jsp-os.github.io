@@ -6736,3 +6736,10 @@ body.has-nd-bar .cmp-bar { bottom: calc(172px + env(safe-area-inset-bottom, 0px)
 html:not([data-arranging]) .magazine > .magazine__body > .card-collapse { top: 10px !important; right: 10px !important; }
 .magazine__body > p:first-child { padding-right: 38px; }
 @media (max-width: 345px) { .magazine__body h3 { font-size: .98rem; } .magazine__body > p:first-child { padding-right: 34px; font-size: .68rem; letter-spacing: 0; } }
+/* Doppelte Einheiten (1.389.0) */
+.dup-note { display: grid; gap: 8px; margin: 10px 0; padding: 12px; border: 1px solid var(--orange); border-radius: 12px; background: var(--surface); font-size: .92rem; }
+.dup-note p, .dup-note ul { margin: 0; padding: 0; list-style: none; }
+.dup-note ul { display: grid; gap: 6px; }
+.dup-note li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.dup-note .linkbtn { min-height: 40px; text-align: left; justify-self: start; }
+.dup-note .btn { min-height: 40px; }

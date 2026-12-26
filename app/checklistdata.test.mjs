@@ -98,3 +98,12 @@ test("Automatischer Restday vom PC (Schema 100): Anzeige und eigene Angabe", () 
   for (const r of CD.checklistTables(l2).training_day_status) assert.equal("auto_filled" in r, false);
   assert.equal(CD.dayStatusOf(old, l2, "2026-11-09", "2026-11-15")[0].autoFilled, false);
 });
+
+test("Doppelter Restday am selben Tag (1.389.0): einmal angezeigt, ganz entfernt", () => {
+  const c = catalog();
+  c.pc.training_day_status.push({ id: "s2", date: "2026-11-10", kind: "rest", notes: null, created_at: "2026-11-10T09:00:00Z", updated_at: "2026-11-10T09:00:00Z" });
+  const l = CD.emptyChecklistLocal();
+  assert.equal(CD.dayStatusOf(c, l, "2026-11-10", "2026-11-10").length, 1);
+  CD.setDayStatus(c, l, "2026-11-10", null, { uuid, now });
+  assert.equal(CD.dayStatusOf(c, l, "2026-11-10", "2026-11-10").length, 0);
+});

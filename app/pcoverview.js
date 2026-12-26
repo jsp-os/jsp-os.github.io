@@ -290,6 +290,8 @@ export function insightsFor(db, from, to) {
     from,
     to,
     sleep: listSleep(db, from, to),
+    // Nickerchen zählen beim Schlafziel mit (1.389.0, wie `insightsData` am PC)
+    naps: (db.naps ?? []).filter((n) => n.date >= from && n.date <= to).map(sleepNap),
     recovery: listRecovery(db, from, to),
     workouts: P.workoutsBetween(db, from, to)
       .filter((w) => (w.status ?? "done") === "done")

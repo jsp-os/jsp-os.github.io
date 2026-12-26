@@ -37,6 +37,8 @@ export async function loadFile(file) {
       return go("home");
     }
     await applyCatalog(catalog);
+    // Trainings der Uhr aus der neuen Datei der eingetragenen Einheit zuordnen (1.389.0)
+    await import("./watchlink.js").then((m) => m.mergeDoublesText()).catch(() => "");
     toast(
       `Geladen: Stand ${fmtDateTime(catalog.exportedAt)} · ${catalog.machines.length.toLocaleString("de-DE")} Maschinen, ${catalog.plans.length} Pläne, ${catalog.nutrition.foods.length.toLocaleString("de-DE")} Lebensmittel${
         check.stale ? ". Hinweis: Der Stand ist älter als 3 Stunden – gibt es eine neuere Handy-Datei?" : ""

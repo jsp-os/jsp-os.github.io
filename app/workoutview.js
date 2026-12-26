@@ -1051,9 +1051,9 @@ export function viewDetail() {
         return `<section class="card"><div class="row"><span class="num ${nr ? "" : "none"}">${nr ? esc(nr) : "–"}</span><h3 style="flex:1">${esc(name)}</h3></div>
           <p class="small">${we.sets
             .map((s) =>
-              s.durationSeconds !== null || s.distanceM !== null
-                ? `${s.isWarmup ? "W " : ""}${s.durationSeconds !== null ? `${Math.round(s.durationSeconds / 60)} min` : "–"}${s.distanceM !== null ? ` · ${C.fmtNum(s.distanceM / 1000)} km` : ""}${s.weightKg !== null ? ` · ${C.fmtNum(s.weightKg)} kg` : ""}${s.rpe ? ` @${C.fmtNum(s.rpe, 1)}` : ""}`
-                : `${s.isWarmup ? "W " : ""}${s.reps ?? "–"} × ${s.weightKg !== null ? C.fmtNum(s.weightKg) + " kg" : "–"}${s.rpe ? ` @${C.fmtNum(s.rpe, 1)}` : ""}${s.isFailure ? " (Fail)" : ""}`,
+              s.durationSeconds != null || s.distanceM != null
+                ? `${s.isWarmup ? "W " : ""}${s.durationSeconds != null ? C.durationText(s.durationSeconds) : "–"}${s.distanceM != null ? ` · ${C.fmtNum(s.distanceM / 1000)} km` : ""}${s.weightKg != null ? ` · ${C.fmtNum(s.weightKg)} kg` : ""}${s.rpe ? ` @${C.fmtNum(s.rpe, 1)}` : ""}`
+                : `${s.isWarmup ? "W " : ""}${s.reps ?? "–"} × ${s.weightKg != null ? C.fmtNum(s.weightKg) + " kg" : "–"}${s.rpe ? ` @${C.fmtNum(s.rpe, 1)}` : ""}${s.isFailure ? " (Fail)" : ""}`,
             )
             .map(esc)
             .join("<br>")}</p></section>`;
@@ -1124,7 +1124,7 @@ export async function startBackfill(date, exerciseId = null, opts = {}) {
       if (pe.targetRepsMin != null || pe.targetRepsMax != null) we.repRange = { min: pe.targetRepsMin ?? null, max: pe.targetRepsMax ?? null };
       w.exercises.push(we);
     }
-  S.active = { ...C.startEdit(w), pcOriginal: original, backfill: true };
+  S.active = { ...C.startEdit(w), pcOriginal: original, before: null, backfill: true };
   if (w.durationMin !== null) S.active.autoDur = false;
   if (w.startTime) S.active.autoStart = false;
   await saveNow();
@@ -1141,7 +1141,7 @@ export async function startCardioPick(date) {
   w.durationMin = null;
   w.exported = false;
   const original = { ...w, exercises: [] };
-  S.active = { ...C.startEdit(w), pcOriginal: original, backfill: true, cardioPick: true };
+  S.active = { ...C.startEdit(w), pcOriginal: original, before: null, backfill: true, cardioPick: true };
   await saveNow();
   go("workout");
 }

@@ -98,6 +98,25 @@ function watchMoreWeeks() {
   );
 }
 
+/**
+ * Doppelte Einheiten (1.389.0, wie PC 1.0.485, Meldung 26.12.2026): gleicher Tag, Titel und Beginn. Gelöscht wird nur
+ * auf Tippen; „Beide behalten“ merkt sich dieses Handy.
+ */
+function duplicatesHtml(summaries, db) {
+  const DW = D.workoutDuplicates;
+  const keep = [...(X.S.prefs.workoutDoubleKeep ?? []), ...DW.parseIdList(db.settings?.get?.(DW.DUPLICATE_KEEP_SETTING))];
+  return DW.duplicateGroups(summaries, keep)
+    .slice(0, 3)
+    .map(
+      (g) => `<div class="dup-note" role="group" aria-label="Doppelte Einheit"><p><strong>Doppelt eingetragen?</strong> „${esc(g[0].title)}“ am ${fmtDate(g[0].date)} um ${esc(g[0].startTime ?? "")} Uhr steht ${g.length}-mal da. Welche soll weg?</p>
+      <ul>${g
+        .map((w) => `<li><button class="linkbtn" data-act="train-open" data-arg="${esc(w.id)}">${esc([w.durationMin === null ? "ohne Dauer" : `${w.durationMin} min`, `${w.setCount} ${w.setCount === 1 ? "Satz" : "Sätze"}`].join(" · "))}</button><button class="btn sm danger" data-act="dup-del" data-arg="${esc(w.id)}" data-twin="${esc(g.find((x) => x.id !== w.id).id)}">Löschen</button></li>`)
+        .join("")}</ul>
+      <button class="linkbtn" data-act="dup-keep" data-arg="${esc(DW.groupKey(g))}">${g.length === 2 ? "Beide" : "Alle"} behalten</button></div>`,
+    )
+    .join("");
+}
+
 /** Eine Woche: am Handy je Tag eine Zeile, neuester Tag oben (sieben Spalten wären zu schmal). */
 function weekHtml(week, opts) {
   const days = week.days.filter((d) => !d.isFuture || d.rows.length).reverse();
@@ -527,6 +546,7 @@ export function workoutsTab() {
       ${banner}
       ${activeBanner}
       ${notice()}
+      ${duplicatesHtml(summaries, buildDb())}
       ${weekOverviewHtml(summaries, statuses, cardio, D.recoverySessions.recoveryMobility(allSessions()))}
       ${list}
     </section>

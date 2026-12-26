@@ -11,7 +11,7 @@ import { appDay } from "./appday.js";
 
 export const FORMAT_NAME = "performance-os-export";
 export const FORMAT_VERSION = 2;
-export const MOBILE_VERSION = "1.388.0";
+export const MOBILE_VERSION = "1.389.0";
 
 // ------------------------------------------------------------------ IDs und Zeit
 
@@ -817,6 +817,14 @@ export function workoutExercise({ exerciseId, planExercise = null, last = null }
     profiles: null, // null = Standardprofile der Übung
     sets,
   };
+}
+
+/** Dauer eines Satzes: „30 min“, „45 s“, „1:30 min“; nicht lesbar oder leer = „–“ (1.389.0, vorher „0 min“/„NaN min“). */
+export function durationText(seconds) {
+  const n = Math.round(Number(seconds));
+  if (seconds === null || seconds === undefined || !Number.isFinite(n)) return "–";
+  if (n < 60) return `${n} s`;
+  return n % 60 ? `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")} min` : `${n / 60} min`;
 }
 
 const hasValue = (s) =>

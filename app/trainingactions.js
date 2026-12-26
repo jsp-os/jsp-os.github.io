@@ -14,7 +14,7 @@ import * as BD from "./bodydata.js";
 import { addPlanExercise, isCardioCheck, planPickerResults, syncPlanInputs } from "./trainingplans.js";
 import { autosaveNow } from "./autosave.js";
 import { keepWatchSteps } from "./stepsconfirm.js";
-import { saveSoon } from "./appbase.js";
+import { refreshCatalog, saveNow, saveSoon } from "./appbase.js";
 import { buildDb } from "./diary.js";
 import { onBridgeSaved, sessionsOn } from "./recsessview.js";
 
@@ -176,6 +176,29 @@ export const trainingActions = {
     } catch (e) {
       setNotice("error", e.message);
     }
+    X.rerender();
+  },
+  // Doppelte Einheiten (1.389.0): eine löschen (wie „Training löschen“) bzw. bewusst behalten
+  "dup-del": async (el) => {
+    if (!X.confirmTwice(el, "Nochmal tippen")) return;
+    const S = X.S;
+    const id = el.dataset.arg;
+    // Trainings der Uhr gehen auf die verbleibende Einheit über
+    if (el.dataset.twin) await (await import("./watchlink.js")).moveWatchTo(id, el.dataset.twin);
+    const own = S.workouts.find((w) => w.id === id);
+    if (!own || own.exported || own.fromPc) {
+      TR.markWorkoutDeleted(S.train, id, new Date());
+      await X.store.set("train", S.train);
+    }
+    S.workouts = S.workouts.filter((w) => w.id !== id);
+    await saveNow();
+    refreshCatalog();
+    X.toast("Doppelte Einheit gelöscht.");
+    X.rerender();
+  },
+  "dup-keep": async (el) => {
+    X.S.prefs.workoutDoubleKeep = [...(X.S.prefs.workoutDoubleKeep ?? []), el.dataset.arg].slice(-50);
+    await saveNow();
     X.rerender();
   },
   "train-dialog-close": () => {
