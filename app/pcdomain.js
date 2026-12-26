@@ -11043,8 +11043,10 @@ var PRUEFUNG_NO_PATTERN = [
   // Technogym – Multipower (M953)
   "technogym-element-multipower-mb800",
   // Technogym – Multipower (MB800)
-  "hammerstrength-hd-elite-hdlmr"
+  "hammerstrength-hd-elite-hdlmr",
   // Hammer Strength – Multi rack (HDLMR)
+  "truefitness-stretch-cage"
+  // True Fitness – TRUE Stretch Cage (Dehnstation, Mobility)
 ];
 
 // src/domain/machinePatternsRenewfit.ts
@@ -11903,6 +11905,344 @@ var SCHNELL_NO_PATTERN = [
   // Kniebeugenständer (32000)
   "schnell-105981"
   // Sprossenwand (105981)
+];
+
+// src/domain/machinePatternsTeca.ts
+var TECA_PATTERNS = {
+  abduction: [
+    "teca-sp170",
+    // Abductor (SP170)
+    "teca-sp300",
+    // Standing glutes (SP300)
+    "teca-ete170",
+    // Abductor (ETE170)
+    "teca-dnn12",
+    // Abductors (DNN12)
+    "teca-ete170-lg"
+    // Abductor (ETE170-LG)
+  ],
+  adduction: [
+    "teca-sp160",
+    // Adductor (SP160)
+    "teca-ete160",
+    // Adductor (ETE160)
+    "teca-dnn11",
+    // Adductors (DNN11)
+    "teca-ete160-lg"
+    // Adductor (ETE160-LG)
+  ],
+  back_extension: [
+    "teca-sp610",
+    // Lower back (SP610)
+    "teca-ete610",
+    // Lower back (ETE610)
+    "teca-cz103",
+    // Hyper (CZ103)
+    "teca-fp490-p"
+    // Hyperextension 45° (FP490-P)
+  ],
+  biceps_curl: [
+    "teca-sp730",
+    // Arm curl (SP730)
+    "teca-ete730",
+    // Arm curl (ETE730)
+    "teca-sup05",
+    // Biceps (SUP05)
+    "teca-dnn05",
+    // Biceps (DNN05)
+    "teca-psw05",
+    // Biceps (PSW05)
+    "teca-fp640-p"
+    // Preacher curl (FP640-P)
+  ],
+  calf_seated: [
+    "teca-sp150",
+    // Sitting calf (SP150)
+    "teca-fp220-p"
+    // Sitting calf plate loaded (FP220-P)
+  ],
+  calf_standing: [
+    "teca-sp140"
+    // Standing Calf (SP140)
+  ],
+  crunch: [
+    "teca-sp600",
+    // Abdominal (SP600)
+    "teca-ete600",
+    // Abdominal (ETE600)
+    "teca-sup07",
+    // Abdominal (SUP07)
+    "teca-dnn07",
+    // Abdominals (DNN07)
+    "teca-psw07",
+    // Abdominal (PSW07)
+    "teca-cz101",
+    // Crunch (CZ101)
+    "teca-cz102",
+    // Decline (CZ102)
+    "teca-fp610-p",
+    // Decline sit-up bench (FP610-P)
+    "teca-fp630-p"
+    // Crunch bench (FP630-P)
+  ],
+  deadlift: [
+    "teca-ete230",
+    // Deadlift & Lunge (ETE230)
+    "teca-sup10",
+    // Deadlift & Lunge (SUP10)
+    "teca-dnn10",
+    // Legs & Hips (DNN10)
+    "teca-ete230-lg",
+    // Deadlift & Lunge (ETE230-LG)
+    "teca-psw10"
+    // Deadlift & Lunge (PSW10)
+  ],
+  fly: [
+    "teca-sp520"
+    // Pec Deck (SP520)
+  ],
+  glute_kick: [
+    "teca-sp310",
+    // Gluteus press (SP310)
+    "teca-sp320",
+    // Gluteus kick (SP320)
+    "teca-ete300",
+    // Medium Gluteus (ETE300)
+    "teca-ete310",
+    // Gluteus press (ETE310)
+    "teca-ete320",
+    // Gluteus & Hips (ETE320)
+    "teca-sup08",
+    // Glute & Hips (SUP08)
+    "teca-sup13",
+    // Medium Gluteus (SUP13)
+    "teca-dnn08",
+    // Total glutes (DNN08)
+    "teca-dnn13",
+    // Upper glutes (DNN13)
+    "teca-dnn14",
+    // Lower glutes (DNN14)
+    "teca-ete300-lg",
+    // Medium Gluteus (ETE300-LG)
+    "teca-ete310-lg",
+    // Gluteus press (ETE310-LG)
+    "teca-ete320-lg",
+    // Gluteus & Hips (ETE320-LG)
+    "teca-psw08"
+    // Glute & Hips (PSW08)
+  ],
+  hack_squat: [
+    "teca-sp180",
+    // Hack squat (SP180)
+    "teca-ete180",
+    // Squat (ETE180)
+    "teca-sup09",
+    // Squat (SUP09)
+    "teca-dnn09",
+    // Legs (DNN09)
+    "teca-ete180-lg",
+    // Squat (ETE180-LG)
+    "teca-psw09",
+    // Squat (PSW09)
+    "teca-fp240-p"
+    // Hack squat Advanced plate loaded (FP240-P)
+  ],
+  hip_thrust: [
+    "teca-fp700"
+    // Hip thruster bench (FP700)
+  ],
+  lateral_raise: [
+    "teca-sp540"
+    // Deltoid (SP540)
+  ],
+  leg_curl_lying: [
+    "teca-sp110",
+    // Leg curl (SP110)
+    "teca-sp120",
+    // Standing leg curl (SP120)
+    "teca-ete110"
+    // Leg curl (ETE110)
+  ],
+  leg_curl_seated: [
+    "teca-sp210"
+    // Sitting curl (SP210)
+  ],
+  leg_extension: [
+    "teca-sp100",
+    // Leg extension (SP100)
+    "teca-ete100"
+    // Leg extension (ETE100)
+  ],
+  leg_press: [
+    "teca-sp190",
+    // Leg Press (SP190)
+    "teca-sp200",
+    // Seated Leg Press (SP200)
+    "teca-fp250-p"
+    // Leg Press Advanced plate loaded (FP250-P)
+  ],
+  press_decline: [
+    "teca-fp430-p"
+    // Decline bench press (FP430-P)
+  ],
+  press_flat: [
+    "teca-sp630",
+    // Chest press (SP630)
+    "teca-sp590",
+    // Chest Press (SP590)
+    "teca-ete630",
+    // Chest Press (ETE630)
+    "teca-sup01",
+    // Chest Press (SUP01)
+    "teca-mp100",
+    // Multiplanar Chest (MP100)
+    "teca-dnn01",
+    // Chest (DNN01)
+    "teca-psw01",
+    // Chest press (PSW01)
+    "teca-fp401-p"
+    // Supine bench press (FP401-P)
+  ],
+  press_incline: [
+    "teca-fp420-p"
+    // Incline bench press (FP420-P)
+  ],
+  pulldown: [
+    "teca-sp500",
+    // Lat pulldown (SP500)
+    "teca-sp650",
+    // Vertical Traction (SP650)
+    "teca-ete650",
+    // Vertical Traction (ETE650)
+    "teca-sup03",
+    // Traction (SUP03)
+    "teca-dnn03",
+    // Upper back (DNN03)
+    "teca-psw03"
+    // Traction (PSW03)
+  ],
+  pullover: [
+    "teca-sp640",
+    // Pullover (SP640)
+    "teca-ete640"
+    // Pullover (ETE640)
+  ],
+  reverse_fly: [
+    "teca-sp550",
+    // Rear Delt (SP550)
+    "teca-mp300"
+    // Multiplanar Shoulders (MP300)
+  ],
+  rotation: [
+    "teca-sp670",
+    // Rotary torso (SP670)
+    "teca-cz104",
+    // Oblique (CZ104)
+    "teca-fp600-p"
+    // Oblique flexor (FP600-P)
+  ],
+  row: [
+    "teca-sp510",
+    // Pulley (SP510)
+    "teca-sp620",
+    // Low rowing (SP620)
+    "teca-sp530",
+    // Rowing (SP530)
+    "teca-ete620",
+    // Low Rowing (ETE620)
+    "teca-sup02",
+    // Rowing (SUP02)
+    "teca-mp200",
+    // Multiplanar Back (MP200)
+    "teca-dnn02",
+    // Lower back (DNN02)
+    "teca-psw02",
+    // Rowing (PSW02)
+    "teca-fp230-p"
+    // T-Bar (FP230-P)
+  ],
+  shoulder_press: [
+    "teca-sp660",
+    // Shoulder press (SP660)
+    "teca-ete660",
+    // Shoulder press (ETE660)
+    "teca-sup04",
+    // Shoulders (SUP04)
+    "teca-dnn04",
+    // Shoulders (DNN04)
+    "teca-psw04",
+    // Shoulders (PSW04)
+    "teca-fp440-p"
+    // Shoulder bench press (FP440-P)
+  ],
+  sissy_squat: [
+    "teca-fp710"
+    // Sissy squat (FP710)
+  ],
+  triceps: [
+    "teca-sp760",
+    // Tricep press (SP760)
+    "teca-ete760",
+    // Triceps press (ETE760)
+    "teca-sup06",
+    // Triceps (SUP06)
+    "teca-dnn06",
+    // Triceps (DNN06)
+    "teca-psw06"
+    // Triceps (PSW06)
+  ],
+  triceps_overhead: [
+    "teca-sp770"
+    // Tricep extension (SP770)
+  ]
+};
+var TECA_COMBOS = {
+  "Brustpresse / Schulterpresse": [["teca-sp580", "Bench Shoulder Press (SP580)"]],
+  "H\xFCftbeugen / Dips": [["teca-cz105", "Chindip (CZ105)"]],
+  "Klimmzug / Dips": [
+    ["teca-sp570", "ChinDip assist (SP570)"],
+    ["teca-fp670-p", "Chin-dip abdominal (FP670-P)"]
+  ]
+};
+var TECA_NO_PATTERN = [
+  "teca-sp740",
+  // Crossover (SP740)
+  "teca-sp780",
+  // 2 Adjustable cable column + 2 Triceps pushdown (SP780)
+  "teca-sp781",
+  // 2 Adjustable cable column + Lat Pulldown + Triceps pushdown (SP781)
+  "teca-sp782",
+  // 2 Adjustable cable column + Pulley + Triceps pushdown (SP782)
+  "teca-sp783",
+  // 2 Adjustable cable column + Lat Pulldown + Pulley (SP783)
+  "teca-sp783-ot011",
+  // Multistation + Adjustable cable column + Connect bridge (SP783+OT011)
+  "teca-sp784",
+  // 2 Adjustable cable column + 2 Lat Pulldown (SP784)
+  "teca-sp785",
+  // 2 Adjustable cable column + 2 Pulley (SP785)
+  "teca-sp790",
+  // Adjustable cable column (SP790)
+  "teca-sp900",
+  // Cable column (SP900)
+  "teca-sp560",
+  // Dorsi-Pecto (SP560)
+  "teca-mp400",
+  // Multiplanar Legs (MP400)
+  "teca-cz106",
+  // Plank (CZ106)
+  "teca-fp200-p",
+  // Multipower (FP200-P)
+  "teca-fp460-p",
+  // Adjustable bench (FP460-P)
+  "teca-fp465-p",
+  // Adjustable bench with heels (FP465-P)
+  "teca-fp800-p",
+  // Squat rack (FP800-P)
+  "teca-fp810-p",
+  // Power rack (FP810-P)
+  "teca-sb100"
+  // TECA Bench (SB100)
 ];
 
 // src/domain/machinePatternsDhz.ts
@@ -16835,6 +17175,7 @@ function withConfirmed(listed) {
       ...ISOTONIC_PATTERNS[p2] ?? [],
       ...DAVID_PATTERNS[p2] ?? [],
       ...DHZ_PATTERNS[p2] ?? [],
+      ...TECA_PATTERNS[p2] ?? [],
       ...PRUEFUNG_PATTERNS[p2] ?? []
     ]);
   return out;
@@ -16851,6 +17192,7 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...ISOTONIC_NO_PATTERN,
   ...DAVID_NO_PATTERN,
   ...DHZ_NO_PATTERN,
+  ...TECA_NO_PATTERN,
   ...PRUEFUNG_NO_PATTERN
 ]);
 var LISTED_COMBOS = [
@@ -17227,6 +17569,7 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...SCHNELL_COMBOS[c.label] ?? [],
     ...ELLIPSE_COMBOS[c.label] ?? [],
     ...DHZ_COMBOS[c.label] ?? [],
+    ...TECA_COMBOS[c.label] ?? [],
     ...PRUEFUNG_COMBOS[c.label] ?? [],
     ...ISOTONIC_COMBOS[c.label] ?? []
   ])

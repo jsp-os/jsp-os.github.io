@@ -4870,3 +4870,8 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Schlafziel mit Nickerchen: Wochenziele, Streak, Weekly Report und Challenge zählen Nacht und Nickerchen zusammen. Morgenwert und Tagesaussage bleiben beim Nachtschlaf.
 - Proteinziel: erreicht ab 95 % (`dayGoal.proteinReached`, ± 5 %), auch über + 5 %.
 - Doppelte Einheiten (`workoutDuplicates.ts`): Hinweis unter „Training“ mit „Löschen“ und „Beide behalten“, Rückfrage beim Speichern; Trainings der Uhr neben einer eingetragenen Einheit werden dieser zugeordnet (`mergeWatchDoubles`); je Tag nur ein Restday. „Verwerfen“ holt den Stand davor zurück bzw. entfernt den Nachtrag. „NaN min“ und „0 min“ in den Sätzen behoben.
+
+## 1.390.0 (26.12.2026, PC 1.0.486): Hersteller Teca Fitness, TRUE Stretch Cage
+
+- Startpaket: 5.807 Maschinen (+137 Teca Fitness in 11 Serien, +1 TRUE Stretch Cage als Mobility).
+- Bewegungsmuster (`focusdata.js`, `pcdomain.js`): 137 Teca-Geräte, davon 118 mit Muster.
