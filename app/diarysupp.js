@@ -66,7 +66,7 @@ export function viewSuppIntake() {
   const options = SP.timingOptions(slots);
   if (d.timing && !options.some((o) => o.value === d.timing)) options.unshift({ value: d.timing, label: "Bisherige Mahlzeit" });
   const stacks = SP.stackChoices(SP.withPhoneStacks(S.catalog?.pc, S.supp));
-  const taken = D.stacksTakenOn((db.intakesByDate?.get(d.date) ?? []).filter((i) => i.id !== d.id));
+  const taken = D.stacksTakenOn(P.intakesOn(db, d.date).filter((i) => i.id !== d.id), stacks);
   const hits = st.query ? SP.searchSupplements(db, st.query, 25) : [];
   const chosen = new Set(d.items.map((i) => i.supplementId));
   const title = "Einnahme";

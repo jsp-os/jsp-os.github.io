@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import * as SP from "./supplements.js";
 import * as P from "./pcdb.js";
 import * as N from "./nutrition.js";
+import * as D from "./pcdomain.js";
 
 let n = 0;
 const uuid = () => `00000000-0000-4000-8000-${String(++n).padStart(12, "0")}`;
@@ -180,4 +181,12 @@ test("Omega-3 zählt als Fett, wenn kein Fett eingetragen ist (1.162.0, wie PC 1
   assert.ok(near(t.fatG, 2.3) && near(t.energyKcal, 16.2) && t.supplements);
   assert.deepEqual(P.withOmega3Fat({ vit_d: 20 }), { vit_d: 20 });
   assert.equal(P.withOmega3Fat({ omega3_total: 1000, dha: 500, energy: 10 }).fat, 1);
+});
+
+test("Stack in einer Mahlzeit ohne Verknüpfung gilt als genommen (1.387.0, wie PC 1.0.483)", () => {
+  const db = P.makeDb(catalog());
+  const stacks = [{ id: "st-1", name: "Morgens 1", items: [{ supplementId: "s-vitd", amount: 2000 }, { supplementId: "s-mag", amount: 200 }] }];
+  const intakes = P.intakesOn(db, "2026-11-12");
+  assert.equal(D.stacksTakenOn(intakes).size, 0);
+  assert.equal(D.stackPickLabel("Morgens 1", D.stacksTakenOn(intakes, stacks), "st-1"), "Morgens 1 – genommen (07:00)");
 });

@@ -4846,3 +4846,10 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 ## 1.386.1 (26.12.2026): Muskelfokus für ältere Racks, Multipressen und Seilzüge
 
 - Startpaket: 176 ältere Geräte haben echte Muskelgruppen statt „Ganzkörper“ bzw. einer leeren Angabe und zählen damit auf der Körperkarte. Am Handy über „Maschinen aktualisieren“.
+
+## 1.387.0 (26.12.2026, PC 1.0.483): Hersteller David
+
+- Startpaket: 5.143 Maschinen (+39 David: 15 Oldschool Serie, 19 G-Serie, 5 Cardio Line).
+- Bewegungsmuster (`focusdata.js`, `pcdomain.js`): 34 David-Kraftgeräte.
+- Übungen mit „Innenrotation“ zeigen nicht mehr die Verteilung der Rumpfdrehung.
+- Supplement-Stacks: Wer einen Stack in einer Mahlzeit eingetragen hat, bekommt ihn überall als genommen angezeigt (Auswahl, Erinnerung, „Wie üblich“); „Eingabe für alles“ trägt ihn nicht doppelt ein. Erkannt am Inhalt (`stacksTakenOn(intakes, stacks)`).

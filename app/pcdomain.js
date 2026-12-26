@@ -4412,6 +4412,64 @@ function mealPickAria(title, state) {
   return `${title} (${inner})`;
 }
 
+// src/domain/stackRecognition.ts
+var STACK_MIN_SHARE = 0.5;
+var intakePlace = (i) => i.mealName || (i.mealType ? mealTypeLabel(i.mealType) : "") || i.name || "";
+function recognizeStacks(stacks, intakes) {
+  const active = stacks.filter((s) => !s.archived);
+  const known = new Set(active.map((s) => s.id));
+  const linked = /* @__PURE__ */ new Set();
+  const pool = [];
+  for (const intake of intakes) {
+    const id6 = intake.stackId ?? intake.stack_id ?? null;
+    if (id6 && known.has(id6)) linked.add(id6);
+    else
+      for (const x of intake.items ?? [])
+        pool.push({ intake, supplementId: x.supplementId, left: x.amount });
+  }
+  const out = [];
+  if (pool.length === 0) return out;
+  const order = active.filter((s) => !linked.has(s.id) && (s.items?.length ?? 0) > 0).sort((a2, b) => (b.items?.length ?? 0) - (a2.items?.length ?? 0));
+  for (const s of order) {
+    const need = /* @__PURE__ */ new Map();
+    for (const x of s.items ?? [])
+      need.set(x.supplementId, (need.get(x.supplementId) ?? 0) + x.amount);
+    const complete = [...need].every(([id6, amount]) => {
+      const left = pool.reduce((n3, p2) => p2.supplementId === id6 ? n3 + p2.left : n3, 0);
+      return left > 0 && left >= amount * STACK_MIN_SHARE - 1e-9;
+    });
+    if (!complete) continue;
+    const from = /* @__PURE__ */ new Map();
+    for (const [id6, amount] of need) {
+      let open = amount;
+      for (const p2 of pool) {
+        if (p2.supplementId !== id6 || p2.left <= 0 || open <= 0) continue;
+        const used = Math.min(p2.left, open);
+        p2.left -= used;
+        open -= used;
+        from.set(p2.intake, (from.get(p2.intake) ?? 0) + 1);
+      }
+    }
+    const main = [...from].sort((a2, b) => b[1] - a2[1])[0]?.[0];
+    out.push({
+      stackId: s.id,
+      place: main ? intakePlace(main) : "",
+      time: main?.time ?? null,
+      intakeIds: [...from.keys()].flatMap((i) => i.id ? [i.id] : [])
+    });
+  }
+  return out;
+}
+function dayStackEntries(stacks, intakes) {
+  return [
+    ...intakes.flatMap((i) => {
+      const id6 = i.stackId ?? i.stack_id ?? null;
+      return id6 ? [{ stackId: id6, time: i.time ?? null }] : [];
+    }),
+    ...recognizeStacks(stacks, intakes).map(({ stackId, time: time2 }) => ({ stackId, time: time2 }))
+  ];
+}
+
 // src/domain/supplements.ts
 var FASTED_LABEL = "N\xFCchtern";
 var INDEPENDENT_LABEL = "Unabh\xE4ngig";
@@ -4468,11 +4526,10 @@ function formatSupplementAmount(amount, unit) {
 function describeSupplements(items) {
   return items.map((i) => `${i.name} (${formatSupplementAmount(i.amount, i.unit)})`).join(", ");
 }
-function stacksTakenOn(intakes) {
+function stacksTakenOn(intakes, stacks = []) {
   const out = /* @__PURE__ */ new Map();
-  for (const i of intakes) {
-    const id6 = i.stackId ?? i.stack_id ?? null;
-    if (!id6) continue;
+  for (const i of dayStackEntries(stacks, intakes)) {
+    const id6 = i.stackId;
     const t = clockShort(i.time);
     const prev = out.get(id6);
     if (!out.has(id6) || t !== null && (prev === null || prev === void 0 || t < prev))
@@ -4512,7 +4569,7 @@ function nextStackDue(s, from) {
 }
 var stackReminderKey = (id6, today) => `stack:${id6}:${today}`;
 function dueStackReminders(stacks, intakes, today, now, shown) {
-  const taken = new Set(intakes.map((i) => i.stackId).filter((id6) => !!id6));
+  const taken = new Set(dayStackEntries(stacks, intakes).map((i) => i.stackId));
   return stacks.filter((s) => !s.archived && s.remindBy && /^\d\d:\d\d$/.test(s.remindBy)).filter((s) => stackDueOn(s, today)).filter((s) => now >= s.remindBy).filter((s) => !taken.has(s.id)).filter((s) => !shown.has(stackReminderKey(s.id, today))).map((s) => ({
     key: stackReminderKey(s.id, today),
     title: `Stack \u201E${s.name}\u201C`,
@@ -10574,6 +10631,120 @@ var KLASSIKER_NO_PATTERN = [
   // Paramount – Total Chest – Incline / Decline / Flat (Plate Loaded)
 ];
 
+// src/domain/machinePatternsDavid.ts
+var DAVID_PATTERNS = {
+  abduction: [
+    "david-310",
+    // Abduktor – Abduction (310)
+    "david-g310"
+    // Hüftabduktion (G310)
+  ],
+  adduction: [
+    "david-320",
+    // Adduktor – Adduction (320)
+    "david-g320"
+    // Hüftadduktion (G320)
+  ],
+  back_extension: [
+    "david-20",
+    // Rückenstreckerbank 45° (20)
+    "david-g110"
+    // Rumpf Extension (G110)
+  ],
+  biceps_curl: [
+    "david-700"
+    // Bizepscurl – Arm Curl (700)
+  ],
+  crunch: [
+    "david-130",
+    // Abdominal Flexion (130)
+    "david-900",
+    // Bauchmaschine – Abdominal (900)
+    "david-g130"
+    // Rumpf Flexion (G130)
+  ],
+  fly: [
+    "david-500"
+    // Butterfly – Pec Deck (500)
+  ],
+  glute_kick: [
+    "david-g260"
+    // Hüftstrecker – Hip Extension (G260)
+  ],
+  lateral_raise: [
+    "david-600"
+    // Seitheben – Rotary Deltoid (600)
+  ],
+  leg_curl_seated: [
+    "david-300",
+    // Beinbeuger – Leg Curl (300)
+    "david-g300"
+    // Beinbeuger – Leg Curl (G300)
+  ],
+  leg_extension: [
+    "david-200",
+    // Beinstrecker – Leg Extension (200)
+    "david-g200"
+    // Beinstrecker – Leg Extension (G200)
+  ],
+  leg_press: [
+    "david-g210",
+    // Beinpresse – Leg Press (G210)
+    "david-g220",
+    // Leg Press (G220)
+    "david-g250"
+    // Elliptic Leg Press (G250)
+  ],
+  neck: [
+    "david-140",
+    // Cervical Extension (140)
+    "david-g140",
+    // HWS Extension / Lateralflexion (G140)
+    "david-g160"
+    // HWS Rotation (G160)
+  ],
+  press_flat: [
+    "david-510",
+    // Bankdrücken sitzend – Chest Press (510)
+    "david-g510"
+    // Brustpresse / Protraktion (G510)
+  ],
+  pulldown: [
+    "david-g420"
+    // Pulldown (G420)
+  ],
+  pullover: [
+    "david-400"
+    // Pullover – Überzüge (400)
+  ],
+  reverse_fly: [
+    "david-g460"
+    // Schulter Abduktion (G460)
+  ],
+  rotation: [
+    "david-g120",
+    // Rumpf Rotation (G120)
+    "david-g150"
+    // Rumpf Lateral Flexion (G150)
+  ],
+  rotator_cuff: [
+    "david-g660"
+    // Schulter Außenrotation (G660)
+  ],
+  shoulder_press: [
+    "david-610"
+    // Schulterpresse – Shoulder Press (610)
+  ],
+  triceps: [
+    "david-800"
+    // Trizeps – Arm Extension (800)
+  ]
+};
+var DAVID_NO_PATTERN = [
+  "david-g640"
+  // Schulter Innenrotation (G640)
+];
+
 // src/domain/machinePatternsIsotonic.ts
 var ISOTONIC_PATTERNS = {
   abduction: [
@@ -15511,7 +15682,8 @@ function withConfirmed(listed) {
       ...KINGSGYM_PATTERNS[p2] ?? [],
       ...SCHNELL_PATTERNS[p2] ?? [],
       ...ELLIPSE_PATTERNS[p2] ?? [],
-      ...ISOTONIC_PATTERNS[p2] ?? []
+      ...ISOTONIC_PATTERNS[p2] ?? [],
+      ...DAVID_PATTERNS[p2] ?? []
     ]);
   return out;
 }
@@ -15524,7 +15696,8 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...SCHNELL_NO_PATTERN,
   ...ELLIPSE_NO_PATTERN,
   ...NAUTILUS_NO_PATTERN,
-  ...ISOTONIC_NO_PATTERN
+  ...ISOTONIC_NO_PATTERN,
+  ...DAVID_NO_PATTERN
 ]);
 var LISTED_COMBOS = [
   {
@@ -15981,7 +16154,11 @@ var NAME_PATTERNS = [
     "press_decline"
   ],
   [/bankdrücken|bench[- ]?press|brustpresse|chest[- ]?press|liegestütz|push[- ]?up/i, "press_flat"],
-  [/russian twist|holzhacker|woodchop|rotation|pallof/i, "rotation"],
+  // 26.12.2026: Innenrotation der Schulter (Subscapularis, kein Teil der Karte) ist keine Rumpfdrehung
+  [
+    /^(?!.*(innen|internal)[- ]?rotation).*(russian twist|holzhacker|woodchop|rotation|pallof)/i,
+    "rotation"
+  ],
   // 20.12.2026: Reverse Hyper bzw. Sliding Hip Extension (Hüftstreckung mit gedehnten Beinbeugern)
   [/reverse[- ]?hyper|sliding[- ]?hip[- ]?extension/i, "reverse_hyper"],
   [/rückenstreck|hyperextension|back[- ]?extension|superman/i, "back_extension"],
@@ -59432,15 +59609,28 @@ __export(quickEntry_exports, {
   stackChecklist: () => stackChecklist
 });
 function stackChecklist(stacks, intakes) {
+  const found = new Map(recognizeStacks(stacks, intakes).map((r2) => [r2.stackId, r2.place]));
   return stacks.filter((s) => !s.archived).sort((a2, b) => a2.position - b.position || a2.name.localeCompare(b.name, "de")).map((s) => {
     const ids2 = intakes.filter((i) => i.stackId === s.id).map((i) => i.id);
-    return { stackId: s.id, name: s.name, intakeIds: ids2, taken: ids2.length > 0 };
+    const place = found.get(s.id);
+    return place === void 0 ? { stackId: s.id, name: s.name, intakeIds: ids2, taken: ids2.length > 0 } : { stackId: s.id, name: s.name, intakeIds: [], taken: true, place };
   });
 }
 function otherIntakes(stacks, intakes, caffeineIntakeIds = []) {
   const ids2 = new Set(stacks.filter((s) => !s.archived).map((s) => s.id));
   const caffeine = new Set(caffeineIntakeIds);
-  return intakes.filter((i) => (i.stackId === null || !ids2.has(i.stackId)) && !caffeine.has(i.id));
+  const recognized = recognizeStacks(stacks, intakes);
+  const covered2 = (i) => {
+    const parts2 = recognized.filter((r2) => r2.intakeIds.includes(i.id)).map((r2) => r2.stackId);
+    if (parts2.length === 0) return false;
+    const inStacks = new Set(
+      stacks.filter((s) => parts2.includes(s.id)).flatMap((s) => s.items.map((x) => x.supplementId))
+    );
+    return i.items.every((x) => inStacks.has(x.supplementId));
+  };
+  return intakes.filter(
+    (i) => (i.stackId === null || !ids2.has(i.stackId)) && !caffeine.has(i.id) && !covered2(i)
+  );
 }
 var QUICK_CAFFEINE_LINKS = { inWater: true, toSupplements: true };
 var WEIGHT_MIN_KG = 20;
@@ -59631,7 +59821,9 @@ function usualNow(input) {
     }
     const glasses = day2.glasses.filter((g2) => near2(g2.time)).length;
     if (glasses > 0) water.push(glasses);
-    const ids2 = new Set(day2.intakes.filter((i) => i.stackId && near2(i.time)).map((i) => i.stackId));
+    const ids2 = new Set(
+      dayStackEntries(input.stacks, day2.intakes).filter((i) => near2(i.time)).map((i) => i.stackId)
+    );
     for (const id6 of ids2) stacks.set(id6, (stacks.get(id6) ?? 0) + 1);
   }
   const out = [];
@@ -59651,9 +59843,12 @@ function usualNow(input) {
       ofDays
     });
   }
+  const takenToday = new Set(
+    dayStackEntries(input.stacks, input.today.intakes).map((i) => i.stackId)
+  );
   for (const s of input.stacks) {
     const days3 = stacks.get(s.id) ?? 0;
-    if (days3 < need || input.today.intakes.some((i) => i.stackId === s.id)) continue;
+    if (days3 < need || takenToday.has(s.id)) continue;
     out.push({
       key: `stack-${s.id}`,
       intent: { kind: "stack", stackId: s.id, name: s.name },

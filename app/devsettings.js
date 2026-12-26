@@ -121,8 +121,10 @@ export function stackRemindersDue() {
   const now = C.localTime(new Date());
   const shown = new Set((S.prefs?.remShown ?? []).filter((k) => k.endsWith(t)));
   const db = buildDb();
-  const taken = new Set((db.intakesByDate?.get(t) ?? []).map((i) => i.stack_id).filter(Boolean));
-  return SB.stackModels(db, S.supp)
+  const stacks = SB.stackModels(db, S.supp);
+  // auch in einer Mahlzeit eingetragene Stacks zählen (1.387.0, wie PC 1.0.483)
+  const taken = new Set(D.stacksTakenOn(P.intakesOn(db, t), stacks).keys());
+  return stacks
     // nur an fälligen Tagen (Rhythmus, 1.302.0 wie PC 1.0.362)
     .filter((st) => !st.archived && /^\d\d:\d\d$/.test(st.remindBy ?? "") && now >= st.remindBy && !taken.has(st.id))
     .filter((st) => (D.stackReminder ? D.stackReminder.stackDueOn(st, t) : true))

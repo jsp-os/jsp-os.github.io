@@ -114,6 +114,9 @@ async function save(it, db) {
   }
   const stack = SP.stackChoices(SP.withPhoneStacks(S.catalog?.pc, S.supp)).find((s) => s.id === it.stackId);
   if (!stack) throw new Error("Stack nicht gefunden.");
+  // Heute schon genommen – auch in einer Mahlzeit – nicht doppelt eintragen (1.387.0, wie PC)
+  const all = SP.stackChoices(SP.withPhoneStacks(S.catalog?.pc, S.supp));
+  if (D.stacksTakenOn(P.intakesOn(db, t), all).has(stack.id)) return `${stack.name} ist heute schon eingetragen.`;
   const draft = SP.applyStack(SP.emptyDraft(t, "independent", time), stack);
   SP.saveIntake(db, S.supp, draft, { ...opts, timingLabel: "Unabhängig", ensureMeal: (d, type) => N.ensureMeal(S.catalog, S.food.local, d, type, opts) });
   await X.store.set("supp", S.supp);
