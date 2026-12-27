@@ -4902,3 +4902,7 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Bei offener Tastatur sind die Pausenleiste und „Training beenden“ ausgeblendet (`body.is-typing`), nach dem Schließen löst
   `settleViewport` einen stehengebliebenen Versatz.
 - Startpaket: 5.954 Maschinen (+1): Cybex Free Weight Olympic Incline Bench (Schrägbankdrücken).
+
+## 1.394.0 (27.12.2026, PC 1.0.490): vier Ellipse-Geräte
+
+- Startpaket: 5.958 Maschinen (+4): Ellipse Plate Loaded Pulldown, Row, Rear Kick und Shoulder Press, mit Fotos des Nutzers.

@@ -13688,8 +13688,10 @@ var ELLIPSE_PATTERNS = {
     // Glute Machine (SP 018)
     "ellipse-spg-017",
     // Glute Machine (SPG 017)
-    "ellipse-plg-003"
+    "ellipse-plg-003",
     // Rear Kick (PLG 003)
+    "ellipse-plate-loaded-rear-kick"
+    // Plate Loaded | Rear Kick, 27.12.2026
   ],
   hack_squat: [
     "ellipse-plg-005",
@@ -13802,8 +13804,10 @@ var ELLIPSE_PATTERNS = {
     // Lat Pulldown (PIG 16)
     "ellipse-pig-17",
     // High Lat Pulldown (PIG 17)
-    "ellipse-sl-011"
+    "ellipse-sl-011",
     // Pull Down (SL 011)
+    "ellipse-plate-loaded-pulldown"
+    // Plate Loaded | Pulldown, 27.12.2026
   ],
   pullover: [
     "ellipse-pig-20"
@@ -13828,6 +13832,8 @@ var ELLIPSE_PATTERNS = {
     // T-Arm Row (PIG 19)
     "ellipse-sl-012",
     // Row (SL 012)
+    "ellipse-plate-loaded-row",
+    // Plate Loaded | Row, 27.12.2026
     "ellipse-sp-043"
     // Incline Level Row (SP 043)
   ],
@@ -13840,8 +13846,10 @@ var ELLIPSE_PATTERNS = {
     // Shoulder Press (PLG 010)
     "ellipse-pig-15",
     // Shoulder Press (PIG 15)
-    "ellipse-sl-010"
+    "ellipse-sl-010",
     // Shoulder Press (SL 010)
+    "ellipse-plate-loaded-shoulder-press"
+    // Plate Loaded | Shoulder Press, 27.12.2026
   ],
   sissy_squat: [
     "ellipse-sp-051"
