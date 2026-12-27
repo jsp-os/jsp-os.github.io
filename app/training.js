@@ -834,7 +834,7 @@ function awakeBarHtml(db, date, entered) {
   const own = (db.sleep ?? []).map((n) => ({ date: n.date, bedTime: n.bed_time ?? n.bedTime ?? "", wakeTime: n.wake_time ?? n.wakeTime ?? "" }));
   const watch = wearableOf(X.S.catalog).sleep.map((n) => ({ sleepEnd: n.sleepEnd ?? null }));
   const d = new Date();
-  const w = T.awakeWindow({ date, today: today(), nowMin: d.getHours() * 60 + d.getMinutes(), own, watch });
+  const w = T.awakeWindow({ date, today: today(), nowMin: D.caffeine.minuteOfDay(date, d), own, watch });
   if (!w) return `<p class="muted small">Zeit zum Verteilen: Für diesen Tag ist kein Schlafende bekannt – <button class="linkbtn small" data-act="menu-go" data-arg="sleep">Nacht unter Sleep erfassen</button> oder Uhrdaten vom PC übernehmen.</p>`;
   // 1.359.6 (wie PC 1.0.430): Sitzen außerhalb der Arbeit ist ein eigener Teil der verteilten Zeit
   const sit = sittingMinFor(date);

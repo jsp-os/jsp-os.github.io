@@ -112,7 +112,7 @@ export function napCardHtml(db, t, given) {
   const last = naps[naps.length - 1] ?? null;
   const chosen = u.minutes ?? advice?.recommendMin ?? 30;
   const nowD = new Date();
-  const nowMin = nowD.getHours() * 60 + nowD.getMinutes();
+  const nowMin = D.caffeine.minuteOfDay(t, nowD); // nach Mitternacht über 1440
   const strap = strapOpen() && u.strap ? strapPanelHtml() : "";
   let body = "";
   if (!s) {

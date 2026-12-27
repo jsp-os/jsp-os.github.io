@@ -4886,3 +4886,11 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Kalender: Tage der Nachbarmonate lassen sich öffnen. iCoach.me ohne Internet: kein Programmfehler mehr.
 - Startpaket: 5.950 Maschinen (+143 FLAME SPORT). Muster: 121 mit, 22 ohne.
 - Funktionsprüfung: `scripts/27-funktion-pruefen.cmd`, Werkzeuge in `scripts/tools/funktion/`.
+
+## 1.392.0 (26.12.2026, PC 1.0.488): drei Geräte
+
+- Startpaket: 5.953 Maschinen (+3): Nautilus Dual Pulley Row Tower (Rudern), Nautilus F3AT (ohne festes Muster) und AnyFit
+  Pec Fly / Rear Delt PE111 (Kombination Butterfly / Reverse Butterfly).
+- Nach Mitternacht vor dem Tageswechsel zählt der Tag weiter (`minuteOfDay`): NEAT meldete „kein Schlafende bekannt“; ebenso
+  Schritte über den Tag, Powernap und Koffein-Simulation.
+- Heißt eine Übung wie ihr Gerät, steht der Name nur einmal da (`exerciseWithMachine`).

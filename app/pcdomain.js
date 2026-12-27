@@ -10914,8 +10914,10 @@ var ISOTONIC_NO_PATTERN = [
 var NAUTILUS_NO_PATTERN = [
   "nautilus-multi-station-dual-adjustable-pulley-cable-crossover-5-stack",
   // Dual Adjustable Pulley Cable Crossover 5 Stack Jungle Gym
-  "nautilus-multi-station-dual-pulley-adjustable-tower"
+  "nautilus-multi-station-dual-pulley-adjustable-tower",
   // Dual Pulley Adjustable Tower
+  "nautilus-f3-f3at"
+  // F3 Dual Adjustable Cable Pulley (F3AT), 27.12.2026
 ];
 
 // src/domain/machinePatternsPruefung.ts
@@ -11003,6 +11005,8 @@ var PRUEFUNG_PATTERNS = {
     // Technogym – Leg press (M951)
   ],
   row: [
+    "nautilus-multi-station-dual-pulley-row-tower",
+    // Nautilus – Dual Pulley Row Tower
     "technogym-selection-m980",
     // Technogym – Low row (M980)
     "technogym-selection-m914",
@@ -11032,6 +11036,7 @@ var PRUEFUNG_PATTERNS = {
   ]
 };
 var PRUEFUNG_COMBOS = {
+  "Butterfly / Reverse Butterfly": [["anyfit-pe111", "Pec Fly / Rear Delt (PE111)"]],
   "Brustpresse / Schulterpresse": [["precor-vitality-vsl024bp", "Multi Press (VSL024BP)"]],
   "Multi-Hip": [["technogym-selection-m967", "Multi hip (M967)"]],
   "Klimmzug / Dips": [["technogym-selection-m987", "Easy chin/dip (M987)"]]
@@ -28855,6 +28860,7 @@ __export(neatTime_exports, {
   trainingMinutes: () => trainingMinutes
 });
 var DAY2 = 24 * 60;
+var LATEST = DAY2 + 12 * 60;
 function clockMinutes2(t) {
   const m2 = /^(\d{1,2}):(\d{2})/.exec(t ?? "");
   if (!m2) return null;
@@ -28879,7 +28885,7 @@ function awakeWindow(input) {
   let endMin;
   let end;
   if (date === today) {
-    endMin = Math.min(DAY2, Math.max(0, Math.round(input.nowMin)));
+    endMin = Math.min(LATEST, Math.max(0, Math.round(input.nowMin)));
     end = "now";
   } else {
     const bed = clockMinutes2(input.own.find((n3) => n3.date === nextDay(date))?.bedTime);
@@ -72360,7 +72366,9 @@ function machineLabel(m2) {
 }
 function exerciseWithMachine(name, machine) {
   const m2 = machine?.trim() ?? "";
-  if (!m2 || name.toLowerCase().includes(m2.toLowerCase())) return name;
+  const n3 = name.trim().toLowerCase();
+  if (!m2 || n3.includes(m2.toLowerCase())) return name;
+  if (n3 && m2.toLowerCase().endsWith(n3)) return m2;
   return `${m2} | ${name}`;
 }
 function machineKeywords2(m2, exerciseNames) {
@@ -85631,7 +85639,7 @@ function inertiaLeft(naps, nowMin) {
   for (const n3 of naps) {
     const end = toMin(n3.endTime);
     if (end === null) continue;
-    const since = nowMin - end;
+    const since = ((nowMin - end) % 1440 + 1440) % 1440;
     if (since >= 0 && since < NAP_INERTIA_MIN) {
       const left = NAP_INERTIA_MIN - since;
       if (!best || left > best.left) best = { endTime: n3.endTime.slice(0, 5), left };

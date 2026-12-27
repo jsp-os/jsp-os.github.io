@@ -1134,7 +1134,7 @@ function caffeineWidgetHtml() {
   const fmg = C().formatMg;
   const isSim = (i) => String(i.id).startsWith("sim-");
   const d = new Date();
-  const nowOffset = S.cfReal ? d.getHours() * 60 + d.getMinutes() : null;
+  const nowOffset = S.cfReal ? D.caffeine.minuteOfDay(today(), d) : null;
   const drinkText = (x) => (x.portionMl === null ? `${x.label} (mg selbst eintragen)` : `${x.label} · ${x.portionMl} ml · ${x.portionMg} mg`);
   const hint = e.amount ? `<p class="field-error">${esc(e.amount)}</p>` : !free && preview.ok ? `<p class="cf-hint">entspricht <strong>${esc(fmg(preview.intake.mg))} mg</strong> Koffein</p>` : "";
   return `<section class="card cf-card">

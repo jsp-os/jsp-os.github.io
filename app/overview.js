@@ -1328,7 +1328,7 @@ function overviewGridHtml(db, catalog, date, today, data, week, widgets, layout,
   }
   // Schritte über den Tag mit Median (1.45.5, wie am PC); nur mit Schrittverlauf der Uhr
   const now = new Date();
-  const steps = stepsDayHtml(catalog, date, date === today ? now.getHours() * 60 + now.getMinutes() : 1440);
+  const steps = stepsDayHtml(catalog, date, date === today ? Math.min(1440, minutesSince(date, now)) : 1440);
   if (steps) live.push({ id: "wearable-steps", empty: false, node: steps });
   // Koffein über den Tag mit Linie „jetzt“ (1.69.0, wie am PC)
   try {
