@@ -3,6 +3,7 @@ import * as ND from "./nutridraft.js";
 import * as C from "./core.js";
 import * as PR from "./paritydata.js";
 import * as store from "./store.js";
+import * as PF from "./pcfile.js";
 import * as N from "./nutrition.js";
 import * as BD from "./bodydata.js";
 import * as P from "./pcdb.js";
@@ -25,8 +26,9 @@ import { fmtDateTime, go, refreshCatalog, S, saveNow, toast } from "./appbase.js
 export async function loadFile(file) {
   try {
     toast("Datei wird gelesen …");
-    const text = await file.text();
-    const catalog = C.parseExport(text);
+    // gepackt oder nicht, vollständig oder nur Änderungen (1.395.0)
+    const read = await PF.readPcFile(file, await PF.savedBase());
+    const catalog = C.parseExport(read.same ? { ...read.doc, format: PF.FULL_FORMAT } : read.doc);
     // 1.56.0: ältere Datei als der geladene Stand nicht übernehmen, gleicher Stand nur Hinweis
     const check = C.importCheck(S.catalog, catalog);
     if (check.action === "older") {
@@ -36,11 +38,14 @@ export async function loadFile(file) {
       toast(`Diese Datei ist schon geladen (Stand ${fmtDateTime(catalog.exportedAt)}). Eine neuere legt der PC ab, solange Jumyō Stark Prinzip läuft.`);
       return go("home");
     }
+    // Datei aufheben: nur dann nennt das Handy dem PC die Kennung und bekommt künftig Änderungen
+    if (read.doc.id) catalog.phoneDevice = await PF.deviceId(C.uuidv7);
+    catalog.fileId = (await PF.saveBase(read.parts)) ? read.doc.id : null;
     await applyCatalog(catalog);
     // Trainings der Uhr aus der neuen Datei der eingetragenen Einheit zuordnen (1.389.0)
     await import("./watchlink.js").then((m) => m.mergeDoublesText()).catch(() => "");
     toast(
-      `Geladen: Stand ${fmtDateTime(catalog.exportedAt)} · ${catalog.machines.length.toLocaleString("de-DE")} Maschinen, ${catalog.plans.length} Pläne, ${catalog.nutrition.foods.length.toLocaleString("de-DE")} Lebensmittel${
+      `Geladen: Stand ${fmtDateTime(catalog.exportedAt)}${read.deltaRows === null ? "" : ` · ${read.deltaRows.toLocaleString("de-DE")} ${read.deltaRows === 1 ? "Änderung" : "Änderungen"} (${PF.sizeText(file.size)})`} · ${catalog.machines.length.toLocaleString("de-DE")} Maschinen, ${catalog.plans.length} Pläne, ${catalog.nutrition.foods.length.toLocaleString("de-DE")} Lebensmittel${
         check.stale ? ". Hinweis: Der Stand ist älter als 3 Stunden – gibt es eine neuere Handy-Datei?" : ""
       }`,
     );

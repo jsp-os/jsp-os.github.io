@@ -93,7 +93,8 @@ export async function exportAccount() {
     tx.oncomplete = () => {
       const out = {};
       keysReq.result.forEach((k, i) => {
-        if (ownKey(k)) out[ns ? k.slice(ns.length) : k] = valsReq.result[i];
+        // aufgehobene PC-Dateien (1.395.0) gehören nicht in die Sicherung, die Daten stehen im Katalog
+        if (ownKey(k) && k !== `${ns}pcbase`) out[ns ? k.slice(ns.length) : k] = valsReq.result[i];
       });
       resolve(out);
     };
@@ -110,7 +111,10 @@ export async function replaceAccount(values) {
     const req = os.getAllKeys();
     req.onsuccess = () => {
       for (const k of req.result) if (ownKey(k)) os.delete(k);
-      for (const [k, v] of Object.entries(values)) os.put(v, ns + k);
+      for (const [k, v] of Object.entries(values)) {
+        // ohne die aufgehobenen PC-Dateien braucht das Handy vom PC wieder eine vollständige
+        os.put(k === "catalog" && v?.fileId ? { ...v, fileId: null } : v, ns + k);
+      }
     };
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);

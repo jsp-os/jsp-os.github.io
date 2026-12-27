@@ -545,7 +545,7 @@ export function pruneSupp(catalog, local) {
     if (localYields(e.sent, p, e.row.updated_at)) delete l.stacks[id];
   }
   const packs = new Map((pc.vendor_package ?? []).map((p) => [p.package_key, p]));
-  for (const [k, p] of Object.entries(l.packages)) if (p.sent && packs.get(k)?.version === p.row.version) delete l.packages[k];
+  for (const [k, p] of Object.entries(l.packages)) if (packs.get(k)?.version === p.row.version) delete l.packages[k];
   return l;
 }
 

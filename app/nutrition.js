@@ -1129,6 +1129,8 @@ export function markNutritionSent(local) {
  * Aufräumen nach dem Laden neuer Daten vom PC: übertragene Mahlzeiten älter als 14 Tage und
  * übertragene Lebensmittel/Strichcodes, die der PC jetzt selbst mitbringt, entfernen.
  */
+const sameRow = (row, pc) => Boolean(pc) && Object.entries(row).every(([k, v]) => k in pc && (pc[k] ?? null) === (v ?? null));
+
 export function pruneLocal(catalog, local, today = localDate()) {
   const pcFoods = new Map((catalog.nutrition?.foods ?? []).map((f) => [f.id, f]));
   const pcCodes = catalog.nutrition?.barcodes ?? {};
@@ -1153,7 +1155,9 @@ export function pruneLocal(catalog, local, today = localDate()) {
   }
   for (const [id, f] of Object.entries(local.foods)) {
     const pc = pcFoods.get(id);
-    if (localYields(f.sent, pc, f.row.updated_at)) delete local.foods[id];
+    // 1.395.0: auch nicht übertragene, wenn der PC genau dieselbe Zeile hat (Herstellerpakete, die beide Seiten
+    // installiert haben) – sonst gingen fast 20.000 Lebensmittel mit jeder Datei an den PC
+    if (localYields(f.sent, pc, f.row.updated_at) || sameRow(f.row, pc)) delete local.foods[id];
   }
   for (const [code, b] of Object.entries(local.barcodes)) {
     if (b.sent && pcCodes[code] === b.foodId) delete local.barcodes[code];

@@ -4906,3 +4906,11 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 ## 1.394.0 (27.12.2026, PC 1.0.490): vier Ellipse-Geräte
 
 - Startpaket: 5.958 Maschinen (+4): Ellipse Plate Loaded Pulldown, Row, Rear Kick und Shoulder Press, mit Fotos des Nutzers.
+
+## 1.395.0 (27.12.2026, PC 1.0.491): kleinere Austauschdateien
+
+- `pcfile.js`: Dateien vom PC gepackt oder nicht, vollständig oder nur Änderungen. Die geladenen Dateien bleiben als `pcbase`
+  in der IndexedDB (nicht in der Sicherung); nur wenn das klappt, trägt der Katalog `fileId`.
+- „An den PC senden“: ohne Zeilen, die der PC laut seiner letzten Datei gleich alt oder neuer hat, gepackt, mit Bestätigung
+  `phone: { device, base }`. Erst, wenn der PC Dateien mit Kennung schreibt. „Alles erneut senden“ schickt weiter alles.
+- Lebensmittel aus Herstellerpaketen, die der PC genauso hat, gelten nicht mehr als offen (vorher fast 20.000 je Datei).

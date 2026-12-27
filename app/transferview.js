@@ -5,6 +5,7 @@ import { polarPullButton, polarRelayHtml, polarRelayReady, polarRelayStatus } fr
 import * as C from "./core.js";
 import * as PR from "./paritydata.js";
 import * as store from "./store.js";
+import * as PF from "./pcfile.js";
 import * as N from "./nutrition.js";
 import * as BD from "./bodydata.js";
 import * as P from "./pcdb.js";
@@ -698,10 +699,23 @@ export async function sendFile(kind, all) {
   } catch (e) {
     return toast(e.message, true);
   }
-  const name = C.returnFileName(new Date(), kind);
-  const blob = new Blob([JSON.stringify(doc)], { type: "application/json" });
-  const file = new File([blob], name, { type: "application/json" });
+  // Kleinere Dateien (1.395.0): ohne das, was der PC schon hat, und gepackt – sobald der PC das kann (seine Dateien
+  // haben dann eine Kennung). „Alles erneut senden“ schickt weiter alles.
+  const receipt = PF.receipt(S.catalogRaw);
+  if (receipt) {
+    doc.phone = receipt;
+    if (!all) doc.tables = PF.withoutKnown(doc.tables, S.catalogRaw);
+  }
   const arg = kind === "training" ? `training|${list.map((w) => w.id).join(",")}` : kind === "all" ? `sent-all|${list.map((w) => w.id).join(",")}` : kind;
+  if (!Object.keys(doc.tables).length) {
+    await markSent(arg);
+    go("transfer");
+    return toast("Der PC hat schon alles – keine Datei nötig.");
+  }
+  const text = JSON.stringify(doc);
+  const name = C.returnFileName(new Date(), kind);
+  const blob = receipt ? await PF.pack(text) : new Blob([text], { type: "application/json" });
+  const file = new File([blob], name, { type: "application/json" });
   const result = document.getElementById("send-result");
   result.innerHTML = "";
   let shared = false;
@@ -714,9 +728,10 @@ export async function sendFile(kind, all) {
     }
   }
   const auto = S.prefs.transfer.autoMark;
+  const size = PF.sizeText(blob.size);
   if (!shared) {
     const url = URL.createObjectURL(blob);
-    result.innerHTML = `<section class="card"><p class="small">Die Datei ist bereit. Tippe darauf und sichere sie in Google Drive:</p>
+    result.innerHTML = `<section class="card"><p class="small">Die Datei ist bereit (${size}). Tippe darauf und sichere sie in Google Drive:</p>
       <a class="btn blue block" href="${url}" download="${esc(name)}" ${auto ? `data-act="sent-auto" data-arg="${esc(arg)}"` : ""}>${esc(name)}</a>
       ${auto ? `<p class="muted small" id="send-auto-note">Wird beim Tippen auf die Datei als übertragen markiert (Settings → Import/Export).</p>` : ""}</section>`;
   } else if (auto) {
@@ -725,9 +740,9 @@ export async function sendFile(kind, all) {
   if (!auto)
     result.insertAdjacentHTML(
       "beforeend",
-      `<section class="card"><p class="small">${shared ? `„${esc(name)}“ weitergegeben.` : ""} Sobald die Datei in Google Drive liegt:</p>
+      `<section class="card"><p class="small">${shared ? `„${esc(name)}“ (${size}) weitergegeben.` : ""} Sobald die Datei in Google Drive liegt:</p>
        <button class="btn primary block" data-act="mark-sent" data-arg="${esc(arg)}">Als übertragen markieren</button></section>`,
     );
-  else if (shared) result.innerHTML = `<section class="card"><p class="small">„${esc(name)}“ weitergegeben und als übertragen markiert.</p></section>`;
+  else if (shared) result.innerHTML = `<section class="card"><p class="small">„${esc(name)}“ (${size}) weitergegeben und als übertragen markiert.</p></section>`;
   result.scrollIntoView({ block: "start", behavior: "smooth" });
 }
