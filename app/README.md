@@ -4894,3 +4894,11 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Nach Mitternacht vor dem Tageswechsel zählt der Tag weiter (`minuteOfDay`): NEAT meldete „kein Schlafende bekannt“; ebenso
   Schritte über den Tag, Powernap und Koffein-Simulation.
 - Heißt eine Übung wie ihr Gerät, steht der Name nur einmal da (`exerciseWithMachine`).
+
+## 1.393.0 (27.12.2026, PC 1.0.489): Eingabe im Satz ohne Sprung
+
+- Beim Tippen bleibt die Seite beim Feld (`navshell.js`, `holdField`/`backToField`): Verschwindet das Feld nach einer Ziffer
+  aus dem Bild, ohne dass selbst gescrollt wurde, geht es zurück an die Stelle von vorher.
+- Bei offener Tastatur sind die Pausenleiste und „Training beenden“ ausgeblendet (`body.is-typing`), nach dem Schließen löst
+  `settleViewport` einen stehengebliebenen Versatz.
+- Startpaket: 5.954 Maschinen (+1): Cybex Free Weight Olympic Incline Bench (Schrägbankdrücken).

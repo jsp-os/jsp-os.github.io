@@ -10933,6 +10933,8 @@ var PRUEFUNG_PATTERNS = {
   press_incline: [
     "precor-discovery-benches-racks-dbr0410",
     // Olympic Incline Bench
+    "cybex-free-weight-olympic-incline-bench",
+    // Free Weight | Olympic Incline Bench, 27.12.2026
     "technogym-selection-m965"
     // Chest incline (M965)
   ],

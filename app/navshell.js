@@ -258,12 +258,53 @@ export const isField = (el) => el?.matches?.("input, textarea, select");
 export function settleViewport() {
   if (isField(document.activeElement)) return;
   const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  window.scrollTo(0, Math.min(window.scrollY, max));
+  const y = Math.min(window.scrollY, max);
+  // iOS lässt nach der Tastatur manchmal einen Versatz stehen (Video 27.12.2026: Pause und „Training beenden“ hingen
+  // oben statt unten). Dieselbe Stelle noch einmal anzusteuern ändert nichts, erst ein Pixel hin und zurück löst ihn.
+  if ((window.visualViewport?.offsetTop ?? 0) > 1) window.scrollTo(0, y > 0 ? y - 1 : y + 1);
+  window.scrollTo(0, y);
 }
+
+/**
+ * Beim Tippen bleibt die Seite stehen (1.393.0, Video 27.12.2026): Mit stehengebliebenem Versatz scrollte iOS nach der
+ * ersten Ziffer ans Seitenende. Ist das Feld nach einer Eingabe plötzlich nicht mehr zu sehen und hat niemand selbst
+ * gescrollt, geht es zurück an die Stelle von vorher.
+ */
+const pageTop = () => window.scrollY + (window.visualViewport?.offsetTop ?? 0);
+const fieldSeen = (el) => {
+  const vv = window.visualViewport;
+  const top = el.getBoundingClientRect().top - (vv?.offsetTop ?? 0);
+  return top > -4 && top < (vv?.height ?? window.innerHeight) - 8;
+};
+let halt = null;
+const holdField = (ev) => {
+  if (!typingField(ev.target) || !fieldSeen(ev.target)) return;
+  halt = { el: ev.target, top: pageTop(), until: Date.now() + 700, tries: 4 };
+};
+const backToField = () => {
+  if (!halt || Date.now() > halt.until || halt.tries <= 0) return;
+  const { el, top } = halt;
+  if (!el.isConnected || document.activeElement !== el || fieldSeen(el)) return;
+  halt.tries -= 1;
+  window.scrollBy(0, top - pageTop());
+  if (!fieldSeen(el)) el.scrollIntoView({ block: "center" });
+};
+document.addEventListener("beforeinput", holdField, true);
+document.addEventListener("input", () => [0, 60, 160, 320, 600].forEach((ms) => setTimeout(backToField, ms)), true);
+window.addEventListener("scroll", backToField, { passive: true });
+window.visualViewport?.addEventListener("scroll", backToField);
+// eigenes Scrollen geht immer vor
+for (const name of ["touchmove", "wheel", "pointerdown"]) window.addEventListener(name, () => (halt = null), { passive: true, capture: true });
+
+/** Der Versatz bleibt oft erst nach der Bewegung der Tastatur stehen: später noch einmal nachsehen, sonst nichts tun. */
+const settleLater = () => {
+  for (const ms of [300, 700]) setTimeout(() => (window.visualViewport?.offsetTop ?? 0) > 1 && settleViewport(), ms);
+};
 
 document.addEventListener("focusout", (ev) => {
   if (!isField(ev.target)) return;
   setTimeout(settleViewport, 80);
+  settleLater();
 });
 
 {
@@ -271,7 +312,10 @@ document.addEventListener("focusout", (ev) => {
   let lastH = window.visualViewport?.height ?? window.innerHeight;
   window.visualViewport?.addEventListener("resize", () => {
     const h = window.visualViewport.height;
-    if (h > lastH + 80) setTimeout(settleViewport, 50);
+    if (h > lastH + 80) {
+      setTimeout(settleViewport, 50);
+      settleLater();
+    }
     lastH = h;
   });
 }

@@ -1876,7 +1876,9 @@ details.ov-card:not([open]) { padding-bottom: 12px; }
 /* 1.59.0: Tastatur offen – untere Leiste bleibt verborgen (nimmt der Auswahl keinen Platz);
    Lebensmittelsuche steht oben, darunter genug Raum zum Hochschieben auch am Seitenende */
 body.is-typing .tabbar,
-body.is-typing .tabbar__fab { display: none; }
+body.is-typing .tabbar__fab,
+body.is-typing .rest,
+body.is-typing .bottom { display: none; } /* Pause und „Training beenden“ lagen bei offener Tastatur über der Übung (27.12.2026) */
 body.is-searching main.wrap:has(.food-search) { padding-bottom: 100vh; }
 
 /* Meine Gyms (1.60.0) */

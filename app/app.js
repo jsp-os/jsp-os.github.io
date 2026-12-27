@@ -635,7 +635,11 @@ app.addEventListener("change", async (ev) => {
 
 // Satzfelder: beim Antippen alles markieren, damit man direkt überschreiben kann
 app.addEventListener("focusin", (ev) => {
-  if (ev.target.dataset?.f) setTimeout(() => ev.target.select?.(), 0);
+  const el = ev.target;
+  if (!el.dataset?.f) return;
+  const vorher = el.value;
+  // schon getippt? Dann nicht mehr markieren, sonst ersetzt die nächste Ziffer die erste
+  setTimeout(() => el.value === vorher && el.select?.(), 0);
 });
 
 // Overview: Koffein-Linie „jetzt“ jede Minute nachziehen (1.69.0) – nur die Kachel, ohne neu zu zeichnen
