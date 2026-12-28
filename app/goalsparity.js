@@ -315,7 +315,7 @@ export function mainGoalsCard(db) {
     ${srowHtml({
       icon: "shield",
       label: "Einwilligung für Empfehlungen und Bewertungen",
-      note: consent ? esc(`eingewilligt am ${D.formatDate(consent.acceptedAt.slice(0, 10))} (Version ${consent.version})`) : "noch nicht eingewilligt – Insights zeigt nur Werte und Buchstellen",
+      note: consent ? esc(`eingewilligt am ${D.formatDate(D.localDateOf(consent.acceptedAt))} (Version ${consent.version})`) : "noch nicht eingewilligt – Insights zeigt nur Werte und Buchstellen",
       control: `<details class="mg-consent" ${consent ? "" : "open"}><summary class="muted small">Text der Einwilligung</summary>${text.map((p) => `<p class="small">${esc(p)}</p>`).join("")}</details>${
         consent ? `<button class="btn block" data-act="mg-revoke">Einwilligung widerrufen</button>` : `<button class="btn primary block" data-act="mg-accept">Ich willige ein</button>`
       }`,

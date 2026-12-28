@@ -7,6 +7,9 @@
 // (`local.active`). Referenz-Studio „dasGym Wien“ (Paket-ID `dasgym-wien`) lässt sich nicht löschen.
 import { deletionYields, localYields } from "./syncrule.js";
 
+/** Tag in Ortszeit „JJJJ-MM-TT“ (1.396.1, vorher UTC: kurz nach Mitternacht der Vortag) */
+const localDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
 export const GYM_COLUMNS = ["id", "name", "address", "contact", "member_number", "website", "photo", "package_id", "sort_order", "archived", "created_at", "updated_at", "phone", "email", "social", "access_code", "access_code_back", "amenities", "amenities_note"];
 export const ENTRY_COLUMNS = ["id", "gym_id", "machine_id", "number", "note", "created_at", "updated_at"];
 export const REFERENCE_PACKAGE = "dasgym-wien";
@@ -719,7 +722,7 @@ export function shareBundle(catalog, local, gymIds, now = new Date()) {
   if (!ids.length) return { error: "Bitte mindestens ein Gym auswählen." };
   const gyms = new Map(gymList(catalog, local).map((g) => [g.id, g]));
   const byId = new Map((catalog?.machines ?? []).map((m) => [m.id, m]));
-  const day = now.toISOString().slice(0, 10);
+  const day = localDay(now);
   const studios = [];
   for (const id of ids) {
     const g = gyms.get(id);
@@ -753,7 +756,7 @@ export function shareBundle(catalog, local, gymIds, now = new Date()) {
 }
 
 /** Dateiname wie am PC: „Gyms teilen 2026-11-24.json“. */
-export const shareFileName = (now = new Date()) => `Gyms teilen ${now.toISOString().slice(0, 10)}.json`;
+export const shareFileName = (now = new Date()) => `Gyms teilen ${localDay(now)}.json`;
 
 /** Wert für „weglassen“ in `aliases` (wie `gym::ALIAS_SKIP` am PC). */
 export const ALIAS_SKIP = "-";

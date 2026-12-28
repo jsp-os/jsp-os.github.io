@@ -69,7 +69,7 @@ export function linesFromGuesses(items, foods, rank) {
 
 /** Lebensmittel aus den Schätzwerten anlegen (Formular wie beim Etikett). */
 export function createFromGuess(catalog, local, g, opts) {
-  const input = GM().guessFoodInput(g, new Date(opts.now ?? Date.now()).toISOString().slice(0, 10));
+  const input = GM().guessFoodInput(g, D.toIsoDate(new Date(opts.now ?? Date.now())));
   const form = N.emptyForm();
   form.name = input.name;
   form.basis = input.basisUnit;

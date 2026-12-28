@@ -637,7 +637,7 @@ function libraryCard(date) {
     }
     ${
       selected
-        ? `<p class="muted small">${esc(D.SOURCE_LABEL[selected.source] ?? selected.source)} · ${selected.items.filter((i) => i.done).length} von ${selected.items.length} abgehakt · geändert am ${esc(D.formatDate(String(selected.updatedAt).slice(0, 10)))}</p>
+        ? `<p class="muted small">${esc(D.SOURCE_LABEL[selected.source] ?? selected.source)} · ${selected.items.filter((i) => i.done).length} von ${selected.items.length} abgehakt · geändert am ${esc(D.formatDate(D.localDateOf(String(selected.updatedAt))))}</p>
       ${
         selected.items.length
           ? `<ul class="todo-list">${selected.items

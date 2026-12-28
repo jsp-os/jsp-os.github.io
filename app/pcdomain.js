@@ -67,6 +67,17 @@ function parseInteger(input) {
 function formatForInput(value3) {
   return Number.isInteger(value3) ? String(value3) : formatNumber(value3, 1);
 }
+var HAS_ZONE = /T.*(?:Z|[+-]\d{2}:?\d{2})$/;
+function localDateTimeOf(stamp3) {
+  if (!HAS_ZONE.test(stamp3)) return stamp3.slice(0, 16);
+  const d = new Date(stamp3);
+  if (Number.isNaN(d.getTime())) return stamp3.slice(0, 16);
+  const p2 = (n3) => String(n3).padStart(2, "0");
+  return `${toIsoDate(d)}T${p2(d.getHours())}:${p2(d.getMinutes())}`;
+}
+function localDateOf(stamp3) {
+  return localDateTimeOf(stamp3).slice(0, 10);
+}
 function formatDateShort(iso6) {
   const m2 = ISO_DATE.exec(iso6);
   return m2 ? `${m2[3]}.${m2[2]}.` : iso6;
@@ -12301,6 +12312,212 @@ var SYGNUM_CLASSIC_PATTERNS = {
   ]
 };
 
+// src/domain/machinePatternsSportsArt.ts
+var SPORTSART_PATTERNS = {
+  abduction: [
+    "sportsart-n951-abduction"
+    // N951 Abduction
+  ],
+  adduction: [
+    "sportsart-n952-adduction"
+    // N952 Adduction
+  ],
+  back_extension: [
+    "sportsart-n932-back-extension",
+    // N932 Back Extension
+    "sportsart-a993-back-hyperextension"
+    // A993 Back Hyperextension
+  ],
+  biceps_curl: [
+    "sportsart-n912-bicep-curl",
+    // N912 Bicep Curl
+    "sportsart-a999-preacher-curl-bench"
+    // A999 Preacher Curl Bench
+  ],
+  calf_seated: [
+    "sportsart-a981-seated-calf-raise"
+    // A981 Seated Calf Raise
+  ],
+  crunch: [
+    "sportsart-n931-ab-crunch",
+    // N931 Ab Crunch
+    "sportsart-a995-crunch-bench"
+    // A995 Crunch Bench
+  ],
+  fly: [
+    "sportsart-n933-independent-pec-deck"
+    // N933 Independent Pec Deck
+  ],
+  glute_kick: [
+    "sportsart-n955-glute",
+    // N955 Glute
+    "sportsart-p855-glute",
+    // P855 Glute
+    "sportsart-a975-rear-kick"
+    // A975 Rear Kick
+  ],
+  hack_squat: [
+    "sportsart-a989-hack-squat"
+    // A989 Hack Squat
+  ],
+  hip_flexion: [
+    "lifefitness-benches-racks-leg-raise"
+    // Leg Raise (Life Fitness LBR-LR)
+  ],
+  hip_thrust: [
+    "sportsart-a990-glute-trainer"
+    // A990 Glute Trainer
+  ],
+  lateral_raise: [
+    "sportsart-n919-independent-lateral-raise"
+    // N919 Independent Lateral Raise
+  ],
+  leg_curl_lying: [
+    "sportsart-n958-prone-leg-curl",
+    // N958 Prone Leg Curl
+    "sportsart-p858-prone-leg-curl"
+    // P858 Prone Leg Curl
+  ],
+  leg_curl_seated: [
+    "sportsart-n959-leg-curl"
+    // N959 Leg Curl
+  ],
+  leg_extension: [
+    "sportsart-n957-leg-extension",
+    // N957 Leg Extension
+    "sportsart-p857-leg-extension",
+    // P857 Leg Extension
+    "sportsart-a976-leg-extension"
+    // A976 Leg Extension
+  ],
+  leg_press: [
+    "sportsart-n956-horizontal-leg-press",
+    // N956 Horizontal Leg Press
+    "sportsart-df-301-leg-press-calf-extension",
+    // DF-301 Leg Press/Calf Extension
+    "sportsart-a982-angled-leg-press"
+    // A982 Angled Leg Press
+  ],
+  press_decline: [
+    "sportsart-a997-olympic-decline-bench"
+    // A997 Olympic Decline Bench
+  ],
+  press_flat: [
+    "sportsart-n915-independent-chest-press",
+    // N915 Independent Chest Press
+    "sportsart-p815-chest-press",
+    // P815 Chest Press
+    "sportsart-a978-wide-chest-press",
+    // A978 Wide Chest Press
+    "sportsart-a985-chest-press",
+    // A985 Chest Press
+    "sportsart-a996-olympic-flat-bench"
+    // A996 Olympic Flat Bench
+  ],
+  press_incline: [
+    "sportsart-a977-incline-chest-press",
+    // A977 Incline Chest Press
+    "sportsart-a998-olympic-incline-bench"
+    // A998 Olympic Incline Bench
+  ],
+  pulldown: [
+    "sportsart-n916-independent-lat-pulldown",
+    // N916 Independent Lat Pulldown
+    "sportsart-n926-lat-pulldown",
+    // N926 Lat Pulldown
+    "sportsart-p826-lat-pulldown",
+    // P826 Lat Pulldown
+    "sportsart-a986-lat-pull-down"
+    // A986 Lat Pull Down
+  ],
+  pullover: [
+    "sportsart-n923-pullover"
+    // N923 Pullover
+  ],
+  rotation: [
+    "sportsart-n935-rotary-torso",
+    // N935 Rotary Torso
+    "sportsart-p835-rotary-torso"
+    // P835 Rotary Torso
+  ],
+  row: [
+    "sportsart-n918-low-row",
+    // N918 Low Row
+    "sportsart-n921-independent-mid-row",
+    // N921 Independent Mid Row
+    "sportsart-p821-mid-row",
+    // P821 Mid Row
+    "sportsart-a979-low-row",
+    // A979 Low Row
+    "sportsart-a988-mid-row"
+    // A988 Mid Row
+  ],
+  shoulder_press: [
+    "sportsart-n917-independent-shoulder-press",
+    // N917 Independent Shoulder Press
+    "sportsart-p817-shoulder-press",
+    // P817 Shoulder Press
+    "sportsart-a987-shoulder-press"
+    // A987 Shoulder Press
+  ],
+  triceps: [
+    "sportsart-n925-tricep-extension",
+    // N925 Tricep Extension
+    "sportsart-a980-arm-extension"
+    // A980 Arm Extension
+  ]
+};
+var SPORTSART_COMBOS = {
+  "Adduktion / Abduktion": [["sportsart-df-302-abductor-adductor", "DF-302 Abductor/Adductor"]],
+  "Bauch / R\xFCckenstrecker": [
+    ["sportsart-df-306-back-extension-ab-crunch", "DF-306 Back Extension/Ab Crunch"]
+  ],
+  "Beinstrecker / Beinbeuger sitzend": [
+    ["sportsart-df-300-leg-extension-leg-curl", "DF-300 Leg Extension/Leg Curl"]
+  ],
+  "Bizeps / Trizeps": [["sportsart-df-305-bicep-tricep", "DF-305 Bicep/Tricep"]],
+  "Brustpresse / Schulterpresse": [["sportsart-df-308-multi-press", "DF-308 Multi Press"]],
+  "Butterfly / Reverse Butterfly": [
+    ["sportsart-n922-independent-pec-fly-rear-delt", "N922 Independent Pec Fly/Rear Delt"],
+    ["sportsart-df-304-pec-fly-rear-deltoid", "DF-304 Pec Fly/Rear Deltoid"]
+  ],
+  "Klimmzug / Dips": [
+    ["sportsart-n911-assisted-chin-dip", "N911 Assisted Chin Dip"],
+    ["sportsart-df-307-assisted-chin-up-tricep-dip", "DF-307 Assisted Chin-Up/Tricep Dip"],
+    ["sportsart-a994-vkr-chin-dip-station", "A994 VKR Chin Dip Station"]
+  ],
+  "Latzug / Rudern": [["sportsart-df-303-lat-pulldown-mid-row", "DF-303 Lat Pulldown/Mid Row"]],
+  "Multi-Hip": [["sportsart-n961-total-hip", "N961 Total Hip"]]
+};
+var SPORTSART_NO_PATTERN = [
+  "sportsart-ds972-functional-trainer",
+  // DS972 Functional Trainer
+  "sportsart-ms-101-selectorized-multi-station",
+  // MS-101 Selectorized Multi-Station
+  "sportsart-n971-cable-crossover",
+  // N971 Cable Crossover
+  "sportsart-n973-cable-tower",
+  // N973 Cable Tower
+  "sportsart-p871-cable-crossover",
+  // P871 Cable Crossover
+  "sportsart-p873-cable-tower",
+  // P873 Cable Tower
+  "sportsart-a93-functional-trainer",
+  // A93 Functional Trainer
+  "sportsart-a983-smith-machine",
+  // A983 Smith Machine
+  "sportsart-a965-squat-rack",
+  // A965 Squat Rack
+  "sportsart-a966-power-cage",
+  // A966 Power Cage
+  "sportsart-a967-half-cage",
+  // A967 Half Cage
+  "sportsart-a991-adjustable-bench",
+  // A991 Adjustable Bench
+  "sportsart-a992-flat-bench"
+  // A992 Flat Bench
+];
+
 // src/domain/machinePatternsTeca.ts
 var TECA_PATTERNS = {
   abduction: [
@@ -17600,6 +17817,7 @@ function withConfirmed(listed) {
       ...DAVID_PATTERNS[p2] ?? [],
       ...DHZ_PATTERNS[p2] ?? [],
       ...TECA_PATTERNS[p2] ?? [],
+      ...SPORTSART_PATTERNS[p2] ?? [],
       ...FLAME_PATTERNS[p2] ?? [],
       ...PRUEFUNG_PATTERNS[p2] ?? [],
       ...SYGNUM_CLASSIC_PATTERNS[p2] ?? []
@@ -17620,6 +17838,7 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...DHZ_NO_PATTERN,
   ...TECA_NO_PATTERN,
   ...TORQUE_NO_PATTERN,
+  ...SPORTSART_NO_PATTERN,
   ...FLAME_NO_PATTERN,
   ...PRUEFUNG_NO_PATTERN
 ]);
@@ -17998,6 +18217,7 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...ELLIPSE_COMBOS[c.label] ?? [],
     ...DHZ_COMBOS[c.label] ?? [],
     ...TECA_COMBOS[c.label] ?? [],
+    ...SPORTSART_COMBOS[c.label] ?? [],
     ...FLAME_COMBOS[c.label] ?? [],
     ...PRUEFUNG_COMBOS[c.label] ?? [],
     ...ISOTONIC_COMBOS[c.label] ?? []
@@ -80621,7 +80841,7 @@ function progressionHits(m2, stalled) {
     );
   const r2 = approvedRule("TR-PR-002");
   if (r2) {
-    const plans = (c.inp.plans ?? []).filter((p2) => /^\d{4}-\d{2}-\d{2}/.test(p2.createdAt)).map((p2) => ({ name: p2.name, date: p2.createdAt.slice(0, 10) })).filter((p2) => p2.date <= m2.today).sort((a2, b) => a2.date.localeCompare(b.date));
+    const plans = (c.inp.plans ?? []).filter((p2) => /^\d{4}-\d{2}-\d{2}/.test(p2.createdAt)).map((p2) => ({ name: p2.name, date: localDateOf(p2.createdAt) })).filter((p2) => p2.date <= m2.today).sort((a2, b) => a2.date.localeCompare(b.date));
     const programs = [];
     for (const p2 of plans) {
       const cur = programs.at(-1);
@@ -95440,6 +95660,7 @@ __export(transferStatus_exports, {
   parseLocal: () => parseLocal,
   pcDataTile: () => pcDataTile,
   phoneTile: () => phoneTile,
+  polarPullText: () => polarPullText,
   polarTile: () => polarTile,
   relativeStamp: () => relativeStamp,
   rowsFromHash: () => rowsFromHash,
@@ -95504,6 +95725,11 @@ function polarTile(connected, lastSyncAt, now) {
     note: fresh ? "verbunden" : agoText2(daysAgo(last, now)),
     tone: fresh ? "ok" : "warn"
   };
+}
+function polarPullText(lastSyncAt) {
+  if (!lastSyncAt) return "noch nie abgerufen";
+  const t = localDateTimeOf(lastSyncAt);
+  return `zuletzt ${t.slice(8, 10)}.${t.slice(5, 7)}. ${t.slice(11, 16)}`;
 }
 function phoneTile(phoneWrittenAt, openFiles, phoneDue, now) {
   const last = parseLocal(phoneWrittenAt);
@@ -102353,6 +102579,8 @@ export {
   listZip,
   loadRecovery_exports as loadRecovery,
   loadVsNextDay,
+  localDateOf,
+  localDateTimeOf,
   longevity_exports as longevity,
   longevityAreas_exports as longevityAreas,
   longevityMarkers_exports as longevityMarkers,
@@ -102545,6 +102773,7 @@ export {
   tabOrder_exports as tabOrder,
   targetFor,
   targetGoals_exports as targetGoals,
+  toIsoDate,
   todayStart_exports as todayStart,
   todoShift_exports as todoShift,
   toggleCore,

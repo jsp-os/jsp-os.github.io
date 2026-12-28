@@ -4921,3 +4921,10 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Neun Einzelgeräte von Torque Fitness (Mag-Force) unter „Functional & Performance“.
 - „Werte nachtragen“: Gespeichertes bleibt stehen und lässt sich ändern, bis die Seite verlassen wird (`S.qf.kept`, `leaveQuickFill`).
 - Bis zu 200 Wachphasen je Nacht (vorher 50), wie PC Schema 130.
+
+## 1.396.1 (28.12.2026, PC 1.0.493): Zeitangaben in Ortszeit, SportsArt Strength
+
+- „Polar … zuletzt“ (Import/Export) zeigte UTC, also eine Stunde zu früh; jetzt Ortszeit (`localDateTimeOf`, `localDateOf` aus dem Rechenkern).
+- Dasselbe für das Datum bei Checklisten („geändert am“), Mobility-Programmen (Start), Einwilligung der Empfehlungen, „Gyms teilen“
+  und Lebensmitteln aus dem Mahlzeit-Foto: kurz nach Mitternacht stand dort der Vortag.
+- 75 Kraftgeräte von SportsArt und die Leg Raise von Life Fitness mit Muskelfokus, Startpaket mit 6.052 Maschinen; die Bilder kommen als Nachtrag.

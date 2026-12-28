@@ -374,3 +374,7 @@ test("Entfernen geht auch bei Maschinen, die am PC in der Referenzliste noch feh
   assert.equal(has(), false);
   assert.equal(G.gymTables(local).deleted_record.length, 1);
 });
+
+test("Dateiname beim Teilen nennt den Tag in Ortszeit (1.396.1)", () => {
+  assert.equal(G.shareFileName(new Date(2026, 11, 28, 0, 20)), "Gyms teilen 2026-12-28.json");
+});

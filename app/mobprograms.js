@@ -27,7 +27,7 @@ function bestSeries(db, metricId) {
 
 function progressHtml(p, plan) {
   const db = buildDb();
-  const start = String(plan.createdAt ?? today()).slice(0, 10);
+  const start = D.localDateOf(String(plan.createdAt ?? today()));
   const day = today();
   const dayIds = new Set(plan.days.map((d) => d.id));
   const done = db.workouts.filter((w) => (w.status ?? "done") === "done" && w.plan_day_id && dayIds.has(w.plan_day_id) && w.date >= start && w.date <= day).map((w) => w.date);

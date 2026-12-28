@@ -71,7 +71,8 @@ async function finishPair(quiet = false) {
   }
 }
 
-const fmt = (iso) => (iso ? `${D.formatDate(iso.slice(0, 10))} ${iso.slice(11, 16)} Uhr` : "noch nie");
+// Gespeichert ist UTC, gezeigt wird Ortszeit (1.396.1, wie PC 1.0.493)
+const fmt = (iso) => (iso ? `${D.formatDate(D.localDateOf(iso))} ${D.localDateTimeOf(iso).slice(11, 16)} Uhr` : "noch nie");
 
 /** Kurzstand für die Zeile unter Import/Export. */
 export function polarRelayStatus() {
