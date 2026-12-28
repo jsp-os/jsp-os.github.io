@@ -199,6 +199,39 @@ export function quickFillBanner() {
 const sleepKey = (m) => (m.kind === "night" ? `sleep|night|${m.date}` : `sleep|${m.field}|${m.date}`);
 const valueKey = (m) => `${m.metricId}|${m.date}`;
 
+const dayKey = (d) => `day|${d.key}`;
+
+/**
+ * Gespeicherte Werte bleiben stehen (1.396.0, wie PC 1.0.492; Meldung des Nutzers 28.12.2026): Vorher verschwand z. B.
+ * die Griffkraft sofort nach dem Speichern, die Uhrzeit ließ sich nicht mehr ändern. `S.qf.kept` merkt sich je Wert
+ * den gespeicherten Stand der Eingabe und die gezeigten Werte, bis die Seite verlassen wird (`go` in appbase.js).
+ */
+const keptOf = () => X.S.qf?.kept ?? null;
+const isKept = (key) => Boolean(keptOf()?.map[key]);
+const sameKept = (key, state) => keptOf()?.map[key]?.state === state;
+
+/** Fehlende Werte und dazu die auf dieser Seite schon gespeicherten */
+function shownAll(db) {
+  const list = missingAll(db);
+  const k = keptOf();
+  if (!k) return list;
+  const has = { has: (key) => Boolean(k.map[key]) };
+  return {
+    ...list,
+    values: Q().keepSaved(k.shown.values, list.values, valueKey, has),
+    sleep: Q().keepSaved(k.shown.sleep, list.sleep, sleepKey, has),
+    grip: list.grip ?? (k.map.grip ? k.shown.grip : null),
+    day: Q().keepSaved(k.shown.day, list.day, dayKey, has),
+  };
+}
+
+const gripStateOf = (f, grip) => `${Q().parseFillInput(f.inputs["grip|left"] ?? "")}|${Q().parseFillInput(f.inputs["grip|right"] ?? "")}|${f.inputs["grip|time"] ?? gripTimeDefault(grip)}`;
+const gutStateOf = (f) => `${f.inputs["day|gut"] ?? ""}|${f.inputs["day|bloating"] ?? ""}`;
+const valueStateOf = (f, key) => `${Q().parseFillInput(f.inputs[key] ?? "")}|${f.strapKeys?.includes(key) ? "gurt" : ""}`;
+const nightStateOf = (f, k) => `${Q().parseClock(f.inputs[`${k}|bed`] ?? "")}|${Q().parseClock(f.inputs[`${k}|wake`] ?? "")}`;
+/** „✓ gespeichert“, solange der gespeicherte Wert im Feld steht */
+const keptMark = (key, state) => (sameKept(key, state) ? `<span class="autosave-note autosave-note--ok small">✓ gespeichert</span>` : "");
+
 /** Mit dem Brustgurt messbar (1.361.0, wie PC 1.0.435): Ruhepuls und HRV – „Messung mit Brustgurt“ statt Upload. */
 const STRAP_METRICS = new Set([O.RESTING_HR_METRIC_ID, O.HRV_METRIC_ID]);
 
@@ -224,7 +257,7 @@ function strapVo2Info() {
 export function viewQuickFill() {
   const S = X.S;
   const f = (S.qf ??= { inputs: {}, errors: {} });
-  const { values, sleep, grip, day } = missingAll();
+  const { values, sleep, grip, day } = shownAll();
   const input = (key, attrs = "") =>
     `<input class="qf-input" id="qf-${esc(key.replace(/[^a-z0-9]/gi, "-"))}" data-qf="${esc(key)}" value="${esc(f.inputs[key] ?? "")}" ${attrs} autocomplete="off">`;
   const err = (key) => (f.errors[key] ? `<p class="err small">${esc(f.errors[key])}</p>` : "");
@@ -240,18 +273,18 @@ export function viewQuickFill() {
         .map((m) => {
           const k = sleepKey(m);
           if (m.kind === "night") {
-            return `<div class="qf-row qf-row--night"><div><strong>Nacht fehlt</strong><span class="muted small">Zubettgehen und Aufstehen, z. B. 23:15 und 06:45</span></div>
+            return `<div class="qf-row qf-row--night"><div><strong>Nacht fehlt</strong><span class="muted small">Zubettgehen und Aufstehen, z. B. 23:15 und 06:45</span>${keptMark(k, nightStateOf(f, k))}</div>
               <div class="qf-times">${input(`${k}|bed`, 'inputmode="numeric" placeholder="Zubettgehen" aria-label="Zubettgehen"')}${input(`${k}|wake`, 'inputmode="numeric" placeholder="Aufstehen" aria-label="Aufstehen"')}</div>${err(k)}</div>`;
           }
           const def = Q().SLEEP_FILL_FIELDS.find((x) => x.key === m.field);
-          return `<div class="qf-row"><div class="qf-head"><strong class="qf-name">${esc(def.label)}</strong></div>
+          return `<div class="qf-row"><div class="qf-head"><strong class="qf-name">${esc(def.label)}</strong>${keptMark(k, String(Q().parseFillInput(f.inputs[k] ?? "")))}</div>
             <div class="qf-info muted small"><span>fehlt im Eintrag dieser Nacht</span></div>
             <div class="qf-value">${input(k, 'inputmode="numeric"')}<span class="qf-unit muted small">${esc(def.unit)}</span></div>${err(k)}</div>`;
         })
         .join("")}</section>`
     : "";
   const gripHtml = grip
-    ? `<section class="card"><div class="wo-head"><h3>Griffkraft · ${esc(Q().RHYTHM_LABELS[grip.rhythm])}</h3><button class="linkbtn" data-act="qf-skip-grip">überspringen</button></div>
+    ? `<section class="card"><div class="wo-head"><h3>Griffkraft · ${esc(Q().RHYTHM_LABELS[grip.rhythm])}</h3>${isKept("grip") ? keptMark("grip", gripStateOf(f, grip)) : `<button class="linkbtn" data-act="qf-skip-grip">überspringen</button>`}</div>
       <div class="qf-grip">
         <p class="qf-grip__last muted small">${
           grip.lastDate ? `Zuletzt: links ${esc(F(grip.lastLeftKg ?? 0, 1))} kg, rechts ${esc(F(grip.lastRightKg ?? 0, 1))} kg am ${esc(D.formatDate(grip.lastDate))}` : "Noch keine Messung"
@@ -288,7 +321,8 @@ export function viewQuickFill() {
           // Aufbau je Zeile (1.186.0): Name über die ganze Breite (rechts der Rhythmus), darunter links „zuletzt …“
           // in zwei kurzen Zeilen, rechts Eingabefeld und Einheit – in jeder Zeile an derselben Stelle.
           (m) => `<div class="qf-row"><div class="qf-head"><strong class="qf-name">${esc(m.name)}</strong>${
-            m.reason === "due" ? `<span class="qf-rhythm muted small">${esc(Q().RHYTHM_LABELS[m.rhythm])}</span>` : ""
+            keptMark(valueKey(m), valueStateOf(f, valueKey(m))) ||
+            (m.reason === "due" ? `<span class="qf-rhythm muted small">${esc(Q().RHYTHM_LABELS[m.rhythm])}</span>` : "")
           }</div>
           <div class="qf-info muted small">${
             m.lastDate ? `<span>zuletzt ${esc(F(m.lastValue ?? 0, m.decimals))} ${esc(m.unit)}</span><span>am ${esc(D.formatDate(m.lastDate))}</span>` : "<span>noch kein Wert</span>"
@@ -327,13 +361,13 @@ export function viewQuickFill() {
                   .map(([v, l]) => `<option value="${v}" ${String(f.inputs[`day|${d.key}`] ?? "") === String(v) ? "selected" : ""}>${esc(l)}</option>`)
                   .join("")}</select>`
               : `<button class="btn sm" data-act="qf-day-open" data-arg="${esc(d.key)}">Eintragen</button>`
-          }<button class="linkbtn" data-act="qf-skip-day" data-arg="${esc(d.key)}">überspringen</button></div>${err(`day|${d.key}`)}</div>`,
+          }${isKept(dayKey(d)) ? keptMark("gut", gutStateOf(f)) : `<button class="linkbtn" data-act="qf-skip-day" data-arg="${esc(d.key)}">überspringen</button>`}</div>${err(`day|${d.key}`)}</div>`,
         )
         .join("")}</section>`
     : "";
   const empty = !values.length && !sleep.length && !grip && !day.length;
   return `${X.header("Werte nachtragen", { back: "home", intro: QF_INTRO })}<main class="wrap" ${autoAttrs("qf")}>
-    ${empty ? `<section class="card"><p class="ok-note">Alles erfasst – es fehlt gerade kein Wert.</p></section>` : `<div class="qf-later-row"><button class="btn sm ghost" data-act="qf-later">Später erinnern (1 Std.)</button></div>${sleepHtml}${gripHtml}${valuesHtml}${dayHtml}${extraHtml}${autoSaveHtml("qf-save", { note: "Jeder Wert wird beim Verlassen des Feldes gespeichert; Schlaf und Griffkraft, sobald beide Felder ausgefüllt sind." })}`}
+    ${empty ? `<section class="card"><p class="ok-note">Alles erfasst – es fehlt gerade kein Wert.</p></section>` : `<div class="qf-later-row"><button class="btn sm ghost" data-act="qf-later">Später erinnern (1 Std.)</button></div>${sleepHtml}${gripHtml}${valuesHtml}${dayHtml}${extraHtml}${autoSaveHtml("qf-save", { note: "Jeder Wert wird beim Verlassen des Feldes gespeichert; Schlaf und Griffkraft, sobald beide Felder ausgefüllt sind. Bis du die Seite verlässt, lässt sich alles noch ändern." })}${keptOf() ? `<button type="button" class="btn primary block" data-go="home">Fertig</button>` : ""}`}
   </main>`;
 }
 
@@ -429,7 +463,8 @@ function postponeHtml(list) {
   return `<span class="qf-postpone"><input type="date" class="qf-postpone__date" aria-label="Verschieben auf" min="${esc(D.trends.shiftDays(t, 1))}" value="${esc(f.postponeUntil ?? D.trends.shiftDays(t, 7))}" data-qf-postpone data-autosave-skip><button type="button" class="btn sm" data-act="qf-postpone" data-arg="${esc(keys)}">OK</button><button class="linkbtn" data-act="qf-postpone-cancel">Abbrechen</button></span>`;
 }
 
-function postpone(values, until) {
+function postpone(all, until) {
+  const values = all.filter((m) => !isKept(valueKey(m)));
   const t = today();
   const skips = Q().postponeSkips(values, until, t);
   if (!skips) {
@@ -443,7 +478,20 @@ function postpone(values, until) {
   X.rerender();
 }
 
-function skip(values, sleep, grip = false, day = []) {
+/** Seite „Werte nachtragen“ verlassen: Gespeichertes vergessen, angefangene Eingaben bleiben */
+export function leaveQuickFill() {
+  const f = X?.S.qf;
+  if (!f?.kept) return;
+  for (const k of Object.keys(f.kept.map)) for (const key of k === "grip" ? ["grip|left", "grip|right", "grip|time"] : [k, `${k}|bed`, `${k}|wake`]) delete f.inputs[key];
+  f.kept = null;
+  f.errors = {};
+}
+
+function skip(allValues, allSleep, grip = false, allDay = []) {
+  // schon Gespeichertes bleibt, wie es ist
+  const values = allValues.filter((m) => !isKept(valueKey(m)));
+  const sleep = allSleep.filter((m) => !isKept(sleepKey(m)));
+  const day = allDay.filter((k) => !isKept(`day|${k}`));
   const t = today();
   const list = [
     ...readLocal(SKIP_KEY),
@@ -549,14 +597,14 @@ export const extrasActions = {
     const S = X.S;
     const f = (S.qf ??= { inputs: {}, errors: {} });
     const db = buildDb();
-    const { values, sleep, sleepRows, grip, day } = missingAll(db);
+    const { values, sleep, sleepRows, grip, day } = shownAll(db);
     const errors = {};
     const bodyItems = [];
     for (const m of values) {
       const v = Q().parseFillInput(f.inputs[valueKey(m)] ?? "");
       const e = Q().fillInputError(v, m);
       if (e) errors[valueKey(m)] = e === "Bitte eine Zahl eingeben." ? e : `Erlaubt: ${F(m.minValue, m.decimals)}–${F(m.maxValue, m.decimals)} ${m.unit}`;
-      else if (v !== null) bodyItems.push({ m, v });
+      else if (v !== null && !sameKept(valueKey(m), valueStateOf(f, valueKey(m)))) bodyItems.push({ m, v });
     }
     // Weitere Werte aus der Datei (angehakt) als Messung von heute
     for (const x of f.extra ?? []) {
@@ -584,6 +632,13 @@ export const extrasActions = {
           errors[k] = "Bitte Zubettgehen und Aufstehen als Uhrzeit eingeben, z. B. 23:15.";
           continue;
         }
+        if (sameKept(k, `${bed}|${wake}`)) continue;
+        // schon angelegte Nacht ändern statt eine zweite anzulegen
+        const row = sleepRows.find((r) => r.id === keptOf()?.map[k]?.id);
+        if (row) {
+          nights.push({ ...sleepDraftOf(row), bedTime: bed, wakeTime: wake });
+          continue;
+        }
         nights.push({ id: null, date: m.date, bedTime: bed, wakeTime: wake, sleepLatencyMin: "", awakeMin: "", awakenings: "", awakeningsLong: "", quality: "", notes: "", efficiencyPct: "", lightMin: "", deepMin: "", remMin: "", method: "" });
         continue;
       }
@@ -593,7 +648,7 @@ export const extrasActions = {
         errors[k] = e;
         continue;
       }
-      if (v === null) continue;
+      if (v === null || sameKept(k, String(v))) continue;
       const row = sleepRows.find((r) => r.id === m.logId);
       if (!row) continue;
       const draft = patches.get(row.id) ?? sleepDraftOf(row);
@@ -614,7 +669,7 @@ export const extrasActions = {
         // Uhrzeit ist Pflicht (1.126.0, wie PC 1.0.201)
         const time = f.inputs["grip|time"] ?? gripTimeDefault(grip);
         if (D.gripTiming.minutesOf(time) === null) errors.grip = "Bitte die Uhrzeit der Messung angeben.";
-        else gripDraft = { date: grip.date, time, leftKg: left, rightKg: right };
+        else if (!sameKept("grip", gripStateOf(f, grip))) gripDraft = { date: grip.date, time, leftKg: left, rightKg: right };
       }
     }
     // Stuhlgang und Blähungen (1.346.0, wie PC 1.0.408): ein Eintrag im Verdauungstagebuch für heute
@@ -622,7 +677,9 @@ export const extrasActions = {
     const bloating = day.some((d) => d.key === "bloating") ? QD().parseGutChoice(f.inputs["day|bloating"], 3) : null;
     if (Number.isNaN(bristol)) errors["day|gut"] = "Bitte einen Bristol-Typ von 1 bis 7 wählen.";
     if (Number.isNaN(bloating)) errors["day|bloating"] = "Bitte eine Stärke wählen.";
-    const gutInput = Number.isNaN(bristol) || Number.isNaN(bloating) ? null : QD().gutFillInput({ bristol, bloating, date: today(), time: nowClock() });
+    const gutKept = keptOf()?.map.gut;
+    const gutFill = Number.isNaN(bristol) || Number.isNaN(bloating) || sameKept("gut", gutStateOf(f)) ? null : QD().gutFillInput({ bristol, bloating, date: today(), time: gutKept?.time ?? nowClock() });
+    const gutInput = gutFill && { ...gutFill, id: gutKept?.id ?? null };
     f.errors = errors;
     if (Object.keys(errors).length) {
       X.rerender();
@@ -631,6 +688,7 @@ export const extrasActions = {
     const gutCount = gutInput ? (gutInput.bristol !== null && gutInput.bloating !== null ? 2 : 1) : 0;
     const total = bodyItems.length + nights.length + patches.size + (gripDraft ? 1 : 0) + gutCount;
     if (!total) return S.autosaving ? undefined : X.toast("Noch kein Wert eingetragen.", true);
+    const map = {};
     try {
       for (const { m, v } of bodyItems) {
         const method = m.name && f.strapKeys?.includes(valueKey(m)) ? D.chestStrap.STRAP_METHOD : "";
@@ -639,6 +697,7 @@ export const extrasActions = {
       for (const draft of [...nights, ...patches.values()]) {
         const res = L.saveSleep(db, S.logs, draft, { uuid: X.uuid, now: new Date() });
         if (res.errors) throw new Error(Object.values(res.errors)[0]);
+        if (nights.includes(draft)) map[`sleep|night|${draft.date}`] = { state: `${draft.bedTime}|${draft.wakeTime}`, id: res.row.id };
       }
       if (gripDraft) {
         const res = L.saveGrip(db, S.logs, gripDraft, { uuid: X.uuid, now: new Date() });
@@ -646,7 +705,10 @@ export const extrasActions = {
       }
       if (gutInput) {
         S.health ??= HD.emptyHealthLocal();
-        HD.saveGut(S.catalog, S.health, gutInput, { uuid: X.uuid, now: new Date() });
+        const id = HD.saveGut(S.catalog, S.health, gutInput, { uuid: X.uuid, now: new Date() });
+        map.gut = { state: gutStateOf(f), id, time: gutInput.time };
+        if (gutInput.bristol !== null) map["day|gut"] = map.gut;
+        if (gutInput.bloating !== null) map["day|bloating"] = map.gut;
         await X.store.set("health", S.health);
       }
       if (bodyItems.length) await X.store.set("body", S.body.local);
@@ -655,19 +717,23 @@ export const extrasActions = {
       X.rerender();
       return X.toast(e.message, true);
     }
-    if (S.autosaving) {
-      // gespeicherte Werte verschwinden aus der Liste; halb ausgefüllte (Nacht, Griffkraft) bleiben
-      const done = new Set(bodyItems.filter((b) => b.m.metricId && !b.m.name).map((b) => `extra|${b.m.metricId}`));
-      for (const { m } of bodyItems) if (m.name) delete f.inputs[valueKey(m)];
-      for (const m of sleep) if (m.kind !== "night" && patches.has(m.logId)) delete f.inputs[sleepKey(m)];
-      for (const n of nights) {
-        const m = sleep.find((x) => x.kind === "night" && x.date === n.date);
-        if (m) for (const s of ["bed", "wake"]) delete f.inputs[`${sleepKey(m)}|${s}`];
-      }
-      if (gripDraft) for (const k of ["grip|left", "grip|right", "grip|time"]) delete f.inputs[k];
-      if (gutInput) for (const k of ["day|gut", "day|bloating"]) delete f.inputs[k];
-      S.qf = { ...f, errors: {}, extra: (f.extra ?? []).filter((x) => !(x.use && done.has(`extra|${x.metricId}`))) };
-    } else S.qf = { inputs: {}, errors: {} };
+    // Gespeichertes bleibt mit seinem Stand stehen (1.396.0); Werte aus der Datei verlassen die Liste wie bisher
+    for (const { m } of bodyItems) if (m.name) map[valueKey(m)] = { state: valueStateOf(f, valueKey(m)) };
+    for (const m of sleep) {
+      const v = m.kind === "night" ? null : Q().parseFillInput(f.inputs[sleepKey(m)] ?? "");
+      if (v !== null && patches.has(m.logId)) map[sleepKey(m)] = { state: String(v) };
+    }
+    if (gripDraft) {
+      f.inputs["grip|time"] = gripDraft.time; // die Vorgabe „jetzt“ liefe sonst weiter und gälte als Änderung
+      map.grip = { state: gripStateOf(f, grip) };
+    }
+    const done = new Set(bodyItems.filter((b) => b.m.metricId && !b.m.name).map((b) => `extra|${b.m.metricId}`));
+    S.qf = {
+      ...f,
+      errors: {},
+      extra: (f.extra ?? []).filter((x) => !(x.use && done.has(`extra|${x.metricId}`))),
+      kept: { map: { ...f.kept?.map, ...map }, shown: { values, sleep, grip, day } },
+    };
     X.toast(total === 1 ? "1 Wert gespeichert – mit „An den PC senden“ übertragen." : `${total} Werte gespeichert – mit „An den PC senden“ übertragen.`);
     X.rerender();
   },

@@ -224,7 +224,7 @@ export function applyPolarExport(ctx, parts, { uuid, now = new Date() }) {
     for (const [id, e] of Object.entries(ctx.logs?.sleep ?? {})) {
       if (before.has(id)) continue;
       const x = entries.get(e.row.date);
-      if (!x || x.awakenings === null || x.awakenings > 50 || x.awakeningsLong > x.awakenings) continue;
+      if (!x || x.awakenings === null || x.awakenings > D.quickFill.MAX_AWAKENINGS || x.awakeningsLong > x.awakenings) continue;
       e.row.awakenings = x.awakenings;
       e.row.awakenings_long = x.awakeningsLong;
       e.row.awakenings_origin = x.awakeningsOrigin;

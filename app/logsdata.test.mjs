@@ -87,8 +87,8 @@ test("Wachphasen über 90 s wie sleep.rs (Schema 96)", () => {
   const local = L.emptyLogsLocal();
   let r = L.saveSleep(db(cat, local), local, night({ awakeningsLong: "3" }), { uuid, now });
   assert.match(r.errors.awakeningsLong, /nicht mehr Wachphasen über 90 Sekunden/);
-  r = L.saveSleep(db(cat, local), local, night({ awakeningsLong: "51", awakenings: "" }), { uuid, now });
-  assert.match(r.errors.awakeningsLong, /zwischen 0 und 50/);
+  r = L.saveSleep(db(cat, local), local, night({ awakeningsLong: "201", awakenings: "" }), { uuid, now });
+  assert.match(r.errors.awakeningsLong, /zwischen 0 und 200/);
   r = L.saveSleep(db(cat, local), local, night({ awakeningsLong: "1" }), { uuid, now });
   assert.deepEqual([r.row.awakenings, r.row.awakenings_long], [2, 1]);
   assert.equal(O.sleepLog(r.row).awakeningsLong, 1);

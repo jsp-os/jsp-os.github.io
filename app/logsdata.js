@@ -168,13 +168,13 @@ export function saveSleep(db, local, draft, { uuid, now = new Date() }) {
   if (bed && wake && !errors.wakeTime && (latency ?? 0) + (awake ?? 0) >= inBed) {
     errors.awakeMin = "Einschlafdauer und Wachzeit sind zusammen länger als die Zeit im Bett.";
   }
-  const awakenings = int(errors, "awakenings", "Die Anzahl der Wachphasen", draft.awakenings, 0, 50);
+  const awakenings = int(errors, "awakenings", "Die Anzahl der Wachphasen", draft.awakenings, 0, D.quickFill.MAX_AWAKENINGS);
   const old = draft.id ? listOf(db, "sleep").find((s) => s.id === draft.id) : null;
   // Ohne Feld im Entwurf (ältere Aufrufer) bleibt der bisherige Wert
   const awakeningsLong =
     draft.awakeningsLong === undefined
       ? (old?.awakenings_long ?? null)
-      : int(errors, "awakeningsLong", "Die Anzahl der Wachphasen über 90 Sekunden", draft.awakeningsLong, 0, 50);
+      : int(errors, "awakeningsLong", "Die Anzahl der Wachphasen über 90 Sekunden", draft.awakeningsLong, 0, D.quickFill.MAX_AWAKENINGS);
   if (awakenings !== null && awakeningsLong !== null && awakeningsLong > awakenings && !errors.awakeningsLong) {
     errors.awakeningsLong = "Es kann nicht mehr Wachphasen über 90 Sekunden als Wachphasen insgesamt geben.";
   }

@@ -5,7 +5,7 @@
   "key": "ironmaxx",
   "manufacturer": "IronMaxx",
   "title": "IronMaxx – Lebensmittel und Supplements",
-  "version": "2026.12.14.1",
+  "version": "2026.12.27.1",
   "source": "https://www.ironmaxx.de",
   "description": "Produkte von IronMaxx laut ironmaxx.de, je Sorte ein Eintrag. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -2642,7 +2642,10 @@
     "tryptophan": 1.36,
     "tyrosine": 2.291,
     "valine": 4.081
-   }
+   },
+   "barcodes": [
+    "4260648139234"
+   ]
   },
   {
    "id": "019aeb79-52fd-70d3-80e0-65adcefbfb22",
@@ -6973,7 +6976,10 @@
     "tryptophan": 0.63,
     "tyrosine": 2.45,
     "valine": 2.94
-   }
+   },
+   "barcodes": [
+    "4255900402935"
+   ]
   },
   {
    "id": "019a5cf3-60f2-78d2-8bdc-f7c5235d0d35",

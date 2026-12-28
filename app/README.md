@@ -4914,3 +4914,10 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - „An den PC senden“: ohne Zeilen, die der PC laut seiner letzten Datei gleich alt oder neuer hat, gepackt, mit Bestätigung
   `phone: { device, base }`. Erst, wenn der PC Dateien mit Kennung schreibt. „Alles erneut senden“ schickt weiter alles.
 - Lebensmittel aus Herstellerpaketen, die der PC genauso hat, gelten nicht mehr als offen (vorher fast 20.000 je Datei).
+
+## 1.396.0 (28.12.2026, PC 1.0.492): Werte nachtragen, Wachphasen, gym80 Sygnum Classic Line, Torque
+
+- Neun neue Geräte mit festem Muskelfokus, Startpaket mit 5.976 Maschinen; die Bilder kommen als Nachtrag.
+- Neun Einzelgeräte von Torque Fitness (Mag-Force) unter „Functional & Performance“.
+- „Werte nachtragen“: Gespeichertes bleibt stehen und lässt sich ändern, bis die Seite verlassen wird (`S.qf.kept`, `leaveQuickFill`).
+- Bis zu 200 Wachphasen je Nacht (vorher 50), wie PC Schema 130.

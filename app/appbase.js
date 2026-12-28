@@ -5,6 +5,7 @@ import * as PR from "./paritydata.js";
 import * as store from "./store.js";
 import * as N from "./nutrition.js";
 import { bodyLeave } from "./body.js";
+import { leaveQuickFill } from "./extras.js";
 import * as BD from "./bodydata.js";
 import { icon } from "./nav.js";
 import * as P from "./pcdb.js";
@@ -219,6 +220,8 @@ export function go(view, arg = null) {
   if (S.view === "body-entry" && view !== "body-entry") bodyLeave();
   if (view === "food-review" && S.view !== "food-review") S.reviewFrom = S.view === "send" ? "send" : S.view === "pending" ? "pending" : S.view === "food" ? "food" : "home";
   if (view !== S.view && view !== "detail") S.trainNotice = null;
+  // „Werte nachtragen“ verlassen: gespeicherte Werte nicht mehr zeigen (1.396.0)
+  if (S.view === "quickfill" && view !== "quickfill") leaveQuickFill();
   S.view = view;
   S.arg = arg;
   render();

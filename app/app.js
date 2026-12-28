@@ -923,7 +923,17 @@ async function reloadKeys(keys) {
   refreshCatalog();
   rerenderKeepScroll();
 }
-initAutosave({ S, actions, store, toast, reload: reloadKeys });
+initAutosave({
+  S,
+  actions,
+  store,
+  toast,
+  reload: (keys) => {
+    // „Rückgängig“ unter „Werte nachtragen“: die Felder zeigen wieder den Stand davor (1.396.0)
+    if (S.qf?.kept) S.qf = null;
+    return reloadKeys(keys);
+  },
+});
 NB.startNavBack(S);
 // Schmerz in einer Notiz ohne Stufe: Frage nach der Einordnung 1–10 unter dem Feld (1.186.0)
 initPainPrompt();

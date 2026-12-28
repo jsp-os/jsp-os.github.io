@@ -12263,6 +12263,44 @@ var FLAME_NO_PATTERN = [
   // Multifunktionaler Power Rack (9B)
 ];
 
+// src/domain/machinePatternsSygnumClassic.ts
+var SYGNUM_CLASSIC_PATTERNS = {
+  abduction: [
+    "gym80-sygnum-classic-line-abduktionsmaschine"
+    // Sygnum Classic Line | Abduktionsmaschine
+  ],
+  adduction: [
+    "gym80-sygnum-classic-line-adduktionsmaschine"
+    // Sygnum Classic Line | Adduktionsmaschine
+  ],
+  leg_curl_seated: [
+    "gym80-sygnum-classic-line-beinbeuger"
+    // Sygnum Classic Line | Beinbeuger
+  ],
+  leg_extension: [
+    "gym80-sygnum-classic-line-beinstrecker"
+    // Sygnum Classic Line | Beinstrecker
+  ],
+  press_flat: [
+    "gym80-sygnum-classic-line-brustmaschine",
+    // Sygnum Classic Line | Brustmaschine
+    "gym80-sygnum-classic-line-brustpresse"
+    // Sygnum Classic Line | Brustpresse
+  ],
+  fly: [
+    "gym80-sygnum-classic-line-butterfly"
+    // Sygnum Classic Line | Butterfly
+  ],
+  reverse_fly: [
+    "gym80-sygnum-classic-line-rear-delt-fly"
+    // Sygnum Classic Line | Rear Delt Fly
+  ],
+  row: [
+    "gym80-sygnum-classic-line-rudermaschine"
+    // Sygnum Classic Line | Rudermaschine
+  ]
+};
+
 // src/domain/machinePatternsTeca.ts
 var TECA_PATTERNS = {
   abduction: [
@@ -12599,6 +12637,28 @@ var TECA_NO_PATTERN = [
   // Power rack (FP810-P)
   "teca-sb100"
   // TECA Bench (SB100)
+];
+
+// src/domain/machinePatternsTorque.ts
+var TORQUE_NO_PATTERN = [
+  "torque-tank-m1",
+  // TANK M1 Push Sled (XTTM1-RPH-103)
+  "torque-tank-m1s",
+  // TANK M1S Push Sled (XTTM1S-MPH)
+  "torque-tank-m3",
+  // TANK M3 Push Sled (XTTM3-101)
+  "torque-tank-m4",
+  // TANK M4 Push Sled (XTTM4-PH)
+  "torque-tank-mx",
+  // TANK MX Push Sled (XTTMX-RPH)
+  "torque-tank-sx",
+  // TANK SX Push Sled (XTTSX-MPH)
+  "torque-relentless-rope-xr",
+  // Relentless Rope XR (XRR-ROPE-XR-101)
+  "torque-relentless-rope",
+  // Relentless Rope (XERT)
+  "torque-relentless-ripper-pro"
+  // Relentless Ripper Pro (XRR-SKI-101)
 ];
 
 // src/domain/machinePatternsDhz.ts
@@ -17541,7 +17601,8 @@ function withConfirmed(listed) {
       ...DHZ_PATTERNS[p2] ?? [],
       ...TECA_PATTERNS[p2] ?? [],
       ...FLAME_PATTERNS[p2] ?? [],
-      ...PRUEFUNG_PATTERNS[p2] ?? []
+      ...PRUEFUNG_PATTERNS[p2] ?? [],
+      ...SYGNUM_CLASSIC_PATTERNS[p2] ?? []
     ]);
   return out;
 }
@@ -17558,6 +17619,7 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...DAVID_NO_PATTERN,
   ...DHZ_NO_PATTERN,
   ...TECA_NO_PATTERN,
+  ...TORQUE_NO_PATTERN,
   ...FLAME_NO_PATTERN,
   ...PRUEFUNG_NO_PATTERN
 ]);
@@ -55508,6 +55570,7 @@ __export(quickFill_exports, {
   GRIP_MIN_KG: () => GRIP_MIN_KG,
   GRIP_SKIP_ID: () => GRIP_SKIP_ID,
   IMPORTED_METRIC_IDS: () => IMPORTED_METRIC_IDS,
+  MAX_AWAKENINGS: () => MAX_AWAKENINGS,
   QUICK_FILL_KEY: () => QUICK_FILL_KEY,
   QUICK_FILL_SKIP_KEY: () => QUICK_FILL_SKIP_KEY,
   RHYTHM_DAYS: () => RHYTHM_DAYS,
@@ -55519,6 +55582,7 @@ __export(quickFill_exports, {
   effectiveRules: () => effectiveRules,
   fillInputError: () => fillInputError,
   gripInputError: () => gripInputError,
+  keepSaved: () => keepSaved,
   lastCompositionDay: () => lastCompositionDay,
   missingGrip: () => missingGrip,
   missingSleep: () => missingSleep,
@@ -55705,6 +55769,16 @@ function gripInputError(value3) {
     return `Erlaubt: ${GRIP_MIN_KG}\u2013${GRIP_MAX_KG} kg je Hand.`;
   return null;
 }
+var MAX_AWAKENINGS = 200;
+function keepSaved(shown, missing, keyOf, saved) {
+  const open = new Map(missing.map((m2) => [keyOf(m2), m2]));
+  const kept = shown.filter((m2) => open.has(keyOf(m2)) || saved.has(keyOf(m2)));
+  const keys = new Set(kept.map(keyOf));
+  return [
+    ...kept.map((m2) => open.get(keyOf(m2)) ?? m2),
+    ...missing.filter((m2) => !keys.has(keyOf(m2)))
+  ];
+}
 var SLEEP_FILL_FIELDS = [
   { key: "quality", label: "Schlafqualit\xE4t", unit: "1\u201310", min: 1, max: 10 },
   {
@@ -55714,7 +55788,7 @@ var SLEEP_FILL_FIELDS = [
     min: 0,
     max: 300
   },
-  { key: "awakenings", label: "Wachphasen", unit: "Anzahl", min: 0, max: 50 },
+  { key: "awakenings", label: "Wachphasen", unit: "Anzahl", min: 0, max: MAX_AWAKENINGS },
   {
     key: "awakeMin",
     label: "Wachzeit in der Nacht",
@@ -70070,7 +70144,7 @@ function nightHr(heart, start, end) {
     Object.fromEntries([...out.entries()].sort((a2, b) => a2[0] < b[0] ? -1 : 1))
   );
 }
-var MAX_WAKE_COUNT = 50;
+var MAX_WAKE_COUNT = MAX_AWAKENINGS;
 function clock4(ts) {
   if (!ts) return null;
   const i = ts.indexOf("T");
