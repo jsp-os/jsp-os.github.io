@@ -1,7 +1,7 @@
 // Jumyō Stark Prinzip Mobil – Felder eines Cardio-Blocks wie am PC (1.253.0, Wunsch des Nutzers vom 07.12.2026:
 // „Die Eingabemaske ist auf dem Handy stark reduziert. Hier sollen die gleichen Felder einzutragen
 // sein“). Reihenfolge und Beschriftung wie `CardioSets.tsx`: Felder der Cardio-Art (ohne Strecke, die
-// steht neben den Minuten), dann Ø Puls, Max. Puls, kcal brutto, kcal netto und MET-min (1.346.0).
+// steht neben den Minuten), dann Ø Puls, Max. Puls, kcal brutto, kcal netto, Ø MET (1.398.0) und MET-min (1.346.0).
 // Gespeichert werden die Werte in den Spalten von `workout_set` (im Satz unter `extra`), so gehen sie
 // unverändert an den PC und zählen in der Körperkarte.
 
@@ -19,6 +19,9 @@ export const CARDIO_COLUMNS = {
   deviceKcal: "device_kcal",
   deviceKcalNet: "device_kcal_net",
   deviceMetMin: "device_met_min",
+  speedMaxKmh: "speed_max_kmh",
+  // Ø MET (1.398.0): keine Spalte, gerechnet mit der Dauer aus bzw. in MET-min (`syncMet`)
+  avgMet: "avg_met",
 };
 
 /** Ganzzahlige Felder (Tastatur ohne Komma) */
@@ -36,6 +39,7 @@ export function cardioExtraFields(cardio, kind) {
     ["hrMax", "Max. Puls"],
     ["deviceKcal", "kcal brutto"],
     ["deviceKcalNet", "kcal netto"],
+    ["avgMet", "Ø MET"],
     ["deviceMetMin", "MET-min"],
   ];
   return [...own.map((f) => [f, label(f)]), ...fixed]
@@ -75,4 +79,20 @@ export function applyAutoTimes(w, isCardio, { now = new Date(), today, startBefo
     w.startTime = start;
   }
   return changed;
+}
+
+/**
+ * Ø MET und MET-min eines Satzes (1.398.0, wie PC 1.0.498): Der getippte Wert gilt, der andere wird
+ * mit der Dauer gerechnet. Getippter Ø MET steht in `s.avgMet`, gespeichert wird MET-min in `extra`.
+ * `met` = `pcdomain.metMinutes`. Liefert { avg, minutes } (null = leer).
+ */
+export function syncMet(s, met) {
+  const seconds = Number.isFinite(s.durationSeconds) ? s.durationSeconds : null;
+  if (Number.isFinite(s.avgMet)) {
+    const minutes = met?.metMinutesFrom?.(s.avgMet, seconds) ?? null;
+    s.extra = { ...(s.extra ?? {}), device_met_min: minutes };
+    return { avg: s.avgMet, minutes };
+  }
+  const minutes = s.extra?.device_met_min ?? null;
+  return { avg: met?.avgMetFrom?.(minutes, seconds) ?? null, minutes };
 }

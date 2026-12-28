@@ -3589,15 +3589,15 @@ function cardioKindLabel(kind) {
   return CARDIO_KINDS.find((k) => k.value === kind)?.label ?? "Sonstiges";
 }
 var FIELDS = {
-  run: ["distance", "inclinePct", "elevationM"],
-  walk: ["distance", "inclinePct", "elevationM"],
-  cycle: ["distance", "powerW", "powerMaxW", "cadence", "cadenceMax", "level"],
+  run: ["distance", "speedMaxKmh", "inclinePct", "elevationM"],
+  walk: ["distance", "speedMaxKmh", "inclinePct", "elevationM"],
+  cycle: ["distance", "speedMaxKmh", "powerW", "powerMaxW", "cadence", "cadenceMax", "level"],
   row: ["distance", "powerW", "powerMaxW", "cadence", "cadenceMax"],
   ski: ["distance", "powerW", "powerMaxW", "cadence", "cadenceMax"],
   swim: ["distance"],
-  elliptical: ["distance", "powerW", "powerMaxW", "level"],
+  elliptical: ["distance", "speedMaxKmh", "powerW", "powerMaxW", "level"],
   stairs: ["level", "elevationM"],
-  other: ["distance"]
+  other: ["distance", "speedMaxKmh"]
 };
 function cardioFields(kind) {
   return FIELDS[kind];
@@ -3606,6 +3606,8 @@ function cardioFieldLabel(field2, kind) {
   switch (field2) {
     case "distance":
       return "Strecke (km)";
+    case "speedMaxKmh":
+      return "Spitze (km/h)";
     case "inclinePct":
       return "Steigung (%)";
     case "elevationM":
@@ -3624,6 +3626,7 @@ function cardioFieldLabel(field2, kind) {
 }
 var CARDIO_FIELD_INFO = {
   distance: "Zur\xFCckgelegte Strecke in km (z. B. 7,5).",
+  speedMaxKmh: "Spitzengeschwindigkeit: h\xF6chstes Tempo im Block in km/h laut Ger\xE4t oder Uhr. Nur zur Auswertung.",
   inclinePct: "Steigung am Laufband in Prozent. Erh\xF6ht den berechneten Verbrauch.",
   elevationM: "H\xF6henmeter bergauf (drau\xDFen). Ohne Steigungsangabe wird daraus die mittlere Steigung berechnet.",
   powerW: "\xD8 Leistung in Watt laut Ger\xE4t \u2013 die genaueste Grundlage f\xFCr die Kalorien.",
@@ -3635,6 +3638,7 @@ var CARDIO_FIELD_INFO = {
   hrMax: "H\xF6chster Puls im Block.",
   deviceKcal: "kcal brutto: der Gesamtverbrauch im Block laut Ger\xE4t oder Uhr, also inklusive Grundumsatz (was du auch in Ruhe verbraucht h\xE4ttest). Meist der gro\xDFe Wert auf dem Display, z. B. \u201EKalorien\u201C oder \u201EGesamt-kcal\u201C. Nur zum Vergleich \u2013 die App rechnet selbst.",
   deviceKcalNet: "kcal netto: nur der Mehrverbrauch durch die Bewegung, ohne Grundumsatz. Steht oft als \u201Eaktive kcal\u201C, \u201EAktivkalorien\u201C oder \u201ENetto\u201C auf Ger\xE4t bzw. Uhr. Liegt immer unter brutto. Nur zum Vergleich \u2013 die App z\xE4hlt ebenfalls nur den Mehrverbrauch.",
+  avgMet: "Durchschnittliche Intensit\xE4t laut Ger\xE4t in MET (z. B. Matrix \u201EMETs\u201C). Du brauchst nur einen der beiden Werte: Aus \xD8 MET und Dauer rechnet die App MET-min und umgekehrt.",
   deviceMetMin: "MET-Minuten laut Ger\xE4t (z. B. Technogym \u201EMET-min\u201C): Intensit\xE4t in MET \xD7 Minuten. Ohne Leistung, Tempo oder Puls rechnet die App die Kalorien daraus (MET = MET-min \xF7 Minuten), und f\xFCr das Wochenziel \u201EAusdauer\u201C z\xE4hlt der Ger\xE4tewert vor der Sch\xE4tzung (WHO: 600 MET-min je Woche)."
 };
 function formatDuration2(seconds2) {
@@ -3743,6 +3747,39 @@ function sameCardioDevice(a2, b) {
 }
 var CARDIO_RPE_INFO = "RPE = wahrgenommene Anstrengung von 1 (sehr leicht) bis 10 (maximal). Ohne Puls bestimmt sie die Herzfrequenzzone f\xFCr die Muskel-K\xF6rperkarte und die Trainingshinweise: bis 3 = Zone 1, 4\u20135 = Zone 2, 6 = Zone 3, 7\u20138 = Zone 4, 9\u201310 = Zone 5. Ein gemessener \xD8 Puls hat Vorrang. Ohne Puls und ohne RPE z\xE4hlt der Block als Zone 1 (gesch\xE4tzt).";
 
+// src/domain/metMinutes.ts
+var metMinutes_exports = {};
+__export(metMinutes_exports, {
+  MODERATE_MET_VALUE: () => MODERATE_MET_VALUE,
+  avgMetFrom: () => avgMetFrom,
+  metMinutesFrom: () => metMinutesFrom,
+  weekMetMinutes: () => weekMetMinutes
+});
+var MODERATE_MET_VALUE = 4;
+function metMinutesFrom(avgMet, seconds2) {
+  if (!avgMet || !seconds2 || !(avgMet > 0) || !(seconds2 > 0)) return null;
+  return Math.round(avgMet * seconds2 / 60 * 10) / 10;
+}
+function avgMetFrom(metMinutes, seconds2) {
+  if (!metMinutes || !seconds2 || !(metMinutes > 0) || !(seconds2 > 0)) return null;
+  return Math.round(metMinutes / (seconds2 / 60) * 10) / 10;
+}
+function weekMetMinutes(sessions2) {
+  let total = 0;
+  let device = 0;
+  let estimated = false;
+  for (const s of sessions2) {
+    if (s.metMinutes !== null && s.metMinutes !== void 0) {
+      total += s.metMinutes;
+      device += s.metMinutesDevice ?? 0;
+    } else if (s.durationSeconds > 0) {
+      total += s.durationSeconds / 60 * MODERATE_MET_VALUE;
+      estimated = true;
+    }
+  }
+  return { total, device, estimated };
+}
+
 // src/domain/inputLimits.ts
 var SET_LIMITS = {
   rpe: { min: 1, max: 10 },
@@ -3756,7 +3793,9 @@ var SET_LIMITS = {
   hrMax: { min: 1, max: 220, unit: "bpm" },
   deviceKcal: { min: 1, max: 2e4, unit: "kcal" },
   deviceKcalNet: { min: 1, max: 2e4, unit: "kcal" },
-  deviceMetMin: { min: 1, max: 1e4, unit: "MET-min" }
+  deviceMetMin: { min: 1, max: 1e4, unit: "MET-min" },
+  avgMet: { min: 1, max: 30, unit: "MET" },
+  speedMaxKmh: { min: 1, max: 150, unit: "km/h" }
 };
 var EXERTION_LIMIT = { min: 1, max: 10 };
 var num3 = (v) => formatNumber(v, Number.isInteger(v) ? 0 : v * 10 === Math.round(v * 10) ? 1 : 2);
@@ -3789,7 +3828,9 @@ function emptyCardioDraft() {
     deviceKcalNet: "",
     deviceMetMin: "",
     powerMaxW: "",
-    cadenceMax: ""
+    cadenceMax: "",
+    speedMaxKmh: "",
+    avgMet: ""
   };
 }
 function cardioToDraft(s) {
@@ -3805,7 +3846,9 @@ function cardioToDraft(s) {
     deviceKcalNet: numberToInput(s.deviceKcalNet ?? null, 0),
     deviceMetMin: numberToInput(s.deviceMetMin ?? null, 1),
     powerMaxW: numberToInput(s.powerMaxW ?? null, 1),
-    cadenceMax: numberToInput(s.cadenceMax ?? null, 0)
+    cadenceMax: numberToInput(s.cadenceMax ?? null, 0),
+    speedMaxKmh: numberToInput(s.speedMaxKmh ?? null, 1),
+    avgMet: ""
   };
 }
 function emptyCompetitionDraft(sex, division) {
@@ -3889,7 +3932,9 @@ function copySet(previous) {
       deviceKcalNet: "",
       deviceMetMin: "",
       powerMaxW: "",
-      cadenceMax: ""
+      cadenceMax: "",
+      speedMaxKmh: "",
+      avgMet: ""
     }
   };
 }
@@ -4078,8 +4123,13 @@ function parseDurationField(p2, field2, text4) {
   }
   return seconds2;
 }
-function parseCardio(p2, f2, c) {
+function parseCardio(p2, f2, c, durationSeconds = null) {
   const lim = (name, value3) => enforceRange(value3, SET_LIMITS[name], (m2) => p2.error(f2(name), m2));
+  const avgMet = lim("avgMet", p2.decimal(f2("avgMet"), c.avgMet ?? ""));
+  const fromAvg = metMinutesFrom(avgMet, durationSeconds);
+  if (avgMet !== null && fromAvg === null) {
+    p2.error(f2("avgMet"), "F\xFCr \xD8 MET bitte auch die Dauer eintragen.");
+  }
   return {
     hrAvg: lim("hrAvg", p2.integer(f2("hrAvg"), c.hrAvg)),
     hrMax: lim("hrMax", p2.integer(f2("hrMax"), c.hrMax)),
@@ -4090,7 +4140,8 @@ function parseCardio(p2, f2, c) {
     level: lim("level", p2.decimal(f2("level"), c.level)),
     deviceKcal: lim("deviceKcal", p2.integer(f2("deviceKcal"), c.deviceKcal)),
     deviceKcalNet: lim("deviceKcalNet", p2.integer(f2("deviceKcalNet"), c.deviceKcalNet)),
-    deviceMetMin: lim("deviceMetMin", p2.decimal(f2("deviceMetMin"), c.deviceMetMin)),
+    deviceMetMin: avgMet !== null ? fromAvg : lim("deviceMetMin", p2.decimal(f2("deviceMetMin"), c.deviceMetMin)),
+    speedMaxKmh: lim("speedMaxKmh", p2.decimal(f2("speedMaxKmh"), c.speedMaxKmh ?? "")),
     powerMaxW: lim("powerMaxW", p2.decimal(f2("powerMaxW"), c.powerMaxW)),
     cadenceMax: lim("cadenceMax", p2.integer(f2("cadenceMax"), c.cadenceMax))
   };
@@ -4159,7 +4210,7 @@ function draftToInput(d, defaults = noDefaults) {
           isFailure: s.isFailure,
           doneAt: s.isDone ? s.doneAt ?? null : null,
           ...profile,
-          ...parseCardio(p2, f2, s.cardio)
+          ...parseCardio(p2, f2, s.cardio, parseDuration(s.duration))
         };
       })
     }))
@@ -27099,26 +27150,6 @@ __export(dashboard_exports, {
   weekGoalsFromInput: () => weekGoalsFromInput,
   weeklyGoals: () => weeklyGoals
 });
-
-// src/domain/metMinutes.ts
-var MODERATE_MET_VALUE = 4;
-function weekMetMinutes(sessions2) {
-  let total = 0;
-  let device = 0;
-  let estimated = false;
-  for (const s of sessions2) {
-    if (s.metMinutes !== null && s.metMinutes !== void 0) {
-      total += s.metMinutes;
-      device += s.metMinutesDevice ?? 0;
-    } else if (s.durationSeconds > 0) {
-      total += s.durationSeconds / 60 * MODERATE_MET_VALUE;
-      estimated = true;
-    }
-  }
-  return { total, device, estimated };
-}
-
-// src/domain/dashboard.ts
 var BASELINE_DAYS = 28;
 var RECENT_VITAL_DAYS = 3;
 var HEADLINES = {
@@ -52555,7 +52586,8 @@ function checkPlanDay(day2, defaults = () => []) {
         deviceKcalNet: s.deviceKcalNet ?? null,
         deviceMetMin: s.deviceMetMin ?? null,
         powerMaxW: s.powerMaxW ?? null,
-        cadenceMax: s.cadenceMax ?? null
+        cadenceMax: s.cadenceMax ?? null,
+        speedMaxKmh: s.speedMaxKmh ?? null
       }));
       return {
         id: draft?.id ?? null,
@@ -103011,6 +103043,7 @@ export {
   mealTypeLabel,
   mergePdfDocs,
   metActivities_exports as metActivities,
+  metMinutes_exports as metMinutes,
   methodChoices,
   metricInfo as metricHelpText,
   metricSections,

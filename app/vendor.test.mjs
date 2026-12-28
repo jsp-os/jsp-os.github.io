@@ -188,3 +188,36 @@ test("Gesamtpakete mit mehr als 5.000 Einträgen (1.303.2, wie PC 1.0.364)", () 
   // mit den beiden Supplements zu viele
   assert.throws(() => V.parsePackage(pkgFile({ foods: Array.from({ length: V.MAX_ITEMS }, () => food) })), /mehr als/);
 });
+
+test("Eigene Nährstofffelder mit „_“ im Schlüssel werden angelegt und bei neuer Paketversion ergänzt (1.398.0, wie PC 1.0.498)", () => {
+  const id = "0199aaaa-0000-7000-8000-000000000031";
+  const file = (values) =>
+    V.parsePackage(
+      pkgFile({
+        fields: [
+          { key: "custom_vv_testextrakt", group: "plants", label: "Extrakt mit Strich", unit: "mg" },
+          { key: "custom_a-b", group: "plants", label: "Ungültig", unit: "mg" },
+        ],
+        foods: [],
+        supplements: [{ id, name: "Kapsel X", manufacturer: "Test", unit: "Kapsel(n)", servingAmount: 1, notes: null, values }],
+      }),
+    );
+  const plan = V.planInstall(file({ custom_vv_testextrakt: 80, "custom_a-b": 1 }), { foods: new Map(), supplements: new Map(), fields: [], installed: null, uuid, now: new Date(T) });
+  assert.deepEqual(plan.fieldsAdded, ["Extrakt mit Strich"]);
+  assert.equal(plan.fieldsSkipped.length, 1);
+  assert.deepEqual(plan.newSupps[0].values, { custom_vv_testextrakt: 80 });
+
+  // Schon installiert, damals ohne den Wert: die neue Version ergänzt ihn
+  const old = { id, name: "Kapsel X", manufacturer: "Test", unit: "Kapsel(n)", serving_amount: 1, daily_dose: 0, archived: 0, notes: null, created_at: T, updated_at: T };
+  const next = V.planInstall(file({ custom_vv_testextrakt: 80 }), {
+    foods: new Map(),
+    supplements: new Map([[id, old]]),
+    supValues: new Map([[id, []]]),
+    fields: [],
+    installed: { version: "1" },
+    complete: true,
+    uuid,
+    now: new Date(T),
+  });
+  assert.equal(next.supplements.completed, 1);
+});

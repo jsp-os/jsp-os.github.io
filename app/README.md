@@ -4947,3 +4947,7 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 ## 1.397.1 (28.12.2026, PC 1.0.497): Cardiogeräte des gewählten Gyms
 
 - Die Geräteauswahl einer Cardio-Übung zeigt zuerst die im Gym der Einheit hinterlegten Cardiogeräte.
+
+## 1.398.0 (28.12.2026, PC 1.0.498): Ø MET und Spitzengeschwindigkeit
+
+- Cardio-Block: „Ø MET“ und „MET-min“ rechnen sich gegenseitig über die Dauer (`syncMet` in `cardiofields.js`); neues Feld „Spitze (km/h)“ (Schema 131).

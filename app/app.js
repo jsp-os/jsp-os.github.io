@@ -111,7 +111,7 @@ import { viewPending, viewSend, viewTransfer } from "./transferview.js";
 import { actions, confirmTwice } from "./appactions.js";
 import "./mapzoom.js";
 import { initChartFull } from "./chartfull.js";
-import { applyAutoTimes } from "./cardiofields.js";
+import { applyAutoTimes, syncMet } from "./cardiofields.js";
 import { setBodyMapMode } from "./cardiomap.js";
 import { polarRelayBoot } from "./polarrelay.js";
 
@@ -338,6 +338,15 @@ restEl.addEventListener("click", (ev) => {
   if (el) actions[el.dataset.act]?.(el);
 });
 
+/** Ø MET und MET-min eines Cardio-Satzes abgleichen und im jeweils anderen Feld zeigen (1.398.0) */
+function showMet(el, s) {
+  const met = syncMet(s, D.metMinutes);
+  for (const [col, value] of [["avg_met", met.avg], ["device_met_min", met.minutes]]) {
+    const field = document.getElementById(`c-${el.dataset.we}-${el.dataset.set}-${col}`);
+    if (field && field !== el) field.value = value === null ? "" : C.fmtNum(value, 1);
+  }
+}
+
 app.addEventListener("input", (ev) => {
   if (backfillInput(ev.target)) return;
   const el = ev.target;
@@ -406,7 +415,17 @@ app.addEventListener("input", (ev) => {
     }
     if (f.startsWith("c:")) {
       // Cardio-Felder wie am PC (1.253.0): Spalte von workout_set im Satz unter `extra`
-      s.extra = { ...(s.extra ?? {}), [f.slice(2)]: v === null || Number.isNaN(v) ? null : v };
+      const col = f.slice(2);
+      const value = v === null || Number.isNaN(v) ? null : v;
+      // Ø MET oder MET-min (1.398.0): der getippte Wert gilt, der andere wird gerechnet
+      if (col === "avg_met") {
+        s.avgMet = value;
+        if (value === null) s.extra = { ...(s.extra ?? {}), device_met_min: null };
+      } else {
+        s.extra = { ...(s.extra ?? {}), [col]: value };
+        if (col === "device_met_min") s.avgMet = null;
+      }
+      if (col === "avg_met" || col === "device_met_min") showMet(el, s);
       saveSoon();
       return;
     }
@@ -431,6 +450,7 @@ app.addEventListener("input", (ev) => {
     else if (f === "rpe") s.rpe = v;
     else if (f === "durationMin") {
       s.durationSeconds = v === null ? null : Number.isNaN(v) ? NaN : Math.round(v * 60);
+      showMet(el, s);
       // Nachtragen/Bearbeiten einer Cardio-Einheit: Dauer und Beginn mitrechnen (1.254.0, wie PC 1.0.315)
       const exs = C.allExercises(S.catalog, S.localExercises);
       applyAutoTimes(S.active, (id) => exs.find((e) => e.id === id)?.category === "cardio", { today: todayIso(), startBefore: D.workoutAutoTime?.startBefore });

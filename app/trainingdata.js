@@ -325,6 +325,7 @@ const CARDIO = [
   ["cadenceMax", "cadence_max"],
   ["deviceKcalNet", "device_kcal_net"],
   ["deviceMetMin", "device_met_min"],
+  ["speedMaxKmh", "speed_max_kmh"],
 ];
 const rpOf = (r) => Object.fromEntries(RP.map(([k, c]) => [k, r[c] ?? null]));
 const cardioOf = (r) => Object.fromEntries(CARDIO.map(([k, c]) => [k, r[c] ?? null]));

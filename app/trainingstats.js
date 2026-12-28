@@ -695,7 +695,7 @@ export function cardioSessionsFull(db) {
       // Zonen der Disziplin (1.254.0, wie PC 1.0.316): Rad und Schwimmen tiefer als Laufen
       const own = D.heartDiscipline ? D.heartDiscipline.zonesForKind(ex.cardioKind, runZones, discipline) : runZones;
       const zones = own.every((z) => z) ? own : null;
-      const s = { workoutId: w.id, date: w.date, title: w.title, exerciseId: ex.exerciseId, exerciseName: ex.exerciseName, kind: ex.cardioKind, blocks: ex.sets.length, durationSeconds: 0, distanceM: 0, hrAvg: null, hrMax: null, powerAvg: null, powerMax: null, kcal: null, methods: [], deviceKcal: null, deviceKcalNet: null, metMinutes: null, metMinutesDevice: 0, zoneSeconds: [0, 0, 0, 0, 0], belowZoneSeconds: 0, withoutZoneSeconds: 0 };
+      const s = { workoutId: w.id, date: w.date, title: w.title, exerciseId: ex.exerciseId, exerciseName: ex.exerciseName, kind: ex.cardioKind, blocks: ex.sets.length, durationSeconds: 0, distanceM: 0, hrAvg: null, hrMax: null, powerAvg: null, powerMax: null, speedMax: null, kcal: null, methods: [], deviceKcal: null, deviceKcalNet: null, metMinutes: null, metMinutesDevice: 0, zoneSeconds: [0, 0, 0, 0, 0], belowZoneSeconds: 0, withoutZoneSeconds: 0 };
       let hrSum = 0;
       let hrTime = 0;
       let pSum = 0;
@@ -718,6 +718,7 @@ export function cardioSessionsFull(db) {
         }
         const pmax = set.power_max_w ?? set.power_w ?? null;
         if (pmax !== null) s.powerMax = s.powerMax === null ? pmax : Math.max(s.powerMax, pmax);
+        if (set.speed_max_kmh > 0) s.speedMax = Math.max(s.speedMax ?? 0, set.speed_max_kmh);
         if (set.device_kcal !== null && set.device_kcal !== undefined) s.deviceKcal = (s.deviceKcal ?? 0) + set.device_kcal;
         if (set.device_kcal_net !== null && set.device_kcal_net !== undefined) s.deviceKcalNet = (s.deviceKcalNet ?? 0) + set.device_kcal_net;
         if (set.hr_avg !== null && set.hr_avg !== undefined && zones) {
@@ -858,8 +859,8 @@ export function viewCardioTab() {
               .reverse()
               .map(
                 (s) => `<li class="train-row"><span class="train-row__date">${fmtDate(s.date)}</span><span class="train-row__main"><strong>${esc(s.exerciseName)}</strong> <span class="muted small">${esc(label(s.kind))}</span>
-                  <span class="small">${esc(joined([D.cardio.formatDuration(s.durationSeconds), s.distanceM > 0 ? `${F(s.distanceM / 1000, 2)} km` : "", D.cardio.cardioPace(s.kind, s.durationSeconds, s.distanceM)]) || "ohne Dauer und Strecke")}</span>
-                  <span class="muted small">${esc(joined([s.hrAvg !== null ? `Ø Puls ${F(s.hrAvg)}` : "", s.powerAvg !== null ? `Ø Watt ${F(s.powerAvg)}` : "", s.kcal !== null ? `${F(s.kcal)} kcal` : "ohne kcal"]))}${s.deviceKcal !== null || s.deviceKcalNet !== null ? ` (Gerät ${[s.deviceKcal !== null ? `${F(s.deviceKcal)} brutto` : "", s.deviceKcalNet !== null ? `${F(s.deviceKcalNet)} netto` : ""].filter(Boolean).join(" / ")})` : ""}${s.metMinutes !== null && s.metMinutes !== undefined ? ` · ${F(s.metMinutes)} MET-min${s.metMinutesDevice > 0 ? " (Gerät)" : ""}` : ""}</span>${s.methods.length ? `
+                  <span class="small">${esc(joined([D.cardio.formatDuration(s.durationSeconds), s.distanceM > 0 ? `${F(s.distanceM / 1000, 2)} km` : "", D.cardio.cardioPace(s.kind, s.durationSeconds, s.distanceM), s.speedMax ? `Spitze ${F(s.speedMax, 1)} km/h` : ""]) || "ohne Dauer und Strecke")}</span>
+                  <span class="muted small">${esc(joined([s.hrAvg !== null ? `Ø Puls ${F(s.hrAvg)}` : "", s.powerAvg !== null ? `Ø Watt ${F(s.powerAvg)}` : "", s.kcal !== null ? `${F(s.kcal)} kcal` : "ohne kcal"]))}${s.deviceKcal !== null || s.deviceKcalNet !== null ? ` (Gerät ${[s.deviceKcal !== null ? `${F(s.deviceKcal)} brutto` : "", s.deviceKcalNet !== null ? `${F(s.deviceKcalNet)} netto` : ""].filter(Boolean).join(" / ")})` : ""}${s.metMinutes !== null && s.metMinutes !== undefined ? ` · ${F(s.metMinutes)} MET-min${s.metMinutesDevice > 0 ? ` (Gerät)${avgMetText(s)}` : ""}` : ""}</span>${s.methods.length ? `
                   <span class="muted small">${esc(s.methods.map(D.cardio.cardioMethodLabel).join(", "))}</span>` : ""}</span><span class="train-row__acts"><button class="linkbtn" data-act="edit-workout" data-arg="${esc(s.workoutId)}" aria-label="${esc(s.exerciseName)} vom ${fmtDate(s.date)} bearbeiten">Bearbeiten</button></span></li>`,
               )
               .join("")}</ul>`
@@ -972,3 +973,9 @@ export function statsChange(el) {
 }
 
 void TR;
+
+/** „ · Ø 7,3 MET“ einer Cardio-Einheit mit Gerätewert (1.398.0) */
+function avgMetText(s) {
+  const met = D.metMinutes?.avgMetFrom?.(s.metMinutes, s.durationSeconds) ?? null;
+  return met === null ? "" : ` · Ø ${String(met).replace(".", ",")} MET`;
+}

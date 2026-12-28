@@ -197,7 +197,8 @@ export function nutrientMap(stored) {
   return m;
 }
 
-const isCustomKey = (k) => typeof k === "string" && k.length <= 60 && k.startsWith(CUSTOM_PREFIX) && /^[a-z0-9]+$/i.test(k.slice(CUSTOM_PREFIX.length));
+// Seit 1.398.0 auch „_“ (wie PC 1.0.498), höchstens 40 Zeichen wie die Tabelle; vorher fielen solche Felder und ihre Werte weg
+const isCustomKey = (k) => typeof k === "string" && k.length <= 40 && k.startsWith(CUSTOM_PREFIX) && /^[a-z0-9_]+$/i.test(k.slice(CUSTOM_PREFIX.length));
 
 /**
  * Installation berechnen (ändert nichts). `ctx` = { foods: Map id → Zeile (alle bekannten),

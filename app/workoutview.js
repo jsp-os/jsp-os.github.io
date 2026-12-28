@@ -27,7 +27,7 @@ import { esc, exById, fmtDate, fmtSec, go, header, machineById, S, saveNow, save
 import { wakeLock } from "./resttimer.js";
 import { rpeInfoHtml, rpeZoneText } from "./rpeinfo.js";
 import { effectiveKind } from "./pcdb.js";
-import { cardioExtraFields } from "./cardiofields.js";
+import { cardioExtraFields, syncMet } from "./cardiofields.js";
 import { viewHome } from "./homeview.js";
 import { planDayNameOf } from "./training.js";
 import { watchLinkedListHtml, watchLinkedTo, watchLinkHtml } from "./watchlink.js";
@@ -574,9 +574,10 @@ function cardioMoreHtml(we, s, kind) {
   const fields = cardioExtraFields(PDOM.cardio, kind);
   if (!fields.length) return "";
   const id = `${we.id}-${s.id}`;
+  const met = syncMet(s, PDOM.metMinutes);
   return `<div class="rp-grid cardio-more">${fields
     .map((f) => {
-      const v = s.extra?.[f.col];
+      const v = f.col === "avg_met" ? met.avg : f.col === "device_met_min" ? met.minutes : s.extra?.[f.col];
       const zone = f.col === "hr_avg" ? pulseZoneText(kind, v) : "";
       return `<label class="rp"><span title="${esc(f.info)}">${esc(f.label)}${zone ? ` · <b>${esc(zone)}</b>` : ""}</span><input id="c-${id}-${f.col}" type="text" inputmode="${f.mode}" value="${v === null || v === undefined || Number.isNaN(v) ? "" : C.fmtNum(v, 1)}" data-we="${we.id}" data-set="${s.id}" data-f="c:${f.col}" aria-label="${esc(f.label)}"></label>`;
     })

@@ -1,18 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as D from "./pcdomain.js";
-import { cardioExtraFields } from "./cardiofields.js";
+import { cardioExtraFields, syncMet } from "./cardiofields.js";
 
 test("Cardio-Block am Handy mit den Feldern des PCs (1.253.0)", () => {
   const bike = cardioExtraFields(D.cardio, "cycle");
   const pc = D.cardio.cardioFields("cycle").filter((f) => f !== "distance");
   assert.deepEqual(bike.slice(0, pc.length).map((f) => f.key), pc);
-  assert.deepEqual(bike.slice(pc.length).map((f) => f.label), ["Ø Puls", "Max. Puls", "kcal brutto", "kcal netto", "MET-min"]);
+  assert.deepEqual(bike.slice(pc.length).map((f) => f.label), ["Ø Puls", "Max. Puls", "kcal brutto", "kcal netto", "Ø MET", "MET-min"]);
   assert.ok(bike.find((f) => f.key === "powerW")?.col === "power_w");
   assert.ok(bike.every((f) => f.label && f.col));
   // jede Cardio-Art hat mindestens Puls und kcal
   assert.equal(cardioExtraFields(D.cardio, "other").length >= 4, true);
-  assert.equal(cardioExtraFields(null, "run").length, 5);
+  assert.equal(cardioExtraFields(null, "run").length, 6);
 });
 
 test("Zonen je Disziplin am Handy wie am PC (1.254.0)", () => {
@@ -41,4 +41,19 @@ test("Dauer und Beginn beim Nachtragen einer Cardio-Einheit (1.254.0)", async ()
   const mixed = { backfill: true, date: "2026-12-07", durationMin: null, exercises: [{ exerciseId: "rad", sets: [{ durationSeconds: 600 }] }, { exerciseId: "bank", sets: [{}] }] };
   assert.equal(applyAutoTimes(mixed, cardio, opts), false);
   assert.equal(applyAutoTimes({ ...w, backfill: false, editOf: undefined, autoDur: undefined }, cardio, opts), false);
+});
+
+test("Ø MET und MET-min rechnen sich gegenseitig über die Dauer (1.398.0)", () => {
+  const met = D.metMinutes;
+  const s = { durationSeconds: 1800, avgMet: 7.3, extra: { hr_avg: 121 } };
+  assert.deepEqual(syncMet(s, met), { avg: 7.3, minutes: 219 });
+  assert.deepEqual(s.extra, { hr_avg: 121, device_met_min: 219 });
+  // andere Dauer: getippter Ø MET bleibt
+  s.durationSeconds = 3600;
+  assert.equal(syncMet(s, met).minutes, 438);
+  // MET-min getippt: Ø MET wird gerechnet, nichts Zusätzliches gespeichert
+  const g = { durationSeconds: 1800, avgMet: null, extra: { device_met_min: 198 } };
+  assert.deepEqual(syncMet(g, met), { avg: 6.6, minutes: 198 });
+  assert.deepEqual(g.extra, { device_met_min: 198 });
+  assert.deepEqual(syncMet({ durationSeconds: null, avgMet: 7, extra: {} }, met), { avg: 7, minutes: null });
 });
