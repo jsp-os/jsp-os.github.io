@@ -4938,3 +4938,8 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - „beeinträchtigt“ steht fest getrennt im Ring und ragt nicht mehr in die Bögen.
 - Life Fitness Signature Series 5 Stack Tower MJ5, Startpaket mit 6.066 Maschinen; das Bild kommt als Nachtrag.
 - Meine Gyms: Sortierung der Maschinenliste als PDF wählbar (Muskelgruppe, A–Z, Hersteller, Gym-Nr., Bauart, Bewegungsmuster).
+
+## 1.397.0 (28.12.2026, PC 1.0.496): Laborbefund (PDF) einlesen
+
+- Health → Blutabnahmen → „Befund einlesen (PDF)“: Werte aus dem Befund mit Vorschau in die angelegte Blutabnahme eintragen (`viewLabReport` in `health.js`, Logik `D.labReportPdf`).
+- Der PDF-Leser öffnet jetzt auch komprimierte PDFs im Browser.

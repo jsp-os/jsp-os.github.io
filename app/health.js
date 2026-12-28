@@ -305,6 +305,8 @@ function drawsTab({ draws, byId }) {
   return `${isPrime() ? primeHealthHtml({ draws, byId }) : ""}<section class="card">
       <div class="wo-head"><h3>Blutabnahmen</h3></div>
       <button class="btn primary block lab-new" data-act="lab-new">+ Neue Blutabnahme</button>
+      ${reportPick("Befund einlesen (PDF)", "", "block lab-report-open")}
+      ${X.S.labReport?.error ? `<p class="field-error" role="alert">${esc(X.S.labReport.error)}</p>` : ""}
       ${(() => {
         // Werte nach 14 Tagen noch nicht da (1.377.0, wie PC 1.0.461)
         const pend = L().pendingLabDraws(draws, today());
@@ -313,6 +315,97 @@ function drawsTab({ draws, byId }) {
       ${list}
     </section>
     ${selected ? drawDetails(selected, byId) : ""}`;
+}
+
+// ------------------------------------------------------------------ Laborbefund (PDF) einlesen (1.397.0)
+
+/** Dateiwahl; `drawId`: Blutabnahme, aus der sie geöffnet wurde (Ziel, wenn das Datum nicht passt) */
+const reportPick = (label, drawId = "", cls = "") =>
+  `<label class="btn ${cls}">${esc(label)}<input type="file" data-health="report-file" data-arg="${esc(drawId)}" accept=".pdf,application/pdf" hidden></label>`;
+
+async function readReportFile(file, drawId) {
+  const S = X.S;
+  S.labReport = null;
+  try {
+    const { analytes, draws } = data();
+    const text = await D.pdfToText(new Uint8Array(await file.arrayBuffer()), D.browserInflateRaw);
+    const report = D.labReportPdf.readLabReport(text, analytes);
+    if (!report.rows.length) {
+      throw new Error("In dieser PDF-Datei wurden keine Laborwerte erkannt. Eingescannte Befunde (Bilder) lassen sich nicht lesen – dann die Werte bitte von Hand eintragen.");
+    }
+    const target = D.labReportPdf.matchReportDraw(report, draws)?.id ?? (drawId || (draws.length ? "" : "new"));
+    S.labReport = { name: file.name, report, target, replace: false, error: null };
+    X.go("lab-report");
+  } catch (e) {
+    S.labReport = { error: e.message };
+    X.rerender();
+  }
+}
+
+/** Ziel-Formular und Ergebnis zum gewählten Ziel */
+function reportPlan() {
+  const st = X.S.labReport;
+  const { analytes, draws } = data();
+  const draw = draws.find((x) => x.id === st.target) ?? null;
+  const draft = draw ? L().drawToDraft(draw, analytes) : st.target === "new" ? L().emptyDrawDraft(st.report.date ?? today()) : null;
+  return { analytes, draws, draw, draft, result: draft ? D.labReportPdf.applyLabReport(draft, st.report, { replace: st.replace }) : null };
+}
+
+export function viewLabReport() {
+  const st = X.S.labReport;
+  if (!st?.report) return viewHealth();
+  const R = D.labReportPdf;
+  const { analytes, draws, draw, draft, result } = reportPlan();
+  const rep = st.report;
+  const names = new Map(analytes.map((a) => [a.id, a.name]));
+  const absent = R.absentInReport(draft, rep).map((id) => names.get(id) ?? "");
+  let different = false;
+  const rows = rep.rows
+    .map((r) => {
+      const { state, current } = R.reportRowState(draft, r);
+      if (state === "different") different = true;
+      const what =
+        state === "missing" ? `${r.missing} – bleibt leer`
+        : state === "same" ? "schon eingetragen"
+        : state === "different" ? (st.replace ? `ersetzt ${current}` : `bleibt bei ${current}`)
+        : "wird eingetragen";
+      const range = L().formatRange({ low: r.refLow, high: r.refHigh });
+      const sub = [
+        r.name.toLowerCase() !== r.analyte.name.toLowerCase() ? `im Befund „${r.name}“` : "",
+        r.original ? `laut Befund ${r.original}` : "",
+        range ? `Referenz ${range}` : "",
+        r.value !== null && r.analyte.unit && r.unit !== r.analyte.unit ? `sonst ${r.analyte.unit} – nicht umgerechnet` : "",
+      ].filter(Boolean).join(" · ");
+      return `<li><span><strong>${esc(r.analyte.name)}</strong>${sub ? `<br><span class="muted small">${esc(sub)}</span>` : ""}${r.note ? `<br><span class="muted small">${esc(r.note)}</span>` : ""}<br><span class="small lab-report__what">${esc(what)}</span></span>
+        <span class="tnum">${r.value === null ? "–" : `${esc(L().formatLabValue(r.value, r.comparator))} ${esc(r.unit)}`}</span></li>`;
+    })
+    .join("");
+  const n = result?.written ?? 0;
+  const option = (v, label) => `<option value="${esc(v)}" ${st.target === v ? "selected" : ""}>${esc(label)}</option>`;
+  return `${X.header("Befund einlesen", { back: "health" })}<main class="wrap">
+    <section class="card lab-report">
+      <h3>Werte im Befund</h3>
+      <p class="muted small lab-report__file">${esc(st.name)}</p>
+      <p class="muted small">${esc([
+        rep.date ? `Abnahme laut Befund: ${D.formatDate(rep.date)}${rep.time ? `, ${rep.time}` : ""}` : "Im Befund wurde kein Abnahmedatum erkannt.",
+        rep.resultDate ? `Befund vom ${D.formatDate(rep.resultDate)}` : "",
+        rep.capillary ? "Kapillarblut" : "",
+      ].filter(Boolean).join(" · "))}</p>
+      <div class="field"><label for="lab-report-draw">Eintragen bei</label><select id="lab-report-draw" data-health="report-draw">
+        ${option("", "Blutabnahme wählen …")}
+        ${draws.map((x) => option(x.id, [`Blutabnahme ${D.formatDate(x.date)}`, x.time, x.lab].filter(Boolean).join(" · "))).join("")}
+        ${option("new", `Neue Blutabnahme${rep.date ? ` am ${D.formatDate(rep.date)}` : ""}`)}
+      </select></div>
+      ${draw && rep.date && draw.date !== rep.date ? `<p class="field-error" role="alert">Das Abnahmedatum im Befund (${esc(D.formatDate(rep.date))}) passt nicht zu dieser Blutabnahme (${esc(D.formatDate(draw.date))}).</p>` : ""}
+      <ul class="lab-results">${rows}</ul>
+      ${absent.length ? `<p class="muted small">Erwartet, aber nicht im Befund: ${esc(absent.join(", "))}.</p>` : ""}
+      ${rep.unknown.length ? `<p class="muted small">Nicht zugeordnet (bitte von Hand eintragen): ${esc(rep.unknown.join(" · "))}</p>` : ""}
+      ${different ? `<label class="lab-ratio-auto"><input type="checkbox" data-health="report-replace" ${st.replace ? "checked" : ""}> Vorhandene andere Werte durch den Befund ersetzen</label>` : ""}
+      ${st.error ? `<p class="field-error" role="alert">${esc(st.error)}</p>` : ""}
+      <button class="btn primary block" data-act="lab-report-apply" ${n ? "" : "disabled"}>${!result ? "Blutabnahme wählen" : n ? `${n} ${n === 1 ? "Wert" : "Werte"} eintragen` : "Nichts Neues einzutragen"}</button>
+      <p class="muted small card__note">Geprüft mit dem Befund der Doctrinus-Testsets; bei anderen Laboren die Vorschau genau vergleichen. Positiv/negativ-Befunde werden nicht gelesen. Die Datei bleibt auf diesem Gerät und wird nicht gespeichert.</p>
+    </section>
+  </main>`;
 }
 
 function drawDetails(draw, byId) {
@@ -343,8 +436,14 @@ function drawDetails(draw, byId) {
         .join("")}</ul>`,
       )
       .join("")}
+    ${(() => {
+      // erwartete Parameter ohne Wert, z. B. „nicht messbar“ im Befund (1.397.0)
+      const open = (draw.expected ?? []).filter((id) => !draw.results.some((r) => r.analyteId === id)).map((id) => byId.get(id)?.name).filter(Boolean);
+      return draw.results.length && open.length ? `<p class="muted small">Noch ohne Wert: ${esc(open.join(", "))}</p>` : "";
+    })()}
     <div class="row-actions lab-draw__actions">
       <button class="btn" data-act="lab-edit" data-arg="${esc(draw.id)}">Bearbeiten</button>
+      ${reportPick("Befund (PDF)", draw.id)}
       <button class="btn danger" data-act="lab-delete" data-arg="${esc(draw.id)}">Löschen</button>
     </div>
     <p class="muted small card-info">↑/↓ = über bzw. unter dem Referenzbereich laut Befund (sonst dem eigenen Bereich des Parameters bzw. dem Vorgabebereich nach ${esc(D.REFERENCE_SOURCE)}). Keine Bewertung – die Einordnung bleibt ärztliche Aufgabe. Tippen auf einen Wert zeigt den Verlauf.</p>
@@ -908,7 +1007,7 @@ async function readImportFile(f) {
     } else if (name.endsWith(".xls")) {
       throw new Error("Das alte Excel-Format (.xls) wird nicht unterstützt. Bitte als .xlsx oder .csv speichern.");
     } else {
-      throw new Error("Bitte eine CSV-Datei oder eine Excel-Datei (.xlsx) wählen.");
+      throw new Error(name.endsWith(".pdf") ? "PDF-Befunde liest du unter „Blutabnahmen“ mit „Befund einlesen (PDF)“ ein." : "Bitte eine CSV-Datei oder eine Excel-Datei (.xlsx) wählen.");
     }
     st.file = { name: f.name, rows };
   } catch (e) {
@@ -1173,7 +1272,29 @@ export const healthActions = {
     X.S.anCollapsed = groups.every((c) => (X.S.anCollapsed ?? groups).includes(c)) ? [] : groups;
     X.rerender();
   },
+  "lab-report-apply": async () => {
+    const S = X.S;
+    const st = S.labReport;
+    const { result } = reportPlan();
+    if (!result?.written) return;
+    st.error = null;
+    try {
+      const { input, errors } = L().draftToInput(result.draft);
+      if (!input) throw new Error(Object.values(errors)[0] ?? "Die Werte lassen sich nicht übernehmen.");
+      const id = H.saveDraw(S.catalog, S.health, input, opts());
+      await persist();
+      S.labReport = null;
+      S.healthDraw = id;
+      S.healthTab = "draws";
+      X.toast(`${result.written} ${result.written === 1 ? "Wert" : "Werte"} aus dem Befund eingetragen.`);
+      X.go("health");
+    } catch (e) {
+      st.error = e.message;
+      X.rerender();
+    }
+  },
   "lab-select": (el) => {
+    X.S.labReport = null;
     X.S.healthDraw = el.dataset.arg;
     X.rerender();
   },
@@ -1186,6 +1307,7 @@ export const healthActions = {
     window.scrollTo(0, 0);
   },
   "lab-new": () => {
+    X.S.labReport = null;
     const d = L().emptyDrawDraft(today());
     d.results = [L().emptyResultDraft()];
     X.S.labEdit = { draft: d, errors: {}, message: "" };
@@ -1390,6 +1512,22 @@ export function healthChange(el) {
     const file = el.files?.[0];
     el.value = "";
     if (file) readImportFile(file);
+    return true;
+  }
+  if (el.dataset?.health === "report-file") {
+    const file = el.files?.[0];
+    el.value = "";
+    if (file) void readReportFile(file, el.dataset.arg);
+    return true;
+  }
+  if (el.dataset?.health === "report-draw" && S.labReport) {
+    S.labReport.target = el.value;
+    X.rerender();
+    return true;
+  }
+  if (el.dataset?.health === "report-replace" && S.labReport) {
+    S.labReport.replace = el.checked;
+    X.rerender();
     return true;
   }
   if (el.dataset?.health === "import-date") {

@@ -37170,6 +37170,7 @@ var doctorReportFileName = (r2) => `Arztbericht ${r2.from} bis ${r2.to}`;
 // src/domain/labImport.ts
 var labImport_exports = {};
 __export(labImport_exports, {
+  analyteNames: () => analyteNames,
   matchAnalyte: () => matchAnalyte,
   normalizeName: () => normalizeName2,
   parseDateCell: () => parseDateCell,
@@ -37452,7 +37453,8 @@ var ALIASES = {
     "holo tc",
     "aktives b12",
     "aktives vitamin b12",
-    "active b12"
+    "active b12",
+    "holo-transcobalamin"
   ],
   "egfr (cystatin c)": ["gfr (cystatin c)", "gfr aus cystatin c", "egfr cystatin c", "egfr cys"],
   "testosteron/estradiol-ratio": [
@@ -37486,6 +37488,7 @@ var ALIASES = {
   "psa (gesamt)": ["psa", "gesamt-psa", "psa gesamt"]
 };
 var normalizeName2 = (s) => clean(s).toLowerCase().replace(/\s*,\s*/g, ", ").replace(/\s+/g, " ");
+var analyteNames = (analyte) => ALIASES[normalizeName2(analyte.name)] ?? [];
 function matchAnalyte(name, analytes) {
   const n3 = normalizeName2(name);
   const byName3 = analytes.find((a2) => normalizeName2(a2.name) === n3);
@@ -37522,6 +37525,264 @@ function toImportRows(rows3) {
     refLow: r2.refLow,
     refHigh: r2.refHigh
   }));
+}
+
+// src/domain/labReportPdf.ts
+var labReportPdf_exports = {};
+__export(labReportPdf_exports, {
+  CAPILLARY_NOTE: () => CAPILLARY_NOTE,
+  absentInReport: () => absentInReport,
+  applyLabReport: () => applyLabReport,
+  matchReportDraw: () => matchReportDraw,
+  readLabReport: () => readLabReport,
+  reportRowState: () => reportRowState,
+  tidyReportText: () => tidyReportText,
+  unitFactor: () => unitFactor
+});
+function tidyReportText(text4) {
+  return text4.replace(/\s+/g, " ").replace(/μ/g, "\xB5").replace(/(\p{L})\s?\/\s(?=\p{L})/gu, "$1/").replace(/(\p{L})- (?=\p{Lu})/gu, "$1-").replace(/(\p{L})- (?=\p{Ll})(?!und\b|oder\b|bzw)/gu, "$1-").trim();
+}
+var NUM2 = String.raw`\d+(?:[.,]\d+)?`;
+var VOL = String.raw`(?:[dcmµnpf]?l|mmol|min(?:\/1[.,]73 ?m[²2])?|h|\d*h)`;
+var UNIT = String.raw`(?:%|[mµnpfk]?(?:g|mol|I?U|IE)\/${VOL}|ml\/${VOL}|\/[npµ]l|(?:G|T|Gpt|Tpt|Mio|Tsd)\.?\/[µ]?l` + String.raw`|(?:x ?)?10[\^*]?\d{1,2}\/[µ]?l|fl|pg)`;
+var NOT_MEASURED = String.raw`nicht (?:messbar|bestimmbar|durchführbar|auswertbar)|kein material|material fehlt|folgt|in arbeit`;
+var REF = String.raw`(?:${NUM2} ?[-–—] ?${NUM2}|(?:[<>≤≥]=?|bis|unter|über|ab) ?${NUM2})`;
+var RESULT = new RegExp(
+  String.raw`(?<![\p{L}\d.,/^-])(?:([<>≤≥]=? ?)?(${NUM2})|(${NOT_MEASURED}))` + String.raw`(?: [-+↑↓HL*]{1,2})? ?(${UNIT})(?![\p{L}\d/])(?: \(?(${REF})(?![\d.,]*\d))?`,
+  "giu"
+);
+var LETTER = /[\p{L}\d]/u;
+var OTHER_BEFORE = /(?:bioverfügbar\S*|frei\S*|free|direkt\S*|ionisiert\S*|non|anti|ratio|quotient)[ -]$/i;
+var OTHER_AFTER = /^,? ?\(?(?:hdl|ldl|vldl|frei\S*|free|ionisiert\S*|quotient|ratio|index|antikörper|ak|rezeptor|bindungs\S*)(?![\p{L}\d])/iu;
+var PROSE = /,|(?<!\p{L})(?:unter|über|unterhalb|oberhalb|oft|bei|von|ab|bis|liegt|lag|ist|sind|war|gilt|gelten|wert|werte|mit|als)(?!\p{L})/iu;
+function findName(part, names) {
+  const low3 = part.toLowerCase();
+  let best = null;
+  for (const { name, analyte } of names) {
+    for (let at2 = low3.indexOf(name); at2 >= 0; at2 = low3.indexOf(name, at2 + 1)) {
+      const end = at2 + name.length;
+      const before = part[at2 - 1] ?? " ";
+      const after = part[end] ?? " ";
+      if (LETTER.test(before) || /[-/]/.test(before)) continue;
+      if (LETTER.test(after) || /[-/]/.test(after)) continue;
+      if (name.length <= 3 && !/^\p{Lu}/u.test(part.slice(at2, end))) continue;
+      if (!best || at2 < best.start || at2 === best.start && end > best.end) {
+        best = { analyte, start: at2, end };
+      }
+      break;
+    }
+  }
+  if (!best) return null;
+  if (OTHER_BEFORE.test(part.slice(0, best.start)) || OTHER_AFTER.test(part.slice(best.end))) {
+    return null;
+  }
+  return best;
+}
+function rowStart(part) {
+  let at2 = 0;
+  const cut = /[.!?:] (?=[\p{Lu}\d])|(?:Wertlage|Referenzbereich|Referenzwerte?|Normbereich) /gu;
+  for (let m2 = cut.exec(part); m2; m2 = cut.exec(part)) at2 = m2.index + m2[0].length;
+  return at2;
+}
+var PREFIX = {
+  "": 0,
+  k: 3,
+  d: -1,
+  c: -2,
+  m: -3,
+  \u00B5: -6,
+  n: -9,
+  p: -12,
+  f: -15
+};
+function unitPower(unit) {
+  const u = unit.trim().replace(/μ/g, "\xB5");
+  if (/^(?:G|Gpt)\/l$/i.test(u) && u[0] === "G") {
+    if (/^(?:G\/[lL]|Gpt\/[lL])$/.test(u)) return { kind: "count", power: 9 };
+  }
+  if (/^(?:T|Tpt)\/[lL]$/.test(u)) return { kind: "count", power: 12 };
+  const ten = /^(?:x ?)?10[\^*]?(\d{1,2})\/(µ?)l$/i.exec(u);
+  if (ten) return { kind: "count", power: Number(ten[1]) + (ten[2] ? 6 : 0) };
+  const per = /^\/([npµ])l$/i.exec(u);
+  if (per) return { kind: "count", power: -(PREFIX[(per[1] ?? "").toLowerCase()] ?? 0) };
+  const m2 = /^([kmµnpf]?)(g|mol|IU|IE|U)\/([dcmµnpf]?)l$/i.exec(u);
+  if (!m2) return null;
+  const top = PREFIX[(m2[1] ?? "").toLowerCase()];
+  const bottom = PREFIX[(m2[3] ?? "").toLowerCase()];
+  if (top === void 0 || bottom === void 0) return null;
+  const base = (m2[2] ?? "").toLowerCase();
+  return { kind: base === "g" || base === "mol" ? base : "unit", power: top - bottom };
+}
+function unitFactor(from, to) {
+  const same3 = (s) => s.trim().replace(/μ/g, "\xB5").replace(/\s/g, "").toLowerCase();
+  const a2 = unitPower(from);
+  const b = unitPower(to);
+  if (a2 && b) return a2.kind === b.kind ? 10 ** (a2.power - b.power) : null;
+  return same3(from) === same3(to) ? 1 : null;
+}
+var tidyNumber = (n3) => Number(n3.toPrecision(8));
+function dateAfter(text4, label) {
+  const m2 = new RegExp(
+    String.raw`(?:${label})(?: am| vom)?:? ?(\d{1,2}\.\d{1,2}\.\d{2,4})(?:,? (\d{1,2}:\d{2}))?`,
+    "iu"
+  ).exec(text4);
+  return m2 ? parseDateCell(`${m2[1]}${m2[2] ? ` ${m2[2]}` : ""}`) : null;
+}
+function legend(text4) {
+  const out = /* @__PURE__ */ new Map();
+  const at2 = text4.search(/Hinweise zu gekennzeichneten Werten/i);
+  if (at2 < 0) return out;
+  const re = /(?:^|[.!] |Werten )(\p{Lu}|\*+) (\p{Lu}[^:.]{4,80}: [^.]{5,220}\.)/gu;
+  const part = text4.slice(at2);
+  for (let m2 = re.exec(part); m2; m2 = re.exec(part)) {
+    out.set(m2[1] ?? "", (m2[2] ?? "").trim());
+    re.lastIndex = m2.index + m2[0].length - 1;
+  }
+  return out;
+}
+function readLabReport(raw, analytes) {
+  const text4 = tidyReportText(raw);
+  const names = analytes.filter((a2) => !a2.archived).flatMap((analyte) => {
+    const original = PANEL_ANALYTE_NAMES[analyte.id];
+    const all = /* @__PURE__ */ new Set([normalizeName2(analyte.name), ...analyteNames(analyte)]);
+    if (original)
+      for (const n3 of [original, ...analyteNames({ name: original })]) all.add(normalizeName2(n3));
+    return [...all].map((name) => ({ name, analyte }));
+  });
+  const marks = legend(text4);
+  const drawn = dateAfter(
+    text4,
+    "Proben?en?tnahme(?:datum)?|Probenahme(?:datum)?|Blut(?:entnahme|abnahme)(?:datum)?|Entnahme(?:datum|zeit)?|Abnahme(?:datum|zeit)?|Abgenommen"
+  );
+  const done = dateAfter(
+    text4,
+    "Medizinisch validiert|Befund(?:datum|ausgang)|Berichts?datum|Validiert|Ausgang|Endbefund"
+  );
+  const found = /* @__PURE__ */ new Map();
+  const withRange = /* @__PURE__ */ new Set();
+  const unknown = [];
+  let last = 0;
+  for (const m2 of text4.matchAll(RESULT)) {
+    const from = last;
+    const segment = text4.slice(from, m2.index);
+    const part = segment.slice(rowStart(segment));
+    const range = m2[5] ? parseRange(m2[5]) : null;
+    const hit2 = findName(part, names);
+    if (!range && (!hit2 || part.length - hit2.end > 60 || PROSE.test(part.slice(hit2.end)))) continue;
+    last = m2.index + m2[0].length;
+    if (!hit2) {
+      const name = part.trim().slice(0, 60);
+      if (name !== "") unknown.push(name);
+      continue;
+    }
+    const { analyte } = hit2;
+    const reported = (m2[4] ?? "").trim();
+    const parsed = m2[2] ? parseLabValue(`${m2[1] ?? ""}${m2[2]}`) : null;
+    const factor = analyte.unit ? unitFactor(reported, analyte.unit) : null;
+    const f2 = factor ?? 1;
+    const scale3 = (n3) => n3 === null || n3 === void 0 ? null : tidyNumber(n3 * f2);
+    const flag = /(?:^|[ )])(\p{Lu}|\*+)(?= |$)/u.exec(part.slice(hit2.end))?.[1];
+    const row2 = {
+      analyte,
+      name: part.slice(hit2.start, hit2.end),
+      value: parsed ? scale3(parsed.value) : null,
+      comparator: parsed?.comparator ?? null,
+      unit: factor === null ? reported : analyte.unit,
+      refLow: scale3(range?.low),
+      refHigh: scale3(range?.high),
+      original: parsed && f2 !== 1 ? `${formatLabValue(parsed.value, parsed.comparator)} ${reported}` : null,
+      missing: parsed ? null : (m2[3] ?? "ohne Messwert").toLowerCase(),
+      note: flag && marks.get(flag) || null
+    };
+    if (!found.has(analyte.id) || range && !withRange.has(analyte.id)) {
+      found.set(analyte.id, row2);
+    }
+    if (range) withRange.add(analyte.id);
+  }
+  return {
+    date: drawn?.date ?? null,
+    time: drawn?.time ?? null,
+    resultDate: done?.date ?? null,
+    capillary: /Material: ?Kapillarblut/i.test(text4),
+    rows: [...found.values()],
+    unknown
+  };
+}
+function matchReportDraw(report, draws) {
+  if (!report.date) return null;
+  const ids2 = new Set(report.rows.map((r2) => r2.analyte.id));
+  const score2 = (d) => new Set(
+    [...d.expected ?? [], ...d.results.map((r2) => r2.analyteId)].filter((id6) => ids2.has(id6))
+  ).size;
+  let best = null;
+  for (const d of draws) {
+    if (d.date === report.date && (!best || score2(d) > score2(best))) best = d;
+  }
+  return best;
+}
+var sameValue = (draft, row2) => {
+  const v = parseLabValue(draft.value);
+  if (!v || row2.value === null || v.comparator !== row2.comparator) return false;
+  const f2 = unitFactor(draft.unit, row2.unit);
+  return f2 !== null && Math.abs(v.value * f2 - row2.value) <= Math.abs(row2.value) * 1e-3;
+};
+function reportRowState(draft, row2) {
+  if (row2.value === null) return { state: "missing", current: "" };
+  const old = draft?.results.find((r2) => r2.analyteId === row2.analyte.id && r2.value.trim() !== "");
+  if (!old) return { state: "new", current: "" };
+  return {
+    state: sameValue(old, row2) ? "same" : "different",
+    current: `${old.value} ${old.unit}`.trim()
+  };
+}
+function absentInReport(draft, report) {
+  const ids2 = new Set(report.rows.map((r2) => r2.analyte.id));
+  return (draft?.results ?? []).filter((r2) => r2.analyteId !== "" && r2.value.trim() === "" && !ids2.has(r2.analyteId)).map((r2) => r2.analyteId);
+}
+var numberText = (n3) => n3 === null ? "" : String(n3).replace(".", ",");
+var CAPILLARY_NOTE = "Kapillarblut (laut Befund)";
+function applyLabReport(draft, report, { replace = false } = {}) {
+  let written = 0;
+  let kept = 0;
+  const results = draft.results.filter((r2) => r2.analyteId !== "" || r2.value.trim() !== "");
+  for (const row2 of report.rows) {
+    const { state } = reportRowState({ ...draft, results }, row2);
+    if (state === "missing" || state === "same") continue;
+    if (state === "different" && !replace) {
+      kept += 1;
+      continue;
+    }
+    const filled = results.findIndex(
+      (r2) => r2.analyteId === row2.analyte.id && r2.value.trim() !== ""
+    );
+    const at2 = filled >= 0 ? filled : results.findIndex((r2) => r2.analyteId === row2.analyte.id);
+    const base = results[at2] ?? emptyResultDraft(row2.analyte);
+    const hasRange = row2.refLow !== null || row2.refHigh !== null;
+    const keepRange = !hasRange && base.unit === row2.unit;
+    const next = {
+      ...base,
+      value: `${row2.comparator ? `${row2.comparator} ` : ""}${numberText(row2.value)}`,
+      unit: row2.unit,
+      refLow: hasRange ? numberText(row2.refLow) : keepRange ? base.refLow : "",
+      refHigh: hasRange ? numberText(row2.refHigh) : keepRange ? base.refHigh : "",
+      notes: row2.note ?? base.notes
+    };
+    if (at2 >= 0) results[at2] = next;
+    else results.push(next);
+    written += 1;
+  }
+  const notes = report.capillary && written > 0 && !/kapillar/i.test(draft.notes) ? [draft.notes.trim(), CAPILLARY_NOTE].filter(Boolean).join("\n") : draft.notes;
+  return {
+    draft: {
+      ...draft,
+      time: draft.time || (report.date === draft.date ? report.time ?? "" : ""),
+      resultDate: draft.resultDate || (report.resultDate && report.resultDate >= draft.date ? report.resultDate : ""),
+      notes,
+      results
+    },
+    written,
+    kept
+  };
 }
 
 // src/domain/labReferenceIntl.ts
@@ -38063,7 +38324,7 @@ function columnName(index) {
   }
   return s;
 }
-function numberText(v) {
+function numberText2(v) {
   const n3 = Number(v);
   if (!Number.isFinite(n3)) return v;
   return String(Number.isInteger(n3) ? n3 : Number(n3.toPrecision(12)));
@@ -38114,7 +38375,7 @@ async function readXlsx(bytes2, inflateRaw) {
       else if (type === "inlineStr") value3 = texts(inner);
       else if (type === "b") value3 = v === "1" ? "WAHR" : "FALSCH";
       else if (type === "str" || type === "e") value3 = decodeXml(v ?? "");
-      else if (v !== void 0) value3 = numberText(decodeXml(v));
+      else if (v !== void 0) value3 = numberText2(decodeXml(v));
       while (cells.length < index) cells.push("");
       cells[index] = value3;
     }
@@ -46780,8 +47041,8 @@ function checkBars(s) {
     });
     out += `<text class="bs-curve__axis" x="${i * g2 + g2 / 2}" y="${H2 - 8}" text-anchor="middle">${esc(name)}</text>`;
   });
-  const legend2 = res.map((r2, j) => `<span class="bs-sw" style="background:${tone[j]}"></span> Tag ${r2.day}`).join(" ");
-  return `<svg class="bs-curve" viewBox="0 0 ${W} ${H2}" role="img" aria-label="Standort-Check im Vergleich">${out}</svg><p class="small muted bs-legend">${legend2}</p>`;
+  const legend3 = res.map((r2, j) => `<span class="bs-sw" style="background:${tone[j]}"></span> Tag ${r2.day}`).join(" ");
+  return `<svg class="bs-curve" viewBox="0 0 ${W} ${H2}" role="img" aria-label="Standort-Check im Vergleich">${out}</svg><p class="small muted bs-legend">${legend3}</p>`;
 }
 function checkForm(s, day2, o) {
   const saved = dayEntry2(s, day2).check;
@@ -49607,8 +49868,8 @@ function isAlcohol(raw) {
   if (WINE.test(head3)) return true;
   return m2 !== null && WINE.test(t.slice(m2.index)) && DRINK.test(head3);
 }
-var LETTER = new RegExp(`[${L}]`);
-var isLetter = (c) => !!c && LETTER.test(c);
+var LETTER2 = new RegExp(`[${L}]`);
+var isLetter = (c) => !!c && LETTER2.test(c);
 var MASK = "\0";
 var lower = (s) => s.toLocaleLowerCase("de-DE").replace(/[’‘`´]/g, "'").replace(/nüsse/g, "nuss").replace(/äpfel/g, "apfel");
 var squash = (s) => s.replace(/[-‐‑–—]/g, " ").replace(/\s+/g, " ").trim();
@@ -54598,7 +54859,7 @@ function segments(points2) {
   if (cur.length) out.push(cur);
   return out;
 }
-function legend(shapes, x, y, items) {
+function legend2(shapes, x, y, items) {
   let cx = x;
   for (const [c, label, kind] of items) {
     if (kind === "box") shapes.push({ k: "rect", x: cx, y: y - 6, w: 9, h: 6, c });
@@ -54693,7 +54954,7 @@ function hrvChart(hrv2, rhr, width = 480) {
   hrv2.forEach((p2, i) => shapes.push(text(xAt(i), box2.y + box2.h + 12, dayMonth(p2.date), "middle")));
   if (hv.length) shapes.push(text(4, box2.y - 8, "HRV (ms)", "start"));
   if (rv.length) shapes.push(text(width - 4, box2.y - 8, "Ruhepuls (bpm)", "end"));
-  legend(shapes, box2.x, h - 6, [
+  legend2(shapes, box2.x, h - 6, [
     ...hv.length ? [["blue", "HRV (ms)", "line"]] : [],
     ...rv.length ? [["orange", "Ruhepuls (bpm)", "line"]] : []
   ]);
@@ -54726,7 +54987,7 @@ function trainingChart(days3, width = 230) {
     shapes.push(text(bx + bw / 2, box2.y + box2.h + 11, dayMonth(d.date), "middle"));
   });
   shapes.push(text(4, box2.y - 10, "Minuten", "start"));
-  legend(shapes, box2.x, h - 6, [
+  legend2(shapes, box2.x, h - 6, [
     ["navy", "Kraft", "box"],
     ["orange", "Cardio", "box"],
     ["gray", "Sonstiges", "box"]
@@ -54768,7 +55029,7 @@ function gripChart(points2, weekStart5, width = 230) {
     lastX = px;
   });
   shapes.push(text(4, box2.y - 10, "kg", "start"));
-  legend(shapes, box2.x, h - 6, [
+  legend2(shapes, box2.x, h - 6, [
     ["blue", "Rechts", "line"],
     ["gray", "Links", "line"]
   ]);
@@ -54813,7 +55074,7 @@ function energyChart(days3, weight, width = 480) {
     shapes.push(text(width - 4, box2.y - 8, "Gewicht (kg)", "end"));
   }
   shapes.push(text(4, box2.y - 8, "kcal", "start"));
-  legend(shapes, box2.x, h - 6, [
+  legend2(shapes, box2.x, h - 6, [
     ["blue", "Aufnahme (kcal)", "box"],
     ...wv.length ? [["orange", "Gewicht (kg)", "line"]] : []
   ]);
@@ -54843,7 +55104,7 @@ function macroChart(days3, width = 230) {
     shapes.push(text(bx + slot * 0.3, box2.y + box2.h + 11, dayMonth(d.date), "middle"));
   });
   shapes.push(text(4, box2.y - 10, "kcal aus Makros", "start"));
-  legend(shapes, box2.x, h - 6, [
+  legend2(shapes, box2.x, h - 6, [
     ["protein", "Eiwei\xDF", "box"],
     ["carbs", "Kohlenhydrate", "box"],
     ["fat", "Fett", "box"]
@@ -91936,7 +92197,7 @@ var biomechanik_maschinen_default = {
 };
 
 // src/domain/labelScan.ts
-var NUM2 = String.raw`(\d+(?:[.,]\d+)?)`;
+var NUM3 = String.raw`(\d+(?:[.,]\d+)?)`;
 function fixDigits(row2) {
   return row2.replace(/(?<![A-Za-zÄÖÜäöüß\d])[Oo](?=[,.]\d)/g, "0").replace(
     /(?<![A-Za-zÄÖÜäöüß\d])(?:\d|[lI|](?=\d))[\dOoIl|SB]*(?:[,.][\dOoIl|SB]+)?/g,
@@ -92015,26 +92276,26 @@ function ruleFor(row2) {
 }
 
 // src/domain/labelExtras.ts
-var NUM3 = String.raw`(\d+(?:[.,]\d+)?)`;
+var NUM4 = String.raw`(\d+(?:[.,]\d+)?)`;
 var toNumber2 = (t) => Number(t.replace(",", "."));
 var PORTION_WORDS = "Portion|Riegel|St\xFCck|Stueck|Scheibe|Glas|Becher|Flasche|Dose|Tasse|Beutel|T\xFCte|Kugel|L\xF6ffel|Essl\xF6ffel|Teel\xF6ffel|Keks|Tafel|Serving|Portion\\(en\\)";
-var UNIT = String.raw`(g|ml)\b`;
+var UNIT2 = String.raw`(g|ml)\b`;
 var capital = (s) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 function findPortion(rawRows) {
   const rows3 = rawRows.map(normalizeRow);
   const patterns = [
     // „pro Portion (30 g)“, „je Riegel à 40 g“, „1 Portion = 250 ml“, „per serving (30g)“
     new RegExp(
-      String.raw`(?:pro|je|per|1)\s+(${PORTION_WORDS})\s*(?:\(|=|à|a|zu|von|of)?\s*${NUM3}\s*${UNIT}`,
+      String.raw`(?:pro|je|per|1)\s+(${PORTION_WORDS})\s*(?:\(|=|à|a|zu|von|of)?\s*${NUM4}\s*${UNIT2}`,
       "i"
     ),
     // „Portionsgröße: 30 g“, „Serving size 30 g“, „Portion: 30 g“
     new RegExp(
-      String.raw`(Portionsgr(?:ö|o)(?:ß|ss)e|Serving size|Portion)\s*:?\s*${NUM3}\s*${UNIT}`,
+      String.raw`(Portionsgr(?:ö|o)(?:ß|ss)e|Serving size|Portion)\s*:?\s*${NUM4}\s*${UNIT2}`,
       "i"
     ),
     // „30 g = 1 Portion“, „250 ml (1 Glas)“
-    new RegExp(String.raw`${NUM3}\s*${UNIT}\s*(?:=|\()\s*1\s+(${PORTION_WORDS})`, "i")
+    new RegExp(String.raw`${NUM4}\s*${UNIT2}\s*(?:=|\()\s*1\s+(${PORTION_WORDS})`, "i")
   ];
   for (const row2 of rows3) {
     for (const [i, re] of patterns.entries()) {
@@ -92065,8 +92326,8 @@ function findBrand(rawRows) {
   return null;
 }
 function energyPair(text4) {
-  const a2 = new RegExp(String.raw`kj\s*/\s*kcal\s*:?\s*${NUM3}\s*/\s*${NUM3}`, "i").exec(text4);
-  const b = a2 ?? new RegExp(String.raw`${NUM3}\s*/\s*${NUM3}\s*kj\s*/\s*kcal`, "i").exec(text4);
+  const a2 = new RegExp(String.raw`kj\s*/\s*kcal\s*:?\s*${NUM4}\s*/\s*${NUM4}`, "i").exec(text4);
+  const b = a2 ?? new RegExp(String.raw`${NUM4}\s*/\s*${NUM4}\s*kj\s*/\s*kcal`, "i").exec(text4);
   if (!b) return null;
   const kj = toNumber2(b[1]);
   const kcal3 = toNumber2(b[2]);
@@ -92090,7 +92351,7 @@ function perPortionOnly(rawRows) {
 }
 function gramsList(row2) {
   const out = [];
-  for (const m2 of row2.matchAll(new RegExp(String.raw`${NUM3}\s*(g|mg)\b`, "gi"))) {
+  for (const m2 of row2.matchAll(new RegExp(String.raw`${NUM4}\s*(g|mg)\b`, "gi"))) {
     const v = toNumber2(m2[1]);
     out.push(m2[2].toLowerCase() === "mg" ? v / 1e3 : v);
   }
@@ -92117,7 +92378,7 @@ function enhanceScan(scan2, rawRows) {
         taken += 1;
       }
     }
-    const kcals = [...text4.matchAll(new RegExp(String.raw`${NUM3}\s*kcal`, "gi"))].map(
+    const kcals = [...text4.matchAll(new RegExp(String.raw`${NUM4}\s*kcal`, "gi"))].map(
       (m2) => toNumber2(m2[1])
     );
     if (kcals.length >= 2) values.energyKcal = kcals[1];
@@ -93484,7 +93745,16 @@ var CP1252 = {
 };
 async function inflateZlib(data, inflateRaw) {
   const start = data.length > 2 && (data[0] & 15) === 8 ? 2 : 0;
-  return inflateRaw(data.subarray(start));
+  if (start === 0) return inflateRaw(data);
+  let error = null;
+  for (const tail of [4, 5, 6, 3, 2, 0]) {
+    try {
+      return await inflateRaw(data.subarray(start, data.length - tail));
+    } catch (e) {
+      error = e;
+    }
+  }
+  throw error instanceof Error ? error : new Error("Die PDF-Datei ist besch\xE4digt.");
 }
 function streamBounds(raw, from) {
   const s = raw.indexOf("stream", from);
@@ -102672,6 +102942,7 @@ export {
   labReferenceIntl_exports as labIntl,
   labNutrition_exports as labNutrition,
   labPanels_exports as labPanels,
+  labReportPdf_exports as labReportPdf,
   labSchedule_exports as labSchedule,
   labels_exports as labelsAll,
   lastCompletedWeek,

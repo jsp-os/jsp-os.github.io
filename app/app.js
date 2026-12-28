@@ -52,7 +52,7 @@ import { initOneInput } from "./oneinput.js";
 import { initWeeklyReports } from "./weeklyreports.js";
 import { initTodos, todoChange, todoInput, viewChecklistEdit, viewTodos } from "./todos.js";
 import * as TD from "./todosdata.js";
-import { healthChange, healthInput, initHealth, viewHealth, viewLabEdit } from "./health.js";
+import { healthChange, healthInput, initHealth, viewHealth, viewLabEdit, viewLabReport } from "./health.js";
 import { initLongevity } from "./longevityview.js";
 import { initSpiro, spiroChange } from "./spiroview.js";
 import { initMicrobiome, microbiomeChange } from "./microbiome.js";
@@ -132,6 +132,7 @@ const VIEWS = {
   icoach: viewICoach,
   health: viewHealth,
   "lab-edit": viewLabEdit,
+  "lab-report": viewLabReport,
   super: viewSuper,
   "hrt-edit": viewHrtEdit,
   "protocol-edit": viewProtocolEdit,

@@ -876,6 +876,12 @@ button.water-glass:active { background: var(--c-sunken); border-color: var(--lin
 .lab-results li { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
 .lab-results li.is-flagged { background: rgba(201, 60, 60, .06); }
 .lab-results .tnum { text-align: right; white-space: nowrap; }
+/* Befund einlesen (1.397.0, wie PC 1.0.496) */
+.lab-report-open { margin-top: 8px; }
+.lab-report__file { overflow-wrap: anywhere; margin-bottom: 0; }
+.lab-report .lab-results li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.lab-report .btn.primary { margin-top: 12px; }
+.lab-report__what { font-weight: 600; }
 .ok-note { color: var(--ok); font-weight: 600; margin: 8px 0 0; }
 .lab-group__toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; }
 .lab-analytes { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
