@@ -508,7 +508,9 @@ export function cardioMachinePicker(we, ex) {
   if (!CMA?.cardioMachineOptions) return "";
   const kind = cardioKindOf(ex);
   const infos = cardioMachineInfos();
-  const options = CMA.cardioMachineOptions(infos, kind ?? "other", we.machineId ?? null, recentCardioMachines(CMA));
+  // Cardiogeräte des gewählten Gyms stehen oben (1.397.1, wie PC 1.0.497)
+  const gym = GY.cardioGymOf(S.active?.gymId ?? null);
+  const options = CMA.cardioMachineOptions(infos, kind ?? "other", we.machineId ?? null, recentCardioMachines(CMA), gym);
   const groups = [];
   for (const o of options) {
     const g = groups.at(-1);
@@ -527,7 +529,7 @@ export function cardioMachinePicker(we, ex) {
           )
           .join("")}
       </select>
-      <p class="muted small">${esc(CMA.cardioMachineHint(chosen))}</p>
+      <p class="muted small">${esc([CMA.cardioMachineHint(chosen), CMA.noGymCardioHint(infos, gym)].filter(Boolean).join(" "))}</p>
       ${chosen ? MI.photoButton(chosen.id, chosen.displayName || chosen.name) : ""}</div>`;
 }
 

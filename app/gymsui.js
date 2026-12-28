@@ -129,6 +129,14 @@ export function activeGymSelectHtml(blocked) {
       .join("")}</select>${gymCodeButtonHtml(id, "w-gym")}</div></div>`;
 }
 
+/** Gym einer Einheit mit seinen Maschinen für die Geräteauswahl beim Cardio (1.397.1). */
+export function cardioGymOf(gymId) {
+  const S = X.S;
+  const name = gymId ? G.gymNames(S.catalog, S.gyms).get(gymId) : null;
+  if (!name) return null;
+  return { name, numbers: new Map(G.gymEntries(S.catalog, S.gyms, gymId).map((e) => [e.machine_id, e.number ?? null])) };
+}
+
 /** ID des aktiven Gyms (für neue Einheiten). */
 export function activeGymIdNow() {
   return preselectedGymId();

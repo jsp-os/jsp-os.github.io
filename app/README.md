@@ -4943,3 +4943,7 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 
 - Health → Blutabnahmen → „Befund einlesen (PDF)“: Werte aus dem Befund mit Vorschau in die angelegte Blutabnahme eintragen (`viewLabReport` in `health.js`, Logik `D.labReportPdf`).
 - Der PDF-Leser öffnet jetzt auch komprimierte PDFs im Browser.
+
+## 1.397.1 (28.12.2026, PC 1.0.497): Cardiogeräte des gewählten Gyms
+
+- Die Geräteauswahl einer Cardio-Übung zeigt zuerst die im Gym der Einheit hinterlegten Cardiogeräte.

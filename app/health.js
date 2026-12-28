@@ -321,10 +321,12 @@ function drawsTab({ draws, byId }) {
 
 /** Dateiwahl; `drawId`: Blutabnahme, aus der sie geöffnet wurde (Ziel, wenn das Datum nicht passt) */
 const reportPick = (label, drawId = "", cls = "") =>
-  `<label class="btn ${cls}">${esc(label)}<input type="file" data-health="report-file" data-arg="${esc(drawId)}" accept=".pdf,application/pdf" hidden></label>`;
+  `<label class="btn ${cls}" data-autosave-skip>${esc(label)}<input type="file" data-health="report-file" data-arg="${esc(drawId)}" accept=".pdf,application/pdf" hidden></label>`;
 
 async function readReportFile(file, drawId) {
   const S = X.S;
+  // aus dem Formular (1.397.1): eingetragen wird in den offenen Entwurf
+  const edit = drawId === "edit" && Boolean(S.labEdit);
   S.labReport = null;
   try {
     const { analytes, draws } = data();
@@ -334,10 +336,11 @@ async function readReportFile(file, drawId) {
       throw new Error("In dieser PDF-Datei wurden keine Laborwerte erkannt. Eingescannte Befunde (Bilder) lassen sich nicht lesen – dann die Werte bitte von Hand eintragen.");
     }
     const target = D.labReportPdf.matchReportDraw(report, draws)?.id ?? (drawId || (draws.length ? "" : "new"));
-    S.labReport = { name: file.name, report, target, replace: false, error: null };
+    S.labReport = { name: file.name, report, edit, target: edit ? "edit" : target, replace: false, error: null };
     X.go("lab-report");
   } catch (e) {
     S.labReport = { error: e.message };
+    if (edit) S.labEdit.message = e.message;
     X.rerender();
   }
 }
@@ -347,7 +350,9 @@ function reportPlan() {
   const st = X.S.labReport;
   const { analytes, draws } = data();
   const draw = draws.find((x) => x.id === st.target) ?? null;
-  const draft = draw ? L().drawToDraft(draw, analytes) : st.target === "new" ? L().emptyDrawDraft(st.report.date ?? today()) : null;
+  const ed = st.edit ? X.S.labEdit?.draft ?? null : null;
+  // Neue Blutabnahme: das Datum kommt aus dem Befund
+  const draft = ed ? (ed.id ? ed : { ...ed, date: st.report.date ?? ed.date }) : draw ? L().drawToDraft(draw, analytes) : st.target === "new" ? L().emptyDrawDraft(st.report.date ?? today()) : null;
   return { analytes, draws, draw, draft, result: draft ? D.labReportPdf.applyLabReport(draft, st.report, { replace: st.replace }) : null };
 }
 
@@ -382,7 +387,7 @@ export function viewLabReport() {
     .join("");
   const n = result?.written ?? 0;
   const option = (v, label) => `<option value="${esc(v)}" ${st.target === v ? "selected" : ""}>${esc(label)}</option>`;
-  return `${X.header("Befund einlesen", { back: "health" })}<main class="wrap">
+  return `${X.header("Befund einlesen", { back: st.edit ? "lab-edit" : "health" })}<main class="wrap">
     <section class="card lab-report">
       <h3>Werte im Befund</h3>
       <p class="muted small lab-report__file">${esc(st.name)}</p>
@@ -391,12 +396,12 @@ export function viewLabReport() {
         rep.resultDate ? `Befund vom ${D.formatDate(rep.resultDate)}` : "",
         rep.capillary ? "Kapillarblut" : "",
       ].filter(Boolean).join(" · "))}</p>
-      <div class="field"><label for="lab-report-draw">Eintragen bei</label><select id="lab-report-draw" data-health="report-draw">
+      ${st.edit ? "" : `<div class="field"><label for="lab-report-draw">Eintragen bei</label><select id="lab-report-draw" data-health="report-draw">
         ${option("", "Blutabnahme wählen …")}
         ${draws.map((x) => option(x.id, [`Blutabnahme ${D.formatDate(x.date)}`, x.time, x.lab].filter(Boolean).join(" · "))).join("")}
         ${option("new", `Neue Blutabnahme${rep.date ? ` am ${D.formatDate(rep.date)}` : ""}`)}
-      </select></div>
-      ${draw && rep.date && draw.date !== rep.date ? `<p class="field-error" role="alert">Das Abnahmedatum im Befund (${esc(D.formatDate(rep.date))}) passt nicht zu dieser Blutabnahme (${esc(D.formatDate(draw.date))}).</p>` : ""}
+      </select></div>`}
+      ${(st.edit || draw) && draft && rep.date && draft.date !== rep.date ? `<p class="field-error" role="alert">Das Abnahmedatum im Befund (${esc(D.formatDate(rep.date))}) passt nicht zu dieser Blutabnahme (${esc(D.formatDate(draft.date))}).</p>` : ""}
       <ul class="lab-results">${rows}</ul>
       ${absent.length ? `<p class="muted small">Erwartet, aber nicht im Befund: ${esc(absent.join(", "))}.</p>` : ""}
       ${rep.unknown.length ? `<p class="muted small">Nicht zugeordnet (bitte von Hand eintragen): ${esc(rep.unknown.join(" · "))}</p>` : ""}
@@ -711,6 +716,7 @@ export function viewLabEdit() {
     </section>
     <section class="card">
       <h3>Werte</h3>
+      ${reportPick("Befund einlesen (PDF)", "edit", "block lab-report-edit")}
       <p class="muted small card__note">Den Referenzbereich so eintragen, wie er im Befund steht (leer = eigener bzw. Vorgabebereich des Parameters). Wo hinterlegt, ist er nach Geschlecht und Alter laut Profil vorbelegt – mit dem Befund abgleichen. Werte unter bzw. über der Messgrenze mit „&lt;“ bzw. „&gt;“ (z. B. „&lt; 0,5“).</p>
       ${hasRatio ? `<label class="lab-ratio-auto"><input type="checkbox" data-lab="ratios" ${auto ? "checked" : ""}> Quotienten aus den Werten berechnen</label>
       <p class="muted small">Aus: Quotient so eintragen, wie er im Befund steht. Ein: die App rechnet Testosteron, Estradiol und Progesteron in pg/ml um und teilt; Labore rechnen teils in anderen Einheiten.</p>` : ""}
@@ -1284,6 +1290,7 @@ export const healthActions = {
       const id = H.saveDraw(S.catalog, S.health, input, opts());
       await persist();
       S.labReport = null;
+      S.labEdit = null;
       S.healthDraw = id;
       S.healthTab = "draws";
       X.toast(`${result.written} ${result.written === 1 ? "Wert" : "Werte"} aus dem Befund eingetragen.`);

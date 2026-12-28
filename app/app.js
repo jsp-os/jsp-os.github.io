@@ -631,6 +631,11 @@ app.addEventListener("change", async (ev) => {
     el.value = "";
   } else if (el.dataset.wfield === "title") {
     if (!S.active.title.trim()) S.active.title = "Training";
+  } else if (el.dataset.wfield === "gymId") {
+    // Geräteauswahl beim Cardio zeigt die Geräte des neuen Gyms (1.397.1)
+    S.active.gymId = el.value || null;
+    saveSoon();
+    rerenderKeepScroll();
   }
 });
 

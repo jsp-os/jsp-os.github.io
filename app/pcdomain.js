@@ -52320,19 +52320,38 @@ __export(cardioMachines_exports, {
   RECENT_MACHINES: () => RECENT_MACHINES,
   cardioMachineHint: () => cardioMachineHint,
   cardioMachineOptions: () => cardioMachineOptions,
+  gymGroup: () => gymGroup,
+  gymOtherGroup: () => gymOtherGroup,
+  noGymCardioHint: () => noGymCardioHint,
   recentMachineIds: () => recentMachineIds
 });
 var CARDIO_MACHINE_CATEGORY = "Cardio";
+var gymGroup = (name) => `In diesem Gym \xB7 ${name}`;
+var gymOtherGroup = (name) => `Weitere Cardioger\xE4te \xB7 ${name}`;
 var byName = (a2, b) => a2.manufacturer.localeCompare(b.manufacturer, "de") || (a2.displayName || a2.name).localeCompare(b.displayName || b.name, "de");
-function cardioMachineOptions(machines, kind, current2 = null, recent = []) {
+function cardioMachineOptions(machines, kind, current2 = null, recent = [], gym = null) {
   const cardio = machines.filter((m2) => m2.category === CARDIO_MACHINE_CATEGORY && (!m2.archived || m2.id === current2)).sort(byName);
   const fits = (m2) => kind !== "other" && sameCardioDevice(machineCardioKind(m2), kind);
   const label = (m2) => m2.displayName || m2.name;
   const byId = new Map(cardio.map((m2) => [m2.id, m2]));
-  const recentList = [...new Set(recent)].map((id6) => byId.get(id6)).filter((m2) => m2 !== void 0).slice(0, RECENT_MACHINES);
+  const recentAll = [...new Set(recent)].map((id6) => byId.get(id6)).filter((m2) => m2 !== void 0);
+  const inGym = gym ? [.../* @__PURE__ */ new Set([...recentAll, ...cardio])].filter((m2) => gym.numbers.has(m2.id)) : [];
+  const gymIds = new Set(inGym.map((m2) => m2.id));
+  const gymFits = (m2) => kind === "other" || fits(m2);
+  const gymLabel = (m2) => {
+    const nr = gym?.numbers.get(m2.id)?.trim();
+    return `${label(m2)} \xB7 ${m2.manufacturer}${nr ? ` \xB7 Nr. ${nr}` : ""}`;
+  };
+  const recentList = recentAll.filter((m2) => !gymIds.has(m2.id)).slice(0, RECENT_MACHINES);
   const recentIds = new Set(recentList.map((m2) => m2.id));
-  const rest = cardio.filter((m2) => !recentIds.has(m2.id));
+  const rest = cardio.filter((m2) => !recentIds.has(m2.id) && !gymIds.has(m2.id));
   const out = [
+    ...inGym.filter(gymFits).map((m2) => ({
+      value: m2.id,
+      label: gymLabel(m2),
+      group: gymGroup(gym?.name ?? "")
+    })),
+    ...inGym.filter((m2) => !gymFits(m2)).map((m2) => ({ value: m2.id, label: gymLabel(m2), group: gymOtherGroup(gym?.name ?? "") })),
     ...recentList.map((m2) => ({
       value: m2.id,
       label: `${label(m2)} \xB7 ${m2.manufacturer}`,
@@ -52346,6 +52365,13 @@ function cardioMachineOptions(machines, kind, current2 = null, recent = []) {
     out.unshift({ value: current2, label: m2 ? label(m2) : "Bisheriges Ger\xE4t", group: "Gew\xE4hlt" });
   }
   return out;
+}
+function noGymCardioHint(machines, gym) {
+  if (!gym) return "";
+  const any = machines.some(
+    (m2) => m2.category === CARDIO_MACHINE_CATEGORY && !m2.archived && gym.numbers.has(m2.id)
+  );
+  return any ? "" : `In \u201E${gym.name}\u201C ist noch kein Cardioger\xE4t hinterlegt (Training \u2192 Meine Gyms).`;
 }
 var RECENT_MACHINES = 5;
 var RECENT_GROUP = "Zuletzt verwendet";
