@@ -5,7 +5,7 @@
   "name": "dasGym Wien",
   "address": "Handelskai 340 1020 Wien Österreich",
   "website": "https://www.dasgym.com/",
-  "created": "2026-12-13",
+  "created": "2026-12-28",
   "machines": [
     {
       "machine": "eigen-mw54m4na-m97lg",
@@ -60,7 +60,7 @@
     {
       "machine": "eigen-mw2dl0xb-oi7u4",
       "number": "11",
-      "name": "Hack Squat"
+      "name": "Icarian | Hack Squat"
     },
     {
       "machine": "watson-deluxe-reverse-hyper-extension",
@@ -160,7 +160,7 @@
     {
       "machine": "eigen-mwm76f2g-ftwc0",
       "number": "31",
-      "name": "Leg Press Beinpresse"
+      "name": "Icarian | Leg Press Beinpresse"
     },
     {
       "machine": "eigen-mwm79x6z-xrbk7",
@@ -435,7 +435,7 @@
     {
       "machine": "eigen-mwai25cv-ezhva",
       "number": "88",
-      "name": "Standing Lateral Raise"
+      "name": "Icarian | Standing Lateral Raise"
     },
     {
       "machine": "eigen-mw2ej86w-bhbcc",
@@ -510,7 +510,7 @@
     {
       "machine": "eigen-mwkresan-rx8zj",
       "number": "103",
-      "name": "Shoulder Press"
+      "name": "Icarian | Shoulder Press"
     },
     {
       "machine": "eigen-mwmohmfe-3m3hz",
@@ -660,7 +660,7 @@
     {
       "machine": "eigen-mwahsytn-36s22",
       "number": "133",
-      "name": "Cable Biceps Curl"
+      "name": "Icarian | Cable Biceps Curl"
     },
     {
       "machine": "atlantis-t164",
@@ -753,9 +753,9 @@
       "name": "3020 Rückenzugmaschine"
     },
     {
-      "machine": "gym80-4311",
+      "machine": "gym80-4382",
       "number": "154",
-      "name": "4311 Rückenzugmaschine Dual"
+      "name": "4382 High Row mit Beweglichen Griffen"
     },
     {
       "machine": "gym80-3012n",

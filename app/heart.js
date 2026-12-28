@@ -128,10 +128,11 @@ function polarRatingsHtml(ratings) {
   if (!head && !tiles.length) return "";
   const LEN = 2 * Math.PI * 44;
   const GAP = 5;
+  // feste Trennstelle: die automatische Silbentrennung greift nicht überall, das Wort ragte in den Ring (28.12.2026)
   const ring = (r) => {
     const part = (LEN * 0.75 - (r.steps - 1) * GAP) / r.steps;
     const arcs = Array.from({ length: r.steps }, (_, i) => `<circle class="prate__arc${i < r.step ? " is-on" : ""}" cx="54" cy="54" r="44" stroke-dasharray="${part.toFixed(2)} ${(LEN - part).toFixed(2)}" transform="rotate(${(135 + ((i * (part + GAP)) / LEN) * 360).toFixed(2)} 54 54)"/>`).join("");
-    return `<div class="prate__ring" role="img" aria-label="${esc(`${r.value}, Stufe ${r.step} von ${r.steps}`)}"><svg viewBox="0 0 108 100" aria-hidden="true">${arcs}</svg><span class="prate__result${r.value.length > 4 ? " is-long" : ""}"><b lang="de">${esc(r.value)}</b><small>${r.step} von ${r.steps}</small></span></div>`;
+    return `<div class="prate__ring" role="img" aria-label="${esc(`${r.value}, Stufe ${r.step} von ${r.steps}`)}"><svg viewBox="0 0 108 100" aria-hidden="true">${arcs}</svg><span class="prate__result${r.value.length > 4 ? " is-long" : ""}"><b>${esc(r.value.replace("beeinträchtigt", "beein\u00ADträchtigt"))}</b><small>${r.step} von ${r.steps}</small></span></div>`;
   };
   const partHtml = (r) => `<div class="prate__part"><span>${RATING_ICONS[r.key]} ${r.key === "ans" ? "Nervensystem" : "Schlaf"}</span><b>${esc(r.value)}</b><span class="prate__steps" role="img" aria-label="Stufe ${r.step} von ${r.steps}">${Array.from({ length: r.steps }, (_, i) => `<i${i < r.step ? ' class="is-on"' : ""}></i>`).join("")}</span></div>`;
   const tile = (r) => `<div class="prate__tile prate__tile--${r.tone}"><span class="prate__icon">${RATING_ICONS[r.key]}</span><span class="prate__text"><small>${esc(r.label)}</small><b>${esc(r.value)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ""}</span></div>`;

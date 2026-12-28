@@ -4932,3 +4932,9 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 ## 1.396.2 (28.12.2026, PC 1.0.494): Nautilus Nitro, Precor Icarian Smith Machine
 
 - Zwölf Nitro-Geräte und die Icarian Smith Machine mit Muskelfokus, Startpaket mit 6.065 Maschinen; die Bilder kommen als Nachtrag.
+
+## 1.396.3 (28.12.2026, PC 1.0.495): Ring „Nightly Recharge“, Life Fitness MJ5
+
+- „beeinträchtigt“ steht fest getrennt im Ring und ragt nicht mehr in die Bögen.
+- Life Fitness Signature Series 5 Stack Tower MJ5, Startpaket mit 6.066 Maschinen; das Bild kommt als Nachtrag.
+- Meine Gyms: Sortierung der Maschinenliste als PDF wählbar (Muskelgruppe, A–Z, Hersteller, Gym-Nr., Bauart, Bewegungsmuster).

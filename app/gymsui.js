@@ -732,6 +732,15 @@ const pdfFields = () => {
     return P.parseGymPdfFields(null);
   }
 };
+// Sortierung nur fürs PDF (1.396.3, wie PC 1.0.495)
+const PDF_SORT_KEY = "lifespan.gymPdf.sort";
+const pdfSort = () => {
+  try {
+    return D.gymMachineOrder.parseGymPdfSort(localStorage.getItem(PDF_SORT_KEY));
+  } catch {
+    return "list";
+  }
+};
 const pdfState = () => (X.S.gymPdf ??= { busy: null, message: null, pdf: null, gymId: null });
 
 function gymPdfHtml(g, count) {
@@ -740,6 +749,7 @@ function gymPdfHtml(g, count) {
   const mine = st.gymId === g.id;
   return `<div class="gym-pdf">
       <div class="gym-pdf__row"><button class="btn sm" data-act="gym-pdf" data-arg="${esc(g.id)}" ${st.busy ? "disabled" : ""}>Maschinenliste als PDF</button></div>
+      <label class="field gym-pdf__sort"><span>Sortierung im PDF</span><select data-gym="pdfsort">${D.gymMachineOrder.GYM_PDF_SORTS.map((s) => `<option value="${esc(s.id)}" ${s.id === pdfSort() ? "selected" : ""}>${esc(s.label)}</option>`).join("")}</select></label>
       <fieldset class="gym-pdf__fields"><legend>Im PDF anzeigen</legend>${(() => {
         const f = pdfFields();
         return D.gymMachinePdf.GYM_PDF_FIELDS.map(({ key, label }) => `<label class="toggle"><input type="checkbox" data-gym="pdffield" data-arg="${esc(key)}" ${f[key] ? "checked" : ""}> ${esc(label)}</label>`).join("");
@@ -784,7 +794,8 @@ async function createGymPdf(gymId) {
   try {
     if (!g) throw new Error("Das Gym wurde nicht gefunden.");
     const { all } = gymRows(S, g);
-    const groups = D.gymMachineOrder.orderGymMachines(all, ({ e, m }) => orderMachine(S, e, m), gymSort());
+    const sort = D.gymMachineOrder.resolveGymPdfSort(pdfSort(), gymSort());
+    const groups = D.gymMachineOrder.orderGymMachines(all, ({ e, m }) => orderMachine(S, e, m), sort);
     const fields = pdfFields();
     const withBests = fields.bests;
     if (!D.gymMachinePdf.GYM_PDF_FIELDS.some(({ key }) => fields[key])) throw new Error("Bitte mindestens eine Angabe für das PDF anhaken.");
@@ -815,6 +826,7 @@ async function createGymPdf(gymId) {
       createdAt: `${D.formatDate(appDay())}, ${now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}`,
       withBests,
       fields,
+      sortText: D.gymMachineOrder.gymPdfSortText(sort),
       groups: groups.map((gr) => ({
         label: gr.label,
         entries: gr.items.map(({ e, m }) => {
@@ -1276,6 +1288,14 @@ export function gymsChange(el) {
     const next = { ...pdfFields(), [el.dataset.arg]: el.checked };
     try {
       localStorage.setItem(PDF_FIELDS_KEY, JSON.stringify(next));
+    } catch {
+      /* ohne Speicher gilt die Wahl nur bis zum Neuladen */
+    }
+    return true;
+  }
+  if (kind === "pdfsort") {
+    try {
+      localStorage.setItem(PDF_SORT_KEY, el.value);
     } catch {
       /* ohne Speicher gilt die Wahl nur bis zum Neuladen */
     }

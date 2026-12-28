@@ -1,0 +1,676 @@
+{
+  "format": "lifespan-studio",
+  "version": 1,
+  "id": "shapeshifters-castle-01a2af34",
+  "name": "Shapeshifters Castle",
+  "address": "In Laisen 73 \n 72766 Reutlingen",
+  "website": "https://shapeshifters-gym.de/castle/",
+  "created": "2026-12-28",
+  "machines": [
+    {
+      "machine": "panatta-standing-multi-flight",
+      "number": null,
+      "name": "1FE028 Standing multi flight"
+    },
+    {
+      "machine": "panatta-super-french-press-machine",
+      "number": null,
+      "name": "1FW053 Super french press machine"
+    },
+    {
+      "machine": "panatta-super-pendulum-squat",
+      "number": null,
+      "name": "1FW080 Super pendulum squat"
+    },
+    {
+      "machine": "panatta-belt-squat",
+      "number": null,
+      "name": "1FW095 Belt squat"
+    },
+    {
+      "machine": "panatta-hip-thrust-2",
+      "number": null,
+      "name": "1FW097 Hip thrust"
+    },
+    {
+      "machine": "panatta-power-smith-dual-system-upper",
+      "number": null,
+      "name": "1FW122 Power smith dual system upper"
+    },
+    {
+      "machine": "panatta-vertical-leg-press",
+      "number": null,
+      "name": "1FW193 Vertical leg press"
+    },
+    {
+      "machine": "panatta-master-gluteus-plus-2",
+      "number": null,
+      "name": "1MTH094A Master gluteus plus"
+    },
+    {
+      "machine": "eigen-mw0y0u36-cs9e6",
+      "number": null,
+      "name": "1st Gen | Duo Squat"
+    },
+    {
+      "machine": "gym80-3031",
+      "number": null,
+      "name": "3031 Beinpresse Liegend"
+    },
+    {
+      "machine": "matrix-3x-c3x-03",
+      "number": null,
+      "name": "3x | ClimbMill (C3x-03)"
+    },
+    {
+      "machine": "cybex-45-degree-hyper-extension",
+      "number": null,
+      "name": "45 Degree Hyper Extension"
+    },
+    {
+      "machine": "matrix-5x-recumbent-bike-r5x-05-rb307",
+      "number": null,
+      "name": "5x | Recumbent Bike R5x-05 RB307"
+    },
+    {
+      "machine": "matrix-5x-ftm501e",
+      "number": null,
+      "name": "5x | Treadmill T5x-07 (FTM501E)"
+    },
+    {
+      "machine": "teca-sp590",
+      "number": null,
+      "name": "Advanced | Chest Press (SP590)"
+    },
+    {
+      "machine": "lifefitness-benches-racks-leg-raise",
+      "number": null,
+      "name": "Benches & Racks | Leg Raise"
+    },
+    {
+      "machine": "drax-my-mountain",
+      "number": null,
+      "name": "Cardio | My Mountain"
+    },
+    {
+      "machine": "precor-discovery-dpl0520",
+      "number": null,
+      "name": "Discovery Plate Loaded | Biceps Curl (DPL0520)"
+    },
+    {
+      "machine": "precor-discovery-dpl0616",
+      "number": null,
+      "name": "Discovery Plate Loaded | Calf Raise (DPL0616)"
+    },
+    {
+      "machine": "precor-discovery-dpl0540",
+      "number": null,
+      "name": "Discovery Plate Loaded | Chest Press (DPL0540)"
+    },
+    {
+      "machine": "precor-discovery-dpl0603",
+      "number": null,
+      "name": "Discovery Plate Loaded | Hack Squat (DPL0603)"
+    },
+    {
+      "machine": "precor-discovery-dpl0541",
+      "number": null,
+      "name": "Discovery Plate Loaded | Incline Press (DPL0541)"
+    },
+    {
+      "machine": "precor-discovery-dpl0305",
+      "number": null,
+      "name": "Discovery Plate Loaded | Pulldown (DPL0305)"
+    },
+    {
+      "machine": "precor-discovery-dpl0521",
+      "number": null,
+      "name": "Discovery Plate Loaded | Seated Dip (DPL0521)"
+    },
+    {
+      "machine": "precor-discovery-dpl0309",
+      "number": null,
+      "name": "Discovery Plate Loaded | Seated Row (DPL0309)"
+    },
+    {
+      "machine": "precor-discovery-dpl0550",
+      "number": null,
+      "name": "Discovery Plate Loaded | Shoulder Press (DPL0550)"
+    },
+    {
+      "machine": "lifefitness-life-fitness-dual-adjustable-pulley",
+      "number": null,
+      "name": "Dual Adjustable Pulley"
+    },
+    {
+      "machine": "eigen-mwm7lchj-b0xxf",
+      "number": null,
+      "name": "Eagle | Leg Extension (11051)"
+    },
+    {
+      "machine": "eigen-mw4viggu-r24n7",
+      "number": null,
+      "name": "Eagle | Row (11030)"
+    },
+    {
+      "machine": "technogym-element-pa04",
+      "number": null,
+      "name": "Element+ | Adjustable bench (PA04)"
+    },
+    {
+      "machine": "dhz-a3039",
+      "number": null,
+      "name": "EVOST II | Super Bench (A3039)"
+    },
+    {
+      "machine": "dhz-a3065",
+      "number": null,
+      "name": "EVOST II | Super Squat (A3065)"
+    },
+    {
+      "machine": "cybex-fid-adjustable-bench-on-wheels",
+      "number": null,
+      "name": "FID Adjustable Bench on Wheels"
+    },
+    {
+      "machine": "cybex-olympic-bench-press",
+      "number": null,
+      "name": "Free Weight | Olympic Bench Press"
+    },
+    {
+      "machine": "cybex-free-weight-olympic-incline-bench",
+      "number": null,
+      "name": "Free Weight | Olympic Incline Bench"
+    },
+    {
+      "machine": "cybex-ft360",
+      "number": null,
+      "name": "Functional Trainer (FT360)"
+    },
+    {
+      "machine": "dhz-e7026",
+      "number": null,
+      "name": "FUSION PRO | Seated Dip (E7026)"
+    },
+    {
+      "machine": "technogym-d92rnn",
+      "number": null,
+      "name": "Group Cycle Ride"
+    },
+    {
+      "machine": "eigen-mw1anesf-i4e0q",
+      "number": null,
+      "name": "Hack Squat"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-abdominal-crunch",
+      "number": null,
+      "name": "Hammer Strength Select Abdominal Crunch"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-assist-dip-chin",
+      "number": null,
+      "name": "Hammer Strength Select Assist Dip Chin"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-back-extension",
+      "number": null,
+      "name": "Hammer Strength Select Back Extension"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-biceps-curl",
+      "number": null,
+      "name": "Hammer Strength Select Biceps-Curl"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-fixed-pulldown",
+      "number": null,
+      "name": "Hammer Strength Select Fixed Pulldown"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-hip-abduction",
+      "number": null,
+      "name": "Hammer Strength Select Hip Abduction"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-hip-adduction",
+      "number": null,
+      "name": "Hammer Strength Select Hip Adduction"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-lateral-raise",
+      "number": null,
+      "name": "Hammer Strength Select Lateral Raise"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-leg-curl",
+      "number": null,
+      "name": "Hammer Strength Select Leg Curl"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-leg-extension",
+      "number": null,
+      "name": "Hammer Strength Select Leg Extension"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-pectoral-fly-rear-deltoid",
+      "number": null,
+      "name": "Hammer Strength Select Pectoral Fly/Rear Deltoid"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-seated-leg-press",
+      "number": null,
+      "name": "Hammer Strength Select Seated Leg Press"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-seated-row",
+      "number": null,
+      "name": "Hammer Strength Select Seated Row"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-shoulder-press",
+      "number": null,
+      "name": "Hammer Strength Select Shoulder Press"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-standing-calf",
+      "number": null,
+      "name": "Hammer Strength Select Standing Calf"
+    },
+    {
+      "machine": "lifefitness-hammer-strength-select-triceps-extension",
+      "number": null,
+      "name": "Hammer Strength Select Triceps Extension"
+    },
+    {
+      "machine": "lifefitness-hd-athletic-nx-half-rack",
+      "number": null,
+      "name": "HD Athletic NX Half Rack"
+    },
+    {
+      "machine": "lifefitness-ic4-indoor-cycle",
+      "number": null,
+      "name": "IC4 Indoor Cycle"
+    },
+    {
+      "machine": "icarian-601",
+      "number": null,
+      "name": "Icarian | 45 Degree Linear Leg Press (Plate Loaded) (601)"
+    },
+    {
+      "machine": "icarian-712",
+      "number": null,
+      "name": "Icarian | Abdominal Isolator (712)"
+    },
+    {
+      "machine": "icarian-abductor",
+      "number": null,
+      "name": "Icarian | Abductor"
+    },
+    {
+      "machine": "icarian-adductor",
+      "number": null,
+      "name": "Icarian | Adductor"
+    },
+    {
+      "machine": "icarian-618",
+      "number": null,
+      "name": "Icarian | Glute Isolator (618)"
+    },
+    {
+      "machine": "eigen-mw2dl0xb-oi7u4",
+      "number": null,
+      "name": "Icarian | Hack Squat"
+    },
+    {
+      "machine": "icarian-605",
+      "number": null,
+      "name": "Icarian | Leg Extension (605)"
+    },
+    {
+      "machine": "icarian-multi-grip-overhead-shoulder-press",
+      "number": null,
+      "name": "Icarian | Multi Grip Overhead Shoulder Press"
+    },
+    {
+      "machine": "icarian-pec-fly-rear-delt-combo",
+      "number": null,
+      "name": "Icarian | Pec Fly & Rear Delt Combo"
+    },
+    {
+      "machine": "icarian-preacher-curl",
+      "number": null,
+      "name": "Icarian | Preacher Curl"
+    },
+    {
+      "machine": "icarian-310",
+      "number": null,
+      "name": "Icarian | Row (310)"
+    },
+    {
+      "machine": "icarian-seated-leg-curl",
+      "number": null,
+      "name": "Icarian | Seated Leg Curl"
+    },
+    {
+      "machine": "icarian-smith-machine",
+      "number": null,
+      "name": "Icarian | Smith Machine"
+    },
+    {
+      "machine": "technogym-isotonic-m431",
+      "number": null,
+      "name": "Isotonic Line | Arm Curl (M431)"
+    },
+    {
+      "machine": "eigen-mwm7e5gx-ddp77",
+      "number": null,
+      "name": "Leg Press \"Car\""
+    },
+    {
+      "machine": "truefitness-stretch-cage",
+      "number": null,
+      "name": "Mobility | TRUE Stretch Cage"
+    },
+    {
+      "machine": "nautilus-multi-station-dual-adjustable-pulley-cable-crossover-5-stack",
+      "number": null,
+      "name": "Multi-Station | Dual Adjustable Pulley Cable Crossover 5 Stack Jungle Gym"
+    },
+    {
+      "machine": "nautilus-multi-station-dual-pulley-row-tower",
+      "number": null,
+      "name": "Multi-Station | Dual Pulley Row Tower"
+    },
+    {
+      "machine": "sportsart-n935-rotary-torso",
+      "number": null,
+      "name": "N935 Rotary Torso"
+    },
+    {
+      "machine": "eigen-mwahoir7-3v7rv",
+      "number": null,
+      "name": "Next Gen | Superforearm"
+    },
+    {
+      "machine": "nautilus-nitro-abdominal-bench",
+      "number": null,
+      "name": "Nitro | Abdominal Bench"
+    },
+    {
+      "machine": "nautilus-nitro-adduction-abduction",
+      "number": null,
+      "name": "Nitro | Adduction/Abduction"
+    },
+    {
+      "machine": "nautilus-nitro-biceps-curl",
+      "number": null,
+      "name": "Nitro | Biceps Curl"
+    },
+    {
+      "machine": "nautilus-nitro-compound-row",
+      "number": null,
+      "name": "Nitro | Compound Row"
+    },
+    {
+      "machine": "nautilus-nitro-lat-pulldown",
+      "number": null,
+      "name": "Nitro | Lat Pulldown"
+    },
+    {
+      "machine": "nautilus-nitro-lateral-raise",
+      "number": null,
+      "name": "Nitro | Lateral Raise"
+    },
+    {
+      "machine": "nautilus-nitro-mid-row",
+      "number": null,
+      "name": "Nitro | Mid Row"
+    },
+    {
+      "machine": "nautilus-nitro-overhead-press",
+      "number": null,
+      "name": "Nitro | Overhead Press"
+    },
+    {
+      "machine": "nautilus-nitro-pec-fly",
+      "number": null,
+      "name": "Nitro | Pec Fly"
+    },
+    {
+      "machine": "nautilus-nitro-pullover",
+      "number": null,
+      "name": "Nitro | Pullover"
+    },
+    {
+      "machine": "nautilus-nitro-rotary-torso",
+      "number": null,
+      "name": "Nitro | Rotary Torso"
+    },
+    {
+      "machine": "nautilus-nitro-seated-calf",
+      "number": null,
+      "name": "Nitro | Seated Calf"
+    },
+    {
+      "machine": "nautilus-nitro-triceps-extension",
+      "number": null,
+      "name": "Nitro | Triceps Extension"
+    },
+    {
+      "machine": "nautilus-nitro-vertical-chest",
+      "number": null,
+      "name": "Nitro | Vertical Chest"
+    },
+    {
+      "machine": "david-140",
+      "number": null,
+      "name": "Oldschool Serie | Cervical Extension (140)"
+    },
+    {
+      "machine": "matrix-performance-upright-cycle",
+      "number": null,
+      "name": "Performance Upright Cycle"
+    },
+    {
+      "machine": "cybex-plate-loaded-45-degree-donkey-calf",
+      "number": null,
+      "name": "Plate Loaded | 45 Degree Donkey Calf"
+    },
+    {
+      "machine": "hammerstrength-plate-loaded-h-squat",
+      "number": null,
+      "name": "Plate Loaded | H-Squat"
+    },
+    {
+      "machine": "ellipse-plate-loaded-pulldown",
+      "number": null,
+      "name": "Plate Loaded | Pulldown"
+    },
+    {
+      "machine": "ellipse-plate-loaded-rear-kick",
+      "number": null,
+      "name": "Plate Loaded | Rear Kick"
+    },
+    {
+      "machine": "ellipse-plate-loaded-row",
+      "number": null,
+      "name": "Plate Loaded | Row"
+    },
+    {
+      "machine": "ellipse-plate-loaded-shoulder-press",
+      "number": null,
+      "name": "Plate Loaded | Shoulder Press"
+    },
+    {
+      "machine": "hammerstrength-plate-loaded-smith-machine",
+      "number": null,
+      "name": "Plate Loaded | Smith Machine"
+    },
+    {
+      "machine": "cybex-plate-loaded-squat-press",
+      "number": null,
+      "name": "Plate Loaded | Squat Press"
+    },
+    {
+      "machine": "cybex-plate-loaded-t-bar-row",
+      "number": null,
+      "name": "Plate Loaded | T-Bar Row"
+    },
+    {
+      "machine": "flame-1o",
+      "number": null,
+      "name": "Plate Loaded | Wadenmaschine sitzend (1o)"
+    },
+    {
+      "machine": "lifefitness-plate-loaded-iso-lateral-d-y-row",
+      "number": null,
+      "name": "Plate Loaded Iso-Lateral D.Y. Row"
+    },
+    {
+      "machine": "lifefitness-plate-loaded-iso-lateral-front-lat-pulldown",
+      "number": null,
+      "name": "Plate Loaded Iso-Lateral Front Lat Pulldown"
+    },
+    {
+      "machine": "lifefitness-plate-loaded-iso-lateral-row",
+      "number": null,
+      "name": "Plate Loaded Iso-Lateral Row"
+    },
+    {
+      "machine": "lifefitness-plate-loaded-iso-lateral-super-incline-press",
+      "number": null,
+      "name": "Plate Loaded Iso-Lateral Super Incline Press"
+    },
+    {
+      "machine": "lifefitness-plate-loaded-linear-leg-press",
+      "number": null,
+      "name": "Plate Loaded Linear Leg Press"
+    },
+    {
+      "machine": "bootybuilder-booty-builder-platinum",
+      "number": null,
+      "name": "Platinum V4"
+    },
+    {
+      "machine": "cybex-prestige-chest-press",
+      "number": null,
+      "name": "Prestige | Chest Press"
+    },
+    {
+      "machine": "technogym-mg10",
+      "number": null,
+      "name": "Pure Strength Wide Chest Press"
+    },
+    {
+      "machine": "drax-ppvs-107",
+      "number": null,
+      "name": "PUREPLATE | V-Squat (PPVS-107)"
+    },
+    {
+      "machine": "dhz-gks015",
+      "number": null,
+      "name": "Rasenstrecke | Rasenstrecke 15 (GKS015)"
+    },
+    {
+      "machine": "torque-relentless-rope",
+      "number": null,
+      "name": "Relentless Rope (XERT)"
+    },
+    {
+      "machine": "technogym-selection-m965",
+      "number": null,
+      "name": "Selection | Chest incline (M965)"
+    },
+    {
+      "machine": "anyfit-pe111",
+      "number": null,
+      "name": "Selectorized Machines | Pec Fly / Rear Delt (PE111)"
+    },
+    {
+      "machine": "eigen-mw2e5r3b-p9jvy",
+      "number": null,
+      "name": "Standig Chest Press"
+    },
+    {
+      "machine": "gym80-sygnum-classic-line-abduktionsmaschine",
+      "number": null,
+      "name": "Sygnum Classic Line | Abduktionsmaschine"
+    },
+    {
+      "machine": "gym80-sygnum-classic-line-adduktionsmaschine",
+      "number": null,
+      "name": "Sygnum Classic Line | Adduktionsmaschine"
+    },
+    {
+      "machine": "gym80-sygnum-classic-line-beinbeuger",
+      "number": null,
+      "name": "Sygnum Classic Line | Beinbeuger"
+    },
+    {
+      "machine": "gym80-sygnum-classic-line-beinstrecker",
+      "number": null,
+      "name": "Sygnum Classic Line | Beinstrecker"
+    },
+    {
+      "machine": "gym80-sygnum-classic-line-brustmaschine",
+      "number": null,
+      "name": "Sygnum Classic Line | Brustmaschine"
+    },
+    {
+      "machine": "gym80-sygnum-classic-line-brustpresse",
+      "number": null,
+      "name": "Sygnum Classic Line | Brustpresse"
+    },
+    {
+      "machine": "gym80-sygnum-classic-line-butterfly",
+      "number": null,
+      "name": "Sygnum Classic Line | Butterfly"
+    },
+    {
+      "machine": "gym80-sygnum-classic-line-rear-delt-fly",
+      "number": null,
+      "name": "Sygnum Classic Line | Rear Delt Fly"
+    },
+    {
+      "machine": "gym80-sygnum-classic-line-rudermaschine",
+      "number": null,
+      "name": "Sygnum Classic Line | Rudermaschine"
+    },
+    {
+      "machine": "torque-tank-m4",
+      "number": null,
+      "name": "TANK M4 Push Sled (XTTM4-PH)"
+    },
+    {
+      "machine": "schnell-target-kompakt-line-beinpresse-45",
+      "number": null,
+      "name": "Target Kompakt Line | Beinpresse 45°"
+    },
+    {
+      "machine": "cybex-vr3-seated-leg-press",
+      "number": null,
+      "name": "VR3 | Seated Leg Press"
+    },
+    {
+      "machine": "eigen-my4a5ith-2fn4b",
+      "number": null,
+      "name": "Wadenheben"
+    },
+    {
+      "machine": "nautilus-xpload-compound-row",
+      "number": null,
+      "name": "XPload | Compound Row"
+    },
+    {
+      "machine": "nautilus-xpload-lat-pull",
+      "number": null,
+      "name": "XPload | Lat Pull"
+    },
+    {
+      "machine": "eigen-mwm79x6z-xrbk7",
+      "number": null,
+      "name": "XPload | XPload Leg Press Beinpresse"
+    }
+  ]
+}

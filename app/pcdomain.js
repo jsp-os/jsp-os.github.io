@@ -11057,6 +11057,8 @@ var PRUEFUNG_COMBOS = {
 var PRUEFUNG_NO_PATTERN = [
   "lifefitness-signature-cmcc",
   // Life Fitness – Cable column (CMCC)
+  "lifefitness-signature-series-mj5",
+  // Life Fitness – Signature Series 5 Stack Tower (MJ5), 28.12.2026
   "technogym-selection-m953",
   // Technogym – Multipower (M953)
   "technogym-element-multipower-mb800",
@@ -66640,11 +66642,16 @@ var gymMachineOrder_exports = {};
 __export(gymMachineOrder_exports, {
   CARDIO_GROUP: () => CARDIO_GROUP,
   END_GROUP: () => END_GROUP,
+  GYM_PDF_SORTS: () => GYM_PDF_SORTS,
   GYM_SORTS: () => GYM_SORTS,
+  NO_MAKER: () => NO_MAKER,
   compareNumber: () => compareNumber,
   gymGroupOf: () => gymGroupOf,
+  gymPdfSortText: () => gymPdfSortText,
   isEndMachine: () => isEndMachine,
-  orderGymMachines: () => orderGymMachines
+  orderGymMachines: () => orderGymMachines,
+  parseGymPdfSort: () => parseGymPdfSort,
+  resolveGymPdfSort: () => resolveGymPdfSort
 });
 
 // src/domain/machinesByMuscle.ts
@@ -66777,6 +66784,26 @@ var GYM_SORTS = [
   { id: "alpha", label: "A\u2013Z" },
   { id: "number", label: "Nr." }
 ];
+var GYM_PDF_SORTS = [
+  { id: "list", label: "Wie in der Liste" },
+  { id: "muscle", label: "Muskelgruppe" },
+  { id: "alpha", label: "Alphabetisch (A\u2013Z)" },
+  { id: "maker", label: "Hersteller" },
+  { id: "number", label: "Gym-Nr." },
+  { id: "build", label: "Bauart" },
+  { id: "pattern", label: "Bewegungsmuster" }
+];
+function parseGymPdfSort(raw) {
+  return GYM_PDF_SORTS.find((s) => s.id === raw)?.id ?? "list";
+}
+function resolveGymPdfSort(pdf, list4) {
+  return pdf === "list" ? list4 : pdf;
+}
+function gymPdfSortText(sort) {
+  if (sort === "alpha") return "alphabetisch sortiert";
+  return `sortiert nach ${GYM_PDF_SORTS.find((s) => s.id === sort)?.label ?? ""}`;
+}
+var NO_MAKER = "Ohne Hersteller";
 var CARDIO_GROUP = "Cardio";
 var END_GROUP = "Ganzk\xF6rper, Zubeh\xF6r, Racks, Tower und Stationen";
 var END_WORDS = [
@@ -66834,6 +66861,23 @@ function compareNumber(a2, b) {
   if (!x || !y) return x ? -1 : y ? 1 : 0;
   return x.localeCompare(y, "de", { numeric: true, sensitivity: "base" });
 }
+var pickOf = (m2) => ({
+  ...m2,
+  displayName: m2.displayName ?? m2.name,
+  machineType: m2.machineType ?? ""
+});
+function labelOf2(m2, sort) {
+  if (sort === "maker") return m2.manufacturer.trim() || NO_MAKER;
+  if (sort === "build") return machineBuild(pickOf(m2));
+  if (sort === "pattern") return movementPattern(pickOf(m2));
+  return gymGroupOf(m2);
+}
+function rankOf(label, sort) {
+  if (sort === "maker") return label === NO_MAKER ? 1 : 0;
+  if (sort === "build") return BUILDS.indexOf(label);
+  if (sort === "pattern") return PATTERNS.indexOf(label);
+  return groupRank(label);
+}
 function orderGymMachines(items, get2, sort) {
   const list4 = [...items];
   if (sort === "alpha") {
@@ -66846,11 +66890,11 @@ function orderGymMachines(items, get2, sort) {
   }
   const groups = /* @__PURE__ */ new Map();
   for (const it of list4) {
-    const label = gymGroupOf(get2(it));
+    const label = labelOf2(get2(it), sort);
     groups.set(label, [...groups.get(label) ?? [], it]);
   }
   return [...groups.entries()].sort(
-    ([a2], [b]) => groupRank(a2) - groupRank(b) || a2.localeCompare(b, "de", { sensitivity: "base" })
+    ([a2], [b]) => rankOf(a2, sort) - rankOf(b, sort) || a2.localeCompare(b, "de", { sensitivity: "base" })
   ).map(([label, its]) => ({ label, items: its.sort((a2, b) => byName2(get2(a2), get2(b))) }));
 }
 
@@ -66983,6 +67027,7 @@ var Layout2 = class {
       const sub = [
         this.input.address,
         `${count2} ${count2 === 1 ? "Maschine" : "Maschinen"}`,
+        this.input.sortText,
         `erstellt ${this.input.createdAt}`
       ].filter(Boolean).join(" \xB7 ");
       p2.text(M4, 80, this.fit(sub, A4_W - 2 * M4, 9), { size: 9, color: [0.85, 0.88, 0.93] });
@@ -73030,7 +73075,7 @@ __export(geminiSearch_exports, {
   geminiDetection: () => geminiDetection,
   geminiRequestBody: () => geminiRequestBody,
   geminiText: () => geminiText,
-  labelOf: () => labelOf2,
+  labelOf: () => labelOf3,
   mergeDetections: () => mergeDetections,
   parseGemini: () => parseGemini
 });
@@ -73116,10 +73161,10 @@ function parseGemini(text4) {
     summary: str5(j.summary) || (Object.keys(j).length ? "" : answer.slice(0, 400)),
     confidence: conf === null ? null : Math.max(0, Math.min(1, conf))
   };
-  const label = labelOf2(machine);
+  const label = labelOf3(machine);
   return { machine, label, pages };
 }
-function labelOf2(m2) {
+function labelOf3(m2) {
   const parts2 = [];
   for (const p2 of [m2.manufacturer, m2.series, m2.model]) {
     if (!p2) continue;
@@ -92806,8 +92851,8 @@ function typicalTimes(matched) {
   }
   return out;
 }
-function describeEntry(e, labelOf3) {
-  return `${fmtShort(e.date)} ${e.rest ? "Restday" : e.keys.map(labelOf3).join(" + ")}`;
+function describeEntry(e, labelOf4) {
+  return `${fmtShort(e.date)} ${e.rest ? "Restday" : e.keys.map(labelOf4).join(" + ")}`;
 }
 
 // src/domain/workoutAutoTime.ts

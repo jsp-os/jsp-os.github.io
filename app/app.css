@@ -6604,7 +6604,7 @@ html[data-theme="dark"] .prate__head { background: var(--surface-2); border: 1px
 .prate__arc.is-on { stroke: var(--orange); }
 .prate__result { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; }
 .prate__result b { max-width: 66px; font-family: var(--display); font-size: 1.75rem; line-height: 1; }
-.prate__result.is-long b { font-size: 1.05rem; -webkit-hyphens: auto; hyphens: auto; }
+.prate__result.is-long b { font-size: .92rem; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: anywhere; }
 .prate__result small { font-size: .74rem; color: #c3d2e4; }
 .prate__parts { display: grid; gap: 9px; min-width: 0; }
 .prate__part { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px 6px; font-size: .82rem; }

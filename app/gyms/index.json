@@ -8,8 +8,8 @@
    "address": "Wilhelmstraße 44 Innenstadt 72074 Tübingen Deutschland",
    "file": "anytime-tuebingen.json",
    "machines": 40,
-   "created": "2026-12-13",
-   "size": 18615
+   "created": "2026-12-28",
+   "size": 18703
   },
   {
    "id": "dasgym-wien",
@@ -17,8 +17,8 @@
    "address": "Handelskai 340 1020 Wien Österreich",
    "file": "dasgym-wien.json",
    "machines": 207,
-   "created": "2026-12-13",
-   "size": 451583,
+   "created": "2026-12-28",
+   "size": 451911,
    "own": 101
   },
   {
@@ -26,9 +26,9 @@
    "name": "Fitness First Backnang",
    "address": "Stuttgarter Straße 135 71552 Backnang",
    "file": "fitness-first-backnang.json",
-   "machines": 74,
-   "created": "2026-12-13",
-   "size": 387173,
+   "machines": 75,
+   "created": "2026-12-28",
+   "size": 387560,
    "own": 1
   },
   {
@@ -37,8 +37,8 @@
    "address": "Berg am Laim 111 81673 München",
    "file": "golds-gym-muenchen.json",
    "machines": 67,
-   "created": "2026-12-13",
-   "size": 249275
+   "created": "2026-12-28",
+   "size": 249398
   },
   {
    "id": "gruenblick-private-gym-01a1f8bc",
@@ -46,7 +46,7 @@
    "address": "Meiereistraße 14 1020 Wien, Austria",
    "file": "gruenblick-private-gym.json",
    "machines": 9,
-   "created": "2026-12-13",
+   "created": "2026-12-28",
    "size": 423531
   },
   {
@@ -55,8 +55,18 @@
    "address": "Kaiserstraße 48 74072 Heilbronn",
    "file": "mcfit-heilbronn-kiliansplatz.json",
    "machines": 61,
-   "created": "2026-12-13",
-   "size": 26654
+   "created": "2026-12-28",
+   "size": 27022
+  },
+  {
+   "id": "shapeshifters-castle-01a2af34",
+   "name": "Shapeshifters Castle",
+   "address": "In Laisen 73 \n 72766 Reutlingen",
+   "file": "shapeshifters-castle.json",
+   "machines": 133,
+   "created": "2026-12-28",
+   "size": 110893,
+   "own": 10
   },
   {
    "id": "stefans-gym-moehringen-01a2271c",
@@ -64,7 +74,7 @@
    "address": "Albstadtweg 6\n70567 Stuttgart Möhringen",
    "file": "stefans-gym-moehringen.json",
    "machines": 52,
-   "created": "2026-12-13",
+   "created": "2026-12-28",
    "size": 25428,
    "own": 4
   }
