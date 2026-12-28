@@ -12312,6 +12312,61 @@ var SYGNUM_CLASSIC_PATTERNS = {
   ]
 };
 
+// src/domain/machinePatternsNitro.ts
+var NITRO_PATTERNS = {
+  biceps_curl: [
+    "nautilus-nitro-preacher-curl"
+    // Nitro | Preacher Curl
+  ],
+  calf_seated: [
+    "nautilus-nitro-seated-calf"
+    // Nitro | Seated Calf
+  ],
+  crunch: [
+    "nautilus-nitro-abdominal-bench"
+    // Nitro | Abdominal Bench
+  ],
+  lateral_raise: [
+    "nautilus-nitro-lateral-raise"
+    // Nitro | Lateral Raise
+  ],
+  leg_curl_lying: [
+    "nautilus-nitro-prone-leg-curl"
+    // Nitro | Prone Leg Curl
+  ],
+  leg_curl_seated: [
+    "nautilus-nitro-seated-leg-curl"
+    // Nitro | Seated Leg Curl
+  ],
+  pulldown: [
+    "nautilus-nitro-lat-pulldown"
+    // Nitro | Lat Pulldown
+  ],
+  pullover: [
+    "nautilus-nitro-pullover"
+    // Nitro | Pullover
+  ],
+  shoulder_press: [
+    "nautilus-nitro-overhead-press"
+    // Nitro | Overhead Press
+  ],
+  triceps: [
+    "nautilus-nitro-v-triceps-extension"
+    // Nitro | V-Triceps Extension
+  ]
+};
+var NITRO_COMBOS = {
+  "Butterfly / Reverse Butterfly": [
+    ["nautilus-nitro-rear-delt-pec-fly", "Nitro | Rear Delt/Pec Fly"]
+  ]
+};
+var NITRO_NO_PATTERN = [
+  "nautilus-nitro-freedom-trainer",
+  // Nitro | Freedom Trainer
+  "icarian-smith-machine"
+  // Icarian | Smith Machine
+];
+
 // src/domain/machinePatternsSportsArt.ts
 var SPORTSART_PATTERNS = {
   abduction: [
@@ -17818,6 +17873,7 @@ function withConfirmed(listed) {
       ...DHZ_PATTERNS[p2] ?? [],
       ...TECA_PATTERNS[p2] ?? [],
       ...SPORTSART_PATTERNS[p2] ?? [],
+      ...NITRO_PATTERNS[p2] ?? [],
       ...FLAME_PATTERNS[p2] ?? [],
       ...PRUEFUNG_PATTERNS[p2] ?? [],
       ...SYGNUM_CLASSIC_PATTERNS[p2] ?? []
@@ -17839,6 +17895,7 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...TECA_NO_PATTERN,
   ...TORQUE_NO_PATTERN,
   ...SPORTSART_NO_PATTERN,
+  ...NITRO_NO_PATTERN,
   ...FLAME_NO_PATTERN,
   ...PRUEFUNG_NO_PATTERN
 ]);
@@ -18218,6 +18275,7 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...DHZ_COMBOS[c.label] ?? [],
     ...TECA_COMBOS[c.label] ?? [],
     ...SPORTSART_COMBOS[c.label] ?? [],
+    ...NITRO_COMBOS[c.label] ?? [],
     ...FLAME_COMBOS[c.label] ?? [],
     ...PRUEFUNG_COMBOS[c.label] ?? [],
     ...ISOTONIC_COMBOS[c.label] ?? []

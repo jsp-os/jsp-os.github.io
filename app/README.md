@@ -4928,3 +4928,7 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Dasselbe für das Datum bei Checklisten („geändert am“), Mobility-Programmen (Start), Einwilligung der Empfehlungen, „Gyms teilen“
   und Lebensmitteln aus dem Mahlzeit-Foto: kurz nach Mitternacht stand dort der Vortag.
 - 75 Kraftgeräte von SportsArt und die Leg Raise von Life Fitness mit Muskelfokus, Startpaket mit 6.052 Maschinen; die Bilder kommen als Nachtrag.
+
+## 1.396.2 (28.12.2026, PC 1.0.494): Nautilus Nitro, Precor Icarian Smith Machine
+
+- Zwölf Nitro-Geräte und die Icarian Smith Machine mit Muskelfokus, Startpaket mit 6.065 Maschinen; die Bilder kommen als Nachtrag.
