@@ -5,6 +5,7 @@
 // Beobachtung und Werte stehen immer da, Bewertung und Empfehlung nur mit Einwilligung.
 
 import * as D from "./pcdomain.js";
+import { bookSourceLink } from "./icoach.js";
 import * as P from "./pcdb.js";
 import * as O from "./pcoverview.js";
 import * as CF from "./caffeinedata.js";
@@ -121,7 +122,7 @@ export function weightJumpNoteHtml(stamp = null, db = buildDb(), t = today()) {
 
 const link = (s) => {
   const K = C();
-  return `<button class="linkbtn small" data-act="icoach-ask" data-arg="${esc(`${s.book}|${s.question}`)}">${esc(K.CONN_BOOK_LABELS[s.book])}: „${esc(s.title)}“ · ${esc(D.describePages ? D.describePages(s.pages) : `S. ${s.pages.join(", ")}`)}</button>`;
+  return bookSourceLink(s, `${esc(K.CONN_BOOK_LABELS[s.book])}: „${esc(s.title)}“`);
 };
 
 function findingHtml(f, consent) {

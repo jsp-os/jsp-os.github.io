@@ -228,9 +228,22 @@ export async function loadIds(onReady) {
   if (counts.size) onReady?.();
 }
 
-export const has = (id) => Boolean(id && counts?.has(id));
+/**
+ * Eigenes Foto (Spalte `own_photo`, 1.399.0): bei eigenen Maschinen immer, bei Maschinen der Datenbank nur ohne Bild im
+ * Paket – dort steht das eigene Foto vom PC schon an erster Stelle.
+ */
+let own = { catalog: null, map: new Map() };
+function ownPhoto(id) {
+  const catalog = X?.S?.catalog;
+  if (!catalog) return null;
+  if (own.catalog !== catalog) own = { catalog, map: new Map((catalog.machines ?? []).filter((m) => String(m.own_photo ?? "").startsWith("data:image/")).map((m) => [m.id, m])) };
+  const m = own.map.get(id);
+  return m && (m.origin === "app" || !counts?.has(id)) ? m.own_photo : null;
+}
+
+export const has = (id) => Boolean(id && (counts?.has(id) || ownPhoto(id)));
 /** Anzahl Bilder einer Maschine. */
-export const countOf = (id) => counts?.get(id) ?? 0;
+export const countOf = (id) => counts?.get(id) ?? (ownPhoto(id) ? 1 : 0);
 /** Maschinen mit Bild. */
 export const imageCount = () => counts?.size ?? 0;
 /** Bilder insgesamt. */
@@ -239,6 +252,7 @@ export const totalImages = () => [...(counts?.values() ?? [])].reduce((a, b) => 
 /** Objekt-URL des Bilds `i` einer Maschine (0 = Hauptbild) oder null. */
 export async function imageUrl(id, i = 0) {
   if (!has(id)) return null;
+  if (!i && ownPhoto(id)) return ownPhoto(id);
   const key = imageKey(id, i);
   if (urls.has(key)) return urls.get(key);
   try {
@@ -255,6 +269,13 @@ export async function imageUrl(id, i = 0) {
 
 /** Alle Bilder einer Maschine (Objekt-URLs in Reihenfolge). */
 async function machineUrls(id) {
+  const photo = ownPhoto(id);
+  // Im Bilderpaket steht das eigene Foto an erster Stelle – hier gilt das aktuelle, dahinter die übrigen Bilder
+  if (photo) return [photo, ...(counts?.has(id) ? (await packageUrls(id)).slice(1) : [])];
+  return packageUrls(id);
+}
+
+async function packageUrls(id) {
   const db = await open();
   const keys = (await result(db.transaction(IMAGES).objectStore(IMAGES).getAllKeys(IDBKeyRange.bound(id, `${id}#\uffff`))))
     .filter((k) => k === id || /^#\d+$/.test(k.slice(id.length)))
@@ -274,6 +295,8 @@ const escAttr = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;"
 
 /** Platzhalter für das Bild einer Maschine (leer, wenn es keins gibt). */
 export function thumb(id, cls = "mthumb") {
+  const photo = ownPhoto(id);
+  if (photo) return `<img class="${cls}" src="${escAttr(photo)}" alt="" decoding="async">`;
   return has(id) ? `<img class="${cls}" data-mimg="${escAttr(id)}" alt="" decoding="async">` : "";
 }
 

@@ -286,6 +286,9 @@ export async function readBackupFile(file) {
 /** Neue Maschinenliste übernehmen und speichern. */
 async function applyMachines(result, skipped = []) {
   const cat = S.catalogRaw;
+  if (cat.exercises) cat.exercises = MS.followMuscles(cat.machines, result.machines, cat.exercises);
+  S.localExercises = MS.followMuscles(cat.machines, result.machines, S.localExercises ?? []);
+  await store.set("localExercises", S.localExercises);
   cat.machines = result.machines;
   const cols = new Set([...(cat.columns?.machine ?? []), ...MS.MACHINE_COLUMNS]);
   cat.columns = { ...(cat.columns ?? {}), machine: [...cols] };

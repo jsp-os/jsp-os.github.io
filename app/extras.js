@@ -14,6 +14,7 @@ import * as L from "./logsdata.js";
 import * as GLD from "./glucosedata.js";
 import { buildDb, nutritionTabs, today } from "./diary.js";
 import { autoAttrs, autoSaveHtml, autosaveNow } from "./autosave.js";
+import { bookSourceLink } from "./icoach.js";
 import { stopwatchHtml } from "./stopwatch.js";
 import { strapFor, strapOpen, strapPanelHtml } from "./cheststrap.js";
 import { heartProfile } from "./heartfields.js";
@@ -753,7 +754,7 @@ export function goalAdviceCard(db, card, t = today()) {
   const consent = G.parseConsent(db.settings.get(G.AI_CONSENT_KEY) ?? null);
   const title = "Empfehlungen zu deinen Hauptzielen";
   const link = (s) =>
-    `<button class="linkbtn small" data-act="icoach-ask" data-arg="${esc(`${s.book}|${s.question}`)}">${esc(D.BOOKS[s.book].collection)}: „${esc(s.title)}“ · ${esc(D.describePages ? D.describePages(s.pages) : `S. ${s.pages.join(", ")}`)}</button>`;
+    bookSourceLink(s, `${esc(D.BOOKS[s.book].collection)}: „${esc(s.title)}“`);
   if (!goals.length) {
     return card("goal-advice", title, "", `<p class="muted">Noch keine Hauptziele gewählt – unter Settings → Hauptziele (z. B. Fettabbau, Muskelaufbau).</p>`, { wide: true });
   }

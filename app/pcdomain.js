@@ -38974,6 +38974,9 @@ function buildLibrary(sets2) {
   return { collections, fragen: collections.flatMap((c) => c.data.fragen) };
 }
 var BLOOD_GROUPS_THEME = "Blutgruppen";
+function sourcePage(source) {
+  return BOOKS[source.book].noPdf ? null : firstPage(source.pages, source.book);
+}
 function bookOf(q) {
   return q.buch ?? "ultima1";
 }
@@ -39337,6 +39340,1755 @@ function firstPage(pages, book = "ultima1") {
   return valid2.length ? Math.min(...valid2) : null;
 }
 
+// src/domain/newMachine.ts
+var newMachine_exports = {};
+__export(newMachine_exports, {
+  DEFAULT_CATEGORIES: () => DEFAULT_CATEGORIES,
+  MAIN_MUSCLES: () => MAIN_MUSCLES,
+  MERGE_DISMISSED_SETTING: () => MERGE_DISMISSED_SETTING,
+  OFFICIAL_MIN_SCORE: () => OFFICIAL_MIN_SCORE,
+  OWN_CATEGORY: () => OWN_CATEGORY,
+  OWN_MACHINES_FORMAT: () => OWN_MACHINES_FORMAT,
+  OWN_MANUFACTURER: () => OWN_MANUFACTURER,
+  chosenFocus: () => chosenFocus,
+  emptyNewMachine: () => emptyNewMachine,
+  formMuscles: () => formMuscles,
+  fromTemplate: () => fromTemplate,
+  guessKind: () => guessKind,
+  guessMuscles: () => guessMuscles,
+  mergeKey: () => mergeKey,
+  missingFields: () => missingFields,
+  newMachineErrors: () => newMachineErrors,
+  newMachineInput: () => newMachineInput,
+  officialMatches: () => officialMatches,
+  ownMachinesFile: () => ownMachinesFile,
+  ownMachinesFileName: () => ownMachinesFileName,
+  parseDismissed: () => parseDismissed,
+  similarMachines: () => similarMachines
+});
+
+// src/domain/machineMatch.ts
+var machineMatch_exports = {};
+__export(machineMatch_exports, {
+  MERGE_THRESHOLD: () => MERGE_THRESHOLD,
+  MIN_SCORE: () => MIN_SCORE,
+  defaultAction: () => defaultAction,
+  findCandidates: () => findCandidates,
+  nameTokens: () => nameTokens,
+  similarity: () => similarity,
+  unknownMachines: () => unknownMachines
+});
+
+// src/domain/foodSearch.ts
+var foodSearch_exports = {};
+__export(foodSearch_exports, {
+  FILTER_LABELS: () => FILTER_LABELS,
+  TIER: () => TIER,
+  describeQuery: () => describeQuery,
+  foodValues: () => foodValues,
+  fromVendor: () => fromVendor,
+  highlightParts: () => highlightParts,
+  isEmptyQuery: () => isEmptyQuery,
+  makeHay: () => makeHay,
+  matchHay: () => matchHay,
+  matchTier: () => matchTier,
+  parseFoodQuery: () => parseFoodQuery,
+  searchFoodLikes: () => searchFoodLikes,
+  searchFoods: () => searchFoods,
+  stems: () => stems,
+  typoMap: () => typoMap,
+  vocabularyOf: () => vocabularyOf,
+  warmSearch: () => warmSearch
+});
+
+// src/domain/foodSearchWords.json
+var foodSearchWords_default = {
+  _hinweis: "Suchw\xF6rter f\xFCr Lebensmittel und Supplements (1.0.366): gleichbedeutende Begriffe (\xD6sterreich, Deutschland, Englisch) und Merkmale, die auch in den Notizen gesucht werden. Gilt am PC (foodSearch.ts, Open Food Facts in off.rs) und am Handy (pcdomain.js). Alles klein, ohne Umlautpunkte, \xDF als ss.",
+  synonyms: [
+    ["topfen", "quark", "speisequark"],
+    ["paradeiser", "tomate", "tomaten", "tomato"],
+    ["schlagobers", "obers", "sahne", "schlagsahne", "cream"],
+    ["sauerrahm", "saure sahne", "sour cream"],
+    ["erdapfel", "kartoffel", "kartoffeln", "potato", "potatoes"],
+    ["faschiertes", "hackfleisch", "hack", "gehacktes", "mince", "minced"],
+    ["marille", "marillen", "aprikose", "aprikosen", "apricot"],
+    ["whey", "molkenprotein", "molkeneiweiss", "molke"],
+    ["chicken", "hahnchen", "huhn", "hendl", "huhner", "poulet", "gefluegel", "geflugel"],
+    ["karfiol", "blumenkohl", "cauliflower"],
+    ["kren", "meerrettich", "horseradish"],
+    ["ribisel", "johannisbeere", "johannisbeeren", "currant"],
+    ["schwammerl", "pilze", "pilz", "champignons", "mushroom", "mushrooms"],
+    ["eierschwammerl", "pfifferling", "pfifferlinge", "chanterelle"],
+    ["fisolen", "grune bohnen", "brechbohnen", "green beans"],
+    ["kukuruz", "mais", "corn"],
+    ["melanzani", "aubergine", "auberginen", "eggplant"],
+    ["semmel", "brotchen", "weckerl", "roll"],
+    ["palatschinke", "palatschinken", "pfannkuchen", "crepe", "pancake"],
+    ["zwetschke", "zwetschken", "zwetschge", "pflaume", "pflaumen", "plum"],
+    ["powidl", "pflaumenmus"],
+    ["vogerlsalat", "feldsalat", "rapunzel", "lamb s lettuce"],
+    ["kohlsprossen", "rosenkohl", "brussels sprouts"],
+    ["porree", "lauch", "leek"],
+    ["beiried", "roastbeef", "rumpsteak"],
+    ["germ", "hefe", "yeast"],
+    ["staubzucker", "puderzucker", "icing sugar"],
+    ["obers", "sahne", "cream"],
+    ["beef", "rind", "rindfleisch"],
+    ["pork", "schwein", "schweinefleisch"],
+    ["egg", "eggs", "ei", "eier"],
+    ["milk", "milch"],
+    ["oat", "oats", "hafer", "haferflocken"],
+    ["rice", "reis"],
+    ["peanut", "peanuts", "erdnuss", "erdnusse"],
+    ["almond", "almonds", "mandel", "mandeln"],
+    ["cheese", "kase"],
+    ["yogurt", "yoghurt", "joghurt", "jogurt"],
+    ["salmon", "lachs"],
+    ["tuna", "thunfisch"],
+    ["banana", "banane"],
+    ["apple", "apfel"],
+    ["strawberry", "erdbeere", "erdbeeren"],
+    ["chocolate", "schokolade", "schoko", "choco"],
+    ["vanilla", "vanille"],
+    ["coconut", "kokos", "kokosnuss"],
+    ["hazelnut", "haselnuss"],
+    ["protein", "eiweiss"],
+    ["creatine", "kreatin"],
+    ["casein", "kasein"]
+  ],
+  features: [
+    ["vegan"],
+    ["vegetarisch", "vegetarian", "veggie"],
+    ["laktosefrei", "lactosefrei", "lactose free", "ohne laktose"],
+    ["glutenfrei", "gluten free", "ohne gluten"],
+    ["bio", "organic", "biologisch"],
+    ["zuckerfrei", "ohne zucker", "sugar free", "ohne zuckerzusatz"],
+    ["palmolfrei", "ohne palmol"],
+    ["fructosefrei", "fruktosefrei"],
+    ["histaminarm"],
+    ["koscher", "kosher"],
+    ["halal"]
+  ]
+};
+
+// src/domain/searchFold.ts
+function normalizeSearch2(text4) {
+  return text4.toLocaleLowerCase("de-DE").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+}
+function foldSearch(text4) {
+  return normalizeSearch2(text4).replace(/[^a-z0-9]+/g, " ").replace(/(\d)([a-z])/g, "$1 $2").replace(/([a-z])(\d)/g, "$1 $2").trim();
+}
+function squashSearch(text4) {
+  return foldSearch(text4).replace(/ /g, "").replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
+}
+
+// src/domain/foodSearch.ts
+var FILTER_NAMES = {
+  kcal: "energyKcal",
+  kalorien: "energyKcal",
+  energie: "energyKcal",
+  protein: "proteinG",
+  eiweiss: "proteinG",
+  kh: "carbsG",
+  kohlenhydrate: "carbsG",
+  carbs: "carbsG",
+  fett: "fatG",
+  fat: "fatG",
+  zucker: "sugarG",
+  sugar: "sugarG",
+  ballaststoffe: "fiberG",
+  fiber: "fiberG",
+  salz: "saltG",
+  salt: "saltG",
+  gesattigt: "saturatedFatG",
+  gesattigte: "saturatedFatG"
+};
+var FILTER_LABELS = {
+  energyKcal: "kcal",
+  proteinG: "Eiwei\xDF",
+  carbsG: "KH",
+  fatG: "Fett",
+  sugarG: "Zucker",
+  fiberG: "Ballaststoffe",
+  saltG: "Salz",
+  saturatedFatG: "ges\xE4ttigte Fetts\xE4uren"
+};
+var TIER = { exact: 0, prefix: 1, start: 2, contains: 3, variant: 4, typo: 5 };
+var fold = (s) => foldSearch(s);
+var SYNONYMS = (() => {
+  const map2 = /* @__PURE__ */ new Map();
+  for (const group of foodSearchWords_default.synonyms) {
+    const g2 = group.map(fold);
+    for (const w of g2) {
+      const set = map2.get(w) ?? /* @__PURE__ */ new Set();
+      g2.forEach((x) => set.add(x));
+      map2.set(w, set);
+    }
+  }
+  return new Map([...map2].map(([k, v]) => [k, [...v].filter((x) => x !== k)]));
+})();
+var FEATURES = foodSearchWords_default.features.map((g2) => g2.map(fold));
+function stems(word) {
+  const out = [];
+  for (const end of ["en", "er", "n", "s", "e"]) {
+    if (word.length - end.length >= 4 && word.endsWith(end)) out.push(word.slice(0, -end.length));
+  }
+  if (word === "eier") out.push("ei");
+  return out;
+}
+function variantsOf(word) {
+  const set = /* @__PURE__ */ new Set();
+  for (const s of stems(word)) set.add(s);
+  for (const w of [word, ...stems(word)]) for (const syn of SYNONYMS.get(w) ?? []) set.add(syn);
+  set.delete(word);
+  return [...set];
+}
+var FILTER_RE = /([a-zäöüß]+)\s*(<=|>=|=<|=>|<|>|=)\s*(\d+(?:[.,]\d+)?)\s*(?:g|kcal|mg)?(?![a-z0-9])/gi;
+function parseFoodQuery(raw) {
+  const filters = [];
+  const rest = raw.replace(FILTER_RE, (all, name, op2, num16) => {
+    const key = FILTER_NAMES[fold(name).replace(/ /g, "")];
+    if (!key) return all;
+    const o = op2 === "=<" ? "<=" : op2 === "=>" ? ">=" : op2;
+    filters.push({ key, op: o, value: Number(num16.replace(",", ".")) });
+    return " ";
+  });
+  let text4 = ` ${fold(rest)} `;
+  const features = [];
+  for (const g2 of FEATURES) {
+    const hit2 = g2.find((w) => text4.includes(` ${w} `));
+    if (hit2) {
+      features.push(g2);
+      text4 = text4.replace(` ${hit2} `, " ");
+    }
+  }
+  text4 = text4.trim().replace(/\s+/g, " ");
+  const terms2 = text4.split(" ").filter(Boolean).map((w) => {
+    const variants2 = variantsOf(w);
+    return {
+      full: w,
+      squashed: squashSearch(w),
+      variants: variants2,
+      variantsSquashed: variants2.map(squashSearch)
+    };
+  });
+  return { text: text4, terms: terms2, features, filters };
+}
+var isEmptyQuery = (q) => q.terms.length === 0 && q.features.length === 0 && q.filters.length === 0;
+var hayCache = /* @__PURE__ */ new WeakMap();
+var MEMO_MAX = 25e4;
+var hayByText = /* @__PURE__ */ new Map();
+var notesByText = /* @__PURE__ */ new Map();
+function remember(map2, key, make) {
+  let v = map2.get(key);
+  if (v === void 0) {
+    if (map2.size >= MEMO_MAX) map2.clear();
+    v = make();
+    map2.set(key, v);
+  }
+  return v;
+}
+var foldedNotes = (raw) => raw ? remember(notesByText, raw, () => ` ${fold(raw)} `) : "  ";
+var makeHay = (name, full2, squashed = squashSearch(full2)) => ({
+  name,
+  full: full2,
+  padded: ` ${full2} `,
+  squashed
+});
+function hayOf(item2, owner = item2) {
+  const c = hayCache.get(owner);
+  if (c && c.name === item2.name && c.brand === item2.brand && c.category === item2.category) {
+    return c.hay;
+  }
+  const brand = item2.brand ?? "";
+  const category = item2.category ?? "";
+  const hay = remember(
+    hayByText,
+    `${item2.name}\0${brand}\0${category}`,
+    () => makeHay(fold(item2.name), fold(`${item2.name} ${brand} ${category}`))
+  );
+  hayCache.set(owner, { name: item2.name, brand: item2.brand, category: item2.category, hay });
+  return hay;
+}
+var squashMemo = /* @__PURE__ */ new Map();
+function squashOnce(w) {
+  let v = squashMemo.get(w);
+  if (v === void 0) {
+    if (squashMemo.size > 5e3) squashMemo.clear();
+    v = squashSearch(w);
+    squashMemo.set(w, v);
+  }
+  return v;
+}
+function contains(h, w, squashed) {
+  if (w.length <= 2) return h.padded.includes(` ${w}`);
+  return h.full.includes(w) || squashed.length >= 3 && h.squashed.includes(squashed);
+}
+function passes(values, f2) {
+  const v = values?.[f2.key];
+  if (v === null || v === void 0 || !Number.isFinite(v)) return false;
+  switch (f2.op) {
+    case "<":
+      return v < f2.value;
+    case "<=":
+      return v <= f2.value;
+    case ">":
+      return v > f2.value;
+    case ">=":
+      return v >= f2.value;
+    default:
+      return Math.abs(v - f2.value) < 0.05;
+  }
+}
+function hasFeature(notesRaw, h, group) {
+  const notes = foldedNotes(notesRaw);
+  return group.some((w) => h.padded.includes(` ${w} `) || notes.includes(` ${w}`));
+}
+function matchTier(item2, q, typo) {
+  return matchHay(hayOf(item2), q, typo, item2.notes, item2.values);
+}
+function matchOwned(item2, owner, q, typo) {
+  const key = typeof owner === "object" && owner !== null ? owner : item2;
+  return matchHay(hayOf(item2, key), q, typo, item2.notes, item2.values);
+}
+function matchHay(h, q, typo, notes, values) {
+  if (!q.filters.every((f2) => passes(values, f2))) return null;
+  if (!q.features.every((g2) => hasFeature(notes, h, g2))) return null;
+  let viaVariant = false;
+  let viaTypo = false;
+  for (const t of q.terms) {
+    if (contains(h, t.full, t.squashed)) continue;
+    const vs = t.variantsSquashed;
+    if (t.variants.some((v, i) => contains(h, v, vs?.[i] ?? squashSearch(v)))) {
+      viaVariant = true;
+      continue;
+    }
+    const alt = typo?.get(t.full);
+    if (alt && alt.some((v) => contains(h, v, squashOnce(v)))) {
+      viaTypo = true;
+      continue;
+    }
+    return null;
+  }
+  if (viaTypo) return TIER.typo;
+  if (viaVariant) return TIER.variant;
+  if (q.text === "" || h.name === q.text) return TIER.exact;
+  if (h.name.startsWith(q.text)) return TIER.prefix;
+  const first = q.terms[0]?.full ?? "";
+  if (h.name.startsWith(first) || h.name.includes(` ${first}`)) return TIER.start;
+  return TIER.contains;
+}
+function editDistance2(a2, b, max) {
+  if (Math.abs(a2.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a2.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      const v = Math.min(
+        prev[j] + 1,
+        cur[j - 1] + 1,
+        prev[j - 1] + (a2[i - 1] === b[j - 1] ? 0 : 1)
+      );
+      cur.push(v);
+      if (v < best) best = v;
+    }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function vocabularyOf(texts2) {
+  const set = /* @__PURE__ */ new Set();
+  for (const t of texts2) for (const w of t.split(" ")) if (w.length >= 3) set.add(w);
+  return set;
+}
+var vocabulary = (items, owners) => vocabularyOf(
+  items.map((it, i) => {
+    const o = owners[i];
+    return hayOf(it, typeof o === "object" && o !== null ? o : it).full;
+  })
+);
+function typoMap(terms2, vocab) {
+  const words4 = [...vocab];
+  const out = /* @__PURE__ */ new Map();
+  for (const t of terms2) {
+    if (t.full.length < 4 || /^\d/.test(t.full)) continue;
+    const max = t.full.length >= 8 ? 2 : 1;
+    const alt = words4.filter((w) => {
+      if (Math.abs(w.length - t.full.length) > max && !w.startsWith(t.full.slice(0, 3)))
+        return false;
+      return editDistance2(t.full, w, max) <= max || w.length > t.full.length && editDistance2(t.full, w.slice(0, t.full.length), max) <= max;
+    });
+    if (alt.length) out.set(t.full, alt.slice(0, 20));
+  }
+  return out;
+}
+function searchFoods(items, query, get2, limit = Infinity) {
+  const q = typeof query === "string" ? parseFoodQuery(query) : query;
+  if (isEmptyQuery(q)) return items.slice(0, limit).map((item2) => ({ item: item2, tier: TIER.exact }));
+  const likes = items.map(get2);
+  let hits = [];
+  likes.forEach((l, i) => {
+    const tier = matchOwned(l, items[i], q);
+    if (tier !== null) hits.push({ i, tier });
+  });
+  if (hits.length === 0 && q.terms.length > 0) {
+    const typo = typoMap(q.terms, vocabulary(likes, items));
+    if (typo.size) {
+      likes.forEach((l, i) => {
+        const tier = matchOwned(l, items[i], q, typo);
+        if (tier !== null) hits.push({ i, tier });
+      });
+    }
+  }
+  hits = hits.sort((a2, b) => {
+    const x = likes[a2.i];
+    const y = likes[b.i];
+    return a2.tier - b.tier || (y.usage ?? 0) - (x.usage ?? 0) || Number(y.own ?? false) - Number(x.own ?? false) || x.name.localeCompare(y.name, "de");
+  });
+  return hits.slice(0, limit).map((h) => ({ item: items[h.i], tier: h.tier }));
+}
+function warmSearch(items, get2, step2 = 1500) {
+  let i = 0;
+  let timer = null;
+  const run = () => {
+    const end = Math.min(items.length, i + step2);
+    for (; i < end; i++) {
+      const it = items[i];
+      const like = get2(it);
+      hayOf(like, typeof it === "object" && it !== null ? it : like);
+    }
+    timer = i < items.length ? setTimeout(run, 0) : null;
+  };
+  timer = setTimeout(run, 0);
+  return () => {
+    if (timer !== null) clearTimeout(timer);
+    timer = null;
+  };
+}
+var searchFoodLikes = (items, query, limit = Infinity) => searchFoods(items, query, (x) => x, limit).map((h) => h.item);
+var fromVendor = (notes) => /Angaben laut https?:\/\/|Open Food Facts|Herstellerpaket/i.test(notes ?? "");
+function foodValues(f2) {
+  return {
+    energyKcal: f2.energyKcal,
+    proteinG: f2.proteinG,
+    carbsG: f2.carbsG,
+    fatG: f2.fatG,
+    sugarG: f2.sugarG,
+    fiberG: f2.fiberG,
+    saltG: f2.saltG,
+    saturatedFatG: f2.saturatedFatG
+  };
+}
+function foldMap(text4) {
+  let folded = "";
+  const from = [];
+  let i = 0;
+  for (const ch of text4) {
+    const f2 = foldSearch(ch === " " ? " " : `${ch}`) || " ";
+    for (const c of f2) {
+      folded += c;
+      from.push(i);
+    }
+    i += ch.length;
+  }
+  return { folded, from };
+}
+function highlightParts(text4, query) {
+  const q = typeof query === "string" ? parseFoodQuery(query) : query;
+  if (!q.terms.length || !text4) return [{ text: text4, hit: false }];
+  const { folded, from } = foldMap(text4);
+  const words4 = [
+    ...new Set(
+      q.terms.flatMap(
+        (t) => folded.includes(t.full) ? [t.full] : t.variants.filter((v) => folded.includes(v))
+      )
+    )
+  ].filter((w) => w.length >= 2 || q.terms.some((t) => t.full === w));
+  const mark = new Array(text4.length).fill(false);
+  for (const w of words4) {
+    let at2 = folded.indexOf(w);
+    while (at2 >= 0) {
+      const start = from[at2];
+      const endFold = at2 + w.length - 1;
+      const end = (from[endFold] ?? text4.length - 1) + 1;
+      for (let k = start; k < end; k++) mark[k] = true;
+      at2 = folded.indexOf(w, at2 + 1);
+    }
+  }
+  const parts2 = [];
+  for (let k = 0; k < text4.length; k++) {
+    const last = parts2[parts2.length - 1];
+    if (last && last.hit === mark[k]) last.text += text4[k];
+    else parts2.push({ text: text4[k], hit: mark[k] });
+  }
+  return parts2;
+}
+function describeQuery(q) {
+  const f2 = q.filters.map(
+    (x) => `${FILTER_LABELS[x.key]} ${x.op.replace("<=", "\u2264").replace(">=", "\u2265")} ${String(x.value).replace(".", ",")}`
+  );
+  return [...f2, ...q.features.map((g2) => g2[0])].join(" \xB7 ");
+}
+
+// src/domain/search.ts
+var searchText = (text4) => ({
+  full: foldSearch(text4),
+  squashed: squashSearch(text4)
+});
+var searchTerms2 = (query) => foldSearch(query).split(" ").filter(Boolean).map((w) => ({ full: w, squashed: squashSearch(w) }));
+function matchesTerms(hay, terms2) {
+  return terms2.every(
+    (w) => hay.full.includes(w.full) || w.squashed !== "" && hay.squashed.includes(w.squashed)
+  );
+}
+function exactWords(list4) {
+  const out = /* @__PURE__ */ new Set();
+  for (const raw of list4 ?? []) {
+    const full2 = normalizeSearch2(raw);
+    if (full2) out.add(full2);
+    for (const part of raw.split("/")) {
+      const p2 = normalizeSearch2(part);
+      if (p2) out.add(p2);
+    }
+  }
+  return [...out];
+}
+var optionLike = (o) => ({
+  name: o.label,
+  brand: o.detail ?? null,
+  category: (o.keywords ?? []).join(" "),
+  notes: o.notes ?? null,
+  values: o.values
+});
+var optionKeys = /* @__PURE__ */ new WeakMap();
+var foldedLabels = /* @__PURE__ */ new Map();
+function optionKey(o) {
+  const c = optionKeys.get(o);
+  if (c && c.label === o.label && c.exact === o.exact) return c;
+  let folded = foldedLabels.get(o.label);
+  if (folded === void 0) {
+    if (foldedLabels.size >= 25e4) foldedLabels.clear();
+    folded = normalizeSearch2(o.label);
+    foldedLabels.set(o.label, folded);
+  }
+  const k = {
+    label: o.label,
+    exact: o.exact,
+    folded,
+    exactWords: exactWords(o.exact)
+  };
+  optionKeys.set(o, k);
+  return k;
+}
+var PLAIN_EXTRA = /* @__PURE__ */ new Set([
+  "roh",
+  "frisch",
+  "gekocht",
+  "gegart",
+  "gedunstet",
+  "gedampft",
+  "natur",
+  "naturell",
+  "ganz",
+  "geschalt",
+  "bls",
+  "4.0",
+  "4,0",
+  "(bls",
+  "4.0)"
+]);
+function onlyPlainExtra(label, words4) {
+  if (!words4.length) return false;
+  const parts2 = label.split(/[\s,()]+/).filter(Boolean);
+  return parts2.every((p2) => words4.some((w) => p2 === w || p2.startsWith(w)) || PLAIN_EXTRA.has(p2));
+}
+function filterOptions(options, query, limit = 8) {
+  const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
+  const hits = searchFoods(options, query, optionLike);
+  const first = words4[0] ?? "";
+  const scored = hits.map(({ item: o, tier }) => {
+    const key = optionKey(o);
+    const label = key.folded;
+    const rank = first === "" ? 2 : label.startsWith(first) ? 0 : label.includes(` ${first}`) ? 1 : 2;
+    const exact = key.exactWords;
+    const hit2 = words4.some((w) => exact.includes(w)) ? 0 : 1;
+    const usage = o.usage ?? 0;
+    const plain2 = tier === 1 && onlyPlainExtra(label, words4) ? 0 : tier;
+    const level2 = Math.max(0, plain2 - (usage > 0 && plain2 <= 1 ? 1 : 0));
+    return { o, hit: hit2, tier: level2, rank, label, prio: o.priority ?? 0, usage };
+  });
+  scored.sort(
+    (a2, b) => a2.hit - b.hit || a2.tier - b.tier || a2.prio - b.prio || b.usage - a2.usage || a2.rank - b.rank || a2.label.localeCompare(b.label, "de")
+  );
+  return scored.slice(0, limit).map((x) => x.o);
+}
+
+// src/domain/smartSearch.ts
+var SYNONYM_GROUPS = [
+  [
+    "brustpresse",
+    "chest press",
+    "brustdr\xFCcken maschine",
+    "seated chest press",
+    "vertical chest press"
+  ],
+  ["bankdr\xFCcken", "bench press", "flachbankdr\xFCcken", "flat bench", "brustdr\xFCcken"],
+  ["schr\xE4gbankdr\xFCcken", "incline press", "incline bench", "schr\xE4gbank", "incline chest"],
+  ["negativbankdr\xFCcken", "decline press", "decline bench", "negativbank"],
+  ["butterfly", "pec deck", "pec fly", "chest fly", "brustfliegen", "fliegende", "flys"],
+  ["reverse butterfly", "reverse fly", "rear delt", "reverse pec deck", "hintere schulter"],
+  ["beinpresse", "leg press", "beinpressen"],
+  ["kniebeuge", "squat", "kniebeugen", "hack squat", "pendulum squat", "belt squat"],
+  ["beinstrecker", "leg extension", "beinstreckung", "quadrizeps maschine"],
+  ["beinbeuger", "leg curl", "beinbeugen", "hamstring curl", "lying leg curl", "seated leg curl"],
+  [
+    "latzug",
+    "lat pulldown",
+    "lat pull down",
+    "latziehen",
+    "pulldown",
+    "lat maschine",
+    "lat machine"
+  ],
+  ["klimmzug", "pull up", "pullup", "chin up", "klimmz\xFCge", "assisted pull up"],
+  [
+    "rudern",
+    "row",
+    "seated row",
+    "rudermaschine",
+    "kabelrudern",
+    "cable row",
+    "t-bar row",
+    "low row"
+  ],
+  ["ruderger\xE4t", "rowing machine", "rower", "ergometer rudern", "concept2"],
+  ["schulterpresse", "shoulder press", "schulterdr\xFCcken", "overhead press", "military press"],
+  ["seitheben", "lateral raise", "seitheben maschine", "side raise"],
+  [
+    "bizepscurl",
+    "biceps curl",
+    "bizeps curl",
+    "arm curl",
+    "armbeuger",
+    "preacher curl",
+    "scott curl"
+  ],
+  [
+    "trizepsdr\xFCcken",
+    "triceps extension",
+    "triceps pushdown",
+    "trizeps",
+    "armstrecker",
+    "french press"
+  ],
+  ["dips", "dip", "barren", "dip maschine"],
+  [
+    "bauchmaschine",
+    "ab crunch",
+    "abdominal",
+    "crunch",
+    "bauchmuskel",
+    "bauchpresse",
+    "bauch",
+    "abs",
+    "core"
+  ],
+  ["r\xFCckenstrecker", "back extension", "hyperextension", "lower back", "hyperextensions"],
+  ["kreuzheben", "deadlift", "rum\xE4nisches kreuzheben", "romanian deadlift"],
+  ["adduktoren", "adduktion", "adductor", "hip adduction", "innenschenkel"],
+  ["abduktoren", "abduktion", "abductor", "hip abduction", "au\xDFenschenkel"],
+  ["hip thrust", "hip trainer", "glute bridge", "h\xFCftstrecken", "glute drive", "beckenheben"],
+  ["glute kickback", "kickback", "ges\xE4\xDFkick", "glute kick"],
+  ["wadenheben", "calf raise", "waden", "calf press", "wade", "calf", "calves"],
+  ["multipresse", "smith machine", "smith"],
+  [
+    "kabelzug",
+    "cable",
+    "kabelturm",
+    "cable crossover",
+    "crossover",
+    "kabelstation",
+    // Ergänzt 06.12.2026: „Seilzug“ und „Seil“ sind im Sprachgebrauch dasselbe Gerät
+    "seilzug",
+    "seil",
+    "dual adjustable pulley",
+    "verstellbarer seilzug",
+    "pulley",
+    "zugturm"
+  ],
+  ["laufband", "treadmill", "laufen", "running"],
+  ["crosstrainer", "elliptical", "ellipsentrainer"],
+  ["fahrradergometer", "bike", "fahrrad", "spinning", "radfahren", "ergometer", "cycle"],
+  ["stepper", "stair climber", "treppensteiger", "stairmaster"],
+  ["nackenmaschine", "neck", "nacken"],
+  // Weitere Geräte und Bauarten (1.0.174): finden Maschinen mit englischen Namen
+  ["unterarm", "forearm", "wrist curl", "handgelenk"],
+  ["rotation", "torso rotation", "rotary torso", "oberk\xF6rperdrehung", "rotary"],
+  ["pullover", "pull over", "\xFCberz\xFCge"],
+  ["beinheben", "leg raise", "knee raise", "captains chair", "kapit\xE4nsstuhl", "knieheben"],
+  ["h\xFCftstrecker", "hip extension", "multi hip", "rear kick", "multi-hip"],
+  ["frontheben", "front raise"],
+  ["face pull", "facepull", "gesichtszug"],
+  ["scheibengewicht", "plate loaded", "hantelscheiben", "plate-loaded"],
+  ["steckgewicht", "selectorized", "weight stack", "selektorisiert", "selector"],
+  ["freihantel", "free weight", "dumbbell", "kurzhantel", "barbell", "langhantel"],
+  ["skiergometer", "skierg", "ski erg", "langlauf"],
+  ["airbike", "air bike", "assault bike", "fan bike"],
+  ["schlitten", "sled", "prowler"],
+  ["shrugs", "shrug", "schulterheben", "nackenheben"],
+  // Muskeln und Muskelgruppen (1.0.257, Wunsch des Nutzers 29.11.2026: Synonyme grundsätzlich beachten –
+  // Abkürzungen, Englisch ↔ Deutsch und Umgangssprache wie „Po“ oder „Booty“)
+  [
+    "ges\xE4\xDF",
+    "gluteus",
+    "glutes",
+    "glute",
+    "po",
+    "booty",
+    "hintern",
+    "ges\xE4\xDFmuskel",
+    "ges\xE4\xDFmuskulatur",
+    "gluteal",
+    "gluteus maximus",
+    "gluteus medius"
+  ],
+  ["latissimus", "lat", "lats", "latissimus dorsi", "breiter r\xFCckenmuskel"],
+  ["bizeps", "biceps", "bicep", "oberarmbeuger"],
+  ["trizeps", "triceps", "tricep", "oberarmstrecker"],
+  ["brust", "chest", "pecs", "pec", "pectoralis", "brustmuskel", "brustmuskulatur"],
+  ["schulter", "schultern", "shoulder", "shoulders", "delts", "delt", "deltoid", "deltamuskel"],
+  ["r\xFCcken", "back", "r\xFCckenmuskulatur", "oberer r\xFCcken", "upper back"],
+  ["trapez", "trapezius", "traps", "kapuzenmuskel"],
+  ["quadrizeps", "quadriceps", "quads", "quad", "vorderer oberschenkel", "rectus femoris"],
+  ["hamstrings", "hamstring", "ischiocrurale", "hintere oberschenkel", "oberschenkelr\xFCckseite"],
+  [
+    "bauchmuskulatur",
+    "bauchmuskeln",
+    "abs",
+    "sixpack",
+    "six pack",
+    "abdominals",
+    "rectus abdominis"
+  ],
+  ["seitliche bauchmuskulatur", "obliques", "oblique", "schr\xE4ge bauchmuskeln", "taille"],
+  ["unterer r\xFCcken", "lower back", "erector spinae", "lendenmuskulatur", "lumbar"],
+  ["h\xFCftbeuger", "hip flexor", "hip flexors", "iliopsoas", "psoas"],
+  ["tibialis", "tibialis anterior", "schienbein", "shin"],
+  ["rotatorenmanschette", "rotator cuff", "rotatoren"],
+  ["beine", "bein", "legs", "oberschenkel", "thigh", "thighs"]
+];
+var RELATED = {
+  brustpresse: ["bankdr\xFCcken", "schr\xE4gbankdr\xFCcken", "butterfly", "dips"],
+  bankdr\u00FCcken: ["brustpresse", "schr\xE4gbankdr\xFCcken", "negativbankdr\xFCcken", "dips"],
+  schr\u00E4gbankdr\u00FCcken: ["bankdr\xFCcken", "brustpresse", "schulterpresse"],
+  negativbankdr\u00FCcken: ["bankdr\xFCcken", "dips"],
+  butterfly: ["brustpresse", "kabelzug"],
+  "reverse butterfly": ["seitheben", "rudern"],
+  beinpresse: ["kniebeuge", "beinstrecker", "hip thrust"],
+  kniebeuge: ["beinpresse", "beinstrecker", "multipresse"],
+  beinstrecker: ["beinpresse", "kniebeuge"],
+  beinbeuger: ["kreuzheben", "r\xFCckenstrecker", "hip thrust"],
+  latzug: ["klimmzug", "rudern"],
+  klimmzug: ["latzug", "rudern"],
+  rudern: ["latzug", "klimmzug", "reverse butterfly"],
+  schulterpresse: ["seitheben", "schr\xE4gbankdr\xFCcken"],
+  seitheben: ["schulterpresse", "reverse butterfly"],
+  bizepscurl: ["kabelzug"],
+  trizepsdr\u00FCcken: ["dips", "kabelzug"],
+  dips: ["trizepsdr\xFCcken", "bankdr\xFCcken"],
+  r\u00FCckenstrecker: ["kreuzheben", "beinbeuger"],
+  kreuzheben: ["r\xFCckenstrecker", "beinbeuger", "hip thrust"],
+  "hip thrust": ["glute kickback", "abduktoren", "kreuzheben"],
+  "glute kickback": ["hip thrust", "abduktoren"],
+  adduktoren: ["abduktoren"],
+  abduktoren: ["adduktoren", "glute kickback"],
+  laufband: ["crosstrainer", "stepper"],
+  crosstrainer: ["laufband", "fahrradergometer"],
+  fahrradergometer: ["crosstrainer", "ruderger\xE4t"],
+  ruderger\u00E4t: ["fahrradergometer", "rudern"]
+};
+function compactSearch(text4) {
+  return normalizeSearch2(text4).replace(/[^a-z0-9]/g, "");
+}
+function editDistance3(a2, b, max = 2) {
+  if (Math.abs(a2.length - b.length) > max) return max + 1;
+  const d = Array.from(
+    { length: a2.length + 1 },
+    (_, i) => Array.from({ length: b.length + 1 }, (_2, j) => i === 0 ? j : j === 0 ? i : 0)
+  );
+  for (let i = 1; i <= a2.length; i++) {
+    let rowMin = Infinity;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a2[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a2[i - 1] === b[j - 2] && a2[i - 2] === b[j - 1]) {
+        v = Math.min(v, d[i - 2][j - 2] + 1);
+      }
+      d[i][j] = v;
+      rowMin = Math.min(rowMin, v);
+    }
+    if (rowMin > max) return max + 1;
+  }
+  return d[a2.length][b.length];
+}
+var typoBudget = (len) => len < 4 ? 0 : len < 8 ? 1 : 2;
+var COMPACT_GROUPS = SYNONYM_GROUPS.map((g2) => g2.map(compactSearch));
+var SHORT_TERMS = new Set(COMPACT_GROUPS.flat().filter((t) => t.length <= 3));
+var FIRST_MUSCLE_GROUP = SYNONYM_GROUPS.findIndex((g2) => g2[0] === "ges\xE4\xDF");
+function matchingGroups(query) {
+  const q = compactSearch(query);
+  if (q.length < 2) return [];
+  const out = [];
+  COMPACT_GROUPS.forEach((terms2, i) => {
+    const hit2 = i >= FIRST_MUSCLE_GROUP ? (
+      // Muskeln: die ganze Eingabe ist der Begriff oder dessen Anfang ab 4 Buchstaben,
+      // Tippfehler ab 5 Buchstaben („Bizpes“); zweistellige Begriffe („Po“) nur genau
+      [q].some(
+        (w) => terms2.some(
+          (t) => t === w || w.length >= 4 && t.startsWith(w) || t.length >= 5 && w.length >= 4 && editDistance3(w, t, typoBudget(t.length)) <= typoBudget(t.length)
+        )
+      )
+    ) : q.length >= 3 && terms2.some(
+      (t) => t === q || q.length >= 4 && t.startsWith(q) || t.length >= 4 && q.includes(t) || editDistance3(q, t, typoBudget(t.length)) <= typoBudget(t.length)
+    );
+    if (hit2) out.push(i);
+  });
+  return out;
+}
+function synonymTerms(query) {
+  return matchingGroups(query).flatMap((i) => COMPACT_GROUPS[i]);
+}
+function fixedWords(words4) {
+  if (words4.length < 2) return [];
+  const groups = matchingGroups(words4.join(" "));
+  if (groups.length === 0) return [];
+  const inTerm = new Set(
+    searchUnits(words4.join(" ")).flatMap((u) => u.terms.length ? u.words : [])
+  );
+  return words4.filter((w, i) => {
+    if (inTerm.has(w)) return false;
+    const rest = matchingGroups(words4.filter((__, j) => j !== i).join(" "));
+    return groups.every((g2) => rest.includes(g2));
+  });
+}
+function searchDoc(text4, main) {
+  return {
+    words: normalizeSearch2(text4).split(/[^a-z0-9]+/).filter(Boolean),
+    compact: compactSearch(text4),
+    ...main === void 0 ? {} : { main: compactSearch(main) }
+  };
+}
+var docHas = (d, t) => t.length >= 4 && !/^[0-9]+$/.test(t) ? d.compact.includes(t) : d.words.some((w) => w === t);
+function searchUnits(query) {
+  const words4 = normalizeSearch2(query).split(/[^a-z0-9]+/).filter(Boolean);
+  const out = [];
+  for (let i = 0; i < words4.length; ) {
+    let len = Math.min(4, words4.length - i);
+    let terms2 = [];
+    for (; len > 0; len--) {
+      const text4 = words4.slice(i, i + len).join("");
+      terms2 = COMPACT_GROUPS.filter((g2) => g2.includes(text4)).flat();
+      if (terms2.length > 0) break;
+    }
+    const n3 = Math.max(1, len);
+    const part = words4.slice(i, i + n3);
+    out.push({ text: part.join(""), words: part, terms: terms2 });
+    i += n3;
+  }
+  return out;
+}
+function bestMatches(docs2, query) {
+  const score2 = new Float64Array(docs2.length);
+  let vocabulary2 = null;
+  for (const u of searchUnits(query)) {
+    const find = (terms2) => docs2.flatMap((d, i) => terms2.some((t) => docHas(d, t)) ? [i] : []);
+    let hits = find([u.text, ...u.terms]);
+    if (hits.length === 0 && u.text.length >= 2) {
+      hits = docs2.flatMap((d, i) => d.words.some((w) => w.startsWith(u.text)) ? [i] : []);
+    }
+    let typo = false;
+    if (hits.length === 0 && typoBudget(u.text.length) > 0) {
+      typo = true;
+      vocabulary2 ?? (vocabulary2 = [...new Set(docs2.flatMap((d) => d.words))]);
+      const budget = typoBudget(u.text.length);
+      const near2 = new Set(
+        vocabulary2.filter((w) => w.length >= 4 && editDistance3(u.text, w, budget) <= budget)
+      );
+      hits = docs2.flatMap((d, i) => d.words.some((w) => near2.has(w)) ? [i] : []);
+      if (hits.length === 0) hits = find(synonymTerms(u.text));
+    }
+    if (hits.length === 0) continue;
+    const weight = 1 + Math.log(docs2.length / hits.length);
+    const inMain = [u.text, ...u.terms].filter((t) => t.length >= 3);
+    for (const i of hits) {
+      const main = docs2[i].main;
+      const near2 = main === void 0 || typo || inMain.some((t) => main.includes(t));
+      score2[i] += near2 ? weight : weight * 0.3;
+    }
+  }
+  const top = score2.reduce((a2, b) => Math.max(a2, b), 0);
+  return top === 0 ? [] : docs2.flatMap((_, i) => score2[i] >= top - 1e-9 ? [i] : []);
+}
+function relatedGroups(groups) {
+  const names = new Set(groups.map((i) => SYNONYM_GROUPS[i][0]));
+  const out = /* @__PURE__ */ new Set();
+  for (const i of groups) {
+    for (const r2 of RELATED[SYNONYM_GROUPS[i][0]] ?? []) {
+      if (names.has(r2)) continue;
+      const idx = SYNONYM_GROUPS.findIndex((g2) => g2[0] === r2);
+      if (idx >= 0) out.add(idx);
+    }
+  }
+  return [...out];
+}
+function prepare(o) {
+  const label = normalizeSearch2(o.label);
+  const exact = exactWords(o.exact);
+  const hay = `${label} ${normalizeSearch2(o.detail ?? "")} ${normalizeSearch2((o.keywords ?? []).join(" "))}`;
+  return {
+    o,
+    label,
+    // Nummern (z. B. Studionummer) sind auch Suchwörter
+    words: [...hay.split(/[^a-z0-9]+/).filter(Boolean), ...exact],
+    compact: compactSearch(hay),
+    main: compactSearch(`${o.label} ${o.detail ?? ""}`),
+    exact
+  };
+}
+var KIND_ORDER2 = { exact: 0, synonym: 1, related: 2, typo: 3 };
+function smartFilter(options, query, limit = 8) {
+  const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
+  const parts2 = words4.flatMap((w) => w.split(/[^a-z0-9]+/).filter(Boolean));
+  const q = compactSearch(query);
+  const prepared = options.map(prepare);
+  const kinds = /* @__PURE__ */ new Map();
+  let synonyms = [];
+  if (words4.length === 0) {
+    for (const p2 of prepared) kinds.set(p2, "exact");
+  } else {
+    for (const p2 of prepared) {
+      const hay = p2.words.join(" ");
+      const wordOk = (w, i) => w.length <= 2 || SHORT_TERMS.has(w) ? p2.words.includes(w) || // gerade getippter Anfang des nächsten Wortes („arm curl t…“) blendet nichts aus
+      i > 0 && i === parts2.length - 1 && !SHORT_TERMS.has(w) && hay.includes(` ${w}`) : hay.includes(w);
+      if (words4.every((w) => p2.exact.includes(w)) || parts2.length > 0 && parts2.every(wordOk) || q.length >= 4 && p2.compact.includes(q)) {
+        kinds.set(p2, "exact");
+      }
+    }
+    const groups = matchingGroups(query);
+    const terms2 = (idx) => idx.flatMap((i) => COMPACT_GROUPS[i]);
+    synonyms = terms2(groups);
+    const related2 = terms2(relatedGroups(groups));
+    const has3 = (p2, t) => t.length >= 4 ? p2.compact.includes(t) : p2.words.includes(t);
+    const fixed2 = fixedWords(parts2);
+    const candidates = fixed2.length === 0 ? prepared : prepared.filter((p2) => fixed2.every((w) => p2.words.some((x) => x.includes(w))));
+    for (const p2 of candidates) {
+      if (kinds.has(p2)) continue;
+      if (synonyms.some((t) => has3(p2, t))) kinds.set(p2, "synonym");
+      else if (related2.some((t) => has3(p2, t))) kinds.set(p2, "related");
+    }
+    const found = [...kinds.values()].some((k) => k === "exact" || k === "synonym");
+    if (!found) {
+      for (const p2 of prepared) {
+        if (kinds.has(p2)) continue;
+        const pairs = p2.words.slice(1).map((w, i) => p2.words[i] + w);
+        const candidates2 = [...p2.words, ...pairs];
+        const ok = words4.every((w) => {
+          const budget = typoBudget(w.length);
+          return p2.words.some((x) => x.includes(w)) || budget > 0 && candidates2.some((c) => editDistance3(w, c, budget) <= budget);
+        });
+        const okCompact = q.length >= 4 && candidates2.some((c) => editDistance3(q, c, typoBudget(q.length)) <= typoBudget(q.length));
+        if (ok || okCompact) kinds.set(p2, "typo");
+      }
+      if (kinds.size === 0) {
+        for (const i of bestMatches(prepared, query)) kinds.set(prepared[i], "typo");
+      }
+    }
+  }
+  const first = words4[0] ?? "";
+  return [...kinds.entries()].map(([p2, kind]) => ({
+    p: p2,
+    kind,
+    hit: words4.some((w) => p2.exact.includes(w)) ? 0 : 1,
+    rank: first === "" ? 2 : p2.label.startsWith(first) || // Übersetzung im Namen („Po“ → „Gluteus Kick“) vor Geräten, die den Muskel nur nebenbei nennen
+    kind === "synonym" && synonyms.some((t) => t.length >= 4 && compactSearch(p2.label).includes(t)) ? 0 : p2.label.includes(` ${first}`) ? 1 : 2
+  })).sort(
+    (a2, b) => a2.hit - b.hit || KIND_ORDER2[a2.kind] - KIND_ORDER2[b.kind] || (a2.p.o.priority ?? 0) - (b.p.o.priority ?? 0) || (b.p.o.usage ?? 0) - (a2.p.o.usage ?? 0) || a2.rank - b.rank || a2.p.label.localeCompare(b.p.label, "de")
+  ).slice(0, limit).map((x) => ({ option: x.p.o, kind: x.kind }));
+}
+
+// src/domain/machineMatch.ts
+var MERGE_THRESHOLD = 90;
+var MIN_SCORE = 50;
+var STOP = /* @__PURE__ */ new Set([
+  "machine",
+  "maschine",
+  "the",
+  "der",
+  "die",
+  "das",
+  "und",
+  "and",
+  "mit",
+  "with",
+  "fur",
+  "for"
+]);
+var COMPACT_GROUPS2 = SYNONYM_GROUPS.map((g2) => g2.map(compactSearch));
+var maker = (m2) => compactSearch(m2.manufacturer ?? "");
+function nameText(m2) {
+  const base = m2.displayName?.trim() || [m2.series, m2.name].filter(Boolean).join(" ");
+  const man = normalizeSearch2(m2.manufacturer ?? "");
+  let t = normalizeSearch2(base);
+  if (man.length >= 3) t = t.split(man).join(" ");
+  return t;
+}
+function nameTokens(m2) {
+  const text4 = nameText(m2);
+  const words4 = text4.split(/[^a-z0-9]+/).filter((w) => w && !STOP.has(w));
+  const compact = compactSearch(text4);
+  const groups = [];
+  COMPACT_GROUPS2.forEach((terms2, i) => {
+    if (terms2.some((t) => t.length >= 5 && compact.includes(t))) groups.push(`#g${i}`);
+  });
+  return [.../* @__PURE__ */ new Set([...words4, ...groups])];
+}
+var docs = /* @__PURE__ */ new WeakMap();
+function docOf(m2) {
+  let d = docs.get(m2);
+  if (!d) {
+    d = {
+      maker: maker(m2),
+      article: compactSearch(m2.articleNumber ?? ""),
+      compact: compactSearch(nameText(m2)),
+      tokens: nameTokens(m2)
+    };
+    docs.set(m2, d);
+  }
+  return d;
+}
+var sameToken = (a2, b) => {
+  if (a2 === b) return true;
+  if (a2.startsWith("#") || b.startsWith("#")) return false;
+  const len = Math.min(a2.length, b.length);
+  if (len < 5) return false;
+  const budget = len < 8 ? 1 : 2;
+  return editDistance3(a2, b, budget) <= budget;
+};
+function dice(a2, b) {
+  if (!a2.length || !b.length) return 0;
+  const used = /* @__PURE__ */ new Set();
+  let hits = 0;
+  for (const x of a2) {
+    const j = b.findIndex((y, k) => !used.has(k) && sameToken(x, y));
+    if (j >= 0) {
+      used.add(j);
+      hits += 1;
+    }
+  }
+  return 2 * hits / (a2.length + b.length);
+}
+var sameMaker = (a2, b) => !!a2 && !!b && (a2 === b || a2.length >= 4 && b.length >= 4 && (a2.includes(b) || b.includes(a2)));
+function similarity(theirs, mine, sameNumber = false) {
+  const [a2, b] = [docOf(theirs), docOf(mine)];
+  const makerOk = sameMaker(a2.maker, b.maker);
+  const artA = a2.article;
+  const artB = b.article;
+  if (artA && artA === artB && makerOk) {
+    return { id: mine.id, score: 100, reason: "gleiche Artikelnummer" };
+  }
+  const ca = a2.compact;
+  const cb = b.compact;
+  let score2;
+  let reason;
+  if (ca && ca === cb) {
+    score2 = makerOk ? 98 : 80;
+    reason = makerOk ? "gleicher Hersteller und Name" : "gleicher Name";
+  } else {
+    score2 = Math.round(dice(a2.tokens, b.tokens) * 100);
+    reason = "\xE4hnlicher Name";
+    const contained = Math.min(ca.length, cb.length) >= 6 && (ca.includes(cb) || cb.includes(ca));
+    if (contained) score2 = Math.max(score2, makerOk ? 92 : 72);
+    score2 = makerOk ? Math.min(95, score2 + 10) : Math.round(score2 * 0.8);
+    if (makerOk) reason += ", gleicher Hersteller";
+  }
+  if (sameNumber) {
+    score2 = Math.min(97, score2 + 10);
+    reason += ", gleiche Nummer im Studio";
+  }
+  return { id: mine.id, score: score2, reason };
+}
+function findCandidates(theirs, mine, {
+  limit = 3,
+  theirNumber = null,
+  numberOf = () => null
+} = {}) {
+  const num16 = theirNumber?.trim() || null;
+  return mine.filter((m2) => !m2.archived && m2.id !== theirs.id).map((m2) => similarity(theirs, m2, !!num16 && numberOf(m2.id)?.trim() === num16)).filter((c) => c.score >= MIN_SCORE).sort((a2, b) => b.score - a2.score || a2.id.localeCompare(b.id)).slice(0, limit);
+}
+function defaultAction(candidates) {
+  const best = candidates[0];
+  return best && best.score >= MERGE_THRESHOLD ? { action: "map", target: best.id } : { action: "new", target: null };
+}
+function unknownMachines(shared, referenced, known, aliases) {
+  return shared.filter(
+    (m2) => referenced.has(m2.id) && !known.has(m2.id) && aliases[m2.id] === void 0
+  );
+}
+
+// src/domain/machines.ts
+var machines_exports = {};
+__export(machines_exports, {
+  DEFAULT_MACHINE_SORT: () => DEFAULT_MACHINE_SORT,
+  EMPTY_FILTER: () => EMPTY_FILTER,
+  MACHINE_KINDS: () => MACHINE_KINDS,
+  MACHINE_KIND_LABELS: () => MACHINE_KIND_LABELS,
+  MACHINE_SORT_LABELS: () => MACHINE_SORT_LABELS,
+  MANUFACTURER_ALIASES: () => MANUFACTURER_ALIASES,
+  NO_MUSCLE: () => NO_MUSCLE,
+  canonicalManufacturer: () => canonicalManufacturer,
+  deriveMachineKind: () => deriveMachineKind,
+  describeEdit: () => describeEdit,
+  describeExerciseMerge: () => describeExerciseMerge,
+  describeImport: () => describeImport,
+  describeMerge: () => describeMerge,
+  distinct: () => distinct,
+  filterMachines: () => filterMachines,
+  isNameHit: () => isNameHit,
+  machineEdit: () => machineEdit,
+  machineForm: () => machineForm,
+  machineFormErrors: () => machineFormErrors,
+  machineKeywords: () => machineKeywords,
+  machineKindOf: () => machineKindOf,
+  machinePickerOptions: () => machinePickerOptions,
+  mergeTargets: () => mergeTargets,
+  numberLabel: () => numberLabel,
+  searchMachines: () => searchMachines,
+  sortMachines: () => sortMachines,
+  splitList: () => splitList
+});
+
+// src/domain/sorting.ts
+var sorting_exports = {};
+__export(sorting_exports, {
+  EXERCISE_SORT_LABELS: () => EXERCISE_SORT_LABELS,
+  compareValues: () => compareValues,
+  nextSort: () => nextSort,
+  sortExercises: () => sortExercises
+});
+var collator = new Intl.Collator("de-DE", { numeric: true, sensitivity: "base" });
+function compareValues(a2, b, direction) {
+  const emptyA = a2 === null || a2 === void 0 || a2 === "";
+  const emptyB = b === null || b === void 0 || b === "";
+  if (emptyA || emptyB) return emptyA === emptyB ? 0 : emptyA ? 1 : -1;
+  const result = typeof a2 === "number" && typeof b === "number" ? a2 - b : collator.compare(String(a2), String(b));
+  return direction === "asc" ? result : -result;
+}
+var EXERCISE_SORT_LABELS = {
+  name: "\xDCbung",
+  muscleGroup: "Muskelgruppe",
+  discipline: "Bereich",
+  category: "Typ",
+  equipment: "Ger\xE4t-Nr.",
+  usageCount: "Einheiten"
+};
+function exerciseValue(e, key) {
+  switch (key) {
+    case "name":
+      return e.name;
+    case "muscleGroup":
+      return e.muscleGroup;
+    case "discipline":
+      return e.discipline ?? null;
+    case "category":
+      return exerciseCategoryLabel(e.category);
+    case "equipment":
+      return e.equipment;
+    case "usageCount":
+      return e.usageCount;
+  }
+}
+function sortExercises(list4, key, direction) {
+  return [...list4].sort(
+    (a2, b) => compareValues(exerciseValue(a2, key), exerciseValue(b, key), direction) || compareValues(a2.name, b.name, "asc")
+  );
+}
+function nextSort(current2, clicked) {
+  if (current2.key !== clicked) return { key: clicked, direction: "asc" };
+  return { key: clicked, direction: current2.direction === "asc" ? "desc" : "asc" };
+}
+
+// src/domain/machines.ts
+var MACHINE_KINDS = [
+  { id: "strength", label: "Kraft" },
+  { id: "cardio", label: "Cardio" },
+  { id: "mobility", label: "Mobility" },
+  { id: "functional", label: "Functional" }
+];
+var MACHINE_KIND_LABELS = {
+  strength: "Kraft",
+  cardio: "Cardio",
+  mobility: "Mobility",
+  functional: "Functional"
+};
+function deriveMachineKind(category, machineType) {
+  const t = `${category} ${machineType}`.toLowerCase();
+  if (t.includes("cardio")) return "cardio";
+  if (t.includes("mobil") || t.includes("stretch")) return "mobility";
+  if (t.includes("functional")) return "functional";
+  return "strength";
+}
+function machineKindOf(m2) {
+  return m2.kind ?? deriveMachineKind(m2.category, m2.machineType);
+}
+function machineForm(m2) {
+  return {
+    manufacturer: m2.manufacturer,
+    series: m2.series,
+    name: m2.name,
+    category: m2.category,
+    machineType: m2.machineType,
+    muscleGroups: m2.muscleGroups.join(", "),
+    ownNumber: m2.ownNumber ?? "",
+    gymNumber: m2.gymNumber ?? "",
+    notes: m2.notes ?? "",
+    images: m2.images.join("\n"),
+    archived: m2.archived,
+    articleNumber: m2.articleNumber ?? "",
+    productUrl: m2.productUrl ?? "",
+    features: m2.features.join(", ")
+  };
+}
+function splitList(text4, separators = /[,;\n]/) {
+  const out = [];
+  for (const part of text4.split(separators)) {
+    const v = part.trim();
+    if (v && !out.includes(v)) out.push(v);
+  }
+  return out;
+}
+var orNull = (v) => v.trim() ? v.trim() : null;
+function machineEdit(f2) {
+  return {
+    manufacturer: f2.manufacturer.trim(),
+    series: f2.series.trim(),
+    name: f2.name.trim(),
+    category: f2.category.trim(),
+    machineType: f2.machineType.trim(),
+    muscleGroups: splitList(f2.muscleGroups),
+    ownNumber: orNull(f2.ownNumber),
+    gymNumber: orNull(f2.gymNumber),
+    notes: orNull(f2.notes),
+    // Bildpfade können Kommas enthalten → nur Zeilen trennen
+    images: splitList(f2.images, /\n/),
+    archived: f2.archived,
+    articleNumber: f2.articleNumber.trim(),
+    productUrl: f2.productUrl.trim(),
+    features: splitList(f2.features)
+  };
+}
+function machineFormErrors(f2) {
+  const e = {};
+  if (!f2.name.trim()) e.name = "Bitte einen Namen angeben.";
+  if (!f2.manufacturer.trim()) e.manufacturer = "Bitte einen Hersteller angeben.";
+  if (!f2.category.trim()) e.category = "Bitte eine Kategorie angeben.";
+  return e;
+}
+function describeEdit(r2) {
+  if (r2.movedTo) {
+    const n3 = r2.movedExercises;
+    return `Gespeichert. ${n3} ${n3 === 1 ? "\xDCbung wurde" : "\xDCbungen wurden"} samt Trainingsverlauf zu \u201E${r2.movedTo.displayName}\u201C verschoben; \u201E${r2.machine.displayName}\u201C ist jetzt archiviert. Vorher wurde ein Backup angelegt.`;
+  }
+  if (r2.machine.archived)
+    return `\u201E${r2.machine.displayName}\u201C ist archiviert (unter \u201EArchivierte anzeigen\u201C).`;
+  return `\u201E${r2.machine.displayName}\u201C gespeichert.`;
+}
+function describeMerge(r2) {
+  if (r2.items.length === 0) return "Alle Kraft\xFCbungen geh\xF6ren bereits zu einer Maschine.";
+  const n3 = (a2) => r2.items.filter((i) => i.action === a2).length;
+  const sessions2 = r2.items.reduce((s, i) => s + i.sessions, 0);
+  const will = (k) => r2.applied ? "" : k === 1 ? "wird " : "werden ";
+  const parts2 = [
+    `${n3("link")} ${will(n3("link"))}mit einer vorhandenen Maschine verbunden`,
+    `${n3("create")} ${will(n3("create"))}als neue Maschine angelegt`
+  ];
+  if (n3("join"))
+    parts2.push(`${n3("join")} ${will(n3("join"))}an eine neue Maschine mit derselben Nummer geh\xE4ngt`);
+  const head3 = r2.applied ? "Zusammengef\xFChrt" : "Vorschau";
+  return `${head3}: ${r2.items.length} Kraft\xFCbungen \u2013 ${parts2.join(", ")}. Der Trainingsverlauf aus ${sessions2} Einheiten ${r2.applied ? "geh\xF6rt jetzt" : "geh\xF6rt danach"} zur jeweiligen Maschine.`;
+}
+function machinePickerOptions(machines, exercises, gym) {
+  const byMachine = /* @__PURE__ */ new Map();
+  for (const e of exercises) {
+    if (!e.machineId || e.archived) continue;
+    const list4 = byMachine.get(e.machineId) ?? [];
+    list4.push(e);
+    byMachine.set(e.machineId, list4);
+  }
+  const out = [];
+  for (const m2 of machines) {
+    if (m2.archived) continue;
+    const inGym = gym ? gym.numbers.has(m2.id) : true;
+    if (gym?.only && !inGym) continue;
+    const gymNo = gym?.numbers.get(m2.id) ?? null;
+    const info = [
+      gymNo ? `${gym?.name} ${gymNo}` : null,
+      m2.manufacturer,
+      m2.series,
+      gym ? m2.ownNumber ? `Nr. ${m2.ownNumber}` : null : numberLabel(m2),
+      m2.muscleGroups.join(", ")
+    ].filter(Boolean).join(" \xB7 ");
+    const linked = byMachine.get(m2.id) ?? [];
+    const keywords = machineKeywords(m2);
+    const exact = [gymNo, m2.ownNumber, m2.gymNumber].filter(
+      (n3) => !!n3 && n3.trim() !== ""
+    );
+    const extra = inGym ? 0 : 3;
+    out.push({
+      id: `m:${m2.id}`,
+      label: m2.displayName,
+      detail: linked.length === 0 ? info : `${info} \xB7 ${linked.length === 1 ? "1 \xDCbung" : `${linked.length} \xDCbungen`}`,
+      priority: extra,
+      machineId: m2.id,
+      exerciseId: null,
+      exact,
+      keywords,
+      isMachine: true,
+      exerciseCount: linked.length
+    });
+    for (const e of linked) {
+      out.push({
+        id: `e:${e.id}`,
+        label: e.name,
+        detail: e.name === m2.displayName ? info : `${m2.displayName} \xB7 ${info}`,
+        priority: 1 + extra,
+        machineId: m2.id,
+        exerciseId: e.id,
+        exact,
+        keywords
+      });
+    }
+  }
+  return out;
+}
+var NO_MUSCLE = "__ohne__";
+var EMPTY_FILTER = {
+  query: "",
+  manufacturer: "",
+  category: "",
+  muscle: ""
+};
+var norm4 = (s) => s.toLocaleLowerCase("de").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
+function machineKeywords(m2) {
+  return [...m2.tags ?? [], ...m2.features, m2.category, m2.machineType, m2.notes ?? ""].filter(
+    (x) => x.trim() !== ""
+  );
+}
+function haystack(m2) {
+  return norm4(
+    [
+      ...m2.tags ?? [],
+      m2.displayName,
+      m2.name,
+      m2.series,
+      m2.manufacturer,
+      m2.category,
+      m2.machineType,
+      m2.articleNumber ?? "",
+      m2.ownNumber ?? "",
+      m2.gymNumber ?? "",
+      m2.notes ?? "",
+      ...m2.muscleGroups,
+      ...m2.features
+    ].join(" ")
+  );
+}
+var MANUFACTURER_ALIASES = { gym80: "Gym80" };
+function canonicalManufacturer(name) {
+  return MANUFACTURER_ALIASES[name.trim().toLowerCase()] ?? name;
+}
+function searchMachines(list4, f2) {
+  const words4 = norm4(f2.query).split(/\s+/).filter(Boolean);
+  const hits = matchMachines(list4, f2, words4, synonymTerms(f2.query), fixedWords(words4));
+  if (hits.length > 0 || words4.length === 0) return { hits, loose: false };
+  const rest = matchMachines(list4, f2, [], [], []);
+  const best = bestMatches(
+    rest.map((m2) => searchDoc(haystack(m2), nameText2(m2))),
+    f2.query
+  ).map((i) => rest[i]);
+  return { hits: best, loose: best.length > 0 };
+}
+function filterMachines(list4, f2) {
+  return searchMachines(list4, f2).hits;
+}
+var nameText2 = (m2) => [m2.displayName, m2.name, m2.series, m2.manufacturer, m2.articleNumber, m2.ownNumber, m2.gymNumber].filter(Boolean).join(" ");
+function isNameHit(m2, query) {
+  const text4 = norm4(nameText2(m2));
+  return norm4(query).split(/\s+/).every((w) => text4.includes(w));
+}
+function matchMachines(list4, f2, words4, synonyms, fixed2) {
+  return list4.filter((m2) => {
+    if (f2.manufacturer && m2.manufacturer !== f2.manufacturer) return false;
+    if (f2.category && m2.category !== f2.category) return false;
+    if (f2.kind && machineKindOf(m2) !== f2.kind) return false;
+    if (f2.muscle === NO_MUSCLE && m2.muscleGroups.length > 0) return false;
+    if (f2.muscle && f2.muscle !== NO_MUSCLE && !m2.muscleGroups.includes(f2.muscle)) return false;
+    if (words4.length === 0) return true;
+    const text4 = haystack(m2);
+    if (words4.every((w) => text4.includes(w))) return true;
+    if (!fixed2.every((w) => text4.includes(w))) return false;
+    const compact = compactSearch(text4);
+    return synonyms.some(
+      (t) => t.length >= 4 ? compact.includes(t) : text4.split(/[^a-z0-9]+/).includes(t)
+    );
+  });
+}
+function distinct(list4, pick3) {
+  const set = /* @__PURE__ */ new Set();
+  for (const m2 of list4) {
+    const v = pick3(m2);
+    for (const x of Array.isArray(v) ? v : [v]) if (x) set.add(x);
+  }
+  return [...set].sort((a2, b) => a2.localeCompare(b, "de", { sensitivity: "base" }));
+}
+function numberLabel(m2) {
+  const parts2 = [];
+  if (m2.ownNumber) parts2.push(`Nr. ${m2.ownNumber}`);
+  if (m2.gymNumber) parts2.push(`dasGym ${m2.gymNumber}`);
+  return parts2.join(" \xB7 ");
+}
+function describeImport(r2) {
+  const parts2 = [`${r2.total} Maschinen in der Datei`];
+  if (r2.added) parts2.push(`${r2.added} neu`);
+  if (r2.updated) parts2.push(`${r2.updated} aktualisiert`);
+  if (r2.unchanged) parts2.push(`${r2.unchanged} unver\xE4ndert`);
+  if (r2.archived) parts2.push(`${r2.archived} nicht mehr enthalten (archiviert)`);
+  let text4 = `Import abgeschlossen: ${parts2.join(", ")}; ${r2.images} Bilder verkn\xFCpft.`;
+  if (r2.missingImages.length) {
+    const shown = r2.missingImages.slice(0, 3).join("; ");
+    text4 += ` ${r2.missingImages.length} Bilder fehlen im Ordner (z. B. ${shown}${r2.missingImages.length > 3 ? " \u2026" : ""}).`;
+  }
+  if (r2.skipped.length) {
+    const shown = r2.skipped.slice(0, 3).join("; ");
+    text4 += ` Nicht \xFCbernommen (${r2.skipped.length}): ${shown}${r2.skipped.length > 3 ? " \u2026" : ""}`;
+  }
+  return text4;
+}
+var MACHINE_SORT_LABELS = {
+  name: "Maschine",
+  manufacturer: "Hersteller",
+  category: "Kategorie \xB7 Typ",
+  muscles: "Muskelgruppen",
+  number: "Nummer",
+  usage: "Einheiten"
+};
+var DEFAULT_MACHINE_SORT = {
+  key: "manufacturer",
+  direction: "asc"
+};
+function machineValue(m2, key, usage) {
+  switch (key) {
+    case "name":
+      return m2.displayName;
+    case "manufacturer":
+      return m2.manufacturer;
+    case "category":
+      return [m2.category, m2.machineType].filter(Boolean).join(" ");
+    case "muscles":
+      return m2.muscleGroups.join(", ") || null;
+    case "number":
+      return m2.gymNumber ?? m2.ownNumber ?? null;
+    case "usage":
+      return usage.get(m2.id) ?? 0;
+  }
+}
+function sortMachines(list4, key, direction, usage = /* @__PURE__ */ new Map()) {
+  return [...list4].sort(
+    (a2, b) => compareValues(machineValue(a2, key, usage), machineValue(b, key, usage), direction) || compareValues(a2.manufacturer, b.manufacturer, "asc") || compareValues(a2.displayName, b.displayName, "asc")
+  );
+}
+function mergeTargets(exercises, from) {
+  return exercises.filter((e) => e.id !== from.id && e.category === from.category);
+}
+function describeExerciseMerge(r2) {
+  const n3 = r2.sessions;
+  const units = n3 === 1 ? "1 Einheit" : `${n3} Einheiten`;
+  return `\u201E${r2.removed}\u201C wurde mit \u201E${r2.kept.name}\u201C zusammengef\xFChrt: ${units} \xFCbernommen, \u201E${r2.removed}\u201C entfernt. Vorher wurde ein Backup angelegt.`;
+}
+
+// src/domain/newMachine.ts
+var OWN_MANUFACTURER = "Eigene";
+var OWN_CATEGORY = "Eigene Maschine";
+var DEFAULT_CATEGORIES = {
+  strength: OWN_CATEGORY,
+  cardio: "Cardio",
+  mobility: "Mobility",
+  functional: "Functional & Performance"
+};
+function emptyNewMachine(name = "", kind = null, addToGym = true) {
+  const clean2 = name.trim().replace(/\s+/g, " ").slice(0, 120);
+  return {
+    kind: kind ?? guessKind(clean2),
+    name: clean2,
+    manufacturer: "",
+    series: "",
+    category: "",
+    machineType: "",
+    articleNumber: "",
+    number: "",
+    muscleGroups: "",
+    features: "",
+    tags: "",
+    productUrl: "",
+    notes: "",
+    photo: null,
+    addToGym
+  };
+}
+var CARDIO = /laufband|treadmill|ergomet|crosstrainer|cross-trainer|ellipti|stepper|stair|climber|rudergerät|ruderergometer|concept ?2|ski-?erg|(assault|air|spin|indoor|recumbent)[- ]?bike|fahrrad|\bbike\b|cycle\b|hometrainer|spinning/i;
+var MOBILITY = /stretch|dehn|mobil|flexib|faszien|foam ?roll|beweglich/i;
+var FUNCTIONAL = /schlitten|\bsled\b|prowler|\btank\b|battle ?rope|kettlebell|medizinball|slam ?ball|plyo|sandsack|sprossenwand|\btrx\b|schlingen/i;
+function guessKind(name) {
+  if (MOBILITY.test(name)) return "mobility";
+  if (CARDIO.test(name)) return "cardio";
+  if (FUNCTIONAL.test(name)) return "functional";
+  return "strength";
+}
+var GROUP_NAME = {
+  chest_upper: "Obere Brust",
+  chest_lower: "Brust",
+  front_delts: "Vordere Schulter",
+  side_delts: "Seitliche Schulter",
+  rear_delts: "Hintere Schulter",
+  biceps: "Bizeps",
+  brachialis: "Brachialis",
+  triceps_long: "Trizeps",
+  triceps_lateral: "Trizeps",
+  triceps_medial: "Trizeps",
+  brachioradialis: "Unterarme",
+  forearm_flexors: "Unterarme",
+  forearm_extensors: "Unterarme",
+  abs_upper: "Gerade Bauchmuskulatur",
+  abs_lower: "Gerade Bauchmuskulatur",
+  obliques: "Seitliche Bauchmuskulatur",
+  neck: "Nacken",
+  traps_upper: "Trapez",
+  traps_middle: "Oberer R\xFCcken",
+  traps_lower: "Oberer R\xFCcken",
+  infraspinatus: "Hintere Schulter",
+  teres: "Latissimus",
+  lats: "Latissimus",
+  lower_back: "R\xFCckenstrecker",
+  glutes: "Gluteus",
+  glute_medius: "Abduktoren",
+  tfl: "Abduktoren",
+  adductors: "Adduktoren",
+  rectus_femoris: "Quadrizeps",
+  vastus_lateralis: "Quadrizeps",
+  vastus_medialis: "Quadrizeps",
+  sartorius: "H\xFCftbeuger",
+  hamstrings_lateral: "Beinbeuger",
+  hamstrings_medial: "Beinbeuger",
+  gastrocnemius: "Waden",
+  soleus: "Waden",
+  tibialis: "Tibialis"
+};
+var MAIN_MUSCLES = [...new Set(Object.values(GROUP_NAME))].sort(
+  (a2, b) => a2.localeCompare(b, "de")
+);
+function guessMuscles(name) {
+  const pattern = machineNamePattern(null, [name]);
+  if (!pattern) return [];
+  const p2 = GRIP_PROFILES[pattern];
+  const focus = p2.standard ?? p2.wide.neutral;
+  const sums = /* @__PURE__ */ new Map();
+  for (const { muscle, percent } of focus) {
+    const g2 = GROUP_NAME[muscle];
+    if (g2) sums.set(g2, (sums.get(g2) ?? 0) + percent);
+  }
+  const list4 = [...sums.entries()].sort((a2, b) => b[1] - a2[1]);
+  const top = list4[0]?.[1] ?? 0;
+  return list4.filter(([, v]) => v >= top / 3).slice(0, 4).map(([g2]) => g2);
+}
+function formMuscles(f2) {
+  const own = splitList(f2.muscleGroups);
+  return own.length ? { list: own, estimated: false } : { list: guessMuscles(f2.name), estimated: true };
+}
+function chosenFocus(f2) {
+  const own = splitList(f2.muscleGroups);
+  if (!own.length || own.join("|") === guessMuscles(f2.name).join("|")) return [];
+  const weights = /* @__PURE__ */ new Map();
+  own.forEach((term, i) => {
+    const ids2 = muscleIdsForTerm(term) ?? [];
+    for (const id6 of ids2) weights.set(id6, (weights.get(id6) ?? 0) + (i === 0 ? 2 : 1) / ids2.length);
+  });
+  const total = [...weights.values()].reduce((a2, b) => a2 + b, 0);
+  if (!total) return [];
+  const rows3 = [...weights.entries()].map(([muscle, w]) => ({ muscle, percent: Math.max(1, Math.floor(w / total * 100)) })).sort((a2, b) => b.percent - a2.percent);
+  const first = rows3[0];
+  if (first) first.percent += 100 - rows3.reduce((a2, r2) => a2 + r2.percent, 0);
+  return rows3;
+}
+function fromTemplate(f2, m2) {
+  return {
+    ...f2,
+    kind: m2.kind ?? f2.kind,
+    name: f2.name.trim() || m2.name,
+    manufacturer: f2.manufacturer.trim() || m2.manufacturer,
+    series: f2.series.trim() || m2.series,
+    category: f2.category.trim() || m2.category,
+    machineType: f2.machineType.trim() || m2.machineType,
+    muscleGroups: f2.muscleGroups.trim() || m2.muscleGroups.join(", ")
+  };
+}
+function similarMachines(f2, machines, limit = 3) {
+  if (f2.name.trim().length < 3) return [];
+  const active = machines.filter((m2) => !m2.archived);
+  const byId = new Map(active.map((m2) => [m2.id, m2]));
+  const matched = findCandidates(
+    {
+      id: "",
+      name: f2.name,
+      displayName: f2.name,
+      manufacturer: f2.manufacturer,
+      series: "",
+      articleNumber: f2.articleNumber || null
+    },
+    active,
+    { limit }
+  ).flatMap((c) => byId.get(c.id) ?? []);
+  const { hits, loose } = searchMachines(active, {
+    ...EMPTY_FILTER,
+    query: `${f2.manufacturer} ${f2.name}`
+  });
+  const order = !loose && hits.length <= 30 ? [...hits, ...matched] : [...matched, ...hits.slice(0, limit)];
+  return [...new Set(order)].slice(0, limit);
+}
+var LIMITS = [
+  ["name", 120, "Der Name"],
+  ["manufacturer", 80, "Der Hersteller"],
+  ["series", 80, "Die Serie"],
+  ["category", 60, "Die Kategorie"],
+  ["machineType", 60, "Der Typ"],
+  ["articleNumber", 60, "Die Artikelnummer"],
+  ["number", 40, "Die Nummer"],
+  ["productUrl", 500, "Die Produktseite"],
+  ["notes", 2e3, "Die Notiz"]
+];
+function newMachineErrors(f2) {
+  const e = {};
+  for (const [key, max, label] of LIMITS)
+    if (String(f2[key] ?? "").trim().length > max)
+      e[key] = `${label} ist zu lang (h\xF6chstens ${max} Zeichen).`;
+  if (!f2.name.trim()) e.name = "Bitte einen Namen eingeben.";
+  if (f2.productUrl.trim() && !/^https?:\/\/\S+\.\S+$/i.test(f2.productUrl.trim()))
+    e.productUrl = "Bitte eine Adresse wie https://hersteller.com/geraet eingeben.";
+  for (const [key, count2, chars, label] of [
+    ["muscleGroups", 12, 60, "Muskelgruppen"],
+    ["features", 20, 120, "Merkmale"],
+    ["tags", 30, 40, "Schlagworte"]
+  ]) {
+    const list4 = splitList(f2[key]);
+    const long = list4.find((x) => x.length > chars);
+    if (list4.length > count2) e[key] = `H\xF6chstens ${count2} ${label}.`;
+    else if (long) e[key] = `\u201E${long}\u201C ist zu lang (h\xF6chstens ${chars} Zeichen).`;
+  }
+  return e;
+}
+function newMachineInput(f2, gymId) {
+  const orNull2 = (v) => v.trim() ? v.trim() : null;
+  const gym = f2.addToGym ? gymId : null;
+  return {
+    kind: f2.kind,
+    name: f2.name.trim().replace(/\s+/g, " "),
+    manufacturer: f2.manufacturer.trim() || OWN_MANUFACTURER,
+    series: f2.series.trim(),
+    category: f2.category.trim() || DEFAULT_CATEGORIES[f2.kind],
+    machineType: f2.machineType.trim(),
+    articleNumber: orNull2(f2.articleNumber),
+    ownNumber: gym ? null : orNull2(f2.number),
+    muscleGroups: formMuscles(f2).list,
+    features: splitList(f2.features),
+    tags: splitList(f2.tags),
+    productUrl: orNull2(f2.productUrl),
+    notes: orNull2(f2.notes),
+    photo: f2.photo,
+    focus: chosenFocus(f2),
+    gymId: gym,
+    gymNumber: gym ? orNull2(f2.number) : null
+  };
+}
+function missingFields(m2) {
+  if (m2.origin !== "app" || m2.archived) return [];
+  const out = [];
+  if (!m2.manufacturer.trim() || m2.manufacturer === OWN_MANUFACTURER) out.push("Hersteller");
+  if (!m2.category.trim() || m2.category === OWN_CATEGORY) out.push("Kategorie");
+  if (!m2.muscleGroups.length) out.push("Muskelgruppen");
+  if (!m2.images.length && !m2.hasOwnPhoto) out.push("Bild");
+  return out;
+}
+var MERGE_DISMISSED_SETTING = "ui.machine_merge_dismissed";
+var OFFICIAL_MIN_SCORE = 90;
+function parseDismissed(raw) {
+  try {
+    const v = JSON.parse(raw ?? "[]");
+    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+var mergeKey = (ownId, officialId) => `${ownId}|${officialId}`;
+function officialMatches(machines, dismissed = []) {
+  const own = machines.filter((m2) => m2.origin === "app" && !m2.archived);
+  if (!own.length) return [];
+  const official = machines.filter((m2) => m2.origin === "import" && !m2.archived);
+  const byId = new Map(official.map((m2) => [m2.id, m2]));
+  const no = new Set(dismissed);
+  return own.flatMap((m2) => {
+    const best = findCandidates(m2, official, { limit: 5 }).find(
+      (c) => c.score >= OFFICIAL_MIN_SCORE && !no.has(mergeKey(m2.id, c.id))
+    );
+    const target = best ? byId.get(best.id) : void 0;
+    return best && target ? [{ own: m2, official: target, reason: best.reason }] : [];
+  });
+}
+var OWN_MACHINES_FORMAT = "jsp-os-eigene-maschinen";
+function ownMachinesFile(machines, extra) {
+  const list4 = machines.filter((m2) => m2.origin === "app" && !m2.archived).sort((a2, b) => a2.displayName.localeCompare(b.displayName, "de")).map((m2) => ({
+    id: m2.id,
+    hersteller: m2.manufacturer,
+    serie: m2.series,
+    name: m2.name,
+    anzeigename: m2.displayName,
+    kategorie: m2.category,
+    typ: m2.machineType,
+    art: m2.kind ?? null,
+    artikelnummer: m2.articleNumber,
+    muskelgruppen: m2.muscleGroups,
+    besonderheiten: m2.features,
+    schlagworte: m2.tags ?? [],
+    produkt_url: m2.productUrl,
+    muskelfokus: (extra.focus?.get(m2.id) ?? []).map((f2) => ({
+      muskel: f2.muscle,
+      prozent: f2.percent
+    })),
+    fehlt: missingFields(m2),
+    bild: extra.photos?.get(m2.id) ?? null
+  }));
+  return JSON.stringify(
+    {
+      format: OWN_MACHINES_FORMAT,
+      version: 1,
+      erstellt: extra.now.toISOString(),
+      eigeneMaschinen: list4
+    },
+    null,
+    1
+  );
+}
+var ownMachinesFileName = (date) => `JSP OS Eigene Maschinen ${date}.json`;
+
 // src/domain/evolve.ts
 var evolve_exports = {};
 __export(evolve_exports, {
@@ -39486,16 +41238,16 @@ function caption(unit) {
 function position(module, index) {
   return `${Math.min(index + 1, module.units.length)} / ${module.units.length}`;
 }
-var norm4 = (s) => s.toLocaleLowerCase("de-DE").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
+var norm5 = (s) => s.toLocaleLowerCase("de-DE").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
 function searchCatalog(catalog, query, limit = 50) {
-  const terms2 = norm4(query).split(/\s+/).filter((t) => t.length > 1);
+  const terms2 = norm5(query).split(/\s+/).filter((t) => t.length > 1);
   if (!terms2.length) return [];
   const out = [];
   for (const module of catalog.modules) {
     const entries = entriesOf(module);
     for (const entry3 of entries) {
       const units = module.units.slice(entry3.start, entry3.start + entry3.frames);
-      const text4 = norm4(
+      const text4 = norm5(
         [entry3.nr, entry3.title, entry3.type, ...units.map((u) => u.answer ?? "")].join(" ")
       );
       if (terms2.every((t) => text4.includes(t))) {
@@ -39640,11 +41392,11 @@ function resetQuiz(questions, progress2, source) {
   return out;
 }
 function searchQuiz(questions, query, limit = 40) {
-  const terms2 = norm4(query).split(/\s+/).filter((t) => t.length > 1);
+  const terms2 = norm5(query).split(/\s+/).filter((t) => t.length > 1);
   if (!terms2.length) return [];
   const out = [];
   for (const q of questions) {
-    const text4 = norm4(`${q.nr} ${q.question} ${q.answer} ${q.source}`);
+    const text4 = norm5(`${q.nr} ${q.question} ${q.answer} ${q.source}`);
     if (terms2.every((t) => text4.includes(t))) {
       out.push(q);
       if (out.length >= limit) break;
@@ -49904,7 +51656,7 @@ var isLetter = (c) => !!c && LETTER2.test(c);
 var MASK = "\0";
 var lower = (s) => s.toLocaleLowerCase("de-DE").replace(/[’‘`´]/g, "'").replace(/nüsse/g, "nuss").replace(/äpfel/g, "apfel");
 var squash = (s) => s.replace(/[-‐‑–—]/g, " ").replace(/\s+/g, " ").trim();
-var norm5 = (s) => squash(lower(s));
+var norm6 = (s) => squash(lower(s));
 var keyRef = (plants, raw, mix = false, unless) => {
   const start = raw.startsWith("^^") ? 2 : raw.startsWith("^") ? 1 : 0;
   const end = raw.endsWith("$");
@@ -50090,7 +51842,7 @@ var SUGAR_PLANTS = /* @__PURE__ */ new Set([
   "reduced",
   "free"
 ]);
-var STOP = new Set(
+var STOP2 = new Set(
   "mit ohne in im aus auf an am von vom zu zum zur f\xFCr bei nach \xE0 with without of from on for no".split(
     " "
   )
@@ -50170,7 +51922,7 @@ function maskRefined(t, juices) {
       const ok = link === "space" || link === "hyphen" || loose && link === "slash" || (link === "colon" || link === "comma") && k === colonAt;
       if (!ok) break;
       const w = toks[k].w;
-      if (STOP.has(w)) break;
+      if (STOP2.has(w)) break;
       if (CONJ.has(w)) continue;
       masked.add(k);
       n3 += 1;
@@ -50202,7 +51954,7 @@ function maskRefined(t, juices) {
       const link = toks[k + 1].sep;
       if (link !== "space" && link !== "hyphen" && link !== "slash") break;
       const w = toks[k].w;
-      if (STOP.has(w) || link !== "slash" && counted >= h.back) {
+      if (STOP2.has(w) || link !== "slash" && counted >= h.back) {
         atStart = false;
         break;
       }
@@ -50229,7 +51981,7 @@ function maskRefined(t, juices) {
   }
   return out;
 }
-function prepare(text4, juices) {
+function prepare2(text4, juices) {
   let t = lower(text4).replace(MEAT_NUT, (_m, before) => before + MASK.repeat(4)).replace(
     /paprika, (?=edelsüß|rosenscharf|geräuchert|gemahlen|scharf|süß|delikatess)/g,
     "paprika  "
@@ -50239,7 +51991,7 @@ function prepare(text4, juices) {
   return squash(maskRefined(t, juices));
 }
 function matchPlants(text4) {
-  const found = scan(prepare(text4, true));
+  const found = scan(prepare2(text4, true));
   dropGenerics(found);
   return [...found.values()];
 }
@@ -50320,11 +52072,11 @@ function plantName(food) {
   return variant ? food.name.slice(0, dash.index) : food.name;
 }
 function analyzeFood(food, spicePoint = DEFAULT_SPICE_POINT) {
-  const name = norm5(food.name);
+  const name = norm6(food.name);
   const category = (food.category ?? "").toLocaleLowerCase("de-DE").replace(/\s+/g, " ").trim();
   const brands = (food.brand ?? "").toLocaleLowerCase("de-DE").split(",").map((b) => b.trim()).filter((b) => b !== "");
   const ingredients = ingredientsOf(food.notes);
-  const all = `${name} ${norm5(ingredients ?? "")}`;
+  const all = `${name} ${norm6(ingredients ?? "")}`;
   const alcohol = isAlcohol(food.name) && !SPICE_CATEGORIES.has(category);
   const main = name.split(/ (?:mit|in|im|auf|with) /)[0] ?? name;
   const nameUpf = !SPICE_CATEGORIES.has(category) && (hasAny(main, UPF_WORDS) || UPF_EXACT.test(main) || UPF_SAUSAGE_COLA.test(main));
@@ -50337,10 +52089,10 @@ function analyzeFood(food, spicePoint = DEFAULT_SPICE_POINT) {
   const listOnly = SPICE_CATEGORIES.has(category) && ingredients !== null;
   const found = /* @__PURE__ */ new Map();
   if (!noPlants) {
-    for (const p2 of scan(prepare(named, true), ingredients === null).values())
+    for (const p2 of scan(prepare2(named, true), ingredients === null).values())
       if ((!supplement || p2.group === "grain") && (!chocolate || p2.group === "nut") && (!listOnly || p2.group === "herb"))
         found.set(p2.id, p2);
-    if (ingredients) for (const p2 of scan(prepare(ingredients, true)).values()) found.set(p2.id, p2);
+    if (ingredients) for (const p2 of scan(prepare2(ingredients, true)).values()) found.set(p2.id, p2);
     const spicePaprika = PLANT_BY_ID.get("paprikaspice");
     if (SPICE_CATEGORIES.has(category) && found.has("pepper") && spicePaprika && all.includes("paprika")) {
       found.delete("pepper");
@@ -50352,7 +52104,7 @@ function analyzeFood(food, spicePoint = DEFAULT_SPICE_POINT) {
     plant,
     weight: spiceFood || plant.group === "herb" ? spicePoint : 1
   }));
-  const juicy = alcohol || upf || supplement || chocolate || listOnly ? [] : [...scan(prepare(named, false)).keys()];
+  const juicy = alcohol || upf || supplement || chocolate || listOnly ? [] : [...scan(prepare2(named, false)).keys()];
   return {
     plants,
     fermented: hasAny(all.replace(/annatto/g, ""), FERMENTED) && !/geschmack|gummi|bonbon|drops|chips/.test(name),
@@ -52958,1319 +54710,6 @@ var EXERCISE_DISCIPLINES = [
   "Powerlifting",
   "Weightlifting"
 ];
-
-// src/domain/machines.ts
-var machines_exports = {};
-__export(machines_exports, {
-  DEFAULT_MACHINE_SORT: () => DEFAULT_MACHINE_SORT,
-  EMPTY_FILTER: () => EMPTY_FILTER,
-  MACHINE_KINDS: () => MACHINE_KINDS,
-  MACHINE_KIND_LABELS: () => MACHINE_KIND_LABELS,
-  MACHINE_SORT_LABELS: () => MACHINE_SORT_LABELS,
-  MANUFACTURER_ALIASES: () => MANUFACTURER_ALIASES,
-  NO_MUSCLE: () => NO_MUSCLE,
-  canonicalManufacturer: () => canonicalManufacturer,
-  deriveMachineKind: () => deriveMachineKind,
-  describeEdit: () => describeEdit,
-  describeExerciseMerge: () => describeExerciseMerge,
-  describeImport: () => describeImport,
-  describeMerge: () => describeMerge,
-  distinct: () => distinct,
-  filterMachines: () => filterMachines,
-  isNameHit: () => isNameHit,
-  machineEdit: () => machineEdit,
-  machineForm: () => machineForm,
-  machineFormErrors: () => machineFormErrors,
-  machineKeywords: () => machineKeywords,
-  machineKindOf: () => machineKindOf,
-  machinePickerOptions: () => machinePickerOptions,
-  mergeTargets: () => mergeTargets,
-  numberLabel: () => numberLabel,
-  searchMachines: () => searchMachines,
-  sortMachines: () => sortMachines,
-  splitList: () => splitList
-});
-
-// src/domain/foodSearch.ts
-var foodSearch_exports = {};
-__export(foodSearch_exports, {
-  FILTER_LABELS: () => FILTER_LABELS,
-  TIER: () => TIER,
-  describeQuery: () => describeQuery,
-  foodValues: () => foodValues,
-  fromVendor: () => fromVendor,
-  highlightParts: () => highlightParts,
-  isEmptyQuery: () => isEmptyQuery,
-  makeHay: () => makeHay,
-  matchHay: () => matchHay,
-  matchTier: () => matchTier,
-  parseFoodQuery: () => parseFoodQuery,
-  searchFoodLikes: () => searchFoodLikes,
-  searchFoods: () => searchFoods,
-  stems: () => stems,
-  typoMap: () => typoMap,
-  vocabularyOf: () => vocabularyOf,
-  warmSearch: () => warmSearch
-});
-
-// src/domain/foodSearchWords.json
-var foodSearchWords_default = {
-  _hinweis: "Suchw\xF6rter f\xFCr Lebensmittel und Supplements (1.0.366): gleichbedeutende Begriffe (\xD6sterreich, Deutschland, Englisch) und Merkmale, die auch in den Notizen gesucht werden. Gilt am PC (foodSearch.ts, Open Food Facts in off.rs) und am Handy (pcdomain.js). Alles klein, ohne Umlautpunkte, \xDF als ss.",
-  synonyms: [
-    ["topfen", "quark", "speisequark"],
-    ["paradeiser", "tomate", "tomaten", "tomato"],
-    ["schlagobers", "obers", "sahne", "schlagsahne", "cream"],
-    ["sauerrahm", "saure sahne", "sour cream"],
-    ["erdapfel", "kartoffel", "kartoffeln", "potato", "potatoes"],
-    ["faschiertes", "hackfleisch", "hack", "gehacktes", "mince", "minced"],
-    ["marille", "marillen", "aprikose", "aprikosen", "apricot"],
-    ["whey", "molkenprotein", "molkeneiweiss", "molke"],
-    ["chicken", "hahnchen", "huhn", "hendl", "huhner", "poulet", "gefluegel", "geflugel"],
-    ["karfiol", "blumenkohl", "cauliflower"],
-    ["kren", "meerrettich", "horseradish"],
-    ["ribisel", "johannisbeere", "johannisbeeren", "currant"],
-    ["schwammerl", "pilze", "pilz", "champignons", "mushroom", "mushrooms"],
-    ["eierschwammerl", "pfifferling", "pfifferlinge", "chanterelle"],
-    ["fisolen", "grune bohnen", "brechbohnen", "green beans"],
-    ["kukuruz", "mais", "corn"],
-    ["melanzani", "aubergine", "auberginen", "eggplant"],
-    ["semmel", "brotchen", "weckerl", "roll"],
-    ["palatschinke", "palatschinken", "pfannkuchen", "crepe", "pancake"],
-    ["zwetschke", "zwetschken", "zwetschge", "pflaume", "pflaumen", "plum"],
-    ["powidl", "pflaumenmus"],
-    ["vogerlsalat", "feldsalat", "rapunzel", "lamb s lettuce"],
-    ["kohlsprossen", "rosenkohl", "brussels sprouts"],
-    ["porree", "lauch", "leek"],
-    ["beiried", "roastbeef", "rumpsteak"],
-    ["germ", "hefe", "yeast"],
-    ["staubzucker", "puderzucker", "icing sugar"],
-    ["obers", "sahne", "cream"],
-    ["beef", "rind", "rindfleisch"],
-    ["pork", "schwein", "schweinefleisch"],
-    ["egg", "eggs", "ei", "eier"],
-    ["milk", "milch"],
-    ["oat", "oats", "hafer", "haferflocken"],
-    ["rice", "reis"],
-    ["peanut", "peanuts", "erdnuss", "erdnusse"],
-    ["almond", "almonds", "mandel", "mandeln"],
-    ["cheese", "kase"],
-    ["yogurt", "yoghurt", "joghurt", "jogurt"],
-    ["salmon", "lachs"],
-    ["tuna", "thunfisch"],
-    ["banana", "banane"],
-    ["apple", "apfel"],
-    ["strawberry", "erdbeere", "erdbeeren"],
-    ["chocolate", "schokolade", "schoko", "choco"],
-    ["vanilla", "vanille"],
-    ["coconut", "kokos", "kokosnuss"],
-    ["hazelnut", "haselnuss"],
-    ["protein", "eiweiss"],
-    ["creatine", "kreatin"],
-    ["casein", "kasein"]
-  ],
-  features: [
-    ["vegan"],
-    ["vegetarisch", "vegetarian", "veggie"],
-    ["laktosefrei", "lactosefrei", "lactose free", "ohne laktose"],
-    ["glutenfrei", "gluten free", "ohne gluten"],
-    ["bio", "organic", "biologisch"],
-    ["zuckerfrei", "ohne zucker", "sugar free", "ohne zuckerzusatz"],
-    ["palmolfrei", "ohne palmol"],
-    ["fructosefrei", "fruktosefrei"],
-    ["histaminarm"],
-    ["koscher", "kosher"],
-    ["halal"]
-  ]
-};
-
-// src/domain/searchFold.ts
-function normalizeSearch2(text4) {
-  return text4.toLocaleLowerCase("de-DE").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
-}
-function foldSearch(text4) {
-  return normalizeSearch2(text4).replace(/[^a-z0-9]+/g, " ").replace(/(\d)([a-z])/g, "$1 $2").replace(/([a-z])(\d)/g, "$1 $2").trim();
-}
-function squashSearch(text4) {
-  return foldSearch(text4).replace(/ /g, "").replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
-}
-
-// src/domain/foodSearch.ts
-var FILTER_NAMES = {
-  kcal: "energyKcal",
-  kalorien: "energyKcal",
-  energie: "energyKcal",
-  protein: "proteinG",
-  eiweiss: "proteinG",
-  kh: "carbsG",
-  kohlenhydrate: "carbsG",
-  carbs: "carbsG",
-  fett: "fatG",
-  fat: "fatG",
-  zucker: "sugarG",
-  sugar: "sugarG",
-  ballaststoffe: "fiberG",
-  fiber: "fiberG",
-  salz: "saltG",
-  salt: "saltG",
-  gesattigt: "saturatedFatG",
-  gesattigte: "saturatedFatG"
-};
-var FILTER_LABELS = {
-  energyKcal: "kcal",
-  proteinG: "Eiwei\xDF",
-  carbsG: "KH",
-  fatG: "Fett",
-  sugarG: "Zucker",
-  fiberG: "Ballaststoffe",
-  saltG: "Salz",
-  saturatedFatG: "ges\xE4ttigte Fetts\xE4uren"
-};
-var TIER = { exact: 0, prefix: 1, start: 2, contains: 3, variant: 4, typo: 5 };
-var fold = (s) => foldSearch(s);
-var SYNONYMS = (() => {
-  const map2 = /* @__PURE__ */ new Map();
-  for (const group of foodSearchWords_default.synonyms) {
-    const g2 = group.map(fold);
-    for (const w of g2) {
-      const set = map2.get(w) ?? /* @__PURE__ */ new Set();
-      g2.forEach((x) => set.add(x));
-      map2.set(w, set);
-    }
-  }
-  return new Map([...map2].map(([k, v]) => [k, [...v].filter((x) => x !== k)]));
-})();
-var FEATURES = foodSearchWords_default.features.map((g2) => g2.map(fold));
-function stems(word) {
-  const out = [];
-  for (const end of ["en", "er", "n", "s", "e"]) {
-    if (word.length - end.length >= 4 && word.endsWith(end)) out.push(word.slice(0, -end.length));
-  }
-  if (word === "eier") out.push("ei");
-  return out;
-}
-function variantsOf(word) {
-  const set = /* @__PURE__ */ new Set();
-  for (const s of stems(word)) set.add(s);
-  for (const w of [word, ...stems(word)]) for (const syn of SYNONYMS.get(w) ?? []) set.add(syn);
-  set.delete(word);
-  return [...set];
-}
-var FILTER_RE = /([a-zäöüß]+)\s*(<=|>=|=<|=>|<|>|=)\s*(\d+(?:[.,]\d+)?)\s*(?:g|kcal|mg)?(?![a-z0-9])/gi;
-function parseFoodQuery(raw) {
-  const filters = [];
-  const rest = raw.replace(FILTER_RE, (all, name, op2, num16) => {
-    const key = FILTER_NAMES[fold(name).replace(/ /g, "")];
-    if (!key) return all;
-    const o = op2 === "=<" ? "<=" : op2 === "=>" ? ">=" : op2;
-    filters.push({ key, op: o, value: Number(num16.replace(",", ".")) });
-    return " ";
-  });
-  let text4 = ` ${fold(rest)} `;
-  const features = [];
-  for (const g2 of FEATURES) {
-    const hit2 = g2.find((w) => text4.includes(` ${w} `));
-    if (hit2) {
-      features.push(g2);
-      text4 = text4.replace(` ${hit2} `, " ");
-    }
-  }
-  text4 = text4.trim().replace(/\s+/g, " ");
-  const terms2 = text4.split(" ").filter(Boolean).map((w) => {
-    const variants2 = variantsOf(w);
-    return {
-      full: w,
-      squashed: squashSearch(w),
-      variants: variants2,
-      variantsSquashed: variants2.map(squashSearch)
-    };
-  });
-  return { text: text4, terms: terms2, features, filters };
-}
-var isEmptyQuery = (q) => q.terms.length === 0 && q.features.length === 0 && q.filters.length === 0;
-var hayCache = /* @__PURE__ */ new WeakMap();
-var MEMO_MAX = 25e4;
-var hayByText = /* @__PURE__ */ new Map();
-var notesByText = /* @__PURE__ */ new Map();
-function remember(map2, key, make) {
-  let v = map2.get(key);
-  if (v === void 0) {
-    if (map2.size >= MEMO_MAX) map2.clear();
-    v = make();
-    map2.set(key, v);
-  }
-  return v;
-}
-var foldedNotes = (raw) => raw ? remember(notesByText, raw, () => ` ${fold(raw)} `) : "  ";
-var makeHay = (name, full2, squashed = squashSearch(full2)) => ({
-  name,
-  full: full2,
-  padded: ` ${full2} `,
-  squashed
-});
-function hayOf(item2, owner = item2) {
-  const c = hayCache.get(owner);
-  if (c && c.name === item2.name && c.brand === item2.brand && c.category === item2.category) {
-    return c.hay;
-  }
-  const brand = item2.brand ?? "";
-  const category = item2.category ?? "";
-  const hay = remember(
-    hayByText,
-    `${item2.name}\0${brand}\0${category}`,
-    () => makeHay(fold(item2.name), fold(`${item2.name} ${brand} ${category}`))
-  );
-  hayCache.set(owner, { name: item2.name, brand: item2.brand, category: item2.category, hay });
-  return hay;
-}
-var squashMemo = /* @__PURE__ */ new Map();
-function squashOnce(w) {
-  let v = squashMemo.get(w);
-  if (v === void 0) {
-    if (squashMemo.size > 5e3) squashMemo.clear();
-    v = squashSearch(w);
-    squashMemo.set(w, v);
-  }
-  return v;
-}
-function contains(h, w, squashed) {
-  if (w.length <= 2) return h.padded.includes(` ${w}`);
-  return h.full.includes(w) || squashed.length >= 3 && h.squashed.includes(squashed);
-}
-function passes(values, f2) {
-  const v = values?.[f2.key];
-  if (v === null || v === void 0 || !Number.isFinite(v)) return false;
-  switch (f2.op) {
-    case "<":
-      return v < f2.value;
-    case "<=":
-      return v <= f2.value;
-    case ">":
-      return v > f2.value;
-    case ">=":
-      return v >= f2.value;
-    default:
-      return Math.abs(v - f2.value) < 0.05;
-  }
-}
-function hasFeature(notesRaw, h, group) {
-  const notes = foldedNotes(notesRaw);
-  return group.some((w) => h.padded.includes(` ${w} `) || notes.includes(` ${w}`));
-}
-function matchTier(item2, q, typo) {
-  return matchHay(hayOf(item2), q, typo, item2.notes, item2.values);
-}
-function matchOwned(item2, owner, q, typo) {
-  const key = typeof owner === "object" && owner !== null ? owner : item2;
-  return matchHay(hayOf(item2, key), q, typo, item2.notes, item2.values);
-}
-function matchHay(h, q, typo, notes, values) {
-  if (!q.filters.every((f2) => passes(values, f2))) return null;
-  if (!q.features.every((g2) => hasFeature(notes, h, g2))) return null;
-  let viaVariant = false;
-  let viaTypo = false;
-  for (const t of q.terms) {
-    if (contains(h, t.full, t.squashed)) continue;
-    const vs = t.variantsSquashed;
-    if (t.variants.some((v, i) => contains(h, v, vs?.[i] ?? squashSearch(v)))) {
-      viaVariant = true;
-      continue;
-    }
-    const alt = typo?.get(t.full);
-    if (alt && alt.some((v) => contains(h, v, squashOnce(v)))) {
-      viaTypo = true;
-      continue;
-    }
-    return null;
-  }
-  if (viaTypo) return TIER.typo;
-  if (viaVariant) return TIER.variant;
-  if (q.text === "" || h.name === q.text) return TIER.exact;
-  if (h.name.startsWith(q.text)) return TIER.prefix;
-  const first = q.terms[0]?.full ?? "";
-  if (h.name.startsWith(first) || h.name.includes(` ${first}`)) return TIER.start;
-  return TIER.contains;
-}
-function editDistance2(a2, b, max) {
-  if (Math.abs(a2.length - b.length) > max) return max + 1;
-  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a2.length; i++) {
-    const cur = [i];
-    let best = i;
-    for (let j = 1; j <= b.length; j++) {
-      const v = Math.min(
-        prev[j] + 1,
-        cur[j - 1] + 1,
-        prev[j - 1] + (a2[i - 1] === b[j - 1] ? 0 : 1)
-      );
-      cur.push(v);
-      if (v < best) best = v;
-    }
-    if (best > max) return max + 1;
-    prev = cur;
-  }
-  return prev[b.length];
-}
-function vocabularyOf(texts2) {
-  const set = /* @__PURE__ */ new Set();
-  for (const t of texts2) for (const w of t.split(" ")) if (w.length >= 3) set.add(w);
-  return set;
-}
-var vocabulary = (items, owners) => vocabularyOf(
-  items.map((it, i) => {
-    const o = owners[i];
-    return hayOf(it, typeof o === "object" && o !== null ? o : it).full;
-  })
-);
-function typoMap(terms2, vocab) {
-  const words4 = [...vocab];
-  const out = /* @__PURE__ */ new Map();
-  for (const t of terms2) {
-    if (t.full.length < 4 || /^\d/.test(t.full)) continue;
-    const max = t.full.length >= 8 ? 2 : 1;
-    const alt = words4.filter((w) => {
-      if (Math.abs(w.length - t.full.length) > max && !w.startsWith(t.full.slice(0, 3)))
-        return false;
-      return editDistance2(t.full, w, max) <= max || w.length > t.full.length && editDistance2(t.full, w.slice(0, t.full.length), max) <= max;
-    });
-    if (alt.length) out.set(t.full, alt.slice(0, 20));
-  }
-  return out;
-}
-function searchFoods(items, query, get2, limit = Infinity) {
-  const q = typeof query === "string" ? parseFoodQuery(query) : query;
-  if (isEmptyQuery(q)) return items.slice(0, limit).map((item2) => ({ item: item2, tier: TIER.exact }));
-  const likes = items.map(get2);
-  let hits = [];
-  likes.forEach((l, i) => {
-    const tier = matchOwned(l, items[i], q);
-    if (tier !== null) hits.push({ i, tier });
-  });
-  if (hits.length === 0 && q.terms.length > 0) {
-    const typo = typoMap(q.terms, vocabulary(likes, items));
-    if (typo.size) {
-      likes.forEach((l, i) => {
-        const tier = matchOwned(l, items[i], q, typo);
-        if (tier !== null) hits.push({ i, tier });
-      });
-    }
-  }
-  hits = hits.sort((a2, b) => {
-    const x = likes[a2.i];
-    const y = likes[b.i];
-    return a2.tier - b.tier || (y.usage ?? 0) - (x.usage ?? 0) || Number(y.own ?? false) - Number(x.own ?? false) || x.name.localeCompare(y.name, "de");
-  });
-  return hits.slice(0, limit).map((h) => ({ item: items[h.i], tier: h.tier }));
-}
-function warmSearch(items, get2, step2 = 1500) {
-  let i = 0;
-  let timer = null;
-  const run = () => {
-    const end = Math.min(items.length, i + step2);
-    for (; i < end; i++) {
-      const it = items[i];
-      const like = get2(it);
-      hayOf(like, typeof it === "object" && it !== null ? it : like);
-    }
-    timer = i < items.length ? setTimeout(run, 0) : null;
-  };
-  timer = setTimeout(run, 0);
-  return () => {
-    if (timer !== null) clearTimeout(timer);
-    timer = null;
-  };
-}
-var searchFoodLikes = (items, query, limit = Infinity) => searchFoods(items, query, (x) => x, limit).map((h) => h.item);
-var fromVendor = (notes) => /Angaben laut https?:\/\/|Open Food Facts|Herstellerpaket/i.test(notes ?? "");
-function foodValues(f2) {
-  return {
-    energyKcal: f2.energyKcal,
-    proteinG: f2.proteinG,
-    carbsG: f2.carbsG,
-    fatG: f2.fatG,
-    sugarG: f2.sugarG,
-    fiberG: f2.fiberG,
-    saltG: f2.saltG,
-    saturatedFatG: f2.saturatedFatG
-  };
-}
-function foldMap(text4) {
-  let folded = "";
-  const from = [];
-  let i = 0;
-  for (const ch of text4) {
-    const f2 = foldSearch(ch === " " ? " " : `${ch}`) || " ";
-    for (const c of f2) {
-      folded += c;
-      from.push(i);
-    }
-    i += ch.length;
-  }
-  return { folded, from };
-}
-function highlightParts(text4, query) {
-  const q = typeof query === "string" ? parseFoodQuery(query) : query;
-  if (!q.terms.length || !text4) return [{ text: text4, hit: false }];
-  const { folded, from } = foldMap(text4);
-  const words4 = [
-    ...new Set(
-      q.terms.flatMap(
-        (t) => folded.includes(t.full) ? [t.full] : t.variants.filter((v) => folded.includes(v))
-      )
-    )
-  ].filter((w) => w.length >= 2 || q.terms.some((t) => t.full === w));
-  const mark = new Array(text4.length).fill(false);
-  for (const w of words4) {
-    let at2 = folded.indexOf(w);
-    while (at2 >= 0) {
-      const start = from[at2];
-      const endFold = at2 + w.length - 1;
-      const end = (from[endFold] ?? text4.length - 1) + 1;
-      for (let k = start; k < end; k++) mark[k] = true;
-      at2 = folded.indexOf(w, at2 + 1);
-    }
-  }
-  const parts2 = [];
-  for (let k = 0; k < text4.length; k++) {
-    const last = parts2[parts2.length - 1];
-    if (last && last.hit === mark[k]) last.text += text4[k];
-    else parts2.push({ text: text4[k], hit: mark[k] });
-  }
-  return parts2;
-}
-function describeQuery(q) {
-  const f2 = q.filters.map(
-    (x) => `${FILTER_LABELS[x.key]} ${x.op.replace("<=", "\u2264").replace(">=", "\u2265")} ${String(x.value).replace(".", ",")}`
-  );
-  return [...f2, ...q.features.map((g2) => g2[0])].join(" \xB7 ");
-}
-
-// src/domain/search.ts
-var searchText = (text4) => ({
-  full: foldSearch(text4),
-  squashed: squashSearch(text4)
-});
-var searchTerms2 = (query) => foldSearch(query).split(" ").filter(Boolean).map((w) => ({ full: w, squashed: squashSearch(w) }));
-function matchesTerms(hay, terms2) {
-  return terms2.every(
-    (w) => hay.full.includes(w.full) || w.squashed !== "" && hay.squashed.includes(w.squashed)
-  );
-}
-function exactWords(list4) {
-  const out = /* @__PURE__ */ new Set();
-  for (const raw of list4 ?? []) {
-    const full2 = normalizeSearch2(raw);
-    if (full2) out.add(full2);
-    for (const part of raw.split("/")) {
-      const p2 = normalizeSearch2(part);
-      if (p2) out.add(p2);
-    }
-  }
-  return [...out];
-}
-var optionLike = (o) => ({
-  name: o.label,
-  brand: o.detail ?? null,
-  category: (o.keywords ?? []).join(" "),
-  notes: o.notes ?? null,
-  values: o.values
-});
-var optionKeys = /* @__PURE__ */ new WeakMap();
-var foldedLabels = /* @__PURE__ */ new Map();
-function optionKey(o) {
-  const c = optionKeys.get(o);
-  if (c && c.label === o.label && c.exact === o.exact) return c;
-  let folded = foldedLabels.get(o.label);
-  if (folded === void 0) {
-    if (foldedLabels.size >= 25e4) foldedLabels.clear();
-    folded = normalizeSearch2(o.label);
-    foldedLabels.set(o.label, folded);
-  }
-  const k = {
-    label: o.label,
-    exact: o.exact,
-    folded,
-    exactWords: exactWords(o.exact)
-  };
-  optionKeys.set(o, k);
-  return k;
-}
-var PLAIN_EXTRA = /* @__PURE__ */ new Set([
-  "roh",
-  "frisch",
-  "gekocht",
-  "gegart",
-  "gedunstet",
-  "gedampft",
-  "natur",
-  "naturell",
-  "ganz",
-  "geschalt",
-  "bls",
-  "4.0",
-  "4,0",
-  "(bls",
-  "4.0)"
-]);
-function onlyPlainExtra(label, words4) {
-  if (!words4.length) return false;
-  const parts2 = label.split(/[\s,()]+/).filter(Boolean);
-  return parts2.every((p2) => words4.some((w) => p2 === w || p2.startsWith(w)) || PLAIN_EXTRA.has(p2));
-}
-function filterOptions(options, query, limit = 8) {
-  const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
-  const hits = searchFoods(options, query, optionLike);
-  const first = words4[0] ?? "";
-  const scored = hits.map(({ item: o, tier }) => {
-    const key = optionKey(o);
-    const label = key.folded;
-    const rank = first === "" ? 2 : label.startsWith(first) ? 0 : label.includes(` ${first}`) ? 1 : 2;
-    const exact = key.exactWords;
-    const hit2 = words4.some((w) => exact.includes(w)) ? 0 : 1;
-    const usage = o.usage ?? 0;
-    const plain2 = tier === 1 && onlyPlainExtra(label, words4) ? 0 : tier;
-    const level2 = Math.max(0, plain2 - (usage > 0 && plain2 <= 1 ? 1 : 0));
-    return { o, hit: hit2, tier: level2, rank, label, prio: o.priority ?? 0, usage };
-  });
-  scored.sort(
-    (a2, b) => a2.hit - b.hit || a2.tier - b.tier || a2.prio - b.prio || b.usage - a2.usage || a2.rank - b.rank || a2.label.localeCompare(b.label, "de")
-  );
-  return scored.slice(0, limit).map((x) => x.o);
-}
-
-// src/domain/smartSearch.ts
-var SYNONYM_GROUPS = [
-  [
-    "brustpresse",
-    "chest press",
-    "brustdr\xFCcken maschine",
-    "seated chest press",
-    "vertical chest press"
-  ],
-  ["bankdr\xFCcken", "bench press", "flachbankdr\xFCcken", "flat bench", "brustdr\xFCcken"],
-  ["schr\xE4gbankdr\xFCcken", "incline press", "incline bench", "schr\xE4gbank", "incline chest"],
-  ["negativbankdr\xFCcken", "decline press", "decline bench", "negativbank"],
-  ["butterfly", "pec deck", "pec fly", "chest fly", "brustfliegen", "fliegende", "flys"],
-  ["reverse butterfly", "reverse fly", "rear delt", "reverse pec deck", "hintere schulter"],
-  ["beinpresse", "leg press", "beinpressen"],
-  ["kniebeuge", "squat", "kniebeugen", "hack squat", "pendulum squat", "belt squat"],
-  ["beinstrecker", "leg extension", "beinstreckung", "quadrizeps maschine"],
-  ["beinbeuger", "leg curl", "beinbeugen", "hamstring curl", "lying leg curl", "seated leg curl"],
-  [
-    "latzug",
-    "lat pulldown",
-    "lat pull down",
-    "latziehen",
-    "pulldown",
-    "lat maschine",
-    "lat machine"
-  ],
-  ["klimmzug", "pull up", "pullup", "chin up", "klimmz\xFCge", "assisted pull up"],
-  [
-    "rudern",
-    "row",
-    "seated row",
-    "rudermaschine",
-    "kabelrudern",
-    "cable row",
-    "t-bar row",
-    "low row"
-  ],
-  ["ruderger\xE4t", "rowing machine", "rower", "ergometer rudern", "concept2"],
-  ["schulterpresse", "shoulder press", "schulterdr\xFCcken", "overhead press", "military press"],
-  ["seitheben", "lateral raise", "seitheben maschine", "side raise"],
-  [
-    "bizepscurl",
-    "biceps curl",
-    "bizeps curl",
-    "arm curl",
-    "armbeuger",
-    "preacher curl",
-    "scott curl"
-  ],
-  [
-    "trizepsdr\xFCcken",
-    "triceps extension",
-    "triceps pushdown",
-    "trizeps",
-    "armstrecker",
-    "french press"
-  ],
-  ["dips", "dip", "barren", "dip maschine"],
-  [
-    "bauchmaschine",
-    "ab crunch",
-    "abdominal",
-    "crunch",
-    "bauchmuskel",
-    "bauchpresse",
-    "bauch",
-    "abs",
-    "core"
-  ],
-  ["r\xFCckenstrecker", "back extension", "hyperextension", "lower back", "hyperextensions"],
-  ["kreuzheben", "deadlift", "rum\xE4nisches kreuzheben", "romanian deadlift"],
-  ["adduktoren", "adduktion", "adductor", "hip adduction", "innenschenkel"],
-  ["abduktoren", "abduktion", "abductor", "hip abduction", "au\xDFenschenkel"],
-  ["hip thrust", "hip trainer", "glute bridge", "h\xFCftstrecken", "glute drive", "beckenheben"],
-  ["glute kickback", "kickback", "ges\xE4\xDFkick", "glute kick"],
-  ["wadenheben", "calf raise", "waden", "calf press", "wade", "calf", "calves"],
-  ["multipresse", "smith machine", "smith"],
-  [
-    "kabelzug",
-    "cable",
-    "kabelturm",
-    "cable crossover",
-    "crossover",
-    "kabelstation",
-    // Ergänzt 06.12.2026: „Seilzug“ und „Seil“ sind im Sprachgebrauch dasselbe Gerät
-    "seilzug",
-    "seil",
-    "dual adjustable pulley",
-    "verstellbarer seilzug",
-    "pulley",
-    "zugturm"
-  ],
-  ["laufband", "treadmill", "laufen", "running"],
-  ["crosstrainer", "elliptical", "ellipsentrainer"],
-  ["fahrradergometer", "bike", "fahrrad", "spinning", "radfahren", "ergometer", "cycle"],
-  ["stepper", "stair climber", "treppensteiger", "stairmaster"],
-  ["nackenmaschine", "neck", "nacken"],
-  // Weitere Geräte und Bauarten (1.0.174): finden Maschinen mit englischen Namen
-  ["unterarm", "forearm", "wrist curl", "handgelenk"],
-  ["rotation", "torso rotation", "rotary torso", "oberk\xF6rperdrehung", "rotary"],
-  ["pullover", "pull over", "\xFCberz\xFCge"],
-  ["beinheben", "leg raise", "knee raise", "captains chair", "kapit\xE4nsstuhl", "knieheben"],
-  ["h\xFCftstrecker", "hip extension", "multi hip", "rear kick", "multi-hip"],
-  ["frontheben", "front raise"],
-  ["face pull", "facepull", "gesichtszug"],
-  ["scheibengewicht", "plate loaded", "hantelscheiben", "plate-loaded"],
-  ["steckgewicht", "selectorized", "weight stack", "selektorisiert", "selector"],
-  ["freihantel", "free weight", "dumbbell", "kurzhantel", "barbell", "langhantel"],
-  ["skiergometer", "skierg", "ski erg", "langlauf"],
-  ["airbike", "air bike", "assault bike", "fan bike"],
-  ["schlitten", "sled", "prowler"],
-  ["shrugs", "shrug", "schulterheben", "nackenheben"],
-  // Muskeln und Muskelgruppen (1.0.257, Wunsch des Nutzers 29.11.2026: Synonyme grundsätzlich beachten –
-  // Abkürzungen, Englisch ↔ Deutsch und Umgangssprache wie „Po“ oder „Booty“)
-  [
-    "ges\xE4\xDF",
-    "gluteus",
-    "glutes",
-    "glute",
-    "po",
-    "booty",
-    "hintern",
-    "ges\xE4\xDFmuskel",
-    "ges\xE4\xDFmuskulatur",
-    "gluteal",
-    "gluteus maximus",
-    "gluteus medius"
-  ],
-  ["latissimus", "lat", "lats", "latissimus dorsi", "breiter r\xFCckenmuskel"],
-  ["bizeps", "biceps", "bicep", "oberarmbeuger"],
-  ["trizeps", "triceps", "tricep", "oberarmstrecker"],
-  ["brust", "chest", "pecs", "pec", "pectoralis", "brustmuskel", "brustmuskulatur"],
-  ["schulter", "schultern", "shoulder", "shoulders", "delts", "delt", "deltoid", "deltamuskel"],
-  ["r\xFCcken", "back", "r\xFCckenmuskulatur", "oberer r\xFCcken", "upper back"],
-  ["trapez", "trapezius", "traps", "kapuzenmuskel"],
-  ["quadrizeps", "quadriceps", "quads", "quad", "vorderer oberschenkel", "rectus femoris"],
-  ["hamstrings", "hamstring", "ischiocrurale", "hintere oberschenkel", "oberschenkelr\xFCckseite"],
-  [
-    "bauchmuskulatur",
-    "bauchmuskeln",
-    "abs",
-    "sixpack",
-    "six pack",
-    "abdominals",
-    "rectus abdominis"
-  ],
-  ["seitliche bauchmuskulatur", "obliques", "oblique", "schr\xE4ge bauchmuskeln", "taille"],
-  ["unterer r\xFCcken", "lower back", "erector spinae", "lendenmuskulatur", "lumbar"],
-  ["h\xFCftbeuger", "hip flexor", "hip flexors", "iliopsoas", "psoas"],
-  ["tibialis", "tibialis anterior", "schienbein", "shin"],
-  ["rotatorenmanschette", "rotator cuff", "rotatoren"],
-  ["beine", "bein", "legs", "oberschenkel", "thigh", "thighs"]
-];
-var RELATED = {
-  brustpresse: ["bankdr\xFCcken", "schr\xE4gbankdr\xFCcken", "butterfly", "dips"],
-  bankdr\u00FCcken: ["brustpresse", "schr\xE4gbankdr\xFCcken", "negativbankdr\xFCcken", "dips"],
-  schr\u00E4gbankdr\u00FCcken: ["bankdr\xFCcken", "brustpresse", "schulterpresse"],
-  negativbankdr\u00FCcken: ["bankdr\xFCcken", "dips"],
-  butterfly: ["brustpresse", "kabelzug"],
-  "reverse butterfly": ["seitheben", "rudern"],
-  beinpresse: ["kniebeuge", "beinstrecker", "hip thrust"],
-  kniebeuge: ["beinpresse", "beinstrecker", "multipresse"],
-  beinstrecker: ["beinpresse", "kniebeuge"],
-  beinbeuger: ["kreuzheben", "r\xFCckenstrecker", "hip thrust"],
-  latzug: ["klimmzug", "rudern"],
-  klimmzug: ["latzug", "rudern"],
-  rudern: ["latzug", "klimmzug", "reverse butterfly"],
-  schulterpresse: ["seitheben", "schr\xE4gbankdr\xFCcken"],
-  seitheben: ["schulterpresse", "reverse butterfly"],
-  bizepscurl: ["kabelzug"],
-  trizepsdr\u00FCcken: ["dips", "kabelzug"],
-  dips: ["trizepsdr\xFCcken", "bankdr\xFCcken"],
-  r\u00FCckenstrecker: ["kreuzheben", "beinbeuger"],
-  kreuzheben: ["r\xFCckenstrecker", "beinbeuger", "hip thrust"],
-  "hip thrust": ["glute kickback", "abduktoren", "kreuzheben"],
-  "glute kickback": ["hip thrust", "abduktoren"],
-  adduktoren: ["abduktoren"],
-  abduktoren: ["adduktoren", "glute kickback"],
-  laufband: ["crosstrainer", "stepper"],
-  crosstrainer: ["laufband", "fahrradergometer"],
-  fahrradergometer: ["crosstrainer", "ruderger\xE4t"],
-  ruderger\u00E4t: ["fahrradergometer", "rudern"]
-};
-function compactSearch(text4) {
-  return normalizeSearch2(text4).replace(/[^a-z0-9]/g, "");
-}
-function editDistance3(a2, b, max = 2) {
-  if (Math.abs(a2.length - b.length) > max) return max + 1;
-  const d = Array.from(
-    { length: a2.length + 1 },
-    (_, i) => Array.from({ length: b.length + 1 }, (_2, j) => i === 0 ? j : j === 0 ? i : 0)
-  );
-  for (let i = 1; i <= a2.length; i++) {
-    let rowMin = Infinity;
-    for (let j = 1; j <= b.length; j++) {
-      const cost = a2[i - 1] === b[j - 1] ? 0 : 1;
-      let v = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
-      if (i > 1 && j > 1 && a2[i - 1] === b[j - 2] && a2[i - 2] === b[j - 1]) {
-        v = Math.min(v, d[i - 2][j - 2] + 1);
-      }
-      d[i][j] = v;
-      rowMin = Math.min(rowMin, v);
-    }
-    if (rowMin > max) return max + 1;
-  }
-  return d[a2.length][b.length];
-}
-var typoBudget = (len) => len < 4 ? 0 : len < 8 ? 1 : 2;
-var COMPACT_GROUPS = SYNONYM_GROUPS.map((g2) => g2.map(compactSearch));
-var SHORT_TERMS = new Set(COMPACT_GROUPS.flat().filter((t) => t.length <= 3));
-var FIRST_MUSCLE_GROUP = SYNONYM_GROUPS.findIndex((g2) => g2[0] === "ges\xE4\xDF");
-function matchingGroups(query) {
-  const q = compactSearch(query);
-  if (q.length < 2) return [];
-  const out = [];
-  COMPACT_GROUPS.forEach((terms2, i) => {
-    const hit2 = i >= FIRST_MUSCLE_GROUP ? (
-      // Muskeln: die ganze Eingabe ist der Begriff oder dessen Anfang ab 4 Buchstaben,
-      // Tippfehler ab 5 Buchstaben („Bizpes“); zweistellige Begriffe („Po“) nur genau
-      [q].some(
-        (w) => terms2.some(
-          (t) => t === w || w.length >= 4 && t.startsWith(w) || t.length >= 5 && w.length >= 4 && editDistance3(w, t, typoBudget(t.length)) <= typoBudget(t.length)
-        )
-      )
-    ) : q.length >= 3 && terms2.some(
-      (t) => t === q || q.length >= 4 && t.startsWith(q) || t.length >= 4 && q.includes(t) || editDistance3(q, t, typoBudget(t.length)) <= typoBudget(t.length)
-    );
-    if (hit2) out.push(i);
-  });
-  return out;
-}
-function synonymTerms(query) {
-  return matchingGroups(query).flatMap((i) => COMPACT_GROUPS[i]);
-}
-function fixedWords(words4) {
-  if (words4.length < 2) return [];
-  const groups = matchingGroups(words4.join(" "));
-  if (groups.length === 0) return [];
-  const inTerm = new Set(
-    searchUnits(words4.join(" ")).flatMap((u) => u.terms.length ? u.words : [])
-  );
-  return words4.filter((w, i) => {
-    if (inTerm.has(w)) return false;
-    const rest = matchingGroups(words4.filter((__, j) => j !== i).join(" "));
-    return groups.every((g2) => rest.includes(g2));
-  });
-}
-function searchDoc(text4, main) {
-  return {
-    words: normalizeSearch2(text4).split(/[^a-z0-9]+/).filter(Boolean),
-    compact: compactSearch(text4),
-    ...main === void 0 ? {} : { main: compactSearch(main) }
-  };
-}
-var docHas = (d, t) => t.length >= 4 && !/^[0-9]+$/.test(t) ? d.compact.includes(t) : d.words.some((w) => w === t);
-function searchUnits(query) {
-  const words4 = normalizeSearch2(query).split(/[^a-z0-9]+/).filter(Boolean);
-  const out = [];
-  for (let i = 0; i < words4.length; ) {
-    let len = Math.min(4, words4.length - i);
-    let terms2 = [];
-    for (; len > 0; len--) {
-      const text4 = words4.slice(i, i + len).join("");
-      terms2 = COMPACT_GROUPS.filter((g2) => g2.includes(text4)).flat();
-      if (terms2.length > 0) break;
-    }
-    const n3 = Math.max(1, len);
-    const part = words4.slice(i, i + n3);
-    out.push({ text: part.join(""), words: part, terms: terms2 });
-    i += n3;
-  }
-  return out;
-}
-function bestMatches(docs, query) {
-  const score2 = new Float64Array(docs.length);
-  let vocabulary2 = null;
-  for (const u of searchUnits(query)) {
-    const find = (terms2) => docs.flatMap((d, i) => terms2.some((t) => docHas(d, t)) ? [i] : []);
-    let hits = find([u.text, ...u.terms]);
-    if (hits.length === 0 && u.text.length >= 2) {
-      hits = docs.flatMap((d, i) => d.words.some((w) => w.startsWith(u.text)) ? [i] : []);
-    }
-    let typo = false;
-    if (hits.length === 0 && typoBudget(u.text.length) > 0) {
-      typo = true;
-      vocabulary2 ?? (vocabulary2 = [...new Set(docs.flatMap((d) => d.words))]);
-      const budget = typoBudget(u.text.length);
-      const near2 = new Set(
-        vocabulary2.filter((w) => w.length >= 4 && editDistance3(u.text, w, budget) <= budget)
-      );
-      hits = docs.flatMap((d, i) => d.words.some((w) => near2.has(w)) ? [i] : []);
-      if (hits.length === 0) hits = find(synonymTerms(u.text));
-    }
-    if (hits.length === 0) continue;
-    const weight = 1 + Math.log(docs.length / hits.length);
-    const inMain = [u.text, ...u.terms].filter((t) => t.length >= 3);
-    for (const i of hits) {
-      const main = docs[i].main;
-      const near2 = main === void 0 || typo || inMain.some((t) => main.includes(t));
-      score2[i] += near2 ? weight : weight * 0.3;
-    }
-  }
-  const top = score2.reduce((a2, b) => Math.max(a2, b), 0);
-  return top === 0 ? [] : docs.flatMap((_, i) => score2[i] >= top - 1e-9 ? [i] : []);
-}
-function relatedGroups(groups) {
-  const names = new Set(groups.map((i) => SYNONYM_GROUPS[i][0]));
-  const out = /* @__PURE__ */ new Set();
-  for (const i of groups) {
-    for (const r2 of RELATED[SYNONYM_GROUPS[i][0]] ?? []) {
-      if (names.has(r2)) continue;
-      const idx = SYNONYM_GROUPS.findIndex((g2) => g2[0] === r2);
-      if (idx >= 0) out.add(idx);
-    }
-  }
-  return [...out];
-}
-function prepare2(o) {
-  const label = normalizeSearch2(o.label);
-  const exact = exactWords(o.exact);
-  const hay = `${label} ${normalizeSearch2(o.detail ?? "")} ${normalizeSearch2((o.keywords ?? []).join(" "))}`;
-  return {
-    o,
-    label,
-    // Nummern (z. B. Studionummer) sind auch Suchwörter
-    words: [...hay.split(/[^a-z0-9]+/).filter(Boolean), ...exact],
-    compact: compactSearch(hay),
-    main: compactSearch(`${o.label} ${o.detail ?? ""}`),
-    exact
-  };
-}
-var KIND_ORDER2 = { exact: 0, synonym: 1, related: 2, typo: 3 };
-function smartFilter(options, query, limit = 8) {
-  const words4 = normalizeSearch2(query).split(/\s+/).filter(Boolean);
-  const parts2 = words4.flatMap((w) => w.split(/[^a-z0-9]+/).filter(Boolean));
-  const q = compactSearch(query);
-  const prepared = options.map(prepare2);
-  const kinds = /* @__PURE__ */ new Map();
-  let synonyms = [];
-  if (words4.length === 0) {
-    for (const p2 of prepared) kinds.set(p2, "exact");
-  } else {
-    for (const p2 of prepared) {
-      const hay = p2.words.join(" ");
-      const wordOk = (w, i) => w.length <= 2 || SHORT_TERMS.has(w) ? p2.words.includes(w) || // gerade getippter Anfang des nächsten Wortes („arm curl t…“) blendet nichts aus
-      i > 0 && i === parts2.length - 1 && !SHORT_TERMS.has(w) && hay.includes(` ${w}`) : hay.includes(w);
-      if (words4.every((w) => p2.exact.includes(w)) || parts2.length > 0 && parts2.every(wordOk) || q.length >= 4 && p2.compact.includes(q)) {
-        kinds.set(p2, "exact");
-      }
-    }
-    const groups = matchingGroups(query);
-    const terms2 = (idx) => idx.flatMap((i) => COMPACT_GROUPS[i]);
-    synonyms = terms2(groups);
-    const related2 = terms2(relatedGroups(groups));
-    const has3 = (p2, t) => t.length >= 4 ? p2.compact.includes(t) : p2.words.includes(t);
-    const fixed2 = fixedWords(parts2);
-    const candidates = fixed2.length === 0 ? prepared : prepared.filter((p2) => fixed2.every((w) => p2.words.some((x) => x.includes(w))));
-    for (const p2 of candidates) {
-      if (kinds.has(p2)) continue;
-      if (synonyms.some((t) => has3(p2, t))) kinds.set(p2, "synonym");
-      else if (related2.some((t) => has3(p2, t))) kinds.set(p2, "related");
-    }
-    const found = [...kinds.values()].some((k) => k === "exact" || k === "synonym");
-    if (!found) {
-      for (const p2 of prepared) {
-        if (kinds.has(p2)) continue;
-        const pairs = p2.words.slice(1).map((w, i) => p2.words[i] + w);
-        const candidates2 = [...p2.words, ...pairs];
-        const ok = words4.every((w) => {
-          const budget = typoBudget(w.length);
-          return p2.words.some((x) => x.includes(w)) || budget > 0 && candidates2.some((c) => editDistance3(w, c, budget) <= budget);
-        });
-        const okCompact = q.length >= 4 && candidates2.some((c) => editDistance3(q, c, typoBudget(q.length)) <= typoBudget(q.length));
-        if (ok || okCompact) kinds.set(p2, "typo");
-      }
-      if (kinds.size === 0) {
-        for (const i of bestMatches(prepared, query)) kinds.set(prepared[i], "typo");
-      }
-    }
-  }
-  const first = words4[0] ?? "";
-  return [...kinds.entries()].map(([p2, kind]) => ({
-    p: p2,
-    kind,
-    hit: words4.some((w) => p2.exact.includes(w)) ? 0 : 1,
-    rank: first === "" ? 2 : p2.label.startsWith(first) || // Übersetzung im Namen („Po“ → „Gluteus Kick“) vor Geräten, die den Muskel nur nebenbei nennen
-    kind === "synonym" && synonyms.some((t) => t.length >= 4 && compactSearch(p2.label).includes(t)) ? 0 : p2.label.includes(` ${first}`) ? 1 : 2
-  })).sort(
-    (a2, b) => a2.hit - b.hit || KIND_ORDER2[a2.kind] - KIND_ORDER2[b.kind] || (a2.p.o.priority ?? 0) - (b.p.o.priority ?? 0) || (b.p.o.usage ?? 0) - (a2.p.o.usage ?? 0) || a2.rank - b.rank || a2.p.label.localeCompare(b.p.label, "de")
-  ).slice(0, limit).map((x) => ({ option: x.p.o, kind: x.kind }));
-}
-
-// src/domain/sorting.ts
-var sorting_exports = {};
-__export(sorting_exports, {
-  EXERCISE_SORT_LABELS: () => EXERCISE_SORT_LABELS,
-  compareValues: () => compareValues,
-  nextSort: () => nextSort,
-  sortExercises: () => sortExercises
-});
-var collator = new Intl.Collator("de-DE", { numeric: true, sensitivity: "base" });
-function compareValues(a2, b, direction) {
-  const emptyA = a2 === null || a2 === void 0 || a2 === "";
-  const emptyB = b === null || b === void 0 || b === "";
-  if (emptyA || emptyB) return emptyA === emptyB ? 0 : emptyA ? 1 : -1;
-  const result = typeof a2 === "number" && typeof b === "number" ? a2 - b : collator.compare(String(a2), String(b));
-  return direction === "asc" ? result : -result;
-}
-var EXERCISE_SORT_LABELS = {
-  name: "\xDCbung",
-  muscleGroup: "Muskelgruppe",
-  discipline: "Bereich",
-  category: "Typ",
-  equipment: "Ger\xE4t-Nr.",
-  usageCount: "Einheiten"
-};
-function exerciseValue(e, key) {
-  switch (key) {
-    case "name":
-      return e.name;
-    case "muscleGroup":
-      return e.muscleGroup;
-    case "discipline":
-      return e.discipline ?? null;
-    case "category":
-      return exerciseCategoryLabel(e.category);
-    case "equipment":
-      return e.equipment;
-    case "usageCount":
-      return e.usageCount;
-  }
-}
-function sortExercises(list4, key, direction) {
-  return [...list4].sort(
-    (a2, b) => compareValues(exerciseValue(a2, key), exerciseValue(b, key), direction) || compareValues(a2.name, b.name, "asc")
-  );
-}
-function nextSort(current2, clicked) {
-  if (current2.key !== clicked) return { key: clicked, direction: "asc" };
-  return { key: clicked, direction: current2.direction === "asc" ? "desc" : "asc" };
-}
-
-// src/domain/machines.ts
-var MACHINE_KINDS = [
-  { id: "strength", label: "Kraft" },
-  { id: "cardio", label: "Cardio" },
-  { id: "mobility", label: "Mobility" },
-  { id: "functional", label: "Functional" }
-];
-var MACHINE_KIND_LABELS = {
-  strength: "Kraft",
-  cardio: "Cardio",
-  mobility: "Mobility",
-  functional: "Functional"
-};
-function deriveMachineKind(category, machineType) {
-  const t = `${category} ${machineType}`.toLowerCase();
-  if (t.includes("cardio")) return "cardio";
-  if (t.includes("mobil") || t.includes("stretch")) return "mobility";
-  if (t.includes("functional")) return "functional";
-  return "strength";
-}
-function machineKindOf(m2) {
-  return m2.kind ?? deriveMachineKind(m2.category, m2.machineType);
-}
-function machineForm(m2) {
-  return {
-    manufacturer: m2.manufacturer,
-    series: m2.series,
-    name: m2.name,
-    category: m2.category,
-    machineType: m2.machineType,
-    muscleGroups: m2.muscleGroups.join(", "),
-    ownNumber: m2.ownNumber ?? "",
-    gymNumber: m2.gymNumber ?? "",
-    notes: m2.notes ?? "",
-    images: m2.images.join("\n"),
-    archived: m2.archived
-  };
-}
-function splitList(text4, separators = /[,;\n]/) {
-  const out = [];
-  for (const part of text4.split(separators)) {
-    const v = part.trim();
-    if (v && !out.includes(v)) out.push(v);
-  }
-  return out;
-}
-var orNull = (v) => v.trim() ? v.trim() : null;
-function machineEdit(f2) {
-  return {
-    manufacturer: f2.manufacturer.trim(),
-    series: f2.series.trim(),
-    name: f2.name.trim(),
-    category: f2.category.trim(),
-    machineType: f2.machineType.trim(),
-    muscleGroups: splitList(f2.muscleGroups),
-    ownNumber: orNull(f2.ownNumber),
-    gymNumber: orNull(f2.gymNumber),
-    notes: orNull(f2.notes),
-    // Bildpfade können Kommas enthalten → nur Zeilen trennen
-    images: splitList(f2.images, /\n/),
-    archived: f2.archived
-  };
-}
-function machineFormErrors(f2) {
-  const e = {};
-  if (!f2.name.trim()) e.name = "Bitte einen Namen angeben.";
-  if (!f2.manufacturer.trim()) e.manufacturer = "Bitte einen Hersteller angeben.";
-  if (!f2.category.trim()) e.category = "Bitte eine Kategorie angeben.";
-  return e;
-}
-function describeEdit(r2) {
-  if (r2.movedTo) {
-    const n3 = r2.movedExercises;
-    return `Gespeichert. ${n3} ${n3 === 1 ? "\xDCbung wurde" : "\xDCbungen wurden"} samt Trainingsverlauf zu \u201E${r2.movedTo.displayName}\u201C verschoben; \u201E${r2.machine.displayName}\u201C ist jetzt archiviert. Vorher wurde ein Backup angelegt.`;
-  }
-  if (r2.machine.archived)
-    return `\u201E${r2.machine.displayName}\u201C ist archiviert (unter \u201EArchivierte anzeigen\u201C).`;
-  return `\u201E${r2.machine.displayName}\u201C gespeichert.`;
-}
-function describeMerge(r2) {
-  if (r2.items.length === 0) return "Alle Kraft\xFCbungen geh\xF6ren bereits zu einer Maschine.";
-  const n3 = (a2) => r2.items.filter((i) => i.action === a2).length;
-  const sessions2 = r2.items.reduce((s, i) => s + i.sessions, 0);
-  const will = (k) => r2.applied ? "" : k === 1 ? "wird " : "werden ";
-  const parts2 = [
-    `${n3("link")} ${will(n3("link"))}mit einer vorhandenen Maschine verbunden`,
-    `${n3("create")} ${will(n3("create"))}als neue Maschine angelegt`
-  ];
-  if (n3("join"))
-    parts2.push(`${n3("join")} ${will(n3("join"))}an eine neue Maschine mit derselben Nummer geh\xE4ngt`);
-  const head3 = r2.applied ? "Zusammengef\xFChrt" : "Vorschau";
-  return `${head3}: ${r2.items.length} Kraft\xFCbungen \u2013 ${parts2.join(", ")}. Der Trainingsverlauf aus ${sessions2} Einheiten ${r2.applied ? "geh\xF6rt jetzt" : "geh\xF6rt danach"} zur jeweiligen Maschine.`;
-}
-function machinePickerOptions(machines, exercises, gym) {
-  const byMachine = /* @__PURE__ */ new Map();
-  for (const e of exercises) {
-    if (!e.machineId || e.archived) continue;
-    const list4 = byMachine.get(e.machineId) ?? [];
-    list4.push(e);
-    byMachine.set(e.machineId, list4);
-  }
-  const out = [];
-  for (const m2 of machines) {
-    if (m2.archived) continue;
-    const inGym = gym ? gym.numbers.has(m2.id) : true;
-    if (gym?.only && !inGym) continue;
-    const gymNo = gym?.numbers.get(m2.id) ?? null;
-    const info = [
-      gymNo ? `${gym?.name} ${gymNo}` : null,
-      m2.manufacturer,
-      m2.series,
-      gym ? m2.ownNumber ? `Nr. ${m2.ownNumber}` : null : numberLabel(m2),
-      m2.muscleGroups.join(", ")
-    ].filter(Boolean).join(" \xB7 ");
-    const linked = byMachine.get(m2.id) ?? [];
-    const keywords = machineKeywords(m2);
-    const exact = [gymNo, m2.ownNumber, m2.gymNumber].filter(
-      (n3) => !!n3 && n3.trim() !== ""
-    );
-    const extra = inGym ? 0 : 3;
-    out.push({
-      id: `m:${m2.id}`,
-      label: m2.displayName,
-      detail: linked.length === 0 ? info : `${info} \xB7 ${linked.length === 1 ? "1 \xDCbung" : `${linked.length} \xDCbungen`}`,
-      priority: extra,
-      machineId: m2.id,
-      exerciseId: null,
-      exact,
-      keywords,
-      isMachine: true,
-      exerciseCount: linked.length
-    });
-    for (const e of linked) {
-      out.push({
-        id: `e:${e.id}`,
-        label: e.name,
-        detail: e.name === m2.displayName ? info : `${m2.displayName} \xB7 ${info}`,
-        priority: 1 + extra,
-        machineId: m2.id,
-        exerciseId: e.id,
-        exact,
-        keywords
-      });
-    }
-  }
-  return out;
-}
-var NO_MUSCLE = "__ohne__";
-var EMPTY_FILTER = {
-  query: "",
-  manufacturer: "",
-  category: "",
-  muscle: ""
-};
-var norm6 = (s) => s.toLocaleLowerCase("de").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
-function machineKeywords(m2) {
-  return [...m2.tags ?? [], ...m2.features, m2.category, m2.machineType, m2.notes ?? ""].filter(
-    (x) => x.trim() !== ""
-  );
-}
-function haystack(m2) {
-  return norm6(
-    [
-      ...m2.tags ?? [],
-      m2.displayName,
-      m2.name,
-      m2.series,
-      m2.manufacturer,
-      m2.category,
-      m2.machineType,
-      m2.articleNumber ?? "",
-      m2.ownNumber ?? "",
-      m2.gymNumber ?? "",
-      m2.notes ?? "",
-      ...m2.muscleGroups,
-      ...m2.features
-    ].join(" ")
-  );
-}
-var MANUFACTURER_ALIASES = { gym80: "Gym80" };
-function canonicalManufacturer(name) {
-  return MANUFACTURER_ALIASES[name.trim().toLowerCase()] ?? name;
-}
-function searchMachines(list4, f2) {
-  const words4 = norm6(f2.query).split(/\s+/).filter(Boolean);
-  const hits = matchMachines(list4, f2, words4, synonymTerms(f2.query), fixedWords(words4));
-  if (hits.length > 0 || words4.length === 0) return { hits, loose: false };
-  const rest = matchMachines(list4, f2, [], [], []);
-  const best = bestMatches(
-    rest.map((m2) => searchDoc(haystack(m2), nameText(m2))),
-    f2.query
-  ).map((i) => rest[i]);
-  return { hits: best, loose: best.length > 0 };
-}
-function filterMachines(list4, f2) {
-  return searchMachines(list4, f2).hits;
-}
-var nameText = (m2) => [m2.displayName, m2.name, m2.series, m2.manufacturer, m2.articleNumber, m2.ownNumber, m2.gymNumber].filter(Boolean).join(" ");
-function isNameHit(m2, query) {
-  const text4 = norm6(nameText(m2));
-  return norm6(query).split(/\s+/).every((w) => text4.includes(w));
-}
-function matchMachines(list4, f2, words4, synonyms, fixed2) {
-  return list4.filter((m2) => {
-    if (f2.manufacturer && m2.manufacturer !== f2.manufacturer) return false;
-    if (f2.category && m2.category !== f2.category) return false;
-    if (f2.kind && machineKindOf(m2) !== f2.kind) return false;
-    if (f2.muscle === NO_MUSCLE && m2.muscleGroups.length > 0) return false;
-    if (f2.muscle && f2.muscle !== NO_MUSCLE && !m2.muscleGroups.includes(f2.muscle)) return false;
-    if (words4.length === 0) return true;
-    const text4 = haystack(m2);
-    if (words4.every((w) => text4.includes(w))) return true;
-    if (!fixed2.every((w) => text4.includes(w))) return false;
-    const compact = compactSearch(text4);
-    return synonyms.some(
-      (t) => t.length >= 4 ? compact.includes(t) : text4.split(/[^a-z0-9]+/).includes(t)
-    );
-  });
-}
-function distinct(list4, pick3) {
-  const set = /* @__PURE__ */ new Set();
-  for (const m2 of list4) {
-    const v = pick3(m2);
-    for (const x of Array.isArray(v) ? v : [v]) if (x) set.add(x);
-  }
-  return [...set].sort((a2, b) => a2.localeCompare(b, "de", { sensitivity: "base" }));
-}
-function numberLabel(m2) {
-  const parts2 = [];
-  if (m2.ownNumber) parts2.push(`Nr. ${m2.ownNumber}`);
-  if (m2.gymNumber) parts2.push(`dasGym ${m2.gymNumber}`);
-  return parts2.join(" \xB7 ");
-}
-function describeImport(r2) {
-  const parts2 = [`${r2.total} Maschinen in der Datei`];
-  if (r2.added) parts2.push(`${r2.added} neu`);
-  if (r2.updated) parts2.push(`${r2.updated} aktualisiert`);
-  if (r2.unchanged) parts2.push(`${r2.unchanged} unver\xE4ndert`);
-  if (r2.archived) parts2.push(`${r2.archived} nicht mehr enthalten (archiviert)`);
-  let text4 = `Import abgeschlossen: ${parts2.join(", ")}; ${r2.images} Bilder verkn\xFCpft.`;
-  if (r2.missingImages.length) {
-    const shown = r2.missingImages.slice(0, 3).join("; ");
-    text4 += ` ${r2.missingImages.length} Bilder fehlen im Ordner (z. B. ${shown}${r2.missingImages.length > 3 ? " \u2026" : ""}).`;
-  }
-  if (r2.skipped.length) {
-    const shown = r2.skipped.slice(0, 3).join("; ");
-    text4 += ` Nicht \xFCbernommen (${r2.skipped.length}): ${shown}${r2.skipped.length > 3 ? " \u2026" : ""}`;
-  }
-  return text4;
-}
-var MACHINE_SORT_LABELS = {
-  name: "Maschine",
-  manufacturer: "Hersteller",
-  category: "Kategorie \xB7 Typ",
-  muscles: "Muskelgruppen",
-  number: "Nummer",
-  usage: "Einheiten"
-};
-var DEFAULT_MACHINE_SORT = {
-  key: "manufacturer",
-  direction: "asc"
-};
-function machineValue(m2, key, usage) {
-  switch (key) {
-    case "name":
-      return m2.displayName;
-    case "manufacturer":
-      return m2.manufacturer;
-    case "category":
-      return [m2.category, m2.machineType].filter(Boolean).join(" ");
-    case "muscles":
-      return m2.muscleGroups.join(", ") || null;
-    case "number":
-      return m2.gymNumber ?? m2.ownNumber ?? null;
-    case "usage":
-      return usage.get(m2.id) ?? 0;
-  }
-}
-function sortMachines(list4, key, direction, usage = /* @__PURE__ */ new Map()) {
-  return [...list4].sort(
-    (a2, b) => compareValues(machineValue(a2, key, usage), machineValue(b, key, usage), direction) || compareValues(a2.manufacturer, b.manufacturer, "asc") || compareValues(a2.displayName, b.displayName, "asc")
-  );
-}
-function mergeTargets(exercises, from) {
-  return exercises.filter((e) => e.id !== from.id && e.category === from.category);
-}
-function describeExerciseMerge(r2) {
-  const n3 = r2.sessions;
-  const units = n3 === 1 ? "1 Einheit" : `${n3} Einheiten`;
-  return `\u201E${r2.removed}\u201C wurde mit \u201E${r2.kept.name}\u201C zusammengef\xFChrt: ${units} \xFCbernommen, \u201E${r2.removed}\u201C entfernt. Vorher wurde ein Backup angelegt.`;
-}
 
 // src/domain/exerciseUsage.ts
 var exerciseUsage_exports = {};
@@ -57169,7 +57608,7 @@ __export(goalAdvice_exports, {
   AI_CONSENT_KEY: () => AI_CONSENT_KEY,
   CONSENT_TEXT: () => CONSENT_TEXT,
   CONSENT_VERSION: () => CONSENT_VERSION,
-  LIMITS: () => LIMITS,
+  LIMITS: () => LIMITS2,
   MAIN_GOALS: () => MAIN_GOALS,
   MAIN_GOALS_KEY: () => MAIN_GOALS_KEY,
   MAIN_GOAL_LABELS: () => MAIN_GOAL_LABELS,
@@ -57337,7 +57776,7 @@ var SOURCES = {
 var ADVICE_DAYS = 14;
 var ADVICE_LOAD_DAYS = Math.max(ADVICE_DAYS, WEIGHT_RATE.beforeFrom + 1);
 var MIN_DAYS = 4;
-var LIMITS = {
+var LIMITS2 = {
   proteinMinGPerKg: 1.6,
   proteinMaxGPerKg: 2.2,
   deficitMinKcal: 300,
@@ -57396,8 +57835,8 @@ function proteinAdvice(input, inside) {
   }
   const perKg = (mean7(daysWith.map((d) => d.proteinG)) ?? 0) / weight.value;
   const basis = `\xD8 ${formatNumber(perKg, 1)} g/kg an ${days2(daysWith.length)} (Gewicht ${formatNumber(weight.value, 1)} kg)`;
-  if (perKg < LIMITS.proteinMinGPerKg) {
-    const target = Math.round(LIMITS.proteinMinGPerKg * weight.value);
+  if (perKg < LIMITS2.proteinMinGPerKg) {
+    const target = Math.round(LIMITS2.proteinMinGPerKg * weight.value);
     return {
       ...base,
       status: "act",
@@ -57458,7 +57897,7 @@ function energyAdvice(input, inside) {
   const basis = `\xD8 Zufuhr minus Verbrauch ${formatSigned(b.diff, 0)} kcal an ${days2(b.n)} (\xD8 Verbrauch ${kcal2(b.total)}, berechnet)`;
   if (fat2) {
     const deficit = -b.diff;
-    if (deficit < LIMITS.deficitMinKcal) {
+    if (deficit < LIMITS2.deficitMinKcal) {
       return {
         id: "energy",
         goals,
@@ -57469,7 +57908,7 @@ function energyAdvice(input, inside) {
         source: SOURCES.deficit
       };
     }
-    if (deficit > LIMITS.deficitMaxKcal) {
+    if (deficit > LIMITS2.deficitMaxKcal) {
       return {
         id: "energy",
         goals,
@@ -57492,7 +57931,7 @@ function energyAdvice(input, inside) {
   }
   const pct3 = b.diff / b.total * 100;
   const basisPct = `${basis}, ${formatSigned(pct3, 1)} %`;
-  if (pct3 < LIMITS.surplusMinPct) {
+  if (pct3 < LIMITS2.surplusMinPct) {
     return {
       id: "energy",
       goals,
@@ -57503,7 +57942,7 @@ function energyAdvice(input, inside) {
       source: SOURCES.surplus
     };
   }
-  if (pct3 > LIMITS.surplusMaxPct) {
+  if (pct3 > LIMITS2.surplusMaxPct) {
     return {
       id: "energy",
       goals,
@@ -57543,7 +57982,7 @@ function lossRateAdvice(input) {
   }
   const pct3 = -rate.lossPctWeek;
   const basis = `Mittel der letzten 7 Tage ${formatNumber(rate.now, 1)} kg gegen ${formatNumber(rate.before, 1)} kg vor 2 Wochen (${formatSigned(pct3, 1)} % je Woche)`;
-  if (-pct3 > LIMITS.lossMaxPctWeek) {
+  if (-pct3 > LIMITS2.lossMaxPctWeek) {
     return {
       ...base,
       status: "act",
@@ -57551,7 +57990,7 @@ function lossRateAdvice(input) {
       basis
     };
   }
-  if (-pct3 < LIMITS.lossMinPctWeek) {
+  if (-pct3 < LIMITS2.lossMinPctWeek) {
     return {
       ...base,
       status: "act",
@@ -57570,7 +58009,7 @@ function strengthAdvice(input, inside) {
   const perWeek = sessions2 / ADVICE_DAYS * 7;
   const source = goals.includes("fat_loss") ? SOURCES.dietStrength : goals.includes("strength") ? SOURCES.acsm : SOURCES.cardio;
   const basis = `${sessions2} Krafteinheiten in ${ADVICE_DAYS} Tagen (\xD8 ${formatNumber(perWeek, 1)} pro Woche)`;
-  if (perWeek < LIMITS.strengthSessionsPerWeek) {
+  if (perWeek < LIMITS2.strengthSessionsPerWeek) {
     return {
       id: "strength",
       goals,
@@ -57609,9 +58048,9 @@ function sleepAdvice(input, inside) {
     };
   }
   const m2 = mean7(nights.map((s) => s.sleepMin)) ?? 0;
-  const short3 = nights.filter((s) => s.sleepMin < LIMITS.sleepMinMin).length;
+  const short3 = nights.filter((s) => s.sleepMin < LIMITS2.sleepMinMin).length;
   const basis = `\xD8 ${hm2(m2)} in ${nights.length} N\xE4chten, ${short3} davon unter 7 h`;
-  if (m2 < LIMITS.sleepMinMin) {
+  if (m2 < LIMITS2.sleepMinMin) {
     return {
       ...base,
       status: "act",
@@ -57639,7 +58078,7 @@ function wakeAdvice(input, inside) {
     };
   }
   const median10 = times[Math.floor(times.length / 2)];
-  const off = times.filter((t) => Math.abs(t - median10) > LIMITS.wakeDeviationMin).length;
+  const off = times.filter((t) => Math.abs(t - median10) > LIMITS2.wakeDeviationMin).length;
   const clock9 = `${String(Math.floor(median10 / 60)).padStart(2, "0")}:${String(median10 % 60).padStart(2, "0")}`;
   const basis = `\xFCbliche Aufstehzeit ${clock9} Uhr, an ${days2(off)} mehr als 60 Min. abweichend (${times.length} N\xE4chte)`;
   if (off > 0) {
@@ -57677,7 +58116,7 @@ function sleepQualityAdvice(input, inside, field2) {
   }
   const m2 = mean7(values) ?? 0;
   const basis = `\xD8 ${formatNumber(m2, 0)} Min. in ${values.length} N\xE4chten`;
-  const limit = latency ? LIMITS.latencyMaxMin : LIMITS.awakeMaxMin;
+  const limit = latency ? LIMITS2.latencyMaxMin : LIMITS2.awakeMaxMin;
   if (m2 > limit) {
     return {
       ...base,
@@ -57708,7 +58147,7 @@ function stepsAdvice(input, inside) {
   }
   const m2 = mean7(values) ?? 0;
   const basis = `\xD8 ${formatNumber(m2, 0)} Schritte an ${days2(values.length)}`;
-  if (m2 < LIMITS.stepsMin) {
+  if (m2 < LIMITS2.stepsMin) {
     return {
       ...base,
       status: "act",
@@ -57730,7 +58169,7 @@ function cardioAdvice(input, inside) {
   const perWeek = seconds2 / 60 / (ADVICE_DAYS / 7);
   const basis = `${formatNumber(seconds2 / 60, 0)} Min. Cardio in ${ADVICE_DAYS} Tagen (\xD8 ${formatNumber(perWeek, 0)} Min. pro Woche, aus den Einheiten)`;
   const base = { id: "cardio", goals, title: "Ausdauertraining pro Woche", source: SOURCES.cardio };
-  if (perWeek < LIMITS.cardioMinPerWeek) {
+  if (perWeek < LIMITS2.cardioMinPerWeek) {
     return {
       ...base,
       status: "act",
@@ -57757,7 +58196,7 @@ function hrvAdvice(input) {
     const b = mean7(baseVals);
     if (baseVals.length < 3 || b === null) continue;
     checked += 1;
-    if (m2.value < b * (1 - LIMITS.hrvDrop)) below.push(m2.date);
+    if (m2.value < b * (1 - LIMITS2.hrvDrop)) below.push(m2.date);
   }
   const base = {
     id: "hrv",
@@ -62680,7 +63119,7 @@ var NUMBER_WORDS = {
 function normText(s) {
   return s.toLocaleLowerCase("de-DE").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "");
 }
-var STOP2 = /* @__PURE__ */ new Set([
+var STOP3 = /* @__PURE__ */ new Set([
   "mit",
   "von",
   "und",
@@ -62711,7 +63150,7 @@ function stem(word) {
   return word.replace(/(en|er|n|e|s)$/, "");
 }
 function wordsOf2(text4) {
-  return normText(text4).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOP2.has(w));
+  return normText(text4).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOP3.has(w));
 }
 function wordMatches(query, hay) {
   const q = stem(query);
@@ -73186,7 +73625,7 @@ function parseWebDetection(text4) {
   const images = [...list4("fullMatchingImages"), ...list4("visuallySimilarImages")].map((i) => str4(i.url)).filter((u) => /^https?:\/\//.test(u));
   return { bestGuess, entities, pages, images: [...new Set(images)].slice(0, 12) };
 }
-var STOP3 = /* @__PURE__ */ new Set([
+var STOP4 = /* @__PURE__ */ new Set([
   "machine",
   "maschine",
   "gym",
@@ -73215,7 +73654,7 @@ var STOP3 = /* @__PURE__ */ new Set([
   "price"
 ]);
 function words3(text4) {
-  return text4.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9äöüß]+/g, " ").split(" ").filter((w) => w.length >= 2 && !STOP3.has(w));
+  return text4.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9äöüß]+/g, " ").split(" ").filter((w) => w.length >= 2 && !STOP4.has(w));
 }
 function sources(det) {
   const out = [];
@@ -77544,7 +77983,7 @@ var SYNONYMS2 = [
   ["problem", "fehler", "geht nicht", "funktioniert nicht", "kaputt", "hilfe"],
   ["finden", "suchen", "suche", "wo"]
 ];
-var STOP4 = new Set(
+var STOP5 = new Set(
   "wie wo was wann warum kann ich man mein meine meinen meiner mich mir ein eine einen einem einer der die das den dem des und oder mit in im am an auf aus bei f\xFCr zu zum zur von vom ist sind wird werden es sich ob bitte gibt geht l\xE4sst lassen soll muss will dann nicht noch auch nur hier dort da so".split(
     " "
   )
@@ -77573,7 +78012,7 @@ function has2(f2, alt) {
   return alt.length < 4 ? f2.words.includes(alt) : f2.words.some((w) => w.startsWith(alt));
 }
 function searchFaq2(query, items = APP_FAQ, limit = 10) {
-  const words4 = foldFaq(query).split(" ").filter((w) => w.length > 1 && !STOP4.has(w));
+  const words4 = foldFaq(query).split(" ").filter((w) => w.length > 1 && !STOP5.has(w));
   if (words4.length === 0) return [];
   const expanded = words4.map(expandWord);
   const hits = [];
@@ -77999,7 +78438,7 @@ __export(blsMatch_exports, {
   nameWords: () => nameWords,
   withBlsLink: () => withBlsLink
 });
-var STOP5 = /* @__PURE__ */ new Set([
+var STOP6 = /* @__PURE__ */ new Set([
   "bio",
   "zart",
   "extra",
@@ -78028,7 +78467,7 @@ var STOP5 = /* @__PURE__ */ new Set([
   "sorte"
 ]);
 function nameWords(name) {
-  const words4 = normalizeSearch2(name).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP5.has(w) && !/^\d+$/.test(w));
+  const words4 = normalizeSearch2(name).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP6.has(w) && !/^\d+$/.test(w));
   return [...new Set(words4)];
 }
 var sameWord = (a2, b) => a2.startsWith(b) || b.startsWith(a2);
@@ -78588,120 +79027,6 @@ function dayFlow(i) {
     done: shown.filter((s) => s.done).length,
     next: shown.find((s) => !s.done) ?? null
   };
-}
-
-// src/domain/machineMatch.ts
-var machineMatch_exports = {};
-__export(machineMatch_exports, {
-  MERGE_THRESHOLD: () => MERGE_THRESHOLD,
-  MIN_SCORE: () => MIN_SCORE,
-  defaultAction: () => defaultAction,
-  findCandidates: () => findCandidates,
-  nameTokens: () => nameTokens,
-  similarity: () => similarity,
-  unknownMachines: () => unknownMachines
-});
-var MERGE_THRESHOLD = 90;
-var MIN_SCORE = 50;
-var STOP6 = /* @__PURE__ */ new Set([
-  "machine",
-  "maschine",
-  "the",
-  "der",
-  "die",
-  "das",
-  "und",
-  "and",
-  "mit",
-  "with",
-  "fur",
-  "for"
-]);
-var COMPACT_GROUPS2 = SYNONYM_GROUPS.map((g2) => g2.map(compactSearch));
-var maker = (m2) => compactSearch(m2.manufacturer ?? "");
-function nameText2(m2) {
-  const base = m2.displayName?.trim() || [m2.series, m2.name].filter(Boolean).join(" ");
-  const man = normalizeSearch2(m2.manufacturer ?? "");
-  let t = normalizeSearch2(base);
-  if (man.length >= 3) t = t.split(man).join(" ");
-  return t;
-}
-function nameTokens(m2) {
-  const text4 = nameText2(m2);
-  const words4 = text4.split(/[^a-z0-9]+/).filter((w) => w && !STOP6.has(w));
-  const compact = compactSearch(text4);
-  const groups = [];
-  COMPACT_GROUPS2.forEach((terms2, i) => {
-    if (terms2.some((t) => t.length >= 5 && compact.includes(t))) groups.push(`#g${i}`);
-  });
-  return [.../* @__PURE__ */ new Set([...words4, ...groups])];
-}
-var sameToken = (a2, b) => {
-  if (a2 === b) return true;
-  if (a2.startsWith("#") || b.startsWith("#")) return false;
-  const len = Math.min(a2.length, b.length);
-  if (len < 5) return false;
-  const budget = len < 8 ? 1 : 2;
-  return editDistance3(a2, b, budget) <= budget;
-};
-function dice(a2, b) {
-  if (!a2.length || !b.length) return 0;
-  const used = /* @__PURE__ */ new Set();
-  let hits = 0;
-  for (const x of a2) {
-    const j = b.findIndex((y, k) => !used.has(k) && sameToken(x, y));
-    if (j >= 0) {
-      used.add(j);
-      hits += 1;
-    }
-  }
-  return 2 * hits / (a2.length + b.length);
-}
-var sameMaker = (a2, b) => !!a2 && !!b && (a2 === b || a2.length >= 4 && b.length >= 4 && (a2.includes(b) || b.includes(a2)));
-function similarity(theirs, mine, sameNumber = false) {
-  const makerOk = sameMaker(maker(theirs), maker(mine));
-  const artA = compactSearch(theirs.articleNumber ?? "");
-  const artB = compactSearch(mine.articleNumber ?? "");
-  if (artA && artA === artB && makerOk) {
-    return { id: mine.id, score: 100, reason: "gleiche Artikelnummer" };
-  }
-  const ca = compactSearch(nameText2(theirs));
-  const cb = compactSearch(nameText2(mine));
-  let score2;
-  let reason;
-  if (ca && ca === cb) {
-    score2 = makerOk ? 98 : 80;
-    reason = makerOk ? "gleicher Hersteller und Name" : "gleicher Name";
-  } else {
-    score2 = Math.round(dice(nameTokens(theirs), nameTokens(mine)) * 100);
-    reason = "\xE4hnlicher Name";
-    const contained = Math.min(ca.length, cb.length) >= 6 && (ca.includes(cb) || cb.includes(ca));
-    if (contained) score2 = Math.max(score2, makerOk ? 92 : 72);
-    score2 = makerOk ? Math.min(95, score2 + 10) : Math.round(score2 * 0.8);
-    if (makerOk) reason += ", gleicher Hersteller";
-  }
-  if (sameNumber) {
-    score2 = Math.min(97, score2 + 10);
-    reason += ", gleiche Nummer im Studio";
-  }
-  return { id: mine.id, score: score2, reason };
-}
-function findCandidates(theirs, mine, {
-  limit = 3,
-  theirNumber = null,
-  numberOf = () => null
-} = {}) {
-  const num16 = theirNumber?.trim() || null;
-  return mine.filter((m2) => !m2.archived && m2.id !== theirs.id).map((m2) => similarity(theirs, m2, !!num16 && numberOf(m2.id)?.trim() === num16)).filter((c) => c.score >= MIN_SCORE).sort((a2, b) => b.score - a2.score || a2.id.localeCompare(b.id)).slice(0, limit);
-}
-function defaultAction(candidates) {
-  const best = candidates[0];
-  return best && best.score >= MERGE_THRESHOLD ? { action: "map", target: best.id } : { action: "new", target: null };
-}
-function unknownMachines(shared, referenced, known, aliases) {
-  return shared.filter(
-    (m2) => referenced.has(m2.id) && !known.has(m2.id) && aliases[m2.id] === void 0
-  );
 }
 
 // src/domain/gymShare.ts
@@ -86213,7 +86538,7 @@ function dayVerdict(inp) {
     brakes,
     missing: r2.missing,
     ongoing,
-    nap: inp.nap && inp.nap.reasons.length > 0 && inp.nap.doneMin < 20 ? { text: inp.nap.text, reasons: inp.nap.reasons.map((r4) => r4.text) } : null,
+    nap: inp.nap && inp.nap.belowTarget && inp.nap.reasons.length > 0 && inp.nap.doneMin < 20 ? { text: inp.nap.text, reasons: inp.nap.reasons.map((r4) => r4.text) } : null,
     sources: VERDICT_SOURCES
   };
 }
@@ -86338,6 +86663,7 @@ function napAdvice(inp) {
     usualBed: fromMin(bed),
     training: training2,
     doneMin,
+    belowTarget: inp.sleepMin !== null && inp.sleepMin < target,
     text: text4
   };
 }
@@ -103064,6 +103390,7 @@ export {
   neatActivities_exports as neatActivities,
   neatChart_exports as neatChart,
   neatTime_exports as neatTime,
+  newMachine_exports as newMachine,
   nextHrtDoses,
   normalRange_exports as normalRange,
   normalizeEan,
@@ -103183,6 +103510,7 @@ export {
   softHyphenate,
   soreness_exports as soreness,
   sorting_exports as sorting,
+  sourcePage,
   sparkline,
   spiro_exports as spiro,
   sports_exports as sports,

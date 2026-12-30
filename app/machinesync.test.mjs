@@ -49,3 +49,17 @@ test("Art der Maschine (1.383.0): aus „art“ bzw. Kategorie, falsche Vorbeleg
   assert.deepEqual(r.machines.map((m) => m.kind), ["cardio", "functional"]);
   assert.deepEqual([r.updated, r.unchanged], [1, 1]);
 });
+
+test("Muskelangaben berichtigt: übernommener Text der Übung geht mit, eigener bleibt (Umsetzungsliste 29.12.2026)", () => {
+  const alt = [row("a", { muscle_groups: '["Obere Brust","Trizeps"]' })];
+  const neu = [row("a", { muscle_groups: '["Oberer Rücken", "Latissimus"]' })];
+  const now = new Date("2026-12-30T10:00:00Z");
+  const ex = [
+    { id: "1", machine_id: "a", muscle_group: "Obere Brust, Trizeps", updated_at: "x" },
+    { id: "2", machine_id: "a", muscle_group: "Rücken", updated_at: "x" },
+    { id: "3", machine_id: null, muscle_group: "Obere Brust, Trizeps", updated_at: "x" },
+  ];
+  const r = MS.followMuscles(alt, neu, ex, now);
+  assert.deepEqual(r.map((e) => e.muscle_group), ["Oberer Rücken, Latissimus", "Rücken", "Obere Brust, Trizeps"]);
+  assert.deepEqual(r.map((e) => e.updated_at), [now.toISOString(), "x", "x"]);
+});

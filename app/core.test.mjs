@@ -529,3 +529,17 @@ test("eine Datei mit allem (1.342.0): Name und Zusammenführen gleicher Einträg
   assert.deepEqual(t.settings, [{ key: "ui.a", value: "2" }]);
   assert.equal(t.gym.length, 1);
 });
+
+test("Beenden: eingetragene Startzeit und Dauer haben Vorrang (Umsetzungsliste 29.12.2026)", () => {
+  const start = new Date("2026-12-29T17:00:00Z");
+  const ende = new Date("2026-12-29T17:06:00Z");
+  const w = C.newWorkout({ title: "T", now: start });
+  assert.equal(C.finishWorkout(w, ende).durationMin, 6);
+  const f = C.finishWorkout({ ...w, startTime: "16:15", durationMin: 75 }, ende);
+  assert.equal(f.durationMin, 75);
+  assert.equal(f.startTime, "16:15");
+  assert.equal(C.finishWorkout({ ...w, startTime: null }, ende).startTime, C.localTime(start));
+  assert.equal(C.durationError(null), null);
+  assert.equal(C.durationError(75), null);
+  for (const falsch of [0, 1441, NaN]) assert.match(C.durationError(falsch), /1 bis 1440/);
+});

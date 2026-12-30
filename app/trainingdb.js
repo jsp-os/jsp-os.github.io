@@ -10,6 +10,7 @@ import { esc } from "./pcview.js";
 import { exerciseModels } from "./trainingstats.js";
 import { cropPhoto } from "./photocrop.js";
 import * as MI from "./machineimages.js";
+import * as NM from "./newmachine.js";
 import { cardOpen } from "./overview.js";
 import { arrangeCards, layoutEditing, setLayoutEditing } from "./layoutedit.js";
 
@@ -113,7 +114,7 @@ export function viewDatabaseTab() {
   }
   const shown = arranged.map((c) => c.node).join("");
   const allHidden = arranged.length === 0 ? `<p class="muted">Alle Bereiche sind ausgeblendet. Über „Datenbank anpassen“ wieder einblenden.</p>` : "";
-  return `${notice()}${shown}${allHidden}`;
+  return `${notice()}${shown}${allHidden}${NM.newMachineSheet()}`;
 }
 
 function exercisesCard() {
@@ -242,6 +243,7 @@ export function machineModels(catalog) {
     updatedAt: m.updated_at ?? "",
     tags: list(m.tags),
     kind: m.kind ?? undefined,
+    hasOwnPhoto: String(m.own_photo ?? "").startsWith("data:image/"),
   }));
 }
 
@@ -354,7 +356,8 @@ function machinesCard() {
     `<div class="field"><label for="${id}">${label}</label><select id="${id}" data-mfilter="${key}"><option value="">Alle</option>${options.map(([v, l]) => `<option value="${esc(v)}" ${v === (f[key] ?? "") ? "selected" : ""}>${esc(l)}</option>`).join("")}${extra}</select></div>`;
   return `<details class="card ov-card card--training db-card" id="machines-title" data-card="db-machines"${cardOpen("db-machines") ? " open" : ""}><summary class="wo-head ov-card__head"><h3>Maschinendatenbank</h3></summary>
     <p class="muted small card-info">Maschinen kommen mit der Exportdatei vom PC bzw. (Konto ohne PC) unter Import/Export → „Maschinen aktualisieren“. Eigene Maschinen legst du hier an; bei allen Maschinen pflegst du eigene Nummer, Notiz und Schlagworte. Bilder und Doppelte zusammenführen gehen am PC.</p>
-    <button class="btn sm primary" data-act="train-machine-new">Eigene Maschine anlegen</button>
+    <button class="btn sm primary" data-act="nm-open">Eigene Maschine anlegen</button>
+    ${NM.ownMachinesHtml()}
     <div class="field"><label for="machine-search">Maschinen durchsuchen</label><input id="machine-search" type="search" placeholder="Name, Hersteller, Nummer, Muskelgruppe …" value="${esc(f.query)}" data-dbinput="machineQuery" autocomplete="off"></div>
     <div class="machine-filters">${sel("machine-manufacturer", "Hersteller", "manufacturer", manufacturers.map((x) => [x, x]))}
     ${sel("machine-category", "Kategorie", "category", categories.map((x) => [x, x]))}
@@ -402,7 +405,7 @@ function machineRows(shown, exByMachine, usage, loose = false) {
     .map((m) => {
       const exs = exByMachine.get(m.id) ?? [];
       const n = exs.reduce((a, e) => a + (usage.get(e.id) ?? 0), 0);
-      return `<li class="train-row" data-machine-row="${esc(m.id)}">${MI.thumbButton(m.id, [m.manufacturer, m.displayName].filter(Boolean).join(" · "))}<span class="train-row__main"><strong>${esc(m.displayName)}</strong>${m.archived || m.origin === "app" ? ` <span class="muted small">${[m.archived ? "Archiviert" : "", m.origin === "app" ? "Eigene" : ""].filter(Boolean).join(" · ")}</span>` : ""}
+      return `<li class="train-row" data-machine-row="${esc(m.id)}">${MI.thumbButton(m.id, [m.manufacturer, m.displayName].filter(Boolean).join(" · "))}<span class="train-row__main"><strong>${esc(m.displayName)}</strong>${m.archived || m.origin === "app" ? ` <span class="muted small">${[m.archived ? "Archiviert" : "", m.origin === "app" ? "Eigene" : "", NM.missingText(m) ? "unvollständig" : ""].filter(Boolean).join(" · ")}</span>` : ""}
         <span class="muted small">${esc([m.manufacturer, m.series, kindText(m)].filter(Boolean).join(" · "))}</span>
         <span class="small">${esc(m.muscleGroups.join(", ") || "–")}${M.numberLabel(m) ? ` · <strong>${esc(M.numberLabel(m))}</strong>` : ""}</span>
         ${exs.length ? `<span class="muted small">Im Training: ${esc(exs.map((e) => `${e.name} (${usage.get(e.id) ?? 0}×)`).join(", "))}</span>` : ""}</span>
@@ -438,7 +441,7 @@ function machineDetail() {
       }
     </div>
     ${pos && pos.total > 1 ? `<p class="muted small machine-nav__hint">Nach links oder rechts wischen: nächste bzw. vorige Maschine.</p>` : ""}
-    ${row("Hersteller", m.manufacturer)}${row("Serie", m.series)}${row("Kategorie · Typ", kindText(m))}${row("Art", D.machinesDomain.MACHINE_KIND_LABELS[D.machinesDomain.machineKindOf(m)])}${row("Artikelnummer", m.articleNumber)}${row("Status", m.archived ? "Archiviert" : "")}
+    ${row("Hersteller", m.manufacturer)}${row("Serie", m.series)}${row("Kategorie · Typ", kindText(m))}${row("Art", D.machinesDomain.MACHINE_KIND_LABELS[D.machinesDomain.machineKindOf(m)])}${row("Artikelnummer", m.articleNumber)}${row("Status", m.archived ? "Archiviert" : "")}${row("Es fehlt noch", NM.missingText(m))}
     ${row("Eigene Nummer", m.ownNumber)}${row("dasGym-Nummer", m.gymNumber)}${row("Muskelgruppen", m.muscleGroups.join(", "))}${row("Besonderheiten", m.features.join(", "))}
     ${focus.length ? row("Muskelfokus", focus.map(([mu, p]) => `${D.MUSCLE_LABELS[mu] ?? mu} ${F(p)} %`).join(", ")) : ""}
     ${row("Notiz", m.notes)}${row("Schlagworte", m.tags.join(", "))}${row("Bilder", m.images.length ? `${m.images.length} am PC${MI.has(m.id) ? ` · ${MI.countOf(m.id)} auf dem Handy` : " · aufs Handy unter Import/Export → Maschinenbilder"}` : "")}
@@ -511,6 +514,16 @@ function machineEditor() {
     ${txt("series", "Serie", { max: 80 })}
     ${txt("category", "Kategorie", { max: 60, list: "mach-cats", placeholder: "z. B. Plate Loaded, Cardio" })}<datalist id="mach-cats">${cats.map((c) => `<option value="${esc(c)}"></option>`).join("")}</datalist>
     ${txt("muscleGroups", "Muskelgruppen", { max: 400, list: "mach-groups", hint: "Mehrere mit Komma trennen; die erste ist der Hauptmuskel (Körperkarte)." })}<datalist id="mach-groups">${groups.map((c) => `<option value="${esc(c)}"></option>`).join("")}</datalist>`
+        : ""
+    }
+    ${
+      d.own
+        ? `<div class="field"><label for="mach-kind">Art</label><select id="mach-kind" data-mef="kind">${D.machinesDomain.MACHINE_KINDS.map((k) => `<option value="${k.id}" ${k.id === d.kind ? "selected" : ""}>${esc(k.label)}</option>`).join("")}</select></div>
+    ${txt("machineType", "Typ", { max: 60, placeholder: "z. B. Scheibengeladen" })}
+    ${txt("articleNumber", "Artikelnummer", { max: 60 })}
+    ${txt("features", "Merkmale", { max: 800, hint: "Mehrere mit Komma trennen." })}
+    ${txt("productUrl", "Produktseite", { max: 500, placeholder: "https://…" })}
+    <div class="field"><span class="field__label">Bild</span><label class="nm-photo${d.photo ? " has-photo" : ""}">${d.photo ? `<img src="${esc(d.photo)}" alt="Eigenes Bild">` : `<span>Foto aufnehmen oder wählen</span>`}<input type="file" accept="image/*" data-dbchange="machinePhoto" aria-label="Bild der Maschine"></label>${d.photo ? `<button type="button" class="linkbtn" data-act="train-machine-photo-remove">Bild entfernen</button>` : ""}</div>`
         : ""
     }
     ${txt("ownNumber", "Eigene Nummer", { max: 40 })}
@@ -982,19 +995,19 @@ export const dbActions = {
     stepMachine(Number(el.dataset.arg) < 0 ? -1 : 1);
     X.rerender();
   },
-  "train-machine-new": () => {
-    const S = X.S;
-    S.trainMachineEdit = { id: null, own: true, name: "", manufacturer: "Eigene", series: "", category: "", muscleGroups: "", ownNumber: "", tags: "", notes: "", archived: false };
-    S.trainNotice = null;
-    S.trainErrors = {};
+  "train-machine-photo-remove": () => {
+    syncMachine();
+    X.S.trainMachineEdit.photo = null;
+    autosaveNow("train-machine");
     X.rerender();
-    window.scrollTo(0, 0);
   },
   "train-machine-edit": (el) => {
     const S = X.S;
     const m = machineModels(S.catalog).find((x) => x.id === el.dataset.arg);
     if (!m) return;
     S.trainMachineEdit = { id: m.id, own: m.origin === "app", name: m.name, manufacturer: m.manufacturer, series: m.series, category: m.category, muscleGroups: m.muscleGroups.join(", "), ownNumber: m.ownNumber ?? "", tags: m.tags.join(", "), notes: m.notes ?? "", archived: m.archived };
+    // Übrige Angaben und Bild der eigenen Maschine (1.399.0)
+    if (m.origin === "app") Object.assign(S.trainMachineEdit, { kind: D.machinesDomain.machineKindOf(m), machineType: m.machineType, articleNumber: m.articleNumber ?? "", features: m.features.join(", "), productUrl: m.productUrl ?? "", photo: S.catalog.machines.find((x) => x.id === m.id)?.own_photo ?? null });
     S.trainNotice = null;
     S.trainErrors = {};
     X.rerender();
@@ -1335,6 +1348,20 @@ export function dbChange(el) {
       .catch((e) => {
         S.trainErrors = { image: e.message };
       })
+      .finally(() => X.rerender());
+    return true;
+  } else if (k === "machinePhoto") {
+    syncMachine();
+    const file = el.files?.[0];
+    el.value = "";
+    if (!file) return true;
+    cropPhoto(file, { title: "Ausschnitt für das Maschinenbild", aspect: 4 / 3, maxSide: 900 })
+      .then((url) => {
+        if (!url || !S.trainMachineEdit) return;
+        S.trainMachineEdit.photo = url;
+        autosaveNow("train-machine");
+      })
+      .catch((e) => X.toast(e.message, true))
       .finally(() => X.rerender());
     return true;
   } else if (k === "checkinImage") {

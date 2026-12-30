@@ -1010,6 +1010,13 @@ export function saveMachine(raw, local, input, { uuid, now = new Date() }) {
       name,
       display_name: series ? `${series} | ${name}` : name,
       muscle_groups: JSON.stringify(muscles),
+      // Weitere Angaben (1.399.0); fehlt ein Feld in der Eingabe, bleibt der gespeicherte Wert
+      ...(input.machineType === undefined ? {} : { machine_type: optText("machineType", input.machineType, 60) ?? "" }),
+      ...(input.articleNumber === undefined ? {} : { article_number: optText("articleNumber", input.articleNumber, 60) }),
+      ...(input.productUrl === undefined ? {} : { product_url: checkUrl(input.productUrl) }),
+      ...(input.features === undefined ? {} : { features: JSON.stringify(cleanList(input.features, 20, 120, "features", "Merkmale")) }),
+      ...(input.photo === undefined ? {} : { own_photo: sharedPhoto(input.photo) }),
+      ...(input.kind === undefined ? {} : { kind: input.kind }),
       own_number: ownNumber,
       notes,
       tags: JSON.stringify(tags),
@@ -1033,6 +1040,87 @@ export function deleteMachine(raw, local, id, { now = new Date() } = {}) {
   const used = rowsOf(raw, local, "exercise").some((e) => e.machine_id === id);
   if (used) throw new Error("An der Maschine hängen noch Übungen – archiviere sie stattdessen.");
   remove(raw, local, "machine", id, now);
+}
+
+/**
+ * Neue eigene Maschine (1.399.0, wie `machine_create::create_own` am PC) aus `newMachine.newMachineInput`: alle Angaben,
+ * Bild und Muskelfokus. Ins Gym nimmt sie der Aufrufer auf. `muscles`: erlaubte Muskelteile (Set).
+ */
+export function createOwnMachine(raw, local, input, { uuid, now = new Date(), muscles }) {
+  const ts = iso(now);
+  const name = reqText("name", "einen Namen", input.name, 120);
+  const series = optText("series", input.series, 80) ?? "";
+  const row = withColumns(raw, "machine", {
+    id: uuid(),
+    manufacturer: optText("manufacturer", input.manufacturer, 80) ?? "Eigene",
+    folder: "Eigene",
+    article_number: optText("articleNumber", input.articleNumber, 60),
+    category: optText("category", input.category, 60) ?? "Eigene Maschine",
+    series,
+    name,
+    display_name: series ? `${series} | ${name}` : name,
+    machine_type: optText("machineType", input.machineType, 60) ?? "",
+    muscle_groups: JSON.stringify(cleanList(input.muscleGroups, 12, 60, "muscleGroups", "Muskelgruppen")),
+    features: JSON.stringify(cleanList(input.features, 20, 120, "features", "Merkmale")),
+    images: "[]",
+    product_url: checkUrl(input.productUrl),
+    own_number: optText("ownNumber", input.ownNumber, 40),
+    gym_number: null,
+    notes: optText("notes", input.notes, 2000),
+    archived: 0,
+    created_at: ts,
+    updated_at: ts,
+    origin: "app",
+    own_photo: sharedPhoto(input.photo),
+    tags: JSON.stringify(cleanList(input.tags, 30, 40, "tags", "Schlagworte")),
+    kind: input.kind ?? "strength",
+  });
+  put(local, "machine", row);
+  addFocus(local, row.id, input.focus, { uuid, ts, muscles });
+  return row;
+}
+
+function checkUrl(v) {
+  const url = optText("productUrl", v, 500);
+  if (url && !/^https?:\/\//i.test(url)) throw new FieldError("productUrl", "Bitte eine Adresse wie https://hersteller.com/geraet eingeben.");
+  return url;
+}
+
+/**
+ * Eigene Maschine in die der Datenbank überführen (1.399.0, wie `machine_create::merge_into`): Übungen samt Verlauf
+ * gehen mit, das Bild nur, wenn sie dort fehlt (Muskeln gelten aus der Datenbank); die eigene wird archiviert. Heißt eine Übung an beiden
+ * gleich, bekommt die mitgebrachte den Zusatz „(eigene)“ – zusammenführen lassen sich die beiden am PC. `exercises`:
+ * am Handy angelegte, noch nicht gesendete Übungen; Rückgabe: deren neue Liste und die Zahl der Übungen.
+ */
+export function mergeMachineInto(raw, local, exercises, ownId, targetId, { now = new Date() } = {}) {
+  const ts = iso(now);
+  const machines = rowsOf(raw, local, "machine");
+  const own = machines.find((m) => m.id === ownId);
+  const target = machines.find((m) => m.id === targetId);
+  if (!own || !target) throw new Error("Die Maschine gibt es nicht mehr.");
+  if (own.origin !== "app" || own === target) throw new Error("Nur eine eigene Maschine lässt sich mit einer anderen zusammenführen.");
+  if (target.archived) throw new Error(`„${target.display_name}“ ist archiviert.`);
+  const text = (m) => [...jsonList(m.muscle_groups).join(", ")].slice(0, 60).join("") || null;
+  const [before, after] = [text(own), text(target)];
+  const rows = rowsOf(raw, local, "exercise");
+  const names = new Set([...rows, ...exercises].filter((e) => e.machine_id === targetId).map((e) => String(e.name).toLowerCase()));
+  let count = 0;
+  const move = (e) => {
+    count += 1;
+    let name = e.name;
+    for (let n = 1; names.has(String(name).toLowerCase()); n++) {
+      const suffix = n === 1 ? " (eigene)" : ` (eigene ${n})`;
+      name = [...e.name].slice(0, 80 - suffix.length).join("").trimEnd() + suffix;
+    }
+    names.add(String(name).toLowerCase());
+    return { ...e, name, machine_id: targetId, muscle_group: before && after && e.muscle_group === before ? after : e.muscle_group, updated_at: ts };
+  };
+  for (const e of rows) if (e.machine_id === ownId) put(local, "exercise", move(e));
+  const list = exercises.map((e) => (e.machine_id === ownId ? move(e) : e));
+  const photo = own.own_photo && !target.own_photo && !jsonList(target.images).length;
+  if (photo) put(local, "machine", { ...target, own_photo: own.own_photo, updated_at: ts });
+  put(local, "machine", { ...own, archived: 1, updated_at: ts });
+  return { exercises: list, count };
 }
 
 export const machineTags = (m) => jsonList(m?.tags);

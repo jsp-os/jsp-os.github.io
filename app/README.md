@@ -4951,3 +4951,15 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 ## 1.398.0 (28.12.2026, PC 1.0.498): Ø MET und Spitzengeschwindigkeit
 
 - Cardio-Block: „Ø MET“ und „MET-min“ rechnen sich gegenseitig über die Dauer (`syncMet` in `cardiofields.js`); neues Feld „Spitze (km/h)“ (Schema 131).
+
+## 1.399.0 (30.12.2026, PC 1.0.499): Umsetzungsliste 29.12. und neue Maschine im Training
+
+- Powernap-Tipp in der Tagesaussage nur, wenn das Schlafziel nicht erreicht ist; ohne Schlafdaten kein Tipp.
+- Buch-Quellen mit Seitenangabe öffnen die Seite im Buch (`icoach.sourcePage`, `bookSourceLink`, PC `bookLinks.ts`).
+- Kalender: Fach „Training planen“ von unten, gewählte Kachel in voller Farbe, Monat wischen.
+- Startzeit und Gesamtdauer beim Beenden und oben beim Bearbeiten.
+- Muskelangaben von 9 Maschinen berichtigt (Master, Master-Editor, Startpaket); Übungen, die den Text unverändert übernommen haben, gehen beim Import mit (`follow_muscles`, `followMuscles`). Wächter: `machineMuscleCheck.test.ts`.
+- Neue Maschine im laufenden Training (Regeln `newMachine.ts`, Kern `machine_create.rs`, PC `NewMachineDialog.tsx`, Handy `newmachine.js`): Pflicht ist nur der Name, dazu alle Angaben, Bild, geschätzter Muskelfokus, ähnliche Maschinen, Aufnahme ins Gym. In der Datenbank: „unvollständig“, gesammelter Export ohne Notizen und Nummern, Zusammenführen mit der offiziellen Maschine nur nach Bestätigung.
+- Heißt am Handy eine Übung an beiden Maschinen gleich, bekommt die mitgebrachte „(eigene)“; der PC führt beide Verläufe zusammen.
+- Übungen an Cardiogeräten werden als Cardio angelegt (vorher Kraft); bestehende Übungen bleiben unverändert.
+- Fächer von unten: Text im dunklen Design lesbar (`--fg` statt fester Farbe).

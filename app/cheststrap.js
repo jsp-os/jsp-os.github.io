@@ -6,6 +6,7 @@
 // Hinweis, am PC zu messen oder die Werte von Hand einzutragen. Es wird nichts ins Internet gesendet.
 
 import * as D from "./pcdomain.js";
+import { bookSourceLink } from "./icoach.js";
 
 let X = null; // { S, esc, rerender, toast }
 let onAdopt = null;
@@ -89,7 +90,7 @@ function howto() {
 
 function info() {
   const K = C();
-  const src = K.STRAP_SOURCES.map((s) => `<button type="button" class="linkbtn" data-act="icoach-ask" data-arg="${esc(`${s.book}|${s.question}`)}">${esc(D.connections.CONN_BOOK_LABELS[s.book])}: „${esc(s.title)}“</button>`).join(" · ");
+  const src = K.STRAP_SOURCES.map((s) => bookSourceLink(s, `${esc(D.connections.CONN_BOOK_LABELS[s.book])}: „${esc(s.title)}“`, "linkbtn")).join(" · ");
   return `<details class="ov-more"><summary>So wird gerechnet</summary><p class="muted small">${esc(K.STRAP_METHOD_TEXT)}</p><p class="muted small">${src}</p><p class="muted small">Studienlage: ${esc(K.STRAP_LITERATURE.join(" "))} Orientierung, keine ärztliche Beratung.</p></details>`;
 }
 

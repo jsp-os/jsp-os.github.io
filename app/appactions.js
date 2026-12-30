@@ -59,6 +59,7 @@ import * as PD from "./pending.js";
 import * as N from "./nutrition.js";
 import * as HX from "./hyrox.js";
 import * as GY from "./gymsui.js";
+import { newMachineActions } from "./newmachine.js";
 import { extrasActions } from "./extras.js";
 import { exById, go, refreshCatalog, render, S, sameWorkoutAs, saveNow, saveSoon, toast } from "./appbase.js";
 import { foldTabs, jumpTargets } from "./sheets.js";
@@ -113,6 +114,7 @@ export const actions = {
   ...timelineActions,
   ...vendorActions,
   ...MI.machineImageActions,
+  ...newMachineActions,
   ...catalogActions,
   ...goalActions,
   ...settingsActions,
@@ -599,6 +601,8 @@ export const actions = {
       go("detail", saved.id);
       return;
     }
+    if (C.durationError(S.active.durationMin)) return render();
+    if (S.active.startTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(S.active.startTime)) return toast("Uhrzeit als HH:MM eingeben.", true);
     await endLive();
     const { watchLink, ...activeRest } = S.active;
     const done = C.finishWorkout(activeRest, new Date(), opts);

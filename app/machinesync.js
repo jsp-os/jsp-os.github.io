@@ -75,6 +75,34 @@ export function mergeMachines(current, incoming, { archiveMissing = false, now =
   return { machines: out, added, updated, unchanged, archived };
 }
 
+/** Text der Muskelgruppe, den eine Übung beim Anlegen von der Maschine bekommt (wie `buildMachineExercise`) */
+const muscleText = (m) => {
+  try {
+    const l = JSON.parse(m?.muscle_groups ?? "[]");
+    return Array.isArray(l) && l.length ? [...l.join(", ")].slice(0, 60).join("") : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Muskelangaben berichtigt (1.399.0, wie `follow_muscles` am PC): Übungen, die ihren Text beim Anlegen unverändert
+ * von der Maschine übernommen haben, gehen mit; von Hand geänderte Angaben bleiben. Liefert die neue Liste.
+ */
+export function followMuscles(before, after, exercises, now = new Date()) {
+  const alt = new Map(before.map((m) => [m.id, muscleText(m)]));
+  const neu = new Map();
+  for (const m of after) {
+    const a = alt.get(m.id);
+    const b = muscleText(m);
+    if (a && b && a !== b) neu.set(m.id, [a, b]);
+  }
+  return exercises.map((e) => {
+    const x = e.machine_id ? neu.get(e.machine_id) : null;
+    return x && e.muscle_group === x[0] ? { ...e, muscle_group: x[1], updated_at: now.toISOString() } : e;
+  });
+}
+
 /** Maschinen aus dem Startpaket (kompaktes Format: Spalten + Zeilen). */
 export function machinesFromStartpaket(doc) {
   const t = doc?.tables?.machine;

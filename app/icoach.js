@@ -77,6 +77,19 @@ const PAGE = 40;
 
 const bookHref = (book, page = null) => `${BOOK_FILES[book]}${page ? `#page=${page}` : ""}`;
 
+/**
+ * Buch-Link (1.399.0, Wunsch 29.12.2026): öffnet die genannte Seite im PDF. Ohne Seite oder ohne PDF (Band 8)
+ * führt er wie bisher zur Frage. `text`: fertig maskierter Linktext ohne Seitenangabe.
+ */
+export function bookSourceLink(s, text, cls = "linkbtn small") {
+  const page = D.sourcePage(s);
+  const pages = D.describePages(s.pages);
+  const label = `${text}${pages ? ` · ${esc(pages)}` : ""}`;
+  return page === null
+    ? `<button type="button" class="${cls}" data-act="icoach-ask" data-arg="${esc(`${s.book}|${s.question}`)}">${label}</button>`
+    : `<a class="${cls}" href="${esc(bookHref(s.book, page))}" target="_blank" rel="noopener" title="Diese Stelle im Buch öffnen (Passwort nötig)">${label}</a>`;
+}
+
 // ------------------------------------------------------------------ Hauptansicht
 
 export function viewICoach() {

@@ -11,7 +11,7 @@ import { appDay } from "./appday.js";
 
 export const FORMAT_NAME = "performance-os-export";
 export const FORMAT_VERSION = 2;
-export const MOBILE_VERSION = "1.398.0";
+export const MOBILE_VERSION = "1.399.0";
 
 // ------------------------------------------------------------------ IDs und Zeit
 
@@ -574,7 +574,8 @@ function buildMachineExercise(m, name, now) {
     id: uuidv7(now.getTime()),
     name,
     // Übungen an Mobility-Maschinen zählen als Mobility (1.303.0, wie PC 1.0.363 `machine.kind`)
-    category: m.kind === "mobility" ? "mobility" : "strength",
+    // und an Cardiogeräten als Cardio (1.399.0): Dauer, Strecke und Puls statt Gewicht
+    category: m.kind === "mobility" || m.kind === "cardio" ? m.kind : "strength",
     muscle_group: muscles.length ? [...muscles.join(", ")].slice(0, 60).join("") : null,
     equipment: m.gym_number || m.own_number || null,
     notes: null,
@@ -882,19 +883,31 @@ export function untickedCount(w) {
   return w.exercises.reduce((n, e) => n + e.sets.filter((s) => hasValue(s) && !s.isDone).length, 0);
 }
 
+/** Gemessene Minuten eines laufenden Trainings (1–1440) */
+export function measuredMinutes(w, now = new Date()) {
+  return Math.min(1440, Math.max(1, Math.round((now.getTime() - new Date(w.startedAt).getTime()) / 60000)));
+}
+
+/** Fehler in der eingetragenen Dauer (leer = gemessene bzw. keine Dauer), sonst null */
+export function durationError(min) {
+  return min === null || min === undefined || (Number.isFinite(min) && min >= 1 && min <= 1440) ? null : "Dauer: bitte 1 bis 1440 Minuten eintragen.";
+}
+
 /**
  * Abschließen: leere Sätze, nicht abgehakte Sätze (außer keepUnticked) und Übungen
- * ohne Sätze entfernen, Dauer berechnen.
+ * ohne Sätze entfernen, Dauer berechnen. Von Hand eingetragene Dauer (1.399.0, nachträglich ausgefülltes
+ * Training) hat Vorrang vor der gemessenen Zeit; ohne Startzeit gilt der echte Start.
  */
 export function finishWorkout(w, now = new Date(), { keepUnticked = false } = {}) {
   const ts = isoNow(now);
   const exercises = w.exercises
     .map((e) => ({ ...e, sets: e.sets.filter((s) => hasValue(s) && (keepUnticked || s.isDone)) }))
     .filter((e) => e.sets.length);
-  const minutes = Math.round((now.getTime() - new Date(w.startedAt).getTime()) / 60000);
+  const minutes = Number.isFinite(w.durationMin) ? Math.round(w.durationMin) : measuredMinutes(w, now);
   return {
     ...w,
     exercises,
+    startTime: w.startTime || localTime(new Date(w.startedAt)),
     status: "done",
     finishedAt: ts,
     updatedAt: ts,

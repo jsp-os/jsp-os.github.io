@@ -74,7 +74,7 @@ import { stageChange } from "./stage.js";
 import { posingChange } from "./posing.js";
 import { failed as trainFailed, initTraining, persistTrain, setNotice as trainSetNotice, trainingChange, trainingInput, viewTrainingSection } from "./training.js";
 import { initTrainingStats } from "./trainingstats.js";
-import { moveChange, promotePlannedRest, shiftState } from "./plancalendar.js";
+import { moveChange, promotePlannedRest, shiftPlanMonth, shiftState } from "./plancalendar.js";
 import { initTrainingDb, machineNeighbor, saveExerciseRow, stepMachine } from "./trainingdb.js";
 import * as TR from "./trainingdata.js";
 import * as HX from "./hyrox.js";
@@ -106,7 +106,8 @@ import { accountsCard, applyPendingRename, renameActiveAccount, viewAccountNew }
 import { loadFile } from "./catalogload.js";
 import { barSlotsHtml, viewHelp, viewHome, viewPcOnly, viewPlans, viewSetup } from "./homeview.js";
 import { backfillInput, viewBackfill } from "./backfillform.js";
-import { applyDivisionWeights, findSet, findWe, pickerResults, startBackfill, startCardioPick, startPlanDay, startWorkout, viewDetail, viewFinish, viewMachine, viewPicker, viewWorkout } from "./workoutview.js";
+import { initNewMachine } from "./newmachine.js";
+import { addExercise, applyDivisionWeights, findSet, findWe, pickerResults, startBackfill, startCardioPick, startPlanDay, startWorkout, viewDetail, viewFinish, viewMachine, viewPicker, viewWorkout } from "./workoutview.js";
 import { viewPending, viewSend, viewTransfer } from "./transferview.js";
 import { actions, confirmTwice } from "./appactions.js";
 import "./mapzoom.js";
@@ -454,6 +455,11 @@ app.addEventListener("input", (ev) => {
       // Nachtragen/Bearbeiten einer Cardio-Einheit: Dauer und Beginn mitrechnen (1.254.0, wie PC 1.0.315)
       const exs = C.allExercises(S.catalog, S.localExercises);
       applyAutoTimes(S.active, (id) => exs.find((e) => e.id === id)?.category === "cardio", { today: todayIso(), startBefore: D.workoutAutoTime?.startBefore });
+      // Felder oben neben „Gym“ (1.399.0) mitführen
+      for (const [id, val] of [["wo-top-start", S.active.startTime], ["wo-top-duration", S.active.durationMin]]) {
+        const feld = document.getElementById(id);
+        if (feld) feld.value = val ?? "";
+      }
     }
     else if (f === "distanceKm") s.distanceM = v === null ? null : Number.isNaN(v) ? NaN : Math.round(v * 1000);
     saveSoon();
@@ -651,6 +657,10 @@ app.addEventListener("change", async (ev) => {
     el.value = "";
   } else if (el.dataset.wfield === "title") {
     if (!S.active.title.trim()) S.active.title = "Training";
+  } else if (el.dataset.wfield === "durationMin" || el.dataset.wfield === "startTime") {
+    // Abschlussseite (1.399.0): Fehlerhinweis und Knopf nach der Korrektur auffrischen
+    // (nur dann neu zeichnen, sonst ginge ein Tippen auf „Training beenden“ direkt nach der Eingabe verloren)
+    if (S.view === "finish" && (app.querySelector(".errors") || C.durationError(S.active.durationMin))) rerenderKeepScroll();
   } else if (el.dataset.wfield === "gymId") {
     // Geräteauswahl beim Cardio zeigt die Geräte des neuen Gyms (1.397.1)
     S.active.gymId = el.value || null;
@@ -803,6 +813,11 @@ initDaySwipe(
       canShift: (delta) => delta < 0 || Boolean(S.ovDate && S.ovDate < todayIso()),
       shift: (delta) => shiftOverviewDay(delta),
     },
+    // Training → Pläne → Kalender (1.399.0): nach links = nächster, nach rechts = voriger Monat
+    pcal: {
+      canShift: () => true,
+      shift: (delta) => shiftPlanMonth(delta),
+    },
     // Maschinen-Details (1.217.0): nach links = nächste, nach rechts = vorige Maschine
     machine: {
       canShift: (delta) => machineNeighbor(delta) !== null,
@@ -866,6 +881,8 @@ initTraining(trainingCtx);
 initTrainingStats(trainingCtx);
 
 initTrainingDb(trainingCtx);
+
+initNewMachine({ rerender: () => rerenderKeepScroll(), addExercise: (id) => addExercise(id) });
 
 initFood({
   get S() {

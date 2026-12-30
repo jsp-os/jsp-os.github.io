@@ -19,6 +19,10 @@
 // Seit 1.282.0 (wie PC 1.0.345, Meldung 11.12.2026 11:23): Ein Restday verschiebt die offenen Einheiten auch
 // rückwirkend (Restday für gestern nachgetragen), die Rückfrage scrollt ins Bild, und an einem Tag mit Restday und
 // noch offenen Einheiten gibt es „Geplante Einheiten einen Tag verschieben“.
+//
+// Seit 1.399.0 (Umsetzungsliste 29.12.2026): Das Formular für einen neuen Termin öffnet sich als Fach von unten
+// (vorher unter dem Kalender, am Handy halb verdeckt), die gewählte Kachel ist voll orange mit Häkchen
+// (Entwurf A „Volle Farbe“; der Kalender selbst bleibt beim Auswählen gleich) und Wischen blättert den Monat.
 
 import * as D from "./pcdomain.js";
 import * as P from "./pcdb.js";
@@ -58,6 +62,7 @@ function entryKind(db, list, e) {
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const WEEKDAYS = { 1: "Montag", 2: "Dienstag", 3: "Mittwoch", 4: "Donnerstag", 5: "Freitag", 6: "Samstag", 7: "Sonntag" };
 const pad2 = (n) => String(n).padStart(2, "0");
+const TICK = `<svg class="pcal-tile__tick" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>`;
 const shortDate = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
@@ -153,7 +158,7 @@ function tilesHtml(db, list) {
   if (!active.length) return "";
   const picked = X.S.pcalPick ?? null;
   const tile = (key, label, kind, title) =>
-    `<button type="button" class="pcal-tile pcal--${kind}${picked === key ? " is-picked" : ""}" data-act="pcal-pick" data-arg="${esc(key)}" data-tile="${esc(key)}" aria-pressed="${picked === key}" title="${esc(title)}">${esc(label)}</button>`;
+    `<button type="button" class="pcal-tile pcal--${kind}${picked === key ? " is-picked" : ""}" data-act="pcal-pick" data-arg="${esc(key)}" data-tile="${esc(key)}" aria-pressed="${picked === key}" title="${esc(title)}">${picked === key ? TICK : ""}<span>${esc(label)}</span></button>`;
   const label = (key) => (key === "rest" ? "Restday" : key === "move" ? "Verschieben" : key === "sick" ? "Krankheit" : list.flatMap((p) => p.days.map((d) => [`${p.id}:${d.id}`, d.name])).find(([k]) => k === key)?.[1] ?? "");
   // Plan-Reiter (1.377.0, wie PC 1.0.461 Entwurf B): ein Plan auf einmal, Tages-Kacheln immer daneben
   const groups = active.map((p) => ({ planId: p.id, planName: p.name, days: p.days.map((d) => ({ p, d })) }));
@@ -168,8 +173,8 @@ function tilesHtml(db, list) {
           .map((t) => `<button type="button" role="tab" class="pcal-tab${tab?.id === t.id ? " is-active" : ""}" aria-selected="${tab?.id === t.id}" data-act="pcal-tab" data-arg="${esc(t.id)}">${esc(t.label)} <span class="pcal-tab__count">${t.count}</span></button>`)
           .join("")}</div>`
       : "";
-  return `<div class="pcal-tiles" aria-label="Trainingstage und Restday zum Einplanen">
-    <p class="muted small">${picked ? `„${esc(label(picked))}“ gewählt – jetzt einen Tag antippen (nochmal auf die Kachel = abbrechen).` : "Kachel antippen, dann den Tag – oder auf den Tag ziehen. Mehrere Einheiten an einem Tag sind möglich."}</p>
+  return `<div class="pcal-tiles${picked ? " is-picking" : ""}" aria-label="Trainingstage und Restday zum Einplanen">
+    <p class="small pcal-tiles__hint" aria-live="polite">${picked ? `„${esc(label(picked))}“ ausgewählt. Jetzt einen Tag antippen.` : "Kachel antippen, dann den Tag, oder auf den Tag ziehen."}</p>
     ${tabsHtml}
     <div class="pcal-tiles__body"><div class="pcal-tiles__days" role="tabpanel">${multi
       .map((g) => `<div class="pcal-tiles__group">${(tab?.groups.length ?? 0) > 1 ? `<span class="pcal-tiles__plan">${esc(g.planName)}</span>` : ""}${g.days.map(dayTile).join("")}</div>`)
@@ -373,8 +378,6 @@ async function drop(key, date) {
   S.planCalDay = date;
   S.planCalEdit = { kind: "new", date, dayKey: key, time: lastTime(plans(), key), dur: String(WT().DEFAULT_PLANNED_MIN), error: null };
   X.rerender();
-  // Uhrzeit sofort eintippen
-  setTimeout(() => document.getElementById("pcal-time")?.focus(), 30);
 }
 
 // ------------------------------------------------------------------ Ziehen (Zeigerereignisse wie am PC)
@@ -613,12 +616,12 @@ export function planCalendarHtml() {
       })
       .join("")}${w.map((x) => `<button type="button" class="pcal-done pcal--${workoutKind(db, x)}" data-go="detail" data-arg="${esc(x.id)}">✓ ${esc(x.title)}${x.start_time ? ` · ${esc(x.start_time)} Uhr` : ""}<span aria-hidden="true">›</span></button>`).join("")}${
       !p.length && !w.length ? `<span class="muted small">Kein Termin an diesem Tag.</span>` : ""
-    }${sel >= t ? (edit && edit.kind === "new" && edit.date === sel ? newForm(edit, list) : `<button class="btn sm" data-act="pcal-new" data-arg="${sel}">+ Training planen</button>`) : ""}</div>`;
+    }${sel >= t ? `<button class="btn sm" data-act="pcal-new" data-arg="${sel}">+ Training planen</button>` : ""}</div>`;
   }
-  return `${moveDialogHtml()}<div class="tcal pcal">${tilesHtml(db, list)}<div class="tcal__head"><button class="btn sm ghost" data-act="pcal-month" data-arg="-1" aria-label="Vorheriger Monat">‹</button><b>${MONTHS[ym.month - 1]} ${ym.year}</b><button class="btn sm ghost" data-act="pcal-month" data-arg="1" aria-label="Nächster Monat">›</button><span class="muted small">${count} ${count === 1 ? "Termin" : "Termine"}</span></div>
+  return `${moveDialogHtml()}<div class="tcal pcal">${tilesHtml(db, list)}<div class="pcal-month" data-day-swipe="pcal"><div class="tcal__head"><button class="btn sm ghost" data-act="pcal-month" data-arg="-1" aria-label="Vorheriger Monat">‹</button><b>${MONTHS[ym.month - 1]} ${ym.year}</b><button class="btn sm ghost" data-act="pcal-month" data-arg="1" aria-label="Nächster Monat">›</button><span class="muted small">${count} ${count === 1 ? "Termin" : "Termine"}</span></div>
     <div class="tcal__grid">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((d) => `<span class="tcal__wd">${d}</span>`).join("")}${cells}</div>
-    <p class="muted small pcal-legend"><span><i class="pcal-dot"></i> geplant</span><span><i class="pcal-dot is-done"></i> erfasst</span>${["strength", "cardio", "sport", "mobility"].map((k) => `<span><i class="pcal-dot is-done pcal--${k}"></i> ${esc(KIND().TRAINING_KIND_LABELS[k])}</span>`).join("")}<span><i class="pcal-rest"></i> Restday</span></p>${detail}
-    ${schemeDaysOf(list).length ? `<div class="pcal-foot"><button class="btn sm" data-act="pcal-scheme">✨ Schema übernehmen</button><span class="muted small">Erkennt dein Trainingsschema der letzten Wochen und plant die nächsten ${TS().SCHEME_DAYS} Tage – mit Vorschau, bevor etwas gespeichert wird.</span></div>` : ""}${schemeHtml()}</div>`;
+    <p class="muted small pcal-legend"><span><i class="pcal-dot"></i> geplant</span><span><i class="pcal-dot is-done"></i> erfasst</span>${["strength", "cardio", "sport", "mobility"].map((k) => `<span><i class="pcal-dot is-done pcal--${k}"></i> ${esc(KIND().TRAINING_KIND_LABELS[k])}</span>`).join("")}<span><i class="pcal-rest"></i> Restday</span></p></div>${detail}
+    ${schemeDaysOf(list).length ? `<div class="pcal-foot"><button class="btn sm" data-act="pcal-scheme">✨ Schema übernehmen</button><span class="muted small">Erkennt dein Trainingsschema der letzten Wochen und plant die nächsten ${TS().SCHEME_DAYS} Tage – mit Vorschau, bevor etwas gespeichert wird.</span></div>` : ""}${schemeHtml()}</div>${edit?.kind === "new" ? newForm(edit, list) : ""}`;
 }
 
 function editForm(edit, e, t) {
@@ -640,13 +643,15 @@ function newForm(edit, list) {
   const opts = list
     .filter((p) => !p.archived)
     .flatMap((p) => p.days.map((d) => ({ key: `${p.id}:${d.id}`, label: `${p.name} · ${d.name}` })));
-  if (!opts.length) return `<span class="muted small">Noch kein Plan mit Trainingstagen.</span>`;
-  return `<div class="pcal-form">
+  const sheet = (body) => `<section class="card pcal-sheet" data-sheet-panel="Training planen" data-close="pcal-cancel|">${body}</section>`;
+  if (!opts.length) return sheet(`<p class="muted small">Noch kein Plan mit Trainingstagen.</p>`);
+  return sheet(`<div class="pcal-form">
+    <p class="pcal-sheet__date"><b>${WEEKDAYS[weekdayOf(edit.date)]}, ${esc(fmtDate(edit.date))}</b></p>
     <label class="field"><span>Trainingstag</span><select id="pcal-daykey">${opts.map((o) => `<option value="${esc(o.key)}" ${o.key === edit.dayKey ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select></label>
     <div class="row"><label class="field"><span>Geplante Uhrzeit</span><input type="time" id="pcal-time" value="${esc(edit.time)}" enterkeyhint="done"></label><label class="field"><span>Dauer (Min.)</span><input type="number" id="pcal-dur" min="5" max="600" step="5" inputmode="numeric" value="${esc(edit.dur)}" enterkeyhint="done"></label></div>
-    <p class="muted small card__note">Enter oder „Planen“ legt den Termin an; ohne Uhrzeit gilt er für den ganzen Tag.</p>
+    <p class="muted small">Ohne Uhrzeit gilt der Termin für den ganzen Tag.</p>
     ${edit.error ? `<p class="field-error">${esc(edit.error)}</p>` : ""}
-    <div class="row"><button class="btn sm primary" data-act="pcal-save">✓ Planen</button><button class="btn sm ghost" data-act="pcal-cancel">Abbrechen</button></div></div>`;
+    <div class="pcal-sheet__acts"><button class="btn primary" data-act="pcal-save">✓ Speichern</button><button class="btn" data-act="pcal-cancel">Abbrechen</button></div></div>`);
 }
 
 /** Eingaben des offenen Formulars übernehmen. */
@@ -764,6 +769,17 @@ function openEntry(key, ask) {
   requestAnimationFrame(() => document.querySelector(".tcal__entry.is-open + .pcal-form")?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
 }
 
+/** Monat blättern (Pfeile und Wischen, 1.399.0); zeichnet nicht selbst neu */
+export function shiftPlanMonth(delta) {
+  const S = X.S;
+  const t = today();
+  const cur = S.planMonth ?? { year: Number(t.slice(0, 4)), month: Number(t.slice(5, 7)) };
+  const n = cur.year * 12 + cur.month - 1 + delta;
+  S.planMonth = { year: Math.floor(n / 12), month: (n % 12) + 1 };
+  S.planCalDay = null;
+  S.planCalEdit = null;
+}
+
 export const planCalActions = {
   // Dialog „Einheiten verschieben“ (1.358.0)
   "move-pick": (el) => {
@@ -822,12 +838,7 @@ export const planCalActions = {
     X.rerender();
   },
   "pcal-month": (el) => {
-    const t = today();
-    const cur = X.S.planMonth ?? { year: Number(t.slice(0, 4)), month: Number(t.slice(5, 7)) };
-    const n = cur.year * 12 + cur.month - 1 + Number(el.dataset.arg || 0);
-    X.S.planMonth = { year: Math.floor(n / 12), month: (n % 12) + 1 };
-    X.S.planCalDay = null;
-    X.S.planCalEdit = null;
+    shiftPlanMonth(Number(el.dataset.arg || 0));
     X.rerender();
   },
   "pcal-pick": (el) => {
@@ -897,7 +908,9 @@ export const planCalActions = {
   "pcal-swipe-edit": (el) => openEntry(el.dataset.arg, false),
   "pcal-swipe-del": (el) => openEntry(el.dataset.arg, true),
   "pcal-new": (el) => {
-    X.S.planCalEdit = { kind: "new", date: el.dataset.arg, dayKey: "", time: "", dur: String(WT().DEFAULT_PLANNED_MIN), error: null };
+    // vorausgefüllt wie nach dem Ablegen einer Kachel: erster Trainingstag mit seiner letzten Uhrzeit
+    const first = plans().filter((p) => !p.archived).flatMap((p) => p.days.map((d) => `${p.id}:${d.id}`))[0] ?? "";
+    X.S.planCalEdit = { kind: "new", date: el.dataset.arg, dayKey: first, time: first ? lastTime(plans(), first) : "", dur: String(WT().DEFAULT_PLANNED_MIN), error: null };
     X.rerender();
   },
   "pcal-ask": (el) => {

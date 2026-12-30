@@ -22,6 +22,7 @@ import { trainingHintsHtml } from "./trainingadvice.js";
 import * as MI from "./machineimages.js";
 import { heartOn, workoutBodyMapHtml } from "./trainingstats.js";
 import * as HX from "./hyrox.js";
+import * as NM from "./newmachine.js";
 import * as GY from "./gymsui.js";
 import { esc, exById, fmtDate, fmtSec, go, header, machineById, S, saveNow, saveSoon, toast } from "./appbase.js";
 import { wakeLock } from "./resttimer.js";
@@ -149,6 +150,7 @@ export function viewWorkout() {
     ${cardioLiveHtml(w)}
     ${cardioLiveOfferHtml(w, isCardio)}
     ${GY.workoutGymSelectHtml(w)}
+    ${edit ? timeFieldsHtml(w, { id: "wo-top" }) : ""}
     ${edit ? "" : sensorToggleHtml()}
     ${ruleHints("Training")}
     ${w.competition ? competitionCard(w.competition) : ""}
@@ -754,6 +756,7 @@ export function viewPicker() {
   return `${header("Übung hinzufügen", { back: "workout" })}<main class="wrap">
     <div class="search">
       <input id="q" type="search" placeholder="Nummer oder Name, z. B. 47 oder Beinpresse" value="${esc(S.query)}" autocomplete="off" enterkeyhint="search">
+      <button class="btn block nm-open" data-act="nm-open">Neue Maschine anlegen</button>
       ${GY.pickerGymNote() || `<label class="toggle"><input id="only-nr" type="checkbox" ${S.prefs.onlyNumbered ? "checked" : ""}> Nur Maschinen mit Nummer (dein Studio)</label>`}
       <div class="pick-kinds" role="group" aria-label="Anzeigen">
         <label class="toggle"><input id="pick-show-m" type="checkbox" ${S.prefs.pickHideMachines ? "" : "checked"}> Maschinen</label>
@@ -762,7 +765,7 @@ export function viewPicker() {
       </div>
     </div>
     <div class="list" id="results">${pickerResults()}</div>
-  </main>`;
+  </main>${NM.newMachineSheet()}`;
 }
 
 /** „12× benutzt · zuletzt 03.11.2026“ bzw. „noch nicht benutzt“. */
@@ -967,6 +970,15 @@ function adoptChoiceHtml(w) {
     <p class="muted small">${esc(A.ADOPT_NOTE)}</p></section>`;
 }
 
+/**
+ * Startzeit und Gesamtdauer (1.399.0, Umsetzungsliste 29.12.2026): beim Beenden (`measured` = gemessene Minuten als
+ * Vorbelegung) und beim Bearbeiten oben neben „Gym“.
+ */
+function timeFieldsHtml(w, { measured = null, id = "wo" } = {}) {
+  return `<div class="grid2 wo-times"><div class="field"><label for="${id}-start">Startzeit</label><input id="${id}-start" type="time" value="${esc(w.startTime ?? "")}" data-wfield="startTime"></div>
+    <div class="field"><label for="${id}-duration">Gesamtdauer (min)</label><input id="${id}-duration" type="text" inputmode="numeric" value="${w.durationMin ?? measured ?? ""}" data-wfield="durationMin"></div></div>`;
+}
+
 export function viewFinish() {
   const w = S.active;
   if (!w) return viewHome();
@@ -976,9 +988,8 @@ export function viewFinish() {
   const machines = machineById();
   const errors = C.checkWorkout(w, { keepUnticked: S.prefs.keepUnticked, allowEmpty: watchLinkedTo(w), nameOf: (we) => exLabel(exs.get(we.exerciseId), machines).name });
   const edit = !!w.editOf;
-  if (edit && w.durationMin !== null && (!Number.isFinite(w.durationMin) || w.durationMin < 1 || w.durationMin > 1440)) {
-    errors.push("Dauer: bitte 1 bis 1440 Minuten eintragen.");
-  }
+  const durErr = C.durationError(w.durationMin);
+  if (durErr) errors.push(durErr);
   return `${header(w.backfill ? "Einheit nachtragen" : edit ? "Einheit bearbeiten" : "Training beenden", { back: "workout" })}<main class="wrap">
     ${
       edit
@@ -998,6 +1009,8 @@ export function viewFinish() {
         <div><b>${w.exercises.length}</b><span>Übungen</span></div>
         <div><b>${Math.round(C.volumeKg(w)).toLocaleString("de-DE")}</b><span>kg Volumen</span></div>
       </div>
+      ${edit ? "" : `${timeFieldsHtml(w, { measured: C.measuredMinutes(w) })}
+      <p class="muted small">Gemessen: ${C.measuredMinutes(w)} min seit ${C.localTime(new Date(w.startedAt))} Uhr. Hast du das Training nachträglich ausgefüllt, trage hier die echte Zeit ein.</p>`}
     </section>
     <section class="card">
       <h3>Wie anstrengend war es? (1&#8288;–&#8288;10)</h3>
@@ -1202,6 +1215,9 @@ export function addExercise(exerciseId) {
   }
   const last = C.lastSessionFor(S.catalog, S.workouts, exerciseId, S.active.id);
   const we = C.workoutExercise({ exerciseId, last });
+  // Cardio-Übung einer Maschine: das Gerät gleich vorwählen (1.399.0, wie am PC; Körperkarte nach dem Gerät)
+  const picked = exById().get(exerciseId);
+  if (!we.machineId && picked?.category === "cardio" && picked.machine_id) we.machineId = picked.machine_id;
   // Laufendes Training: Gewichtsvorschlag eintragen (beim Nachtragen die Werte wie letztes Mal)
   if (S.active.status === "active") applySuggestion(we, last, exById().get(exerciseId));
   S.active.exercises.push(we);
