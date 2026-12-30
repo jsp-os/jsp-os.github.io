@@ -99,6 +99,30 @@ async function loadImage(source) {
   }
 }
 
+/** Rahmen fürs Zuschneiden eines Maschinenbilds (1.399.1, wie `MACHINE_PHOTO_FRAMES` am PC) */
+export const MACHINE_PHOTO_FRAMES = [
+  { id: "whole", label: "Wie das Bild", aspect: 0 },
+  { id: "wide", label: "Quer", aspect: 4 / 3 },
+  { id: "square", label: "Quadrat", aspect: 1 },
+  { id: "tall", label: "Hochkant", aspect: 3 / 4 },
+];
+
+/** Ganzes Bild ohne Zuschnitt (1.399.1): nur verkleinert, Seitenverhältnis bleibt. Liefert die data-URL. */
+export async function wholePhoto(source, { maxSide = 900, maxChars = 550000 } = {}) {
+  let loaded;
+  try {
+    loaded = await loadImage(source);
+  } catch {
+    throw new Error("Das Bild konnte nicht gelesen werden. Bitte ein JPEG-, PNG- oder WebP-Bild wählen.");
+  }
+  const image = loaded.img ?? loaded;
+  try {
+    return renderCrop(image, initialView(image.width, image.height), maxSide, maxChars, frameAspect(0, image.width, image.height));
+  } finally {
+    if (typeof loaded.close === "function") loaded.close();
+  }
+}
+
 /**
  * Dialog zeigen. `source` ist eine Datei oder eine data-URL. Liefert die data-URL des
  * Ausschnitts (mit `blob: true` eine JPEG-Datei) oder null (abgebrochen). Wirft, wenn das Bild

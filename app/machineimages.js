@@ -296,7 +296,7 @@ const escAttr = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;"
 /** Platzhalter für das Bild einer Maschine (leer, wenn es keins gibt). */
 export function thumb(id, cls = "mthumb") {
   const photo = ownPhoto(id);
-  if (photo) return `<img class="${cls}" src="${escAttr(photo)}" alt="" decoding="async">`;
+  if (photo) return `<img class="${cls} is-own" src="${escAttr(photo)}" alt="" decoding="async">`;
   return has(id) ? `<img class="${cls}" data-mimg="${escAttr(id)}" alt="" decoding="async">` : "";
 }
 

@@ -4963,3 +4963,9 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Heißt am Handy eine Übung an beiden Maschinen gleich, bekommt die mitgebrachte „(eigene)“; der PC führt beide Verläufe zusammen.
 - Übungen an Cardiogeräten werden als Cardio angelegt (vorher Kraft); bestehende Übungen bleiben unverändert.
 - Fächer von unten: Text im dunklen Design lesbar (`--fg` statt fester Farbe).
+
+## 1.399.1 (30.12.2026, PC 1.0.500): Ganzes Maschinenbild und Fach „Neue Maschine“
+
+- Maschinenbild: Das ganze Bild gilt sofort (`wholePhoto` in `photocrop.js`), „Zuschneiden“ ist freiwillig (Rahmen „Wie das Bild“, Quer, Quadrat, Hochkant) und geht vom Original aus. Eigene Bilder werden in Listen vollständig gezeigt.
+- Fach „Neue Maschine“ füllt den Bildschirm bis unter die Statusleiste; „Name“ bekommt gleich beim Antippen den Fokus, nicht mehr die Suche dahinter. Bei offener Tastatur verlängert sich der untere Rand (`--kb`).
+- Muskelangaben von 19 weiteren Maschinen berichtigt.

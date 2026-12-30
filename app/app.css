@@ -6769,6 +6769,9 @@ html:not([data-arranging]) .magazine > .magazine__body > .card-collapse { top: 1
 /* „Neue Maschine“ (1.399.0): Fach von unten im Training und in der Datenbank */
 .nm-open { margin: 0; }
 .nm-sheet { display: grid; gap: 12px; min-width: 0; }
+/* „Neue Maschine“ füllt den Bildschirm bis unter die Statusleiste (1.399.1, Wunsch 30.12.2026) */
+.bsheet__panel:has(.nm-sheet) { height: calc(100dvh - env(safe-area-inset-top, 0px)); max-height: none; animation: none; }
+.bsheet__panel:has(.nm-sheet)::after { content: ""; flex: none; height: var(--kb, 0px); }
 .nm-sheet .field, .nm-sheet p { margin: 0; }
 .nm-sheet h4 { margin: 0 0 4px; }
 .nm-sheet .chip-row { margin: 0; }
@@ -6779,8 +6782,11 @@ html:not([data-arranging]) .magazine > .magazine__body > .card-collapse { top: 1
 .nm-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
 .nm-photo-box { display: grid; gap: 4px; justify-items: start; }
 .nm-photo { position: relative; display: grid; place-items: center; width: 100%; min-height: 64px; overflow: hidden; border: 1px dashed var(--line); border-radius: 12px; background: var(--surface-2); color: var(--muted); font-weight: 600; text-align: center; cursor: pointer; }
-.nm-photo.has-photo { width: 180px; aspect-ratio: 4 / 3; border-style: solid; }
-.nm-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* ganzes Bild, nie beschnitten (1.399.1) */
+.nm-photo.has-photo { border-style: solid; }
+.nm-photo img { display: block; width: 100%; max-height: 240px; object-fit: contain; }
+.nm-photo-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 6px; }
+.mthumb.is-own { object-fit: contain; }
 .nm-photo input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .nm-similar { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .nm-similar li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 12px; }

@@ -8,7 +8,7 @@ import * as TR from "./trainingdata.js";
 import { buildDb, today } from "./diary.js";
 import { esc } from "./pcview.js";
 import { exerciseModels } from "./trainingstats.js";
-import { cropPhoto } from "./photocrop.js";
+import { cropPhoto, MACHINE_PHOTO_FRAMES, wholePhoto } from "./photocrop.js";
 import * as MI from "./machineimages.js";
 import * as NM from "./newmachine.js";
 import { cardOpen } from "./overview.js";
@@ -523,7 +523,7 @@ function machineEditor() {
     ${txt("articleNumber", "Artikelnummer", { max: 60 })}
     ${txt("features", "Merkmale", { max: 800, hint: "Mehrere mit Komma trennen." })}
     ${txt("productUrl", "Produktseite", { max: 500, placeholder: "https://…" })}
-    <div class="field"><span class="field__label">Bild</span><label class="nm-photo${d.photo ? " has-photo" : ""}">${d.photo ? `<img src="${esc(d.photo)}" alt="Eigenes Bild">` : `<span>Foto aufnehmen oder wählen</span>`}<input type="file" accept="image/*" data-dbchange="machinePhoto" aria-label="Bild der Maschine"></label>${d.photo ? `<button type="button" class="linkbtn" data-act="train-machine-photo-remove">Bild entfernen</button>` : ""}</div>`
+    <div class="field"><span class="field__label">Bild</span><label class="nm-photo${d.photo ? " has-photo" : ""}">${d.photo ? `<img src="${esc(d.photo)}" alt="Eigenes Bild">` : `<span>Foto aufnehmen oder wählen</span>`}<input type="file" accept="image/*" data-dbchange="machinePhoto" aria-label="Bild der Maschine"></label>${d.photo ? `<div class="nm-photo-acts"><button type="button" class="btn sm" data-act="train-machine-photo-crop">Zuschneiden</button><button type="button" class="linkbtn" data-act="train-machine-photo-remove">Bild entfernen</button></div>` : ""}</div>`
         : ""
     }
     ${txt("ownNumber", "Eigene Nummer", { max: 40 })}
@@ -535,6 +535,9 @@ function machineEditor() {
     <p class="muted small">Geht mit „Körperwerte … senden“ an den PC.</p>
   </section>`;
 }
+
+/** Originaldatei des gerade gewählten Maschinenbilds (für einen erneuten Zuschnitt) */
+let machineSource = null;
 
 function syncMachine() {
   const d = X.S.trainMachineEdit;
@@ -995,6 +998,19 @@ export const dbActions = {
     stepMachine(Number(el.dataset.arg) < 0 ? -1 : 1);
     X.rerender();
   },
+  "train-machine-photo-crop": () => {
+    syncMachine();
+    const S = X.S;
+    const d = S.trainMachineEdit;
+    cropPhoto(machineSource?.id === d.id ? machineSource.file : d.photo, { title: "Bild zuschneiden", frames: MACHINE_PHOTO_FRAMES, maxSide: 900 })
+      .then((url) => {
+        if (!url || S.trainMachineEdit !== d) return;
+        d.photo = url;
+        autosaveNow("train-machine");
+      })
+      .catch((e) => X.toast(e.message, true))
+      .finally(() => X.rerender());
+  },
   "train-machine-photo-remove": () => {
     syncMachine();
     X.S.trainMachineEdit.photo = null;
@@ -1355,9 +1371,11 @@ export function dbChange(el) {
     const file = el.files?.[0];
     el.value = "";
     if (!file) return true;
-    cropPhoto(file, { title: "Ausschnitt für das Maschinenbild", aspect: 4 / 3, maxSide: 900 })
+    // ganzes Bild sofort, Zuschneiden freiwillig (1.399.1)
+    wholePhoto(file)
       .then((url) => {
-        if (!url || !S.trainMachineEdit) return;
+        if (!S.trainMachineEdit) return;
+        machineSource = { id: S.trainMachineEdit.id, file };
         S.trainMachineEdit.photo = url;
         autosaveNow("train-machine");
       })

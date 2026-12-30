@@ -263,7 +263,8 @@ function renderApp() {
   renderNav();
   measureHead();
   if (S.view === "picker") {
-    const q = document.getElementById("q");
+    // Fach „Neue Maschine“ offen (1.399.1): die Suche dahinter bekommt keinen Fokus, dort gilt das Feld „Name“
+    const q = S.newMachine ? null : document.getElementById("q");
     q?.focus();
   }
   renderRest();

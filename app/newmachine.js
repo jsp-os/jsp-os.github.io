@@ -13,7 +13,7 @@ import * as MI from "./machineimages.js";
 import * as TR from "./trainingdata.js";
 import * as store from "./store.js";
 import { esc, refreshCatalog, S, saveNow, toast } from "./appbase.js";
-import { cropPhoto } from "./photocrop.js";
+import { cropPhoto, MACHINE_PHOTO_FRAMES, wholePhoto } from "./photocrop.js";
 import { sheetRoot } from "./sheets.js";
 import { today } from "./diary.js";
 import { machineModels } from "./trainingdb.js";
@@ -47,7 +47,7 @@ const kindsHtml = () =>
 
 function photoHtml() {
   const p = open().form.photo;
-  return `<label class="nm-photo${p ? " has-photo" : ""}">${p ? `<img src="${esc(p)}" alt="Bild der neuen Maschine">` : `<span>Foto aufnehmen oder wählen</span>`}<input type="file" accept="image/*" data-nm-photo aria-label="Bild der Maschine"></label>${p ? `<button type="button" class="linkbtn" data-act="nm-photo-remove">Bild entfernen</button>` : ""}`;
+  return `<label class="nm-photo${p ? " has-photo" : ""}">${p ? `<img src="${esc(p)}" alt="Bild der neuen Maschine">` : `<span>Foto aufnehmen oder wählen</span>`}<input type="file" accept="image/*" data-nm-photo aria-label="Bild der Maschine"></label>${p ? `<div class="nm-photo-acts"><button type="button" class="btn sm" data-act="nm-photo-crop">Zuschneiden</button><button type="button" class="linkbtn" data-act="nm-photo-remove">Bild entfernen</button></div>` : ""}`;
 }
 
 /** Modelle der Maschinen; im Fach einmal gerechnet (über 4 000 Geräte) */
@@ -146,9 +146,11 @@ sheetRoot.addEventListener("change", (ev) => {
   const file = ev.target.files?.[0];
   ev.target.value = "";
   if (!file) return;
-  cropPhoto(file, { title: "Ausschnitt für das Maschinenbild", aspect: 4 / 3, maxSide: 900 })
+  // Das ganze Bild gilt sofort (Wunsch 30.12.2026); „Zuschneiden“ ist freiwillig
+  wholePhoto(file)
     .then((url) => {
-      if (!url || !open()) return;
+      if (!open()) return;
+      open().source = file;
       open().form.photo = url;
       put("nm-photo", photoHtml());
     })
@@ -166,12 +168,30 @@ function start(from) {
     kindFixed: mobility !== null,
     muscles: false,
     all: false,
+    source: null,
     errors: {},
     error: null,
     gym: gym ? { id: gym.id, name: gym.name } : null,
   };
   rerenderKeepScroll();
+  // Gleich im selben Tippen: nur dann öffnet iOS die Tastatur für „Name“ (Wunsch 30.12.2026, Bild 15:19)
+  const name = document.getElementById("nm-name");
+  name?.focus({ preventScroll: true });
+  fitKeyboard();
+  name?.setSelectionRange(name.value.length, name.value.length);
 }
+
+/**
+ * Tastatur offen: iOS verkleinert die Seite nicht, das Ende des Fachs läge hinter der Tastatur. Um deren Höhe
+ * verlängert sich der untere Rand, damit „Anlegen“ auch dann erreichbar ist. Liefert die Höhe in Pixel.
+ */
+export const keyboardGap = (full, visible) => (full - visible < 120 ? 0 : Math.round(full - visible));
+function fitKeyboard() {
+  const vv = window.visualViewport;
+  const gap = vv && sheetRoot.querySelector(".nm-sheet") ? keyboardGap(window.innerHeight, vv.height) : 0;
+  document.documentElement.style.setProperty("--kb", `${gap}px`);
+}
+window.visualViewport?.addEventListener("resize", fitKeyboard);
 
 function close() {
   clearTimeout(timer);
@@ -332,7 +352,18 @@ export const newMachineActions = {
     open().muscles = true;
     put("nm-muscle-box", musclesHtml());
   },
+  "nm-photo-crop": () => {
+    // vom Original aus, damit auch ein zweiter Zuschnitt scharf ist und Abgeschnittenes zurückkommt
+    cropPhoto(open().source ?? open().form.photo, { title: "Bild zuschneiden", frames: MACHINE_PHOTO_FRAMES, maxSide: 900 })
+      .then((url) => {
+        if (!url || !open()) return;
+        open().form.photo = url;
+        put("nm-photo", photoHtml());
+      })
+      .catch((e) => toast(e.message, true));
+  },
   "nm-photo-remove": () => {
+    open().source = null;
     open().form.photo = null;
     put("nm-photo", photoHtml());
   },
