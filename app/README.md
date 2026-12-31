@@ -4996,3 +4996,13 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 
 - 423 Geräte mit Muskelfokus, Startpaket mit 7.217 Maschinen; die Bilder kommen als Nachtrag.
 - Eat and Drink Expansion Pack mit prepmymeal (87 Gerichte); prepmymeal-Einträge fehlen dafür in der Open-Food-Facts-Liste.
+
+## 1.400.2 (31.12.2026): Einheit zeigt dieselben Übungen wie die Liste
+
+- Befund des Nutzers 16:34: Liste 5 Übungen, geöffnete Einheit 4. Die Handy-Kopie einer Einheit wurde nie mit dem PC-Stand abgeglichen; die
+  Liste zählte beide Stände zusammen, die Ansicht nur die Handy-Kopie.
+- `core.mergePcWorkouts` (Aufruf in `refreshCatalog`): je Übung und Satz gilt der neuere Stand, Übungen vom PC kommen dazu, am Handy danach
+  Entferntes bleibt weg – dieselben Regeln wie der Abgleich am PC. Eine laufende Bearbeitung bleibt unberührt.
+- `pcdb.makeDb`: Einheiten vom Handy zählen genau mit ihren eigenen Übungen und Sätzen.
+- Ansicht der Einheit: „Am Handy entfernt, am PC noch vorhanden“ mit „Zurückholen“ (`restore-exercise`).
+- Löschvermerke vom PC für Übungen, Sätze und Gym-Maschinen bleiben im Handy-Katalog (ab der nächsten geladenen Datei).

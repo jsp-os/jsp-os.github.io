@@ -72,7 +72,7 @@ import { planPdfActions } from "./planpdf.js";
 import { videoActions } from "./videorec.js";
 import { analysisActions, setAnalysisRerender } from "./videoanalysis.js";
 import { accountName, createAccount, switchAccount } from "./accounts.js";
-import { addExercise, applyDivisionWeights, exComplete, findSet, findWe, focusExId, isOpen, pcWorkout, planDayMatchOf, setFocus, startWorkout } from "./workoutview.js";
+import { addExercise, applyDivisionWeights, exComplete, findSet, findWe, focusExId, isOpen, pcWorkout, planDayMatchOf, removedExercisesOf, setFocus, startWorkout } from "./workoutview.js";
 import { backupActions, exportAccount, markSent, sendFile, transferRowActions } from "./transferview.js";
 
 export const actions = {
@@ -659,6 +659,17 @@ export const actions = {
     S.active = own ? { ...C.startEdit(w), before: JSON.parse(JSON.stringify(w)) } : { ...C.startEdit(w), pcOriginal: w, before: null };
     await saveNow();
     go("workout");
+  },
+  // am Handy entfernte Übung aus dem PC-Stand zurückholen (1.400.2)
+  "restore-exercise": async (el) => {
+    const [id, weId] = el.dataset.arg.split("|");
+    const i = S.workouts.findIndex((w) => w.id === id);
+    const ex = i >= 0 ? removedExercisesOf(S.workouts[i]).find((e) => e.id === weId) : null;
+    if (!ex) return;
+    S.workouts[i] = C.restoreExercise(S.workouts[i], ex);
+    await saveNow();
+    toast("Übung zurückgeholt");
+    render();
   },
   // „Als Plan anlegen“ (1.148.0, wie PC 1.0.217): Einheit als neuer Plan, sofort unter Training → Pläne
   "train-as-plan": async (el) => {

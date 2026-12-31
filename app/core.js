@@ -11,7 +11,7 @@ import { appDay } from "./appday.js";
 
 export const FORMAT_NAME = "performance-os-export";
 export const FORMAT_VERSION = 2;
-export const MOBILE_VERSION = "1.400.1";
+export const MOBILE_VERSION = "1.400.2";
 
 // ------------------------------------------------------------------ IDs und Zeit
 
@@ -1029,6 +1029,90 @@ export function workoutFromPc(w, wexRows, setsByWex) {
         })),
       })),
   };
+}
+
+/**
+ * Handy-Kopie einer Einheit mit dem Stand vom PC zusammenführen (1.400.2, Befund des Nutzers 31.12.2026: Liste 5 Übungen,
+ * geöffnete Einheit 4). Gleiche Regeln wie der Abgleich am PC (`import.rs`), je Zeile:
+ *   - gleiche Kennung: der neuere Stand (`updated_at`) gilt, bei Gleichstand der vom Handy;
+ *   - nur am PC vorhanden: kommt dazu, außer sie wurde am Handy danach entfernt (Löschvermerk);
+ *   - nur am Handy vorhanden: bleibt, außer der PC hat sie danach gelöscht (`gone` = Kennung → Zeitpunkt).
+ * Liefert dieselbe Einheit (gleiches Objekt), wenn sich nichts ändert. `exported` und `updatedAt` bleiben.
+ */
+export function mergePcWorkout(own, w, wexRows, setsByWex, gone = new Map()) {
+  const at = (iso) => {
+    const v = iso ? Date.parse(iso) : NaN;
+    return Number.isNaN(v) ? -Infinity : v;
+  };
+  const mine = at(own.updatedAt);
+  const removed = new Map((own.tombstones ?? []).map((t) => [`${t.table}:${t.id}`, at(t.at)]));
+  const removedHere = (table, row) => removed.has(`${table}:${row.id}`) && removed.get(`${table}:${row.id}`) >= at(row.updated_at);
+  const goneThere = (table, id) => gone.has(`${table}:${id}`) && at(gone.get(`${table}:${id}`)) >= mine;
+  const pc = workoutFromPc(w, wexRows, setsByWex);
+  const pcFirst = at(w.updated_at) > mine;
+
+  // `pcList` in der Reihenfolge des PCs, `ownList` in der des Handys; `both` führt gleiche Kennungen zusammen
+  const join = (table, ownList, pcList, both) => {
+    const pcById = new Map(pcList.map((x) => [x.id, x]));
+    const ownById = new Map(ownList.map((x) => [x.id, x]));
+    const fromPc = pcList.filter((x) => ownById.has(x.id) || !removedHere(table, x.extra));
+    const fromOwn = ownList.filter((x) => pcById.has(x.id) || !goneThere(table, x.id));
+    const [base, more] = pcFirst ? [fromPc, fromOwn] : [fromOwn, fromPc];
+    const out = [...base];
+    const seen = new Set(base.map((x) => x.id));
+    more.forEach((x, i) => {
+      if (!seen.has(x.id)) out.splice(Math.min(i, out.length), 0, x);
+    });
+    return out.map((x) => (ownById.has(x.id) && pcById.has(x.id) ? both(ownById.get(x.id), pcById.get(x.id)) : x));
+  };
+  const newer = (o, p) => (at(p.extra?.updated_at) > mine ? p : o);
+  const exercises = join("workout_exercise", own.exercises, pc.exercises, (o, p) => ({
+    ...newer(o, p),
+    sets: join("workout_set", o.sets, p.sets, newer),
+  }));
+  const head = pcFirst ? { ...own, ...pc, exported: own.exported, fromPc: own.fromPc, updatedAt: own.updatedAt } : own;
+  if (pcFirst && own.fromPc === undefined) delete head.fromPc;
+  const next = { ...head, exercises };
+  return JSON.stringify(next) === JSON.stringify(own) ? own : next;
+}
+
+/** Alle Einheiten vom Handy mit dem PC-Stand zusammenführen; `skip` = Einheit, die gerade bearbeitet wird. */
+export function mergePcWorkouts(workouts, pc, skip = null) {
+  const own = new Set((workouts ?? []).map((w) => w.id));
+  const rows = new Map((pc?.workout ?? []).filter((r) => own.has(r.id) && r.id !== skip && (r.status ?? "done") === "done").map((r) => [r.id, r]));
+  if (!rows.size) return workouts;
+  const group = (list, key, has) => {
+    const m = new Map();
+    for (const r of list ?? []) if (has(r[key])) m.has(r[key]) ? m.get(r[key]).push(r) : m.set(r[key], [r]);
+    return m;
+  };
+  const wex = group(pc.workout_exercise, "workout_id", (id) => rows.has(id));
+  const wexIds = new Set([...wex.values()].flat().map((r) => r.id));
+  const sets = group(pc.workout_set, "workout_exercise_id", (id) => wexIds.has(id));
+  const gone = new Map((pc.deleted_record ?? []).map((d) => [`${d.table_name}:${d.record_id}`, d.deleted_at]));
+  let changed = false;
+  const out = workouts.map((w) => {
+    if (w.status !== "done" || !rows.has(w.id)) return w;
+    const next = mergePcWorkout(w, rows.get(w.id), wex.get(w.id) ?? [], sets, gone);
+    if (next !== w) changed = true;
+    return next;
+  });
+  return changed ? out : workouts;
+}
+
+/** Übungen, die der PC noch hat, am Handy aber aus der Einheit entfernt wurden: [Übung in Handy-Form]. */
+export function removedHereExercises(own, w, wexRows, setsByWex) {
+  const have = new Set(own.exercises.map((e) => e.id));
+  const removed = new Set((own.tombstones ?? []).filter((t) => t.table === "workout_exercise").map((t) => t.id));
+  return workoutFromPc(w, wexRows, setsByWex).exercises.filter((e) => removed.has(e.id) && !have.has(e.id));
+}
+
+/** Entfernte Übung zurückholen: Löschvermerke der Übung und ihrer Sätze fallen weg, die Einheit gilt wieder als offen. */
+export function restoreExercise(own, exercise, now = new Date()) {
+  const back = new Set([exercise.id, ...exercise.sets.map((s) => s.id)]);
+  const exercises = [...own.exercises];
+  exercises.splice(Math.min(exercise.extra?.position ?? exercises.length, exercises.length), 0, exercise);
+  return { ...own, exercises, tombstones: (own.tombstones ?? []).filter((t) => !back.has(t.id)), updatedAt: isoNow(now), exported: false };
 }
 
 /** Volumen der weiteren Blöcke eines Restpause-/Drop-Satzes (wie PC `setTiming.extraVolume`) */

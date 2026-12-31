@@ -141,6 +141,10 @@ export function pcFromRows(rows) {
   const pc = {};
   for (const name of KEEP_TABLES) pc[name] = rows(name);
   pc.settings = rows("settings").filter((s) => KEEP_SETTINGS(s.key));
+  // Löschvermerke vom PC (1.400.2), soweit das Handy sie braucht: Übungen und Sätze der Einheiten, Maschinen der Gyms
+  pc.deleted_record = rows("deleted_record")
+    .filter((d) => ["workout_exercise", "workout_set", "gym_machine"].includes(d.table_name))
+    .map(({ table_name, record_id, deleted_at }) => ({ table_name, record_id, deleted_at }));
   // Originalantworten des Anbieters braucht das Handy nicht (Dateigröße)
   for (const name of ["wearable_sleep", "wearable_recovery", "wearable_exercise", "wearable_day", "wearable_sleepwise"]) {
     pc[name] = pc[name].map(({ raw_json, ...rest }) => rest);
@@ -244,8 +248,13 @@ export function makeDb(catalog, phone = {}) {
   // am Handy gelöschte Einheiten (1.193.0, auch vom PC) ausblenden
   const goneWorkouts = new Set(phone.deletedWorkouts ?? []);
   const workouts = merge(t("workout"), pw.workout ?? [], goneWorkouts);
-  const wex = merge(t("workout_exercise"), pw.workout_exercise ?? []);
-  const wset = merge(t("workout_set"), pw.workout_set ?? []);
+  // Einheiten vom Handy gelten mit genau ihren Übungen und Sätzen (1.400.2): sie sind schon mit dem PC-Stand
+  // zusammengeführt (`mergePcWorkouts`); am Handy Entferntes zählt nicht mehr mit
+  const phoneWorkouts = new Set((pw.workout ?? []).map((r) => r.id));
+  const pcWex = t("workout_exercise").filter((r) => !phoneWorkouts.has(r.workout_id));
+  const hiddenWex = new Set(t("workout_exercise").filter((r) => phoneWorkouts.has(r.workout_id)).map((r) => r.id));
+  const wex = merge(pcWex, pw.workout_exercise ?? []);
+  const wset = merge(t("workout_set").filter((r) => !hiddenWex.has(r.workout_exercise_id)), pw.workout_set ?? []);
   const exercises = new Map([...(catalog?.exercises ?? []), ...(phone.exercises ?? [])].map((e) => [e.id, e]));
   const sports = new Map((catalog?.sports ?? []).map((s) => [s.id, s]));
 

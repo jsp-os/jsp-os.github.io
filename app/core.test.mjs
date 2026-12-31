@@ -543,3 +543,65 @@ test("Beenden: eingetragene Startzeit und Dauer haben Vorrang (Umsetzungsliste 2
   assert.equal(C.durationError(75), null);
   for (const falsch of [0, 1441, NaN]) assert.match(C.durationError(falsch), /1 bis 1440/);
 });
+
+// ---- Einheit vom Handy und vom PC zusammenführen (1.400.2, Befund 31.12.2026: Liste 5 Übungen, geöffnet 4)
+const T1 = "2026-12-31T12:00:00.000Z";
+const T2 = "2026-12-31T13:00:00.000Z";
+const T3 = "2026-12-31T14:00:00.000Z";
+const pcTabellen = (ids, at, extra = {}) => ({
+  workout: [{ id: "w1", date: "2026-12-31", title: "UK", status: "done", created_at: T1, updated_at: at, started_at: T1, finished_at: T1, duration_min: 62, ...extra }],
+  workout_exercise: ids.map((id, i) => ({ id, workout_id: "w1", exercise_id: `ex-${id}`, position: i, created_at: T1, updated_at: at })),
+  workout_set: ids.map((id) => ({ id: `s-${id}`, workout_exercise_id: id, position: 0, reps: 10, weight_kg: 50, is_done: 1, created_at: T1, updated_at: at })),
+});
+const vomHandy = (ids, at, mehr = {}) => {
+  const p = pcTabellen(ids, at);
+  const sets = new Map(ids.map((id) => [id, p.workout_set.filter((s) => s.workout_exercise_id === id)]));
+  const w = C.workoutFromPc(p.workout[0], p.workout_exercise, sets);
+  delete w.fromPc;
+  return { ...w, exported: false, ...mehr };
+};
+const kennungen = (w) => w.exercises.map((e) => e.id);
+
+test("Einheit: am PC ergänzte Übung kommt auch in die Kopie vom Handy", () => {
+  for (const at of [T1, T3]) {
+    const [w] = C.mergePcWorkouts([vomHandy(["a", "b", "d"], T2)], pcTabellen(["a", "b", "c", "d"], at));
+    assert.deepEqual(kennungen(w), ["a", "b", "c", "d"]);
+    assert.equal(w.exported, false);
+    assert.equal(w.updatedAt, T2);
+  }
+  // zweiter Durchgang ändert nichts mehr (gleiches Objekt)
+  const pc = pcTabellen(["a", "b", "c"], T3, { title: "Unterkörper" });
+  const einmal = C.mergePcWorkouts([vomHandy(["a"], T2)], pc);
+  assert.equal(einmal[0].title, "Unterkörper");
+  assert.equal(C.mergePcWorkouts(einmal, pc), einmal);
+});
+
+test("Einheit: neuere Werte gelten, am Handy Entferntes und Ergänztes bleibt", () => {
+  const pc = pcTabellen(["a", "b"], T1);
+  const tomb = (at) => ({ tombstones: [{ table: "workout_exercise", id: "b", at }, { table: "workout_set", id: "s-b", at }] });
+  // am Handy danach entfernt: bleibt weg, lässt sich zurückholen
+  const own = vomHandy(["a", "neu"], T2, tomb(T2));
+  const liste = [own];
+  assert.equal(C.mergePcWorkouts(liste, pc), liste);
+  const sets = new Map(pc.workout_exercise.map((e) => [e.id, pc.workout_set.filter((s) => s.workout_exercise_id === e.id)]));
+  const [b] = C.removedHereExercises(own, pc.workout[0], pc.workout_exercise, sets);
+  assert.equal(b.id, "b");
+  const zurueck = C.restoreExercise(own, b, new Date(T3));
+  assert.deepEqual([kennungen(zurueck), zurueck.tombstones, zurueck.exported, zurueck.updatedAt], [["a", "b", "neu"], [], false, T3]);
+  // am PC danach wieder geändert: kommt zurück (wie beim Abgleich am PC)
+  assert.deepEqual(kennungen(C.mergePcWorkouts([own], pcTabellen(["a", "b"], T3))[0]), ["a", "neu", "b"]);
+  // Satzwerte: der neuere Stand gewinnt
+  const wert = (at) => {
+    const p = pcTabellen(["a"], at);
+    p.workout_set[0].reps = 12;
+    return C.mergePcWorkouts([vomHandy(["a"], T2)], p)[0].exercises[0].sets[0].reps;
+  };
+  assert.deepEqual([wert(T1), wert(T3)], [10, 12]);
+});
+
+test("Einheit: am PC gelöschte Übung verschwindet, laufende Bearbeitung bleibt unberührt", () => {
+  const pc = { ...pcTabellen(["a"], T3), deleted_record: [{ table_name: "workout_exercise", record_id: "b", deleted_at: T3 }] };
+  const liste = [vomHandy(["a", "b"], T2)];
+  assert.deepEqual(kennungen(C.mergePcWorkouts(liste, pc)[0]), ["a"]);
+  assert.equal(C.mergePcWorkouts(liste, pc, "w1"), liste);
+});

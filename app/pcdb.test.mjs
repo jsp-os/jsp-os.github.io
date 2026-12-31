@@ -172,3 +172,15 @@ test("Wasser mit Zusatz (1.360.0, wie PC 1.0.431): Tee zählt einmal, Schnellwah
   P.addWaterGlass(db(), local, "2026-11-10", 250, "17:00", { uuid: () => "00000000-0000-7000-8000-0000000000b2" });
   assert.equal("addon_item_id" in P.waterTables(local).water_intake[1], false);
 });
+
+test("Liste und geöffnete Einheit zählen dieselben Übungen (1.400.2)", () => {
+  const w = { id: "w1", date: "2026-12-31", title: "UK", status: "done" };
+  const ex = (id) => ({ id, workout_id: "w1", exercise_id: "e1", position: 0 });
+  const s = (id, we) => ({ id, workout_exercise_id: we, position: 0, reps: 10, weight_kg: 50 });
+  const cat = { pc: { workout: [w], workout_exercise: [ex("a"), ex("b")], workout_set: [s("s1", "a"), s("s2", "a"), s("s3", "b")] } };
+  const db = P.makeDb(cat, { workouts: { workout: [w], workout_exercise: [ex("a")], workout_set: [s("s1", "a")] } });
+  assert.deepEqual(db.wexByWorkout.get("w1").map((r) => r.id), ["a"]);
+  assert.deepEqual(db.setsByWex.get("a").map((r) => r.id), ["s1"]);
+  assert.equal(db.setsByWex.has("b"), false);
+  assert.equal(P.makeDb(cat).wexByWorkout.get("w1").length, 2);
+});

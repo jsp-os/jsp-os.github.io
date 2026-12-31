@@ -184,6 +184,14 @@ export function refreshCatalog() {
   if (S.catalogRaw && S.train && TR.pruneStalePlans(S.catalogRaw, S.train)) {
     store.set("train", S.train).catch(() => {});
   }
+  // 1.400.2: Einheiten vom Handy mit dem PC-Stand zusammenführen (am PC ergänzte oder neuere Übungen und Sätze)
+  if (S.catalogRaw?.pc && S.workouts?.length) {
+    const merged = C.mergePcWorkouts(S.workouts, S.catalogRaw.pc, S.active?.editOf ?? null);
+    if (merged !== S.workouts) {
+      S.workouts = merged;
+      store.set("workouts", merged).catch(() => {});
+    }
+  }
   // 1.90.0: dazu Lebensstil, Messgrößen, Ziele und Wochenplan vom Handy (paritydata.js)
   // 1.260.0: Funktionstests ergänzen, solange die gespeicherten Daten aus einem älteren Stand stammen
   S.catalog = S.catalogRaw ? PR.overlayCatalog(TR.overlayCatalog(BD.withFunctionTestMetrics(S.catalogRaw), S.train, C.plansFromRows), S.parity) : null;

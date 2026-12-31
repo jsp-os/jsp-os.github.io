@@ -1050,6 +1050,27 @@ export function competitionText(c) {
     .join(" · ");
 }
 
+/** Am Handy entfernte Übungen, die der PC noch hat (1.400.2) */
+export function removedExercisesOf(own) {
+  const pc = S.catalogRaw?.pc;
+  const row = (pc?.workout ?? []).find((r) => r.id === own.id);
+  if (!row || !own.tombstones?.length) return [];
+  const wex = (pc.workout_exercise ?? []).filter((r) => r.workout_id === own.id);
+  const sets = new Map(wex.map((e) => [e.id, (pc.workout_set ?? []).filter((x) => x.workout_exercise_id === e.id)]));
+  return C.removedHereExercises(own, row, wex, sets);
+}
+
+function removedHtml(own, exs, machines) {
+  const list = removedExercisesOf(own);
+  if (!list.length) return "";
+  return `<section class="card"><p class="small"><b>Am Handy entfernt, am PC noch vorhanden</b></p>${list
+    .map(
+      (e) => `<div class="row"><span style="flex:1">${esc(exLabel(exs.get(e.exerciseId), machines).name)} · ${e.sets.length} ${e.sets.length === 1 ? "Satz" : "Sätze"}</span>
+        <button class="btn" data-act="restore-exercise" data-arg="${esc(own.id)}|${esc(e.id)}">Zurückholen</button></div>`,
+    )
+    .join("")}<p class="muted small card__note">Beim nächsten Senden werden sie auch am PC entfernt.</p></section>`;
+}
+
 export function viewDetail() {
   const own = S.workouts.find((x) => x.id === S.arg);
   const w = own ?? pcWorkout(S.arg);
@@ -1064,6 +1085,7 @@ export function viewDetail() {
       <div><b>${Math.round(C.volumeKg(w)).toLocaleString("de-DE")}</b><span>kg Volumen</span></div>
     </div>${w.competition ? `<p class="small"><b>${esc(competitionText(w.competition))}</b></p>` : ""}${w.notes ? `<p class="small">${esc(w.notes)}</p>` : ""}
     <p class="muted small">${!own ? "Einheit vom PC." : w.exported ? "An den PC gesendet." : "Noch nicht an den PC gesendet."}</p></section>
+    ${own ? removedHtml(own, exs, machines) : ""}
     ${w.exercises
       .map((we) => {
         const { name, nr } = exLabel(exs.get(we.exerciseId), machines);
