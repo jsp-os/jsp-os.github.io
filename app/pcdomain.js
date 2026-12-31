@@ -12626,6 +12626,367 @@ var SPORTSART_NO_PATTERN = [
   // A992 Flat Bench
 ];
 
+// src/domain/machinePatternsTeuwsenGalaxy.ts
+var TEUWSEN_GALAXY_PATTERNS = {
+  abduction: [
+    "teuwsen-ellipse-line-t-455-b",
+    // Abduktorenstuhl (T 455 b)
+    "galaxy-sport-abduktorenmaschine"
+    // Abduktorenmaschine
+  ],
+  adduction: [
+    "teuwsen-ellipse-line-t-455-a",
+    // Adduktorenstuhl (T 455 a)
+    "galaxy-sport-adduktorenmaschine"
+    // Adduktorenmaschine
+  ],
+  back_extension: [
+    "teuwsen-ellipse-line-t-531",
+    // Unterrückentrainer mit Beinfixierung (T 531)
+    "teuwsen-ellipse-line-t-545",
+    // 45° Rückentrainer / Hyperextension (Kombigerät) (T 545)
+    "teuwsen-ellipse-line-t-459",
+    // 45° Rückentrainer (T 459)
+    "teuwsen-ellipse-line-t-521",
+    // Lumbaltrainer (T 521)
+    "teuwsen-hyperextension-45-grad-verstellbar",
+    // Hyperextension, 45° verstellbar
+    "galaxy-sport-hyperextension-rueckenstrecker",
+    // Hyperextension (Rückenstrecker)
+    "galaxy-sport-backextension-45-grad-unterer-rueckentrainer"
+    // Backextension 45° (unterer Rückentrainer)
+  ],
+  biceps_curl: [
+    "teuwsen-ellipse-line-t-479",
+    // Bizepsmaschine (T 479)
+    "teuwsen-ellipse-line-t-414",
+    // Scottbank (T 414)
+    "galaxy-sport-bizepsmaschine-curl"
+    // Bizepsmaschine (Curl)
+  ],
+  calf_seated: [
+    "teuwsen-ellipse-line-t-582",
+    // Wadenmaschine (sehr intensiv) (T 582)
+    "teuwsen-ellipse-line-t-430",
+    // Wadenmaschine (sitzend) (T 430)
+    "galaxy-sport-wadenmaschine-sitzend"
+    // Wadenmaschine sitzend
+  ],
+  calf_standing: [
+    "teuwsen-ellipse-line-t-432",
+    // Wadenmaschine (T 432)
+    "galaxy-sport-wadenmaschine-stehend"
+    // Wadenmaschine stehend
+  ],
+  crunch: [
+    "teuwsen-ellipse-line-t-510",
+    // Bauchmaschine (T 510)
+    "teuwsen-ellipse-line-t-507",
+    // Abdominaltrainer mit Schulterpolster (T 507)
+    "teuwsen-ellipse-line-t-500",
+    // Crunchstuhl (T 500)
+    "teuwsen-ellipse-line-t-527",
+    // Abdominaltrainer (Neigung verstellbar) (T 527)
+    "teuwsen-ellipse-line-t-524",
+    // Abdominaltrainer (Trittplatte) (T 524)
+    "galaxy-sport-bauchmaschine-abdominal-vorbeuger",
+    // Bauchmaschine (Abdominal-Vorbeuger)
+    "galaxy-sport-crunchmaschine",
+    // Crunchmaschine
+    "galaxy-sport-klappmessermaschine"
+    // Klappmessermaschine
+  ],
+  dip: [
+    "galaxy-sport-trizeps-dipmaschine-gemino"
+    // Trizeps-Dipmaschine „Gemino“
+  ],
+  fly: [
+    "galaxy-sport-butterfly-verstellbar"
+    // Butterfly (verstellbar)
+  ],
+  forearm: [
+    "teuwsen-ellipse-line-t-421a",
+    // Unterarmmaschine (T 421a)
+    "galaxy-sport-unterarmmaschine"
+    // Unterarmmaschine
+  ],
+  glute_kick: [
+    "teuwsen-ellipse-line-t-424",
+    // Kickmaschine (T 424)
+    "teuwsen-ellipse-line-t-534",
+    // Gluteusmaschine (stehend) (T 534)
+    "teuwsen-ellipse-line-t-477",
+    // Gluteusmaschine (T 477)
+    "teuwsen-ellipse-line-t-550"
+    // Gluteusmaschine (Scheibenaufnahme) (T 550)
+  ],
+  hack_squat: [
+    "teuwsen-ellipse-line-t-562",
+    // Kniebeugemaschine mit schräger Fußplatte und Einstiegshilfe (T 562)
+    "teuwsen-ellipse-line-t-541",
+    // Kniebeugenmaschine (stehend) (T 541)
+    "galaxy-sport-hack-squat-hackenschmidt-nr-120"
+    // Hack Squat (Hackenschmidt) Nr. 120
+  ],
+  hip_thrust: [
+    "teuwsen-ellipse-line-t-511",
+    // Beckenheber Maschine mit Steckgewichten (T 511)
+    "teuwsen-ellipse-line-t-568",
+    // Beckenheber Bank (T 568)
+    "galaxy-sport-gluteus-rueckenmaschine-liegend"
+    // Gluteus-/Rückenmaschine liegend
+  ],
+  lateral_raise: [
+    "galaxy-sport-seithebemaschine-neueres-modell",
+    // Seithebemaschine (neueres Modell)
+    "galaxy-sport-seithebemaschine-classic"
+    // Seithebemaschine (Classic)
+  ],
+  leg_curl_lying: [
+    "teuwsen-ellipse-line-t-469",
+    // Beinbeuger (liegend) (T 469)
+    "teuwsen-beinbeuger-aelteres-modell",
+    // Beinbeuger (älteres Modell)
+    "galaxy-sport-beinbeuger-liegend",
+    // Beinbeuger liegend
+    "galaxy-sport-beinbeuger-stehend"
+    // Beinbeuger stehend
+  ],
+  leg_curl_seated: [
+    "teuwsen-ellipse-line-t-532",
+    // Beinbeuger (T 532)
+    "galaxy-sport-beinbeuger-sitzend"
+    // Beinbeuger sitzend
+  ],
+  leg_extension: [
+    "teuwsen-ellipse-line-t-468",
+    // Beinstrecker (T 468)
+    "galaxy-sport-beinstrecker",
+    // Beinstrecker
+    "galaxy-sport-beinstrecker-actor"
+    // Beinstrecker „Actor“
+  ],
+  leg_press: [
+    "teuwsen-ellipse-line-t-427a-b-c",
+    // Beinpresse waagerecht, verstellbare Liegefläche, Block seitlich, Einstiegsplattform (T 427a+b+c)
+    "teuwsen-ellipse-line-t-427a-b",
+    // Beinpresse waagerecht (T 427a+b)
+    "teuwsen-ellipse-line-t-427",
+    // Beinpresse - Block vorne (liegend) (T 427)
+    "teuwsen-ellipse-line-t-427-s",
+    // Beinpresse waagerecht (Sonderausführung) (T 427 S)
+    "teuwsen-ellipse-line-t-425",
+    // Beinpresse, sitzend mit Steckgewichten (T 425)
+    "teuwsen-ellipse-line-t-547",
+    // Beinpresse - Schwenkplattform (T 547)
+    "teuwsen-ellipse-line-t-429",
+    // 45° Beinpresse (T 429)
+    "galaxy-sport-beinpresse-sitzend"
+    // Beinpresse sitzend
+  ],
+  press_decline: [
+    "teuwsen-ellipse-line-t-257",
+    // Schrägbank (Unterbrusttrainer) (T 257)
+    "teuwsen-ellipse-line-t-557",
+    // Unterbrusttrainer, Schrägbank bilateral (T 557)
+    "teuwsen-ellipse-line-t-471"
+    // Negativbank (T 471)
+  ],
+  press_flat: [
+    "teuwsen-ellipse-line-t-543",
+    // Bankdrückmaschine (bilateral) (T 543)
+    "teuwsen-ellipse-line-t-571",
+    // Brustmaschine (bilateral) (T 571)
+    "teuwsen-ellipse-line-t-404",
+    // liegender Brusttrainer (T 404)
+    "teuwsen-ellipse-line-t-411",
+    // Olympia Drückerbank (T 411)
+    "galaxy-sport-brustpresse"
+    // Brustpresse
+  ],
+  press_incline: [
+    "teuwsen-ellipse-line-t-509",
+    // Schrägbank-Brusttrainer (T 509)
+    "teuwsen-ellipse-line-t-412"
+    // Schrägbank (T 412)
+  ],
+  pulldown: [
+    "teuwsen-ellipse-line-t-440b",
+    // Latzug bilateral (T 440b)
+    "galaxy-sport-latzug"
+    // Latzug
+  ],
+  pullover: [
+    "teuwsen-ellipse-line-t-549",
+    // Überzugmaschine bilateral für 50er Scheibenaufnahme (T 549)
+    "teuwsen-ellipse-line-t-249",
+    // Überzugmaschine, bilateral (T 249)
+    "galaxy-sport-ueberzugmaschine-pullover"
+    // Überzugmaschine (Pullover)
+  ],
+  reverse_fly: [
+    "galaxy-sport-butterfly-reverse"
+    // Butterfly reverse
+  ],
+  reverse_hyper: [
+    "teuwsen-ellipse-line-t-523"
+    // Gluteustrainer (T 523)
+  ],
+  rotation: [
+    "teuwsen-ellipse-line-t-484",
+    // Taillenmaschine (T 484)
+    "teuwsen-ellipse-line-t-522",
+    // Lateraltrainer (T 522)
+    "galaxy-sport-gegenlaeufige-rotationsmaschine-taillenmaschine",
+    // Gegenläufige Rotationsmaschine (Taillenmaschine)
+    "galaxy-sport-taillen-twister-doppelt-sitzend-und-stehend"
+    // Taillen-Twister doppelt (sitzend und stehend)
+  ],
+  row: [
+    "teuwsen-ellipse-line-t-451",
+    // Rückenisolator (T 451)
+    "teuwsen-ellipse-line-t-551",
+    // Rückenisolator - Block seitlich (bilateral) (T 551)
+    "teuwsen-ellipse-line-t-416",
+    // Boden-Ruderhantel (T-Bar) (T 416)
+    "teuwsen-ellipse-line-t-417",
+    // Bodenruderhantel mit Brustauflage (T 417)
+    "galaxy-sport-rudermaschine-row",
+    // Rudermaschine (Row)
+    "galaxy-sport-latrudern-latisolator",
+    // Latrudern (Latisolator)
+    "galaxy-sport-ruderzug-sitzend-seilzug"
+    // Ruderzug sitzend (Seilzug)
+  ],
+  shoulder_press: [
+    "teuwsen-ellipse-line-t-441"
+    // Schultermaschine bilateral (T 441)
+  ],
+  step_up: [
+    "teuwsen-ellipse-line-t-537"
+    // Physio Step (T 537)
+  ],
+  triceps: [
+    "teuwsen-ellipse-line-t-570",
+    // Trizepter (T 570)
+    "galaxy-sport-trizepsmaschine",
+    // Trizepsmaschine
+    "galaxy-sport-trizepsmaschine-von-oben-60-kg-gewichtsblock"
+    // Trizepsmaschine von oben (60 kg Gewichtsblock)
+  ]
+};
+var TEUWSEN_GALAXY_COMBOS = {
+  "Butterfly / Reverse Butterfly": [
+    ["teuwsen-ellipse-line-t-483", "Butterfly Re-, Inverse bilateral (Kombiger\xE4t) (T 483)"]
+  ],
+  "Beinstrecker / Beinbeuger sitzend": [
+    ["teuwsen-ellipse-line-t-482", "Beinbeuger, -strecker (Kombiger\xE4t) (T 482)"]
+  ],
+  "Adduktion / Abduktion": [
+    ["teuwsen-ellipse-line-t-455", "Abduktoren-, Adduktorenstuhl (Kombiger\xE4t) (T 455)"],
+    [
+      "galaxy-sport-abduktoren-adduktorenmaschine-aeltere-bauart",
+      "Abduktoren-/Adduktorenmaschine (\xE4ltere Bauart)"
+    ]
+  ],
+  "Multi-Hip": [
+    [
+      "galaxy-sport-multi-huefttrainer-multihip-hueftpendel-stehend",
+      "Multi-H\xFCfttrainer (Multihip, H\xFCftpendel stehend)"
+    ]
+  ],
+  "Bauch / R\xFCckenstrecker": [
+    ["teuwsen-ellipse-line-t-506", "Bauch-, R\xFCckenmaschine (Kombiger\xE4t) (T 506)"]
+  ],
+  "Bizeps / Trizeps": [
+    ["teuwsen-ellipse-line-t-442", "Bizeps-, Trizepsmaschine (Kombiger\xE4t) (T 442)"],
+    ["galaxy-sport-bizeps-trizeps-turm", "Bizeps-/Trizeps-Turm"]
+  ],
+  "Klimmzug / Dips": [
+    ["teuwsen-ellipse-line-t-552", "Latzug-, Dipmaschine (Kombiger\xE4t) (T 552)"],
+    ["teuwsen-ellipse-line-t-475", "Chinbar (T 475)"]
+  ],
+  "Latzug / Rudern": [
+    ["teuwsen-ellipse-line-t-492a", "Lat-, Ruderzug (Kombiger\xE4t Kompaktbauweise) (T 492a)"],
+    ["teuwsen-ellipse-line-t-492b", "Lat-, Ruderzug (Kombiger\xE4t) (T 492b)"],
+    ["teuwsen-ellipse-line-t-526", "Lat-/ Ruderzug Kombination (Ma\xDFanfertigung) (T 526)"]
+  ]
+};
+var TEUWSEN_GALAXY_NO_PATTERN = [
+  "teuwsen-ellipse-line-t-578",
+  // Sprintmaschine bilateral mit Scheibenaufnahme (T 578)
+  "teuwsen-ellipse-line-t-478",
+  // Squat Rack (T 478)
+  "teuwsen-ellipse-line-t-589",
+  // Powerrack (T 589)
+  "teuwsen-ellipse-line-t-418",
+  // Kniebeugenständer (Squat Rack) (T 418)
+  "teuwsen-ellipse-line-t-519",
+  // Rücken-, Brustmaschine (Kombigerät) (T 519)
+  "teuwsen-ellipse-line-t-539",
+  // Rücken-, Brustisolator (Kombigerät) (T 539)
+  "teuwsen-ellipse-line-t-476",
+  // Schulter-, Rücken-, Brustmaschine (Kombigerät) (T 476)
+  "teuwsen-ellipse-line-t-491",
+  // Wandzug Reha (T 491)
+  "teuwsen-ellipse-line-t-472",
+  // Luxus Kombibank (T 472)
+  "teuwsen-ellipse-line-t-538",
+  // Doppelzugeinheit (T 538)
+  "teuwsen-ellipse-line-t-437",
+  // Cable Cross (T 437)
+  "teuwsen-ellipse-line-t-422",
+  // Multipresse (T 422)
+  "teuwsen-ellipse-line-t-554",
+  // Nackendrück-, Dipmaschine (Kombigerät) (T 554)
+  "teuwsen-ellipse-line-t-533",
+  // 4 Stationen Turm mit Cable Cross (T 533)
+  "teuwsen-ellipse-line-t-310",
+  // Trainingsrack für Schlingentrainingsbänder In- und Outdoor (Maßanfertigung) (T 310)
+  "teuwsen-ellipse-line-t-300-mehrstationen-turm-outdoor",
+  // Mehrstationen Turm Outdoor (Maßanfertigung) (T 300)
+  "teuwsen-ellipse-line-t-300-mehrstationen-turm-indoor",
+  // Mehrstationen Turm Indoor (Maßanfertigung) (T 300)
+  "teuwsen-ellipse-line-t-439",
+  // Mehrstationen Turm (Maßanfertigung) (T 439)
+  "teuwsen-ellipse-line-t-590",
+  // Multistation für den Hotel- und Heimbedarf (T 590)
+  "teuwsen-ellipse-line-t-593",
+  // Powerrack "de Luxe" (T 593)
+  "teuwsen-ellipse-line-t-467",
+  // Verstellbare Bank (T 467)
+  "teuwsen-ellipse-line-t-480",
+  // Verstellbare Flachbank (T 480)
+  "teuwsen-ellipse-line-t-402",
+  // Flachbank (T 402)
+  "teuwsen-ellipse-line-t-508",
+  // Schulterbank ohne Ablage (T 508)
+  "teuwsen-cable-station-5-cable-cross-latzug-ruderzug-2-seilzuege",
+  // Cable Station 5 (Cable Cross, Latzug, Ruderzug, 2 Seilzüge)
+  "teuwsen-2-in-1-kombi-seithebemaschine-schulter-brust",
+  // 2-in-1-Kombi Seithebemaschine (Schulter/Brust)
+  "teuwsen-kabelzug-hoehenverstellbar-100-kg",
+  // Kabelzug höhenverstellbar (100 kg)
+  "teuwsen-flachbank-rahmen-silber-polster-rot",
+  // Flachbank (Rahmen silber, Polster rot)
+  "teuwsen-hantelbank-drueckerbank-sonderanfertigung",
+  // Hantelbank / Drückerbank (Sonderanfertigung)
+  "galaxy-sport-leg-curl-kombi-beinstrecker-beinbeuger-waden-und-huefttrainer",
+  // Leg-Curl-Kombi (Beinstrecker, Beinbeuger, Waden- und Hüfttrainer)
+  "galaxy-sport-lat-press-back-schulterguerteltrainer",
+  // Lat Press Back (Schultergürteltrainer)
+  "galaxy-sport-6-stationen-trainingsturm-zugturm",
+  // 6-Stationen-Trainingsturm (Zugturm)
+  "galaxy-sport-multipresse-mit-steckgewichten",
+  // Multipresse mit Steckgewichten
+  "galaxy-sport-universalbank-verstellbare-hantelbank",
+  // Universalbank (verstellbare Hantelbank)
+  "galaxy-sport-verstellbare-kurzhantel-schraegbank",
+  // Verstellbare Kurzhantel-Schrägbank
+  "galaxy-sport-kurzhantelsatz-chrom-studiohanteln"
+  // Kurzhantelsatz Chrom (Studiohanteln)
+];
+
 // src/domain/machinePatternsTeca.ts
 var TECA_PATTERNS = {
   abduction: [
@@ -17926,6 +18287,7 @@ function withConfirmed(listed) {
       ...DHZ_PATTERNS[p2] ?? [],
       ...TECA_PATTERNS[p2] ?? [],
       ...SPORTSART_PATTERNS[p2] ?? [],
+      ...TEUWSEN_GALAXY_PATTERNS[p2] ?? [],
       ...NITRO_PATTERNS[p2] ?? [],
       ...FLAME_PATTERNS[p2] ?? [],
       ...PRUEFUNG_PATTERNS[p2] ?? [],
@@ -17948,6 +18310,7 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...TECA_NO_PATTERN,
   ...TORQUE_NO_PATTERN,
   ...SPORTSART_NO_PATTERN,
+  ...TEUWSEN_GALAXY_NO_PATTERN,
   ...NITRO_NO_PATTERN,
   ...FLAME_NO_PATTERN,
   ...PRUEFUNG_NO_PATTERN
@@ -18328,6 +18691,7 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...DHZ_COMBOS[c.label] ?? [],
     ...TECA_COMBOS[c.label] ?? [],
     ...SPORTSART_COMBOS[c.label] ?? [],
+    ...TEUWSEN_GALAXY_COMBOS[c.label] ?? [],
     ...NITRO_COMBOS[c.label] ?? [],
     ...FLAME_COMBOS[c.label] ?? [],
     ...PRUEFUNG_COMBOS[c.label] ?? [],
@@ -37449,8 +37813,20 @@ var ALIASES = {
     "cholesterin, gesamt",
     "total cholesterol"
   ],
-  "ldl-cholesterin": ["ldl", "ldl cholesterin"],
-  "hdl-cholesterin": ["hdl", "hdl cholesterin"],
+  "ldl-cholesterin": [
+    "ldl",
+    "ldl cholesterin",
+    "ldl cholesterol",
+    "low density lipoprotein",
+    "low-density-lipoprotein"
+  ],
+  "hdl-cholesterin": [
+    "hdl",
+    "hdl cholesterin",
+    "hdl cholesterol",
+    "high density lipoprotein",
+    "high-density-lipoprotein"
+  ],
   triglyceride: ["triglyzeride", "tg"],
   "lipoprotein(a)": ["lp(a)", "lpa", "lipoprotein a"],
   "apolipoprotein b": ["apob", "apo b", "apo-b"],
@@ -37464,9 +37840,12 @@ var ALIASES = {
   egfr: ["gfr", "egfr (ckd-epi)", "egfr ckd-epi"],
   "cystatin c": ["cystatin"],
   harns\u00E4ure: ["urat", "uric acid"],
+  lh: ["luteinisierendes hormon"],
+  fsh: ["follikelstimulierendes hormon"],
+  hba1c: ["h\xE4moglobin a1c", "glykoh\xE4moglobin"],
   tsh: ["tsh basal", "tsh, basal"],
-  ft3: ["freies t3", "t3 frei"],
-  ft4: ["freies t4", "t4 frei"],
+  ft3: ["freies t3", "t3 frei", "freies trijodthyronin"],
+  ft4: ["freies t4", "t4 frei", "freies thyroxin"],
   crp: ["c-reaktives protein"],
   "hs-crp": ["hscrp", "crp hochsensitiv", "crp (hochsensitiv)"],
   "25-oh-vitamin d": [
@@ -37574,18 +37953,24 @@ function tidyReportText(text4) {
   return text4.replace(/\s+/g, " ").replace(/μ/g, "\xB5").replace(/(\p{L})\s?\/\s(?=\p{L})/gu, "$1/").replace(/(\p{L})- (?=\p{Lu})/gu, "$1-").replace(/(\p{L})- (?=\p{Ll})(?!und\b|oder\b|bzw)/gu, "$1-").trim();
 }
 var NUM2 = String.raw`\d+(?:[.,]\d+)?`;
-var VOL = String.raw`(?:[dcmµnpf]?l|mmol|min(?:\/1[.,]73 ?m[²2])?|h|\d*h)`;
+var VOL = String.raw`(?:[dcmµnpf]?l|mmol|mol|min(?:\/1[.,]73 ?m[²2])?|h|\d*h)`;
 var UNIT = String.raw`(?:%|[mµnpfk]?(?:g|mol|I?U|IE)\/${VOL}|ml\/${VOL}|\/[npµ]l|(?:G|T|Gpt|Tpt|Mio|Tsd)\.?\/[µ]?l` + String.raw`|(?:x ?)?10[\^*]?\d{1,2}\/[µ]?l|fl|pg)`;
 var NOT_MEASURED = String.raw`nicht (?:messbar|bestimmbar|durchführbar|auswertbar)|kein material|material fehlt|folgt|in arbeit`;
+var FLAG = String.raw`(?: [-−–+↑↓HL*]{1,2})?`;
 var REF = String.raw`(?:${NUM2} ?[-–—] ?${NUM2}|(?:[<>≤≥]=?|bis|unter|über|ab) ?${NUM2})`;
 var RESULT = new RegExp(
-  String.raw`(?<![\p{L}\d.,/^-])(?:([<>≤≥]=? ?)?(${NUM2})|(${NOT_MEASURED}))` + String.raw`(?: [-+↑↓HL*]{1,2})? ?(${UNIT})(?![\p{L}\d/])(?: \(?(${REF})(?![\d.,]*\d))?`,
+  String.raw`(?<![\p{L}\d.,/^-])(?:([<>≤≥]=? ?)?(${NUM2})|(${NOT_MEASURED}))` + String.raw`${FLAG} ?(${UNIT})(?![\p{L}\d/])(?: \(?(${REF})(?![\d.,]*\d))?`,
+  "giu"
+);
+var OTHER_UNIT = new RegExp(
+  String.raw`(?<![\p{L}\d.,/^-])(?:[<>≤≥]=? ?)?${NUM2}${FLAG}(?: ([\p{L}%µ][^\s;|]{0,14}))? \(?(?:${NUM2} ?[-–—] ?${NUM2}|[<>≤≥]=? ?${NUM2})(?![\d.,]*\d)`,
   "giu"
 );
 var LETTER = /[\p{L}\d]/u;
-var OTHER_BEFORE = /(?:bioverfügbar\S*|frei\S*|free|direkt\S*|ionisiert\S*|non|anti|ratio|quotient)[ -]$/i;
+var OTHER_BEFORE = /(?:bioverfügbar\S*|very|frei\S*|free|direkt\S*|ionisiert\S*|non|anti|ratio|quotient)[ -]$/i;
 var OTHER_AFTER = /^,? ?\(?(?:hdl|ldl|vldl|frei\S*|free|ionisiert\S*|quotient|ratio|index|antikörper|ak|rezeptor|bindungs\S*)(?![\p{L}\d])/iu;
 var PROSE = /,|(?<!\p{L})(?:unter|über|unterhalb|oberhalb|oft|bei|von|ab|bis|liegt|lag|ist|sind|war|gilt|gelten|wert|werte|mit|als)(?!\p{L})/iu;
+var PROSE_WORDS = /(?<!\p{L})(?:unter|über|unterhalb|oberhalb|oft|bei|von|ab|bis|liegt|lag|ist|sind|war|gilt|gelten|wert|werte|der|die|das|wird)(?!\p{L})/iu;
 function findName(part, names) {
   const low3 = part.toLowerCase();
   let best = null;
@@ -37596,7 +37981,7 @@ function findName(part, names) {
       const after = part[end] ?? " ";
       if (LETTER.test(before) || /[-/]/.test(before)) continue;
       if (LETTER.test(after) || /[-/]/.test(after)) continue;
-      if (name.length <= 3 && !/^\p{Lu}/u.test(part.slice(at2, end))) continue;
+      if (name.length <= 3 && !/\p{Lu}/u.test(part.slice(at2, end))) continue;
       if (!best || at2 < best.start || at2 === best.start && end > best.end) {
         best = { analyte, start: at2, end };
       }
@@ -37604,6 +37989,7 @@ function findName(part, names) {
     }
   }
   if (!best) return null;
+  if (PROSE_WORDS.test(part.slice(0, best.start))) return null;
   if (OTHER_BEFORE.test(part.slice(0, best.start)) || OTHER_AFTER.test(part.slice(best.end))) {
     return null;
   }
@@ -37611,7 +37997,7 @@ function findName(part, names) {
 }
 function rowStart(part) {
   let at2 = 0;
-  const cut = /[.!?:] (?=[\p{Lu}\d])|(?:Wertlage|Referenzbereich|Referenzwerte?|Normbereich) /gu;
+  const cut = /[.!?:] (?=[\p{Lu}\d]|\p{Ll}{1,2}-?\p{Lu})|(?:Wertlage|Referenzbereich|Referenzwerte?|Normbereich) /gu;
   for (let m2 = cut.exec(part); m2; m2 = cut.exec(part)) at2 = m2.index + m2[0].length;
   return at2;
 }
@@ -37692,14 +38078,31 @@ function readLabReport(raw, analytes) {
   const found = /* @__PURE__ */ new Map();
   const withRange = /* @__PURE__ */ new Set();
   const unknown = [];
+  const noteOther = (from, to) => {
+    let at2 = from;
+    let end = from;
+    for (const m2 of text4.slice(from, to).matchAll(OTHER_UNIT)) {
+      const segment = text4.slice(at2, from + m2.index);
+      const name = segment.slice(rowStart(segment)).trim();
+      at2 = from + m2.index + m2[0].length;
+      if (name === "" || name.length > 90 || PROSE_WORDS.test(name)) continue;
+      end = at2;
+      unknown.push(`${name.slice(0, 60)}${m2[1] ? ` (${m2[1]})` : ""}`);
+    }
+    return end;
+  };
   let last = 0;
   for (const m2 of text4.matchAll(RESULT)) {
-    const from = last;
+    const known = unknown.length;
+    const from = noteOther(last, m2.index);
     const segment = text4.slice(from, m2.index);
     const part = segment.slice(rowStart(segment));
     const range = m2[5] ? parseRange(m2[5]) : null;
     const hit2 = findName(part, names);
-    if (!range && (!hit2 || part.length - hit2.end > 60 || PROSE.test(part.slice(hit2.end)))) continue;
+    if (!range && (!hit2 || part.length - hit2.end > 60 || PROSE.test(part.slice(hit2.end)))) {
+      unknown.length = known;
+      continue;
+    }
     last = m2.index + m2[0].length;
     if (!hit2) {
       const name = part.trim().slice(0, 60);
@@ -37730,6 +38133,7 @@ function readLabReport(raw, analytes) {
     }
     if (range) withRange.add(analyte.id);
   }
+  noteOther(last, text4.length);
   return {
     date: drawn?.date ?? null,
     time: drawn?.time ?? null,
@@ -67090,6 +67494,7 @@ var BUILDS = [
   "B\xE4nke & Racks",
   "Elektronischer Widerstand",
   "Outdoor",
+  "Zubeh\xF6r",
   "Funktional / Sonstiges",
   "Cardio"
 ];
@@ -67151,6 +67556,7 @@ function machineBuild(m2) {
   if (machineKind(m2) === "cardio") return "Cardio";
   const cat = low(m2.category);
   const type = low(m2.machineType);
+  if (cat === "zubeh\xF6r" || type === "zubeh\xF6r") return "Zubeh\xF6r";
   const name = nameOf2(m2);
   if (hasAny2(name, CABLE)) return "Kabelzug";
   if (cat === "weight stack" || type === "selektorisiert") return "Steckgewicht";
@@ -67276,6 +67682,7 @@ var PULL = [
 ];
 function movementPattern(m2) {
   if (machineKind(m2) === "cardio") return "Cardio";
+  if (machineBuild(m2) === "Zubeh\xF6r") return "Sonstiges";
   const name = ` ${nameOf2(m2)} `;
   if (hasAny2(name, ["abdukt", "addukt", "abduct", "adduct"])) return "Isolation";
   if (hasAny2(name, ["kick", "glute", "gluteus", "hip thrust", "hip press"])) return "H\xFCftstreckung";

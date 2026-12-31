@@ -4969,3 +4969,9 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - Maschinenbild: Das ganze Bild gilt sofort (`wholePhoto` in `photocrop.js`), „Zuschneiden“ ist freiwillig (Rahmen „Wie das Bild“, Quer, Quadrat, Hochkant) und geht vom Original aus. Eigene Bilder werden in Listen vollständig gezeigt.
 - Fach „Neue Maschine“ füllt den Bildschirm bis unter die Statusleiste; „Name“ bekommt gleich beim Antippen den Fokus, nicht mehr die Suche dahinter. Bei offener Tastatur verlängert sich der untere Rand (`--kb`).
 - Muskelangaben von 19 weiteren Maschinen berichtigt.
+
+## 1.399.2 (30.12.2026, PC 1.0.501): Teuwsen, Galaxy Sport, Rubrik „Zubehör“
+
+- 98 Geräte von Teuwsen (vor allem Ellipse-Line) und 44 von Galaxy Sport mit Muskelfokus, Startpaket mit 6.208 Maschinen; die Bilder kommen als Nachtrag.
+- Neue Bauart „Zubehör“ in der Geräteauswahl (`gymMachinePick.ts`), erster Eintrag: Kurzhantelsatz.
+- Laborbefund (PDF): fT3, fT4, LH, FSH, HbA1c in mmol/mol und LDL („Low Density Lipoprotein“) werden gelesen; Zeilen mit unbekannter Einheit stehen unter „Nicht zugeordnet“.
