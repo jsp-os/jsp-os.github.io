@@ -4979,3 +4979,7 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 ## 1.399.3 (31.12.2026, PC 1.0.502): Ältere Geräte von Schnell
 
 - 157 ältere Geräte und Zubehörteile von Schnell (Target Line bis 2020, Compact-Line, Euro-Line, Scheibengeräte, Junior-Line, Therapie, Bänke) mit Muskelfokus, Startpaket mit 6.365 Maschinen; die Bilder kommen als Nachtrag.
+
+## 1.399.4 (31.12.2026, PC 1.0.503): Knopf im Tagesverlauf per Tippen holen
+
+- Tagebuch → Tagesverlauf: Tippen auf eine freie Stelle setzt den orangen Knopf an diese Uhrzeit; ziehen stellt ihn genau ein, antippen trägt ein (`FREE_SPOT` in `mealtimeline.js`).

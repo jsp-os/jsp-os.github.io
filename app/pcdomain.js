@@ -77754,7 +77754,7 @@ var APP_FAQ = [
     area: "Ern\xE4hrung",
     device: "beide",
     question: "Wie trage ich eine Mahlzeit ein?",
-    answer: "Unter Nutrition \u2192 Tagebuch im Tagesverlauf den orangen Knopf \u201EJetzt eintragen\u201C anklicken (er springt auf die aktuelle Uhrzeit; zum Planen an eine sp\xE4tere Uhrzeit ziehen), die Mahlzeit w\xE4hlen (gr\xFCner Punkt = noch frei, roter Punkt = schon Lebensmittel eingetragen oder geplant; belegte Mahlzeiten mit ihrer Uhrzeit) und Lebensmittel hinzuf\xFCgen. In der Ansicht \u201EListe\u201C geht es \xFCber \u201EHinzuf\xFCgen\u201C bei der Mahlzeit.",
+    answer: "Unter Nutrition \u2192 Tagebuch im Tagesverlauf den orangen Knopf \u201EJetzt eintragen\u201C anklicken (er springt auf die aktuelle Uhrzeit; zum Planen eine freie Stelle bei der sp\xE4teren Uhrzeit anklicken, dann steht der Knopf dort, oder ihn dorthin ziehen), die Mahlzeit w\xE4hlen (gr\xFCner Punkt = noch frei, roter Punkt = schon Lebensmittel eingetragen oder geplant; belegte Mahlzeiten mit ihrer Uhrzeit) und Lebensmittel hinzuf\xFCgen. In der Ansicht \u201EListe\u201C geht es \xFCber \u201EHinzuf\xFCgen\u201C bei der Mahlzeit.",
     keywords: [
       "mahlzeit",
       "essen",
@@ -77779,7 +77779,7 @@ var APP_FAQ = [
     area: "Ern\xE4hrung",
     device: "beide",
     question: "Wie plane ich eine Mahlzeit f\xFCr sp\xE4ter?",
-    answer: "Im Tagesverlauf den orangen Knopf an eine Uhrzeit nach \u201Ejetzt\u201C ziehen \u2013 er zeigt dann \u201EPlanen\u201C. Lebensmittel w\xE4hlen und speichern. Geplante Mahlzeiten z\xE4hlen erst, wenn du \u201EGegessen\u201C antippst, und erscheinen hellgrau in der Tagessumme.",
+    answer: "Im Tagesverlauf eine freie Stelle nach \u201Ejetzt\u201C anklicken oder den orangen Knopf dorthin ziehen \u2013 er zeigt dann \u201EPlanen\u201C. Den Knopf anklicken. Lebensmittel w\xE4hlen und speichern. Geplante Mahlzeiten z\xE4hlen erst, wenn du \u201EGegessen\u201C antippst, und erscheinen hellgrau in der Tagessumme.",
     keywords: ["planen", "vorplanen", "geplante mahlzeit", "sp\xE4ter", "meal prep"]
   },
   {

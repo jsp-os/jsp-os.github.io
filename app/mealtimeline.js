@@ -9,6 +9,7 @@
 // 1.107.0 (wie PC 1.0.181): Trainings als hellgrauer Balken, Hinweise zu Pre-/Post-Workout,
 // zweimal auf eine geplante Einheit tippen = verschieben, Dauer ändern, löschen. Spalten richten
 // sich nach rechts aus und ragen nicht mehr über den Rand.
+// 1.399.4 (wie PC 1.0.503, Wunsch 31.12.2026): Tippen auf eine freie Stelle holt den Knopf dorthin.
 
 import * as P from "./pcdb.js";
 import * as N from "./nutrition.js";
@@ -850,7 +851,7 @@ export function timelineHtml(db, date, slots, glucoseOf = () => "") {
       ${editHtml}
     </div>
     ${sheet}
-    <p class="muted small card__note">Den orangen Knopf an der Achse antippen oder an die passende Uhrzeit ziehen: davor = gegessen, danach = geplant. Mahlzeit nach rechts wischen = bearbeiten, nach links = löschen; Symbol antippen = bearbeiten oder löschen. Grauer Balken = Training; zweimal auf ein geplantes tippen = verschieben, Dauer ändern, löschen. Mit zwei Fingern zoomen.</p>
+    <p class="muted small card__note">Freie Stelle antippen holt den orangen Knopf dorthin, ziehen stellt ihn genau ein, antippen trägt ein: davor = gegessen, danach = geplant. Mahlzeit nach rechts wischen = bearbeiten, nach links = löschen; Symbol antippen = bearbeiten oder löschen. Grauer Balken = Training; zweimal auf ein geplantes tippen = verschieben, Dauer ändern, löschen. Mit zwei Fingern zoomen.</p>
   </div>`;
 }
 
@@ -864,6 +865,9 @@ export function jumpToHandle() {
 }
 
 // ------------------------------------------------------------------ Ziehen mit dem Finger (oder der Maus)
+
+/** Freie Stelle der Zeitachse: Spalte, Stundenlinie, Achse (kein Eintrag, Balken oder Fenster) */
+const FREE_SPOT = ".mtl, .mtl-lane, .mtl-hourline, .mtl-axis, .mtl-hour, .mtl-now, .mtl-links";
 
 /**
  * Einmal beim Start: Ziehen des Knopfes auf der Zeitachse (während des Ziehens wird nur der Knopf
@@ -959,6 +963,21 @@ export function initTimelineDrag() {
   };
   document.addEventListener("pointerup", end);
   document.addEventListener("pointercancel", end);
+  // Tippen auf eine freie Stelle holt den Knopf dorthin (1.399.4); Einträge, Balken und Fenster bleiben unberührt
+  document.addEventListener("click", (ev) => {
+    if (!ev.target.matches?.(FREE_SPOT) || X.S.mtlTrain) return;
+    const box = ev.target.closest(".mtl");
+    let anchors;
+    try {
+      anchors = JSON.parse(box.dataset.anchors || "[]").map(([minute, y]) => ({ minute, y }));
+    } catch {
+      return;
+    }
+    const y = ev.clientY - box.getBoundingClientRect().top;
+    const minute = snapMinute(minuteAt(anchors, y), 1, Number(box.dataset.start) || 0);
+    X.S.mtl = { ...(X.S.mtl ?? {}), pinned: minute, panel: false, waterPick: false, key: null };
+    X.rerender();
+  });
   initTrainBars();
   initCardMove();
   initSwipe();
