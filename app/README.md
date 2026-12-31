@@ -4987,3 +4987,7 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 ## 1.399.5 (31.12.2026, PC 1.0.504): David, gym80, milon, Magnum, Flex Fitness, Keiser
 
 - 429 Geräte mit Muskelfokus, Startpaket mit 6.794 Maschinen; die Bilder kommen als Nachtrag.
+
+## 1.400.0 (31.12.2026, PC 1.0.505): Übung wischen
+
+- Im Training: Übung nach rechts wischen = Maschine bearbeiten, nach links = entfernen mit Rückfrage (`machinequick.js`). Tippen auf das Bild an der Übung zeigt es groß.

@@ -106,6 +106,7 @@ import { accountsCard, applyPendingRename, renameActiveAccount, viewAccountNew }
 import { loadFile } from "./catalogload.js";
 import { barSlotsHtml, viewHelp, viewHome, viewPcOnly, viewPlans, viewSetup } from "./homeview.js";
 import { backfillInput, viewBackfill } from "./backfillform.js";
+import { initMachineQuick } from "./machinequick.js";
 import { initNewMachine } from "./newmachine.js";
 import { addExercise, applyDivisionWeights, findSet, findWe, pickerResults, startBackfill, startCardioPick, startPlanDay, startWorkout, viewDetail, viewFinish, viewMachine, viewPicker, viewWorkout } from "./workoutview.js";
 import { viewPending, viewSend, viewTransfer } from "./transferview.js";
@@ -883,6 +884,7 @@ initTrainingStats(trainingCtx);
 
 initTrainingDb(trainingCtx);
 
+initMachineQuick({ rerender: () => rerenderKeepScroll() });
 initNewMachine({ rerender: () => rerenderKeepScroll(), addExercise: (id) => addExercise(id) });
 
 initFood({

@@ -22,6 +22,7 @@ import { trainingHintsHtml } from "./trainingadvice.js";
 import * as MI from "./machineimages.js";
 import { heartOn, workoutBodyMapHtml } from "./trainingstats.js";
 import * as HX from "./hyrox.js";
+import * as MQ from "./machinequick.js";
 import * as NM from "./newmachine.js";
 import * as GY from "./gymsui.js";
 import { esc, exById, fmtDate, fmtSec, go, header, machineById, S, saveNow, saveSoon, toast } from "./appbase.js";
@@ -130,6 +131,7 @@ export function viewWorkout() {
   if (!w) return viewHome();
   const exs = exById();
   const machines = machineById();
+  const numbers = MQ.gymNumbers(w.gymId);
   const edit = !!w.editOf;
   // „Cardio erfassen“ (1.257.0, wie PC 1.0.321): zuerst Übung und Art wählen
   if (w.cardioPick)
@@ -155,7 +157,7 @@ export function viewWorkout() {
     ${ruleHints("Training")}
     ${w.competition ? competitionCard(w.competition) : ""}
     ${planDayMatchHtml(w)}
-    ${w.exercises.map((we, i) => exerciseCard(we, i, exs, machines)).join("")}
+    ${w.exercises.map((we, i) => exerciseCard(we, i, exs, machines, numbers)).join("")}
     ${watchLinkHtml(w)}
     <button class="btn block" data-go="picker">+ Übung oder Maschine hinzufügen</button>
     ${workoutBodyMapHtml(w, C.allExercises(S.catalog, S.localExercises))}
@@ -163,7 +165,7 @@ export function viewWorkout() {
     <button class="btn danger block" data-act="discard">${w.backfill ? "Verwerfen" : edit ? "Änderungen verwerfen" : "Training verwerfen"}</button>
     <button class="btn block" data-act="train-as-plan" data-arg="active">Als Plan anlegen</button>
   </main>
-  <div class="bottom"><div class="inner"><button class="btn primary" data-go="finish">${w.backfill || edit ? "Fertig" : "Training beenden"}</button></div></div>`;
+  <div class="bottom"><div class="inner"><button class="btn primary" data-go="finish">${w.backfill || edit ? "Fertig" : "Training beenden"}</button></div></div>${MQ.machineQuickSheet()}`;
 }
 
 // Freies Training (1.120.0, wie PC 1.0.196 / Verbesserung 15): passenden Trainingstag vorschlagen
@@ -407,7 +409,7 @@ function GERAET_HTML(we, st) {
       </div>`;
 }
 
-export function exerciseCard(we, i, exs, machines) {
+export function exerciseCard(we, i, exs, machines, numbers = new Map()) {
   const ex = exs.get(we.exerciseId);
   const { name, m } = exLabel(ex, machines);
   const cardio = ex?.category === "cardio";
@@ -421,10 +423,11 @@ export function exerciseCard(we, i, exs, machines) {
   const done = we.sets.filter((x) => x.isDone).length;
   // Gerätenummer als Kachel; Ausrüstung ohne Nummer (z. B. „Langhantel, Flachbank“) als Text unter
   // dem Namen – sonst verdrängt die breite Kachel Namen und Satzzähler (1.116.0)
-  const machineNr = m?.own_number || m?.gym_number || null;
+  // Nummer im Gym der Einheit zuerst (1.400.0)
+  const machineNr = numbers.get(m?.id) || m?.own_number || m?.gym_number || null;
   const equipment = !machineNr ? ex?.equipment || null : null;
-  const head = `<button class="ex-head ex-toggle" data-act="toggle-ex" data-we="${we.id}" aria-expanded="${open}">
-      ${machineNr ? `<span class="num">${esc(machineNr)}</span>` : equipment ? "" : `<span class="num none">–</span>`}${MI.thumb(m?.id)}
+  const head = `<button class="ex-head ex-toggle" data-act="toggle-ex" data-we="${we.id}" aria-expanded="${open}"${MQ.machineIdOf(we, ex) ? ` data-swipe-edit="mq-open|${esc(we.id)}"` : ""} data-swipe-del="exrm-ask|${esc(we.id)}">
+      ${machineNr ? `<span class="num">${esc(machineNr)}</span>` : equipment ? "" : `<span class="num none">–</span>`}${m ? MI.thumbButton(m.id, m.display_name, { inner: true }) : ""}
       <span class="main"><b>${esc(name)}</b><span class="muted small">${esc([equipment, m?.manufacturer, ex?.muscle_group].filter(Boolean).join(" · "))}</span></span>
       <span class="ex-progress${we.sets.length && done === we.sets.length ? " all" : ""}">${done}/${we.sets.length}</span>
       <span class="chev" aria-hidden="true">${open ? "▾" : "▸"}</span>

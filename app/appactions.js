@@ -59,6 +59,7 @@ import * as PD from "./pending.js";
 import * as N from "./nutrition.js";
 import * as HX from "./hyrox.js";
 import * as GY from "./gymsui.js";
+import { machineQuickActions } from "./machinequick.js";
 import { newMachineActions } from "./newmachine.js";
 import { extrasActions } from "./extras.js";
 import { exById, go, refreshCatalog, render, S, sameWorkoutAs, saveNow, saveSoon, toast } from "./appbase.js";
@@ -114,6 +115,7 @@ export const actions = {
   ...timelineActions,
   ...vendorActions,
   ...MI.machineImageActions,
+  ...machineQuickActions,
   ...newMachineActions,
   ...catalogActions,
   ...goalActions,

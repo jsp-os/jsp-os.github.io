@@ -62,7 +62,7 @@ function similarHtml() {
   if (!list.length) return "";
   return `<h4>Ist es eine davon?</h4><ul class="nm-similar">${list
     .map(
-      (m) => `<li>${MI.thumb(m.id)}<span class="nm-similar__text"><b>${esc(m.displayName)}</b><span class="muted small">${esc([m.manufacturer, m.category].filter(Boolean).join(" · "))}</span></span>
+      (m) => `<li>${MI.thumbButton(m.id, m.displayName)}<span class="nm-similar__text"><b>${esc(m.displayName)}</b><span class="muted small">${esc([m.manufacturer, m.category].filter(Boolean).join(" · "))}</span></span>
       <span class="nm-similar__acts"><button type="button" class="btn sm" data-act="nm-use" data-arg="${esc(m.id)}">Diese nehmen</button><button type="button" class="linkbtn" data-act="nm-template" data-arg="${esc(m.id)}">Als Vorlage</button></span></li>`,
     )
     .join("")}</ul>`;

@@ -229,16 +229,15 @@ export async function loadIds(onReady) {
 }
 
 /**
- * Eigenes Foto (Spalte `own_photo`, 1.399.0): bei eigenen Maschinen immer, bei Maschinen der Datenbank nur ohne Bild im
- * Paket – dort steht das eigene Foto vom PC schon an erster Stelle.
+ * Eigenes Foto (Spalte `own_photo`, 1.399.0): geht seit 1.400.0 immer vor dem Bild im Paket, damit ein im Training
+ * hinzugefügtes Foto auch bei Maschinen der Datenbank gleich zu sehen ist.
  */
 let own = { catalog: null, map: new Map() };
 function ownPhoto(id) {
   const catalog = X?.S?.catalog;
   if (!catalog) return null;
   if (own.catalog !== catalog) own = { catalog, map: new Map((catalog.machines ?? []).filter((m) => String(m.own_photo ?? "").startsWith("data:image/")).map((m) => [m.id, m])) };
-  const m = own.map.get(id);
-  return m && (m.origin === "app" || !counts?.has(id)) ? m.own_photo : null;
+  return own.map.get(id)?.own_photo ?? null;
 }
 
 export const has = (id) => Boolean(id && (counts?.has(id) || ownPhoto(id)));
@@ -271,7 +270,11 @@ export async function imageUrl(id, i = 0) {
 async function machineUrls(id) {
   const photo = ownPhoto(id);
   // Im Bilderpaket steht das eigene Foto an erster Stelle – hier gilt das aktuelle, dahinter die übrigen Bilder
-  if (photo) return [photo, ...(counts?.has(id) ? (await packageUrls(id)).slice(1) : [])];
+  if (photo) {
+    // Erstes Paketbild nur weglassen, wenn es dieses Foto ist (vom PC); ein am Handy hinzugefügtes steht nicht im Paket
+    const fresh = X?.S?.train?.rows?.machine?.[id]?.row?.own_photo === photo;
+    return [photo, ...(counts?.has(id) ? (await packageUrls(id)).slice(fresh ? 0 : 1) : [])];
+  }
   return packageUrls(id);
 }
 
@@ -330,6 +333,27 @@ export function hydrate(root) {
   }
 }
 
+/** Lupe (1.400.0): zeigt das Bild in voller Auflösung zum Verschieben, nochmal tippen zeigt wieder das ganze Bild. */
+function addZoom(box) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "lightbox__zoom";
+  const label = () => {
+    const full = box.classList.contains("is-full");
+    b.textContent = full ? "Ganzes Bild" : "Volle Auflösung";
+  };
+  b.addEventListener("click", (e) => {
+    e.stopPropagation();
+    box.classList.toggle("is-full");
+    label();
+    const fig = box.querySelector(".lightbox__figure");
+    fig.scrollLeft = (fig.scrollWidth - fig.clientWidth) / 2;
+    fig.scrollTop = (fig.scrollHeight - fig.clientHeight) / 2;
+  });
+  label();
+  box.appendChild(b);
+}
+
 /** Bild in Bildschirmgröße; Antippen schließt (auch für eigene Fotos und Sportbilder). */
 export function openLightbox(src, caption) {
   const box = document.createElement("div");
@@ -339,12 +363,16 @@ export function openLightbox(src, caption) {
   box.setAttribute("aria-label", caption || "Bild");
   box.innerHTML = `<button class="lightbox__close" aria-label="Bild schließen">✕</button><figure class="lightbox__figure"><img class="lightbox__img" alt="${escAttr(caption)}"><figcaption class="lightbox__caption">${escAttr(caption)}</figcaption></figure>`;
   box.querySelector("img").src = src;
+  addZoom(box);
   const close = () => {
     box.remove();
     document.removeEventListener("keydown", onKey);
   };
   const onKey = (e) => e.key === "Escape" && close();
-  box.addEventListener("click", close);
+  box.addEventListener("click", (e) => {
+    // vergrößert verschiebt man das Bild; schließen dann nur mit ✕
+    if (!box.classList.contains("is-full") || e.target.closest(".lightbox__close")) close();
+  });
   document.addEventListener("keydown", onKey);
   document.body.appendChild(box);
   box.querySelector(".lightbox__close").focus();
@@ -365,6 +393,7 @@ export function openGallery(srcs, caption, start = 0) {
     <button class="lightbox__nav lightbox__nav--prev" aria-label="Voriges Bild">‹</button>
     <figure class="lightbox__figure"><img class="lightbox__img" alt="${escAttr(caption)}"><figcaption class="lightbox__caption"><span class="lightbox__counter"></span> ${escAttr(caption)}</figcaption></figure>
     <button class="lightbox__nav lightbox__nav--next" aria-label="Nächstes Bild">›</button>`;
+  addZoom(box);
   const img = box.querySelector("img");
   const counter = box.querySelector(".lightbox__counter");
   const show = () => {
@@ -387,7 +416,7 @@ export function openGallery(srcs, caption, start = 0) {
   box.querySelector(".lightbox__nav--prev").addEventListener("click", (e) => (e.stopPropagation(), step(-1)));
   box.querySelector(".lightbox__nav--next").addEventListener("click", (e) => (e.stopPropagation(), step(1)));
   let x0 = null;
-  box.addEventListener("touchstart", (e) => (x0 = e.touches.length === 1 ? e.touches[0].clientX : null), { passive: true });
+  box.addEventListener("touchstart", (e) => (x0 = e.touches.length === 1 && !box.classList.contains("is-full") ? e.touches[0].clientX : null), { passive: true });
   box.addEventListener("touchend", (e) => {
     const dx = x0 === null ? 0 : (e.changedTouches[0]?.clientX ?? x0) - x0;
     x0 = null;
@@ -398,6 +427,7 @@ export function openGallery(srcs, caption, start = 0) {
   });
   box.addEventListener("click", (e) => {
     if (box.dataset.swiped) return void delete box.dataset.swiped;
+    if (box.classList.contains("is-full") && !e.target.closest(".lightbox__close")) return;
     if (e.target === img) return step(1);
     close();
   });

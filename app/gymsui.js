@@ -917,11 +917,13 @@ function hitsHtml(hits) {
     .map(({ m, here, number, trained, id }) => {
       const sub = [m.manufacturer, m.series].filter(Boolean).join(" · ");
       const on = picked.has(id);
+      const leave = here && S.gymLeave === id;
       const tags = `${trained > 0 ? `<span class="gym-pick__tag gym-pick__tag--trained">✓ ${trained}× trainiert</span>` : `<span class="gym-pick__tag">noch nicht trainiert</span>`}${here ? `<span class="gym-pick__tag gym-pick__tag--in">steht schon im Gym${number ? ` (Nr. ${esc(number)})` : ""}</span>` : ""}`;
-      return `<div class="gym-pick__row${here ? " is-here" : ""}${on ? " is-checked" : ""}"><span class="gym-pick__img">${thumbButton(m.id, m.display_name)}</span>
-        <button class="gym-pick__main" data-act="${here ? "gym-has" : "gym-pick"}" data-arg="${esc(id)}" aria-pressed="${on}">
-          <span class="gym-pick__box" aria-hidden="true">${here || on ? "✓" : ""}</span>
+      return `<div class="gym-pick__row${here && !leave ? " is-here" : ""}${on ? " is-checked" : ""}"><span class="gym-pick__img">${thumbButton(m.id, m.display_name)}</span>
+        <button class="gym-pick__main" data-act="${here ? "gym-has" : "gym-pick"}" data-arg="${esc(id)}" aria-pressed="${on || (here && !leave)}">
+          <span class="gym-pick__box" aria-hidden="true">${(here && !leave) || on ? "✓" : ""}</span>
           <span class="main"><b>${esc(m.display_name)}</b><span class="muted small">${esc(sub)}</span><span class="gym-pick__tags">${tags}</span></span></button>
+        ${leave ? `<div class="gym-pick__leave"><p class="small">Aus dem Gym nehmen?${number ? ` Die Nummer ${esc(number)} geht verloren.` : ""}</p><button class="btn sm danger" data-act="gym-leave-yes" data-arg="${esc(id)}">Herausnehmen</button> <button class="btn sm" data-act="gym-has" data-arg="${esc(id)}">Abbrechen</button></div>` : ""}
         ${here ? "" : `<button class="btn sm gym-pick__add-one" data-act="gym-add" data-arg="${esc(id)}" aria-label="${esc(m.display_name)} zum Gym hinzufügen">+ Zum Gym</button>`}</div>`;
     })
     .join("");
@@ -1171,14 +1173,22 @@ export const gymsActions = {
     X.toast(`${ids.length} ${ids.length === 1 ? "Maschine" : "Maschinen"} aufgenommen.`);
     X.rerender();
   },
-  // Treffer, der schon im Gym steht (1.140.0): nur Hinweis, nichts doppelt anlegen
+  // Treffer, der schon im Gym steht: Haken weg = Rückfrage zum Herausnehmen (1.400.0), nochmal tippen = doch nicht
   "gym-has": (el) => {
     const S = X.S;
+    S.gymLeave = S.gymLeave === el.dataset.arg ? null : el.dataset.arg;
+    const box = document.getElementById("gym-hits");
+    if (box) box.innerHTML = hitsHtml(machineHits(S, S.gymQuery));
+    else X.rerender();
+  },
+  "gym-leave-yes": async (el) => {
+    const S = X.S;
     const m = S.catalog.machines.find((x) => x.id === el.dataset.arg);
-    const e = G.gymEntries(S.catalog, S.gyms, S.gymSel).find((x) => x.machine_id === el.dataset.arg);
-    const g = G.gymList(S.catalog, S.gyms).find((x) => x.id === S.gymSel);
-    const nr = String(e?.number ?? "").trim();
-    X.toast(`„${m?.display_name ?? "Maschine"}“ steht schon ${g?.name ? `in ${g.name}` : "im Gym"}${nr ? ` (Nr. ${nr})` : ""}.`);
+    G.removeMachine(S.catalog, S.gyms, S.gymSel, el.dataset.arg);
+    S.gymLeave = null;
+    await persist();
+    X.toast(`„${m?.display_name ?? "Maschine"}“ aus dem Gym genommen.`);
+    refreshPick(S);
   },
   "gym-pdf": (el) => {
     if (pdfState().busy) return;

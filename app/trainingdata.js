@@ -1032,6 +1032,24 @@ export function saveMachine(raw, local, input, { uuid, now = new Date() }) {
   return row;
 }
 
+/**
+ * Einzelne Angaben einer Maschine ändern (1.400.0, Wischen im Training): Bild, eigene Nummer, Notiz – auch bei Maschinen
+ * der Datenbank. Nicht genannte Felder bleiben. Liefert die Zeile oder null, wenn sich nichts geändert hat.
+ */
+export function patchMachine(raw, local, id, patch, { now = new Date() } = {}) {
+  const old = rowsOf(raw, local, "machine").find((m) => m.id === id);
+  if (!old) throw new Error("Die Maschine gibt es nicht mehr.");
+  const next = {
+    ...(patch.photo === undefined ? {} : { own_photo: sharedPhoto(patch.photo) }),
+    ...(patch.ownNumber === undefined ? {} : { own_number: optText("ownNumber", patch.ownNumber, 40) }),
+    ...(patch.notes === undefined ? {} : { notes: optText("notes", patch.notes, 2000) }),
+  };
+  if (Object.entries(next).every(([k, v]) => (old[k] ?? null) === (v ?? null))) return null;
+  const row = { ...old, ...next, updated_at: iso(now) };
+  put(local, "machine", row);
+  return row;
+}
+
 /** Löschen: nur eigene Maschinen ohne Übungen (sonst archivieren). */
 export function deleteMachine(raw, local, id, { now = new Date() } = {}) {
   const m = rowsOf(raw, local, "machine").find((x) => x.id === id);
