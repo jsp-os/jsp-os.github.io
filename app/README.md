@@ -5006,3 +5006,7 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - `pcdb.makeDb`: Einheiten vom Handy zählen genau mit ihren eigenen Übungen und Sätzen.
 - Ansicht der Einheit: „Am Handy entfernt, am PC noch vorhanden“ mit „Zurückholen“ (`restore-exercise`).
 - Löschvermerke vom PC für Übungen, Sätze und Gym-Maschinen bleiben im Handy-Katalog (ab der nächsten geladenen Datei).
+
+## 1.401.0 (31.12.2026, PC 1.0.507): Magazin „Muskeln – Motor des Lebens“
+
+- iCoach.Me → Magazin, Longevity, 7 Seiten. Titelbild `icoach/magazin/muskeln-motor-des-lebens.jpg`, PDF unter `media/icoach/magazin/`.

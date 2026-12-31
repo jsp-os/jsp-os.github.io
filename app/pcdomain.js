@@ -44021,6 +44021,23 @@ var MAGAZINE_CATEGORY_ORDER = [
   "mind"
 ];
 var MAGAZINES = [
+  // Muskeln – Motor des Lebens (1.0.507): heller Stil, Ich-Perspektive des Herausgebers, 4 Studien
+  {
+    id: "muskeln-motor-des-lebens",
+    title: "Muskeln \u2013 Motor des Lebens",
+    series: "iCoach.Me Magazin \xB7 Longevity",
+    category: "longevity",
+    pages: 7,
+    issued: "Dezember 2026",
+    summary: "Muskeln reden mit dem Gehirn, erinnern sich an altes Training und entscheiden mit, wie selbstst\xE4ndig wir im Alter bleiben. Warum ich Muskeln f\xFCr das wichtigste Organ halte, das wir selbst in der Hand haben.",
+    learn: [
+      "Myokine: wie Muskeln mit Gehirn und Stoffwechsel kommunizieren",
+      "Schnelle und langsame Muskelfasern und wie Muskeln wachsen",
+      "Das Muskelged\xE4chtnis: warum der Wiedereinstieg schneller geht",
+      "Sarkopenie und ein Wochenplan nach f\xFCnf S\xE4ulen"
+    ],
+    bytes: 233161
+  },
   // Muskelproteinsynthese im Schlaf (1.0.472): dunkler Stil, Erzähler Jumyō, 21 Quellen
   {
     id: "muskelproteinsynthese-im-schlaf",
