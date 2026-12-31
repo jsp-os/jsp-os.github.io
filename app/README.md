@@ -4983,3 +4983,7 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 ## 1.399.4 (31.12.2026, PC 1.0.503): Knopf im Tagesverlauf per Tippen holen
 
 - Tagebuch → Tagesverlauf: Tippen auf eine freie Stelle setzt den orangen Knopf an diese Uhrzeit; ziehen stellt ihn genau ein, antippen trägt ein (`FREE_SPOT` in `mealtimeline.js`).
+
+## 1.399.5 (31.12.2026, PC 1.0.504): David, gym80, milon, Magnum, Flex Fitness, Keiser
+
+- 429 Geräte mit Muskelfokus, Startpaket mit 6.794 Maschinen; die Bilder kommen als Nachtrag.

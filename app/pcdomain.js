@@ -3700,6 +3700,8 @@ function cardioMethodLabel(method) {
 }
 var CARDIO_KCAL_INFO = "Kalorien je Block mit der genauesten Methode, f\xFCr die Werte da sind: 1. Leistung in Watt (Rudern/SkiErg auch aus Strecke und Dauer), 2. bei Laufen/Gehen Tempo und Steigung, 3. \xD8 Puls (mit Geschlecht und Alter aus dem Profil), 4. MET-Minuten laut Ger\xE4t, 5. Geschwindigkeit (Rad, Schwimmen), 6. Art und Anstrengung (RPE). Gez\xE4hlt wird nur der Mehrverbrauch \xFCber Ruhe \u2013 der Grundbedarf steckt schon im Tagesbedarf.";
 var MACHINE_KIND_WORDS = [
+  // 31.12.2026: „Treppensteiger Vario“ (milon) ist kein Crosstrainer („vario“ steht weiter unten)
+  ["stairs", ["treppensteiger"]],
   ["row", ["ruder", "rowing", "rower", "skillrow", " row"]],
   ["ski", ["skierg", "ski-erg", "ski erg", "langlauf"]],
   [
@@ -12626,6 +12628,898 @@ var SPORTSART_NO_PATTERN = [
   // A992 Flat Bench
 ];
 
+// src/domain/machinePatternsSechs.ts
+var SECHS_PATTERNS = {
+  abduction: [
+    "david-f310",
+    // Abduction (F310)
+    "gym80-07028",
+    // Abduktionsmaschine (07028)
+    "milon-miltronic-abduktor",
+    // Abduktor
+    "milon-milcanic-abduktormaschine",
+    // Abduktormaschine
+    "magnum-2005",
+    // Abductor (2005)
+    "keiser-a300-hip-abductor"
+    // A300 Hip Abductor
+  ],
+  adduction: [
+    "david-f320",
+    // Adduction (F320)
+    "gym80-07029",
+    // Adduktionsmaschine (07029)
+    "milon-miltronic-adduktor",
+    // Adduktor
+    "milon-milcanic-adduktormaschine",
+    // Adduktormaschine
+    "magnum-2004",
+    // Adductor (2004)
+    "keiser-a300-hip-adductor"
+    // A300 Hip Adductor
+  ],
+  back_extension: [
+    "david-f110",
+    // Back Extension (F110)
+    "david-p1110",
+    // Back Extension (P1110)
+    "david-c20",
+    // Rückenstrecker (C20)
+    "david-basic-b20",
+    // Hyperextension 45° (B20)
+    "gym80-07007",
+    // Rückenstreckmaschine (07007)
+    "gym80-08006",
+    // Innovation Streckschlingen-Maschine (08006)
+    "gym80-00302",
+    // Rückengerät Spezial (00302)
+    "gym80-00301",
+    // Rückengerät 45° (00301)
+    "milon-miltronic-rueckenstrecker-pro",
+    // Rückenstrecker Pro
+    "milon-milcanic-rueckenstreckmaschine",
+    // Rückenstreckmaschine
+    "milon-milcanic-rueckenstreckgeraet-50-grad",
+    // Rückenstreckgerät 50 Grad
+    "magnum-5008",
+    // Lower Back (5008)
+    "magnum-1008",
+    // Lower Back (1008)
+    "magnum-6008",
+    // Lower Back (6008)
+    "magnum-fs908",
+    // Lower Back (FS908)
+    "magnum-a93",
+    // 45 Degree Back Extension (A93)
+    "magnum-d93",
+    // 45 Degree Back Extension (D93)
+    "flexfitness-l-3002",
+    // Leverage Low Back (L-3002)
+    "keiser-a300-lower-back"
+    // A300 Lower Back
+  ],
+  belt_squat: [
+    "keiser-a300-belt-squat"
+    // A300 Belt Squat
+  ],
+  biceps_curl: [
+    "david-f700",
+    // Biceps Curl (F700)
+    "david-c70",
+    // Bizeps (C70)
+    "david-basic-b70",
+    // Scottbank mit Sitz (B70)
+    "gym80-07010",
+    // Bizepsmaschine (07010)
+    "gym80-08004",
+    // Innovation Curler (Multi-Motion) (08004)
+    "gym80-00400",
+    // Scott Curler stehend (00400)
+    "gym80-00401",
+    // Scott Curler sitzend (00401)
+    "milon-miltronic-bizeps",
+    // Bizeps
+    "milon-milcanic-armbeugemaschine",
+    // Armbeugemaschine
+    "milon-milcanic-armbeugegeraet",
+    // Armbeugegerät
+    "magnum-5011",
+    // Bicep Arm Curl (5011)
+    "magnum-6011",
+    // Bicep Curl (6011)
+    "magnum-fs911",
+    // Bicep (FS911)
+    "magnum-plate-loaded-431",
+    // Bicep Curl (431)
+    "magnum-a62",
+    // Preacher Curl (A62)
+    "magnum-d62",
+    // Preacher Curl (D62)
+    "flexfitness-fa-501",
+    // Biceps Machine (FA-501)
+    "flexfitness-fa-503",
+    // Seated Preacher Curl Bench (FA-503)
+    "flexfitness-fa-504",
+    // Standing Preacher Curl Bench (FA-504)
+    "keiser-a300-arm-curl"
+    // A300 Arm Curl
+  ],
+  calf_seated: [
+    "david-basic-b17",
+    // Wadenmaschine sitzend (B17)
+    "david-basic-b18",
+    // Wadenpresse sitzend (B18)
+    "gym80-00606",
+    // Wadengerät (00606)
+    "magnum-plate-loaded-m53",
+    // Seated Calf (M53)
+    "keiser-a300-seated-calf"
+    // A300 Seated Calf
+  ],
+  calf_standing: [
+    "gym80-07018",
+    // Wadenmaschine stehend (07018)
+    "gym80-07027",
+    // Wadenmaschine 50° (07027)
+    "magnum-2286",
+    // Standing Calf Raise (2286)
+    "flexfitness-impact-45-grad-calf-raise"
+    // Impact 45° Calf Raise
+  ],
+  crunch: [
+    "david-f130",
+    // Abdominal Flexion (F130)
+    "david-p1130",
+    // Abdominal Flexion (P1130)
+    "david-p1131",
+    // Abdominal Contraction (P1131)
+    "david-c92",
+    // Bauchmaschine mit 2 Funktionen (C92)
+    "david-basic-b91",
+    // Bauchbank (Variante 91B) (B91)
+    "david-basic-b90",
+    // Abdominal Crunch (B90)
+    "gym80-07008",
+    // Bauchmuskelmaschine (07008)
+    "gym80-07009",
+    // Bauchmuskelmaschine spezial (07009)
+    "gym80-08005",
+    // Innovation Beugeschlingen-Maschine (08005)
+    "gym80-00705",
+    // Bauchmuskelbank mit Gegengewicht (00705)
+    "gym80-00703",
+    // Bauchmuskelbank 90° (00703)
+    "gym80-00702",
+    // Negativbank / kleiner Bauchmuskelsitz (00702)
+    "milon-miltronic-bauchbeuger-pro",
+    // Bauchbeuger Pro
+    "milon-milcanic-bauchbeugemaschine-sitzend",
+    // Bauchbeugemaschine sitzend
+    "milon-milcanic-bauchbeugesitz",
+    // Bauchbeugesitz
+    "milon-milcanic-bauchbank",
+    // Bauchbank
+    "magnum-5007",
+    // Abdominal (5007)
+    "magnum-5207",
+    // Abdominal Crunch (5207)
+    "magnum-1207",
+    // Abdominal Crunch (1207)
+    "magnum-6007",
+    // Abdominal (6007)
+    "magnum-fs907",
+    // Abdominal (FS907)
+    "magnum-a61",
+    // Adjustable Decline / Sit-Up Board (A61)
+    "magnum-a77",
+    // Adjustable Crunch Board (A77)
+    "magnum-a300",
+    // Ab Crunch (A300)
+    "magnum-d61",
+    // Adjustable Decline / Sit-Up Board (D61)
+    "magnum-d77",
+    // Adjustable Crunch Board (D77)
+    "flexfitness-f-611",
+    // Abflexor (F-611)
+    "flexfitness-f-608",
+    // Ab Cruncher (F-608)
+    "flexfitness-f-610",
+    // Short Ab Decline (F-610)
+    "flexfitness-f-613-bis-f-616",
+    // Sit-Up Board mit Leiter (F-613 bis F-616)
+    "keiser-a300-abdominal"
+    // A300 Abdominal
+  ],
+  deadlift: [
+    "keiser-a300-deadlift"
+    // A300 Deadlift
+  ],
+  dip: [
+    "david-f520",
+    // Seated Dip (F520)
+    "gym80-00403",
+    // Barren (00403)
+    "magnum-5013",
+    // Tricep Pushdown (5013)
+    "magnum-1013",
+    // Tricep Pushdown (1013)
+    "flexfitness-l-5001",
+    // Leverage Triceps Dip (L-5001)
+    "keiser-a300-triceps"
+    // A300 Triceps
+  ],
+  fly: [
+    "david-f500",
+    // Pec Deck (F500)
+    "gym80-07021",
+    // Butterfly (07021)
+    "milon-miltronic-butterfly",
+    // Butterfly
+    "magnum-5218",
+    // Pec Deck (5218)
+    "magnum-1218",
+    // Pec Deck (Overhead) (1218)
+    "flexfitness-fc-202",
+    // Pec Fly (FC-202)
+    "flexfitness-impact-30-grad-pec-contractor"
+    // Impact 30° Pec Contractor
+  ],
+  forearm: [
+    "david-f750"
+    // Forearm (F750)
+  ],
+  glute_kick: [
+    "david-f260",
+    // Hip Extension (F260)
+    "gym80-07004",
+    // Glutaeus kniend/liegend (07004)
+    "gym80-07005",
+    // Glutaeusmaschine radial (07005)
+    "gym80-07006",
+    // Kickmaschine (07006)
+    "gym80-08002",
+    // Innovation Glutaeus (08002)
+    "magnum-5039"
+    // Glute / Ham (5039)
+  ],
+  hack_squat: [
+    "david-basic-b15",
+    // Hack Squat (B15)
+    "gym80-06308",
+    // Kniebeugenmaschine (06308)
+    "keiser-a300-squat",
+    // A300 Squat
+    "keiser-a300-squat-pro",
+    // A300 Squat Pro
+    "keiser-a300-tall-squat"
+    // A300 Tall Squat
+  ],
+  hip_flexion: [
+    "david-basic-b95",
+    // Beinhebegerät (B95)
+    "gym80-00704"
+    // Beinhebegerät (00704)
+  ],
+  lateral_raise: [
+    "david-f600",
+    // Rotary Deltoid (F600)
+    "david-f620",
+    // Lateral Raise (F620)
+    "david-c45",
+    // Seitheben (C45)
+    "gym80-07015",
+    // Seithebemaschine (07015)
+    "milon-milcanic-seithebemaschine",
+    // Seithebemaschine
+    "magnum-5015"
+    // Deltoid Raise (5015)
+  ],
+  leg_curl_lying: [
+    "gym80-07002",
+    // Beinbeuger liegend (07002)
+    "gym80-07013",
+    // Beinbeuger stehend (07013)
+    "milon-milcanic-beinbeugemaschine-liegend",
+    // Beinbeugemaschine liegend
+    "magnum-5002",
+    // Prone Leg Curl (5002)
+    "magnum-2025",
+    // Standing Leg Curl (2025)
+    "magnum-6002",
+    // Prone Leg Curl (6002)
+    "magnum-fs902",
+    // Leg Curl (FS902)
+    "magnum-a96",
+    // Glute / Ham / Reverse Hyper (A96)
+    "magnum-d96",
+    // Glute / Ham / Reverse Hyper (D96)
+    "flexfitness-fl-102",
+    // Leg Curl liegend (FL-102)
+    "flexfitness-l-1002",
+    // Leverage Leg Curl (L-1002)
+    "flexfitness-l-1003",
+    // Leverage ISO Leg Curl (L-1003)
+    "keiser-a300-leg-curl",
+    // A300 Leg Curl
+    "keiser-a400-leg-curl-pro"
+    // A400 Leg Curl Pro
+  ],
+  leg_curl_seated: [
+    "david-f300",
+    // Leg Curl (F300)
+    "david-c15",
+    // Beinbeuger (C15)
+    "gym80-07003",
+    // Beinbeuger sitzend (07003)
+    "milon-miltronic-beinbeuger",
+    // Beinbeuger
+    "milon-milcanic-beinbeugemaschine-sitzend",
+    // Beinbeugemaschine sitzend
+    "magnum-5027",
+    // Seated Leg Curl (5027)
+    "magnum-6027",
+    // Seated Leg Curl (6027)
+    "keiser-a300-seated-leg-curl"
+    // A300 Seated Leg Curl
+  ],
+  leg_extension: [
+    "david-f200",
+    // Leg Extension (F200)
+    "david-c12",
+    // Beinstrecker (C12)
+    "gym80-07001",
+    // Beinstrecker (07001)
+    "milon-miltronic-beinstrecker",
+    // Beinstrecker
+    "milon-milcanic-beinstreckmaschine",
+    // Beinstreckmaschine
+    "magnum-5001",
+    // Leg Extension (5001)
+    "magnum-6001",
+    // Leg Extension (6001)
+    "magnum-fs901",
+    // Leg Extension (FS901)
+    "magnum-plate-loaded-401",
+    // Leg Extension (401)
+    "flexfitness-fl-100",
+    // Leg Extension (FL-100)
+    "flexfitness-fl-101",
+    // Leg Extension, Rückenlehne geneigt (FL-101)
+    "flexfitness-l-1001",
+    // Leverage Leg Extension (L-1001)
+    "keiser-a300-leg-extension",
+    // A300 Leg Extension
+    "keiser-a300-leg-extension-pro",
+    // A300 Leg Extension Pro
+    "keiser-air250-leg-extension"
+    // Air250 Leg Extension
+  ],
+  leg_press: [
+    "david-f210",
+    // Leg Press (F210)
+    "david-m16",
+    // Multifunction Leg Press (M16)
+    "david-c14",
+    // Beinpresse (C14)
+    "david-basic-b14",
+    // Beinpresse (B14)
+    "gym80-07030",
+    // Beinpresse sitzend (07030)
+    "gym80-07031",
+    // Beinpresse liegend (07031)
+    "gym80-00518",
+    // Beinpresse 45° (00518)
+    "milon-miltronic-beinpresse",
+    // Beinpresse
+    "milon-miltronic-beinpresse-vario",
+    // Beinpresse vario
+    "milon-milcanic-beinpressmaschine-sitzend",
+    // Beinpressmaschine sitzend
+    "magnum-5000",
+    // Leg Press (5000)
+    "magnum-5203",
+    // Seated Leg Press (5203)
+    "magnum-5006",
+    // Angled Leg Press (5006)
+    "magnum-2006",
+    // Angled Calf / Leg Press (2006)
+    "magnum-2003",
+    // Lying Leg Press (2003)
+    "magnum-1006",
+    // Angled Leg Press / Calf Raise (1006)
+    "magnum-1203",
+    // Seated Leg Press (1203)
+    "magnum-6003",
+    // Seated Leg Press / Calf (6003)
+    "magnum-fs903",
+    // Leg Press (FS903)
+    "magnum-2003m",
+    // Medical Leg Press (2003M)
+    "flexfitness-fl-116",
+    // Seated Leg Press (FL-116)
+    "flexfitness-fl-107",
+    // Thighsolator (Beinpresse liegend) (FL-107)
+    "keiser-a300-leg-press",
+    // A300 Leg Press
+    "keiser-a300-leg-press-heavy",
+    // A300 Leg Press Heavy
+    "keiser-air250-leg-press"
+    // Air250 Leg Press
+  ],
+  neck: [
+    "david-f140",
+    // Cervical Extension (F140)
+    "magnum-plate-loaded-404"
+    // Four-Way Neck (404)
+  ],
+  press_decline: [
+    "magnum-a80",
+    // Decline Press mit Scheibenablage (A80)
+    "magnum-a680",
+    // Breaker Decline Press (A680)
+    "magnum-d80",
+    // Decline Press (D80)
+    "flexfitness-fc-208"
+    // Decline Bench Press (FC-208)
+  ],
+  press_flat: [
+    "david-f510",
+    // Chest Press (F510)
+    "david-basic-b30",
+    // Drückbank (B30)
+    "gym80-07014",
+    // Brustmaschine (07014)
+    "gym80-07016",
+    // Bankdrückmaschine (07016)
+    "gym80-06010",
+    // Bankdrückmaschine Dual (06010)
+    "gym80-06115",
+    // Bankdrückmaschine Dual (06115)
+    "gym80-00124",
+    // Drückbank (00124)
+    "milon-miltronic-bankdruecken",
+    // Bankdrücken
+    "milon-milcanic-bankdrueckmaschine",
+    // Bankdrückmaschine
+    "milon-milcanic-bankdrueckgeraet",
+    // Bankdrückgerät
+    "magnum-5222",
+    // Biangular Vertical Chest Press (5222)
+    "magnum-6022",
+    // Chest Press (6022)
+    "magnum-fs922",
+    // Chest Press (FS922)
+    "magnum-a78",
+    // Bench Press mit Scheibenablage (A78)
+    "magnum-a678",
+    // Breaker Bench Press (A678)
+    "magnum-d78",
+    // Bench Press (D78)
+    "flexfitness-fc-206",
+    // Bench Press (FC-206)
+    "keiser-a300-chest-press",
+    // A300 Chest Press
+    "keiser-a300-biaxial-chest-press",
+    // A300 Biaxial Chest Press
+    "keiser-a300-chest-press-pro"
+    // A300 Chest Press Pro
+  ],
+  press_incline: [
+    "david-basic-b31",
+    // Schrägbank mit Ablage (B31)
+    "gym80-07023",
+    // Schrägbankmaschine (07023)
+    "gym80-06020",
+    // Schrägbankmaschine Dual (06020)
+    "gym80-06125",
+    // Schrägbankmaschine Dual (06125)
+    "gym80-00126",
+    // Schrägbank (00126)
+    "milon-milcanic-schraegbank-mit-hantelablage",
+    // Schrägbank mit Hantelablage
+    "magnum-5217",
+    // Biangular Incline Press (5217)
+    "magnum-fs917",
+    // Incline Press (FS917)
+    "magnum-a79",
+    // Incline Press mit Scheibenablage (A79)
+    "magnum-a679",
+    // Breaker Incline Press (A679)
+    "magnum-d79",
+    // Incline Press (D79)
+    "flexfitness-fc-210",
+    // Incline Press (FC-210)
+    "flexfitness-fc-207"
+    // Incline Bench Press (FC-207)
+  ],
+  pulldown: [
+    "david-f420",
+    // Lat Pulldown (F420)
+    "david-m21",
+    // Lat Pulldown (M21)
+    "david-c22",
+    // Latzug nach vorn (C22)
+    "david-c24",
+    // Latzug zur Seite (C24)
+    "david-basic-b21",
+    // Latzug (B21)
+    "gym80-07020",
+    // Rückenzugmaschine (07020)
+    "gym80-06040",
+    // Rückenzugmaschine Dual (06040)
+    "gym80-06307",
+    // Rückenzugmaschine Dual (06307)
+    "gym80-06310",
+    // Rückenzugmaschine Spezial Dual (06310)
+    "gym80-00307",
+    // Rückenzugstation (00307)
+    "milon-miltronic-latzug",
+    // Latzug
+    "milon-milcanic-rueckenzugmaschine",
+    // Rückenzugmaschine
+    "magnum-5235",
+    // Biangular Lat Pulldown (5235)
+    "magnum-1021",
+    // Lat Pulldown (1021)
+    "magnum-6021",
+    // Lat Pulldown (6021)
+    "magnum-fs921",
+    // Lat Pulldown (FS921)
+    "magnum-fsdp921",
+    // Dual Pulley Lat Pulldown (FSDP921)
+    "magnum-d821",
+    // Lat Pulldown (D821)
+    "magnum-dp821",
+    // Dual Pulley Lat Pulldown (DP821)
+    "flexfitness-fb-309",
+    // Lat Flexor (FB-309)
+    "keiser-a300-lat-pulldown"
+    // A300 Lat Pulldown
+  ],
+  pullover: [
+    "david-f400",
+    // Pullover (F400)
+    "gym80-07012"
+    // Überzugmaschine (07012)
+  ],
+  reverse_fly: [
+    "david-f430",
+    // Rotary Lat / hintere Schulter (F430)
+    "milon-miltronic-butterfly-reverse"
+    // Butterfly reverse
+  ],
+  reverse_hyper: [
+    "magnum-plate-loaded-405"
+    // Reverse Back Extension (405)
+  ],
+  rotation: [
+    "david-f120",
+    // Rotary Torso (F120)
+    "david-f150",
+    // Lateral Flexion (F150)
+    "david-p1150",
+    // Lateral Flexion (P1150)
+    "gym80-07024",
+    // Twistermaschine (07024)
+    "milon-miltronic-rotator",
+    // Rotator
+    "magnum-5009",
+    // Rotary Torso (5009)
+    "magnum-1009"
+    // Rotary Torso (1009)
+  ],
+  row: [
+    "david-f410",
+    // Rowing Torso (F410)
+    "david-f440",
+    // Lat Rowing (F440)
+    "david-basic-b23",
+    // Unterer Zug (B23)
+    "gym80-07019",
+    // Rudermaschine (07019)
+    "gym80-07025",
+    // Rückenmaschine (07025)
+    "gym80-06050",
+    // Rudermaschine Dual (06050)
+    "gym80-06155",
+    // Rudermaschine Dual (06155)
+    "gym80-08003",
+    // Innovation Rower (08003)
+    "gym80-00310",
+    // Ruderstation (00310)
+    "gym80-00319",
+    // Rudergerät (00319)
+    "milon-miltronic-rudern",
+    // Rudern
+    "magnum-5220",
+    // Biangular Lat Row (5220)
+    "magnum-6020",
+    // Lat Row (6020)
+    "magnum-fs926",
+    // Low Row (FS926)
+    "magnum-fsdp926",
+    // Dual Pulley Low Row (FSDP926)
+    "magnum-d826",
+    // Low Row (D826)
+    "magnum-dp826",
+    // Dual Pulley Low Row (DP826)
+    "magnum-plate-loaded-420",
+    // Biangular Lat Row (420)
+    "flexfitness-fb-308",
+    // Low Row (FB-308)
+    "flexfitness-impact-unilateral-row",
+    // Impact Unilateral Row
+    "flexfitness-fb-314",
+    // Incline Lever Row (FB-314)
+    "keiser-a300-upper-back",
+    // A300 Upper Back
+    "keiser-a300-biaxial-upper-back"
+    // A300 Biaxial Upper Back
+  ],
+  shoulder_press: [
+    "david-f610",
+    // Shoulder Press (F610)
+    "david-c41",
+    // Frontdrücken (C41)
+    "gym80-07032",
+    // Schultermaschine (07032)
+    "gym80-06030",
+    // Schultermaschine Dual (06030)
+    "gym80-06135",
+    // Schultermaschine Dual (06135)
+    "milon-miltronic-schulterpresse",
+    // Schulterpresse
+    "milon-milcanic-schulterdrueckmaschine",
+    // Schulterdrückmaschine
+    "magnum-5214",
+    // Biangular Shoulder Press (5214)
+    "magnum-1014",
+    // Shoulder Press (1014)
+    "magnum-6014",
+    // Shoulder Press (6014)
+    "magnum-fs914",
+    // Shoulder Press (FS914)
+    "magnum-a45",
+    // Shoulder Press mit Scheibenablage (A45)
+    "magnum-a645",
+    // Breaker Shoulder Press (A645)
+    "magnum-d45",
+    // Shoulder Press (D45)
+    "magnum-d45f",
+    // Shoulder Press mit vorderer Ablage (D45F)
+    "flexfitness-fs-404",
+    // Military Press (FS-404)
+    "keiser-a300-military-press",
+    // A300 Military Press
+    "keiser-a300-military-press-pro"
+    // A300 Military Press Pro
+  ],
+  step_up: [
+    "keiser-a300-runner"
+    // A300 Runner
+  ],
+  triceps: [
+    "david-f800",
+    // Triceps Extension (F800)
+    "gym80-07011",
+    // Trizepsmaschine horizontal (07011)
+    "gym80-07026",
+    // Trizepsmaschine (07026)
+    "milon-miltronic-trizeps",
+    // Trizeps
+    "magnum-5012",
+    // Tricep Extension (5012)
+    "magnum-1012",
+    // Tricep Extension (1012)
+    "magnum-6012",
+    // Tricep Extension (6012)
+    "magnum-fs942",
+    // Tricep Pushdown (FS942)
+    "magnum-plate-loaded-432"
+    // Tricep Extension (432)
+  ],
+  triceps_overhead: [
+    "flexfitness-fa-509"
+    // Overhead Triceps (FA-509)
+  ]
+};
+var SECHS_COMBOS = {
+  "Butterfly / Reverse Butterfly": [
+    ["david-f450", "Pec Deck / hintere Schulter (F450)"],
+    ["gym80-07022", "Butterfly mit schwenkbaren Armen (07022)"],
+    ["magnum-5036", "Pec / Rear Delt (5036)"],
+    ["magnum-6036", "Pec / Rear Delt (6036)"],
+    ["magnum-fs936", "Pec / Rear Delt (FS936)"],
+    ["keiser-a300-seated-butterfly", "A300 Seated Butterfly"]
+  ],
+  "Beinstrecker / Beinbeuger sitzend": [
+    ["david-c15-2", "Beinstrecker / Beinbeuger (C15-2)"],
+    ["magnum-2040", "Leg Extension / Seated Leg Curl (2040)"],
+    ["magnum-6240m", "Medical Leg Extension / Leg Curl (6240M)"]
+  ],
+  "Klimmzug / Dips": [
+    ["gym80-07017", "Klimmzug-Barrenmaschine (07017)"],
+    ["magnum-2037", "Weight Assist Chin / Dip (2037)"],
+    ["magnum-1037", "Weight Assisted Chin / Dip (1037)"],
+    ["magnum-6037", "Weight Assist Chin / Dip (6037)"],
+    ["magnum-fs937", "Weight Assist Chin / Dip (FS937)"],
+    ["magnum-a63c", "Dip / Leg Raise / Chin (A63C)"],
+    ["magnum-d63c", "Dip / Leg Raise / Chin (D63C)"]
+  ],
+  "H\xFCftbeugen / Dips": [["milon-milcanic-beinhebe-barrengeraet", "Beinhebe-Barrenger\xE4t"]],
+  "Adduktion / Abduktion": [
+    ["magnum-5043", "Abductor / Adductor (5043)"],
+    ["magnum-6043", "Abductor / Adductor (6043)"]
+  ],
+  "Squat / Wade": [["magnum-2206", "Angled Squat / Calf (2206)"]],
+  "Multi-Hip": [
+    ["magnum-2010", "Multi-Hip (2010)"],
+    ["magnum-6010", "Multi-Hip (6010)"],
+    ["keiser-a300-standing-hip", "A300 Standing Hip"]
+  ],
+  "Bizeps / Trizeps": [
+    ["magnum-1693", "Bicep / Tricep Pushdown (1693)"],
+    ["magnum-6042", "Bicep / Tricep (6042)"],
+    ["magnum-fs947", "Bicep / Tricep (FS947)"],
+    ["magnum-d847", "Bicep / Tricep (D847)"]
+  ],
+  "Beinstrecker / Beinbeuger liegend": [["magnum-6040", "Leg Extension / Lying Leg Curl (6040)"]],
+  "Brustpresse / Schulterpresse": [["magnum-6045", "Chest / Shoulder Press / Incline (6045)"]],
+  "Latzug / Rudern": [
+    ["magnum-6046", "Lat / Low Row (6046)"],
+    ["magnum-fs946", "Lat Pulldown / Low Row (FS946)"],
+    ["magnum-d846", "Lat Pulldown / Low Row (D846)"],
+    ["flexfitness-fb-310", "Combo Pulley (Latzug / Rudern) (FB-310)"]
+  ],
+  "Bauch / R\xFCckenstrecker": [["magnum-6041", "Abdominal / Lower Back (6041)"]]
+};
+var SECHS_NO_PATTERN = [
+  "david-f640",
+  // Front Deltoid / Reverse Pullover (F640)
+  "david-m62",
+  // Multi Function Pulley (M62)
+  "david-m85",
+  // Multi Function Bench (M85)
+  "david-basic-b12",
+  // Power-Rack (B12)
+  "david-basic-b60",
+  // Cable Crossover (B60)
+  "david-basic-b65",
+  // Smith Machine (B65)
+  "david-basic-b11",
+  // Kniebeugengestell (B11)
+  "david-basic-b53",
+  // Flach-/Schrägbank verstellbar (B53)
+  "gym80-01006",
+  // 4-Stationenturm (01006)
+  "gym80-01015",
+  // Universalstation (01015)
+  "gym80-00129",
+  // Universalbank mit Schlitten (00129)
+  "gym80-00105",
+  // Kabelzugstation (00105)
+  "gym80-00521",
+  // Kniebeugenständer (00521)
+  "gym80-00120",
+  // Universalbank/Flachbank (00120)
+  "milon-milcanic-4-stationen-turm",
+  // 4-Stationen-Turm
+  "milon-milcanic-multistation",
+  // Multistation
+  "milon-milcanic-flachbank",
+  // Flachbank
+  "milon-milcanic-variobank",
+  // Variobank
+  "milon-milcanic-kniebeugenstaender",
+  // Kniebeugenständer
+  "magnum-2024",
+  // Cross Over (2024)
+  "magnum-mbt200",
+  // Biangular Transformer (MBT200)
+  "magnum-mst500",
+  // Three Stack / Four Station (MST500)
+  "magnum-fs923",
+  // Adjustable Cable Column (FS923)
+  "magnum-fs924",
+  // Cross Over (FS924)
+  "magnum-fsdp923",
+  // Dual Adjustable Cable Column (FSDP923)
+  "magnum-d824",
+  // Cross Over (D824)
+  "magnum-d844",
+  // Varsity Functional Trainer (D844)
+  "magnum-plate-loaded-m48",
+  // Straight Line Smith Press (M48)
+  "magnum-plate-loaded-m49",
+  // Angled Smith Press (M49)
+  "magnum-6047",
+  // 4 to 1 Ratio Functional Trainer (6047)
+  "magnum-a47",
+  // Pro Power Rack (A47)
+  "magnum-a694",
+  // Pro Multi Power Rack (A694)
+  "magnum-a690",
+  // Pro Half Rack (A690)
+  "magnum-a691",
+  // Pro Double Rack (A691)
+  "magnum-d47",
+  // Varsity Power Rack (D47)
+  "magnum-d694",
+  // Varsity Multi Rack (D694)
+  "magnum-d690",
+  // Varsity Half Rack (D690)
+  "magnum-c895",
+  // Three Way Olympic Bench (C895)
+  "magnum-a59",
+  // Flat Bench (A59)
+  "magnum-a60",
+  // Adjustable Incline Bench (A60)
+  "magnum-a85",
+  // Flat to Incline Bench (A85)
+  "magnum-a86",
+  // Flat / Incline / Decline Bench (A86)
+  "magnum-a695",
+  // Flat to Incline Bench, längs verstellbar (A695)
+  "magnum-a87",
+  // Pressing Chair (A87)
+  "magnum-d59",
+  // Flat Bench (D59)
+  "magnum-d60",
+  // Adjustable Incline Bench (D60)
+  "magnum-d85",
+  // Flat to Incline Bench (D85)
+  "magnum-d86",
+  // Flat / Incline / Decline Bench (D86)
+  "magnum-d695",
+  // Flat to Incline Bench, längs verstellbar (D695)
+  "magnum-d87",
+  // Pressing Chair (D87)
+  "flexfitness-f-603",
+  // Two Station (F-603)
+  "flexfitness-f-604",
+  // Four Station (F-604)
+  "flexfitness-f-618",
+  // Fitness Center (F-618)
+  "flexfitness-f-619",
+  // Nine Station (F-619)
+  "flexfitness-f-620",
+  // 14 Station (F-620)
+  "flexfitness-fl-117",
+  // Power Rack (FL-117)
+  "flexfitness-fl-118",
+  // Squat Rack (FL-118)
+  "flexfitness-fr-800",
+  // Rack FR-800 (FR-800)
+  "flexfitness-f-600",
+  // Super Smith (F-600)
+  "flexfitness-f-606",
+  // Power Platform (Bankdrückgestell) (F-606)
+  "flexfitness-fbr-702",
+  // Flat Bench (FBR-702)
+  "flexfitness-fbr-703",
+  // Adjustable Flat Bench (FBR-703)
+  "flexfitness-fbr-704",
+  // Adjustable Incline Bench (FBR-704)
+  "flexfitness-fbr-705",
+  // Adjustable Decline Bench (FBR-705)
+  "flexfitness-fbr-716",
+  // Multi Adjustable Bench (FBR-716)
+  "keiser-infinity-functional-trainer",
+  // Infinity Functional Trainer
+  "keiser-infinity-triple-trainer",
+  // Infinity Triple Trainer
+  "keiser-infinity-performance-trainer",
+  // Infinity Performance Trainer
+  "keiser-infinity-six-pack",
+  // Infinity Six Pack
+  "keiser-power-rack",
+  // Power Rack
+  "keiser-half-rack",
+  // Half Rack
+  "keiser-half-rack-short"
+  // Half Rack Short
+];
+
 // src/domain/machinePatternsSchnellAlt.ts
 var SCHNELL_ALT_PATTERNS = {
   abduction: [
@@ -18648,6 +19542,7 @@ function withConfirmed(listed) {
       ...SPORTSART_PATTERNS[p2] ?? [],
       ...TEUWSEN_GALAXY_PATTERNS[p2] ?? [],
       ...SCHNELL_ALT_PATTERNS[p2] ?? [],
+      ...SECHS_PATTERNS[p2] ?? [],
       ...NITRO_PATTERNS[p2] ?? [],
       ...FLAME_PATTERNS[p2] ?? [],
       ...PRUEFUNG_PATTERNS[p2] ?? [],
@@ -18672,6 +19567,7 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...SPORTSART_NO_PATTERN,
   ...TEUWSEN_GALAXY_NO_PATTERN,
   ...SCHNELL_ALT_NO_PATTERN,
+  ...SECHS_NO_PATTERN,
   ...NITRO_NO_PATTERN,
   ...FLAME_NO_PATTERN,
   ...PRUEFUNG_NO_PATTERN
@@ -19054,6 +19950,7 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...SPORTSART_COMBOS[c.label] ?? [],
     ...TEUWSEN_GALAXY_COMBOS[c.label] ?? [],
     ...SCHNELL_ALT_COMBOS[c.label] ?? [],
+    ...SECHS_COMBOS[c.label] ?? [],
     ...NITRO_COMBOS[c.label] ?? [],
     ...FLAME_COMBOS[c.label] ?? [],
     ...PRUEFUNG_COMBOS[c.label] ?? [],
