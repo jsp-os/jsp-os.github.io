@@ -5029,3 +5029,8 @@ Wunsch des Nutzers 31.12.2026 21:33 (Aufnahme). Bild in der Maschinendatenbank a
 Maschine der Auswahl (Suche, Filter, Sortierung), nur Maschinen mit Bild; auch in den Listen unter „Meine Gyms“. ‹ › und Pfeiltasten gehen auch.
 Mehrere Bilder einer Maschine: Bild antippen. Nach dem Schließen steht die Liste bei der zuletzt gezeigten Maschine. Achtung: In den Details
 einer Maschine ist es seit 1.217.0 umgekehrt (nach links = nächste).
+
+## 1.403.1 (31.12.2026): Training im Tagesverlauf mit der eingetragenen Dauer
+
+Nutrition → Tagesverlauf und Herzfrequenz der Einheit nehmen Beginn und Dauer aus Training; die Stoppuhr (Start bis Abschluss) zählt
+nur, wenn nichts eingetragen ist.

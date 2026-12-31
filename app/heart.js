@@ -882,7 +882,7 @@ function localOf(ts) {
  * Herzfrequenz einer Einheit wie `repo/workout_heart.rs` am PC: zuerst ein Training der Uhr, das in
  * diese Einheit übernommen wurde oder zur selben Zeit begann (± 20 Minuten), sonst der Ausschnitt der
  * ganztägigen Herzfrequenz. `w` = { id, date, startTime, durationMin }; Beginn/Ende der Aufzeichnung
- * kommen aus `workout` des PC-Exports.
+ * (Ersatz ohne eingetragene Zeit) kommen aus `workout` des PC-Exports.
  */
 export function workoutHeartOf(catalog, w) {
   const row = (catalog?.pc?.workout ?? []).find((x) => x.id === w.id) ?? {};
@@ -891,16 +891,15 @@ export function workoutHeartOf(catalog, w) {
   let end = null;
   const s = localOf(row.started_at);
   const e = localOf(row.finished_at);
-  if (s && e && s.date === e.date && e.minute > s.minute) {
+  // Beginn und Dauer wie unter Training eingetragen; die Stoppuhr nur, wenn etwas davon fehlt (1.403.1)
+  start = minuteOfClock(w.startTime ?? row.start_time);
+  const d = w.durationMin ?? row.duration_min;
+  if (start !== null && d != null) end = Math.min(1440, start + d);
+  else if (s && e && s.date === e.date && e.minute > s.minute) {
     date = s.date;
     start = s.minute;
     end = e.minute;
-  } else {
-    start = minuteOfClock(w.startTime ?? row.start_time);
-    const d = w.durationMin ?? row.duration_min;
-    if (start === null || d == null) return null;
-    end = Math.min(1440, start + d);
-  }
+  } else return null;
   const clock = (m) => W.clockOf(m);
   const data = wearableOf(catalog);
   const exercises = data.exercises.filter((x) => x.date === date);

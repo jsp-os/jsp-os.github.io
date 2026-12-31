@@ -2140,17 +2140,18 @@ function isIntensePlanDay(day2) {
 function trackedBars(workouts, dayStart, nowMinute) {
   const out = [];
   for (const w of workouts) {
-    const startRaw = localMinute(w.startedAt) ?? minuteOf(w.startTime);
+    const startRaw = minuteOf(w.startTime) ?? localMinute(w.startedAt);
     if (startRaw === null) continue;
     const from = axis(startRaw, dayStart);
     const running = w.status === "active";
     let to;
     const endRaw = localMinute(w.finishedAt);
     if (running) to = nowMinute !== null ? Math.max(from + 5, nowMinute) : from + 60;
+    else if (w.durationMin && w.durationMin > 0) to = from + w.durationMin;
     else if (endRaw !== null) {
       to = axis(endRaw, dayStart);
       if (to < from) to += DAY;
-    } else to = from + (w.durationMin && w.durationMin > 0 ? w.durationMin : DEFAULT_PLANNED_MIN);
+    } else to = from + DEFAULT_PLANNED_MIN;
     if (to - from < 5) to = from + 5;
     out.push({
       key: `w:${w.id}`,
