@@ -5,7 +5,7 @@
   "key": "bremer-gewuerzhandel",
   "manufacturer": "Bremer Gewürzhandel",
   "title": "Bremer Gewürzhandel – Gewürze, Kräuter, Mischungen, Pfeffer, Salz, Chili, Curry, Zucker …",
-  "version": "2026.12.10",
+  "version": "2026.12.31.5",
   "source": "https://www.bremer-gewuerzhandel.de/gewuerze-kraeuter",
   "description": "Produkte der Kategorie „Gewürze & Kräuter“ von www.bremer-gewuerzhandel.de (Stand 10.12.2026) → Lebensmitteldatenbank, je Produkt mit Rubrik und Zutaten. Nährwerte je 100 g, wo die Seite sie nennt."
  },
@@ -3603,25 +3603,6 @@
    "archived": false
   },
   {
-   "id": "019ae89f-bd89-7791-8f47-9f621c3dd5e4",
-   "name": "Glühweingewürz, geschrotet",
-   "brand": "Bremer Gewürzhandel",
-   "basisUnit": "g",
-   "energyKcal": 0.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
-   "saltG": null,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.bremer-gewuerzhandel.de/artikel/gluehweingewuerz-geschrotet (Stand 10.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen. Rubrik: Gewürzmischungen. Gebinde: Beutel 100 g; Glas 70 g. Zutaten: Zitronenschalen, Zimt, Nelken.",
-   "category": "Gewürzmischungen",
-   "archived": false
-  },
-  {
    "id": "019a352f-2799-794c-810f-9a08b5af76f0",
    "name": "Kartoffel Allrounder",
    "brand": "Bremer Gewürzhandel",
@@ -6833,5 +6814,12 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019ae89f-bd89-7791-8f47-9f621c3dd5e4",
+   "into": "019a5584-5bc0-7b70-89a9-aa0ba4366144"
+  }
+ ]
 }

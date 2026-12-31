@@ -5,7 +5,7 @@
   "key": "ruegenwalder",
   "manufacturer": "Rügenwalder Mühle",
   "title": "Rügenwalder Mühle – vegane Alternativen, Aufschnitt, Würstchen",
-  "version": "2026.12.21",
+  "version": "2026.12.31.5",
   "source": "https://www.ruegenwalder.de/",
   "description": "Produkte von ruegenwalder.de (Stand 21.12.2026) mit Nährwerten je 100 g und Zutaten → Lebensmitteldatenbank."
  },
@@ -337,7 +337,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/muehlen-mix/no-bacon-bites (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Pfannen Grillprodukte. Allergene: Gluten (Getreide). Zutaten: Trockenmischung zur Zubereitung einer veganen Speckstreifen Alternative mit Weizenprotein (61%), zerkleinert Weizengluten, Weizenmehl, Aroma, jodiertes Kochsalz (Kochsalz, Kaliumjodat), Kochsalz, färbendes Lebensmittel: Konzentrat aus Süßkartoffel, geräuchertes Maltodextrin, Gewürze.",
    "category": "Vegane Pfannen Grillprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "0040007405675"
+   ]
   },
   {
    "id": "019a04c0-83ab-7954-8afb-849eb93d6d47",
@@ -375,7 +378,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/muehlen-mix/no-thuna (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Pfannen Grillprodukte. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,5 g. Allergene: Gluten (Getreide), Senf, Fisch. Zutaten: Trockenmischung zur Zubereitung einer veganen Thunfisch Alternative mit Weizenprotein (74%), zerkleinert Weizengluten, Weizenmehl, natürliches Aroma, Erbsenfasern, jodiertes Kochsalz (Kochsalz, Kaliumjodat), Gerstenmalzextrakt, färbendes Lebensmittel: Konzentrat aus Süßkartoffel.",
    "category": "Vegane Pfannen Grillprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405005682"
+   ]
   },
   {
    "id": "019a7c71-a986-71df-8477-469fae30b93b",
@@ -452,7 +458,10 @@
    "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegetarische-produkte/vegetarische-wuerste/muehlen-wuerstchen (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegetarische Produkte. Allergene: Ei. Zutaten: Vegetarische Würstchen Alternative mit Eiklar, gegart, geräuchert Trinkwasser, Rapsöl, 8% Eiklar* getrocknet, Zwiebeln, jodiertes Kochsalz (Kochsalz, Kaliumjodat), Branntweinessig, natürliches Aroma, Gewürze, Traubenzucker, Flohsamenschalen, Verdickungsmittel: Methylcellulose, Xanthan; Farbstoffe: Eisenoxide, Carotine; Rauch.* Wir verwenden Eier aus Freilandhaltung.",
    "polyFatG": 5.5,
    "category": "Vegetarische Produkte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405001981"
+   ]
   },
   {
    "id": "019a327e-bc9e-7926-854f-d740cade9c6c",
@@ -509,7 +518,7 @@
    "saltG": 2.5,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/fleischprodukte/streichwurst/teewurst/fein (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Streichwurst. Zutaten: her – und das schmeckt man! Wie du unsere feine Teewurst genießen kannst, erfährst du hier. zutaten Zutaten Feine Rügenwalder Teewurst, geräuchert 83% Schweinefleisch, Speck, jodiertes Kochsalz (Kochsalz, Kaliumjodat), Gewürze, Gewürzextrakte, Zucker, Traubenzucker, Antioxidationsmittel: Ascorbinsäure, geräuchertes Kochsalz, Konservierungsstoff: Natriumnitrit, Reifekulturen, Rauch.",
+   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/fleischprodukte/streichwurst/teewurst/fein (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Streichwurst. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Fisch. Zutaten: her – und das schmeckt man! Wie du unsere feine Teewurst genießen kannst, erfährst du hier. zutaten Zutaten Feine Rügenwalder Teewurst, geräuchert 83% Schweinefleisch, Speck, jodiertes Kochsalz (Kochsalz, Kaliumjodat), Gewürze, Gewürzextrakte, Zucker, Traubenzucker, Antioxidationsmittel: Ascorbinsäure, geräuchertes Kochsalz, Konservierungsstoff: Natriumnitrit, Reifekulturen, Rauch.",
    "category": "Streichwurst",
    "archived": false
   },
@@ -528,7 +537,7 @@
    "saltG": 2.6,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/fleischprodukte/streichwurst/teewurst/grob (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Streichwurst. Zutaten: und die traditionelle Herstellung sind jedoch unverändert. Noch immer reift die Rügenwalder Teewurst Grob eine Woche lang und wird während dieser Phase in Intervallen schonend geräuchert – je nach Sorte zwischen drei und 18 Stunden. Über den Reifegrad entscheidet aber letztlich nicht die Stoppuhr, sondern das untrügliche Gespür unserer erfahrenen Fleischermeister: für die perfekte Rügenwalder Teewurst. Was genau drinsteckt in der geräucherten Rohwurst, liest du hier! zutaten Zutaten Grobe Rügenwalder Teewurst, geräuchert 96% Schweinefleisch, Speck, Kochsalz, Rapsöl, Gewürze, Gewürzextrakte, Glucosesirup, Traubenzucker, Antioxidationsmittel: Ascorbinsäure, Konservierungsstoff: Natriumnitrit, Reifekulturen, Rauch.",
+   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/fleischprodukte/streichwurst/teewurst/grob (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Streichwurst. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Fisch. Zutaten: und die traditionelle Herstellung sind jedoch unverändert. Noch immer reift die Rügenwalder Teewurst Grob eine Woche lang und wird während dieser Phase in Intervallen schonend geräuchert – je nach Sorte zwischen drei und 18 Stunden. Über den Reifegrad entscheidet aber letztlich nicht die Stoppuhr, sondern das untrügliche Gespür unserer erfahrenen Fleischermeister: für die perfekte Rügenwalder Teewurst. Was genau drinsteckt in der geräucherten Rohwurst, liest du hier! zutaten Zutaten Grobe Rügenwalder Teewurst, geräuchert 96% Schweinefleisch, Speck, Kochsalz, Rapsöl, Gewürze, Gewürzextrakte, Glucosesirup, Traubenzucker, Antioxidationsmittel: Ascorbinsäure, Konservierungsstoff: Natriumnitrit, Reifekulturen, Rauch.",
    "category": "Streichwurst",
    "archived": false
   },
@@ -566,10 +575,14 @@
    "saltG": 1.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-abenteuer-spass/vegane-abenteuer-wuerstchen (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Produkte. Zutaten: Vegane Würstchen Alternative mit Erbsenprotein (19%), gegart, geräuchert Trinkwasser, Erbsenprotein, Rapsöl, natürliches Aroma, Ackerbohnenprotein, Inulin, Flohsamenschalen, Gewürze, geräucherte Paprika, Branntweinessig, Kochsalz, färbende Lebensmittel: Konzentrate aus Rettich, Karotte, Paprika; Rauch.",
+   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-abenteuer-spass/vegane-abenteuer-wuerstchen (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Produkte. Zutaten: Vegane Würstchen Alternative mit Erbsenprotein (19%), gegart, geräuchert Trinkwasser, Erbsenprotein, Rapsöl, natürliches Aroma, Ackerbohnenprotein, Inulin, Flohsamenschalen, Gewürze, geräucherte Paprika, Branntweinessig, Kochsalz, färbende Lebensmittel: Konzentrate aus Rettich, Karotte, Paprika; Rauch. Ergänzt aus Open Food Facts (Code 4000405002841: einfach ungesättigte Fettsäuren 10 g).",
    "polyFatG": 4.6,
    "category": "Vegane Produkte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405002841"
+   ],
+   "monoFatG": 10.0
   },
   {
    "id": "019aa3c3-5668-7ea6-8d1b-214248d02e93",
@@ -649,7 +662,10 @@
    "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/vegane-crispies/vegane-muehlen-crispies-brezel (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Pfannen Grillprodukte. Allergene: Gluten (Getreide), Soja. Zutaten: Vegane Alternative zu Filetstreifen mit Sojaprotein (9%) in einer Brezelpanade (17%) paniert, gegart, frittiert Wasser, Weizenmehl, Rapsöl, Sojaprotein, Weizenprotein, Haferhalmfasern, Maismehl, natürliche Aromen, Weizenstärke, Jodsalz (Salz, Kaliumjodat), Verdickungsmittel: Methylcellulose, Branntweinessig, Gewürze, Hefe, Zucker, Flohsamenschalen, Brezellauge (Säureregulator: Natriumhydroxid).",
    "polyFatG": 3.7,
    "category": "Vegane Pfannen Grillprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405001851"
+   ]
   },
   {
    "id": "019aa739-bcc0-799f-81fe-a7b690e36f25",
@@ -689,7 +705,10 @@
    "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/vegane-crispies/vegane-muehlen-crispies-western-style (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Pfannen Grillprodukte. Allergene: Gluten (Getreide), Soja. Zutaten: Vegane Alternative zu Filetstreifen mit Sojaprotein (9%) in einer Würzpanade (17%) paniert, gegart, frittiert Wasser, Weizenmehl, Rapsöl, Sojaprotein, Weizenprotein, Haferhalmfasern, Maismehl, modifizierte Stärke, natürliche Aromen, Weizenstärke, Jodsalz (Salz, Kaliumjodat), Salz, Verdickungsmittel: Methylcellulose, Branntweinessig, Gewürze, Hefe, Zucker, Flohsamenschalen, Dextrose.",
    "polyFatG": 3.1,
    "category": "Vegane Pfannen Grillprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405005255"
+   ]
   },
   {
    "id": "019aa983-4fe7-7b66-8e3c-38cc9e7e12e9",
@@ -729,7 +748,10 @@
    "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/vegane-nuggets/vegane-muehlen-nuggets (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Pfannen Grillprodukte. Allergene: Gluten (Getreide), Soja. Zutaten: Vegane Alternative zu Nuggets mit Sojaprotein (11%), paniert, gegart, frittiert Wasser, Weizenmehl, Rapsöl, Sojaprotein, Weizenprotein, Haferhalmfasern, Maismehl, natürliche Aromen, Jodsalz (Salz, Kaliumjodat), Weizenstärke, Verdickungsmittel: Methylcellulose, Branntweinessig, Gewürze, Hefe, Zucker, Flohsamenschalen.",
    "polyFatG": 2.9,
    "category": "Vegane Pfannen Grillprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405001226"
+   ]
   },
   {
    "id": "019a8d4b-38f3-7e5e-8386-33eb6d57e206",
@@ -768,7 +790,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-streichwurst/vegane-leberwurst/vegane-pommersche-apfel-zwiebel (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Streichwurst. Zutaten: unserer Veganen Pommerschen Apfel und Zwiebel sind natürlich Zwiebeln und Äpfel. Dazu kommen Erbsen, feine Gewürze und eine kleine Menge an Rapsöl mit Omega-3-Fettsäuren. Deshalb ist die Vegane Pommersche auch reich an ungesättigten Fettsäuren und eine Quelle für Ballaststoffe. Selbstverständlich verzichten wir bei der Herstellung auf den Zusatz von Geschmacksverstärkern. Mit welchem veganen Genuss du deine Stulle noch krönen kannst, erfährst du hier! zutaten Zutaten Vegane Alternative zu Leberwurst mit Erbsenprotein (7%) und Äpfeln (11%) und Zwiebeln (20%), gegart Wasser, Zwiebeln, Rapsöl, Äp.",
    "category": "Vegane Streichwurst",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405002377"
+   ]
   },
   {
    "id": "019a8436-a019-73d3-8e21-a069bd69d015",
@@ -788,7 +813,11 @@
    "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-streichwurst/vegane-leberwurst/vegane-pommersche-fein (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Streichwurst. Allergene: Senf. Zutaten: Vegane Alternative zu Leberwurst mit Erbsenprotein (7%), gegart Wasser, Rapsöl, Erbsenprotein, Stärke, Inulin, Sonnenblumenprotein, Ackerbohnenprotein, Citrusfasern, Jodsalz (Salz, Kaliumjodat), Erbsenfasern, Zucker, Gewürze, Aromen, geräuchertes Maltodextrin, färbende Lebensmittel: Konzentrate aus Rettich, Karotte, Paprika.",
    "polyFatG": 4.8,
    "category": "Vegane Streichwurst",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405002353",
+    "59556343"
+   ]
   },
   {
    "id": "019a9189-04ca-7dbe-8e4e-f8253067eeea",
@@ -1050,7 +1079,7 @@
    "archived": false
   },
   {
-   "id": "019a3940-43fa-7922-8203-d00c419fb8dd",
+   "id": "019a8626-0c79-7c66-8667-bbab0a3fbd9b",
    "name": "Veganer Hauchgenuss Schinken",
    "brand": "Rügenwalder Mühle",
    "basisUnit": "g",
@@ -1064,10 +1093,14 @@
    "saltG": 1.9,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-wurstaufschnitt/veganer-hauchgenuss/schinken (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Veganer Wurstaufschnitt. Allergene: Gluten (Getreide). Zutaten: Vegane Schinken Alternative mit Erbsenprotein (15%), gegart Wasser, Erbsenprotein, Weizenprotein, Rapsöl, Weizenmehl, natürliche Aromen, Flohsamenschalen, Jodsalz (Salz, Kaliumjodat), Dextrose, färbende Lebensmittel: Paprikaöl, Konzentrate aus Rettich, Karotte; Branntweinessig.",
+   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-wurstaufschnitt/veganer-hauchgenuss/schinken (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Veganer Wurstaufschnitt. Allergene: Gluten (Getreide). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei, Soja. Zutaten: Vegane Schinken Alternative mit Erbsenprotein (15%), gegart Wasser, Erbsenprotein, Weizenprotein, Rapsöl, Weizenmehl, natürliche Aromen, Flohsamenschalen, Jodsalz (Salz, Kaliumjodat), Dextrose, färbende Lebensmittel: Paprikaöl, Konzentrate aus Rettich, Karotte; Branntweinessig.",
    "polyFatG": 1.5,
    "category": "Veganer Wurstaufschnitt",
-   "archived": false
+   "archived": false,
+   "monoFatG": 2.6,
+   "barcodes": [
+    "4000405003244"
+   ]
   },
   {
    "id": "019a65a2-4e6e-740f-89b8-e272d98ee860",
@@ -1187,7 +1220,10 @@
    "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/muehlen-mix/veganer-muehlen-mix-gulasch (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Pfannen Grillprodukte. Allergene: Gluten (Getreide), Soja. Zutaten: Trockenmischung zur Zubereitung einer veganen Gulasch Alternative mit Sojamehl (64 %) Sojamehl, modifizierte Stärke, Tomatenpulver, Jodsalz (Salz, Kaliumjodat), natürliches Aroma, getrocknete Zwiebeln, Gerstenmalzextrakt, Stärke, Gewürze, Karamellzuckersirup, Maltodextrin, Gewürzextrakte.",
    "polyFatG": 3.9,
    "category": "Vegane Pfannen Grillprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405005644"
+   ]
   },
   {
    "id": "019aedff-2020-7a4f-83ef-8471e415c551",
@@ -1244,10 +1280,14 @@
    "saltG": 2.3,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-wurstaufschnitt/veganer-schinken-spicker/bunte-paprika (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Veganer Wurstaufschnitt. Allergene: Senf. Zutaten: Vegane Schinkenwurst Alternative mit bunter Paprika (6%) und Sonnenblumenprotein (2%), gegart Trinkwasser, Rapsöl, Paprika, Gewürzextrakte, Sonnenblumenprotein, Erbsenfasern, jodiertes Kochsalz (Kochsalz, Kaliumjodat), Inulin, Traubenzucker, natürliches Aroma, Citrusfasern, Verdickungsmittel: Carrageen, Tarakernmehl, Konjak; Gewürze, Kartoffelprotein, Farbstoffe: Anthocyane, Carotine.",
+   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-wurstaufschnitt/veganer-schinken-spicker/bunte-paprika (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Veganer Wurstaufschnitt. Allergene: Senf. Zutaten: Vegane Schinkenwurst Alternative mit bunter Paprika (6%) und Sonnenblumenprotein (2%), gegart Trinkwasser, Rapsöl, Paprika, Gewürzextrakte, Sonnenblumenprotein, Erbsenfasern, jodiertes Kochsalz (Kochsalz, Kaliumjodat), Inulin, Traubenzucker, natürliches Aroma, Citrusfasern, Verdickungsmittel: Carrageen, Tarakernmehl, Konjak; Gewürze, Kartoffelprotein, Farbstoffe: Anthocyane, Carotine. Ergänzt aus Open Food Facts (Code 4000405004982: einfach ungesättigte Fettsäuren 5,4 g).",
    "polyFatG": 2.5,
    "category": "Veganer Wurstaufschnitt",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405004982"
+   ],
+   "monoFatG": 5.4
   },
   {
    "id": "019a3b8c-2ef0-75c2-8ea7-5a8bde6492a2",
@@ -1264,10 +1304,15 @@
    "saltG": 2.3,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-wurstaufschnitt/veganer-schinken-spicker/bunter-pfeffer (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Veganer Wurstaufschnitt. Allergene: Senf. Zutaten: Vegane Alternative zu Schinkenwurst mit Sonnenblumenprotein (2%) und buntem Pfeffer, gegart Wasser, Rapsöl, Gewürzextrakte, Sonnenblumenprotein, Erbsenfasern, Kartoffelprotein, Inulin, Citrusfasern, Verdickungsmittel: Carrageen, Konjak, Tarakernmehl; Jodsalz (Salz, Kaliumjodat), Pfeffer, natürliche Aromen, Dextrose, Gewürze, Paprikaflocken, Farbstoffe: Anthocyane, Carotin.",
+   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-wurstaufschnitt/veganer-schinken-spicker/bunter-pfeffer (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Veganer Wurstaufschnitt. Allergene: Senf. Zutaten: Vegane Alternative zu Schinkenwurst mit Sonnenblumenprotein (2%) und buntem Pfeffer, gegart Wasser, Rapsöl, Gewürzextrakte, Sonnenblumenprotein, Erbsenfasern, Kartoffelprotein, Inulin, Citrusfasern, Verdickungsmittel: Carrageen, Konjak, Tarakernmehl; Jodsalz (Salz, Kaliumjodat), Pfeffer, natürliche Aromen, Dextrose, Gewürze, Paprikaflocken, Farbstoffe: Anthocyane, Carotin. Ergänzt aus Open Food Facts (Code 4000405004999: einfach ungesättigte Fettsäuren 5,7 g).",
    "polyFatG": 2.6,
    "category": "Veganer Wurstaufschnitt",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405002988",
+    "4000405004999"
+   ],
+   "monoFatG": 5.7
   },
   {
    "id": "019a2c9a-5047-7af9-8257-b9a164f71d0f",
@@ -1287,7 +1332,11 @@
    "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-wurstaufschnitt/veganer-schinken-spicker/grillgemuese (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Veganer Wurstaufschnitt. Allergene: Senf. Zutaten: Vegane Alternative zu Schinkenwurst mit Sonnenblumenprotein (2%) und Grillgemüse (12%), gegart Wasser, Rapsöl, 8% gegrillte Paprika, 4% gegrillte Zucchini, Gewürzextrakte, Sonnenblumenprotein, Erbsenfasern, Kartoffelprotein, Inulin, Citrusfasern, Verdickungsmittel: Carrageen, Konjak, Tarakernmehl; Jodsalz (Salz, Kaliumjodat), Kräuter, Dextrose, natürliche Aromen, Gewürze, Farbstoffe: Anthocyane, Carotin.",
    "polyFatG": 2.7,
    "category": "Veganer Wurstaufschnitt",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "0440405030323",
+    "4000405002452"
+   ]
   },
   {
    "id": "019abc9b-17fc-7a46-8058-1d41fe9c231a",
@@ -1304,10 +1353,16 @@
    "saltG": 2.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-wurstaufschnitt/veganer-schinken-spicker/mortadella (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Veganer Wurstaufschnitt. Allergene: Senf. Zutaten: Vegane Alternative zu Schinkenwurst mit Sonnenblumenprotein (2%), gegart Wasser, Rapsöl, Gewürzextrakte, Inulin, Sonnenblumenprotein, Erbsenfasern, Kartoffelprotein, Citrusfasern, Verdickungsmittel: Carrageen, Konjak, Tarakernmehl; Jodsalz (Salz, Kaliumjodat), Dextrose, natürliche Aromen, Gewürze, Farbstoffe: Anthocyane, Carotin.",
+   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-wurstaufschnitt/veganer-schinken-spicker/mortadella (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Veganer Wurstaufschnitt. Allergene: Senf. Zutaten: Vegane Alternative zu Schinkenwurst mit Sonnenblumenprotein (2%), gegart Wasser, Rapsöl, Gewürzextrakte, Inulin, Sonnenblumenprotein, Erbsenfasern, Kartoffelprotein, Citrusfasern, Verdickungsmittel: Carrageen, Konjak, Tarakernmehl; Jodsalz (Salz, Kaliumjodat), Dextrose, natürliche Aromen, Gewürze, Farbstoffe: Anthocyane, Carotin. Ergänzt aus Open Food Facts (Code 4000405004968: einfach ungesättigte Fettsäuren 5,7 g).",
    "polyFatG": 2.6,
    "category": "Veganer Wurstaufschnitt",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "2300978001497",
+    "4000405004968",
+    "4000420144038"
+   ],
+   "monoFatG": 5.7
   },
   {
    "id": "019acbb8-e741-7889-8beb-fe4cbb322bd1",
@@ -1390,8 +1445,8 @@
    "archived": false
   },
   {
-   "id": "019a6ec6-d6fb-781c-8f21-8adf86626699",
-   "name": "Veganes Mühlen Hack 180g",
+   "id": "019a2b47-364a-7815-8eda-117e934d3bc6",
+   "name": "Veganes Mühlen Hack",
    "brand": "Rügenwalder Mühle",
    "basisUnit": "g",
    "energyKcal": 105.0,
@@ -1404,10 +1459,11 @@
    "saltG": 1.8,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/veganes-hackfleisch/veganes-muehlen-hack-180g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Pfannen Grillprodukte. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,5 g. Allergene: Soja. Zutaten: Vegane Hackfleisch Alternative mit Sojaprotein (29%), gegart Wasser, Sojaprotein, Rapsöl, Jodsalz (Salz, Kaliumjodat), natürliche Aromen, Branntweinessig, Säureregulator: gepufferter Essig, Karamell.",
+   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/veganes-hackfleisch/veganes-muehlen-hack-180g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Pfannen Grillprodukte. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,5 g. Allergene: Soja. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Gluten, Fisch. Zutaten: Vegane Hackfleisch Alternative mit Sojaprotein (29%), gegart Wasser, Sojaprotein, Rapsöl, Jodsalz (Salz, Kaliumjodat), natürliche Aromen, Branntweinessig, Säureregulator: gepufferter Essig, Karamell.",
    "polyFatG": 0.5,
    "category": "Vegane Pfannen Grillprodukte",
-   "archived": false
+   "archived": false,
+   "monoFatG": 0.9
   },
   {
    "id": "019a6269-b566-774d-86dd-557f2b70db00",
@@ -1424,11 +1480,37 @@
    "saltG": 1.3,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/veganes-hackfleisch/veganes-muehlen-hack-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Pfannen Grillprodukte. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,5 g. Allergene: Soja. Zutaten: Vegane Hackfleisch Alternative mit Sojaprotein (20%) Wasser, Sojaprotein, Kokosfett, Rapsöl, Verdickungsmittel: Methylcellulose, Branntweinessig, Stärke, Aromen, Jodsalz (Kochsalz, Kaliumjodat), färbende Lebensmittel: Konzentrate aus Rettich, Rote Beete, Paprika, Karotte; Schutzkultur.",
+   "notes": "Angaben laut https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/veganes-hackfleisch/veganes-muehlen-hack-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegane Pfannen Grillprodukte. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,5 g. Allergene: Soja. Zutaten: Vegane Hackfleisch Alternative mit Sojaprotein (20%) Wasser, Sojaprotein, Kokosfett, Rapsöl, Verdickungsmittel: Methylcellulose, Branntweinessig, Stärke, Aromen, Jodsalz (Kochsalz, Kaliumjodat), färbende Lebensmittel: Konzentrate aus Rettich, Rote Beete, Paprika, Karotte; Schutzkultur. Ergänzt aus Open Food Facts (Code 4000405001585: einfach ungesättigte Fettsäuren 3 g).",
    "polyFatG": 1.1,
    "category": "Vegane Pfannen Grillprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000405001585"
+   ],
+   "monoFatG": 3.0
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019a67ee-b0fe-7a85-8f04-993386b91e59",
+   "into": "019a164d-b10d-7f15-87f4-1f5279b33f24"
+  },
+  {
+   "kind": "food",
+   "from": "019a17dc-65f7-7641-84fa-c5d164b3818a",
+   "into": "019a3e7e-256d-7b65-8acc-24cd6675dd15"
+  },
+  {
+   "kind": "food",
+   "from": "019a3940-43fa-7922-8203-d00c419fb8dd",
+   "into": "019a8626-0c79-7c66-8667-bbab0a3fbd9b"
+  },
+  {
+   "kind": "food",
+   "from": "019a6ec6-d6fb-781c-8f21-8adf86626699",
+   "into": "019a2b47-364a-7815-8eda-117e934d3bc6"
+  }
+ ]
 }

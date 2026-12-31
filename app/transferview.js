@@ -290,6 +290,11 @@ async function applyMachines(result, skipped = []) {
   S.localExercises = MS.followMuscles(cat.machines, result.machines, S.localExercises ?? []);
   await store.set("localExercises", S.localExercises);
   cat.machines = result.machines;
+  // Doppelte Maschinen (1.402.0): Übungen und Gym-Einträge ziehen zur bleibenden um
+  S.localExercises = TR.followMergedMachines(cat, S.train, S.localExercises, S.gyms?.entries, MS.MERGED_MACHINES);
+  await store.set("localExercises", S.localExercises);
+  await store.set("train", S.train);
+  if (S.gyms) await store.set("gyms", S.gyms);
   const cols = new Set([...(cat.columns?.machine ?? []), ...MS.MACHINE_COLUMNS]);
   cat.columns = { ...(cat.columns ?? {}), machine: [...cols] };
   await store.set("catalog", cat);

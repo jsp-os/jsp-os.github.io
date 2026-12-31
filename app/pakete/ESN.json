@@ -5,7 +5,7 @@
   "key": "esn",
   "manufacturer": "ESN",
   "title": "ESN – Lebensmittel und Supplements",
-  "version": "2026.12.14.2",
+  "version": "2026.12.31.5",
   "source": "https://www.esn.com",
   "description": "Produkte von ESN laut esn.com. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -1591,7 +1591,7 @@
    "archived": false
   },
   {
-   "id": "06ca2556-f794-4a6f-a833-6274d508e213",
+   "id": "019a855c-2eec-7002-8720-56d82969bf1d",
    "name": "Designer Bar Proteinriegel – Dark Chocolate Raspberry",
    "brand": "ESN",
    "basisUnit": "g",
@@ -1606,7 +1606,10 @@
    "portionName": "Portion",
    "portionAmount": 45.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Milch, Soja. Quelle: https://www.esn.com/products/designer-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4250519688701"
+   ]
   },
   {
    "id": "60dd3698-ae5d-4a45-8b66-22410948e9d6",
@@ -1880,7 +1883,7 @@
    "archived": false
   },
   {
-   "id": "6639ba37-5b14-425d-b688-d49658fa42e2",
+   "id": "019ada08-a81e-7db2-8bf5-5c18dcaebdc2",
    "name": "Designer Bar Proteinriegel – Strawberry Yogurt",
    "brand": "ESN",
    "basisUnit": "g",
@@ -1895,7 +1898,11 @@
    "portionName": "Portion",
    "portionAmount": 45.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Milch, Soja. Quelle: https://www.esn.com/products/designer-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "category": "Riegel",
+   "barcodes": [
+    "4250519677057"
+   ]
   },
   {
    "id": "0e5ad457-06f5-44cb-8274-50ba6f123668",
@@ -3040,47 +3047,6 @@
    ]
   },
   {
-   "id": "01a18a2f-b4f8-7183-afdd-942965f4bcc0",
-   "name": "Designer Whey Protein – Peach Yogurt (300g)",
-   "brand": "ESN",
-   "basisUnit": "g",
-   "energyKcal": 373.0,
-   "proteinG": 80.0,
-   "carbsG": 6.33,
-   "fatG": 4.33,
-   "fiberG": 0.0,
-   "sugarG": 5.0,
-   "saturatedFatG": 2.33,
-   "saltG": 1.2,
-   "portionName": "Portion",
-   "portionAmount": 30.0,
-   "notes": "Werte je 1 Portion laut Hersteller (Proteinpulver). Aminosäuren aus dem Profil je 100 g Protein auf die Portion umgerechnet. Natrium aus Salz (0,36 g) berechnet. Verzehr: 30 g DESIGNER® WHEY mit 200 ml kaltem Wasser oder fettarmer Milch in einem Shaker mischen. Empfohlen werden 1-3 Portionen pro Tag. Ideal vor oder nach dem Training oder als Zwischenmahlzeit. Allergene: Milch, Soja. Quelle: https://www.esn.com/products/esn-designer-whey-protein (Stand 28.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3760 mg; L-Arginin 1840 mg; L-Asparaginsäure (Aspartat) 8000 mg; L-Cystein 1760 mg; Glutaminsäure (Glutamat) 13600 mg; Glycin 1360 mg; L-Histidin 1360 mg; L-Isoleucin 4720 mg; L-Leucin 8000 mg; L-Lysin 7120 mg; L-Methionin 1600 mg; L-Phenylalanin 2400 mg; L-Prolin 4480 mg; L-Serin 3760 mg; L-Threonin 5280 mg; L-Tryptophan 1360 mg; L-Tyrosin 2240 mg; L-Valin 4240 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 30 g auf 100 g).",
-   "archived": false,
-   "aminos": {
-    "alanine": 3.68,
-    "arginine": 1.6,
-    "aspartic_acid": 8.8,
-    "cysteine": 2.16,
-    "glutamic_acid": 13.6,
-    "glycine": 0.96,
-    "histidine": 1.2,
-    "isoleucine": 4.88,
-    "leucine": 8.8,
-    "lysine": 7.52,
-    "methionine": 1.44,
-    "phenylalanine": 2.48,
-    "proline": 4.0,
-    "serine": 3.76,
-    "threonine": 6.24,
-    "tryptophan": 1.36,
-    "tyrosine": 2.56,
-    "valine": 4.8
-   },
-   "barcodes": [
-    "4250519699844"
-   ]
-  },
-  {
    "id": "01a18a2f-b512-7130-a15a-59d65cef8b8e",
    "name": "Designer Whey Protein – Peanutbutter Cup",
    "brand": "ESN",
@@ -4076,24 +4042,6 @@
    "archived": false
   },
   {
-   "id": "39927e6c-117e-4472-aa9a-22f2b0c089d5",
-   "name": "Geschmackspulver: Designer Flavour Powder – Strawberry White Chocolate (2)",
-   "brand": "ESN",
-   "basisUnit": "g",
-   "energyKcal": 283.0,
-   "proteinG": 1.8,
-   "carbsG": 25.0,
-   "fatG": 5.6,
-   "fiberG": 56.0,
-   "sugarG": 19.0,
-   "saturatedFatG": 3.4,
-   "saltG": 0.06,
-   "portionName": "Portion",
-   "portionAmount": 3.0,
-   "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Milch, Soja. Quelle: https://www.esn.com/products/designer-flavor-powder (Stand 28.10.2026).",
-   "archived": false
-  },
-  {
    "id": "1f861d38-e4aa-41f8-8576-c6ea2200cb92",
    "name": "Geschmackspulver: Designer Flavour Powder – Tropical Vanilla",
    "brand": "ESN",
@@ -4148,24 +4096,6 @@
    "archived": false
   },
   {
-   "id": "9e5cfa74-4def-4247-beef-8c3761570d7d",
-   "name": "Geschmackspulver: Designer Flavour Powder – White Chocolate (2)",
-   "brand": "ESN",
-   "basisUnit": "g",
-   "energyKcal": 313.0,
-   "proteinG": 2.3,
-   "carbsG": 33.0,
-   "fatG": 8.4,
-   "fiberG": 47.0,
-   "sugarG": 26.0,
-   "saturatedFatG": 5.1,
-   "saltG": 2.1,
-   "portionName": "Portion",
-   "portionAmount": 3.0,
-   "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Milch, Soja. Quelle: https://www.esn.com/products/designer-flavor-powder (Stand 28.10.2026).",
-   "archived": false
-  },
-  {
    "id": "0d97fb1e-934b-455c-97e2-deff9da76505",
    "name": "Geschmackspulver: Designer Flavour Powder – White Chocolate Pistachio",
    "brand": "ESN",
@@ -4184,7 +4114,7 @@
    "archived": false
   },
   {
-   "id": "49c8a69b-0bda-42f0-8ab4-bb5d1eb4b68d",
+   "id": "019a003f-c71e-7b12-891c-1cf2e35827da",
    "name": "GOAT Bar – Apple Cinnamon",
    "brand": "ESN",
    "basisUnit": "g",
@@ -4202,10 +4132,11 @@
    "archived": false,
    "barcodes": [
     "4250519679853"
-   ]
+   ],
+   "category": "Riegel"
   },
   {
-   "id": "b9a397bb-6e6b-4232-9e01-36c412e599af",
+   "id": "019abd18-ffce-70e5-8033-3992ea17d37e",
    "name": "GOAT Bar – Banana Bread",
    "brand": "ESN",
    "basisUnit": "g",
@@ -4219,11 +4150,15 @@
    "saltG": 0.44,
    "portionName": "Portion",
    "portionAmount": 55.0,
-   "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Gluten (Hafer), Ei, Schalenfrüchte (Cashew), Soja, Schalenfrüchte (Walnuss). Quelle: https://www.esn.com/products/goat-bar (Stand 28.10.2026).",
-   "archived": false
+   "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Gluten (Hafer), Ei, Schalenfrüchte (Cashew), Soja, Schalenfrüchte (Walnuss). Quelle: https://www.esn.com/products/goat-bar (Stand 28.10.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
+   "archived": false,
+   "category": "Riegel",
+   "barcodes": [
+    "4250519689227"
+   ]
   },
   {
-   "id": "194df023-d194-458b-9b39-5b2af18b7bf9",
+   "id": "019ad6f3-e396-772e-8090-b14f322c03d0",
    "name": "GOAT Bar – Berries",
    "brand": "ESN",
    "basisUnit": "g",
@@ -4238,7 +4173,11 @@
    "portionName": "Portion",
    "portionAmount": 55.0,
    "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Gluten (Hafer), Ei, Schalenfrüchte (Mandel), Soja, Schalenfrüchte (Cashew). Quelle: https://www.esn.com/products/goat-bar (Stand 28.10.2026).",
-   "archived": false
+   "archived": false,
+   "category": "Riegel",
+   "barcodes": [
+    "4250519679877"
+   ]
   },
   {
    "id": "a86206f6-8c77-454b-86b7-dbc0b11ef6d9",
@@ -4322,7 +4261,7 @@
    ]
   },
   {
-   "id": "7215c443-dcc7-4888-8425-d6950ba3365a",
+   "id": "019a2f93-f67f-76f1-8679-7470db20d792",
    "name": "GOAT Bar – Salty Peanut",
    "brand": "ESN",
    "basisUnit": "g",
@@ -4336,8 +4275,12 @@
    "saltG": 0.95,
    "portionName": "Portion",
    "portionAmount": 55.0,
-   "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Gluten (Hafer), Erdnuss, Ei, Soja. Quelle: https://www.esn.com/products/goat-bar (Stand 28.10.2026).",
-   "archived": false
+   "notes": "Nährwerte je 100 g laut Hersteller. Allergene: Gluten (Hafer), Erdnuss, Ei, Soja. Quelle: https://www.esn.com/products/goat-bar (Stand 28.10.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
+   "archived": false,
+   "category": "Riegel",
+   "barcodes": [
+    "4250519683829"
+   ]
   },
   {
    "id": "34380b80-6845-4b9b-87c4-6784beea004c",
@@ -5180,44 +5123,6 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Werte je 1 Portion laut Hersteller (Proteinpulver). Aminosäuren aus dem Profil je 100 g Protein auf die Portion umgerechnet. Natrium aus Salz (0,03 g) berechnet. Verzehr: 30 g ISOCLEAR® mit 500 ml kaltem Wasser in einem Shaker mixen und 1-2 Minuten ruhen lassen. Es wird der Verzehr von bis zu drei Portionen à 30 g pro Tag empfohlen; z.B. nach dem Aufstehen, nach dem Training oder sogar währenddessen, als proteinreiches Erfrischungsgetränk. Allergene: Milch. Hinweis: Das Produkt ist kein Ersatz für eine ausgewogene und abwechslungsreiche Ernährung sowie gesunde Lebensweise. Quelle: https://www.esn.com/products/esn-isoclear-whey-isolate (Stand 28.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 4160 mg; L-Arginin 1520 mg; L-Asparaginsäure (Aspartat) 8800 mg; L-Cystein 1360 mg; Glutaminsäure (Glutamat) 14400 mg; Glycin 1120 mg; L-Histidin 1200 mg; L-Isoleucin 5120 mg; L-Leucin 8800 mg; L-Lysin 7680 mg; L-Methionin 1680 mg; L-Phenylalanin 2240 mg; L-Prolin 4880 mg; L-Serin 3600 mg; L-Th…",
-   "archived": false,
-   "aminos": {
-    "alanine": 4.64,
-    "arginine": 1.68,
-    "aspartic_acid": 9.6,
-    "cysteine": 1.44,
-    "glutamic_acid": 16.0,
-    "glycine": 1.2,
-    "histidine": 1.28,
-    "isoleucine": 5.68,
-    "leucine": 9.6,
-    "lysine": 8.8,
-    "methionine": 1.84,
-    "phenylalanine": 2.48,
-    "proline": 5.44,
-    "serine": 4.0,
-    "threonine": 6.24,
-    "tryptophan": 1.44,
-    "tyrosine": 2.32,
-    "valine": 5.04
-   }
-  },
-  {
-   "id": "01a18a2f-ba99-7346-8d1a-d29b7722d7d8",
-   "name": "Isoclear Whey Protein Isolate – Fresh Orange (908g)",
-   "brand": "ESN",
-   "basisUnit": "g",
-   "energyKcal": 350.0,
-   "proteinG": 80.0,
-   "carbsG": 2.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.17,
-   "portionName": "Portion",
-   "portionAmount": 30.0,
-   "notes": "Werte je 1 Portion laut Hersteller (Proteinpulver). Aminosäuren aus dem Profil je 100 g Protein auf die Portion umgerechnet. Natrium aus Salz (0,05 g) berechnet. Verzehr: 30 g ISOCLEAR® mit 500 ml kaltem Wasser in einem Shaker mixen und 1-2 Minuten ruhen lassen. Es wird der Verzehr von bis zu drei Portionen à 30 g pro Tag empfohlen; z.B. nach dem Aufstehen, nach dem Training oder sogar währenddessen, als proteinreiches Erfrischungsgetränk. Allergene: Milch. Hinweis: Das Produkt ist kein Ersatz für eine ausgewogene und abwechslungsreiche Ernährung sowie gesunde Lebensweise. Quelle: https://www.esn.com/products/esn-isoclear-whey-isolate (Stand 28.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 4160 mg; L-Arginin 1520 mg; L-Asparaginsäure (Aspartat) 8800 mg; L-Cystein 1360 mg; Glutaminsäure (Glutamat) 14400 mg; Glycin 1120 mg; L-Histidin 1200 mg; L-Isoleucin 5120 mg; L-Leucin 8800 mg; L-Lysin 7680 mg; L-Methionin 1680 mg; L-Phenylalanin 2240 mg; L-Prolin 4880 mg; L-Serin 3600 mg; L-Th…",
    "archived": false,
    "aminos": {
     "alanine": 4.64,
@@ -10509,36 +10414,8 @@
    }
   },
   {
-   "id": "eeec5270-eb94-461d-a0c5-11093f647f49",
-   "name": "Ultrapure Kreatin Pulver – Fresh Cherry (300g)",
-   "manufacturer": "ESN",
-   "unit": "Portion(en)",
-   "servingAmount": 1.0,
-   "dailyDose": false,
-   "notes": "Werte je 1 Portion laut Hersteller (Kreatin). Verzehr: Für eine Portion rührst du 3,5g (Neutral) bzw. 4g (Fresh Cherry, Fizzy Orange, Watermelon) Pulver in 100 ml Wasser oder dem Getränk deiner Wahl ein. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Nahrungsergänzungsmittel sind kein Ersatz für eine abwechslungsreiche und ausgewogene Ernährung sowie eine gesunde Lebensweise. Außerhalb der Reichweite von kleinen Kindern lagern. Quelle: https://www.esn.com/products/esn-ultrapure-creatine-monohydrate (Stand 28.10.2026).",
-   "archived": false,
-   "values": {
-    "creatine": 3.0,
-    "creatine_monohydrate": 3.5
-   }
-  },
-  {
    "id": "b90ed5a9-2692-476a-a633-843ed5f11a6b",
    "name": "Ultrapure Kreatin Pulver – Neutral",
-   "manufacturer": "ESN",
-   "unit": "Portion(en)",
-   "servingAmount": 1.0,
-   "dailyDose": false,
-   "notes": "Werte je 1 Tagesportion laut Hersteller (Kreatin). Verzehr: Für eine Portion rührst du 3,5g (Neutral) bzw. 4g (Fresh Cherry, Fizzy Orange, Watermelon) Pulver in 100 ml Wasser oder dem Getränk deiner Wahl ein. Hinweis: Die angegebene empfohlene tägliche Verzehrsmenge darf nicht überschritten werden. Nahrungsergänzungsmittel sind kein Ersatz für eine abwechslungsreiche und ausgewogene Ernährung sowie eine gesunde Lebensweise. Außerhalb der Reichweite von kleinen Kindern lagern. Quelle: https://www.esn.com/products/esn-ultrapure-creatine-monohydrate (Stand 28.10.2026).",
-   "archived": false,
-   "values": {
-    "creatine": 3.0,
-    "creatine_monohydrate": 3.5
-   }
-  },
-  {
-   "id": "fa2cd73d-f2b5-40b2-8ff6-fdb3f07be5b6",
-   "name": "Ultrapure Kreatin Pulver – Neutral (300g)",
    "manufacturer": "ESN",
    "unit": "Portion(en)",
    "servingAmount": 1.0,
@@ -10932,6 +10809,88 @@
    "values": {
     "zinc": 25.0
    }
+  }
+ ],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "06ca2556-f794-4a6f-a833-6274d508e213",
+   "into": "019a855c-2eec-7002-8720-56d82969bf1d"
+  },
+  {
+   "kind": "food",
+   "from": "019a5440-027c-7206-8454-5459c0c41644",
+   "into": "019ada08-a81e-7db2-8bf5-5c18dcaebdc2"
+  },
+  {
+   "kind": "food",
+   "from": "6639ba37-5b14-425d-b688-d49658fa42e2",
+   "into": "019ada08-a81e-7db2-8bf5-5c18dcaebdc2"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-b4f8-7183-afdd-942965f4bcc0",
+   "into": "01a18a2f-b4da-77a8-8784-37957641cfa4"
+  },
+  {
+   "kind": "food",
+   "from": "39927e6c-117e-4472-aa9a-22f2b0c089d5",
+   "into": "98ebd8b6-a521-4870-bf59-1759b0000804"
+  },
+  {
+   "kind": "food",
+   "from": "9e5cfa74-4def-4247-beef-8c3761570d7d",
+   "into": "7d94f25f-7e6f-4ea2-b743-ec7185886e8e"
+  },
+  {
+   "kind": "food",
+   "from": "49c8a69b-0bda-42f0-8ab4-bb5d1eb4b68d",
+   "into": "019a003f-c71e-7b12-891c-1cf2e35827da"
+  },
+  {
+   "kind": "food",
+   "from": "019a1c41-7a96-7df1-8114-b3c901949a71",
+   "into": "019abd18-ffce-70e5-8033-3992ea17d37e"
+  },
+  {
+   "kind": "food",
+   "from": "b9a397bb-6e6b-4232-9e01-36c412e599af",
+   "into": "019abd18-ffce-70e5-8033-3992ea17d37e"
+  },
+  {
+   "kind": "food",
+   "from": "019aea23-1b2c-7ecc-8994-2257e5be83d7",
+   "into": "019ad6f3-e396-772e-8090-b14f322c03d0"
+  },
+  {
+   "kind": "food",
+   "from": "194df023-d194-458b-9b39-5b2af18b7bf9",
+   "into": "019ad6f3-e396-772e-8090-b14f322c03d0"
+  },
+  {
+   "kind": "food",
+   "from": "019a0dd2-e3c5-7da3-815a-e0e44d4fefa6",
+   "into": "019a2f93-f67f-76f1-8679-7470db20d792"
+  },
+  {
+   "kind": "food",
+   "from": "7215c443-dcc7-4888-8425-d6950ba3365a",
+   "into": "019a2f93-f67f-76f1-8679-7470db20d792"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-ba99-7346-8d1a-d29b7722d7d8",
+   "into": "01a18a2f-ba7d-7342-b2ef-d802730a2b4b"
+  },
+  {
+   "kind": "supplement",
+   "from": "eeec5270-eb94-461d-a0c5-11093f647f49",
+   "into": "9a595e39-9d05-4274-ae85-20e6df56850b"
+  },
+  {
+   "kind": "supplement",
+   "from": "fa2cd73d-f2b5-40b2-8ff6-fdb3f07be5b6",
+   "into": "b90ed5a9-2692-476a-a633-843ed5f11a6b"
   }
  ]
 }

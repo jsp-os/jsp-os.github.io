@@ -5,7 +5,7 @@
   "key": "sonnentor",
   "manufacturer": "Sonnentor",
   "title": "Sonnentor – Bio-Tee, Gewürze, Kaffee, Sirupe und Feinkost",
-  "version": "2026.12.20",
+  "version": "2026.12.31.4",
   "source": "https://www.sonnentor.com/de-at/onlineshop/",
   "description": "Einzelprodukte von sonnentor.com (Stand 20.12.2026) → Lebensmitteldatenbank, je Produkt mit Rubrik, Zutaten und Produktlink. Nährwerte je 100 g laut Seite; Tee je 100 ml zubereitet (Richtwerte der Grundsorte, Koffein anteilig), Fruchtsirupe je 100 ml fertiges Getränk. Ohne Sets und Sortimente."
  },
@@ -142,12 +142,13 @@
    "waterG": 100.0,
    "portionName": "Tasse",
    "portionAmount": 250.0,
-   "notes": "Angaben laut https://www.sonnentor.com/de-at/onlineshop/tee/kraeuter-pur/pfefferminze-lose-bio (Stand 20.12.2026); Werte je 100 ml zubereiteter Tee: Sonnentor nennt keine Nährwerte, Richtwerte der Grundsorte „Kräutertee (Mischung)“ (BLS 4.0). Rubrik: Tee > Kräuter Pur. EAN 9004145002098. Eigenschaften: vegan, vegetarisch, ohne Zusatz von Kochsalz, 100% bio. Zubereitung: Zerbrich je Tasse (200 ml) so viele Kräuter, wie auf einem gehäuften TL Platz haben. Mit kochendem Wasser übergießen und 5-10 Min. ziehen lassen. Koffeinfrei. Zutaten: Pfefferminze.",
+   "notes": "Angaben laut https://www.sonnentor.com/de-at/onlineshop/tee/kraeuter-pur/pfefferminze-lose-bio (Stand 20.12.2026); Werte je 100 ml zubereiteter Tee: Sonnentor nennt keine Nährwerte, Richtwerte der Grundsorte „Kräutertee (Mischung)“ (BLS 4.0). Rubrik: Tee > Kräuter Pur. EAN 9004145002098. Eigenschaften: vegan, vegetarisch, ohne Zusatz von Kochsalz, 100% bio. Zubereitung: Zerbrich je Tasse (200 ml) so viele Kräuter, wie auf einem gehäuften TL Platz haben. Mit kochendem Wasser übergießen und 5-10 Min. ziehen lassen. Koffeinfrei. Zutaten: Pfefferminze. Ergänzt aus Open Food Facts (Code 9004145002098: Stärke 0 g).",
    "category": "Tee · Kräuter Pur",
    "archived": false,
    "barcodes": [
     "9004145002098"
-   ]
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019bbfb4-108d-7f9a-82ec-9eaa5e42e37c",
@@ -4861,12 +4862,12 @@
    "carbsG": 0.0,
    "fatG": 0.0,
    "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
-   "saltG": null,
+   "sugarG": 0.0,
+   "saturatedFatG": 0.0,
+   "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.sonnentor.com/de-at/onlineshop/gewuerze/gewuerze-pur/pfeffer-schwarz-ganz-bio-packung2 (Stand 20.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen. Rubrik: Gewürze > Gewürze Pur. EAN 9004145008809. Eigenschaften: vegan, ohne Knoblauch, hefefrei, vegetarisch, ohne Zusatz von Kochsalz, 100% bio. Zutaten: Pfeffer schwarz.",
+   "notes": "Angaben laut https://www.sonnentor.com/de-at/onlineshop/gewuerze/gewuerze-pur/pfeffer-schwarz-ganz-bio-packung2 (Stand 20.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen. Rubrik: Gewürze > Gewürze Pur. EAN 9004145008809. Eigenschaften: vegan, ohne Knoblauch, hefefrei, vegetarisch, ohne Zusatz von Kochsalz, 100% bio. Zutaten: Pfeffer schwarz. Ergänzt aus Open Food Facts (Code 9004145008809: Zucker 0 g, gesättigte Fettsäuren 0 g, Salz 0 g).",
    "category": "Gewürze Pur",
    "archived": false,
    "barcodes": [
@@ -7588,13 +7589,13 @@
    "proteinG": 6.96,
    "carbsG": 55.5,
    "fatG": 0.58,
-   "fiberG": null,
+   "fiberG": 10.57,
    "sugarG": 54.04,
    "saturatedFatG": 0.17,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.sonnentor.com/de-at/onlineshop/gewuerze/suesse-mischungen/zimtfloeckchen-zuckerroeckchen-bio-streudose (Stand 20.12.2026); Werte je 100 g Trockenprodukt laut Produktseite. Rubrik: Gewürze > Süße Mischungen. EAN 9004145077713. Eigenschaften: vegan, ohne Knoblauch, hefefrei, vegetarisch, 100% bio. Zutaten: Roh-Rohrzucker 53 %, Zimt Cassia 22 %, Zimt (Cinnamomum verum) 11 %, Kardamom, Zitronenschalen, Nelken, Tonkabohnen.",
+   "notes": "Angaben laut https://www.sonnentor.com/de-at/onlineshop/gewuerze/suesse-mischungen/zimtfloeckchen-zuckerroeckchen-bio-streudose (Stand 20.12.2026); Werte je 100 g Trockenprodukt laut Produktseite. Rubrik: Gewürze > Süße Mischungen. EAN 9004145077713. Eigenschaften: vegan, ohne Knoblauch, hefefrei, vegetarisch, 100% bio. Zutaten: Roh-Rohrzucker 53 %, Zimt Cassia 22 %, Zimt (Cinnamomum verum) 11 %, Kardamom, Zitronenschalen, Nelken, Tonkabohnen. Ergänzt aus Open Food Facts (Code 9004145077713: Ballaststoffe 10,57 g).",
    "category": "Süße Mischungen",
    "archived": false,
    "barcodes": [
@@ -8094,18 +8095,19 @@
    "proteinG": 0.0,
    "carbsG": 0.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 99.5,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.sonnentor.com/de-at/onlineshop/gewuerze/salz-pur-mischungen/meersalz-mit-jodhaltiger-alge-packung2 (Stand 20.12.2026); Werte je 100 g Trockenprodukt laut Produktseite. Rubrik: Gewürze > Salz Pur & Mischungen. EAN 9004145012097. Eigenschaften: vegan, vegetarisch, ohne Zusatz von Zucker, von Hand verpackt, Folie kompostierbar. Zutaten: Meersalz, Algen 0,4%.Enthaltene Mineralien:bezogen auf 100 g (% der Referenzmenge)Jod 2000 µg (1333 %).",
+   "notes": "Angaben laut https://www.sonnentor.com/de-at/onlineshop/gewuerze/salz-pur-mischungen/meersalz-mit-jodhaltiger-alge-packung2 (Stand 20.12.2026); Werte je 100 g Trockenprodukt laut Produktseite. Rubrik: Gewürze > Salz Pur & Mischungen. EAN 9004145012097. Eigenschaften: vegan, vegetarisch, ohne Zusatz von Zucker, von Hand verpackt, Folie kompostierbar. Zutaten: Meersalz, Algen 0,4%.Enthaltene Mineralien:bezogen auf 100 g (% der Referenzmenge)Jod 2000 µg (1333 %). Ergänzt aus Open Food Facts (Code 9004145012097: Ballaststoffe 0 g, Stärke 0 g).",
    "category": "Salz Pur & Mischungen",
    "archived": false,
    "barcodes": [
     "9004145012097"
-   ]
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019b6c73-d903-7315-88ec-70b4eaf28a1a",
@@ -8930,18 +8932,21 @@
    "proteinG": 8.9,
    "carbsG": 45.0,
    "fatG": 25.0,
-   "fiberG": null,
+   "fiberG": 6.3,
    "sugarG": 17.0,
    "saturatedFatG": 10.0,
    "saltG": 0.48,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.sonnentor.com/de-at/onlineshop/geschenke/zum-geburtstag/mohnzelten-bio (Stand 20.12.2026); Werte je 100 g laut Produktseite. Rubrik: Süßes & Feinkost > Kekse. EAN 9004145817777. Eigenschaften: vegetarisch, 100% bio. Allergene: Gluten (Getreide), Milch. Kann Spuren von Sellerie, Sesamsamen, Schalenfrüchte, Sojabohnen enthalten. Zutaten: WEIZENmehl bio, Mohn 24% bio, BUTTER bio, Zucker bio, MILCH bio, Kartoffel bio, Wasser, DINKELgebäckbrösel bio (DINKELmehl bio und -schrot bio, WEIZENmehl bio, Wasser, Hefe, Salz), EI bio, Backtriebmittel bio: Monokaliumtartrat, Natriumhydrogencarbonat, Salz, Zimt bio.",
+   "notes": "Angaben laut https://www.sonnentor.com/de-at/onlineshop/geschenke/zum-geburtstag/mohnzelten-bio (Stand 20.12.2026); Werte je 100 g laut Produktseite. Rubrik: Süßes & Feinkost > Kekse. EAN 9004145817777. Eigenschaften: vegetarisch, 100% bio. Allergene: Gluten (Getreide), Milch. Kann Spuren von Sellerie, Sesamsamen, Schalenfrüchte, Sojabohnen enthalten. Zutaten: WEIZENmehl bio, Mohn 24% bio, BUTTER bio, Zucker bio, MILCH bio, Kartoffel bio, Wasser, DINKELgebäckbrösel bio (DINKELmehl bio und -schrot bio, WEIZENmehl bio, Wasser, Hefe, Salz), EI bio, Backtriebmittel bio: Monokaliumtartrat, Natriumhydrogencarbonat, Salz, Zimt bio. Ergänzt aus Open Food Facts (Code 9004145817777: Ballaststoffe 6,3 g, einfach ungesättigte Fettsäuren 4,5 g, mehrfach ungesättigte Fettsäuren 7,87 g, Stärke 24,85 g).",
    "category": "Kekse",
    "archived": false,
    "barcodes": [
     "9004145817777"
-   ]
+   ],
+   "monoFatG": 4.5,
+   "polyFatG": 7.87,
+   "starchG": 24.85
   },
   {
    "id": "019b96ac-0638-7c29-82a4-cd718eec5dec",

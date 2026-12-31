@@ -341,6 +341,7 @@ export function verdictData(db = buildDb(), date = today()) {
   } catch {
     units = [];
   }
+  const napsToday = (db.naps ?? []).filter((r) => r.date === date).map(O.sleepNap);
   const nap = D.napAdvice.napAdvice({
     sleepMin: day?.sleepMin ?? null,
     sleepTargetMin: data.goal?.sleepMin ?? null,
@@ -348,10 +349,10 @@ export function verdictData(db = buildDb(), date = today()) {
     hrvBase: day?.hrvBase ?? null,
     bedTimes: data.sleep.filter((l) => l.date > sh(date, -15) && l.date <= date).map((l) => l.bedTime),
     units,
-    napsToday: (db.naps ?? []).filter((r) => r.date === date).map(O.sleepNap),
+    napsToday,
   });
   return {
-    verdict: D.dayVerdict.dayVerdict({ date, day, readiness: D.dashboard.readiness(data, date, data.goal?.sleepMin ?? null, grip), hrvRule: D.hrvRuleToday(data.measurements, date), advice, nap }),
+    verdict: D.dayVerdict.dayVerdict({ date, day, napNow: D.recoveryCockpit.napRecovery(day, napsToday, data.goal?.sleepMin ?? null), readiness: D.dashboard.readiness(data, date, data.goal?.sleepMin ?? null, grip), hrvRule: D.hrvRuleToday(data.measurements, date), advice, nap }),
     consent,
     nap,
   };
@@ -367,6 +368,7 @@ export function verdictBlockHtml({ verdict: v, consent }) {
       <div class="verdict__text"><p class="verdict__label">${esc(v.band ? v.label : "Noch keine Tagesaussage")}</p>
         ${v.band && ok && v.action ? `<p class="verdict__action">${esc(v.action)}</p>` : ""}
         ${v.band ? "" : `<p class="muted small">${esc(v.headline)}</p>`}</div></div>
+    ${v.morning !== null ? `<p class="muted small"><strong>Mit Nap gerechnet:</strong> am Morgen ${v.morning}, jetzt ${v.score} von 100.</p>` : ""}
     ${v.brakes.length ? `<p class="muted small"><strong>Gebremst durch:</strong> ${esc(v.brakes.join("; "))}.</p>` : ""}
     ${ok && v.ongoing.length ? `<p class="muted small"><strong>Dauerthemen (14 Tage):</strong> ${esc(v.ongoing.map((o) => `${o.title} – ${o.basis}`).join("; "))}.</p>` : ""}
     ${v.nap ? `<p class="verdict__nap small"><strong>Powernap:</strong> ${esc(v.nap.text)} Anlass: ${esc(v.nap.reasons.join("; "))}. <button type="button" class="linkbtn small" data-act="menu-go" data-arg="recovery">Zum Nap-Wecker</button></p>` : ""}</div>`;

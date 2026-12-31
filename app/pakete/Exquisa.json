@@ -5,7 +5,7 @@
   "key": "exquisa",
   "manufacturer": "Exquisa",
   "title": "Exquisa – Frischkäse, Skyr, Fitline Protein, Quark",
-  "version": "2026.12.21",
+  "version": "2026.12.31.5",
   "source": "https://www.exquisa.de/produkte/",
   "description": "Produkte von exquisa.de (Stand 21.12.2026) mit Nährwerten je 100 g und Zutaten → Lebensmitteldatenbank."
  },
@@ -85,44 +85,6 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.exquisa.de/produkte/fitline-protein/vanillegeschmack/ (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Fitline Protein. Allergene: Milch. Zutaten: Speisequark (49%), Joghurt aus entrahmter Milch (41%), Vanillezubreitung (Wasser, Zucker, Glukose-Fruktose-Sirup, modifizierte Stärke, natürliches Bourbon-Vanille-Aroma, Aroma, Farbstoff: Carotin; Süßungsmittel: Sucralose, Acesulfam K).",
    "category": "Fitline Protein",
-   "archived": false
-  },
-  {
-   "id": "019afe45-f064-7b12-8c2c-9ad60151033d",
-   "name": "Exquisa Frischkaese 300G Der Sahnige Kräuter",
-   "brand": "Exquisa",
-   "basisUnit": "g",
-   "energyKcal": 235.0,
-   "proteinG": 5.5,
-   "carbsG": 3.2,
-   "fatG": 22.0,
-   "fiberG": null,
-   "sugarG": 3.0,
-   "saturatedFatG": 15.4,
-   "saltG": 1.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.exquisa.de/produkte/frischkaese-300g/der-sahnige-kraeuter/ (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frischkaese 300G. Allergene: Milch. Zutaten: Frischkäse, Kräuter, Zwiebeln, Knoblauch, Gewürzextrakte, Speisesalz, Verdickungsmittel: Guarkernmehl.",
-   "category": "Frischkaese 300G",
-   "archived": false
-  },
-  {
-   "id": "019a77ff-83e9-7fea-8438-5c01b50c5e06",
-   "name": "Exquisa Frischkaese 300G Der Sahnige Natur",
-   "brand": "Exquisa",
-   "basisUnit": "g",
-   "energyKcal": 238.0,
-   "proteinG": 5.5,
-   "carbsG": 3.0,
-   "fatG": 22.5,
-   "fiberG": null,
-   "sugarG": 3.0,
-   "saturatedFatG": 15.7,
-   "saltG": 0.7,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.exquisa.de/produkte/frischkaese-300g/der-sahnige-natur/ (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frischkaese 300G. Allergene: Milch. Zutaten: Frischkäse, Sahnejoghurt mild, Speisesalz.",
-   "category": "Frischkaese 300G",
    "archived": false
   },
   {
@@ -254,7 +216,7 @@
    "saltG": 1.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.exquisa.de/produkte/frischkaese/der-sahnige-kraeuter/ (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frischkaese. Allergene: Milch. Zutaten: Frischkäse, Kräuter, Zwiebeln, Knoblauch, Gewürzextrakte, Speisesalz, Verdickungsmittel: Guarkernmehl.",
+   "notes": "Angaben laut https://www.exquisa.de/produkte/frischkaese/der-sahnige-kraeuter/ (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frischkaese. Allergene: Milch. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Sellerie. Zutaten: Frischkäse, Kräuter, Zwiebeln, Knoblauch, Gewürzextrakte, Speisesalz, Verdickungsmittel: Guarkernmehl.",
    "category": "Frischkaese",
    "archived": false
   },
@@ -316,25 +278,6 @@
    "archived": false
   },
   {
-   "id": "019afa6e-a95c-7add-8e55-565bfad219f7",
-   "name": "Exquisa Frischkaese Fitline Natur 0,2% Fett",
-   "brand": "Exquisa",
-   "basisUnit": "g",
-   "energyKcal": 62.0,
-   "proteinG": 10.4,
-   "carbsG": 3.5,
-   "fatG": 0.2,
-   "fiberG": null,
-   "sugarG": 3.5,
-   "saturatedFatG": 0.1,
-   "saltG": 0.65,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.exquisa.de/produkte/frischkaese/fitline-natur/ (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frischkaese. Allergene: Milch. Zutaten: Frischkäse, Inulin, Speisesalz, Zucker, Verdickungsmittel Guarkernmehl, Carrageen.",
-   "category": "Frischkaese",
-   "archived": false
-  },
-  {
    "id": "019aa9dd-990f-7949-861c-b1c5178289e1",
    "name": "Exquisa Frischkaese Fitline Paprika-Chili",
    "brand": "Exquisa",
@@ -354,7 +297,7 @@
    "archived": false
   },
   {
-   "id": "019ad387-1c40-724d-8312-6548005a64e8",
+   "id": "019a2f77-43f5-777f-8f6c-35c3fa079ede",
    "name": "Exquisa Frischkaese Joghurt Kräuter",
    "brand": "Exquisa",
    "basisUnit": "g",
@@ -362,15 +305,21 @@
    "proteinG": 6.5,
    "carbsG": 3.3,
    "fatG": 14.1,
-   "fiberG": null,
+   "fiberG": 0.34,
    "sugarG": 3.2,
    "saturatedFatG": 9.9,
    "saltG": 1.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.exquisa.de/produkte/frischkaese/joghurt-krauter/ (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frischkaese. Allergene: Milch. Zutaten: Frischkäse, 5 % Sahnejoghurt mild, Speisesalz, Kräuter, Knoblauch, Gewürzextrakte, Zwiebeln, Verdickungsmittel: Guarkernmehl, Carrageen.",
+   "notes": "Angaben laut https://www.exquisa.de/produkte/frischkaese/joghurt-krauter/ (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frischkaese. Allergene: Milch. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei, Sellerie. Zutaten: Frischkäse, 5 % Sahnejoghurt mild, Speisesalz, Kräuter, Knoblauch, Gewürzextrakte, Zwiebeln, Verdickungsmittel: Guarkernmehl, Carrageen.",
    "category": "Frischkaese",
-   "archived": false
+   "archived": false,
+   "monoFatG": 3.11,
+   "polyFatG": 0.4,
+   "starchG": 0.08,
+   "barcodes": [
+    "4019300005161"
+   ]
   },
   {
    "id": "019ac986-a5b9-71d9-8c57-470e3086900d",
@@ -582,7 +531,7 @@
    "archived": false
   },
   {
-   "id": "019a394c-6624-7623-8d35-0affe4016486",
+   "id": "019a2c7f-1388-7794-8e27-f9dcd15fef7a",
    "name": "Exquisa Milder Skyr Vanille",
    "brand": "Exquisa",
    "basisUnit": "g",
@@ -596,9 +545,12 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.exquisa.de/produkte/milder-skyr/vanille/ (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Milder Skyr. Allergene: Milch. Zutaten: Frischkäse, 10 % Vanillezubereitung (Zucker, modifizierte Stärke, natürliches Vanillearoma, färbendes Karottenkonzentrat, natürliches Aroma (enthält Milch), Bourbon-Vanille-Extrakt, Vanilleschoten extrahiert).",
+   "notes": "Angaben laut https://www.exquisa.de/produkte/milder-skyr/vanille/ (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Milder Skyr. Allergene: Milch. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei. Zutaten: Frischkäse, 10 % Vanillezubereitung (Zucker, modifizierte Stärke, natürliches Vanillearoma, färbendes Karottenkonzentrat, natürliches Aroma (enthält Milch), Bourbon-Vanille-Extrakt, Vanilleschoten extrahiert).",
    "category": "Milder Skyr",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019300168507"
+   ]
   },
   {
    "id": "019af4fd-45c9-7113-8c5d-0bfeb0c2870d",
@@ -791,5 +743,42 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019afa6e-a95c-7add-8e55-565bfad219f7",
+   "into": "019a2a06-742d-726e-8353-d9a395974a13"
+  },
+  {
+   "kind": "food",
+   "from": "019a831d-b526-7657-89f5-65f2b37619a2",
+   "into": "019a4353-78f1-73cb-8552-759bd6f34c8c"
+  },
+  {
+   "kind": "food",
+   "from": "019afe45-f064-7b12-8c2c-9ad60151033d",
+   "into": "019a4353-78f1-73cb-8552-759bd6f34c8c"
+  },
+  {
+   "kind": "food",
+   "from": "019a77ff-83e9-7fea-8438-5c01b50c5e06",
+   "into": "019a17a7-496d-7366-854d-8a0a0e6fc608"
+  },
+  {
+   "kind": "food",
+   "from": "019a6869-e035-7e04-8a9b-299f48da4755",
+   "into": "019aa9dd-990f-7949-861c-b1c5178289e1"
+  },
+  {
+   "kind": "food",
+   "from": "019ad387-1c40-724d-8312-6548005a64e8",
+   "into": "019a2f77-43f5-777f-8f6c-35c3fa079ede"
+  },
+  {
+   "kind": "food",
+   "from": "019a394c-6624-7623-8d35-0affe4016486",
+   "into": "019a2c7f-1388-7794-8e27-f9dcd15fef7a"
+  }
+ ]
 }

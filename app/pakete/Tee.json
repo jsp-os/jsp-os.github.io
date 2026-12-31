@@ -5,7 +5,7 @@
   "key": "tee",
   "manufacturer": "Tee",
   "title": "Tee – Meßmer, Twinings, Teekanne",
-  "version": "2026.12.19",
+  "version": "2026.12.31.5",
   "source": "https://messmer.at/collections/alle-tees",
   "description": "Tees von Meßmer (messmer.at), Twinings (twinings.at) und Teekanne (teekanne.at), Stand 19.12.2026: Schwarz-, Grün-, Kräuter-, Früchte- und Rooibostee, Cold Tea → Lebensmitteldatenbank (je 100 ml zubereiteter Tee laut Hersteller; ohne Angabe ohne Werte). Marke = Hersteller. Ohne Sets, Boxen und Zubehör."
  },
@@ -66,7 +66,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/apfel-vanille (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,75 g (55 g). Preis 2,99 €. Zutaten: Apfel² (31%), Hagebutten¹,², Hibiskus², Aroma, Zimt², Orangenschalen², Pfefferminze², Zitronengras², Säuerungsmittel: Citronensäure, Süßkraut², süße Brombeerblätter², schwarze Johannisbeeren², Vanilleschoten². ¹30% der Kräuter, Früchte und Gewürze sind Fair Trade zertifiziert – Hagebutten. ²50% Rainforest Alliance Certified.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221030015"
+   ]
   },
   {
    "id": "019a452e-5cb4-73fb-823c-0714764bcd5a",
@@ -123,7 +126,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/bio-alpenkraeuter (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 20 Teebeutel à 2 g (40 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Kamille*, Bio Melisse*, Bio Pfefferminze*, Bio Brombeerblätter*, Bio Salbei*, Bio Erdbeerblätter,* Bio Schafgarbenkraut*. *50% Rainforest Alliance Certified. Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221035140"
+   ]
   },
   {
    "id": "019a545f-fa55-7828-80b5-1e2334365610",
@@ -229,15 +235,19 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/classic-moments-bio-darjeeling (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Schwarztee. Packung 18 Teebeutel à 1,50 g (27 g). Preis 4,35 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Schwarzer Tee. Rainforest Alliance Certified Codenummer der Kontrollbehörde: DE-ÖKO-001 Ort der Erzeugung der landwirtschaftlichen Ausgangsstoffe: Nicht-EU-Landwirtschaft Von Natur aus vegan, laktosefrei und glutenfrei.",
+   "notes": "Angaben laut https://messmer.at/products/classic-moments-bio-darjeeling (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Schwarztee. Packung 18 Teebeutel à 1,50 g (27 g). Preis 4,35 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Schwarzer Tee. Rainforest Alliance Certified Codenummer der Kontrollbehörde: DE-ÖKO-001 Ort der Erzeugung der landwirtschaftlichen Ausgangsstoffe: Nicht-EU-Landwirtschaft Von Natur aus vegan, laktosefrei und glutenfrei. Ergänzt aus Open Food Facts (Code 4001257218206: Ballaststoffe 0 g, Stärke 0 g).",
    "category": "Schwarztee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257218206"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a1817-6e4b-70eb-8e7f-604e75a7b0c0",
@@ -259,25 +269,6 @@
    "archived": false
   },
   {
-   "id": "019af916-8417-76d9-8799-276afa0d6886",
-   "name": "Bio Earl Grey (18 Teebeutel à 1,75 g)",
-   "brand": "Meßmer",
-   "basisUnit": "ml",
-   "energyKcal": 1.0,
-   "proteinG": 0.0,
-   "carbsG": 0.2,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/classic-moments-bio-earl-grey (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Schwarztee. Packung 18 Teebeutel à 1,75 g (26,25 g). Preis 4,35 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Schwarzer Tee*, natürliches Bio Bergamottearoma. *Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei.",
-   "category": "Schwarztee",
-   "archived": false
-  },
-  {
    "id": "019a2376-f880-7bcf-831b-3f913dc456b5",
    "name": "Bio Earl Grey (20 Teebeutel à 1,75 g)",
    "brand": "Meßmer",
@@ -294,7 +285,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/bio-earl-grey (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Schwarztee. Packung 20 Teebeutel à 1,75 g (35 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Schwarzer Tee*, Bio Bergamotteöl (6,5%), natürliches Bergamotte-Aroma, Bio Zitronenöl (1%). * Rainforest Alliance Certified. DE-ÖKO-001 EU-/Nicht-EU-Landwirtschaft.",
    "category": "Schwarztee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257218404"
+   ]
   },
   {
    "id": "019adb65-204e-7d7c-8762-b4a6d55f1dbe",
@@ -419,15 +413,20 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/bio-gruener-tee (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Grüner Tee. Packung 20 Teebeutel à 1,75 g (35 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Grüner Tee. DE-ÖKO-001 Nicht-EU-Landwirtschaft Von Natur aus vegan, laktosefrei und glutenfrei.",
+   "notes": "Angaben laut https://messmer.at/products/bio-gruener-tee (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Grüner Tee. Packung 20 Teebeutel à 1,75 g (35 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Grüner Tee. DE-ÖKO-001 Nicht-EU-Landwirtschaft Von Natur aus vegan, laktosefrei und glutenfrei. Ergänzt aus Open Food Facts (Code 4002221038240: Ballaststoffe 0 g, Stärke 0 g).",
    "category": "Grüner Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221009844",
+    "4002221038240"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a9d48-934b-7470-835b-45535f5751ee",
@@ -468,25 +467,6 @@
    "archived": false
   },
   {
-   "id": "019a3f85-a7e3-7486-8c04-c076d2910cfc",
-   "name": "Bio Kamille (18 Teebeutel à 1,5 g)",
-   "brand": "Meßmer",
-   "basisUnit": "ml",
-   "energyKcal": 1.0,
-   "proteinG": 0.0,
-   "carbsG": 0.2,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/bio-kamille (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 18 Teebeutel à 1,5 g (27 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Kamille. DE-ÖKO-001 EU-/Nicht-EU-Landwirtschaft Von Natur aus vegan, laktosefrei und glutenfrei.",
-   "category": "Kräutertee",
-   "archived": false
-  },
-  {
    "id": "019afa53-25bc-7aaa-85c9-cd754b40fecc",
    "name": "Bio Kamille (18 Teebeutel à 1,50 g)",
    "brand": "Meßmer",
@@ -495,15 +475,19 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/classic-moments-bio-kamille (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 18 Teebeutel à 1,50 g (27 g). Preis 4,35 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Kamille*. *50% Rainforest Alliance Certified Codenummer der Kontrollbehörde: DE-ÖKO-001 Ort der Erzeugung der landwirtschaftlichen Ausgangsstoffe: Nicht-EU-Landwirtschaft Von Natur aus vegan, laktosefrei und glutenfrei.",
+   "notes": "Angaben laut https://messmer.at/products/classic-moments-bio-kamille (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 18 Teebeutel à 1,50 g (27 g). Preis 4,35 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Kamille*. *50% Rainforest Alliance Certified Codenummer der Kontrollbehörde: DE-ÖKO-001 Ort der Erzeugung der landwirtschaftlichen Ausgangsstoffe: Nicht-EU-Landwirtschaft Von Natur aus vegan, laktosefrei und glutenfrei. Ergänzt aus Open Food Facts (Code 4001257154009: Ballaststoffe 0 g, Stärke 0,18 g).",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257154009"
+   ],
+   "starchG": 0.18
   },
   {
    "id": "019af807-b033-766f-8724-1ba6c4b0b1c9",
@@ -522,7 +506,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/classic-moments-bio-kraeuter (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 18 Teebeutel à 2,0 g (36 g). Preis 4,35 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Zitronengras* (32%), Bio Krauseminze*, Bio Äpfel*, Bio Kamille* (13%), Bio Pfefferminze* (10%), Bio Erdbeerblätter, Bio Fenchel*, Bio Lindenblüten*, Bio Ringelblumenblüten. *50% Rainforest Alliance Certified Codenummer der Kontrollbehörde: DE-ÖKO-001 Ort der Erzeugung der landwirtschaftlichen Ausgangsstoffe: EU-/Nicht-EU-Landwirtschaft Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257160000"
+   ]
   },
   {
    "id": "019a27d3-4586-7fb6-8b34-a9d2ae4360c3",
@@ -617,7 +604,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/bio-minze (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 18 Teebeutel à 2 g (36 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Bio Pfefferminze, Bio Krauseminze. DE-ÖKO-001 EU-/Nicht-EU-Landwirtschaft Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9007221038264"
+   ]
   },
   {
    "id": "019aa90d-5b7a-7efc-8f37-cf1c86454b11",
@@ -674,7 +664,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/bio-orange-ingwer (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Wohlfühltee. Packung 20 Teebeutel à 2,75 g (55 g). Preis 3,19 €. Zutaten: Bio Hibiskus*, Bio Äpfel*, Bio Ingwer* (12%), Bio Orangenöl getrocknet (9%), Bio Hagebutten*, Bio Orangenschalen* (4%), Bio Süßkraut*, Bio süße Brombeerblätter*, Bio Ingweröl getrocknet. *50% Rainforest Alliance Certified. Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Wohlfühltee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221035065",
+    "4002221036505"
+   ]
   },
   {
    "id": "019a1b62-b3c2-7ff0-8660-a816b15734ad",
@@ -848,7 +842,7 @@
    "archived": false
   },
   {
-   "id": "019a5e25-172b-750b-84d9-3d19e4f472ba",
+   "id": "019ac126-cbcd-7c1a-8979-23008b1481fc",
    "name": "Bratapfel",
    "brand": "Meßmer",
    "basisUnit": "ml",
@@ -856,7 +850,7 @@
    "proteinG": 0.0,
    "carbsG": 0.6,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.2,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
@@ -864,7 +858,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/bratapfel (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,5 g (50 g). Preis 3,19 €. Zutaten: Hibiskus¹, Äpfel¹ (29%), Hagebutten¹, Aroma, Zichorienwurzeln geröstet, Süßkraut, Zimt (5%), Süßholzwurzeln¹, Gewürznelken, Ingwer, Vanille. ¹80% der Früchte, Kräuter und Gewürze sind Fair Trade zertifiziert – Hibiskus, Äpfel, Hagebutten, Süßholzwurzeln.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221048409"
+   ]
   },
   {
    "id": "019acbf8-3182-7fe4-8715-6c6acf80ecf4",
@@ -978,7 +975,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/cold-tea-eistee-pfirsich (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 14 Teebeutel à 2,75 g (38,5 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Schwarzer Tee* (77%), natürliches Aroma, Süßkraut, Säuerungsmittel: Citronensäure, Zichorienwurzeln geröstet, Pfirsichfruchtstücke (Pfirsich, Maltodextrin). *Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221040205"
+   ]
   },
   {
    "id": "019aea7c-051f-7d36-8242-72a03b0ab2ee",
@@ -997,7 +997,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/cold-tea-eistee-zitrone (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Cold Tea. Packung 14 Teebeutel à 2,75 g (38,5 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Schwarzer Tee* (71%), natürliches Aroma, Süßkraut, Säuerungsmittel: Citronensäure, Zichorienwurzeln geröstet, Zitronenschalen. *Rainforest Alliance Certified. Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Cold Tea",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221044074"
+   ]
   },
   {
    "id": "019ad7b0-70cc-772f-8cd0-b06e5e88ad23",
@@ -1027,15 +1030,18 @@
    "proteinG": 0.0,
    "carbsG": 0.6,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.2,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/cold-tea-himbeere-zitrone (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 14 Teebeutel à 2,75 g (38,5 g). Preis 3,19 €. Zutaten: Hibiskus* (55%), Äpfel, Johannisbrotstücke, natürliches Aroma, Hagebutten, natürliches Zitronenaroma, Süßkraut, Himbeeren, Zitronenschalen. *80% Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei.",
+   "notes": "Angaben laut https://messmer.at/products/cold-tea-himbeere-zitrone (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 14 Teebeutel à 2,75 g (38,5 g). Preis 3,19 €. Zutaten: Hibiskus* (55%), Äpfel, Johannisbrotstücke, natürliches Aroma, Hagebutten, natürliches Zitronenaroma, Süßkraut, Himbeeren, Zitronenschalen. *80% Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei. Ergänzt aus Open Food Facts (Code 4002221040182: Ballaststoffe 0 g).",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221040182"
+   ]
   },
   {
    "id": "019a3cac-b53f-742f-8de5-4186fa83e1b3",
@@ -1168,7 +1174,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/cold-tea-melone-erdbeere (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Cold Tea. Packung 14 Teebeutel à 2,75 g (38,5 g). Preis 3,19 €. Zutaten: Hagebutten*, Hibiskus*, natürliches Aroma, Orangenschalen*, Süßkraut, Rote Bete, Pfefferminze* (3%), Melonensaftgranulat (Maltodextrin, Melonensaftkonzentrat), Erdbeeren. *50% Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Cold Tea",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221037595"
+   ]
   },
   {
    "id": "019a93a2-52ae-7308-8d12-b6d51f07b447",
@@ -1396,7 +1405,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/detox-your-feelings (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Wohlfühltee. Packung 20 Teebeutel à 2 g (40 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Brennnesseln* (25%), Grüner Tee (22%), Zitronengras*, Pfefferminze*, Zitronenverbenenblätter*, Hagebutten*, Süßholzwurzeln*, Zitronenmyrte, Ringelblumenblüten. *70% Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Wohlfühltee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221032385",
+    "4002221048461"
+   ]
   },
   {
    "id": "019a3786-5464-7a5b-8912-50b7edbc63b6",
@@ -1415,26 +1428,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/earl-grey-bridgerton-10926100 (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Schwarztee. Packung 25 Teebeutel à 1,75 g (43,75 g). Preis 2,39 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Schwarzer Tee*, natürliches Bergamottearoma, natürliches Aroma. * Rainforest Alliance Certified. Von Natur aus laktosefrei, glutenfrei und vegan.",
    "category": "Schwarztee",
-   "archived": false
-  },
-  {
-   "id": "019aecb9-4431-780b-89a5-9ba824697505",
-   "name": "Earl Grey (4 x 25 Teebeutel à 1,75 g)",
-   "brand": "Meßmer",
-   "basisUnit": "ml",
-   "energyKcal": 1.0,
-   "proteinG": 0.0,
-   "carbsG": 0.2,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/classic-moments-earl-grey-maxipack (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Tee. Packung 4 x 25 Teebeutel à 1,75 g (175 g) unkuvertiert, 25 Teebeutel à 1,75 g (43,75 g). Preis 12,25 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Schwarzer Tee, natürliches Bergamottearoma, natürliches Aroma. Rainforest Alliance Certified. Von Natur aus vegan, laktosefrei und glutenfrei.",
-   "category": "Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257218404"
+   ]
   },
   {
    "id": "019a4faa-f06e-7d97-82ee-1401f468d31a",
@@ -1598,14 +1595,17 @@
    "carbsG": 0.0,
    "fatG": 0.0,
    "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
-   "saltG": null,
+   "sugarG": 0.0,
+   "saturatedFatG": 0.0,
+   "saltG": 0.13,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/feinster-earl-grey-loser-tee (Stand 19.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen (je 100 ml zubereiteter Tee). Rubrik Schwarztee. Packung 150 g Loser Tee. Preis 4,89 €. Zutaten: Zutaten Schwarzer Tee, Aroma, Bergamottestücke. Von Natur aus vegan, laktosefrei und glutenfrei.",
+   "notes": "Angaben laut https://messmer.at/products/feinster-earl-grey-loser-tee (Stand 19.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen (je 100 ml zubereiteter Tee). Rubrik Schwarztee. Packung 150 g Loser Tee. Preis 4,89 €. Zutaten: Zutaten Schwarzer Tee, Aroma, Bergamottestücke. Von Natur aus vegan, laktosefrei und glutenfrei. Ergänzt aus Open Food Facts (Code 4002221011380: Zucker 0 g, gesättigte Fettsäuren 0 g, Salz 0,13 g).",
    "category": "Schwarztee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221011380"
+   ]
   },
   {
    "id": "019abe86-e5ee-7211-882c-bc0e5935844e",
@@ -1616,15 +1616,19 @@
    "proteinG": 0.0,
    "carbsG": 0.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": null,
-   "saturatedFatG": null,
-   "saltG": null,
+   "saturatedFatG": 0.0,
+   "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/feinster-gruner-tee-loser-tee (Stand 19.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen (je 100 ml zubereiteter Tee). Rubrik Grüner Tee. Packung 150 g Loser Tee. Preis 4,89 €. Zutaten: Zutaten Grüner Tee. Vegan, laktosefrei und glutenfrei.",
+   "notes": "Angaben laut https://messmer.at/products/feinster-gruner-tee-loser-tee (Stand 19.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen (je 100 ml zubereiteter Tee). Rubrik Grüner Tee. Packung 150 g Loser Tee. Preis 4,89 €. Zutaten: Zutaten Grüner Tee. Vegan, laktosefrei und glutenfrei. Ergänzt aus Open Food Facts (Code 4001257214109: Ballaststoffe 0 g, gesättigte Fettsäuren 0 g, Salz 0 g, Stärke 0 g).",
    "category": "Grüner Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257214109"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a951d-408d-7e9b-8457-4595c92876b8",
@@ -1665,7 +1669,7 @@
    "archived": false
   },
   {
-   "id": "019a9ca9-27c1-7739-8d4d-bd158a733557",
+   "id": "019a4d85-f07a-7aa9-8334-b4a86743520e",
    "name": "Französische Pflaume",
    "brand": "Meßmer",
    "basisUnit": "ml",
@@ -1681,7 +1685,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/franzoesische-pflaume (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,25 g (45 g). Preis 3,19 €. Zutaten: Hibiskus¹, Äpfel¹, Süßkraut, Zichorienwurzeln geröstet, Aroma, süße Brombeerblätter, Pflaumensaftgranulat. ¹86% der Früchte, Kräuter und Gewürze sind Fair Trade zertifiziert – Hibiskus, Äpfel.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221048362"
+   ]
   },
   {
    "id": "019a0332-cce7-7b34-8af7-74e0000b42a4",
@@ -1722,25 +1729,6 @@
    "archived": false
   },
   {
-   "id": "019aa92b-ce2d-7337-8667-63f75c9d307b",
-   "name": "Früchte-Mischung (25 Teebeutel à 3,0 g)",
-   "brand": "Meßmer",
-   "basisUnit": "ml",
-   "energyKcal": 2.0,
-   "proteinG": 0.0,
-   "carbsG": 0.6,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.2,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/classic-moments-fruechte-mischung (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 25 Teebeutel à 3,0 g (75 g). Preis 4,35 €. Zutaten: Hibiskus*, Hagebutten*, Orangenschalen*, Äpfel*, Holunderbeeren, Zitronenschalen*. *50% Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei.",
-   "category": "Früchtetee",
-   "archived": false
-  },
-  {
    "id": "019ad253-9893-7607-8586-1288c93546a3",
    "name": "Gebrannte Mandeln",
    "brand": "Meßmer",
@@ -1749,15 +1737,18 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/gebrannte-mandel (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Rooibostee. Packung 20 Teebeutel à 2 g (40 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Rooibos* (68%), Aroma, Zimt, Zichorienwurzeln geröstet, Süßkraut. *Rainforest Alliance Certified. Von Natur aus vegan, laktosefrei und glutenfrei.",
+   "notes": "Angaben laut https://messmer.at/products/gebrannte-mandel (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Rooibostee. Packung 20 Teebeutel à 2 g (40 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Rooibos* (68%), Aroma, Zimt, Zichorienwurzeln geröstet, Süßkraut. *Rainforest Alliance Certified. Von Natur aus vegan, laktosefrei und glutenfrei. Ergänzt aus Open Food Facts (Code 4002221041554: Ballaststoffe 0 g).",
    "category": "Rooibostee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221041554"
+   ]
   },
   {
    "id": "019a5514-bb53-7d00-8727-47c20c396033",
@@ -1776,10 +1767,13 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/glut-der-drachen (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Tee. Packung 18 Teebeutel à 2,25 g (40,5 g). Preis 3,19 €. Zutaten: Hibiskus¹, Ingwer¹ (38%), Äpfel¹, Aroma, Süßkraut¹, süße Brombeerblätter¹, schwarze Johannisbeeren¹, Drachenfruchtgranulat. ¹70% Rainforest Alliance Certified.",
    "category": "Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221038127"
+   ]
   },
   {
-   "id": "019ab012-72ca-7065-8cb5-2bc46e82bd1b",
+   "id": "019a7ccc-fffd-7f9d-81af-5bbe65a06891",
    "name": "Green Tea Matcha Blueberry",
    "brand": "Meßmer",
    "basisUnit": "ml",
@@ -1787,15 +1781,18 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/green-tea-matcha-blueberry (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Grüner Tee. Packung 20 Teebeutel à 1,75 g (35 g). Preis 2,39 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Grüner Tee¹ (55%), Äpfel², Aroma, Süßholzwurzeln², Süßkraut, Matchagranulat¹ (2%), Heidelbeeren. ¹Rainforest Alliance Certified ²28% des Tees, der Früchte, Kräuter sowie der Gewürze sind Fair Trade zertifiziert – Äpfel, Süßholzwurzeln.",
+   "notes": "Angaben laut https://messmer.at/products/green-tea-matcha-blueberry (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Grüner Tee. Packung 20 Teebeutel à 1,75 g (35 g). Preis 2,39 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Grüner Tee¹ (55%), Äpfel², Aroma, Süßholzwurzeln², Süßkraut, Matchagranulat¹ (2%), Heidelbeeren. ¹Rainforest Alliance Certified ²28% des Tees, der Früchte, Kräuter sowie der Gewürze sind Fair Trade zertifiziert – Äpfel, Süßholzwurzeln. Ergänzt aus Open Food Facts (Code 4002221055896: Ballaststoffe 0 g).",
    "category": "Grüner Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221055896"
+   ]
   },
   {
    "id": "019a9050-64e2-760c-8aba-c549d1992679",
@@ -1806,15 +1803,20 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/gruener-tee-bridgerton-10926300 (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Grüner Tee. Packung 25 Teebeutel à 1,75 g (43,75 g), 50 Teebeutel unkuvertiert à 1,75 g (87,5 g), 4 x 25 Teebeutel à 1,75 g (175 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Grüner Tee. Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei.",
+   "notes": "Angaben laut https://messmer.at/products/gruener-tee-bridgerton-10926300 (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Grüner Tee. Packung 25 Teebeutel à 1,75 g (43,75 g), 50 Teebeutel unkuvertiert à 1,75 g (87,5 g), 4 x 25 Teebeutel à 1,75 g (175 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Grüner Tee. Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei. Ergänzt aus Open Food Facts (Code 4002221038240: Ballaststoffe 0 g, Stärke 0 g).",
    "category": "Grüner Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221009844",
+    "4002221038240"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a38d9-8d9f-7f60-8d8f-037501621304",
@@ -1833,7 +1835,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/orange-ingwer (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Grüner Tee. Packung 25 Teebeutel à 1,75 g (43,75 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g.",
    "category": "Grüner Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221015128"
+   ]
   },
   {
    "id": "019abe5d-2548-7777-8c43-d6adc6673248",
@@ -1871,7 +1876,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/gruener-tee-vanille (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Grüner Tee. Packung 25 Teebeutel à 1,75 g (43,75 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Grüner Tee*, Aroma, Vanille. *Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Grüner Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257000122"
+   ]
   },
   {
    "id": "019acd3c-8c06-7751-8e55-1c2d69c37c85",
@@ -1890,7 +1898,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/classic-moments-gruener-tee-zitrone (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Grüner Tee. Packung 25 Teebeutel à 1,75 g (43,75 g). Preis 4,35 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Grüner Tee*, natürliches Zitronenaroma mit anderen natürlichen Aromen, Zitronenschalen. *Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Grüner Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257283501"
+   ]
   },
   {
    "id": "019a078a-825f-7335-8ebb-a02043555c6b",
@@ -1901,15 +1912,18 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/gute-nacht (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Tee. Packung 16 Teebeutel à 2 g (32 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Fenchel¹, Zitronengras¹, Kamille¹ (14%), Rooibos grün, Zitronenverbene¹, Melisse¹ (4%), Zimt¹, Brombeerblätter¹, Baldrianwurzeln¹ (3%), Lavendel¹ (2%), natürliches Lavendelaroma, Melatonin. ¹70% Rainforest Alliance Certified.",
+   "notes": "Angaben laut https://messmer.at/products/gute-nacht (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Tee. Packung 16 Teebeutel à 2 g (32 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Fenchel¹, Zitronengras¹, Kamille¹ (14%), Rooibos grün, Zitronenverbene¹, Melisse¹ (4%), Zimt¹, Brombeerblätter¹, Baldrianwurzeln¹ (3%), Lavendel¹ (2%), natürliches Lavendelaroma, Melatonin. ¹70% Rainforest Alliance Certified. Ergänzt aus Open Food Facts (Code 4002221049154: Ballaststoffe 0 g).",
    "category": "Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221049154"
+   ]
   },
   {
    "id": "019a197d-ac0a-7725-8f4e-700f76fa75aa",
@@ -1947,7 +1961,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/halswaermer (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Wohlfühltee. Packung 16 Teebeutel à 2 g (32 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Salbei¹ (39%), Pfefferminze¹ (21%), Fenchel¹, Süßholzwurzeln¹, Thymian (6%), Zimt, Zinkgluconat, Vitamin C, Süßkraut. ¹89% der Kräuter und Gewürze sind Fair Trade zertifiziert – Salbei, Pfefferminze, Fenchel, Süßholzwurzeln. Die in diesem Tee verwendeten Zutaten sind von Natur aus laktosefrei, glutenfrei und vegan.",
    "category": "Wohlfühltee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221039957",
+    "4002221049192"
+   ]
   },
   {
    "id": "019af712-d6c9-72ae-8bdf-4ede42d32381",
@@ -2061,7 +2079,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/himbeere-waldmeister (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,5 g (50 g). Preis 2,99 €. Zutaten: Hibiskus², Äpfel², Hagebutten¹,², Orangenschalen¹,², Aroma, Süßholzwurzeln², Zichorienwurzeln geröstet² - , süße Brombeerblätter², Süßkraut², Himbeeren², Waldmeisterkraut². ¹27% der Kräuter, Früchte und Gewürze sind Fair Trade zertifiziert – Hagebutten, Orangenschalen. ²70% Rainforest Alliance Certified.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221030176"
+   ]
   },
   {
    "id": "019a91bd-08ca-706f-8db5-01901aa6cbd7",
@@ -2099,7 +2120,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/holunder-kirsche (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,75 g (55 g). Preis 2,99 €. Zutaten: Hibiskus², Hagebutten¹,², Äpfel², Orangenblätter², Orangenschalen², Aroma, Holunderbeeren² (4%), Süßholzwurzeln², Holunderblüten², Kirschsaftgranulat². ¹27% der Kräuter, Früchte und Gewürze sind Fair Trade zertifiziert – Hagebutten. ²50% Rainforest Alliance Certified.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221015104",
+    "4002221027923"
+   ]
   },
   {
    "id": "019a312e-cb58-76d6-8e9b-d240d29ebded",
@@ -2118,10 +2143,13 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/holunderbluete-limette (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,5 g (50 g). Preis 2,99 €. Zutaten: Apfel¹, Hagebutten¹, Hibiskus, Orangenschalen¹, Süßkraut, Säuerungsmittel: Citronensäure, Aroma, süße Brombeerblätter, Limettenschalen, Holunderblüten. ¹76% der Kräuter und Früchte sind Fair Trade zertifiziert – Äpfel, Hagebutten, Orangenschalen.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221030114"
+   ]
   },
   {
-   "id": "019a2293-25f1-7d27-8465-6aba8e4e6a9c",
+   "id": "019a286f-9d72-7800-8c65-b4ee287b3b3f",
    "name": "Hormon Balance",
    "brand": "Meßmer",
    "basisUnit": "ml",
@@ -2137,10 +2165,13 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/hormon-balance (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Wohlfühltee. Packung 16 Teebeutel à 2 g (32 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Melisse¹ (58%), Schafgarbenkraut, Süßholzwurzeln¹, Zimt¹, Salbei¹, Rotkleeblüten (4%), Birkenblätter, Natriumselenit, Vitamin B6. ¹80% der Kräuter und Gewürze sind Fair Trade zertifiziert – Melisse, Süßholzwurzeln, Zimt, Salbei. Die in diesem Tee verwendeten Zutaten sind von Natur aus laktosefrei, glutenfrei und vegan.",
    "category": "Wohlfühltee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221051256"
+   ]
   },
   {
-   "id": "019a366c-a49a-739d-8b06-392cd0749508",
+   "id": "019a4b11-3172-7a96-8236-1a0c0a082801",
    "name": "Hygge-Style Chocolate",
    "brand": "Meßmer",
    "basisUnit": "ml",
@@ -2156,7 +2187,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/hygge-style-chocolate (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Tee. Packung 20 Teebeutel à 1,75 g (35 g). Preis 2,39 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Kakaoschalen geröstet (35%), Schwarzer Tee¹ (28%), Rooibos¹ (15%), Aroma, Süßkraut, Süßholzwurzeln, Zichorienwurzeln geröstet, Vanille. ¹Rainforest Alliance Certified.",
    "category": "Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221055933"
+   ]
   },
   {
    "id": "019aeefd-df4b-75be-8ee3-c7df413b8de4",
@@ -2194,7 +2228,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/immunsystem (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Wohlfühltee. Packung 16 Teebeutel à 2,0 g (32 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Kohlenhydrate < 0,1 g, Zucker 0,2 g > Kohlenhydrate („kleiner als“) → 0. Zutaten: Zitronengras¹, Äpfel¹ (18%), Hagebutten¹, Ingwer¹ (12%), Hibiskus, natürliches Aroma, Zichorienwurzeln geröstet, Säuerungsmittel: Citronensäure, Süßkraut, Vitamin C, Vitamin B-Granulat (Niacin, Pantothensäure, Riboflavin, Vitamin B6, Thiamin, Biotin, Vitamin B12, Folsäure), Zitronenschalen. ¹81% der Kräuter, Früchte und Gewürze sind Fair Trade zertifiziert - Zitronengras, Äpfel, Hagebutten, Ingwer.",
    "category": "Wohlfühltee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221049130"
+   ]
   },
   {
    "id": "019af347-a007-7b74-80ed-1e425082330a",
@@ -2205,15 +2242,18 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 2.7,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/ingwer (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 20 Teebeutel à 2 g (40 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Ingwer. 100% des Gewürzes ist Fair Trade zertifiziert – Ingwer. Die in diesem Tee verwendeten Zutaten sind von Natur aus laktosefrei, glutenfrei und vegan.",
+   "notes": "Angaben laut https://messmer.at/products/ingwer (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 20 Teebeutel à 2 g (40 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Ingwer. 100% des Gewürzes ist Fair Trade zertifiziert – Ingwer. Die in diesem Tee verwendeten Zutaten sind von Natur aus laktosefrei, glutenfrei und vegan. Ergänzt aus Open Food Facts (Code 4002221030299: Ballaststoffe 2,7 g).",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221030299"
+   ]
   },
   {
    "id": "019a137d-3aa5-79ee-8a82-618c26481bfd",
@@ -2254,7 +2294,7 @@
    "archived": false
   },
   {
-   "id": "019a41af-b15e-73ad-898d-1b3536e76069",
+   "id": "019a4bd1-f18f-7542-8520-4b0fbfcbe4e0",
    "name": "Italienische Limone",
    "brand": "Meßmer",
    "basisUnit": "ml",
@@ -2270,10 +2310,13 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/italienische-limone (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,5 g (50 g). Preis 3,19 €. Zutaten: Äpfel¹, Hagebutten¹, Hibiskus, natürliches Aroma, Süßkraut, Säuerungsmittel: Citronensäure, süße Brombeerblätter, Zitronen. ¹80% der Früchte und Kräuter sind Fair Trade zertifiziert – Äpfel, Hagebutten.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221038066"
+   ]
   },
   {
-   "id": "019a2f39-0e5c-72c4-87c3-221890cb1bcd",
+   "id": "019ae38d-b890-74c9-834f-157eec576b7f",
    "name": "Kamille (25 Teebeutel à 1,5 g)",
    "brand": "Meßmer",
    "basisUnit": "ml",
@@ -2281,53 +2324,19 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/classic-moments-kamille (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 25 Teebeutel à 1,5 g (37,5 g). Preis 4,35 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Kamille. 100% der Kräuter sind Fair Trade zertifiziert – Kamille. Von Natur aus vegan, laktosefrei und glutenfrei.",
+   "notes": "Angaben laut https://messmer.at/products/kamille (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 25 Teebeutel à 1,5 g (37,5 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Allergene: Ei. Zutaten: Kamille. 100% der Kräuter sind Fair Trade zertifiziert – Kamille. Von Natur aus vegan, laktosefrei und glutenfrei. ei. Ergänzt aus Open Food Facts (Code 4001257154009: Ballaststoffe 0 g, Stärke 0,18 g).",
    "category": "Kräutertee",
-   "archived": false
-  },
-  {
-   "id": "019ae38d-b890-74c9-834f-157eec576b7f",
-   "name": "Kamille (25 Teebeutel à 1,5 g) (2)",
-   "brand": "Meßmer",
-   "basisUnit": "ml",
-   "energyKcal": 1.0,
-   "proteinG": 0.0,
-   "carbsG": 0.2,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/kamille (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 25 Teebeutel à 1,5 g (37,5 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Allergene: Ei. Zutaten: Kamille. 100% der Kräuter sind Fair Trade zertifiziert – Kamille. Von Natur aus vegan, laktosefrei und glutenfrei. ei.",
-   "category": "Kräutertee",
-   "archived": false
-  },
-  {
-   "id": "019aa162-b397-7140-87fc-bfaf845dc053",
-   "name": "Kamille (4 x 25 Teebeutel à 1,5 g)",
-   "brand": "Meßmer",
-   "basisUnit": "ml",
-   "energyKcal": 0.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
-   "saltG": null,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/classic-moments-kamille-maxipack (Stand 19.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen (je 100 ml zubereiteter Tee). Rubrik Kräutertee. Packung 4 x 25 Teebeutel à 1,5 g (150 g) unkuvertiert. Preis 13,1 €. Zutaten: Zutaten Kamille. 100% der Kräuter sind Fair Trade zertifiziert – Kamille. Die in diesem Tee verwendeten Zutaten sind von Natur aus laktosefrei, glutenfrei und vegan.",
-   "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257154009"
+   ],
+   "starchG": 0.18
   },
   {
    "id": "019a0d3c-3ed1-7aca-8434-e54b1c8ce79a",
@@ -2357,15 +2366,18 @@
    "proteinG": 0.0,
    "carbsG": 0.6,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.2,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/kanadische-suesse-cranberry (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,25 g (45 g). Preis 3,19 €. Zutaten: Hibiskus¹, Äpfel¹, Aroma, Orangenschalen ¹, Hagebutten¹, Süßkraut, Zichorienwurzeln geröstet, süße Brombeerblätter, Cranberrysaftgranulat, Ahronsirupgranulat. ¹90% der Früchte, Kräuter und Gewürze sind Fair Trade zertifiziert – Hibiskus, Äpfel, Orangenschalen, Hagebutten.",
+   "notes": "Angaben laut https://messmer.at/products/kanadische-suesse-cranberry (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,25 g (45 g). Preis 3,19 €. Zutaten: Hibiskus¹, Äpfel¹, Aroma, Orangenschalen ¹, Hagebutten¹, Süßkraut, Zichorienwurzeln geröstet, süße Brombeerblätter, Cranberrysaftgranulat, Ahronsirupgranulat. ¹90% der Früchte, Kräuter und Gewürze sind Fair Trade zertifiziert – Hibiskus, Äpfel, Orangenschalen, Hagebutten. Ergänzt aus Open Food Facts (Code 4002221045583: Ballaststoffe 0 g).",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221045583"
+   ]
   },
   {
    "id": "019ac69b-21cb-7212-8e2f-b32b3ebb2e67",
@@ -2406,44 +2418,6 @@
    "archived": false
   },
   {
-   "id": "019a0db2-fed1-7e79-82d7-a007fbf9aa6e",
-   "name": "Klassik (25 Teebeutel à 1,75 g)",
-   "brand": "Meßmer",
-   "basisUnit": "ml",
-   "energyKcal": 1.0,
-   "proteinG": 0.0,
-   "carbsG": 0.2,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/klassik-bridgerton-10926200 (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Schwarztee. Packung 25 Teebeutel à 1,75 g (43,75 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Schwarzer Tee*. * Rainforest Alliance Certified. Von Natur aus laktosefrei, glutenfrei und vegan.",
-   "category": "Schwarztee",
-   "archived": false
-  },
-  {
-   "id": "019afe8b-bd3d-7885-8adf-2d79d56b5be3",
-   "name": "Klassik (25 Teebeutel à 1,75 g) (2)",
-   "brand": "Meßmer",
-   "basisUnit": "ml",
-   "energyKcal": 1.0,
-   "proteinG": 0.0,
-   "carbsG": 0.2,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/classic-moments-klassik (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Schwarztee. Packung 25 Teebeutel à 1,75 g (43,75 g). Preis 4,35 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Schwarzer Tee. Rainforest Alliance Certified. Von Natur aus vegan, laktosefrei und glutenfrei.",
-   "category": "Schwarztee",
-   "archived": false
-  },
-  {
    "id": "019af814-cea6-7e03-874e-87c8d282ff71",
    "name": "Klassik (4 x 25 Teebeutel à 1,75 g)",
    "brand": "Meßmer",
@@ -2452,15 +2426,19 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/classic-moments-klassik-maxipack (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Schwarztee. Packung 4 x 25 Teebeutel à 1,75 g (175 g) unkuvertiert. Preis 12,25 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Schwarzer Tee, natürliches Bergamottearoma, natürliches Aroma. Rainforest Alliance Certified. Von Natur aus vegan, laktosefrei und glutenfrei.",
+   "notes": "Angaben laut https://messmer.at/products/classic-moments-klassik-maxipack (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Schwarztee. Packung 4 x 25 Teebeutel à 1,75 g (175 g) unkuvertiert. Preis 12,25 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Schwarzer Tee, natürliches Bergamottearoma, natürliches Aroma. Rainforest Alliance Certified. Von Natur aus vegan, laktosefrei und glutenfrei. Ergänzt aus Open Food Facts (Code 4001257218503: Ballaststoffe 0 g, Stärke 0 g).",
    "category": "Schwarztee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257218503"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a64de-e9f0-7f4e-8d62-885809d50a1e",
@@ -2517,7 +2495,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/classic-moments-kraeuter (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 25 Teebeutel à 2,0 g (50 g). Preis 4,35 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Pfefferminze¹ (33%), Zitronengras¹ (31%), Fenchel (12%), Orangenblätter¹, Rooibos², Kamille¹, Brombeerblätter¹, Melisse¹, Zitronenverbene¹. ¹81% der Kräuter und Gewürze sind Fair Trade zertifiziert – Pfefferminze, Zitronengras, Orangenblätter, Kamille, Brombeerblätter, Melisse, Zitronenverbene. ²Rooibos ist Rainforest Alliance Certified Die in diesem Tee verwendeten Zutaten sind von Natur aus laktosefrei, glutenfrei und vegan.",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257160000"
+   ]
   },
   {
    "id": "019a81de-3760-743f-8780-6297198852a0",
@@ -2555,7 +2536,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/madame-grey (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Schwarztee. Packung 25 Teebeutel à 1,75 g (43,75 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Schwarzer Tee¹, Aroma, Orangenschalen, Bergamotteschalen. ¹Rainforest Alliance Certified. Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Schwarztee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221023871"
+   ]
   },
   {
    "id": "019adcbb-9e2b-78e2-8cc9-b62cb3731b55",
@@ -2566,15 +2550,18 @@
    "proteinG": 0.0,
    "carbsG": 0.4,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/magenliebe (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Wohlfühltee. Packung 20 Teebeutel à 2 g (40 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Kamille¹ (39%), Fenchel¹ (32%), Rooibos² (14%), Orangenschalen¹, Süßholzwurzeln¹, Zimt¹. ²Rooibos ist Rainforest Alliance Certified. ¹50% Rainforest Alliance Certified. Von Natur aus laktosefrei, glutenfrei und vegan.",
+   "notes": "Angaben laut https://messmer.at/products/magenliebe (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Wohlfühltee. Packung 20 Teebeutel à 2 g (40 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Kamille¹ (39%), Fenchel¹ (32%), Rooibos² (14%), Orangenschalen¹, Süßholzwurzeln¹, Zimt¹. ²Rooibos ist Rainforest Alliance Certified. ¹50% Rainforest Alliance Certified. Von Natur aus laktosefrei, glutenfrei und vegan. Ergänzt aus Open Food Facts (Code 4002221029910: Ballaststoffe 0 g).",
    "category": "Wohlfühltee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221029910"
+   ]
   },
   {
    "id": "019afa3f-86b7-744d-876f-65e84d92673e",
@@ -2593,7 +2580,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/marokkanische-minze-honig (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 20 Teebeutel à 2,5 g (50 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Krauseminze¹ (88%), Pfefferminze¹ (8%), Süßkraut, süße Brombeerblätter, Aroma, Honiggranulat. ¹97% der Kräuter sind Fair Trade zertifiziert – Krauseminze, Pfefferminze. Enthält Honig und ist nicht vegan.",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221033818",
+    "4002221037960"
+   ]
   },
   {
    "id": "019aab1e-de51-79bf-8528-e134e965797f",
@@ -2631,7 +2622,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/melisse (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 25 Teebeutel à 2 g (50 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Melisse¹ (60%), Pfefferminze¹, Orangenblätter, Süßholzwurzeln, Anis. ¹85% der Kräuter und Gewürze sind Fair Trade zertifiziert – Melisse, Pfefferminze. Die in diesem Tee verwendeten Zutaten sind von Natur aus laktosefrei, glutenfrei und vegan.",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4001257158007"
+   ]
   },
   {
    "id": "019ab620-5ae8-7f60-8c2b-e7d8588da563",
@@ -2699,18 +2693,21 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/minze-zitrone (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 23 Teebeutel à 1,5 g (34,5 g). Preis 2,39 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Pfefferminze¹ (87%), Aroma, Säuerungsmittel: Citronensäure, Zitronenschalen. ¹99% der Kräuter und Früchte sind Fair Trade zertifiziert – Pfefferminze. Die in diesem Tee verwendeten Zutaten sind von Natur auslaktosefrei, glutenfrei und vegan.",
+   "notes": "Angaben laut https://messmer.at/products/minze-zitrone (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 23 Teebeutel à 1,5 g (34,5 g). Preis 2,39 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Pfefferminze¹ (87%), Aroma, Säuerungsmittel: Citronensäure, Zitronenschalen. ¹99% der Kräuter und Früchte sind Fair Trade zertifiziert – Pfefferminze. Die in diesem Tee verwendeten Zutaten sind von Natur auslaktosefrei, glutenfrei und vegan. Ergänzt aus Open Food Facts (Code 4002221041776: Ballaststoffe 0 g).",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221041776"
+   ]
   },
   {
-   "id": "019ade0c-e4e8-7cd7-8783-72b408ee4c2b",
+   "id": "019af419-dbfe-7981-8b31-dbd5f1eb4ad1",
    "name": "Nordische Beeren",
    "brand": "Meßmer",
    "basisUnit": "ml",
@@ -2726,7 +2723,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/nordische-beeren (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,5 g (50 g). Preis 3,19 €. Zutaten: Hagebutten¹, Hibiskus¹, Aroma, Süßkraut, Pfefferminze¹, Brombeeren, Erdbeeren, Heidelbeeren, Preiselbeeren, schwarze Johannisbeeren, Himbeeren. ¹92% der Früchte und Kräuter sind Fair Trade zertifiziert – Hagebutten, Hibiskus, Pfefferminze.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221038028"
+   ]
   },
   {
    "id": "019a74f6-1397-72eb-8d6f-79375a1f431c",
@@ -2748,27 +2748,8 @@
    "archived": false
   },
   {
-   "id": "019aa9bb-5f59-7bb5-863b-3932a2dc75ff",
-   "name": "Pfefferminze (25 Teebeutel à 2,25 g)",
-   "brand": "Meßmer",
-   "basisUnit": "ml",
-   "energyKcal": 1.0,
-   "proteinG": 0.0,
-   "carbsG": 0.2,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/pfefferminze-bridgerton-10925800 (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 25 Teebeutel à 2,25 g (56,25 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Pfefferminztee*. * 70% Rainforest Alliance Certified. Von Natur aus laktosefrei, glutenfrei und vegan.",
-   "category": "Kräutertee",
-   "archived": false
-  },
-  {
    "id": "019af847-caa9-7678-87b0-bd804f8e939d",
-   "name": "Pfefferminze (25 Teebeutel à 2,25 g) (2)",
+   "name": "Pfefferminze (25 Teebeutel à 2,25 g)",
    "brand": "Meßmer",
    "basisUnit": "ml",
    "energyKcal": 1.0,
@@ -2813,15 +2794,19 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 7.4,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/pfefferminze-maxipack (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 50 Teebeutel unkuvertiert à 2,25 g (112,5 g). Preis 3,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Pfefferminze¹. ¹100% der Kräuter sind Fair Trade zertifiziert – Pfefferminze. Die in diesem Tee verwendeten Zutaten sind von Natur aus laktosefrei, glutenfrei und vegan.",
+   "notes": "Angaben laut https://messmer.at/products/pfefferminze-maxipack (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Kräutertee. Packung 50 Teebeutel unkuvertiert à 2,25 g (112,5 g). Preis 3,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Pfefferminze¹. ¹100% der Kräuter sind Fair Trade zertifiziert – Pfefferminze. Die in diesem Tee verwendeten Zutaten sind von Natur aus laktosefrei, glutenfrei und vegan. Ergänzt aus Open Food Facts (Code 4002221009943: Ballaststoffe 7,4 g, Stärke 0 g).",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221009943"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019ab883-32cb-7623-8a62-43a62a657bda",
@@ -2878,7 +2863,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/rooibos-wildkirsche (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Rooibostee. Packung 20 Teebeutel à 2 g (40 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Rooibos*, Aroma (Wildkirsche), Kirschsaftgranulat (Maltodextrin, Kirschsaftkonzentrat). *Rainforest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Rooibostee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221007093"
+   ]
   },
   {
    "id": "019ad62d-f152-7b1c-8350-797e62132514",
@@ -2897,7 +2885,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/classic-moments-rooibos-vanille-maxipack (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Rooibostee. Packung 4 x 25 Teebeutel à 2,0 g (200 g) unkuvertiert, 25 Teebeutel à 2,0 g (50 g). Preis 13,1 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Rooibos*, Aroma, Vanilleschoten. *Rainforrest Alliance Certified Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Rooibostee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221038103"
+   ]
   },
   {
    "id": "019ad94e-14e5-7279-8a1f-bbeeb40f43c8",
@@ -2927,15 +2918,18 @@
    "proteinG": 0.0,
    "carbsG": 0.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/schlaf-schoen (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Wohlfühltee. Packung 20 Teebeutel à 2 g (40 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Äpfel¹ (28%), Zitronengras¹, Kamille¹, Johannisbrotstücke¹, süße Brombeerblätter¹, Lavendel¹ (4%), Rooibos², Melisse¹ (3%), Lindenblüten ¹, Baldrianwurzeln¹ (2%). ¹70% Rainforest Alliance Certified ²Rainforest Alliance Certified Von Natur aus laktosefrei, glutenfrei und vegan.",
+   "notes": "Angaben laut https://messmer.at/products/schlaf-schoen (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Wohlfühltee. Packung 20 Teebeutel à 2 g (40 g). Preis 2,99 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Äpfel¹ (28%), Zitronengras¹, Kamille¹, Johannisbrotstücke¹, süße Brombeerblätter¹, Lavendel¹ (4%), Rooibos², Melisse¹ (3%), Lindenblüten ¹, Baldrianwurzeln¹ (2%). ¹70% Rainforest Alliance Certified ²Rainforest Alliance Certified Von Natur aus laktosefrei, glutenfrei und vegan. Ergänzt aus Open Food Facts (Code 4002221048485: Ballaststoffe 0 g).",
    "category": "Wohlfühltee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221048485"
+   ]
   },
   {
    "id": "019a9a6f-660f-736b-8185-4c859e1cbd03",
@@ -3003,18 +2997,21 @@
    "proteinG": 0.0,
    "carbsG": 0.6,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.2,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/sprung-ins-zauberland (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Tee. Packung 18 Teebeutel à 2,25 g (40,5 g). Preis 3,19 €. Zutaten: Hibiskus¹, Äpfel¹, Pfefferminze¹ (14%), Hagebutten¹, Süßkraut, Aroma, Rote Bete, Zichorienwurzeln geröstet, Erdbeeren, süße Brombeerblätter. ¹88% der Früchte, Kräuter, Gewürze sowie des Gemüses sind Fair Trade zertifiziert – Hibiskus, Äpfel, Pfefferminze, Hagebutten.",
+   "notes": "Angaben laut https://messmer.at/products/sprung-ins-zauberland (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Tee. Packung 18 Teebeutel à 2,25 g (40,5 g). Preis 3,19 €. Zutaten: Hibiskus¹, Äpfel¹, Pfefferminze¹ (14%), Hagebutten¹, Süßkraut, Aroma, Rote Bete, Zichorienwurzeln geröstet, Erdbeeren, süße Brombeerblätter. ¹88% der Früchte, Kräuter, Gewürze sowie des Gemüses sind Fair Trade zertifiziert – Hibiskus, Äpfel, Pfefferminze, Hagebutten. Ergänzt aus Open Food Facts (Code 4002221045712: Ballaststoffe 0 g).",
    "category": "Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221045712"
+   ]
   },
   {
-   "id": "019ac0c1-82fa-70f2-8144-554da574145b",
+   "id": "019a646d-e972-7951-8167-a31b42ba7159",
    "name": "Strawberry Cheesecake",
    "brand": "Meßmer",
    "basisUnit": "ml",
@@ -3030,7 +3027,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/strawberry-cheesecake (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Tee. Packung 20 Teebeutel à 2,25 g (45 g). Preis 2,39 €. Zutaten: Äpfel¹, Hibiskus¹, Aroma, Orangenschalen¹, Süßkraut, Hagebutten¹, Erdbeeren, Karamellgranulat. ¹91% der Früchte und Kräuter sind Fair Trade zertifiziert - Äpfel, Hibiskus, Orangenschalen, Hagebutten.",
    "category": "Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221029071",
+    "4002221055919"
+   ]
   },
   {
    "id": "019a14e0-4f06-7889-8bfa-f21446b53bcc",
@@ -3049,7 +3050,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/suedafrikanischer-rooibos-vanille (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Rooibostee. Packung 20 Teebeutel à 1,75 g (35 g). Preis 3,19 €. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,1 g. Zutaten: Rooibos* (74%), Aroma, süße Brombeerblätter, Vanille. *Rainforest Alliance Certified. Von Natur aus vegan, laktosefrei und glutenfrei.",
    "category": "Rooibostee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221052239"
+   ]
   },
   {
    "id": "019a696a-dade-7c21-823e-50dcc4c25903",
@@ -3117,34 +3121,18 @@
    "proteinG": 0.0,
    "carbsG": 0.6,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.2,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/classic-moments-waldbeere-maxipack (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,75 g (55 g). Preis 13,5 €. Zutaten: Hibiskus², Hagebutten¹,², Äpfel², Aroma, süße Brombeerblätter², Süßkraut², Heidelbeeren², Brombeeren², Holunderbeeren², Himbeeren², Erdbeeren². ¹29% der Kräuter und Früchte sind Fair Trade zertifiziert – Hagebutten. ²70% Rainforest Alliance Certified.",
+   "notes": "Angaben laut https://messmer.at/products/classic-moments-waldbeere-maxipack (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,75 g (55 g). Preis 13,5 €. Zutaten: Hibiskus², Hagebutten¹,², Äpfel², Aroma, süße Brombeerblätter², Süßkraut², Heidelbeeren², Brombeeren², Holunderbeeren², Himbeeren², Erdbeeren². ¹29% der Kräuter und Früchte sind Fair Trade zertifiziert – Hagebutten. ²70% Rainforest Alliance Certified. Ergänzt aus Open Food Facts (Code 4002221047228: Ballaststoffe 0 g).",
    "category": "Früchtetee",
-   "archived": false
-  },
-  {
-   "id": "019a8c6d-3677-70dc-8c1c-73d41954a145",
-   "name": "Waldbeere (25 Teebeutel à 2,5 g)",
-   "brand": "Meßmer",
-   "basisUnit": "ml",
-   "energyKcal": 2.0,
-   "proteinG": 0.0,
-   "carbsG": 0.6,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.2,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/classic-moments-waldbeere (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 25 Teebeutel à 2,5 g (62,5 g). Preis 4,35 €. Zutaten: Hibiskus², Hagebutten ¹,², Äpfel², Aroma, süße Brombeerblätter², Süßkraut², Heidelbeeren², Brombeeren², Holunderbeeren ², Himbeeren², Erdbeeren².",
-   "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221047228"
+   ]
   },
   {
    "id": "019a2129-5e3e-76bd-8fbc-5c9cc9df0937",
@@ -3231,15 +3219,18 @@
    "proteinG": 0.0,
    "carbsG": 0.6,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.2,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://messmer.at/products/zimtpflaume (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Wohlfühltee. Packung 20 Teebeutel à 2,5 g (50 g). Preis 3,19 €. Zutaten: Hibiskus¹, Äpfel¹, Süßkraut, Aroma, Zichorienwurzeln geröstet, Zimt¹ (5%), süße Brombeerblätter, Pflaumensaftgranulat. ¹86% der Früchte, Kräuter und Gewürze sind Fair Trade zertifiziert – Hibiskus, Äpfel, Zimt.",
+   "notes": "Angaben laut https://messmer.at/products/zimtpflaume (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Wohlfühltee. Packung 20 Teebeutel à 2,5 g (50 g). Preis 3,19 €. Zutaten: Hibiskus¹, Äpfel¹, Süßkraut, Aroma, Zichorienwurzeln geröstet, Zimt¹ (5%), süße Brombeerblätter, Pflaumensaftgranulat. ¹86% der Früchte, Kräuter und Gewürze sind Fair Trade zertifiziert – Hibiskus, Äpfel, Zimt. Ergänzt aus Open Food Facts (Code 4002221041578: Ballaststoffe 0 g).",
    "category": "Wohlfühltee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221041578"
+   ]
   },
   {
    "id": "019a1e19-3bad-7328-836f-f9de17888197",
@@ -3277,7 +3268,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://messmer.at/products/aegyptischer-granatapfel (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 20 Teebeutel à 2,5 g (50 g). Preis 3,19 €. Zutaten: Äpfel¹, Hibiskus¹, Hagebutten, Orangenschalen¹, Aroma, süße Brombeerblätter, Süßkraut, Granatapfelsaftgranulat. ¹85% der Früchte und Kräuter sind Fair Trade zertifiziert – Äpfel, Hibiskus, Orangenschalen.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4002221037984"
+   ]
   },
   {
    "id": "019aa65c-9001-7466-8ee0-347ff9453db2",
@@ -3888,25 +3882,6 @@
    "archived": false
   },
   {
-   "id": "019a0281-3dbc-788e-8c9e-e4522d686aa5",
-   "name": "Bergkräuter BIO",
-   "brand": "Teekanne",
-   "basisUnit": "ml",
-   "energyKcal": 2.0,
-   "proteinG": 0.2,
-   "carbsG": 0.3,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.2,
-   "saturatedFatG": 0.0,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/bergkraeuter-bio.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Instant-Getränk (Willi Dungl). Packung 20 Doppelkammerbeutel à 1,8g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g. Zutaten: Äpfel, Krauseminze, Fenchel, Brombeerblätter, Pfefferminze, Melisse, Hagebutten, Lemongras, Salbei, Hopfen, Thymian.",
-   "category": "Instant-Getränk (Willi Dungl)",
-   "archived": false
-  },
-  {
    "id": "019ae81d-d07c-7b52-8296-40462dc8e489",
    "name": "Besser Einschlafen",
    "brand": "Teekanne",
@@ -3945,7 +3920,7 @@
    "archived": false
   },
   {
-   "id": "019a2904-b777-7bb8-89c6-8fdb6a7d0167",
+   "id": "019aa87e-2025-7af6-8963-2e334fc4f5f4",
    "name": "BIO Apfelpunsch",
    "brand": "Teekanne",
    "basisUnit": "ml",
@@ -3961,7 +3936,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/bio-apfelpunsch.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 18 Doppelkammerbeutel à 2,25g. Zutaten: Äpfel* (57%), Zimt* (15%), Hagebutten*, Süßblätter*, Säuerungsmittel: Citronensäure, Natürliches Apfelaroma, Gewürznelken*, Sternanis*. *aus kontrolliert biologischer Landwirtschaft. Die in diesem Tee verwendeten Aromen sind laktosefrei, glutenfrei und vegan. Die übrigen Zutaten sind es von Natur aus.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300021209"
+   ]
   },
   {
    "id": "019a61e0-8a9e-7507-87de-00e8d3481e7d",
@@ -4208,7 +4186,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/bio-orange-ingwer.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 18 Beutel à 2,25g. Zutaten: Hibiskus*, Äpfel*, Ingwer (20%)*, Süße Brombeerblätter*, Orangenschalen (5%)*, natürliches Orangenaroma (5%), Süßblätter*. *aus kontrolliert biologischer Landwirtschaft.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300014720"
+   ]
   },
   {
    "id": "019a7141-4c8c-7848-833f-9eacaab8a147",
@@ -4276,15 +4257,18 @@
    "proteinG": 0.0,
    "carbsG": 0.4,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/bio-spekulatius.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 18 Doppelkammerbeutel à 2,25g. Zutaten: Äpfel*, Hibiskus*, Zimt*, natürliches Gewürzaroma, Süßblätter*, Orangenschalen*, Gewürznelken*, Sternanis**aus kontrolliert biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/bio-spekulatius.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 18 Doppelkammerbeutel à 2,25g. Zutaten: Äpfel*, Hibiskus*, Zimt*, natürliches Gewürzaroma, Süßblätter*, Orangenschalen*, Gewürznelken*, Sternanis**aus kontrolliert biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4009300019176: Ballaststoffe 0 g).",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300019176"
+   ]
   },
   {
    "id": "019a50e5-2075-7181-8103-11e52f222a80",
@@ -4306,7 +4290,7 @@
    "archived": false
   },
   {
-   "id": "019adf1f-b014-781c-8aa1-743d64e32a3b",
+   "id": "019aa725-a8f7-7b8a-8d13-f72a18e866ca",
    "name": "BIO Winter Orange",
    "brand": "Teekanne",
    "basisUnit": "ml",
@@ -4322,10 +4306,13 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/winter-orange-bio.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Tee. Packung 18 x 2,25g. Zutaten: Bio Äpfel, Bio Hibiskus, Bio Zimt, Bio Steviablätter, Bio Orangenschalen, nat. Orangenaroma, nat. Gewürzaroma, Bio Gewürznelken, Bio Sternanis.",
    "category": "Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300020400"
+   ]
   },
   {
-   "id": "019a4375-c577-7305-8d44-f3b3e2292fd7",
+   "id": "019a4332-6a86-73d9-8176-c1839b30d291",
    "name": "Bio Winterpunsch",
    "brand": "Teekanne",
    "basisUnit": "ml",
@@ -4341,7 +4328,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/bio-winterpunsch.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 18 Doppelkammerbeutel à 2,25g. Zutaten: Äpfel*, Hibiskus*, Zimt*, natürliches Rumaroma, Süssblätter*, Orangenschalen*, Gewürznelken*, Sternanis**aus kontrolliert biologischer Landwirtschaft.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300019183"
+   ]
   },
   {
    "id": "019aac07-eb21-77e3-82d3-55e3d98bf615",
@@ -4401,7 +4391,7 @@
    "archived": false
   },
   {
-   "id": "019a5910-5985-7d82-8ac3-6dd6593da041",
+   "id": "019a5596-9c7f-77bf-895c-69842e4f2dbc",
    "name": "Blutorange Ingwer",
    "brand": "Teekanne",
    "basisUnit": "ml",
@@ -4417,7 +4407,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/foursenses-blutorange-ingwer-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Tee. Packung 20 Pyramidenbeutel à 2,50 g Füllgewicht. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g, Kohlenhydrate < 0,1 g, Zucker < 0,1 g. Zutaten: Hibiskus, Äpfel, Ingwer, Blutorangenaroma, Orangenschalen.",
    "category": "Tee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9001475006802"
+   ]
   },
   {
    "id": "019a0cf1-cc29-73b2-844d-391966d10753",
@@ -4542,15 +4535,19 @@
    "proteinG": 0.2,
    "carbsG": 0.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.1,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/gastro-premium-darjeeling-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Schwarztee. Packung 20 Kannenportionen à 1,75 g Füllgewicht. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g, Kohlenhydrate < 0,1 g, Zucker < 0,1 g. Zutaten: Schwarzer Tee.",
+   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/gastro-premium-darjeeling-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Schwarztee. Packung 20 Kannenportionen à 1,75 g Füllgewicht. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g, Kohlenhydrate < 0,1 g, Zucker < 0,1 g. Zutaten: Schwarzer Tee. Ergänzt aus Open Food Facts (Code 4009300005735: Ballaststoffe 0,1 g, Stärke 0 g).",
    "category": "Schwarztee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300005735"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a21c2-2881-71e8-8108-917e51a68e61",
@@ -4588,7 +4585,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/gastro-premium-earl-grey-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Schwarztee. Packung 20 Kannenportionen à 2 g Füllgewicht. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g, Kohlenhydrate < 0,1 g, Zucker < 0,1 g. Zutaten: Schwarzer Tee 91,2%, Bergamottearoma 7,8%, Zitronenaroma1%.",
    "category": "Schwarztee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300013921",
+    "4009300016861"
+   ]
   },
   {
    "id": "019adb5d-b48a-7a08-84e0-17263a00e15f",
@@ -4781,25 +4782,6 @@
    "archived": false
   },
   {
-   "id": "019a97a0-4408-73b0-8e3f-5835d9b50a63",
-   "name": "Fenchel-Anis-Kümmel BIO",
-   "brand": "Teekanne",
-   "basisUnit": "ml",
-   "energyKcal": 1.0,
-   "proteinG": 0.0,
-   "carbsG": 0.2,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/fenchel-anis-kummel-bio.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Instant-Getränk (Willi Dungl). Packung 20 Doppelkammerbeutel à 2,25 g. Zutaten: Fenchel*, Anis*, Kümmel*. *aus kontrolliert biologischer Landwirtschaft.",
-   "category": "Instant-Getränk (Willi Dungl)",
-   "archived": false
-  },
-  {
    "id": "019af536-3dd0-7b12-833e-1723c8f13b18",
    "name": "Frecher Flirt",
    "brand": "Teekanne",
@@ -4895,7 +4877,7 @@
    "archived": false
   },
   {
-   "id": "019a764c-6215-74b6-8846-ed2d3f4a2ae8",
+   "id": "019a899c-7002-7952-8ad8-98e0af94023f",
    "name": "Früchte Auslese",
    "brand": "Teekanne",
    "basisUnit": "ml",
@@ -5009,7 +4991,7 @@
    "archived": false
   },
   {
-   "id": "019af376-c688-7861-8187-7d51e0c82802",
+   "id": "019a5b9d-7ea4-7b39-817c-8a882b831183",
    "name": "Gipfelstürmer",
    "brand": "Teekanne",
    "basisUnit": "ml",
@@ -5025,10 +5007,13 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/landlust-gipfelstuermer.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee laut Seite. Rubrik Früchtetee. Packung 17 Doppelkammerbeutel à 2,5g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g. Zutaten: Äpfel (37,3%), Weißer Hibiskus (26%), Melissenblätter (10%), Süßblätter (7,5%), Citronensäure (6%), Honigbusch (5%), Holunderblütenaroma (4%), Orangenaroma (4%), Holunderblüten (0,1%). Orange Stücke (0,1%).",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9001475060743"
+   ]
   },
   {
-   "id": "019a32a5-12a5-7eb0-8857-6afbe3a2f4d8",
+   "id": "019a9b26-e851-7480-805a-a005a903cfc2",
    "name": "Glühfix",
    "brand": "Teekanne",
    "basisUnit": "ml",
@@ -5037,9 +5022,9 @@
    "carbsG": 0.0,
    "fatG": 0.0,
    "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
-   "saltG": null,
+   "sugarG": 0.0,
+   "saturatedFatG": 0.0,
+   "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/teekanne-gluehfix.html (Stand 19.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen (je 100 ml zubereiteter Tee). Rubrik Kräutertee. Packung 20 Doppelkammerbeutel à 1,5 g Füllgewicht. Zutaten: Orangenschalen, Zimt, Gewürznelken.",
@@ -5237,25 +5222,6 @@
    "archived": false
   },
   {
-   "id": "019ab70c-f3db-73b8-81c8-34b0ce439d8c",
-   "name": "Gute Laune Bio (1L)",
-   "brand": "Teekanne",
-   "basisUnit": "ml",
-   "energyKcal": 0.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
-   "saltG": null,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/gute-laune-bio-fruchtsaft.html (Stand 19.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen (je 100 ml zubereiteter Tee). Rubrik Tee. Zutaten: Mehrfruchtsaft aus Mehrfruchtsaftkonzentrat* (naturtrüber Apfel, Acerola, Zitrone), 4% Ingwersaft*. *aus kontrolliert biologischem Anbau. Geöffnet gekühlt 3 Tage haltbar.",
-   "category": "Tee",
-   "archived": false
-  },
-  {
    "id": "019a3a11-9e0c-7fa0-83e3-4cdf39d00eb9",
    "name": "Gute Verdauung BIO",
    "brand": "Teekanne",
@@ -5272,7 +5238,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/gute-verdauung-bio.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Instant-Getränk (Willi Dungl). Packung 20 Doppelkammerbeutel à 2g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g, Kohlenhydrate < 0,1 g, Zucker < 0,1 g. Zutaten: Fenchel, Pfefferminze, Süße Brombeerblätter, Ingwer, Zwetschkensaftgranulat.",
    "category": "Instant-Getränk (Willi Dungl)",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300012580"
+   ]
   },
   {
    "id": "019a9fec-18e5-7ff3-8a1c-27343aa162bd",
@@ -5378,15 +5347,18 @@
    "proteinG": 0.2,
    "carbsG": 0.3,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.2,
    "saturatedFatG": 0.0,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/fruechtegarten-herzkirsche-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 20 Doppelkammerbeutel à 3g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g. Zutaten: Hibiskus, Äpfel, Hagebutten, Kirscharoma (7%), Orangenschalen, süße Brombeerblätter, Holunderbeeren, Kirschen.",
+   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/fruechtegarten-herzkirsche-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 20 Doppelkammerbeutel à 3g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g. Zutaten: Hibiskus, Äpfel, Hagebutten, Kirscharoma (7%), Orangenschalen, süße Brombeerblätter, Holunderbeeren, Kirschen. Ergänzt aus Open Food Facts (Code 4009300007371: Ballaststoffe 0 g).",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300007371"
+   ]
   },
   {
    "id": "019a2e59-360c-7560-8d25-655a7e27f9ba",
@@ -5652,7 +5624,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/ingwer-kurkuma-bio-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Instant-Getränk (Willi Dungl). Packung 20 Doppelkammerbeutel à 2g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g, Kohlenhydrate < 0,1 g, Zucker < 0,1 g. Zutaten: Ingwer (32%)*, Kurkuma (26%)*, Äpfel*, Hagebutten*, Zimt**aus kontrolliert biologischer Landwirtschaft.",
    "category": "Instant-Getränk (Willi Dungl)",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300014737"
+   ]
   },
   {
    "id": "019a4fdf-4f1b-78c9-8545-da009580f381",
@@ -5728,7 +5703,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/italienische-limone-product.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 20 Doppelkammerbeutel à 2,5g Füllgewicht. Zutaten: Äpfel*, Weißer Hibiskus, Zitronenaroma (10%), Hagebutten*, Süßblätter, Honigaroma, Zitronen, Honiggranulat. *Rainforest-Alliance-zertifiziert. Weitere Infos unter www.rainforest-alliance.org Die in diesem Produkt verwendeten Aromen sind laktosefrei und glutenfrei. Die übrigen Zutaten sind es von Natur aus.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300014492"
+   ]
   },
   {
    "id": "019a783c-2cfb-72cb-86ff-d0140e051f51",
@@ -5747,7 +5725,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/italienische-susskirsche.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 20 Doppelkammerbeutel à 2,25g Füllgewicht. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g. Zutaten: Hibiskus*, Äpfel*, Hagebutten*, Süßkirsch-Aroma (6%), Süßblätter, Süßkirschengranulat. *Rainforest-Alliance-zertifiziert. Weitere Infos unter www.rainforest-alliance.org. Das in diesem Produkt verwendete Aroma ist laktosefrei, glutenfrei und vegan. Die übrigen Zutaten sind es von Natur aus.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300016953"
+   ]
   },
   {
    "id": "019ae526-b379-762c-82ce-509d66e0a02a",
@@ -5804,25 +5785,6 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/kamille-tee-familienpackung.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Kräutertee. Packung 40 Doppelkammerbeutel à 1,5 g Füllgewicht. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g, Kohlenhydrate < 0,1 g, Zucker < 0,1 g. Zutaten: Kamille.",
    "category": "Kräutertee",
-   "archived": false
-  },
-  {
-   "id": "019ab27a-17d7-75c8-8ccc-0995807098e5",
-   "name": "Kamille BIO",
-   "brand": "Teekanne",
-   "basisUnit": "ml",
-   "energyKcal": 1.0,
-   "proteinG": 0.1,
-   "carbsG": 0.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/kamille-bio.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Instant-Getränk (Willi Dungl). Packung 20 Doppelkammerbeutel à 1,5g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g, Kohlenhydrate < 0,1 g, Zucker < 0,1 g. Zutaten: Kamille.",
-   "category": "Instant-Getränk (Willi Dungl)",
    "archived": false
   },
   {
@@ -6051,7 +6013,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/marokkanische-minze-product.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Kräutertee. Packung 20 Doppelkammerbeutel à 1,8g. Zutaten: Marokkanische Minze (90%), Pfefferminze* (10%). *Rainforest-Alliance-zertifiziert. Weitere Infos unter www.rainforest-alliance.org. Dieses Produkt ist von Natur aus laktosefrei, glutenfrei und vegan.",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300007401"
+   ]
   },
   {
    "id": "019ab91e-bc60-72f9-8a67-3ebf23ca2a85",
@@ -6754,7 +6719,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/organics-oriental-chai-bio-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Kräutertee. Packung 20 Doppelkammerbeutel à 1,8g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g, Kohlenhydrate < 0,1 g, Zucker < 0,1 g. Zutaten: Zimt (40%)*. Zichorienwurzel*, Ingwer (10%)*, Kardamom (9%)*, Süßholz*, Gewürznelken*, Sternanis*, schwarzer Pfeffer*, Süßblätter**aus kontrolliert biologischer Landwirtschaft.",
    "category": "Kräutertee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300015161"
+   ]
   },
   {
    "id": "019add94-cb12-73fe-8ae5-f8fa55555d4b",
@@ -6765,15 +6733,18 @@
    "proteinG": 0.2,
    "carbsG": 0.3,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.2,
    "saturatedFatG": 0.0,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/fruechtegarten-persischer-granatapfel-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 20 Doppelkammerbeutel à 2,25g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g. Zutaten: Hibiskus, Äpfel, süße Brombeerblätter, Granatapfelaroma (8%), Granatapfel-Saftkonzentrat, Pfirsicharoma.",
+   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/fruechtegarten-persischer-granatapfel-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 20 Doppelkammerbeutel à 2,25g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g. Zutaten: Hibiskus, Äpfel, süße Brombeerblätter, Granatapfelaroma (8%), Granatapfel-Saftkonzentrat, Pfirsicharoma. Ergänzt aus Open Food Facts (Code 9001475095752: Ballaststoffe 0 g).",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9001475095752"
+   ]
   },
   {
    "id": "019a66e3-de73-74f7-8738-0ed3696cf58b",
@@ -6833,25 +6804,6 @@
    "archived": false
   },
   {
-   "id": "019aaaa7-9895-74ad-81dc-773f25bfa48a",
-   "name": "Pfirsich & Maracuja",
-   "brand": "Teekanne",
-   "basisUnit": "ml",
-   "energyKcal": 2.0,
-   "proteinG": 0.2,
-   "carbsG": 0.2,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.2,
-   "saturatedFatG": 0.0,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/eistee-pfirsich-maracuja.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 250ml Wasser) laut Seite. Rubrik Früchtetee. Packung 18 Doppelkammerbeutel à 2,5g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g. Zutaten: Äpfel, Hagebutten, Hibiskus, Süßblatt, Pfirsicharoma, Säuerungsmittel: Citronensäure, Maracujaaroma, Pfirsiche, Maracuja.",
-   "category": "Früchtetee",
-   "archived": false
-  },
-  {
    "id": "019ac80e-6dee-7ae4-8445-22e6b625bd9f",
    "name": "Pfirsich-Maracuja",
    "brand": "Teekanne",
@@ -6890,7 +6842,7 @@
    "archived": false
   },
   {
-   "id": "019ada1b-9219-7811-8cc6-a1c9d96d8bcd",
+   "id": "019aa017-de38-72d1-8c66-92b233564ee2",
    "name": "Prinzessin Lillifee",
    "brand": "Teekanne",
    "basisUnit": "ml",
@@ -6899,14 +6851,17 @@
    "carbsG": 0.0,
    "fatG": 0.0,
    "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
-   "saltG": null,
+   "sugarG": 0.0,
+   "saturatedFatG": 0.0,
+   "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/prinzessin-lillifee.html (Stand 19.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen (je 100 ml zubereiteter Tee). Rubrik Früchtetee. Packung 20 Doppelkammerbeutel à 2,75g. Zutaten: Äpfel, Hibiskus, süße Brombeerblätter, natürliches Aroma (Erdbeergeschmack), Hagebutten, natürliches Aroma (Himbeergeschmack), Himbeeren, Brombeeren, Erdbeeren.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300009894"
+   ]
   },
   {
    "id": "019a66d7-57c3-7250-83a3-6401349d03e9",
@@ -7069,15 +7024,18 @@
    "proteinG": 0.0,
    "carbsG": 0.4,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/schwedische-blaubeere.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 20 Doppelkammerbeutel à 2,25g Füllgewicht. Zutaten: Hibiskus*, Äpfel*, Hagebutten*, Blaubeeraroma (6%), Süßblätter, Blaubeeren, Brombeeraroma, Brombeeren. *Rainforest-Alliance-zertifiziert. Weitere Infos unter www.rainforest-alliance.org. Das in diesem Produkt verwendete Aroma ist laktosefrei und glutenfrei. Die übrigen Zutaten sind es von Natur aus.",
+   "notes": "Angaben laut https://www.teekanne.at/shop/de-at/schwedische-blaubeere.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 20 Doppelkammerbeutel à 2,25g Füllgewicht. Zutaten: Hibiskus*, Äpfel*, Hagebutten*, Blaubeeraroma (6%), Süßblätter, Blaubeeren, Brombeeraroma, Brombeeren. *Rainforest-Alliance-zertifiziert. Weitere Infos unter www.rainforest-alliance.org. Das in diesem Produkt verwendete Aroma ist laktosefrei und glutenfrei. Die übrigen Zutaten sind es von Natur aus. Ergänzt aus Open Food Facts (Code 4009300016946: Ballaststoffe 0 g).",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300016946"
+   ]
   },
   {
    "id": "019a03e2-4baa-7b20-8a19-6a06d2450c92",
@@ -7305,7 +7263,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/sweeteas-strawberry-cheesecake-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Früchtetee. Packung 18 Doppelkammerbeutel à 2,25g. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g. Allergene: Milch. Zutaten: Äpfel, Hibiskus, Erdbeerkäsekuchenaroma (12%), Hagebutten, Steviablätter, Erdbeeren.",
    "category": "Früchtetee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4009300013792"
+   ]
   },
   {
    "id": "019a2d9c-56d4-75a4-800d-a54108e3a928",
@@ -7384,7 +7345,7 @@
    "archived": false
   },
   {
-   "id": "019aec77-7aa9-7cc2-8183-602c5967f65e",
+   "id": "019a9e15-c672-7377-82c1-da8c2a3a3c3e",
    "name": "Teefix Grüner Tee",
    "brand": "Teekanne",
    "basisUnit": "ml",
@@ -7400,7 +7361,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.teekanne.at/shop/de-at/teefix-gruener-tee.html (Stand 19.12.2026); Werte je 100 ml zubereiteter Tee (Zubereitung eines Beutels mit 200ml Wasser) laut Seite. Rubrik Grüntee. Packung 20 Doppelkammerbeutel à 1,75 g Füllgewicht. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,1 g, gesättigte Fettsäuren < 0,1 g, Kohlenhydrate < 0,1 g, Zucker < 0,1 g. Zutaten: Grüner Tee.",
    "category": "Grüntee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9001475011011",
+    "9001475017808"
+   ]
   },
   {
    "id": "019a738e-8b08-7422-8bcd-115978342964",
@@ -7822,7 +7787,7 @@
   },
   {
    "id": "019ad4ad-6069-75ff-85a5-885c710e7e58",
-   "name": "Earl Grey (lose) (100 g)",
+   "name": "Earl Grey (lose)",
    "brand": "Twinings",
    "basisUnit": "ml",
    "energyKcal": 0.0,
@@ -7836,44 +7801,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.twinings.at/unsere-produkte/twinings-earl-grey-100-g (Stand 19.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen (je 100 ml zubereiteter Tee). Rubrik Tee. Packung 100 g. Zutaten: Schwarztee, Bergamotte-Aroma (1%).",
-   "category": "Tee",
-   "archived": false
-  },
-  {
-   "id": "019a12f7-b054-7bf8-8282-ce9804e43328",
-   "name": "Earl Grey (lose) (200 g, 500 g)",
-   "brand": "Twinings",
-   "basisUnit": "ml",
-   "energyKcal": 0.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
-   "saltG": null,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.twinings.at/unsere-produkte/twinings-earl-grey-200-g (Stand 19.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen (je 100 ml zubereiteter Tee). Rubrik Tee. Packung 200 g, 500 g. Zutaten: Schwarztee, Bergamotte-Aroma 1%.",
-   "category": "Tee",
-   "archived": false
-  },
-  {
-   "id": "019a6d2a-437d-70ad-8f24-2e368dbbeabc",
-   "name": "Earl Grey (Teebeutel) (100 x 2 g)",
-   "brand": "Twinings",
-   "basisUnit": "ml",
-   "energyKcal": 0.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": null,
-   "saltG": null,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.twinings.at/unsere-produkte/twinings-earl-grey-100-x-2-g (Stand 19.12.2026); Ohne Nährwertangabe auf der Produktseite – ohne Werte aufgenommen (je 100 ml zubereiteter Tee). Rubrik Tee. Packung 100 x 2 g. Zutaten: Schwarztee, Bergamotte-Aroma 3%.",
    "category": "Tee",
    "archived": false
   },
@@ -8106,5 +8033,337 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019acfe8-b40d-7615-831c-c282888e5f4d",
+   "into": "019acd41-2dfc-7031-8079-f57fdb4a5d81"
+  },
+  {
+   "kind": "food",
+   "from": "019a2a12-ea11-70be-8ab6-32c31d22d1f0",
+   "into": "019a285a-19fe-7588-8d93-a9cf4b16b352"
+  },
+  {
+   "kind": "food",
+   "from": "019af916-8417-76d9-8799-276afa0d6886",
+   "into": "019a2376-f880-7bcf-831b-3f913dc456b5"
+  },
+  {
+   "kind": "food",
+   "from": "019ae6ff-e427-7df0-8504-f484c1c58f25",
+   "into": "019a6297-5bbb-7d16-8fa9-64f1bc87998a"
+  },
+  {
+   "kind": "food",
+   "from": "019a3f85-a7e3-7486-8c04-c076d2910cfc",
+   "into": "019afa53-25bc-7aaa-85c9-cd754b40fecc"
+  },
+  {
+   "kind": "food",
+   "from": "019a1092-6bd1-7849-8376-ee4bc57cfe4d",
+   "into": "019af9ad-4f29-7b71-8f3f-2c8a98b50c56"
+  },
+  {
+   "kind": "food",
+   "from": "019a5e25-172b-750b-84d9-3d19e4f472ba",
+   "into": "019ac126-cbcd-7c1a-8979-23008b1481fc"
+  },
+  {
+   "kind": "food",
+   "from": "019aecb9-4431-780b-89a5-9ba824697505",
+   "into": "019a3786-5464-7a5b-8912-50b7edbc63b6"
+  },
+  {
+   "kind": "food",
+   "from": "019a9ca9-27c1-7739-8d4d-bd158a733557",
+   "into": "019a4d85-f07a-7aa9-8334-b4a86743520e"
+  },
+  {
+   "kind": "food",
+   "from": "019aa92b-ce2d-7337-8667-63f75c9d307b",
+   "into": "019a8e26-73db-777a-845d-d34e98b7afb7"
+  },
+  {
+   "kind": "food",
+   "from": "019ab012-72ca-7065-8cb5-2bc46e82bd1b",
+   "into": "019a7ccc-fffd-7f9d-81af-5bbe65a06891"
+  },
+  {
+   "kind": "food",
+   "from": "019aa94f-2227-780c-8845-dc3dfe90d60f",
+   "into": "019a078a-825f-7335-8ebb-a02043555c6b"
+  },
+  {
+   "kind": "food",
+   "from": "019ab47e-68f3-7d6b-8bc6-e43bdab2cb07",
+   "into": "019a1a12-1005-71aa-8acf-f27694dc4333"
+  },
+  {
+   "kind": "food",
+   "from": "019a2293-25f1-7d27-8465-6aba8e4e6a9c",
+   "into": "019a286f-9d72-7800-8c65-b4ee287b3b3f"
+  },
+  {
+   "kind": "food",
+   "from": "019a366c-a49a-739d-8b06-392cd0749508",
+   "into": "019a4b11-3172-7a96-8236-1a0c0a082801"
+  },
+  {
+   "kind": "food",
+   "from": "019ad2a6-37dc-7733-8662-2ad0cd2f13bc",
+   "into": "019a3f54-6964-725e-8af6-4c72a8b9f215"
+  },
+  {
+   "kind": "food",
+   "from": "019a41af-b15e-73ad-898d-1b3536e76069",
+   "into": "019a4bd1-f18f-7542-8520-4b0fbfcbe4e0"
+  },
+  {
+   "kind": "food",
+   "from": "019a2f39-0e5c-72c4-87c3-221890cb1bcd",
+   "into": "019ae38d-b890-74c9-834f-157eec576b7f"
+  },
+  {
+   "kind": "food",
+   "from": "019aa162-b397-7140-87fc-bfaf845dc053",
+   "into": "019ae38d-b890-74c9-834f-157eec576b7f"
+  },
+  {
+   "kind": "food",
+   "from": "019aa5b8-242e-7284-828d-46715917f46b",
+   "into": "019a3b65-ec32-7a2b-8c7a-235f7ba7a374"
+  },
+  {
+   "kind": "food",
+   "from": "019a0db2-fed1-7e79-82d7-a007fbf9aa6e",
+   "into": "019af814-cea6-7e03-874e-87c8d282ff71"
+  },
+  {
+   "kind": "food",
+   "from": "019afe8b-bd3d-7885-8adf-2d79d56b5be3",
+   "into": "019af814-cea6-7e03-874e-87c8d282ff71"
+  },
+  {
+   "kind": "food",
+   "from": "019ade0c-e4e8-7cd7-8783-72b408ee4c2b",
+   "into": "019af419-dbfe-7981-8b31-dbd5f1eb4ad1"
+  },
+  {
+   "kind": "food",
+   "from": "019aa9bb-5f59-7bb5-863b-3932a2dc75ff",
+   "into": "019af847-caa9-7678-87b0-bd804f8e939d"
+  },
+  {
+   "kind": "food",
+   "from": "019ac0c1-82fa-70f2-8144-554da574145b",
+   "into": "019a646d-e972-7951-8167-a31b42ba7159"
+  },
+  {
+   "kind": "food",
+   "from": "019a8c6d-3677-70dc-8c1c-73d41954a145",
+   "into": "019ac61d-2889-7a12-8aa7-1965b4f05d38"
+  },
+  {
+   "kind": "food",
+   "from": "019a2049-62ba-73e6-8edc-cb43ada5d925",
+   "into": "019ac402-891c-7e23-860c-9e3447de2323"
+  },
+  {
+   "kind": "food",
+   "from": "019aaf3e-f0e7-70c1-8dfb-5c26cda9802f",
+   "into": "019a5adb-fbb3-7d09-89ba-7bd8b6597475"
+  },
+  {
+   "kind": "food",
+   "from": "019a2904-b777-7bb8-89c6-8fdb6a7d0167",
+   "into": "019aa87e-2025-7af6-8963-2e334fc4f5f4"
+  },
+  {
+   "kind": "food",
+   "from": "019a0281-3dbc-788e-8c9e-e4522d686aa5",
+   "into": "019a61e0-8a9e-7507-87de-00e8d3481e7d"
+  },
+  {
+   "kind": "food",
+   "from": "019a97a0-4408-73b0-8e3f-5835d9b50a63",
+   "into": "019afa20-8dbf-7e36-8704-7e27dec8aa39"
+  },
+  {
+   "kind": "food",
+   "from": "019aa4c8-30bd-7eae-8129-4d48a8d1ed8a",
+   "into": "019a80e1-ddee-70fb-891b-561d63f96b65"
+  },
+  {
+   "kind": "food",
+   "from": "019ab27a-17d7-75c8-8ccc-0995807098e5",
+   "into": "019a80e1-ddee-70fb-891b-561d63f96b65"
+  },
+  {
+   "kind": "food",
+   "from": "019a45ca-6d14-763f-8728-b298d8b71356",
+   "into": "019ac6a0-31d0-791a-8860-bdd6ba20e634"
+  },
+  {
+   "kind": "food",
+   "from": "019ae303-63d5-7ede-8bf0-15f5a947e0f5",
+   "into": "019a50e5-2075-7181-8103-11e52f222a80"
+  },
+  {
+   "kind": "food",
+   "from": "019adf1f-b014-781c-8aa1-743d64e32a3b",
+   "into": "019aa725-a8f7-7b8a-8d13-f72a18e866ca"
+  },
+  {
+   "kind": "food",
+   "from": "019a4375-c577-7305-8d44-f3b3e2292fd7",
+   "into": "019a4332-6a86-73d9-8176-c1839b30d291"
+  },
+  {
+   "kind": "food",
+   "from": "019aace0-1291-7c2b-8b24-c9bbe3bbca3f",
+   "into": "019a40e5-e44b-7e5b-8365-ec026be831f6"
+  },
+  {
+   "kind": "food",
+   "from": "019a5910-5985-7d82-8ac3-6dd6593da041",
+   "into": "019a5596-9c7f-77bf-895c-69842e4f2dbc"
+  },
+  {
+   "kind": "food",
+   "from": "019a45c5-f53d-7647-8280-0aeb8fc21e7e",
+   "into": "019ac79d-e5e1-7068-8020-897b5a59fb2f"
+  },
+  {
+   "kind": "food",
+   "from": "019aeaeb-a429-7178-8040-a8d955f844b8",
+   "into": "019ac79d-e5e1-7068-8020-897b5a59fb2f"
+  },
+  {
+   "kind": "food",
+   "from": "019a2ac8-45f8-7b63-82b5-bf06bd319210",
+   "into": "019a2541-8c5c-7160-87aa-2c8fc2b7864d"
+  },
+  {
+   "kind": "food",
+   "from": "019acc3b-b54e-7f42-875d-258f748dbb3c",
+   "into": "019a4457-014d-7d9b-8588-189898db2dde"
+  },
+  {
+   "kind": "food",
+   "from": "019a764c-6215-74b6-8846-ed2d3f4a2ae8",
+   "into": "019a899c-7002-7952-8ad8-98e0af94023f"
+  },
+  {
+   "kind": "food",
+   "from": "019a8f56-94e4-73dd-8341-6f44127ab168",
+   "into": "019ad674-cbd6-7500-8c76-cff32f53a58a"
+  },
+  {
+   "kind": "food",
+   "from": "019af376-c688-7861-8187-7d51e0c82802",
+   "into": "019a5b9d-7ea4-7b39-817c-8a882b831183"
+  },
+  {
+   "kind": "food",
+   "from": "019a32a5-12a5-7eb0-8857-6afbe3a2f4d8",
+   "into": "019a9b26-e851-7480-805a-a005a903cfc2"
+  },
+  {
+   "kind": "food",
+   "from": "019a65f2-60cb-7e02-845b-2f4a2d8fec6d",
+   "into": "019a7f39-50b4-7f48-8b8e-ade063c67f1a"
+  },
+  {
+   "kind": "food",
+   "from": "019ab70c-f3db-73b8-81c8-34b0ce439d8c",
+   "into": "019ad844-3b82-7048-81ca-b3c8033296b8"
+  },
+  {
+   "kind": "food",
+   "from": "019aaff4-2a6b-7c03-8465-83758e0136bf",
+   "into": "019ac33f-b6a1-7531-808d-2fb4a5872ff8"
+  },
+  {
+   "kind": "food",
+   "from": "019a41a8-fdea-776b-8100-505cb87e29bf",
+   "into": "019af278-9f91-720d-87be-9afcd808e5f7"
+  },
+  {
+   "kind": "food",
+   "from": "019acbdc-1068-75ca-8ee6-46ca6ab21228",
+   "into": "019aeece-24a3-734f-8425-3a882109dca9"
+  },
+  {
+   "kind": "food",
+   "from": "019ae3d1-abac-775d-8196-98984cce8fb9",
+   "into": "019a0dd8-d71e-7ded-8cf5-8c5085f4b3ef"
+  },
+  {
+   "kind": "food",
+   "from": "019ad92a-9eee-7410-84d6-37599647b159",
+   "into": "019a2329-6a88-7c6e-8bac-ce43e061d269"
+  },
+  {
+   "kind": "food",
+   "from": "019a4524-f699-70dc-8866-4e5b0c8a02c7",
+   "into": "019a67a1-f8c8-7334-8ad8-f4a7968405f1"
+  },
+  {
+   "kind": "food",
+   "from": "019af326-1f92-7e94-8599-592c0afdc705",
+   "into": "019add94-cb12-73fe-8ae5-f8fa55555d4b"
+  },
+  {
+   "kind": "food",
+   "from": "019aaaa7-9895-74ad-81dc-773f25bfa48a",
+   "into": "019ac80e-6dee-7ae4-8445-22e6b625bd9f"
+  },
+  {
+   "kind": "food",
+   "from": "019ada1b-9219-7811-8cc6-a1c9d96d8bcd",
+   "into": "019aa017-de38-72d1-8c66-92b233564ee2"
+  },
+  {
+   "kind": "food",
+   "from": "019a66d8-1e8e-797b-8ad5-1898ae261ad1",
+   "into": "019a6dc9-04d5-7386-8511-530b1c339d2e"
+  },
+  {
+   "kind": "food",
+   "from": "019aab8f-94ea-7585-8913-ec2590a30075",
+   "into": "019ae7c1-dcb3-74d5-85bd-ac3b0b362e06"
+  },
+  {
+   "kind": "food",
+   "from": "019afafa-ee93-7a57-81fc-3e0b92e2a3f6",
+   "into": "019ae7c1-dcb3-74d5-85bd-ac3b0b362e06"
+  },
+  {
+   "kind": "food",
+   "from": "019ae6b7-043a-79bb-8133-d8a6049bef3f",
+   "into": "019a9e15-c672-7377-82c1-da8c2a3a3c3e"
+  },
+  {
+   "kind": "food",
+   "from": "019aec77-7aa9-7cc2-8183-602c5967f65e",
+   "into": "019a9e15-c672-7377-82c1-da8c2a3a3c3e"
+  },
+  {
+   "kind": "food",
+   "from": "019a8507-e3d8-7ef1-81bb-2b8e55356544",
+   "into": "019adb69-0d1e-7589-8aed-811313e0c608"
+  },
+  {
+   "kind": "food",
+   "from": "019a12f7-b054-7bf8-8282-ce9804e43328",
+   "into": "019ad4ad-6069-75ff-85a5-885c710e7e58"
+  },
+  {
+   "kind": "food",
+   "from": "019a6d2a-437d-70ad-8f24-2e368dbbeabc",
+   "into": "019acd7f-189a-7ad7-842a-c729b7e00ecf"
+  }
+ ]
 }

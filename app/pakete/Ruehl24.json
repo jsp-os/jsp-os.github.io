@@ -5,7 +5,7 @@
   "key": "ruehl24",
   "manufacturer": "Rühl24",
   "title": "Rühl24 – Rühls Bestes, Lebensmittel und Supplements",
-  "version": "2026.12.14.2",
+  "version": "2026.12.31.5",
   "source": "https://www.ruehl24.de",
   "description": "Produkte von Rühls Bestes laut ruehl24.de. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten."
  },
@@ -1002,29 +1002,8 @@
    ]
   },
   {
-   "id": "1deb6436-6838-4e33-bbf2-29979e309a73",
-   "name": "Instant Reis-Pudding (2500g)",
-   "brand": "Rühls Bestes",
-   "basisUnit": "g",
-   "energyKcal": 375.0,
-   "proteinG": 8.0,
-   "carbsG": 84.0,
-   "fatG": 0.7,
-   "fiberG": null,
-   "sugarG": 0.2,
-   "saturatedFatG": 0.1,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Nährwerte je 100 g laut Rühl24. Quelle: https://www.ruehl24.de/de/gainer/instant-reis-pudding.html (Stand 29.10.2026).",
-   "archived": false,
-   "barcodes": [
-    "4255773600377"
-   ]
-  },
-  {
    "id": "9fd1bd35-0ca4-4657-8772-0275b9c1caea",
-   "name": "Instant Reis-Pudding (600g)",
+   "name": "Instant Reis-Pudding",
    "brand": "Rühls Bestes",
    "basisUnit": "g",
    "energyKcal": 375.0,
@@ -2571,6 +2550,13 @@
    "values": {
     "zinc": 15.0
    }
+  }
+ ],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "1deb6436-6838-4e33-bbf2-29979e309a73",
+   "into": "9fd1bd35-0ca4-4657-8772-0275b9c1caea"
   }
  ]
 }

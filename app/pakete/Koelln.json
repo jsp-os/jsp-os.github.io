@@ -1082,9 +1082,15 @@
    "saltG": 0.25,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koelln.de/products/koelln-knusper-schoko-krokant-hafer-musli (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Knusper Müslis. Allergene: Gluten (Getreide), Schalenfrüchte, Milch. Zutaten: Vollkorn-HAFERflocken (54 %), Zucker, Palmöl, WEIZENmehl, Vollkorn-WEIZENflocken (5 %), Glukose-Fruktose-Sirup, gehackte HASELNUSSkerne, Kakaomasse*, Kakaobutter*, fettarmes Kakaopulver*, Vollkorn-HAFERmehl (1 %), Karamellsirup, Invertzuckersirup, GERSTEnmalzextrakt, Speisesalz, Emulgator Lecithine, natürliches Aroma (enthält MILCH).",
+   "notes": "Angaben laut https://www.koelln.de/products/koelln-knusper-schoko-krokant-hafer-musli (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Knusper Müslis. Allergene: Gluten (Getreide), Schalenfrüchte, Milch. Zutaten: Vollkorn-HAFERflocken (54 %), Zucker, Palmöl, WEIZENmehl, Vollkorn-WEIZENflocken (5 %), Glukose-Fruktose-Sirup, gehackte HASELNUSSkerne, Kakaomasse*, Kakaobutter*, fettarmes Kakaopulver*, Vollkorn-HAFERmehl (1 %), Karamellsirup, Invertzuckersirup, GERSTEnmalzextrakt, Speisesalz, Emulgator Lecithine, natürliches Aroma (enthält MILCH). Ergänzt aus Open Food Facts (Code 4000540043587: einfach ungesättigte Fettsäuren 6,58 g, mehrfach ungesättigte Fettsäuren 2,46 g, Stärke 35,07 g).",
    "category": "Knusper Müslis",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000540043587"
+   ],
+   "monoFatG": 6.58,
+   "polyFatG": 2.46,
+   "starchG": 35.07
   },
   {
    "id": "019a5f24-5ef1-7130-8730-e54ccd23a277",

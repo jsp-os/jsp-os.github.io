@@ -5,7 +5,7 @@
   "key": "gymbeam-shop",
   "manufacturer": "GymBeam",
   "title": "GymBeam-Shop – Lebensmittel, Protein und Sportnahrung (viele Marken)",
-  "version": "2026.12.14.1",
+  "version": "2026.12.31.5",
   "source": "https://gymbeam.at",
   "description": "Lebensmittel, Protein und Sportnahrung laut gymbeam.at, alle Marken des Shops (u. a. GymBeam, Olimp, NOW Foods, Optimum Nutrition), je Sorte ein Eintrag. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -817,44 +817,8 @@
    "archived": false
   },
   {
-   "id": "019ad02b-21a4-79fb-8667-0880d11034be",
-   "name": "100% mizellares Kasein – Banana smooth 1000 g",
-   "brand": "The Protein Works",
-   "basisUnit": "g",
-   "energyKcal": 342.0,
-   "proteinG": 78.0,
-   "carbsG": 4.0,
-   "fatG": 1.4,
-   "fiberG": null,
-   "sugarG": 4.0,
-   "saturatedFatG": 0.9,
-   "saltG": 0.24,
-   "portionName": "Portion",
-   "portionAmount": 30.0,
-   "notes": "Angaben laut https://gymbeam.at/100-micellar-casein-the-protein-works.html (Stand 05.11.2026), Sorte Banana smooth 1000 g; Werte je 100 g. Portion laut Tabelle: 1 Dosis (30 g).",
-   "archived": false
-  },
-  {
-   "id": "019a9e9c-8202-7bd4-8714-b99c109c286e",
-   "name": "100% mizellares Kasein – Banana smooth 2000 g",
-   "brand": "The Protein Works",
-   "basisUnit": "g",
-   "energyKcal": 342.0,
-   "proteinG": 78.0,
-   "carbsG": 4.0,
-   "fatG": 1.4,
-   "fiberG": null,
-   "sugarG": 4.0,
-   "saturatedFatG": 0.9,
-   "saltG": 0.24,
-   "portionName": "Portion",
-   "portionAmount": 30.0,
-   "notes": "Angaben laut https://gymbeam.at/100-micellar-casein-the-protein-works.html (Stand 05.11.2026), Sorte Banana smooth 2000 g; Werte je 100 g. Portion laut Tabelle: 1 Dosis (30 g).",
-   "archived": false
-  },
-  {
    "id": "019a39c2-fa41-7201-88e4-dc8d13d5388e",
-   "name": "100% mizellares Kasein – Banana smooth 500 g",
+   "name": "100% mizellares Kasein – Banana smooth",
    "brand": "The Protein Works",
    "basisUnit": "g",
    "energyKcal": 360.0,
@@ -21904,7 +21868,7 @@
    "saltG": 1.11,
    "portionName": "Portion",
    "portionAmount": 25.0,
-   "notes": "Angaben laut https://gymbeam.at/whey-protein-mammut-nutrition.html (Stand 05.11.2026), Sorte Vanille; Werte je 100 g. Portion laut Tabelle: 1 Portion (25 g). Aminosäuren laut Produktseite je 100 g (zusammen rund 100 g, daher als je 100 g Protein gelesen), umgerechnet mit 72 g Protein (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://gymbeam.at/whey-protein-mammut-nutrition.html (Stand 05.11.2026), Sorte Vanille; Werte je 100 g. Portion laut Tabelle: 1 Portion (25 g). Aminosäuren laut Produktseite je 100 g (zusammen rund 100 g, daher als je 100 g Protein gelesen), umgerechnet mit 72 g Protein (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Gluten, Milch, Ei, Soja, Krebstiere.",
    "archived": false,
    "aminos": {
     "alanine": 3.6,
@@ -22037,26 +22001,8 @@
    "archived": false
   },
   {
-   "id": "019a339c-ef1e-7c63-8987-c4aff7ad581b",
-   "name": "Xylitol 1000 g",
-   "brand": "GymBeam",
-   "basisUnit": "g",
-   "energyKcal": 240.0,
-   "proteinG": 0.0,
-   "carbsG": 100.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": null,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://gymbeam.at/xylitol-1000-g-gymbeam.html (Stand 05.11.2026); Werte je 100 g.",
-   "archived": false
-  },
-  {
    "id": "019ab6e9-98d1-7087-8ba7-89b453384412",
-   "name": "Xylitol 350 g",
+   "name": "Xylitol",
    "brand": "GymBeam",
    "basisUnit": "g",
    "energyKcal": 240.0,
@@ -28162,7 +28108,7 @@
    }
   },
   {
-   "id": "019ab200-fd23-7ae4-8db9-80495194fa93",
+   "id": "019a8939-17c2-7bcc-88c6-056246e81ea3",
    "name": "C4 Ultimate – lemon twist",
    "manufacturer": "Cellucor",
    "unit": "g",
@@ -30816,7 +30762,7 @@
    "values": {}
   },
   {
-   "id": "019ab066-2d4e-701c-815c-52950a809b35",
+   "id": "019a808e-d91e-7323-87cb-7d5c2f2df161",
    "name": "Fat Direct",
    "manufacturer": "Nutrend",
    "unit": "Kapsel(n)",
@@ -45826,6 +45772,43 @@
     "vit_b6": 7.0,
     "zinc": 15.0
    }
+  }
+ ],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019a9e9c-8202-7bd4-8714-b99c109c286e",
+   "into": "019a39c2-fa41-7201-88e4-dc8d13d5388e"
+  },
+  {
+   "kind": "food",
+   "from": "019ad02b-21a4-79fb-8667-0880d11034be",
+   "into": "019a39c2-fa41-7201-88e4-dc8d13d5388e"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-be44-75a1-83e1-4bec2e4ea6ac",
+   "into": "019a1b88-ccf6-7dc1-897f-36c6b8817f66"
+  },
+  {
+   "kind": "food",
+   "from": "019a339c-ef1e-7c63-8987-c4aff7ad581b",
+   "into": "019ab6e9-98d1-7087-8ba7-89b453384412"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ab200-fd23-7ae4-8db9-80495194fa93",
+   "into": "019a8939-17c2-7bcc-88c6-056246e81ea3"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ab066-2d4e-701c-815c-52950a809b35",
+   "into": "019a808e-d91e-7323-87cb-7d5c2f2df161"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ae606-8f5b-7dad-891d-c3743e498385",
+   "into": "019ad963-9ec7-7084-814f-a6a44063036f"
   }
  ]
 }

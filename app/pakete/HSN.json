@@ -5,7 +5,7 @@
   "key": "hsn",
   "manufacturer": "HSN",
   "title": "HSN – Sportnahrung und Gesunde Ernährung",
-  "version": "2026.12.14.2",
+  "version": "2026.12.31.5",
   "source": "https://www.hsnstore.at",
   "description": "Alle Produkte der Rubriken Sportnahrung und Gesunde Ernährung von www.hsnstore.at (Stand 25.11.2026), je Geschmacksrichtung ein Eintrag: Protein, Riegel, Kohlenhydrate und Lebensmittel → Lebensmitteldatenbank; Creatin, Aminosäuren, Vitamine und weitere → Supplementdatenbank. Nur Werte aus den Nährwertangaben der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -21079,17 +21079,6 @@
    }
   },
   {
-   "id": "019a47e9-b463-78af-8871-27262a7ce538",
-   "name": "Psyllium Husk 700 mg",
-   "manufacturer": "HSN",
-   "unit": "Kapsel(n)",
-   "servingAmount": 2.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.hsnstore.at/marken/essential-series/psyllium-husk-700-mg?childId=21304 (Stand 25.11.2026); Werte je Portion (2 Kapseln). Weitere Angaben: Flohsamenschale (Plantago ovata) 1400 mg.",
-   "archived": false,
-   "values": {}
-  },
-  {
    "id": "019a64de-dc10-7cad-8768-d4aae00e5516",
    "name": "Psyllium Husk Pulver (Flohsamenschalen)",
    "manufacturer": "HSN",
@@ -22043,19 +22032,6 @@
    }
   },
   {
-   "id": "019aa789-54a5-7923-83c0-42827db6cf1e",
-   "name": "L-Glutamin 1000 mg (2)",
-   "manufacturer": "HSN",
-   "unit": "Kapsel(n)",
-   "servingAmount": 1.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.hsnstore.at/marken/now-foods/l-glutamin-1000-mg?childId=6595 (Stand 25.11.2026); Werte je Portion (1 Kapsel).",
-   "archived": false,
-   "values": {
-    "glutamine": 1000.0
-   }
-  },
-  {
    "id": "019ab024-0a09-74aa-80e2-644ca8d46c1d",
    "name": "L-Glutamin Pulver - 170 g",
    "manufacturer": "HSN",
@@ -22162,7 +22138,7 @@
   },
   {
    "id": "019ad4ca-093e-70a7-8289-70d246ff0f59",
-   "name": "Magnesiumcitrat Pulver - 227 g",
+   "name": "Magnesiumcitrat Pulver",
    "manufacturer": "HSN",
    "unit": "g",
    "servingAmount": 3.0,
@@ -22199,7 +22175,7 @@
   },
   {
    "id": "019a7576-6d60-793f-8724-c727385ac1e0",
-   "name": "Psyllium Husk 700 mg (2)",
+   "name": "Psyllium Husk 700 mg",
    "manufacturer": "HSN",
    "unit": "Kapsel(n)",
    "servingAmount": 2.0,
@@ -22788,19 +22764,6 @@
    }
   },
   {
-   "id": "019acf0e-8828-7a7e-8f47-be7785883929",
-   "name": "L-Glutamin-PULVER",
-   "manufacturer": "HSN",
-   "unit": "g",
-   "servingAmount": 5.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.hsnstore.at/marken/raw-series/l-glutamin-pulver?childId=20678 (Stand 25.11.2026); Werte je Portion (5 g).",
-   "archived": false,
-   "values": {
-    "glutamine": 5000.0
-   }
-  },
-  {
    "id": "019a5f72-d0d9-758f-8b5c-0fd6d33225b5",
    "name": "L-Leucin Pulver",
    "manufacturer": "HSN",
@@ -22935,19 +22898,6 @@
    "archived": false,
    "values": {
     "magnesium": 165.0
-   }
-  },
-  {
-   "id": "019a0a41-524f-7b63-88b6-ab2d47b3b23c",
-   "name": "Magnesiumcitrat-Pulver",
-   "manufacturer": "HSN",
-   "unit": "g",
-   "servingAmount": 2.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.hsnstore.at/marken/raw-series/magnesiumcitrat-pulver?childId=20962 (Stand 25.11.2026); Werte je Portion (2 g). Weitere Angaben: aus Magnesiumcitrat 2000 mg.",
-   "archived": false,
-   "values": {
-    "magnesium": 310.0
    }
   },
   {
@@ -25678,17 +25628,6 @@
    "values": {}
   },
   {
-   "id": "019ae111-c2f4-7f76-8419-07616756c646",
-   "name": "Acetyl-L-Carnitin 500 mg (2)",
-   "manufacturer": "HSN",
-   "unit": "Kapsel(n)",
-   "servingAmount": 1.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.hsnstore.at/marken/swanson/acetyl-l-carnitin-500-mg?childId=22235 (Stand 25.11.2026); Werte je Portion (1 Kapsel). Weitere Angaben: Acetyl L-Carnitin HCl 500 mg.",
-   "archived": false,
-   "values": {}
-  },
-  {
    "id": "019a6dc4-83b1-710a-8fcb-5f9a82654e09",
    "name": "Albion® Calcium + Magnesium",
    "manufacturer": "HSN",
@@ -25791,19 +25730,6 @@
    "notes": "Angaben laut https://www.hsnstore.at/marken/swanson/folat-5-methyltetrahydrofolsaeure-800-mcg?childId=22752 (Stand 25.11.2026); Werte je Portion (1 Kapsel). Weitere Angaben: Folsäure [als (6S)-5-Methyltetrahydrofolsäure (Quatrefolic®), entspricht 871 mcg (6S)-5-Methyltetrahydrofolsäure-Glucosaminsalz] 480μg.",
    "archived": false,
    "values": {}
-  },
-  {
-   "id": "019a8135-b728-7e97-86ac-a3740e764e64",
-   "name": "Folsäure 800 mcg (2)",
-   "manufacturer": "HSN",
-   "unit": "Kapsel(n)",
-   "servingAmount": 1.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.hsnstore.at/marken/swanson/folsaeure-800-mcg?childId=22568 (Stand 25.11.2026); Werte je Portion (1 Kapsel).",
-   "archived": false,
-   "values": {
-    "vit_b9": 800.0
-   }
   },
   {
    "id": "019a96ac-9f12-7ee7-8643-2229e77e1c19",
@@ -26063,19 +25989,6 @@
    }
   },
   {
-   "id": "019a2305-7a6a-71c4-8bd7-b6a1b251ce2c",
-   "name": "L-Selenomethionin (100 mcg Selen) (2)",
-   "manufacturer": "HSN",
-   "unit": "Kapsel(n)",
-   "servingAmount": 1.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.hsnstore.at/marken/swanson/l-selenomethionin-100-mcg-selen?childId=22438 (Stand 25.11.2026); Werte je Portion (1 Kapsel).",
-   "archived": false,
-   "values": {
-    "selenium": 100.0
-   }
-  },
-  {
    "id": "019a9491-a2e5-791b-8e6b-f4134eeb23b5",
    "name": "L-Tyrosin 500 mg (2)",
    "manufacturer": "HSN",
@@ -26089,17 +26002,6 @@
    }
   },
   {
-   "id": "019ad836-2ba3-7dd3-8d8b-be04d195c3a9",
-   "name": "Maca 500 mg",
-   "manufacturer": "HSN",
-   "unit": "Kapsel(n)",
-   "servingAmount": 1.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.hsnstore.at/marken/swanson/maca-500-mg?childId=22411 (Stand 25.11.2026); Werte je Portion (1 Kapsel). Weitere Angaben: Maca-Wurzelextrakt (4:1) (Lepidium meyenii) 500 mg; entspricht der Wurzelmenge 2000 mg.",
-   "archived": false,
-   "values": {}
-  },
-  {
    "id": "019a8831-8efa-764a-80e9-9a41a638491f",
    "name": "Magnesiumcitrat 112,5 mg",
    "manufacturer": "HSN",
@@ -26110,19 +26012,6 @@
    "archived": false,
    "values": {
     "magnesium": 225.0
-   }
-  },
-  {
-   "id": "019afeb9-cb4b-7fd9-830e-322244e67784",
-   "name": "Magnesiumcitrat Pulver",
-   "manufacturer": "HSN",
-   "unit": "g",
-   "servingAmount": 4.2,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.hsnstore.at/marken/swanson/magnesiumcitrat-pulver?childId=22619 (Stand 25.11.2026); Werte je Portion (4,2 g).",
-   "archived": false,
-   "values": {
-    "magnesium": 630.0
    }
   },
   {
@@ -26638,7 +26527,7 @@
   },
   {
    "id": "019a7096-fe1c-758f-893f-0785f36adc55",
-   "name": "Maca 500 mg (2)",
+   "name": "Maca 500 mg",
    "manufacturer": "HSN",
    "unit": "Kapsel(n)",
    "servingAmount": 1.0,
@@ -26804,19 +26693,58 @@
    "notes": "Angaben laut https://www.hsnstore.at/marken/vitaminalia/vitamin-d3-4000ie?childId=15654 (Stand 25.11.2026); Werte je Portion (1 Tablette). Weitere Angaben: Vitamin D (als Cholecalciferol) 4000 IU / 100 µg.",
    "archived": false,
    "values": {}
+  }
+ ],
+ "merged": [
+  {
+   "kind": "supplement",
+   "from": "019a8135-b728-7e97-86ac-a3740e764e64",
+   "into": "019ae213-575a-7d81-80a9-f751bdf8c5d8"
   },
   {
-   "id": "019a6bb4-5783-7228-8f41-6b39662c8d37",
-   "name": "Zinkgluconat (25 mg Zink) (2)",
-   "manufacturer": "HSN",
-   "unit": "Tablette(n)",
-   "servingAmount": 1.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.hsnstore.at/marken/vitaminalia/zinkgluconat-25-mg-zink?childId=15188 (Stand 25.11.2026); Werte je Portion (1 Tablette). Weitere Angaben: aus Zinkgluconat 185,6 mg.",
-   "archived": false,
-   "values": {
-    "zinc": 25.0
-   }
+   "kind": "supplement",
+   "from": "019aa789-54a5-7923-83c0-42827db6cf1e",
+   "into": "019ab88c-f434-713a-83f8-f6a270ac4201"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a2305-7a6a-71c4-8bd7-b6a1b251ce2c",
+   "into": "019adf8f-9926-7735-8400-c07986d33ce5"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a6bb4-5783-7228-8f41-6b39662c8d37",
+   "into": "019ab060-ce3e-79d6-8f95-f78957c90c38"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ae111-c2f4-7f76-8419-07616756c646",
+   "into": "019a7bf2-0d2c-74fe-8a69-8053d2a363c0"
+  },
+  {
+   "kind": "supplement",
+   "from": "019acf0e-8828-7a7e-8f47-be7785883929",
+   "into": "019ab024-0a09-74aa-80e2-644ca8d46c1d"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a0a41-524f-7b63-88b6-ab2d47b3b23c",
+   "into": "019ad4ca-093e-70a7-8289-70d246ff0f59"
+  },
+  {
+   "kind": "supplement",
+   "from": "019afeb9-cb4b-7fd9-830e-322244e67784",
+   "into": "019ad4ca-093e-70a7-8289-70d246ff0f59"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a47e9-b463-78af-8871-27262a7ce538",
+   "into": "019a7576-6d60-793f-8724-c727385ac1e0"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ad836-2ba3-7dd3-8d8b-be04d195c3a9",
+   "into": "019a7096-fe1c-758f-893f-0785f36adc55"
   }
  ]
 }

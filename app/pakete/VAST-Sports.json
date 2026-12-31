@@ -5,7 +5,7 @@
   "key": "vast-sports",
   "manufacturer": "VAST Sports",
   "title": "VAST Sports – Lebensmittel und Supplements",
-  "version": "2026.11.16",
+  "version": "2026.12.31.5",
   "source": "https://vastsports.eu",
   "description": "Produkte von VAST Sports laut vastsports.eu. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten."
  },
@@ -949,7 +949,7 @@
    "archived": false
   },
   {
-   "id": "01a18a2f-c9b6-7711-9b78-050b36b30bc3",
+   "id": "019a3258-36c7-7a59-895d-c1e2da611cf8",
    "name": "VAST Muscle Whey – Bourbon Vanilla",
    "brand": "VAST Sports",
    "basisUnit": "g",
@@ -964,7 +964,26 @@
    "portionName": "Portion",
    "portionAmount": 32.4,
    "notes": "Werte pro 32,4g laut VAST Sports (Proteine). Portionsgröße: 1 Portion (32,4g). Aminosäuren aus dem Profil je 100 g Protein auf die Portion umgerechnet. Natrium aus Salz (0,03 g) berechnet. Verzehr: Empfohlene tägliche Verzehrmenge: 1 Portion (32,4g) Allergene: Milch. Quelle: https://vastsports.eu/products/vast-muscle-whey (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3703,704 mg; L-Arginin 1703,704 mg; L-Asparaginsäure (Aspartat) 8740,741 mg; L-Cystin 1481,481 mg; Glutaminsäure (Glutamat) 13851,852 mg; Glycin 1259,259 mg; L-Histidin 1333,333 mg; L-Isoleucin 4518,519 mg; L-Leucin 7703,704 mg; L-Lysin 6888,889 mg; L-Methionin 1555,556 mg; L-Phenylalanin 2222,222 mg; L-Prolin 4370,37 mg; L-Serin 3555,556 mg; L-Threonin 5111,111 mg; L-Tryptophan 1111,111 mg; L-Tyrosin 1925,926 mg; L-Valin 4148,148 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 32,4 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 5.0,
+    "arginine": 2.3,
+    "aspartic_acid": 11.8,
+    "cysteine": 2.0,
+    "glycine": 1.7,
+    "histidine": 1.8,
+    "isoleucine": 6.1,
+    "leucine": 10.4,
+    "lysine": 9.3,
+    "methionine": 2.1,
+    "phenylalanine": 3.0,
+    "proline": 5.9,
+    "serine": 4.8,
+    "threonine": 6.9,
+    "tryptophan": 1.5,
+    "tyrosine": 2.6,
+    "valine": 5.6
+   }
   },
   {
    "id": "01a18a2f-c9d0-779c-b6e4-0129d9333ff1",
@@ -985,7 +1004,7 @@
    "archived": false
   },
   {
-   "id": "01a18a2f-c9e9-75df-a041-4aef86011e9f",
+   "id": "019a6b54-2393-771a-8264-4a08d7f0726d",
    "name": "VAST Muscle Whey – Milk Chocolate",
    "brand": "VAST Sports",
    "basisUnit": "g",
@@ -1000,10 +1019,29 @@
    "portionName": "Portion",
    "portionAmount": 33.9,
    "notes": "Werte pro 33,9g laut VAST Sports (Proteine). Portionsgröße: 1 Portion (33,9g). Aminosäuren aus dem Profil je 100 g Protein auf die Portion umgerechnet. Natrium aus Salz (0,03 g) berechnet. Verzehr: Empfohlene tägliche Verzehrmenge: 1 Portion (33,9g) Allergene: Milch. Quelle: https://vastsports.eu/products/vast-muscle-whey (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3539,823 mg; L-Arginin 1628,319 mg; L-Asparaginsäure (Aspartat) 8353,982 mg; L-Cystin 1415,929 mg; Glutaminsäure (Glutamat) 13238,938 mg; Glycin 1203,54 mg; L-Histidin 1274,336 mg; L-Isoleucin 4318,584 mg; L-Leucin 7362,832 mg; L-Lysin 6584,071 mg; L-Methionin 1486,726 mg; L-Phenylalanin 2123,894 mg; L-Prolin 4176,991 mg; L-Serin 3398,23 mg; L-Threonin 4884,956 mg; L-Tryptophan 1061,947 mg; L-Tyrosin 1840,708 mg; L-Valin 3964,602 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 33,9 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 5.0,
+    "arginine": 2.3,
+    "aspartic_acid": 11.8,
+    "cysteine": 2.0,
+    "glycine": 1.7,
+    "histidine": 1.8,
+    "isoleucine": 6.1,
+    "leucine": 10.4,
+    "lysine": 9.3,
+    "methionine": 2.1,
+    "phenylalanine": 3.0,
+    "proline": 5.9,
+    "serine": 4.8,
+    "threonine": 6.9,
+    "tryptophan": 1.5,
+    "tyrosine": 2.6,
+    "valine": 5.6
+   }
   },
   {
-   "id": "01a18a2f-c9fe-7559-a1c1-ae54f95efda7",
+   "id": "019abed7-b11b-76bf-8fe6-21aa306e9d30",
    "name": "VAST Muscle Whey – Pistachio",
    "brand": "VAST Sports",
    "basisUnit": "g",
@@ -1018,10 +1056,29 @@
    "portionName": "Portion",
    "portionAmount": 32.7,
    "notes": "Werte pro 32,7g laut VAST Sports (Proteine). Portionsgröße: 1 Portion (32,7g). Aminosäuren aus dem Profil je 100 g Protein auf die Portion umgerechnet. Natrium aus Salz (0,03 g) berechnet. Verzehr: Empfohlene tägliche Verzehrmenge: 1 Portion (32,7g) Allergene: Milch. Quelle: https://vastsports.eu/products/vast-muscle-whey (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3669,725 mg; L-Arginin 1688,073 mg; L-Asparaginsäure (Aspartat) 8660,55 mg; L-Cystin 1467,89 mg; Glutaminsäure (Glutamat) 13724,771 mg; Glycin 1247,706 mg; L-Histidin 1321,101 mg; L-Isoleucin 4477,064 mg; L-Leucin 7633,028 mg; L-Lysin 6825,688 mg; L-Methionin 1541,284 mg; L-Phenylalanin 2201,835 mg; L-Prolin 4330,275 mg; L-Serin 3522,936 mg; L-Threonin 5064,22 mg; L-Tryptophan 1100,917 mg; L-Tyrosin 1908,257 mg; L-Valin 4110,092 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 32,7 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 5.0,
+    "arginine": 2.3,
+    "aspartic_acid": 11.8,
+    "cysteine": 2.0,
+    "glycine": 1.7,
+    "histidine": 1.8,
+    "isoleucine": 6.1,
+    "leucine": 10.4,
+    "lysine": 9.3,
+    "methionine": 2.1,
+    "phenylalanine": 3.0,
+    "proline": 5.9,
+    "serine": 4.8,
+    "threonine": 6.9,
+    "tryptophan": 1.5,
+    "tyrosine": 2.6,
+    "valine": 5.6
+   }
   },
   {
-   "id": "01a18a2f-ca16-7725-8834-57728cfa046e",
+   "id": "019a65e6-e577-74a9-8369-aa2a06abfaf2",
    "name": "VAST Muscle Whey – Strawberry White Chocolate",
    "brand": "VAST Sports",
    "basisUnit": "g",
@@ -1036,7 +1093,26 @@
    "portionName": "Portion",
    "portionAmount": 32.8,
    "notes": "Werte pro 32,8g laut VAST Sports (Proteine). Portionsgröße: 1 Portion (32,8g). Aminosäuren aus dem Profil je 100 g Protein auf die Portion umgerechnet. Natrium aus Salz (0,03 g) berechnet. Verzehr: Empfohlene tägliche Verzehrmenge: 1 Portion (32,8g) Allergene: Milch. Quelle: https://vastsports.eu/products/vast-muscle-whey (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3658,537 mg; L-Arginin 1682,927 mg; L-Asparaginsäure (Aspartat) 8634,146 mg; L-Cystin 1463,415 mg; Glutaminsäure (Glutamat) 13682,927 mg; Glycin 1243,902 mg; L-Histidin 1317,073 mg; L-Isoleucin 4463,415 mg; L-Leucin 7609,756 mg; L-Lysin 6804,878 mg; L-Methionin 1536,585 mg; L-Phenylalanin 2195,122 mg; L-Prolin 4317,073 mg; L-Serin 3512,195 mg; L-Threonin 5048,78 mg; L-Tryptophan 1097,561 mg; L-Tyrosin 1902,439 mg; L-Valin 4097,561 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 32,8 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 5.0,
+    "arginine": 2.3,
+    "aspartic_acid": 11.8,
+    "cysteine": 2.0,
+    "glycine": 1.7,
+    "histidine": 1.8,
+    "isoleucine": 6.1,
+    "leucine": 10.4,
+    "lysine": 9.3,
+    "methionine": 2.1,
+    "phenylalanine": 3.0,
+    "proline": 5.9,
+    "serine": 4.8,
+    "threonine": 6.9,
+    "tryptophan": 1.5,
+    "tyrosine": 2.6,
+    "valine": 5.6
+   }
   },
   {
    "id": "c6947816-1db5-4fa0-b1a9-1e0701798194",
@@ -1165,7 +1241,7 @@
    "archived": false
   },
   {
-   "id": "01a18a2f-caaa-7792-9e4e-6804c271a7d9",
+   "id": "019a3231-2f1e-7010-83c5-f3c118756a05",
    "name": "VAST PRO WHEY – Strawberry & Cream",
    "brand": "VAST Sports",
    "basisUnit": "g",
@@ -1180,7 +1256,30 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Werte pro 30g laut VAST Sports (Proteine). Portionsgröße: 1 Portion (30g). Aminosäuren aus den Werten je 100 g auf die Portion (30 g) umgerechnet. Natrium aus Salz (0,1 g) berechnet. Verzehr: Empfohlene tägliche Verzehrmenge: 1 Portion (30g) Allergene: Milch. Quelle: https://vastsports.eu/products/vast-pro-whey (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 3700 mg; L-Arginin 2000 mg; L-Asparaginsäure (Aspartat) 8800 mg; L-Cystin 2100 mg; Glutaminsäure (Glutamat) 12900 mg; Glycin 1400 mg; L-Histidin 1100 mg; L-Isoleucin 5100 mg; L-Leucin 8100 mg; L-Lysin 6600 mg; L-Methionin 1500 mg; L-Phenylalanin 2500 mg; L-Prolin 4500 mg; L-Serin 3100 mg; L-Threonin 4900 mg; L-Tryptophan 1400 mg; L-Tyrosin 2100 mg; L-Valin 4800 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 30 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 3.7,
+    "arginine": 2.0,
+    "aspartic_acid": 8.7,
+    "cysteine": 2.0,
+    "glutamic_acid": 12.8,
+    "glycine": 1.4,
+    "histidine": 1.1,
+    "isoleucine": 5.1,
+    "leucine": 8.0,
+    "lysine": 6.6,
+    "methionine": 1.5,
+    "phenylalanine": 2.5,
+    "proline": 4.5,
+    "serine": 3.0,
+    "threonine": 4.8,
+    "tryptophan": 1.4,
+    "tyrosine": 2.0,
+    "valine": 4.8
+   },
+   "barcodes": [
+    "9120107991498"
+   ]
   },
   {
    "id": "01a18a2f-cacd-7375-a038-58844b5eaaa8",
@@ -1201,7 +1300,7 @@
    "archived": false
   },
   {
-   "id": "01a18a2f-cae8-729b-ba11-3a23b9784936",
+   "id": "019a83ca-2e49-78e9-8a1b-7a00e1ba27cc",
    "name": "VAST RICE + WHEY – Apple Pie",
    "brand": "VAST Sports",
    "basisUnit": "g",
@@ -1216,10 +1315,28 @@
    "portionName": "Portion",
    "portionAmount": 60.0,
    "notes": "Werte pro 60g laut VAST Sports (Proteine). Portionsgröße: 2 Messlöffel (60g). Aminosäuren aus den Werten je 100 g auf die Portion (60 g) umgerechnet. Natrium aus Salz (0 g) berechnet. Verzehr: Empfohlene tägliche Verzehrmenge: 1 Portion (60g) Allergene: Milch. Hinweis: Kühl und trocken lagern, vor direkter Wärme und Lichteinstrahlung schützen. Quelle: https://vastsports.eu/products/vast-rice-whey (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 1600 mg; L-Arginin 1000 mg; L-Cystein 500 mg; Glycin 600 mg; L-Histidin 600 mg; L-Isoleucin 2000 mg; L-Leucin 3400 mg; L-Lysin 3000 mg; L-Methionin 1000 mg; L-Phenylalanin 1000 mg; L-Prolin 2100 mg; L-Serin 1600 mg; L-Threonin 2300 mg; L-Tryptophan 500 mg; L-Tyrosin 800 mg; L-Valin 1800 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 60 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 1.6,
+    "arginine": 0.8,
+    "cysteine": 0.6,
+    "glycine": 0.5,
+    "histidine": 0.6,
+    "isoleucine": 2.0,
+    "leucine": 3.4,
+    "lysine": 3.0,
+    "methionine": 0.7,
+    "phenylalanine": 1.0,
+    "proline": 1.9,
+    "serine": 1.6,
+    "threonine": 2.3,
+    "tryptophan": 0.5,
+    "tyrosine": 0.8,
+    "valine": 1.8
+   }
   },
   {
-   "id": "01a18a2f-cb03-738c-bce2-bd45a28522fc",
+   "id": "019a0489-bc2e-7cbb-855b-c54f1d05f928",
    "name": "VAST RICE + WHEY – Butter Cookie Caramel",
    "brand": "VAST Sports",
    "basisUnit": "g",
@@ -1234,10 +1351,28 @@
    "portionName": "Portion",
    "portionAmount": 60.0,
    "notes": "Werte pro 60g laut VAST Sports (Proteine). Portionsgröße: 2 Messlöffel (60g). Aminosäuren aus den Werten je 100 g auf die Portion (60 g) umgerechnet. Natrium aus Salz (0 g) berechnet. Verzehr: Empfohlene tägliche Verzehrmenge: 1 Portion (60g) Allergene: Milch. Hinweis: Kühl und trocken lagern, vor direkter Wärme und Lichteinstrahlung schützen. Quelle: https://vastsports.eu/products/vast-rice-whey (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 1600 mg; L-Arginin 1000 mg; L-Cystein 600 mg; Glycin 500 mg; L-Histidin 600 mg; L-Isoleucin 2000 mg; L-Leucin 3400 mg; L-Lysin 3000 mg; L-Methionin 700 mg; L-Phenylalanin 1000 mg; L-Prolin 1900 mg; L-Serin 1500 mg; L-Threonin 2300 mg; L-Tryptophan 500 mg; L-Tyrosin 800 mg; L-Valin 1800 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 60 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 1.6,
+    "arginine": 0.8,
+    "cysteine": 0.6,
+    "glycine": 0.5,
+    "histidine": 0.6,
+    "isoleucine": 2.0,
+    "leucine": 3.4,
+    "lysine": 3.0,
+    "methionine": 0.7,
+    "phenylalanine": 1.0,
+    "proline": 1.9,
+    "serine": 1.6,
+    "threonine": 2.3,
+    "tryptophan": 0.5,
+    "tyrosine": 0.8,
+    "valine": 1.8
+   }
   },
   {
-   "id": "01a18a2f-cb1b-74ad-b1fd-e9d0d31f34d2",
+   "id": "019aa085-e00a-79eb-82b4-1c5ee1066732",
    "name": "VAST RICE + WHEY – Cinnamon Milk",
    "brand": "VAST Sports",
    "basisUnit": "g",
@@ -1252,10 +1387,28 @@
    "portionName": "Portion",
    "portionAmount": 60.0,
    "notes": "Werte pro 60g laut VAST Sports (Proteine). Portionsgröße: 2 Messlöffel (60g). Aminosäuren aus den Werten je 100 g auf die Portion (60 g) umgerechnet. Natrium aus Salz (0 g) berechnet. Verzehr: Empfohlene tägliche Verzehrmenge: 1 Portion (60g) Allergene: Milch. Hinweis: Kühl und trocken lagern, vor direkter Wärme und Lichteinstrahlung schützen. Quelle: https://vastsports.eu/products/vast-rice-whey (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 1600 mg; L-Arginin 1000 mg; L-Cystein 500 mg; Glycin 600 mg; L-Histidin 600 mg; L-Isoleucin 2000 mg; L-Leucin 3400 mg; L-Lysin 3000 mg; L-Methionin 1000 mg; L-Phenylalanin 1000 mg; L-Prolin 2100 mg; L-Serin 1600 mg; L-Threonin 2300 mg; L-Tryptophan 500 mg; L-Tyrosin 800 mg; L-Valin 1800 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 60 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 1.6,
+    "arginine": 0.8,
+    "cysteine": 0.6,
+    "glycine": 0.5,
+    "histidine": 0.6,
+    "isoleucine": 2.0,
+    "leucine": 3.4,
+    "lysine": 3.0,
+    "methionine": 0.7,
+    "phenylalanine": 1.0,
+    "proline": 1.9,
+    "serine": 1.6,
+    "threonine": 2.3,
+    "tryptophan": 0.5,
+    "tyrosine": 0.8,
+    "valine": 1.8
+   }
   },
   {
-   "id": "01a18a2f-cbb0-7754-9b03-f52277ac124d",
+   "id": "019a6d3b-5c54-7926-8e0f-32d021340b17",
    "name": "VAST RICE + WHEY – Milky Chocolate",
    "brand": "VAST Sports",
    "basisUnit": "g",
@@ -1270,10 +1423,28 @@
    "portionName": "Portion",
    "portionAmount": 60.0,
    "notes": "Werte pro 60g laut VAST Sports (Proteine). Portionsgröße: 2 Messlöffel (60g). Aminosäuren aus den Werten je 100 g auf die Portion (60 g) umgerechnet. Natrium aus Salz (0 g) berechnet. Verzehr: Empfohlene tägliche Verzehrmenge: 1 Portion (60g) Allergene: Milch. Hinweis: Kühl und trocken lagern, vor direkter Wärme und Lichteinstrahlung schützen. Quelle: https://vastsports.eu/products/vast-rice-whey (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 1600 mg; L-Arginin 1000 mg; L-Cystein 500 mg; Glycin 600 mg; L-Histidin 600 mg; L-Isoleucin 2000 mg; L-Leucin 3400 mg; L-Lysin 3000 mg; L-Methionin 1000 mg; L-Phenylalanin 1000 mg; L-Prolin 2100 mg; L-Serin 1600 mg; L-Threonin 2300 mg; L-Tryptophan 500 mg; L-Tyrosin 800 mg; L-Valin 1800 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 60 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 1.6,
+    "arginine": 0.8,
+    "cysteine": 0.6,
+    "glycine": 0.5,
+    "histidine": 0.6,
+    "isoleucine": 2.0,
+    "leucine": 3.4,
+    "lysine": 3.0,
+    "methionine": 0.7,
+    "phenylalanine": 1.0,
+    "proline": 1.9,
+    "serine": 1.6,
+    "threonine": 2.3,
+    "tryptophan": 0.5,
+    "tyrosine": 0.8,
+    "valine": 1.8
+   }
   },
   {
-   "id": "01a18a2f-cbc7-72f9-a395-6ce33fba5f18",
+   "id": "019a8a7b-2dbf-7ceb-8c02-e4deca3209bc",
    "name": "VAST RICE + WHEY – Natty Nougat",
    "brand": "VAST Sports",
    "basisUnit": "g",
@@ -1288,10 +1459,28 @@
    "portionName": "Portion",
    "portionAmount": 60.0,
    "notes": "Werte pro 60g laut VAST Sports (Proteine). Portionsgröße: 2 Messlöffel (60g). Aminosäuren aus den Werten je 100 g auf die Portion (60 g) umgerechnet. Natrium aus Salz (0 g) berechnet. Verzehr: Empfohlene tägliche Verzehrmenge: 1 Portion (60g) Allergene: Milch. Hinweis: Kühl und trocken lagern, vor direkter Wärme und Lichteinstrahlung schützen. Quelle: https://vastsports.eu/products/vast-rice-whey (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 1600 mg; L-Arginin 1000 mg; L-Cystein 500 mg; Glycin 600 mg; L-Histidin 600 mg; L-Isoleucin 2000 mg; L-Leucin 3400 mg; L-Lysin 3000 mg; L-Methionin 1000 mg; L-Phenylalanin 1000 mg; L-Prolin 2100 mg; L-Serin 1600 mg; L-Threonin 2300 mg; L-Tryptophan 500 mg; L-Tyrosin 800 mg; L-Valin 1800 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 60 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 1.6,
+    "arginine": 0.8,
+    "cysteine": 0.6,
+    "glycine": 0.5,
+    "histidine": 0.6,
+    "isoleucine": 2.0,
+    "leucine": 3.4,
+    "lysine": 3.0,
+    "methionine": 0.7,
+    "phenylalanine": 1.0,
+    "proline": 1.9,
+    "serine": 1.6,
+    "threonine": 2.3,
+    "tryptophan": 0.5,
+    "tyrosine": 0.8,
+    "valine": 1.8
+   }
   },
   {
-   "id": "01a18a2f-cbdd-7575-af3f-ab21b69ea8c7",
+   "id": "019acbd3-48c6-7c37-8f05-557cfb94680e",
    "name": "VAST RICE + WHEY – Vanilla Cookie",
    "brand": "VAST Sports",
    "basisUnit": "g",
@@ -1306,7 +1495,25 @@
    "portionName": "Portion",
    "portionAmount": 60.0,
    "notes": "Werte pro 60g laut VAST Sports (Proteine). Portionsgröße: 2 Messlöffel (60g). Aminosäuren aus den Werten je 100 g auf die Portion (60 g) umgerechnet. Natrium aus Salz (0 g) berechnet. Verzehr: Empfohlene tägliche Verzehrmenge: 1 Portion (60g) Allergene: Milch. Hinweis: Kühl und trocken lagern, vor direkter Wärme und Lichteinstrahlung schützen. Quelle: https://vastsports.eu/products/vast-rice-whey (Stand 29.10.2026). Weitere Inhaltsstoffe je 100 g: L-Alanin 1600 mg; L-Arginin 1000 mg; L-Cystein 500 mg; Glycin 600 mg; L-Histidin 600 mg; L-Isoleucin 2000 mg; L-Leucin 3400 mg; L-Lysin 3000 mg; L-Methionin 1000 mg; L-Phenylalanin 1000 mg; L-Prolin 2100 mg; L-Serin 1600 mg; L-Threonin 2300 mg; L-Tryptophan 500 mg; L-Tyrosin 800 mg; L-Valin 1800 mg. Aus der Supplementdatenbank übernommen (umgerechnet von 60 g auf 100 g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 1.6,
+    "arginine": 0.8,
+    "cysteine": 0.6,
+    "glycine": 0.5,
+    "histidine": 0.6,
+    "isoleucine": 2.0,
+    "leucine": 3.4,
+    "lysine": 3.0,
+    "methionine": 0.7,
+    "phenylalanine": 1.0,
+    "proline": 1.9,
+    "serine": 1.6,
+    "threonine": 2.3,
+    "tryptophan": 0.5,
+    "tyrosine": 0.8,
+    "valine": 1.8
+   }
   }
  ],
  "supplements": [
@@ -2672,6 +2879,73 @@
    "values": {
     "zinc": 25.0
    }
+  }
+ ],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019ac070-653e-7cd5-887a-3b78941f1b84",
+   "into": "6676ce13-3b66-4671-9689-13c0bef4074d"
+  },
+  {
+   "kind": "food",
+   "from": "019a9560-026a-71fe-8b77-e4e09155e7ac",
+   "into": "8bf9d7d9-5f33-4ea0-bd6d-a118b32f1f1b"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c9b6-7711-9b78-050b36b30bc3",
+   "into": "019a3258-36c7-7a59-895d-c1e2da611cf8"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c9e9-75df-a041-4aef86011e9f",
+   "into": "019a6b54-2393-771a-8264-4a08d7f0726d"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c9fe-7559-a1c1-ae54f95efda7",
+   "into": "019abed7-b11b-76bf-8fe6-21aa306e9d30"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-ca16-7725-8834-57728cfa046e",
+   "into": "019a65e6-e577-74a9-8369-aa2a06abfaf2"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-caaa-7792-9e4e-6804c271a7d9",
+   "into": "019a3231-2f1e-7010-83c5-f3c118756a05"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cae8-729b-ba11-3a23b9784936",
+   "into": "019a83ca-2e49-78e9-8a1b-7a00e1ba27cc"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cb03-738c-bce2-bd45a28522fc",
+   "into": "019a0489-bc2e-7cbb-855b-c54f1d05f928"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cb1b-74ad-b1fd-e9d0d31f34d2",
+   "into": "019aa085-e00a-79eb-82b4-1c5ee1066732"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cbb0-7754-9b03-f52277ac124d",
+   "into": "019a6d3b-5c54-7926-8e0f-32d021340b17"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cbc7-72f9-a395-6ce33fba5f18",
+   "into": "019a8a7b-2dbf-7ceb-8c02-e4deca3209bc"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cbdd-7575-af3f-ab21b69ea8c7",
+   "into": "019acbd3-48c6-7c37-8f05-557cfb94680e"
   }
  ]
 }

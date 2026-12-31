@@ -5,7 +5,7 @@
   "key": "davert",
   "manufacturer": "Davert",
   "title": "Davert – Bio-Getreide, Hülsenfrüchte, Saaten, schnelle Küche",
-  "version": "2026.12.21",
+  "version": "2026.12.31.5",
   "source": "https://davert.de/",
   "description": "Shop von davert.de (Stand 21.12.2026) mit Nährwerten je 100 g → Lebensmitteldatenbank. Der Shop nennt keine Zutatenlisten. Ohne Bundles."
  },
@@ -66,7 +66,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/amaranth-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Preis 3,99 €. Zutaten nennt die Seite nicht.",
    "category": "Getreide",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339190104"
+   ]
   },
   {
    "id": "019ab4cc-8481-7c1e-873d-3b9e8a93528e",
@@ -104,7 +107,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/azukibohnen-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bohnen. Preis 3,99 €. Zutaten nennt die Seite nicht.",
    "category": "Bohnen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339464106"
+   ]
   },
   {
    "id": "019a36ff-dd3b-7699-898d-23ad5d50f3d2",
@@ -123,11 +129,14 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/baked-beans-400g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bohnen. Preis 1,99 €. Zutaten nennt die Seite nicht.",
    "category": "Bohnen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339487204"
+   ]
   },
   {
    "id": "019a6f13-9678-7212-8899-90db0e8af9cf",
-   "name": "Beluga Linsen schwarz 5kg",
+   "name": "Beluga Linsen schwarz",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 305.0,
@@ -141,25 +150,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/beluga-linsen-schwarz-standardqualitat-5kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 49,9 €. Zutaten nennt die Seite nicht.",
-   "category": "Ballaststoffquelle",
-   "archived": false
-  },
-  {
-   "id": "019ab1ba-4e18-7444-8a88-745d01c48b8b",
-   "name": "Beluga Linsen, schwarz 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 305.0,
-   "proteinG": 23.0,
-   "carbsG": 41.0,
-   "fatG": 1.6,
-   "fiberG": 17.0,
-   "sugarG": 1.1,
-   "saturatedFatG": 0.2,
-   "saltG": 0.02,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/beluga-linsen-schwarz-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 5,49 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffquelle",
    "archived": false
   },
@@ -180,7 +170,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/blaumohn-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 4,49 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339427064"
+   ]
   },
   {
    "id": "019a489a-979a-7600-818c-1e281fe94975",
@@ -221,27 +214,8 @@
    "archived": false
   },
   {
-   "id": "019a5da3-7520-726b-8d8b-664d3c178256",
-   "name": "Braune Leinsaat 250g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 537.0,
-   "proteinG": 21.0,
-   "carbsG": 1.2,
-   "fatG": 44.0,
-   "fiberG": 28.0,
-   "sugarG": 1.2,
-   "saturatedFatG": 5.1,
-   "saltG": 0.17,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/braune-leinsaat-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Toppings. Preis 1,99 €. Zutaten nennt die Seite nicht.",
-   "category": "Toppings",
-   "archived": false
-  },
-  {
    "id": "019aa81e-e2d7-7275-89e9-61557f03d5bc",
-   "name": "Braune Leinsaat 500g",
+   "name": "Braune Leinsaat",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 537.0,
@@ -298,7 +272,7 @@
   },
   {
    "id": "019aaec9-1c1a-798b-8b47-7d10a4d76c34",
-   "name": "Buchweizen 1kg",
+   "name": "Buchweizen",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 322.0,
@@ -312,25 +286,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/buchweizen-1kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Preis 6,99 €. Zutaten nennt die Seite nicht.",
-   "category": "Getreide",
-   "archived": false
-  },
-  {
-   "id": "019a3c00-b4d1-71db-8ebb-d76bd92ea5b7",
-   "name": "Buchweizen 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 322.0,
-   "proteinG": 13.0,
-   "carbsG": 58.0,
-   "fatG": 3.1,
-   "fiberG": 5.0,
-   "sugarG": 1.1,
-   "saturatedFatG": 0.5,
-   "saltG": 0.08,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/buchweizen-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Preis 3,99 €. Zutaten nennt die Seite nicht.",
    "category": "Getreide",
    "archived": false
   },
@@ -373,8 +328,8 @@
    "archived": false
   },
   {
-   "id": "019a3710-8f16-7479-8bc5-bb8d7e1653f2",
-   "name": "Bunte Hülsenfrüchte 500g",
+   "id": "019a0588-d377-7703-81f3-a374796c9855",
+   "name": "Bunte Hülsenfrüchte",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 319.0,
@@ -387,9 +342,12 @@
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/bunte-hulsenfruchte-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Hülsenfrüchte. Preis 3,99 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/bunte-hulsenfruchte-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Hülsenfrüchte. Preis 3,99 €. Zutaten nennt die Seite nicht. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Gluten, Soja, Schalenfrüchte, Sesam.",
    "category": "Hülsenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339499108"
+   ]
   },
   {
    "id": "019ab8fd-eee5-7d90-8329-a0e44be14897",
@@ -408,7 +366,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/butter-beans-400g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bohnen. Preis 1,69 €. Zutaten nennt die Seite nicht.",
    "category": "Bohnen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339487211"
+   ]
   },
   {
    "id": "019a584c-33e7-7623-86f7-522178e16fb0",
@@ -427,7 +388,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/cannellini-bohnen-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bohnen. Preis 4,49 €. Zutaten nennt die Seite nicht.",
    "category": "Bohnen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339451113"
+   ]
   },
   {
    "id": "019a126e-4895-7690-8131-d24eb857e1cf",
@@ -446,7 +410,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/cashewmus-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 6,99 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339311653"
+   ]
   },
   {
    "id": "019a4a1a-582c-77ca-8baf-6582f2672ed3",
@@ -482,9 +449,15 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/chia-210g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 3,99 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/chia-210g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 3,99 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339414002: einfach ungesättigte Fettsäuren 2,8 g, mehrfach ungesättigte Fettsäuren 27 g, Stärke 1,84 g).",
    "category": "Ballaststoffreich",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339414002"
+   ],
+   "monoFatG": 2.8,
+   "polyFatG": 27.0,
+   "starchG": 1.84
   },
   {
    "id": "019a37d0-e96e-797d-8c8d-b63de2c17535",
@@ -522,7 +495,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/chili-sin-carne-340g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik MIT ERBSENPROTEIN. Preis 3,79 €. Zutaten nennt die Seite nicht.",
    "category": "MIT ERBSENPROTEIN",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339641996"
+   ]
   },
   {
    "id": "019afc1f-618c-739f-85ed-4b44560f7bf3",
@@ -577,9 +553,13 @@
    "saltG": 0.97,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/couscous-cup-marokkanisch-70g-1 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik CUPS. Preis 1,79 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/couscous-cup-marokkanisch-70g-1 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik CUPS. Preis 1,79 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339646120: Stärke 16,85 g).",
    "category": "CUPS",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339646120"
+   ],
+   "starchG": 16.85
   },
   {
    "id": "019a9f43-43a3-7dbb-8602-2642c40827c3",
@@ -640,7 +620,7 @@
   },
   {
    "id": "019a03fd-94db-79c3-82bb-37e4f5de610f",
-   "name": "demeter Echter Basmati Reis Vollkornreis Fairtrade 1kg",
+   "name": "demeter Echter Basmati Reis Vollkornreis Fairtrade",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 356.0,
@@ -658,27 +638,8 @@
    "archived": false
   },
   {
-   "id": "019ad5e6-0a9a-7b71-80f8-e5427eeb2bdf",
-   "name": "demeter Echter Basmati Reis Vollkornreis Fairtrade 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 356.0,
-   "proteinG": 9.3,
-   "carbsG": 71.0,
-   "fatG": 3.2,
-   "fiberG": 3.8,
-   "sugarG": 0.7,
-   "saturatedFatG": 0.9,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/demeter-echter-basmati-reis-vollkornreis-fairtrade-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik khaddar. Preis 3,79 €. Zutaten nennt die Seite nicht.",
-   "category": "khaddar",
-   "archived": false
-  },
-  {
    "id": "019af8c9-c007-7543-8481-75cea8b66f9a",
-   "name": "demeter Echter Basmati Reis weiß Fairtrade 1kg",
+   "name": "demeter Echter Basmati Reis weiß Fairtrade",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 351.0,
@@ -693,44 +654,6 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/demeter-echter-basmati-reis-weiss-fairtrade-1kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik khaddar. Preis 7,99 €. Zutaten nennt die Seite nicht.",
    "category": "khaddar",
-   "archived": false
-  },
-  {
-   "id": "019ae1cf-78c6-703b-8184-558e1e151958",
-   "name": "demeter Echter Basmati Reis weiß Fairtrade 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 351.0,
-   "proteinG": 8.6,
-   "carbsG": 75.0,
-   "fatG": 1.2,
-   "fiberG": 2.2,
-   "sugarG": 0.5,
-   "saturatedFatG": 0.3,
-   "saltG": 0.03,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/demeter-echter-basmati-reis-weiss-fairtrade-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik khaddar. Preis 3,99 €. Zutaten nennt die Seite nicht.",
-   "category": "khaddar",
-   "archived": false
-  },
-  {
-   "id": "019ab9f4-b32f-74cb-898d-6c90f0483e3a",
-   "name": "demeter Echter Basmati Reis weiß Fairtrade 5kg",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 349.0,
-   "proteinG": 8.7,
-   "carbsG": 75.0,
-   "fatG": 1.1,
-   "fiberG": 3.1,
-   "sugarG": 0.5,
-   "saturatedFatG": 0.3,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/echter-basmati-reis-weiss-premiumqualitat-5kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Preis 34,95 €. Zutaten nennt die Seite nicht.",
-   "category": "Reis",
    "archived": false
   },
   {
@@ -805,9 +728,13 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/dinkel-pops-170g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frühstück. Preis 1,99 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/dinkel-pops-170g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frühstück. Preis 1,99 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339291122: Stärke 52,8 g).",
    "category": "Frühstück",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339291122"
+   ],
+   "starchG": 52.8
   },
   {
    "id": "019a116c-080c-7c6b-843c-b09eb6783793",
@@ -944,7 +871,7 @@
   },
   {
    "id": "019a260b-6534-71c4-840c-db545cbf1e3d",
-   "name": "Feinkorn-Hirse 1kg",
+   "name": "Feinkorn-Hirse",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 360.0,
@@ -959,26 +886,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/feinkorn-hirse-1kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Preis 6,49 €. Zutaten nennt die Seite nicht.",
    "category": "Getreide",
-   "archived": false
-  },
-  {
-   "id": "019a4762-b58d-779f-88ad-273f60d56d02",
-   "name": "Feinkorn-Hirse 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 360.0,
-   "proteinG": 11.0,
-   "carbsG": 69.0,
-   "fatG": 3.9,
-   "fiberG": 3.9,
-   "sugarG": 1.5,
-   "saturatedFatG": 0.9,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/feinkorn-hirse-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Preis 3,79 €. Zutaten nennt die Seite nicht.",
-   "category": "Getreide",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339177044"
+   ]
   },
   {
    "id": "019aa7fd-5737-7d37-8029-8e06936a994d",
@@ -1014,9 +925,13 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/gelbe-orient-linsen-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 3,99 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/gelbe-orient-linsen-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 3,99 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339493106: Stärke 2,55 g).",
    "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339493106"
+   ],
+   "starchG": 2.55
   },
   {
    "id": "019ace2b-45ee-74ac-8c67-8b9cee222379",
@@ -1058,7 +973,7 @@
   },
   {
    "id": "019a94e5-2717-7df1-815c-5da32af1811f",
-   "name": "Geschrotete Leinsaat 200g",
+   "name": "Geschrotete Leinsaat",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 537.0,
@@ -1072,25 +987,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/geschrotete-leinsaat-200g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 1,79 €. Zutaten nennt die Seite nicht.",
-   "category": "Ballaststoffreich",
-   "archived": false
-  },
-  {
-   "id": "019a4b9a-61c5-797a-8f96-cb1175d35b25",
-   "name": "Geschrotete Leinsaat 400g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 537.0,
-   "proteinG": 21.0,
-   "carbsG": 1.2,
-   "fatG": 44.0,
-   "fiberG": 28.0,
-   "sugarG": 1.2,
-   "saturatedFatG": 5.1,
-   "saltG": 0.17,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/geschrotete-leinsaat-400g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 2,99 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffreich",
    "archived": false
   },
@@ -1109,9 +1005,14 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/geschalte-hanfsamen-150g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 4,49 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/geschalte-hanfsamen-150g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 4,49 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339431078: einfach ungesättigte Fettsäuren 7 g, mehrfach ungesättigte Fettsäuren 37 g).",
    "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339431078"
+   ],
+   "monoFatG": 7.0,
+   "polyFatG": 37.0
   },
   {
    "id": "019a1275-ab2f-7dda-83c1-3ba44851ab6a",
@@ -1149,11 +1050,14 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/golden-pearl-salat-170g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Salate & Bowls. Preis 2,99 €. Zutaten nennt die Seite nicht.",
    "category": "Salate & Bowls",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339641118"
+   ]
   },
   {
    "id": "019ac3e9-76cb-78ed-8a31-c6d02e10c972",
-   "name": "Goldgelbe Leinsaat 250g",
+   "name": "Goldgelbe Leinsaat",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 530.0,
@@ -1166,28 +1070,13 @@
    "saltG": 0.05,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/goldgelbe-leinsaat-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 1,99 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/goldgelbe-leinsaat-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 1,99 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339416068: Stärke 0 g).",
    "category": "Ballaststoffquelle",
-   "archived": false
-  },
-  {
-   "id": "019a4a86-9295-7232-8247-3533bb46f86c",
-   "name": "Goldgelbe Leinsaat 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 530.0,
-   "proteinG": 20.0,
-   "carbsG": 0.9,
-   "fatG": 43.0,
-   "fiberG": 31.0,
-   "sugarG": 0.9,
-   "saturatedFatG": 3.7,
-   "saltG": 0.05,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/goldgelbe-leinsaat-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 3,99 €. Zutaten nennt die Seite nicht.",
-   "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339416068"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a87f4-215c-7f6f-80d5-e41f0ce11410",
@@ -1229,7 +1118,7 @@
   },
   {
    "id": "019a47f0-d11d-70e1-8a9b-b1be0437f8be",
-   "name": "Großblatt Haferflocken Bioland, 1kg",
+   "name": "Großblatt Haferflocken Bioland",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 352.0,
@@ -1243,25 +1132,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/grossblatt-haferflocken-bioland-1kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 3,99 €. Zutaten nennt die Seite nicht.",
-   "category": "Ballaststoffreich",
-   "archived": false
-  },
-  {
-   "id": "019af024-0f7b-7ba0-84ca-4ac779ecdbcd",
-   "name": "Großblatt Haferflocken Bioland, 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 352.0,
-   "proteinG": 12.0,
-   "carbsG": 57.0,
-   "fatG": 6.3,
-   "fiberG": 9.8,
-   "sugarG": 1.0,
-   "saturatedFatG": 1.3,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/grossblatt-haferflocken-bioland-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 2,19 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffreich",
    "archived": false
   },
@@ -1299,9 +1169,13 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/grunkern-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 4,29 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/grunkern-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 4,29 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339149188: Stärke 52,8 g).",
    "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339149188"
+   ],
+   "starchG": 52.8
   },
   {
    "id": "019ac4bb-d6bf-786e-8d1d-1fe97656cd04",
@@ -1357,25 +1231,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/hafer-porridge-flocken-zartblatt-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 2,49 €. Zutaten nennt die Seite nicht.",
-   "category": "Ballaststoffreich",
-   "archived": false
-  },
-  {
-   "id": "019abde4-2674-7a30-8b60-267c25cc327e",
-   "name": "Haferflocken Kleinblatt Bioland, 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 352.0,
-   "proteinG": 12.0,
-   "carbsG": 57.0,
-   "fatG": 6.3,
-   "fiberG": 9.8,
-   "sugarG": 1.0,
-   "saturatedFatG": 1.3,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/haferflocken-kleinblatt-bioland-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 2,19 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffreich",
    "archived": false
   },
@@ -1438,7 +1293,7 @@
   },
   {
    "id": "019adf1c-bef4-7637-8677-3a76e5389397",
-   "name": "Himalaya Basmati Reis weiß 1kg",
+   "name": "Himalaya Basmati Reis weiß",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 351.0,
@@ -1452,25 +1307,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/himalaya-basmati-reis-weiss-1kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Preis 6,79 €. Zutaten nennt die Seite nicht.",
-   "category": "Reis",
-   "archived": false
-  },
-  {
-   "id": "019ad8bf-bf61-7b8a-8af0-e261ccd3c3d2",
-   "name": "Himalaya Basmati Reis weiß 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 351.0,
-   "proteinG": 8.3,
-   "carbsG": 75.0,
-   "fatG": 1.2,
-   "fiberG": 2.2,
-   "sugarG": 0.5,
-   "saturatedFatG": 0.3,
-   "saltG": 0.03,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/himalaya-basmati-reis-weiss-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Preis 3,49 €. Zutaten nennt die Seite nicht.",
    "category": "Reis",
    "archived": false
   },
@@ -1491,7 +1327,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/jasmin-reis-500g-2 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Kambodscha. Preis 2,99 €. Zutaten nennt die Seite nicht.",
    "category": "Kambodscha",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339233122"
+   ]
   },
   {
    "id": "019af996-5a10-72f9-80fa-ad83b34bdc50",
@@ -1586,7 +1425,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/kichererbsen-400g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Erbsen. Preis 1,69 €. Zutaten nennt die Seite nicht.",
    "category": "Erbsen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339487167"
+   ]
   },
   {
    "id": "019a1aef-67e4-79ba-8355-e486c96535bd",
@@ -1628,7 +1470,7 @@
   },
   {
    "id": "019a5153-21cb-7101-8ba1-e86d465ae2e2",
-   "name": "Kleinblatt Haferflocken Bioland, 1kg",
+   "name": "Kleinblatt Haferflocken Bioland",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 352.0,
@@ -1704,7 +1546,7 @@
   },
   {
    "id": "019a4781-ec1d-70ad-879d-e42649358130",
-   "name": "Milchreis 1kg",
+   "name": "Milchreis",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 349.0,
@@ -1719,26 +1561,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/milchreis-1kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Preis 5,99 €. Zutaten nennt die Seite nicht.",
    "category": "Reis",
-   "archived": false
-  },
-  {
-   "id": "019af315-187b-7884-8045-b70860ba64f3",
-   "name": "Milchreis 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 348.0,
-   "proteinG": 7.3,
-   "carbsG": 77.0,
-   "fatG": 0.8,
-   "fiberG": 1.5,
-   "sugarG": 0.5,
-   "saturatedFatG": 0.3,
-   "saltG": 0.04,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/milchreis-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Preis 3,49 €. Zutaten nennt die Seite nicht.",
-   "category": "Reis",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339207109",
+    "4019339207116"
+   ]
   },
   {
    "id": "019a419d-9547-761d-866a-51e5ee4e2532",
@@ -1757,11 +1584,14 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/mungbohnen-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 4,49 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339443101"
+   ]
   },
   {
    "id": "019acd75-ba0a-7a93-8f6d-4e00881609fc",
-   "name": "Nackthafer 1kg",
+   "name": "Nackthafer",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 349.0,
@@ -1776,26 +1606,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/nackthafer-1kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 3,99 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffquelle",
-   "archived": false
-  },
-  {
-   "id": "019ac51f-5fad-7c8a-8dd1-7d11e6135caf",
-   "name": "Nackthafer 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 346.0,
-   "proteinG": 11.0,
-   "carbsG": 55.0,
-   "fatG": 7.1,
-   "fiberG": 9.5,
-   "sugarG": 1.1,
-   "saturatedFatG": 1.4,
-   "saltG": 0.02,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/nackthafer-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 2,19 €. Zutaten nennt die Seite nicht.",
-   "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339131183",
+    "4019339132234"
+   ]
   },
   {
    "id": "019ada04-6bc3-7560-8354-f8e2f1262228",
@@ -1947,7 +1762,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/nut-butter-vanillekipferl-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Aufstriche. Preis 6,99 €. Zutaten nennt die Seite nicht.",
    "category": "Aufstriche",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339311257"
+   ]
   },
   {
    "id": "019a4406-ffa4-7096-8c5d-ec31f6700adf",
@@ -1966,7 +1784,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/nut-butter-zimtschnecke-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Aufstriche. Preis 6,99 €. Zutaten nennt die Seite nicht.",
    "category": "Aufstriche",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339311264"
+   ]
   },
   {
    "id": "019ad0a1-1c6a-7ac3-8551-3f398cef2158",
@@ -1989,7 +1810,7 @@
   },
   {
    "id": "019a9385-b6f0-735e-891d-5cd10861fe26",
-   "name": "Parboiled Reis 1kg",
+   "name": "Parboiled Reis",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 347.0,
@@ -2004,26 +1825,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/parboiled-reis-1kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Preis 5,79 €. Zutaten nennt die Seite nicht.",
    "category": "Reis",
-   "archived": false
-  },
-  {
-   "id": "019a3b87-93db-7147-8f6e-bae5372aacbd",
-   "name": "Parboiled Reis 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 347.0,
-   "proteinG": 7.0,
-   "carbsG": 77.0,
-   "fatG": 0.8,
-   "fiberG": 1.5,
-   "sugarG": 0.5,
-   "saturatedFatG": 0.3,
-   "saltG": 0.02,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/parboiled-reis-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Preis 2,99 €. Zutaten nennt die Seite nicht.",
-   "category": "Reis",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339220047",
+    "4019339220184"
+   ]
   },
   {
    "id": "019a9db5-a36a-7700-8888-5718201cf872",
@@ -2061,7 +1867,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/pearl-couscous-200g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Preis 2,49 €. Zutaten nennt die Seite nicht.",
    "category": "Getreide",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339306093"
+   ]
   },
   {
    "id": "019a60b0-7f6b-78ad-8daa-7c125f86664a",
@@ -2232,7 +2041,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/potato-cup-rostzwiebel-54g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik CUPS. Preis 1,79 €. Zutaten nennt die Seite nicht.",
    "category": "CUPS",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339645062"
+   ]
   },
   {
    "id": "019aafe2-105f-71c4-8340-d2d2942de418",
@@ -2251,11 +2063,14 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/protein-couscous-salat-160g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik MIT ERBSENPROTEIN. Preis 2,99 €. Zutaten nennt die Seite nicht.",
    "category": "MIT ERBSENPROTEIN",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339306154"
+   ]
   },
   {
-   "id": "019a2322-2b5b-7843-8fdb-48a1a3433232",
-   "name": "Protein Linsen Mix 500g",
+   "id": "019a2a5b-7160-77f2-8762-7c8dc5e82aa6",
+   "name": "Protein Linsen Mix",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 338.0,
@@ -2268,9 +2083,12 @@
    "saltG": 0.09,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/protein-linsen-mix-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 3,99 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/protein-linsen-mix-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 3,99 €. Zutaten nennt die Seite nicht. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Gluten, Schalenfrüchte, Sesam.",
    "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339490167"
+   ]
   },
   {
    "id": "019aaa2e-74f1-747d-8038-95da0899a975",
@@ -2325,9 +2143,15 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/quinoa-tricolore-200g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Preis 2,99 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/quinoa-tricolore-200g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Preis 2,99 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339192139: einfach ungesättigte Fettsäuren 1,61 g, mehrfach ungesättigte Fettsäuren 3,29 g, Stärke 52,28 g).",
    "category": "Getreide",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339192139"
+   ],
+   "monoFatG": 1.61,
+   "polyFatG": 3.29,
+   "starchG": 52.28
   },
   {
    "id": "019a2868-9cf4-7f17-83c8-96ea4918be44",
@@ -2369,7 +2193,7 @@
   },
   {
    "id": "019a1078-9df3-79af-8274-3091d85b9144",
-   "name": "Rohrohrzucker UFRA 1kg",
+   "name": "Rohrohrzucker UFRA",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 398.0,
@@ -2387,27 +2211,8 @@
    "archived": false
   },
   {
-   "id": "019a7c4a-38f8-7450-87de-7540d3e9a943",
-   "name": "Rohrohrzucker UFRA 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 398.0,
-   "proteinG": 0.5,
-   "carbsG": 99.5,
-   "fatG": 0.5,
-   "fiberG": 0.5,
-   "sugarG": 99.4,
-   "saturatedFatG": 0.1,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/rohrohrzucker-ufra-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik TAX7. Preis 2,89 €. Zutaten nennt die Seite nicht.",
-   "category": "TAX7",
-   "archived": false
-  },
-  {
    "id": "019ab3cd-0b56-7e0a-856f-3a1d8e83fa56",
-   "name": "Rote ganze Linsen 5 kg",
+   "name": "Rote ganze Linsen",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 348.0,
@@ -2421,25 +2226,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/rote-ganze-linsen-premiumqualitat-5-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 24,95 €. Zutaten nennt die Seite nicht.",
-   "category": "Ballaststoffquelle",
-   "archived": false
-  },
-  {
-   "id": "019a966b-d242-7bb2-8828-f3feb64bc4f7",
-   "name": "Rote Ganze Linsen 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 336.0,
-   "proteinG": 25.0,
-   "carbsG": 50.0,
-   "fatG": 1.5,
-   "fiberG": 11.0,
-   "sugarG": 2.1,
-   "saturatedFatG": 0.2,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/rote-ganze-linsen-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 3,49 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffquelle",
    "archived": false
   },
@@ -2477,9 +2263,14 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/rote-linsen-1kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 6,29 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/rote-linsen-1kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 6,29 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339490105: Stärke 32,7 g).",
    "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339490105",
+    "4019339490129"
+   ],
+   "starchG": 32.7
   },
   {
    "id": "019a5c47-dbdf-77f8-88ac-a1d0d85e43a2",
@@ -2498,7 +2289,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/roter-quinoa-200g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Preis 3,49 €. Zutaten nennt die Seite nicht.",
    "category": "Getreide",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339192115"
+   ]
   },
   {
    "id": "019ac7ef-e612-751c-8c14-bbcf4ae39d9f",
@@ -2517,11 +2311,14 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/roter-reis-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Preis 2,99 €. Zutaten nennt die Seite nicht.",
    "category": "Reis",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339238011"
+   ]
   },
   {
    "id": "019afe03-4c61-7826-8dbf-758990ca9738",
-   "name": "Rundkorn Naturreis 1kg",
+   "name": "Rundkorn Naturreis",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 353.0,
@@ -2536,26 +2333,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/rundkorn-naturreis-1kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Preis 5,99 €. Zutaten nennt die Seite nicht.",
    "category": "Reis",
-   "archived": false
-  },
-  {
-   "id": "019a2784-14d6-7ba9-879d-a03fc4ca15a9",
-   "name": "Rundkorn Naturreis 500g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 353.0,
-   "proteinG": 8.1,
-   "carbsG": 72.0,
-   "fatG": 2.6,
-   "fiberG": 3.6,
-   "sugarG": 0.7,
-   "saturatedFatG": 0.6,
-   "saltG": 0.03,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/rundkorn-naturreis-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Preis 3,29 €. Zutaten nennt die Seite nicht.",
-   "category": "Reis",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339206102",
+    "4019339206188"
+   ]
   },
   {
    "id": "019a967f-8e46-78b2-826e-02854f22f3b6",
@@ -2593,7 +2375,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/schwarze-bohnen-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 3,49 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffreich",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339461105"
+   ]
   },
   {
    "id": "019ad172-21fb-7f52-89da-ccfd90273a7f",
@@ -2612,7 +2397,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/schwarzer-nerone-reis-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Preis 3,79 €. Zutaten nennt die Seite nicht.",
    "category": "Reis",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339222072"
+   ]
   },
   {
    "id": "019ae624-9ad1-7444-8935-8fdcc00b2b0c",
@@ -2629,13 +2417,17 @@
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/schwarzer-sesam-200-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 2,99 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/schwarzer-sesam-200-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 2,99 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339419052: Stärke 0,4 g).",
    "category": "Ballaststoffreich",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339419052"
+   ],
+   "starchG": 0.4
   },
   {
    "id": "019a240a-519b-714a-8dbd-eea234620a9e",
-   "name": "Sesam ungeschält 500g",
+   "name": "Sesam ungeschält",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 586.0,
@@ -2648,28 +2440,13 @@
    "saltG": 0.11,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/sesam-ungeschalt-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 4,49 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/sesam-ungeschalt-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 4,49 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339419069: Stärke 0,4 g).",
    "category": "Ballaststoffreich",
-   "archived": false
-  },
-  {
-   "id": "019ac7ab-1290-7077-81c4-6f7333166097",
-   "name": "Sesam, ungeschält 250g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 586.0,
-   "proteinG": 20.0,
-   "carbsG": 1.4,
-   "fatG": 53.0,
-   "fiberG": 12.0,
-   "sugarG": 0.9,
-   "saturatedFatG": 7.2,
-   "saltG": 0.11,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/sesam-ungeschalt-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 2,29 €. Zutaten nennt die Seite nicht.",
-   "category": "Ballaststoffreich",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339419069"
+   ],
+   "starchG": 0.4
   },
   {
    "id": "019a6882-de71-7b69-82d8-e32b19157413",
@@ -2688,30 +2465,14 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/sonnenblumenbrot-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 3,49 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffreich",
-   "archived": false
-  },
-  {
-   "id": "019a196e-2632-7f59-8489-20a4be032ebe",
-   "name": "Sonnenblumenkerne aus Europa 250g",
-   "brand": "Davert",
-   "basisUnit": "g",
-   "energyKcal": 631.0,
-   "proteinG": 23.0,
-   "carbsG": 9.6,
-   "fatG": 54.0,
-   "fiberG": 6.5,
-   "sugarG": 1.8,
-   "saturatedFatG": 5.7,
-   "saltG": 0.16,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/sonnenblumenkerne-aus-europa-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 1,99 €. Zutaten nennt die Seite nicht.",
-   "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339671467"
+   ]
   },
   {
    "id": "019a7aff-69c6-714d-8431-947b0f17b25f",
-   "name": "Sonnenblumenkerne Europa 500g",
+   "name": "Sonnenblumenkerne Europa",
    "brand": "Davert",
    "basisUnit": "g",
    "energyKcal": 631.0,
@@ -2800,9 +2561,13 @@
    "saltG": 1.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/veggie-bauerntopf-340g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik MIT ERBSENPROTEIN. Preis 3,79 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/veggie-bauerntopf-340g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik MIT ERBSENPROTEIN. Preis 3,79 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339641828: Stärke 2,89 g).",
    "category": "MIT ERBSENPROTEIN",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339641828"
+   ],
+   "starchG": 2.89
   },
   {
    "id": "019ad84c-f2f7-7224-8153-1a6ea28a345e",
@@ -2971,9 +2736,16 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://davert.de/products/vollkorn-couscous-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Preis 2,99 €. Zutaten nennt die Seite nicht.",
+   "notes": "Angaben laut https://davert.de/products/vollkorn-couscous-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Preis 2,99 €. Zutaten nennt die Seite nicht. Ergänzt aus Open Food Facts (Code 4019339306109: einfach ungesättigte Fettsäuren 0,31 g, mehrfach ungesättigte Fettsäuren 1,01 g, Stärke 62,7 g).",
    "category": "Getreide",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339306109",
+    "4019339306130"
+   ],
+   "monoFatG": 0.31,
+   "polyFatG": 1.01,
+   "starchG": 62.7
   },
   {
    "id": "019ac33c-deca-79b6-8dfd-3908b68a8230",
@@ -3011,7 +2783,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/weisse-bohnen-400g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 1,69 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffreich",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339487105"
+   ]
   },
   {
    "id": "019a5df7-7ae9-7498-816b-1f6d64fe0352",
@@ -3030,7 +2805,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/weisse-bohnen-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffquelle. Preis 3,99 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffquelle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339451106"
+   ]
   },
   {
    "id": "019aaba0-b983-71ab-89f6-3a3c36fc62b8",
@@ -3087,7 +2865,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://davert.de/products/weisses-mandelmus-250g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Ballaststoffreich. Preis 7,99 €. Zutaten nennt die Seite nicht.",
    "category": "Ballaststoffreich",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4019339331712"
+   ]
   },
   {
    "id": "019a7a56-7095-74df-8ed4-c148804a0ae9",
@@ -3109,5 +2890,117 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019ab1ba-4e18-7444-8a88-745d01c48b8b",
+   "into": "019a6f13-9678-7212-8899-90db0e8af9cf"
+  },
+  {
+   "kind": "food",
+   "from": "019a5da3-7520-726b-8d8b-664d3c178256",
+   "into": "019aa81e-e2d7-7275-89e9-61557f03d5bc"
+  },
+  {
+   "kind": "food",
+   "from": "019a3c00-b4d1-71db-8ebb-d76bd92ea5b7",
+   "into": "019aaec9-1c1a-798b-8b47-7d10a4d76c34"
+  },
+  {
+   "kind": "food",
+   "from": "019a3710-8f16-7479-8bc5-bb8d7e1653f2",
+   "into": "019a0588-d377-7703-81f3-a374796c9855"
+  },
+  {
+   "kind": "food",
+   "from": "019ad5e6-0a9a-7b71-80f8-e5427eeb2bdf",
+   "into": "019a03fd-94db-79c3-82bb-37e4f5de610f"
+  },
+  {
+   "kind": "food",
+   "from": "019ab9f4-b32f-74cb-898d-6c90f0483e3a",
+   "into": "019af8c9-c007-7543-8481-75cea8b66f9a"
+  },
+  {
+   "kind": "food",
+   "from": "019ae1cf-78c6-703b-8184-558e1e151958",
+   "into": "019af8c9-c007-7543-8481-75cea8b66f9a"
+  },
+  {
+   "kind": "food",
+   "from": "019a4762-b58d-779f-88ad-273f60d56d02",
+   "into": "019a260b-6534-71c4-840c-db545cbf1e3d"
+  },
+  {
+   "kind": "food",
+   "from": "019a4b9a-61c5-797a-8f96-cb1175d35b25",
+   "into": "019a94e5-2717-7df1-815c-5da32af1811f"
+  },
+  {
+   "kind": "food",
+   "from": "019a4a86-9295-7232-8247-3533bb46f86c",
+   "into": "019ac3e9-76cb-78ed-8a31-c6d02e10c972"
+  },
+  {
+   "kind": "food",
+   "from": "019af024-0f7b-7ba0-84ca-4ac779ecdbcd",
+   "into": "019a47f0-d11d-70e1-8a9b-b1be0437f8be"
+  },
+  {
+   "kind": "food",
+   "from": "019ad8bf-bf61-7b8a-8af0-e261ccd3c3d2",
+   "into": "019adf1c-bef4-7637-8677-3a76e5389397"
+  },
+  {
+   "kind": "food",
+   "from": "019abde4-2674-7a30-8b60-267c25cc327e",
+   "into": "019a5153-21cb-7101-8ba1-e86d465ae2e2"
+  },
+  {
+   "kind": "food",
+   "from": "019af315-187b-7884-8045-b70860ba64f3",
+   "into": "019a4781-ec1d-70ad-879d-e42649358130"
+  },
+  {
+   "kind": "food",
+   "from": "019ac51f-5fad-7c8a-8dd1-7d11e6135caf",
+   "into": "019acd75-ba0a-7a93-8f6d-4e00881609fc"
+  },
+  {
+   "kind": "food",
+   "from": "019a3b87-93db-7147-8f6e-bae5372aacbd",
+   "into": "019a9385-b6f0-735e-891d-5cd10861fe26"
+  },
+  {
+   "kind": "food",
+   "from": "019a2322-2b5b-7843-8fdb-48a1a3433232",
+   "into": "019a2a5b-7160-77f2-8762-7c8dc5e82aa6"
+  },
+  {
+   "kind": "food",
+   "from": "019a7c4a-38f8-7450-87de-7540d3e9a943",
+   "into": "019a1078-9df3-79af-8274-3091d85b9144"
+  },
+  {
+   "kind": "food",
+   "from": "019a966b-d242-7bb2-8828-f3feb64bc4f7",
+   "into": "019ab3cd-0b56-7e0a-856f-3a1d8e83fa56"
+  },
+  {
+   "kind": "food",
+   "from": "019a2784-14d6-7ba9-879d-a03fc4ca15a9",
+   "into": "019afe03-4c61-7826-8dbf-758990ca9738"
+  },
+  {
+   "kind": "food",
+   "from": "019ac7ab-1290-7077-81c4-6f7333166097",
+   "into": "019a240a-519b-714a-8dbd-eea234620a9e"
+  },
+  {
+   "kind": "food",
+   "from": "019a196e-2632-7f59-8489-20a4be032ebe",
+   "into": "019a7aff-69c6-714d-8431-947b0f17b25f"
+  }
+ ]
 }

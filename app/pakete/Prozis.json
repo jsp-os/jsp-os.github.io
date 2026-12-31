@@ -5,7 +5,7 @@
   "key": "prozis",
   "manufacturer": "Prozis",
   "title": "Prozis – Sportnahrung und Gesunde Ernährung",
-  "version": "2026.12.13.2",
+  "version": "2026.12.31.5",
   "source": "https://www.prozis.com/at/de",
   "description": "Alle Produkte der Kategorien Sportnahrung und Gesunde Ernährung von www.prozis.com/at/de (Stand 25.11.2026), je Geschmacksrichtung ein Eintrag: Lebensmittel (je 100 g/ml) und Supplements (je Portion). Nur Werte aus den Nährwertdeklarationen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -2165,96 +2165,6 @@
    }
   },
   {
-   "id": "019ac70e-8743-72f9-8e09-4a6d58e3e333",
-   "name": "100% Whey Hydro Isolate PRO - ULTIMATE SERIES – Schokolade",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 364.0,
-   "proteinG": 80.0,
-   "carbsG": 4.3,
-   "fatG": 3.0,
-   "fiberG": null,
-   "sugarG": 2.7,
-   "saturatedFatG": 1.9,
-   "saltG": 0.47,
-   "portionName": "Portion",
-   "portionAmount": 32.0,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-pro-ultimate-series-1814g?sku=1853550002 (Stand 25.11.2026), Sorte Schokolade; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 Messlöffel(32 g)).",
-   "archived": false
-  },
-  {
-   "id": "019aa26a-6542-7e0d-8710-45c727f72560",
-   "name": "100% Whey Hydro Isolate PRO - ULTIMATE SERIES – Erdbeere",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 372.0,
-   "proteinG": 82.0,
-   "carbsG": 4.7,
-   "fatG": 2.8,
-   "fiberG": null,
-   "sugarG": 3.2,
-   "saturatedFatG": 1.7,
-   "saltG": 0.5,
-   "portionName": "Portion",
-   "portionAmount": 32.0,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-pro-ultimate-series-1814g?sku=1853550003 (Stand 25.11.2026), Sorte Erdbeere; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 Messlöffel(32 g)).",
-   "archived": false
-  },
-  {
-   "id": "019a178e-42ca-748b-887b-e1ef6db898fa",
-   "name": "100% Whey Hydro Isolate PRO - ULTIMATE SERIES – Vanille",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 372.0,
-   "proteinG": 82.0,
-   "carbsG": 4.6,
-   "fatG": 2.8,
-   "fiberG": null,
-   "sugarG": 3.0,
-   "saturatedFatG": 1.7,
-   "saltG": 0.5,
-   "portionName": "Portion",
-   "portionAmount": 32.0,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-pro-ultimate-series-1814g?sku=1853550006 (Stand 25.11.2026), Sorte Vanille; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 Messlöffel(32 g)).",
-   "archived": false
-  },
-  {
-   "id": "019af60e-c634-7a8a-81fd-32af375db1e3",
-   "name": "100% Whey Hydro Isolate PRO - ULTIMATE SERIES – Kekse und Sahne",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 368.0,
-   "proteinG": 81.0,
-   "carbsG": 5.0,
-   "fatG": 2.7,
-   "fiberG": null,
-   "sugarG": 3.0,
-   "saturatedFatG": 1.7,
-   "saltG": 0.49,
-   "portionName": "Portion",
-   "portionAmount": 32.0,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-pro-ultimate-series-1814g?sku=1853550010 (Stand 25.11.2026), Sorte Kekse und Sahne; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 Messlöffel(32 g)).",
-   "archived": false
-  },
-  {
-   "id": "019a32e5-408d-7bb4-8509-75a3eb4fb2b5",
-   "name": "100% Whey Hydro Isolate PRO - ULTIMATE SERIES – Schokolade und Haselnuss",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 364.0,
-   "proteinG": 80.0,
-   "carbsG": 4.3,
-   "fatG": 3.0,
-   "fiberG": null,
-   "sugarG": 2.6,
-   "saturatedFatG": 1.9,
-   "saltG": 0.62,
-   "portionName": "Portion",
-   "portionAmount": 32.0,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-pro-ultimate-series-1814g?sku=1853550163 (Stand 25.11.2026), Sorte Schokolade und Haselnuss; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 Messlöffel(32 g)).",
-   "archived": false
-  },
-  {
    "id": "019ad38a-e3a8-7e26-86e8-3fcc69b6604d",
    "name": "100% Whey Hydro Isolate PRO ULTIMATE SERIES – Schokolade",
    "brand": "Prozis",
@@ -2345,24 +2255,6 @@
    "archived": false
   },
   {
-   "id": "019a6720-478f-719f-82f4-5f0c86488477",
-   "name": "100% Whey Hydro Isolate - ULTIMATE SERIES – Schokolade",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 386.0,
-   "proteinG": 83.0,
-   "carbsG": 5.1,
-   "fatG": 3.7,
-   "fiberG": null,
-   "sugarG": 3.0,
-   "saturatedFatG": 2.3,
-   "saltG": 0.61,
-   "portionName": "Portion",
-   "portionAmount": 31.0,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-ultimate-series-1814-g?sku=1853570002 (Stand 25.11.2026), Sorte Schokolade; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 gehäufte Messlöffel(31 g)).",
-   "archived": false
-  },
-  {
    "id": "019a55d6-5381-7362-862d-d6ae53b5928d",
    "name": "100% Whey Hydro Isolate - ULTIMATE SERIES – Erdbeere",
    "brand": "Prozis",
@@ -2378,42 +2270,6 @@
    "portionName": "Portion",
    "portionAmount": 31.0,
    "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-ultimate-series-1814-g?sku=1853570003 (Stand 25.11.2026), Sorte Erdbeere; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 gehäufte Messlöffel(31 g)).",
-   "archived": false
-  },
-  {
-   "id": "019a6dcf-d735-79d0-8e3d-6d71f56eada6",
-   "name": "100% Whey Hydro Isolate - ULTIMATE SERIES – Vanille",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 392.0,
-   "proteinG": 86.0,
-   "carbsG": 4.9,
-   "fatG": 3.1,
-   "fiberG": null,
-   "sugarG": 3.2,
-   "saturatedFatG": 2.0,
-   "saltG": 0.64,
-   "portionName": "Portion",
-   "portionAmount": 31.0,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-ultimate-series-1814-g?sku=1853570006 (Stand 25.11.2026), Sorte Vanille; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 gehäufte Messlöffel(31 g)).",
-   "archived": false
-  },
-  {
-   "id": "019ac29e-e70c-7232-85ad-6de79e21e734",
-   "name": "100% Whey Hydro Isolate - ULTIMATE SERIES – Kekse und Sahne",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 410.0,
-   "proteinG": 91.0,
-   "carbsG": 4.2,
-   "fatG": 3.3,
-   "fiberG": null,
-   "sugarG": 3.2,
-   "saturatedFatG": 2.1,
-   "saltG": 0.65,
-   "portionName": "Portion",
-   "portionAmount": 31.0,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-ultimate-series-1814-g?sku=1853570010 (Stand 25.11.2026), Sorte Kekse und Sahne; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 gehäufte Messlöffel(31 g)).",
    "archived": false
   },
   {
@@ -2450,24 +2306,6 @@
    "portionName": "Portion",
    "portionAmount": 31.0,
    "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-ultimate-series-1814-g?sku=1853570179 (Stand 25.11.2026), Sorte Mango; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 gehäufte Messlöffel(31 g)).",
-   "archived": false
-  },
-  {
-   "id": "019a4086-9a59-720e-876f-b3902746658d",
-   "name": "100% Whey Hydro Isolate - ULTIMATE SERIES – Weiße Schokolade",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 393.0,
-   "proteinG": 86.0,
-   "carbsG": 5.0,
-   "fatG": 3.2,
-   "fiberG": null,
-   "sugarG": 3.2,
-   "saturatedFatG": 2.1,
-   "saltG": 0.49,
-   "portionName": "Portion",
-   "portionAmount": 31.0,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/100-whey-hydro-isolate-ultimate-series-1814-g?sku=1853570344 (Stand 25.11.2026), Sorte Weiße Schokolade; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 gehäufte Messlöffel(31 g)).",
    "archived": false
   },
   {
@@ -6508,24 +6346,6 @@
    "archived": false
   },
   {
-   "id": "019a748a-d918-7c80-805b-bba2ab2d6090",
-   "name": "Instant-Pfannkuchen – Schokolade und Haselnuss",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 365.0,
-   "proteinG": 31.0,
-   "carbsG": 41.0,
-   "fatG": 6.6,
-   "fiberG": 8.7,
-   "sugarG": 1.0,
-   "saturatedFatG": 2.6,
-   "saltG": 2.4,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/instant-pfannkuchen-400-g?sku=1769350163 (Stand 25.11.2026), Sorte Schokolade und Haselnuss; Werte je 100 g. Werte laut Seite für das zubereitete Produkt (Bei Zubereitung nach Anleitung).",
-   "archived": false
-  },
-  {
    "id": "019aeeff-8717-73df-8e87-8c540f36e700",
    "name": "Instant-Protein-Pfannkuchen – Schokolade",
    "brand": "Prozis",
@@ -9012,24 +8832,6 @@
    "portionName": "Portion",
    "portionAmount": 45.0,
    "notes": "Angaben laut https://www.prozis.com/at/de/prozis/peanut-whey-protein-450g?sku=1877301867 (Stand 25.11.2026), Sorte Spekulatius; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 Messlöffel(45 g)).",
-   "archived": false
-  },
-  {
-   "id": "019a4101-a693-797d-8d94-add079d25a6c",
-   "name": "Peanut Whey Protein – Schokolade und Erdnuss",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 365.0,
-   "proteinG": 66.0,
-   "carbsG": 11.0,
-   "fatG": 5.1,
-   "fiberG": 5.5,
-   "sugarG": 3.6,
-   "saturatedFatG": 1.9,
-   "saltG": 0.56,
-   "portionName": "Portion",
-   "portionAmount": 45.0,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/peanut-whey-protein-450g?sku=1877304035 (Stand 25.11.2026), Sorte Schokolade und Erdnuss; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 Messlöffel(45 g)).",
    "archived": false
   },
   {
@@ -13584,24 +13386,6 @@
    "archived": false
   },
   {
-   "id": "019a7122-981a-733e-8a72-232bc7b94bc3",
-   "name": "Whey Choco Butter 200 g NutChoc",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 516.0,
-   "proteinG": 21.0,
-   "carbsG": 33.0,
-   "fatG": 37.0,
-   "fiberG": 2.7,
-   "sugarG": 7.3,
-   "saturatedFatG": 7.2,
-   "saltG": 0.2,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/whey-choco-butter-200-g-nutchoc (Stand 25.11.2026); Werte je 100 g.",
-   "archived": false
-  },
-  {
    "id": "019ad2b5-a883-7b7c-8edc-5838a8a3b9fd",
    "name": "Whey Choco Butter 200 g - Praline",
    "brand": "Prozis",
@@ -13851,24 +13635,6 @@
    "portionName": "Portion",
    "portionAmount": 32.0,
    "notes": "Angaben laut https://www.prozis.com/at/de/prozis/whey-hydro-isolate-pro-black-series-700g?sku=1876180002 (Stand 25.11.2026), Sorte Schokolade; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 Gestrichene(r) Messlöffel(32 g)).",
-   "archived": false
-  },
-  {
-   "id": "019a4a0c-9075-70df-8d3a-e2a05c01a7b9",
-   "name": "Whey Hydro Isolate PRO Black Series – Vanille",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 371.0,
-   "proteinG": 86.0,
-   "carbsG": 3.5,
-   "fatG": 1.4,
-   "fiberG": null,
-   "sugarG": 1.8,
-   "saturatedFatG": 1.0,
-   "saltG": 0.51,
-   "portionName": "Portion",
-   "portionAmount": 32.0,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/whey-hydro-isolate-pro-black-series-700g?sku=1876180006 (Stand 25.11.2026), Sorte Vanille; Werte je 100 g. Portion laut Tabelle: Pro Portion (1 Gestrichene(r) Messlöffel(32 g)).",
    "archived": false
   },
   {
@@ -14409,96 +14175,6 @@
    "portionName": "Portion",
    "portionAmount": 334.0,
    "notes": "Angaben laut https://www.prozis.com/at/de/prozis/xtreme-mass-gainer-2722-g?sku=1326610010 (Stand 25.11.2026), Sorte Kekse und Sahne; Werte je 100 g. Portion laut Tabelle: Pro Portion (5 Messlöffel(334 g)).",
-   "archived": false
-  },
-  {
-   "id": "019ad0c2-bbd9-7e0b-80ed-9e4344f67fd6",
-   "name": "Xtreme Whey Protein - Ultimate Series – Schokolade",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 382.0,
-   "proteinG": 72.0,
-   "carbsG": 8.1,
-   "fatG": 6.9,
-   "fiberG": null,
-   "sugarG": 5.9,
-   "saturatedFatG": 4.5,
-   "saltG": 0.86,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/xtreme-whey-protein-ultimate-series-1814g?sku=1853590002 (Stand 25.11.2026), Sorte Schokolade; Werte je 100 g.",
-   "archived": false
-  },
-  {
-   "id": "019ae2b3-0f39-7f70-8fdc-1824b40f9448",
-   "name": "Xtreme Whey Protein - Ultimate Series – Erdbeere",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 390.0,
-   "proteinG": 75.0,
-   "carbsG": 8.7,
-   "fatG": 6.1,
-   "fiberG": null,
-   "sugarG": 6.5,
-   "saturatedFatG": 4.1,
-   "saltG": 0.83,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/xtreme-whey-protein-ultimate-series-1814g?sku=1853590003 (Stand 25.11.2026), Sorte Erdbeere; Werte je 100 g.",
-   "archived": false
-  },
-  {
-   "id": "019af623-e556-7b31-8828-d96a80e8a02e",
-   "name": "Xtreme Whey Protein - Ultimate Series – Vanille",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 393.0,
-   "proteinG": 75.0,
-   "carbsG": 8.2,
-   "fatG": 6.7,
-   "fiberG": null,
-   "sugarG": 6.2,
-   "saturatedFatG": 4.4,
-   "saltG": 0.84,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/xtreme-whey-protein-ultimate-series-1814g?sku=1853590006 (Stand 25.11.2026), Sorte Vanille; Werte je 100 g.",
-   "archived": false
-  },
-  {
-   "id": "019a98cf-b9c6-7cec-8249-8a1f69415cc1",
-   "name": "Xtreme Whey Protein - Ultimate Series – Kekse und Sahne",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 389.0,
-   "proteinG": 74.0,
-   "carbsG": 8.1,
-   "fatG": 6.7,
-   "fiberG": null,
-   "sugarG": 6.2,
-   "saturatedFatG": 4.4,
-   "saltG": 0.84,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/xtreme-whey-protein-ultimate-series-1814g?sku=1853590010 (Stand 25.11.2026), Sorte Kekse und Sahne; Werte je 100 g.",
-   "archived": false
-  },
-  {
-   "id": "019a93cf-8c30-7cc7-893a-c029a387e7f4",
-   "name": "Xtreme Whey Protein - Ultimate Series – Weiße Schokolade",
-   "brand": "Prozis",
-   "basisUnit": "g",
-   "energyKcal": 394.0,
-   "proteinG": 75.0,
-   "carbsG": 8.3,
-   "fatG": 6.7,
-   "fiberG": null,
-   "sugarG": 6.2,
-   "saturatedFatG": 4.4,
-   "saltG": 0.79,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/xtreme-whey-protein-ultimate-series-1814g?sku=1853590344 (Stand 25.11.2026), Sorte Weiße Schokolade; Werte je 100 g.",
    "archived": false
   },
   {
@@ -17490,19 +17166,6 @@
    }
   },
   {
-   "id": "019a7287-4288-70c1-879e-4c8e2a6c2a03",
-   "name": "Beta-Alanin (3)",
-   "manufacturer": "Prozis",
-   "unit": "Kapsel(n)",
-   "servingAmount": 2.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/beta-alanin-90-kapseln (Stand 25.11.2026); Werte je Portion (2 Kapseln).",
-   "archived": false,
-   "values": {
-    "beta_alanine": 1.4
-   }
-  },
-  {
    "id": "019ab1bb-87f1-707c-823f-ccf017e6efae",
    "name": "Beta-Carotin",
    "manufacturer": "Prozis",
@@ -17668,48 +17331,6 @@
    "servingAmount": 7.0,
    "dailyDose": false,
    "notes": "Angaben laut https://www.prozis.com/at/de/prozis/big-shot-pre-workout-23-servings?sku=1494771664 (Stand 25.11.2026), Sorte Orange; Werte je Portion (2 Gestrichene(r) Messlöffel(7 g)). Weitere Angaben: L-Arginin-alpha-Ketoglutarat 1000 mg; AstraGin® (Extrakt aus Panax notoginseng und Astragalus membranaceus (Wurzel)) 35 mg.",
-   "archived": false,
-   "values": {
-    "beta_alanine": 1.6,
-    "creatine_monohydrate": 1.0,
-    "vit_c": 250.0,
-    "vit_b3": 30.0,
-    "vit_b6": 0.37,
-    "vit_b9": 133.0,
-    "vit_b12": 3.9,
-    "tyrosine": 130.0,
-    "custom_peakkoffein": 160.0
-   }
-  },
-  {
-   "id": "019aae87-a330-7b65-85ef-fa67b4de22a3",
-   "name": "Big Shot - Pre-Workout – Flash Cola (2)",
-   "manufacturer": "Prozis",
-   "unit": "g",
-   "servingAmount": 7.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/big-shot-pre-workout-46-servings?sku=1451061586 (Stand 25.11.2026), Sorte Flash Cola; Werte je Portion (2 Gestrichene(r) Messlöffel(7 g)). Weitere Angaben: L-Arginin-alpha-Ketoglutarat 1000 mg; AstraGin® (Extrakt aus Panax notoginseng und Astragalus membranaceus (Wurzel)) 35 mg.",
-   "archived": false,
-   "values": {
-    "beta_alanine": 1.6,
-    "creatine_monohydrate": 1.0,
-    "vit_c": 250.0,
-    "vit_b3": 30.0,
-    "vit_b6": 0.37,
-    "vit_b9": 133.0,
-    "vit_b12": 3.9,
-    "tyrosine": 130.0,
-    "custom_peakkoffein": 160.0
-   }
-  },
-  {
-   "id": "019a9099-0232-7d2d-8a41-b84f1b459dc5",
-   "name": "Big Shot - Pre-Workout – Himbeere (2)",
-   "manufacturer": "Prozis",
-   "unit": "g",
-   "servingAmount": 7.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/big-shot-pre-workout-46-servings?sku=1451061587 (Stand 25.11.2026), Sorte Himbeere; Werte je Portion (2 Gestrichene(r) Messlöffel(7 g)). Weitere Angaben: L-Arginin-alpha-Ketoglutarat 1000 mg; AstraGin® (Extrakt aus Panax notoginseng und Astragalus membranaceus (Wurzel)) 35 mg.",
    "archived": false,
    "values": {
     "beta_alanine": 1.6,
@@ -20544,17 +20165,6 @@
    "values": {}
   },
   {
-   "id": "019a24be-be5b-737e-8230-2f5d3bc6ffb1",
-   "name": "L-Arginin L-Ornithin L-Lysin",
-   "manufacturer": "Prozis",
-   "unit": "Kapsel(n)",
-   "servingAmount": 4.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/l-arginin-l-ornithin-l-lysin-360-kapseln (Stand 25.11.2026); Werte je Portion (4 Kapseln). Weitere Angaben: L-Arginin-Hydrochlorid 800 mg; L-Ornithinhydrochlorid 800 mg; L-Lysinhydrochlorid 800 mg.",
-   "archived": false,
-   "values": {}
-  },
-  {
    "id": "019af27e-b53f-7b34-8f71-eca436a6e656",
    "name": "L-Carnitin 1500 mg",
    "manufacturer": "Prozis",
@@ -20760,19 +20370,6 @@
    "values": {}
   },
   {
-   "id": "019ac2b1-7c0e-7ec5-8318-152ba1321f5d",
-   "name": "L-Leucin",
-   "manufacturer": "Prozis",
-   "unit": "g",
-   "servingAmount": 3.1,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/l-leucin-150-g (Stand 25.11.2026); Werte je Portion (1 Messlöffel(3.1 g)).",
-   "archived": false,
-   "values": {
-    "leucine": 3000.0
-   }
-  },
-  {
    "id": "019a24d1-3f13-7b70-8545-d2dac3bbc9da",
    "name": "L-Leucin (2)",
    "manufacturer": "Prozis",
@@ -20973,84 +20570,6 @@
     "sugar": 3.52,
     "protein": 0.0,
     "energy": 156.8
-   }
-  },
-  {
-   "id": "019ac8df-79ea-7ba8-8c39-ad8228c7a7db",
-   "name": "MicronPure Kreatin – Orange",
-   "manufacturer": "Prozis",
-   "unit": "g",
-   "servingAmount": 3.2,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/micronpure-kreatin-600g?sku=1862690014 (Stand 25.11.2026), Sorte Orange; Werte je Portion (1 Messlöffel(3.2 g)).",
-   "archived": false,
-   "values": {
-    "creatine": 3.0
-   }
-  },
-  {
-   "id": "019a039e-8921-79eb-82ad-8fb85fdf3ac0",
-   "name": "MicronPure Kreatin – Zitrone-Limette",
-   "manufacturer": "Prozis",
-   "unit": "g",
-   "servingAmount": 3.2,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/micronpure-kreatin-600g?sku=1862690035 (Stand 25.11.2026), Sorte Zitrone-Limette; Werte je Portion (1 Messlöffel(3.2 g)).",
-   "archived": false,
-   "values": {
-    "creatine": 3.0
-   }
-  },
-  {
-   "id": "019a700b-b020-7c1e-8975-355d48d00832",
-   "name": "MicronPure Kreatin – Wassermelone",
-   "manufacturer": "Prozis",
-   "unit": "g",
-   "servingAmount": 3.2,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/micronpure-kreatin-600g?sku=1862690057 (Stand 25.11.2026), Sorte Wassermelone; Werte je Portion (1 Messlöffel(3.2 g)).",
-   "archived": false,
-   "values": {
-    "creatine": 3.0
-   }
-  },
-  {
-   "id": "019a58e9-9dba-766a-8b31-e7c57fde096d",
-   "name": "MicronPure Kreatin – Geschmacksneutral",
-   "manufacturer": "Prozis",
-   "unit": "g",
-   "servingAmount": 3.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/micronpure-kreatin-600g?sku=1862690162 (Stand 25.11.2026), Sorte Geschmacksneutral; Werte je Portion (1 Messlöffel(3 g)).",
-   "archived": false,
-   "values": {
-    "creatine": 3.0
-   }
-  },
-  {
-   "id": "019ad6b3-501d-7485-889e-51240dabfcbe",
-   "name": "MicronPure Kreatin – Cola",
-   "manufacturer": "Prozis",
-   "unit": "g",
-   "servingAmount": 3.2,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/micronpure-kreatin-600g?sku=1862690755 (Stand 25.11.2026), Sorte Cola; Werte je Portion (1 Messlöffel(3.2 g)).",
-   "archived": false,
-   "values": {
-    "creatine": 3.0
-   }
-  },
-  {
-   "id": "019a2986-0af1-7a9e-8092-3b7d3cd8574f",
-   "name": "MicronPure Kreatin – Mango und Pfirsich",
-   "manufacturer": "Prozis",
-   "unit": "g",
-   "servingAmount": 3.2,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/micronpure-kreatin-600g?sku=1862691791 (Stand 25.11.2026), Sorte Mango und Pfirsich; Werte je Portion (1 Messlöffel(3.2 g)).",
-   "archived": false,
-   "values": {
-    "creatine": 3.0
    }
   },
   {
@@ -21488,21 +21007,6 @@
    }
   },
   {
-   "id": "019adc4a-72ff-7e6f-8e1b-cb58c13d6fdd",
-   "name": "Omega 3 - 1000",
-   "manufacturer": "Prozis",
-   "unit": "Kapsel(n)",
-   "servingAmount": 2.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/omega-3-1000-240-softgels (Stand 25.11.2026); Werte je Portion (2 Kapseln). Weitere Angaben: Fischöl 2000 mg; Omega-3 Mischung 600 mg.",
-   "archived": false,
-   "values": {
-    "vit_e": 10.0,
-    "epa": 360.0,
-    "dha": 240.0
-   }
-  },
-  {
    "id": "019a2233-9c3e-7802-84b9-165d87c157e1",
    "name": "Omega 3",
    "manufacturer": "Prozis",
@@ -21531,21 +21035,6 @@
     "omega3_total": 1508.0,
     "epa": 490.0,
     "dha": 350.0
-   }
-  },
-  {
-   "id": "019a2a86-b7ee-7265-8360-f615d95b144b",
-   "name": "Omega-3",
-   "manufacturer": "Prozis",
-   "unit": "Kapsel(n)",
-   "servingAmount": 3.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/omega-3-90-weichkapseln (Stand 25.11.2026); Werte je Portion (3 Kapseln). Weitere Angaben: Fischöl 3000 mg.",
-   "archived": false,
-   "values": {
-    "vit_e": 15.0,
-    "epa": 540.0,
-    "dha": 360.0
    }
   },
   {
@@ -22778,19 +22267,6 @@
    }
   },
   {
-   "id": "019ac687-6f8b-7036-883a-c8071eeeff37",
-   "name": "Vitamin D3",
-   "manufacturer": "Prozis",
-   "unit": "Kapsel(n)",
-   "servingAmount": 1.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.prozis.com/at/de/prozis/vitamin-d3-120-softgels (Stand 25.11.2026); Werte je Portion (1 Kapseln). Weitere Angaben: Vitamin D3 (Cholecalciferol) 1000 IU.",
-   "archived": false,
-   "values": {
-    "vit_d": 25.0
-   }
-  },
-  {
    "id": "019a3b8d-4679-7332-836b-d9bfdd2dce3a",
    "name": "Vitamin D3 2000 IU",
    "manufacturer": "Prozis",
@@ -23402,6 +22878,168 @@
     "vit_d": 5.0,
     "vit_b5": 4.0
    }
+  }
+ ],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019ac70e-8743-72f9-8e09-4a6d58e3e333",
+   "into": "019ad38a-e3a8-7e26-86e8-3fcc69b6604d"
+  },
+  {
+   "kind": "food",
+   "from": "019aa26a-6542-7e0d-8710-45c727f72560",
+   "into": "019a6a68-0a57-78e4-8504-9a839660797c"
+  },
+  {
+   "kind": "food",
+   "from": "019a178e-42ca-748b-887b-e1ef6db898fa",
+   "into": "019a596e-2703-750b-815a-ef6170996ddd"
+  },
+  {
+   "kind": "food",
+   "from": "019af60e-c634-7a8a-81fd-32af375db1e3",
+   "into": "019aac37-b73c-744d-8c38-5ad687d6ee37"
+  },
+  {
+   "kind": "food",
+   "from": "019a32e5-408d-7bb4-8509-75a3eb4fb2b5",
+   "into": "019aeec3-3480-7476-820d-84f6cabc571c"
+  },
+  {
+   "kind": "food",
+   "from": "019a6720-478f-719f-82f4-5f0c86488477",
+   "into": "019a7508-9e35-762a-83e6-611f571ea4b1"
+  },
+  {
+   "kind": "food",
+   "from": "019a6dcf-d735-79d0-8e3d-6d71f56eada6",
+   "into": "019a7079-b69b-7bac-846a-0888ae718f8b"
+  },
+  {
+   "kind": "food",
+   "from": "019ac29e-e70c-7232-85ad-6de79e21e734",
+   "into": "019a298e-53d0-7292-8200-b2d9646f7a2e"
+  },
+  {
+   "kind": "food",
+   "from": "019a4086-9a59-720e-876f-b3902746658d",
+   "into": "019ab773-7e6f-7057-8f78-038947d823d0"
+  },
+  {
+   "kind": "food",
+   "from": "019a748a-d918-7c80-805b-bba2ab2d6090",
+   "into": "019aa076-4b46-72fc-893e-a14f88143124"
+  },
+  {
+   "kind": "food",
+   "from": "019a4101-a693-797d-8d94-add079d25a6c",
+   "into": "019a332e-8d65-779f-8bf1-41c93be5de3b"
+  },
+  {
+   "kind": "food",
+   "from": "019a7122-981a-733e-8a72-232bc7b94bc3",
+   "into": "019aa20b-f145-7ae9-8fa7-c010bb166542"
+  },
+  {
+   "kind": "food",
+   "from": "019a4a0c-9075-70df-8d3a-e2a05c01a7b9",
+   "into": "019a64ec-9081-7b0f-8dcd-e852888ddda1"
+  },
+  {
+   "kind": "food",
+   "from": "019ad0c2-bbd9-7e0b-80ed-9e4344f67fd6",
+   "into": "019a4ed5-d011-7737-83a1-a308f5ae979c"
+  },
+  {
+   "kind": "food",
+   "from": "019ae2b3-0f39-7f70-8fdc-1824b40f9448",
+   "into": "019adf80-d45a-7f31-8a20-4434f9537de6"
+  },
+  {
+   "kind": "food",
+   "from": "019af623-e556-7b31-8828-d96a80e8a02e",
+   "into": "019a50cd-8fc3-7161-8b5e-04e8394821c3"
+  },
+  {
+   "kind": "food",
+   "from": "019a98cf-b9c6-7cec-8249-8a1f69415cc1",
+   "into": "019a1f79-def8-76db-82ec-c4a67b42207e"
+  },
+  {
+   "kind": "food",
+   "from": "019a93cf-8c30-7cc7-893a-c029a387e7f4",
+   "into": "019a4dfb-7cf8-7ebb-83af-c8a578882b22"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a7287-4288-70c1-879e-4c8e2a6c2a03",
+   "into": "019ae064-aa3f-7898-8d00-769c9583470f"
+  },
+  {
+   "kind": "supplement",
+   "from": "019aae87-a330-7b65-85ef-fa67b4de22a3",
+   "into": "019ab7b3-2f0e-7339-8a1a-07d86312d18d"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a9099-0232-7d2d-8a41-b84f1b459dc5",
+   "into": "019a3386-d4ec-7da6-8696-e71c4221c374"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ac687-6f8b-7036-883a-c8071eeeff37",
+   "into": "019ae078-24cc-76ac-8553-1e575f72b5c3"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ac8df-79ea-7ba8-8c39-ad8228c7a7db",
+   "into": "019ab99a-f37b-7063-8642-5250b7a1073d"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a039e-8921-79eb-82ad-8fb85fdf3ac0",
+   "into": "019a476d-fdbf-735c-8938-6ceafeeb5d8f"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a700b-b020-7c1e-8975-355d48d00832",
+   "into": "019ab5b8-b37a-7ac8-8fb7-08bd2cdb929e"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a58e9-9dba-766a-8b31-e7c57fde096d",
+   "into": "019aae00-12b8-7b1a-8e1f-ca296b59aa8b"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ad6b3-501d-7485-889e-51240dabfcbe",
+   "into": "019a616c-fa99-73ce-864c-bd0cc406a4ac"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a2986-0af1-7a9e-8092-3b7d3cd8574f",
+   "into": "019ad1e9-8672-770d-8bf4-d5364a9503fd"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a24be-be5b-737e-8230-2f5d3bc6ffb1",
+   "into": "019a2bcc-e294-7052-847f-359d7b1da782"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ac2b1-7c0e-7ec5-8318-152ba1321f5d",
+   "into": "019a24d1-3f13-7b70-8545-d2dac3bbc9da"
+  },
+  {
+   "kind": "supplement",
+   "from": "019adc4a-72ff-7e6f-8e1b-cb58c13d6fdd",
+   "into": "019a5472-6a55-7d2c-8e2a-ee088ae19718"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a2a86-b7ee-7265-8360-f615d95b144b",
+   "into": "019a2233-9c3e-7802-84b9-165d87c157e1"
   }
  ]
 }

@@ -1141,6 +1141,37 @@ export function mergeMachineInto(raw, local, exercises, ownId, targetId, { now =
   return { exercises: list, count };
 }
 
+/**
+ * Doppelte Maschinen (1.402.0, wie `machine_merge::merge_machines` am PC): Übungen samt Verlauf und Gym-Einträge gehen
+ * von der früheren zur bleibenden Maschine. `merged`: frühere ID → bleibende ID; `entries`: Gym-Einträge am Handy
+ * (`S.gyms.entries`, werden angepasst). Rückgabe: neue Liste der am Handy angelegten Übungen.
+ */
+export function followMergedMachines(raw, local, exercises, entries, merged, { now = new Date() } = {}) {
+  const ts = iso(now);
+  const ids = new Set(rowsOf(raw, local, "machine").map((m) => m.id));
+  let list = exercises;
+  for (const [from, into] of Object.entries(merged)) {
+    if (!ids.has(from) || !ids.has(into)) continue;
+    const rows = rowsOf(raw, local, "exercise");
+    const names = new Set([...rows, ...list].filter((e) => e.machine_id === into).map((e) => String(e.name).toLowerCase()));
+    const move = (e) => {
+      let name = e.name;
+      for (let n = 2; names.has(String(name).toLowerCase()); n++) name = `${[...e.name].slice(0, 80 - ` (${n})`.length).join("").trimEnd()} (${n})`;
+      names.add(String(name).toLowerCase());
+      return { ...e, name, machine_id: into, updated_at: ts };
+    };
+    for (const e of rows) if (e.machine_id === from) put(local, "exercise", move(e));
+    list = list.map((e) => (e.machine_id === from ? move(e) : e));
+    for (const [id, e] of Object.entries(entries ?? {})) {
+      if (e.row.machine_id !== from) continue;
+      const there = Object.values(entries).some((x) => x.row.gym_id === e.row.gym_id && x.row.machine_id === into);
+      if (there) delete entries[id];
+      else entries[id] = { ...e, row: { ...e.row, machine_id: into, updated_at: ts }, sent: false };
+    }
+  }
+  return list;
+}
+
 export const machineTags = (m) => jsonList(m?.tags);
 
 // ------------------------------------------------------------------ Maschinen aus geteilten Gyms (1.138.0, wie PC 1.0.209)

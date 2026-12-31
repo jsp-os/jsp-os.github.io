@@ -5,7 +5,7 @@
   "key": "ehrmann",
   "manufacturer": "Ehrmann",
   "title": "Ehrmann – High Protein, Almighurt, Joghurt, Quark, Desserts",
-  "version": "2026.12.21",
+  "version": "2026.12.31.5",
   "source": "https://www.ehrmann.de/produkte/",
   "description": "Produkte von ehrmann.de (Stand 21.12.2026) mit Nährwerten je 100 g → Lebensmitteldatenbank. Die Seite nennt keine Zutatenlisten."
  },
@@ -174,26 +174,8 @@
    "archived": false
   },
   {
-   "id": "019ab880-2d31-72c5-8b20-c7685471ec1b",
-   "name": "Ehrmann Almighurt Bourbon Vanille 150 g",
-   "brand": "Ehrmann",
-   "basisUnit": "g",
-   "energyKcal": 93.0,
-   "proteinG": 3.0,
-   "carbsG": 14.0,
-   "fatG": 2.8,
-   "fiberG": null,
-   "sugarG": 13.0,
-   "saturatedFatG": 1.8,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/almighurt-von-ehrmann-bourbon-vanille-3/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
-  },
-  {
    "id": "019a0018-5d51-7523-86a5-bb5232e9f9dc",
-   "name": "Ehrmann Almighurt Bourbon Vanille 500g",
+   "name": "Ehrmann Almighurt Bourbon Vanille",
    "brand": "Ehrmann",
    "basisUnit": "g",
    "energyKcal": 91.0,
@@ -517,7 +499,7 @@
   },
   {
    "id": "019a9c15-0d9f-7a1c-8b6d-ed4cf66027d0",
-   "name": "Ehrmann Almighurt Kirsche 150 g",
+   "name": "Ehrmann Almighurt Kirsche",
    "brand": "Ehrmann",
    "basisUnit": "g",
    "energyKcal": 92.0,
@@ -531,24 +513,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ehrmann.de/almighurt-von-ehrmann-kirsche-2/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
-  },
-  {
-   "id": "019a3bf5-283c-7403-842b-c886e498a2c3",
-   "name": "Ehrmann Almighurt Kirsche 500 g",
-   "brand": "Ehrmann",
-   "basisUnit": "g",
-   "energyKcal": 92.0,
-   "proteinG": 3.0,
-   "carbsG": 14.0,
-   "fatG": 2.7,
-   "fiberG": null,
-   "sugarG": 13.0,
-   "saturatedFatG": 1.8,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/almighurt-von-ehrmann-kirsche/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
    "archived": false
   },
   {
@@ -642,26 +606,8 @@
    "archived": false
   },
   {
-   "id": "019a2728-26f9-740a-84b6-2dc190b506da",
-   "name": "Ehrmann Almighurt Mohn-Marzipan 150 g",
-   "brand": "Ehrmann",
-   "basisUnit": "g",
-   "energyKcal": 117.0,
-   "proteinG": 4.1,
-   "carbsG": 13.0,
-   "fatG": 5.4,
-   "fiberG": null,
-   "sugarG": 12.0,
-   "saturatedFatG": 3.6,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/almighurt-von-ehrmann-mohn-marzipan-2/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
-  },
-  {
    "id": "019a8335-3937-7228-8e24-b5d86f3b4937",
-   "name": "Ehrmann Almighurt Mohn-Marzipan 500 g",
+   "name": "Ehrmann Almighurt Mohn-Marzipan",
    "brand": "Ehrmann",
    "basisUnit": "g",
    "energyKcal": 116.0,
@@ -733,7 +679,7 @@
   },
   {
    "id": "019af5df-b675-7cfb-8363-741c71dba6cf",
-   "name": "Ehrmann Almighurt Obstsalat 150 g",
+   "name": "Ehrmann Almighurt Obstsalat",
    "brand": "Ehrmann",
    "basisUnit": "g",
    "energyKcal": 100.0,
@@ -747,24 +693,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ehrmann.de/almighurt-von-ehrmann-obstsalat/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
-  },
-  {
-   "id": "019af16a-f819-763f-8f5c-c5a8e78a07e0",
-   "name": "Ehrmann Almighurt Obstsalat 500 g",
-   "brand": "Ehrmann",
-   "basisUnit": "g",
-   "energyKcal": 100.0,
-   "proteinG": 2.9,
-   "carbsG": 16.0,
-   "fatG": 2.7,
-   "fiberG": null,
-   "sugarG": 15.0,
-   "saturatedFatG": 1.8,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/almighurt-von-ehrmann-obstsalat-2/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
    "archived": false
   },
   {
@@ -985,7 +913,7 @@
   },
   {
    "id": "019a52f9-4dce-7256-8ec2-7bb1100792c9",
-   "name": "Ehrmann Almighurt Stracciatella 150g",
+   "name": "Ehrmann Almighurt Stracciatella",
    "brand": "Ehrmann",
    "basisUnit": "g",
    "energyKcal": 110.0,
@@ -999,24 +927,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ehrmann.de/almighurt-von-ehrmann-stracciatella-3/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
-  },
-  {
-   "id": "019a88ff-b1d1-7c63-8809-c3b6288716c2",
-   "name": "Ehrmann Almighurt Stracciatella 500 g",
-   "brand": "Ehrmann",
-   "basisUnit": "g",
-   "energyKcal": 109.0,
-   "proteinG": 3.1,
-   "carbsG": 14.0,
-   "fatG": 4.5,
-   "fiberG": null,
-   "sugarG": 13.0,
-   "saturatedFatG": 3.0,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/almighurt-von-ehrmann-stracciatella/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
    "archived": false
   },
   {
@@ -1416,7 +1326,7 @@
    "archived": false
   },
   {
-   "id": "019a229a-9c38-771e-86cb-4cbf79304da7",
+   "id": "019a3763-6727-7463-8188-9c868603366f",
    "name": "Ehrmann Grand Dessert Choc Stracciatella",
    "brand": "Ehrmann",
    "basisUnit": "g",
@@ -1430,8 +1340,9 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/grand-dessert-choc-stracciatella/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
+   "notes": "Angaben laut https://www.ehrmann.de/grand-dessert-choc-stracciatella/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
+   "archived": false,
+   "category": "Pudding"
   },
   {
    "id": "019a9a56-67cc-76cf-8f70-b30c7e564c9e",
@@ -1488,7 +1399,7 @@
    "archived": false
   },
   {
-   "id": "019a487f-8534-75cd-836d-a2d1d1c87b28",
+   "id": "019ac137-56cb-7e33-8232-25a59ed1c76d",
    "name": "Ehrmann Grand Dessert Double Choc",
    "brand": "Ehrmann",
    "basisUnit": "g",
@@ -1502,11 +1413,12 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/grand-dessert-double-choc/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
+   "notes": "Angaben laut https://www.ehrmann.de/grand-dessert-double-choc/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
+   "archived": false,
+   "category": "Pudding"
   },
   {
-   "id": "019a5eb0-1df9-73c8-8200-81a4a6a90174",
+   "id": "019a11c3-b730-7c20-8a94-ddb4f564f7c7",
    "name": "Ehrmann Grand Dessert Double Coffee",
    "brand": "Ehrmann",
    "basisUnit": "g",
@@ -1520,8 +1432,9 @@
    "saltG": 0.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/grand-dessert-double-coffee/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
+   "notes": "Angaben laut https://www.ehrmann.de/grand-dessert-double-coffee/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
+   "archived": false,
+   "category": "Pudding"
   },
   {
    "id": "019a165a-dda0-7624-8d94-beaa3a4141fc",
@@ -2028,7 +1941,7 @@
    "archived": false
   },
   {
-   "id": "019ae7e3-6e02-748a-8bab-2f56d013210b",
+   "id": "019a30e3-4f39-79a5-86a3-4bae42b2a9e1",
    "name": "Ehrmann High Protein Pudding Schoko",
    "brand": "Ehrmann",
    "basisUnit": "g",
@@ -2042,8 +1955,9 @@
    "saltG": 0.12,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/high-protein-schoko/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
+   "notes": "Angaben laut https://www.ehrmann.de/high-protein-schoko/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
+   "archived": false,
+   "category": "Pudding"
   },
   {
    "id": "019a47ae-495c-7ca2-81ca-892add1bab8b",
@@ -2317,7 +2231,7 @@
   },
   {
    "id": "019a5653-76e8-7a2a-848c-180dacade2a2",
-   "name": "Ehrmann Naturprodukte Frischkäse, Magerstufe 250g",
+   "name": "Ehrmann Naturprodukte Frischkäse, Magerstufe",
    "brand": "Ehrmann",
    "basisUnit": "g",
    "energyKcal": 54.0,
@@ -2331,24 +2245,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ehrmann.de/naturprodukte-von-ehrmann-quark-creme-magerstufe-250g/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
-  },
-  {
-   "id": "019a2a48-68a7-7341-8d3c-273363613775",
-   "name": "Ehrmann Naturprodukte Frischkäse, Magerstufe 500g",
-   "brand": "Ehrmann",
-   "basisUnit": "g",
-   "energyKcal": 54.0,
-   "proteinG": 8.3,
-   "carbsG": 4.8,
-   "fatG": 0.2,
-   "fiberG": null,
-   "sugarG": 4.8,
-   "saturatedFatG": 0.1,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/naturprodukte-von-ehrmann-quark-creme-magerstufe-500g/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
    "archived": false
   },
   {
@@ -2766,7 +2662,7 @@
    "archived": false
   },
   {
-   "id": "019a0ea0-e78b-7dbe-80fd-645b351a263d",
+   "id": "019aa792-18bc-790d-8959-b7ed8d43eb22",
    "name": "Ehrmann VanilleTraum Erdbeere",
    "brand": "Ehrmann",
    "basisUnit": "g",
@@ -2780,11 +2676,12 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/traeume-von-ehrmann-erdbeere/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
+   "notes": "Angaben laut https://www.ehrmann.de/traeume-von-ehrmann-erdbeere/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
+   "archived": false,
+   "category": "Desserts"
   },
   {
-   "id": "019a3d0d-b9aa-7bcf-8397-7a7fb13c223c",
+   "id": "019a5fe9-3eac-795e-8533-d84601d1efd3",
    "name": "Ehrmann VanilleTraum Kirsche",
    "brand": "Ehrmann",
    "basisUnit": "g",
@@ -2798,11 +2695,12 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/traeume-von-ehrmann-kirsche-3/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
+   "notes": "Angaben laut https://www.ehrmann.de/traeume-von-ehrmann-kirsche-3/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
+   "archived": false,
+   "category": "Desserts"
   },
   {
-   "id": "019a096a-b333-7fd3-8548-863f82946088",
+   "id": "019ab749-d8ec-78fb-824c-7e792c319911",
    "name": "Ehrmann VanilleTraum Pfirsich-Maracuja",
    "brand": "Ehrmann",
    "basisUnit": "g",
@@ -2816,8 +2714,9 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.ehrmann.de/traeume-von-ehrmann-pfirsich-maracuja-2/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht.",
-   "archived": false
+   "notes": "Angaben laut https://www.ehrmann.de/traeume-von-ehrmann-pfirsich-maracuja-2/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten nennt die Seite nicht. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
+   "archived": false,
+   "category": "Desserts"
   },
   {
    "id": "019a3245-8099-792f-8ec2-0b2d4364910c",
@@ -2856,5 +2755,72 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019ab880-2d31-72c5-8b20-c7685471ec1b",
+   "into": "019a0018-5d51-7523-86a5-bb5232e9f9dc"
+  },
+  {
+   "kind": "food",
+   "from": "019a3bf5-283c-7403-842b-c886e498a2c3",
+   "into": "019a9c15-0d9f-7a1c-8b6d-ed4cf66027d0"
+  },
+  {
+   "kind": "food",
+   "from": "019a2728-26f9-740a-84b6-2dc190b506da",
+   "into": "019a8335-3937-7228-8e24-b5d86f3b4937"
+  },
+  {
+   "kind": "food",
+   "from": "019af16a-f819-763f-8f5c-c5a8e78a07e0",
+   "into": "019af5df-b675-7cfb-8363-741c71dba6cf"
+  },
+  {
+   "kind": "food",
+   "from": "019a88ff-b1d1-7c63-8809-c3b6288716c2",
+   "into": "019a52f9-4dce-7256-8ec2-7bb1100792c9"
+  },
+  {
+   "kind": "food",
+   "from": "019a229a-9c38-771e-86cb-4cbf79304da7",
+   "into": "019a3763-6727-7463-8188-9c868603366f"
+  },
+  {
+   "kind": "food",
+   "from": "019a487f-8534-75cd-836d-a2d1d1c87b28",
+   "into": "019ac137-56cb-7e33-8232-25a59ed1c76d"
+  },
+  {
+   "kind": "food",
+   "from": "019a5eb0-1df9-73c8-8200-81a4a6a90174",
+   "into": "019a11c3-b730-7c20-8a94-ddb4f564f7c7"
+  },
+  {
+   "kind": "food",
+   "from": "019ae7e3-6e02-748a-8bab-2f56d013210b",
+   "into": "019a30e3-4f39-79a5-86a3-4bae42b2a9e1"
+  },
+  {
+   "kind": "food",
+   "from": "019a2a48-68a7-7341-8d3c-273363613775",
+   "into": "019a5653-76e8-7a2a-848c-180dacade2a2"
+  },
+  {
+   "kind": "food",
+   "from": "019a0ea0-e78b-7dbe-80fd-645b351a263d",
+   "into": "019aa792-18bc-790d-8959-b7ed8d43eb22"
+  },
+  {
+   "kind": "food",
+   "from": "019a3d0d-b9aa-7bcf-8397-7a7fb13c223c",
+   "into": "019a5fe9-3eac-795e-8533-d84601d1efd3"
+  },
+  {
+   "kind": "food",
+   "from": "019a096a-b333-7fd3-8548-863f82946088",
+   "into": "019ab749-d8ec-78fb-824c-7e792c319911"
+  }
+ ]
 }

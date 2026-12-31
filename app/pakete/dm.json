@@ -5,7 +5,7 @@
   "key": "dm",
   "manufacturer": "dm",
   "title": "dm – Ernährung (Lebensmittel, Getränke, Sportnahrung)",
-  "version": "2026.12.14.2",
+  "version": "2026.12.31.5",
   "source": "https://www.dm.at/ernaehrung",
   "description": "Sortiment der Kategorie Ernährung von www.dm.at (Stand 13.12.2026): Backen, Soßen & Gewürze, Frühstück, Snacks & Süßigkeiten, Sportnahrung, Getränke, Milch & Milchalternativen, Kaffee, Tee & Kakao, Beilagen, Fertiggerichte & Konserven, Tofu & Fleischersatz – dm-Marken (dmBio, Sportness, Mivolis …) und Fremdmarken. Nährwerte je 100 g/ml laut Produktseite → Lebensmitteldatenbank; Nahrungsergänzungsmittel mit Angaben je Portion → Supplementdatenbank. Zutaten, Allergene und Rubrik in den Notizen."
  },
@@ -91,7 +91,7 @@
  ],
  "foods": [
   {
-   "id": "019a27b8-93e1-734c-883e-25df6aebf17e",
+   "id": "019aeaa9-15f8-7c56-83da-1f0de46955bd",
    "name": "Pastillen Zitrone zuckerfrei",
    "brand": "Fisherman's Friend",
    "basisUnit": "g",
@@ -100,20 +100,21 @@
    "carbsG": 96.0,
    "fatG": 1.2,
    "fiberG": null,
-   "sugarG": null,
+   "sugarG": 0.5,
    "saturatedFatG": 1.1,
-   "saltG": null,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/1000220/fishermans-friend-pastillen-zitrone-zuckerfrei (Stand 13.12.2026); Werte je 100 g. Als 0 eingetragen (Seite: „kleiner als“): Eiweiß < 0,5 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 25 g. Merkmale: Vegan. Kohlenhydrate enthalten 94 g mehrwertige Alkohole (Polyole) je 100 g. Zutaten: Süßungsmittel: Sorbit, Sucralose, Acesulfam K; Aromen: Zitrone, Menthol, Vanillin; Trennmittel: Magnesiumsalze der Speisefettsäuren; Säuerungsmittel: Citronensäure, Ascorbinsäure; Farbstoff: Kurkumin.",
    "archived": false,
    "barcodes": [
     "50357826"
-   ]
+   ],
+   "category": "Bonbons"
   },
   {
    "id": "019a1f34-343e-7796-8f9e-12211cf83503",
-   "name": "Bonbons Schweizer Alpenkräuter Original Kräuterzucker, 250 g",
+   "name": "Bonbons Schweizer Alpenkräuter Original Kräuterzucker",
    "brand": "Ricola",
    "basisUnit": "g",
    "energyKcal": 400.0,
@@ -129,8 +130,10 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1001595/ricola-bonbons-schweizer-alpenkraeuter-original-kraeuterzucker (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 250 g. Merkmale: Glutenfrei, laktosefrei. Zutaten: Zucker, Glukosesirup, Kräuterauszug (1%) aus Spitzwegerich, Eibisch, Pfefferminze, Thymian, Salbei, Frauenmantel, Holunderblüten, Schlüsselblume, Schafgarbe, Bibernelle, Ehrenpreis, Malve und Andorn, Farbstoff Zuckerkulör), Pfefferminzöl, Minzöl, Menthol. Ergänzt aus Open Food Facts (Code 7610700600054: Ballaststoffe 0 g).",
    "archived": false,
    "barcodes": [
+    "7610700025291",
     "7610700600054"
-   ]
+   ],
+   "category": "Bonbons"
   },
   {
    "id": "019a0811-307a-709c-8b0e-713c35fcbe9c",
@@ -175,7 +178,7 @@
    ]
   },
   {
-   "id": "019a5889-dcb7-72e3-84b8-fffe722be1c9",
+   "id": "019a82cb-1102-7989-8278-61437c923727",
    "name": "Bonbons Schweizer Alpenkräuter Original Kräuter zuckerfrei",
    "brand": "Ricola",
    "basisUnit": "g",
@@ -193,28 +196,8 @@
    "archived": false,
    "barcodes": [
     "7610700946008"
-   ]
-  },
-  {
-   "id": "019a7342-cd8c-79d8-8468-0b0920c3e652",
-   "name": "Bonbons Schweizer Alpenkräuter Zitronenmelisse zuckerfrei, 50 g",
-   "brand": "Ricola",
-   "basisUnit": "g",
-   "energyKcal": 235.0,
-   "proteinG": 0.0,
-   "carbsG": 97.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1018117/ricola-bonbons-schweizer-alpenkraeuter-zitronenmelisse-zuckerfrei (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 50 g. Merkmale: ohne Zuckerzusatz. Kohlenhydrate enthalten 97 g mehrwertige Alkohole (Polyole) je 100 g. Zutaten: Süßungsmittel (Isomalt), Säuerungsmittel (Citronensäure), Kräuterauszüge (0,3%) aus Zitronenmelisse sowie Spitzwegerich, Eibisch, Pfefferminze, Thymian, Salbei, Frauenmantel, Schafgarbe, Bibernelle, Malve, Holunderblüten, Schlüsselblume, Ehrenpreis und Andorn, natürliches Citrusaroma, Karottensaftkonzentrat, Süßungsmittel (Steviolglycoside, Thaumatin), Pfefferminzöl, Minzöl, Menthol.",
-   "archived": false,
-   "barcodes": [
-    "7610700946053"
-   ]
+   ],
+   "category": "Bonbons"
   },
   {
    "id": "019aed38-b798-7897-88fe-db0996356a43",
@@ -283,7 +266,7 @@
    "starchG": 0.13
   },
   {
-   "id": "019aa6f3-fff0-7834-8c7b-95d3be391c83",
+   "id": "019af899-db66-7679-8cb2-a49932d7c189",
    "name": "Pastillen Wildkirsche zuckerfrei",
    "brand": "Fisherman's Friend",
    "basisUnit": "g",
@@ -292,7 +275,7 @@
    "carbsG": 96.0,
    "fatG": 1.2,
    "fiberG": null,
-   "sugarG": null,
+   "sugarG": 0.5,
    "saturatedFatG": 1.1,
    "saltG": 0.02,
    "portionName": null,
@@ -301,7 +284,8 @@
    "archived": false,
    "barcodes": [
     "50357437"
-   ]
+   ],
+   "category": "Bonbons"
   },
   {
    "id": "019a7ea1-6bf6-7a9f-8c02-36daea79880b",
@@ -325,7 +309,7 @@
    ]
   },
   {
-   "id": "019a1ff4-c51a-769a-87d3-fe78b65daf88",
+   "id": "019aaf1d-25bc-71f2-8c32-e0649fb4348c",
    "name": "Backmischung Mix für Brot glutenfrei",
    "brand": "Schär",
    "basisUnit": "g",
@@ -343,10 +327,11 @@
    "archived": false,
    "barcodes": [
     "8008698004838"
-   ]
+   ],
+   "category": "Mehl"
   },
   {
-   "id": "019aa27c-ff1b-74ba-857c-012c0d172ee9",
+   "id": "019a2430-f217-7ecb-8c5b-d94b6b8519d5",
    "name": "Salzbrezeln Salinis Glutenfrei",
    "brand": "Schär",
    "basisUnit": "g",
@@ -364,7 +349,8 @@
    "archived": false,
    "barcodes": [
     "8008698002070"
-   ]
+   ],
+   "category": "Cocktailgebäck"
   },
   {
    "id": "019add3a-4d13-7b4e-8539-f2f821f1822f",
@@ -408,10 +394,11 @@
    "barcodes": [
     "0048098005491",
     "8008698005491"
-   ]
+   ],
+   "category": "Kekse & Biskotten"
   },
   {
-   "id": "019ad0dd-959e-79d7-8295-b771a3e498b8",
+   "id": "019a4ea3-1417-76db-8c61-e87b372f1da6",
    "name": "Mehlmischung Mix für Kuchen & Kekse Glutenfrei",
    "brand": "Schär",
    "basisUnit": "g",
@@ -429,7 +416,8 @@
    "archived": false,
    "barcodes": [
     "8008698004869"
-   ]
+   ],
+   "category": "Mehl"
   },
   {
    "id": "019ad796-4036-77e0-85ab-2f54371590d4",
@@ -504,7 +492,7 @@
    "carbsG": 96.0,
    "fatG": 0.0,
    "fiberG": 0.0,
-   "sugarG": null,
+   "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
@@ -512,7 +500,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1212391/kinder-em-eukal-hustenbonbons-kinder-wildkirsche-zuckerfrei (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 75 g. Allergene: enthält glutenhaltiges Getreide. Kohlenhydrate enthalten 96 g mehrwertige Alkohole (Polyole) je 100 g. Zutaten: Süßungsmittel:Isomalt, Säuerungsmittel:Zitronensaure, Vitamine: Vitamin C, Calcium- D-pantothenat, Vitamin B6,Folsäure, Vitamin B12, MALZEXTRAKT ( aus GERSTENMALZ), Kräuterextrakt, natürliches Aroma, Kirschsaftkonzentrat 0,1g/100g, gefärbt mit : Rote-Bete- Saftkonzentrat, Süßholzwurzelextrakt, Menthol, Süßungsmittel: Sucralose.",
    "archived": false,
    "barcodes": [
-    "4009077020559"
+    "4009077020559",
+    "4009077024151"
    ]
   },
   {
@@ -534,27 +523,6 @@
    "archived": false,
    "barcodes": [
     "4066447989656"
-   ]
-  },
-  {
-   "id": "019a5fe8-042d-773e-8de1-6b70b2dcb4e2",
-   "name": "Hustenbonbons Wildkirsche zuckerfrei",
-   "brand": "Em-eukal",
-   "basisUnit": "g",
-   "energyKcal": 236.0,
-   "proteinG": 0.0,
-   "carbsG": 96.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1237644/em-eukal-hustenbonbons-wildkirsche-zuckerfrei (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 75 g. Merkmale: ohne Zuckerzusatz. Allergene: kann Spuren enthalten von glutenhaltiges Getreide. Zutaten: Süßungsmittel: Isomalt; Kirschsaftkonzentrat; Wildkirschrindenextrakt; natürliche Aromen; Eukalyptusöl; Menthol; Säuerungsmittel: Citronensäure; Süßungsmittel: Sucralose. Kann Spuren von Gluten enthalten.",
-   "archived": false,
-   "barcodes": [
-    "4009077024151"
    ]
   },
   {
@@ -798,7 +766,7 @@
    ]
   },
   {
-   "id": "019a0a92-7bbe-77cc-843a-e692bfa0b210",
+   "id": "019a493c-5c0a-7533-8760-65b6040cfad6",
    "name": "Haferdrink Barista Bio",
    "brand": "Oatly",
    "basisUnit": "g",
@@ -812,11 +780,12 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1335968/oatly-haferdrink-barista-bio (Stand 13.12.2026); Werte je 100 g. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Allergene: enthält glutenhaltiges Getreide. Herkunft: Schweden. Zutaten: Wasser, HAFER* 10%, Rapsöl*, Meersalz, Säureregulator (Kaliumcarbonat)",
+   "notes": "Angaben laut https://www.dm.at/p/d/1335968/oatly-haferdrink-barista-bio (Stand 13.12.2026); Werte je 100 g. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Allergene: enthält glutenhaltiges Getreide. Herkunft: Schweden. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei, Soja. Zutaten: Wasser, HAFER* 10%, Rapsöl*, Meersalz, Säureregulator (Kaliumcarbonat)",
    "archived": false,
    "barcodes": [
     "7394376621680"
-   ]
+   ],
+   "category": "Pflanzlicher Milchersatz"
   },
   {
    "id": "019a8c94-0e45-7e11-8425-5dafaf209fc8",
@@ -1055,7 +1024,8 @@
    "archived": false,
    "barcodes": [
     "4260644046130"
-   ]
+   ],
+   "category": "Sirup"
   },
   {
    "id": "019aadda-af60-7c43-88a4-a06dcaed054a",
@@ -1191,7 +1161,8 @@
    ],
    "monoFatG": 2.89,
    "polyFatG": 0.39,
-   "starchG": 53.96
+   "starchG": 53.96,
+   "category": "Kekse & Biskotten"
   },
   {
    "id": "019a3e68-c4e6-71e4-8901-ef2b5883a249",
@@ -1552,37 +1523,6 @@
    "starchG": 1.87
   },
   {
-   "id": "019a4e2f-9a43-7312-80c8-6230ba2340e9",
-   "name": "Bio Haferflocken Feinblatt",
-   "brand": "dmBio",
-   "basisUnit": "g",
-   "energyKcal": 372.0,
-   "proteinG": 14.0,
-   "carbsG": 59.0,
-   "fatG": 7.0,
-   "fiberG": 10.0,
-   "sugarG": 0.7,
-   "saturatedFatG": 1.3,
-   "saltG": 0.02,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1442819/dmbio-bio-haferflocken-feinblatt (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Flocken & Flakes. Packung 500 g. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Allergene: enthält glutenhaltiges Getreide; kann Spuren enthalten von Haselnuss, Kaschunuss, Mandeln, Milch, Nüsse, Sesamsamen, Sojabohne. Herkunft: EU, Deutschland. Vollkornhafer aus Deutschland/Österreich. Vollkornhafer aus Deutschland/Österreich. Zutaten: VOLLKORNHAFER*. *aus biologischer Landwirtschaft",
-   "archived": false,
-   "barcodes": [
-    "0046412123142",
-    "4058172742934",
-    "4066447123128",
-    "4066447123142",
-    "4066447442885",
-    "4066447505948",
-    "4067796065008",
-    "4067796180091",
-    "4067796181487",
-    "4070765055801",
-    "4070765055818"
-   ]
-  },
-  {
    "id": "019ae76a-5912-70ba-8886-38127bc1cae9",
    "name": "Haferflocken Feinblatt",
    "brand": "dmBio",
@@ -1609,7 +1549,8 @@
     "4067796065008",
     "4067796180091",
     "4067796181487",
-    "4070765055801"
+    "4070765055801",
+    "4070765055818"
    ],
    "monoFatG": 2.18,
    "polyFatG": 2.54,
@@ -2231,27 +2172,6 @@
     "4067796001051"
    ],
    "starchG": 0.0
-  },
-  {
-   "id": "019a640e-3c24-747f-8fe0-34501322a58b",
-   "name": "Direktsaft Rote Bete, 500 ml",
-   "brand": "dmBio",
-   "basisUnit": "ml",
-   "energyKcal": 36.0,
-   "proteinG": 1.0,
-   "carbsG": 8.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 8.0,
-   "saturatedFatG": null,
-   "saltG": 0.13,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1446505/dmbio-direktsaft-rote-bete (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g. Rubrik Getränke › Gemüsesäfte & Ingwershots. Packung 500 ml. Merkmale: Vegan, Bio, Glutenfrei, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei. Herkunft: EU Landwirtschaft. Zutaten: Rote Bete Saft*,1 *aus biologisch-dynamischer Landwirtschaft 1 milchsauer vergoren",
-   "archived": false,
-   "barcodes": [
-    "4070765031126"
-   ]
   },
   {
    "id": "019a0178-359e-7209-8207-6ed81924fcce",
@@ -2941,34 +2861,6 @@
    ]
   },
   {
-   "id": "019aebb5-31aa-7393-81e1-cb7284726e0d",
-   "name": "Kokosmilch",
-   "brand": "dmBio",
-   "basisUnit": "ml",
-   "energyKcal": 220.0,
-   "proteinG": 1.7,
-   "carbsG": 3.4,
-   "fatG": 22.0,
-   "fiberG": 0.5,
-   "sugarG": 2.0,
-   "saturatedFatG": 22.0,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1449263/dmbio-kokosmilch (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 400 ml. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Herkunft: Sri Lanka. Zutaten: 60% Kokosnussextrakt*, Wasser. *aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4070765070033: Ballaststoffe 0,5 g, Salz 0,01 g).",
-   "archived": false,
-   "barcodes": [
-    "4010355204974",
-    "4058172445187",
-    "4058172445200",
-    "4066447148442",
-    "4066447148459",
-    "4066447490701",
-    "4066447490725",
-    "4070765070033"
-   ]
-  },
-  {
    "id": "019a7afa-f93f-7f2e-881e-748d7885acba",
    "name": "Kokosblütenzucker",
    "brand": "dmBio",
@@ -2991,7 +2883,7 @@
   },
   {
    "id": "019a4393-31d6-7aa7-816c-d5770e91a40e",
-   "name": "KOKOSMILCH 60% Kokosanteil 200ml",
+   "name": "KOKOSMILCH 60% Kokosanteil",
    "brand": "dmBio",
    "basisUnit": "ml",
    "energyKcal": 220.0,
@@ -3007,7 +2899,14 @@
    "notes": "Angaben laut https://www.dm.at/p/d/1449930/dmbio-kokosmilch-60-prozent-kokosanteil-200ml (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 200 ml. Merkmale: Vegan, Bio, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Allergene: enthält keine Allergene, kennzeichnungspflichtig. Herkunft: Sri Lanka. Zutaten: 60% Kokosnussextrakt*, Wasser. *aus biologischer Landwirtschaft Ergänzt aus Open Food Facts (Code 4066447490725: Ballaststoffe 0,5 g, Salz 0,01 g, Stärke 0 g).",
    "archived": false,
    "barcodes": [
-    "4066447490725"
+    "4010355204974",
+    "4058172445187",
+    "4058172445200",
+    "4066447148442",
+    "4066447148459",
+    "4066447490701",
+    "4066447490725",
+    "4070765070033"
    ],
    "starchG": 0.0
   },
@@ -3712,7 +3611,7 @@
   },
   {
    "id": "019af0cb-1769-76d8-88ed-8a885f2696ff",
-   "name": "Kokoswasser Natur, 330 ml",
+   "name": "Kokoswasser Natur",
    "brand": "dmBio",
    "basisUnit": "ml",
    "energyKcal": 13.0,
@@ -3729,9 +3628,11 @@
    "archived": false,
    "barcodes": [
     "4066447355987",
-    "4066447855548"
+    "4066447855548",
+    "4066447951714"
    ],
-   "starchG": 0.0
+   "starchG": 0.0,
+   "transFatG": 0.0
   },
   {
    "id": "019a464b-116f-731c-8159-f3d5cd46a44d",
@@ -5368,7 +5269,7 @@
    "polyFatG": 62.0
   },
   {
-   "id": "019a540d-aa95-7be7-8181-6a73c9ee17e4",
+   "id": "019a81f7-caf6-754e-8fe5-40348c86be9c",
    "name": "Bonbons Schweizer Alpenkräuter Honig Alpen Salbei",
    "brand": "Ricola",
    "basisUnit": "g",
@@ -5386,7 +5287,8 @@
    "archived": false,
    "barcodes": [
     "7610700025031"
-   ]
+   ],
+   "category": "Bonbons"
   },
   {
    "id": "019a4587-db6b-7859-8737-6d1d4145b066",
@@ -7159,7 +7061,7 @@
   },
   {
    "id": "019ac9ee-52ec-77b6-8c59-3d9b14ad2fc2",
-   "name": "Kokosöl nativ, 620 ml",
+   "name": "Kokosöl nativ",
    "brand": "dmBio",
    "basisUnit": "ml",
    "energyKcal": 827.0,
@@ -7180,13 +7082,14 @@
     "4010355584946",
     "4058172480645",
     "4058172801389",
-    "4066447602685"
+    "4066447602685",
+    "4066447646283"
    ],
    "starchG": 0.0
   },
   {
    "id": "019a2d61-3e25-728a-883c-5e3690b2acd9",
-   "name": "Haferdrink Barista Edition, 1 l",
+   "name": "Haferdrink Barista Edition",
    "brand": "Oatly",
    "basisUnit": "ml",
    "energyKcal": 61.0,
@@ -7199,13 +7102,16 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1523388/oatly-haferdrink-barista-edition (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan, ohne Farbstoffe, ohne Konservierungsstoffe, ohne Aromastoffe. Allergene: enthält glutenhaltiges Getreide. Zutaten: Wasser, Hafer (10%), Rapsöl, Säureregulator (Dikaliumphosphat), Mineralien (Calciumcarbonat, Kaliumiodid), Salz, Vitamine (D2, Riboflavin, B12) Ergänzt aus Open Food Facts (Code 7394376623042: einfach ungesättigte Fettsäuren 1,55 g, mehrfach ungesättigte Fettsäuren 0,86 g).",
+   "notes": "Angaben laut https://www.dm.at/p/d/1523388/oatly-haferdrink-barista-edition (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan, ohne Farbstoffe, ohne Konservierungsstoffe, ohne Aromastoffe. Allergene: enthält glutenhaltiges Getreide. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei. Zutaten: Wasser, Hafer (10%), Rapsöl, Säureregulator (Dikaliumphosphat), Mineralien (Calciumcarbonat, Kaliumiodid), Salz, Vitamine (D2, Riboflavin, B12) Ergänzt aus Open Food Facts (Code 7394376623042: einfach ungesättigte Fettsäuren 1,55 g, mehrfach ungesättigte Fettsäuren 0,86 g).",
    "archived": false,
    "barcodes": [
+    "7394376617904",
+    "7394376621932",
     "7394376623042"
    ],
    "monoFatG": 1.55,
-   "polyFatG": 0.86
+   "polyFatG": 0.86,
+   "category": "Pflanzlicher Milchersatz"
   },
   {
    "id": "019aa337-add4-704b-8349-ec52ef23b577",
@@ -7274,7 +7180,7 @@
    ]
   },
   {
-   "id": "019a3eed-f9a7-78a7-813b-0349b4720c5c",
+   "id": "019abe94-6ccd-71d2-8449-03e8e27ce5c5",
    "name": "Energieriegel Crunchy Peanut Butter",
    "brand": "Clif Bar",
    "basisUnit": "g",
@@ -7288,14 +7194,15 @@
    "saltG": 0.84,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1535202/clif-bar-energieriegel-crunchy-peanut-butter (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 68 g. Merkmale: Vegetarisch. Zutaten: Haferflocken* (21,3 %), Naturreissirup*, Soja-Reiskrispies (Sojaeiweißisolat, Reismehl, Gerstenmalzextrakt), Tapiokasirup*, Rohrzuckersirup*, Erdnussbutter* (6,2 %), Erdnüsse (6,0 %), Erdnussmehl (4,5 % ), Chicorée-Wurzelfaser*, geröstete Sojabohnen*, Sojamehl*, natürliche Aromen, Salz. 70 % biologische Zutaten *Bio",
+   "notes": "Angaben laut https://www.dm.at/p/d/1535202/clif-bar-energieriegel-crunchy-peanut-butter (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 68 g. Merkmale: Vegetarisch. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Schalenfrüchte, Sesam. Zutaten: Haferflocken* (21,3 %), Naturreissirup*, Soja-Reiskrispies (Sojaeiweißisolat, Reismehl, Gerstenmalzextrakt), Tapiokasirup*, Rohrzuckersirup*, Erdnussbutter* (6,2 %), Erdnüsse (6,0 %), Erdnussmehl (4,5 % ), Chicorée-Wurzelfaser*, geröstete Sojabohnen*, Sojamehl*, natürliche Aromen, Salz. 70 % biologische Zutaten *Bio",
    "archived": false,
    "barcodes": [
     "0722252130082",
     "0722252153302",
     "0722252387530",
     "722252387530"
-   ]
+   ],
+   "category": "Riegel"
   },
   {
    "id": "019a64c8-3de5-7c2f-8c32-02329301acec",
@@ -7319,7 +7226,8 @@
     "722252387578"
    ],
    "monoFatG": 4.41,
-   "polyFatG": 3.68
+   "polyFatG": 3.68,
+   "category": "Riegel"
   },
   {
    "id": "019abb1b-8d0f-7cb3-8958-388f94a17dd4",
@@ -7607,10 +7515,11 @@
    "archived": false,
    "barcodes": [
     "8008698011683"
-   ]
+   ],
+   "category": "Brot & Gebäck"
   },
   {
-   "id": "019a585e-8180-7bde-8950-e948a761748b",
+   "id": "019a3bf3-68cc-7cdd-8b0f-6ea7fc2fca6a",
    "name": "Waffeln Soft Glutenfrei",
    "brand": "Schär",
    "basisUnit": "g",
@@ -7628,7 +7537,8 @@
    "archived": false,
    "barcodes": [
     "8008698023129"
-   ]
+   ],
+   "category": "Zopf, Brioche & Strudel"
   },
   {
    "id": "019a244f-2948-7c95-8af6-46b1caf4012b",
@@ -7674,32 +7584,6 @@
    ]
   },
   {
-   "id": "019a9844-a731-72d5-852a-1ee26b041246",
-   "name": "Kokosöl nativ, 300 ml",
-   "brand": "dmBio",
-   "basisUnit": "ml",
-   "energyKcal": 828.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 92.0,
-   "fiberG": 0.5,
-   "sugarG": null,
-   "saturatedFatG": 87.0,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1544928/dmbio-kokosoel-nativ (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Kohlenhydrate < 0,5 g; Eiweiß < 0,5 g. Rubrik Soße & Gewürze › Essig & Öl. Packung 300 ml. Merkmale: Vegan, Bio, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, ohne Aromastoffe. Herkunft: Deutschland, Philippinen. Zutaten: 100% Bio Kokosöl, kaltgepresst Ergänzt aus Open Food Facts (Code 4066447646283: Ballaststoffe 0,5 g, Salz 0,01 g).",
-   "archived": false,
-   "barcodes": [
-    "0050355584946",
-    "4010355417589",
-    "4010355584946",
-    "4058172480645",
-    "4058172801389",
-    "4066447646283"
-   ]
-  },
-  {
    "id": "019a2977-ebff-78f3-80e8-dbe519e71547",
    "name": "Haferdrink Barista mit Soja",
    "brand": "dmBio",
@@ -7736,12 +7620,13 @@
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1546393/verival-porridge-bircher (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Porridge & Frühstücksbrei. Packung 350 g. Merkmale: Vegan, Bio, Glutenfrei, Vegetarisch, ohne Zuckerzusatz. Allergene: enthält Nüsse; kann Spuren enthalten von Sesamsamen, Sojabohne. Herkunft: Herkunft Hafer: EU. Zutaten: Vollkorn-Haferschrot glutenfrei* 59,5%, Feigen geschnitten* 8% (Feigen* 97%, Reismehl*), Apfelwürfel* 8%, Dattelzubereitung* 8% (Dattelsaftkonzentrat* 60%, Reismehl*), Sultaninen* 6% (Sultaninen* 99,5%, Sonnenblumenöl*), MANDELN geröstet und gehackt* 5,5%, Apfelzubereitung* 5% (Apfelmark*, Reismehl*, Apfelsaftkonzentrat*). * Aus kontrolliert biologischem Anbau.",
+   "notes": "Angaben laut https://www.dm.at/p/d/1546393/verival-porridge-bircher (Stand 13.12.2026); Werte je 100 g. Rubrik Frühstück › Porridge & Frühstücksbrei. Packung 350 g. Merkmale: Vegan, Bio, Glutenfrei, Vegetarisch, ohne Zuckerzusatz. Allergene: enthält Nüsse; kann Spuren enthalten von Sesamsamen, Sojabohne. Herkunft: Herkunft Hafer: EU. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch. Zutaten: Vollkorn-Haferschrot glutenfrei* 59,5%, Feigen geschnitten* 8% (Feigen* 97%, Reismehl*), Apfelwürfel* 8%, Dattelzubereitung* 8% (Dattelsaftkonzentrat* 60%, Reismehl*), Sultaninen* 6% (Sultaninen* 99,5%, Sonnenblumenöl*), MANDELN geröstet und gehackt* 5,5%, Apfelzubereitung* 5% (Apfelmark*, Reismehl*, Apfelsaftkonzentrat*). * Aus kontrolliert biologischem Anbau.",
    "archived": false,
    "barcodes": [
     "9004617067167",
     "9004617069659"
-   ]
+   ],
+   "category": "Müsli"
   },
   {
    "id": "019a12d0-9198-736e-8233-986c601a0465",
@@ -8323,8 +8208,8 @@
    "starchG": 54.96
   },
   {
-   "id": "019a9e98-927d-7918-8ed9-dfdf3f4f49b5",
-   "name": "Smoothie Bowl Alice im Beerenland, 400 g",
+   "id": "019a69ed-8414-7b46-8555-1698b6a134f6",
+   "name": "Smoothie Bowl Alice im Beerenland",
    "brand": "oatsome",
    "basisUnit": "g",
    "energyKcal": 351.0,
@@ -8337,11 +8222,12 @@
    "saltG": 0.04,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1570235/oatsome-smoothie-bowl-alice-im-beerenland (Stand 13.12.2026); Werte je 100 g. Rubrik Getränke › Smoothies. Packung 400 g. Merkmale: Vegan, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Allergene: enthält glutenhaltiges Getreide; kann Spuren enthalten von Erdnüsse, Nüsse, Senf, Sesamsamen. Herkunft: Deutschland. Zutaten: HAFERFLOCKEN zartschmelzend (13%) HAFERvollkornschrot (12%) Erdbeeren gefriergetrocknet (20%) Datteln gemahlen Vollkorn-HAFER gemahlen (14%) Bananen getrocknet Chiasamen (Salvia hispanica) Baobab-Fruchtfleisch Açaíbeeren gefriergetrocknet (2%) schwarze Johannisbeeren gefriergetrocknet",
+   "notes": "Angaben laut https://www.dm.at/p/d/1570235/oatsome-smoothie-bowl-alice-im-beerenland (Stand 13.12.2026); Werte je 100 g. Rubrik Getränke › Smoothies. Packung 400 g. Merkmale: Vegan, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Allergene: enthält glutenhaltiges Getreide; kann Spuren enthalten von Erdnüsse, Nüsse, Senf, Sesamsamen. Herkunft: Deutschland. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch. Zutaten: HAFERFLOCKEN zartschmelzend (13%) HAFERvollkornschrot (12%) Erdbeeren gefriergetrocknet (20%) Datteln gemahlen Vollkorn-HAFER gemahlen (14%) Bananen getrocknet Chiasamen (Salvia hispanica) Baobab-Fruchtfleisch Açaíbeeren gefriergetrocknet (2%) schwarze Johannisbeeren gefriergetrocknet",
    "archived": false,
    "barcodes": [
     "4280001782020"
-   ]
+   ],
+   "category": "Cornflakes & Cerealien"
   },
   {
    "id": "019aa58c-70c4-751e-8f04-bfd4b290fa2c",
@@ -10056,7 +9942,8 @@
     "9004617066580",
     "9004617068126"
    ],
-   "starchG": 38.98
+   "starchG": 38.98,
+   "category": "Cerealien & Müsli"
   },
   {
    "id": "019ac153-e4b8-7ca2-81a2-a047d95a5c3b",
@@ -10233,7 +10120,7 @@
    ]
   },
   {
-   "id": "019a7559-b706-7b41-8802-705c5dc27476",
+   "id": "019a533d-2caa-7c7c-88da-397fcb864e54",
    "name": "Traubenzucker ImmunFit Multivitamin",
    "brand": "DEXTRO ENERGY",
    "basisUnit": "g",
@@ -10251,7 +10138,8 @@
    "archived": false,
    "barcodes": [
     "42369318"
-   ]
+   ],
+   "category": "Lutscher"
   },
   {
    "id": "019adef4-f90a-7b72-86a8-1ab7350a37ad",
@@ -10822,7 +10710,7 @@
   },
   {
    "id": "019a6520-93a1-7a5a-817f-d957c78a53dc",
-   "name": "Brot Meisterbäckers Classic mit Hirse & Quinoa glutenfrei (12 Stück)",
+   "name": "Brot Meisterbäckers Classic mit Hirse & Quinoa glutenfrei",
    "brand": "Schär",
    "basisUnit": "g",
    "energyKcal": 233.0,
@@ -10840,11 +10728,12 @@
    "barcodes": [
     "8008698027400"
    ],
-   "starchG": 0.0
+   "starchG": 0.0,
+   "category": "Spezialbrot"
   },
   {
-   "id": "019ab928-8d32-7c19-8d53-647aae72e393",
-   "name": "Brot Meisterbäckers Classic Mehrkorn glutenfrei (12 Stück)",
+   "id": "019a575a-c535-71a9-8ee8-a90bd84d4208",
+   "name": "Brot Meisterbäckers Classic Mehrkorn glutenfrei",
    "brand": "Schär",
    "basisUnit": "g",
    "energyKcal": 249.0,
@@ -10861,7 +10750,8 @@
    "archived": false,
    "barcodes": [
     "8008698027424"
-   ]
+   ],
+   "category": "Mischbrot"
   },
   {
    "id": "019a8df2-4860-74f7-8aaa-4832a22ba80c",
@@ -11059,10 +10949,11 @@
    "archived": false,
    "barcodes": [
     "4005394287866"
-   ]
+   ],
+   "category": "Geliermittel & sonstige Backhilfen"
   },
   {
-   "id": "019a4236-3cbf-79bf-8fe1-0415833bb6f7",
+   "id": "019a022f-bfdf-7d7a-839d-6da33b617416",
    "name": "Trinkfertiger Kaffee Organic Caffè Latte",
    "brand": "Oatly",
    "basisUnit": "g",
@@ -11080,7 +10971,8 @@
    "archived": false,
    "barcodes": [
     "7394376616884"
-   ]
+   ],
+   "category": "Eiskaffee"
   },
   {
    "id": "019afcae-d004-7d78-8bbb-b998395d425b",
@@ -11103,7 +10995,8 @@
     "7394376616907"
    ],
    "monoFatG": 1.19,
-   "polyFatG": 0.7
+   "polyFatG": 0.7,
+   "category": "Eiskaffee"
   },
   {
    "id": "019a499b-c435-745d-8470-171aa31882e6",
@@ -12070,29 +11963,6 @@
     "4066447435115",
     "4067796156591"
    ]
-  },
-  {
-   "id": "019ad80e-94d4-7b6e-8190-423f4e5bbb26",
-   "name": "Kokoswasser Natur, 1 l",
-   "brand": "dmBio",
-   "basisUnit": "ml",
-   "energyKcal": 13.0,
-   "proteinG": 0.0,
-   "carbsG": 3.3,
-   "fatG": 0.0,
-   "fiberG": 0.0,
-   "sugarG": 2.2,
-   "saturatedFatG": 0.0,
-   "saltG": 0.06,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1691431/dmbio-kokoswasser-natur (Stand 13.12.2026); Werte je 100 ml. Rubrik Getränke. Packung 1 l. Merkmale: Vegan, Bio, Glutenfrei, ohne Farbstoffe, laktosefrei, ohne Aromastoffe. Herkunft: Philippinen. Zutaten: Bio Kokoswasser Ergänzt aus Open Food Facts (Code 4066447951714: Trans-Fettsäuren 0 g).",
-   "archived": false,
-   "barcodes": [
-    "4066447355987",
-    "4066447951714"
-   ],
-   "transFatG": 0.0
   },
   {
    "id": "019aa04d-4282-72c2-8a3c-d6c3cfc340d7",
@@ -13424,7 +13294,8 @@
    "archived": false,
    "barcodes": [
     "9001880966937"
-   ]
+   ],
+   "category": "Salz"
   },
   {
    "id": "019aecff-3f85-7dd8-8e67-ca7e510a3753",
@@ -13448,8 +13319,8 @@
    ]
   },
   {
-   "id": "019a29af-b437-7c12-871a-35c9d7ac944f",
-   "name": "Nussriegel Dark Chocolate Nuts & Sea Salt (3x30 g)",
+   "id": "019a3aad-7e7a-7e46-8e85-15ab33bf2dc6",
+   "name": "Nussriegel Dark Chocolate Nuts & Sea Salt",
    "brand": "BE-KIND",
    "basisUnit": "g",
    "energyKcal": 523.0,
@@ -13467,7 +13338,8 @@
    "barcodes": [
     "5000159528481",
     "5000159532969"
-   ]
+   ],
+   "category": "Schokoriegel & Co"
   },
   {
    "id": "019ae3c5-5c55-72bf-8695-ac80232c1236",
@@ -13959,7 +13831,7 @@
    ]
   },
   {
-   "id": "019ab9eb-5a2b-70d0-869d-a4663b723083",
+   "id": "019a74dc-9594-77f1-83ac-c212337ed294",
    "name": "Kaugummi White Himbeere Granatapfel",
    "brand": "Orbit",
    "basisUnit": "g",
@@ -13977,7 +13849,8 @@
    "archived": false,
    "barcodes": [
     "50173747"
-   ]
+   ],
+   "category": "Kaugummi"
   },
   {
    "id": "019a28b6-f2ac-772e-859f-1d2604f45799",
@@ -14001,7 +13874,7 @@
    ]
   },
   {
-   "id": "019a1821-1927-769c-8ec7-a5a23bde5c6e",
+   "id": "019a7eca-f611-76e3-8ca3-92fef60227f1",
    "name": "Kaugummi Refreshers Erdbeer-Zitrone zuckerfrei",
    "brand": "Orbit",
    "basisUnit": "g",
@@ -14019,7 +13892,8 @@
    "archived": false,
    "barcodes": [
     "4009900544559"
-   ]
+   ],
+   "category": "Kaugummi"
   },
   {
    "id": "019a2931-1ac6-7054-816a-debd2e1ef2da",
@@ -14215,7 +14089,7 @@
    ]
   },
   {
-   "id": "019a3e7b-2d0a-7c73-8488-d5e79a45db22",
+   "id": "019a2c07-ab8c-73eb-8653-35563df56ea9",
    "name": "Kräutertee Bio Atemfrei",
    "brand": "willi dungl",
    "basisUnit": "ml",
@@ -14233,7 +14107,8 @@
    "archived": false,
    "barcodes": [
     "9001475072463"
-   ]
+   ],
+   "category": "Tee"
   },
   {
    "id": "019a8445-16ab-7786-834c-88f8c58b2118",
@@ -14323,7 +14198,7 @@
    "starchG": 11.77
   },
   {
-   "id": "019ac475-9d95-7eb7-817f-47513c737fd3",
+   "id": "019af0c0-8631-7d1f-844a-6771be96b1fd",
    "name": "Haferdrink 0% Zucker",
    "brand": "Joya",
    "basisUnit": "ml",
@@ -14337,11 +14212,12 @@
    "saltG": 0.08,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1726458/joya-haferdrink-0-prozent-zucker (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Allergene: enthält glutenhaltiges Getreide; kann Spuren enthalten von Nüsse, Sojabohne. Zutaten: Wasser, HAFER 5,5%, Sonnenblumenöl, Calciumcarbonat, Verdickungsmittel: Gellan; Salz, Vitamin D, Vitamin B12.",
+   "notes": "Angaben laut https://www.dm.at/p/d/1726458/joya-haferdrink-0-prozent-zucker (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Allergene: enthält glutenhaltiges Getreide; kann Spuren enthalten von Nüsse, Sojabohne. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei. Zutaten: Wasser, HAFER 5,5%, Sonnenblumenöl, Calciumcarbonat, Verdickungsmittel: Gellan; Salz, Vitamin D, Vitamin B12.",
    "archived": false,
    "barcodes": [
     "9020200023327"
-   ]
+   ],
+   "category": "Pflanzlicher Milchersatz"
   },
   {
    "id": "019a3848-8bb8-7099-8b4b-8088fb51c625",
@@ -14358,14 +14234,15 @@
    "saltG": 0.15,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1726459/joya-mandeldrink-protein (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan. Allergene: enthält Nüsse, Sojabohne. Zutaten: Wasser, SOJABOHNEN 7,7%, MANDELN 2,0%, isoliertes SOJAPROTEIN, Calciumcarbonat, Salz, Emulgator: Lecithine; natürliches Aroma, Aromen, Vitamin D, Vitamin B12. KANN SPUREN VON ANDEREN SCHALENFRÜCHTEN ENTHALTEN. Ergänzt aus Open Food Facts (Code 9020200223291: einfach ungesättigte Fettsäuren 1,17 g, mehrfach ungesättigte Fettsäuren 1,2 g, Stärke 1,01 g).",
+   "notes": "Angaben laut https://www.dm.at/p/d/1726459/joya-mandeldrink-protein (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan. Allergene: enthält Nüsse, Sojabohne. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei. Zutaten: Wasser, SOJABOHNEN 7,7%, MANDELN 2,0%, isoliertes SOJAPROTEIN, Calciumcarbonat, Salz, Emulgator: Lecithine; natürliches Aroma, Aromen, Vitamin D, Vitamin B12. KANN SPUREN VON ANDEREN SCHALENFRÜCHTEN ENTHALTEN. Ergänzt aus Open Food Facts (Code 9020200223291: einfach ungesättigte Fettsäuren 1,17 g, mehrfach ungesättigte Fettsäuren 1,2 g, Stärke 1,01 g).",
    "archived": false,
    "barcodes": [
     "9020200223291"
    ],
    "monoFatG": 1.17,
    "polyFatG": 1.2,
-   "starchG": 1.01
+   "starchG": 1.01,
+   "category": "Pflanzlicher Milchersatz"
   },
   {
    "id": "019afad0-20a9-7a4a-8d7d-0b621be93618",
@@ -14538,7 +14415,7 @@
    ]
   },
   {
-   "id": "019a1f80-0242-79c2-815c-8e0ba0501932",
+   "id": "019aa2b5-589d-75b1-87b9-15b040390282",
    "name": "Müsli Choco glutenfrei",
    "brand": "Schär",
    "basisUnit": "g",
@@ -14556,7 +14433,8 @@
    "archived": false,
    "barcodes": [
     "8008698020128"
-   ]
+   ],
+   "category": "Cerealien & Müsli"
   },
   {
    "id": "019ad48f-ab2b-7741-803b-6cd1fb2e1f98",
@@ -14580,7 +14458,7 @@
    ]
   },
   {
-   "id": "019a9bdd-cb49-7e71-845c-f81f7207e6b2",
+   "id": "019a54e6-18cb-7157-8b43-bd9ad783bbab",
    "name": "Bonbons Bio Ingwer-Zitrone",
    "brand": "willi dungl",
    "basisUnit": "ml",
@@ -14591,14 +14469,15 @@
    "fiberG": null,
    "sugarG": 78.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/1746923/willi-dungl-bonbons-bio-ingwer-zitrone (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 65 g. Merkmale: Bio. Zutaten: Glukosesirup* Zucker* Säuerungsmittel: Citronensäure Ingwerextrakt (0,9%) natürliches Zitronenaroma natürliches Ingweraroma natürliches Limettenaroma * aus kontrolliert biologischer Landwirtschaft",
    "archived": false,
    "barcodes": [
     "9001475034591"
-   ]
+   ],
+   "category": "Bonbons"
   },
   {
    "id": "019ac8d3-8940-7cc4-8056-50fa4b8a94ac",
@@ -14746,7 +14625,8 @@
    "archived": false,
    "barcodes": [
     "40468266"
-   ]
+   ],
+   "category": "Lutscher"
   },
   {
    "id": "019aded8-1813-7727-81fd-8a1717024b4c",
@@ -14770,7 +14650,7 @@
    ]
   },
   {
-   "id": "019a81f0-1049-78c7-8d29-11aade51703a",
+   "id": "019aa085-0a70-7dc1-8602-cd70e8bf86d3",
    "name": "Kaugummi Peppermint",
    "brand": "Orbit",
    "basisUnit": "g",
@@ -14788,7 +14668,8 @@
    "archived": false,
    "barcodes": [
     "50173204"
-   ]
+   ],
+   "category": "Kaugummi"
   },
   {
    "id": "019a6b7a-5f25-7892-8361-53fbf4ad712a",
@@ -14812,7 +14693,7 @@
    ]
   },
   {
-   "id": "019ad108-33c1-740f-87a1-c442be35a4f6",
+   "id": "019adabb-68f3-7611-8af9-2e87d5826d69",
    "name": "Kaugummi Menthol & Eucalyptus, 10 St",
    "brand": "Airwaves",
    "basisUnit": "g",
@@ -14830,7 +14711,8 @@
    "archived": false,
    "barcodes": [
     "50173167"
-   ]
+   ],
+   "category": "Kaugummi"
   },
   {
    "id": "019af417-6a4c-77c1-8210-e6172c886568",
@@ -14896,7 +14778,7 @@
    ]
   },
   {
-   "id": "019a0dd9-2017-7499-8ce2-e2e28d0a61fe",
+   "id": "019a662a-746e-7531-87bf-863585b82f92",
    "name": "Waffeln Wafers Al Cacao mit Kakaofüllung Glutenfrei",
    "brand": "Schär",
    "basisUnit": "g",
@@ -14914,7 +14796,8 @@
    "archived": false,
    "barcodes": [
     "8008698001882"
-   ]
+   ],
+   "category": "Waffeln & Schnitten"
   },
   {
    "id": "019a7955-a147-7787-8795-ea59185ae11c",
@@ -15108,7 +14991,7 @@
    ]
   },
   {
-   "id": "019ae034-cf07-7fc7-8325-fe3d7718d536",
+   "id": "019a460d-53c3-72e9-8e80-e630de17ba86",
    "name": "Doppelkekse mit Kakaocremefüllung Glutenfrei",
    "brand": "Schär",
    "basisUnit": "g",
@@ -15126,7 +15009,8 @@
    "archived": false,
    "barcodes": [
     "8008698004630"
-   ]
+   ],
+   "category": "Kekse & Biskotten"
   },
   {
    "id": "019a77ee-5c22-7287-8b55-2716ad09e543",
@@ -15273,7 +15157,8 @@
    "archived": false,
    "barcodes": [
     "9001475095394"
-   ]
+   ],
+   "category": "Tee"
   },
   {
    "id": "019ab0fc-3365-788a-84eb-0673fdb4227b",
@@ -15294,7 +15179,8 @@
    "archived": false,
    "barcodes": [
     "8008698009024"
-   ]
+   ],
+   "category": "Süßes & Salziges Glutenfrei"
   },
   {
    "id": "019a861c-d932-79b2-81ae-f59a57e55878",
@@ -15595,7 +15481,7 @@
    ]
   },
   {
-   "id": "019a62b5-607d-79b5-8eb8-1c30822bf824",
+   "id": "019aecd5-deed-7186-8997-fddb5630770b",
    "name": "Kaugummi Cool Cassis, 46 St",
    "brand": "Airwaves",
    "basisUnit": "g",
@@ -15613,7 +15499,8 @@
    "archived": false,
    "barcodes": [
     "4009900426121"
-   ]
+   ],
+   "category": "Kaugummi"
   },
   {
    "id": "019a881a-3a24-7c12-8c67-7736e9397ef3",
@@ -15785,13 +15672,14 @@
    "saltG": 0.07,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1858835/alpro-pflanzendrink-soya-ohne-zucker (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan. Allergene: enthält Sojabohne. Zutaten: Wasser | geschälte SOJABOHNEN (6,4 %) | Säureregulatoren (Monokaliumphasphat, Dikaliumphosphat) | Calciumcarbonat | Maltodextrin | Stabilisator (Gellan) | Vitamine (Riboflavin [B2], B12, D2) Von Natur aus GLUTEN- WEIZEN- und kuhMILCHeiweißfrei Ergänzt aus Open Food Facts (Code 5411188115496: einfach ungesättigte Fettsäuren 0,42 g, mehrfach ungesättigte Fettsäuren 1,15 g).",
+   "notes": "Angaben laut https://www.dm.at/p/d/1858835/alpro-pflanzendrink-soya-ohne-zucker (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan. Allergene: enthält Sojabohne. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei. Zutaten: Wasser | geschälte SOJABOHNEN (6,4 %) | Säureregulatoren (Monokaliumphasphat, Dikaliumphosphat) | Calciumcarbonat | Maltodextrin | Stabilisator (Gellan) | Vitamine (Riboflavin [B2], B12, D2) Von Natur aus GLUTEN- WEIZEN- und kuhMILCHeiweißfrei Ergänzt aus Open Food Facts (Code 5411188115496: einfach ungesättigte Fettsäuren 0,42 g, mehrfach ungesättigte Fettsäuren 1,15 g).",
    "archived": false,
    "barcodes": [
     "5411188115496"
    ],
    "monoFatG": 0.42,
-   "polyFatG": 1.08
+   "polyFatG": 1.08,
+   "category": "Pflanzlicher Milchersatz"
   },
   {
    "id": "019a632e-044d-7e41-8c23-0d095e26bedb",
@@ -15901,7 +15789,7 @@
    ]
   },
   {
-   "id": "019a5573-bedf-7d76-854d-a5efc0023feb",
+   "id": "019a958d-531e-7510-874e-f09fa45fff7e",
    "name": "Kaugummi Refreshers Bubblemint zuckerfrei, 8 St",
    "brand": "Orbit",
    "basisUnit": "g",
@@ -15919,10 +15807,11 @@
    "archived": false,
    "barcodes": [
     "4009900536547"
-   ]
+   ],
+   "category": "Kaugummi"
   },
   {
-   "id": "019ade7c-1f46-77fc-8c1c-644cb8271bb5",
+   "id": "019ae9ab-4728-7540-8c7d-d2bafad652ab",
    "name": "Pflanzendrink Soya",
    "brand": "alpro",
    "basisUnit": "ml",
@@ -15936,14 +15825,15 @@
    "saltG": 0.09,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1860834/alpro-pflanzendrink-soya (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan. Allergene: enthält Sojabohne. Zutaten: Der Hersteller dieses Produktes hat Rezeptur und Zutaten leicht abgeändert. Deshalb gibt es dieses Produkt aktuell in unterschiedlichen Ausführungen. Die Auswahl der Varianten erfolgt zufällig über das Lager. Eine Auswahl bei der Bestellung ist leider nicht möglich. Variante 1: SOJABASIS (Wasser, geschälte Sojabohnen (8 %)) |Zucker, Säureregulatoren (Kaliumphosphate) | Calciumcarbonat | Aroma | Meersalz | Stabilisator (Gellan) |Vitamine (B2, B12, D) Variante 2: Wasser | geschälte SOJABOHNEN (5,9 %) | Zucker | Tricalciumphosphat | Säureregulator (Monokaliumphosphat) | Meersalz | Aroma | Stabilisator (Gellan) | Vitamine (Riboflavin (B2), B12, D2)",
+   "notes": "Angaben laut https://www.dm.at/p/d/1860834/alpro-pflanzendrink-soya (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan. Allergene: enthält Sojabohne. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei. Zutaten: Der Hersteller dieses Produktes hat Rezeptur und Zutaten leicht abgeändert. Deshalb gibt es dieses Produkt aktuell in unterschiedlichen Ausführungen. Die Auswahl der Varianten erfolgt zufällig über das Lager. Eine Auswahl bei der Bestellung ist leider nicht möglich. Variante 1: SOJABASIS (Wasser, geschälte Sojabohnen (8 %)) |Zucker, Säureregulatoren (Kaliumphosphate) | Calciumcarbonat | Aroma | Meersalz | Stabilisator (Gellan) |Vitamine (B2, B12, D) Variante 2: Wasser | geschälte SOJABOHNEN (5,9 %) | Zucker | Tricalciumphosphat | Säureregulator (Monokaliumphosphat) | Meersalz | Aroma | Stabilisator (Gellan) | Vitamine (Riboflavin (B2), B12, D2)",
    "archived": false,
    "barcodes": [
     "5411188115472"
-   ]
+   ],
+   "category": "Pflanzlicher Milchersatz"
   },
   {
-   "id": "019a517d-ed47-74db-871b-d7cd0dd43454",
+   "id": "019a6052-9851-75bc-8136-24242213dca2",
    "name": "Kaugummi Menthol & Eucalyptus, 46 St",
    "brand": "Airwaves",
    "basisUnit": "g",
@@ -15961,7 +15851,8 @@
    "archived": false,
    "barcodes": [
     "4009900426039"
-   ]
+   ],
+   "category": "Kaugummi"
   },
   {
    "id": "019a6b29-c195-70f6-8a93-99fc68851f89",
@@ -15985,7 +15876,7 @@
    ]
   },
   {
-   "id": "019aa8c5-5a1e-71df-8e8d-c2e5d5b644c3",
+   "id": "019a7b20-cdb0-7bc0-84ea-31693cd5d2ba",
    "name": "Kräutertee Bio Entschlackung",
    "brand": "NEUNER'S",
    "basisUnit": "ml",
@@ -16003,10 +15894,11 @@
    "archived": false,
    "barcodes": [
     "9003035095608"
-   ]
+   ],
+   "category": "Tee"
   },
   {
-   "id": "019a1b8d-16d6-77f6-8548-b77a657d7349",
+   "id": "019af0c1-a993-705d-8219-46eca44014e2",
    "name": "Kräutertee Bio Imun Plus",
    "brand": "NEUNER'S",
    "basisUnit": "ml",
@@ -16015,7 +15907,7 @@
    "carbsG": 0.6,
    "fatG": 0.0,
    "fiberG": null,
-   "sugarG": null,
+   "sugarG": 0.5,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
@@ -16024,10 +15916,11 @@
    "archived": false,
    "barcodes": [
     "9003035095622"
-   ]
+   ],
+   "category": "Tee"
   },
   {
-   "id": "019ac9e2-ce11-705a-8b79-517de18d1112",
+   "id": "019afad7-cb39-70b4-8f73-af94c48aafff",
    "name": "Kräutertee Bio Harmonie und Ausgleich",
    "brand": "NEUNER'S",
    "basisUnit": "ml",
@@ -16045,10 +15938,11 @@
    "archived": false,
    "barcodes": [
     "9003035095639"
-   ]
+   ],
+   "category": "Tee"
   },
   {
-   "id": "019a6532-837c-74e1-82e2-9035f65c4764",
+   "id": "019a00f5-8fa9-79a4-804a-5df7bec1ba63",
    "name": "Kräutertee Bio Magenwohl",
    "brand": "NEUNER'S",
    "basisUnit": "ml",
@@ -16066,7 +15960,8 @@
    "archived": false,
    "barcodes": [
     "9003035095646"
-   ]
+   ],
+   "category": "Tee"
   },
   {
    "id": "019afc3c-131f-7e18-8d81-36643b601173",
@@ -16365,7 +16260,7 @@
    ]
   },
   {
-   "id": "019a2a13-972c-7a45-825a-4bf1dbae0931",
+   "id": "019a82f1-164c-7a3b-8023-f6450b027b1a",
    "name": "Proteinriegel High Haselnuss",
    "brand": "isostar",
    "basisUnit": "g",
@@ -16383,7 +16278,8 @@
    "archived": false,
    "barcodes": [
     "7612100004128"
-   ]
+   ],
+   "category": "Riegel"
   },
   {
    "id": "019ab672-dc8d-7096-8a16-2b3854e53cf6",
@@ -16642,7 +16538,7 @@
    ]
   },
   {
-   "id": "019ac464-65e6-7bc8-84fb-a0e6243cf8be",
+   "id": "019afff7-1e79-723b-85d6-e0e2a2d9c028",
    "name": "Jausen-Gurkerl Bio",
    "brand": "LUTZ",
    "basisUnit": "g",
@@ -16660,10 +16556,11 @@
    "archived": false,
    "barcodes": [
     "9120009120361"
-   ]
+   ],
+   "category": "Gurken"
   },
   {
-   "id": "019a3061-5d39-717b-8acb-88c8138803aa",
+   "id": "019ab9a9-2a3d-7b34-8d96-62ab3847fddc",
    "name": "Salat Bio Rote Rüben",
    "brand": "LUTZ",
    "basisUnit": "g",
@@ -16681,7 +16578,8 @@
    "archived": false,
    "barcodes": [
     "9120009120323"
-   ]
+   ],
+   "category": "Salate"
   },
   {
    "id": "019adf5e-e8e5-7c9a-840d-abed7c1919cf",
@@ -17137,7 +17035,7 @@
    "starchG": 3.6
   },
   {
-   "id": "019af1ff-8319-7c5f-8455-46692ffa782d",
+   "id": "019ad36f-c5a7-7fee-8b4d-c35971f922c9",
    "name": "Kräutertee Bio Bergkräuter",
    "brand": "NEUNER'S",
    "basisUnit": "ml",
@@ -17155,7 +17053,8 @@
    "archived": false,
    "barcodes": [
     "9003035095868"
-   ]
+   ],
+   "category": "Tee"
   },
   {
    "id": "019ab8cd-03ff-783f-8d87-9cf32a5f88f8",
@@ -17494,7 +17393,7 @@
    ]
   },
   {
-   "id": "019a4045-ddd5-7ebc-89bc-b4674c450904",
+   "id": "019a6c3d-8141-74c6-885f-f93537ef74ca",
    "name": "Früchtetee Bio Ingwer-Zitrone",
    "brand": "willi dungl",
    "basisUnit": "ml",
@@ -17512,7 +17411,8 @@
    "archived": false,
    "barcodes": [
     "9001475095387"
-   ]
+   ],
+   "category": "Tee"
   },
   {
    "id": "019ae7b3-972a-75e2-8191-e007dda5fb97",
@@ -17875,7 +17775,7 @@
    ]
   },
   {
-   "id": "019af4fa-f7f1-72bf-84c0-3f4f4bae61f2",
+   "id": "019a0d1d-733f-7f53-8b8d-c25910451cf3",
    "name": "Gnocchi mit Buchweizen",
    "brand": "BioGourmet",
    "basisUnit": "g",
@@ -17889,11 +17789,12 @@
    "saltG": 1.4,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1894260/biogourmet-gnocchi-mit-buchweizen (Stand 13.12.2026); Werte je 100 g. Rubrik Beilagen › Nudeln. Packung 250 g. Merkmale: Bio. Zutaten: Kartoffelpüree* (Wasser, Kartoffelflocken*), Buchweizenmehl* 13,7%, Kartoffelstärke*, Maisstärke*, Salz, Säureregulator: Milchsäure. Mit Reismehl* bestäubt. *aus kontrolliert biologischem Anbau",
+   "notes": "Angaben laut https://www.dm.at/p/d/1894260/biogourmet-gnocchi-mit-buchweizen (Stand 13.12.2026); Werte je 100 g. Rubrik Beilagen › Nudeln. Packung 250 g. Merkmale: Bio. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Senf. Zutaten: Kartoffelpüree* (Wasser, Kartoffelflocken*), Buchweizenmehl* 13,7%, Kartoffelstärke*, Maisstärke*, Salz, Säureregulator: Milchsäure. Mit Reismehl* bestäubt. *aus kontrolliert biologischem Anbau",
    "archived": false,
    "barcodes": [
     "4039057416676"
-   ]
+   ],
+   "category": "sonstige Pasta"
   },
   {
    "id": "019a8df3-9066-7f9e-8bfb-5f16dbea3ba6",
@@ -18194,7 +18095,7 @@
    ]
   },
   {
-   "id": "019abdf9-8271-77c0-8765-30c0648e28e9",
+   "id": "019a2b0c-12b7-7bee-8765-1ec8f9967062",
    "name": "Früchte- & Kräutertee Bio Fühl dich wohl",
    "brand": "willi dungl",
    "basisUnit": "ml",
@@ -18212,7 +18113,8 @@
    "archived": false,
    "barcodes": [
     "9001475095318"
-   ]
+   ],
+   "category": "Tee"
   },
   {
    "id": "019a2db5-9fac-721b-8c62-45b2d8c5dcae",
@@ -18347,7 +18249,7 @@
    ]
   },
   {
-   "id": "019ac8d6-f6af-7ade-8f61-d5a4b635a463",
+   "id": "019a621a-4e35-70b1-8035-5e8b092336b7",
    "name": "Light Protein Water Maracuja",
    "brand": "all in",
    "basisUnit": "ml",
@@ -18365,7 +18267,8 @@
    "archived": false,
    "barcodes": [
     "9120026164300"
-   ]
+   ],
+   "category": "Trinkmahlzeit ungekühlt"
   },
   {
    "id": "019abf27-3a29-75f8-8e72-abc1b0b9bbf6",
@@ -18494,7 +18397,7 @@
    ]
   },
   {
-   "id": "019a53a5-dad2-7b7a-85db-df94a912e55a",
+   "id": "019a240e-281d-7864-83c2-cb88dc6a8fbb",
    "name": "Waffeln mit Zitronencreme Glutenfrei",
    "brand": "Schär",
    "basisUnit": "g",
@@ -18512,30 +18415,8 @@
    "archived": false,
    "barcodes": [
     "8008698012956"
-   ]
-  },
-  {
-   "id": "019a17ae-7d04-70df-8100-cebbf2ff7ba8",
-   "name": "Haferdrink Barista Edition, 0,5 l",
-   "brand": "Oatly",
-   "basisUnit": "ml",
-   "energyKcal": 61.0,
-   "proteinG": 1.1,
-   "carbsG": 7.1,
-   "fatG": 3.0,
-   "fiberG": 0.8,
-   "sugarG": 3.4,
-   "saturatedFatG": 0.3,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/1905102/oatly-haferdrink-barista-edition (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 0,5 l. Merkmale: Vegan, Vegetarisch, ohne Farbstoffe, ohne Konservierungsstoffe, laktosefrei, ohne Aromastoffe. Zutaten: Wasser, Hafer (10%), Rapsöl, Säureregulator (Dikaliumphosphat), Calciumcarbonat, Jodsalz, Vitamine (D2, Riboflavin und B12) Ergänzt aus Open Food Facts (Code 7394376617904: einfach ungesättigte Fettsäuren 1,55 g, mehrfach ungesättigte Fettsäuren 0,86 g).",
-   "archived": false,
-   "barcodes": [
-    "7394376617904"
    ],
-   "monoFatG": 1.55,
-   "polyFatG": 0.86
+   "category": "Waffeln & Schnitten"
   },
   {
    "id": "019a64b8-394b-753f-8fb8-182b63383b69",
@@ -19053,7 +18934,7 @@
    ]
   },
   {
-   "id": "019aa0d1-cca9-75b8-88ae-2ba7c0c30e94",
+   "id": "019a93d1-3782-75dc-83a4-98989fd66668",
    "name": "Bonbons Bio Halsfreund Kräuter",
    "brand": "willi dungl",
    "basisUnit": "ml",
@@ -19064,14 +18945,15 @@
    "fiberG": null,
    "sugarG": 79.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/1913594/willi-dungl-bonbons-bio-halsfreund-kraeuter (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 65 g. Merkmale: Bio. Zutaten: Zucker* Glukosesirup* Honig* (12%) Säuerungsmittel: Citronensäure Hibiskusextrakt* Holunderblütenextrakt* Salbeiextrakt* (0,2%) Thymianöl* Salbeiöl* * aus kontrolliert biologischer Landwirtschaft",
    "archived": false,
    "barcodes": [
     "9001475034560"
-   ]
+   ],
+   "category": "Bonbons"
   },
   {
    "id": "019afaf5-cf57-7e0b-8214-f57d4bb03139",
@@ -19200,7 +19082,7 @@
    ]
   },
   {
-   "id": "019ae7be-dc90-7595-847d-75a85761916f",
+   "id": "019a9a37-940f-7a13-8034-ed81bc8d615b",
    "name": "Kräutertee Bio Gute Verdauung",
    "brand": "willi dungl",
    "basisUnit": "ml",
@@ -19218,10 +19100,11 @@
    "archived": false,
    "barcodes": [
     "9001475095400"
-   ]
+   ],
+   "category": "Tee"
   },
   {
-   "id": "019a8bbe-cc2a-7793-8c97-b83cac96bb7c",
+   "id": "019ad087-0262-7dfe-80bb-20f1f5524c73",
    "name": "Kräutertee Bio Halsfreund",
    "brand": "willi dungl",
    "basisUnit": "ml",
@@ -19239,7 +19122,8 @@
    "archived": false,
    "barcodes": [
     "9001475095349"
-   ]
+   ],
+   "category": "Tee"
   },
   {
    "id": "019a5ddd-a833-7d42-8100-222e8a78f15a",
@@ -19260,7 +19144,8 @@
    "archived": false,
    "barcodes": [
     "9001475095325"
-   ]
+   ],
+   "category": "Tee"
   },
   {
    "id": "019ae934-78b4-7e4e-81b3-fbd07bc55d21",
@@ -19281,7 +19166,8 @@
    "archived": false,
    "barcodes": [
     "9001475095356"
-   ]
+   ],
+   "category": "Tee"
   },
   {
    "id": "019a9c63-a7ac-7d6f-8bf1-bc6dc1706c47",
@@ -20243,29 +20129,6 @@
    ]
   },
   {
-   "id": "019a8dc1-2ca8-796d-8fb9-c687346ac5df",
-   "name": "Haferdrink Barista Edition, 1,5 l",
-   "brand": "Oatly",
-   "basisUnit": "ml",
-   "energyKcal": 61.0,
-   "proteinG": 1.1,
-   "carbsG": 7.1,
-   "fatG": 3.0,
-   "fiberG": 0.8,
-   "sugarG": 3.4,
-   "saturatedFatG": 0.3,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/2486738/oatly-haferdrink-barista-edition (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1,5 l. Merkmale: Vegan, Vegetarisch, ohne Farbstoffe, laktosefrei, ohne Aromastoffe. Allergene: enthält glutenhaltiges Getreide. Herkunft: Schweden. Zutaten: Wasser, Hafer (10%), Rapsöl, Säureregulator (Dikaliumphosphat), Mineralien (Calciumcarbonat, Kaliumiodid), Salz, Vitamine (D2, Riboflavin, B12) Ergänzt aus Open Food Facts (Code 7394376621932: einfach ungesättigte Fettsäuren 1,55 g, mehrfach ungesättigte Fettsäuren 0,86 g).",
-   "archived": false,
-   "barcodes": [
-    "7394376621932"
-   ],
-   "monoFatG": 1.55,
-   "polyFatG": 0.86
-  },
-  {
    "id": "019adff0-5aeb-7bf0-86ae-246e4d46ed7e",
    "name": "Kräutertee-Mischung Halsschmeichler (15x1",
    "brand": "Teekanne",
@@ -20478,7 +20341,7 @@
    ]
   },
   {
-   "id": "019aa051-53c4-7116-821d-470b42228723",
+   "id": "019af338-ae21-7481-85a4-75d29234501c",
    "name": "Sirup Zerup Capri Orange",
    "brand": "More Nutrition",
    "basisUnit": "ml",
@@ -20496,10 +20359,11 @@
    "archived": false,
    "barcodes": [
     "4260644047724"
-   ]
+   ],
+   "category": "Sirup"
   },
   {
-   "id": "019a181f-3d81-7531-824e-24c752effaf6",
+   "id": "019a34a3-e6a7-7688-8d4b-5c07e967d939",
    "name": "Süßungsmittel Chunky Flavour Vanilla Perfection",
    "brand": "More Nutrition",
    "basisUnit": "g",
@@ -20511,13 +20375,16 @@
    "sugarG": 7.6,
    "saturatedFatG": 0.3,
    "saltG": 1.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/2971957/more-nutrition-suessungsmittel-chunky-flavour-vanilla-perfection (Stand 13.12.2026); Werte je 100 g. Rubrik Backen › Zuckeralternativen & Sirup. Packung 90 g. Merkmale: Vegan. Herkunft: Herkunft Zutaten: EU/Nicht-EU. Zutaten: Inulin, Aroma, Süßungsmittel (Sucralose, Steviolglycoside aus Stevia), Laktase, Farbstoff (Carotin), Speisesalz, Trennmittel (Siliciumdioxid), Vanillesamenrückstand 0,4 %, gemahlener Bourbon-Vanilleschoten- Extrakt 0,4 %.",
+   "portionName": "Portion",
+   "portionAmount": 3.0,
+   "notes": "Angaben laut https://www.dm.at/p/d/2971957/more-nutrition-suessungsmittel-chunky-flavour-vanilla-perfection (Stand 13.12.2026); Werte je 100 g. Rubrik Backen › Zuckeralternativen & Sirup. Packung 90 g. Merkmale: Vegan. Herkunft: Herkunft Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch. Zutaten: EU/Nicht-EU. Zutaten: Inulin, Aroma, Süßungsmittel (Sucralose, Steviolglycoside aus Stevia), Laktase, Farbstoff (Carotin), Speisesalz, Trennmittel (Siliciumdioxid), Vanillesamenrückstand 0,4 %, gemahlener Bourbon-Vanilleschoten- Extrakt 0,4 %.",
    "archived": false,
    "barcodes": [
+    "4260644046482",
+    "4260644046499",
     "4260644048165"
-   ]
+   ],
+   "category": "Backzutaten"
   },
   {
    "id": "019addbf-842a-79bc-88fa-0062066e3aed",
@@ -20541,7 +20408,7 @@
    ]
   },
   {
-   "id": "019ad37e-5ff6-77f1-8810-70f03bff4460",
+   "id": "019a0a6c-3baa-73e6-810e-500988e7b068",
    "name": "Proteinriegel Peanut Caramel",
    "brand": "More Nutrition",
    "basisUnit": "g",
@@ -20553,13 +20420,14 @@
    "sugarG": 3.4,
    "saturatedFatG": 7.9,
    "saltG": 1.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/2971984/more-nutrition-proteinriegel-peanut-caramel (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 50 g. Zutaten: Milchschokolade mit Süßungsmittel 28 % (Süßungsmittel (Maltit), Kakaobutter, VollMILCHpulver, Kakaomasse, Emulgator (Lecithine (SOJA)), Aroma), MILCHprotein, Kollagenhydrolysat (Rind), Polydextrose, Feuchthaltemittel (Glycerin), ERDNÜSSE 8,6 %, SOJAprotein, vollständig raffiniertes Sojaöl, Süßungsmittel (Xylit, Sucralose), Salz, Aroma (enthält ERDNÜSSE), Emulgator (Lecithine (SOJA)). Kann Spuren von GLUTENhaltigem Getreide, SCHALENFRÜCHTEN, EI und SULFITE enthalten. *Abhängig von Verfügbarkeit.",
+   "portionName": "Riegel",
+   "portionAmount": 50.0,
+   "notes": "Angaben laut https://www.dm.at/p/d/2971984/more-nutrition-proteinriegel-peanut-caramel (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 50 g. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Sesam. Zutaten: Milchschokolade mit Süßungsmittel 28 % (Süßungsmittel (Maltit), Kakaobutter, VollMILCHpulver, Kakaomasse, Emulgator (Lecithine (SOJA)), Aroma), MILCHprotein, Kollagenhydrolysat (Rind), Polydextrose, Feuchthaltemittel (Glycerin), ERDNÜSSE 8,6 %, SOJAprotein, vollständig raffiniertes Sojaöl, Süßungsmittel (Xylit, Sucralose), Salz, Aroma (enthält ERDNÜSSE), Emulgator (Lecithine (SOJA)). Kann Spuren von GLUTENhaltigem Getreide, SCHALENFRÜCHTEN, EI und SULFITE enthalten. *Abhängig von Verfügbarkeit.",
    "archived": false,
    "barcodes": [
     "4260644048806"
-   ]
+   ],
+   "category": "Riegel"
   },
   {
    "id": "019af708-24ee-7d0e-8bd8-cc64347f31a7",
@@ -20862,7 +20730,7 @@
   },
   {
    "id": "019ae68a-9459-7c91-8f85-13294e0b701b",
-   "name": "Walnussöl Bio, 250 ml",
+   "name": "Walnussöl Bio",
    "brand": "Wanu",
    "basisUnit": "g",
    "energyKcal": 828.0,
@@ -20878,6 +20746,7 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3042120/wanu-walnussoel-bio (Stand 13.12.2026); Werte je 100 g. Rubrik Soße & Gewürze › Essig & Öl. Packung 250 ml. Merkmale: Bio. Zutaten: 100 % geröstete Walnüsse",
    "archived": false,
    "barcodes": [
+    "9010874000014",
     "9010874000038"
    ]
   },
@@ -20921,27 +20790,6 @@
    "archived": false,
    "barcodes": [
     "9010874000021"
-   ]
-  },
-  {
-   "id": "019ab7f9-838e-7529-8cb4-407d2e8f3e4a",
-   "name": "Walnussöl Bio, 100 ml",
-   "brand": "Wanu",
-   "basisUnit": "g",
-   "energyKcal": 828.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 92.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 9.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3042182/wanu-walnussoel-bio (Stand 13.12.2026); Werte je 100 g. Rubrik Soße & Gewürze › Essig & Öl. Packung 100 ml. Merkmale: Bio. Zutaten: 100 % geröstete Walnüsse",
-   "archived": false,
-   "barcodes": [
-    "9010874000014"
    ]
   },
   {
@@ -21071,7 +20919,7 @@
    ]
   },
   {
-   "id": "019a95d2-c57d-74b4-870e-79dd55930739",
+   "id": "019a3c37-cc52-7780-869c-39c14fa6ace8",
    "name": "Erfrischungsgetränk Energy Drink Zero",
    "brand": "Red Bull",
    "basisUnit": "ml",
@@ -21089,7 +20937,8 @@
    "archived": false,
    "barcodes": [
     "90457500"
-   ]
+   ],
+   "category": "Energy- & Sportgetränke"
   },
   {
    "id": "019a48ca-452b-79df-871b-d9d434238873",
@@ -21346,7 +21195,8 @@
    "archived": false,
    "barcodes": [
     "90457906"
-   ]
+   ],
+   "category": "Energy- & Sportgetränke"
   },
   {
    "id": "019a5af2-3548-7fca-81b9-ad028042d3ef",
@@ -21359,7 +21209,7 @@
    "fatG": 0.0,
    "fiberG": 0.0,
    "sugarG": 6.0,
-   "saturatedFatG": null,
+   "saturatedFatG": 0.0,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
@@ -21371,10 +21221,12 @@
     "9008700204279",
     "9008700236508",
     "9008700236584",
+    "9008700238281",
     "90087486",
     "90169755",
     "90169823"
-   ]
+   ],
+   "category": "Eistee"
   },
   {
    "id": "019a3142-06d8-7fd7-8a05-e9af8036dda5",
@@ -21387,7 +21239,7 @@
    "fatG": 0.0,
    "fiberG": 0.0,
    "sugarG": 6.0,
-   "saturatedFatG": null,
+   "saturatedFatG": 0.0,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
@@ -21398,9 +21250,11 @@
     "9008700209915",
     "9008700236522",
     "9008700236645",
+    "9008700239530",
     "90169069",
     "90169816"
-   ]
+   ],
+   "category": "Eistee"
   },
   {
    "id": "019a916d-4729-76a7-832f-da0b9b107286",
@@ -21484,8 +21338,11 @@
    "archived": false,
    "barcodes": [
     "9002490200220",
+    "9002490275679",
+    "9002490275686",
     "90457517"
-   ]
+   ],
+   "category": "Energy- & Sportgetränke"
   },
   {
    "id": "019a4ed5-8590-7898-867b-752c3167fe19",
@@ -21573,7 +21430,7 @@
    ]
   },
   {
-   "id": "019a44a6-1570-71b0-86e3-2bc2e7f5e608",
+   "id": "019a1f64-c21b-7ff6-8805-e0597a876bda",
    "name": "Erfrischungsgetränk Energy Drink White Edition",
    "brand": "Red Bull",
    "basisUnit": "ml",
@@ -21591,7 +21448,8 @@
    "archived": false,
    "barcodes": [
     "90457548"
-   ]
+   ],
+   "category": "Energy- & Sportgetränke"
   },
   {
    "id": "019ad411-69ca-7de5-8994-a2d3ca30cc37",
@@ -21637,7 +21495,7 @@
    ]
   },
   {
-   "id": "019acdba-fe4a-70ca-8331-489000d6a479",
+   "id": "019a610a-3694-7f8c-808f-bd41865ecca2",
    "name": "Erfrischungsgetränk Cola Vanilla",
    "brand": "Coca-Cola",
    "basisUnit": "ml",
@@ -21645,7 +21503,7 @@
    "proteinG": 0.0,
    "carbsG": 11.2,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 11.2,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
@@ -21654,8 +21512,13 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3060029/coca-cola-erfrischungsgetraenk-cola-vanilla (Stand 13.12.2026); Werte je 100 ml. Rubrik Getränke › Erfrischung. Packung 330 ml EINWEG mit Pfand. Zutaten: Wasser, Zucker, Kohlensäure, Farbstoff (E 150d), Säuerungsmittel (E 338), Aromen, Aroma Koffein. Wasser, Zucker, Kohlensäure, Farbstoff: E 150d, Säuerungsmittel: E338, Aromen, Aroma Koffein.",
    "archived": false,
    "barcodes": [
-    "5000112674293"
-   ]
+    "4250481912545",
+    "4260231223128",
+    "4260301521369",
+    "5000112674293",
+    "5449000101549"
+   ],
+   "category": "Limonaden"
   },
   {
    "id": "019a1b43-ef37-764a-8549-4a031efdcbb6",
@@ -21818,7 +21681,7 @@
    "starchG": 1.82
   },
   {
-   "id": "019a3fd0-886c-7b0c-8ed2-6fb60a7e8eaa",
+   "id": "019a865b-d415-77e6-80bc-73cb302663db",
    "name": "Erfrischungsgetränk Apfel Sprizz",
    "brand": "RAUCH happy day",
    "basisUnit": "ml",
@@ -21835,8 +21698,10 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3060105/rauch-happy-day-erfrischungsgetraenk-apfel-sprizz (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Getränke › Erfrischung. Packung 0,5 l EINWEG mit Pfand. Merkmale: Vegan. Zutaten: 55% Apfelsaft aus Apfelsaftkonzentrat, natürliches Mineralwasser, Zitronensaftkonzentrat, Kohlensäure. Ergänzt aus Open Food Facts (Code 9008700237635: Salz 0,01 g).",
    "archived": false,
    "barcodes": [
-    "9008700237635"
-   ]
+    "9008700237635",
+    "9008700237659"
+   ],
+   "category": "Fruchtsäfte & Smoothies"
   },
   {
    "id": "019a8c44-f12f-7dc4-816a-63f85527515b",
@@ -21991,7 +21856,7 @@
    ]
   },
   {
-   "id": "019a71e7-a143-7e9d-8c93-f3829f7a1900",
+   "id": "019a76a7-9f6e-7db7-8988-7befb474905d",
    "name": "Erfrischungsgetränk Cola Zero Lemon",
    "brand": "Coca-Cola",
    "basisUnit": "ml",
@@ -22009,7 +21874,8 @@
    "archived": false,
    "barcodes": [
     "5000112673470"
-   ]
+   ],
+   "category": "Cola & Limonaden"
   },
   {
    "id": "019abe64-aeb0-7e9d-86f1-5099e7b51f4b",
@@ -22033,7 +21899,7 @@
    ]
   },
   {
-   "id": "019aa445-965c-752c-833d-18a415d00225",
+   "id": "019ae90a-ffff-7279-82ce-dad8d3fa6533",
    "name": "Erfrischungsgetränk Cola Zero Zucker Zero Koffein",
    "brand": "Coca-Cola",
    "basisUnit": "ml",
@@ -22050,8 +21916,10 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3061357/coca-cola-erfrischungsgetraenk-cola-zero-zucker-zero-koffein (Stand 13.12.2026); Werte je 100 ml. Rubrik Getränke › Erfrischung. Packung 330 ml EINWEG mit Pfand. Merkmale: ohne Zuckerzusatz. Zutaten: Wasser, Kohlensäure, Farbstoff: E 150d, Süßungsmittel Cyclamat, Acesulfam K und Aspartam, Säuerungsmittel E 338, natürliche Aromen, Säureregulator: Natriumcitrate.",
    "archived": false,
    "barcodes": [
+    "5000112673449",
     "5000112673456"
-   ]
+   ],
+   "category": "Cola & Limonaden"
   },
   {
    "id": "019a5bec-8e86-7d8e-8daa-bda3b3ffb1a9",
@@ -22138,7 +22006,7 @@
    ]
   },
   {
-   "id": "019ae740-427d-7e59-82b2-33d819f083a0",
+   "id": "019a85d7-d665-7951-8437-8fd3ebb9e9f7",
    "name": "Erfrischungsgetränk Energy Drink Apricot Edition",
    "brand": "Red Bull",
    "basisUnit": "ml",
@@ -22156,10 +22024,11 @@
    "archived": false,
    "barcodes": [
     "90457531"
-   ]
+   ],
+   "category": "Energy- & Sportgetränke"
   },
   {
-   "id": "019a4aa2-5fa1-7cad-80da-057a3b03ef9d",
+   "id": "019abb04-d448-7ee8-84ad-a3d3ae42babb",
    "name": "Eistee Nativa Green Tea Lemon",
    "brand": "Rauch",
    "basisUnit": "ml",
@@ -22176,8 +22045,10 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3062420/rauch-eistee-nativa-green-tea-lemon (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Kaffee, Tee & Kakao › Tee. Packung 0,5 l EINWEG mit Pfand. Merkmale: Vegan. Zutaten: Aufguss aus Grüntee (Wasser, Grüntee), Rübenzucker, 1% Zitronensaft aus Zitronensaftkonzentrat, Säuerungsmittel: Citronensäure; Aroma. Tee-Extrakt: mind. 1,5 g/l. Ergänzt aus Open Food Facts (Code 9008700237383: Ballaststoffe 0 g, Salz 0 g).",
    "archived": false,
    "barcodes": [
+    "90020827",
     "9008700237383"
-   ]
+   ],
+   "category": "Eistee"
   },
   {
    "id": "019abea3-ac6a-7530-866c-f1540c324930",
@@ -22349,7 +22220,7 @@
    ]
   },
   {
-   "id": "019a384f-31f1-707b-8dd5-0a1cc919047b",
+   "id": "019a45fc-a231-7676-86b3-0fb6900017e6",
    "name": "Erfrischungsgetränk Energy Drink Green Edition",
    "brand": "Red Bull",
    "basisUnit": "ml",
@@ -22367,7 +22238,8 @@
    "archived": false,
    "barcodes": [
     "90457579"
-   ]
+   ],
+   "category": "Energy- & Sportgetränke"
   },
   {
    "id": "019acac8-0590-74b2-8bbf-466d28298d63",
@@ -22391,7 +22263,7 @@
    ]
   },
   {
-   "id": "019aed94-7100-7aaa-810f-7f2a59dbe4df",
+   "id": "019ae681-67dc-7f4a-84e3-6318b613b82b",
    "name": "Erfrischungsgetränk Energy Drink Sea Blue Edition",
    "brand": "Red Bull",
    "basisUnit": "ml",
@@ -22409,7 +22281,8 @@
    "archived": false,
    "barcodes": [
     "90457524"
-   ]
+   ],
+   "category": "Energy- & Sportgetränke"
   },
   {
    "id": "019af978-0976-757d-8029-9c4907e1231e",
@@ -22541,7 +22414,7 @@
    ]
   },
   {
-   "id": "019ac3a1-ce6b-7785-84e6-c43e33152ef4",
+   "id": "019ae826-1f15-7dc1-81a3-bf461cb5d053",
    "name": "Fruchtsaft Orange Mango",
    "brand": "bravo",
    "basisUnit": "ml",
@@ -22551,7 +22424,7 @@
    "fatG": 0.0,
    "fiberG": null,
    "sugarG": 5.1,
-   "saturatedFatG": null,
+   "saturatedFatG": 0.0,
    "saltG": 0.17,
    "portionName": null,
    "portionAmount": null,
@@ -22559,7 +22432,8 @@
    "archived": false,
    "barcodes": [
     "9008700242394"
-   ]
+   ],
+   "category": "Cola & Limonaden"
   },
   {
    "id": "019a4b66-d452-7262-8806-22fa792b88cf",
@@ -22897,7 +22771,7 @@
    ]
   },
   {
-   "id": "019a0351-6caa-7ae8-874a-e796396cf076",
+   "id": "019a5098-165e-7226-8ecd-892dc65987ae",
    "name": "Erfrischungsgetränk Almdudler Original",
    "brand": "Almdudler",
    "basisUnit": "ml",
@@ -22905,7 +22779,7 @@
    "proteinG": 0.0,
    "carbsG": 7.9,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 7.9,
    "saturatedFatG": 0.0,
    "saltG": 0.01,
@@ -22914,8 +22788,17 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3065067/almdudler-erfrischungsgetraenk-almdudler-original (Stand 13.12.2026); Werte je 100 ml. Rubrik Getränke › Erfrischung. Packung 0,5 l EINWEG mit Pfand. Merkmale: Vegan, ohne Konservierungsstoffe. Zutaten: Wasser, Zucker, Kohlendioxid, Säuerungsmittel Citronensäure, Farbstoff Ammoniumsulfit-Zuckerkulör, Alpenkräuterextrakte. Ergänzt aus Open Food Facts (Code 9015160000020: Salz 0,01 g).",
    "archived": false,
    "barcodes": [
-    "9015160000020"
-   ]
+    "9006900218430",
+    "9015160000013",
+    "9015160000020",
+    "9015160000044",
+    "9015160000082",
+    "9015160000105",
+    "9015160108153",
+    "9015160108474",
+    "90151620"
+   ],
+   "category": "Cola & Limonaden"
   },
   {
    "id": "019a6674-4f14-7901-85a6-f4a30dd41cf4",
@@ -22935,8 +22818,11 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3065092/spezi-erfrischungsgetraenk-orangen-cola-limonade (Stand 13.12.2026); Werte je 100 ml. Rubrik Getränke › Erfrischung. Packung 0,5 l EINWEG mit Pfand. Merkmale: Vegan. Zutaten: Wasser, Zucker, 5% Orangensaft aus Orangensaftkonzentrat, Kohlendioxid, 1% Zitronensaft aus Zitronensaftkonzentrat, Säuerungsmittel: Citronensäure, Phosphorsäure; Farbstoff Ammoniumsulfit-Zuckerkulör, Antioxidationsmittel Ascorbinsäure, natürliches Orangen-Aroma mit anderen natürlichen Aromen, Aroma: natürliches Koffein. Ergänzt aus Open Food Facts (Code 9015160000365: Ballaststoffe 0 g).",
    "archived": false,
    "barcodes": [
+    "9015160000327",
+    "9015160000341",
     "9015160000365"
-   ]
+   ],
+   "category": "Cola & Limonaden"
   },
   {
    "id": "019ab060-02c7-7982-8ae3-447eda90af28",
@@ -23183,7 +23069,7 @@
    ]
   },
   {
-   "id": "019a40cb-8e41-7b16-8b11-b49feb24f706",
+   "id": "019ad339-ff6f-7ab4-80c8-b4c075417ae5",
    "name": "Fruchtsaft Multi Yippy",
    "brand": "RAUCH YIPPY",
    "basisUnit": "ml",
@@ -23193,15 +23079,16 @@
    "fatG": 0.0,
    "fiberG": null,
    "sugarG": 7.3,
-   "saturatedFatG": null,
-   "saltG": null,
+   "saturatedFatG": 0.0,
+   "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/3065899/rauch-yippy-fruchtsaft-multi-yippy (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Baby & Kind › Babynahrung & Getränke › Getränke für Kinder. Packung 330 ml EINWEG mit Pfand. Zutaten: Wasser, 9% Orangensaft aus Orangensaftkonzentrat, Zucker, 1,5% Zitronensaft aus Zitronensaftkonzentrat, 1,5% Karottensaft aus Karottensaftkonzentrat, Säuerungsmittel: Citronensäure; Calciumcarbonat, Antioxidationsmittel: Ascorbinsäure; Farbstoff: Carotin; Vitamine (Vitamin B6, Vitamin B12, Biotin, Niacin, Pantothensäure), Aroma.",
    "archived": false,
    "barcodes": [
     "9008700238045"
-   ]
+   ],
+   "category": "Kindergetränke"
   },
   {
    "id": "019a913b-2d8f-7a23-89b9-a2d46452a409",
@@ -23311,7 +23198,7 @@
    ]
   },
   {
-   "id": "019a16c5-d7c4-7623-8926-bb11413fc601",
+   "id": "019aa28f-5744-7d29-8481-bd22e352e9c7",
    "name": "Erfrischungsgetränk Balance Juicy Zitrone",
    "brand": "VÖSLAUER",
    "basisUnit": "ml",
@@ -23322,7 +23209,7 @@
    "fiberG": null,
    "sugarG": 2.6,
    "saturatedFatG": 0.0,
-   "saltG": null,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/3066169/voeslauer-erfrischungsgetraenk-balance-juicy-zitrone (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,1 g; Eiweiß < 0,1 g. Rubrik Getränke › Erfrischung. Packung 0,75 l EINWEG mit Pfand. Herkunft: Bad Vöslau. Zutaten: Natürliches Mineralwasser, Zitronensaft aus Zitronensaftkonzentrat (7%), Zucker, Kohlensäure, natürliches Zitronenaroma mit anderen natürlichen Aromen, konzentrierter Citrusextrakt, Antioxidationsmittel: Ascorbinsäure, Stabilisatoren: Pektin, Johannisbrotkernmehl Ergänzt aus Open Food Facts (Code 9009700313947: gesättigte Fettsäuren 0 g).",
@@ -23330,10 +23217,11 @@
    "barcodes": [
     "9009700306604",
     "9009700313947"
-   ]
+   ],
+   "category": "Mineralwasser"
   },
   {
-   "id": "019afaf9-7d57-7bdf-83ea-9862c60e5cfe",
+   "id": "019a14f9-58a6-762d-80a2-b849efa3d350",
    "name": "Erfrischungsgetränk Balance Juicy Mango-Pfirsich",
    "brand": "VÖSLAUER",
    "basisUnit": "ml",
@@ -23343,7 +23231,7 @@
    "fatG": 0.0,
    "fiberG": null,
    "sugarG": 3.1,
-   "saturatedFatG": null,
+   "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
@@ -23352,7 +23240,8 @@
    "barcodes": [
     "9009700308271",
     "9009700313961"
-   ]
+   ],
+   "category": "Mineralwasser"
   },
   {
    "id": "019a03d7-fc48-7453-8c72-b7bb9081803e",
@@ -23416,10 +23305,11 @@
    "barcodes": [
     "4061289010155"
    ],
-   "starchG": 0.0
+   "starchG": 0.0,
+   "category": "Riegel"
   },
   {
-   "id": "019a05c1-2106-7152-84d5-98f8993d22d4",
+   "id": "019a178e-1cee-7345-87f3-471ee661d82b",
    "name": "Erfrischungsgetränk Kombucha Classic, 0,5 l EINWEG mit Pfand",
    "brand": "Carpe Diem",
    "basisUnit": "ml",
@@ -23437,10 +23327,11 @@
    "archived": false,
    "barcodes": [
     "9008700237048"
-   ]
+   ],
+   "category": "Eistee"
   },
   {
-   "id": "019ad1ff-eafb-736a-8fea-f4b1ae07ab62",
+   "id": "019aeaad-e5fb-768d-8b15-5a72cdce747c",
    "name": "Erfrischungsgetränk Cola-Orange",
    "brand": "RAUCH YIPPY",
    "basisUnit": "ml",
@@ -23450,36 +23341,16 @@
    "fatG": 0.0,
    "fiberG": null,
    "sugarG": 7.3,
-   "saturatedFatG": null,
-   "saltG": null,
+   "saturatedFatG": 0.0,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/3067247/rauch-yippy-erfrischungsgetraenk-cola-orange (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Getränke › Erfrischung. Packung 330 ml EINWEG mit Pfand. Zutaten: Wasser, Zucker, 5% Orangensaft aus Orangensaftkonzentrat, Säuerungsmittel: Citronensäure; Farbstoff: Zuckerkulör; Aroma, Vitamine (Vitamin B6, Vitamin B12, Biotin, Niacin, Pantothensäure).",
    "archived": false,
    "barcodes": [
     "9008700238243"
-   ]
-  },
-  {
-   "id": "019a1a77-7b3d-7185-8fed-20b4625b051f",
-   "name": "Eistee Pfirsich Yippy",
-   "brand": "RAUCH YIPPY",
-   "basisUnit": "ml",
-   "energyKcal": 26.0,
-   "proteinG": 0.0,
-   "carbsG": 6.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 5.9,
-   "saturatedFatG": null,
-   "saltG": null,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3067281/rauch-yippy-eistee-pfirsich-yippy (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Kaffee, Tee & Kakao › Tee. Packung 330 ml EINWEG mit Pfand. Zutaten: Entkoffeinierter Schwarztee mit Hagebutten (Wasser, entkoffeinierter Schwarztee Extrakt, Hagebutten Extrakt), Zucker, 3% Pfirsichsaft aus Pfirsichsaftkonzentrat, Säuerungsmittel: Citronensäure; Aroma.",
-   "archived": false,
-   "barcodes": [
-    "9008700238281"
-   ]
+   ],
+   "category": "Cola & Limonaden"
   },
   {
    "id": "019a4afc-9d0e-79a3-8e34-475dd36f1574",
@@ -23600,7 +23471,7 @@
    "starchG": 6.94
   },
   {
-   "id": "019a5bb2-953d-7ca5-8f6b-fb7a984aead4",
+   "id": "019a415b-77f6-714c-8e82-85951670bbf1",
    "name": "Fruchtsaft Erdbeere Yippy",
    "brand": "RAUCH YIPPY",
    "basisUnit": "ml",
@@ -23610,15 +23481,16 @@
    "fatG": 0.0,
    "fiberG": null,
    "sugarG": 7.3,
-   "saturatedFatG": null,
-   "saltG": null,
+   "saturatedFatG": 0.0,
+   "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/3068461/rauch-yippy-fruchtsaft-erdbeere-yippy (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Baby & Kind › Babynahrung & Getränke › Getränke für Kinder. Packung 330 ml EINWEG mit Pfand. Zutaten: Wasser, 7% weißer Traubensaft aus weißem Traubensaftkonzentrat, Zucker, 5% Erdbeersaft aus Erdbeersaftkonzentrat, Säuerungsmittel: Citronensäure; Calciumcarbonat, Aroma, Antioxidationsmittel: Ascorbinsäure; färbendes schwarzes Johannisbeerkonzentrat, färbendes Karottenkonzentrat, Vitamine (Vitamin B6, Vitamin B12, Biotin, Niacin, Pantothensäure).",
    "archived": false,
    "barcodes": [
     "9008700238083"
-   ]
+   ],
+   "category": "Frucht- & Gemüsesäfte"
   },
   {
    "id": "019a64ed-fc1a-77b4-8c61-1f87c7e60387",
@@ -23730,7 +23602,7 @@
    "starchG": 0.0
   },
   {
-   "id": "019a5440-027c-7206-8454-5459c0c41644",
+   "id": "019ada08-a81e-7db2-8bf5-5c18dcaebdc2",
    "name": "Proteinriegel Designer Bar Strawberry Yogurt",
    "brand": "ESN",
    "basisUnit": "g",
@@ -23742,13 +23614,14 @@
    "sugarG": 4.6,
    "saturatedFatG": 11.0,
    "saltG": 0.49,
-   "portionName": null,
-   "portionAmount": null,
+   "portionName": "Portion",
+   "portionAmount": 45.0,
    "notes": "Angaben laut https://www.dm.at/p/d/3068648/esn-proteinriegel-designer-bar-strawberry-yogurt (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 45 g. Zutaten: VOLLMILCHschokolade mit Süßungsmitteln 32 % (Süßungsmittel (Maltit), Kakaobutter, VOLLMILCHpulver, Kakaomasse, Emulgator (Lecithine (Sonnenblumen, Raps, SOJA)*), natürliches Bourbon Vanille Aroma), MILCHPROTEIN, Molkenproteincreme 12 % (Süßungsmittel (Maltit, Sucralose), pflanzliches Fett (Palmfett), VOLLMILCHJOGHURTpulver, MOLKEnprotein, pflanzliches Öl (Raps), natürliches Aroma, Emulgator (Lecithine), färbendes Lebensmittel (Rote Bete-Konzentrat)), Kollagenpeptide (Rind), Feuchthaltemittel (Glycerin), Füllstoff (PolyDEXTROSE),CALCIUMCASEINAT, Sonnenblumenöl, Erdbeerfruchtstücke 1,6 %, Aroma, Säuerungsmittel (Citronensäure), Salz, Erdbeerpulver, Säureregulator Calciumcarbonat), Süßungsmittel (Sucralose). Herkunft Zutaten: EU/Nicht-EU MILCHprotein, Süßungsmittel (Maltit), Kollagenpeptide (Rind), Feu…",
    "archived": false,
    "barcodes": [
     "4250519677057"
-   ]
+   ],
+   "category": "Riegel"
   },
   {
    "id": "019ad17b-8f22-7eac-8f56-045a301edacd",
@@ -23903,7 +23776,7 @@
    "starchG": 2.07
   },
   {
-   "id": "019afc19-216a-79f7-8790-04ad355a2e3c",
+   "id": "019ac627-3462-7368-8804-6cbfc547f4cc",
    "name": "Erfrischungsgetränk Isotonisch Cherry",
    "brand": "Powerade",
    "basisUnit": "ml",
@@ -23921,7 +23794,8 @@
    "archived": false,
    "barcodes": [
     "5000112681130"
-   ]
+   ],
+   "category": "Energy- & Sportgetränke"
   },
   {
    "id": "019a031d-75df-77b2-80d7-d5b2d2227180",
@@ -24031,7 +23905,7 @@
    ]
   },
   {
-   "id": "019a8432-dbd3-7545-84a1-9633ed8dbd38",
+   "id": "019aca76-f636-7ad9-8f81-92da734d06c9",
    "name": "Erfrischungsgetränk Holunderblüte-Limette Sprizz",
    "brand": "RAUCH happy day",
    "basisUnit": "ml",
@@ -24042,14 +23916,15 @@
    "fiberG": null,
    "sugarG": 6.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/3072165/rauch-happy-day-erfrischungsgetraenk-holunderbluete-limette-sprizz (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Getränke › Erfrischung. Packung 0,5 l EINWEG mit Pfand. Merkmale: Vegan. Zutaten: Natürliches Mineralwasser, Zucker, Holunderblütenextrakt, 1% Limettensaft aus Limettensaftkonzentrat, Kohlensäure, Säuerungsmittel: Citronensäure; Aroma, Antioxidationsmittel: Ascorbinsäure; Farbstoff: Zuckerkulör.",
    "archived": false,
    "barcodes": [
     "9008700237734"
-   ]
+   ],
+   "category": "Fruchtsäfte & Smoothies"
   },
   {
    "id": "019a2b35-69ed-7dfc-833c-12cc5edd2cfd",
@@ -24402,27 +24277,6 @@
    ]
   },
   {
-   "id": "019a8328-e6dc-7fde-83c6-8f22ef943892",
-   "name": "Bonbons Schweizer Alpenkräuter Original Kräuterzucker, 75 g",
-   "brand": "Ricola",
-   "basisUnit": "g",
-   "energyKcal": 391.0,
-   "proteinG": 0.0,
-   "carbsG": 98.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 75.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3081031/ricola-bonbons-schweizer-alpenkraeuter-original-kraeuterzucker (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 75 g. Merkmale: Glutenfrei, laktosefrei. Zutaten: Zucker, Glukosesirup, Kräuterauszug (1%) aus der 13-Kräutermischung (Spitzwegerich* , Eibisch*, Pefferminze*, Thymian*, Salbei*, Frauenmantel*, Holunderblüten*, Schlüsselblume*, Schafgarbe*, Bibernelle*, Ehrenpreis*, Malve*, Andorn*), Farbstoff (Zuckerkulör), Pfefferminzöl, Minzöl, Menthol.",
-   "archived": false,
-   "barcodes": [
-    "7610700025291"
-   ]
-  },
-  {
    "id": "019a71dd-31e7-7fb1-8056-f29fe88f3b0c",
    "name": "Suppe Peking",
    "brand": "dmBio",
@@ -24447,7 +24301,7 @@
    "starchG": 0.18
   },
   {
-   "id": "019a3297-2fe3-7293-8cee-be971a15337d",
+   "id": "019a0d34-e71c-7e23-8ab6-2b7f031d233c",
    "name": "Bonbons Schweizer Alpenkräuter Original Kräuter Ohne Zucker",
    "brand": "Ricola",
    "basisUnit": "g",
@@ -24465,7 +24319,8 @@
    "archived": false,
    "barcodes": [
     "7610700025079"
-   ]
+   ],
+   "category": "Bonbons"
   },
   {
    "id": "019abfe3-7f61-7d3e-82f8-acabb722767d",
@@ -24489,7 +24344,7 @@
    ]
   },
   {
-   "id": "019a0fe3-499d-7aba-8d8b-e171e402c18a",
+   "id": "019a65c2-93de-7b09-870f-c5b0e6b0bf39",
    "name": "Bonbons Schweizer Alpenkräuter Himbeere Melisse zuckerfrei",
    "brand": "Ricola",
    "basisUnit": "g",
@@ -24507,11 +24362,12 @@
    "archived": false,
    "barcodes": [
     "7610700025253"
-   ]
+   ],
+   "category": "Bonbons"
   },
   {
-   "id": "019a9397-9b2e-72cc-831b-1aa3e94bdd2b",
-   "name": "Bonbons Schweizer Alpenkräuter Zitronenmelisse zuckerfrei, 75 g",
+   "id": "019a06ec-c2ca-7592-8ac7-736f30b5c40c",
+   "name": "Bonbons Schweizer Alpenkräuter Zitronenmelisse zuckerfrei",
    "brand": "Ricola",
    "basisUnit": "g",
    "energyKcal": 238.0,
@@ -24527,8 +24383,10 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3081161/ricola-bonbons-schweizer-alpenkraeuter-zitronenmelisse-zuckerfrei (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 75 g. Merkmale: Vegan, Glutenfrei, Vegetarisch, ohne Zuckerzusatz, laktosefrei. Kohlenhydrate enthalten 97 g mehrwertige Alkohole (Polyole) je 100 g. Zutaten: Süßungsmittel (Isomalt), Säuerungsmittel (Citronensäure), Kräuterauszug (0,3%) aus Zitronenmelisse und der 13-Kräutermischung (Spitzwegerich*, Eibisch*, Pfefferminze*, Thymian*, Salbei*, Frauenmantel*, Holunderblüten*, Schlüsselblume*, Schafgarbe*, Bibernelle*, Ehrenpreis*, Malve*, Andorn*), natürliches Citrusaroma, färbendes Karottenkonzentrat, Süßungsmittel (Steviolglycoside aus Stevia, (Thaumatin), Pfefferminzöl, Minzöl, Menthol.",
    "archived": false,
    "barcodes": [
-    "7610700025093"
-   ]
+    "7610700025093",
+    "7610700946053"
+   ],
+   "category": "Bonbons"
   },
   {
    "id": "019aa068-0dae-7233-80ba-c2af3d809186",
@@ -25106,7 +24964,8 @@
    "barcodes": [
     "8720701145719"
    ],
-   "starchG": 0.24
+   "starchG": 0.24,
+   "category": "Tafelschokolade"
   },
   {
    "id": "019ac4ee-c45b-765c-8965-44370f1df920",
@@ -25561,7 +25420,7 @@
    ]
   },
   {
-   "id": "019a072d-f704-7071-8c9d-8c27f310a673",
+   "id": "019a82ed-1962-7ad8-8b3f-25401a6c58df",
    "name": "Kräutertee Salbei-Thymian-Honig",
    "brand": "Teekanne",
    "basisUnit": "ml",
@@ -25579,7 +25438,8 @@
    "archived": false,
    "barcodes": [
     "9001475085692"
-   ]
+   ],
+   "category": "Tee"
   },
   {
    "id": "019a0623-8b70-7bc3-827c-acc15b6814b1",
@@ -25850,7 +25710,7 @@
    ]
   },
   {
-   "id": "019a530a-6ead-7a03-82a9-9ac820d1308d",
+   "id": "019afcf8-bf32-70c0-8a45-1577bf0ca2c5",
    "name": "Kaugummi Refreshers Wassermelone-Himbeere zuckerfrei",
    "brand": "Orbit",
    "basisUnit": "g",
@@ -25868,7 +25728,8 @@
    "archived": false,
    "barcodes": [
     "4009900552165"
-   ]
+   ],
+   "category": "Kaugummi"
   },
   {
    "id": "019a35c3-0e6b-7d73-804a-2d98deb6ae3a",
@@ -25913,8 +25774,8 @@
    ]
   },
   {
-   "id": "019a1a28-4e98-7571-8a28-0cde23f0d453",
-   "name": "Pflanzendrink Hafer mit Matcha, 0,25 l",
+   "id": "019afd2f-4041-7cc7-8128-e231ca3cd6b0",
+   "name": "Pflanzendrink Hafer mit Matcha",
    "brand": "Oatly",
    "basisUnit": "ml",
    "energyKcal": 63.0,
@@ -25927,11 +25788,13 @@
    "saltG": 0.16,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3096838/oatly-pflanzendrink-hafer-mit-matcha (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 0,25 l. Zutaten: Wasser, HAFER 9%, Rapsöl, Zucker 1,5%, Bio-Matcha Grünteepulver 0,8%, Mineral (Calciumcarbonat), Salz, natürliches Aroma, Stabilisator (Gellan)",
+   "notes": "Angaben laut https://www.dm.at/p/d/3096838/oatly-pflanzendrink-hafer-mit-matcha (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 0,25 l. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei. Zutaten: Wasser, HAFER 9%, Rapsöl, Zucker 1,5%, Bio-Matcha Grünteepulver 0,8%, Mineral (Calciumcarbonat), Salz, natürliches Aroma, Stabilisator (Gellan)",
    "archived": false,
    "barcodes": [
+    "7394376623820",
     "7394376624568"
-   ]
+   ],
+   "category": "Milchgetränke"
   },
   {
    "id": "019a8a29-b603-73f6-821b-4cd5d0370084",
@@ -25977,7 +25840,7 @@
   },
   {
    "id": "019a53a8-4dc4-7cb8-84e8-b1c23d1c65a0",
-   "name": "Direktsaft Rote Bete, 1 l",
+   "name": "Direktsaft Rote Bete",
    "brand": "dmBio",
    "basisUnit": "ml",
    "energyKcal": 36.0,
@@ -25993,7 +25856,8 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3097422/dmbio-direktsaft-rote-bete (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g. Rubrik Getränke › Gemüsesäfte & Ingwershots. Packung 1 l. Merkmale: Vegan, Bio, Glutenfrei, Vegetarisch, laktosefrei. Herkunft: Deutschland. Zutaten: Rote Bete Saft, milchsauer vergoren Ergänzt aus Open Food Facts (Code 4070765031096: Ballaststoffe 0,5 g, Salz 0,13 g).",
    "archived": false,
    "barcodes": [
-    "4070765031096"
+    "4070765031096",
+    "4070765031126"
    ]
   },
   {
@@ -26039,7 +25903,7 @@
    ]
   },
   {
-   "id": "019a87b9-c47a-7692-810f-09127096b31d",
+   "id": "019a6d0a-7f16-7c8c-8599-7a5ca5d99f26",
    "name": "Pflanzendrink Hafer mit Matcha, 1 l",
    "brand": "Oatly",
    "basisUnit": "ml",
@@ -26053,11 +25917,12 @@
    "saltG": 0.15,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3098619/oatly-pflanzendrink-hafer-mit-matcha (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan, ohne Farbstoffe, ohne Konservierungsstoffe, ohne Aromastoffe. Allergene: enthält glutenhaltiges Getreide. Herkunft: Schweden. Zutaten: Wasser, HAFER 9%, Rapsöl, Zucker 1,5%, Bio-Matcha Grünteepulver 0,8%, Mineral (Calciumcarbonat), Salz, natürliches Aroma, Stabilisator (Gellan)",
+   "notes": "Angaben laut https://www.dm.at/p/d/3098619/oatly-pflanzendrink-hafer-mit-matcha (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan, ohne Farbstoffe, ohne Konservierungsstoffe, ohne Aromastoffe. Allergene: enthält glutenhaltiges Getreide. Herkunft: Schweden. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei. Zutaten: Wasser, HAFER 9%, Rapsöl, Zucker 1,5%, Bio-Matcha Grünteepulver 0,8%, Mineral (Calciumcarbonat), Salz, natürliches Aroma, Stabilisator (Gellan)",
    "archived": false,
    "barcodes": [
     "7394376623769"
-   ]
+   ],
+   "category": "Pflanzlicher Milchersatz"
   },
   {
    "id": "019a9e6f-fbdd-703c-83db-f2276ea9b411",
@@ -26271,7 +26136,7 @@
    ]
   },
   {
-   "id": "019ae09d-1184-7507-85ac-fcc5ec84a375",
+   "id": "019abdda-99fb-70d2-89ff-aa68fb32e79d",
    "name": "Proteinriegel Dark Chocolate Salted Almond",
    "brand": "ESN",
    "basisUnit": "g",
@@ -26290,7 +26155,8 @@
    "barcodes": [
     "0940513680279",
     "4250519680279"
-   ]
+   ],
+   "category": "Riegel"
   },
   {
    "id": "019a5003-7782-7df4-86a3-50f219f72c44",
@@ -26719,10 +26585,11 @@
    "barcodes": [
     "4037400345871",
     "6034742431512"
-   ]
+   ],
+   "category": "Fruchtgummi"
   },
   {
-   "id": "019ae290-62d0-7b18-8fba-40c89313d27c",
+   "id": "019aa653-ea67-71a2-897c-90337706c452",
    "name": "Fruchtgummi Wunderland Rainbow-Edition",
    "brand": "Katjes",
    "basisUnit": "g",
@@ -26739,8 +26606,10 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3108544/katjes-fruchtgummi-wunderland-rainbow-edition (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 210 g. Merkmale: Vegan. Allergene: kann Spuren enthalten von Milch. Zutaten: Glukosesirup, Zucker, modifizierte Stärke, Glukose-Fruktose-Sirup, Säuerungsmittel (Citronensäure, Äpfelsäure, Milchsäure), färbende Frucht- und Pflanzenkonzentrate (Schwarze Karotte, Kurkuma, Apfel, Süßkartoffel), natürliche Aromen, natürliches Orangen- Aroma, färbendes Spirulinakonzentrat, Sonnenblumenöl, Überzugsmittel: Carnaubawachs. Kann Spuren von MILCH enthalten. Ergänzt aus Open Food Facts (Code 4037400345895: gesättigte Fettsäuren 0,1 g).",
    "archived": false,
    "barcodes": [
+    "4037400344799",
     "4037400345895"
-   ]
+   ],
+   "category": "Fruchtgummi"
   },
   {
    "id": "019a0f59-6d02-7779-8636-d9492a7f4189",
@@ -26761,10 +26630,11 @@
    "archived": false,
    "barcodes": [
     "4037400345864"
-   ]
+   ],
+   "category": "Fruchtgummi"
   },
   {
-   "id": "019a0923-8304-7f98-861c-eba15a8b5cf8",
+   "id": "019a2907-2096-70f1-8853-af0a4de95b7d",
    "name": "Fruchtgummi Party Fred",
    "brand": "Katjes",
    "basisUnit": "g",
@@ -26781,12 +26651,14 @@
    "notes": "Angaben laut https://www.dm.at/p/d/3108554/katjes-fruchtgummi-party-fred (Stand 13.12.2026); Werte je 100 g. Rubrik Snacks & Süßigkeiten › Bonbons & Fruchtgummi. Packung 210 g. Merkmale: Vegan. Allergene: kann Spuren enthalten von Milch. Zutaten: Glukosesirup, Zucker, modifizierte Stärke, Dextrose, 3 % Apfelsaft aus Apfelsaftkonzentrat, Kartoffelprotein, Säuerungsmittel (Citronensäure, Äpfelsäure, Milchsäure), farbende Frucht- und Pflanzenkonzentrate (Rettich, Apfel, Saflor, Schwarze Karotte, Rote Traube, Rotkohl, Schwarze Johannisbeere), natürliche Aromen, färbendes Spirulinakonzentrat, Sonnenblumenöl, Überzugsmittel (Carnaubawachs). Kann Spuren von MILCH enthalten. Ergänzt aus Open Food Facts (Code 4037400345970: Ballaststoffe 0,23 g, gesättigte Fettsäuren 0,1 g, Stärke 24,01 g).",
    "archived": false,
    "barcodes": [
+    "4037400344164",
     "4037400345970"
    ],
-   "starchG": 24.01
+   "starchG": 24.01,
+   "category": "Fruchtgummi"
   },
   {
-   "id": "019a1544-4ed7-7ba5-82bd-0809fbb066cc",
+   "id": "019a887c-330c-78e6-8042-ee22a5309fd0",
    "name": "Fruchtgummi Alpaka Cola mit Zitrone & Kirsche",
    "brand": "Katjes",
    "basisUnit": "g",
@@ -26804,7 +26676,8 @@
    "archived": false,
    "barcodes": [
     "4037400346069"
-   ]
+   ],
+   "category": "Fruchtgummi"
   },
   {
    "id": "019aa8e7-ba31-71d2-86c8-56eb4601e0a1",
@@ -27126,7 +26999,7 @@
    ]
   },
   {
-   "id": "019aea23-1b2c-7ecc-8994-2257e5be83d7",
+   "id": "019ad6f3-e396-772e-8090-b14f322c03d0",
    "name": "Protein-Haferriegel GOAT Bar Berries, Cashew & Honey",
    "brand": "ESN",
    "basisUnit": "g",
@@ -27138,13 +27011,14 @@
    "sugarG": 25.0,
    "saturatedFatG": 0.9,
    "saltG": 0.43,
-   "portionName": null,
-   "portionAmount": null,
+   "portionName": "Portion",
+   "portionAmount": 55.0,
    "notes": "Angaben laut https://www.dm.at/p/d/3112514/esn-protein-haferriegel-goat-bar-berries-cashew-und-honey (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 55 g. Zutaten: HAFERFLOCKEN (glutenfrei) 20 %, EIKLARPULVER 19 %, geröstete MANDELN 13 %, Dattelpaste 13 %, Oligofruktose, Invertzuckersirup, Honig 6 %, SOJAkrispies (isoliertes SOJAprotein, Tapiokastärke, Salz), geröstete CASHEWS 3 %, gefriergetrocknete Erdbeeren 2 %, getrocknete Cranberries 2 % (Zucker, Cranberries, Sonnenblumenöl), Aroma",
    "archived": false,
    "barcodes": [
     "4250519679877"
-   ]
+   ],
+   "category": "Riegel"
   },
   {
    "id": "019a9425-8cfc-73c7-8f4c-28613555ac56",
@@ -27517,7 +27391,8 @@
    "archived": false,
    "barcodes": [
     "4255719310230"
-   ]
+   ],
+   "category": "Sirup"
   },
   {
    "id": "019afca2-5a5b-72e7-8d4c-aba3fc0b801a",
@@ -27583,7 +27458,7 @@
    ]
   },
   {
-   "id": "019adcdc-cb74-7554-8e74-dcbd6fde91db",
+   "id": "019a61bd-c007-7a5f-8249-a08786c44934",
    "name": "Fruchtgummi Cola Bottles Gummies",
    "brand": "ahead",
    "basisUnit": "g",
@@ -27601,7 +27476,8 @@
    "archived": false,
    "barcodes": [
     "4260562940909"
-   ]
+   ],
+   "category": "Fruchtgummi"
   },
   {
    "id": "019a5352-76a1-7262-8477-c7a46df1e7d9",
@@ -28130,7 +28006,7 @@
    ]
   },
   {
-   "id": "019aa01f-fe77-781a-80dc-55add76fcc44",
+   "id": "019a67d4-63bb-7bcf-8a41-87a53d7831f6",
    "name": "Eistee Limo Holunderblüte",
    "brand": "RAUCH",
    "basisUnit": "ml",
@@ -28141,14 +28017,15 @@
    "fiberG": null,
    "sugarG": 6.0,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/3120373/rauch-eistee-limo-holunderbluete (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Getränke › Erfrischung. Packung 0,33 l EINWEG mit Pfand. Merkmale: Vegan. Zutaten: Aufguss aus Schwarztee und Hagebutte (Wasser, Schwarztee, Hagebutten), Holunderblütenlimonade (Zucker, Holunderblütenextrakt, Kohlensäure, Säuerungsmittel: Citronensäure; Säureregulator: Natriumcitrate; Aroma).",
    "archived": false,
    "barcodes": [
     "9008700240895"
-   ]
+   ],
+   "category": "Eistee"
   },
   {
    "id": "019aceda-c0af-7c42-83c2-fad27839e336",
@@ -28235,7 +28112,7 @@
    ]
   },
   {
-   "id": "019a4de0-ca3e-7248-88c9-5f3840e7a816",
+   "id": "019ab566-4bbc-7c71-8f5b-5f3ab0bf1782",
    "name": "Protein Schokolade Crunchy Peanut",
    "brand": "Ritter SPORT",
    "basisUnit": "g",
@@ -28253,7 +28130,8 @@
    "archived": false,
    "barcodes": [
     "4000417100023"
-   ]
+   ],
+   "category": "Tafelschokolade"
   },
   {
    "id": "019a5b6b-494c-7f41-8457-6ff99452335f",
@@ -28684,33 +28562,6 @@
    ]
   },
   {
-   "id": "019ad43d-75bd-7d71-8bc7-bc704e4128f1",
-   "name": "Zitrone Eistee",
-   "brand": "RAUCH",
-   "basisUnit": "ml",
-   "energyKcal": 25.0,
-   "proteinG": 0.0,
-   "carbsG": 6.0,
-   "fatG": 0.0,
-   "fiberG": 0.0,
-   "sugarG": 6.0,
-   "saturatedFatG": null,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3121368/rauch-zitrone-eistee (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Getränke › Erfrischung. Packung 500 ml. Merkmale: Vegan. Zutaten: Aufguss aus Schwarztee und Hagebutten (Wasser, Schwarztee, Hagebutten), Zucker, 1,5% Zitronensaft aus Zitronensaftkonzentrat, Säuerungsmittel: Citronensäure; Aroma. Ergänzt aus Open Food Facts (Code 9008700236522: Ballaststoffe 0 g, Salz 0,01 g).",
-   "archived": false,
-   "barcodes": [
-    "9008700172141",
-    "9008700209915",
-    "9008700236522",
-    "9008700236645",
-    "9008700239530",
-    "90169069",
-    "90169816"
-   ]
-  },
-  {
    "id": "019ab70e-d233-7ae6-8e43-bed250aa79c2",
    "name": "Trockenfrüchte Kokos Chips Ananas",
    "brand": "followfood",
@@ -28906,7 +28757,7 @@
    ]
   },
   {
-   "id": "019a217c-997d-7bf5-874d-660b33de091c",
+   "id": "019ab748-88c0-7c5b-8c3a-e29ed203047b",
    "name": "Protein Pop Chips Sour Cream",
    "brand": "KoRo",
    "basisUnit": "g",
@@ -28924,7 +28775,8 @@
    "archived": false,
    "barcodes": [
     "4260654787757"
-   ]
+   ],
+   "category": "Proteinreiche Lebensmittel"
   },
   {
    "id": "019ac5df-077c-767a-8a5e-fd44b786b343",
@@ -29695,7 +29547,7 @@
    ]
   },
   {
-   "id": "019a8c4f-9531-71ef-8f15-c7fbe473cdbb",
+   "id": "019a43b1-1589-7d97-8d99-8816edde8996",
    "name": "Erfrischungsgetränk Hydrate Erdbeer-Rhabarber-Geschmack",
    "brand": "Vitamin Well",
    "basisUnit": "ml",
@@ -29713,7 +29565,8 @@
    "archived": false,
    "barcodes": [
     "4260287183582"
-   ]
+   ],
+   "category": "Mineralwasser"
   },
   {
    "id": "019ac35b-0197-7cd9-8ee2-226e11942c26",
@@ -29737,7 +29590,7 @@
    ]
   },
   {
-   "id": "019a344f-ba50-7b4c-8e20-06d075ee43f3",
+   "id": "019a3981-9681-70b2-8a98-53012a19f398",
    "name": "Erfrischungsgetränk Balance Juicy Apfel-Minze",
    "brand": "VÖSLAUER",
    "basisUnit": "g",
@@ -29755,7 +29608,8 @@
    "archived": false,
    "barcodes": [
     "9009700315057"
-   ]
+   ],
+   "category": "Mineralwasser"
   },
   {
    "id": "019adca7-aef0-76bb-8725-e43da348280f",
@@ -29863,7 +29717,7 @@
    ]
   },
   {
-   "id": "019abc73-5fd8-779f-8d65-08b86c982e70",
+   "id": "019a359e-5573-7249-8f0f-1a5ecf7dcd98",
    "name": "Zirsich Eistee",
    "brand": "RAUCH",
    "basisUnit": "g",
@@ -29881,10 +29735,11 @@
    "archived": false,
    "barcodes": [
     "9008700241731"
-   ]
+   ],
+   "category": "Eistee"
   },
   {
-   "id": "019a41d4-245a-7725-8e3a-79bb5a6d2e05",
+   "id": "019a2178-c2f8-7e78-8510-fd3de054d97a",
    "name": "Erfrischungsgetränk Matcha Birne & Ingwer",
    "brand": "Carpe Diem",
    "basisUnit": "ml",
@@ -29895,14 +29750,15 @@
    "fiberG": null,
    "sugarG": 4.5,
    "saturatedFatG": null,
-   "saltG": null,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/3124736/carpe-diem-erfrischungsgetraenk-matcha-birne-und-ingwer (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,5 g; Eiweiß < 0,5 g. Rubrik Getränke › Erfrischung. Packung 500 ml EINWEG mit Pfand. Zutaten: Aufguss aus Grüntee und Matcha (Wasser, Grüntee, Matcha-Pulver), 10% Birnensaft aus Birnensaftkonzentrat, Zitronensaft aus Zitronensaftkonzentrat, Rübenzucker, 0,5% Ingwersaft, Kohlensäure, natürliches Aroma.",
    "archived": false,
    "barcodes": [
     "9008700241823"
-   ]
+   ],
+   "category": "Eistee"
   },
   {
    "id": "019a475f-1fa5-7ee7-85a5-2ea213b53888",
@@ -31469,7 +31325,7 @@
    "starchG": 0.0
   },
   {
-   "id": "019aa644-a6af-7d52-8116-629a826b405f",
+   "id": "019a1d99-cd95-70d3-82ca-ad93390bee70",
    "name": "Proteinriegel Soft Core Dark Chocolate Brownie",
    "brand": "PowerBar",
    "basisUnit": "g",
@@ -31487,7 +31343,8 @@
    "archived": false,
    "barcodes": [
     "4029679683013"
-   ]
+   ],
+   "category": "Riegel"
   },
   {
    "id": "019a1872-033c-7529-867e-b58386397fe4",
@@ -31571,7 +31428,8 @@
    "archived": false,
    "barcodes": [
     "4019339490167"
-   ]
+   ],
+   "category": "Ballaststoffquelle"
   },
   {
    "id": "019afa47-6f04-70d5-8fdc-e76c9a61eef2",
@@ -31598,33 +31456,6 @@
    "starchG": 1.66
   },
   {
-   "id": "019a0750-f42a-7298-8321-333fbeea830a",
-   "name": "Weizenmehl Type 405",
-   "brand": "dmBio",
-   "basisUnit": "g",
-   "energyKcal": 346.0,
-   "proteinG": 11.0,
-   "carbsG": 72.0,
-   "fatG": 1.0,
-   "fiberG": 4.0,
-   "sugarG": 0.7,
-   "saturatedFatG": 0.2,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3137829/dmbio-weizenmehl-type-405 (Stand 13.12.2026); Werte je 100 g. Rubrik Backen › Mehl & Grieß. Packung 1 kg. Merkmale: Vegan, Bio. Allergene: kann Spuren enthalten von Lupine, Sojabohne. Herkunft: Deutschland. Weizen aus Österreich. Deutschland. Zutaten: WEIZENMEHL* Type 405. *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4058172283437: Salz 0,01 g, einfach ungesättigte Fettsäuren 0,29 g, mehrfach ungesättigte Fettsäuren 0,92 g, Stärke 61,72 g).",
-   "archived": false,
-   "barcodes": [
-    "4010355172624",
-    "4010355480033",
-    "4058172283437",
-    "4066447796032"
-   ],
-   "monoFatG": null,
-   "polyFatG": null,
-   "starchG": 61.72
-  },
-  {
    "id": "019a6801-ccfd-735e-897e-c42b6cd51242",
    "name": "Weizenmehl Type 550",
    "brand": "dmBio",
@@ -31645,6 +31476,7 @@
     "4010355172624",
     "4010355480033",
     "4058172283437",
+    "4066447796032",
     "4066447796056"
    ],
    "monoFatG": null,
@@ -31673,7 +31505,7 @@
    ]
   },
   {
-   "id": "019a65ef-bb08-7b42-892a-8b5e10507725",
+   "id": "019a23d0-5c4f-739b-86f3-2007d339cb8f",
    "name": "Mineralwasser Stilles Himbeere Ingwer",
    "brand": "VÖSLAUER",
    "basisUnit": "ml",
@@ -31683,18 +31515,19 @@
    "fatG": 0.0,
    "fiberG": null,
    "sugarG": 0.0,
-   "saturatedFatG": null,
-   "saltG": null,
+   "saturatedFatG": 0.0,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/3138131/voeslauer-mineralwasser-stilles-himbeere-ingwer (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,1 g; Kohlenhydrate < 0,1 g; Eiweiß < 0,1 g. Rubrik Getränke › Wasser & Mineralwasser. Packung 1 l EINWEG mit Pfand. Merkmale: ohne Zuckerzusatz. Zutaten: Natürliches Mineralwasser, natürliches Himbeer-Ingwer-Aroma mit anderen natürlichen Aromen, Säuerungsmittel: Citronensäure.",
    "archived": false,
    "barcodes": [
     "90098734"
-   ]
+   ],
+   "category": "Mineralwasser"
   },
   {
-   "id": "019a746d-1ce3-7143-8c88-891ac21b8a34",
+   "id": "019a7e07-7515-73c7-80e5-91ea2f30bf6f",
    "name": "Mineralwasser Still Limette Yuzu",
    "brand": "VÖSLAUER",
    "basisUnit": "ml",
@@ -31704,15 +31537,16 @@
    "fatG": 0.0,
    "fiberG": null,
    "sugarG": 0.0,
-   "saturatedFatG": null,
-   "saltG": null,
+   "saturatedFatG": 0.0,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/3138157/voeslauer-mineralwasser-still-limette-yuzu (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,1 g; Kohlenhydrate < 0,1 g; Eiweiß < 0,1 g. Rubrik Getränke › Wasser & Mineralwasser. Packung 1 l EINWEG mit Pfand. Zutaten: Natürliches Mineralwasser, natürliches Yuzu-Aroma mit anderen natürlichen Aromen, Säuerungsmittel: Citronensäure",
    "archived": false,
    "barcodes": [
     "90098727"
-   ]
+   ],
+   "category": "Mineralwasser"
   },
   {
    "id": "019ac436-ee97-72d9-83ad-1ef1b0fe6925",
@@ -32011,7 +31845,7 @@
    ]
   },
   {
-   "id": "019a0dd2-e3c5-7da3-815a-e0e44d4fefa6",
+   "id": "019a2f93-f67f-76f1-8679-7470db20d792",
    "name": "Protein-Haferriegel GOAT Bar Salty Peanut",
    "brand": "ESN",
    "basisUnit": "g",
@@ -32023,13 +31857,14 @@
    "sugarG": 23.0,
    "saturatedFatG": 3.1,
    "saltG": 0.95,
-   "portionName": null,
-   "portionAmount": null,
+   "portionName": "Portion",
+   "portionAmount": 55.0,
    "notes": "Angaben laut https://www.dm.at/p/d/3144836/esn-protein-haferriegel-goat-bar-salty-peanut (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 55 g. Zutaten: HAFERflocken (glutenfrei) 20 %, geröstete ERDNüSSE 19 %, EIklarpulver 17 %, Dattelpaste 11 %, Dunkle Schokoladen Stückchen 7 % (Kakaocreme, Zucker, Kakaobutter, Emulgatoren (Lecithin (SOJA), Polyglycerin-Polyricinoleat), Aroma), Oligofruktose, Invertzuckersirup, Honig 6 %, Sojakrispies (isoliertes SOJAprotein, Tapiokastärke, Salz), Kokusnussfett, Meersalz, Meersalzflocken, Aroma",
    "archived": false,
    "barcodes": [
     "4250519683829"
-   ]
+   ],
+   "category": "Riegel"
   },
   {
    "id": "019adeb4-4dc9-7742-83a7-c456dd312c9d",
@@ -32150,8 +31985,8 @@
    "sugarG": 5.2,
    "saturatedFatG": 13.0,
    "saltG": 0.15,
-   "portionName": null,
-   "portionAmount": null,
+   "portionName": "Riegel",
+   "portionAmount": 30.0,
    "notes": "Angaben laut https://www.dm.at/p/d/3146938/more-nutrition-protein-wafer-bar-milk-chocolate-hazelnut (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 30 g. Herkunft: Italien. Zutaten: MILCHschokoladenüberzug mit Süßungsmittel (Süßungsmittel (Maltit), vollständig und teilweise hydriertes Palmkernfett, fettarmes Kakaopulver, MagerMILCHpulver 8 %, SüßMOLKENpulver 8 %, Emulgatoren (Lecithin (Raps), Polyglycerin-Polyricinoleat), Aroma) , MILCHprotein, HASELNUSSpaste 12 %, High-Oleic-Sonnenblumenöl, hydrolysiertes Kollagen (Rind), Oligofruktose, Süßungsmittel (Erythrit, Steviolglycoside aus Stevia), Reismehl, Kartoffelstärke, Kakaobutter, Sheabutter, VollMILCHpulver, fettarmes Kakaopulver, Emulgator (Lecithin (Sonnenblume)), Maisstärke, Aroma, Quinoamehl, Backtriebmittel (Ammoniumcarbonate, Kaliumcarbonate). Kann Spuren von SOJA, EI, ERDNÜSSEN und anderen Schalenfrüchten enthalten.",
    "archived": false,
    "barcodes": [
@@ -32288,7 +32123,7 @@
    ]
   },
   {
-   "id": "019aa8e0-1e56-7c9e-85e1-4cc0aa4d3f93",
+   "id": "019a522d-bd02-7149-80b0-ff540ace6a5b",
    "name": "Medjool Datteln mit Stein",
    "brand": "KoRo",
    "basisUnit": "g",
@@ -32306,7 +32141,8 @@
    "archived": false,
    "barcodes": [
     "4255582817980"
-   ]
+   ],
+   "category": "Trockenfrüchte"
   },
   {
    "id": "019a41b2-35b8-76ef-89eb-44409e3f43b1",
@@ -32721,7 +32557,7 @@
    ]
   },
   {
-   "id": "019a1c41-7a96-7df1-8114-b3c901949a71",
+   "id": "019abd18-ffce-70e5-8033-3992ea17d37e",
    "name": "Protein-Haferriegel GOAT Bar Banana Bread",
    "brand": "ESN",
    "basisUnit": "g",
@@ -32733,16 +32569,17 @@
    "sugarG": 21.0,
    "saturatedFatG": 2.7,
    "saltG": 0.44,
-   "portionName": null,
-   "portionAmount": null,
+   "portionName": "Portion",
+   "portionAmount": 55.0,
    "notes": "Angaben laut https://www.dm.at/p/d/3152667/esn-protein-haferriegel-goat-bar-banana-bread (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 55 g. Zutaten: HAFERflocken (glutenfrei) 20 %, Dattelpaste 13 %, Eiklarpulver 13 %, geröstete Cashews 12 %, SOJAkrispies (isoliertes SOJAprotein, Tapiokastärke, Speisesalz), Invertzuckersirup, Oligofruktose, WALLNUSS 5 %, Honig 3 %, Bananenchips 3 % (Banane, Kokosnussbutter, Zucker), Rapsöl, Aromen, Ingwerpulver, gemahlene Muskatnuss, Zimt.",
    "archived": false,
    "barcodes": [
     "4250519689227"
-   ]
+   ],
+   "category": "Riegel"
   },
   {
-   "id": "019a733d-f53a-7eae-8880-fcae06ffcfdd",
+   "id": "019ab7c9-b7d9-765b-8d46-e2abc147e8d1",
    "name": "Erfrischungsgetränk Bitter Orange",
    "brand": "VÖSLAUER",
    "basisUnit": "ml",
@@ -32752,15 +32589,16 @@
    "fatG": 0.0,
    "fiberG": null,
    "sugarG": 4.1,
-   "saturatedFatG": null,
-   "saltG": null,
+   "saturatedFatG": 0.0,
+   "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.dm.at/p/d/3153224/voeslauer-erfrischungsgetraenk-bitter-orange (Stand 13.12.2026); Werte je 100 ml. Als 0 eingetragen (Seite: „kleiner als“): Fett < 0,1 g; Eiweiß < 0,1 g. Rubrik Getränke › Erfrischung. Packung 0,44 l EINWEG mit Pfand. Zutaten: Natürliches Mineralwasser, Zucker, Zitronensaft aus Zitronensaftkonzentrat (3%), Orangensaft aus Orangensaftkonzentrat (1%) , Kohlensäure, natürliches Orangen-Kräuter-Gewürz-Aroma mit anderen natürlichen Aromen, färbende Pflanzenkonzentrate: Karotte, Saflor; Säuerungsmittel: Citronensäure, L-Weinsäure.",
    "archived": false,
    "barcodes": [
     "90098635"
-   ]
+   ],
+   "category": "Cola & Limonaden"
   },
   {
    "id": "019a6974-0472-7504-8cf4-f353a10a87d5",
@@ -33145,7 +32983,7 @@
    ]
   },
   {
-   "id": "019a52fd-273a-7c18-8cd8-48c217a46f95",
+   "id": "019a2939-32a0-7dff-8a30-faa4bdec3efe",
    "name": "Sirup ZERO Holunderblüte",
    "brand": "Pfanner",
    "basisUnit": "ml",
@@ -33163,7 +33001,8 @@
    "archived": false,
    "barcodes": [
     "9006900283179"
-   ]
+   ],
+   "category": "Sirup"
   },
   {
    "id": "019af88a-173f-791e-8213-ec4486d93caf",
@@ -33241,8 +33080,8 @@
    "sugarG": 0.7,
    "saturatedFatG": 9.4,
    "saltG": 0.45,
-   "portionName": null,
-   "portionAmount": null,
+   "portionName": "Portion",
+   "portionAmount": 45.0,
    "notes": "Angaben laut https://www.dm.at/p/d/3158627/esn-proteinriegel-designer-bar-dark-chocolate-raspberry (Stand 13.12.2026); Werte je 100 g. Rubrik Sportnahrung › Protein Riegel. Packung 45 g. Herkunft: Deutschland. Zutaten: MILCHprotein, Kakaomasse, Süßungsmittel (Maltit), Feuchthaltemittel (Glycerin), Kollagenpeptide (Rind), Maltodextrin, Kakaonibs, Kakaobutter, Füllstoffe (Polydextrose), Kakaopulver (fettarm), Süßungsmittel (Sorbit, Sucralose), Sonnenblumenöl, Saftkonzentrat (Himbeere, Zitrone), Aroma, Modifizierte Stärke, Palmfett, Speisesalz, Emulgator (Lecithine (SOJA)), Färbendes Lebensmittel (Süßkartoffelkonzentrat), Konservierungsstoffe (Kaliumsorbat), Natriumchlorid.",
    "archived": false,
    "barcodes": [
@@ -33461,7 +33300,7 @@
    ]
   },
   {
-   "id": "019ac472-6750-7718-8a7a-22747133f637",
+   "id": "019a0c74-f4f1-7859-87ad-13c3a38ff7ac",
    "name": "Bonbons Schweizer Alpenkräuter Fruity Mix Zuckerfrei",
    "brand": "Ricola",
    "basisUnit": "g",
@@ -33479,7 +33318,8 @@
    "archived": false,
    "barcodes": [
     "7610700030929"
-   ]
+   ],
+   "category": "Bonbons"
   },
   {
    "id": "019a2dd0-b169-7586-86ef-376e5173f29a",
@@ -33881,7 +33721,7 @@
    ]
   },
   {
-   "id": "019a897d-0cf2-7cc5-8b45-f9b8dab96154",
+   "id": "019a3d3a-8628-79cc-8a64-0b45f79feadc",
    "name": "Haferdrink Fiber Barista Edition",
    "brand": "Oatly",
    "basisUnit": "ml",
@@ -33895,14 +33735,15 @@
    "saltG": 0.11,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3164837/oatly-haferdrink-fiber-barista-edition (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen. Packung 1 l. Merkmale: Vegan. Herkunft: Schweden. Zutaten: Wasser, HAFER 10%, Rapsöl, Zichorienwurzelfaser, Säureregulator (Trikaliumcitrat), lösliche Maisfaser, Mineralien (Calciumcarbonat, Kaliumiodid), Salz, Vitamine (D2, Riboflavin, B12).",
+   "notes": "Angaben laut https://www.dm.at/p/d/3164837/oatly-haferdrink-fiber-barista-edition (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen. Packung 1 l. Merkmale: Vegan. Herkunft: Schweden. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei. Zutaten: Wasser, HAFER 10%, Rapsöl, Zichorienwurzelfaser, Säureregulator (Trikaliumcitrat), lösliche Maisfaser, Mineralien (Calciumcarbonat, Kaliumiodid), Salz, Vitamine (D2, Riboflavin, B12).",
    "archived": false,
    "barcodes": [
     "7394376624841"
-   ]
+   ],
+   "category": "Pflanzlicher Milchersatz"
   },
   {
-   "id": "019a5e9f-0bc4-764f-88a1-80ce01076bd8",
+   "id": "019a9832-b0c0-78e2-8872-33d4dbb0607f",
    "name": "Haferdrink Fiber Low Calorie",
    "brand": "Oatly",
    "basisUnit": "ml",
@@ -33916,14 +33757,15 @@
    "saltG": 0.17,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3164850/oatly-haferdrink-fiber-low-calorie (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan. Allergene: enthält glutenhaltiges Getreide. Herkunft: Schweden. Zutaten: Wasser, HAFER 2% lösliche Maisfaser, Zichorienwurzelfaser, Rapsöl, Mineralien (Calciumcarbonat, Kaliumiodid), Säureregulator (Trikaliumcitrat), Salz, Aromen, Zitrusfaser, Vitamine (D2, Riboflavin, B12).",
+   "notes": "Angaben laut https://www.dm.at/p/d/3164850/oatly-haferdrink-fiber-low-calorie (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Merkmale: Vegan. Allergene: enthält glutenhaltiges Getreide. Herkunft: Schweden. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei. Zutaten: Wasser, HAFER 2% lösliche Maisfaser, Zichorienwurzelfaser, Rapsöl, Mineralien (Calciumcarbonat, Kaliumiodid), Säureregulator (Trikaliumcitrat), Salz, Aromen, Zitrusfaser, Vitamine (D2, Riboflavin, B12).",
    "archived": false,
    "barcodes": [
     "7394376624872"
-   ]
+   ],
+   "category": "Pflanzlicher Milchersatz"
   },
   {
-   "id": "019a973a-76de-7d75-8603-2e5c9d5db8a8",
+   "id": "019a4126-b326-7907-82c7-1a5af3dc13fa",
    "name": "Haferdrink Barista Edition Churros Flavour",
    "brand": "Oatly",
    "basisUnit": "ml",
@@ -33937,14 +33779,15 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3164860/oatly-haferdrink-barista-edition-churros-flavour (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Zutaten: Wasser, HAFER 10%, Rapsöl, Zucker 1,6%, Säureregulator (Dikaliumphosphat), Mineral (Calciumcarbonat), natürliche Aromen, Salz, Vitamine (D2, Riboflavin, B12)",
+   "notes": "Angaben laut https://www.dm.at/p/d/3164860/oatly-haferdrink-barista-edition-churros-flavour (Stand 13.12.2026); Werte je 100 ml. Rubrik Milch & Milchalternativen › Pflanzendrinks. Packung 1 l. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Ei. Zutaten: Wasser, HAFER 10%, Rapsöl, Zucker 1,6%, Säureregulator (Dikaliumphosphat), Mineral (Calciumcarbonat), natürliche Aromen, Salz, Vitamine (D2, Riboflavin, B12)",
    "archived": false,
    "barcodes": [
     "7394376623929"
-   ]
+   ],
+   "category": "Pflanzlicher Milchersatz"
   },
   {
-   "id": "019aa259-dc32-7541-8d71-92351fe76bae",
+   "id": "019a4c1f-8975-7782-84a5-6a650ccfd510",
    "name": "Früchtetee Bio Schwarze Johannisbeere",
    "brand": "NEUNER'S",
    "basisUnit": "ml",
@@ -33953,7 +33796,7 @@
    "carbsG": 0.6,
    "fatG": 0.0,
    "fiberG": null,
-   "sugarG": null,
+   "sugarG": 0.5,
    "saturatedFatG": 0.0,
    "saltG": 0.0,
    "portionName": null,
@@ -33962,7 +33805,8 @@
    "archived": false,
    "barcodes": [
     "9003035095899"
-   ]
+   ],
+   "category": "Tee"
   },
   {
    "id": "019abab3-6c78-7da3-80e8-61f5442db620",
@@ -34207,17 +34051,18 @@
    "proteinG": 23.0,
    "carbsG": 44.0,
    "fatG": 2.4,
-   "fiberG": null,
+   "fiberG": 18.0,
    "sugarG": 2.8,
    "saturatedFatG": 0.3,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.dm.at/p/d/3167339/davert-bunte-huelsenfruechte (Stand 13.12.2026); Werte je 100 g. Rubrik Beilagen › Linsen & Bohnen. Packung 500 g. Merkmale: Bio. Allergene: kann Spuren enthalten von Nüsse, Sesamsamen, Sojabohne, glutenhaltiges Getreide. Zutaten: ZUTATEN: Rote Kidneybohnen*, schwarze Bohnen*, weiße Bohnen*, Mungbohnen*, braune Linsen*, grüne Linsen*, Kichererbsen*, rote Linsen*, Sonnenblumenöl* , *aus kontrolliert ökologischer Erzeugung",
+   "notes": "Angaben laut https://www.dm.at/p/d/3167339/davert-bunte-huelsenfruechte (Stand 13.12.2026); Werte je 100 g. Rubrik Beilagen › Linsen & Bohnen. Packung 500 g. Merkmale: Bio. Allergene: kann Spuren enthalten von Nüsse, Sesamsamen, Sojabohne, glutenhaltiges Getreide. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Senf. Zutaten: ZUTATEN: Rote Kidneybohnen*, schwarze Bohnen*, weiße Bohnen*, Mungbohnen*, braune Linsen*, grüne Linsen*, Kichererbsen*, rote Linsen*, Sonnenblumenöl* , *aus kontrolliert ökologischer Erzeugung",
    "archived": false,
    "barcodes": [
     "4019339499108"
-   ]
+   ],
+   "category": "Hülsenfrüchte"
   },
   {
    "id": "019a43f3-dce2-72f1-8936-4240bb57740f",
@@ -34836,6 +34681,1003 @@
     "lysine": 2100.0,
     "valine": 1350.0
    }
+  }
+ ],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019a27b8-93e1-734c-883e-25df6aebf17e",
+   "into": "019aeaa9-15f8-7c56-83da-1f0de46955bd"
+  },
+  {
+   "kind": "food",
+   "from": "019a8328-e6dc-7fde-83c6-8f22ef943892",
+   "into": "019a1f34-343e-7796-8f9e-12211cf83503"
+  },
+  {
+   "kind": "food",
+   "from": "019ab9ac-f954-70a5-8827-8e448097c64c",
+   "into": "019a1f34-343e-7796-8f9e-12211cf83503"
+  },
+  {
+   "kind": "food",
+   "from": "019a5889-dcb7-72e3-84b8-fffe722be1c9",
+   "into": "019a82cb-1102-7989-8278-61437c923727"
+  },
+  {
+   "kind": "food",
+   "from": "019aa6f3-fff0-7834-8c7b-95d3be391c83",
+   "into": "019af899-db66-7679-8cb2-a49932d7c189"
+  },
+  {
+   "kind": "food",
+   "from": "019a1ff4-c51a-769a-87d3-fe78b65daf88",
+   "into": "019aaf1d-25bc-71f2-8c32-e0649fb4348c"
+  },
+  {
+   "kind": "food",
+   "from": "019aa27c-ff1b-74ba-857c-012c0d172ee9",
+   "into": "019a2430-f217-7ecb-8c5b-d94b6b8519d5"
+  },
+  {
+   "kind": "food",
+   "from": "019ac23f-0052-763c-8ebb-86ffa29ce086",
+   "into": "019a2430-f217-7ecb-8c5b-d94b6b8519d5"
+  },
+  {
+   "kind": "food",
+   "from": "019aac33-e69e-7ea7-83b2-e9d9903b3691",
+   "into": "019a7b81-af73-726d-8481-d759a9007c87"
+  },
+  {
+   "kind": "food",
+   "from": "019ad0dd-959e-79d7-8295-b771a3e498b8",
+   "into": "019a4ea3-1417-76db-8c61-e87b372f1da6"
+  },
+  {
+   "kind": "food",
+   "from": "019a5fe8-042d-773e-8de1-6b70b2dcb4e2",
+   "into": "019a15ac-dcef-734a-840d-71b929a54a3b"
+  },
+  {
+   "kind": "food",
+   "from": "019a0a92-7bbe-77cc-843a-e692bfa0b210",
+   "into": "019a493c-5c0a-7533-8760-65b6040cfad6"
+  },
+  {
+   "kind": "food",
+   "from": "019a8a10-b9e4-79e2-8e60-5f2d8c0b57ad",
+   "into": "019a493c-5c0a-7533-8760-65b6040cfad6"
+  },
+  {
+   "kind": "food",
+   "from": "019afb19-45ed-77f7-8b92-852c106f386e",
+   "into": "019a8744-3a7d-72c1-815c-85503a7444aa"
+  },
+  {
+   "kind": "food",
+   "from": "019a0e09-018c-7487-8082-6c15d4e1f03f",
+   "into": "019a38f7-3526-73d9-8ff1-2604a454185f"
+  },
+  {
+   "kind": "food",
+   "from": "019a5c58-6fa9-7416-8d57-33f14075dd45",
+   "into": "019a38f7-3526-73d9-8ff1-2604a454185f"
+  },
+  {
+   "kind": "food",
+   "from": "019a4e2f-9a43-7312-80c8-6230ba2340e9",
+   "into": "019ae76a-5912-70ba-8886-38127bc1cae9"
+  },
+  {
+   "kind": "food",
+   "from": "019aebb5-31aa-7393-81e1-cb7284726e0d",
+   "into": "019a4393-31d6-7aa7-816c-d5770e91a40e"
+  },
+  {
+   "kind": "food",
+   "from": "019ad80e-94d4-7b6e-8190-423f4e5bbb26",
+   "into": "019af0cb-1769-76d8-88ed-8a885f2696ff"
+  },
+  {
+   "kind": "food",
+   "from": "019a540d-aa95-7be7-8181-6a73c9ee17e4",
+   "into": "019a81f7-caf6-754e-8fe5-40348c86be9c"
+  },
+  {
+   "kind": "food",
+   "from": "019a9844-a731-72d5-852a-1ee26b041246",
+   "into": "019ac9ee-52ec-77b6-8c59-3d9b14ad2fc2"
+  },
+  {
+   "kind": "food",
+   "from": "019a17ae-7d04-70df-8100-cebbf2ff7ba8",
+   "into": "019a2d61-3e25-728a-883c-5e3690b2acd9"
+  },
+  {
+   "kind": "food",
+   "from": "019a3ef3-b0a7-75d3-8357-946b98d6a5d3",
+   "into": "019a2d61-3e25-728a-883c-5e3690b2acd9"
+  },
+  {
+   "kind": "food",
+   "from": "019a8dc1-2ca8-796d-8fb9-c687346ac5df",
+   "into": "019a2d61-3e25-728a-883c-5e3690b2acd9"
+  },
+  {
+   "kind": "food",
+   "from": "019abc29-d18e-7d2e-8469-278592933518",
+   "into": "019a2d61-3e25-728a-883c-5e3690b2acd9"
+  },
+  {
+   "kind": "food",
+   "from": "019ae1c6-0db7-7e2b-8276-6ac44b74111e",
+   "into": "019a2d61-3e25-728a-883c-5e3690b2acd9"
+  },
+  {
+   "kind": "food",
+   "from": "019a3cd1-88e8-7694-802b-7cb042d86d8b",
+   "into": "019abe94-6ccd-71d2-8449-03e8e27ce5c5"
+  },
+  {
+   "kind": "food",
+   "from": "019a3eed-f9a7-78a7-813b-0349b4720c5c",
+   "into": "019abe94-6ccd-71d2-8449-03e8e27ce5c5"
+  },
+  {
+   "kind": "food",
+   "from": "019ace28-6308-7e59-8692-b84a21803884",
+   "into": "019a64c8-3de5-7c2f-8c32-02329301acec"
+  },
+  {
+   "kind": "food",
+   "from": "019adcac-4a29-759e-8112-e04ad8d5112e",
+   "into": "019aa892-349f-7293-89bd-6fdfcdeaaecb"
+  },
+  {
+   "kind": "food",
+   "from": "019a585e-8180-7bde-8950-e948a761748b",
+   "into": "019a3bf3-68cc-7cdd-8b0f-6ea7fc2fca6a"
+  },
+  {
+   "kind": "food",
+   "from": "019afadb-57e3-7909-8648-d56b2abbc898",
+   "into": "019ac0eb-9571-7e21-8179-a19d2fea9081"
+  },
+  {
+   "kind": "food",
+   "from": "019a9e98-927d-7918-8ed9-dfdf3f4f49b5",
+   "into": "019a69ed-8414-7b46-8555-1698b6a134f6"
+  },
+  {
+   "kind": "food",
+   "from": "019a5234-70d7-7447-8483-f07275fd3d15",
+   "into": "019ab92c-d949-7810-8689-a78f82cd914f"
+  },
+  {
+   "kind": "food",
+   "from": "019a7559-b706-7b41-8802-705c5dc27476",
+   "into": "019a533d-2caa-7c7c-88da-397fcb864e54"
+  },
+  {
+   "kind": "food",
+   "from": "019a31c3-1ff1-7492-8786-40e5d55cf242",
+   "into": "019a6520-93a1-7a5a-817f-d957c78a53dc"
+  },
+  {
+   "kind": "food",
+   "from": "019ab928-8d32-7c19-8d53-647aae72e393",
+   "into": "019a575a-c535-71a9-8ee8-a90bd84d4208"
+  },
+  {
+   "kind": "food",
+   "from": "019a2754-6b40-704e-85fb-e09c9e8ad251",
+   "into": "019a1fc7-198f-78e8-807b-55f78f97ff67"
+  },
+  {
+   "kind": "food",
+   "from": "019a4236-3cbf-79bf-8fe1-0415833bb6f7",
+   "into": "019a022f-bfdf-7d7a-839d-6da33b617416"
+  },
+  {
+   "kind": "food",
+   "from": "019a5b1f-9755-7ecd-813b-ac6d587b61dd",
+   "into": "019afcae-d004-7d78-8bbb-b998395d425b"
+  },
+  {
+   "kind": "food",
+   "from": "019a166a-ced4-7da8-87b4-6f474df80689",
+   "into": "019ac8e0-a11d-7fff-8ef1-0f40256f5dc0"
+  },
+  {
+   "kind": "food",
+   "from": "019aa9a1-83ad-75ae-84f0-7cc2a306f2e2",
+   "into": "019ac8e0-a11d-7fff-8ef1-0f40256f5dc0"
+  },
+  {
+   "kind": "food",
+   "from": "019a29af-b437-7c12-871a-35c9d7ac944f",
+   "into": "019a3aad-7e7a-7e46-8e85-15ab33bf2dc6"
+  },
+  {
+   "kind": "food",
+   "from": "019ab9eb-5a2b-70d0-869d-a4663b723083",
+   "into": "019a74dc-9594-77f1-83ac-c212337ed294"
+  },
+  {
+   "kind": "food",
+   "from": "019a1821-1927-769c-8ec7-a5a23bde5c6e",
+   "into": "019a7eca-f611-76e3-8ca3-92fef60227f1"
+  },
+  {
+   "kind": "food",
+   "from": "019a3e7b-2d0a-7c73-8488-d5e79a45db22",
+   "into": "019a2c07-ab8c-73eb-8653-35563df56ea9"
+  },
+  {
+   "kind": "food",
+   "from": "019ac475-9d95-7eb7-817f-47513c737fd3",
+   "into": "019af0c0-8631-7d1f-844a-6771be96b1fd"
+  },
+  {
+   "kind": "food",
+   "from": "019a73a8-c014-7bea-87ef-13e767e0a858",
+   "into": "019a3848-8bb8-7099-8b4b-8088fb51c625"
+  },
+  {
+   "kind": "food",
+   "from": "019a1f80-0242-79c2-815c-8e0ba0501932",
+   "into": "019aa2b5-589d-75b1-87b9-15b040390282"
+  },
+  {
+   "kind": "food",
+   "from": "019a9bdd-cb49-7e71-845c-f81f7207e6b2",
+   "into": "019a54e6-18cb-7157-8b43-bd9ad783bbab"
+  },
+  {
+   "kind": "food",
+   "from": "019adfb1-9095-774b-8ec4-0a81f3fe14cc",
+   "into": "019a0068-0d37-73b1-846b-c5a20e06fe61"
+  },
+  {
+   "kind": "food",
+   "from": "019a81f0-1049-78c7-8d29-11aade51703a",
+   "into": "019aa085-0a70-7dc1-8602-cd70e8bf86d3"
+  },
+  {
+   "kind": "food",
+   "from": "019ad108-33c1-740f-87a1-c442be35a4f6",
+   "into": "019adabb-68f3-7611-8af9-2e87d5826d69"
+  },
+  {
+   "kind": "food",
+   "from": "019a0dd9-2017-7499-8ce2-e2e28d0a61fe",
+   "into": "019a662a-746e-7531-87bf-863585b82f92"
+  },
+  {
+   "kind": "food",
+   "from": "019ae034-cf07-7fc7-8325-fe3d7718d536",
+   "into": "019a460d-53c3-72e9-8e80-e630de17ba86"
+  },
+  {
+   "kind": "food",
+   "from": "019ad8bc-1c69-794f-8df3-8d361ef641a4",
+   "into": "019a2e0d-a235-7dac-80ac-55765f7843f5"
+  },
+  {
+   "kind": "food",
+   "from": "019a8997-90e6-737c-8d66-8d743f3ea5fd",
+   "into": "019ab0fc-3365-788a-84eb-0673fdb4227b"
+  },
+  {
+   "kind": "food",
+   "from": "019a62b5-607d-79b5-8eb8-1c30822bf824",
+   "into": "019aecd5-deed-7186-8997-fddb5630770b"
+  },
+  {
+   "kind": "food",
+   "from": "019a7354-0de2-7027-8f98-bc01664f1115",
+   "into": "019a3664-5bab-78c4-8df6-30f83b5f8be8"
+  },
+  {
+   "kind": "food",
+   "from": "019a5573-bedf-7d76-854d-a5efc0023feb",
+   "into": "019a958d-531e-7510-874e-f09fa45fff7e"
+  },
+  {
+   "kind": "food",
+   "from": "019ade7c-1f46-77fc-8c1c-644cb8271bb5",
+   "into": "019ae9ab-4728-7540-8c7d-d2bafad652ab"
+  },
+  {
+   "kind": "food",
+   "from": "019a517d-ed47-74db-871b-d7cd0dd43454",
+   "into": "019a6052-9851-75bc-8136-24242213dca2"
+  },
+  {
+   "kind": "food",
+   "from": "019aa8c5-5a1e-71df-8e8d-c2e5d5b644c3",
+   "into": "019a7b20-cdb0-7bc0-84ea-31693cd5d2ba"
+  },
+  {
+   "kind": "food",
+   "from": "019a1b8d-16d6-77f6-8548-b77a657d7349",
+   "into": "019af0c1-a993-705d-8219-46eca44014e2"
+  },
+  {
+   "kind": "food",
+   "from": "019ac9e2-ce11-705a-8b79-517de18d1112",
+   "into": "019afad7-cb39-70b4-8f73-af94c48aafff"
+  },
+  {
+   "kind": "food",
+   "from": "019a6532-837c-74e1-82e2-9035f65c4764",
+   "into": "019a00f5-8fa9-79a4-804a-5df7bec1ba63"
+  },
+  {
+   "kind": "food",
+   "from": "019a2a13-972c-7a45-825a-4bf1dbae0931",
+   "into": "019a82f1-164c-7a3b-8023-f6450b027b1a"
+  },
+  {
+   "kind": "food",
+   "from": "019ac464-65e6-7bc8-84fb-a0e6243cf8be",
+   "into": "019afff7-1e79-723b-85d6-e0e2a2d9c028"
+  },
+  {
+   "kind": "food",
+   "from": "019a3061-5d39-717b-8acb-88c8138803aa",
+   "into": "019ab9a9-2a3d-7b34-8d96-62ab3847fddc"
+  },
+  {
+   "kind": "food",
+   "from": "019af1ff-8319-7c5f-8455-46692ffa782d",
+   "into": "019ad36f-c5a7-7fee-8b4d-c35971f922c9"
+  },
+  {
+   "kind": "food",
+   "from": "019a4045-ddd5-7ebc-89bc-b4674c450904",
+   "into": "019a6c3d-8141-74c6-885f-f93537ef74ca"
+  },
+  {
+   "kind": "food",
+   "from": "019af4fa-f7f1-72bf-84c0-3f4f4bae61f2",
+   "into": "019a0d1d-733f-7f53-8b8d-c25910451cf3"
+  },
+  {
+   "kind": "food",
+   "from": "019abdf9-8271-77c0-8765-30c0648e28e9",
+   "into": "019a2b0c-12b7-7bee-8765-1ec8f9967062"
+  },
+  {
+   "kind": "food",
+   "from": "019ac8d6-f6af-7ade-8f61-d5a4b635a463",
+   "into": "019a621a-4e35-70b1-8035-5e8b092336b7"
+  },
+  {
+   "kind": "food",
+   "from": "019a53a5-dad2-7b7a-85db-df94a912e55a",
+   "into": "019a240e-281d-7864-83c2-cb88dc6a8fbb"
+  },
+  {
+   "kind": "food",
+   "from": "019aa0d1-cca9-75b8-88ae-2ba7c0c30e94",
+   "into": "019a93d1-3782-75dc-83a4-98989fd66668"
+  },
+  {
+   "kind": "food",
+   "from": "019ae7be-dc90-7595-847d-75a85761916f",
+   "into": "019a9a37-940f-7a13-8034-ed81bc8d615b"
+  },
+  {
+   "kind": "food",
+   "from": "019a8bbe-cc2a-7793-8c97-b83cac96bb7c",
+   "into": "019ad087-0262-7dfe-80bb-20f1f5524c73"
+  },
+  {
+   "kind": "food",
+   "from": "019ae542-1e1a-7d30-8289-167d1ddafde1",
+   "into": "019a5ddd-a833-7d42-8100-222e8a78f15a"
+  },
+  {
+   "kind": "food",
+   "from": "019a356f-e4e0-776e-8932-e62d362a23a4",
+   "into": "019ae934-78b4-7e4e-81b3-fbd07bc55d21"
+  },
+  {
+   "kind": "food",
+   "from": "019aa051-53c4-7116-821d-470b42228723",
+   "into": "019af338-ae21-7481-85a4-75d29234501c"
+  },
+  {
+   "kind": "food",
+   "from": "019a181f-3d81-7531-824e-24c752effaf6",
+   "into": "019a34a3-e6a7-7688-8d4b-5c07e967d939"
+  },
+  {
+   "kind": "food",
+   "from": "9567a5c3-0d4d-5b8e-9164-6e70b5f2b2c0",
+   "into": "019a34a3-e6a7-7688-8d4b-5c07e967d939"
+  },
+  {
+   "kind": "food",
+   "from": "019ad37e-5ff6-77f1-8810-70f03bff4460",
+   "into": "019a0a6c-3baa-73e6-810e-500988e7b068"
+  },
+  {
+   "kind": "food",
+   "from": "15606f30-a25d-5ec5-a07b-1c0406775e2d",
+   "into": "019a0a6c-3baa-73e6-810e-500988e7b068"
+  },
+  {
+   "kind": "food",
+   "from": "019ab7f9-838e-7529-8cb4-407d2e8f3e4a",
+   "into": "019ae68a-9459-7c91-8f85-13294e0b701b"
+  },
+  {
+   "kind": "food",
+   "from": "019a95d2-c57d-74b4-870e-79dd55930739",
+   "into": "019a3c37-cc52-7780-869c-39c14fa6ace8"
+  },
+  {
+   "kind": "food",
+   "from": "019a3778-3978-7c2c-887f-5f19d57a728d",
+   "into": "019abed3-a570-708c-8834-9176886f287a"
+  },
+  {
+   "kind": "food",
+   "from": "019a04dd-1e5c-719e-897f-32d827dccb14",
+   "into": "019a5af2-3548-7fca-81b9-ad028042d3ef"
+  },
+  {
+   "kind": "food",
+   "from": "019a1a77-7b3d-7185-8fed-20b4625b051f",
+   "into": "019a5af2-3548-7fca-81b9-ad028042d3ef"
+  },
+  {
+   "kind": "food",
+   "from": "019a40af-f58b-7397-842c-7ef79e02b7ed",
+   "into": "019a5af2-3548-7fca-81b9-ad028042d3ef"
+  },
+  {
+   "kind": "food",
+   "from": "019a9160-4dc7-7a67-8ac4-db77fcfd38c5",
+   "into": "019a5af2-3548-7fca-81b9-ad028042d3ef"
+  },
+  {
+   "kind": "food",
+   "from": "019ad5ff-6395-74c5-8eab-4fbcef32c830",
+   "into": "019a5af2-3548-7fca-81b9-ad028042d3ef"
+  },
+  {
+   "kind": "food",
+   "from": "019a3970-93dc-737e-81ab-f9d7b228e6f9",
+   "into": "019a3142-06d8-7fd7-8a05-e9af8036dda5"
+  },
+  {
+   "kind": "food",
+   "from": "019a8e9d-ace6-7573-875d-a46ae383f486",
+   "into": "019a3142-06d8-7fd7-8a05-e9af8036dda5"
+  },
+  {
+   "kind": "food",
+   "from": "019a9c88-a6d3-7cff-83b2-794d50500794",
+   "into": "019a3142-06d8-7fd7-8a05-e9af8036dda5"
+  },
+  {
+   "kind": "food",
+   "from": "019aabac-7f92-74a5-87e3-16135651b263",
+   "into": "019a3142-06d8-7fd7-8a05-e9af8036dda5"
+  },
+  {
+   "kind": "food",
+   "from": "019ad43d-75bd-7d71-8bc7-bc704e4128f1",
+   "into": "019a3142-06d8-7fd7-8a05-e9af8036dda5"
+  },
+  {
+   "kind": "food",
+   "from": "019a4e02-5c02-77e2-84ad-64c3db11197b",
+   "into": "019a85fc-62b5-785a-8955-5c9653f6c164"
+  },
+  {
+   "kind": "food",
+   "from": "019aa9f0-8fc1-7584-889f-e73c7cb6fcd9",
+   "into": "019a85fc-62b5-785a-8955-5c9653f6c164"
+  },
+  {
+   "kind": "food",
+   "from": "019af1d9-bb79-707d-855c-d4a2744321e9",
+   "into": "019a85fc-62b5-785a-8955-5c9653f6c164"
+  },
+  {
+   "kind": "food",
+   "from": "019a44a6-1570-71b0-86e3-2bc2e7f5e608",
+   "into": "019a1f64-c21b-7ff6-8805-e0597a876bda"
+  },
+  {
+   "kind": "food",
+   "from": "019aa46a-ed4d-7b97-8e3f-ce9df5df76c8",
+   "into": "019a610a-3694-7f8c-808f-bd41865ecca2"
+  },
+  {
+   "kind": "food",
+   "from": "019acdba-fe4a-70ca-8331-489000d6a479",
+   "into": "019a610a-3694-7f8c-808f-bd41865ecca2"
+  },
+  {
+   "kind": "food",
+   "from": "019a3fd0-886c-7b0c-8ed2-6fb60a7e8eaa",
+   "into": "019a865b-d415-77e6-80bc-73cb302663db"
+  },
+  {
+   "kind": "food",
+   "from": "019a5ca1-d462-7205-8d68-6be1a4903100",
+   "into": "019a865b-d415-77e6-80bc-73cb302663db"
+  },
+  {
+   "kind": "food",
+   "from": "019a71e7-a143-7e9d-8c93-f3829f7a1900",
+   "into": "019a76a7-9f6e-7db7-8988-7befb474905d"
+  },
+  {
+   "kind": "food",
+   "from": "019a2aa6-6a21-7b1b-82e7-5ae6c253d9f2",
+   "into": "019ae90a-ffff-7279-82ce-dad8d3fa6533"
+  },
+  {
+   "kind": "food",
+   "from": "019aa445-965c-752c-833d-18a415d00225",
+   "into": "019ae90a-ffff-7279-82ce-dad8d3fa6533"
+  },
+  {
+   "kind": "food",
+   "from": "019ae740-427d-7e59-82b2-33d819f083a0",
+   "into": "019a85d7-d665-7951-8437-8fd3ebb9e9f7"
+  },
+  {
+   "kind": "food",
+   "from": "019a3ce0-4aa2-7563-8da7-2ac10a0aef40",
+   "into": "019abb04-d448-7ee8-84ad-a3d3ae42babb"
+  },
+  {
+   "kind": "food",
+   "from": "019a4aa2-5fa1-7cad-80da-057a3b03ef9d",
+   "into": "019abb04-d448-7ee8-84ad-a3d3ae42babb"
+  },
+  {
+   "kind": "food",
+   "from": "019a384f-31f1-707b-8dd5-0a1cc919047b",
+   "into": "019a45fc-a231-7676-86b3-0fb6900017e6"
+  },
+  {
+   "kind": "food",
+   "from": "019a2d80-fc4d-7013-8db5-785d4efc3375",
+   "into": "019ae681-67dc-7f4a-84e3-6318b613b82b"
+  },
+  {
+   "kind": "food",
+   "from": "019aed94-7100-7aaa-810f-7f2a59dbe4df",
+   "into": "019ae681-67dc-7f4a-84e3-6318b613b82b"
+  },
+  {
+   "kind": "food",
+   "from": "019a7349-5c3f-70cf-81be-44df103d5714",
+   "into": "019ae826-1f15-7dc1-81a3-bf461cb5d053"
+  },
+  {
+   "kind": "food",
+   "from": "019ac3a1-ce6b-7785-84e6-c43e33152ef4",
+   "into": "019ae826-1f15-7dc1-81a3-bf461cb5d053"
+  },
+  {
+   "kind": "food",
+   "from": "019a0351-6caa-7ae8-874a-e796396cf076",
+   "into": "019a5098-165e-7226-8ecd-892dc65987ae"
+  },
+  {
+   "kind": "food",
+   "from": "019a219f-a770-743e-8ccc-85e7d2e3db38",
+   "into": "019a5098-165e-7226-8ecd-892dc65987ae"
+  },
+  {
+   "kind": "food",
+   "from": "019a30b5-2bc8-7df0-807b-cccb739f9197",
+   "into": "019a5098-165e-7226-8ecd-892dc65987ae"
+  },
+  {
+   "kind": "food",
+   "from": "019a3dfc-cf9c-769c-8a2a-0c79620fbe02",
+   "into": "019a5098-165e-7226-8ecd-892dc65987ae"
+  },
+  {
+   "kind": "food",
+   "from": "019aa669-d8dc-7d58-85c3-bed91d9004c4",
+   "into": "019a5098-165e-7226-8ecd-892dc65987ae"
+  },
+  {
+   "kind": "food",
+   "from": "019ab73f-3b38-7e39-8b06-f97c753bb1a7",
+   "into": "019a5098-165e-7226-8ecd-892dc65987ae"
+  },
+  {
+   "kind": "food",
+   "from": "019a156f-68ce-76fa-87d6-014bab9c05fe",
+   "into": "019a6674-4f14-7901-85a6-f4a30dd41cf4"
+  },
+  {
+   "kind": "food",
+   "from": "019a1fbf-f756-795c-8cfd-32a3d35e44e8",
+   "into": "019a6674-4f14-7901-85a6-f4a30dd41cf4"
+  },
+  {
+   "kind": "food",
+   "from": "019a20d6-caaa-72e0-877c-f2766fd08dd5",
+   "into": "019a6674-4f14-7901-85a6-f4a30dd41cf4"
+  },
+  {
+   "kind": "food",
+   "from": "019a51fb-99ba-75ce-88f2-37cf86c166f2",
+   "into": "019a6674-4f14-7901-85a6-f4a30dd41cf4"
+  },
+  {
+   "kind": "food",
+   "from": "019a7ca1-2a6c-7719-8c63-92bdb9debcb4",
+   "into": "019a6674-4f14-7901-85a6-f4a30dd41cf4"
+  },
+  {
+   "kind": "food",
+   "from": "019ae57f-2c40-720b-8540-764115f1cc4e",
+   "into": "019a6674-4f14-7901-85a6-f4a30dd41cf4"
+  },
+  {
+   "kind": "food",
+   "from": "019a40cb-8e41-7b16-8b11-b49feb24f706",
+   "into": "019ad339-ff6f-7ab4-80c8-b4c075417ae5"
+  },
+  {
+   "kind": "food",
+   "from": "019a816e-f56c-7f80-88f0-4241cfaa33f8",
+   "into": "019ad339-ff6f-7ab4-80c8-b4c075417ae5"
+  },
+  {
+   "kind": "food",
+   "from": "019a16c5-d7c4-7623-8926-bb11413fc601",
+   "into": "019aa28f-5744-7d29-8481-bd22e352e9c7"
+  },
+  {
+   "kind": "food",
+   "from": "019afaf9-7d57-7bdf-83ea-9862c60e5cfe",
+   "into": "019a14f9-58a6-762d-80a2-b849efa3d350"
+  },
+  {
+   "kind": "food",
+   "from": "019a55cc-e267-71af-8518-38449a8afce3",
+   "into": "019af048-8477-7730-8952-527fb0ffcf3f"
+  },
+  {
+   "kind": "food",
+   "from": "019a05c1-2106-7152-84d5-98f8993d22d4",
+   "into": "019a178e-1cee-7345-87f3-471ee661d82b"
+  },
+  {
+   "kind": "food",
+   "from": "019ac940-6b2d-7b77-82bf-37ecc77f9bf1",
+   "into": "019aeaad-e5fb-768d-8b15-5a72cdce747c"
+  },
+  {
+   "kind": "food",
+   "from": "019ad1ff-eafb-736a-8fea-f4b1ae07ab62",
+   "into": "019aeaad-e5fb-768d-8b15-5a72cdce747c"
+  },
+  {
+   "kind": "food",
+   "from": "019a5bb2-953d-7ca5-8f6b-fb7a984aead4",
+   "into": "019a415b-77f6-714c-8e82-85951670bbf1"
+  },
+  {
+   "kind": "food",
+   "from": "019aaa1f-6ea5-76ad-80d3-8fe0fb8fbb98",
+   "into": "019a415b-77f6-714c-8e82-85951670bbf1"
+  },
+  {
+   "kind": "food",
+   "from": "019a5440-027c-7206-8454-5459c0c41644",
+   "into": "019ada08-a81e-7db2-8bf5-5c18dcaebdc2"
+  },
+  {
+   "kind": "food",
+   "from": "6639ba37-5b14-425d-b688-d49658fa42e2",
+   "into": "019ada08-a81e-7db2-8bf5-5c18dcaebdc2"
+  },
+  {
+   "kind": "food",
+   "from": "019a45f0-526a-722c-86b6-f630d298595d",
+   "into": "019ac627-3462-7368-8804-6cbfc547f4cc"
+  },
+  {
+   "kind": "food",
+   "from": "019afc19-216a-79f7-8790-04ad355a2e3c",
+   "into": "019ac627-3462-7368-8804-6cbfc547f4cc"
+  },
+  {
+   "kind": "food",
+   "from": "019a8432-dbd3-7545-84a1-9633ed8dbd38",
+   "into": "019aca76-f636-7ad9-8f81-92da734d06c9"
+  },
+  {
+   "kind": "food",
+   "from": "019a3297-2fe3-7293-8cee-be971a15337d",
+   "into": "019a0d34-e71c-7e23-8ab6-2b7f031d233c"
+  },
+  {
+   "kind": "food",
+   "from": "019a0fe3-499d-7aba-8d8b-e171e402c18a",
+   "into": "019a65c2-93de-7b09-870f-c5b0e6b0bf39"
+  },
+  {
+   "kind": "food",
+   "from": "019a7342-cd8c-79d8-8468-0b0920c3e652",
+   "into": "019a06ec-c2ca-7592-8ac7-736f30b5c40c"
+  },
+  {
+   "kind": "food",
+   "from": "019a9397-9b2e-72cc-831b-1aa3e94bdd2b",
+   "into": "019a06ec-c2ca-7592-8ac7-736f30b5c40c"
+  },
+  {
+   "kind": "food",
+   "from": "019a9455-ef89-741e-8118-3001c4997e56",
+   "into": "019a06ec-c2ca-7592-8ac7-736f30b5c40c"
+  },
+  {
+   "kind": "food",
+   "from": "019ac36b-d5d0-7a25-805e-7c60ce1dabe0",
+   "into": "019ad2a0-6f5f-73cf-88c6-41692b8e4dc7"
+  },
+  {
+   "kind": "food",
+   "from": "019a072d-f704-7071-8c9d-8c27f310a673",
+   "into": "019a82ed-1962-7ad8-8b3f-25401a6c58df"
+  },
+  {
+   "kind": "food",
+   "from": "019a530a-6ead-7a03-82a9-9ac820d1308d",
+   "into": "019afcf8-bf32-70c0-8a45-1577bf0ca2c5"
+  },
+  {
+   "kind": "food",
+   "from": "019a1a28-4e98-7571-8a28-0cde23f0d453",
+   "into": "019afd2f-4041-7cc7-8128-e231ca3cd6b0"
+  },
+  {
+   "kind": "food",
+   "from": "019a640e-3c24-747f-8fe0-34501322a58b",
+   "into": "019a53a8-4dc4-7cb8-84e8-b1c23d1c65a0"
+  },
+  {
+   "kind": "food",
+   "from": "019a87b9-c47a-7692-810f-09127096b31d",
+   "into": "019a6d0a-7f16-7c8c-8599-7a5ca5d99f26"
+  },
+  {
+   "kind": "food",
+   "from": "019ae09d-1184-7507-85ac-fcc5ec84a375",
+   "into": "019abdda-99fb-70d2-89ff-aa68fb32e79d"
+  },
+  {
+   "kind": "food",
+   "from": "019accbf-bb97-7918-81a0-03125c4d0839",
+   "into": "019a8e97-8271-7df6-811c-7ff09019f64c"
+  },
+  {
+   "kind": "food",
+   "from": "019a8427-553a-7cef-82eb-2ebae3bf72e4",
+   "into": "019aa653-ea67-71a2-897c-90337706c452"
+  },
+  {
+   "kind": "food",
+   "from": "019ae290-62d0-7b18-8fba-40c89313d27c",
+   "into": "019aa653-ea67-71a2-897c-90337706c452"
+  },
+  {
+   "kind": "food",
+   "from": "019acbb4-637e-72ad-8c55-b630430e0ca8",
+   "into": "019a0f59-6d02-7779-8636-d9492a7f4189"
+  },
+  {
+   "kind": "food",
+   "from": "019a0923-8304-7f98-861c-eba15a8b5cf8",
+   "into": "019a2907-2096-70f1-8853-af0a4de95b7d"
+  },
+  {
+   "kind": "food",
+   "from": "019a1544-4ed7-7ba5-82bd-0809fbb066cc",
+   "into": "019a887c-330c-78e6-8042-ee22a5309fd0"
+  },
+  {
+   "kind": "food",
+   "from": "019aea23-1b2c-7ecc-8994-2257e5be83d7",
+   "into": "019ad6f3-e396-772e-8090-b14f322c03d0"
+  },
+  {
+   "kind": "food",
+   "from": "194df023-d194-458b-9b39-5b2af18b7bf9",
+   "into": "019ad6f3-e396-772e-8090-b14f322c03d0"
+  },
+  {
+   "kind": "food",
+   "from": "019a2ab5-dcbd-7d3d-8b1b-9d3add42d306",
+   "into": "019a3a98-14cc-79f5-8859-a5c002222c06"
+  },
+  {
+   "kind": "food",
+   "from": "019adcdc-cb74-7554-8e74-dcbd6fde91db",
+   "into": "019a61bd-c007-7a5f-8249-a08786c44934"
+  },
+  {
+   "kind": "food",
+   "from": "019aa01f-fe77-781a-80dc-55add76fcc44",
+   "into": "019a67d4-63bb-7bcf-8a41-87a53d7831f6"
+  },
+  {
+   "kind": "food",
+   "from": "019a4de0-ca3e-7248-88c9-5f3840e7a816",
+   "into": "019ab566-4bbc-7c71-8f5b-5f3ab0bf1782"
+  },
+  {
+   "kind": "food",
+   "from": "019a9efd-118b-79e6-86be-6c61aa07a30b",
+   "into": "019ab566-4bbc-7c71-8f5b-5f3ab0bf1782"
+  },
+  {
+   "kind": "food",
+   "from": "019a217c-997d-7bf5-874d-660b33de091c",
+   "into": "019ab748-88c0-7c5b-8c3a-e29ed203047b"
+  },
+  {
+   "kind": "food",
+   "from": "019a8c4f-9531-71ef-8f15-c7fbe473cdbb",
+   "into": "019a43b1-1589-7d97-8d99-8816edde8996"
+  },
+  {
+   "kind": "food",
+   "from": "019a344f-ba50-7b4c-8e20-06d075ee43f3",
+   "into": "019a3981-9681-70b2-8a98-53012a19f398"
+  },
+  {
+   "kind": "food",
+   "from": "51fcd67b-295d-4cf9-88a2-2e083df640ee",
+   "into": "019adca7-aef0-76bb-8725-e43da348280f"
+  },
+  {
+   "kind": "food",
+   "from": "f192709a-71f9-4af3-b317-c66254c3b626",
+   "into": "019adca7-aef0-76bb-8725-e43da348280f"
+  },
+  {
+   "kind": "food",
+   "from": "5c46ba92-ab57-44fc-acd6-507484b732f4",
+   "into": "019ad73d-d6e8-7199-8bc9-31fd1bc166e1"
+  },
+  {
+   "kind": "food",
+   "from": "d46f229a-4835-4db8-9f17-331e5f8960a3",
+   "into": "019ad73d-d6e8-7199-8bc9-31fd1bc166e1"
+  },
+  {
+   "kind": "food",
+   "from": "019abc73-5fd8-779f-8d65-08b86c982e70",
+   "into": "019a359e-5573-7249-8f0f-1a5ecf7dcd98"
+  },
+  {
+   "kind": "food",
+   "from": "019a41d4-245a-7725-8e3a-79bb5a6d2e05",
+   "into": "019a2178-c2f8-7e78-8510-fd3de054d97a"
+  },
+  {
+   "kind": "food",
+   "from": "019aa644-a6af-7d52-8116-629a826b405f",
+   "into": "019a1d99-cd95-70d3-82ca-ad93390bee70"
+  },
+  {
+   "kind": "food",
+   "from": "019a2322-2b5b-7843-8fdb-48a1a3433232",
+   "into": "019a2a5b-7160-77f2-8762-7c8dc5e82aa6"
+  },
+  {
+   "kind": "food",
+   "from": "019a0750-f42a-7298-8321-333fbeea830a",
+   "into": "019a6801-ccfd-735e-897e-c42b6cd51242"
+  },
+  {
+   "kind": "food",
+   "from": "019a65ef-bb08-7b42-892a-8b5e10507725",
+   "into": "019a23d0-5c4f-739b-86f3-2007d339cb8f"
+  },
+  {
+   "kind": "food",
+   "from": "019a746d-1ce3-7143-8c88-891ac21b8a34",
+   "into": "019a7e07-7515-73c7-80e5-91ea2f30bf6f"
+  },
+  {
+   "kind": "food",
+   "from": "019a0dd2-e3c5-7da3-815a-e0e44d4fefa6",
+   "into": "019a2f93-f67f-76f1-8679-7470db20d792"
+  },
+  {
+   "kind": "food",
+   "from": "7215c443-dcc7-4888-8425-d6950ba3365a",
+   "into": "019a2f93-f67f-76f1-8679-7470db20d792"
+  },
+  {
+   "kind": "food",
+   "from": "243987d5-2f2b-53a1-a1f1-9e12bdfa9610",
+   "into": "019ab60c-ff67-7ecc-80d2-027204bb695b"
+  },
+  {
+   "kind": "food",
+   "from": "019aa8e0-1e56-7c9e-85e1-4cc0aa4d3f93",
+   "into": "019a522d-bd02-7149-80b0-ff540ace6a5b"
+  },
+  {
+   "kind": "food",
+   "from": "019a1c41-7a96-7df1-8114-b3c901949a71",
+   "into": "019abd18-ffce-70e5-8033-3992ea17d37e"
+  },
+  {
+   "kind": "food",
+   "from": "b9a397bb-6e6b-4232-9e01-36c412e599af",
+   "into": "019abd18-ffce-70e5-8033-3992ea17d37e"
+  },
+  {
+   "kind": "food",
+   "from": "019a733d-f53a-7eae-8880-fcae06ffcfdd",
+   "into": "019ab7c9-b7d9-765b-8d46-e2abc147e8d1"
+  },
+  {
+   "kind": "food",
+   "from": "019a52fd-273a-7c18-8cd8-48c217a46f95",
+   "into": "019a2939-32a0-7dff-8a30-faa4bdec3efe"
+  },
+  {
+   "kind": "food",
+   "from": "06ca2556-f794-4a6f-a833-6274d508e213",
+   "into": "019a855c-2eec-7002-8720-56d82969bf1d"
+  },
+  {
+   "kind": "food",
+   "from": "019ac472-6750-7718-8a7a-22747133f637",
+   "into": "019a0c74-f4f1-7859-87ad-13c3a38ff7ac"
+  },
+  {
+   "kind": "food",
+   "from": "019a897d-0cf2-7cc5-8b45-f9b8dab96154",
+   "into": "019a3d3a-8628-79cc-8a64-0b45f79feadc"
+  },
+  {
+   "kind": "food",
+   "from": "019a5e9f-0bc4-764f-88a1-80ce01076bd8",
+   "into": "019a9832-b0c0-78e2-8872-33d4dbb0607f"
+  },
+  {
+   "kind": "food",
+   "from": "019a73e1-05b0-75de-86b2-e65ee19eb441",
+   "into": "019a9832-b0c0-78e2-8872-33d4dbb0607f"
+  },
+  {
+   "kind": "food",
+   "from": "019a973a-76de-7d75-8603-2e5c9d5db8a8",
+   "into": "019a4126-b326-7907-82c7-1a5af3dc13fa"
+  },
+  {
+   "kind": "food",
+   "from": "019aa259-dc32-7541-8d71-92351fe76bae",
+   "into": "019a4c1f-8975-7782-84a5-6a650ccfd510"
+  },
+  {
+   "kind": "food",
+   "from": "019a3710-8f16-7479-8bc5-bb8d7e1653f2",
+   "into": "019a0588-d377-7703-81f3-a374796c9855"
   }
  ]
 }

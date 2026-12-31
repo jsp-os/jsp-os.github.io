@@ -5010,3 +5010,22 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 ## 1.401.0 (31.12.2026, PC 1.0.507): Magazin „Muskeln – Motor des Lebens“
 
 - iCoach.Me → Magazin, Longevity, 7 Seiten. Titelbild `icoach/magazin/muskeln-motor-des-lebens.jpg`, PDF unter `media/icoach/magazin/`.
+
+## 1.402.0 (31.12.2026, PC 1.0.508): Doppelte Einträge zusammenführen
+
+- Herstellerpakete nennen unter `merged` frühere, doppelte Einträge. `vendor.js` führt am Handy angelegte zusammen (Mahlzeiten, Rezepte, Pläne,
+  Einnahmen, Stacks, Strichcodes ziehen um); Einträge vom PC führt der PC zusammen. Vorschau und Meldung nennen die Zahl.
+- `itemmerge.js`: Vom PC zusammengeführte Einträge (`vereint.*` in den Einstellungen) werden beim Laden der PC-Datei umgestellt.
+- `machinesync.js` `MERGED_MACHINES`: 30 doppelte Maschinen (DHZ, Teca); Übungen und Gym-Einträge ziehen um.
+- Ablaufprüfung: „Herstellerpaket führt doppelte Einträge zusammen“ (`scripts/tools/funktion/ablaeufe.mjs`).
+
+## 1.402.1 (31.12.2026, PC 1.0.509): Nap zählt in der Tagesaussage
+
+- `connections.js` `verdictData`: Schlaf und Erholungswert mit den Nickerchen des Tages, der Morgenwert steht dabei.
+
+## 1.403.0 (31.12.2026): Durch die Maschinenbilder blättern
+
+Wunsch des Nutzers 31.12.2026 21:33 (Aufnahme). Bild in der Maschinendatenbank angetippt: nach rechts wischen = nächste, nach links = vorige
+Maschine der Auswahl (Suche, Filter, Sortierung), nur Maschinen mit Bild; auch in den Listen unter „Meine Gyms“. ‹ › und Pfeiltasten gehen auch.
+Mehrere Bilder einer Maschine: Bild antippen. Nach dem Schließen steht die Liste bei der zuletzt gezeigten Maschine. Achtung: In den Details
+einer Maschine ist es seit 1.217.0 umgekehrt (nach links = nächste).

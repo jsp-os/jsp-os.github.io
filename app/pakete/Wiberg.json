@@ -5,7 +5,7 @@
   "key": "wiberg",
   "manufacturer": "WIBERG",
   "title": "WIBERG – Gewürze, Kräuter, Mischungen, Essige, Öle, Saucen, Suppen …",
-  "version": "2026.12.14.2",
+  "version": "2026.12.31.5",
   "source": "https://www.wiberg.eu/de/produkte",
   "description": "Produkte von www.wiberg.eu aus 13 Rubriken (Stand 09.12.2026) → Lebensmitteldatenbank, je Produkt mit Rubrik. Nährwerte je 100 g laut Produktseite."
  },
@@ -1265,27 +1265,6 @@
    "archived": false
   },
   {
-   "id": "019ae9de-ad80-773f-81ad-87cbca9474f5",
-   "name": "Zwiebel, Granulat",
-   "brand": "WIBERG",
-   "basisUnit": "g",
-   "energyKcal": 321,
-   "proteinG": 14.0,
-   "carbsG": 51.0,
-   "fatG": 2.7,
-   "fiberG": 20.0,
-   "sugarG": 39.0,
-   "saturatedFatG": 0.6,
-   "saltG": 0.23,
-   "monoFatG": 0.0,
-   "polyFatG": 1.2,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.wiberg.eu/de/produkte/294678-zwiebel-granulat (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Gewürze. Gebinde: Aroma-Tresor 1200 ml (Art.-Nr. 294678).",
-   "category": "Gewürze",
-   "archived": false
-  },
-  {
    "id": "019a8122-b53a-7940-8145-81cc65aef84a",
    "name": "Knoblauch, Granulat (Aroma-Beutel 1000 g)",
    "brand": "WIBERG",
@@ -1471,7 +1450,7 @@
    "archived": false
   },
   {
-   "id": "019a3a08-c8cd-746b-81d3-7b91080ca96c",
+   "id": "019ad5a2-efc2-78a3-8d24-23aa46f263e1",
    "name": "Basilikum, gefriergetrocknet",
    "brand": "WIBERG",
    "basisUnit": "g",
@@ -1534,7 +1513,7 @@
    "archived": false
   },
   {
-   "id": "019ae5e6-cf5d-71a1-88ae-99789b046025",
+   "id": "019aa608-1970-7e5e-8c59-3d74af8edbc3",
    "name": "Oregano, gefriergetrocknet",
    "brand": "WIBERG",
    "basisUnit": "g",
@@ -1614,7 +1593,7 @@
    "archived": false
   },
   {
-   "id": "019ae1c0-740e-7262-87de-cd0f00638e33",
+   "id": "019a1833-4e7a-72a6-819d-1ffc1db2a82f",
    "name": "Petersilie, gefriergetrocknet",
    "brand": "WIBERG",
    "basisUnit": "g",
@@ -1988,7 +1967,7 @@
    "archived": false
   },
   {
-   "id": "019a6763-e699-72e0-887d-b0ecc14d4fb5",
+   "id": "019a96bf-7091-7777-84af-fec68929432d",
    "name": "Majoran, gefriergetrocknet",
    "brand": "WIBERG",
    "basisUnit": "g",
@@ -4168,25 +4147,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.wiberg.eu/de/produkte/250639-aceto-balsamico-di-modena-g.g.a. (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Essige. Gebinde: Kanister weiß 5000 ml (Art.-Nr. 250639). Zutaten: Weinessig, konzentrierter Traubenmost, Farbstoff: AMMONSULFIT-ZUCKERKULÖR, Antioxidationsmittel: KALIUMMETABISULFIT. Enthält SULFIT.",
-   "category": "Essige",
-   "archived": false
-  },
-  {
-   "id": "019a0a67-8993-78b7-813b-483e6a27c3e7",
-   "name": "Aceto Balsamico di Modena g.g.A. (Flasche 1000 ml)",
-   "brand": "WIBERG",
-   "basisUnit": "g",
-   "energyKcal": 102,
-   "proteinG": 1.0,
-   "carbsG": 20.0,
-   "fatG": 0.0,
-   "fiberG": 0.0,
-   "sugarG": 19.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.wiberg.eu/de/produkte/108938-aceto-balsamico-di-modena-g.g.a. (Stand 09.12.2026); Werte je 100 g laut Produktseite. Rubrik: Essige. Gebinde: Flasche 1000 ml (Art.-Nr. 108938); Flasche 250 ml (Art.-Nr. 232623). Zutaten: Weinessig, konzentrierter Traubenmost, Farbstoff: AMMONSULFIT-ZUCKERKULÖR, Antioxidationsmittel: KALIUMMETABISULFIT.",
    "category": "Essige",
    "archived": false
   },
@@ -6929,5 +6889,42 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019ae9de-ad80-773f-81ad-87cbca9474f5",
+   "into": "019a7cda-9a9c-7c60-8eef-b3cd095f8f47"
+  },
+  {
+   "kind": "food",
+   "from": "019a3a08-c8cd-746b-81d3-7b91080ca96c",
+   "into": "019ad5a2-efc2-78a3-8d24-23aa46f263e1"
+  },
+  {
+   "kind": "food",
+   "from": "019ae5e6-cf5d-71a1-88ae-99789b046025",
+   "into": "019aa608-1970-7e5e-8c59-3d74af8edbc3"
+  },
+  {
+   "kind": "food",
+   "from": "019a7f09-8d2d-7885-86f6-d49273835b92",
+   "into": "019a4834-9a46-7224-8dd3-fa4c6d1df504"
+  },
+  {
+   "kind": "food",
+   "from": "019ae1c0-740e-7262-87de-cd0f00638e33",
+   "into": "019a1833-4e7a-72a6-819d-1ffc1db2a82f"
+  },
+  {
+   "kind": "food",
+   "from": "019a6763-e699-72e0-887d-b0ecc14d4fb5",
+   "into": "019a96bf-7091-7777-84af-fec68929432d"
+  },
+  {
+   "kind": "food",
+   "from": "019a0a67-8993-78b7-813b-483e6a27c3e7",
+   "into": "019a2b3e-13ba-731f-8fcd-5c70a451e5f1"
+  }
+ ]
 }

@@ -5,7 +5,7 @@
   "key": "bodylab-zero",
   "manufacturer": "BODYLAB",
   "title": "BODYLAB Zero Sirups & Vital Zero Drink",
-  "version": "2026.12.19.2",
+  "version": "2026.12.31.5",
   "source": "https://www.bodylab24.de",
   "description": "Zuckerfreie Sirupe und Getränkekonzentrate von BODYLAB (bodylab24.de), Stand 19.12.2026: Vital Zero Drink, ZERO Sirup BOMB (65 ml, 95 ml), Zero Barista Sirup Bomb → Lebensmitteldatenbank, je 100 g Konzentrat. Ohne Boxen, Doppelpacks und Bundles mit Dosierpumpe."
  },
@@ -411,25 +411,6 @@
    "archived": false
   },
   {
-   "id": "019a40df-5942-7a1b-8e94-3302d342d1ec",
-   "name": "ZERO Sirup BOMB (95 ml) – Orange",
-   "brand": "BODYLAB",
-   "basisUnit": "ml",
-   "energyKcal": 81.0,
-   "proteinG": 0.5,
-   "carbsG": 2.0,
-   "fatG": 0.5,
-   "fiberG": null,
-   "sugarG": 1.6,
-   "saturatedFatG": 0.1,
-   "saltG": 0.7,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.bodylab24.de/products/zero-sirup-bomb-95ml (Stand 19.12.2026). Werte je 100 g Konzentrat laut Hersteller, als 100 ml eingetragen (1 g ≈ 1 ml). Packung 95 ml. Zubereitung: ein Spritzer auf ein Glas Wasser (laut Seite unter 4 kcal je 100 ml fertig). Brennwert laut Hersteller höher als aus Fett, Kohlenhydraten und Eiweiß (Aromen, Süßungsmittel) – wie angegeben übernommen. Bezeichnung: Getränkekonzentrat zur Herstellung eines kalorienarmen Kaltgetränkes. Mit Orangenaroma. Mit Süßungsmitteln. Zutaten: Wasser, Säuerungsmittel: Citronensäure; 6 % Orangenfruchtkonzentrat, natürliches Aroma, Süßungsmittel: Acesulfam K; Salz, Süßungsmittel: Sucralose; färbendes Lebensmittel: Färberdistelkonzentrat, Zitrone; Stabilisator: Tocopherylacetat; Farbstoff: Beta-Apo-8'- Carotenal (C30); Konservierungsstoff: Kaliumsorbat; Verdickungsmittel: Xanthan.",
-   "category": "Sirup",
-   "archived": false
-  },
-  {
    "id": "019a78f7-df9b-7b7f-835f-db161d19b3fc",
    "name": "ZERO Sirup BOMB – Black Currant",
    "brand": "BODYLAB",
@@ -521,25 +502,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.bodylab24.de/products/zero-sirup-bomb-95ml (Stand 19.12.2026). Werte je 100 g Konzentrat laut Hersteller, als 100 ml eingetragen (1 g ≈ 1 ml). Packung 95 ml. Zubereitung: ein Spritzer auf ein Glas Wasser (laut Seite unter 4 kcal je 100 ml fertig). Brennwert laut Hersteller höher als aus Fett, Kohlenhydraten und Eiweiß (Aromen, Süßungsmittel) – wie angegeben übernommen. Bezeichnung: Getränkekonzentrat zur Herstellung eines kalorienarmen Kaltgetränkes, mit Süßungsmitteln. Orange-Cola mit Zucker und Süßungsmitteln. Zutaten: Wasser, Säuerungsmittel: Zitronensäure; 9% Sauerkirschsaftkonzentrat, natürliches Aroma, Süßungsmittel: Acesulfam K; färbendes Lebensmittel: schwarze Karotte; Salz, Süßungsmittel: Sucralose; Konservierungsstoff: Kaliumsorbat; Verdickungsmittel: Xanthan.",
-   "category": "Sirup",
-   "archived": false
-  },
-  {
-   "id": "019afe85-1bf9-7d61-8e60-c59e36f5b9bd",
-   "name": "ZERO Sirup BOMB – Cola-Orange",
-   "brand": "BODYLAB",
-   "basisUnit": "ml",
-   "energyKcal": 84.0,
-   "proteinG": 0.5,
-   "carbsG": 5.1,
-   "fatG": 0.5,
-   "fiberG": null,
-   "sugarG": 3.2,
-   "saturatedFatG": 0.1,
-   "saltG": 0.7,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.bodylab24.de/products/zero-sirup-bomb-65ml (Stand 19.12.2026). Werte je 100 g Konzentrat laut Hersteller, als 100 ml eingetragen (1 g ≈ 1 ml). Packung 65 ml. Zubereitung: ein Spritzer auf ein Glas Wasser (laut Seite unter 4 kcal je 100 ml fertig). Brennwert laut Hersteller höher als aus Fett, Kohlenhydraten und Eiweiß (Aromen, Süßungsmittel) – wie angegeben übernommen. Bezeichnung: Getränkekonzentrat zur Herstellung eines kalorienarmen Kaltgetränkes. Mit Orangen-Cola-Aroma. Mit Zucker und Süßungsmitteln. Zutaten: Wasser, Säuerungsmittel: Citronensäure; 6 % Orangensaftkonzentrat, Karamellzuckersirup, natürliche Aromen, Süßungsmittel: Acesulfam K; Salz, Süßungsmittel:Sucralose; Konservierungsstoff: Kaliumsorbat; Verdickungsmittel: Xanthan.",
    "category": "Sirup",
    "archived": false
   },
@@ -924,5 +886,17 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019a40df-5942-7a1b-8e94-3302d342d1ec",
+   "into": "019ad2a3-b688-794b-8ab9-b474af78b44e"
+  },
+  {
+   "kind": "food",
+   "from": "019afe85-1bf9-7d61-8e60-c59e36f5b9bd",
+   "into": "019a9a06-627b-7623-811f-613590f414a7"
+  }
+ ]
 }

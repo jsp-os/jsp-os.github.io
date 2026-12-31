@@ -5,7 +5,7 @@
   "key": "koro",
   "manufacturer": "KoRo",
   "title": "KoRo – Nüsse, Kerne, Hülsenfrüchte, Protein, Snacks",
-  "version": "2026.12.21",
+  "version": "2026.12.31.5",
   "source": "https://www.koro-shop.at/",
   "description": "Sortiment von koro-shop.at (Stand 21.12.2026) mit Nährwerten je 100 g/ml und Zutaten → Lebensmitteldatenbank. Ohne Sets, Boxen und Zubehör."
  },
@@ -142,7 +142,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/apple-pie-cluster-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Schokosnacks. Packung 1 kg. Preis 29,75 €. Allergene: Gluten (Getreide), Soja, Milch. Zutaten: 59 % weiße Schokolade (Zucker, Kakaobutter, VOLLMILCHPULVER, LACTOSE, MAGERMILCHPULVER, Emulgator: SOJALECITHIN; natürliches Vanillearoma), 32 % Vanille-Keks (WEIZENMEHL, Zucker, pflanzliche Öle (Raps, Shea, Kokos), Wasser, Fruktose, Dextrose, Backtriebmittel: Natriumhydrogencarbonat; WEIZENSTÄRKE, Salz, natürliches Vanillearoma, Backtriebmittel: Ammoniumhydrogencarbonat), 5,5 % MILCHSCHOKOLADE (Zucker, Kakaobutter, VOLLMILCHPULVER, Kakaomasse, WEIZENPULVER, LACTOSE, Emulgator: SOJALECITHIN; natürliches Vanillearoma), 2 % getrocknete Apfelwürfel (2 % Apfel, Konservierungsstoff: SCHWEFELDIOXID), 1,5 % Zimt. Kakao: 30 % mindestens in der Schokolade.",
    "category": "Schokosnacks",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654781823"
+   ]
   },
   {
    "id": "019a95bc-569d-7726-88e4-63bebea2310c",
@@ -275,7 +278,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-4-korn-flocken-2-5-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Cerealien & Flocken. Packung 2,5 kg. Preis 8,25 €. Allergene: Gluten (Getreide). Zutaten: 25 % ROGGEN*, 25 % HAFER*, 25 % DINKEL*, 25 % GERSTE*. *aus biologischer Landwirtschaft.",
    "category": "Cerealien & Flocken",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654783650"
+   ]
   },
   {
    "id": "019abc98-2025-75e7-8439-84b33189dff3",
@@ -332,7 +338,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-ahorncreme-250-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 250 g. Preis 12 €. Zutaten: 100 % Ahornsirup* *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335837139"
+   ]
   },
   {
    "id": "019a9773-db88-7cc3-8b64-a76554d7c3aa",
@@ -463,9 +472,15 @@
    "saltG": 1.7,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-auberginen-aufstrich-380-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 380 g. Preis 6 €. Zutaten: Rapsöl*, 25 % Auberginen*, 20 % Sonnenblumenkerne*, rote Paprika*, Zitronensaft*, Zucker*, Wasser, Salz, Apfelessig*, Knoblauchgranulat*, Oregano*. *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-auberginen-aufstrich-380-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 380 g. Preis 6 €. Zutaten: Rapsöl*, 25 % Auberginen*, 20 % Sonnenblumenkerne*, rote Paprika*, Zitronensaft*, Zucker*, Wasser, Salz, Apfelessig*, Knoblauchgranulat*, Oregano*. *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4255582807066: einfach ungesättigte Fettsäuren 17,63 g, mehrfach ungesättigte Fettsäuren 14,72 g, Stärke 0,86 g).",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582807066"
+   ],
+   "monoFatG": 17.63,
+   "polyFatG": 14.72,
+   "starchG": 0.86
   },
   {
    "id": "019ad630-c0c4-70a3-86cf-b8121fe2090e",
@@ -598,7 +613,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-brat-und-backoel-1-l (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 1 L. Preis 5,5 €. Zutaten: 100 % Sonnenblumenöl* *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718292098"
+   ]
   },
   {
    "id": "019a4265-7c44-7a50-8830-69d3835fbbaf",
@@ -655,7 +673,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-buchweizenflocken-1-5-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 1,5 kg. Preis 11 €. Allergene: Gluten (Getreide). Zutaten: 100 % Buchweizenflocken*. *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582816013"
+   ]
   },
   {
    "id": "019aed3b-e2f8-7f53-8a9e-e65fffdf1e45",
@@ -824,9 +845,15 @@
    "saltG": 0.04,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-cashewmus-250-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 250 g. Preis 7,5 €. Allergene: Schalenfrüchte. Zutaten: 100 % CASHEWKERNE* *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-cashewmus-250-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 250 g. Preis 7,5 €. Allergene: Schalenfrüchte. Zutaten: 100 % CASHEWKERNE* *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4260654783407: Stärke 10,85 g).",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582802504",
+    "4255582804720",
+    "4260654783407"
+   ],
+   "starchG": 10.85
   },
   {
    "id": "019a8d2f-d1df-73d4-8517-50d7530cd86a",
@@ -1111,7 +1138,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-couscous-1-5-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Packung 1,5 kg. Preis 8,5 €. Allergene: Gluten (Getreide). Zutaten: 100 % HARTWEIZENGRIESS*. *aus biologischer Landwirtschaft.",
    "category": "Getreide",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335831229"
+   ]
   },
   {
    "id": "019a3b17-ac32-7bb9-8c7f-34cddbfe8feb",
@@ -1130,7 +1160,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-cracker-pizza-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 4,75 €. Allergene: Gluten (Getreide). Zutaten: WEIZENMEHL*, Sonnenblumenöl*, 3 % Tomatenpulver*, Meersalz, natives Olivenöl extra*, WEIZENMALZMEHL*, Brauhefe, 0,5 % Oregano* *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718293903"
+   ]
   },
   {
    "id": "019a066f-1c22-772f-8e29-200c8a840832",
@@ -1149,7 +1182,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-cracker-rosmarin-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 4,25 €. Allergene: Gluten (Getreide). Zutaten: WEIZENMEHL*, Sonnenblumenöl*, Meersalz, natives Olivenöl extra, 0,8 % Rosmarin*, MALZWEIZENMEHL*, Bierhefe *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "0546700292906"
+   ]
   },
   {
    "id": "019a342a-cc26-7222-83c8-888bde500ede",
@@ -1225,7 +1261,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-dark-chocolate-duo-orange-2-x-20-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Snacks. Packung 2 x 20 g. Preis 2,2 €. Allergene: Gluten (Getreide), Schalenfrüchte, Milch. Zutaten: 22 % glutenfreie HAFERFLOCKEN*, 22 % Apfel-Orangenmus* (Apfelsaftkonzentrat*, Apfelpüreekonzentrat*, Orangensaftkonzentrat*), CASHEWKERNE*, 13 % dunkle Schokolade* (Kakao*, Kokosblütenzucker*, Kakaobutter*), Dattelpaste*, Agaveninulinsirup*, Agavendicksaft*, Agaveninulinpulver*, Kakaobutter*. Kakao: 70 % mindestens in der Schokolade. *aus biologischer Landwirtschaft.",
    "category": "Snacks",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582817171"
+   ]
   },
   {
    "id": "019afb0b-72e0-73c1-8b5f-cba40dda8d81",
@@ -1299,9 +1338,15 @@
    "saltG": 0.22,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-dattel-haselnuss-creme-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 14 €. Allergene: Schalenfrüchte. Zutaten: 56 % Dattelsirup*, 44 % HASELNUSSKERNE*, Bourbon Vanille*, Meersalz. *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-dattel-haselnuss-creme-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 14 €. Allergene: Schalenfrüchte. Zutaten: 56 % Dattelsirup*, 44 % HASELNUSSKERNE*, Bourbon Vanille*, Meersalz. *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4260335839355: Stärke 0,08 g).",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335839355",
+    "4260335839799",
+    "4260654783421"
+   ],
+   "starchG": 0.08
   },
   {
    "id": "019ad3e0-1e65-7f55-87d7-09b381bb414d",
@@ -1320,7 +1365,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-dattelsirup-500-ml (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Neu. Packung 500 ml. Preis 6,75 €. Zutaten: 100 % Datteln* *aus biologischer Landwirtschaft.",
    "category": "Neu",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582815849",
+    "4260654787474"
+   ]
   },
   {
    "id": "019a913b-b056-7669-8b25-07dc1757a984",
@@ -1337,9 +1386,13 @@
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-dattelzucker-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Zuckeralternativen & Sirup. Packung 1 kg. Preis 13,5 €. Zutaten: 100 % Datteln*. *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-dattelzucker-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Zuckeralternativen & Sirup. Packung 1 kg. Preis 13,5 €. Zutaten: 100 % Datteln*. *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4260654787412: Stärke 0 g).",
    "category": "Zuckeralternativen & Sirup",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654787412"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a863e-b2d0-7a82-8ccb-bbc819bb6997",
@@ -1491,7 +1544,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-energy-ball-peanut-butter-jelly-30-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 30 g. Preis 1,5 €. Allergene: Gluten (Getreide), Erdnüsse. Zutaten: 58 % Dattelpaste*, 10 % ERDNUSSKERNE*, HAFERFLOCKEN*, Agavensirup*, HAFERMEHL*, 5 % ERDNUSSMUS*, 2 % Erdbeerpulver*. *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582802047"
+   ]
   },
   {
    "id": "019a646f-8660-720c-8063-4dc224aa025d",
@@ -1510,7 +1566,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-energy-ball-pistazie-30-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 30 g. Preis 1,7 €. Allergene: Schalenfrüchte. Zutaten: 65 % Dattelpaste*, Kakaopulver*, 10 % PISTAZIENMUS*, 8 % PISTAZIENKERNE*, Kakaonibs* *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654783506"
+   ]
   },
   {
    "id": "019ae815-af98-7169-88ce-ff2eae708a75",
@@ -1529,7 +1588,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-energy-ball-salted-almond-30-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 30 g. Preis 1,5 €. Allergene: Gluten (Getreide), Schalenfrüchte. Zutaten: 47 % Dattelpaste*, 17 % MANDELMUS*, 16 % MANDELKERNE*, 15 % HAFERFLOCKEN*, Agavendicksaft*, 0,5 % Salz *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718293248"
+   ]
   },
   {
    "id": "019a2c55-6c9b-7d50-8ab8-2f55d6837b9e",
@@ -1584,9 +1646,12 @@
    "saltG": 1.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-energy-ball-salted-peanut-30-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 30 g. Preis 1,5 €. Allergene: Gluten (Getreide), Erdnüsse. Zutaten: 45 % Dattelpaste*, 22 % ERDNUSSMUS*, 13 % ERDNUSSKERNE*, 13 % HAFERFLOCKEN*, Agavensirup*, 1 % Salz. *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-energy-ball-salted-peanut-30-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 30 g. Preis 1,5 €. Allergene: Gluten (Getreide), Erdnüsse. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch. Zutaten: 45 % Dattelpaste*, 22 % ERDNUSSMUS*, 13 % ERDNUSSKERNE*, 13 % HAFERFLOCKEN*, Agavensirup*, 1 % Salz. *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582813425"
+   ]
   },
   {
    "id": "019a5805-134b-7a63-8bad-c415c1166962",
@@ -1679,9 +1744,15 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-erdnussmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 6 €. Allergene: Erdnüsse. Zutaten: 100 % ERDNUSSKERNE*. *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-erdnussmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 6 €. Allergene: Erdnüsse. Zutaten: 100 % ERDNUSSKERNE*. *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4260335836354: Stärke 5,01 g).",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335836347",
+    "4260335836354",
+    "4260654781373"
+   ],
+   "starchG": 5.01
   },
   {
    "id": "019aa8a1-9a15-7337-8802-6474b9a4cac0",
@@ -1700,7 +1771,12 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-erdnussmus-250-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nussmuse. Packung 250 g. Preis 3,5 €. Allergene: Erdnüsse. Zutaten: 100 % ERDNUSSKERNE* *aus biologischer Landwirtschaft.",
    "category": "Nussmuse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335836347",
+    "4260335836354",
+    "4260654781373"
+   ]
   },
   {
    "id": "019adeca-0266-75a1-8f32-00f42eabf7ef",
@@ -1757,7 +1833,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-erdnuesse-mit-schale-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Naturbelassene Nüsse. Packung 1 kg. Preis 8,75 €. Allergene: Erdnüsse. Zutaten: 100 % Erdnüsse in der Schale* *aus biologischer Landwirtschaft.",
    "category": "Naturbelassene Nüsse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718204657",
+    "4260718294627"
+   ]
   },
   {
    "id": "019adaf3-87c1-7538-8b49-9942bd27482a",
@@ -1776,7 +1856,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-fairtrade-cashewkerne-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Naturbelassene Nüsse. Packung 1 kg. Preis 24,5 €. Allergene: Schalenfrüchte. Zutaten: 100 % CASHEWKERNE*. *aus biologischer Landwirtschaft.",
    "category": "Naturbelassene Nüsse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654789218"
+   ]
   },
   {
    "id": "019a2e66-05f4-7038-879b-9ecaf26aa74b",
@@ -1812,9 +1895,13 @@
    "saltG": 2.4,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-falafelmischung-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Käse- & Fleischalternativen. Packung 1 kg. Preis 11 €. Zutaten: 93 % Kichererbsenschrot*, Meersalz, Zwiebelgranulat*, Petersilie*, Koriander*, Kreuzkümmel*, Pfeffer*, Knoblauchpulver*. *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-falafelmischung-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Käse- & Fleischalternativen. Packung 1 kg. Preis 11 €. Zutaten: 93 % Kichererbsenschrot*, Meersalz, Zwiebelgranulat*, Petersilie*, Koriander*, Kreuzkümmel*, Pfeffer*, Knoblauchpulver*. *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4260654782387: Stärke 0,03 g).",
    "category": "Käse- & Fleischalternativen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654782387"
+   ],
+   "starchG": 0.03
   },
   {
    "id": "019ae7e6-a925-78cb-83c0-bb49c79675b1",
@@ -1966,7 +2053,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-fruchtpueree-birne-350-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 350 g. Preis 3,75 €. Zutaten: Birne*, Säureregulator: Citronensäure *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718299233"
+   ]
   },
   {
    "id": "019aadef-c853-72f6-85ff-456d5b1b6f27",
@@ -2042,7 +2132,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-gemuesebruehe-600-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Gewürze. Packung 600 g. Preis 13 €. Zutaten: 59 % Steinsalz, 35 % Gemüse* (Zwiebeln*, Karotten*), 5 % Kräuter und Gewürze* (Liebstöckel*, Schnittlauch*, Kurkuma*, Petersilie*). *aus biologischer Landwirtschaft.",
    "category": "Gewürze",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654781762"
+   ]
   },
   {
    "id": "019afa2e-1d99-77d2-8678-6deca94bbb05",
@@ -2479,7 +2572,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-jasminreis-5-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Reis. Packung 5 kg. Preis 23,5 €. Zutaten: 100 % Jasminreis* *aus biologischer Landwirtschaft.",
    "category": "Reis",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654783704"
+   ]
   },
   {
    "id": "019a703f-8e87-7bf8-8e98-5c62326b5cb9",
@@ -2593,7 +2689,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-kokos-mandel-creme-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 13 €. Allergene: Schalenfrüchte. Zutaten: 39 % Kokosnuss*, Palmöl*, 15 % MANDELKERNE*, Reissiruppulver*, Rohrzucker*, Bourbon Vanille*. *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582808735"
+   ]
   },
   {
    "id": "019a9406-a5f5-792d-8d65-db61383b2a6b",
@@ -2629,9 +2728,13 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-kokosbluetenzucker-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Zuckeralternativen & Sirup. Packung 1 kg. Preis 9,75 €. Zutaten: 100 % Kokosblütenzucker*. *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-kokosbluetenzucker-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Zuckeralternativen & Sirup. Packung 1 kg. Preis 9,75 €. Zutaten: 100 % Kokosblütenzucker*. *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4260335832349: Stärke 0 g).",
    "category": "Zuckeralternativen & Sirup",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335832349"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a846e-3c1f-774f-8532-cdc90abcbdb5",
@@ -2650,7 +2753,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-kokoschips-mit-kokosbluetenzucker-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Fruchtchips. Packung 1 kg. Preis 15,5 €. Zutaten: 75,4 % Kokosnuss*, 24% Kokosblütenzucker*, Meersalz. *aus biologischer Landwirtschaft.",
    "category": "Fruchtchips",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718294740"
+   ]
   },
   {
    "id": "019a6183-b00e-7722-8fe4-e1c3d7e08dba",
@@ -2688,7 +2794,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-kokosmehl-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Mehl, Grieß & Stärke. Packung 1 kg. Preis 6 €. Zutaten: 100 % Kokosmehl* *aus biologischer Landwirtschaft.",
    "category": "Mehl, Grieß & Stärke",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335833032"
+   ]
   },
   {
    "id": "019a2559-79da-72ec-84f6-d282485894fa",
@@ -2707,7 +2816,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-kokosmilch-400-ml (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 400 ml. Preis 2 €. Zutaten: 65 % Kokosnussextrakt*, Wasser. *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654785234"
+   ]
   },
   {
    "id": "019a226d-2c35-7aeb-82be-8c12a2d01687",
@@ -2743,9 +2855,13 @@
    "saltG": 0.08,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-kokosraspeln-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Weitere Backzutaten. Packung 1 kg. Preis 6,99 €. Zutaten: 100 % Kokosraspeln* *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-kokosraspeln-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Weitere Backzutaten. Packung 1 kg. Preis 6,99 €. Zutaten: 100 % Kokosraspeln* *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4260335836620: Stärke 0 g).",
    "category": "Weitere Backzutaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335836620"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a251b-171f-7a11-8a77-1600f0166cd1",
@@ -2783,7 +2899,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-kokosoel-1-l (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 1 L. Preis 13 €. Zutaten: 100 % Kokosöl* *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335832356"
+   ]
   },
   {
    "id": "019a9b4a-9754-7b65-872c-c7c123fb1ab5",
@@ -3066,9 +3185,13 @@
    "saltG": 0.38,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-lupinen-in-salzwasser-190-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 190 g. Preis 2,75 €. Allergene: Lupinen. Zutaten: LUPINE*, Wasser, Meersalz *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-lupinen-in-salzwasser-190-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 190 g. Preis 2,75 €. Allergene: Lupinen. Zutaten: LUPINE*, Wasser, Meersalz *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4260654782165: Stärke 0 g).",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654782165"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019ae5b8-463d-7f84-8bed-f7ea07a6be05",
@@ -3087,7 +3210,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-lupinenkaffee-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Kaffee. Packung 1 kg. Preis 11 €. Allergene: Lupinen. Zutaten: 100 % LUPINE* *aus biologischer Landwirtschaft.",
    "category": "Kaffee",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654782004"
+   ]
   },
   {
    "id": "019a74f3-6a08-7398-800f-3f413eba2929",
@@ -3163,7 +3289,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-macadamiakerne-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Naturbelassene Nüsse. Packung 500 g. Preis 22,5 €. Allergene: Schalenfrüchte. Zutaten: 100 % MACADAMIAKERNE*. *aus biologischer Landwirtschaft.",
    "category": "Naturbelassene Nüsse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654789607"
+   ]
   },
   {
    "id": "019ad545-e781-7610-8b86-f1ffb404830c",
@@ -3201,7 +3330,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-mandel-tonka-creme-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 13 €. Allergene: Schalenfrüchte, Milch. Zutaten: MAGERMILCHPULVER*, 22 % geröstete MANDELKERNE*, Palmöl*, Rohrzucker*, Sonnenblumenöl*, Bourbon Vanille*, Tonkabohne*. *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582802153"
+   ]
   },
   {
    "id": "019a8ed7-09b5-74a4-814d-e04829dc05c9",
@@ -3223,25 +3355,6 @@
    "archived": false
   },
   {
-   "id": "019ad75b-70e5-738f-8b03-1e2d9983c85a",
-   "name": "Bio Mandelmus mit Zimt und Vanille",
-   "brand": "KoRo",
-   "basisUnit": "g",
-   "energyKcal": 621.0,
-   "proteinG": 19.0,
-   "carbsG": 14.0,
-   "fatG": 52.0,
-   "fiberG": 15.0,
-   "sugarG": 8.8,
-   "saturatedFatG": 4.3,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-mandelmus-mit-zimt-und-vanille-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 500 g. Preis 15,5 €. Allergene: Schalenfrüchte. Zutaten: 91,7 % MANDELKERNE*, Rohrzucker*, Inulin*, 1,4 % Zimt*, 0,2 % Vanilleextrakt*. *aus biologischer Landwirtschaft.",
-   "category": "Vegan",
-   "archived": false
-  },
-  {
    "id": "019a3cda-85f9-758b-8145-a7574844aeda",
    "name": "Bio Mandelmus Zimt-Vanille",
    "brand": "KoRo",
@@ -3258,7 +3371,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-mandelmus-zimt-vanille-250-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frühstück. Packung 250 g. Preis 7,88 €. Allergene: Schalenfrüchte. Zutaten: 91,7 % MANDELKERNE*, Rohrzucker*, Inulin*, 1,4 % Zimt*, 0,2 % Vanilleextrakt*. *aus biologischer Landwirtschaft.",
    "category": "Frühstück",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718291084"
+   ]
   },
   {
    "id": "019a3138-d638-70c8-8c2f-7877c1aea1fe",
@@ -3410,7 +3526,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-matcha-yujin-30-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 30 g. Preis 20 €. Zutaten: 100 % Tencha* *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335838372"
+   ]
   },
   {
    "id": "019a1005-5461-74f7-8b2b-c97e6f1ba3e3",
@@ -3448,7 +3567,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-mini-cookies-caramelized-almond-150-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Neu. Packung 150 g. Preis 2,5 €. Allergene: Gluten (Getreide), Schalenfrüchte. Zutaten: 32 % glutenfreie HAFERFLOCKEN*, 28 % gesalzene karamellisierte MANDELKERNE (MANDELKERNE*, Kokosblütenzucker*, Kokosnusssirup*, Salz), Kokosnusssirup*, Sheafett*, 0,1 % natürliches Karamell Aroma*. *aus biologischer Landwirtschaft.",
    "category": "Neu",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582819410"
+   ]
   },
   {
    "id": "019ab07e-aaa8-727a-8ac6-a5ae769d12dc",
@@ -3676,7 +3798,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-nut-butter-bar-tahin-30-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 30 g. Preis 1,6 €. Allergene: Gluten (Getreide), Sesam. Zutaten: Dattelpaste*, SESAMTAHIN 24%*, glutenfreie HAFERFLOCKEN* *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654782790"
+   ]
   },
   {
    "id": "019a1bf8-6b18-7674-842c-5baf92cb86ad",
@@ -3790,7 +3915,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-nut-butter-cups-salted-peanut-3-x-13-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 3 x 13 g. Preis 2,5 €. Allergene: Erdnüsse, Milch. Zutaten: 31 % geröstete ERDNUSSKERNE*, Kokosblütenzucker*, Kakaomasse*, Kakaobutter*, Sheafett*, Kokosmehl*, Emulgator: Lecithine (Sonnenblume)*; 0,45 % Meersalz. Kakao: 66 % mindestens in der Schokolade. *aus biologischer Landwirtschaft. Enthält pflanzliche Fette zusätzlich zu Kakaobutter.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582808377"
+   ]
   },
   {
    "id": "019a3465-197b-79d3-8802-b265fc248ff3",
@@ -3847,7 +3975,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-oat-bar-apple-cinnamon-60-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Snacks. Packung 60 g. Preis 2,2 €. Allergene: Gluten (Getreide), Schalenfrüchte. Zutaten: 35 % glutenfreie HAFERFLOCKEN*, Agavendicksaft*, 11 % getrocknete Äpfel (50 % Stücke, 50 % Pulver), pflanzliches Fett* (Sonnenblumenöl*, Sheafett*, Wasser), lösliche Tapiokafaser*, Feuchthaltemittel: pflanzliches Glycerin*; 3 % blanchierte MANDELKERNE, 3 % CASHEWKERNE, 3 % PEKANUSSKERNE, Emulgator: Lecithin (Sonnenblume)*; 0,9 % Apfelsaft*, Inulin*, Salz, Vanille*, 0,3 % Zimt*, Muskatnuss*. *aus biologischer Landwirtschaft.",
    "category": "Snacks",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582821239"
+   ]
   },
   {
    "id": "019a3c9c-4694-7e4e-8dd7-4951d30a7d8f",
@@ -4035,9 +4166,13 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-pinienkerne-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 29,5 €. Zutaten: 100 % Pinienkerne*. *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-pinienkerne-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 29,5 €. Zutaten: 100 % Pinienkerne*. *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4260654781359: Stärke 1,1 g).",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654781359"
+   ],
+   "starchG": 1.1
   },
   {
    "id": "019a5c21-38dd-7eb3-8dfd-98e2448f88ef",
@@ -4078,25 +4213,6 @@
    "archived": false
   },
   {
-   "id": "019ace13-e190-7d10-8f06-c6e6ea1d8953",
-   "name": "Bio Pistazienmus 100 % Pistazien (200 g)",
-   "brand": "KoRo",
-   "basisUnit": "g",
-   "energyKcal": 652.0,
-   "proteinG": 22.0,
-   "carbsG": 12.0,
-   "fatG": 56.0,
-   "fiberG": 6.0,
-   "sugarG": 5.0,
-   "saturatedFatG": 6.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-pistazienmus-100-pistazien-200-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 200 g. Preis 14,5 €. Allergene: Schalenfrüchte. Zutaten: 100 % PISTAZIENKERNE*. *aus biologischer Landwirtschaft.",
-   "category": "Bio",
-   "archived": false
-  },
-  {
    "id": "019a422c-0656-7202-821b-6d6d92257330",
    "name": "Bio Pistazienschnitte mit 45 % Pistazie",
    "brand": "KoRo",
@@ -4132,7 +4248,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-polenta-2-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getreide. Packung 2 kg. Preis 7,75 €. Zutaten: 100 % Maisgrieß*. *aus biologischer Landwirtschaft.",
    "category": "Getreide",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654786361"
+   ]
   },
   {
    "id": "019a7012-952a-722e-8daa-842dad12d0e0",
@@ -4170,7 +4289,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-protein-duo-dark-choc-peanut-2-x-20-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Snacks. Packung 2 x 20 g. Preis 2,5 €. Allergene: Erdnüsse, Milch. Zutaten: 28 % ERDNUSSBUTTER*, 18 % Erbsenprotein* (80 % Proteinanteil), Agaveninulinsirup*, 13 % Dattelpaste*, 12 % Zartbitterschokolade* (Kakaomasse*, Kokosblütenzucker*, Kakaobutter*), Agavendicksaft*, 5 % ERDNUSSKERNE*, Aroma: Vanilleöl*; Meersalz. Kakao: 70 % mindestens in der Schokolade. *aus biologischer Landwirtschaft.",
    "category": "Snacks",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582815801"
+   ]
   },
   {
    "id": "019a2797-0ca4-7be7-8ca9-44f5d278833a",
@@ -4246,7 +4368,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-protein-duo-white-choc-pistachio-2-x-20-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Proteine ​​& Vitamine. Packung 2 x 20 g. Preis 2,5 €. Allergene: Erdnüsse, Schalenfrüchte, Milch. Zutaten: 18 % Erbsenprotein* (80 % Proteinanteil), CASHEWKERNE*, Agaveninulinsirup*, 13 % Dattelpaste*, 12 % weißes Kakaoerzeugnis* (Kakaobutter*, Rohrohrzucker*, Reisdrinkpulver*), Agavendicksaft*, ERDNÜSSE*, 3 % PISTAZIENKERNE*, Matcha-Grüntee*, Aroma: Vanilleöl*; Meersalz. *aus biologischer Landwirtschaft.",
    "category": "Proteine ​​& Vitamine",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582815788"
+   ]
   },
   {
    "id": "019a5650-9599-7b5a-8410-9207f4787a94",
@@ -4284,7 +4409,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-proteinmix-mit-tomatenflocken-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Knabbereien. Packung 1 kg. Preis 24,5 €. Allergene: Schalenfrüchte, Soja. Zutaten: 44 % SOJABOHNEN*, 43 %, MANDELN*, 5 % Tomatenflocken*, Dextrose*, Meersalz, Tomatenpulver*, Gewürze*, Knoblauchzubereitung* (Knoblauch*, Salz), Majoranextrakt, Oreganoextrakt* *aus biologischer Landwirtschaft.",
    "category": "Knabbereien",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582812169"
+   ]
   },
   {
    "id": "019aa681-defd-71fd-85d2-25dcb3b7109d",
@@ -4474,7 +4602,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-rohrohrzucker-5-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Zuckeralternativen & Sirup. Packung 5 kg. Preis 13,75 €. Zutaten: 100 % Rohrohrzucker* *aus biologischer Landwirtschaft.",
    "category": "Zuckeralternativen & Sirup",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654786125"
+   ]
   },
   {
    "id": "019ac89d-a356-7999-83af-286730203952",
@@ -4645,7 +4776,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-schoko-granola-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli, Porridge & Granola. Packung 1 kg. Preis 11 €. Allergene: Gluten (Getreide), Milch. Zutaten: HAFERFLOCKEN grob*, Agavendicksaft*, HAFERFLOCKEN fein*, Sonnenblumenöl*, 5 % Kakaopulver*, 4,5 % Zartbitterschokolade* (Kakaomasse*, Rohrohrzucker*, Kakaobutter*), 4 % Schokocrisps* (Reis*, WEIZENMEHL*, Zucker*, 4 % entfettetes Kakaopulver*, GERSTENMALZMEHL*, Meersalz), 2 % Kakaonibs*, Mittelmeersalz. Kakao: 50 % mindestens in der Schokolade *aus biologischer Landwirtschaft.",
    "category": "Müsli, Porridge & Granola",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582812831",
+    "4260718298472"
+   ]
   },
   {
    "id": "019a1f62-bbb5-70e4-8944-a1ad69234982",
@@ -4664,7 +4799,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-schoko-porridge-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 1 kg. Preis 10,75 €. Allergene: Gluten (Getreide), Milch. Zutaten: HAFERVOLLKORNFLOCKEN*, Datteln* getrocknet (Datteln*, Reismehl*), 8 % Kakaopulver* stark entölt, 5,5 % Zartbitterschokolade* (Kakaomasse*, Rohrohrzucker*, Kakaobutter*), 2,5 % Kakaobohnenstücke* geröstet. Kakao: 50 % mindestens in der Schokolade. *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582811087"
+   ]
   },
   {
    "id": "019a966e-f1f6-79f8-8d03-22ff9f7a0789",
@@ -4740,7 +4878,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-seitan-400-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 400 g. Preis 8 €. Allergene: Gluten (Getreide), Soja. Zutaten: Wasser, 3 % WEIZENGLUTEN*, WEIZENMEHL*, Tamari* (SOJABOHNEN*, Wasser, Salz, Aspergillus oryzae), Kombu (Meeralge), Ingwer*, Lorbeer*. *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654782424"
+   ]
   },
   {
    "id": "019ad489-3365-7a93-843a-bf17002de058",
@@ -4797,7 +4938,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-sesam-sosse-250-ml (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 250 ml. Preis 6,25 €. Allergene: Sesam, Senf, Soja, Ei. Zutaten: Sonnenblumenöl*, Zucker*, Tamari* (Wasser, SOJABOHNEN*, Salz), 11 % SESAMÖL*, Apfelessig*, Wasser, EIGELB*, SENF* (Wasser, SENFKÖRNER*, Essig*, Salz, Kurkuma*), 0,2 % SESAMSAMEN*, Verdickungsmittel: Xanthan, Guarkernmehl*; weißer Pfeffer*. *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582807622"
+   ]
   },
   {
    "id": "019ad8e1-d38b-778d-8db5-d2afb219cfbe",
@@ -4911,7 +5055,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-sonnenblumenkerne-2-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Samen & Kerne. Packung 2 kg. Preis 10 €. Zutaten: 100 % Sonnenblumenkerne*. *aus biologischer Landwirtschaft.",
    "category": "Samen & Kerne",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718290247"
+   ]
   },
   {
    "id": "019ab6c1-3b52-78d1-87f7-9502b2479b6b",
@@ -4968,7 +5115,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-sultanas-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Neu. Packung 1 kg. Preis 10,5 €. Zutaten: 99,5 % Sultaninen*, 0,5 % Sonnenblumenöl*. *aus biologischer Landwirtschaft.",
    "category": "Neu",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582817836"
+   ]
   },
   {
    "id": "019a8d70-187f-7dff-8bb0-c1edc1338b5f",
@@ -5025,7 +5175,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-tapiokastaerke-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Mehl, Grieß & Stärke. Packung 1 kg. Preis 6,75 €. Zutaten: 100 % Tapiokastärke* *aus biologischer Landwirtschaft.",
    "category": "Mehl, Grieß & Stärke",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718295815"
+   ]
   },
   {
    "id": "019a7f38-4eb4-773a-8191-e49a5b0311a1",
@@ -5118,9 +5271,13 @@
    "saltG": 1.7,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/bio-tomate-basilikum-aufstrich-380-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 380 g. Preis 6 €. Zutaten: Rapsöl*, 25 % Tomatenfruchtfleisch*, 21 % Sonnenblumenkerne*, 12 % Tomatenmark*, 4,5 % Basilikum*, Apfelessig*, Zitronensaft*, Agavendicksaft*, Salz, Zwiebelpulver*. *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/bio-tomate-basilikum-aufstrich-380-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 380 g. Preis 6 €. Zutaten: Rapsöl*, 25 % Tomatenfruchtfleisch*, 21 % Sonnenblumenkerne*, 12 % Tomatenmark*, 4,5 % Basilikum*, Apfelessig*, Zitronensaft*, Agavendicksaft*, Salz, Zwiebelpulver*. *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4255582807103: Stärke 0,82 g).",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582807103"
+   ],
+   "starchG": 0.82
   },
   {
    "id": "019aef22-3bc1-7b27-8031-6b288c8aa5d5",
@@ -5139,7 +5296,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-tortelloni-mit-linse-und-chili-250-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 250 g. Preis 4 €. Allergene: Gluten (Getreide). Zutaten: 74 % Teig: HARTWEIZENGRIESS*, Wasser; 26 % Füllung: Paniermehl* (WEIZENMEHL*, Hefe*), Wasser, Sonnenblumenöl*, 3,1 % gemahlene rote Linsen*¹, getrocknete Tomaten*, getrocknete Paprika*, Kartoffelflocken*, Meersalz, 0,7 % Gewürzmischung*¹ (Chili*, Kreuzkümmel*, Koriandersamen*, Paprikapulver scharf*, Bird`s Eye Chili*, Nane Minze*, Kümmel*, Knoblauch*), Basilikum*, Oregano* *aus biologischer Landwirtschaft. ¹bezogen auf das Endprodukt.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582804409"
+   ]
   },
   {
    "id": "019a316b-fe99-7b20-82b8-c496f1359d73",
@@ -5158,7 +5318,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-tortelloni-mit-raeuchertofu-250-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 250 g. Preis 3,5 €. Allergene: Gluten (Getreide), Soja. Zutaten: 74 % Teig: HARTWEIZENGRIESS*, Wasser; 26 % Füllung: 8,4 % Räuchertofu*¹ (Wasser, SOJABOHNEN*, Rauch), Kartoffelflocken*, Paniermehl* (WEIZENMEHL*, Hefe*), Sonnenblumenöl*, Wasser, Zwiebeln*, Meersalz, SOJASAUCE* (Wasser, SOJABOHNEN*, WEIZEN*, Meersalz, Aspergillus oryzae), Lauch*, Majoran*, Pfeffer*. ¹bezogen auf das Endprodukt. *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582804416"
+   ]
   },
   {
    "id": "019aa1af-d6f4-797a-8e4d-5cc442684a53",
@@ -5196,7 +5359,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/bio-vollkorn-reismehl-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Mehl, Grieß & Stärke. Packung 1 kg. Preis 6,5 €. Zutaten: 100 % Reis*. *aus biologischer Landwirtschaft.",
    "category": "Mehl, Grieß & Stärke",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582803815"
+   ]
   },
   {
    "id": "019af01f-b67c-736b-86aa-8957e504683f",
@@ -5538,7 +5704,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/braune-bio-linsen-2-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Hülsenfrüchte. Packung 2 kg. Preis 10,5 €. Zutaten: 100 % braune Linsen*. *aus biologischer Landwirtschaft.",
    "category": "Hülsenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654789553"
+   ]
   },
   {
    "id": "019acfae-fd32-7f9b-8df0-d561540f0737",
@@ -5593,9 +5762,13 @@
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/braunes-bio-mandelmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 16,25 €. Allergene: Schalenfrüchte. Zutaten: 100 % MANDELKERNE*. *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/braunes-bio-mandelmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 16,25 €. Allergene: Schalenfrüchte. Zutaten: 100 % MANDELKERNE*. *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4255582804713: Stärke 0 g).",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582804713"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019aaac1-2359-7fd7-89ab-340e77c64195",
@@ -5631,9 +5804,15 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/braunes-mandelmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nussmuse. Packung 500 g. Preis 12 €. Allergene: Schalenfrüchte. Zutaten: 100 % MANDELKERNE.",
+   "notes": "Angaben laut https://www.koro-shop.at/braunes-mandelmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nussmuse. Packung 500 g. Preis 12 €. Allergene: Schalenfrüchte. Zutaten: 100 % MANDELKERNE. Ergänzt aus Open Food Facts (Code 4260335837511: einfach ungesättigte Fettsäuren 33,4 g, mehrfach ungesättigte Fettsäuren 12,4 g, Stärke 0 g).",
    "category": "Nussmuse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335837511"
+   ],
+   "monoFatG": 33.4,
+   "polyFatG": 12.4,
+   "starchG": 0.0
   },
   {
    "id": "019ac5bf-e23f-7a6a-82c6-7bd6a33f1ece",
@@ -5652,7 +5831,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/brezel-kugeln-650-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Snacks. Packung 650 g. Preis 14 €. Allergene: Gluten (Getreide). Zutaten: WEIZENMEHL, Sonnenblumenöl, 2,5 % Salz, GERSTENMALZEXTRAKT, Hefe, Säureregulator: Natronlauge.",
    "category": "Snacks",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582816037"
+   ]
   },
   {
    "id": "019a0657-6d6d-7295-8731-a51bc2f721fd",
@@ -5785,7 +5967,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/cashewkerne-mit-himbeerpulver-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 500 g. Preis 21,5 €. Allergene: Schalenfrüchte. Zutaten: 88 % CASHEWKERNE, Rübenzucker, 5 % Himbeeren gefriergetrocknet, Überzugsmittel: Gummi arabicum.",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582801194",
+    "4260718297567"
+   ]
   },
   {
    "id": "019a7ae2-1f75-702d-84ec-9675a1dce692",
@@ -5840,9 +6026,15 @@
    "saltG": 0.04,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/cashewmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 500 g. Preis 10,2 €. Allergene: Schalenfrüchte. Zutaten: 100 % CASHEWKERNE.",
+   "notes": "Angaben laut https://www.koro-shop.at/cashewmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 500 g. Preis 10,2 €. Allergene: Schalenfrüchte. Zutaten: 100 % CASHEWKERNE. Ergänzt aus Open Food Facts (Code 4260654783407: Stärke 10,85 g).",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582802504",
+    "4255582804720",
+    "4260654783407"
+   ],
+   "starchG": 10.85
   },
   {
    "id": "019ab252-7435-7b9f-8ef8-b9078a9d26a6",
@@ -5975,7 +6167,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/chiliflocken-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Gewürze. Packung 500 g. Preis 7,75 €. Zutaten: 100 % Chiliflocken.",
    "category": "Gewürze",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582810998"
+   ]
   },
   {
    "id": "019a64ae-2368-73fa-8766-b309822e2093",
@@ -6087,9 +6282,13 @@
    "saltG": 0.54,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/crispy-protein-bar-dark-chocolate-60-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Snacks. Packung 60 g. Preis 2,5 €. Allergene: Soja, Milch. Zutaten: 30 % Zartbitterschokolade mit Süßungsmittel (Kakaomasse, Süßungsmittel: Maltit; Kakaobutter, Emulgator: Lecithine (SOJA); Vanilleextrakt), MILCHEIWEISS, SOJAEIWEISS, Süßungsmittel: Maltit; Polydextrose, Feuchthaltemittel: Glycerin, Sorbit; Kollagenhydrolysat³, KONDENSMILCH, Sonnenblumenöl, stark entöltes Kakaopulver, Aroma, Kakaobutter, Kakaopulver, Tapiokastärke, Speisesalz, Emulgator: Mono- und Diglyceride von Speisefettsäuren; Farbstoff: Zuckerkulör. Kakao: 35 % mindestens in der Schokolade.",
+   "notes": "Angaben laut https://www.koro-shop.at/crispy-protein-bar-dark-chocolate-60-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Snacks. Packung 60 g. Preis 2,5 €. Allergene: Soja, Milch. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Gluten, Ei, Erdnüsse, Schalenfrüchte. Zutaten: 30 % Zartbitterschokolade mit Süßungsmittel (Kakaomasse, Süßungsmittel: Maltit; Kakaobutter, Emulgator: Lecithine (SOJA); Vanilleextrakt), MILCHEIWEISS, SOJAEIWEISS, Süßungsmittel: Maltit; Polydextrose, Feuchthaltemittel: Glycerin, Sorbit; Kollagenhydrolysat³, KONDENSMILCH, Sonnenblumenöl, stark entöltes Kakaopulver, Aroma, Kakaobutter, Kakaopulver, Tapiokastärke, Speisesalz, Emulgator: Mono- und Diglyceride von Speisefettsäuren; Farbstoff: Zuckerkulör. Kakao: 35 % mindestens in der Schokolade.",
    "category": "Snacks",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582812527",
+    "4255582819977"
+   ]
   },
   {
    "id": "019aaff4-8ee9-7202-88e9-8eb560e5cb0f",
@@ -6182,9 +6381,16 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/crunchy-bio-erdnussmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 6 €. Allergene: Erdnüsse. Zutaten: 100 % ERDNUSSKERNE*. *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/crunchy-bio-erdnussmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 6 €. Allergene: Erdnüsse. Zutaten: 100 % ERDNUSSKERNE*. *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 4260654781366: einfach ungesättigte Fettsäuren 25,56 g, mehrfach ungesättigte Fettsäuren 12,93 g, Stärke 5,01 g).",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654781366",
+    "4260654783384"
+   ],
+   "monoFatG": 25.56,
+   "polyFatG": 12.93,
+   "starchG": 5.01
   },
   {
    "id": "019a24c4-ddef-7bdb-84ff-4909191b4153",
@@ -6203,7 +6409,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/crunchy-bio-granola-mit-nuessen-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli, Porridge & Granola. Packung 1 kg. Preis 12,5 €. Allergene: Gluten (Getreide), Schalenfrüchte. Zutaten: 49 % HAFERFLOCKEN*, 11 % Sonnenblumenkerne*, Dattelpulver*, Reisstärkesirup*, 6 % Kürbiskerne*, 5 % CASHEWKERNE*, Rapsöl*, 4 % gehackte MANDELKERNE*, 3 % MANDELKERNE*, 3 % gehackte und geröstete HASELNUSSKERNE*, 2 % ganze HASELNUSSKERNE*, Zimt*, Salz *aus biologischer Landwirtschaft.",
    "category": "Müsli, Porridge & Granola",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582803709"
+   ]
   },
   {
    "id": "019a2b16-bc02-77f7-8289-ec65891f2626",
@@ -6469,7 +6678,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/energy-ball-peanut-butter-cocoa-30-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 30 g. Preis 1,5 €. Allergene: Gluten (Getreide), Erdnüsse, Schalenfrüchte, Milch. Zutaten: 53 % Dattelpaste, 10 % Kakaoerzeugnis (Kakaobutter, Kakaopaste), 9 % ERDNUSSMUS, HAFERFLOCKEN, HAFERMEHL, 5 % ERDNUSSKERNE, Agavensirup, HASELNUSSMUS, 2 % Kakaopulver, Kokosnusssirup.",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582801989"
+   ]
   },
   {
    "id": "019a9aff-4b4d-7774-8058-a1528c7ef106",
@@ -6488,7 +6700,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/erbsen-protein-crispies-72-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frühstück. Packung 1 kg. Preis 24 €. Zutaten: 74 % Erbsenproteinisolat, 14 % Erbsenproteinkonzentrat, 12 % Tapiokastärke.",
    "category": "Frühstück",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582814743"
+   ]
   },
   {
    "id": "019aab9f-2904-7f3d-8c2a-a6329ce4b8f6",
@@ -6526,7 +6741,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/erbsenprotein-schnetzel-600-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Kochen. Packung 600 g. Preis 14,5 €. Zutaten: 100 % Erbsenprotein.",
    "category": "Kochen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "06368876"
+   ]
   },
   {
    "id": "019a9bcd-ae73-70e8-8ff9-8b57a5f520e1",
@@ -6619,9 +6837,14 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/erdnussmus-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 1 kg. Preis 8,75 €. Allergene: Erdnüsse. Zutaten: 100 % ERDNUSS.",
+   "notes": "Angaben laut https://www.koro-shop.at/erdnussmus-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 1 kg. Preis 8,75 €. Allergene: Erdnüsse. Zutaten: 100 % ERDNUSS. Ergänzt aus Open Food Facts (Code 4260335836354: Stärke 5,01 g).",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335836354",
+    "4260654781373"
+   ],
+   "starchG": 5.01
   },
   {
    "id": "019a7284-8782-7654-8091-2a438ee99fd0",
@@ -6678,7 +6901,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/erdnuesse-mit-wasabi-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nüsse. Packung 1 kg. Preis 11,75 €. Allergene: Gluten (Getreide), Erdnüsse, Soja. Zutaten: WEIZENMEHL, 28 % ERDNUSSKERNE, Zucker, modifizierte Maisstärke, Maissirup, Sonnenblumenöl, Meersalz, 1 % Gewürzmischung (Maltodextrin, Zucker, Salz, SOJASAUCENPULVER (SOJABOHNEN, WEIZEN, Maltodextrin), 0,01 % Wasabi-Aroma, Verdickungsmittel: Siliciumdioxid; Hefeextrakt, Sonnenblumenöl, modifizierte Kartoffelstärke, Aromen, Stabilisator: Gummi arabicum; 0,1 % Wasabi-Pulver, Meerettichpulver), Seetang, Farbstoff: Chlorophyll.",
    "category": "Nüsse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718292395"
+   ]
   },
   {
    "id": "019a86c0-ad9c-7616-8d11-1037412a8a71",
@@ -7096,7 +7322,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/gebrannte-pistazien-salted-caramel-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frucht- & Nusssnacks. Packung 500 g. Preis 19,75 €. Allergene: Schalenfrüchte. Zutaten: 65 % PISTAZIE, 34 % Zucker, 1 % Salz.",
    "category": "Frucht- & Nusssnacks",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582812657"
+   ]
   },
   {
    "id": "019ab361-7986-7bf5-8cab-b3adc5548705",
@@ -7189,9 +7418,13 @@
    "saltG": 0.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/gefriergetrocknete-bio-erdbeerscheiben-6-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Trockenfrüchte. Packung 6 g. Zutaten: 100 % Erdbeeren* *aus biologischer Landwirtschaft.",
+   "notes": "Angaben laut https://www.koro-shop.at/gefriergetrocknete-bio-erdbeerscheiben-6-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Trockenfrüchte. Packung 6 g. Zutaten: 100 % Erdbeeren* *aus biologischer Landwirtschaft. Ergänzt aus Open Food Facts (Code 0215597814064: Stärke 0,18 g).",
    "category": "Trockenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "0215597814064"
+   ],
+   "starchG": 0.18
   },
   {
    "id": "019ab69c-3612-7707-8931-e0041a840f6d",
@@ -7286,7 +7519,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/gefriergetrocknete-erdbeeren-in-weisser-schokolade-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Trockenfrüchte. Packung 1 kg. Preis 27,5 €. Allergene: Soja, Milch. Zutaten: 92 % weiße Schokolade (Zucker, Kakaobutter, VOLLMILCHPULVER, MOLKEPULVER (MILCH), natürliches Vanillearoma, Emulgator: SOJALECITHIN), 5 % gefriergetrocknete Erdbeeren (4,9 % gefriergetrocknete Erdbeeren, Sonnenblumenöl), 1 % Joghurtpulver (MILCH), 1 % Joghurtaroma, Glukosesirup, Tapiokadextrin, Überzugsmittel: Gummi arabicum.",
    "category": "Trockenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654782073"
+   ]
   },
   {
    "id": "019a352f-fbf1-7fec-8e85-db6b9cf31a6d",
@@ -7303,9 +7539,13 @@
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/gefriergetrocknete-erdbeerscheiben-100-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 100 g. Preis 10 €. Zutaten: 100 % Erdbeeren.",
+   "notes": "Angaben laut https://www.koro-shop.at/gefriergetrocknete-erdbeerscheiben-100-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 100 g. Preis 10 €. Zutaten: 100 % Erdbeeren. Ergänzt aus Open Food Facts (Code 0215597814064: Stärke 0,18 g).",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "0215597814064"
+   ],
+   "starchG": 0.18
   },
   {
    "id": "019ac0fa-814c-7df4-8716-2004fb87d548",
@@ -7683,9 +7923,15 @@
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/gefriergetrocknete-wildheidelbeeren-350-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 350 g. Preis 29 €. Zutaten: 100 % Heidelbeeren.",
+   "notes": "Angaben laut https://www.koro-shop.at/gefriergetrocknete-wildheidelbeeren-350-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 350 g. Preis 29 €. Zutaten: 100 % Heidelbeeren. Ergänzt aus Open Food Facts (Code 4255582814446: einfach ungesättigte Fettsäuren 0,05 g, mehrfach ungesättigte Fettsäuren 0,15 g, Stärke 0,03 g).",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582814446"
+   ],
+   "monoFatG": 0.05,
+   "polyFatG": 0.15,
+   "starchG": 0.03
   },
   {
    "id": "019a4097-1244-73ae-8b36-3d781f31fbd4",
@@ -8027,7 +8273,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/gekeimte-bio-vollkornnudeln-2-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nudeln. Packung 2 kg. Preis 22,75 €. Allergene: Gluten (Getreide). Zutaten: 100 % gekeimter VOLLKORNWEIZEN* *aus biologischer Landwirtschaft.",
    "category": "Nudeln",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654780703"
+   ]
   },
   {
    "id": "019ac236-4574-76df-8c0c-f18de8e6be53",
@@ -8274,7 +8523,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/gepuffte-bio-mango-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 500 g. Preis 27,5 €. Zutaten: 100 % Mango*. *aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582815719",
+    "4260718292159"
+   ]
   },
   {
    "id": "019a4c28-59b6-7970-88fd-1bd1de8c5033",
@@ -8638,25 +8891,6 @@
    "archived": false
   },
   {
-   "id": "019a0bcc-cbe0-777a-8790-67df153f982e",
-   "name": "Geröstete Maiskörner mit Honig",
-   "brand": "KoRo",
-   "basisUnit": "g",
-   "energyKcal": 431.0,
-   "proteinG": 5.4,
-   "carbsG": 73.0,
-   "fatG": 11.0,
-   "fiberG": 7.4,
-   "sugarG": 22.0,
-   "saturatedFatG": 1.1,
-   "saltG": 0.38,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/geroestete-maiskoerner-mit-honig-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frucht- & Nusssnacks. Packung 1 kg. Preis 16 €. Zutaten: 76 % gerösteter Mais (Mais, Sonnenblumenöl), Zucker, 3,5 % Honig.",
-   "category": "Frucht- & Nusssnacks",
-   "archived": false
-  },
-  {
    "id": "019abf84-d47c-7a31-8068-2fc3c41f3470",
    "name": "Geröstete Maiskörner mit Salz",
    "brand": "KoRo",
@@ -9013,9 +9247,15 @@
    "saltG": 1.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/gesalzenes-erdnussmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nussmuse. Packung 500 g. Preis 5 €. Allergene: Erdnüsse. Zutaten: 98,8 % ERDNUSSKERNE, 1,2 % Salz.",
+   "notes": "Angaben laut https://www.koro-shop.at/gesalzenes-erdnussmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nussmuse. Packung 500 g. Preis 5 €. Allergene: Erdnüsse. Zutaten: 98,8 % ERDNUSSKERNE, 1,2 % Salz. Ergänzt aus Open Food Facts (Code 4255582805604: einfach ungesättigte Fettsäuren 19,5 g, mehrfach ungesättigte Fettsäuren 9,86 g, Stärke 3,82 g).",
    "category": "Nussmuse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582805604"
+   ],
+   "monoFatG": 19.5,
+   "polyFatG": 9.86,
+   "starchG": 3.82
   },
   {
    "id": "019a4e71-c58f-7d0e-8e22-ad06899a6827",
@@ -9148,7 +9388,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/getrocknete-bananenstreifen-250-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getrocknete Früchte. Packung 250 g. Preis 4 €. Zutaten: 100 % Bananen.",
    "category": "Getrocknete Früchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335831106"
+   ]
   },
   {
    "id": "019af05d-6d39-7194-86c4-2671c38239c4",
@@ -9716,9 +9959,13 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/haferkeks-mit-schokodrops-200-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 200 g. Preis 3 €. Allergene: Gluten (Getreide), Sesam, Soja, Milch. Zutaten: 34 % HAFER (HAFERMEHL, HAFERFLOCKEN, HAFERKLEIE), WEIZENMEHL, pflanzliche Margarine (Sheafett, Kokosöl, Wasser, Salz, Zitronensaftkonzentrat, natürliches Aroma), 11 % Zartbitterschokolade mit Süßungsmittel (Kakaomasse, Süßungsmittel: Maltit; Kakaobutter, Emulgator: Lecithin (SOJA); natürliches Aroma), Süßungsmittel: Maltit; TAHIN (SESAM), pflanzliches Öl (Sonnenblumenöl), Wasser, Maltodextrin, Inulin, Backtriebmittel: Natriumhydrogencarbonat; Salz, Aroma. Kakao: 60 % mindestens in der Schokolade.",
+   "notes": "Angaben laut https://www.koro-shop.at/haferkeks-mit-schokodrops-200-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 200 g. Preis 3 €. Allergene: Gluten (Getreide), Sesam, Soja, Milch. Zutaten: 34 % HAFER (HAFERMEHL, HAFERFLOCKEN, HAFERKLEIE), WEIZENMEHL, pflanzliche Margarine (Sheafett, Kokosöl, Wasser, Salz, Zitronensaftkonzentrat, natürliches Aroma), 11 % Zartbitterschokolade mit Süßungsmittel (Kakaomasse, Süßungsmittel: Maltit; Kakaobutter, Emulgator: Lecithin (SOJA); natürliches Aroma), Süßungsmittel: Maltit; TAHIN (SESAM), pflanzliches Öl (Sonnenblumenöl), Wasser, Maltodextrin, Inulin, Backtriebmittel: Natriumhydrogencarbonat; Salz, Aroma. Kakao: 60 % mindestens in der Schokolade. Ergänzt aus Open Food Facts (Code 4260654788198: Stärke 0 g).",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654788198"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a1ba2-ba59-7c3b-8a1b-dad57929c76f",
@@ -9737,7 +9984,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/haselnusskerne-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Naturbelassene Nüsse. Packung 1 kg. Preis 26,75 €. Allergene: Schalenfrüchte. Zutaten: 100 % HASELNUSSKERNE.",
    "category": "Naturbelassene Nüsse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4030014005940"
+   ]
   },
   {
    "id": "019acc60-8bce-7451-80ad-4a758945b6b4",
@@ -9754,9 +10004,13 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/haselnussmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nussmuse. Packung 500 g. Preis 14,5 €. Allergene: Schalenfrüchte. Zutaten: 100 % HASELNUSSKERNE.",
+   "notes": "Angaben laut https://www.koro-shop.at/haselnussmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nussmuse. Packung 500 g. Preis 14,5 €. Allergene: Schalenfrüchte. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Soja, Erdnüsse. Zutaten: 100 % HASELNUSSKERNE. Ergänzt aus Open Food Facts (Code 4260335835111: einfach ungesättigte Fettsäuren 0,2 g).",
    "category": "Nussmuse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335835111"
+   ],
+   "monoFatG": 0.2
   },
   {
    "id": "019a062d-adfd-75cd-81c3-19645051656e",
@@ -9773,9 +10027,15 @@
    "saltG": 0.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/hefeflocken-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Gewürze. Packung 500 g. Preis 14,5 €. Zutaten: 100 % Hefeflocken.",
+   "notes": "Angaben laut https://www.koro-shop.at/hefeflocken-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Gewürze. Packung 500 g. Preis 14,5 €. Zutaten: 100 % Hefeflocken. Ergänzt aus Open Food Facts (Code 4260654786545: einfach ungesättigte Fettsäuren 2,11 g, mehrfach ungesättigte Fettsäuren 0,01 g, Stärke 3,71 g).",
    "category": "Gewürze",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654786545"
+   ],
+   "monoFatG": 2.11,
+   "polyFatG": 0.01,
+   "starchG": 3.71
   },
   {
    "id": "019abba1-45fb-72e1-86c6-a76f956cb147",
@@ -9908,7 +10168,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/ingwer-in-dunkler-schokolade-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 1 kg. Preis 24,5 €. Allergene: Soja, Milch. Zutaten: 55 % Ingwerzubereitung (51 % Ingwer, Zucker, Antioxidationsmittel: E223 (enthält SULFITE)), 45 % dunkle Schokoladenkuvertüre (Kakaomasse, Zucker, Kakaobutter, Emulgator: SOJALECITHIN, Vanillearoma). Kakao: 56% mindestens im Schokoladenanteil.",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582800883"
+   ]
   },
   {
    "id": "019ae5d5-96dc-7c1e-8f2e-a8b80ce1aeea",
@@ -10098,7 +10361,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/kuerbiskernmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 500 g. Preis 13 €. Zutaten: 100 % Kürbiskerne.",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335836835"
+   ]
   },
   {
    "id": "019a40d2-705b-76a2-8774-eedf7b83f99e",
@@ -10117,7 +10383,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/kuerbispueree-425-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 425 g. Preis 3,25 €. Zutaten: 100 % Kürbis.",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654781311"
+   ]
   },
   {
    "id": "019a5118-c124-7259-8a76-20661ced5ad1",
@@ -10136,7 +10405,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/laugenbrezeln-in-dunkler-schokolade-30-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bebe Vio. Packung 30 g. Allergene: Gluten (Getreide), Soja, Milch. Zutaten: 50 % dunkle Schokolade (Zucker, Kakaomasse, Kakaobutter, natürliches Vanillearoma, Emulgator: Lecithine (SOJA)), 50 % Brezel (WEIZENMEHL, Salz, Rapsöl, WEIZENMALZMEHL, Hefe. Backtriebmittel: Natriumbicarbonat; Säureregulator: Natriumhydroxid). Kakao: 47 % mindestens in der Schokolade.",
    "category": "Bebe Vio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582812718"
+   ]
   },
   {
    "id": "019acd1f-59ef-7df7-8ecf-74af310a461f",
@@ -10364,7 +10636,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/marcona-mandeln-mit-rosmarin-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nüsse. Packung 1 kg. Preis 29,5 €. Allergene: Schalenfrüchte. Zutaten: 92 % MARCONA MANDELN, Olivenöl, Sonnenblumenöl, 2 % Salz, 0,7 % Rosmarin.",
    "category": "Nüsse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718290728"
+   ]
   },
   {
    "id": "019ae2c3-86f4-7f07-8dac-77ed556ba06d",
@@ -10402,7 +10677,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/medjool-datteln-mit-stein-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Trockenfrüchte. Packung 1 kg. Preis 14 €. Zutaten: 100 % Medjool Datteln.",
    "category": "Trockenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582817980"
+   ]
   },
   {
    "id": "019a30ec-0254-7144-8ac9-eaf0d60cbfbc",
@@ -10516,7 +10794,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/nussmix-smoke-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nüsse. Packung 1 kg. Preis 20,5 €. Allergene: Gluten (Getreide), Erdnüsse, Schalenfrüchte. Zutaten: 53 % ERDNUSSKERNE, 12 % MANDELKERNE, 10 % MACADAMIAKERNE, 10 % CASHEWKERNE, WEIZENMEHL, Gewürzmischung (Dextrose, Salz, Zucker, WEIZENMEHL, Hefeextrakt, karamellisierter Zucker, natürliches Aroma, Zwiebelpulver, geräuchertes Maltodextrin, Paprikaextrakt, Säuerungsmittel: Citronensäure; geräuchertes Salz), Kartoffelstärke, Sonnenblumenöl, Salz, Knoblauchpulver, Aromamischung (Aroma, geräuchertes Salz), Zucker, Backtriebmittel: Natriumhydrogencarbonat.",
    "category": "Nüsse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654782332"
+   ]
   },
   {
    "id": "019a2150-d8da-7eef-85fa-0092494ed609",
@@ -10535,7 +10816,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/papaya-fancy-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Getrocknete Früchte. Packung 1 kg. Preis 25,5 €. Zutaten: 100 % Papaya.",
    "category": "Getrocknete Früchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335831649"
+   ]
   },
   {
    "id": "019a0c2c-9915-7edd-8ed8-b6c07cb64f4a",
@@ -10875,7 +11159,7 @@
    "saltG": 0.73,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/protein-bar-deluxe-with-peanut-butter-55-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Proteinreiche Lebensmittel. Packung 55 g. Preis 2,6 €. Allergene: Erdnüsse, Soja, Milch. Zutaten: 30 % VOLLMILCHSCHOKOLADE mit Süßungsmittel (Süßungsmittel: Maltit; Kakaobutter, VOLLMILCHPULVER, Kakaomasse, Emulgator: Lecithine; natürliches Vanillearoma), Feuchthaltemittel: Glycerin; MILCHPROTEIN, 8 % geröstete und gehackte ERDNUSSKERNE, 8 % ERDNUSSMARK, Süßungsmittel: Maltitsirup, Steviolglykoside aus Stevia, Sucralose; Kollagenhydrolysat³, SOJAPROTEIN, Polydextrosesirup, Oligofruktose, Sonnenblumenöl, Aroma (MILCH), Salz, Emulgator: Lecithine; Stärke. Kakao: 35 % mindestens in der Schokolade.",
+   "notes": "Angaben laut https://www.koro-shop.at/protein-bar-deluxe-with-peanut-butter-55-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Proteinreiche Lebensmittel. Packung 55 g. Preis 2,6 €. Allergene: Erdnüsse, Soja, Milch. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Gluten, Ei, Schalenfrüchte. Zutaten: 30 % VOLLMILCHSCHOKOLADE mit Süßungsmittel (Süßungsmittel: Maltit; Kakaobutter, VOLLMILCHPULVER, Kakaomasse, Emulgator: Lecithine; natürliches Vanillearoma), Feuchthaltemittel: Glycerin; MILCHPROTEIN, 8 % geröstete und gehackte ERDNUSSKERNE, 8 % ERDNUSSMARK, Süßungsmittel: Maltitsirup, Steviolglykoside aus Stevia, Sucralose; Kollagenhydrolysat³, SOJAPROTEIN, Polydextrosesirup, Oligofruktose, Sonnenblumenöl, Aroma (MILCH), Salz, Emulgator: Lecithine; Stärke. Kakao: 35 % mindestens in der Schokolade.",
    "category": "Proteinreiche Lebensmittel",
    "archived": false
   },
@@ -10971,7 +11255,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/protein-pop-chips-mit-sour-cream-50-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Proteinreiche Lebensmittel. Packung 50 g. Preis 2,8 €. Allergene: Milch. Zutaten: 32 % Reismehl, 28 % Kichererbsenmehl, 10 % getrocknete Kartoffeln, 8 % Sauerrahmwürze (MOLKEPULVER, Salz, Zwiebel, Zucker, LACTOSE, MILCHPULVER, Hefeextrakt, KÄSEPULVER, Knoblauch, Säuerungsmittel: Milchsäure, Gewürz, Aroma), 8 % Erbsenprotein, 7 % Kartoffelstärke, 7 % Sonnenblumenöl.",
    "category": "Proteinreiche Lebensmittel",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654787757"
+   ]
   },
   {
    "id": "019a4f73-a1aa-7398-824f-f16e05fdb2c7",
@@ -11159,9 +11446,14 @@
    "saltG": 0.3,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/raw-bar-blackcurrant-50-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 50 g. Preis 2 €. Allergene: Gluten (Getreide), Schalenfrüchte, Milch. Zutaten: Datteln, glutenfreie HAFERFLOCKEN, 13 % schwarze Johannisbeere (schwarze Johannisbeere, Zucker), Agavensirup, MANDELN, 6 % Saftkonzentrat aus schwarzen Johannisbeeren, Saftkonzentrat aus roten Johannisbeeren, Kakaobutter, Salz.",
+   "notes": "Angaben laut https://www.koro-shop.at/raw-bar-blackcurrant-50-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 50 g. Preis 2 €. Allergene: Gluten (Getreide), Schalenfrüchte, Milch. Zutaten: Datteln, glutenfreie HAFERFLOCKEN, 13 % schwarze Johannisbeere (schwarze Johannisbeere, Zucker), Agavensirup, MANDELN, 6 % Saftkonzentrat aus schwarzen Johannisbeeren, Saftkonzentrat aus roten Johannisbeeren, Kakaobutter, Salz. Ergänzt aus Open Food Facts (Code 4255582807356: Stärke 12,66 g).",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582807356",
+    "4255582807486"
+   ],
+   "starchG": 12.66
   },
   {
    "id": "019aeacd-5e98-71f3-8b2d-b6d31a9eee17",
@@ -11389,7 +11681,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/salatkerne-mischung-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Samen & Kerne. Packung 1 kg. Preis 17 €. Allergene: Gluten (Getreide), Soja. Zutaten: Sonnenblumenkerne, Kürbiskerne, Bohnen-Erbsen-Mix geröstet, gesalzen (19 % schwarze SOJABOHNEN, 19 % Edamame SOJABOHNEN, 19 % SOJABOHNEN, 14 % frittierte Saubohnen (Saubohnen, SOJAÖL, Backtriebmittel: Natriumhydrogencarbonat), 13 % Erbsen, WEIZENMEHL, SOJAÖL, modifizierte Maisstärke, Zucker, Sojasoße (Wasser, SOJABOHNEN, WEIZEN, Salz), Salz), Pinienkerne.",
    "category": "Samen & Kerne",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654783322"
+   ]
   },
   {
    "id": "019a555b-7ac1-743d-860e-b14e04e72a65",
@@ -11636,7 +11931,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/schwarze-bio-bohnen-2-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Hülsenfrüchte. Packung 2 kg. Preis 11,5 €. Zutaten: 100 % schwarze Bohnen* *aus biologischer Landwirtschaft.",
    "category": "Hülsenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335837337"
+   ]
   },
   {
    "id": "019aa7b3-7477-7efd-8c08-ae9765ddaae8",
@@ -11845,7 +12143,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/snack-erbsen-ungarische-paprika-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Knabbereien. Packung 1 kg. Preis 20 €. Allergene: Gluten (Getreide). Zutaten: 62 % grüne Erbsen, modifizierte Maisstärke, WEIZENMEHL, Sonnenblumenöl, Zucker, Salz, Dextrose, natürliches Aroma, 0,2 % Paprika, Zwiebelpulver, Backtriebmittel: E503; Paprikapulver, Antiklumpmittel: E341, E551; Gewürzextrakt: Paprika; Rauchsalz, Knoblauchpulver, Lebensmittelsäure: Zitronensäure.",
    "category": "Knabbereien",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718292968"
+   ]
   },
   {
    "id": "019acea4-c6d6-7e4f-8509-09e2be04a999",
@@ -11959,7 +12260,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/soja-protein-crispies-90-1-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frühstück. Packung 1 kg. Preis 25 €. Allergene: Soja. Zutaten: 100 % isoliertes SOJAPROTEIN.",
    "category": "Frühstück",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582820591"
+   ]
   },
   {
    "id": "019a7086-f6a3-79b1-8116-231c6f506c92",
@@ -12377,7 +12681,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/vegan-bio-protein-bar-dark-chocolate-45-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Snacks. Packung 45 g. Preis 2,7 €. Allergene: Schalenfrüchte, Milch. Zutaten: Agaven-Inulinsirup*, 20 % CASHEWKERNE*, 15 % Erbsenprotein*, Dattelpaste*, 10 % dunkle Schokolade (Kakaomasse*, Kokosblütenzucker*, Kakaobutter*), Dattelsirup*, Kakaopulver*, 2,5 % HASELNUSSKERNE*, Kakaonibs*, Meersalz. Kakao: 70 % mindestens in der Schokolade. *aus biologischer Landwirtschaft.",
    "category": "Snacks",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582821390"
+   ]
   },
   {
    "id": "019aec6e-aa57-79a8-885a-30815420e04c",
@@ -12489,7 +12796,7 @@
    "saltG": 1.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/protein-bar-deluxe-vegan-peanut-55-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Neu. Packung 55 g. Preis 2,6 €. Allergene: Erdnüsse, Schalenfrüchte, Soja, Milch. Zutaten: 28 % Kakaobutterglasur mit Süßungsmittel (Süßungsmittel: Maltit; Kakaobutter, Reisextraktpulver, Kakaomasse, Kokosnussmilchpulver, Inulin, Emulgator: Lecithine; Salz), Süßungsmittel: Maltitsirup; Erbsenprotein, 10 % ERDNUSSMARK, Feuchthaltemittel: Glycerin; SOJAPROTEIN, Johannisbrotkeimmehl, Aroma (ERDNUSS), Ackerbohnenprotein, Emulgator: Lecithine; Kakaobutter, Salz, Reisprotein, MANDELMARK.",
+   "notes": "Angaben laut https://www.koro-shop.at/protein-bar-deluxe-vegan-peanut-55-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Neu. Packung 55 g. Preis 2,6 €. Allergene: Erdnüsse, Schalenfrüchte, Soja, Milch. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Gluten, Ei. Zutaten: 28 % Kakaobutterglasur mit Süßungsmittel (Süßungsmittel: Maltit; Kakaobutter, Reisextraktpulver, Kakaomasse, Kokosnussmilchpulver, Inulin, Emulgator: Lecithine; Salz), Süßungsmittel: Maltitsirup; Erbsenprotein, 10 % ERDNUSSMARK, Feuchthaltemittel: Glycerin; SOJAPROTEIN, Johannisbrotkeimmehl, Aroma (ERDNUSS), Ackerbohnenprotein, Emulgator: Lecithine; Kakaobutter, Salz, Reisprotein, MANDELMARK.",
    "category": "Neu",
    "archived": false
   },
@@ -12909,7 +13216,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/veganes-bio-pasta-topping-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Käse- & Fleischalternativen. Packung 500 g. Preis 12,5 €. Allergene: Schalenfrüchte. Zutaten: 85 % MANDELN*, Nährhefe*, nicht-raffiniertes Meersalz *aus biologischer Landwirtschaft.",
    "category": "Käse- & Fleischalternativen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4255582810004"
+   ]
   },
   {
    "id": "019af8a7-e19c-7151-849c-7a40c0f45d83",
@@ -13156,7 +13466,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/vollkornreiswaffeln-mit-dunkler-schokolade-90-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 90 g. Preis 2,3 €. Allergene: Soja, Milch. Zutaten: 54 % Zartbitterschokolade (Kakaomasse, Zucker, Kakaobutter, Emulgator: SOJALECITHIN, natürliches Vanillearoma), 46 % brauner Vollkornreis. Kakao: 58 % mindestens in der Schokolade.",
    "category": "Vegan",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260335838082"
+   ]
   },
   {
    "id": "019aa8d3-b311-7b30-8bd8-9fc3622e2cf6",
@@ -13194,7 +13507,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/walnussmus-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nussmuse. Packung 500 g. Preis 16 €. Allergene: Schalenfrüchte. Zutaten: 100 % WALNUSSKERNE.",
    "category": "Nussmuse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654780239"
+   ]
   },
   {
    "id": "019a0b68-20c6-718e-8703-189338c48327",
@@ -13232,7 +13548,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/weisse-bio-bohnen-2-kg (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Hülsenfrüchte. Packung 2 kg. Preis 12 €. Zutaten: 100 % weiße Bohnen*. *aus biologischer Landwirtschaft.",
    "category": "Hülsenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260654789447"
+   ]
   },
   {
    "id": "019a3557-31a8-7f7f-8a7b-fe923e23ae1b",
@@ -13251,7 +13570,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/weisse-bio-bohnen-in-tomatensosse-350-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Bio. Packung 350 g. Preis 2,75 €. Zutaten: Wasser, 38 % weiße Bohnen*, 12 % Tomatenpüree*, 5 % Agavendicksaft*, Meersalz, Verdickungsmittel: Johannisbrotkernmehl*; Branntweinessig*, Zwiebelpulver*, Knoblauch*.*aus biologischer Landwirtschaft.",
    "category": "Bio",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260718298250"
+   ]
   },
   {
    "id": "019abfbb-a54e-727f-881c-f27f36d6f344",
@@ -13346,7 +13668,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.koro-shop.at/weisses-bio-mandelmus-250-g-mus-058 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nussmuse. Packung 250 g. Preis 6,75 €. Allergene: Schalenfrüchte. Zutaten: 100 % MANDELN*.*aus biologischer Landwirtschaft.",
    "category": "Nussmuse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "05985791",
+    "4255582804706"
+   ]
   },
   {
    "id": "019a4053-576f-7f13-870a-e4271095d57f",
@@ -13382,26 +13708,8 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/mandelmus-weiss-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 500 g. Preis 12,5 €. Allergene: Schalenfrüchte. Zutaten: 100 % MANDELKERNE.",
+   "notes": "Angaben laut https://www.koro-shop.at/mandelmus-weiss-500-g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Vegan. Packung 500 g. Preis 12,5 €. Allergene: Schalenfrüchte. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Soja, Erdnüsse. Zutaten: 100 % MANDELKERNE.",
    "category": "Vegan",
-   "archived": false
-  },
-  {
-   "id": "019a21d3-aa66-73c9-81dd-8ffcb77157f3",
-   "name": "Weißes Mandelmus (40 g)",
-   "brand": "KoRo",
-   "basisUnit": "g",
-   "energyKcal": 680.0,
-   "proteinG": 22.0,
-   "carbsG": 16.0,
-   "fatG": 57.0,
-   "fiberG": 8.4,
-   "sugarG": 5.2,
-   "saturatedFatG": 4.7,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.koro-shop.at/weisses-mandelmus-40-g (Stand 21.12.2026); Werte je 100 g laut Seite. Packung 40 g. Allergene: Schalenfrüchte. Zutaten: 100 % MANDELKERNE.",
    "archived": false
   },
   {
@@ -13519,5 +13827,72 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019add57-93e1-7fb3-810f-d00a9ad2073a",
+   "into": "019abfc9-5df5-738b-8ee9-6360b52dee4b"
+  },
+  {
+   "kind": "food",
+   "from": "019ad75b-70e5-738f-8b03-1e2d9983c85a",
+   "into": "019a3cda-85f9-758b-8145-a7574844aeda"
+  },
+  {
+   "kind": "food",
+   "from": "019ace13-e190-7d10-8f06-c6e6ea1d8953",
+   "into": "019a15ad-011f-7ce2-88eb-3d59bfbb3841"
+  },
+  {
+   "kind": "food",
+   "from": "019a0928-0375-7228-88e4-49d532f6a36a",
+   "into": "019aaeb8-60e5-75b3-8201-cda90ca200c9"
+  },
+  {
+   "kind": "food",
+   "from": "019a0bcc-cbe0-777a-8790-67df153f982e",
+   "into": "019a3dc4-1ea3-7e3c-837b-df238dc010ab"
+  },
+  {
+   "kind": "food",
+   "from": "019a1cfe-c767-7667-8dcf-5f973dd3ba9d",
+   "into": "019acc60-8bce-7451-80ad-4a758945b6b4"
+  },
+  {
+   "kind": "food",
+   "from": "019aa8e0-1e56-7c9e-85e1-4cc0aa4d3f93",
+   "into": "019a522d-bd02-7149-80b0-ff540ace6a5b"
+  },
+  {
+   "kind": "food",
+   "from": "019af0e8-3958-7273-83ef-296618db31bd",
+   "into": "019a96ec-c283-70b3-8658-f92271aa89fb"
+  },
+  {
+   "kind": "food",
+   "from": "019ae6e3-2b1d-77ca-8c2d-bdf0f7244ff4",
+   "into": "019a65d4-570c-7218-88ae-c43a7f1b8161"
+  },
+  {
+   "kind": "food",
+   "from": "019a217c-997d-7bf5-874d-660b33de091c",
+   "into": "019ab748-88c0-7c5b-8c3a-e29ed203047b"
+  },
+  {
+   "kind": "food",
+   "from": "019a27b7-1913-7bc7-8a4b-f81d8fe8dbb7",
+   "into": "019a820f-d4d8-7601-86dd-0ccbe18cbc75"
+  },
+  {
+   "kind": "food",
+   "from": "019a21d3-aa66-73c9-81dd-8ffcb77157f3",
+   "into": "019acd5d-daa0-7e2f-8125-71004e09363f"
+  },
+  {
+   "kind": "food",
+   "from": "019a4620-6b65-7bbc-8d31-5ce9498bf174",
+   "into": "019acd5d-daa0-7e2f-8125-71004e09363f"
+  }
+ ]
 }

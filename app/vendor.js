@@ -13,6 +13,7 @@
 // senden“ an den PC (dort `vendor_package` + `vendor_package_item`, Abgleich über den Paketschlüssel).
 
 import { CATALOG, EDITABLE_GROUPS } from "./nutrientcatalog.js";
+import { remapLocal, sameFood, sameSupplement } from "./itemmerge.js";
 import { checkedAminosText, parseAminos, aminosText } from "./aminos.js";
 
 export const FORMAT = "lifespan-os-paket";
@@ -76,7 +77,9 @@ export function parsePackage(content) {
   const count = foods.length + supplements.length;
   if (!count) throw new Error("Das Paket enthält keine Einträge.");
   if (count > MAX_ITEMS) throw new Error(`Das Paket enthält mehr als ${MAX_ITEMS} Einträge.`);
-  return { package: meta, fields: Array.isArray(v.fields) ? v.fields : [], foods, supplements };
+  // Zusammengeführte Einträge (1.402.0): frühere ID → bleibende ID
+  const merged = (Array.isArray(v.merged) ? v.merged : []).filter((m) => (m?.kind === "food" || m?.kind === "supplement") && UUID.test(String(m.from)) && UUID.test(String(m.into)));
+  return { package: meta, fields: Array.isArray(v.fields) ? v.fields : [], foods, supplements, merged };
 }
 
 // ------------------------------------------------------------------ Prüfregeln (wie die Datenbank)
@@ -215,11 +218,12 @@ export function completingNotes(current, fromFile) {
   const add = [];
   // seit 1.270.0 auch „Zutaten (typische Zusammensetzung …): …“ der Küchengewürz-Mischungen (wie PC 1.0.334)
   // seit 1.303.1 auch „Ergänzt aus Open Food Facts (Code …: …).“ (wie PC 1.0.364)
-  for (const marker of ["Quelle: http", "Aminosäuren laut Produktseite", "Zutaten (typische Zusammensetzung", "Ergänzt aus Open Food Facts"]) {
+  // seit 1.402.0 auch weitere Allergene zusammengeführter Packungen (wie PC 1.0.508)
+  for (const marker of ["Quelle: http", "Aminosäuren laut Produktseite", "Zutaten (typische Zusammensetzung", "Ergänzt aus Open Food Facts", "Allergene laut anderer Packung"]) {
     const start = fromFile.indexOf(marker);
     if (start < 0) continue;
     const rest = fromFile.slice(start);
-    const zut = marker.startsWith("Zutaten");
+    const zut = marker.startsWith("Zutaten") || marker.startsWith("Allergene");
     const i = zut ? rest.indexOf(". ") : rest.indexOf(").");
     const sentence = (i >= 0 ? rest.slice(0, i + (zut ? 1 : 2)) : rest).trim();
     const key = marker.startsWith("Quelle") ? (sentence.split(/\s+/)[1] ?? sentence) : marker;
@@ -280,9 +284,49 @@ export function planInstall(pkg, ctx) {
   const newFields = [];
   const nutrients = nutrientMap(ctx.fields);
 
+  // Doppelte Einträge (1.402.0, wie PC 1.0.508). Nur was allein am Handy steht, wird hier zusammengeführt; Einträge vom
+  // PC führt der PC beim Installieren zusammen – bis dahin legt das Handy den gemeinsamen nicht zusätzlich an.
+  const merges = { food: {}, supplement: {} };
+  const waiting = { food: new Set(), supplement: new Set() };
+  const mergeKept = [];
+  const fresh = { food: new Map(pkg.foods.map((r) => [String(r.id).toLowerCase(), r])), supplement: new Map(pkg.supplements.map((r) => [String(r.id).toLowerCase(), r])) };
+  const valuesOf = (id) => Object.fromEntries(((ctx.supValues ?? new Map()).get(id) ?? []).map((v) => [v.nutrient, v.amount]));
+  for (const m of pkg.merged ?? []) {
+    const [from, into] = [String(m.from).toLowerCase(), String(m.into).toLowerCase()];
+    const have = m.kind === "food" ? ctx.foods : ctx.supplements;
+    const old = have.get(from);
+    if (!old || from === into) continue;
+    const stay = have.get(into);
+    if (!ctx.localOnly?.(m.kind, from)) {
+      if (!stay) waiting[m.kind].add(into);
+      continue;
+    }
+    let same = false;
+    try {
+      const raw = fresh[m.kind].get(into);
+      if (!stay && !raw) continue;
+      if (m.kind === "food") {
+        const target = stay ?? foodRow(raw, into, iso);
+        same = sameFood(old, target) && (old.basis_unit === target.basis_unit || !ctx.used?.("food", from));
+      } else {
+        const target = stay ?? { unit: raw.unit, serving_amount: raw.servingAmount ?? 1 };
+        same = sameSupplement(old, valuesOf(from), target, stay ? valuesOf(into) : (raw.values ?? {}));
+      }
+    } catch {
+      same = false;
+    }
+    if (same) merges[m.kind][from] = into;
+    else {
+      mergeKept.push(old.name);
+      if (!stay) waiting[m.kind].add(into);
+    }
+  }
+  /** Eintrag nicht anlegen: hier schon in einem anderen aufgegangen (ältere Paketdatei) oder wartet auf den PC */
+  const skipItem = (kind, id) => Boolean(id) && (waiting[kind].has(id) || (ctx.merged?.[kind]?.[id] && (kind === "food" ? ctx.foods : ctx.supplements).has(ctx.merged[kind][id])));
+
   // Lebensmittel
   const foodKey = (name, brand) => `${norm(name)}|${norm(brand)}`;
-  const foodIndex = new Map([...ctx.foods.values()].map((f) => [foodKey(f.name, f.brand), f.id]));
+  const foodIndex = new Map([...ctx.foods.values()].filter((f) => !merges.food[f.id]).map((f) => [foodKey(f.name, f.brand), f.id]));
   const foods = { inFile: pkg.foods.length, added: 0, kept: 0, completed: 0 };
   const newFoods = [];
   const keptFoods = [];
@@ -300,6 +344,10 @@ export function planInstall(pkg, ctx) {
   };
   for (const r of pkg.foods) {
     const ownId = UUID.test(String(r.id ?? "")) ? String(r.id).toLowerCase() : null;
+    if (skipItem("food", ownId)) {
+      foods.kept += 1;
+      continue;
+    }
     const existing = (ownId && ctx.foods.has(ownId) ? ownId : null) ?? foodIndex.get(foodKey(r.name, r.brand));
     if (existing === ownId && ownId) takeCodes(r, ownId);
     if (existing) {
@@ -365,13 +413,17 @@ export function planInstall(pkg, ctx) {
   }
 
   // Supplements
-  const suppIndex = new Map([...ctx.supplements.values()].map((s) => [norm(s.name), s.id]));
+  const suppIndex = new Map([...ctx.supplements.values()].filter((s) => !merges.supplement[s.id]).map((s) => [norm(s.name), s.id]));
   const supplements = { inFile: pkg.supplements.length, added: 0, kept: 0, completed: 0 };
   const newSupps = [];
   const keptSupps = [];
   const completedSupps = [];
   for (const r of pkg.supplements) {
     const ownId = UUID.test(String(r.id ?? "")) ? String(r.id).toLowerCase() : null;
+    if (skipItem("supplement", ownId)) {
+      supplements.kept += 1;
+      continue;
+    }
     const existing = (ownId && ctx.supplements.has(ownId) ? ownId : null) ?? suppIndex.get(norm(r.name));
     if (existing) {
       if (existing === ownId && ctx.complete) {
@@ -431,6 +483,9 @@ export function planInstall(pkg, ctx) {
     completedFoods,
     completedSupps,
     barcodes,
+    merges,
+    merged: Object.keys(merges.food).length + Object.keys(merges.supplement).length,
+    mergeKept,
   };
 }
 
@@ -454,6 +509,11 @@ export function applyInstall(plan, food, supp, { uuid, now = new Date(), pcPacka
   for (const row of plan.completedFoods ?? []) food.foods[row.id] = { ...(food.foods[row.id] ?? {}), row, sent: false };
   for (const s of plan.completedSupps ?? [])
     supp.supplements[s.row.id] = { ...(supp.supplements[s.row.id] ?? {}), row: s.row, values: s.values, sent: false };
+  // Doppelte (1.402.0): Einträge am Handy umhängen, die früheren entfernen und merken
+  if (plan.merged) {
+    remapLocal(food, supp, plan.merges);
+    food.merged = { food: { ...(food.merged?.food ?? {}), ...plan.merges.food }, supplement: { ...(food.merged?.supplement ?? {}), ...plan.merges.supplement } };
+  }
   const old = supp.packages[key];
   const pkgId = old?.row.id ?? pcPackage?.id ?? uuid();
   const items = [...(old?.items ?? [])];

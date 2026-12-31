@@ -5,7 +5,7 @@
   "key": "dennree",
   "manufacturer": "dennree",
   "title": "dennree – Bio-Eigenmarke (Denns BioMarkt)",
-  "version": "2026.12.19.5",
+  "version": "2026.12.31.5",
   "source": "https://dennree.de/dennree-produkte",
   "description": "Produkte der Bio-Eigenmarke dennree (dennree.de, Stand 19.12.2026, erhältlich u. a. bei Denns BioMarkt) mit Nährwerten und Zutatenliste → Lebensmitteldatenbank (je 100 g bzw. 100 ml). Werte und Zutaten laut Hersteller."
  },
@@ -28,45 +28,35 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/flocken/6-korn-flocken.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Cerealien. Packung 500 g. Bezeichnung: 6-Korn-Flocken. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Sesam, Soja und Schalenfrüchten. Zutaten: HAFERFLOCKEN* (20%), GERSTENFLOCKEN* (20%), WEIZENFLOCKEN* (20%), ROGGENFLOCKEN* (20%), DINKELFLOCKEN* (eine WEIZENART) (10%), Reisflocken* (10%).",
    "category": "Cerealien",
-   "archived": false
-  },
-  {
-   "id": "019aa295-d6fb-7ee6-8284-4d7b457e22c5",
-   "name": "Agavendicksaft (180 ml)",
-   "brand": "dennree",
-   "basisUnit": "ml",
-   "energyKcal": 300.0,
-   "proteinG": 0.5,
-   "carbsG": 75.0,
-   "fatG": 0.5,
-   "fiberG": null,
-   "sugarG": 75.0,
-   "saturatedFatG": 0.1,
-   "saltG": 0.03,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suessungsmittel/agavendicksaft-1.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Backen. Packung 180 ml. Bezeichnung: Agavendicksaft. Bio. Zutaten: Agavendicksaft*.",
-   "category": "Backen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851430712"
+   ]
   },
   {
    "id": "019a9791-e8da-7f26-856d-4f1a9622ab9e",
-   "name": "Agavendicksaft (500 ml)",
+   "name": "Agavendicksaft",
    "brand": "dennree",
    "basisUnit": "ml",
    "energyKcal": 300.0,
    "proteinG": 0.5,
    "carbsG": 75.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 75.0,
    "saturatedFatG": 0.1,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suessungsmittel/agavendicksaft.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Backen. Packung 500 ml. Bezeichnung: Bio-Agavendicksaft. Bio. Zutaten: Agavendicksaft*1.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suessungsmittel/agavendicksaft.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Backen. Packung 500 ml. Bezeichnung: Bio-Agavendicksaft. Bio. Zutaten: Agavendicksaft*1. Ergänzt aus Open Food Facts (Code 4021851861684: Ballaststoffe 0 g, Stärke 0 g).",
    "category": "Backen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851616857",
+    "4021851861684",
+    "4021851961681"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a85ae-433c-722c-80f0-c6fc2e661137",
@@ -87,11 +77,14 @@
    "monoFatG": 0.0,
    "polyFatG": 0.0,
    "category": "Backen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851616802"
+   ]
   },
   {
    "id": "019a3f44-ab75-7ec9-84d1-ddb19c0e4b38",
-   "name": "Ahornsirup Grad C (250 ml)",
+   "name": "Ahornsirup Grad C",
    "brand": "dennree",
    "basisUnit": "ml",
    "energyKcal": 365.0,
@@ -107,25 +100,6 @@
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suessungsmittel/ahornsirup-grad-c.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Backen. Packung 250 ml. Bezeichnung: Kanadischer Ahornsirup kräftig, Kanada Grade C, Dark, Robust Taste. Bio. Zutaten: Ahornsirup*.",
    "monoFatG": 0.0,
    "polyFatG": 0.0,
-   "category": "Backen",
-   "archived": false
-  },
-  {
-   "id": "019a04a1-71cc-7831-8225-e9a624a650a1",
-   "name": "Ahornsirup Grad C (375 ml)",
-   "brand": "dennree",
-   "basisUnit": "ml",
-   "energyKcal": 365.0,
-   "proteinG": 0.0,
-   "carbsG": 91.0,
-   "fatG": 0.5,
-   "fiberG": null,
-   "sugarG": 88.0,
-   "saturatedFatG": 0.1,
-   "saltG": 0.04,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suessungsmittel/ahornsirup-grad-c-1.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Backen. Packung 375 ml. Bezeichnung: Kanadischer Ahornsirup kräftig, Kanada Grade C, Dark, Robust Taste. Bio. Zutaten: Ahornsirup*.",
    "category": "Backen",
    "archived": false
   },
@@ -151,27 +125,8 @@
    "archived": false
   },
   {
-   "id": "019adaf3-71e1-70ea-8eda-c227d73e5517",
-   "name": "Akazienhonig mit Frühtracht, lieblich-mild (250 g)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 306.0,
-   "proteinG": 0.5,
-   "carbsG": 75.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 74.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.02,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/honig/akazienhonig-mit-fruehtracht-lieblich-mild-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brotaufstriche. Packung 250 g. Bezeichnung: Akazienhonig mit Frühtracht. Bio. Zutaten: Akazienhonig*.",
-   "category": "Brotaufstriche",
-   "archived": false
-  },
-  {
    "id": "019afcdd-2419-79d5-834d-968d05cebf6b",
-   "name": "Akazienhonig mit Frühtracht, lieblich-mild (500 g)",
+   "name": "Akazienhonig mit Frühtracht, lieblich-mild",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 306.0,
@@ -224,7 +179,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/pizza/al-forno-pizza-kaese-lauch.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tiefkühl. Packung 275 g. Bezeichnung: Steinofenpizza mit Lauch, Edamer, Frankendammer Schnittkäse und Zwiebeln, tiefgekühlt. Bio. Allergene: Gluten (Getreide), Milch. Kann Spuren enthalten: Sellerie. Zutaten: WEIZENMEHL*, Wasser, JOGHURT mild* (8,8%), Lauch* (7,8%), EDAMER* (7,3%), FRANKENDAMMER SCHNITTKÄSE* (7,3%), Rapsöl*, Zwiebeln* (3,9%), WEIZENSTÄRKE*, Hefe*, Olivenöl* nativ extra, Rübenzucker*, Speisesalz, weißer Pfeffer*.",
    "category": "Tiefkühl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851041543"
+   ]
   },
   {
    "id": "019a8e20-9fe7-77aa-8136-c70f9429b50f",
@@ -262,7 +220,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/pseudogetreide/amaranth.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 500 g. Bezeichnung: Amaranth. Bio. Kann Spuren enthalten: Gluten, Schalenfrüchten, Soja und Sesam. Zutaten: Amaranth*.",
    "category": "Getreide und Ölsaaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851050088"
+   ]
   },
   {
    "id": "019a0176-807d-70ca-8c14-4f8a86261bf9",
@@ -281,30 +242,14 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/trockenfruechte/ananasstuecke.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 100 g. Bezeichnung: Ananasstücke getrocknet. Bio. Kann Spuren enthalten: Erdnüssen und Schalenfrüchten. Zutaten: Ananasstücke* getrocknet.",
    "category": "Knabberspaß",
-   "archived": false
-  },
-  {
-   "id": "019a6538-bd6b-7f6c-8829-2e43907defbe",
-   "name": "Ananasstücke im eigenen Saft (350 g)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 53.0,
-   "proteinG": 0.5,
-   "carbsG": 11.0,
-   "fatG": 0.5,
-   "fiberG": null,
-   "sugarG": 10.0,
-   "saturatedFatG": 0.1,
-   "saltG": 0.03,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/ananasstuecke-im-eigenen-saft-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 350 g. Bezeichnung: Ananasstücke im eigenen Saft. Bio. Zutaten: Ananas*, Ananassaft*.",
-   "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851463024"
+   ]
   },
   {
    "id": "019aa4b3-f97d-75b7-84c1-16af37c090f3",
-   "name": "Ananasstücke im eigenen Saft (685 g)",
+   "name": "Ananasstücke im eigenen Saft",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 53.0,
@@ -319,7 +264,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/ananasstuecke-im-eigenen-saft.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 685 g. Bezeichnung: Ananasstücke im eigenen Saft. Bio. Zutaten: Ananas*, Ananassaft*.",
    "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851599006"
+   ]
   },
   {
    "id": "019a065e-763b-7da9-8999-c9755ceef12d",
@@ -330,15 +278,21 @@
    "proteinG": 0.5,
    "carbsG": 12.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.39,
    "sugarG": 11.0,
    "saturatedFatG": 0.1,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfel-aprikosen-mark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfel-Aprikosen-Mark. Bio. Zutaten: Äpfel* (75%), Aprikosen* (25%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfel-aprikosen-mark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfel-Aprikosen-Mark. Bio. Zutaten: Äpfel* (75%), Aprikosen* (25%). Ergänzt aus Open Food Facts (Code 4021851596241: Ballaststoffe 1,39 g, einfach ungesättigte Fettsäuren 0,01 g, mehrfach ungesättigte Fettsäuren 0,03 g, Stärke 0,04 g).",
    "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851596241"
+   ],
+   "monoFatG": 0.01,
+   "polyFatG": 0.03,
+   "starchG": 0.04
   },
   {
    "id": "019a4d3e-84d6-7f76-8338-4bd64674862b",
@@ -349,15 +303,22 @@
    "proteinG": 0.5,
    "carbsG": 14.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.65,
    "sugarG": 13.0,
    "saturatedFatG": 0.1,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfel-bananen-mark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfel-Bananen-Mark. Bio. Zutaten: Äpfel* (75%), Bananenpüree* (25%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfel-bananen-mark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfel-Bananen-Mark. Bio. Zutaten: Äpfel* (75%), Bananenpüree* (25%). Ergänzt aus Open Food Facts (Code 4021851596227: Ballaststoffe 1,65 g, einfach ungesättigte Fettsäuren 0,01 g, mehrfach ungesättigte Fettsäuren 0,03 g, Stärke 0,96 g).",
    "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851159620",
+    "4021851596227"
+   ],
+   "monoFatG": 0.01,
+   "polyFatG": 0.03,
+   "starchG": 0.96
   },
   {
    "id": "019a4268-0b9f-736e-8e4f-0c10a29c017e",
@@ -368,15 +329,21 @@
    "proteinG": 0.5,
    "carbsG": 12.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.93,
    "sugarG": 10.0,
    "saturatedFatG": 0.2,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfel-birnen-mark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfel-Birnen-Mark. Bio. Zutaten: Äpfel* (60%), Birnenmark* (40%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfel-birnen-mark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfel-Birnen-Mark. Bio. Zutaten: Äpfel* (60%), Birnenmark* (40%). Ergänzt aus Open Food Facts (Code 4021851596258: Ballaststoffe 1,93 g, einfach ungesättigte Fettsäuren 0,03 g, mehrfach ungesättigte Fettsäuren 0,07 g, Stärke 0 g).",
    "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851596258"
+   ],
+   "monoFatG": 0.03,
+   "polyFatG": 0.07,
+   "starchG": 0.0
   },
   {
    "id": "019a110d-913f-7791-8e5a-2ac1667d65dd",
@@ -387,15 +354,21 @@
    "proteinG": 0.5,
    "carbsG": 12.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.95,
    "sugarG": 12.0,
    "saturatedFatG": 0.1,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfel-cassis-mark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfel-Cassis-Mark. Bio. Zutaten: Äpfel* (85%), Cassis-Mark* (15%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfel-cassis-mark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfel-Cassis-Mark. Bio. Zutaten: Äpfel* (85%), Cassis-Mark* (15%). Ergänzt aus Open Food Facts (Code 4021851596272: Ballaststoffe 1,95 g, einfach ungesättigte Fettsäuren 0,01 g, mehrfach ungesättigte Fettsäuren 0,1 g, Stärke 0 g).",
    "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851596272"
+   ],
+   "monoFatG": 0.01,
+   "polyFatG": 0.1,
+   "starchG": 0.0
   },
   {
    "id": "019a5660-8826-7fca-8e65-fc1f2eb05667",
@@ -444,15 +417,21 @@
    "proteinG": 0.5,
    "carbsG": 13.0,
    "fatG": 0.6,
-   "fiberG": null,
+   "fiberG": 1.36,
    "sugarG": 12.0,
    "saturatedFatG": 0.1,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfel-mango-mark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfel-Mango-Mark. Bio. Zutaten: Äpfel* (75%), Mangopüree* (25%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfel-mango-mark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfel-Mango-Mark. Bio. Zutaten: Äpfel* (75%), Mangopüree* (25%). Ergänzt aus Open Food Facts (Code 4021851596234: Ballaststoffe 1,36 g, einfach ungesättigte Fettsäuren 0,01 g, mehrfach ungesättigte Fettsäuren 0,03 g, Stärke 0,22 g).",
    "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851596234"
+   ],
+   "monoFatG": 0.01,
+   "polyFatG": 0.03,
+   "starchG": 0.22
   },
   {
    "id": "019ae60d-4d2c-7e26-8366-2c0ddad49572",
@@ -509,7 +488,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfel-pfirsich-mark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfel-Pfirsich-Mark. Bio. Zutaten: Äpfel* (66%), Pfirsichmark* (34%).",
    "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851596265"
+   ]
   },
   {
    "id": "019a0dee-b7e8-7061-85a5-b068896ab665",
@@ -539,15 +521,18 @@
    "proteinG": 0.5,
    "carbsG": 12.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.4,
    "sugarG": 12.0,
    "saturatedFatG": 0.1,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfelmark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfelmark. Bio. Zutaten: Äpfel* (100%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfelmark.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfelmark. Bio. Zutaten: Äpfel* (100%). Ergänzt aus Open Food Facts (Code 4021851596166: Ballaststoffe 1,4 g).",
    "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851596166"
+   ]
   },
   {
    "id": "019a4316-f2f0-76ba-8087-8e31a51397a4",
@@ -558,15 +543,18 @@
    "proteinG": 0.5,
    "carbsG": 11.0,
    "fatG": 0.6,
-   "fiberG": null,
+   "fiberG": 1.4,
    "sugarG": 10.0,
    "saturatedFatG": 0.2,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfelmark-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 700 g. Bezeichnung: Apfelmark. Bio. Zutaten: Äpfel* (100%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfelmark-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 700 g. Bezeichnung: Apfelmark. Bio. Zutaten: Äpfel* (100%). Ergänzt aus Open Food Facts (Code 4021851596166: Ballaststoffe 1,4 g).",
    "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851596166"
+   ]
   },
   {
    "id": "019ad88f-0bf6-7be8-84fe-25a6804e7f44",
@@ -577,15 +565,22 @@
    "proteinG": 0.5,
    "carbsG": 18.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.22,
    "sugarG": 17.0,
    "saturatedFatG": 0.1,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfelmus.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfelmus, gezuckert. Bio. Zutaten: Äpfel* (94%), Rübenzucker* (6%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/apfelmus.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Obstkonserven. Packung 360 g. Bezeichnung: Apfelmus, gezuckert. Bio. Zutaten: Äpfel* (94%), Rübenzucker* (6%). Ergänzt aus Open Food Facts (Code 4021851596210: Ballaststoffe 1,22 g, einfach ungesättigte Fettsäuren 0 g, mehrfach ungesättigte Fettsäuren 0,03 g, Stärke 0 g).",
    "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851059623",
+    "4021851596210"
+   ],
+   "monoFatG": 0.0,
+   "polyFatG": 0.03,
+   "starchG": 0.0
   },
   {
    "id": "019aa3d2-885c-717a-805c-12eace2b3acc",
@@ -642,7 +637,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuese/apfelrotkohl.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tiefkühl. Packung 400 g. Bezeichnung: Apfelrotkohl, in Portionen tiefgefroren. Bio. Zutaten: Rotkohl* (68%), Apfelmark* (13%) (Äpfel*, Antioxidationsmittel: Ascorbinsäure), Apfelstücke* (7,5%), Wasser, Rohrzucker*, Sonnenblumenöl*, Kartoffelstärke*, Meersalz, Branntweinessig*, Zitronensaftkonzentrat*, schwarzer Pfeffer*, Zimt*, Nelken*.",
    "category": "Tiefkühl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851021255"
+   ]
   },
   {
    "id": "019aa5ab-9845-702f-8afa-99fdba50f1c5",
@@ -729,15 +727,21 @@
    "proteinG": 2.9,
    "carbsG": 64.0,
    "fatG": 0.8,
-   "fiberG": null,
+   "fiberG": 10.4,
    "sugarG": 45.0,
    "saturatedFatG": 0.3,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/trockenfruechte/aprikosen-suess-500-g.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 500 g. Bezeichnung: Aprikosen süß, ganze Frucht, entsteint, getrocknet, geölt. Bio. Kann Spuren enthalten: Schalenfrüchten und Erdnüssen. Zutaten: Aprikosen* getrocknet, Rapsöl*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/trockenfruechte/aprikosen-suess-500-g.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 500 g. Bezeichnung: Aprikosen süß, ganze Frucht, entsteint, getrocknet, geölt. Bio. Kann Spuren enthalten: Schalenfrüchten und Erdnüssen. Zutaten: Aprikosen* getrocknet, Rapsöl*. Ergänzt aus Open Food Facts (Code 4021851463215: Ballaststoffe 10,4 g, einfach ungesättigte Fettsäuren 0,06 g, mehrfach ungesättigte Fettsäuren 0,06 g, Stärke 1,1 g).",
    "category": "Knabberspaß",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851463215"
+   ],
+   "monoFatG": 0.06,
+   "polyFatG": 0.06,
+   "starchG": 1.1
   },
   {
    "id": "019a0dca-ce8d-7bb0-8c93-320bf1f7d830",
@@ -805,15 +809,18 @@
    "proteinG": 2.0,
    "carbsG": 63.0,
    "fatG": 26.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 16.0,
    "saturatedFatG": 24.0,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/trockenfruechte/bananenchips.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 150 g. Bezeichnung: Bananenscheiben, frittiert, gesüßt. Bio. Kann Spuren enthalten: Erdnüssen und Schalenfrüchten. Zutaten: Bananen* (68%), Kokosnussöl*, Rohrohrzucker*, Honig*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/trockenfruechte/bananenchips.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 150 g. Bezeichnung: Bananenscheiben, frittiert, gesüßt. Bio. Kann Spuren enthalten: Erdnüssen und Schalenfrüchten. Zutaten: Bananen* (68%), Kokosnussöl*, Rohrohrzucker*, Honig*. Ergänzt aus Open Food Facts (Code 4021851462980: Ballaststoffe 0 g).",
    "category": "Knabberspaß",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851462980"
+   ]
   },
   {
    "id": "019a45b9-d73d-76fb-8568-282fdd381b1d",
@@ -873,80 +880,51 @@
    "archived": false
   },
   {
-   "id": "019a7f1f-d3ea-7616-8ce2-8625dbc10441",
-   "name": "Basmati Reis, weiß, 1 kg",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 354.0,
-   "proteinG": 6.7,
-   "carbsG": 80.0,
-   "fatG": 0.4,
-   "fiberG": null,
-   "sugarG": 0.2,
-   "saturatedFatG": 0.1,
-   "saltG": 0.02,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/reis/basmati-reis-weiss-1-kg.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 1 kg. Bezeichnung: Basmati Reis, weiß. Bio. Zutaten: Basmatireis* weiß.",
-   "category": "Reis und Hülsenfrüchte",
-   "archived": false
-  },
-  {
    "id": "019aa0f4-2162-7a72-804f-5a3aa0e32759",
-   "name": "Basmati Reis, weiß, 500 g",
+   "name": "Basmati Reis, weiß",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 354.0,
    "proteinG": 6.7,
    "carbsG": 80.0,
    "fatG": 0.4,
-   "fiberG": null,
+   "fiberG": 1.05,
    "sugarG": 0.2,
    "saturatedFatG": 0.1,
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/reis/basmati-reis-weiss-500-g.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Basmati Reis, weiß. Bio. Zutaten: Basmati Langkornreis* weiß.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/reis/basmati-reis-weiss-500-g.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Basmati Reis, weiß. Bio. Zutaten: Basmati Langkornreis* weiß. Ergänzt aus Open Food Facts (Code 4021851510841: Ballaststoffe 1,05 g, Stärke 77,8 g).",
    "category": "Reis und Hülsenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851510841"
+   ],
+   "starchG": 77.8
   },
   {
    "id": "019af072-9c67-79a6-86ea-de44ff11cfaf",
-   "name": "Basmati-Reis Vollkorn (1 kg)",
+   "name": "Basmati-Reis Vollkorn",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 361.0,
    "proteinG": 7.5,
    "carbsG": 77.0,
    "fatG": 1.9,
-   "fiberG": null,
+   "fiberG": 0.92,
    "sugarG": 1.2,
    "saturatedFatG": 0.5,
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/reis/basmati-reis-vollkorn-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 1 kg. Bezeichnung: Basmati-Reis Vollkorn. Bio. Zutaten: Basmatireis* Vollkorn.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/reis/basmati-reis-vollkorn-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 1 kg. Bezeichnung: Basmati-Reis Vollkorn. Bio. Zutaten: Basmatireis* Vollkorn. Ergänzt aus Open Food Facts (Code 4021851510865: Ballaststoffe 0,92 g, einfach ungesättigte Fettsäuren 0,3 g, mehrfach ungesättigte Fettsäuren 0,23 g).",
    "category": "Reis und Hülsenfrüchte",
-   "archived": false
-  },
-  {
-   "id": "019a0d0f-45fb-7d5b-8e07-929f7a193ca3",
-   "name": "Basmati-Reis Vollkorn (500 g)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 361.0,
-   "proteinG": 7.5,
-   "carbsG": 77.0,
-   "fatG": 1.9,
-   "fiberG": null,
-   "sugarG": 1.2,
-   "saturatedFatG": 0.5,
-   "saltG": 0.02,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/reis/basmati-reis-vollkorn.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Basmati-Reis Vollkorn. Bio. Zutaten: Basmatireis* Vollkorn.",
-   "category": "Reis und Hülsenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851510865"
+   ],
+   "monoFatG": 0.3,
+   "polyFatG": 0.23
   },
   {
    "id": "019a1866-211b-70f7-85fe-6435e57c8bed",
@@ -984,7 +962,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/kaese-in-scheiben/bergkaese.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Milchprodukte. Packung 125 g. Bezeichnung: Hartkäse in Scheiben, 45% Fett i. Tr., aus pasteurisierter Kuhmilch*, mit mikrobiellem Lab, rindengereift. Bio. Allergene: Milch. Zutaten: HARTKÄSE* (pasteurisierte MILCH*, Käsereikulturen, Speisesalz, mikrobielles Lab).",
    "category": "Milchprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851127209",
+    "4021851233887"
+   ]
   },
   {
    "id": "019afb2b-8157-7de9-8791-b1942540843b",
@@ -995,15 +977,18 @@
    "proteinG": 27.0,
    "carbsG": 60.0,
    "fatG": 1.1,
-   "fiberG": null,
+   "fiberG": 11.0,
    "sugarG": 2.0,
    "saturatedFatG": 0.1,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/huelsenfruechte/berglinsen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Braune Berglinsen ganz, getrocknet. Bio. Kann Spuren enthalten: Gluten, Soja, Schalenfrüchten und Sesam. Zutaten: Linsen* braun.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/huelsenfruechte/berglinsen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Braune Berglinsen ganz, getrocknet. Bio. Kann Spuren enthalten: Gluten, Soja, Schalenfrüchten und Sesam. Zutaten: Linsen* braun. Ergänzt aus Open Food Facts (Code 4021851522943: Ballaststoffe 11 g).",
    "category": "Reis und Hülsenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851522943"
+   ]
   },
   {
    "id": "019ada61-8654-7893-8a67-10271d0864cc",
@@ -1022,7 +1007,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/schweizer-muesli/bircher-muesli.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Cerealien. Packung 500 g. Bezeichnung: Bircher-Müsli. Bio. Allergene: Gluten (Getreide), Schalenfrüchte. Kann Spuren enthalten: anderen Schalenfrüchten, Soja, Milch und Sesam. Zutaten: HAFERVOLLKORNFLOCKEN*, WEIZENVOLLKORNFLOCKEN*, Fruchtflocken* (12%) [VOLLKORNMEHL* (WEIZEN*, ROGGEN*, GERSTE*), Dattelsaftkonzentrat* (3%), Apfelpüree* (1,8%), Bananenpüree* (1,2%)], GERSTENVOLLKORNFLOCKEN*, Sultaninen* geölt (8%) (Sultaninen*, Sonnenblumenöl*), HASELNÜSSE* geröstet, gehackt (4%), MANDELN* geröstet, gehackt (1%)Getreideanteil: 81%, Fruchtanteil: 14%.",
    "category": "Cerealien",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851435809"
+   ]
   },
   {
    "id": "019a4d49-6e98-7a8f-8830-3b3976cc7f2d",
@@ -1063,46 +1051,8 @@
    "archived": false
   },
   {
-   "id": "019afc6b-4fd5-76c5-8749-96a1a630a32f",
-   "name": "Blütenhonig, mild-aromatisch (250 g)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 306.0,
-   "proteinG": 0.5,
-   "carbsG": 75.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 74.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.02,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/honig/bluetenhonig-mild-aromatisch-2.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brotaufstriche. Packung 250 g. Bezeichnung: Blütenhonig. Bio. Zutaten: Blütenhonig*.",
-   "category": "Brotaufstriche",
-   "archived": false
-  },
-  {
-   "id": "019a07a1-cbcf-76e5-8a77-4d31be8523cd",
-   "name": "Blütenhonig, mild-aromatisch (500 g)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 306.0,
-   "proteinG": 0.5,
-   "carbsG": 75.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 74.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.02,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/honig/bluetenhonig-mild-aromatisch-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brotaufstriche. Packung 500 g. Bezeichnung: Blütenhonig. Bio. Zutaten: Blütenhonig*.",
-   "category": "Brotaufstriche",
-   "archived": false
-  },
-  {
    "id": "019afd9a-b2a7-76bd-8a79-eda058dfc023",
-   "name": "Blütenhonig, mild-aromatisch (700 g)",
+   "name": "Blütenhonig, mild-aromatisch",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 306.0,
@@ -1147,15 +1097,22 @@
    "proteinG": 0.0,
    "carbsG": 0.0,
    "fatG": 92.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 7.5,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oel/brat-und-backoel.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Essig und Öl. Packung 1 L. Bezeichnung: Sonnenblumenöl ölsäurereich, raffiniert. Bio. Zutaten: Sonnenblumenöl* ölsäurereich, raffiniert.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oel/brat-und-backoel.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Essig und Öl. Packung 1 L. Bezeichnung: Sonnenblumenöl ölsäurereich, raffiniert. Bio. Zutaten: Sonnenblumenöl* ölsäurereich, raffiniert. Ergänzt aus Open Food Facts (Code 4021851584095: Ballaststoffe 0 g, Stärke 0 g).",
    "category": "Essig und Öl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "02182971",
+    "4021851584033",
+    "4021851584095",
+    "4021851758403"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a10fb-b6bb-7c34-8496-6142d94e76c9",
@@ -1166,17 +1123,22 @@
    "proteinG": 0.0,
    "carbsG": 0.0,
    "fatG": 92.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 10.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oel/bratoel-olive.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Essig und Öl. Packung 1 L. Bezeichnung: Bratöl Olive, Mischung von Sonnenblumenöl (49%) mit Olivenöl (51%). Bio. Zutaten: Sonnenblumenöl* raffiniert, Olivenöl* raffiniert, Olivenöl* nativ extra.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oel/bratoel-olive.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Essig und Öl. Packung 1 L. Bezeichnung: Bratöl Olive, Mischung von Sonnenblumenöl (49%) mit Olivenöl (51%). Bio. Zutaten: Sonnenblumenöl* raffiniert, Olivenöl* raffiniert, Olivenöl* nativ extra. Ergänzt aus Open Food Facts (Code 4021851584316: Ballaststoffe 0 g, Stärke 0 g).",
    "monoFatG": 73.0,
    "polyFatG": 8.9,
    "category": "Essig und Öl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851558430",
+    "4021851584316"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019aeef6-41ed-7bd2-81d0-f2b8658e8bea",
@@ -1195,7 +1157,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuese/brechbohnen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tiefkühl. Packung 450 g. Bezeichnung: Brechbohnen, geschnitten und tiefgefroren. Bio. Zutaten: Brechbohnen*.",
    "category": "Tiefkühl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851021026",
+    "4021851590355"
+   ]
   },
   {
    "id": "019a6a9d-9b89-70a4-8afe-da2248435bae",
@@ -1388,42 +1354,27 @@
    "archived": false
   },
   {
-   "id": "019a5f47-c235-7bb0-85c9-b09f89e94615",
-   "name": "Cashewbruch (200 g)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 590.0,
-   "proteinG": 21.0,
-   "carbsG": 31.0,
-   "fatG": 42.0,
-   "fiberG": null,
-   "sugarG": 9.1,
-   "saturatedFatG": 8.8,
-   "saltG": 0.04,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/nuesse-und-kerne/cashewbruch.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 200 g. Bezeichnung: Cashewkernbruch. Bio. Allergene: Schalenfrüchte. Kann Spuren enthalten: Erdnüssen, Milch und anderen Schalenfrüchten und. Zutaten: CASHEWKERNE*.",
-   "category": "Knabberspaß",
-   "archived": false
-  },
-  {
    "id": "019a948c-5519-7611-8620-d19280ab407f",
-   "name": "Cashewbruch (500 g)",
+   "name": "Cashewbruch",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 590.0,
    "proteinG": 21.0,
    "carbsG": 31.0,
    "fatG": 42.0,
-   "fiberG": null,
+   "fiberG": 5.7,
    "sugarG": 9.1,
    "saturatedFatG": 8.8,
    "saltG": 0.04,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/nuesse-und-kerne/cashewbruch-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 500 g. Bezeichnung: Cashewkernbruch. Bio. Allergene: Schalenfrüchte. Kann Spuren enthalten: anderen Schalenfrüchten und Erdnüssen. Zutaten: CASHEWKERNE*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/nuesse-und-kerne/cashewbruch-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 500 g. Bezeichnung: Cashewkernbruch. Bio. Allergene: Schalenfrüchte. Kann Spuren enthalten: anderen Schalenfrüchten und Erdnüssen. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch. Zutaten: CASHEWKERNE*. Ergänzt aus Open Food Facts (Code 4021851457740: Ballaststoffe 5,7 g, Stärke 11,8 g).",
    "category": "Knabberspaß",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851457740"
+   ],
+   "starchG": 11.8
   },
   {
    "id": "019a6a61-a60e-7305-832b-c97346b5526d",
@@ -1434,15 +1385,19 @@
    "proteinG": 20.0,
    "carbsG": 22.0,
    "fatG": 47.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 6.8,
    "saturatedFatG": 8.5,
    "saltG": 0.05,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/nuesse-und-kerne/cashewkerne-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 100 g. Bezeichnung: Cashewkerne. Bio. Allergene: Schalenfrüchte. Kann Spuren enthalten: anderen Schalenfrüchten und Erdnüssen. Zutaten: CASHEWKERNE*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/nuesse-und-kerne/cashewkerne-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 100 g. Bezeichnung: Cashewkerne. Bio. Allergene: Schalenfrüchte. Kann Spuren enthalten: anderen Schalenfrüchten und Erdnüssen. Zutaten: CASHEWKERNE*. Ergänzt aus Open Food Facts (Code 4021851457405: Ballaststoffe 0 g).",
    "category": "Knabberspaß",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851457405",
+    "4021851457412"
+   ]
   },
   {
    "id": "019ae50b-d695-7d5c-81fe-306788c05dad",
@@ -1453,15 +1408,19 @@
    "proteinG": 21.0,
    "carbsG": 31.0,
    "fatG": 42.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 9.1,
    "saturatedFatG": 8.8,
    "saltG": 0.04,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/nuesse-und-kerne/cashewkerne.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 200 g. Bezeichnung: Cashewkerne. Bio. Allergene: Schalenfrüchte. Kann Spuren enthalten: anderen Schalenfrüchten und Erdnüssen. Zutaten: CASHEWKERNE*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/nuesse-und-kerne/cashewkerne.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 200 g. Bezeichnung: Cashewkerne. Bio. Allergene: Schalenfrüchte. Kann Spuren enthalten: anderen Schalenfrüchten und Erdnüssen. Zutaten: CASHEWKERNE*. Ergänzt aus Open Food Facts (Code 4021851457405: Ballaststoffe 0 g).",
    "category": "Knabberspaß",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851457405",
+    "4021851457412"
+   ]
   },
   {
    "id": "019af850-a027-7295-8eb1-f9db4e80087c",
@@ -1632,7 +1591,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/eis/cookie-dough-eis.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Tiefkühl. Packung 500 ml. Bezeichnung: Bourbonvanilleeiscreme mit Keksteigstückchen mit Zartbitterschokoladenstückchen und Schokoladensauce, tiefgefroren. Bio. Allergene: Gluten (Getreide), Milch. Kann Spuren enthalten: Erdnüssen, Soja und Schalenfrüchten. Zutaten: ENTRAHMTE MILCH*, SAHNE* (25%), Keksteigstückchen* mit Zartbitterschokoladenstückchen* (17%) [WEIZENMEHL*, Rohrzucker*, BUTTER*, Invertzuckersirup*, Zartbitterschokoladenstückchen* (1%) (Kakaomasse*, Rohrzucker*, Emulgator: Sonnenblumenlecithine*), Speisesalz, natürliches Bourbonvanillearoma], Rohrohrzucker*, Schokoladensauce* (7%) (Wasser, Rohrohrzucker*, Invertzuckersirup*, fettarmes Kakaopulver* (0,8%), native Maisstärke*, Karamell*, Verdickungsmittel: Johannisbrotkernmehl*), Glukos.",
    "category": "Tiefkühl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851061121"
+   ]
   },
   {
    "id": "019a2b02-8d76-70db-8e40-8e6b841ae389",
@@ -1708,7 +1670,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suess-und-sauerrahm/creme-fraiche.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Milchprodukte. Packung 150 g. Bezeichnung: Crème fraîche 30% Fett. Bio. Zutaten: CREME FRAICHE*.",
    "category": "Milchprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851024751",
+    "4021851102497"
+   ]
   },
   {
    "id": "019a7772-4514-7a25-8783-d5300b4f19d0",
@@ -1750,7 +1716,7 @@
   },
   {
    "id": "019a16b9-ac61-7975-84b2-6d138f98350d",
-   "name": "Datteln \"Deglet Nour\", 200 g",
+   "name": "Datteln \"Deglet Nour\"",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 314.0,
@@ -1765,26 +1731,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/trockenfruechte/datteln-deglet-nour-200-g.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 200 g. Bezeichnung: Datteln \"Deglet Nour\", entsteint, getrocknet. Bio. Kann Spuren enthalten: Erdnüssen und Schalenfrüchten. Zutaten: Datteln*.",
    "category": "Knabberspaß",
-   "archived": false
-  },
-  {
-   "id": "019a0628-7fc8-731e-81d8-1f04e504d5fb",
-   "name": "Datteln \"Deglet Nour\", 500 g",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 314.0,
-   "proteinG": 2.0,
-   "carbsG": 72.0,
-   "fatG": 0.5,
-   "fiberG": null,
-   "sugarG": 68.0,
-   "saturatedFatG": 0.1,
-   "saltG": 0.02,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/trockenfruechte/datteln-deglet-nour-500-g.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Knabberspaß. Packung 500 g. Bezeichnung: Datteln \"Deglet Nour\", entsteint, getrocknet. Bio. Kann Spuren enthalten: Erdnüssen und Schalenfrüchten. Zutaten: Datteln*.",
-   "category": "Knabberspaß",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851463253"
+   ]
   },
   {
    "id": "019aaad4-cbe0-705a-811e-9efac3e3d369",
@@ -1803,7 +1753,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suessungsmittel/dattelsirup.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Backen. Packung 180 ml. Bezeichnung: Dattelsirup. Bio. Zutaten: Dattelsirup* (100%).",
    "category": "Backen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851617847"
+   ]
   },
   {
    "id": "019a25cd-9d51-7770-8773-f49594521109",
@@ -1822,7 +1775,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/mayonnaise-remoulade/delikatess-mayonnaise.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Mayonnaise & Remoulade. Packung 250 ml. Bezeichnung: Delikatess-Mayonnaise. Bio. Allergene: Senf, Ei. Zutaten: Sonnenblumenöl* (80%), EIGELB* (8%), Wasser, Branntweinessig*, Zucker*, SENF* (Wasser, SENFSAATEN*, Branntweinessig*, Meersalz, Gewürze*, Kräuter*), Meersalz.",
    "category": "Mayonnaise & Remoulade",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851563861"
+   ]
   },
   {
    "id": "019ae4c0-893b-7e68-869a-f8ae20d5bd7f",
@@ -1860,7 +1816,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/getreide/dinkel.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 1 kg. Bezeichnung: Dinkel (eine Weizenart). Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Soja, Schalenfrüchten und Sesam. Zutaten: DINKEL*.",
    "category": "Getreide und Ölsaaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851501016"
+   ]
   },
   {
    "id": "019a82b8-c9e6-73e1-88d9-4829550d54b8",
@@ -1890,15 +1849,19 @@
    "proteinG": 8.4,
    "carbsG": 48.0,
    "fatG": 27.0,
-   "fiberG": null,
+   "fiberG": 3.11,
    "sugarG": 34.0,
    "saturatedFatG": 2.9,
    "saltG": 0.54,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gebaeck/dinkel-frischei-waffeln.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Süßigkeiten und Gebäck. Packung 165 g. Bezeichnung: Dinkel-Frischei-Waffeln. Bio. Allergene: Gluten (Getreide), Milch, Ei, Lupinen. Kann Spuren enthalten: Erdnüssen und Schalenfrüchten. Zutaten: EIER* (32%), Rohrzucker*, Rapsöl*, DINKELMEHL* (eine WEIZENART) (22%), LUPINENMEHL*, MAGERMILCHPULVER*, Meersalz, Bourbonvanilleextrakt*, Emulgator: Sonnenblumenlecithine*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gebaeck/dinkel-frischei-waffeln.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Süßigkeiten und Gebäck. Packung 165 g. Bezeichnung: Dinkel-Frischei-Waffeln. Bio. Allergene: Gluten (Getreide), Milch, Ei, Lupinen. Kann Spuren enthalten: Erdnüssen und Schalenfrüchten. Zutaten: EIER* (32%), Rohrzucker*, Rapsöl*, DINKELMEHL* (eine WEIZENART) (22%), LUPINENMEHL*, MAGERMILCHPULVER*, Meersalz, Bourbonvanilleextrakt*, Emulgator: Sonnenblumenlecithine*. Ergänzt aus Open Food Facts (Code 4021851637982: Ballaststoffe 3,11 g, Stärke 10,5 g).",
    "category": "Süßigkeiten und Gebäck",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851637982"
+   ],
+   "starchG": 10.5
   },
   {
    "id": "019a0851-219d-7c68-8610-0937d2d31ba3",
@@ -1909,15 +1872,20 @@
    "proteinG": 10.0,
    "carbsG": 75.0,
    "fatG": 2.0,
-   "fiberG": null,
+   "fiberG": 7.49,
    "sugarG": 24.0,
    "saturatedFatG": 0.5,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/knuspercerealien/dinkel-honig-poppies.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Cerealien. Packung 375 g. Bezeichnung: Gepuffter Dinkel mit Honig; Getreideanteil: 70%. Bio. Allergene: Gluten (Getreide). Zutaten: DINKEL* (eine WEIZENART) (70%), Honig* (30%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/knuspercerealien/dinkel-honig-poppies.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Cerealien. Packung 375 g. Bezeichnung: Gepuffter Dinkel mit Honig; Getreideanteil: 70%. Bio. Allergene: Gluten (Getreide). Zutaten: DINKEL* (eine WEIZENART) (70%), Honig* (30%). Ergänzt aus Open Food Facts (Code 4021851431023: Ballaststoffe 7,49 g, Stärke 36,96 g).",
    "category": "Cerealien",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851431023",
+    "4021851448328"
+   ],
+   "starchG": 36.96
   },
   {
    "id": "019a3551-4505-762d-8163-d6eac333e999",
@@ -1936,7 +1904,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/weihnachten/dinkel-mandel-spekulatius.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Saison. Packung 125 g. Bezeichnung: Dinkelspekulatius mit Mandeln. Bio. Allergene: Gluten (Getreide), Schalenfrüchte, Milch, Ei. Kann Spuren enthalten: Erdnüssen, Soja, anderen Schalenfrüchten und Sesam. Zutaten: DINKELVOLLKORNMEHL* (eine WEIZENART) (44%), Rohrohrzucker*, BUTTER* (19%), DINKELMEHL* (eine WEIZENART) (12%), MANDELN* (9%), EIGELBPULVER*, Gewürze*, Backtriebmittel: Natriumcarbonat; Säuerungsmittel: Monokaliumtartrat, Zitronensäure; Meersalz.",
    "category": "Saison",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851867945"
+   ]
   },
   {
    "id": "019aa082-26a3-7480-8654-786ed5aa3f7f",
@@ -1974,7 +1945,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/dinkel-vollkorn/dinkel-vollkorn-penne.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Nudeln. Packung 500 g. Bezeichnung: Dinkel-Vollkorn-Penne, Pasta aus Vollkorn-Dinkelgrieß. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Senf und Soja. Zutaten: VOLLKORN-DINKELGRIESS* (eine WEIZENART).",
    "category": "Nudeln",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851543702"
+   ]
   },
   {
    "id": "019a8e6a-b8ae-7bcf-89bb-dc281db2c160",
@@ -1993,7 +1967,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/dinkel-vollkorn/dinkel-vollkorn-spaghetti.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Nudeln. Packung 500 g. Bezeichnung: Dinkel-Vollkorn-Spaghetti, Pasta aus Vollkorn-Dinkelgrieß. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Senf und Soja. Zutaten: VOLLKORN-DINKELGRIESS* (eine WEIZENART).",
    "category": "Nudeln",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851543696",
+    "4021851543733"
+   ]
   },
   {
    "id": "019a20d7-4933-7b73-8619-2c60813f7aac",
@@ -2034,25 +2012,6 @@
    "archived": false
   },
   {
-   "id": "019a80bb-8da4-7ad6-88b7-3a9da69fe7e0",
-   "name": "Dinkelmehl Type 1050",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 348.0,
-   "proteinG": 12.0,
-   "carbsG": 69.0,
-   "fatG": 1.3,
-   "fiberG": null,
-   "sugarG": 0.8,
-   "saturatedFatG": 0.2,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/mehle/dinkelmehl-type-1050.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Backen. Packung 1 kg. Bezeichnung: Dinkelmehl Type 1050 (Dinkel: eine Weizenart). Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Soja, Senf und Lupinen. Zutaten: DINKELMEHL* (eine WEIZENART).",
-   "category": "Backen",
-   "archived": false
-  },
-  {
    "id": "019a19c1-a867-7ece-8bfb-55fe16569552",
    "name": "Dinkelmehl Type 630",
    "brand": "dennree",
@@ -2061,15 +2020,20 @@
    "proteinG": 12.0,
    "carbsG": 69.0,
    "fatG": 1.3,
-   "fiberG": null,
+   "fiberG": 9.3,
    "sugarG": 0.8,
    "saturatedFatG": 0.2,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/mehle/dinkelmehl-type-630.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Backen. Packung 1 kg. Bezeichnung: Dinkelmehl Type 630 (Dinkel: eine Weizenart). Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Soja, Senf und Lupinen. Zutaten: DINKELMEHL* (eine WEIZENART).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/mehle/dinkelmehl-type-630.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Backen. Packung 1 kg. Bezeichnung: Dinkelmehl Type 630 (Dinkel: eine Weizenart). Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Soja, Senf und Lupinen. Zutaten: DINKELMEHL* (eine WEIZENART). Ergänzt aus Open Food Facts (Code 4021851526309: Ballaststoffe 9,3 g, Stärke 62,2 g).",
    "category": "Backen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851526309",
+    "4021851526354"
+   ],
+   "starchG": 62.2
   },
   {
    "id": "019a99d3-174b-79c4-8591-89d820405867",
@@ -2099,15 +2063,18 @@
    "proteinG": 3.8,
    "carbsG": 66.0,
    "fatG": 13.0,
-   "fiberG": null,
+   "fiberG": 3.4,
    "sugarG": 54.0,
    "saturatedFatG": 6.6,
    "saltG": 0.13,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/weihnachten/dominosteine.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Saison. Packung 125 g. Bezeichnung: Brauner Lebkuchen mit 38% Apfelfruchtfüllung, 11% Marzipan und 23% Zartbitterschokolade. Bio. Allergene: Gluten (Getreide), Schalenfrüchte, Milch. Kann Spuren enthalten: Eiern, Soja, Milch und anderen Schalenfrüchten. Zutaten: Apfelfruchtfüllung* (38%) (Apfelmark* (18%), Rohrohrzucker*, Glukosesirup*, Invertzuckersirup*, Geliermittel: Apfelpektin; Säuerungsmittel: Weinsäure (L+)), Zartbitterschokolade* (23%) (Kakaomasse*, Rohrohrzucker*, Kakaobutter*), Rohrohrzucker*, MARZIPAN* (11%) (MANDELN* (5%), Rohrohrzucker*, Wasser, Invertzuckersirup*), WEIZENMEHL*, Blütenhonig*, Glukosesirup*, Invertzuckersirup*, Zuckerrübensirup*, Rapsöl*, Gewürze*, WEIZENSTÄRKE*, Maisstärke*, HARTWEIZENGRIESS*, Säuerungsmittel: Milhsäure, Citronensäure; Backtriebmittel: Kaliumcarbonat, Natriumcarbonat.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/weihnachten/dominosteine.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Saison. Packung 125 g. Bezeichnung: Brauner Lebkuchen mit 38% Apfelfruchtfüllung, 11% Marzipan und 23% Zartbitterschokolade. Bio. Allergene: Gluten (Getreide), Schalenfrüchte, Milch. Kann Spuren enthalten: Eiern, Soja, Milch und anderen Schalenfrüchten. Zutaten: Apfelfruchtfüllung* (38%) (Apfelmark* (18%), Rohrohrzucker*, Glukosesirup*, Invertzuckersirup*, Geliermittel: Apfelpektin; Säuerungsmittel: Weinsäure (L+)), Zartbitterschokolade* (23%) (Kakaomasse*, Rohrohrzucker*, Kakaobutter*), Rohrohrzucker*, MARZIPAN* (11%) (MANDELN* (5%), Rohrohrzucker*, Wasser, Invertzuckersirup*), WEIZENMEHL*, Blütenhonig*, Glukosesirup*, Invertzuckersirup*, Zuckerrübensirup*, Rapsöl*, Gewürze*, WEIZENSTÄRKE*, Maisstärke*, HARTWEIZENGRIESS*, Säuerungsmittel: Milhsäure, Citronensäure; Bac… Ergänzt aus Open Food Facts (Code 4021851873595: Ballaststoffe 3,4 g).",
    "category": "Saison",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851873595"
+   ]
   },
   {
    "id": "019adfe4-26db-7a86-822f-3bd277543a78",
@@ -2164,7 +2131,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/kaese-in-scheiben/emmentaler.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Milchprodukte. Packung 125 g. Bezeichnung: Hartkäse in Scheiben, 45% Fett i. Tr., aus pasteurisierter Kuhmilch*, mit mikrobiellem Lab, foliengereift. Bio. Allergene: Milch. Zutaten: HARTKÄSE* (pasteurisierte KUHMILCH*, Speisesalz, Käsereikulturen, mikrobielles Lab).",
    "category": "Milchprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851123379"
+   ]
   },
   {
    "id": "019a37ff-abaa-7133-87bb-1ab3521757da",
@@ -2221,7 +2191,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/erbsen-moehren.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 350 g. Bezeichnung: Erbsen mit Möhren. Bio. Zutaten: Gemüse* (in veränderlichen Gewichtsanteilen: Erbsen*, Möhren*), Wasser, Meersalz.",
    "category": "Gemüsekonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851591307"
+   ]
   },
   {
    "id": "019a3467-a30a-7c31-816a-98827145cbb2",
@@ -2278,7 +2251,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/knuspercerealien/erdbeer-crunchy.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Cerealien. Packung 375 g. Bezeichnung: Geröstetes Müsli mit Erdbeeren. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Milch, Schalenfrüchten und Sesam. Zutaten: HAFERVOLLKORNFLOCKEN* (66%), Rohrohrzucker*, Sonnenblumenöl*, Kokosraspel* (7%), Reissirup* (3,4%), Erdbeeren* gefriergetrocknet (2%), Reisextrudat* (1,7%) (Reismehl*, GERSTENMALZMEHL*, Meersalz), Meersalz.",
    "category": "Cerealien",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851440421",
+    "4021851440452"
+   ]
   },
   {
    "id": "019a5d43-4d05-7cc5-855d-91755bb7bffd",
@@ -2297,7 +2274,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/lassi/erdbeer-himbeer-lassi.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Milchprodukte. Packung 250 ml. Bezeichnung: Trinkjoghurt mit Erdbeer- und Himbeerpüree, 1,5% Fett im Milchanteil. Bio. Allergene: Milch. Zutaten: Fettarmer JOGHURT*¹ (81%), Rohrohrzucker*, Erdbeerpüree* (4,8%), Himbeerpüree* (3,2%), Wasser, Reisstärke*, Zitronensaftkonzentrat*, Laktase.",
    "category": "Milchprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851149782"
+   ]
   },
   {
    "id": "019a2d03-fdda-7f2b-82dc-590b8006d439",
@@ -2308,15 +2288,19 @@
    "proteinG": 0.5,
    "carbsG": 27.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.9,
    "sugarG": 22.0,
    "saturatedFatG": 0.1,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/eis/erdbeer-sorbet.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Tiefkühl. Packung 500 ml. Bezeichnung: Erdbeer-Sorbet, vegan, tiefgefroren. Bio. Kann Spuren enthalten: Gluten, Eiern, Erdnüssen, Soja, Milch und Schalenfrüchten. Zutaten: Erdbeerpüree* (50%), Wasser, Rohrohrzucker*, Glukosesirup*, Stabilisatoren: Johannisbrotkernmehl*, Pektin.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/eis/erdbeer-sorbet.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Tiefkühl. Packung 500 ml. Bezeichnung: Erdbeer-Sorbet, vegan, tiefgefroren. Bio. Kann Spuren enthalten: Gluten, Eiern, Erdnüssen, Soja, Milch und Schalenfrüchten. Zutaten: Erdbeerpüree* (50%), Wasser, Rohrohrzucker*, Glukosesirup*, Stabilisatoren: Johannisbrotkernmehl*, Pektin. Ergänzt aus Open Food Facts (Code 4021851006122: Ballaststoffe 1,9 g, Stärke 0,09 g).",
    "category": "Tiefkühl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851006122"
+   ],
+   "starchG": 0.09
   },
   {
    "id": "019a92e7-c7d3-7585-84cd-8379cb6abddb",
@@ -2346,15 +2330,18 @@
    "proteinG": 23.0,
    "carbsG": 13.0,
    "fatG": 48.0,
-   "fiberG": null,
+   "fiberG": 7.67,
    "sugarG": 10.0,
    "saturatedFatG": 11.0,
    "saltG": 0.43,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/nussmuse/erdnussbutter-creamy.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brotaufstriche. Packung 350 g. Bezeichnung: Erdnusscreme fein. Bio. Allergene: Erdnüsse. Kann Spuren enthalten: Sesam und Schalenfrüchten. Zutaten: ERDNÜSSE* geröstet (90%), Rohrohrzucker*, Palmfett*, Meersalz.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/nussmuse/erdnussbutter-creamy.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brotaufstriche. Packung 350 g. Bezeichnung: Erdnusscreme fein. Bio. Allergene: Erdnüsse. Kann Spuren enthalten: Sesam und Schalenfrüchten. Zutaten: ERDNÜSSE* geröstet (90%), Rohrohrzucker*, Palmfett*, Meersalz. Ergänzt aus Open Food Facts (Code 4021851411582: Ballaststoffe 7,67 g).",
    "category": "Brotaufstriche",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851411582"
+   ]
   },
   {
    "id": "019a07f8-3da2-7c38-8ba2-4920ded7c10b",
@@ -2506,7 +2493,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tofu-und-soja/feine-soja-schnetzel.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tofu und Soja. Packung 150 g. Bezeichnung: Feine Soja-Schnetzel, Sojaerzeugnis aus Sojamehl. Bio. Allergene: Soja. Kann Spuren enthalten: Gluten, Milch, Schalenfrüchten, Sesam und Lupine. Zutaten: SOJAMEHL* teilentfettet, texturiert.",
    "category": "Tofu und Soja",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851536674"
+   ]
   },
   {
    "id": "019a1995-aeed-753e-8543-2d59992aa9ed",
@@ -2650,15 +2640,19 @@
    "proteinG": 3.4,
    "carbsG": 4.9,
    "fatG": 3.9,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 4.9,
    "saturatedFatG": 2.4,
    "saltG": 0.13,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/milch-bioland/frische-vollmilch-laenger-haltbar-38-fett.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Milchprodukte. Packung 1 L. Bezeichnung: Frische Vollmilch, 3,8% Fett, länger haltbar, pasteurisiert, homogenisiert. Bio. Allergene: Milch. Zutaten: VOLLMILCH*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/milch-bioland/frische-vollmilch-laenger-haltbar-38-fett.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Milchprodukte. Packung 1 L. Bezeichnung: Frische Vollmilch, 3,8% Fett, länger haltbar, pasteurisiert, homogenisiert. Bio. Allergene: Milch. Zutaten: VOLLMILCH*. Ergänzt aus Open Food Facts (Code 4021851114414: Ballaststoffe 0 g, Stärke 0 g).",
    "category": "Milchprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851114414"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019af519-85e8-74dc-8484-437dc5ebbb51",
@@ -2688,15 +2682,21 @@
    "proteinG": 0.5,
    "carbsG": 43.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 0.94,
    "sugarG": 43.0,
    "saturatedFatG": 0.1,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/fruchtaufstrich/fruchtaufstrich-aprikose.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brotaufstriche. Packung 340 g. Bezeichnung: Fruchtaufstrich Aprikose, 55% Fruchtanteil. Bio. Zutaten: Aprikosen* (55%), Rübenzucker* (38%), Zitronensaftkonzentrat*, Geliermittel: Pektin.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/fruchtaufstrich/fruchtaufstrich-aprikose.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brotaufstriche. Packung 340 g. Bezeichnung: Fruchtaufstrich Aprikose, 55% Fruchtanteil. Bio. Zutaten: Aprikosen* (55%), Rübenzucker* (38%), Zitronensaftkonzentrat*, Geliermittel: Pektin. Ergänzt aus Open Food Facts (Code 4021851992395: Ballaststoffe 0,94 g, einfach ungesättigte Fettsäuren 0,01 g, mehrfach ungesättigte Fettsäuren 0,01 g, Stärke 0,1 g).",
    "category": "Brotaufstriche",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851992395"
+   ],
+   "monoFatG": 0.01,
+   "polyFatG": 0.01,
+   "starchG": 0.1
   },
   {
    "id": "019ad2a0-26e9-74db-8689-f311088969ad",
@@ -2783,15 +2783,19 @@
    "proteinG": 0.6,
    "carbsG": 40.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 2.62,
    "sugarG": 40.0,
    "saturatedFatG": 0.1,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/fruchtaufstrich/fruchtaufstrich-schwarze-johannisbeere.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brotaufstriche. Packung 340 g. Bezeichnung: Fruchtaufstrich Schwarze Johannisbeere, 45% Fruchtanteil. Bio. Zutaten: Schwarze Johannisbeeren* (45%), Rübenzucker* (37%), Trinkwasser, Zitronensaftkonzentrat*, Geliermittel: Pektin.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/fruchtaufstrich/fruchtaufstrich-schwarze-johannisbeere.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brotaufstriche. Packung 340 g. Bezeichnung: Fruchtaufstrich Schwarze Johannisbeere, 45% Fruchtanteil. Bio. Zutaten: Schwarze Johannisbeeren* (45%), Rübenzucker* (37%), Trinkwasser, Zitronensaftkonzentrat*, Geliermittel: Pektin. Ergänzt aus Open Food Facts (Code 4021851403365: Ballaststoffe 2,62 g, Stärke 0 g).",
    "category": "Brotaufstriche",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851403365"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a8e74-bee2-7a55-8fbb-207ed9ae97d8",
@@ -2897,15 +2901,18 @@
    "proteinG": 8.2,
    "carbsG": 43.0,
    "fatG": 44.0,
-   "fiberG": null,
+   "fiberG": 3.1,
    "sugarG": 41.0,
    "saturatedFatG": 19.0,
    "saltG": 0.13,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suessigkeiten/ganze-nuss-schokolade.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Süßigkeiten und Gebäck. Packung 300 g. Bezeichnung: Vollmilchschokolade mit 25% ganzen, gerösteten Haselnüssen, Kakao: 35% mindestens in der Vollmilchschokolade. Bio. Allergene: Schalenfrüchte, Milch. Kann Spuren enthalten: Gluten und anderen Schalenfrüchten. Zutaten: Rohrohrzucker*, HASELNÜSSE* geröstet (25%), Kakaobutter*, VOLLMILCHPULVER* (14%), Kakaomasse*, Bourbonvanilleextrakt*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suessigkeiten/ganze-nuss-schokolade.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Süßigkeiten und Gebäck. Packung 300 g. Bezeichnung: Vollmilchschokolade mit 25% ganzen, gerösteten Haselnüssen, Kakao: 35% mindestens in der Vollmilchschokolade. Bio. Allergene: Schalenfrüchte, Milch. Kann Spuren enthalten: Gluten und anderen Schalenfrüchten. Zutaten: Rohrohrzucker*, HASELNÜSSE* geröstet (25%), Kakaobutter*, VOLLMILCHPULVER* (14%), Kakaomasse*, Bourbonvanilleextrakt*. Ergänzt aus Open Food Facts (Code 4021851636732: Ballaststoffe 3,1 g).",
    "category": "Süßigkeiten und Gebäck",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851636732"
+   ]
   },
   {
    "id": "019a677d-a81d-756a-878e-14466d9aa6fa",
@@ -2935,15 +2942,20 @@
    "proteinG": 15.0,
    "carbsG": 40.0,
    "fatG": 35.0,
-   "fiberG": null,
+   "fiberG": 7.3,
    "sugarG": 40.0,
    "saturatedFatG": 2.9,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/weihnachten/gebrannte-mandeln.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Saison. Packung 150 g. Bezeichnung: Mandeln geröstet, mit karamellisierter Zuckerkruste. Bio. Allergene: Schalenfrüchte. Kann Spuren enthalten: Erdnüssen und anderen Schalenfrüchten. Zutaten: MANDELN* (55%), Rohrzucker* (44%), Zimt* (0,5%), Bourbonvanille* gemahlen.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/weihnachten/gebrannte-mandeln.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Saison. Packung 150 g. Bezeichnung: Mandeln geröstet, mit karamellisierter Zuckerkruste. Bio. Allergene: Schalenfrüchte. Kann Spuren enthalten: Erdnüssen und anderen Schalenfrüchten. Zutaten: MANDELN* (55%), Rohrzucker* (44%), Zimt* (0,5%), Bourbonvanille* gemahlen. Ergänzt aus Open Food Facts (Code 4021851441909: Ballaststoffe 7,3 g, einfach ungesättigte Fettsäuren 23,09 g, mehrfach ungesättigte Fettsäuren 8,7 g).",
    "category": "Saison",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851441909"
+   ],
+   "monoFatG": 23.09,
+   "polyFatG": 8.7
   },
   {
    "id": "019aa557-ff1a-70f2-866f-b1aba1a923f3",
@@ -2966,7 +2978,7 @@
   },
   {
    "id": "019a52e8-02c6-72e8-88c4-9857b773f302",
-   "name": "Gemüsebrühe hefefrei (130 g)",
+   "name": "Gemüsebrühe hefefrei",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 3.0,
@@ -2979,85 +2991,31 @@
    "saltG": 0.93,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/bruehen/gemuesebruehe-hefefrei.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brühen. Packung 130 g. Bezeichnung: Gemüsebrühe ohne Hefezusatz, mit 21% Gemüseanteil. Bio. Kann Spuren enthalten: Gluten, Eiern, Soja, Milch, Sellerie und Senf. Zutaten: Meersalz, Glukosesirup*, Maisstärke*, Karotten* (8,5%), Reisstärke*, Paprika* (3,5%), Zwiebeln* (3,5%), Tomatenpulver* (3%), Pastinakenpulver* (2,5%), Petersilie*, Liebstöckel*, Sonnenblumenöl*, Kurkuma*, Muskatnuss*, Schnittlauch*, Ingwer*, schwarzer Pfeffer*, Lorbeerblätter*.",
-   "category": "Brühen",
-   "archived": false
-  },
-  {
-   "id": "019a59ec-a659-7153-8b89-bd1dd9463434",
-   "name": "Gemüsebrühe hefefrei (250 g)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 3.0,
-   "proteinG": 0.5,
-   "carbsG": 0.7,
-   "fatG": 0.5,
-   "fiberG": null,
-   "sugarG": 0.5,
-   "saturatedFatG": 0.1,
-   "saltG": 0.93,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/bruehen/gemuesebruehe-hefefrei-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brühen. Packung 250 g. Bezeichnung: Gemüsebrühe ohne Hefezusatz, mit 21% Gemüseanteil. Bio. Kann Spuren enthalten: Gluten, Eiern, Soja, Milch, Sellerie und Senf. Zutaten: Meersalz, Glukosesirup*, Maisstärke*, Reisstärke*, Karotten* (8,5%), Paprika* (3,5%), Zwiebeln* (3,5%), Tomaten* (3%), Pastinaken* (2,5%), Petersilie*, Liebstöckel*, Sonnenblumenöl*, Kurkuma*, Muskatnuss*, Schnittlauch*, Ingwer*, schwarzer Pfeffer*, Lorbeerblätter*.",
-   "category": "Brühen",
-   "archived": false
-  },
-  {
-   "id": "019a1e8b-5c7c-7f99-8eec-caf7d80707a9",
-   "name": "Gemüsebrühe hefefrei (60 g)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 5.0,
-   "proteinG": 0.5,
-   "carbsG": 0.5,
-   "fatG": 0.5,
-   "fiberG": null,
-   "sugarG": 0.5,
-   "saturatedFatG": 0.2,
-   "saltG": 0.91,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/bruehen/gemuesebruehe-hefefrei-2.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brühen. Packung 60 g. Bezeichnung: Gemüsebrühwürfel ohne Hefezusatz, mit 14,5% Gemüseanteil. Bio. Kann Spuren enthalten: Gluten, Ei, Soja, Milch, Senf, Sellerie und Sulfit. Zutaten: Jodiertes Meersalz (Meersalz, Kaliumjodat), Palmfett*, Maisstärke*, Karotten* (4%), Zwiebeln* (4%) Pastinakenpulver* (3%), Tomatenpulver* (2,5%), Lauchpulver* (1%), Petersilie*, Liebstöckel*, Kurkuma*, Macis*, Schnittlauch*, Lorbeerblätter*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/bruehen/gemuesebruehe-hefefrei.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Brühen. Packung 130 g. Bezeichnung: Gemüsebrühe ohne Hefezusatz, mit 21% Gemüseanteil. Bio. Kann Spuren enthalten: Gluten, Eiern, Soja, Milch, Sellerie und Senf. Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Sulfite. Zutaten: Meersalz, Glukosesirup*, Maisstärke*, Karotten* (8,5%), Reisstärke*, Paprika* (3,5%), Zwiebeln* (3,5%), Tomatenpulver* (3%), Pastinakenpulver* (2,5%), Petersilie*, Liebstöckel*, Sonnenblumenöl*, Kurkuma*, Muskatnuss*, Schnittlauch*, Ingwer*, schwarzer Pfeffer*, Lorbeerblätter*.",
    "category": "Brühen",
    "archived": false
   },
   {
    "id": "019ab141-016d-71c9-81e8-bca880d5318f",
-   "name": "Gemüsepfanne asiatische Art (500 g)",
+   "name": "Gemüsepfanne asiatische Art",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 52.0,
    "proteinG": 1.7,
    "carbsG": 5.3,
    "fatG": 2.3,
-   "fiberG": null,
+   "fiberG": 1.8,
    "sugarG": 3.9,
    "saturatedFatG": 0.4,
    "saltG": 0.63,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht@tx_mmsproducts_productdetail[action]=detail&tx_mmsproducts_productdetail[controller]=Product&tx_mmsproducts_productdetail[product]=2801&cHash=0b4fccd91e00c524c7e45c1dc1f525b3.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Produktneuheiten. Packung 500 g. Bezeichnung: Gemüsemischung, gewürzt, tiefgefroren. Bio. Allergene: Gluten (Getreide), Soja. Zutaten: Gemüse* (84%) in veränderlichen Gewichtsanteilen (Romanobohnen*, Karotten*, Wirsing*, rote Paprika*, Mungobohnenkeime*, gelbe Paprika*), Champignons* (7%), Wasser, Sonnenblumenöl*, SOJASAUCE* (Wasser, SOJABOHNEN*, WEIZEN*, Salz), Gewürze* (Kurkuma*, Zwiebel*, Ingwer*, Paprika*, Koriander* gemahlen, Fenchel*, Knoblauch*, schwarzer Pfeffer*, Zimt*), Rohrohrzucker*, Meersalz, GERSTENMALZEXTRAKT*, Karottenpulver*, Kartoffelstärke*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht@tx_mmsproducts_productdetail[action]=detail&tx_mmsproducts_productdetail[controller]=Product&tx_mmsproducts_productdetail[product]=2801&cHash=0b4fccd91e00c524c7e45c1dc1f525b3.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Produktneuheiten. Packung 500 g. Bezeichnung: Gemüsemischung, gewürzt, tiefgefroren. Bio. Allergene: Gluten (Getreide), Soja. Zutaten: Gemüse* (84%) in veränderlichen Gewichtsanteilen (Romanobohnen*, Karotten*, Wirsing*, rote Paprika*, Mungobohnenkeime*, gelbe Paprika*), Champignons* (7%), Wasser, Sonnenblumenöl*, SOJASAUCE* (Wasser, SOJABOHNEN*, WEIZEN*, Salz), Gewürze* (Kurkuma*, Zwiebel*, Ingwer*, Paprika*, Koriander* gemahlen, Fenchel*, Knoblauch*, schwarzer Pfeffer*, Zimt*), Rohrohrzucker*, Meersalz, GERSTENMALZEXTRAKT*, Karottenpulver*, Kartoffelstärke*. Ergänzt aus Open Food Facts (Code 4021851021590: Ballaststoffe 1,8 g).",
    "category": "Produktneuheiten",
-   "archived": false
-  },
-  {
-   "id": "019aec1d-644e-7008-848e-ea492232f347",
-   "name": "Gemüsepfanne asiatische Art (500 g) (2)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 52.0,
-   "proteinG": 1.7,
-   "carbsG": 5.3,
-   "fatG": 2.3,
-   "fiberG": null,
-   "sugarG": 3.9,
-   "saturatedFatG": 0.4,
-   "saltG": 0.63,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuese/gemuesepfanne-asiatische-art.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tiefkühl. Packung 500 g. Bezeichnung: Gemüsemischung, gewürzt, tiefgefroren. Bio. Allergene: Gluten (Getreide), Soja. Zutaten: Gemüse* (84%) in veränderlichen Gewichtsanteilen (Romanobohnen*, Karotten*, Wirsing*, rote Paprika*, Mungobohnenkeime*, gelbe Paprika*), Champignons* (7%), Wasser, Sonnenblumenöl*, SOJASAUCE* (Wasser, SOJABOHNEN*, WEIZEN*, Salz), Gewürze* (Kurkuma*, Zwiebel*, Ingwer*, Paprika*, Koriander* gemahlen, Fenchel*, Knoblauch*, schwarzer Pfeffer*, Zimt*), Rohrohrzucker*, Meersalz, GERSTENMALZEXTRAKT*, Karottenpulver*, Kartoffelstärke*.",
-   "category": "Tiefkühl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851021590"
+   ]
   },
   {
    "id": "019a2b77-c1ed-7727-87e8-802ca3b970ed",
@@ -3095,7 +3053,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/saefte-und-schorlen/gemuesesaft.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Säfte und Schorlen. Packung 0,5 L. Bezeichnung: Tomaten-Gemüsesaft, teilweise aus Konzentrat, teilweise milchsauer vergoren, mit Meersalz, vegan. Bio. Allergene: Sellerie, Milch. Zutaten: Tomatensaft* aus Tomatensaftkonzentrat (62,5%), Möhrensaft* (25,5%), Rote Bete Saft* (4%) milchsauer vergoren, SELLERIESAFT* (3%), Sauerkrautsaft* (3%), Zitronensaft* aus Zitronensaftkonzentrat (0,9%), Meersalz (0,6%), Lauchsaft*, Petersiliensaft*, Kressesaft*.",
    "category": "Säfte und Schorlen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851701591"
+   ]
   },
   {
    "id": "019ae69c-dcd9-774f-8cb2-66b584a122d6",
@@ -3171,7 +3132,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/ketchup/gewuerz-ketchup.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Tomatenprodukte. Packung 500 ml. Bezeichnung: Gewürz-Ketchup. Bio. Allergene: Senf, Sellerie. Zutaten: Wasser, Tomatenmark* einfach konzentriert (22%), Rohrohrzucker*, Branntweinessig*, Maisstärke*, Steinsalz, Gewürze* (1,8%) (enthält SENF und SELLERIE), Karamellzuckersirup*, Verdickungsmittel: Guarkernmehl*.",
    "category": "Tomatenprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851557242"
+   ]
   },
   {
    "id": "019abd6e-b771-7cda-8478-7e4b986efe4b",
@@ -3182,15 +3146,20 @@
    "proteinG": 0.9,
    "carbsG": 5.7,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 0.8,
    "sugarG": 5.5,
    "saturatedFatG": 0.1,
    "saltG": 1.2,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/gewuerzgurken.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 670 g. Bezeichnung: Gewürzgurken. Bio. Allergene: Senf. Zutaten: Gurken*, Branntweinessig*, Rübenzucker*, Meersalz, SENFKÖRNER*, Zwiebeln*, Dill*, Gewürze* (Paprika*, Pfeffer*, Piment*).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/gewuerzgurken.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 670 g. Bezeichnung: Gewürzgurken. Bio. Allergene: Senf. Zutaten: Gurken*, Branntweinessig*, Rübenzucker*, Meersalz, SENFKÖRNER*, Zwiebeln*, Dill*, Gewürze* (Paprika*, Pfeffer*, Piment*). Ergänzt aus Open Food Facts (Code 4021851590508: Ballaststoffe 0,8 g, einfach ungesättigte Fettsäuren 0,09 g, mehrfach ungesättigte Fettsäuren 0,09 g).",
    "category": "Gemüsekonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851590508"
+   ],
+   "monoFatG": 0.09,
+   "polyFatG": 0.09
   },
   {
    "id": "019a4c14-385d-779c-8dde-a8a32230cf4f",
@@ -3209,7 +3178,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oel/ghee.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Essig und Öl. Packung 240 g. Bezeichnung: Geklärte Butter. Bio. Allergene: Milch. Zutaten: BUTTER* geklärt.",
    "category": "Essig und Öl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851558409"
+   ]
   },
   {
    "id": "019a8cea-41e8-737e-877a-2e391d96e4c7",
@@ -3287,7 +3259,10 @@
    "monoFatG": 70.0,
    "polyFatG": 7.0,
    "category": "Essig und Öl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851591680"
+   ]
   },
   {
    "id": "019ad41f-2128-7b42-82d1-eb6448e88f2d",
@@ -3325,30 +3300,14 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/getreide/gruenkern.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 500 g. Bezeichnung: Grünkern (eine Weizenart). Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Soja, Milch, Schalenfrüchten, Sesam und Lupine. Zutaten: GRÜNKERN* (eine WEIZENART).",
    "category": "Getreide und Ölsaaten",
-   "archived": false
-  },
-  {
-   "id": "019a72ba-b585-7eb8-8ca3-f4ceea48d3e6",
-   "name": "Gummibärchen (100 g)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 323.0,
-   "proteinG": 7.0,
-   "carbsG": 72.0,
-   "fatG": 0.5,
-   "fiberG": null,
-   "sugarG": 46.0,
-   "saturatedFatG": 0.2,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suessigkeiten/gummibaerchen-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Süßigkeiten und Gebäck. Packung 100 g. Bezeichnung: Gummibonbons mit 30% Fruchtsaft aus Fruchtsaftkonzentraten. Bio. Zutaten: Glukosesirup*, Rübenzucker*, Gelatine*1, Fruchtsaftkonzentrate*2 (4,7%) (Apfel*, Schwarze Johannisbeere*, Erdbeere*, Orange*), Säuerungsmittel: Zitronensäure; natürliches Zitronenaroma, natürliches Kurkumaaroma*, natürliches Apfelaroma, Spirulinaextrakt*, natürliches Johannisbeeraroma, Holunderbeersaftkonzentrat*, natürliches Orangenaroma, natürliches Erdbeeraroma, Überzugsmittel: Carnaubawachs*.",
-   "category": "Süßigkeiten und Gebäck",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851501054"
+   ]
   },
   {
    "id": "019a7bd8-f9f6-7829-8d47-88b13de4f3b3",
-   "name": "Gummibärchen (400 g)",
+   "name": "Gummibärchen",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 323.0,
@@ -3363,7 +3322,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suessigkeiten/gummibaerchen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Süßigkeiten und Gebäck. Packung 400 g. Bezeichnung: Gummibonbons mit 30% Fruchtsaft aus Fruchtsaftkonzentraten. Bio. Zutaten: Glukosesirup*, Rübenzucker*, Gelatine*1, Fruchtsaftkonzentrate*2 (4,7%) (Apfel*, Schwarze Johannisbeere*, Erdbeere*, Orange*), Säuerungsmittel: Zitronensäure; natürliches Zitronenaroma, natürliches Kurkumaaroma*, natürliches Apfelaroma, Spirulinaextrakt*, natürliches Johannisbeeraroma, Holunderbeersaftkonzentrat*, natürliches Orangenaroma, natürliches Erdbeeraroma, Überzugsmittel: Carnaubawachs*.",
    "category": "Süßigkeiten und Gebäck",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851639498",
+    "4021851639511"
+   ]
   },
   {
    "id": "019a2e2c-a5d3-761a-8eb7-5ad9de2d7f0a",
@@ -3421,7 +3384,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/getreide/hafer-geschaelt.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 1 kg. Bezeichnung: Hafer geschält. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Soja, Schalenfrüchten und Sesam. Zutaten: HAFER* geschält.",
    "category": "Getreide und Ölsaaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851501085"
+   ]
   },
   {
    "id": "019a3dd3-cb46-7d57-8f46-9ffaaf2ab029",
@@ -3440,7 +3406,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/joghurtalternative/hafer-natur.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Joghurtalternative. Packung 400 g. Bezeichnung: Fermentierte Haferzubereitung. Bio. Allergene: Gluten (Getreide). Zutaten: Wasser, HAFERMEHL* (11%), Kokosöl*, Maisstärke*, Verdickungsmittel: Guarkernmehl*; Milchsäurekulturen.",
    "category": "Joghurtalternative",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851152188"
+   ]
   },
   {
    "id": "019ab440-cadd-79b1-8e91-44809984c679",
@@ -3459,7 +3428,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/knuspercerealien/hafer-crunchy.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Cerealien. Packung 750 g. Bezeichnung: Geröstetes Hafermüsli. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Milch, Schalenfrüchten und Sesam. Zutaten: HAFERVOLLKORNFLOCKEN* (67%), Reissirup* (23%), Sonnenblumenöl*, Reisextrudat* (7,9%) (Reismehl*, GERSTENMALZMEHL*, Meersalz), Kokosraspel*.",
    "category": "Cerealien",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851436981"
+   ]
   },
   {
    "id": "019a0439-826a-77b4-806b-b693c07d2d39",
@@ -3470,15 +3442,18 @@
    "proteinG": 0.7,
    "carbsG": 7.0,
    "fatG": 1.1,
-   "fiberG": null,
+   "fiberG": 1.27,
    "sugarG": 3.5,
    "saturatedFatG": 0.2,
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/milchersatzgetraenke/haferdrink.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Milchersatzgetränke. Packung 1 L. Bezeichnung: Getränk auf Haferbasis, fermentiert, ultrahocherhitzt. Bio. Allergene: Gluten (Getreide). Zutaten: Wasser, VOLLKORNHAFER* (12%), Sonnenblumenöl*, Meersalz.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/milchersatzgetraenke/haferdrink.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Milchersatzgetränke. Packung 1 L. Bezeichnung: Getränk auf Haferbasis, fermentiert, ultrahocherhitzt. Bio. Allergene: Gluten (Getreide). Zutaten: Wasser, VOLLKORNHAFER* (12%), Sonnenblumenöl*, Meersalz. Ergänzt aus Open Food Facts (Code 4021851596715: Ballaststoffe 1,27 g).",
    "category": "Milchersatzgetränke",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851596715"
+   ]
   },
   {
    "id": "019a7ef3-64c8-71d9-8e65-5d532447b1bb",
@@ -3527,15 +3502,18 @@
    "proteinG": 13.0,
    "carbsG": 60.0,
    "fatG": 6.7,
-   "fiberG": null,
+   "fiberG": 9.7,
    "sugarG": 0.8,
    "saturatedFatG": 1.1,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/flocken/haferflocken-grossblatt.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Cerealien. Packung 500 g. Bezeichnung: Haferflocken Großblatt. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Lupinen. Zutaten: HAFERFLOCKEN*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/flocken/haferflocken-grossblatt.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Cerealien. Packung 500 g. Bezeichnung: Haferflocken Großblatt. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Lupinen. Zutaten: HAFERFLOCKEN*. Ergänzt aus Open Food Facts (Code 4021851433362: Ballaststoffe 9,7 g).",
    "category": "Cerealien",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851433362"
+   ]
   },
   {
    "id": "019a1db0-05e0-74ba-80d6-755a6f5a01bf",
@@ -3556,7 +3534,10 @@
    "monoFatG": 10.0,
    "polyFatG": 73.0,
    "category": "Essig und Öl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851589434"
+   ]
   },
   {
    "id": "019a8c1c-764a-7779-8d21-e7944fe8da9f",
@@ -3617,41 +3598,27 @@
   },
   {
    "id": "019ab59b-606d-7bcf-815e-26d4d78cb83d",
-   "name": "Hartweizen-Fusilli (1 kg)",
+   "name": "Hartweizen-Fusilli",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 355.0,
    "proteinG": 12.0,
    "carbsG": 72.0,
    "fatG": 1.2,
-   "fiberG": null,
+   "fiberG": 3.48,
    "sugarG": 2.5,
    "saturatedFatG": 0.2,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/hartweizen/hartweizen-fusilli-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Nudeln. Packung 1 kg. Bezeichnung: Hartweizen-Fusilli, Pasta aus Hartweizengrieß. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Senf und Soja. Zutaten: HARTWEIZENGRIESS*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/hartweizen/hartweizen-fusilli-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Nudeln. Packung 1 kg. Bezeichnung: Hartweizen-Fusilli, Pasta aus Hartweizengrieß. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Senf und Soja. Zutaten: HARTWEIZENGRIESS*. Ergänzt aus Open Food Facts (Code 4021851549896: Ballaststoffe 3,48 g, einfach ungesättigte Fettsäuren 0,14 g, mehrfach ungesättigte Fettsäuren 0,54 g).",
    "category": "Nudeln",
-   "archived": false
-  },
-  {
-   "id": "019ad812-edc6-7859-8e7d-808d1d020cc7",
-   "name": "Hartweizen-Fusilli (500 g)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 355.0,
-   "proteinG": 12.0,
-   "carbsG": 72.0,
-   "fatG": 1.2,
-   "fiberG": null,
-   "sugarG": 2.5,
-   "saturatedFatG": 0.2,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/hartweizen/hartweizen-fusilli.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Nudeln. Packung 500 g. Bezeichnung: Hartweizen-Fusilli, Pasta aus Hartweizengrieß. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Senf und Soja. Zutaten: HARTWEIZENGRIESS*.",
-   "category": "Nudeln",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851549896"
+   ],
+   "monoFatG": 0.14,
+   "polyFatG": 0.54
   },
   {
    "id": "019a4e9b-4b9f-7f04-8119-d2d3355dbcdb",
@@ -3765,7 +3732,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gebaeck/haselnuss-waffeln.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Süßigkeiten und Gebäck. Packung 125 g. Bezeichnung: Waffeln mit Haselnuss-Creme (75%) gefüllt. Bio. Allergene: Gluten (Getreide), Schalenfrüchte, Soja, Milch. Kann Spuren enthalten: anderen Schalenfrüchten. Zutaten: Kokosnussöl*, WEIZENMEHL*, Rohrzucker*, WEIZENSTÄRKE*, HASELNÜSSE* (13,5% in der Creme), MAGERMILCHPULVER*, Kakaopulver* stark entölt, Emulgator: SOJALECITHINE*; Steinsalz, Backtriebmittel: Natriumhydrogencarbonat.",
    "category": "Süßigkeiten und Gebäck",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851355503"
+   ]
   },
   {
    "id": "019a90a5-a5a5-7c15-827b-0b330fc17412",
@@ -3890,21 +3860,25 @@
    "proteinG": 0.0,
    "carbsG": 0.0,
    "fatG": 92.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 14.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oel/italienisches-olivenoel-nativ-extra.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Essig und Öl. Packung 1 L. Bezeichnung: Natives Olivenöl extra aus Italien. Bio. Zutaten: Olivenöl* nativ extra.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oel/italienisches-olivenoel-nativ-extra.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Essig und Öl. Packung 1 L. Bezeichnung: Natives Olivenöl extra aus Italien. Bio. Zutaten: Olivenöl* nativ extra. Ergänzt aus Open Food Facts (Code 4021851585122: Ballaststoffe 0 g, Stärke 0 g).",
    "monoFatG": 70.0,
    "polyFatG": 8.0,
    "category": "Essig und Öl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851585122"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a9330-af18-7729-8f80-6ef998d2a21d",
-   "name": "Jasminreis weiß (1 kg)",
+   "name": "Jasminreis weiß",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 354.0,
@@ -3918,25 +3892,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/reis-und-huelsenfruechte/jasminreis-weiss-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 1 kg. Bezeichnung: Jasminreis weiß. Bio. Zutaten: Jasminreis*.",
-   "category": "Reis und Hülsenfrüchte",
-   "archived": false
-  },
-  {
-   "id": "019ad9ba-ada7-78b9-8e46-9fd931047ac1",
-   "name": "Jasminreis weiß (500 g)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 354.0,
-   "proteinG": 6.7,
-   "carbsG": 80.0,
-   "fatG": 0.5,
-   "fiberG": null,
-   "sugarG": 0.5,
-   "saturatedFatG": 0.1,
-   "saltG": 0.01,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/reis-und-huelsenfruechte/jasminreis-weiss.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Jasminreis weiß. Bio. Zutaten: Jasminreis*.",
    "category": "Reis und Hülsenfrüchte",
    "archived": false
   },
@@ -3957,7 +3912,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/suessigkeiten/joghurtfruechtchen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Süßigkeiten und Gebäck. Packung 90 g. Bezeichnung: Magermilch-Joghurt-Gummibonbons mit Fruchtgeschmack. Bio. Allergene: Milch. Zutaten: Glukosesirup*, Zucker*, Gelatine*¹, MAGERMILCHPULVER* (4%²), MAGERMILCHJOGHURTPULVER* (1%²), Säuerungsmittel: Citronensäure, natürliches Zitronenaroma, natürliches Orangenaroma, natürliches Johannisbeeraroma, natürliches Erdbeeraroma, natürliches Sauerkirscharoma, natürliches Kurkumaaroma*, Holunderbeersaftkonzentrat*, Karottenkonzentrat*, Kürbiskonzentrat*, Apfelkonzentrat*, Überzugsmittel: Carnaubawachs*.",
    "category": "Süßigkeiten und Gebäck",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851849811"
+   ]
   },
   {
    "id": "019ac4dc-ad7b-747b-888c-9de7c16ca8b7",
@@ -4025,15 +3983,21 @@
    "proteinG": 7.8,
    "carbsG": 15.0,
    "fatG": 2.5,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.9,
    "saturatedFatG": 0.4,
    "saltG": 0.19,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/kichererbsen-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 350 g. Bezeichnung: Kichererbsen. Bio. Zutaten: Kichererbsen*, Wasser, Meersalz.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/kichererbsen-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 350 g. Bezeichnung: Kichererbsen. Bio. Zutaten: Kichererbsen*, Wasser, Meersalz. Ergänzt aus Open Food Facts (Code 4021851591291: Ballaststoffe 0 g, einfach ungesättigte Fettsäuren 0,41 g, mehrfach ungesättigte Fettsäuren 0,81 g, Stärke 10,03 g).",
    "category": "Gemüsekonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851591291"
+   ],
+   "monoFatG": 0.41,
+   "polyFatG": 0.81,
+   "starchG": 10.03
   },
   {
    "id": "019a31f9-8a66-7e93-8106-0bdc8d5175bf",
@@ -4044,15 +4008,21 @@
    "proteinG": 19.0,
    "carbsG": 44.0,
    "fatG": 5.9,
-   "fiberG": null,
+   "fiberG": 16.0,
    "sugarG": 2.4,
    "saturatedFatG": 1.1,
    "saltG": 0.06,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/huelsenfruechte/kichererbsen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Kichererbsen ganz, getrocknet. Bio. Kann Spuren enthalten: Gluten, Soja, Schalenfrüchten und Sesam. Zutaten: Kichererbsen*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/huelsenfruechte/kichererbsen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Kichererbsen ganz, getrocknet. Bio. Kann Spuren enthalten: Gluten, Soja, Schalenfrüchten und Sesam. Zutaten: Kichererbsen*. Ergänzt aus Open Food Facts (Code 4021851052266: Ballaststoffe 16 g, Stärke 11,4 g).",
    "category": "Reis und Hülsenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851052266",
+    "4021851522677",
+    "4021851522684"
+   ],
+   "starchG": 11.4
   },
   {
    "id": "019a4f3e-80d6-7f9a-8f7a-378732944443",
@@ -4120,17 +4090,21 @@
    "proteinG": 2.0,
    "carbsG": 3.3,
    "fatG": 22.0,
-   "fiberG": null,
+   "fiberG": 5.4,
    "sugarG": 2.1,
    "saturatedFatG": 21.0,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/kokosmilch.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Obstkonserven. Packung 250 ml. Bezeichnung: Kokosmilch aus gepresstem Kokoskern. Bio. Zutaten: Kokosnussextrakt* (60%), Wasser.",
-   "monoFatG": 1.3,
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/obstkonserven/kokosmilch.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Obstkonserven. Packung 250 ml. Bezeichnung: Kokosmilch aus gepresstem Kokoskern. Bio. Zutaten: Kokosnussextrakt* (60%), Wasser. Ergänzt aus Open Food Facts (Code 4021851559734: Ballaststoffe 5,4 g, Stärke 0 g).",
+   "monoFatG": 0.7,
    "polyFatG": 0.3,
    "category": "Obstkonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851559734"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a8281-4ea2-7192-828f-b279cf78c3ce",
@@ -4331,15 +4305,18 @@
    "proteinG": 4.6,
    "carbsG": 69.0,
    "fatG": 9.3,
-   "fiberG": null,
+   "fiberG": 3.2,
    "sugarG": 49.0,
    "saturatedFatG": 5.3,
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/weihnachten/lebkuchen-sterne.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Saison. Packung 150 g. Bezeichnung: Braune Lebkuchen glasiert, mit 19% Zartbitterschokoladenkuvertüre. Bio. Allergene: Gluten (Getreide), Milch. Kann Spuren enthalten: Eiern, Milch und Schalenfrüchten. Zutaten: WEIZENMEHL*, Rohrohrzucker*, Zartbitterschokoladenkuvertüre* (19%) (Kakaomasse*, Rohrzucker*, Kakaobutter*), Wasser, Invertzuckersirup*, DINKELMEHL* (eine WEIZENART), Palmfett*, Backtriebmittel: Ammoniumhydrogencarbonat, Kaliumcarbonat; Karamellzuckersirup*, Säuerungsmittel: Zitronensäure; Gewürze*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/weihnachten/lebkuchen-sterne.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Saison. Packung 150 g. Bezeichnung: Braune Lebkuchen glasiert, mit 19% Zartbitterschokoladenkuvertüre. Bio. Allergene: Gluten (Getreide), Milch. Kann Spuren enthalten: Eiern, Milch und Schalenfrüchten. Zutaten: WEIZENMEHL*, Rohrohrzucker*, Zartbitterschokoladenkuvertüre* (19%) (Kakaomasse*, Rohrzucker*, Kakaobutter*), Wasser, Invertzuckersirup*, DINKELMEHL* (eine WEIZENART), Palmfett*, Backtriebmittel: Ammoniumhydrogencarbonat, Kaliumcarbonat; Karamellzuckersirup*, Säuerungsmittel: Zitronensäure; Gewürze*. Ergänzt aus Open Food Facts (Code 4021851895788: Ballaststoffe 3,2 g).",
    "category": "Saison",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851895788"
+   ]
   },
   {
    "id": "019ad930-974c-7f5c-8bef-afc519045da9",
@@ -4388,15 +4365,19 @@
    "proteinG": 18.0,
    "carbsG": 1.6,
    "fatG": 42.0,
-   "fiberG": null,
+   "fiberG": 23.0,
    "sugarG": 1.6,
    "saturatedFatG": 3.7,
    "saltG": 0.08,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oelsaaten/leinsaat-ganz.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 500 g. Bezeichnung: Leinsaat ganz. Bio. Kann Spuren enthalten: Gluten, Soja, Schalenfrüchten und Sesam. Zutaten: Leinsaat*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oelsaaten/leinsaat-ganz.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 500 g. Bezeichnung: Leinsaat ganz. Bio. Kann Spuren enthalten: Gluten, Soja, Schalenfrüchten und Sesam. Zutaten: Leinsaat*. Ergänzt aus Open Food Facts (Code 4021851520307: Ballaststoffe 23 g, Stärke 0 g).",
    "category": "Getreide und Ölsaaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851520307"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a447f-a9e1-721f-8937-639fd696033d",
@@ -4415,7 +4396,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oelsaaten/leinsaat-geschrotet.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 200 g. Bezeichnung: Leinsaat geschrotet. Bio. Kann Spuren enthalten: Gluten, Soja, Schalenfrüchten und Sesam. Zutaten: Leinsaat* geschrotet.",
    "category": "Getreide und Ölsaaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851520222",
+    "4021851952023"
+   ]
   },
   {
    "id": "019a4b37-88ad-7852-8570-6112c6111d82",
@@ -4434,7 +4419,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oelsaaten/leinsaat-geschrotet-1.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 400 g. Bezeichnung: Leinsaat geschrotet. Bio. Kann Spuren enthalten: Gluten, Soja, Schalenfrüchten und Sesam. Zutaten: Leinsaat* geschrotet.",
    "category": "Getreide und Ölsaaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851520222",
+    "4021851952023"
+   ]
   },
   {
    "id": "019a54aa-1655-798a-8b3b-afe8ebff7e15",
@@ -4504,15 +4493,19 @@
    "proteinG": 1.3,
    "carbsG": 5.4,
    "fatG": 3.1,
-   "fiberG": null,
+   "fiberG": 0.62,
    "sugarG": 0.5,
    "saturatedFatG": 0.2,
    "saltG": 0.3,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/joghurtalternative/mandel-natur.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Joghurtalternative. Packung 400 g. Bezeichnung: Fermentierte Mandelzubereitung. Bio. Allergene: Schalenfrüchte. Zutaten: Wasser, MANDELN* (6%), Stärke*, Stabilisator: Johannisbrotkernmehl*; Speisesalz, Milchsäurekulturen.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/joghurtalternative/mandel-natur.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Joghurtalternative. Packung 400 g. Bezeichnung: Fermentierte Mandelzubereitung. Bio. Allergene: Schalenfrüchte. Zutaten: Wasser, MANDELN* (6%), Stärke*, Stabilisator: Johannisbrotkernmehl*; Speisesalz, Milchsäurekulturen. Ergänzt aus Open Food Facts (Code 4021851152065: Ballaststoffe 0,62 g, Stärke 2,67 g).",
    "category": "Joghurtalternative",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851152065"
+   ],
+   "starchG": 2.67
   },
   {
    "id": "019a95de-9be4-7f16-8dc3-a5ef7c8833a1",
@@ -4544,15 +4537,19 @@
    "proteinG": 9.6,
    "carbsG": 55.0,
    "fatG": 21.0,
-   "fiberG": null,
+   "fiberG": 4.0,
    "sugarG": 52.0,
    "saturatedFatG": 1.8,
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/weihnachten/marzipankartoffeln.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Saison. Packung 100 g. Bezeichnung: Edelmarzipan mit Kakao umhüllt. Bio. Allergene: Schalenfrüchte. Zutaten: Rohrzucker* (52%), MANDELN* (39%), Wasser, Invertzuckersirup*, Kakaopulver* stark entölt (0,5%), Alkohol* (0,2%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/weihnachten/marzipankartoffeln.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Saison. Packung 100 g. Bezeichnung: Edelmarzipan mit Kakao umhüllt. Bio. Allergene: Schalenfrüchte. Zutaten: Rohrzucker* (52%), MANDELN* (39%), Wasser, Invertzuckersirup*, Kakaopulver* stark entölt (0,5%), Alkohol* (0,2%). Ergänzt aus Open Food Facts (Code 4021851867921: Ballaststoffe 4 g, Stärke 0,43 g).",
    "category": "Saison",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851867921"
+   ],
+   "starchG": 0.43
   },
   {
    "id": "019a36e8-5246-70dd-8888-636bf98302b4",
@@ -4601,15 +4598,19 @@
    "proteinG": 0.0,
    "carbsG": 10.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.4,
    "sugarG": 9.5,
    "saturatedFatG": 0.0,
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/saefte-und-schorlen/multisaft.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Säfte und Schorlen. Packung 1 L. Bezeichnung: Mehrfruchtsaft mit Fruchtmark und 11% Möhrensaft. Bio. Zutaten: Apfelsaft* (50%), Orangensaft* (17%), Birnensaft* (12%), Möhrensaft* (11%), Mangomark* (4%), Bananenmark* (3%), Guavenmark* (2%), Maracujasaft*, Granatapfelsaft*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/saefte-und-schorlen/multisaft.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Säfte und Schorlen. Packung 1 L. Bezeichnung: Mehrfruchtsaft mit Fruchtmark und 11% Möhrensaft. Bio. Zutaten: Apfelsaft* (50%), Orangensaft* (17%), Birnensaft* (12%), Möhrensaft* (11%), Mangomark* (4%), Bananenmark* (3%), Guavenmark* (2%), Maracujasaft*, Granatapfelsaft*. Ergänzt aus Open Food Facts (Code 4021851700631: Ballaststoffe 0,4 g, Stärke 0,06 g).",
    "category": "Säfte und Schorlen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851700631"
+   ],
+   "starchG": 0.06
   },
   {
    "id": "019a3300-f991-7f20-8814-2da1e708757c",
@@ -4639,15 +4640,20 @@
    "proteinG": 1.0,
    "carbsG": 7.8,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 2.7,
    "sugarG": 7.8,
    "saturatedFatG": 0.1,
    "saltG": 0.12,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/saefte-und-schorlen/moehrensaft-1.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Säfte und Schorlen. Packung 0,5 L. Bezeichnung: Möhrensaft, milchsauer vergoren, vegan. Bio. Zutaten: Möhrensaft**¹ **aus biodynamischer Erzeugung.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/saefte-und-schorlen/moehrensaft-1.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Säfte und Schorlen. Packung 0,5 L. Bezeichnung: Möhrensaft, milchsauer vergoren, vegan. Bio. Zutaten: Möhrensaft**¹ **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4021851270226: Ballaststoffe 2,7 g, Stärke 0,4 g).",
    "category": "Säfte und Schorlen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851270226",
+    "4021851705209"
+   ],
+   "starchG": 0.4
   },
   {
    "id": "019aa25d-5027-7eea-87c2-ec500b0fdf97",
@@ -4658,15 +4664,20 @@
    "proteinG": 0.0,
    "carbsG": 8.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 2.7,
    "sugarG": 7.7,
    "saturatedFatG": 0.0,
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/saefte-und-schorlen/moehrensaft.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Säfte und Schorlen. Packung 1 L. Bezeichnung: Möhren-Direktsaft mit Zitronensaftkonzentrat. Bio. Zutaten: Möhrensaft* (98%), Zitronensaftkonzentrat*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/saefte-und-schorlen/moehrensaft.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Säfte und Schorlen. Packung 1 L. Bezeichnung: Möhren-Direktsaft mit Zitronensaftkonzentrat. Bio. Zutaten: Möhrensaft* (98%), Zitronensaftkonzentrat*. Ergänzt aus Open Food Facts (Code 4021851270226: Ballaststoffe 2,7 g, Stärke 0,4 g).",
    "category": "Säfte und Schorlen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851270226",
+    "4021851705209"
+   ],
+   "starchG": 0.4
   },
   {
    "id": "019a7212-3af1-7285-87d2-30ce1af46c42",
@@ -4677,15 +4688,19 @@
    "proteinG": 0.6,
    "carbsG": 6.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 2.7,
    "sugarG": 6.0,
    "saturatedFatG": 0.1,
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/saefte-und-schorlen/moehrensaft-500-ml.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Säfte und Schorlen. Packung 0,5 L. Bezeichnung: Möhrensaft mit Zitronensaft aus Zitronensaftkonzentrat, vegan. Bio. Zutaten: Möhrensaft* (99%), Zitronensaft* aus Zitronensaftkonzentrat (1%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/saefte-und-schorlen/moehrensaft-500-ml.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Säfte und Schorlen. Packung 0,5 L. Bezeichnung: Möhrensaft mit Zitronensaft aus Zitronensaftkonzentrat, vegan. Bio. Zutaten: Möhrensaft* (99%), Zitronensaft* aus Zitronensaftkonzentrat (1%). Ergänzt aus Open Food Facts (Code 4021851270226: Ballaststoffe 2,7 g, Stärke 0,4 g).",
    "category": "Säfte und Schorlen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851270226"
+   ],
+   "starchG": 0.4
   },
   {
    "id": "019a5b0a-d0b7-7a49-8ba9-8494722a2a0c",
@@ -4706,7 +4721,10 @@
    "monoFatG": 0.9,
    "polyFatG": 2.1,
    "category": "Milchersatzgetränke",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851183953"
+   ]
   },
   {
    "id": "019ac7bf-f57c-7b75-8a3d-36122f889c2f",
@@ -4717,17 +4735,21 @@
    "proteinG": 0.0,
    "carbsG": 0.0,
    "fatG": 92.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 14.0,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oel/olivenoel-nativ-extra.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Essig und Öl. Packung 1 L. Bezeichnung: Natives Olivenöl extra, Mischung von Olivenölen aus der Europäischen Union und aus Drittländern. Bio. Zutaten: Olivenöl* nativ extra.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oel/olivenoel-nativ-extra.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Essig und Öl. Packung 1 L. Bezeichnung: Natives Olivenöl extra, Mischung von Olivenölen aus der Europäischen Union und aus Drittländern. Bio. Zutaten: Olivenöl* nativ extra. Ergänzt aus Open Food Facts (Code 4021851585139: Ballaststoffe 0 g, Stärke 0 g).",
    "monoFatG": 70.0,
    "polyFatG": 8.0,
    "category": "Essig und Öl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851585139"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a5de5-4360-7310-8bcf-5929cadf43a3",
@@ -4757,15 +4779,20 @@
    "proteinG": 7.4,
    "carbsG": 81.0,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.07,
    "sugarG": 0.5,
    "saturatedFatG": 0.1,
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/reis/parboiled-reis.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Parboiled Reis. Bio. Zutaten: Parboiled Reis* weiß.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/reis/parboiled-reis.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Parboiled Reis. Bio. Zutaten: Parboiled Reis* weiß. Ergänzt aus Open Food Facts (Code 4021851510681: Ballaststoffe 1,07 g, Stärke 79,47 g).",
    "category": "Reis und Hülsenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851510681",
+    "4021851510834"
+   ],
+   "starchG": 79.47
   },
   {
    "id": "019a56ba-e1c2-7c10-8a8b-3d45d82d6771",
@@ -4776,15 +4803,19 @@
    "proteinG": 1.2,
    "carbsG": 3.6,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.19,
    "sugarG": 3.1,
    "saturatedFatG": 0.1,
    "saltG": 0.48,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenmark-sugo/passierte-tomaten.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 500 g. Bezeichnung: Fein passierte Tomaten. Bio. Zutaten: Tomaten*, Meersalz, Säuerungsmittel: Citronensäure.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenmark-sugo/passierte-tomaten.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 500 g. Bezeichnung: Fein passierte Tomaten. Bio. Zutaten: Tomaten*, Meersalz, Säuerungsmittel: Citronensäure. Ergänzt aus Open Food Facts (Code 4021851557297: Ballaststoffe 1,19 g, Stärke 0 g).",
    "category": "Tomatenprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851557297"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a35ca-bad4-7693-83f1-f72177e01639",
@@ -4822,7 +4853,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/pseudogetreide/quinoa-weiss.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 500 g. Bezeichnung: Quinoa, weiß. Bio. Kann Spuren enthalten: Gluten, Soja, Schalenfrüchten und Sesam. Zutaten: Quinoa*.",
    "category": "Getreide und Ölsaaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851500552"
+   ]
   },
   {
    "id": "019abadb-ab46-7bd4-81dd-4a4c4f017d01",
@@ -4840,7 +4874,7 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oel/rapsoel-nativ-kalt-gepresst.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Essig und Öl. Packung 0,5 L. Bezeichnung: Rapsöl nativ, kalt gepresst. Bio. Zutaten: Rapsöl*.",
-   "monoFatG": 60.0,
+   "monoFatG": 59.7,
    "polyFatG": 25.0,
    "category": "Essig und Öl",
    "archived": false
@@ -4968,15 +5002,18 @@
    "proteinG": 24.0,
    "carbsG": 63.0,
    "fatG": 2.2,
-   "fiberG": null,
+   "fiberG": 11.0,
    "sugarG": 0.5,
    "saturatedFatG": 0.4,
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/huelsenfruechte/rote-linsen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Rote Linsen ganz, getrocknet. Bio. Zutaten: Rote Linsen*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/huelsenfruechte/rote-linsen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Reis und Hülsenfrüchte. Packung 500 g. Bezeichnung: Rote Linsen ganz, getrocknet. Bio. Zutaten: Rote Linsen*. Ergänzt aus Open Food Facts (Code 4021851522783: Ballaststoffe 11 g).",
    "category": "Reis und Hülsenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851522783"
+   ]
   },
   {
    "id": "019ae13f-0302-7f10-8f36-1b15068e8de2",
@@ -4995,7 +5032,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/rotkohl.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 680 g. Bezeichnung: Rotkohl, tafelfertig. Bio. Zutaten: Rotkohl*, Apfelsaft* aus Apfelsaftkonzentrat*, Rübenzucker*, Rotweinessig*, Zwiebeln*, Meersalz, Nelken*.",
    "category": "Gemüsekonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851590430"
+   ]
   },
   {
    "id": "019adebb-57c7-7857-8507-cfe74cbb47eb",
@@ -5014,7 +5054,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/essig/rotweinessig.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Essig und Öl. Packung 500 ml. Bezeichnung: Rotweinessig. Bio. Zutaten: Rotweinessig*.",
    "category": "Essig und Öl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851158272"
+   ]
   },
   {
    "id": "019ad03b-5c2f-7182-8dc1-c4e53c1cf952",
@@ -5033,7 +5076,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenprodukte/salsa-dip.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 235 g. Bezeichnung: Tomaten-Gewürzsauce. Bio. Allergene: Senf. Kann Spuren enthalten: Gluten, Schalenfrüchten und Sellerie. Zutaten: Tomaten* (47,5%), Rohrzucker*, Branntweinessig*, Paprika* (9%), Zwiebeln* (4%), Chili* (2%), Maisstärke*, Meersalz, Sonnenblumenöl*, Gewürze* (enthält SENF*), Verdickungsmittel: Johannisbrotkernmehl*.",
    "category": "Tomatenprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851568385"
+   ]
   },
   {
    "id": "019a192d-df32-7ca4-845f-905df41d4618",
@@ -5044,15 +5090,21 @@
    "proteinG": 1.7,
    "carbsG": 1.7,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 3.47,
    "sugarG": 1.5,
    "saturatedFatG": 0.3,
    "saltG": 0.78,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/sauerkraut.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 680 g. Bezeichnung: Sauerkraut pasteurisiert, milchsauer vergoren. Bio. Zutaten: Weißkohl*, Meersalz.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/sauerkraut.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 680 g. Bezeichnung: Sauerkraut pasteurisiert, milchsauer vergoren. Bio. Zutaten: Weißkohl*, Meersalz. Ergänzt aus Open Food Facts (Code 4021851590492: Ballaststoffe 3,47 g, einfach ungesättigte Fettsäuren 0,17 g, mehrfach ungesättigte Fettsäuren 0,1 g, Stärke 0,18 g).",
    "category": "Gemüsekonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851590492"
+   ],
+   "monoFatG": 0.17,
+   "polyFatG": 0.1,
+   "starchG": 0.18
   },
   {
    "id": "019a9805-abd0-751f-85f0-ec8292d8d61b",
@@ -5109,7 +5161,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/senf/senf-mittelscharf.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Senf. Packung 200 ml. Bezeichnung: Senf mittelscharf. Bio. Allergene: Senf. Zutaten: Wasser, SENFSAATEN*, Branntweinessig*, Meersalz, Rübenzucker*, Gewürze*, Kräuter*.",
    "category": "Senf",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851557402"
+   ]
   },
   {
    "id": "019a59f3-a383-7705-8aec-51e321cfac7e",
@@ -5128,7 +5183,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/senf/senf-scharf.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Senf. Packung 200 ml. Bezeichnung: Senf scharf. Bio. Allergene: Senf. Zutaten: Wasser, SENFSAATEN* (22,5%), Branntweinessig*, Meersalz, Gewürze*, Kräuter*.",
    "category": "Senf",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851557778"
+   ]
   },
   {
    "id": "019a18cc-71b2-7b14-8de5-a8336c87c9d6",
@@ -5198,15 +5256,18 @@
    "proteinG": 4.3,
    "carbsG": 1.1,
    "fatG": 2.5,
-   "fiberG": null,
+   "fiberG": 1.21,
    "sugarG": 0.5,
    "saturatedFatG": 0.4,
    "saltG": 0.06,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/joghurtalternative/soja-natur.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Joghurtalternative. Packung 400 g. Bezeichnung: Fermentierte Sojazubereitung. Bio. Allergene: Soja. Kann Spuren enthalten: Gluten. Zutaten: Wasser, SOJABOHNEN* (9%), Maisstärke*, Milchsäurekulturen.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/joghurtalternative/soja-natur.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Joghurtalternative. Packung 400 g. Bezeichnung: Fermentierte Sojazubereitung. Bio. Allergene: Soja. Kann Spuren enthalten: Gluten. Zutaten: Wasser, SOJABOHNEN* (9%), Maisstärke*, Milchsäurekulturen. Ergänzt aus Open Food Facts (Code 4021851521991: Ballaststoffe 1,21 g).",
    "category": "Joghurtalternative",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851521991"
+   ]
   },
   {
    "id": "019aff01-4d8e-7f1f-8703-dd23a40065f0",
@@ -5255,38 +5316,23 @@
    "proteinG": 23.0,
    "carbsG": 12.0,
    "fatG": 49.0,
-   "fiberG": null,
+   "fiberG": 6.4,
    "sugarG": 2.3,
    "saturatedFatG": 5.4,
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oelsaaten/sonnenblumenkerne.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 500 g. Bezeichnung: Sonnenblumenkerne geschält. Bio. Kann Spuren enthalten: Gluten, Schalenfrüchten, Soja und Sesam. Zutaten: Sonnenblumenkerne*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oelsaaten/sonnenblumenkerne.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 500 g. Bezeichnung: Sonnenblumenkerne geschält. Bio. Kann Spuren enthalten: Gluten, Schalenfrüchten, Soja und Sesam. Zutaten: Sonnenblumenkerne*. Ergänzt aus Open Food Facts (Code 4021851520321: Ballaststoffe 6,4 g, Stärke 3,8 g).",
    "category": "Getreide und Ölsaaten",
-   "archived": false
-  },
-  {
-   "id": "019a9d58-00c2-75c8-8eee-d22aa89fb88c",
-   "name": "Sonnenblumenöl nativ, kalt gepresst (0,5 L)",
-   "brand": "dennree",
-   "basisUnit": "ml",
-   "energyKcal": 828.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 92.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 9.9,
-   "saltG": 0.03,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/oel/sonnenblumenoel-nativ-kalt-gepresst.html (Stand 19.12.2026); Werte je 100 ml laut Hersteller. Rubrik Essig und Öl. Packung 0,5 L. Bezeichnung: Sonnenblumenöl nativ, kalt gepresst. Bio. Zutaten: Sonnenblumenöl*.",
-   "category": "Essig und Öl",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851520321"
+   ],
+   "starchG": 3.8
   },
   {
    "id": "019a3091-4dc0-7cf1-8496-5c657df2df88",
-   "name": "Sonnenblumenöl nativ, kalt gepresst (1 L)",
+   "name": "Sonnenblumenöl nativ, kalt gepresst",
    "brand": "dennree",
    "basisUnit": "ml",
    "energyKcal": 828.0,
@@ -5322,7 +5368,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tuetensuppe/spargelcremesuppe.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tütensuppe. Packung 45 g. Bezeichnung: Würzmischung zur Zubereitung einer Spargelcremesuppe, vegetarisch. Bio. Allergene: Gluten (Getreide), Milch. Kann Spuren enthalten: Eiern, Soja, Senf und Sulfit. Zutaten: MAGERMILCHPULVER*, WEIZENMEHL*, Maisstärke*, Meersalz, Spargelpulver* (8%), Rohrzucker*, Hefeextrakt*, Petersilie*, Macis*, Kurkuma*.",
    "category": "Tütensuppe",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851605028"
+   ]
   },
   {
    "id": "019ad39d-73cf-7dad-8ddd-f7c9e8e707ec",
@@ -5417,7 +5466,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenmark-sugo/sugo-pronto.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 340 g. Bezeichnung: Tomatensauce mit Gemüse. Bio. Allergene: Sellerie. Zutaten: Tomaten* (75%), Tomatenmark* einfach konzentriert (14%), Gemüse* (9%) in veränderlichen Gewichtsanteilen (Karotten*, Zwiebeln*, SELLERIE*), Steinsalz, Basilikum* (0,5%), schwarzer Pfeffer*.",
    "category": "Tomatenprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851556665"
+   ]
   },
   {
    "id": "019a4f8a-704e-7a5b-8cfd-3eccb45abf7c",
@@ -5455,7 +5507,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/suesslupinen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 340 g. Bezeichnung: Süßlupinen. Bio. Allergene: Lupinen. Zutaten: SÜßLUPINENSAMEN*, Wasser, Meersalz.",
    "category": "Gemüsekonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851591338"
+   ]
   },
   {
    "id": "019aaacc-219a-7774-8778-bed5eecf6a5b",
@@ -5466,15 +5521,18 @@
    "proteinG": 3.0,
    "carbsG": 9.0,
    "fatG": 1.5,
-   "fiberG": null,
+   "fiberG": 2.4,
    "sugarG": 3.3,
    "saturatedFatG": 0.1,
    "saltG": 0.27,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/suessmais.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 330 g. Bezeichnung: Süßmais. Bio. Zutaten: Süßmaiskörner*, Wasser, Meersalz, Antioxidationsmittel: Ascorbinsäure.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/suessmais.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 330 g. Bezeichnung: Süßmais. Bio. Zutaten: Süßmaiskörner*, Wasser, Meersalz, Antioxidationsmittel: Ascorbinsäure. Ergänzt aus Open Food Facts (Code 4021851590331: Ballaststoffe 2,4 g).",
    "category": "Gemüsekonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851590331"
+   ]
   },
   {
    "id": "019a847e-600b-7e88-858f-4595e6f59536",
@@ -5485,15 +5543,18 @@
    "proteinG": 15.0,
    "carbsG": 1.9,
    "fatG": 8.5,
-   "fiberG": null,
+   "fiberG": 7.41,
    "sugarG": 0.5,
    "saturatedFatG": 1.3,
    "saltG": 0.9,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tofu/tofu-geraeuchert.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tofu und Soja. Packung 350 g. Bezeichnung: Tofu geräuchert, 2 x 175 g. Bio. Allergene: Soja. Zutaten: SOJABOHNEN* (57%), Trinkwasser, Speisesalz, Gerinnungsmittel: Calciumchlorid, Magnesiumchlorid; Buchenholzrauch.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tofu/tofu-geraeuchert.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tofu und Soja. Packung 350 g. Bezeichnung: Tofu geräuchert, 2 x 175 g. Bio. Allergene: Soja. Zutaten: SOJABOHNEN* (57%), Trinkwasser, Speisesalz, Gerinnungsmittel: Calciumchlorid, Magnesiumchlorid; Buchenholzrauch. Ergänzt aus Open Food Facts (Code 4021851183984: Ballaststoffe 7,41 g).",
    "category": "Tofu und Soja",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851183984"
+   ]
   },
   {
    "id": "019a3435-d0b8-7851-81fc-7784d0b21f0c",
@@ -5504,15 +5565,18 @@
    "proteinG": 15.0,
    "carbsG": 1.8,
    "fatG": 8.5,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.5,
    "saturatedFatG": 1.3,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tofu/tofu-natur.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tofu und Soja. Packung 400 g. Bezeichnung: Tofu Natur, 2 x 200 g. Bio. Allergene: Soja. Zutaten: SOJABOHNEN* (57%), Trinkwasser, Gerinnungsmittel: Calciumchlorid, Magnesiumchlorid.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tofu/tofu-natur.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tofu und Soja. Packung 400 g. Bezeichnung: Tofu Natur, 2 x 200 g. Bio. Allergene: Soja. Zutaten: SOJABOHNEN* (57%), Trinkwasser, Gerinnungsmittel: Calciumchlorid, Magnesiumchlorid. Ergänzt aus Open Food Facts (Code 4021851183960: Ballaststoffe 0 g).",
    "category": "Tofu und Soja",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851183960"
+   ]
   },
   {
    "id": "019ae418-4a58-775f-8157-49caeff8afe1",
@@ -5523,15 +5587,21 @@
    "proteinG": 1.0,
    "carbsG": 3.3,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.74,
    "sugarG": 2.3,
    "saturatedFatG": 0.3,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenmark-sugo/tomaten-fein-stueckig.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 400 g. Bezeichnung: Fein-stückige Tomaten. Bio. Zutaten: Tomaten* gewürfelt, Tomatensaft*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenmark-sugo/tomaten-fein-stueckig.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 400 g. Bezeichnung: Fein-stückige Tomaten. Bio. Zutaten: Tomaten* gewürfelt, Tomatensaft*. Ergänzt aus Open Food Facts (Code 4021851556375: Ballaststoffe 1,74 g, einfach ungesättigte Fettsäuren 0,05 g, mehrfach ungesättigte Fettsäuren 0,17 g, Stärke 0 g).",
    "category": "Tomatenprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851556375"
+   ],
+   "monoFatG": 0.05,
+   "polyFatG": 0.17,
+   "starchG": 0.0
   },
   {
    "id": "019abd91-2572-7d46-8bbf-35f32130f358",
@@ -5542,15 +5612,19 @@
    "proteinG": 1.0,
    "carbsG": 3.3,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.0,
    "sugarG": 2.3,
    "saturatedFatG": 0.3,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenmark-sugo/tomaten-fein-stueckig-mit-basilikum.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 400 g. Bezeichnung: Tomaten, fein-stückig, geschält, mit Tomatensaft und Basilikum. Bio. Zutaten: Tomaten* gewürfelt, Tomatensaft*, Basilikum* (0,4%).",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenmark-sugo/tomaten-fein-stueckig-mit-basilikum.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 400 g. Bezeichnung: Tomaten, fein-stückig, geschält, mit Tomatensaft und Basilikum. Bio. Zutaten: Tomaten* gewürfelt, Tomatensaft*, Basilikum* (0,4%). Ergänzt aus Open Food Facts (Code 4021851556542: Ballaststoffe 1 g).",
    "category": "Tomatenprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851556344",
+    "4021851556542"
+   ]
   },
   {
    "id": "019ab511-f785-7bd6-835e-bd7b2468d10e",
@@ -5599,15 +5673,19 @@
    "proteinG": 1.4,
    "carbsG": 4.5,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.2,
    "sugarG": 3.3,
    "saturatedFatG": 0.3,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenmark-sugo/tomaten-passata-classica.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 680 g. Bezeichnung: Tomaten, fein passiert. Bio. Zutaten: Tomaten*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenmark-sugo/tomaten-passata-classica.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 680 g. Bezeichnung: Tomaten, fein passiert. Bio. Zutaten: Tomaten*. Ergänzt aus Open Food Facts (Code 4021851556351: Ballaststoffe 1,2 g, Stärke 0 g).",
    "category": "Tomatenprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851556351"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019aeede-b176-741f-8b90-a0c4e1a17c35",
@@ -5618,15 +5696,21 @@
    "proteinG": 1.4,
    "carbsG": 4.5,
    "fatG": 0.5,
-   "fiberG": null,
+   "fiberG": 1.7,
    "sugarG": 3.3,
    "saturatedFatG": 0.3,
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenmark-sugo/tomaten-passata-rustica.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 680 g. Bezeichnung: Grob passierte Tomaten. Bio. Zutaten: Tomaten*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/tomatenmark-sugo/tomaten-passata-rustica.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tomatenprodukte. Packung 680 g. Bezeichnung: Grob passierte Tomaten. Bio. Zutaten: Tomaten*. Ergänzt aus Open Food Facts (Code 4021851556405: Ballaststoffe 1,7 g, einfach ungesättigte Fettsäuren 0,05 g, mehrfach ungesättigte Fettsäuren 0,17 g, Stärke 0 g).",
    "category": "Tomatenprodukte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851556405"
+   ],
+   "monoFatG": 0.05,
+   "polyFatG": 0.17,
+   "starchG": 0.0
   },
   {
    "id": "019a270c-4c4e-7e3e-8332-8c65a0fb1595",
@@ -5649,7 +5733,7 @@
   },
   {
    "id": "019a8ac6-d576-77f5-8819-f02fec6e4166",
-   "name": "Vegane Burger auf Seitanbasis (180 g)",
+   "name": "Vegane Burger auf Seitanbasis",
    "brand": "dennree",
    "basisUnit": "g",
    "energyKcal": 220.0,
@@ -5664,26 +5748,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht@tx_mmsproducts_productdetail[action]=detail&tx_mmsproducts_productdetail[controller]=Product&tx_mmsproducts_productdetail[product]=2798&cHash=0eff0e855f5740e5335f30b1ba8b4a37.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Produktneuheiten. Packung 180 g. Bezeichnung: Veganes Erzeugnis nach Art eines Burgers auf Basis von Seitan. Bio. Allergene: Gluten (Getreide), Soja. Kann Spuren enthalten: Sellerie und Senf. Zutaten: SEITAN* (48%) (Wasser, WEIZENEIWEIß), texturiertes WEIZENEIWEIß* (WEIZENEIWEIß*, WEIZENMEHL*), SOJASAUCE * (Wasser, SOJABOHNEN*, WEIZENMEHL*, Salz), Sonnenblumenöl *, WEIZENMEHL*, Zwiebeln*, Gewürze* (Knoblauch*, Pfeffer*, Muskat*, Koriander*, Paprika*, Cumin*), Reismehl*, Kartoffelfaser*, Steinsalz, Verdickungsmittel: Guarkernmehl*; Flohsamenpulver*.",
    "category": "Produktneuheiten",
-   "archived": false
-  },
-  {
-   "id": "019a7e84-c43a-7d38-8fa5-9ed24327f0a6",
-   "name": "Vegane Burger auf Seitanbasis (180 g) (2)",
-   "brand": "dennree",
-   "basisUnit": "g",
-   "energyKcal": 220.0,
-   "proteinG": 19.0,
-   "carbsG": 14.0,
-   "fatG": 9.4,
-   "fiberG": null,
-   "sugarG": 1.4,
-   "saturatedFatG": 0.9,
-   "saltG": 1.6,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/veg-bratlinge--pfannengerichte/vegane-burger-auf-seitanbasis.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Veg. Bratlinge/Pfannengerichte. Packung 180 g. Bezeichnung: Veganes Erzeugnis nach Art eines Burgers auf Basis von Seitan. Bio. Allergene: Gluten (Getreide), Soja. Kann Spuren enthalten: Sellerie und Senf. Zutaten: SEITAN* (48%) (Wasser, WEIZENEIWEIß), texturiertes WEIZENEIWEIß* (WEIZENEIWEIß*, WEIZENMEHL*), SOJASAUCE * (Wasser, SOJABOHNEN*, WEIZENMEHL*, Salz), Sonnenblumenöl *, WEIZENMEHL*, Zwiebeln*, Gewürze* (Knoblauch*, Pfeffer*, Muskat*, Koriander*, Paprika*, Cumin*), Reismehl*, Kartoffelfaser*, Steinsalz, Verdickungsmittel: Guarkernmehl*; Flohsamenpulver*.",
-   "category": "Veg. Bratlinge/Pfannengerichte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "14665691"
+   ]
   },
   {
    "id": "019a7345-2479-7e21-8dd6-12fb570a0f8d",
@@ -5770,15 +5838,18 @@
    "proteinG": 25.0,
    "carbsG": 2.9,
    "fatG": 11.0,
-   "fiberG": null,
+   "fiberG": 5.31,
    "sugarG": 1.5,
    "saturatedFatG": 1.4,
    "saltG": 1.4,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/soja-und-seitan/vegane-wuerstchen-auf-seitanbasis-puszta-art.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tofu und Soja. Packung 200 g. Bezeichnung: Bio-Seitanwürstchen, vegan. Bio. Allergene: Gluten (Getreide), Soja. Kann Spuren enthalten: Sellerie und Senf. Zutaten: SEITAN* (74%) (Wasser, WEIZENEIWEIß*), Paprika* (8,4%), Sonnenblumenöl*, SOJASAUCE* (Wasser, SOJABOHNEN*, WEIZENMEHL*, Meersalz), Kartoffelfaser*, Gewürze* (Koriander*, Ingwer*, Pfeffer*, Knoblauch*, Muskatnuss*, Piment*, Wacholder*, Cumin*, Chili*), Kräuter* (Petersilie*, Rosmarin*), Zwiebeln*, Steinsalz, Agavenpulver*, WEIZENSTÄRKE*, Verdickungsmittel: Guarkernmehl*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/soja-und-seitan/vegane-wuerstchen-auf-seitanbasis-puszta-art.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Tofu und Soja. Packung 200 g. Bezeichnung: Bio-Seitanwürstchen, vegan. Bio. Allergene: Gluten (Getreide), Soja. Kann Spuren enthalten: Sellerie und Senf. Zutaten: SEITAN* (74%) (Wasser, WEIZENEIWEIß*), Paprika* (8,4%), Sonnenblumenöl*, SOJASAUCE* (Wasser, SOJABOHNEN*, WEIZENMEHL*, Meersalz), Kartoffelfaser*, Gewürze* (Koriander*, Ingwer*, Pfeffer*, Knoblauch*, Muskatnuss*, Piment*, Wacholder*, Cumin*, Chili*), Kräuter* (Petersilie*, Rosmarin*), Zwiebeln*, Steinsalz, Agavenpulver*, WEIZENSTÄRKE*, Verdickungsmittel: Guarkernmehl*. Ergänzt aus Open Food Facts (Code 4021851180846: Ballaststoffe 5,31 g).",
    "category": "Tofu und Soja",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851180846"
+   ]
   },
   {
    "id": "019a2479-33da-7afc-8306-f8b1767842ad",
@@ -5979,15 +6050,19 @@
    "proteinG": 4.8,
    "carbsG": 12.0,
    "fatG": 14.0,
-   "fiberG": null,
+   "fiberG": 0.48,
    "sugarG": 0.6,
    "saturatedFatG": 1.0,
    "saltG": 1.9,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/vegetarische-wurstwaren/vegetarischer-aufschnitt-auf-weizenbasis-paprika-lyoner-art.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Vegetarische Wurstwaren. Packung 80 g. Bezeichnung: Vegetarischer Aufschnitt nach Lyoner Art mit Paprika auf Basis von Weizenstärke mit Hühnerei-Eiweiß. Bio. Allergene: Gluten (Getreide), Ei. Kann Spuren enthalten: Schalenfrüchten, Sellerie und Senf. Zutaten: Wasser, Rapsöl* (16%), rote Paprika* (11%), WEIZENSTÄRKE* (11%), HÜHNEREI-EIWEISSPULVER* (5%), grüne Paprika* (2,2%), Gewürze* (weißer Pfeffer*, Koriander*, Ingwer*, Knoblauch*, Paprikapulver*, Chili*, Muskatnuss*, Macis*, Kardamom*, Zwiebelpulver*, Lauchpulver*, Kurkuma*), Meersalz, Rohrzucker*, Branntweinessig*, Maltodextrin*, Sonnenblumenöl*, färbendes Lebensmittel: Tomatensaftkonzentrat*; Stabilisator: Guarkernmehl*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/vegetarische-wurstwaren/vegetarischer-aufschnitt-auf-weizenbasis-paprika-lyoner-art.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Vegetarische Wurstwaren. Packung 80 g. Bezeichnung: Vegetarischer Aufschnitt nach Lyoner Art mit Paprika auf Basis von Weizenstärke mit Hühnerei-Eiweiß. Bio. Allergene: Gluten (Getreide), Ei. Kann Spuren enthalten: Schalenfrüchten, Sellerie und Senf. Zutaten: Wasser, Rapsöl* (16%), rote Paprika* (11%), WEIZENSTÄRKE* (11%), HÜHNEREI-EIWEISSPULVER* (5%), grüne Paprika* (2,2%), Gewürze* (weißer Pfeffer*, Koriander*, Ingwer*, Knoblauch*, Paprikapulver*, Chili*, Muskatnuss*, Macis*, Kardamom*, Zwiebelpulver*, Lauchpulver*, Kurkuma*), Meersalz, Rohrzucker*, Branntweinessig*, Maltodextrin*, Sonnenblumenöl*, färbendes Lebensmittel: Tomatensaftkonzentrat*; Stabilisator: Guarkernmehl*. Ergänzt aus Open Food Facts (Code 4021851828786: Ballaststoffe 0,48 g, Stärke 9,6 g).",
    "category": "Vegetarische Wurstwaren",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851828786"
+   ],
+   "starchG": 9.6
   },
   {
    "id": "019a2aac-bac5-766a-84ee-0dde4225d3de",
@@ -6017,15 +6092,19 @@
    "proteinG": 11.0,
    "carbsG": 60.0,
    "fatG": 1.8,
-   "fiberG": null,
+   "fiberG": 6.8,
    "sugarG": 0.7,
    "saturatedFatG": 0.3,
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/getreide/weizen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 1 kg. Bezeichnung: Weizen. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Soja, Schalenfrüchten und Sesam. Zutaten: WEIZEN*.",
+   "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/getreide/weizen.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Getreide und Ölsaaten. Packung 1 kg. Bezeichnung: Weizen. Bio. Allergene: Gluten (Getreide). Kann Spuren enthalten: Soja, Schalenfrüchten und Sesam. Zutaten: WEIZEN*. Ergänzt aus Open Food Facts (Code 4021851501023: Ballaststoffe 6,8 g, Stärke 59,3 g).",
    "category": "Getreide und Ölsaaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851501023"
+   ],
+   "starchG": 59.3
   },
   {
    "id": "019ae9e6-6d7c-7744-8dea-3bc5b5cd1afd",
@@ -6044,7 +6123,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://dennree.de/dennree-produkte/uebersicht/gemuesekonserven/weisse-bohnen-in-tomatensauce.html (Stand 19.12.2026); Werte je 100 g laut Hersteller. Rubrik Gemüsekonserven. Packung 350 g. Bezeichnung: Weiße Bohnen in Tomatensauce. Bio. Zutaten: Weiße Bohnen* (61%), Wasser, Tomatenmark* zweifach konzentriert (7%), Rohrzucker*, Maisstärke*, Meersalz, Branntweinessig*.",
    "category": "Gemüsekonserven",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4021851559048"
+   ]
   },
   {
    "id": "019a239f-9634-742c-859e-9dae9266b771",
@@ -6066,5 +6148,102 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019aa295-d6fb-7ee6-8284-4d7b457e22c5",
+   "into": "019a9791-e8da-7f26-856d-4f1a9622ab9e"
+  },
+  {
+   "kind": "food",
+   "from": "019a04a1-71cc-7831-8225-e9a624a650a1",
+   "into": "019a3f44-ab75-7ec9-84d1-ddb19c0e4b38"
+  },
+  {
+   "kind": "food",
+   "from": "019adaf3-71e1-70ea-8eda-c227d73e5517",
+   "into": "019afcdd-2419-79d5-834d-968d05cebf6b"
+  },
+  {
+   "kind": "food",
+   "from": "019a6538-bd6b-7f6c-8829-2e43907defbe",
+   "into": "019aa4b3-f97d-75b7-84c1-16af37c090f3"
+  },
+  {
+   "kind": "food",
+   "from": "019a7f1f-d3ea-7616-8ce2-8625dbc10441",
+   "into": "019aa0f4-2162-7a72-804f-5a3aa0e32759"
+  },
+  {
+   "kind": "food",
+   "from": "019a0d0f-45fb-7d5b-8e07-929f7a193ca3",
+   "into": "019af072-9c67-79a6-86ea-de44ff11cfaf"
+  },
+  {
+   "kind": "food",
+   "from": "019a07a1-cbcf-76e5-8a77-4d31be8523cd",
+   "into": "019afd9a-b2a7-76bd-8a79-eda058dfc023"
+  },
+  {
+   "kind": "food",
+   "from": "019afc6b-4fd5-76c5-8749-96a1a630a32f",
+   "into": "019afd9a-b2a7-76bd-8a79-eda058dfc023"
+  },
+  {
+   "kind": "food",
+   "from": "019a5f47-c235-7bb0-85c9-b09f89e94615",
+   "into": "019a948c-5519-7611-8620-d19280ab407f"
+  },
+  {
+   "kind": "food",
+   "from": "019a0628-7fc8-731e-81d8-1f04e504d5fb",
+   "into": "019a16b9-ac61-7975-84b2-6d138f98350d"
+  },
+  {
+   "kind": "food",
+   "from": "019a80bb-8da4-7ad6-88b7-3a9da69fe7e0",
+   "into": "019a19c1-a867-7ece-8bfb-55fe16569552"
+  },
+  {
+   "kind": "food",
+   "from": "019a1e8b-5c7c-7f99-8eec-caf7d80707a9",
+   "into": "019a52e8-02c6-72e8-88c4-9857b773f302"
+  },
+  {
+   "kind": "food",
+   "from": "019a59ec-a659-7153-8b89-bd1dd9463434",
+   "into": "019a52e8-02c6-72e8-88c4-9857b773f302"
+  },
+  {
+   "kind": "food",
+   "from": "019aec1d-644e-7008-848e-ea492232f347",
+   "into": "019ab141-016d-71c9-81e8-bca880d5318f"
+  },
+  {
+   "kind": "food",
+   "from": "019a72ba-b585-7eb8-8ca3-f4ceea48d3e6",
+   "into": "019a7bd8-f9f6-7829-8d47-88b13de4f3b3"
+  },
+  {
+   "kind": "food",
+   "from": "019ad812-edc6-7859-8e7d-808d1d020cc7",
+   "into": "019ab59b-606d-7bcf-815e-26d4d78cb83d"
+  },
+  {
+   "kind": "food",
+   "from": "019ad9ba-ada7-78b9-8e46-9fd931047ac1",
+   "into": "019a9330-af18-7729-8f80-6ef998d2a21d"
+  },
+  {
+   "kind": "food",
+   "from": "019a9d58-00c2-75c8-8eee-d22aa89fb88c",
+   "into": "019a3091-4dc0-7cf1-8496-5c657df2df88"
+  },
+  {
+   "kind": "food",
+   "from": "019a7e84-c43a-7d38-8fa5-9ed24327f0a6",
+   "into": "019a8ac6-d576-77f5-8819-f02fec6e4166"
+  }
+ ]
 }

@@ -27,6 +27,43 @@ export function kindFrom(art, category, machineType) {
   return t.includes("functional") ? "functional" : "strength";
 }
 
+/**
+ * Doppelte Maschinen (1.402.0): frühere ID → bleibende ID (DHZ FUSION PRO = PRESTIGE PRO, Teca EasyTone = Legs & Glutes).
+ * Gleiche Liste wie am PC (`src-tauri/core/data/maschinen-vereint.json`, geprüft in machinesync.test.mjs).
+ */
+export const MERGED_MACHINES = {
+  "dhz-e7036-prestige": "dhz-e7036-fusion",
+  "dhz-e7037-prestige": "dhz-e7037-fusion",
+  "dhz-e7038-prestige": "dhz-e7038-fusion",
+  "dhz-e7039-prestige": "dhz-e7039-fusion",
+  "dhz-e7041-prestige": "dhz-e7041-fusion",
+  "dhz-e7042-prestige": "dhz-e7042-fusion",
+  "dhz-e7043-prestige": "dhz-e7043-fusion",
+  "dhz-e7044-prestige": "dhz-e7044-fusion",
+  "dhz-e7045-prestige": "dhz-e7045-fusion",
+  "dhz-e7047-prestige": "dhz-e7047-fusion",
+  "dhz-e7050-prestige": "dhz-e7050-fusion",
+  "dhz-e7051-prestige": "dhz-e7051-fusion",
+  "dhz-e7054-prestige": "dhz-e7054-fusion",
+  "dhz-e7055-prestige": "dhz-e7055-fusion",
+  "dhz-e7056-prestige": "dhz-e7056-fusion",
+  "dhz-e7057-prestige": "dhz-e7057-fusion",
+  "dhz-e7061-prestige": "dhz-e7061-fusion",
+  "dhz-e7062-prestige": "dhz-e7062-fusion",
+  "dhz-e7063-prestige": "dhz-e7063-fusion",
+  "dhz-e7065-prestige": "dhz-e7065-fusion",
+  "dhz-e7067-prestige": "dhz-e7067-fusion",
+  "dhz-e7077-prestige": "dhz-e7077-fusion",
+  "dhz-e7077s-prestige": "dhz-e7077s-fusion",
+  "teca-ete160-lg": "teca-ete160",
+  "teca-ete170-lg": "teca-ete170",
+  "teca-ete180-lg": "teca-ete180",
+  "teca-ete230-lg": "teca-ete230",
+  "teca-ete300-lg": "teca-ete300",
+  "teca-ete310-lg": "teca-ete310",
+  "teca-ete320-lg": "teca-ete320",
+};
+
 const blank = (v) => v === null || v === undefined || String(v).trim() === "" || v === "[]";
 
 /**
@@ -38,11 +75,14 @@ export function mergeMachines(current, incoming, { archiveMissing = false, now =
   const byId = new Map(current.map((m) => [m.id, m]));
   const seen = new Set();
   const out = [];
+  // Steht die bleibende Maschine in der Quelle, zählt die frühere nicht mehr (auch nicht aus einer älteren Liste)
+  const ids = new Set(incoming.map((m) => m?.id));
+  const isDouble = (id) => ids.has(MERGED_MACHINES[id]);
   let added = 0;
   let updated = 0;
   let unchanged = 0;
   for (const m of incoming) {
-    if (!m?.id || seen.has(m.id)) continue;
+    if (!m?.id || seen.has(m.id) || isDouble(m.id)) continue;
     seen.add(m.id);
     const old = byId.get(m.id);
     if (!old) {
@@ -67,7 +107,7 @@ export function mergeMachines(current, incoming, { archiveMissing = false, now =
   for (const old of current) {
     if (seen.has(old.id)) continue;
     // eigene (am Handy bzw. in der App angelegte) Maschinen bleiben immer
-    if (archiveMissing && old.origin !== "app" && !old.archived) {
+    if ((archiveMissing || isDouble(old.id)) && old.origin !== "app" && !old.archived) {
       out.push({ ...old, archived: 1, updated_at: iso });
       archived += 1;
     } else out.push(old);

@@ -5,7 +5,7 @@
   "key": "weihenstephan",
   "manufacturer": "Weihenstephan",
   "title": "Weihenstephan – Milch, Joghurt, Skyr, Butter, Sahne",
-  "version": "2026.12.21",
+  "version": "2026.12.31.5",
   "source": "https://www.molkerei-weihenstephan.de/produkte",
   "description": "Produkte von molkerei-weihenstephan.de (Stand 21.12.2026) mit Nährwerten je 100 g/ml → Lebensmitteldatenbank. Die Seite nennt keine Zutatenlisten."
  },
@@ -88,27 +88,8 @@
    "archived": false
   },
   {
-   "id": "019aa52d-f633-7a3b-8018-26fef40175b7",
-   "name": "Weihenstephan Cremig & Quarkig Bourbon-Vanille (150 g)",
-   "brand": "Weihenstephan",
-   "basisUnit": "g",
-   "energyKcal": 129.0,
-   "proteinG": 5.5,
-   "carbsG": 13.8,
-   "fatG": 5.4,
-   "fiberG": null,
-   "sugarG": 13.2,
-   "saturatedFatG": 3.6,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.molkerei-weihenstephan.de/produkte/cremig-und-quarkig/unser-cremig-und-quarkig/cremig-quarkig-bourbon-vanille-150g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Cremig Und Quarkig. Zutaten nennt die Seite nicht.",
-   "category": "Cremig Und Quarkig",
-   "archived": false
-  },
-  {
    "id": "019ac797-187c-7cbc-8dd7-e6b53f50cb8a",
-   "name": "Weihenstephan Cremig & Quarkig Bourbon-Vanille (500 g)",
+   "name": "Weihenstephan Cremig & Quarkig Bourbon-Vanille",
    "brand": "Weihenstephan",
    "basisUnit": "g",
    "energyKcal": 129.0,
@@ -203,7 +184,7 @@
   },
   {
    "id": "019ae62e-d5d2-7d96-88ff-e7060c3ffcc3",
-   "name": "Weihenstephan Cremig & Quarkig Himbeere (150 g)",
+   "name": "Weihenstephan Cremig & Quarkig Himbeere",
    "brand": "Weihenstephan",
    "basisUnit": "g",
    "energyKcal": 129.0,
@@ -217,25 +198,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.molkerei-weihenstephan.de/produkte/cremig-und-quarkig/unser-cremig-und-quarkig/cremig-quarkig-himbeere-150g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Cremig Und Quarkig. Zutaten nennt die Seite nicht.",
-   "category": "Cremig Und Quarkig",
-   "archived": false
-  },
-  {
-   "id": "019a1c2b-77ba-7bd1-89c9-5e97a6c884ed",
-   "name": "Weihenstephan Cremig & Quarkig Himbeere (500 g)",
-   "brand": "Weihenstephan",
-   "basisUnit": "g",
-   "energyKcal": 129.0,
-   "proteinG": 5.6,
-   "carbsG": 13.6,
-   "fatG": 5.4,
-   "fiberG": null,
-   "sugarG": 13.0,
-   "saturatedFatG": 3.6,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.molkerei-weihenstephan.de/produkte/cremig-und-quarkig/unser-cremig-und-quarkig/cremig-quarkig-himbeere-500g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Cremig Und Quarkig. Zutaten nennt die Seite nicht.",
    "category": "Cremig Und Quarkig",
    "archived": false
   },
@@ -278,27 +240,8 @@
    "archived": false
   },
   {
-   "id": "019a623c-d3b5-7bf6-83d1-942f611a4a8b",
-   "name": "Weihenstephan Cremig & Quarkig Pfirsich-Maracuja (150 g)",
-   "brand": "Weihenstephan",
-   "basisUnit": "g",
-   "energyKcal": 129.0,
-   "proteinG": 5.6,
-   "carbsG": 13.7,
-   "fatG": 5.4,
-   "fiberG": null,
-   "sugarG": 13.1,
-   "saturatedFatG": 3.6,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.molkerei-weihenstephan.de/produkte/cremig-und-quarkig/unser-cremig-und-quarkig/cremig-quarkig-pfirsich-maracuja-150g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Cremig Und Quarkig. Zutaten nennt die Seite nicht.",
-   "category": "Cremig Und Quarkig",
-   "archived": false
-  },
-  {
    "id": "019ab411-c814-7a45-8cff-cba1ff9a1206",
-   "name": "Weihenstephan Cremig & Quarkig Pfirsich-Maracuja (500 g)",
+   "name": "Weihenstephan Cremig & Quarkig Pfirsich-Maracuja",
    "brand": "Weihenstephan",
    "basisUnit": "g",
    "energyKcal": 129.0,
@@ -616,25 +559,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.molkerei-weihenstephan.de/produkte/milch/h-milch/haltbare-milch-35-fett (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Milch. Zutaten nennt die Seite nicht.",
-   "category": "Milch",
-   "archived": false
-  },
-  {
-   "id": "019ab649-fd9b-78fb-841d-4931e527014f",
-   "name": "Weihenstephan Haltbare Milch 0,5 Liter",
-   "brand": "Weihenstephan",
-   "basisUnit": "g",
-   "energyKcal": 64.0,
-   "proteinG": 3.5,
-   "carbsG": 4.7,
-   "fatG": 3.5,
-   "fiberG": null,
-   "sugarG": 4.7,
-   "saturatedFatG": 2.3,
-   "saltG": 0.13,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.molkerei-weihenstephan.de/produkte/milch/h-milch/haltbare-milch-35-fett-klein (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Milch. Zutaten nennt die Seite nicht.",
    "category": "Milch",
    "archived": false
   },
@@ -1380,5 +1304,27 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019aa52d-f633-7a3b-8018-26fef40175b7",
+   "into": "019ac797-187c-7cbc-8dd7-e6b53f50cb8a"
+  },
+  {
+   "kind": "food",
+   "from": "019a1c2b-77ba-7bd1-89c9-5e97a6c884ed",
+   "into": "019ae62e-d5d2-7d96-88ff-e7060c3ffcc3"
+  },
+  {
+   "kind": "food",
+   "from": "019a623c-d3b5-7bf6-83d1-942f611a4a8b",
+   "into": "019ab411-c814-7a45-8cff-cba1ff9a1206"
+  },
+  {
+   "kind": "food",
+   "from": "019ab649-fd9b-78fb-841d-4931e527014f",
+   "into": "019a9357-1e5b-7926-82ca-1887bad3fa87"
+  }
+ ]
 }

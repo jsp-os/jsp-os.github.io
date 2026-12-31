@@ -3,6 +3,7 @@ import * as ND from "./nutridraft.js";
 import * as C from "./core.js";
 import * as PR from "./paritydata.js";
 import * as store from "./store.js";
+import * as IM from "./itemmerge.js";
 import * as PF from "./pcfile.js";
 import * as N from "./nutrition.js";
 import * as BD from "./bodydata.js";
@@ -66,6 +67,9 @@ export async function applyCatalog(catalog) {
     S.gyms = GD.pruneGyms(catalog, S.gyms);
     await store.set("gyms", S.gyms);
     refreshCatalog();
+    // Am PC zusammengeführte Lebensmittel und Supplements (1.402.0): Verweise am Handy umstellen
+    S.supp = SP.normSupp(S.supp);
+    IM.remapLocal(S.food.local, S.supp, IM.mergesFromPc(catalog.pc));
     N.pruneLocal(catalog, S.food.local);
     await store.setDirect("nutrition", S.food.local);
     BD.pruneBody(catalog, S.body.local);

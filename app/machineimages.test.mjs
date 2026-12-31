@@ -77,3 +77,11 @@ test("ohne Bilder kein Platzhalter", () => {
   assert.equal(MI.thumbButton("gym80-3001", "Beinpresse"), "");
   assert.equal(MI.thumbButton("gym80-3001", "Beinpresse", { inner: true }), "");
 });
+
+test("Maschinenbild (1.403.0): nach rechts wischen = nächste, nach links = vorige, senkrecht und kurz = nichts", async () => {
+  const { swipeStep } = await import("./machineimages.js");
+  assert.deepEqual(
+    [swipeStep(90, 10), swipeStep(-90, -10), swipeStep(30, 0), swipeStep(60, 80)],
+    [1, -1, 0, 0],
+  );
+});

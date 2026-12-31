@@ -437,6 +437,163 @@ export function openGallery(srcs, caption, start = 0) {
   box.querySelector(".lightbox__close").focus();
 }
 
+/**
+ * Richtung einer Wischbewegung im Maschinenbild (Wunsch des Nutzers 31.12.2026 21:33): nach rechts = nächste Maschine (1),
+ * nach links = vorige (−1); zu kurz oder eher senkrecht = 0.
+ */
+export function swipeStep(dx, dy) {
+  if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return 0;
+  return dx > 0 ? 1 : -1;
+}
+
+/** Liste der Maschinendatenbank nach Suche, Filter und Sortierung: () → [{ id, caption }] (setzt trainingdb.js) */
+let catalogList = () => [];
+export function setCatalogList(fn) {
+  catalogList = fn;
+}
+
+/** Maschinen mit Bild, durch die man vom angetippten Bild aus blättert; sonst nur die eine. */
+function browseList(el) {
+  const id = el.dataset.arg;
+  let list = [];
+  if (el.closest("[data-machine-row]")) list = catalogList();
+  else {
+    // Maschinen eines Gyms bzw. Treffer beim Hinzufügen: so, wie sie auf der Seite stehen
+    const box = el.closest(".gym-mtile, .gym-pick__row")?.parentElement;
+    if (box)
+      list = [...box.querySelectorAll("[data-act=mimg-show]")].map((b) => ({
+        id: b.dataset.arg,
+        caption: b.dataset.caption ?? "",
+      }));
+  }
+  const seen = new Set();
+  list = list.filter((m) => has(m.id) && !seen.has(m.id) && seen.add(m.id));
+  return list.some((m) => m.id === id) ? list : [{ id, caption: el.dataset.caption ?? "" }];
+}
+
+/**
+ * Maschinenbilder durchblättern (1.403.0): Wischen oder ‹ › wechselt die Maschine der Liste, Antippen zeigt das nächste Bild
+ * derselben Maschine. ✕ oder Antippen daneben schließt; die Liste steht danach bei der zuletzt gezeigten Maschine.
+ */
+export async function openMachines(list, startId) {
+  let at = Math.max(
+    0,
+    list.findIndex((m) => m.id === startId),
+  );
+  let pic = 0;
+  let srcs = await machineUrls(list[at].id).catch(() => []);
+  if (!srcs.length) return;
+  const box = document.createElement("div");
+  box.className = "lightbox lightbox--gallery lightbox--machines";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.innerHTML = `<button class="lightbox__close" aria-label="Bild schließen">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" aria-label="Vorige Maschine">‹</button>
+    <figure class="lightbox__figure"><img class="lightbox__img" alt=""><figcaption class="lightbox__caption" aria-live="polite"></figcaption></figure>
+    <button class="lightbox__nav lightbox__nav--next" aria-label="Nächste Maschine">›</button>`;
+  addZoom(box);
+  const img = box.querySelector("img");
+  const caption = box.querySelector("figcaption");
+  const nr = (v) => v.toLocaleString("de-DE");
+  const show = () => {
+    const m = list[at];
+    img.src = srcs[pic];
+    img.alt = m.caption;
+    box.setAttribute("aria-label", m.caption || "Bild");
+    caption.innerHTML = `${escAttr(m.caption)}<br><span class="lightbox__counter">${nr(at + 1)} von ${nr(list.length)}</span>${srcs.length > 1 ? ` · Bild ${pic + 1} von ${srcs.length}, antippen für das nächste` : ""}`;
+    box.querySelector(".lightbox__nav--prev").disabled = at === 0;
+    box.querySelector(".lightbox__nav--next").disabled = at === list.length - 1;
+    // Nachbarn vorladen, damit das Blättern nicht wartet
+    for (const d of [1, -1]) if (list[at + d]) void imageUrl(list[at + d].id);
+  };
+  const move = (px, ms = 0) => {
+    img.style.transition = ms ? `transform ${ms}ms ease-out` : "none";
+    img.style.transform = px ? `translateX(${px}px)` : "";
+  };
+  let busy = false;
+  const step = async (d) => {
+    const next = list[at + d];
+    if (!next || busy) return move(0, 150);
+    busy = true;
+    const got = await machineUrls(next.id).catch(() => []);
+    busy = false;
+    if (!got.length || !box.isConnected) return move(0, 150);
+    box.classList.contains("is-full") && box.querySelector(".lightbox__zoom").click();
+    [at, pic, srcs] = [at + d, 0, got];
+    show();
+    // Das neue Bild kommt aus der Gegenrichtung nach
+    move(-d * 60);
+    requestAnimationFrame(() => requestAnimationFrame(() => move(0, 160)));
+  };
+  const close = () => {
+    box.remove();
+    document.removeEventListener("keydown", onKey);
+    if (list[at].id !== startId)
+      document
+        .querySelector(`[data-act=mimg-show][data-arg="${CSS.escape(list[at].id)}"]`)
+        ?.scrollIntoView({ block: "center" });
+  };
+  const onKey = (e) => {
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") void step(-1);
+    else if (e.key === "ArrowRight") void step(1);
+  };
+  box
+    .querySelector(".lightbox__nav--prev")
+    .addEventListener("click", (e) => (e.stopPropagation(), void step(-1)));
+  box
+    .querySelector(".lightbox__nav--next")
+    .addEventListener("click", (e) => (e.stopPropagation(), void step(1)));
+  let from = null;
+  let swipedAt = -1000; // der Klick, der nach dem Wischen noch kommt, zählt nicht
+  box.addEventListener(
+    "touchstart",
+    (e) => {
+      // Vergrößert verschiebt der Finger das Bild; zwei Finger zoomen
+      from =
+        e.touches.length === 1 && !box.classList.contains("is-full")
+          ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+          : null;
+    },
+    { passive: true },
+  );
+  box.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!from) return;
+      if (e.touches.length !== 1) return void ((from = null), move(0, 150));
+      const dx = e.touches[0].clientX - from.x;
+      if (Math.abs(dx) > Math.abs(e.touches[0].clientY - from.y))
+        move(list[at + Math.sign(dx)] ? dx : dx / 4);
+    },
+    { passive: true },
+  );
+  box.addEventListener("touchend", (e) => {
+    if (!from) return;
+    const t = e.changedTouches[0];
+    const d = swipeStep(t.clientX - from.x, t.clientY - from.y);
+    if (Math.abs(t.clientX - from.x) > 10) swipedAt = e.timeStamp;
+    from = null;
+    if (d) void step(d);
+    else move(0, 150);
+  });
+  box.addEventListener("touchcancel", () => ((from = null), move(0, 150)));
+  box.addEventListener("click", (e) => {
+    if (e.timeStamp - swipedAt < 350) return;
+    if (e.target.closest(".lightbox__close")) return close();
+    if (box.classList.contains("is-full")) return;
+    if (e.target === img && srcs.length > 1) {
+      pic = (pic + 1) % srcs.length;
+      return show();
+    }
+    close();
+  });
+  document.addEventListener("keydown", onKey);
+  document.body.appendChild(box);
+  show();
+  box.querySelector(".lightbox__close").focus();
+}
+
 /** Großansicht aller Bilder einer Maschine. */
 export async function showMachine(id, caption) {
   const srcs = await machineUrls(id).catch(() => []);
@@ -590,7 +747,12 @@ export const machineImageActions = {
     X.rerender();
   },
   /** Großansicht: data-arg = Maschinen-ID, data-caption = Beschriftung */
-  "mimg-show": (el) => showMachine(el.dataset.arg, el.dataset.caption ?? ""),
+  "mimg-show": (el) => {
+    const list = browseList(el);
+    return list.length > 1
+      ? openMachines(list, el.dataset.arg)
+      : showMachine(el.dataset.arg, el.dataset.caption ?? "");
+  },
 };
 
 /** Dateiauswahl; true = behandelt. */

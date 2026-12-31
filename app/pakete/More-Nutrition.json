@@ -5,7 +5,7 @@
   "key": "more-nutrition",
   "manufacturer": "More Nutrition",
   "title": "More Nutrition – Lebensmittel und Supplements",
-  "version": "2026.12.14.2",
+  "version": "2026.12.31.5",
   "source": "https://www.morenutrition.de",
   "description": "Produkte von More Nutrition laut morenutrition.de. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -1335,7 +1335,7 @@
    ]
   },
   {
-   "id": "9567a5c3-0d4d-5b8e-9164-6e70b5f2b2c0",
+   "id": "019a34a3-e6a7-7688-8d4b-5c07e967d939",
    "name": "Chunky Flavour – Vanilla Perfection",
    "brand": "More Nutrition",
    "basisUnit": "g",
@@ -1353,8 +1353,10 @@
    "archived": false,
    "barcodes": [
     "4260644046482",
-    "4260644046499"
-   ]
+    "4260644046499",
+    "4260644048165"
+   ],
+   "category": "Backzutaten"
   },
   {
    "id": "4fd68260-6778-5a08-9c9b-5f288c408fc1",
@@ -2598,7 +2600,7 @@
    "archived": false
   },
   {
-   "id": "1ea95b35-48b8-5ccd-ab4f-7e3734882516",
+   "id": "019a4a46-71fe-7f01-8266-d4e6472fd8e2",
    "name": "More FIZI – Lemon Lime",
    "brand": "More Nutrition",
    "basisUnit": "ml",
@@ -2613,7 +2615,8 @@
    "portionName": "Dose",
    "portionAmount": 330.0,
    "notes": "Nährwerte je 100 ml laut More Nutrition. Verzehrempfehlung Wir empfehlen dir 1 bis 2 Dosen pro Tag. Quelle: https://morenutrition.de/products/fizi (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "category": "Limonaden"
   },
   {
    "id": "4f28cd18-015b-5b73-b5d8-bafc05315816",
@@ -2706,7 +2709,7 @@
    "archived": false
   },
   {
-   "id": "8d4ccf57-d931-5201-8c2e-c841736e7406",
+   "id": "019ae27f-15fd-7ef7-828b-f97ee11d9550",
    "name": "More FIZI – White Peach",
    "brand": "More Nutrition",
    "basisUnit": "ml",
@@ -2721,7 +2724,8 @@
    "portionName": "Dose",
    "portionAmount": 330.0,
    "notes": "Nährwerte je 100 ml laut More Nutrition. Verzehrempfehlung Wir empfehlen dir 1 bis 2 Dosen pro Tag. Quelle: https://morenutrition.de/products/fizi (Stand 02.11.2026).",
-   "archived": false
+   "archived": false,
+   "category": "Limonaden"
   },
   {
    "id": "95e4352f-77ff-55b3-b17f-1221d1cf042d",
@@ -2856,7 +2860,7 @@
    ]
   },
   {
-   "id": "15606f30-a25d-5ec5-a07b-1c0406775e2d",
+   "id": "019a0a6c-3baa-73e6-810e-500988e7b068",
    "name": "More Protein Bar – Peanut Caramel",
    "brand": "More Nutrition",
    "basisUnit": "g",
@@ -2870,8 +2874,12 @@
    "saltG": 1.1,
    "portionName": "Riegel",
    "portionAmount": 50.0,
-   "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Je nach Bedarf. Weitere Angaben je 100 g: davon mehrwertige Alkohole 23 g. Kann Spuren von glutenhaltigem Getreide, Schalenfrüchten und Sesam enthalten. Quelle: https://morenutrition.de/products/more-protein-bar (Stand 02.11.2026).",
-   "archived": false
+   "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Je nach Bedarf. Weitere Angaben je 100 g: davon mehrwertige Alkohole 23 g. Kann Spuren von glutenhaltigem Getreide, Schalenfrüchten und Sesam enthalten. Quelle: https://morenutrition.de/products/more-protein-bar (Stand 02.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch, Ei, Soja, Erdnüsse, Sulfite.",
+   "archived": false,
+   "category": "Riegel",
+   "barcodes": [
+    "4260644048806"
+   ]
   },
   {
    "id": "c5c4ade7-449b-5820-a7f5-2aef1923033b",
@@ -3550,7 +3558,7 @@
    "archived": false
   },
   {
-   "id": "f1fdb5e0-734e-5366-80ec-4de1c30fe69b",
+   "id": "019af829-ac5f-7d52-8515-0a090db91327",
    "name": "More Protein Satisbites – Milk Chocolate Pistachio",
    "brand": "More Nutrition",
    "basisUnit": "g",
@@ -3564,8 +3572,9 @@
    "saltG": 0.36,
    "portionName": "Portion (2 Bites)",
    "portionAmount": 50.0,
-   "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Kann bei übermäßigem Verzehr abführend wirken. Für optimale Verträglichkeit und Wirkung empfehlen wir 1-2 Gläser Wasser vor den Mahlzeiten zu trinken. Eine abwechslungsreiche und ausgewogene Ernährung sowie eine gesunde Lebensweise sind wichtig. Weitere Angaben je 100 g: davon mehrwertige Alkohole 27 g; Glucomannan 2,0 g. Kann Spuren von glutenhaltigem Getreide, Erdnüssen und anderen Schalenfrüchten enthalten. Quelle: https://morenutrition.de/products/more-protein-satisbites (Stand 02.11.2026).",
-   "archived": false
+   "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Kann bei übermäßigem Verzehr abführend wirken. Für optimale Verträglichkeit und Wirkung empfehlen wir 1-2 Gläser Wasser vor den Mahlzeiten zu trinken. Eine abwechslungsreiche und ausgewogene Ernährung sowie eine gesunde Lebensweise sind wichtig. Weitere Angaben je 100 g: davon mehrwertige Alkohole 27 g; Glucomannan 2,0 g. Kann Spuren von glutenhaltigem Getreide, Erdnüssen und anderen Schalenfrüchten enthalten. Quelle: https://morenutrition.de/products/more-protein-satisbites (Stand 02.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch, Soja.",
+   "archived": false,
+   "category": "Nahrungsergänzung"
   },
   {
    "id": "dc25c301-c8cd-5e6f-b66e-17ed4a216480",
@@ -3778,7 +3787,7 @@
    ]
   },
   {
-   "id": "243987d5-2f2b-53a1-a1f1-9e12bdfa9610",
+   "id": "019ab60c-ff67-7ecc-80d2-027204bb695b",
    "name": "More Protein Wafer Bar – Milk Chocolate Hazelnut",
    "brand": "More Nutrition",
    "basisUnit": "g",
@@ -3792,8 +3801,11 @@
    "saltG": 0.15,
    "portionName": "Riegel",
    "portionAmount": 30.0,
-   "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Nach Bedarf. Weitere Angaben je 100 g: davon mehrwertige Alkohole 16 g. Kann Spuren von Soja, Ei, Erdnüssen und anderen Schalenfrüchten enthalten. Quelle: https://morenutrition.de/products/more-protein-wafer-bar (Stand 02.11.2026).",
-   "archived": false
+   "notes": "Nährwerte je 100 g laut More Nutrition. Verzehrempfehlung Nach Bedarf. Weitere Angaben je 100 g: davon mehrwertige Alkohole 16 g. Kann Spuren von Soja, Ei, Erdnüssen und anderen Schalenfrüchten enthalten. Quelle: https://morenutrition.de/products/more-protein-wafer-bar (Stand 02.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
+   "archived": false,
+   "barcodes": [
+    "4255719314504"
+   ]
   },
   {
    "id": "389c4502-015b-5d6c-9c9f-78d665ac92b5",
@@ -6915,6 +6927,48 @@
     "custom_vv_kamillen_extrakt": 250.0,
     "custom_vv_melissen_extrakt": 250.0
    }
+  }
+ ],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019a181f-3d81-7531-824e-24c752effaf6",
+   "into": "019a34a3-e6a7-7688-8d4b-5c07e967d939"
+  },
+  {
+   "kind": "food",
+   "from": "9567a5c3-0d4d-5b8e-9164-6e70b5f2b2c0",
+   "into": "019a34a3-e6a7-7688-8d4b-5c07e967d939"
+  },
+  {
+   "kind": "food",
+   "from": "1ea95b35-48b8-5ccd-ab4f-7e3734882516",
+   "into": "019a4a46-71fe-7f01-8266-d4e6472fd8e2"
+  },
+  {
+   "kind": "food",
+   "from": "8d4ccf57-d931-5201-8c2e-c841736e7406",
+   "into": "019ae27f-15fd-7ef7-828b-f97ee11d9550"
+  },
+  {
+   "kind": "food",
+   "from": "019ad37e-5ff6-77f1-8810-70f03bff4460",
+   "into": "019a0a6c-3baa-73e6-810e-500988e7b068"
+  },
+  {
+   "kind": "food",
+   "from": "15606f30-a25d-5ec5-a07b-1c0406775e2d",
+   "into": "019a0a6c-3baa-73e6-810e-500988e7b068"
+  },
+  {
+   "kind": "food",
+   "from": "f1fdb5e0-734e-5366-80ec-4de1c30fe69b",
+   "into": "019af829-ac5f-7d52-8515-0a090db91327"
+  },
+  {
+   "kind": "food",
+   "from": "243987d5-2f2b-53a1-a1f1-9e12bdfa9610",
+   "into": "019ab60c-ff67-7ecc-80d2-027204bb695b"
   }
  ]
 }

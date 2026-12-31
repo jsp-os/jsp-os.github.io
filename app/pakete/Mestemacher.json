@@ -5,7 +5,7 @@
   "key": "mestemacher",
   "manufacturer": "Mestemacher",
   "title": "Mestemacher – Vollkornbrot, Pumpernickel, Protein-Brot, Wraps",
-  "version": "2026.12.19",
+  "version": "2026.12.31.5",
   "source": "https://mestemacher.shop/",
   "description": "Sortiment von mestemacher.shop (Stand 19.12.2026): Vollkorn- und Fitnessbrote, Pumpernickel, Dosenbrote, High-Protein-Brot und -Toastbrötchen, Bio-Brote, Wraps, Naan, Pita, Pinsa → Lebensmitteldatenbank (je 100 g). Ohne Bundles und Starter-Packs."
  },
@@ -104,7 +104,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://mestemacher.shop/products/bio-unser-pures (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 300 g (Gewicht laut Shop). Preis 3,29 €. Allergene: Gluten (Getreide). Kann Spuren von Soja, Sesam und Schalenfrüchten enthalten. Zutaten: Wasser, Haferkerne** (27%), Sonnenblumenkerne**( 13%), Apfelessig**, Leinsamen** (9%), Kürbiskerne** (7%), Flohsamenschalen**, Haferflocken** (2%), Steinsalz**aus biologischem Landbau.",
    "category": "Brot",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000446011628"
+   ]
   },
   {
    "id": "019a4e72-89b4-73eb-87d7-e666309bd6b9",
@@ -140,9 +143,13 @@
    "saltG": 1.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://mestemacher.shop/products/bio-unser-pures-karotte (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 300 g (Gewicht laut Shop). Preis 3,39 €. Allergene: Gluten (Getreide). Kann Spuren von Soja, Sesam und Schalenfrüchten enthalten. Zutaten: Wasser, Haferkerne** (26%), Sonnenblumenkerne** (13%), Leinsamen** (9%), Apfelessig**, Karotten** (5%), Kürbiskerne** (3%), Flohsamenschalen**, Haferflocken** (2%), Steinsalz.**aus biologischem Landbau.",
+   "notes": "Angaben laut https://mestemacher.shop/products/bio-unser-pures-karotte (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 300 g (Gewicht laut Shop). Preis 3,39 €. Allergene: Gluten (Getreide). Kann Spuren von Soja, Sesam und Schalenfrüchten enthalten. Zutaten: Wasser, Haferkerne** (26%), Sonnenblumenkerne** (13%), Leinsamen** (9%), Apfelessig**, Karotten** (5%), Kürbiskerne** (3%), Flohsamenschalen**, Haferflocken** (2%), Steinsalz.**aus biologischem Landbau. Ergänzt aus Open Food Facts (Code 4000446011406: Stärke 13,96 g).",
    "category": "Brot",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000446011406"
+   ],
+   "starchG": 13.96
   },
   {
    "id": "019a8830-f353-786c-8d75-3575c2e40b24",
@@ -389,7 +396,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://mestemacher.shop/products/high-protein-toastbrotchen (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 260 g (Gewicht laut Shop). Preis 2,69 €. Allergene: Gluten (Getreide), Sesam, Soja. Zutaten: Wasser, Weizenvollkornmehl, Sojamahlerzeugnisse (16%) (Sojaschrot, Sojamehl), Eiweißmischung (12%) (Weizeneiweiß, Sojaeiweiß), Leinsamen, Sonnenblumenkerne, Apfelessig, Goldleinsamenmehl, Sesam, Gerstenmalzmehl, Salz, Hefe, Roggenvollkornmehl.",
    "category": "Brot",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000446016791"
+   ]
   },
   {
    "id": "019a6479-1e7c-7e93-8902-2109c7a29f24",
@@ -446,7 +456,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://mestemacher.shop/products/indian-naan-brot-klassisch-weizen (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 240 g (Gewicht laut Shop). Preis 2,49 €. Allergene: Gluten (Getreide). Zutaten: Angereichertes Weizenmehl (Weizenmehl, Calciumcarbonat, Niacin (Vitamin B3), Eisen, Thiamin (Vitamin B1)), Wasser, Rapsöl, Branntweinessig, Hefe, Backtriebmittel (Dinatriumdiphosphat, Natriumcarbonate, Calciumphosphat), Schwarzkümmel, Salz, Konservierungsstoff (Calciumpropionat).",
    "category": "Brot",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000446016883"
+   ]
   },
   {
    "id": "019a7a4f-5f6f-705d-8b52-ce9c779f9610",
@@ -520,9 +533,13 @@
    "saltG": 0.84,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://mestemacher.shop/products/kebab-brot (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 400 g (Gewicht laut Shop). Preis 2,39 €. Allergene: Gluten (Getreide). Zutaten: Weizenmehl, Wasser, Hefe, Salz, Branntweinessig, Traubenzucker.",
+   "notes": "Angaben laut https://mestemacher.shop/products/kebab-brot (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 400 g (Gewicht laut Shop). Preis 2,39 €. Allergene: Gluten (Getreide). Zutaten: Weizenmehl, Wasser, Hefe, Salz, Branntweinessig, Traubenzucker. Ergänzt aus Open Food Facts (Code 4000446016807: Stärke 40,16 g).",
    "category": "Brot",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000446016807"
+   ],
+   "starchG": 40.16
   },
   {
    "id": "019aadb0-c59b-7925-893e-e2378950183a",
@@ -615,9 +632,13 @@
    "saltG": 1.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://mestemacher.shop/products/pita-weizen (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 400 g (Gewicht laut Shop). Preis 2,39 €. Allergene: Gluten (Getreide). Zutaten: Weizenmehl, Wasser, Hefe, Salz, Traubenzucker.",
+   "notes": "Angaben laut https://mestemacher.shop/products/pita-weizen (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 400 g (Gewicht laut Shop). Preis 2,39 €. Allergene: Gluten (Getreide). Zutaten: Weizenmehl, Wasser, Hefe, Salz, Traubenzucker. Ergänzt aus Open Food Facts (Code 4000446016456: Stärke 35,95 g).",
    "category": "Brot",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000446016456"
+   ],
+   "starchG": 35.95
   },
   {
    "id": "019acde2-cc0a-7b72-8a9a-73188fb6a429",
@@ -636,7 +657,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://mestemacher.shop/products/fitnessbrot-saftiges-korn (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 500 g (Gewicht laut Shop). Preis 1,99 €. Allergene: Gluten (Getreide). Kann Spuren von Sesam, Soja und Schalenfrüchten enthalten. Zutaten: Roggenvollkornschrot (60%), Wasser, Gerstenmalzextrakt, Haferflocken, Salz, Hefe.",
    "category": "Brot",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000446001841"
+   ]
   },
   {
    "id": "019ad4a5-85c7-7286-8d5f-89344f2ab794",
@@ -748,9 +772,13 @@
    "saltG": 1.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://mestemacher.shop/products/unser-pures-karotte (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 300 g (Gewicht laut Shop). Preis 2,89 €. Allergene: Gluten (Getreide). Kann Spuren von Soja, Sesam und Schalenfrüchten enthalten. Zutaten: Wasser, Haferkerne (27%), Sonnenblumenkerne, Leinsamen, Karotten (5%), Apfelessig, Kürbiskerne, Flohsamenschalen, Haferflocken (2%), Salz.",
+   "notes": "Angaben laut https://mestemacher.shop/products/unser-pures-karotte (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 300 g (Gewicht laut Shop). Preis 2,89 €. Allergene: Gluten (Getreide). Kann Spuren von Soja, Sesam und Schalenfrüchten enthalten. Zutaten: Wasser, Haferkerne (27%), Sonnenblumenkerne, Leinsamen, Karotten (5%), Apfelessig, Kürbiskerne, Flohsamenschalen, Haferflocken (2%), Salz. Ergänzt aus Open Food Facts (Code 4000446011406: Stärke 13,96 g).",
    "category": "Brot",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000446011406"
+   ],
+   "starchG": 13.96
   },
   {
    "id": "019a31b5-daa3-7252-802c-0436cee978e6",
@@ -772,27 +800,8 @@
    "archived": false
   },
   {
-   "id": "019a1acf-f493-77a3-86b6-3da4628ed53d",
-   "name": "Westfälischer Pumpernickel 250g",
-   "brand": "Mestemacher",
-   "basisUnit": "g",
-   "energyKcal": 177.0,
-   "proteinG": 4.4,
-   "carbsG": 32.6,
-   "fatG": 1.1,
-   "fiberG": 9.6,
-   "sugarG": 6.0,
-   "saturatedFatG": 0.3,
-   "saltG": 0.67,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://mestemacher.shop/products/westfalischer-pumpernickel-250g (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 250 g (Gewicht laut Shop). Preis 1,49 €. Allergene: Gluten (Getreide). Kann Spuren von Sesam, Milch und Schalenfrüchten enthalten. Zutaten: Roggenvollkornschrot (60 %), Wasser, Rübensirup, Malzextrakt (Gerste), Salz, Hefe.",
-   "category": "Brot",
-   "archived": false
-  },
-  {
    "id": "019a4be8-413e-7eef-82ad-03d95abe8d18",
-   "name": "Westfälischer Pumpernickel 500g",
+   "name": "Westfälischer Pumpernickel",
    "brand": "Mestemacher",
    "basisUnit": "g",
    "energyKcal": 177.0,
@@ -805,9 +814,14 @@
    "saltG": 0.67,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://mestemacher.shop/products/westfalischer-pumpernickel-500g (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 500 g (Gewicht laut Shop). Preis 1,99 €. Allergene: Gluten (Getreide). Kann Spuren von Sesam, Milch und Schalenfrüchten enthalten. Zutaten: Roggenvollkornschrot (60 %), Wasser, Rübensirup, Malzextrakt (Gerste), Salz, Hefe.",
+   "notes": "Angaben laut https://mestemacher.shop/products/westfalischer-pumpernickel-500g (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Brot. Packung 500 g (Gewicht laut Shop). Preis 1,99 €. Allergene: Gluten (Getreide). Kann Spuren von Sesam, Milch und Schalenfrüchten enthalten. Zutaten: Roggenvollkornschrot (60 %), Wasser, Rübensirup, Malzextrakt (Gerste), Salz, Hefe. Ergänzt aus Open Food Facts (Code 4000446001018: einfach ungesättigte Fettsäuren 0,15 g, mehrfach ungesättigte Fettsäuren 0,62 g).",
    "category": "Brot",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4000446001018"
+   ],
+   "monoFatG": 0.15,
+   "polyFatG": 0.62
   },
   {
    "id": "019acfd8-da44-784b-83f0-d9006a55949e",
@@ -867,5 +881,17 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019a1acf-f493-77a3-86b6-3da4628ed53d",
+   "into": "019a4be8-413e-7eef-82ad-03d95abe8d18"
+  },
+  {
+   "kind": "food",
+   "from": "019aa3df-f771-7666-879a-f54900ddb834",
+   "into": "019a4be8-413e-7eef-82ad-03d95abe8d18"
+  }
+ ]
 }

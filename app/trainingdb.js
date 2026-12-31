@@ -247,6 +247,8 @@ export function machineModels(catalog) {
   }));
 }
 
+const machineCaption = (m) => [m.manufacturer, m.displayName].filter(Boolean).join(" · ");
+
 /** „Weight Stack · Selektorisiert“; gleiche Angaben nur einmal („Cardio“ statt „Cardio · Cardio“). */
 const kindText = (m) => [...new Set([m.category, m.machineType].filter(Boolean))].join(" · ");
 
@@ -330,6 +332,9 @@ export function machineNeighbor(delta) {
   return next ? { id: next.id, index: i + delta, total: list.length } : null;
 }
 
+/** Bild in der Liste angetippt: Wischen blättert durch dieselbe Auswahl (1.403.0) */
+MI.setCatalogList(() => machineList().shown.map((m) => ({ id: m.id, caption: machineCaption(m) })));
+
 /** Stelle der offenen Maschine in der Liste (für „12 von 176“). */
 function machinePosition() {
   const id = X.S.trainMachine;
@@ -405,7 +410,7 @@ function machineRows(shown, exByMachine, usage, loose = false) {
     .map((m) => {
       const exs = exByMachine.get(m.id) ?? [];
       const n = exs.reduce((a, e) => a + (usage.get(e.id) ?? 0), 0);
-      return `<li class="train-row" data-machine-row="${esc(m.id)}">${MI.thumbButton(m.id, [m.manufacturer, m.displayName].filter(Boolean).join(" · "))}<span class="train-row__main"><strong>${esc(m.displayName)}</strong>${m.archived || m.origin === "app" ? ` <span class="muted small">${[m.archived ? "Archiviert" : "", m.origin === "app" ? "Eigene" : "", NM.missingText(m) ? "unvollständig" : ""].filter(Boolean).join(" · ")}</span>` : ""}
+      return `<li class="train-row" data-machine-row="${esc(m.id)}">${MI.thumbButton(m.id, machineCaption(m))}<span class="train-row__main"><strong>${esc(m.displayName)}</strong>${m.archived || m.origin === "app" ? ` <span class="muted small">${[m.archived ? "Archiviert" : "", m.origin === "app" ? "Eigene" : "", NM.missingText(m) ? "unvollständig" : ""].filter(Boolean).join(" · ")}</span>` : ""}
         <span class="muted small">${esc([m.manufacturer, m.series, kindText(m)].filter(Boolean).join(" · "))}</span>
         <span class="small">${esc(m.muscleGroups.join(", ") || "–")}${M.numberLabel(m) ? ` · <strong>${esc(M.numberLabel(m))}</strong>` : ""}</span>
         ${exs.length ? `<span class="muted small">Im Training: ${esc(exs.map((e) => `${e.name} (${usage.get(e.id) ?? 0}×)`).join(", "))}</span>` : ""}</span>

@@ -2052,6 +2052,9 @@ body.is-searching main.wrap:has(.food-search) { padding-bottom: 100vh; }
 .lightbox__nav { position: absolute; top: 50%; z-index: 2; width: 44px; height: 64px; margin-top: -32px; border: 0; border-radius: 12px; background: rgba(255,255,255,.14); color: #fff; font-size: 2rem; line-height: 1; }
 .lightbox__nav--prev { left: 8px; }
 .lightbox__nav--next { right: 8px; }
+.lightbox--machines { touch-action: none; overflow: hidden; }
+.lightbox--machines.is-full { touch-action: auto; }
+.lightbox__nav:disabled { opacity: .3; }
 .lightbox__counter { font-variant-numeric: tabular-nums; font-weight: 700; margin-right: 6px; }
 .mimg-actions { display: flex; flex-shrink: 0; gap: 6px; }
 .mimg-list li { align-items: center; }

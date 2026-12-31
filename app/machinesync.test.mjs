@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import * as MS from "./machinesync.js";
 
@@ -62,4 +63,23 @@ test("Muskelangaben berichtigt: übernommener Text der Übung geht mit, eigener 
   const r = MS.followMuscles(alt, neu, ex, now);
   assert.deepEqual(r.map((e) => e.muscle_group), ["Oberer Rücken, Latissimus", "Rücken", "Obere Brust, Trizeps"]);
   assert.deepEqual(r.map((e) => e.updated_at), [now.toISOString(), "x", "x"]);
+});
+
+test("Doppelte Maschinen (1.402.0): gleiche Liste wie am PC, Übungen und Gym-Einträge ziehen um", async () => {
+  const pc = JSON.parse(readFileSync(new URL("../src-tauri/core/data/maschinen-vereint.json", import.meta.url), "utf8"));
+  assert.deepEqual(MS.MERGED_MACHINES, pc.maschinen);
+  const [from, into] = ["dhz-e7036-prestige", "dhz-e7036-fusion"];
+  const r = MS.mergeMachines([row(from), row("a")], [row(into), row(from)]);
+  assert.deepEqual([r.added, r.archived], [1, 1]);
+  assert.equal(r.machines.find((m) => m.id === from).archived, 1);
+  // Ohne die bleibende Maschine gilt die frühere weiter
+  assert.equal(MS.mergeMachines([], [row(from)]).added, 1);
+  const TR = await import("./trainingdata.js");
+  const raw = { machines: r.machines, exercises: [{ id: "e1", name: "Bankdrücken", machine_id: from }], pc: {} };
+  const local = TR.trainState(null);
+  const entries = { x: { row: { id: "x", gym_id: "g", machine_id: from }, sent: true } };
+  const list = TR.followMergedMachines(raw, local, [{ id: "e2", name: "Bankdrücken", machine_id: from }], entries, MS.MERGED_MACHINES);
+  assert.deepEqual([list[0].machine_id, list[0].name], [into, "Bankdrücken (2)"]);
+  assert.equal(local.rows.exercise.e1.row.machine_id, into);
+  assert.deepEqual([entries.x.row.machine_id, entries.x.sent], [into, false]);
 });

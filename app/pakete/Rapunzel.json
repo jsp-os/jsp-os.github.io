@@ -5,7 +5,7 @@
   "key": "rapunzel",
   "manufacturer": "Rapunzel",
   "title": "Rapunzel – Bio-Nussmuse, Hülsenfrüchte, Pasta, Öle, Trockenfrüchte",
-  "version": "2026.12.21",
+  "version": "2026.12.31.5",
   "source": "https://shop.rapunzel.de/",
   "description": "Shop von shop.rapunzel.de (Stand 21.12.2026) mit Nährwerten je 100 g/ml und Zutaten → Lebensmitteldatenbank. Ohne Sets und Zubehör."
  },
@@ -66,26 +66,8 @@
    "archived": false
   },
   {
-   "id": "019ad720-093a-7bd8-81fe-7a4836bd69f7",
-   "name": "Aceto Balsamico di Modena I.G.P., Rustico 0.5 l",
-   "brand": "Rapunzel",
-   "basisUnit": "ml",
-   "energyKcal": 105.0,
-   "proteinG": 0.7,
-   "carbsG": 21.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 20.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.08,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1050430/Aceto-Balsamico-di-Modena-I.G.P.-Rustico/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Zutaten: Weinessig*, Traubenmost* konzentriert, Traubenmost* gekocht *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
-  },
-  {
    "id": "019abff5-0771-76e1-89fe-8f122b777212",
-   "name": "Aceto Balsamico di Modena I.G.P., Rustico 5 l",
+   "name": "Aceto Balsamico di Modena I.G.P., Rustico",
    "brand": "Rapunzel",
    "basisUnit": "ml",
    "energyKcal": 105.0,
@@ -279,7 +261,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/307150/Apfelringe/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): gesättigte Fettsäuren < 0,1 g. Zutaten: Äpfel* getrocknet *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040063612"
+   ]
   },
   {
    "id": "019ab510-f44d-734d-8f08-ec3369515e2a",
@@ -423,7 +408,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1201350/Backerbsen-Crossies/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Gluten (Getreide). Zutaten: Getreidemahlerzeugnisse* (WEIZENMEHL*, WEIZENVOLLKORNMEHL*, Maismehl*), Sonnenblumenöl*, Natur-Steinsalz, Muskat*, Backpulver* (Maisstärke*, Säuerungsmittel Reinweinstein Monokaliumtartrat, Backtriebmittel Natriumhydrogencarbonat) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "7006474272816"
+   ]
   },
   {
    "id": "019a385e-b882-7581-82d8-c86b35dd265a",
@@ -477,7 +465,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/800325/Basis-Muesli/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Gluten (Getreide), Sesam. Zutaten: HAFERVOLLKORNFLOCKEN*(64,00%), WEIZENVOLLKORNFLOCKEN*(9,00%), GERSTENVOLLKORNFLOCKEN*(9,00%), Leinsaat*(9,00%), Sonnenblumenkerne*(5,00%), SESAM*(4,00%) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040405733",
+    "4006040447900"
+   ]
   },
   {
    "id": "019ae007-5f86-728d-8b96-917ec3261d4b",
@@ -603,7 +595,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/800660/Bircher-Muesli/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Gluten (Getreide), Schalenfrüchte. Zutaten: HAFERVOLLKORNFLOCKEN*(59,00%), Sultaninen* geölt (18,00%) (Sultaninen*, Sonnenblumenöl*), Aprikosen* getrocknet gehackt (6,00%) (Aprikosen*, Reismehl*), Amaranthmehl* geröstet(5,00%), Amaranth* gepufft(4,00%), Äpfel* getrocknet(4,00%), HASELNÜSSE* gehackt(4,00%), Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040070757"
+   ]
   },
   {
    "id": "019a2f73-8fa8-71fc-8cb9-1f71d3f3274f",
@@ -999,7 +994,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1420210/Carobpulver/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,5 g, gesättigte Fettsäuren < 0,1 g. Zutaten: Carobpulver* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "04605805",
+    "4006040056300"
+   ]
   },
   {
    "id": "019a712e-b938-7395-8334-ce56eed07ab1",
@@ -1070,8 +1069,12 @@
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/140200/Cashewmus/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: CASHEWNÜSSE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/140200/Cashewmus/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: CASHEWNÜSSE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040001874: Stärke 11,8 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040001874"
+   ],
+   "starchG": 11.8
   },
   {
    "id": "019a7f1c-5efc-75a7-88cc-a517cfe3dc1c",
@@ -1359,7 +1362,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1400320/Cristallino-Rohrzucker/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Rohrzucker* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040003762"
+   ]
   },
   {
    "id": "019a8bb9-8052-7a46-8d9c-8bec3eb6ec32",
@@ -1485,7 +1491,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1400185/Dattelsirup/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Datteln*(79,00%), Wasser *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040350064"
+   ]
   },
   {
    "id": "019a6456-bd43-7580-8f71-2031f651e5e8",
@@ -1503,7 +1512,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1400190/Dattelsuesse/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,5 g, gesättigte Fettsäuren < 0,1 g. Zutaten: Datteln* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040301158"
+   ]
   },
   {
    "id": "019a2633-74b2-7836-8df8-8fe865c780bb",
@@ -1611,7 +1623,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/900575/Dinkel-Waffeln-Schoko/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Gluten (Getreide), Milch. Zutaten: Füllung* (65,00%) (Palmöl*, Rohrzucker*, Kakaopulver* stark entölt(8,00%), MAGERMILCHPULVER*, Kakaobutter*(1,20%), Bourbon Vanille*), Waffel* (35,00%) (DINKELMEHL* (eine WEIZENart)(34,00%), Sonnenblumenöl*, Emulgator Lecithine*, Meersalz, Trennmittel Magnesiumcarbonat, Backtriebmittel Natriumhydrogencarbonat) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040191001"
+   ]
   },
   {
    "id": "019ab15c-a2f3-75eb-8bf0-09a4fce1d533",
@@ -1629,7 +1644,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/900585/Dinkel-Waffeln-Vanille/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Gluten (Getreide), Milch. Zutaten: Füllung* (65,00%) (Palmöl*, Rohrzucker*, MAGERMILCHPULVER*, Bourbon Vanille*(0,20%)), Waffel* (35,00%) (DINKELMEHL* (eine WEIZENart)(34,00%), Sonnenblumenöl*, Emulgator Lecithine*, Meersalz, Trennmittel Magnesiumcarbonat, Backtriebmittel Natriumhydrogencarbonat) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040190820"
+   ]
   },
   {
    "id": "019a38a8-6b5d-788e-8e62-37f586b5ca55",
@@ -1881,8 +1899,14 @@
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/110100/Erdnussmus-fein/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Erdnüsse. Zutaten: ERDNÜSSE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/110100/Erdnussmus-fein/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Erdnüsse. Zutaten: ERDNÜSSE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040000112: einfach ungesättigte Fettsäuren 25,56 g, mehrfach ungesättigte Fettsäuren 12,93 g, Stärke 5,01 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040000112"
+   ],
+   "monoFatG": 25.56,
+   "polyFatG": 12.93,
+   "starchG": 5.01
   },
   {
    "id": "019ada8b-e0d1-75f4-88e9-9ffba056370b",
@@ -2007,8 +2031,13 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/503725/Farfalle-Semola/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/503725/Farfalle-Semola/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040001751: einfach ungesättigte Fettsäuren 0,15 g, mehrfach ungesättigte Fettsäuren 0,54 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040001751"
+   ],
+   "monoFatG": 0.15,
+   "polyFatG": 0.54
   },
   {
    "id": "019a51bc-22d8-7e33-82be-85a15d793de0",
@@ -2043,8 +2072,12 @@
    "saltG": 0.28,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/300150/Feigen-Soft/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Feigen* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/300150/Feigen-Soft/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Feigen* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040005018: Stärke 0,72 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040005018"
+   ],
+   "starchG": 0.72
   },
   {
    "id": "019a4171-c7d7-7709-8559-8de24eb28a0c",
@@ -3250,8 +3283,12 @@
    "saltG": 0.02,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/801705/Hafer-Frucht-Muesli/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Gluten (Getreide). Zutaten: HAFERVOLLKORNFLOCKEN*(63,00%), HAFERKLEIE*(16,00%), Apfelwürfel* getrocknet(8,00%), Pflaumen* gehackt getrocknet(6,00%), Datteln* gemahlen(6,00%) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/801705/Hafer-Frucht-Muesli/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Gluten (Getreide). Zutaten: HAFERVOLLKORNFLOCKEN*(63,00%), HAFERKLEIE*(16,00%), Apfelwürfel* getrocknet(8,00%), Pflaumen* gehackt getrocknet(6,00%), Datteln* gemahlen(6,00%) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040333968: Stärke 43,66 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040333968"
+   ],
+   "starchG": 43.66
   },
   {
    "id": "019a43f6-44c0-75cd-8e20-2e925124f831",
@@ -3305,7 +3342,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/601050/Hanfsamen-geschaelt/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Zutaten: Hanfsamen* geschält *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040021261"
+   ]
   },
   {
    "id": "019a3d21-bd0e-709c-875a-1a1dd66f4260",
@@ -3322,8 +3362,14 @@
    "saltG": 0.23,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/120300/Haselnuss-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: HASELNÜSSE*(62,00%), Palmöl*, Zucker* (Rohrzucker*, Vollrohrzucker*), Meersalz *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/120300/Haselnuss-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: HASELNÜSSE*(62,00%), Palmöl*, Zucker* (Rohrzucker*, Vollrohrzucker*), Meersalz *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040013358: einfach ungesättigte Fettsäuren 37,67 g, mehrfach ungesättigte Fettsäuren 6,22 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040013358"
+   ],
+   "monoFatG": 37.67,
+   "polyFatG": 6.22,
+   "starchG": 0.0
   },
   {
    "id": "019abc1d-5a7a-7dfb-83c9-85a83040c872",
@@ -3340,8 +3386,12 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/120105/Haselnussmus/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: HASELNÜSSE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/120105/Haselnussmus/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: HASELNÜSSE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040001119: Stärke 0,18 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040001119"
+   ],
+   "starchG": 0.18
   },
   {
    "id": "019a78e9-d769-714e-8e99-499047acdf03",
@@ -3358,8 +3408,12 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/120170/Haselnussmus-Crunchy/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: HASELNÜSSE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/120170/Haselnussmus-Crunchy/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: HASELNÜSSE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040098430: Stärke 0,18 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040098430"
+   ],
+   "starchG": 0.18
   },
   {
    "id": "019a6990-dfcb-7233-805a-4d345adcf3e2",
@@ -3377,7 +3431,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/200830/Haselnuesse/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: HASELNÜSSE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040021315"
+   ]
   },
   {
    "id": "019afcdf-7ee5-7b1c-8d78-8c387e760e0b",
@@ -3467,7 +3524,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/130295/Helle-Nougat-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: HASELNÜSSE*(40,00%), VOLLMILCHPULVER*(23,00%), Rohrzucker*, Palmöl*, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040475897"
+   ]
   },
   {
    "id": "019a32ca-fbf3-7a72-8ea9-7798abe77764",
@@ -3647,7 +3707,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1440995/Johannisbrotkernmehl/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Johannisbrotkernmehl* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040104681"
+   ]
   },
   {
    "id": "019a8a60-e691-7d0e-8829-ffb1786af47c",
@@ -3719,7 +3782,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1204255/Kapern-in-Lake/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Kapern*(58,00%), Wasser, Traubenessig*, Meersalz *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040076285"
+   ]
   },
   {
    "id": "019a2f09-056f-7121-83f1-4884f1eb8728",
@@ -4079,7 +4145,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/130210/Kokos-Mandelmus-mit-Dattel/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: Kokosnuss*(40,00%), MANDELN*(40,00%), Datteln*(20,00%) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040016533"
+   ]
   },
   {
    "id": "019a1743-9645-7c29-8b04-395a087a952d",
@@ -4115,7 +4184,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/130755/Kokos-Mandel-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: Kokosnuss*(39,00%), Palmöl*, MANDELN* blanchiert(15,00%), Reissiruppulver*, Rohrzucker*, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040475873"
+   ]
   },
   {
    "id": "019a0c60-530c-75dd-8be2-b0b6523c00ce",
@@ -4132,8 +4204,12 @@
    "saltG": 0.13,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1400880/Kokosbluetensirup/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,5 g. Zutaten: Kokosblütensirup* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/1400880/Kokosbluetensirup/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,5 g. Zutaten: Kokosblütensirup* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040168843: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040168843"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019ae9a0-c79e-721c-862b-d2e79422407a",
@@ -4204,8 +4280,12 @@
    "saltG": 0.13,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1906200/Kokosmilch/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Zutaten: Kokosnusskern*(67,00%), Wasser(33,00%) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/1906200/Kokosmilch/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Zutaten: Kokosnusskern*(67,00%), Wasser(33,00%) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040538196: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040538196"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a8971-5f5d-7ae6-85b1-697bf2c4ab4f",
@@ -4276,8 +4356,12 @@
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/314250/Kokosraspel/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Kokos* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/314250/Kokosraspel/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Kokos* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040070115: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040070115"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019ac6bb-a797-7926-8b44-d3119c0189fb",
@@ -4331,7 +4415,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/801735/Krachnuss-Muesli/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Gluten (Getreide), Schalenfrüchte. Zutaten: HAFERVOLLKORNFLOCKEN*(30,00%), Hafer-Crunchy* (24,00%) (HAFERVOLLKORNFLOCKEN*(17,00%), Vollrohrzucker*, Sonnenblumenöl*, Reissirup*, Reis* gepufft, Zimt*), WEIZENVOLLKORNFLOCKEN*(19,00%), GERSTENVOLLKORNFLOCKEN*(10,00%), HASELNÜSSE* geröstet(8,00%), MANDELN* geröstet(5,00%), CASHEWKERNE* geröstet(4,00%) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040333982"
+   ]
   },
   {
    "id": "019a8941-5120-7710-88b0-8287ab816167",
@@ -4493,7 +4580,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/405230/Langkorn-Spitzenreis-weiss/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Langkornreis* weiß *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040105282"
+   ]
   },
   {
    "id": "019a8363-5252-7f8d-86ee-0ac7af555e53",
@@ -4546,8 +4636,13 @@
    "saltG": 0.3,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/600675/Leinmehl/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Leinsaat*, teilentölt und gemahlen(100,00%) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/600675/Leinmehl/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Leinsaat*, teilentölt und gemahlen(100,00%) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040349365: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "0046002349365",
+    "4006040349365"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a7e97-e846-7376-8311-91018b080651",
@@ -4801,7 +4896,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/701000/Lupinenschrot/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Lupinen. Zutaten: SÜßLUPINENSCHROT*, wärmebehandelt, geschält *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040659341"
+   ]
   },
   {
    "id": "019a4f1a-8818-7b3c-8441-beee95982a07",
@@ -4836,8 +4934,14 @@
    "saltG": 0.44,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/130805/Macadamia-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: MACADAMIANÜSSE*(26,00%), Palmöl*, MAGERMILCHPULVER*, Sonnenblumenöl*, Rohrzucker*, Kakaopulver* stark entölt, Meersalz *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/130805/Macadamia-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: MACADAMIANÜSSE*(26,00%), Palmöl*, MAGERMILCHPULVER*, Sonnenblumenöl*, Rohrzucker*, Kakaopulver* stark entölt, Meersalz *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040003885: einfach ungesättigte Fettsäuren 27,44 g, mehrfach ungesättigte Fettsäuren 10,95 g, Stärke 0,67 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040003885"
+   ],
+   "monoFatG": 27.44,
+   "polyFatG": 10.95,
+   "starchG": 0.67
   },
   {
    "id": "019a2b77-2560-72d9-8533-094c291d9f37",
@@ -4872,8 +4976,13 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/503770/Makkaroni-Semola/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/503770/Makkaroni-Semola/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040167839: einfach ungesättigte Fettsäuren 0,15 g, mehrfach ungesättigte Fettsäuren 0,54 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040167839"
+   ],
+   "monoFatG": 0.15,
+   "polyFatG": 0.54
   },
   {
    "id": "019ad165-1a17-78e3-8119-870ba8ad094b",
@@ -4890,8 +4999,15 @@
    "saltG": 0.24,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/130650/Mandel-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: MANDELN*(63,00%), Palmöl*, Zucker* (Rohrzucker*, Vollrohrzucker*), Meersalz *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/130650/Mandel-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: MANDELN*(63,00%), Palmöl*, Zucker* (Rohrzucker*, Vollrohrzucker*), Meersalz *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040013341: einfach ungesättigte Fettsäuren 31,26 g, mehrfach ungesättigte Fettsäuren 10,47 g, Stärke 0,65 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040003984",
+    "4006040013341"
+   ],
+   "monoFatG": 31.26,
+   "polyFatG": 10.47,
+   "starchG": 0.65
   },
   {
    "id": "019a2680-25b8-7530-8198-1914fce1b5f0",
@@ -4908,8 +5024,12 @@
    "saltG": 0.33,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/130355/Mandel-Nougat-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: MANDELN*(30,00%), Palmöl*, VOLLMILCHPULVER*, Rohrzucker*, Sonnenblumenöl*, BUTTERFETT*, Meersalz, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/130355/Mandel-Nougat-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: MANDELN*(30,00%), Palmöl*, VOLLMILCHPULVER*, Rohrzucker*, Sonnenblumenöl*, BUTTERFETT*, Meersalz, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040270850: Stärke 0,3 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040270850"
+   ],
+   "starchG": 0.3
   },
   {
    "id": "019a3357-7f73-7dc7-82a3-610bfee3d0de",
@@ -4927,7 +5047,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/130705/Mandel-Tonka-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: MAGERMILCHPULVER*(24,00%), MANDELN*(22,00%), Palmöl*, Rohrzucker*, Sonnenblumenöl*, Bourbon Vanille*, Tonkabohne* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040093152",
+    "4006040164517"
+   ]
   },
   {
    "id": "019add71-2c4d-7754-8dea-3ba4b6fc7a67",
@@ -4962,8 +5086,12 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/130100/Mandelmus/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: MANDELN* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/130100/Mandelmus/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: MANDELN* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040001515: Stärke 1 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040001515"
+   ],
+   "starchG": 1.0
   },
   {
    "id": "019aae8e-ca01-74f3-8fe3-9d6943915d75",
@@ -4981,7 +5109,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/130170/Mandelmus-Crunchy/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: MANDELN* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040098478"
+   ]
   },
   {
    "id": "019a3e0d-2141-73d4-8e13-4f2068d00bff",
@@ -5107,7 +5238,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/201480/Mandeln-geroestet-gemahlen/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: MANDELN* geröstet *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040003748"
+   ]
   },
   {
    "id": "019ade56-b514-70fb-83be-9e563b60f5d1",
@@ -5253,7 +5387,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/313040/Mangos/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Zutaten: Mango* getrocknet *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040064855"
+   ]
   },
   {
    "id": "019aa3d5-af1f-7fb2-8069-c71bd80b971d",
@@ -5270,8 +5407,12 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/313130/Mangos-Soft/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Zutaten: Mangos* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/313130/Mangos-Soft/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Zutaten: Mangos* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040005452: Stärke 4,83 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040005452"
+   ],
+   "starchG": 4.83
   },
   {
    "id": "019ac6fd-4feb-750c-8d26-87088a646cd0",
@@ -5433,7 +5574,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/801660/Mond-Sterne-Muesli/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Gluten (Getreide), Milch. Zutaten: HAFERVOLLKORNFLOCKEN*(52,00%), Schoko-Monde* und -Sterne* (17,00%) (WEIZENVOLLKORNMEHL*, WEIZENMEHL*, Vollrohrzucker*, Rohrzucker*, Kakaopulver*, Meersalz), Vollmilchkuvertüre* geraspelt (9,00%) (Vollrohrzucker*, Rohrzucker*, Kakaobutter*, VOLLMILCHPULVER*, Kakaomasse*, Emulgator Sonnenblumenlecithin*, Bourbon Vanille*), WEIZEN gepufft* (8,00%) (WEIZENVOLLKORN*, Honig*), WEIZENFLAKES* (8,00%) (WEIZEN*), Crunchy* (HAFERVOLLKORNFLOCKEN*, Weizenstärkesirup*, Rapsöl*) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040168379"
+   ]
   },
   {
    "id": "019aa727-683e-7d2f-8e06-e142c4ce9f75",
@@ -5469,7 +5613,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/700930/Mungbohnen/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Mungbohnen* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040176114"
+   ]
   },
   {
    "id": "019a5478-0bb6-7600-882b-71b7df1b084b",
@@ -6399,8 +6546,13 @@
    "saltG": 0.03,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1300850/Passata/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,5 g, gesättigte Fettsäuren 0,3 g > Fett („kleiner als“) → 0. Zutaten: Tomaten* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/1300850/Passata/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Fett < 0,5 g, gesättigte Fettsäuren 0,3 g > Fett („kleiner als“) → 0. Zutaten: Tomaten* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040263609: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040263609",
+    "4006040293033"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a9e81-fb27-77f4-85a0-6a27da2e2925",
@@ -6561,8 +6713,12 @@
    "saltG": 3.3,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1203350/Pesto-Ligure/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Allergene: Milch. Zutaten: Olivenöl* nativ extra(39,00%), Basilikum*(37,00%), Pinienkerne*(15,00%), Meersalz, HARTKÄSE* (3,00%) (Parmigiano* Reggiano g.U.), Knoblauch*, Säuerungsmittel Zitronensäure *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/1203350/Pesto-Ligure/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Allergene: Milch. Zutaten: Olivenöl* nativ extra(39,00%), Basilikum*(37,00%), Pinienkerne*(15,00%), Meersalz, HARTKÄSE* (3,00%) (Parmigiano* Reggiano g.U.), Knoblauch*, Säuerungsmittel Zitronensäure *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040276418: Stärke 0,17 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040276418"
+   ],
+   "starchG": 0.17
   },
   {
    "id": "019a415d-d51b-740c-8d87-962ab2775761",
@@ -6651,8 +6807,12 @@
    "saltG": 2.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/5650010/Pesto-Verde/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Sonnenblumenöl*, Basilikum* 33 %, Sonnenblumenkerne* 12 %, natives Olivenöl extra*, Steinsalz. *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/5650010/Pesto-Verde/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Sonnenblumenöl*, Basilikum* 33 %, Sonnenblumenkerne* 12 %, natives Olivenöl extra*, Steinsalz. *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040154105: Stärke 0,68 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040154105"
+   ],
+   "starchG": 0.68
   },
   {
    "id": "019aa872-4d23-7aa4-8c97-e7ac732aae14",
@@ -6814,7 +6974,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/180355/Pistazien-Creme/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Lupinen. Zutaten: PISTAZIEN*(30,00%), Palmöl*, Rohrzucker*, Reissiruppulver*, Sonnenblumenöl*, SÜßLUPINENMEHL*, Meersalz, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040067542"
+   ]
   },
   {
    "id": "019a8255-86dd-75e8-8a41-05f132710293",
@@ -7067,7 +7230,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1420390/Puddingpulver-Vanille/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Zutaten: Maisstärke*, Bourbon Vanille*(1,50%) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040305231"
+   ]
   },
   {
    "id": "019a21d4-3ad1-72c5-8a23-765332e812d5",
@@ -7138,8 +7304,12 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1400130/Rapadura-Vollrohrzucker/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Vollrohrzucker* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/1400130/Rapadura-Vollrohrzucker/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Vollrohrzucker* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040301110: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040301110"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a8389-c692-7c6d-8b1d-dae3b8a4e9ff",
@@ -7303,7 +7473,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1430295/Rice-Choco-vegane-helle-Schokolade/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: Zucker* (Vollrohrzucker*, Rohrzucker*), Kakaobutter*, Kakaomasse*, Reissiruppulver*(14,00%), HASELNÜSSE*, Meersalz, Emulgator Sonnenblumenlecithin*, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040422013"
+   ]
   },
   {
    "id": "019a7966-2a38-746c-8777-61e46d36a5d7",
@@ -7410,8 +7583,13 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/303145/Rosinen/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Rosinen*, Sonnenblumenöl* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/303145/Rosinen/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Rosinen*, Sonnenblumenöl* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040537472: Stärke 0,38 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040125440",
+    "4006040537472"
+   ],
+   "starchG": 0.38
   },
   {
    "id": "019a9a67-9380-7da8-8e87-abf0e86e5094",
@@ -7447,7 +7625,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/501710/Rote-Linsen-Spirelli/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: rote Linsen* gemahlen *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040510079"
+   ]
   },
   {
    "id": "019a74a1-3e0f-79a4-8a6f-a5a4721d1131",
@@ -7602,15 +7783,19 @@
    "proteinG": 0.0,
    "carbsG": 0.0,
    "fatG": 92.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 7.3,
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1000185/Salatoel/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Allergene: Sesam. Zutaten: Rapsöl* desodoriert, Rapsöl nativ*, SESAMÖL* nativ *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
+   "notes": "Angaben laut https://shop.rapunzel.de/1000185/Salatoel/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Allergene: Sesam. Zutaten: Rapsöl* desodoriert, Rapsöl nativ*, SESAMÖL* nativ *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040118565: Ballaststoffe 0 g, einfach ungesättigte Fettsäuren 57,7 g).",
    "polyFatG": 27.0,
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040118565"
+   ],
+   "monoFatG": 57.7
   },
   {
    "id": "019a1caa-c878-71d3-85d7-25c6298cb9b0",
@@ -7627,8 +7812,12 @@
    "saltG": 0.09,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/160615/Samba-Crunchy/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: HASELNÜSSE*(43,00%), Zucker* (Vollrohrzucker*(14,00%), Rohrzucker*), Palmöl*, VOLLMILCHPULVER*, HASELNUSSSTÜCKCHEN*(7,00%), Kakaopulver* stark entölt(4,00%), Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/160615/Samba-Crunchy/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: HASELNÜSSE*(43,00%), Zucker* (Vollrohrzucker*(14,00%), Rohrzucker*), Palmöl*, VOLLMILCHPULVER*, HASELNUSSSTÜCKCHEN*(7,00%), Kakaopulver* stark entölt(4,00%), Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040370949: Stärke 0,09 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040370949"
+   ],
+   "starchG": 0.09
   },
   {
    "id": "019aaf71-738c-7e36-8917-693ef8bb8e54",
@@ -7646,11 +7835,15 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/160960/Samba-Dark/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: HASELNÜSSE*(45,00%), Zucker* (Vollrohrzucker*(15,00%), Rohrzucker*), Kakaopulver* stark entölt(15,00%), Palmöl*, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040003922",
+    "4006040293279"
+   ]
   },
   {
    "id": "019aeb87-7de0-7498-8828-cfe7ea79a6e9",
-   "name": "Samba Haselnuss 180 g",
+   "name": "Samba Haselnuss",
    "brand": "Rapunzel",
    "basisUnit": "g",
    "energyKcal": 611.0,
@@ -7663,26 +7856,14 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/160480/Samba-Haselnuss/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: HASELNÜSSE*(45,00%), Zucker* (Vollrohrzucker*(15,00%), Rohrzucker*), Palmöl*, VOLLMILCHPULVER*, Kakaopulver* stark entölt(4,00%), Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
-  },
-  {
-   "id": "019a69f5-fa69-7c25-8a8f-deca72158fb9",
-   "name": "Samba Haselnuss 250 g",
-   "brand": "Rapunzel",
-   "basisUnit": "g",
-   "energyKcal": 611.0,
-   "proteinG": 10.4,
-   "carbsG": 34.7,
-   "fatG": 46.5,
-   "fiberG": 5.9,
-   "sugarG": 34.1,
-   "saturatedFatG": 10.8,
-   "saltG": 0.1,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/160500/Samba-Haselnuss/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: HASELNÜSSE*(45,00%), Zucker* (Vollrohrzucker*(15,00%), Rohrzucker*), Palmöl*, VOLLMILCHPULVER*, Kakaopulver* stark entölt(4,00%), Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/160480/Samba-Haselnuss/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: HASELNÜSSE*(45,00%), Zucker* (Vollrohrzucker*(15,00%), Rohrzucker*), Palmöl*, VOLLMILCHPULVER*, Kakaopulver* stark entölt(4,00%), Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040003014: Stärke 0,13 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040003014",
+    "4006040003113",
+    "4006040070832"
+   ],
+   "starchG": 0.13
   },
   {
    "id": "019abc6e-52fe-7c17-8fc9-003e421cd343",
@@ -7699,8 +7880,12 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/160850/Samba-Kokos/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: HASELNÜSSE*(42,00%), Zucker* (Vollrohrzucker*(14,00%), Rohrzucker*), Palmöl*, VOLLMILCHPULVER*, Kokosraspel*(9,50%), Kakaopulver* stark entölt(3,00%), Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/160850/Samba-Kokos/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: HASELNÜSSE*(42,00%), Zucker* (Vollrohrzucker*(14,00%), Rohrzucker*), Palmöl*, VOLLMILCHPULVER*, Kokosraspel*(9,50%), Kakaopulver* stark entölt(3,00%), Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040003311: Stärke 0,08 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040003311"
+   ],
+   "starchG": 0.08
   },
   {
    "id": "019a7a35-015a-7ad9-81db-cf1946abae52",
@@ -7718,7 +7903,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/160310/Samba-Mandel/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: MANDELN*(48,00%), Zucker* (Vollrohrzucker*(13,00%), Rohrzucker*), Palmöl*, VOLLMILCHPULVER*, Kakaopulver* stark entölt(4,00%), Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040007081"
+   ]
   },
   {
    "id": "019ae6d8-f3c2-7411-84ec-10523f418c0f",
@@ -7771,8 +7959,12 @@
    "saltG": 0.15,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1432535/Samba-Stick/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: Rohrzucker*, HASELNÜSSE* geröstet(22,00%), Kakaobutter*, VOLLMILCHPULVER*(10,00%), Kakaomasse*, MAGERMILCHPULVER*(4,00%), BUTTERREINFETT*, Kakaopulver*, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/1432535/Samba-Stick/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte, Milch. Zutaten: Rohrzucker*, HASELNÜSSE* geröstet(22,00%), Kakaobutter*, VOLLMILCHPULVER*(10,00%), Kakaomasse*, MAGERMILCHPULVER*(4,00%), BUTTERREINFETT*, Kakaopulver*, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040062882: Stärke 0,21 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040062882"
+   ],
+   "starchG": 0.21
   },
   {
    "id": "019ade9e-7404-716f-8000-246fa584f40a",
@@ -7789,8 +7981,12 @@
    "saltG": 1.5,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1302085/Sate-Erdnuss-Sauce/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Allergene: Erdnüsse. Zutaten: Wasser, Zwiebeln*, Apfelsaft aus Apfelsaftkonzentrat*, ERDNÜSSE*(9,30%), Tomatenmark*einfach konzentriert, Kokosmus*(3,30%), Kokosfett*(2,60%), Maisstärke*, Tamarinde*, Meersalz, Knoblauch*, Gewürze* (Ingwer*, Kurkuma*, Paprika* edelsüß, Koriander*, Zimt*, Bockshornklee*, Anis*, Pfeffer* schwarz, Kreuzkümmel*), Agavendicksaft*, Erbsenprotein* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/1302085/Sate-Erdnuss-Sauce/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Allergene: Erdnüsse. Zutaten: Wasser, Zwiebeln*, Apfelsaft aus Apfelsaftkonzentrat*, ERDNÜSSE*(9,30%), Tomatenmark*einfach konzentriert, Kokosmus*(3,30%), Kokosfett*(2,60%), Maisstärke*, Tamarinde*, Meersalz, Knoblauch*, Gewürze* (Ingwer*, Kurkuma*, Paprika* edelsüß, Koriander*, Zimt*, Bockshornklee*, Anis*, Pfeffer* schwarz, Kreuzkümmel*), Agavendicksaft*, Erbsenprotein* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040293248: Stärke 1,18 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040293248"
+   ],
+   "starchG": 1.18
   },
   {
    "id": "019ada1d-8d4f-7b94-8c4c-55a4da7a17cd",
@@ -7844,7 +8040,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/800640/Schmetterlings-Muesli/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Gluten (Getreide). Zutaten: HAFERVOLLKORNFLOCKEN*(68,00%), rosa Getreide-Schmetterlinge* (10,00%) (WEIZENMEHL*, Reismehl*, Apfelkonzentrat*, Rettichkonzentrat*, schwarzes Johannisbeerenkonzentrat*), DINKELVOLLKORNFLOCKEN* (eine WEIZENart)(9,00%), WEIZEN gepufft* (4,00%) (WEIZENVOLLKORN*, Honig*), WEIZENFLAKES* (WEIZEN*), Datteln* gemahlen, Apfelwürfel* getrocknet, Beeren* gefriergetrocknet (2,10%) (Heidelbeeren*, Erdbeeren*) *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040266143"
+   ]
   },
   {
    "id": "019ad514-0639-78c3-8edf-a213703ab344",
@@ -8061,7 +8260,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/704565/Soja-Schnetzel-fein/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Soja. Zutaten: SOJABOHNEN* texturiert und teilentfettet *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040125914"
+   ]
   },
   {
    "id": "019a8e9a-0907-7453-8326-a1de0133764f",
@@ -8079,7 +8281,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/704515/Soja-Schnetzel-grob/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Soja. Zutaten: SOJABOHNEN* texturiert und teilentfettet *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040118916"
+   ]
   },
   {
    "id": "019a9132-5689-71ef-838f-9539b228be15",
@@ -8150,8 +8355,14 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/600135/Sonnenblumenkerne/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Zutaten: Sonnenblumenkerne*, geschält *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/600135/Sonnenblumenkerne/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Zutaten: Sonnenblumenkerne*, geschält *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040160694: einfach ungesättigte Fettsäuren 11,2 g, mehrfach ungesättigte Fettsäuren 36,59 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040005490",
+    "4006040160694"
+   ],
+   "monoFatG": 11.2,
+   "polyFatG": 36.59
   },
   {
    "id": "019af343-3630-72c8-8360-0374752b34b9",
@@ -8331,8 +8542,14 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/500100/Spaghetti-Vollkorn/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENVOLLKORNGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/500100/Spaghetti-Vollkorn/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENVOLLKORNGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040150015: einfach ungesättigte Fettsäuren 0,29 g, mehrfach ungesättigte Fettsäuren 0,9 g, Stärke 60,8 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040150015"
+   ],
+   "monoFatG": 0.29,
+   "polyFatG": 0.9,
+   "starchG": 60.8
   },
   {
    "id": "019ab251-fbc7-784f-8d98-efd77058f6fc",
@@ -8350,7 +8567,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/503560/Spaghettini-Semola-No.3/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040152248"
+   ]
   },
   {
    "id": "019ae928-e7ca-7660-880b-37d78d3d2f0a",
@@ -8368,7 +8588,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/503520/Spaghettoni-Semola-No.7/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040100126"
+   ]
   },
   {
    "id": "019ae5ab-9495-7570-86cc-ea5be7e1cc62",
@@ -8421,8 +8644,13 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/503720/Spirelli-Semola/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/503720/Spirelli-Semola/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040155041: einfach ungesättigte Fettsäuren 0,15 g, mehrfach ungesättigte Fettsäuren 0,54 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040155041"
+   ],
+   "monoFatG": 0.15,
+   "polyFatG": 0.54
   },
   {
    "id": "019a937b-9dce-7dce-81f5-0d4733df7f09",
@@ -8440,7 +8668,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/500500/Spirelli-Vollkorn/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENVOLLKORNGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040020684"
+   ]
   },
   {
    "id": "019ad197-9a26-7dd4-8ffe-d8afb0730064",
@@ -8818,7 +9049,12 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/810205/Studentenfutter/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Schalenfrüchte. Zutaten: Sultaninen* geölt (Sultaninen*, Sonnenblumenöl*), CASHEWKERNE*, PARANUSSKERNE*, MANDELN*, HASELNÜSSE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040185116",
+    "4006040185215",
+    "4006040314967"
+   ]
   },
   {
    "id": "019a0306-c37f-71bf-88be-7253e8dbb068",
@@ -8853,8 +9089,15 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/302160/Sultaninen/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Sultaninen*, Sonnenblumenöl* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/302160/Sultaninen/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Sultaninen*, Sonnenblumenöl* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040537410: einfach ungesättigte Fettsäuren 0,05 g, mehrfach ungesättigte Fettsäuren 0,05 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040125402",
+    "4006040537410",
+    "4006040776376"
+   ],
+   "monoFatG": 0.05,
+   "polyFatG": 0.05
   },
   {
    "id": "019a47d1-2798-7c2c-82a0-441f473a701b",
@@ -8925,8 +9168,13 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/503840/Tagliatelle-Semola/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/503840/Tagliatelle-Semola/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: HARTWEIZENGRIESS* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040074328: einfach ungesättigte Fettsäuren 0,15 g, mehrfach ungesättigte Fettsäuren 0,54 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040074328"
+   ],
+   "monoFatG": 0.15,
+   "polyFatG": 0.54
   },
   {
    "id": "019a3c5f-aa82-70cd-8817-cb6cc43edceb",
@@ -8943,8 +9191,12 @@
    "saltG": 0.07,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/170100/Tahin-Sesammus/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,5 g. Allergene: Sesam. Zutaten: SESAM* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/170100/Tahin-Sesammus/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Zucker < 0,5 g. Allergene: Sesam. Zutaten: SESAM* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040004110: Stärke 0,4 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040004110"
+   ],
+   "starchG": 0.4
   },
   {
    "id": "019a935f-b956-78df-8274-479c7ba9b112",
@@ -9142,7 +9394,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1204165/Tomaten-getrocknet/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Tomaten* getrocknet(84,00%), Salz *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040277095"
+   ]
   },
   {
    "id": "019ac694-6805-7ad3-86d3-7f9b60c7b29b",
@@ -9249,8 +9504,14 @@
    "saltG": 12.4,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1204100/Tomaten-Soft/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Tomaten*(88,00%), Meersalz *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/1204100/Tomaten-Soft/ (Stand 21.12.2026); Werte je 100 g laut Seite. Zutaten: Tomaten*(88,00%), Meersalz *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040116547: einfach ungesättigte Fettsäuren 0,03 g, mehrfach ungesättigte Fettsäuren 0,11 g, Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040116547"
+   ],
+   "monoFatG": 0.03,
+   "polyFatG": 0.11,
+   "starchG": 0.0
   },
   {
    "id": "019aa054-2fbb-777f-88a2-220d3488e189",
@@ -9411,8 +9672,12 @@
    "saltG": 0.5,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1300195/Tomatensauce-Familia/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Zutaten: Tomaten*(99,30%), Meersalz, Basilikum* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/1300195/Tomatensauce-Familia/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Zutaten: Tomaten*(99,30%), Meersalz, Basilikum* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040290391: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040290391"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a0b8a-a58b-79dd-8cdc-12938a2129d5",
@@ -9519,8 +9784,12 @@
    "saltG": 1.5,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/1300280/Tomatensauce-Olivia/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Zutaten: Tomaten*(82,00%), Oliven*(10,00%), Zwiebeln*, Olivenöl* nativ extra(2,00%), Meersalz, Kapern*(1,00%), Rohrzucker*, Petersilie*, Oregano* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/1300280/Tomatensauce-Olivia/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Zutaten: Tomaten*(82,00%), Oliven*(10,00%), Zwiebeln*, Olivenöl* nativ extra(2,00%), Meersalz, Kapern*(1,00%), Rohrzucker*, Petersilie*, Oregano* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040112402: Stärke 0,03 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040112402"
+   ],
+   "starchG": 0.03
   },
   {
    "id": "019a5e78-2478-764f-883a-c91ca6c36a8b",
@@ -9682,7 +9951,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1300260/Tomatensauce-Tradizionale/ (Stand 21.12.2026); Werte je 100 ml laut Seite. Zutaten: Tomaten*(89,00%), Zwiebeln*(8,00%), Basilikum*, Meersalz, Knoblauch*, Petersilie*, Olivenöl* nativ extra(0,20%), Oregano*, Rosmarin* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040278092"
+   ]
   },
   {
    "id": "019a464d-6374-7a59-85d1-5a3a7fb0d31e",
@@ -9952,7 +10224,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/403460/Vollkorn-Buchweizen-gepufft/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Gluten (Getreide). Zutaten: Vollkorn Buchweizen* gepufft *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040353720"
+   ]
   },
   {
    "id": "019a246d-c98d-74ff-8332-33e574153e01",
@@ -9969,8 +10244,12 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://shop.rapunzel.de/402060/Vollkorn-Quinoa-gepufft/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Zutaten: Vollkorn Quinoa* gepufft *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "notes": "Angaben laut https://shop.rapunzel.de/402060/Vollkorn-Quinoa-gepufft/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Zutaten: Vollkorn Quinoa* gepufft *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung. Ergänzt aus Open Food Facts (Code 4006040131427: Stärke 0 g).",
+   "archived": false,
+   "barcodes": [
+    "4006040131427"
+   ],
+   "starchG": 0.0
   },
   {
    "id": "019a6838-91cf-79c2-8443-eac594da376a",
@@ -10006,7 +10285,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1430705/Vollmilch-Kuvertuere/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Milch. Zutaten: Rohrzucker*, VOLLMILCHPULVER*(27,00%), Kakaobutter*, Kakaomasse*, Emulgator Lecithine*, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040367826"
+   ]
   },
   {
    "id": "019af5a2-86ba-7009-8a75-5718f86e0b88",
@@ -10024,7 +10306,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1430200/Vollmilch-Schokolade/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Milch. Zutaten: Rohrzucker*, VOLLMILCHPULVER*(27,00%), Kakaobutter*, Kakaomasse*, Emulgator Sonnenblumenlecithin*, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040130574",
+    "4006040209904"
+   ]
   },
   {
    "id": "019a5536-3b98-74d3-80ea-75a51eaba84f",
@@ -10042,7 +10328,11 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1430205/Vollmilch-Schokolade/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Milch. Zutaten: Zucker* (Vollrohrzucker*, Rohrzucker*), VOLLMILCHPULVER*(27,00%), Kakaobutter*, Kakaomasse*, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040130574",
+    "4006040209904"
+   ]
   },
   {
    "id": "019a55e0-beb7-71df-8453-0965460bbc96",
@@ -10222,7 +10512,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/202175/Walnusskerne-Haelften/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Schalenfrüchte. Zutaten: WALNUSSKERNE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040174943"
+   ]
   },
   {
    "id": "019ab6a1-59b0-7f74-83f8-24df58a03b99",
@@ -10240,7 +10533,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/202250/Walnusskernstueckchen/ (Stand 21.12.2026); Werte je 100 g laut Seite. Als 0 bzw. Obergrenze eingetragen (Seite: „kleiner als“): Salz < 0,01 g. Allergene: Schalenfrüchte. Zutaten: WALNUSSKERNE* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040173403"
+   ]
   },
   {
    "id": "019a6bbb-475d-7bfd-8775-10bdca15d4ea",
@@ -10439,7 +10735,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://shop.rapunzel.de/1430785/Zartbitter-Kuvertuere/ (Stand 21.12.2026); Werte je 100 g laut Seite. Allergene: Milch. Zutaten: Kakaomasse*, Rohrzucker*, Kakaobutter*, Emulgator Lecithine*, Bourbon Vanille* *aus kontrolliert ökologischer Erzeugung **aus biodynamischer Erzeugung.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4006040365495"
+   ]
   },
   {
    "id": "019a39f9-a8ff-708d-872e-7bcd03c78bc5",
@@ -10802,5 +11101,17 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019ad720-093a-7bd8-81fe-7a4836bd69f7",
+   "into": "019abff5-0771-76e1-89fe-8f122b777212"
+  },
+  {
+   "kind": "food",
+   "from": "019a69f5-fa69-7c25-8a8f-deca72158fb9",
+   "into": "019aeb87-7de0-7498-8828-cfe7ea79a6e9"
+  }
+ ]
 }

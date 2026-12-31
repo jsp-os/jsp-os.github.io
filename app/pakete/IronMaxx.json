@@ -5,7 +5,7 @@
   "key": "ironmaxx",
   "manufacturer": "IronMaxx",
   "title": "IronMaxx – Lebensmittel und Supplements",
-  "version": "2026.12.27.1",
+  "version": "2026.12.31.5",
   "source": "https://www.ironmaxx.de",
   "description": "Produkte von IronMaxx laut ironmaxx.de, je Sorte ein Eintrag. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -3064,24 +3064,6 @@
    }
   },
   {
-   "id": "019a31b3-114e-7ffb-8ad6-761de91e3f81",
-   "name": "100% Whey Protein – Weiße Schokolade-Erdbeere",
-   "brand": "IronMaxx",
-   "basisUnit": "g",
-   "energyKcal": 403.0,
-   "proteinG": 71.0,
-   "carbsG": 16.0,
-   "fatG": 5.6,
-   "fiberG": null,
-   "sugarG": 6.8,
-   "saturatedFatG": 2.5,
-   "saltG": 0.55,
-   "portionName": "Portion",
-   "portionAmount": 50.0,
-   "notes": "Angaben laut https://www.ironmaxx.de/products/100-whey-protein-beutel-weisse-schokolade-erdbeere-500g (Stand 12.11.2026), Sorte Weiße Schokolade-Erdbeere; Werte je 100 g. Portion laut Tabelle: Pro 50g Pulver.",
-   "archived": false
-  },
-  {
    "id": "019ac705-def6-760f-8e9b-db3926709260",
    "name": "100% Whey Protein – White Choc Coconut",
    "brand": "IronMaxx",
@@ -4027,7 +4009,7 @@
    }
   },
   {
-   "id": "019ae58c-90f5-737b-80a5-14b04b597ffd",
+   "id": "019a7da2-4156-78ad-8678-eb6849170577",
    "name": "Clear Whey Isolate ZERO – Wild Berries",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4036,7 +4018,7 @@
    "carbsG": 2.1,
    "fatG": 0.0,
    "fiberG": null,
-   "sugarG": null,
+   "sugarG": 0.5,
    "saturatedFatG": null,
    "saltG": 0.07,
    "portionName": "Portion",
@@ -4194,7 +4176,7 @@
    ]
   },
   {
-   "id": "019afc96-39e3-71fa-850e-16e55fda213a",
+   "id": "019aa3fb-8403-7e04-8c6b-a30b49b73ac4",
    "name": "Fitness Pizza",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4202,14 +4184,17 @@
    "proteinG": 35.4,
    "carbsG": 39.1,
    "fatG": 4.7,
-   "fiberG": null,
+   "fiberG": 6.9,
    "sugarG": 2.3,
    "saturatedFatG": 1.5,
    "saltG": 2.48,
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ironmaxx.de/products/protein-pizza (Stand 12.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260426834047"
+   ]
   },
   {
    "id": "019a2c26-e679-7601-85eb-f73566bdb5b3",
@@ -5276,7 +5261,7 @@
    "archived": false
   },
   {
-   "id": "019ac44a-7549-7185-8868-53162eda1279",
+   "id": "019a7754-c924-7cb0-8997-bbd4d29c3909",
    "name": "Prococo® – Coconut Caramel",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -5288,13 +5273,13 @@
    "sugarG": 17.0,
    "saturatedFatG": 21.0,
    "saltG": 0.29,
-   "portionName": null,
-   "portionAmount": null,
+   "portionName": "Portion",
+   "portionAmount": 48.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/prococo®-24x48g-tray-coconut-caramel (Stand 12.11.2026), Sorte Coconut Caramel; Werte je 100 g.",
    "archived": false
   },
   {
-   "id": "019ad5c4-0e3d-78f5-84be-8a9fd7c2f819",
+   "id": "019a1ebb-8fcf-763d-8c43-36869773a7b8",
    "name": "Prococo® – White Choc Coconut Caramel",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -5306,8 +5291,8 @@
    "sugarG": 14.0,
    "saturatedFatG": 21.0,
    "saltG": 0.26,
-   "portionName": null,
-   "portionAmount": null,
+   "portionName": "Portion",
+   "portionAmount": 48.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/prococo®-24x48g-tray-white-choc-coconut-caramel (Stand 12.11.2026), Sorte White Choc Coconut Caramel; Werte je 100 g.",
    "archived": false
   },
@@ -6407,7 +6392,7 @@
    "archived": false
   },
   {
-   "id": "019aae19-61ac-7be1-8f7a-4c7f10b74572",
+   "id": "019aa2f5-6732-7e6a-892c-79934cdf5f56",
    "name": "Protein Cracker – Cheese",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -6417,7 +6402,7 @@
    "fatG": 7.4,
    "fiberG": null,
    "sugarG": 1.6,
-   "saturatedFatG": null,
+   "saturatedFatG": 0.6,
    "saltG": 3.3,
    "portionName": "Portion",
    "portionAmount": 50.0,
@@ -6500,7 +6485,7 @@
    "archived": false
   },
   {
-   "id": "019a34a9-b3f7-738e-8e12-9a2945bd07d0",
+   "id": "019ac547-7e5a-756d-8c96-3dc7efd6a9fe",
    "name": "Protein Creme – Pistachio",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -6515,7 +6500,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.ironmaxx.de/products/ironmaxx-protein-creme-200g-pistazie (Stand 12.11.2026), Sorte Pistachio; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648137162"
+   ]
   },
   {
    "id": "019a02c0-fa22-7b94-8b89-85139d25cc37",
@@ -6575,7 +6563,7 @@
    ]
   },
   {
-   "id": "019a5948-8e68-7c9d-8861-73ef5687a4bd",
+   "id": "019a729a-3b48-72c7-8da8-2b5354a974fb",
    "name": "Protein Müsli – Cookies & Chocolate",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -6585,7 +6573,7 @@
    "fatG": 16.0,
    "fiberG": 9.3,
    "sugarG": 8.3,
-   "saturatedFatG": null,
+   "saturatedFatG": 3.0,
    "saltG": 0.98,
    "portionName": "Portion",
    "portionAmount": 50.0,
@@ -6593,7 +6581,7 @@
    "archived": false
   },
   {
-   "id": "019a7c89-f626-788c-804a-4bd4a1dc401e",
+   "id": "019aa32d-a44a-760f-87c4-5f845adacb59",
    "name": "Protein Müsli – Dark Chocolate",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -6603,7 +6591,7 @@
    "fatG": 15.0,
    "fiberG": 9.0,
    "sugarG": 9.4,
-   "saturatedFatG": null,
+   "saturatedFatG": 3.0,
    "saltG": 1.17,
    "portionName": "Portion",
    "portionAmount": 50.0,
@@ -7449,8 +7437,8 @@
    "sugarG": 11.0,
    "saturatedFatG": 16.0,
    "saltG": 0.52,
-   "portionName": null,
-   "portionAmount": null,
+   "portionName": "Portion",
+   "portionAmount": 39.0,
    "notes": "Angaben laut https://www.ironmaxx.de/products/wafix-24x39g-tray-white-peanut-caramel (Stand 12.11.2026), Sorte White Peanut Caramel; Werte je 100 g.",
    "archived": false,
    "barcodes": [
@@ -7740,7 +7728,7 @@
    }
   },
   {
-   "id": "019a39e1-f610-7f44-8818-55855517ef04",
+   "id": "019a8303-9ccf-73d3-87fd-ab3759740d84",
    "name": "100% EAAs Ultra Strong",
    "manufacturer": "IronMaxx",
    "unit": "Tablette(n)",
@@ -7757,11 +7745,15 @@
     "phenylalanine": 800.0,
     "threonine": 680.0,
     "tryptophan": 120.0,
-    "valine": 520.0
+    "valine": 520.0,
+    "energy": 31.0,
+    "protein": 6.4,
+    "saturated_fat": 0.3,
+    "sugar": 0.0
    }
   },
   {
-   "id": "019a64da-5f79-7788-848c-4ea8a653abd7",
+   "id": "019a8b3b-14fe-7410-8d66-4b8ea2d27e7e",
    "name": "100% EAAs Zero – Cola Lime",
    "manufacturer": "IronMaxx",
    "unit": "g",
@@ -7781,7 +7773,9 @@
     "saturated_fat": 0.0,
     "threonine": 1288.0,
     "tryptophan": 75.0,
-    "valine": 1500.0
+    "valine": 1500.0,
+    "histidine": 93.0,
+    "lysine": 1635.0
    }
   },
   {
@@ -7859,7 +7853,7 @@
    }
   },
   {
-   "id": "019a85f1-1cd7-7115-8d45-6e0439cddc8f",
+   "id": "019a6562-f268-7f05-817e-a678df7de48c",
    "name": "100% EAAs Zero – Peach Ice Tea",
    "manufacturer": "IronMaxx",
    "unit": "g",
@@ -7880,11 +7874,14 @@
     "sugar": 0.6,
     "threonine": 1288.0,
     "tryptophan": 75.0,
-    "valine": 1500.0
+    "valine": 1500.0,
+    "fiber": 1.9,
+    "lysine": 1635.0,
+    "saturated_fat": 0.0
    }
   },
   {
-   "id": "019a09cb-a42a-7637-8428-71a36a7da3ec",
+   "id": "019af4d2-260d-7f5c-8ca6-1d3479c40d7d",
    "name": "100% EAAs Zero – Pink Grapefruit",
    "manufacturer": "IronMaxx",
    "unit": "g",
@@ -7905,11 +7902,13 @@
     "saturated_fat": 0.0,
     "threonine": 1288.0,
     "tryptophan": 75.0,
-    "valine": 1500.0
+    "valine": 1500.0,
+    "fiber": 0.8,
+    "lysine": 1635.0
    }
   },
   {
-   "id": "019af5c5-aaf7-7abb-8a42-36bf3014a2b6",
+   "id": "019a0ae6-4340-7e9d-8348-e594e26a5199",
    "name": "100% EAAs Zero – Sunny Orange",
    "manufacturer": "IronMaxx",
    "unit": "g",
@@ -7930,7 +7929,9 @@
     "saturated_fat": 0.0,
     "threonine": 1288.0,
     "tryptophan": 75.0,
-    "valine": 1500.0
+    "valine": 1500.0,
+    "fiber": 1.1,
+    "lysine": 1635.0
    }
   },
   {
@@ -7984,7 +7985,7 @@
    }
   },
   {
-   "id": "019a947a-e6e3-7530-8775-6fc276cb3a83",
+   "id": "019aa280-0f67-7c4c-84de-6f22d3fbf1c7",
    "name": "100% EAAs Zero – Wild Berries",
    "manufacturer": "IronMaxx",
    "unit": "g",
@@ -8004,7 +8005,10 @@
     "sugar": 0.0,
     "threonine": 818.0,
     "tryptophan": 218.0,
-    "valine": 1636.0
+    "valine": 1636.0,
+    "histidine": 545.0,
+    "lysine": 1841.0,
+    "saturated_fat": 0.0
    }
   },
   {
@@ -9487,7 +9491,7 @@
    }
   },
   {
-   "id": "019aeb7c-c01b-7bd5-86b7-ac9b377f6aea",
+   "id": "019ad892-2fc5-7ef8-8925-689972e782eb",
    "name": "Vitamin B Bioactive",
    "manufacturer": "IronMaxx",
    "unit": "Kapsel(n)",
@@ -9502,7 +9506,10 @@
     "vit_b3": 48.0,
     "vit_b5": 18.0,
     "vit_b6": 4.2,
-    "vit_b9": 600.0
+    "vit_b9": 600.0,
+    "carbs": 0.5,
+    "energy": 3.0,
+    "sugar": 0.0
    }
   },
   {
@@ -9703,6 +9710,258 @@
     "vit_e": 3.6,
     "zinc": 25.0
    }
+  }
+ ],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019a1c24-5dff-737e-8695-9a56adbba671",
+   "into": "019a53d9-5f4e-7da4-876e-3babe622218d"
+  },
+  {
+   "kind": "food",
+   "from": "019aea20-43d6-72e1-826f-695798c55f02",
+   "into": "019aaac8-c6d4-7799-8e70-2b3e07c8d3b0"
+  },
+  {
+   "kind": "food",
+   "from": "019a3caf-310a-75e5-8e57-b20e75898cc6",
+   "into": "019acda0-6931-7950-8c1d-816910e320b0"
+  },
+  {
+   "kind": "food",
+   "from": "019a9b43-300f-7412-8e84-6ee387039417",
+   "into": "019a441e-4231-703a-8bb9-eaff7977626d"
+  },
+  {
+   "kind": "food",
+   "from": "019a1ccc-7b12-762f-8eed-9f373899f793",
+   "into": "019ab329-1d37-7992-8168-6183f825d936"
+  },
+  {
+   "kind": "food",
+   "from": "019ac33b-5f17-7c1e-8a98-1fd92b6b31e2",
+   "into": "019ae00e-be85-724a-845f-c3da662a2de3"
+  },
+  {
+   "kind": "food",
+   "from": "019a4461-777f-73c7-861d-c9e9b108cc6c",
+   "into": "019a1a28-c7e2-7146-8cf7-585977c3e852"
+  },
+  {
+   "kind": "food",
+   "from": "019a6fcd-34c0-77b1-8b7a-fca970c7defa",
+   "into": "019a755d-1963-7e32-8a48-8284f5ecf76d"
+  },
+  {
+   "kind": "food",
+   "from": "019a778d-210e-73ef-804a-7547276820ed",
+   "into": "019a218d-6b5e-796a-8c3d-4bcedecb2920"
+  },
+  {
+   "kind": "food",
+   "from": "019a9f34-2dbf-7c88-8ca5-3bb896cf2dfe",
+   "into": "019a218d-6b5e-796a-8c3d-4bcedecb2920"
+  },
+  {
+   "kind": "food",
+   "from": "019a037a-c261-76d7-8c26-0a2cf492b170",
+   "into": "019aeb79-52fd-70d3-80e0-65adcefbfb22"
+  },
+  {
+   "kind": "food",
+   "from": "019ae53a-6c7a-7d62-8cf9-d982f85accce",
+   "into": "019aabe8-2c76-7a00-8d7c-19d247c2244d"
+  },
+  {
+   "kind": "food",
+   "from": "019a9d0e-e53b-7e5e-850c-9adff37cc641",
+   "into": "019a0610-f61e-70fc-87b3-c32f424beb47"
+  },
+  {
+   "kind": "food",
+   "from": "019a31b3-114e-7ffb-8ad6-761de91e3f81",
+   "into": "019a4492-aaf2-7313-8c78-557a4b165267"
+  },
+  {
+   "kind": "food",
+   "from": "019ac1e4-3789-750d-8630-88e57702b139",
+   "into": "019aab8e-bf7d-79e5-8f5d-1ca30c2ac6cb"
+  },
+  {
+   "kind": "food",
+   "from": "019ae183-14c6-7a81-8485-e34449a31094",
+   "into": "019a024c-bff0-781b-81b2-d7d0617cf1c9"
+  },
+  {
+   "kind": "food",
+   "from": "019a3320-600c-7896-81c9-7860bb1bd960",
+   "into": "019a8245-9488-79d1-82dd-2aca2ebab7dc"
+  },
+  {
+   "kind": "food",
+   "from": "019a8845-3214-7634-87bf-09b55af3e5c1",
+   "into": "019a527c-f154-7d55-81c1-d1261eef2630"
+  },
+  {
+   "kind": "food",
+   "from": "019ae58c-90f5-737b-80a5-14b04b597ffd",
+   "into": "019a7da2-4156-78ad-8678-eb6849170577"
+  },
+  {
+   "kind": "food",
+   "from": "019afc96-39e3-71fa-850e-16e55fda213a",
+   "into": "019aa3fb-8403-7e04-8c6b-a30b49b73ac4"
+  },
+  {
+   "kind": "food",
+   "from": "019a9f17-0e86-75c2-8618-d6f2d6ee76f6",
+   "into": "019aea52-f817-7ad7-8664-11bec0792a5a"
+  },
+  {
+   "kind": "food",
+   "from": "019aa536-46b7-7b3b-8cf0-1f35b78f121f",
+   "into": "019ac0b4-d121-718c-8f75-7d9b4044f8ec"
+  },
+  {
+   "kind": "food",
+   "from": "019a226a-15f4-7765-8174-ed64f9c50303",
+   "into": "019a8f00-1baa-7acf-8eec-d771f64ff46c"
+  },
+  {
+   "kind": "food",
+   "from": "019a2cde-0c72-7cfa-8dfd-b94901dceded",
+   "into": "019adca9-f9bb-7045-804c-ec0474a0485e"
+  },
+  {
+   "kind": "food",
+   "from": "019ac44a-7549-7185-8868-53162eda1279",
+   "into": "019a7754-c924-7cb0-8997-bbd4d29c3909"
+  },
+  {
+   "kind": "food",
+   "from": "019ad5c4-0e3d-78f5-84be-8a9fd7c2f819",
+   "into": "019a1ebb-8fcf-763d-8c43-36869773a7b8"
+  },
+  {
+   "kind": "food",
+   "from": "019a8242-2daa-709f-86cc-afa73faa5bb9",
+   "into": "019a6e17-3416-72b0-8608-142564ac93f8"
+  },
+  {
+   "kind": "food",
+   "from": "019a3eeb-67fd-7210-8d99-eaa3afd51bd2",
+   "into": "019a46f0-7d0c-7bc8-8e2b-199bccc58978"
+  },
+  {
+   "kind": "food",
+   "from": "019ab225-c5eb-75e9-8bb4-764c5d0ad0dc",
+   "into": "019a06e1-1ddf-7420-8a89-ebddbd15f710"
+  },
+  {
+   "kind": "food",
+   "from": "019a8d91-93f6-7139-83ca-907025ced473",
+   "into": "019aaab3-86f4-772b-8228-33b3e1b03609"
+  },
+  {
+   "kind": "food",
+   "from": "019aae19-61ac-7be1-8f7a-4c7f10b74572",
+   "into": "019aa2f5-6732-7e6a-892c-79934cdf5f56"
+  },
+  {
+   "kind": "food",
+   "from": "019a7b52-da41-79e4-8854-fc36f1b40a20",
+   "into": "019ab579-5b62-7613-88e6-1f94dffc69f7"
+  },
+  {
+   "kind": "food",
+   "from": "019a34a9-b3f7-738e-8e12-9a2945bd07d0",
+   "into": "019ac547-7e5a-756d-8c96-3dc7efd6a9fe"
+  },
+  {
+   "kind": "food",
+   "from": "019a5948-8e68-7c9d-8861-73ef5687a4bd",
+   "into": "019a729a-3b48-72c7-8da8-2b5354a974fb"
+  },
+  {
+   "kind": "food",
+   "from": "019a7c89-f626-788c-804a-4bd4a1dc401e",
+   "into": "019aa32d-a44a-760f-87c4-5f845adacb59"
+  },
+  {
+   "kind": "food",
+   "from": "019a3913-31cc-75ad-8592-4d5d62534d4c",
+   "into": "019a6572-beec-7949-82d9-93852ca7d386"
+  },
+  {
+   "kind": "food",
+   "from": "019a3767-76ad-7a29-8d28-4151803997a7",
+   "into": "019a6410-6234-7ced-8c91-044436ee77a9"
+  },
+  {
+   "kind": "food",
+   "from": "019aba86-bf62-70e3-8e46-c3208c3f8e1d",
+   "into": "019a5ac0-2670-7343-8834-f8b45afe2200"
+  },
+  {
+   "kind": "food",
+   "from": "019aa0ca-810b-7472-86aa-bff494301d2d",
+   "into": "019a7d14-99f3-7289-8c4c-055e040f4d28"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a39e1-f610-7f44-8818-55855517ef04",
+   "into": "019a8303-9ccf-73d3-87fd-ab3759740d84"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a64da-5f79-7788-848c-4ea8a653abd7",
+   "into": "019a8b3b-14fe-7410-8d66-4b8ea2d27e7e"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a85f1-1cd7-7115-8d45-6e0439cddc8f",
+   "into": "019a6562-f268-7f05-817e-a678df7de48c"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a09cb-a42a-7637-8428-71a36a7da3ec",
+   "into": "019af4d2-260d-7f5c-8ca6-1d3479c40d7d"
+  },
+  {
+   "kind": "supplement",
+   "from": "019af5c5-aaf7-7abb-8a42-36bf3014a2b6",
+   "into": "019a0ae6-4340-7e9d-8348-e594e26a5199"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a947a-e6e3-7530-8775-6fc276cb3a83",
+   "into": "019aa280-0f67-7c4c-84de-6f22d3fbf1c7"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ac8a0-3458-7750-8de6-4704620c830f",
+   "into": "019a920d-899f-7a63-8bcc-b727969924b8"
+  },
+  {
+   "kind": "supplement",
+   "from": "019aeb3c-ceee-783b-848a-e4a2fc2f36a2",
+   "into": "019a3eb4-bf19-76fc-8e65-33a75c5359d3"
+  },
+  {
+   "kind": "supplement",
+   "from": "019aeb7c-c01b-7bd5-86b7-ac9b377f6aea",
+   "into": "019ad892-2fc5-7ef8-8925-689972e782eb"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a080e-8e81-7616-89b2-f5f9b1b70843",
+   "into": "019ae47a-e687-74a5-8725-695d85e97ca4"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a86d1-9f7e-7e5d-830f-a453d5be024c",
+   "into": "019ad8b3-2bd2-7853-819f-1bdb071fbeda"
   }
  ]
 }

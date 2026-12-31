@@ -15101,20 +15101,16 @@ var TECA_PATTERNS = {
     // Standing glutes (SP300)
     "teca-ete170",
     // Abductor (ETE170)
-    "teca-dnn12",
+    "teca-dnn12"
     // Abductors (DNN12)
-    "teca-ete170-lg"
-    // Abductor (ETE170-LG)
   ],
   adduction: [
     "teca-sp160",
     // Adductor (SP160)
     "teca-ete160",
     // Adductor (ETE160)
-    "teca-dnn11",
+    "teca-dnn11"
     // Adductors (DNN11)
-    "teca-ete160-lg"
-    // Adductor (ETE160-LG)
   ],
   back_extension: [
     "teca-sp610",
@@ -15177,8 +15173,6 @@ var TECA_PATTERNS = {
     // Deadlift & Lunge (SUP10)
     "teca-dnn10",
     // Legs & Hips (DNN10)
-    "teca-ete230-lg",
-    // Deadlift & Lunge (ETE230-LG)
     "teca-psw10"
     // Deadlift & Lunge (PSW10)
   ],
@@ -15207,12 +15201,6 @@ var TECA_PATTERNS = {
     // Upper glutes (DNN13)
     "teca-dnn14",
     // Lower glutes (DNN14)
-    "teca-ete300-lg",
-    // Medium Gluteus (ETE300-LG)
-    "teca-ete310-lg",
-    // Gluteus press (ETE310-LG)
-    "teca-ete320-lg",
-    // Gluteus & Hips (ETE320-LG)
     "teca-psw08"
     // Glute & Hips (PSW08)
   ],
@@ -15225,8 +15213,6 @@ var TECA_PATTERNS = {
     // Squat (SUP09)
     "teca-dnn09",
     // Legs (DNN09)
-    "teca-ete180-lg",
-    // Squat (ETE180-LG)
     "teca-psw09",
     // Squat (PSW09)
     "teca-fp240-p"
@@ -15483,8 +15469,6 @@ var DHZ_PATTERNS = {
     // Back Extension (T935)
     "dhz-e7045-fusion",
     // Back Extension (E7045)
-    "dhz-e7045-prestige",
-    // Back Extension (E7045)
     "dhz-e7031",
     // Back Extension (E7031)
     "dhz-e7031a",
@@ -15527,8 +15511,6 @@ var DHZ_PATTERNS = {
     // Alternate Curling Machine (T908)
     "dhz-e7044-fusion",
     // Seated Preacher Curl (E7044)
-    "dhz-e7044-prestige",
-    // Seated Preacher Curl (E7044)
     "dhz-e7030",
     // Camber Curl (E7030)
     "dhz-e7030a",
@@ -15546,8 +15528,6 @@ var DHZ_PATTERNS = {
     "dhz-t937",
     // Seated Calf (T937)
     "dhz-e7062-fusion",
-    // Seated Calf (E7062)
-    "dhz-e7062-prestige",
     // Seated Calf (E7062)
     "dhz-a3062"
     // Seated Calf (A3062)
@@ -15582,8 +15562,6 @@ var DHZ_PATTERNS = {
     "dhz-e7073a",
     // Abdominal Isolator (E7073A)
     "dhz-e7037-fusion",
-    // Decline Abdominal Bench (E7037)
-    "dhz-e7037-prestige",
     // Decline Abdominal Bench (E7037)
     "dhz-d604",
     // Abdominal Crunch (D604)
@@ -15677,11 +15655,7 @@ var DHZ_PATTERNS = {
     // Pendulum Squat (T916)
     "dhz-e7057-fusion",
     // Hack Slide (E7057)
-    "dhz-e7057-prestige",
-    // Hack Slide (E7057)
     "dhz-e7065-fusion",
-    // Super Squat (E7065)
-    "dhz-e7065-prestige",
     // Super Squat (E7065)
     "dhz-a610",
     // Pendulum Squat (A610)
@@ -15809,8 +15783,6 @@ var DHZ_PATTERNS = {
     // Vertical Leg Press (T919)
     "dhz-e7056-fusion",
     // Angled Leg Press (E7056)
-    "dhz-e7056-prestige",
-    // Angled Leg Press (E7056)
     "dhz-e7003",
     // Leg Press (E7003)
     "dhz-e7003a",
@@ -15842,8 +15814,6 @@ var DHZ_PATTERNS = {
     "dhz-t905",
     // Super Declined Chest Press (T905)
     "dhz-e7041-fusion",
-    // Olympic Bench Decline (E7041)
-    "dhz-e7041-prestige",
     // Olympic Bench Decline (E7041)
     "dhz-a3041"
     // Olympic Decline Bench (A3041)
@@ -15882,8 +15852,6 @@ var DHZ_PATTERNS = {
     "dhz-t914",
     // Super Vertical Chest Press (T914)
     "dhz-e7043-fusion",
-    // Olympic Bench (E7043)
-    "dhz-e7043-prestige",
     // Olympic Bench (E7043)
     "dhz-e7008",
     // Vertical Press (E7008)
@@ -15924,8 +15892,6 @@ var DHZ_PATTERNS = {
     "dhz-t903",
     // Super Inclined Chest Press (T903)
     "dhz-e7042-fusion",
-    // Olympic Bench Incline (E7042)
-    "dhz-e7042-prestige",
     // Olympic Bench Incline (E7042)
     "dhz-a3042",
     // Olympic Incline Bench (A3042)
@@ -16051,8 +16017,6 @@ var DHZ_PATTERNS = {
     // Super Low Row (T904)
     "dhz-e7061-fusion",
     // Incline Level Row (E7061)
-    "dhz-e7061-prestige",
-    // Incline Level Row (E7061)
     "dhz-e7033",
     // Long Pull (E7033)
     "dhz-e7033a",
@@ -16096,8 +16060,6 @@ var DHZ_PATTERNS = {
     "dhz-t909",
     // Super Deltoid Press (T909)
     "dhz-e7051-fusion",
-    // Olympic Seated Bench (E7051)
-    "dhz-e7051-prestige",
     // Olympic Seated Bench (E7051)
     "dhz-e7006",
     // Shoulder Press (E7006)
@@ -16163,7 +16125,6 @@ var DHZ_COMBOS = {
   "H\xFCftbeugen / Dips": [
     ["dhz-u2047", "Vertical Knees Up / Dip (U2047)"],
     ["dhz-e7047-fusion", "Vertical Knees Up / Dip (E7047)"],
-    ["dhz-e7047-prestige", "Vertical Knees Up / Dip (E7047)"],
     ["dhz-a3047", "Vertical Knees Up / Dip (A3047)"]
   ],
   "Klimmzug / Dips": [
@@ -16284,8 +16245,6 @@ var DHZ_NO_PATTERN = [
   // Deluxe Weight Tree (T945)
   "dhz-e7077s-fusion",
   // Dumbbell Rack (E7077S)
-  "dhz-e7077s-prestige",
-  // Dumbbell Rack (E7077S)
   "dhz-emi1000",
   // Dual Cable Cross (EMI1000)
   "dhz-fs300p",
@@ -16298,39 +16257,21 @@ var DHZ_NO_PATTERN = [
   // Power Rack Smith Machine Combo (JN2063)
   "dhz-e7055-fusion",
   // Barbell Rack (E7055)
-  "dhz-e7055-prestige",
-  // Barbell Rack (E7055)
   "dhz-e7063-fusion",
-  // Smith Machine (E7063)
-  "dhz-e7063-prestige",
   // Smith Machine (E7063)
   "dhz-e7067-fusion",
   // Dumbbell Rack (E7067)
-  "dhz-e7067-prestige",
-  // Dumbbell Rack (E7067)
   "dhz-e7077-fusion",
-  // Dumbbell Rack (E7077)
-  "dhz-e7077-prestige",
   // Dumbbell Rack (E7077)
   "dhz-e7039-fusion",
   // Super Bench (E7039)
-  "dhz-e7039-prestige",
-  // Super Bench (E7039)
   "dhz-e7050-fusion",
-  // Squat Rack (E7050)
-  "dhz-e7050-prestige",
   // Squat Rack (E7050)
   "dhz-e7054-fusion",
   // Vertical Plate Tree (E7054)
-  "dhz-e7054-prestige",
-  // Vertical Plate Tree (E7054)
   "dhz-e7036-fusion",
   // Flat Bench (E7036)
-  "dhz-e7036-prestige",
-  // Flat Bench (E7036)
   "dhz-e7038-fusion",
-  // Multi Purpose Bench (E7038)
-  "dhz-e7038-prestige",
   // Multi Purpose Bench (E7038)
   "dhz-e7016",
   // Cable Cross (E7016)
@@ -29712,15 +29653,18 @@ function readiness(data, today, sleepGoalMin, grip = []) {
   } else missing.push(`Ruhepuls (${hr.reason})`);
   const night = data.sleep.find((s) => s.date === today);
   const from = shiftDays(today, -BASELINE_DAYS);
-  const earlier = data.sleep.filter((s) => inRange2(s.date, from, shiftDays(today, -1))).map((s) => s.sleepMin);
+  const naps = napMinutesByDate(data.naps ?? []);
+  const earlier = data.sleep.filter((s) => inRange2(s.date, from, shiftDays(today, -1))).map((s) => sleepWithNaps(s, naps));
   const sleepTarget = sleepGoalMin ?? (earlier.length >= 3 ? mean3(earlier) : null);
   if (night && sleepTarget) {
-    const ratio = night.sleepMin / sleepTarget;
+    const total = sleepWithNaps(night, naps);
+    const napMin = total - night.sleepMin;
+    const ratio = total / sleepTarget;
     factors.push({
       key: "sleep",
       label: "Schlaf",
       level: ratio >= 0.9 ? "good" : ratio >= 0.75 ? "caution" : "low",
-      text: `${formatDuration(night.sleepMin)} \xB7 ${formatNumber(ratio * 100, 0)} % ${sleepGoalMin ? "deines Schlafziels" : "deines Schnitts"} (${formatDuration(Math.round(sleepTarget))})`
+      text: `${formatDuration(total)} \xB7 ${formatNumber(ratio * 100, 0)} % ${sleepGoalMin ? "deines Schlafziels" : "deines Schnitts"} (${formatDuration(Math.round(sleepTarget))})${napMin > 0 ? ` \xB7 Nacht ${formatDuration(night.sleepMin)} + Nap ${formatDuration(napMin)}` : ""}`
     });
   } else missing.push("Schlaf der letzten Nacht");
   const loads = trainingLoadByDay(data.workouts);
@@ -89039,12 +88983,14 @@ var VERDICT_SOURCES = [
   CONN_SOURCES.deload
 ];
 var VERDICT_LITERATURE = "HRV-gef\xFChrtes Training: D\xFCking et al. 2021 (J Sci Med Sport 24:1180\u20131192), Manresa-Rocamora et al. 2021 (Int J Environ Res Public Health 18:10299)";
-var VERDICT_METHOD = "Grundlage ist der Erholungswert aus Recovery (HRV 35 %, Ruhepuls 20 %, Schlaf 25 %, Selbsteinsch\xE4tzung 20 %; HRV und Ruhepuls gegen deinen Normalbereich der 28 Tage davor): ab 70 \u201EGut erholt\u201C, 50\u201369 \u201EIm \xFCblichen Bereich\u201C, darunter \u201EWeniger erholt als \xFCblich\u201C. Bremsen senken die Stufe: HRV heute mehr als 20 % unter dem Mittel der 7 Vortage (dann immer \u201EWeniger erholt\u201C), Belastung der letzten 3 Tage \xFCber 160 % deines Schnitts oder Griffkraft mehr als 10 % unter deinem Schnitt (je eine Stufe). Ohne Erholungswert gilt die Einsch\xE4tzung aus den vorhandenen Bereichen. Dauerthemen kommen aus den Regeln zu deinen Hauptzielen (Mittel der letzten 14 Tage). Overview, Recovery und Insights zeigen dieselbe Aussage.";
+var VERDICT_METHOD = "Grundlage ist der Erholungswert aus Recovery (HRV 35 %, Ruhepuls 20 %, Schlaf 25 %, Selbsteinsch\xE4tzung 20 %; HRV und Ruhepuls gegen deinen Normalbereich der 28 Tage davor): ab 70 \u201EGut erholt\u201C, 50\u201369 \u201EIm \xFCblichen Bereich\u201C, darunter \u201EWeniger erholt als \xFCblich\u201C. Ein Nickerchen z\xE4hlt am selben Tag zum Schlaf (h\xF6chstens bis zum Ziel), und dein Gef\xFChl danach ersetzt Erholung und M\xFCdigkeit vom Morgen. Bremsen senken die Stufe: HRV heute mehr als 20 % unter dem Mittel der 7 Vortage (dann immer \u201EWeniger erholt\u201C), Belastung der letzten 3 Tage \xFCber 160 % deines Schnitts oder Griffkraft mehr als 10 % unter deinem Schnitt (je eine Stufe). Ohne Erholungswert gilt die Einsch\xE4tzung aus den vorhandenen Bereichen. Dauerthemen kommen aus den Regeln zu deinen Hauptzielen (Mittel der letzten 14 Tage). Overview, Recovery und Insights zeigen dieselbe Aussage.";
+var napText = (morning) => morning !== null ? ` mit Nap, am Morgen ${morning}` : "";
 var DOWN = { high: "normal", normal: "low", low: "low" };
 var FROM_LEVEL = { good: "high", caution: "normal", low: "low" };
 function dayVerdict(inp) {
   const r2 = inp.readiness;
-  const score2 = inp.day?.score ?? null;
+  const morning = inp.napNow && inp.napNow.now !== inp.napNow.morning ? inp.napNow.morning : null;
+  const score2 = inp.napNow?.now ?? inp.day?.score ?? null;
   const brakes = [];
   let band2 = score2 !== null ? scoreBand(score2) : r2.level ? FROM_LEVEL[r2.level] : null;
   if (band2 !== null) {
@@ -89063,11 +89009,12 @@ function dayVerdict(inp) {
   }
   const ongoing = (inp.advice ?? []).filter((a2) => a2.status === "act" && VERDICT_ONGOING_IDS.includes(a2.id)).map((a2) => ({ id: a2.id, title: a2.title, basis: a2.basis }));
   const label = band2 ? BAND_LABELS[band2] : "Noch keine Tagesaussage";
-  const scoreText = score2 !== null ? ` Erholungswert ${score2} von 100.` : "";
+  const scoreText = score2 !== null ? ` Erholungswert ${score2} von 100${napText(morning)}.` : "";
   const headline = band2 ? `${label}.${scoreText}${brakes.length ? ` Gebremst durch: ${brakes.join("; ")}.` : ""}` : "F\xFCr eine Tagesaussage fehlen noch Werte (mindestens zwei Bereiche aus HRV, Ruhepuls, Schlaf und Selbsteinsch\xE4tzung).";
   return {
     date: inp.date,
     score: score2,
+    morning,
     band: band2,
     label,
     headline,

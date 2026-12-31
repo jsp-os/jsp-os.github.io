@@ -5,7 +5,7 @@
   "key": "myprotein",
   "manufacturer": "Myprotein",
   "title": "Myprotein – Protein, Supplemente, Vitamine, Food und Vegan",
-  "version": "2026.12.14.1",
+  "version": "2026.12.31.5",
   "source": "https://www.myprotein.at",
   "description": "Produkte der Rubriken Protein, Supplemente, Vitamine, Food, Bars & Snacks und Vegan von www.myprotein.at (Stand 25.11.2026), je Geschmacksrichtung ein Eintrag: Protein, Food und Kohlenhydrate → Lebensmitteldatenbank; Supplemente und Vitamine → Supplementdatenbank. Nur Werte aus den Nährwertangaben der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -3040,24 +3040,6 @@
    "archived": false
   },
   {
-   "id": "019a4264-3b7f-7377-86a0-70c83eb7eefc",
-   "name": "Impact Whey Isolate Milchshake – Krispy Kreme® – Original Glazed™",
-   "brand": "Myprotein",
-   "basisUnit": "g",
-   "energyKcal": 364.0,
-   "proteinG": 70.0,
-   "carbsG": 12.0,
-   "fatG": 3.4,
-   "fiberG": null,
-   "sugarG": 6.8,
-   "saturatedFatG": 3.0,
-   "saltG": 0.97,
-   "portionName": "Portion",
-   "portionAmount": 32.0,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/impact-whey-isolate-milchshake-krispy-kreme/17765947/?variation=17765952 (Stand 25.11.2026), Sorte Original Glazed™; Werte je 100 g. Portion laut Tabelle: Pro 32 g.",
-   "archived": false
-  },
-  {
    "id": "019af06c-ac75-7d1b-8156-94a6483771ba",
    "name": "Impact Whey Isolate Milchshake – Krispy Kreme® Original Glazed™",
    "brand": "Myprotein",
@@ -5568,24 +5550,6 @@
    "archived": false
   },
   {
-   "id": "019a0bbf-c4d9-7ab4-85e7-0c9c7f940c82",
-   "name": "Origin Protein – Iron Man – Red Velvet Cake | MARVEL – MARVEL Iron Man - Red Velvet Cake",
-   "brand": "Myprotein",
-   "basisUnit": "g",
-   "energyKcal": 317.0,
-   "proteinG": 62.0,
-   "carbsG": 7.0,
-   "fatG": 4.5,
-   "fiberG": null,
-   "sugarG": 4.2,
-   "saturatedFatG": 2.7,
-   "saltG": 0.33,
-   "portionName": "Portion",
-   "portionAmount": 48.0,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/origin-protein-iron-man-red-velvet-cake-marvel/16003857/?variation=17538714 (Stand 25.11.2026), Sorte MARVEL Iron Man - Red Velvet Cake; Werte je 100 g. Portion laut Tabelle: Pro Portion (48g). Laut Seite basieren die Nährwertangaben auf „Variante Iron Man“.",
-   "archived": false
-  },
-  {
    "id": "019a1df2-7c18-7296-8a84-46167d85ab66",
    "name": "Origin Protein – Origin Protein Karamell-Keks",
    "brand": "Myprotein",
@@ -7751,19 +7715,6 @@
    }
   },
   {
-   "id": "019a7c4a-b114-70ac-8e63-87157d868537",
-   "name": "Flüssige L-Carnitin Aminosäuren (2)",
-   "manufacturer": "Myprotein",
-   "unit": "Kapsel(n)",
-   "servingAmount": 2.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/l-carnitin-aminosauren/10530146/?variation=12457417 (Stand 25.11.2026); Werte je 2 Kapseln. Laut Seite basieren die Nährwertangaben auf „GESCHMACKSNEUTRALEN“.",
-   "archived": false,
-   "values": {
-    "carnitine": 1000.0
-   }
-  },
-  {
    "id": "019ad9da-ee1c-73ce-8c73-cc3f65f36a81",
    "name": "L-Glutamin Aminosäuren – Geschmacksneutral",
    "manufacturer": "Myprotein",
@@ -8822,221 +8773,6 @@
    }
   },
   {
-   "id": "019a3b26-9b88-7987-87bc-e2965d945c1b",
-   "name": "THE Electro – HYROX – Wassermelone (2)",
-   "manufacturer": "Myprotein",
-   "unit": "g",
-   "servingAmount": 9.7,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/the-electro/16570436/?variation=14205283 (Stand 25.11.2026), Sorte Wassermelone; Werte je 9,7g. Weitere Angaben: D-Ribose 2,0g; AstraGin® 25mg; Fluorid 0,72mg (21%*); Vitamin D2 1,0μg (20%*). Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung WASSERMELONE“.",
-   "archived": false,
-   "values": {
-    "sodium": 650.0,
-    "potassium": 300.0,
-    "chloride": 263.0,
-    "calcium": 120.0,
-    "magnesium": 60.0,
-    "vit_c": 16.0,
-    "vit_b3": 3.3,
-    "iron": 2.9,
-    "vit_e": 2.5,
-    "zinc": 2.0,
-    "manganese": 0.41,
-    "vit_b2": 0.29,
-    "vit_b6": 0.29,
-    "vit_b1": 0.2,
-    "copper": 0.2,
-    "vit_a": 164.0,
-    "vit_b9": 40.9,
-    "iodine": 30.7,
-    "vit_k": 15.0,
-    "selenium": 11.0,
-    "molybdenum": 10.0,
-    "vit_b7": 10.0,
-    "chromium": 8.2,
-    "vit_b12": 0.51
-   }
-  },
-  {
-   "id": "019a1756-919c-79ed-8a3a-40375435fe71",
-   "name": "THE Electro – Geschmacksneutral (2)",
-   "manufacturer": "Myprotein",
-   "unit": "Portion(en)",
-   "servingAmount": 1.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/the-electro/16570436/?variation=15209411 (Stand 25.11.2026), Sorte Geschmacksneutral; Werte je Tagesportion. Weitere Angaben: Biotin 10 μg 20 D-Ribose 2,0 g - Natrium 648 mg - Chrom 8,2 μg 21 Kalium 303 mg 15 Chlorid 266 mg 33 Calcium 120 mg 15 Folsäure 40,9 μg 20 Jod 30,7 μg 20 Phosphor 93,1 mg 13 Magnesium 60,0 mg 16 Molybdän 10 μg 20 AstraGin® 25,0 mg - Vitamin C 16 mg 20 Niacin 3,3 mg 21 Selen 11 μg 20 Eisen 2,9 mg 21 Vitamin A 164 μg 21 Vitamin E 2,5 mg 21 Zink 2,0 mg 20 Pantothensäure 1,2 mg 20 Vitamin K 15 μg 20 Fluorid 0,72 mg 21 Vitamin D2 1,0 μg - Mangan 0,41 mg 21 Vitamin B2 0,3 mg 21 Vitamin B6 0,29 mg 21 Kupfer 0,20 mg 20 Vitamin B1 0,20 mg 18 Vitamin B12 0,51 μg 20 Biotin 10 μg 20 D-Ribose 2,0 g - Natrium 648 mg - Chrom 8,2 μg 21 Kalium 303 mg 15 Chlorid 266 mg 33 Calcium 120 mg 15 Folsäure 40,9 μg 20 Jod 30,7 μg 20 Phosphor 93,1 mg 13 Magnesium 60,0 mg 16 Molybdän 10 μg 20 AstraGin® 25,0 mg - Vitamin C 16 mg 20 Niac…",
-   "archived": false,
-   "values": {}
-  },
-  {
-   "id": "019a06e4-fd71-7cdd-80ec-bbd247b3d51d",
-   "name": "THE Electro – Black Cherry (2)",
-   "manufacturer": "Myprotein",
-   "unit": "g",
-   "servingAmount": 10.1,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/the-electro/16570436/?variation=16273533 (Stand 25.11.2026), Sorte Black Cherry; Werte je 10,1g. Weitere Angaben: D-Ribose 2,0g; AstraGin® 25mg; Fluorid 0,72mg (21%*); Vitamin D2 1,0μg (20%*). Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Schwarze Kirsche“.",
-   "archived": false,
-   "values": {
-    "sodium": 650.0,
-    "potassium": 300.0,
-    "chloride": 264.0,
-    "calcium": 120.0,
-    "magnesium": 60.0,
-    "vit_c": 16.0,
-    "vit_b3": 3.3,
-    "iron": 2.9,
-    "vit_e": 2.5,
-    "zinc": 2.0,
-    "manganese": 0.41,
-    "vit_b2": 0.29,
-    "vit_b6": 0.29,
-    "vit_b1": 0.23,
-    "copper": 0.2,
-    "vit_a": 164.0,
-    "vit_b9": 40.9,
-    "iodine": 30.7,
-    "vit_k": 15.0,
-    "selenium": 11.0,
-    "molybdenum": 10.0,
-    "vit_b7": 10.0,
-    "chromium": 8.2,
-    "vit_b12": 0.51
-   }
-  },
-  {
-   "id": "019a36b1-bcdd-75db-8aad-170f9486ccf8",
-   "name": "THE Electro – Pina Colada (2)",
-   "manufacturer": "Myprotein",
-   "unit": "g",
-   "servingAmount": 9.5,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/the-electro/16570436/?variation=16273534 (Stand 25.11.2026), Sorte Pina Colada; Werte je 9,5g. Weitere Angaben: D-Ribose 2,0g; AstraGin® 25mg; Fluorid 0,72mg (21%*); Vitamin D2 1,0μg (20%*). Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Piña colada“.",
-   "archived": false,
-   "values": {
-    "sodium": 650.0,
-    "potassium": 300.0,
-    "chloride": 264.0,
-    "calcium": 120.0,
-    "magnesium": 60.0,
-    "vit_c": 16.0,
-    "vit_b3": 3.3,
-    "iron": 2.9,
-    "vit_e": 2.5,
-    "zinc": 2.0,
-    "manganese": 0.41,
-    "vit_b2": 0.29,
-    "vit_b6": 0.29,
-    "vit_b1": 0.23,
-    "copper": 0.2,
-    "vit_a": 164.0,
-    "vit_b9": 40.9,
-    "iodine": 30.7,
-    "vit_k": 15.0,
-    "selenium": 11.0,
-    "molybdenum": 10.0,
-    "vit_b7": 10.0,
-    "chromium": 8.2,
-    "vit_b12": 0.51
-   }
-  },
-  {
-   "id": "019a1fe9-561c-7bf9-87a0-6fe01f0e3061",
-   "name": "THE Electro – Lychee (2)",
-   "manufacturer": "Myprotein",
-   "unit": "g",
-   "servingAmount": 10.1,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/the-electro/16570436/?variation=16526591 (Stand 25.11.2026), Sorte Lychee; Werte je 10,1 g. Weitere Angaben: D-Ribose 2,0 g; Astragin 25 mg; Para-Aminobenzoesäure 19 mg.",
-   "archived": false,
-   "values": {
-    "sodium": 650.0,
-    "magnesium": 60.0,
-    "potassium": 300.0,
-    "chloride": 268.0,
-    "calcium": 120.0,
-    "vit_b6": 1.3,
-    "vit_b3": 12.0,
-    "vit_b1": 1.2,
-    "vit_b2": 1.0,
-    "vit_b9": 129.0,
-    "vit_b7": 96.0,
-    "vit_b12": 6.4
-   }
-  },
-  {
-   "id": "019aeebb-1a30-7ace-83b0-31aa08e47a41",
-   "name": "THE Electro – HYROX – Strawberry Margarita (2)",
-   "manufacturer": "Myprotein",
-   "unit": "g",
-   "servingAmount": 9.7,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/the-electro/16570436/?variation=16526599 (Stand 25.11.2026), Sorte Strawberry Margarita; Werte je 9,7 g. Weitere Angaben: D-Ribose 2,0 g; Astragin 25 mg; Para-Aminobenzoesäure 19 mg.",
-   "archived": false,
-   "values": {
-    "sodium": 650.0,
-    "magnesium": 60.0,
-    "potassium": 300.0,
-    "chloride": 268.0,
-    "calcium": 120.0,
-    "vit_b6": 1.3,
-    "vit_b3": 12.0,
-    "vit_b1": 1.2,
-    "vit_b2": 1.0,
-    "vit_b9": 129.0,
-    "vit_b7": 96.0,
-    "vit_b12": 6.4
-   }
-  },
-  {
-   "id": "019ac905-5ac4-7b2b-8bed-4eb5f38be8ea",
-   "name": "THE Electro – Mango Hibiscus (2)",
-   "manufacturer": "Myprotein",
-   "unit": "g",
-   "servingAmount": 9.6,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/the-electro/16570436/?variation=16526603 (Stand 25.11.2026), Sorte Mango Hibiscus; Werte je 9,6 g. Weitere Angaben: D-Ribose 2,0 g; Astragin 25 mg; Paraaminobenzoesäure 19 mg.",
-   "archived": false,
-   "values": {
-    "sodium": 650.0,
-    "magnesium": 60.0,
-    "potassium": 300.0,
-    "chloride": 268.0,
-    "calcium": 120.0,
-    "vit_b6": 1.3,
-    "vit_b3": 12.0,
-    "vit_b1": 1.2,
-    "vit_b2": 1.0,
-    "vit_b9": 129.0,
-    "vit_b7": 96.0,
-    "vit_b12": 6.4
-   }
-  },
-  {
-   "id": "019ad086-8925-74c2-8712-dd2120f4eaaa",
-   "name": "THE Electro – Citrus (2)",
-   "manufacturer": "Myprotein",
-   "unit": "g",
-   "servingAmount": 9.6,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/the-electro/16570436/?variation=16526605 (Stand 25.11.2026), Sorte Citrus; Werte je 9,6 g. Weitere Angaben: D-Ribose 2,0 g; Astragin 25 mg; Para-Aminobenzoesäure 19 mg.",
-   "archived": false,
-   "values": {
-    "sodium": 650.0,
-    "magnesium": 60.0,
-    "potassium": 300.0,
-    "chloride": 268.0,
-    "calcium": 120.0,
-    "vit_b6": 1.3,
-    "vit_b3": 12.0,
-    "vit_b1": 1.2,
-    "vit_b2": 1.0,
-    "vit_b9": 129.0,
-    "vit_b7": 96.0,
-    "vit_b12": 6.4
-   }
-  },
-  {
    "id": "019a0854-94e9-7f39-8edc-47d9eac710ea",
    "name": "THE Electrofuel – HYROX – Black Cherry",
    "manufacturer": "Myprotein",
@@ -9044,29 +8780,6 @@
    "servingAmount": 34.0,
    "dailyDose": false,
    "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/the-electrofuel-hyrox/15152024/?variation=16528072 (Stand 25.11.2026), Sorte Black Cherry; Werte je Einzelportion (34g). Weitere Angaben: Salz 0,75 g; AstraGin® 15mg. Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Schwarze Kirsche“.",
-   "archived": false,
-   "values": {
-    "fat": 0.0,
-    "saturated_fat": 0.0,
-    "carbs": 30.0,
-    "sugar": 12.0,
-    "protein": 0.0,
-    "energy": 119.0,
-    "sodium": 300.0,
-    "potassium": 160.0,
-    "chloride": 142.0,
-    "calcium": 61.0,
-    "magnesium": 31.5
-   }
-  },
-  {
-   "id": "019aab25-2ede-779b-8baa-974cb6370838",
-   "name": "THE Electrofuel – HYROX – Black Cherry (2)",
-   "manufacturer": "Myprotein",
-   "unit": "g",
-   "servingAmount": 34.0,
-   "dailyDose": false,
-   "notes": "Angaben laut https://www.myprotein.at/p/sporternahrung/the-electrofuel/16570434/?variation=16528072 (Stand 25.11.2026), Sorte Black Cherry; Werte je Einzelportion (34g). Weitere Angaben: Salz 0,75 g; AstraGin® 15mg. Laut Seite basieren die Nährwertangaben auf „Geschmacksrichtung Schwarze Kirsche“.",
    "archived": false,
    "values": {
     "fat": 0.0,
@@ -9628,6 +9341,68 @@
     "vit_d": 100.0,
     "vit_k": 100.0
    }
+  }
+ ],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019a4264-3b7f-7377-86a0-70c83eb7eefc",
+   "into": "019af06c-ac75-7d1b-8156-94a6483771ba"
+  },
+  {
+   "kind": "food",
+   "from": "019a0bbf-c4d9-7ab4-85e7-0c9c7f940c82",
+   "into": "019a4693-c30d-703d-813c-722e52ef9d8b"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a7c4a-b114-70ac-8e63-87157d868537",
+   "into": "019a0daf-aa35-777b-8e68-fe07833dcb98"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a3b26-9b88-7987-87bc-e2965d945c1b",
+   "into": "019ae56e-474e-7884-8dff-9261a7ab4fd1"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a1756-919c-79ed-8a3a-40375435fe71",
+   "into": "019acbe0-9aa6-7316-84c2-209bc2c2bd22"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a06e4-fd71-7cdd-80ec-bbd247b3d51d",
+   "into": "019ab689-0912-75d9-8cc1-84e245d145f4"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a36b1-bcdd-75db-8aad-170f9486ccf8",
+   "into": "019ac6e4-0169-7050-87a1-112baa4b7b19"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a1fe9-561c-7bf9-87a0-6fe01f0e3061",
+   "into": "019abd37-20f7-7e40-8dc5-9776834845f9"
+  },
+  {
+   "kind": "supplement",
+   "from": "019aeebb-1a30-7ace-83b0-31aa08e47a41",
+   "into": "019a14f7-dd8e-7560-8041-f4d4f0ab43e4"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ac905-5ac4-7b2b-8bed-4eb5f38be8ea",
+   "into": "019a2ff7-3bee-7f3d-84dc-fd5a1b13b05a"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ad086-8925-74c2-8712-dd2120f4eaaa",
+   "into": "019a870c-a62f-7c65-8216-059cacab053e"
+  },
+  {
+   "kind": "supplement",
+   "from": "019aab25-2ede-779b-8baa-974cb6370838",
+   "into": "019a0854-94e9-7f39-8edc-47d9eac710ea"
   }
  ]
 }

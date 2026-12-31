@@ -178,7 +178,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://steiners.shop/products/low-carb-high-protein-brot (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Low Carb Protein Brot. Inhalt 1 Pkg. (280 g). Preis 4,49 €. Allergene: Gluten (Getreide), Ei, Lupinen. Kann Spuren von Soja und Sesam enthalten. Zutaten: Wasser, Eiweißmischung 29% (WEIZENeiweiß, LUPINENmehl, HÜHNEREIeiklarpulver), Pflanzenfasern (Kartoffel, Hafer), Hefe, Rapsöl, Füllstoff: Polydextrose, Apfelessig, Verdickungsmittel: Hydroxypropylmethylcellulose, teilentöltes Chiasamenmehl (Salvia Hispanica), Salz, Emulgator: Lecithine.",
    "category": "Low Carb Protein Brot",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9180007870545"
+   ]
   },
   {
    "id": "019a4d52-8816-772f-84f3-e27fbf8334e8",
@@ -405,7 +408,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://steiners.shop/products/low-carb-high-protein-toast (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Low Carb Toast. Inhalt 1 Pkg. (280 g). Preis 4,49 €. Kohlenhydrate enthalten 4,7 g mehrwertige Alkohole (Polyole) je 100 g. Allergene: Gluten (Getreide), Ei, Lupinen. Kann Spuren von Soja und Sesam enthalten. Zutaten: Wasser, Eiweißmischung 25% (WEIZENeiweiß, LUPINENmehl, HÜHNEREIeiklarpulver), HAFERfaser, Hefe, Süßungsmittel: Xylit, Rapsöl, Füllstoff: Polydextrose, Verdickungsmittel: Hydroxypropylmethylcellulose, Salz, Emulgator: Lecithine.",
    "category": "Low Carb Toast",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9180007871924"
+   ]
   },
   {
    "id": "019a7b4a-561e-72e8-8e62-2aa6ee932bef",
@@ -728,7 +734,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://steiners.shop/products/low-carb-schokokuchen (Stand 19.12.2026); Werte je 100 g laut Shop. Rubrik Low Carb Kuchen. Inhalt 1 Pkg. (300 g), fertig gebacken, direkt verzehrfertig!. Preis 7,99 €. Kohlenhydrate enthalten 8,5 g mehrwertige Alkohole (Polyole) je 100 g. Allergene: Gluten (Getreide), Milch, Ei, Lupinen. Kann Spuren von Schalenfrüchten enthalten. Zutaten: EI, Rapsöl, LUPINENmehl, Süßungsmittel: Erythrit, Feuchthaltemittel: Glycerin, Füllstoff: Polydextrose, HAFERfaser, Kakaofaser, MOLKENprotein (< 0,2% Laktose), Kakao entölt (1,6 %), Zitrusfaser, Reinweinstein Backpulver (Maisstärke, Säuerungsmittel: Kaliumtartrat (Weinstein), Backtriebmittel (Natriumbicarbonat (Natron)), natürliches Aroma, Salz.",
    "category": "Low Carb Kuchen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "9180007870569"
+   ]
   },
   {
    "id": "019a6869-9052-794b-86d7-2e0c0eaf06dc",

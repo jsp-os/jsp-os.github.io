@@ -5,7 +5,7 @@
   "key": "proteini-si",
   "manufacturer": "Proteini.si",
   "title": "Proteini.si – Lebensmittel und Supplements (viele Marken)",
-  "version": "2026.12.14.1",
+  "version": "2026.12.31.5",
   "source": "https://www.proteini.si/en/",
   "description": "Protein, Snacks, Sporternährung und Vitamine laut proteini.si, Marke laut Produkt. Stand 16.11.2026. Nur Werte aus den Nährwerttabellen der Produktseiten. Aminosäuren ergänzt am 26.11.2026."
  },
@@ -649,7 +649,7 @@
  ],
  "foods": [
   {
-   "id": "019af5e9-ad88-7d75-8a71-3675c96582d9",
+   "id": "019abefb-d576-71d4-80ad-c13864213cd0",
    "name": "APPLIED SPARKLING PROTEIN WATER – Apple Burst",
    "brand": "Applied Nutrition",
    "basisUnit": "ml",
@@ -664,10 +664,14 @@
    "portionName": "Portion",
    "portionAmount": 330.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/ready-to-drink/applied-sparkling-protein-water-12x330ml#apple-burst (Stand 14.11.2026), Sorte Apple Burst; Werte je 100 ml. Portion laut Tabelle: 330 ml.",
-   "archived": false
+   "archived": false,
+   "category": "Proteindrinks",
+   "barcodes": [
+    "5056555206874"
+   ]
   },
   {
-   "id": "019a923f-c138-701d-8e2b-c101613831ff",
+   "id": "019a4fdf-506b-78dd-8ba8-92b89e1c0973",
    "name": "APPLIED SPARKLING PROTEIN WATER – Orange Burst",
    "brand": "Applied Nutrition",
    "basisUnit": "ml",
@@ -682,10 +686,14 @@
    "portionName": "Portion",
    "portionAmount": 330.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/ready-to-drink/applied-sparkling-protein-water-12x330ml#orange-burst (Stand 14.11.2026), Sorte Orange Burst; Werte je 100 ml. Portion laut Tabelle: 330 ml.",
-   "archived": false
+   "archived": false,
+   "category": "Proteindrinks",
+   "barcodes": [
+    "5056555206881"
+   ]
   },
   {
-   "id": "019a1ac6-434b-7634-84bd-676faddafbaa",
+   "id": "019a1f7d-2212-7034-8902-f0a9ae70e447",
    "name": "APPLIED SPARKLING PROTEIN WATER – Tropical Burst",
    "brand": "Applied Nutrition",
    "basisUnit": "ml",
@@ -700,7 +708,11 @@
    "portionName": "Portion",
    "portionAmount": 330.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/ready-to-drink/applied-sparkling-protein-water-12x330ml#tropical-burst (Stand 14.11.2026), Sorte Tropical Burst; Werte je 100 ml. Portion laut Tabelle: 330 ml.",
-   "archived": false
+   "archived": false,
+   "category": "Proteindrinks",
+   "barcodes": [
+    "5056555206898"
+   ]
   },
   {
    "id": "019ae941-e3c8-74cc-8bf0-c99610b79f18",
@@ -3205,7 +3217,7 @@
    "archived": false
   },
   {
-   "id": "019a1c24-5dff-737e-8695-9a56adbba671",
+   "id": "019a53d9-5f4e-7da4-876e-3babe622218d",
    "name": "IRONMAXX 100% VEGAN PROTEIN ZERO – Blueberry Cheesecake",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3220,10 +3232,30 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/vegan-protein/ironmaxx-100-vegan-protein-zero-500g#blueberry-cheesecake (Stand 14.11.2026), Sorte Blueberry Cheesecake; Werte je 100 g. Portion laut Tabelle: Per serving (30g) (%RI).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 3.2,
+    "arginine": 6.4,
+    "aspartic_acid": 8.4,
+    "cysteine": 0.1,
+    "glutamic_acid": 13.1,
+    "glycine": 3.0,
+    "histidine": 1.9,
+    "isoleucine": 3.3,
+    "leucine": 6.2,
+    "lysine": 5.1,
+    "methionine": 0.8,
+    "phenylalanine": 3.8,
+    "proline": 3.4,
+    "serine": 3.8,
+    "threonine": 2.7,
+    "tryptophan": 0.6,
+    "tyrosine": 2.7,
+    "valine": 3.6
+   }
   },
   {
-   "id": "019aea20-43d6-72e1-826f-695798c55f02",
+   "id": "019aaac8-c6d4-7799-8e70-2b3e07c8d3b0",
    "name": "IRONMAXX 100% VEGAN PROTEIN ZERO – Buttermilk - Lemon",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3231,17 +3263,40 @@
    "proteinG": 77.0,
    "carbsG": 1.5,
    "fatG": 8.2,
-   "fiberG": null,
-   "sugarG": null,
+   "fiberG": 0.0,
+   "sugarG": 0.5,
    "saturatedFatG": 2.0,
    "saltG": 2.36,
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/vegan-protein/ironmaxx-100-vegan-protein-zero-500g#buttermilk-lemon (Stand 14.11.2026), Sorte Buttermilk - Lemon; Werte je 100 g. Portion laut Tabelle: Per serving (30g) (%RI).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 3.324,
+    "arginine": 6.802,
+    "aspartic_acid": 8.735,
+    "cysteine": 0.928,
+    "glutamic_acid": 13.296,
+    "glycine": 3.169,
+    "histidine": 1.933,
+    "isoleucine": 3.401,
+    "leucine": 6.493,
+    "lysine": 5.411,
+    "methionine": 0.928,
+    "phenylalanine": 4.252,
+    "proline": 3.401,
+    "serine": 4.02,
+    "threonine": 2.937,
+    "tryptophan": 0.773,
+    "tyrosine": 2.937,
+    "valine": 4.02
+   },
+   "barcodes": [
+    "4260648133065"
+   ]
   },
   {
-   "id": "019a3caf-310a-75e5-8e57-b20e75898cc6",
+   "id": "019acda0-6931-7950-8c1d-816910e320b0",
    "name": "IRONMAXX 100% VEGAN PROTEIN ZERO – Chocolate-Caramel",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3256,7 +3311,27 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/vegan-protein/ironmaxx-100-vegan-protein-zero-500g#chocolate-caramel (Stand 14.11.2026), Sorte Chocolate-Caramel; Werte je 100 g. Portion laut Tabelle: Per serving (30g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 3.148,
+    "arginine": 5.841,
+    "aspartic_acid": 7.891,
+    "cysteine": 1.011,
+    "glutamic_acid": 11.559,
+    "glycine": 2.7,
+    "histidine": 1.473,
+    "isoleucine": 3.509,
+    "leucine": 6.123,
+    "lysine": 5.646,
+    "methionine": 0.657,
+    "phenylalanine": 3.733,
+    "proline": 2.592,
+    "serine": 5.863,
+    "threonine": 2.52,
+    "tryptophan": 0.578,
+    "tyrosine": 0.354,
+    "valine": 6.78
+   }
   },
   {
    "id": "019a2038-3da8-7e0f-85ff-b04f402634f8",
@@ -3295,7 +3370,7 @@
    "archived": false
   },
   {
-   "id": "019a9b43-300f-7412-8e84-6ee387039417",
+   "id": "019a441e-4231-703a-8bb9-eaff7977626d",
    "name": "IRONMAXX 100% VEGAN PROTEIN ZERO – Dark Chocolate",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3304,16 +3379,39 @@
    "carbsG": 5.7,
    "fatG": 8.0,
    "fiberG": null,
-   "sugarG": null,
+   "sugarG": 0.5,
    "saturatedFatG": 2.1,
    "saltG": 2.3,
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/vegan-protein/ironmaxx-100-vegan-protein-zero-500g#dark-chocolate (Stand 14.11.2026), Sorte Dark Chocolate; Werte je 100 g. Portion laut Tabelle: Per serving (30g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 2.416,
+    "arginine": 6.927,
+    "aspartic_acid": 6.882,
+    "cysteine": 1.03,
+    "glutamic_acid": 11.53,
+    "glycine": 2.391,
+    "histidine": 1.619,
+    "isoleucine": 2.454,
+    "leucine": 4.64,
+    "lysine": 3.689,
+    "methionine": 0.798,
+    "phenylalanine": 3.007,
+    "proline": 3.023,
+    "serine": 3.198,
+    "threonine": 2.056,
+    "tryptophan": 0.688,
+    "tyrosine": 2.292,
+    "valine": 2.663
+   },
+   "barcodes": [
+    "4260648134604"
+   ]
   },
   {
-   "id": "019a1ccc-7b12-762f-8eed-9f373899f793",
+   "id": "019ab329-1d37-7992-8168-6183f825d936",
    "name": "IRONMAXX 100% VEGAN PROTEIN ZERO – Dark Chocolate - Coconut",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3328,7 +3426,27 @@
    "portionName": "Portion",
    "portionAmount": 30.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/vegan-protein/ironmaxx-100-vegan-protein-zero-500g#dark-chocolate-coconut (Stand 14.11.2026), Sorte Dark Chocolate - Coconut; Werte je 100 g. Portion laut Tabelle: Per serving (30g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 2.349,
+    "arginine": 6.735,
+    "aspartic_acid": 6.691,
+    "cysteine": 1.002,
+    "glutamic_acid": 11.21,
+    "glycine": 2.325,
+    "histidine": 1.574,
+    "isoleucine": 2.386,
+    "leucine": 4.511,
+    "lysine": 3.586,
+    "methionine": 0.776,
+    "phenylalanine": 2.923,
+    "proline": 2.939,
+    "serine": 3.109,
+    "threonine": 1.999,
+    "tryptophan": 0.669,
+    "tyrosine": 2.229,
+    "valine": 2.589
+   }
   },
   {
    "id": "019a3d08-2f4d-78b9-8072-ed63f0b8cea0",
@@ -3511,7 +3629,7 @@
    "archived": false
   },
   {
-   "id": "019ac33b-5f17-7c1e-8a98-1fd92b6b31e2",
+   "id": "019ae00e-be85-724a-845f-c3da662a2de3",
    "name": "IRONMAXX 100% WHEY PROTEIN – Blueberry Cheesecake",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3526,7 +3644,27 @@
    "portionName": "Portion",
    "portionAmount": 50.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/ironmaxx-100-whey-protein-2350g#blueberry-cheesecake (Stand 14.11.2026), Sorte Blueberry Cheesecake; Werte je 100 g. Portion laut Tabelle: Per serving (50g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 3.475,
+    "arginine": 2.1,
+    "aspartic_acid": 7.602,
+    "cysteine": 1.593,
+    "glutamic_acid": 12.236,
+    "glycine": 1.303,
+    "histidine": 1.376,
+    "isoleucine": 4.344,
+    "leucine": 8.036,
+    "lysine": 6.588,
+    "methionine": 1.52,
+    "phenylalanine": 2.317,
+    "proline": 3.91,
+    "serine": 3.837,
+    "threonine": 4.706,
+    "tryptophan": 1.303,
+    "tyrosine": 2.172,
+    "valine": 3.982
+   }
   },
   {
    "id": "019a8de3-3fda-7498-8122-e3ec72e83287",
@@ -3637,7 +3775,7 @@
    "archived": false
   },
   {
-   "id": "019a4461-777f-73c7-861d-c9e9b108cc6c",
+   "id": "019a1a28-c7e2-7146-8cf7-585977c3e852",
    "name": "IRONMAXX 100% WHEY PROTEIN – Dubai Chocolate Style",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3652,10 +3790,30 @@
    "portionName": "Portion",
    "portionAmount": 50.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/ironmaxx-100-whey-protein-500g#dubai-chocolate-style (Stand 14.11.2026), Sorte Dubai Chocolate Style; Werte je 100 g. Portion laut Tabelle: Per serving (50g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 2.38,
+    "arginine": 1.224,
+    "aspartic_acid": 5.168,
+    "cysteine": 0.68,
+    "glutamic_acid": 8.024,
+    "glycine": 0.884,
+    "histidine": 0.884,
+    "isoleucine": 2.856,
+    "leucine": 4.828,
+    "lysine": 4.352,
+    "methionine": 0.952,
+    "phenylalanine": 1.564,
+    "proline": 2.72,
+    "serine": 2.38,
+    "threonine": 3.196,
+    "tryptophan": 0.816,
+    "tyrosine": 1.36,
+    "valine": 2.652
+   }
   },
   {
-   "id": "019a6fcd-34c0-77b1-8b7a-fca970c7defa",
+   "id": "019a755d-1963-7e32-8a48-8284f5ecf76d",
    "name": "IRONMAXX 100% WHEY PROTEIN – French Vanilla",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3670,28 +3828,30 @@
    "portionName": "Portion",
    "portionAmount": 50.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/ironmaxx-100-whey-protein-2350g#french-vanilla (Stand 14.11.2026), Sorte French Vanilla; Werte je 100 g. Portion laut Tabelle: Per serving (50g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 3.641,
+    "arginine": 2.08,
+    "aspartic_acid": 7.802,
+    "cysteine": 1.635,
+    "glutamic_acid": 12.557,
+    "glycine": 1.412,
+    "histidine": 1.412,
+    "isoleucine": 4.458,
+    "leucine": 8.247,
+    "lysine": 6.761,
+    "methionine": 1.486,
+    "phenylalanine": 2.378,
+    "proline": 4.012,
+    "serine": 3.938,
+    "threonine": 4.83,
+    "tryptophan": 1.337,
+    "tyrosine": 2.229,
+    "valine": 4.087
+   }
   },
   {
-   "id": "019a9f34-2dbf-7c88-8ca5-3bb896cf2dfe",
-   "name": "IRONMAXX 100% WHEY PROTEIN – Lemon - Yoghurt",
-   "brand": "IronMaxx",
-   "basisUnit": "g",
-   "energyKcal": 389.0,
-   "proteinG": 74.0,
-   "carbsG": 6.6,
-   "fatG": 6.7,
-   "fiberG": null,
-   "sugarG": 5.7,
-   "saturatedFatG": 3.7,
-   "saltG": 0.77,
-   "portionName": "Portion",
-   "portionAmount": 50.0,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/ironmaxx-100-whey-protein-500g#lemon-yoghurt (Stand 14.11.2026), Sorte Lemon - Yoghurt; Werte je 100 g. Portion laut Tabelle: Per serving (50g).",
-   "archived": false
-  },
-  {
-   "id": "019a778d-210e-73ef-804a-7547276820ed",
+   "id": "019a218d-6b5e-796a-8c3d-4bcedecb2920",
    "name": "IRONMAXX 100% WHEY PROTEIN – Lemon Yoghurt",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3706,7 +3866,27 @@
    "portionName": "Portion",
    "portionAmount": 50.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/ironmaxx-100-whey-protein-2350g#lemon-yoghurt (Stand 14.11.2026), Sorte Lemon Yoghurt; Werte je 100 g. Portion laut Tabelle: Per serving (50g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 3.552,
+    "arginine": 2.146,
+    "aspartic_acid": 7.77,
+    "cysteine": 1.628,
+    "glutamic_acid": 12.506,
+    "glycine": 1.332,
+    "histidine": 1.406,
+    "isoleucine": 4.44,
+    "leucine": 8.214,
+    "lysine": 6.734,
+    "methionine": 1.48,
+    "phenylalanine": 2.442,
+    "proline": 3.996,
+    "serine": 3.848,
+    "threonine": 4.81,
+    "tryptophan": 1.332,
+    "tyrosine": 2.22,
+    "valine": 4.144
+   }
   },
   {
    "id": "019a6a4e-774f-766c-8e13-b849a2eee20b",
@@ -3766,7 +3946,7 @@
    ]
   },
   {
-   "id": "019a037a-c261-76d7-8c26-0a2cf492b170",
+   "id": "019aeb79-52fd-70d3-80e0-65adcefbfb22",
    "name": "IRONMAXX 100% WHEY PROTEIN – Pure Dark Cocoa",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3781,7 +3961,27 @@
    "portionName": "Portion",
    "portionAmount": 50.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/ironmaxx-100-whey-protein-2350g#pure-dark-cocoa (Stand 14.11.2026), Sorte Pure Dark Cocoa; Werte je 100 g. Portion laut Tabelle: Per serving (50g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 2.976,
+    "arginine": 1.86,
+    "aspartic_acid": 6.51,
+    "cysteine": 1.302,
+    "glutamic_acid": 10.54,
+    "glycine": 1.24,
+    "histidine": 1.24,
+    "isoleucine": 3.658,
+    "leucine": 6.82,
+    "lysine": 5.58,
+    "methionine": 1.302,
+    "phenylalanine": 2.046,
+    "proline": 3.348,
+    "serine": 3.224,
+    "threonine": 3.968,
+    "tryptophan": 1.116,
+    "tyrosine": 1.798,
+    "valine": 3.472
+   }
   },
   {
    "id": "019ad82e-2160-715b-828b-5e134e575c9e",
@@ -3838,7 +4038,7 @@
    "archived": false
   },
   {
-   "id": "019ae53a-6c7a-7d62-8cf9-d982f85accce",
+   "id": "019aabe8-2c76-7a00-8d7c-19d247c2244d",
    "name": "IRONMAXX 100% WHEY PROTEIN – Strawberry",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3853,10 +4053,30 @@
    "portionName": "Portion",
    "portionAmount": 50.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/ironmaxx-100-whey-protein-2350g#strawberry (Stand 14.11.2026), Sorte Strawberry; Werte je 100 g. Portion laut Tabelle: Per serving (50g).",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 3.729,
+    "arginine": 2.207,
+    "aspartic_acid": 7.991,
+    "cysteine": 1.674,
+    "glutamic_acid": 12.861,
+    "glycine": 1.37,
+    "histidine": 1.522,
+    "isoleucine": 4.49,
+    "leucine": 8.371,
+    "lysine": 6.925,
+    "methionine": 1.598,
+    "phenylalanine": 2.511,
+    "proline": 4.109,
+    "serine": 4.033,
+    "threonine": 4.87,
+    "tryptophan": 1.37,
+    "tyrosine": 2.283,
+    "valine": 4.186
+   }
   },
   {
-   "id": "019a9d0e-e53b-7e5e-850c-9adff37cc641",
+   "id": "019a0610-f61e-70fc-87b3-c32f424beb47",
    "name": "IRONMAXX 100% WHEY PROTEIN – Vanilla Ice Cream",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -3982,7 +4202,7 @@
    "archived": false
   },
   {
-   "id": "019ac1e4-3789-750d-8630-88e57702b139",
+   "id": "019aab8e-bf7d-79e5-8f5d-1ca30c2ac6cb",
    "name": "IRONMAXX CLEAR WHEY ISOLATE ZERO – Green Apple",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4019,7 +4239,7 @@
    }
   },
   {
-   "id": "019ae183-14c6-7a81-8485-e34449a31094",
+   "id": "019a024c-bff0-781b-81b2-d7d0617cf1c9",
    "name": "IRONMAXX CLEAR WHEY ISOLATE ZERO – Lemon Ice Tea",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4056,7 +4276,7 @@
    }
   },
   {
-   "id": "019a3320-600c-7896-81c9-7860bb1bd960",
+   "id": "019a8245-9488-79d1-82dd-2aca2ebab7dc",
    "name": "IRONMAXX CLEAR WHEY ISOLATE ZERO – Peach Ice Tea",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4093,7 +4313,7 @@
    }
   },
   {
-   "id": "019a8845-3214-7634-87bf-09b55af3e5c1",
+   "id": "019a527c-f154-7d55-81c1-d1261eef2630",
    "name": "IRONMAXX CLEAR WHEY ISOLATE ZERO – Strawberry Mojito",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4225,7 +4445,7 @@
    ]
   },
   {
-   "id": "019a9f17-0e86-75c2-8618-d6f2d6ee76f6",
+   "id": "019aea52-f817-7ad7-8664-11bec0792a5a",
    "name": "IRONMAXX ICED MATCHA LATTE",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4240,7 +4460,30 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/ironmaxx-iced-matcha-latte-400g (Stand 14.11.2026); Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "aminos": {
+    "alanine": 2.796,
+    "arginine": 1.978,
+    "aspartic_acid": 6.274,
+    "cysteine": 1.159,
+    "glutamic_acid": 11.662,
+    "glycine": 1.159,
+    "histidine": 1.364,
+    "isoleucine": 3.751,
+    "leucine": 6.888,
+    "lysine": 5.661,
+    "methionine": 1.5,
+    "phenylalanine": 2.387,
+    "proline": 4.365,
+    "serine": 3.41,
+    "threonine": 3.819,
+    "tryptophan": 1.091,
+    "tyrosine": 2.387,
+    "valine": 3.754
+   },
+   "barcodes": [
+    "4255900400443"
+   ]
   },
   {
    "id": "019a8bd5-0356-7bb9-8146-01c04f813719",
@@ -4426,7 +4669,7 @@
    "archived": false
   },
   {
-   "id": "019aa536-46b7-7b3b-8cf0-1f35b78f121f",
+   "id": "019ac0b4-d121-718c-8f75-7d9b4044f8ec",
    "name": "IRONMAXX PHANTASTY – Cherry Banana",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4441,7 +4684,10 @@
    "portionName": "Portion",
    "portionAmount": 3.0,
    "notes": "Angaben laut https://www.proteini.si/en/snacks/ironmaxx-phantasty-250g#cherry-banana (Stand 14.11.2026), Sorte Cherry Banana; Werte je 100 g. Portion laut Tabelle: Per serving (3g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648134321"
+   ]
   },
   {
    "id": "019a50c6-2910-74cb-8c00-306000ea8a52",
@@ -4480,7 +4726,7 @@
    "archived": false
   },
   {
-   "id": "019a226a-15f4-7765-8174-ed64f9c50303",
+   "id": "019a8f00-1baa-7acf-8eec-d771f64ff46c",
    "name": "IRONMAXX PHANTASTY – Nutty Choc Chip",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4516,7 +4762,7 @@
    "archived": false
   },
   {
-   "id": "019a2cde-0c72-7cfa-8dfd-b94901dceded",
+   "id": "019adca9-f9bb-7045-804c-ec0474a0485e",
    "name": "IRONMAXX PHANTASTY – White Choc-Coco Almond",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4755,7 +5001,7 @@
    }
   },
   {
-   "id": "019a8242-2daa-709f-86cc-afa73faa5bb9",
+   "id": "019a6e17-3416-72b0-8608-142564ac93f8",
    "name": "IRONMAXX PROTECCINO – Chocolate",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4900,7 +5146,7 @@
    "archived": false
   },
   {
-   "id": "019a3eeb-67fd-7210-8d99-eaa3afd51bd2",
+   "id": "019a46f0-7d0c-7bc8-8e2b-199bccc58978",
    "name": "IRONMAXX PROTEIN CHIPS 40 – Cheese & Onion",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4918,7 +5164,7 @@
    "archived": false
   },
   {
-   "id": "019ab225-c5eb-75e9-8bb4-764c5d0ad0dc",
+   "id": "019a06e1-1ddf-7420-8a89-ebddbd15f710",
    "name": "IRONMAXX PROTEIN CHIPS 40 – Paprika",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4933,7 +5179,10 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.proteini.si/en/snacks/snacks/ironmaxx-protein-chips-40-50g#paprika (Stand 14.11.2026), Sorte Paprika; Werte je 100 g.",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260426838359"
+   ]
   },
   {
    "id": "019aee89-e060-7d3c-8cb2-a9f74f692a1b",
@@ -4954,7 +5203,7 @@
    "archived": false
   },
   {
-   "id": "019a8d91-93f6-7139-83ca-907025ced473",
+   "id": "019aaab3-86f4-772b-8228-33b3e1b03609",
    "name": "IRONMAXX PROTEIN CHIPS 40 – Sour Cream & Onion",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -4990,7 +5239,7 @@
    "archived": false
   },
   {
-   "id": "019a7b52-da41-79e4-8854-fc36f1b40a20",
+   "id": "019ab579-5b62-7613-88e6-1f94dffc69f7",
    "name": "IRONMAXX PROTEIN CREME – Choc. Almond",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -5247,7 +5496,7 @@
    }
   },
   {
-   "id": "019a3913-31cc-75ad-8592-4d5d62534d4c",
+   "id": "019a6572-beec-7949-82d9-93852ca7d386",
    "name": "IRONMAXX PROTEINO – Chocolate Salted Caramel",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -5265,7 +5514,7 @@
    "archived": false
   },
   {
-   "id": "019a3767-76ad-7a29-8d28-4151803997a7",
+   "id": "019a6410-6234-7ced-8c91-044436ee77a9",
    "name": "IRONMAXX PROTEINO – Double Dark Chocolate",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -5283,7 +5532,7 @@
    "archived": false
   },
   {
-   "id": "019aba86-bf62-70e3-8e46-c3208c3f8e1d",
+   "id": "019a5ac0-2670-7343-8834-f8b45afe2200",
    "name": "IRONMAXX PROTEINO – White Chocolate Pistachio",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -5395,7 +5644,7 @@
    "archived": false
   },
   {
-   "id": "019aa0ca-810b-7472-86aa-bff494301d2d",
+   "id": "019a7d14-99f3-7289-8c4c-055e040f4d28",
    "name": "IRONMAXX WAFIX – White Peanut Caramel",
    "brand": "IronMaxx",
    "basisUnit": "g",
@@ -5410,7 +5659,10 @@
    "portionName": "Portion",
    "portionAmount": 39.0,
    "notes": "Angaben laut https://www.proteini.si/en/proteins/protein-snacks/ironmaxx-wafix-24x39g#white-peanut-caramel (Stand 14.11.2026), Sorte White Peanut Caramel; Werte je 100 g. Portion laut Tabelle: Per bar (39 g).",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4260648139166"
+   ]
   },
   {
    "id": "019a7d47-4782-7c12-8ca0-281664bae4cf",
@@ -7889,24 +8141,6 @@
    "archived": false
   },
   {
-   "id": "019a0809-9a3e-7da4-84f9-2480f0d13994",
-   "name": "OLIMP GOLD BEEF PRO-TEIN – Cookies & Cream",
-   "brand": "Olimp",
-   "basisUnit": "g",
-   "energyKcal": 368.0,
-   "proteinG": 88.0,
-   "carbsG": 0.0,
-   "fatG": 2.5,
-   "fiberG": null,
-   "sugarG": null,
-   "saturatedFatG": 2.5,
-   "saltG": 4.2,
-   "portionName": "Portion",
-   "portionAmount": 35.0,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/beef-protein/olimp-gold-beef-pro-tein-1800g#cookies-cream (Stand 14.11.2026), Sorte Cookies & Cream; Werte je 100 g. Portion laut Tabelle: 1 serving (35 g). Als 0 eingetragen (Seite: „kleiner als“): Carbohydrate < 0,5 g.",
-   "archived": false
-  },
-  {
    "id": "019af57a-8ba6-7f4d-816e-74159a7e6648",
    "name": "OLIMP GOLD BEEF PRO-TEIN – Cookies Cream",
    "brand": "Olimp",
@@ -8190,8 +8424,25 @@
    "saltG": 0.83,
    "portionName": "Portion",
    "portionAmount": 35.0,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/isolate/olimp-pure-whey-isolate-95-1800g#vanilla (Stand 14.11.2026), Sorte Vanilla; Werte je 100 g. Portion laut Tabelle: 1 serving (35 g).",
-   "archived": false
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/isolate/olimp-pure-whey-isolate-95-1800g#vanilla (Stand 14.11.2026), Sorte Vanilla; Werte je 100 g. Portion laut Tabelle: 1 serving (35 g). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
+   "archived": false,
+   "aminos": {
+    "alanine": 4.42,
+    "arginine": 1.99,
+    "aspartic_acid": 9.02,
+    "cysteine": 2.16,
+    "glutamic_acid": 14.98,
+    "glycine": 1.47,
+    "histidine": 1.47,
+    "isoleucine": 5.28,
+    "leucine": 9.27,
+    "lysine": 9.88,
+    "methionine": 1.9,
+    "proline": 4.68,
+    "serine": 3.72,
+    "threonine": 5.46,
+    "valine": 4.76
+   }
   },
   {
    "id": "019abe28-629d-7b1c-8fae-e6e313452d62",
@@ -8749,7 +9000,7 @@
    "saltG": 0.22,
    "portionName": "Portion",
    "portionAmount": 59.0,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/protein-bars/optimum-protein-bar-12x59g#chocolate-sweet-coconut (Stand 14.11.2026), Sorte Chocolate Sweet Coconut; Werte je 100 g. Portion laut Tabelle: Per bar (59 g).",
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/protein-bars/optimum-protein-bar-12x59g#chocolate-sweet-coconut (Stand 14.11.2026), Sorte Chocolate Sweet Coconut; Werte je 100 g. Portion laut Tabelle: Per bar (59 g). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Gluten, Milch, Ei, Soja, Erdnüsse, Schalenfrüchte, Sesam, Lupinen.",
    "archived": false
   },
   {
@@ -10877,7 +11128,7 @@
    "saltG": 1.6,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/scitec-100-whey-protein-professional-1816g#banana (Stand 14.11.2026), Sorte Banana; Werte je 100 g. Portion laut Tabelle: Per serving (30 g). Aminosäuren laut Produktseite je Portion (30 g), umgerechnet auf 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/scitec-100-whey-protein-professional-1816g#banana (Stand 14.11.2026), Sorte Banana; Werte je 100 g. Portion laut Tabelle: Per serving (30 g). Aminosäuren laut Produktseite je Portion (30 g), umgerechnet auf 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch, Ei, Soja, Erdnüsse, Schalenfrüchte, Sellerie, Fisch, Krebstiere, Weichtiere, Sulfite.",
    "archived": false,
    "aminos": {
     "arginine": 1.38,
@@ -10900,7 +11151,7 @@
    "saltG": 1.3,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/scitec-100-whey-protein-professional-780g#chocolate (Stand 14.11.2026), Sorte Chocolate; Werte je 100 g. Portion laut Tabelle: Per serving (30 g). Aminosäuren laut Produktseite je Portion (30 g), umgerechnet auf 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/scitec-100-whey-protein-professional-780g#chocolate (Stand 14.11.2026), Sorte Chocolate; Werte je 100 g. Portion laut Tabelle: Per serving (30 g). Aminosäuren laut Produktseite je Portion (30 g), umgerechnet auf 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch, Ei, Soja, Erdnüsse, Schalenfrüchte, Sellerie, Fisch, Krebstiere, Weichtiere, Sulfite.",
    "archived": false,
    "aminos": {
     "arginine": 1.38,
@@ -10946,7 +11197,7 @@
    "saltG": 1.6,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/scitec-100-whey-protein-professional-1816g#chocolate-hazelnut (Stand 14.11.2026), Sorte Chocolate + Hazelnut; Werte je 100 g. Portion laut Tabelle: Per serving (30 g). Aminosäuren laut Produktseite je Portion (30 g), umgerechnet auf 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/scitec-100-whey-protein-professional-1816g#chocolate-hazelnut (Stand 14.11.2026), Sorte Chocolate + Hazelnut; Werte je 100 g. Portion laut Tabelle: Per serving (30 g). Aminosäuren laut Produktseite je Portion (30 g), umgerechnet auf 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch, Ei, Soja, Erdnüsse, Schalenfrüchte, Sellerie, Fisch, Krebstiere, Weichtiere, Sulfite.",
    "archived": false,
    "aminos": {
     "arginine": 1.38,
@@ -11033,7 +11284,7 @@
    "saltG": 1.6,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/scitec-100-whey-protein-professional-1816g#vanilla (Stand 14.11.2026), Sorte Vanilla; Werte je 100 g. Portion laut Tabelle: Per serving (30 g). Aminosäuren laut Produktseite je Portion (30 g), umgerechnet auf 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/scitec-100-whey-protein-professional-1816g#vanilla (Stand 14.11.2026), Sorte Vanilla; Werte je 100 g. Portion laut Tabelle: Per serving (30 g). Aminosäuren laut Produktseite je Portion (30 g), umgerechnet auf 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch, Ei, Soja, Erdnüsse, Schalenfrüchte, Sellerie, Fisch, Krebstiere, Weichtiere, Sulfite.",
    "archived": false,
    "aminos": {
     "arginine": 1.38,
@@ -13423,7 +13674,7 @@
    "archived": false
   },
   {
-   "id": "019ac070-653e-7cd5-887a-3b78941f1b84",
+   "id": "6676ce13-3b66-4671-9689-13c0bef4074d",
    "name": "VAST INSTANT RICE PUDDING – Neutral",
    "brand": "VAST",
    "basisUnit": "g",
@@ -13459,7 +13710,7 @@
    "archived": false
   },
   {
-   "id": "019a9560-026a-71fe-8b77-e4e09155e7ac",
+   "id": "8bf9d7d9-5f33-4ea0-bd6d-a118b32f1f1b",
    "name": "VAST INSTANT RICE PUDDING – Triple Chocolate",
    "brand": "VAST",
    "basisUnit": "g",
@@ -13491,7 +13742,7 @@
    "saltG": 0.09,
    "portionName": "Portion",
    "portionAmount": 32.7,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/vast-muscle-whey-300g#bourbon-vanilla (Stand 14.11.2026), Sorte Bourbon Vanilla; Werte je 100 g. Portion laut Tabelle: Per serving (32,7g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/vast-muscle-whey-300g#bourbon-vanilla (Stand 14.11.2026), Sorte Bourbon Vanilla; Werte je 100 g. Portion laut Tabelle: Per serving (32,7g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
    "archived": false,
    "aminos": {
     "alanine": 5.0,
@@ -13528,7 +13779,7 @@
    "saltG": 0.09,
    "portionName": "Portion",
    "portionAmount": 33.9,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/vast-muscle-whey-300g#milk-chocolate (Stand 14.11.2026), Sorte Milk Chocolate; Werte je 100 g. Portion laut Tabelle: Per serving (33,9g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/vast-muscle-whey-300g#milk-chocolate (Stand 14.11.2026), Sorte Milk Chocolate; Werte je 100 g. Portion laut Tabelle: Per serving (33,9g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
    "archived": false,
    "aminos": {
     "alanine": 5.0,
@@ -13565,7 +13816,7 @@
    "saltG": 0.1,
    "portionName": "Portion",
    "portionAmount": 32.7,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/vast-muscle-whey-900g#pistachio (Stand 14.11.2026), Sorte Pistachio; Werte je 100 g. Portion laut Tabelle: Per serving (32,7g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/vast-muscle-whey-900g#pistachio (Stand 14.11.2026), Sorte Pistachio; Werte je 100 g. Portion laut Tabelle: Per serving (32,7g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
    "archived": false,
    "aminos": {
     "alanine": 5.0,
@@ -13602,7 +13853,7 @@
    "saltG": 0.1,
    "portionName": "Portion",
    "portionAmount": 32.8,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/vast-muscle-whey-300g#strawberry-white-chocolate (Stand 14.11.2026), Sorte Strawberry - White Chocolate; Werte je 100 g. Portion laut Tabelle: Per serving (32,8g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/vast-muscle-whey-300g#strawberry-white-chocolate (Stand 14.11.2026), Sorte Strawberry - White Chocolate; Werte je 100 g. Portion laut Tabelle: Per serving (32,8g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
    "archived": false,
    "aminos": {
     "alanine": 5.0,
@@ -13920,7 +14171,7 @@
    "saltG": 0.3,
    "portionName": "Portion",
    "portionAmount": 30.0,
-   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/vast-pro-whey-900g#strawberry-cream (Stand 14.11.2026), Sorte Strawberry & Cream; Werte je 100 g. Portion laut Tabelle: Per serving (30 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/proteins/whey/vast-pro-whey-900g#strawberry-cream (Stand 14.11.2026), Sorte Strawberry & Cream; Werte je 100 g. Portion laut Tabelle: Per serving (30 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
    "archived": false,
    "aminos": {
     "alanine": 3.7,
@@ -13999,7 +14250,7 @@
    "saltG": 0.1,
    "portionName": "Portion",
    "portionAmount": 60.0,
-   "notes": "Angaben laut https://www.proteini.si/en/snacks/pudding/vast-rice-whey-900g#apple-pie (Stand 14.11.2026), Sorte Apple Pie; Werte je 100 g. Portion laut Tabelle: Per serving (60 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/snacks/pudding/vast-rice-whey-900g#apple-pie (Stand 14.11.2026), Sorte Apple Pie; Werte je 100 g. Portion laut Tabelle: Per serving (60 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
    "archived": false,
    "aminos": {
     "alanine": 1.6,
@@ -14071,7 +14322,7 @@
    "saltG": 0.1,
    "portionName": "Portion",
    "portionAmount": 60.0,
-   "notes": "Angaben laut https://www.proteini.si/en/snacks/pudding/vast-rice-whey-900g#cinnamon-milk (Stand 14.11.2026), Sorte Cinnamon Milk; Werte je 100 g. Portion laut Tabelle: Per serving (60 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/snacks/pudding/vast-rice-whey-900g#cinnamon-milk (Stand 14.11.2026), Sorte Cinnamon Milk; Werte je 100 g. Portion laut Tabelle: Per serving (60 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
    "archived": false,
    "aminos": {
     "alanine": 1.6,
@@ -14107,7 +14358,7 @@
    "saltG": 0.1,
    "portionName": "Portion",
    "portionAmount": 60.0,
-   "notes": "Angaben laut https://www.proteini.si/en/snacks/pudding/vast-rice-whey-900g#milky-chocolate (Stand 14.11.2026), Sorte Milky Chocolate; Werte je 100 g. Portion laut Tabelle: Per serving (60 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/snacks/pudding/vast-rice-whey-900g#milky-chocolate (Stand 14.11.2026), Sorte Milky Chocolate; Werte je 100 g. Portion laut Tabelle: Per serving (60 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
    "archived": false,
    "aminos": {
     "alanine": 1.6,
@@ -14143,7 +14394,7 @@
    "saltG": 0.1,
    "portionName": "Portion",
    "portionAmount": 60.0,
-   "notes": "Angaben laut https://www.proteini.si/en/snacks/pudding/vast-rice-whey-900g#natty-nougat (Stand 14.11.2026), Sorte Natty Nougat; Werte je 100 g. Portion laut Tabelle: Per serving (60 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/snacks/pudding/vast-rice-whey-900g#natty-nougat (Stand 14.11.2026), Sorte Natty Nougat; Werte je 100 g. Portion laut Tabelle: Per serving (60 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
    "archived": false,
    "aminos": {
     "alanine": 1.6,
@@ -14179,7 +14430,7 @@
    "saltG": 0.1,
    "portionName": "Portion",
    "portionAmount": 60.0,
-   "notes": "Angaben laut https://www.proteini.si/en/snacks/pudding/vast-rice-whey-900g#vanilla-cookie (Stand 14.11.2026), Sorte Vanilla Cookie; Werte je 100 g. Portion laut Tabelle: Per serving (60 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026).",
+   "notes": "Angaben laut https://www.proteini.si/en/snacks/pudding/vast-rice-whey-900g#vanilla-cookie (Stand 14.11.2026), Sorte Vanilla Cookie; Werte je 100 g. Portion laut Tabelle: Per serving (60 g). Aminosäuren laut Produktseite je 100 g (ergänzt 26.11.2026). Allergene laut anderer Packung bzw. anderem Shop zusätzlich: Milch.",
    "archived": false,
    "aminos": {
     "alanine": 1.6,
@@ -18094,7 +18345,7 @@
    }
   },
   {
-   "id": "019ac8a0-3458-7750-8de6-4704620c830f",
+   "id": "019a920d-899f-7a63-8bcc-b727969924b8",
    "name": "IRONMAXX AMINO TYROSIN",
    "manufacturer": "IronMaxx",
    "unit": "Kapsel(n)",
@@ -18569,7 +18820,7 @@
    }
   },
   {
-   "id": "019aeb3c-ceee-783b-848a-e4a2fc2f36a2",
+   "id": "019a3eb4-bf19-76fc-8e65-33a75c5359d3",
    "name": "IRONMAXX PLATINUM OMEGA 3",
    "manufacturer": "IronMaxx",
    "unit": "Kapsel(n)",
@@ -18690,7 +18941,7 @@
    }
   },
   {
-   "id": "019a080e-8e81-7616-89b2-f5f9b1b70843",
+   "id": "019ae47a-e687-74a5-8725-695d85e97ca4",
    "name": "IRONMAXX VITAMIN D BIOACTIVE",
    "manufacturer": "IronMaxx",
    "unit": "Kapsel(n)",
@@ -18716,7 +18967,7 @@
    }
   },
   {
-   "id": "019a86d1-9f7e-7e5d-830f-a453d5be024c",
+   "id": "019ad8b3-2bd2-7853-819f-1bdb071fbeda",
    "name": "IRONMAXX VITAMINS FOR HER",
    "manufacturer": "IronMaxx",
    "unit": "Kapsel(n)",
@@ -19163,7 +19414,7 @@
    }
   },
   {
-   "id": "019ae606-8f5b-7dad-891d-c3743e498385",
+   "id": "019ad963-9ec7-7084-814f-a6a44063036f",
    "name": "NOW ULTRA OMEGA-3",
    "manufacturer": "NOW Foods",
    "unit": "Kapsel(n)",
@@ -19174,7 +19425,8 @@
    "values": {
     "dha": 250.0,
     "epa": 500.0,
-    "fat": 1.0
+    "fat": 1.0,
+    "energy": 10.0
    }
   },
   {
@@ -22295,7 +22547,7 @@
    }
   },
   {
-   "id": "019a7d50-f4ec-7467-8fb2-c5df83e87065",
+   "id": "6e09bd55-9248-42df-b066-fbf0348adafc",
    "name": "OLIMP CREATINE MONOHYDRATE POWDER",
    "manufacturer": "Olimp",
    "unit": "g",
@@ -29022,6 +29274,403 @@
     "sugar": 0.0,
     "vit_b12": 6.0
    }
+  }
+ ],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019af5e9-ad88-7d75-8a71-3675c96582d9",
+   "into": "019abefb-d576-71d4-80ad-c13864213cd0"
+  },
+  {
+   "kind": "food",
+   "from": "019a923f-c138-701d-8e2b-c101613831ff",
+   "into": "019a4fdf-506b-78dd-8ba8-92b89e1c0973"
+  },
+  {
+   "kind": "food",
+   "from": "019a1ac6-434b-7634-84bd-676faddafbaa",
+   "into": "019a1f7d-2212-7034-8902-f0a9ae70e447"
+  },
+  {
+   "kind": "food",
+   "from": "019a1c24-5dff-737e-8695-9a56adbba671",
+   "into": "019a53d9-5f4e-7da4-876e-3babe622218d"
+  },
+  {
+   "kind": "food",
+   "from": "019aea20-43d6-72e1-826f-695798c55f02",
+   "into": "019aaac8-c6d4-7799-8e70-2b3e07c8d3b0"
+  },
+  {
+   "kind": "food",
+   "from": "019a3caf-310a-75e5-8e57-b20e75898cc6",
+   "into": "019acda0-6931-7950-8c1d-816910e320b0"
+  },
+  {
+   "kind": "food",
+   "from": "019a9b43-300f-7412-8e84-6ee387039417",
+   "into": "019a441e-4231-703a-8bb9-eaff7977626d"
+  },
+  {
+   "kind": "food",
+   "from": "019a1ccc-7b12-762f-8eed-9f373899f793",
+   "into": "019ab329-1d37-7992-8168-6183f825d936"
+  },
+  {
+   "kind": "food",
+   "from": "019ac33b-5f17-7c1e-8a98-1fd92b6b31e2",
+   "into": "019ae00e-be85-724a-845f-c3da662a2de3"
+  },
+  {
+   "kind": "food",
+   "from": "019a4461-777f-73c7-861d-c9e9b108cc6c",
+   "into": "019a1a28-c7e2-7146-8cf7-585977c3e852"
+  },
+  {
+   "kind": "food",
+   "from": "019a6fcd-34c0-77b1-8b7a-fca970c7defa",
+   "into": "019a755d-1963-7e32-8a48-8284f5ecf76d"
+  },
+  {
+   "kind": "food",
+   "from": "019a778d-210e-73ef-804a-7547276820ed",
+   "into": "019a218d-6b5e-796a-8c3d-4bcedecb2920"
+  },
+  {
+   "kind": "food",
+   "from": "019a9f34-2dbf-7c88-8ca5-3bb896cf2dfe",
+   "into": "019a218d-6b5e-796a-8c3d-4bcedecb2920"
+  },
+  {
+   "kind": "food",
+   "from": "019a037a-c261-76d7-8c26-0a2cf492b170",
+   "into": "019aeb79-52fd-70d3-80e0-65adcefbfb22"
+  },
+  {
+   "kind": "food",
+   "from": "019ae53a-6c7a-7d62-8cf9-d982f85accce",
+   "into": "019aabe8-2c76-7a00-8d7c-19d247c2244d"
+  },
+  {
+   "kind": "food",
+   "from": "019a9d0e-e53b-7e5e-850c-9adff37cc641",
+   "into": "019a0610-f61e-70fc-87b3-c32f424beb47"
+  },
+  {
+   "kind": "food",
+   "from": "019ac1e4-3789-750d-8630-88e57702b139",
+   "into": "019aab8e-bf7d-79e5-8f5d-1ca30c2ac6cb"
+  },
+  {
+   "kind": "food",
+   "from": "019ae183-14c6-7a81-8485-e34449a31094",
+   "into": "019a024c-bff0-781b-81b2-d7d0617cf1c9"
+  },
+  {
+   "kind": "food",
+   "from": "019a3320-600c-7896-81c9-7860bb1bd960",
+   "into": "019a8245-9488-79d1-82dd-2aca2ebab7dc"
+  },
+  {
+   "kind": "food",
+   "from": "019a8845-3214-7634-87bf-09b55af3e5c1",
+   "into": "019a527c-f154-7d55-81c1-d1261eef2630"
+  },
+  {
+   "kind": "food",
+   "from": "019ae58c-90f5-737b-80a5-14b04b597ffd",
+   "into": "019a7da2-4156-78ad-8678-eb6849170577"
+  },
+  {
+   "kind": "food",
+   "from": "019afc96-39e3-71fa-850e-16e55fda213a",
+   "into": "019aa3fb-8403-7e04-8c6b-a30b49b73ac4"
+  },
+  {
+   "kind": "food",
+   "from": "019a9f17-0e86-75c2-8618-d6f2d6ee76f6",
+   "into": "019aea52-f817-7ad7-8664-11bec0792a5a"
+  },
+  {
+   "kind": "food",
+   "from": "019aa536-46b7-7b3b-8cf0-1f35b78f121f",
+   "into": "019ac0b4-d121-718c-8f75-7d9b4044f8ec"
+  },
+  {
+   "kind": "food",
+   "from": "019a226a-15f4-7765-8174-ed64f9c50303",
+   "into": "019a8f00-1baa-7acf-8eec-d771f64ff46c"
+  },
+  {
+   "kind": "food",
+   "from": "019a2cde-0c72-7cfa-8dfd-b94901dceded",
+   "into": "019adca9-f9bb-7045-804c-ec0474a0485e"
+  },
+  {
+   "kind": "food",
+   "from": "019ac44a-7549-7185-8868-53162eda1279",
+   "into": "019a7754-c924-7cb0-8997-bbd4d29c3909"
+  },
+  {
+   "kind": "food",
+   "from": "019ad5c4-0e3d-78f5-84be-8a9fd7c2f819",
+   "into": "019a1ebb-8fcf-763d-8c43-36869773a7b8"
+  },
+  {
+   "kind": "food",
+   "from": "019a8242-2daa-709f-86cc-afa73faa5bb9",
+   "into": "019a6e17-3416-72b0-8608-142564ac93f8"
+  },
+  {
+   "kind": "food",
+   "from": "019a3eeb-67fd-7210-8d99-eaa3afd51bd2",
+   "into": "019a46f0-7d0c-7bc8-8e2b-199bccc58978"
+  },
+  {
+   "kind": "food",
+   "from": "019ab225-c5eb-75e9-8bb4-764c5d0ad0dc",
+   "into": "019a06e1-1ddf-7420-8a89-ebddbd15f710"
+  },
+  {
+   "kind": "food",
+   "from": "019a8d91-93f6-7139-83ca-907025ced473",
+   "into": "019aaab3-86f4-772b-8228-33b3e1b03609"
+  },
+  {
+   "kind": "food",
+   "from": "019aae19-61ac-7be1-8f7a-4c7f10b74572",
+   "into": "019aa2f5-6732-7e6a-892c-79934cdf5f56"
+  },
+  {
+   "kind": "food",
+   "from": "019a7b52-da41-79e4-8854-fc36f1b40a20",
+   "into": "019ab579-5b62-7613-88e6-1f94dffc69f7"
+  },
+  {
+   "kind": "food",
+   "from": "019a34a9-b3f7-738e-8e12-9a2945bd07d0",
+   "into": "019ac547-7e5a-756d-8c96-3dc7efd6a9fe"
+  },
+  {
+   "kind": "food",
+   "from": "019a5948-8e68-7c9d-8861-73ef5687a4bd",
+   "into": "019a729a-3b48-72c7-8da8-2b5354a974fb"
+  },
+  {
+   "kind": "food",
+   "from": "019a7c89-f626-788c-804a-4bd4a1dc401e",
+   "into": "019aa32d-a44a-760f-87c4-5f845adacb59"
+  },
+  {
+   "kind": "food",
+   "from": "019a3913-31cc-75ad-8592-4d5d62534d4c",
+   "into": "019a6572-beec-7949-82d9-93852ca7d386"
+  },
+  {
+   "kind": "food",
+   "from": "019a3767-76ad-7a29-8d28-4151803997a7",
+   "into": "019a6410-6234-7ced-8c91-044436ee77a9"
+  },
+  {
+   "kind": "food",
+   "from": "019aba86-bf62-70e3-8e46-c3208c3f8e1d",
+   "into": "019a5ac0-2670-7343-8834-f8b45afe2200"
+  },
+  {
+   "kind": "food",
+   "from": "019aa0ca-810b-7472-86aa-bff494301d2d",
+   "into": "019a7d14-99f3-7289-8c4c-055e040f4d28"
+  },
+  {
+   "kind": "food",
+   "from": "019a0809-9a3e-7da4-84f9-2480f0d13994",
+   "into": "019af57a-8ba6-7f4d-816e-74159a7e6648"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-bec3-7329-b4f0-9295605f48cf",
+   "into": "019adc87-62d7-74d0-8db0-171bf65feb64"
+  },
+  {
+   "kind": "food",
+   "from": "4790b43e-474a-4037-826e-3a27f810c466",
+   "into": "019a1f22-7021-7af1-8104-e842d48bc0bd"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c58c-75b9-b10e-be418f95453c",
+   "into": "019a00d7-56c8-7509-8122-cbc768e05da0"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c5a7-7484-b7ba-caa08f71f61f",
+   "into": "019af914-d64e-7c48-8554-a9b721c9e880"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c6c6-762c-bc88-238929250826",
+   "into": "019af914-d64e-7c48-8554-a9b721c9e880"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c5d9-70c6-bc65-23c176cd2ea9",
+   "into": "019af7dc-df5f-7e17-888e-ce36abcf329d"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c6dd-765a-af2e-88f4eeee1110",
+   "into": "019af7dc-df5f-7e17-888e-ce36abcf329d"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c69f-7099-a7f7-45ff6b38ca33",
+   "into": "019aac17-bb0c-7e34-82bc-14bd819f1537"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c706-7773-ad00-0227a80558c3",
+   "into": "019aac17-bb0c-7e34-82bc-14bd819f1537"
+  },
+  {
+   "kind": "food",
+   "from": "019ac070-653e-7cd5-887a-3b78941f1b84",
+   "into": "6676ce13-3b66-4671-9689-13c0bef4074d"
+  },
+  {
+   "kind": "food",
+   "from": "019a9560-026a-71fe-8b77-e4e09155e7ac",
+   "into": "8bf9d7d9-5f33-4ea0-bd6d-a118b32f1f1b"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c9b6-7711-9b78-050b36b30bc3",
+   "into": "019a3258-36c7-7a59-895d-c1e2da611cf8"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c9e9-75df-a041-4aef86011e9f",
+   "into": "019a6b54-2393-771a-8264-4a08d7f0726d"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-c9fe-7559-a1c1-ae54f95efda7",
+   "into": "019abed7-b11b-76bf-8fe6-21aa306e9d30"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-ca16-7725-8834-57728cfa046e",
+   "into": "019a65e6-e577-74a9-8369-aa2a06abfaf2"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-caaa-7792-9e4e-6804c271a7d9",
+   "into": "019a3231-2f1e-7010-83c5-f3c118756a05"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cae8-729b-ba11-3a23b9784936",
+   "into": "019a83ca-2e49-78e9-8a1b-7a00e1ba27cc"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cb03-738c-bce2-bd45a28522fc",
+   "into": "019a0489-bc2e-7cbb-855b-c54f1d05f928"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cb1b-74ad-b1fd-e9d0d31f34d2",
+   "into": "019aa085-e00a-79eb-82b4-1c5ee1066732"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cbb0-7754-9b03-f52277ac124d",
+   "into": "019a6d3b-5c54-7926-8e0f-32d021340b17"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cbc7-72f9-a395-6ce33fba5f18",
+   "into": "019a8a7b-2dbf-7ceb-8c02-e4deca3209bc"
+  },
+  {
+   "kind": "food",
+   "from": "01a18a2f-cbdd-7575-af3f-ab21b69ea8c7",
+   "into": "019acbd3-48c6-7c37-8f05-557cfb94680e"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ab200-fd23-7ae4-8db9-80495194fa93",
+   "into": "019a8939-17c2-7bcc-88c6-056246e81ea3"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a39e1-f610-7f44-8818-55855517ef04",
+   "into": "019a8303-9ccf-73d3-87fd-ab3759740d84"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a64da-5f79-7788-848c-4ea8a653abd7",
+   "into": "019a8b3b-14fe-7410-8d66-4b8ea2d27e7e"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a85f1-1cd7-7115-8d45-6e0439cddc8f",
+   "into": "019a6562-f268-7f05-817e-a678df7de48c"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a09cb-a42a-7637-8428-71a36a7da3ec",
+   "into": "019af4d2-260d-7f5c-8ca6-1d3479c40d7d"
+  },
+  {
+   "kind": "supplement",
+   "from": "019af5c5-aaf7-7abb-8a42-36bf3014a2b6",
+   "into": "019a0ae6-4340-7e9d-8348-e594e26a5199"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a947a-e6e3-7530-8775-6fc276cb3a83",
+   "into": "019aa280-0f67-7c4c-84de-6f22d3fbf1c7"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ac8a0-3458-7750-8de6-4704620c830f",
+   "into": "019a920d-899f-7a63-8bcc-b727969924b8"
+  },
+  {
+   "kind": "supplement",
+   "from": "019aeb3c-ceee-783b-848a-e4a2fc2f36a2",
+   "into": "019a3eb4-bf19-76fc-8e65-33a75c5359d3"
+  },
+  {
+   "kind": "supplement",
+   "from": "019aeb7c-c01b-7bd5-86b7-ac9b377f6aea",
+   "into": "019ad892-2fc5-7ef8-8925-689972e782eb"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a080e-8e81-7616-89b2-f5f9b1b70843",
+   "into": "019ae47a-e687-74a5-8725-695d85e97ca4"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a86d1-9f7e-7e5d-830f-a453d5be024c",
+   "into": "019ad8b3-2bd2-7853-819f-1bdb071fbeda"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ae606-8f5b-7dad-891d-c3743e498385",
+   "into": "019ad963-9ec7-7084-814f-a6a44063036f"
+  },
+  {
+   "kind": "supplement",
+   "from": "019ab066-2d4e-701c-815c-52950a809b35",
+   "into": "019a808e-d91e-7323-87cb-7d5c2f2df161"
+  },
+  {
+   "kind": "supplement",
+   "from": "019a7d50-f4ec-7467-8fb2-c5df83e87065",
+   "into": "6e09bd55-9248-42df-b066-fbf0348adafc"
   }
  ]
 }

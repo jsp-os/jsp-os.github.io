@@ -90,13 +90,15 @@ function report(label, r) {
 
 function previewCard(plan) {
   const p = plan.package;
-  const nothing = !plan.foods.added && !plan.supplements.added && !plan.foods.completed && !plan.supplements.completed;
+  const nothing = !plan.foods.added && !plan.supplements.added && !plan.foods.completed && !plan.supplements.completed && !plan.merged;
   return `<section class="card vendor-preview">
     <h3>${esc(p.manufacturer)}</h3>
     <p class="small"><b>${esc(p.title)}</b><br><span class="muted">Version ${esc(p.version)}${plan.installedVersion ? ` · installiert: ${esc(plan.installedVersion)}` : ""}</span></p>
     ${p.description ? `<p class="muted small">${esc(p.description)}</p>` : ""}
     ${p.source ? `<p class="muted small">Quelle: ${esc(p.source)}</p>` : ""}
     ${report("Lebensmittel", plan.foods)}${report("Supplements", plan.supplements)}
+    ${plan.merged ? `<p class="small">${n(plan.merged)} ${plan.merged === 1 ? "doppelter Eintrag geht" : "doppelte Einträge gehen"} im vollständigeren auf; Mahlzeiten, Rezepte, Einnahmen und Strichcodes ziehen mit um.</p>` : ""}
+    ${plan.mergeKept.length ? `<p class="small muted">${n(plan.mergeKept.length)} ${plan.mergeKept.length === 1 ? "Doppelter bleibt" : "Doppelte bleiben"}, weil die Werte abweichen.</p>` : ""}
     ${plan.fieldsAdded.length ? `<p class="small">Neue Nährstofffelder: ${esc(plan.fieldsAdded.join(", "))}</p>` : ""}
     ${plan.fieldsSkipped.length ? `<p class="small warn">Werte ausgelassen (andere Einheit): ${esc(plan.fieldsSkipped.join(", "))}</p>` : ""}
     ${
@@ -114,7 +116,10 @@ function previewCard(plan) {
 function plan(pkg) {
   const S = X.S;
   const db = buildDb();
-  const local = SP.normSupp(S.supp).packages[pkg.package.key];
+  const supp = SP.normSupp(S.supp);
+  const local = supp.packages[pkg.package.key];
+  const pcFoods = new Set([...(S.catalog?.nutrition?.foods ?? []), ...(S.catalog?.pc?.archived_food ?? [])].map((f) => f.id));
+  const pcSupps = new Set((S.catalog?.pc?.supplement ?? []).map((s) => s.id));
   const pcRow = (S.catalog?.pc?.vendor_package ?? []).find((r) => r.package_key === pkg.package.key);
   return V.planInstall(pkg, {
     foods: db.foods,
@@ -126,6 +131,10 @@ function plan(pkg) {
     installed: local?.row ?? pcRow ?? null,
     // schon vergebene Strichcodes (PC und Handy) – das Paket überschreibt keine Zuordnung (1.303.1)
     barcodes: { ...(S.catalog?.nutrition?.barcodes ?? {}), ...Object.fromEntries(Object.entries(S.food.local.barcodes ?? {}).map(([c, b]) => [c, b.foodId])) },
+    // Doppelte Einträge (1.402.0): nur zusammenführen, was der PC noch nicht kennt
+    localOnly: (kind, id) => (kind === "food" ? Boolean(S.food.local.foods[id]) && !S.food.local.foods[id].sent && !pcFoods.has(id) : Boolean(supp.supplements[id]) && !supp.supplements[id].sent && !pcSupps.has(id)),
+    used: usedOnPhone,
+    merged: S.food.local.merged ?? null,
     uuid: X.uuid,
     now: new Date(),
   });
@@ -195,7 +204,7 @@ export const vendorActions = {
     V.applyInstall(p, S.food.local, S.supp, { uuid: X.uuid, now: new Date(), pcPackage: pcRow ?? null });
     await persist();
     S.vendorPlan = null;
-    X.toast(`${p.package.manufacturer}: ${n(p.foods.added)} Lebensmittel und ${n(p.supplements.added)} Supplements installiert.`);
+    X.toast(`${p.package.manufacturer}: ${n(p.foods.added)} Lebensmittel und ${n(p.supplements.added)} Supplements installiert${p.merged ? `, ${n(p.merged)} doppelte zusammengeführt` : ""}.`);
     X.rerender();
   },
   "vendor-remove": async (el) => {

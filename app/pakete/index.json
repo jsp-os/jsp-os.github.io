@@ -4,72 +4,72 @@
   {
    "key": "eat-and-drink-expansion-pack",
    "manufacturer": "Eat and Drink Expansion Pack",
-   "title": "33.381 Lebensmittel aus 62 Herstellerpaketen",
-   "version": "2026.12.31.1",
+   "title": "31.807 Lebensmittel aus 62 Herstellerpaketen",
+   "version": "2026.12.31.5",
    "file": "Eat-and-Drink-Expansion-Pack.json",
-   "foods": 33381,
+   "foods": 31807,
    "supplements": 0,
-   "bytes": 26682798
+   "bytes": 25698895
   },
   {
    "key": "supplement-expansion-pack",
    "manufacturer": "Supplement Expansion Pack",
-   "title": "6.109 Supplements aus 21 Herstellerpaketen",
-   "version": "2026.12.28.1",
+   "title": "5.955 Supplements aus 21 Herstellerpaketen",
+   "version": "2026.12.31.5",
    "file": "Supplement-Expansion-Pack.json",
    "foods": 0,
-   "supplements": 6109,
-   "bytes": 4428063
+   "supplements": 5955,
+   "bytes": 4314686
   },
   {
    "key": "billa",
    "manufacturer": "BILLA",
    "title": "BILLA – alle Lebensmittel mit Nährwerten und Zutaten",
-   "version": "2026.12.19.5",
+   "version": "2026.12.31.5",
    "file": "Billa.json",
-   "foods": 8156,
+   "foods": 7832,
    "supplements": 0,
-   "bytes": 8097059
+   "bytes": 7921900
   },
   {
    "key": "interspar",
    "manufacturer": "INTERSPAR",
    "title": "INTERSPAR – Lebensmittel mit Nährwerten und Zutaten",
-   "version": "2026.12.19.5",
+   "version": "2026.12.31.5",
    "file": "Interspar.json",
-   "foods": 5903,
+   "foods": 5762,
    "supplements": 0,
-   "bytes": 5263497
+   "bytes": 5184989
   },
   {
    "key": "mpreis",
    "manufacturer": "MPREIS",
    "title": "MPREIS – Lebensmittel mit Nährwerten und Zutaten",
-   "version": "2026.12.19.5",
+   "version": "2026.12.31.5",
    "file": "MPreis.json",
-   "foods": 5543,
+   "foods": 5377,
    "supplements": 0,
-   "bytes": 5338288
+   "bytes": 5416221
   },
   {
    "key": "dennree",
    "manufacturer": "dennree",
    "title": "dennree – Bio-Eigenmarke (Denns BioMarkt)",
-   "version": "2026.12.19.5",
+   "version": "2026.12.31.5",
    "file": "Dennree.json",
-   "foods": 317,
+   "foods": 298,
    "supplements": 0,
-   "bytes": 266407
+   "bytes": 266784
   },
   {
    "key": "sonnentor",
    "manufacturer": "Sonnentor",
    "title": "Sonnentor – Bio-Tee, Gewürze, Kaffee, Sirupe und Feinkost",
-   "version": "2026.12.20",
+   "version": "2026.12.31.4",
    "file": "Sonnentor.json",
    "foods": 456,
    "supplements": 0,
-   "bytes": 475490
+   "bytes": 476084
   }
  ]
 }

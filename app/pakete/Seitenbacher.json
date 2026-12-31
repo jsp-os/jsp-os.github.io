@@ -5,7 +5,7 @@
   "key": "seitenbacher",
   "manufacturer": "Seitenbacher",
   "title": "Seitenbacher – Müsli, Riegel, Protein, Snacks",
-  "version": "2026.12.21",
+  "version": "2026.12.31.5",
   "source": "https://www.seitenbacher.de/shop",
   "description": "Shop von seitenbacher.de (Stand 21.12.2026) mit Nährwerten je 100 g und Zutaten → Lebensmitteldatenbank. Ohne Aktionen und Sets."
  },
@@ -47,7 +47,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/apfel-zimt-m%C3%BCsli (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Erdnüsse, Schalenfrüchte, Sesam, Soja, Milch. Zutaten: Hafervollkornflocken, Honig, 5% Apfelstücke, Mandeln, Pflanzenmargarine (Kokosöl, Sheabutter, Rapsöl, Hafer, Salz, Emulgator: Sonnenblumenlecithin, Sonnenblumenöl, Säurungsmittel: Zitronensäure, natürliches Aroma), Sojamehl, Magermilchpulver, Weizenkeime, Zimt. Kann Spuren enthalten von: Sesam, Erdnuss und Nüssen aller Art.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391008731",
+    "4008391008786"
+   ]
   },
   {
    "id": "019a9120-4722-7077-84be-b156b8dde164",
@@ -83,9 +87,13 @@
    "saltG": 0.01,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/backen-s%C3%A4mereien/backzutaten/backmalz (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Backzutaten. Allergene: Gluten (Getreide), Milch, Ei. Zutaten: mischen, da es sonst klumpt. Unser Backmalz ist: aus Roggen traditionell - rein feingemahlen und enzymaktiv naturbelassen und vegan ohne zusätzlichen Weizenkleber ohne Ascorbinsäure (E300) ohne andere Zusatzstoffe Allergie-Toleranz Lactosefrei Vegetarisch Vegan Produkt mit Protein Ballaststoffe Produkt ohne ohne Rosinen ohne Nüsse* ohne Schokolade ohne Früchte ohne Ei Zutaten Produkt mit Roggen vermälzt und vermahlen.",
+   "notes": "Angaben laut https://www.seitenbacher.de/shop/backen-s%C3%A4mereien/backzutaten/backmalz (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Backzutaten. Allergene: Gluten (Getreide), Milch, Ei. Zutaten: mischen, da es sonst klumpt. Unser Backmalz ist: aus Roggen traditionell - rein feingemahlen und enzymaktiv naturbelassen und vegan ohne zusätzlichen Weizenkleber ohne Ascorbinsäure (E300) ohne andere Zusatzstoffe Allergie-Toleranz Lactosefrei Vegetarisch Vegan Produkt mit Protein Ballaststoffe Produkt ohne ohne Rosinen ohne Nüsse* ohne Schokolade ohne Früchte ohne Ei Zutaten Produkt mit Roggen vermälzt und vermahlen. Ergänzt aus Open Food Facts (Code 4008391024014: Stärke 53,8 g).",
    "category": "Backzutaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391024014"
+   ],
+   "starchG": 53.8
   },
   {
    "id": "019a7547-cc53-7d0b-83d8-84e89c05a78d",
@@ -123,7 +131,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/riegel/riegel-mit-schokolade/banane-cranberry-riegel (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Riegel Mit Schokolade. Allergene: Soja, Milch. Zutaten: Fruchtriegel mit 80% Fruchtanteil Bananen* (getrocknet), Cranberries (Cranberries, Rohrzucker), Vollmilchschokolade (brauner Rohrzucker, Kakaobutter, Vollmilchpulver, Kakaomasse, Magermilchpulver, Molkepulver, Emulgator: Sojalecithin). *ungeschwefelt. Kakao: 6,5% mindestens.",
    "category": "Riegel Mit Schokolade",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391212589"
+   ]
   },
   {
    "id": "019aab03-aa85-71e3-8f02-b8af7684e168",
@@ -161,7 +172,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/bergsteiger-m%C3%BCsli (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Erdnüsse, Schalenfrüchte, Sesam. Zutaten: Vollkorn-Dinkelflocken*, Rosinen, Apfelstücke getrocknet, Erdnusskerne, Sonnenblumenkerne, Vollkorn-Dinkel-Bällchen*, Mandeln, Haselnüsse, Dinkelflakes* (Dinkelvollkorn*, Gerstenmalz, Meersalz), Kürbiskerne, Weizenkeime, Sesam. Insgesamt 46% Dinkel enthalten. *Dinkel = Urweizen.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391085329"
+   ]
   },
   {
    "id": "019a102f-fc6a-7f50-8e28-eeeb616c2353",
@@ -201,7 +215,10 @@
    "notes": "Angaben laut https://www.seitenbacher.de/shop/riegel/riegel-mit-schokolade/bergsteiger-riegel (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Riegel Mit Schokolade. Allergene: Schalenfrüchte, Milch. Zutaten: Riegel mit 31% Nüssen und Schokoladenüberzug Mandeln, 20% Vollmilchschokolade (brauner Rohrzucker, Kakaobutter, Vollmilchpulver, Kakaomasse, Emulgator: Sonnenblumenlecithin), Honig, Oligofructose, Haselnusskerne, Milcheiweiß, Erbseneiweiß, Magermilchpulver.",
    "polyFatG": 3.0,
    "category": "Riegel Mit Schokolade",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "0022322213906"
+   ]
   },
   {
    "id": "019aac0a-bbbf-7dfe-86a7-9b7407c44b76",
@@ -277,7 +294,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/gew%C3%BCrz%C3%B6le/bio-schwarzes-tr%C3%BCffel%C3%B6l-100ml-0 (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Gewürzöle. Zutaten: Bio-Sonnenblumenöl (High Oleic), natürliches Schwarzer Trüffel-Aroma.",
    "category": "Gewürzöle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391008069"
+   ]
   },
   {
    "id": "019ac14a-0e2a-722e-8d1e-0ca1e5ab27fc",
@@ -338,7 +358,7 @@
   },
   {
    "id": "019a7ce7-5a1f-72e6-8ccc-b8c53ccd1682",
-   "name": "Bio Hanföl | 100ml",
+   "name": "Bio Hanföl |",
    "brand": "Seitenbacher",
    "basisUnit": "ml",
    "energyKcal": 828.0,
@@ -352,26 +372,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-hanf%C3%B6l-100ml (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Öle. Zutaten: Dieses Bio-Hanföl wird ausschließlich mechanisch, in erster Kaltpressung sowie aus reiner Bio-Hanfsaat und nicht aus Blättern sowie Stängel gewonnen.",
-   "polyFatG": 73.0,
-   "category": "Öle",
-   "archived": false
-  },
-  {
-   "id": "019a33b6-5feb-7e50-843e-bd05157675e6",
-   "name": "Bio Hanföl | 250ml",
-   "brand": "Seitenbacher",
-   "basisUnit": "ml",
-   "energyKcal": 828.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 92.0,
-   "fiberG": 0.0,
-   "sugarG": 0.0,
-   "saturatedFatG": 9.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-hanf%C3%B6l-250ml (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Öle. Zutaten: Dieses Bio-Hanföl wird ausschließlich mechanisch, in erster Kaltpressung sowie aus reiner Bio-Hanfsaat und nicht aus Blättern sowie Stängel gewonnen.",
    "polyFatG": 73.0,
    "category": "Öle",
    "archived": false
@@ -434,28 +434,8 @@
    "archived": false
   },
   {
-   "id": "019a60d5-483b-7480-86af-38b695fed999",
-   "name": "Bio Kürbiskernöl | 100ml",
-   "brand": "Seitenbacher",
-   "basisUnit": "g",
-   "energyKcal": 900.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 100.0,
-   "fiberG": 0.0,
-   "sugarG": 0.0,
-   "saturatedFatG": 20.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-k%C3%BCrbiskern%C3%B6l (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Öle. Zutaten: Bio-Kürbiskerne.",
-   "polyFatG": 55.0,
-   "category": "Öle",
-   "archived": false
-  },
-  {
    "id": "019a9411-03e2-71e3-8d20-51c95f74c1a2",
-   "name": "Bio Kürbiskernöl | 250ml",
+   "name": "Bio Kürbiskernöl |",
    "brand": "Seitenbacher",
    "basisUnit": "g",
    "energyKcal": 900.0,
@@ -494,7 +474,7 @@
   },
   {
    "id": "019aacf5-b0f1-7fcd-81e5-996dcbe88d0f",
-   "name": "Bio Leinsaatöl | 100ml",
+   "name": "Bio Leinsaatöl |",
    "brand": "Seitenbacher",
    "basisUnit": "ml",
    "energyKcal": 828.0,
@@ -508,26 +488,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-leinsaat%C3%B6l-0 (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Öle. Zutaten: Bio-Leinsaat. Dieses Öl wurde ausschließlich mechanisch und in erster Kaltpressung gewonnen.",
-   "polyFatG": 69.0,
-   "category": "Öle",
-   "archived": false
-  },
-  {
-   "id": "019a0c67-1ffd-73e8-8fdf-4e7b4302d005",
-   "name": "Bio Leinsaatöl | 250ml",
-   "brand": "Seitenbacher",
-   "basisUnit": "ml",
-   "energyKcal": 828.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 92.0,
-   "fiberG": 0.0,
-   "sugarG": 0.0,
-   "saturatedFatG": 8.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-leinsaat%C3%B6l-250ml (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Öle. Zutaten: Bio-Leinsaat. Dieses Öl wurde ausschließlich mechanisch und in erster Kaltpressung gewonnen.",
    "polyFatG": 69.0,
    "category": "Öle",
    "archived": false
@@ -588,7 +548,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/bio-m%C3%BCsli-erdbeer-schoko-613 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Milch. Zutaten: Bio-Dinkelvollkornflocken, Bio-Hafervollkornflocken, 15% Bio-Schokoladen-Stücke (Bio-Rohrohrzucker, Bio-Kakaobutter, Bio-Kakaopulver), Bio-Sonnenblumenkerne, Bio-Äpfel getrocknet, 2% Bio-Erdbeeren gefriergetrocknet. Kakao: 6% mindestens.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391003613"
+   ]
   },
   {
    "id": "019a4ec4-d32f-7ccf-8232-035bdc0dfc16",
@@ -626,7 +589,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/bio-m%C3%BCsli-himbeer-brombeer-644 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Milch, Ei. Zutaten: sind natürlich in gewohnter, bester Bio-Qualität. natürliche Eiweiß- und Ballaststoffquelle schmeckt herrlich fruchtig frisch Müsli #644 Allergie-Toleranz Lactosefrei Vegetarisch Vegan Produkt mit Bio Protein Ballaststoffe Früchte Rosinen Produkt ohne ohne Nüsse* ohne Schokolade ohne Ei Zutaten Produkt mit Müslimischung mit 3% Bio-Brombeeren und 3% Bio-Himbeeren Bio-Gerstenflocken, Bio-Hafervollkornflocken, Bio-Rosinen, Bio-Sonnenblumenkerne, Bio-Maisbällchen, Bio-Brombeeren gefriergetrocknet, Bio-Himbeeren gefriergetrocknet, Bio-Leinsaat-Blättchen.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391003644"
+   ]
   },
   {
    "id": "019abf81-79ed-71e4-8ea8-15749a98cac6",
@@ -664,7 +630,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/bio-m%C3%BCsli-odenwald-mischung-538 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Schalenfrüchte. Zutaten: Bio-Hafervollkornflocken, Bio-Weizenvollkornflocken, Bio-Rosinen, Bio-Gerstenflocken, Bio-Sonnenblumenkerne, Bio-Mandelkerne, gefriergetrocknete Bio-Himbeeren, Bio-Apfelstücke, gefriergetrocknete Bio-Brombeeren.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391003538"
+   ]
   },
   {
    "id": "019a93fd-e860-703c-8104-a55280396c61",
@@ -683,7 +652,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/bio-m%C3%BCsli-schoko-kokos-651 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Soja, Milch. Zutaten: Müslimischung mit 25% Bio-Schokolade und 10% Bio-Kokos Bio-Hafervollkornflocken, Bio-Schokolade (Bio-Rohrzucker, Bio-Kakaobutter, Bio-Kakaopulver), Bio-Gerstenflocken, Bio-Sojaflakes (Bio-Maisgrieß, Bio-Soja, Bio-Ahornsirup, Meersalz), Bio-Kokoschips getrocknet, Bio-Leinsaat-Blättchen, Bio-Sonnenblumenkerne.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391003651"
+   ]
   },
   {
    "id": "019a2e61-1849-7aa5-8a7a-d3f6b43fb85c",
@@ -702,7 +674,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/bio-m%C3%BCsli-schoko-traum-569 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Milch. Zutaten: 27% Bio-Schokoladen-Stücke (Bio-Rohrohrzucker, Bio-Kakaobutter, Bio-Kakaopulver), Bio-Vollkornhaferflocken, Bio-Rosinen, Bio-Vollkornweizenflocken, Bio- Gerstenflocken, Bio-Cornflakes (Bio-Mais, Bio-Ahornsirup, Meersalz).",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391003569"
+   ]
   },
   {
    "id": "019a595c-0731-77c4-80bd-9efb32f4a985",
@@ -744,8 +719,8 @@
    "archived": false
   },
   {
-   "id": "019a1c0d-3d08-7b00-89dc-602dea851b10",
-   "name": "Bio Olivenöl | 250ml",
+   "id": "019a53c8-d149-7ad7-8fc0-4fb056792648",
+   "name": "Bio Olivenöl |",
    "brand": "Seitenbacher",
    "basisUnit": "ml",
    "energyKcal": 828.0,
@@ -758,30 +733,14 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-oliven%C3%B6l-250ml (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Öle. Zutaten: Natives Olivenöl aus Europa, direkt aus Oliven, ausschließlich mit mechanischen Verfahren gewonnen.",
+   "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-oliven%C3%B6l-500ml (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Öle. Zutaten: Natives Olivenöl aus Europa, direkt aus Oliven, ausschließlich mit mechanischen Verfahren gewonnen. Ergänzt aus Open Food Facts (Code 4008391086166: Ballaststoffe 0 g, einfach ungesättigte Fettsäuren 65 g).",
    "polyFatG": 12.0,
    "category": "Öle",
-   "archived": false
-  },
-  {
-   "id": "019a53c8-d149-7ad7-8fc0-4fb056792648",
-   "name": "Bio Olivenöl | 500ml",
-   "brand": "Seitenbacher",
-   "basisUnit": "ml",
-   "energyKcal": 828.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 92.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 15.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-oliven%C3%B6l-500ml (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Öle. Zutaten: Natives Olivenöl aus Europa, direkt aus Oliven, ausschließlich mit mechanischen Verfahren gewonnen.",
-   "polyFatG": 12.0,
-   "category": "Öle",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391086166"
+   ],
+   "monoFatG": 65.0
   },
   {
    "id": "019a62c4-3f18-7688-8ffa-8a207c1f3311",
@@ -824,7 +783,7 @@
   },
   {
    "id": "019ab293-af66-7d47-8b1a-8bd59a985ff5",
-   "name": "Bio Rapsöl | 250ml",
+   "name": "Bio Rapsöl |",
    "brand": "Seitenbacher",
    "basisUnit": "g",
    "energyKcal": 900.0,
@@ -838,26 +797,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-raps%C3%B6l-250ml (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Öle. Zutaten: Bio Rapsöl desodoriert.",
-   "polyFatG": 27.0,
-   "category": "Öle",
-   "archived": false
-  },
-  {
-   "id": "019a77bb-91d0-7342-8d11-884f67f09ab5",
-   "name": "Bio Rapsöl | 500ml",
-   "brand": "Seitenbacher",
-   "basisUnit": "g",
-   "energyKcal": 900.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 100.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 7.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-raps%C3%B6l-500ml (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Öle. Zutaten: Bio-Rapsöl desodoriert.",
    "polyFatG": 27.0,
    "category": "Öle",
    "archived": false
@@ -964,7 +903,7 @@
   },
   {
    "id": "019a945f-657b-7255-8ffc-52ab544eb01d",
-   "name": "Bio Sonnenblumenöl | 250ml",
+   "name": "Bio Sonnenblumenöl |",
    "brand": "Seitenbacher",
    "basisUnit": "g",
    "energyKcal": 900.0,
@@ -978,26 +917,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-sonnenblumen%C3%B6l-250ml (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Öle. Zutaten: Bio-Sonnenblumensaat. Dieses Öl wird ausschließlich mechanisch durch Kaltpressung gewonnen und enthält die volle natürliche Wertigkeit.",
-   "polyFatG": 3.0,
-   "category": "Öle",
-   "archived": false
-  },
-  {
-   "id": "019a7aa4-1b6f-7a73-8b0e-c15c00474227",
-   "name": "Bio Sonnenblumenöl | 500ml",
-   "brand": "Seitenbacher",
-   "basisUnit": "g",
-   "energyKcal": 900.0,
-   "proteinG": 0.0,
-   "carbsG": 0.0,
-   "fatG": 100.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 8.0,
-   "saltG": 0.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/%C3%B6le-gew%C3%BCrze/%C3%B6le/bio-sonnenblumen%C3%B6l-500ml (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Öle. Zutaten: Bio-Sonnenblumensaat. Dieses Öl wird ausschließlich mechanisch durch Kaltpressung gewonnen und enthält die volle natürliche Wertigkeit.",
    "polyFatG": 3.0,
    "category": "Öle",
    "archived": false
@@ -1251,7 +1170,7 @@
   },
   {
    "id": "019a8a35-1ce4-798f-8ea6-f3613271cedd",
-   "name": "Braune Soße | 130g",
+   "name": "Braune Soße |",
    "brand": "Seitenbacher",
    "basisUnit": "ml",
    "energyKcal": 30.0,
@@ -1265,25 +1184,6 @@
    "portionName": null,
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/suppen-so%C3%9Fen/so%C3%9Fen/braune-so%C3%9Fe-130g (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Soßen. Allergene: Senf. Kann Spuren von Soja und Sellerie enthalten. Zutaten: Mais*, Kartoffeln*, Tomaten*, Hefeextrakt, Meersalz, Paprika*, Zwiebeln*, Kakaopulver dunkel, Rohrzucker, Senfkörner geschrotet, Rosmarin Öl, Pfeffer*, Knoblauch*, Karamellsirup, Wacholderbeeren*. *gemahlen Kann Spuren von Soja und Sellerie enthalten.",
-   "category": "Soßen",
-   "archived": false
-  },
-  {
-   "id": "019af189-570b-78f4-8988-450aea74e510",
-   "name": "Braune Soße | 400g",
-   "brand": "Seitenbacher",
-   "basisUnit": "ml",
-   "energyKcal": 30.0,
-   "proteinG": 1.0,
-   "carbsG": 5.0,
-   "fatG": 0.5,
-   "fiberG": 1.0,
-   "sugarG": 1.0,
-   "saturatedFatG": 0.0,
-   "saltG": 1.0,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/suppen-so%C3%9Fen/so%C3%9Fen/braune-so%C3%9Fe-400g (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Soßen. Allergene: Senf. Kann Spuren von Soja und Sellerie enthalten. Zutaten: Mais*, Tomaten*, Hefeextrakt, Meersalz, Kartoffeln*, Zwiebeln*, Kakaopulver entölt, Rohrzucker, Senfkörner geschrotet, Rosmarin Öl, Pfeffer*, Knoblauch*, Wacholderbeeren*. Karamell, Maltodextrin. *gemahlen Kann Spuren von Soja und Sellerie enthalten.",
    "category": "Soßen",
    "archived": false
   },
@@ -1342,7 +1242,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/backen/backzutaten/chia-samen (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Backzutaten. Zutaten: Chia Samen.",
    "category": "Backzutaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391021044"
+   ]
   },
   {
    "id": "019a32f4-cfc6-74b2-891e-2690754d78ec",
@@ -1530,9 +1433,13 @@
    "saltG": 0.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/cerealien/d%C3%BCsis (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Cerealien. Allergene: Gluten (Getreide). Zutaten: Dinkelvollkornschrot, 8% Honig.",
+   "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/cerealien/d%C3%BCsis (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Cerealien. Allergene: Gluten (Getreide). Zutaten: Dinkelvollkornschrot, 8% Honig. Ergänzt aus Open Food Facts (Code 4008391212343: Stärke 48,58 g).",
    "category": "Cerealien",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391212343"
+   ],
+   "starchG": 48.58
   },
   {
    "id": "019a3919-45d6-7203-8d94-d8be4ff67ade",
@@ -1857,7 +1764,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/naschen/frucht-gummis/frucht-h%C3%BCtchen-maracuja (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Frucht Gummis. Zutaten: Apfelauszüge eingedickt, Geliermittel Apfelpektin, Maracujasaft eingedickt, Zitronensaft eingedickt, natürliches Aroma, Trennmittel Carnaubawachs.",
    "category": "Frucht Gummis",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391007833"
+   ]
   },
   {
    "id": "019a9646-7245-7b92-8010-1ed698faae5d",
@@ -1876,7 +1786,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/porridge/frucht-porridge-0 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Porridge. Allergene: Gluten (Getreide). Zutaten: Vollkornhaferflocken, Datteln getrocknet, Apfelstücke getrocknet, Gojibeeren, Ananaswürfel ungesüßt, Kokos-Chips geröstet, Erdbeerstücke gefriergetrocknet.",
    "category": "Porridge",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391066021"
+   ]
   },
   {
    "id": "019a7353-8698-7162-8659-73c6d1bc51e9",
@@ -1914,7 +1827,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/gebackenes-m%C3%BCsli (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Schalenfrüchte, Milch. Zutaten: Hafervollkornflocken, Honig, Pflanzenmargarine (Kokosöl, Sheabutter, Rapsöl, Hafer, Salz, Emulgator: Sonnenblumenlecithin, Sonnenblumenöl, Säuerungsmittel: Zitronensäure, natürliches Aroma), Mandeln gehackt, Zimt.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391042452"
+   ]
   },
   {
    "id": "019a2558-7ec1-782f-8bc6-55156a7dd1e5",
@@ -2066,7 +1982,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/suppen-so%C3%9Fen/suppen/gr%C3%BCnkern-suppe (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Suppen. Allergene: Gluten (Getreide), Sellerie, Soja. Kann Spuren von Senf enthalten. Zutaten: Grünkernschrot 69% (Dinkelgetreide*), Hefeextrakt, Sojabohnenmehl, Meersalz, Karottengranulat, Roh-Rohrzucker, Zwiebelgranulat, Kurkumawurzelpulver, Lauch gerebelt, Petersilie gerebelt, Knoblauchpulver, Liebstöckel gerebelt, Sellerieblätter gerebelt, Pfeffer weiß gemahlen, Zitronenmelisse gerebelt, Dillspitzen gerebelt. *Dinkel = Weizenart Kann Spuren von Senf enthalten.",
    "category": "Suppen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391033016"
+   ]
   },
   {
    "id": "019a2b3a-ca23-74b6-8ed4-6bc70ddda882",
@@ -2333,7 +2252,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/kinder-m%C3%BCsli-556-m%C3%BCsli-extra-f%C3%BCr-kinder (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Milch. Zutaten: Hafervollkornflocken, Cornflakes (Mais, Gerstenmalz, Meersalz), Milchschokoladenflocken (Rohrzucker, Kakaobutter, Vollmilchpulver, fettarmes Kakaopulver, Emulgator Lecithin), Dinkelbällchen, Kakaodinkelbällchen* (Dinkelvollkorn*, Kakaopulver) gefriergetrocknete Erdbeerstücke. * Dinkel = Urweizen.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391005556",
+    "4008391007895"
+   ]
   },
   {
    "id": "019a0114-0814-748a-8fae-6f01ad685d01",
@@ -2356,41 +2279,25 @@
   },
   {
    "id": "019a0988-15e4-70af-8b8d-ac2b011a60a5",
-   "name": "Klare Suppe | 140g",
+   "name": "Klare Suppe |",
    "brand": "Seitenbacher",
    "basisUnit": "g",
    "energyKcal": 4.0,
    "proteinG": 1.0,
    "carbsG": 0.0,
    "fatG": 0.0,
-   "fiberG": null,
+   "fiberG": 0.0,
    "sugarG": 0.0,
    "saturatedFatG": 0.0,
    "saltG": 0.6,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/suppen-so%C3%9Fen/suppen/klare-suppe-140g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Suppen. Allergene: Senf, Sellerie, Soja. Zutaten: Hefeextrakt, Karotten, Meersalz, Zwiebeln, Kurkumawurzel, Knoblauch, Petersilie, Lauch, Rosmarin, Liebstöckel, Sellerie, Pfeffer, Melisse, Dill, Paprika. Kann Spuren enthalten von: Soja, Senf.",
+   "notes": "Angaben laut https://www.seitenbacher.de/shop/suppen-so%C3%9Fen/suppen/klare-suppe-140g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Suppen. Allergene: Senf, Sellerie, Soja. Zutaten: Hefeextrakt, Karotten, Meersalz, Zwiebeln, Kurkumawurzel, Knoblauch, Petersilie, Lauch, Rosmarin, Liebstöckel, Sellerie, Pfeffer, Melisse, Dill, Paprika. Kann Spuren enthalten von: Soja, Senf. Ergänzt aus Open Food Facts (Code 4008391004214: Ballaststoffe 0 g).",
    "category": "Suppen",
-   "archived": false
-  },
-  {
-   "id": "019ab1d6-c9ad-79b5-81a6-efee6e5a9c5e",
-   "name": "Klare Suppe | 500g",
-   "brand": "Seitenbacher",
-   "basisUnit": "ml",
-   "energyKcal": 4.0,
-   "proteinG": 1.0,
-   "carbsG": 0.0,
-   "fatG": 0.0,
-   "fiberG": null,
-   "sugarG": 0.0,
-   "saturatedFatG": 0.0,
-   "saltG": 0.6,
-   "portionName": null,
-   "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/suppen-so%C3%9Fen/suppen/klare-suppe-500g (Stand 21.12.2026); Werte je 100 ml laut Seite. Rubrik Suppen. Allergene: Sellerie. Zutaten: Hefeextrakt, Karotten, Meersalz, Zwiebeln, Kurkumawurzel, Knoblauch, Petersilie, Lauch, Rosmarin, Liebstöckel, Sellerie, Pfeffer, Melisse, Dill.",
-   "category": "Suppen",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391004214"
+   ]
   },
   {
    "id": "019af4c9-a4ed-7862-8eae-008ac3203e36",
@@ -2409,7 +2316,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/backen/backzutaten/k%C3%BCrbiskerne (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Backzutaten. Zutaten: Kürbiskerne grün und geschält.",
    "category": "Backzutaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391021167"
+   ]
   },
   {
    "id": "019a7813-a64d-7d17-8067-15f85fcac20f",
@@ -2447,7 +2357,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/lecker-m%C3%BCsli-077 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Erdnüsse, Schalenfrüchte, Sesam, Soja, Milch, Ei. Zutaten: – gemacht für alle, die Frühstück gern vielseitig und geschmackvoll genießen. Die Basis aus Vollkorn-Haferflocken und Vollkorn-Dinkelflocken trifft auf eine spannende Kombination aus aromatischen Rosinen und süßen Maulbeeren. Feine Apfelstücke sorgen für eine angenehm fruchtige Frische im Mix. Für den besonderen Biss kommen Mandelblättchen und Sonnenblumenkerne hinzu, die dem Müsli eine knackige Textur verleihen. Das fruchtige Highlight bilden die gefriergetrockneten Beeren: Erdbeeren, Himbeeren, Brombeeren und Johannisbeeren – intensiv im Geschmack und ein echter Farbakzent in jeder Schale. Für echte Leckermäuler eben. Eiweißquelle hoher Ballaststoffgehalt Allergie-Toleranz Lactosefrei Vegetarisch Vegan Produkt mit Dinkel Ballasts…",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391027077"
+   ]
   },
   {
    "id": "019a4c20-0262-7318-8279-d4d593fc2cb2",
@@ -2485,7 +2398,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/manager-m%C3%BCsli-2606 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Erdnüsse, Schalenfrüchte, Soja, Milch. Zutaten: Vollkorn-Dinkelflocken*, Rosinen, Mandelkerne, Milchschokoladenflocken (Rohrzucker, Kakaobutter, Vollmilchpulver, fettarmes Kakaopulver, Emulgator: Raps-Lecithin), Sonnenblumenkerne, Kürbiskerne, Erdnüsse, Sojabohnenhälften, Dinkelflakes* (Dinkelvollkorn*, Gerstenmalz, Meersalz), Apfelstücke getrocknet, Vollkorn-Dinkel-Bällchen* mit Kakao (Vollkorndinkel*, fettarmes Kakaopulver, Traubensaftkonzentrat), Haferkleie, Erdbeerstücke gefriergetrocknet. * Dinkel = UrweizenKakao: 2,4% mindestens.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391026063"
+   ]
   },
   {
    "id": "019a0e67-e2cb-71bd-860a-8d8803e42dd3",
@@ -2561,7 +2477,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/m%C3%BChlen-m%C3%BCsli-1-0 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Erdnüsse, Soja, Milch. Zutaten: Dinkelvollkornflocken 30%, Hafervollkornflocken, Rosinen ungeschwefelt, Erdnusskerne, Gerstenflocken, Sonnenblumenkerne, Soja. Dieses Produkt kann Spuren enthalten von Milchprodukten sowie Nüssen aller Art.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391040168"
+   ]
   },
   {
    "id": "019a9173-b95b-79c2-8a2b-07cc66c86067",
@@ -2751,7 +2670,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/m%C3%BCsli-confiserie-054 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Milch. Zutaten: Hafervollkornflocken, Weizenvollkornflocken, Rosinen ungeschwefelt, Gerstenflocken, Schokoladenflocken (Rohrzucker, Kakaomasse, Kakaopulver entölt, Emulgator Raps-Lecithin, Kakaobutter, Milchpulver), Cornflakes (Mais, Gerstenmalz, Meersalz), Kakao-Vollkorn-Dinkel-Bällchen* (Dinkelvollkorn*, Kakaopulver entölt, Traubensaftkonzentrat). * Dinkel = Weizenart Kakao mindestens: 3%.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391020054"
+   ]
   },
   {
    "id": "019a7e82-79a6-714e-8fd1-a15c90d4ceb7",
@@ -2770,7 +2692,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/m%C3%BCsli-energy-0 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Schalenfrüchte. Zutaten: Hafervollkornflocken, Weizenvollkornflocken, Sonnenblumenkerne, Gerstenflocken, Cornflakes (Mais, Gerstenmalz, Meersalz), Cranberries (Cranberries, Rohrzucker), Ananaswürfel (Ananas, Rohrzucker), Cashewkerne, Äpfel getrocknet, Erdbeeren.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391040052"
+   ]
   },
   {
    "id": "019ad720-6b6c-72ca-8aea-30b5cf820de6",
@@ -2901,9 +2826,13 @@
    "saltG": 0.08,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/m%C3%BCsli-natural-body-power-615 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Erdnüsse. Zutaten: Getreideflocken (Vollkorn-Weizen, Vollkorn-Hafer), Rosinen, Erdnusskerne, Sonnenblumenkerne, Gerstenflocken, Apfelstücke getrocknet, Weizenkeime.",
+   "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/m%C3%BCsli-natural-body-power-615 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Erdnüsse. Zutaten: Getreideflocken (Vollkorn-Weizen, Vollkorn-Hafer), Rosinen, Erdnusskerne, Sonnenblumenkerne, Gerstenflocken, Apfelstücke getrocknet, Weizenkeime. Ergänzt aus Open Food Facts (Code 4008391041615: Stärke 4 g).",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391041615"
+   ],
+   "starchG": 4.0
   },
   {
    "id": "019afc99-1470-7a67-82ac-b0f0cb30ed89",
@@ -2998,7 +2927,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/m%C3%BCsli-zuckerarm (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Schalenfrüchte. Zutaten: 70% Vollkorn-Haferflocken, Kakao-Vollkorn-Dinkel**-Bällchen (Vollkorndinkel**, fettarmes Kakaopulver), Mandelblättchen, Cornflakes (Mais, Gerstenmalz, Meersalz), Reis gepufft. **Dinkel = Urweizen.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391005693"
+   ]
   },
   {
    "id": "019a976f-22fc-7d70-8590-e75bf5e3b20e",
@@ -3531,7 +3463,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/riegel/protein-riegel/protein-riegel-klassik (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Protein Riegel. Allergene: Erdnüsse, Soja, Milch. Zutaten: Oligofructose, Milcheiweiß, Vollmilchschokolade 10g (brauner Rohrzucker, Kakaobutter, Vollmilchpulver, Kakaomasse, Emulgator Sonnenblumenlecithin), Sojahälften, Mohnöl. Dieses Produkt kann Spuren enthalten von: Erdnuss sowie Nüssen aller Art.Kakao: 5,5% mindestens.",
    "category": "Protein Riegel",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391213869"
+   ]
   },
   {
    "id": "019aa3ba-b682-7485-88c8-46e8fed78795",
@@ -3662,9 +3597,13 @@
    "saltG": 0.1,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/backen-s%C3%A4mereien/quinoa-tricolor (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Backen Sämereien. Zutaten: Quinoa tricolor.",
+   "notes": "Angaben laut https://www.seitenbacher.de/shop/backen-s%C3%A4mereien/quinoa-tricolor (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Backen Sämereien. Zutaten: Quinoa tricolor. Ergänzt aus Open Food Facts (Code 4008391021068: Stärke 52,2 g).",
    "category": "Backen Sämereien",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391021068"
+   ],
+   "starchG": 52.2
   },
   {
    "id": "019a0e85-3c5d-7df4-8b40-c967f1b6b06d",
@@ -3683,7 +3622,11 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/radler-m%C3%BCsli (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Milch. Zutaten: Vollkorn-Haferflocken, Schokoladenflocken (Rohrzucker, Kakaomasse, fettarmes Kakaopulver, Emulgator: Raps-Lecithin, Kakaobutter, Milchpulver), Apfelstücke getrocknet, Kakao-Vollkorn-Dinkel*-Bällchen (Vollkorndinkel*, Traubensaftkonzentrat,(fettarmes Kakaopulver), Sauerkirschhälften gefriergetrocknet, Maisbällchen. Insgesamt 65% Hafer enthalten.*Dinkel = UrweizenKakao: 5% mindestens.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "0008016830048",
+    "4008391006003"
+   ]
   },
   {
    "id": "019a3121-477f-77ad-8083-dd83220c3d05",
@@ -3723,7 +3666,10 @@
    "notes": "Angaben laut https://www.seitenbacher.de/shop/riegel/riegel-ohne-schokolade/radler-riegel (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Riegel Ohne Schokolade. Allergene: Gluten (Getreide), Schalenfrüchte, Milch. Zutaten: Vollkorn-Haferflocken, Datteln, Schokoladenflocken (Rohrzucker, Kakaomasse, fettarmes Kakaopulver, Emulgator: Raps-Lecithin, Kakaobutter, Milchpulver), Reissirup, Äpfel getrocknet, Physalis getrocknet, Sauerkirschhälften gefriergetrocknet, Haselnusskerne, Kakaostücke, Magnesiumcarbonat.",
    "polyFatG": 2.0,
    "category": "Riegel Ohne Schokolade",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391012004"
+   ]
   },
   {
    "id": "019ad2ad-e537-7596-855c-beceb9eb51d7",
@@ -3818,7 +3764,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/naschen-kaffee-tee/n%C3%BCsse-trockenfr%C3%BCchte/schoko-nuss-mischung-200g (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Nüsse Trockenfrüchte. Allergene: Schalenfrüchte, Milch. Zutaten: Vollmilchschokolade (Rohrzucker, Kakaobutter, Vollmilchpulver, Kakaomasse, Emulgator: Sonnenblumenlecithin), Paranusskerne, Cashewkerne, Mandelkerne, Haselnusskerne. Zutaten in veränderlichen Anteilen.",
    "category": "Nüsse Trockenfrüchte",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391000339"
+   ]
   },
   {
    "id": "019a5d0a-fca9-796e-8f00-42ea22552e2e",
@@ -4027,7 +3976,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/m%C3%BCsli-cerealien-flocken/m%C3%BCsli/urkorn-m%C3%BCsli-236 (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Müsli. Allergene: Gluten (Getreide), Erdnüsse, Sesam, Soja, Milch. Zutaten: 47% Urgetreide Flocken (Emmer*, Einkorn*), Rosinen, Kürbiskerne, Apfel-Chips, Emmerblättchen, Sonnenblumenkerne, Johannisbeeren gefriergetrocknet. * Emmer und Einkorn = Urweizen Kann Spuren enthalten von Sesam, Soja, Milchprodukten, Erdnüssen und Nüssen aller Art.",
    "category": "Müsli",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391040236"
+   ]
   },
   {
    "id": "019ac30c-da32-7b76-8e13-37c4ba8a6bf7",
@@ -4122,7 +4074,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/naschen-kaffee-tee/kekse/vollkorn-kekse-dinkel-sesam (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Kekse. Allergene: Gluten (Getreide), Schalenfrüchte, Sesam, Soja, Milch. Zutaten: Kekse mit 32% Dinkel & 13% Sesam Dinkelvollkorn*, brauner Rohrzucker, fettarme Milch, Sesam, Kokosöl, Mandeln gemahlen, Backtriebmittel Monokaliumtartrat und Natriumcarbonat, Honig, Sheabutter, Sojamehl, Rapsöl, Sonnenblumenöl, Hafermehl, Salz, Emulgator: Lecithin, natürliches Aroma. * Dinkel = Urweizen.",
    "category": "Kekse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391440807"
+   ]
   },
   {
    "id": "019af0d0-eac2-78b3-81ad-2300121ee757",
@@ -4158,9 +4113,13 @@
    "saltG": 1.0,
    "portionName": null,
    "portionAmount": null,
-   "notes": "Angaben laut https://www.seitenbacher.de/shop/naschen-kaffee-tee/kekse/vollkorn-kekse-hafer-mandel (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Kekse. Allergene: Gluten (Getreide), Schalenfrüchte, Milch. Zutaten: Kekse mit 34% Hafer und 5% Mandeln Hafervollkornmehl, brauner Rohrzucker, fettarme Milch, Kokosöl, Dinkelmehl*, Mandelmehl, Backtriebmittel Monokaliumtartrat und Natriumcarbonate, Sheabutter, Rapsöl, Sonnenblumenöl, Emulgator: Lecithin, natürliches Aroma. * Dinkel = Urweizen.",
+   "notes": "Angaben laut https://www.seitenbacher.de/shop/naschen-kaffee-tee/kekse/vollkorn-kekse-hafer-mandel (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Kekse. Allergene: Gluten (Getreide), Schalenfrüchte, Milch. Zutaten: Kekse mit 34% Hafer und 5% Mandeln Hafervollkornmehl, brauner Rohrzucker, fettarme Milch, Kokosöl, Dinkelmehl*, Mandelmehl, Backtriebmittel Monokaliumtartrat und Natriumcarbonate, Sheabutter, Rapsöl, Sonnenblumenöl, Emulgator: Lecithin, natürliches Aroma. * Dinkel = Urweizen. Ergänzt aus Open Food Facts (Code 4008391440937: Stärke 29 g).",
    "category": "Kekse",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391440937"
+   ],
+   "starchG": 29.0
   },
   {
    "id": "019ad013-c3fc-7a1a-8967-b3c0c3cc1dd4",
@@ -4236,7 +4195,10 @@
    "portionAmount": null,
    "notes": "Angaben laut https://www.seitenbacher.de/shop/backen/backzutaten/weizenkeime (Stand 21.12.2026); Werte je 100 g laut Seite. Rubrik Backzutaten. Allergene: Gluten (Getreide). Zutaten: Weizenkeime.",
    "category": "Backzutaten",
-   "archived": false
+   "archived": false,
+   "barcodes": [
+    "4008391022133"
+   ]
   },
   {
    "id": "019ae3da-0ac5-7c6b-86ca-e45ff873243c",
@@ -4258,5 +4220,47 @@
    "archived": false
   }
  ],
- "supplements": []
+ "supplements": [],
+ "merged": [
+  {
+   "kind": "food",
+   "from": "019a33b6-5feb-7e50-843e-bd05157675e6",
+   "into": "019a7ce7-5a1f-72e6-8ccc-b8c53ccd1682"
+  },
+  {
+   "kind": "food",
+   "from": "019a60d5-483b-7480-86af-38b695fed999",
+   "into": "019a9411-03e2-71e3-8d20-51c95f74c1a2"
+  },
+  {
+   "kind": "food",
+   "from": "019a0c67-1ffd-73e8-8fdf-4e7b4302d005",
+   "into": "019aacf5-b0f1-7fcd-81e5-996dcbe88d0f"
+  },
+  {
+   "kind": "food",
+   "from": "019a1c0d-3d08-7b00-89dc-602dea851b10",
+   "into": "019a53c8-d149-7ad7-8fc0-4fb056792648"
+  },
+  {
+   "kind": "food",
+   "from": "019a77bb-91d0-7342-8d11-884f67f09ab5",
+   "into": "019ab293-af66-7d47-8b1a-8bd59a985ff5"
+  },
+  {
+   "kind": "food",
+   "from": "019a7aa4-1b6f-7a73-8b0e-c15c00474227",
+   "into": "019a945f-657b-7255-8ffc-52ab544eb01d"
+  },
+  {
+   "kind": "food",
+   "from": "019af189-570b-78f4-8988-450aea74e510",
+   "into": "019a8a35-1ce4-798f-8ea6-f3613271cedd"
+  },
+  {
+   "kind": "food",
+   "from": "019ab1d6-c9ad-79b5-81a6-efee6e5a9c5e",
+   "into": "019a0988-15e4-70af-8b8d-ac2b011a60a5"
+  }
+ ]
 }
