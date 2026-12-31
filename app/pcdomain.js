@@ -12628,6 +12628,858 @@ var SPORTSART_NO_PATTERN = [
   // A992 Flat Bench
 ];
 
+// src/domain/machinePatternsFuenf.ts
+var FUENF_PATTERNS = {
+  abduction: [
+    "panatta-1xpl086",
+    // Abductor Machine (1XPL086)
+    "hoist-rs-1407"
+    // Outer Thigh (RS-1407)
+  ],
+  adduction: [
+    "hoist-rs-1406"
+    // Inner Thigh (RS-1406)
+  ],
+  back_extension: [
+    "panatta-1fe200",
+    // Adjustable Back Extension (1FE200)
+    "panatta-1fe220",
+    // Hyperextension Bench (1FE220)
+    "panatta-1fe221",
+    // Hyperextension 45° Bench (1FE221)
+    "atlantis-d127",
+    // Hyper Extension (D127)
+    "atlantis-d128",
+    // Incline Hyper Extension (D128)
+    "atlantis-d828",
+    // Deluxe Incline Hyper Extension (D828)
+    "atlantis-d828f",
+    // Deluxe Incline Hyper Extension (Flat Version) (D828F)
+    "atlantis-pe134",
+    // Lower Back Extension (PE134)
+    "hoist-rs-1204",
+    // Low Back (RS-1204)
+    "hoist-hs-1225",
+    // Low Back (HS-1225)
+    "hoist-kl-2662",
+    // Back / Hip Extension (KL-2662)
+    "gymleco-162",
+    // Rückenstrecker, verstellbar (162)
+    "gymleco-162f45",
+    // Rückenstrecker 45° (162F45)
+    "gymleco-162f90",
+    // Rückenstrecker 90° (162F90)
+    "gymleco-163"
+    // Rückenstrecker kniend (163)
+  ],
+  biceps_curl: [
+    "panatta-1sc208",
+    // Seated Curl Bench (1SC208)
+    "panatta-1xpl051",
+    // Curling Machine (1XPL051)
+    "panatta-1hp551",
+    // Curling Machine (1HP551)
+    "panatta-1hp213",
+    // Adjustable Standing Curl Bench (1HP213)
+    "panatta-1hp215",
+    // Standing Curl Bench (1HP215)
+    "panatta-1fw512",
+    // Preacher Curl Bench (1FW512)
+    "legendfitness-908",
+    // Bicep Curl (908)
+    "atlantis-b155",
+    // Standing Preacher Curl (B155)
+    "atlantis-b256",
+    // Seated Preacher Curl (B256)
+    "atlantis-b856",
+    // Poliquin Seated Preacher Curl (B856)
+    "hoist-rs-1102",
+    // Biceps Curl (RS-1102)
+    "hoist-cl-2102",
+    // Biceps Curl (CL-2102)
+    "gymleco-151",
+    // Scottbank sitzend (151)
+    "gymleco-152",
+    // Scottbank stehend (152)
+    "gymleco-9003"
+    // Bizepsmaschine (9003)
+  ],
+  calf_seated: [
+    "panatta-1hp588",
+    // Seated Calf (1HP588)
+    "hoist-rs-1415",
+    // Rotary Calf (RS-1415)
+    "hoist-cl-2415"
+    // Rotary Calf (CL-2415)
+  ],
+  calf_standing: [
+    "panatta-1xpl089",
+    // Calf Machine (1XPL089)
+    "panatta-1hp592",
+    // Calf Hack Machine (1HP592)
+    "atlantis-m123",
+    // Calf Platform (M123)
+    "gymleco-146"
+    // Wadenblock (146)
+  ],
+  crunch: [
+    "panatta-1fe210",
+    // Adjustable Crunch Board (1FE210)
+    "panatta-1fe212",
+    // Sit Up Board (1FE212)
+    "panatta-1fe214",
+    // Abdominal Isolator (1FE214)
+    "panatta-1fe217",
+    // Reverse Crunch Abs (1FE217)
+    "panatta-1sc210",
+    // Adjustable Crunch Board (1SC210)
+    "panatta-1sc218",
+    // Ab Crunch Bench (1SC218)
+    "panatta-1xpl067",
+    // Abdominal Crunch (1XPL067)
+    "panatta-1hp565",
+    // Abdominal Crunch (1HP565)
+    "panatta-1hp216",
+    // Multipurpose Sit Up Bench (1HP216)
+    "legendfitness-3102",
+    // Decline Utility Bench (3102)
+    "legendfitness-3116",
+    // Mini Sit-Up (3116)
+    "legendfitness-3161",
+    // Ab Crunch Board (3161)
+    "legendfitness-3176",
+    // Sit-Up Board and Ladder (3176)
+    "atlantis-a166",
+    // Adjustable Decline Abdominal / Leg Raise (A166)
+    "atlantis-a264",
+    // Adjustable Sit Up Bench (A264)
+    "atlantis-a269",
+    // Standing Crunch (A269)
+    "atlantis-pw607",
+    // Lying Crunch (PW607)
+    "atlantis-nm700",
+    // Abdominal Standing (NM700)
+    "hoist-rs-1601",
+    // Abdominals (RS-1601)
+    "hoist-hs-1310",
+    // Abdominal Crunch (HS-1310)
+    "hoist-cl-2601",
+    // Abdominals (CL-2601)
+    "hoist-kl-2261",
+    // Ab Crunch (KL-2261)
+    "gymleco-170",
+    // Bauchbank (Roman Chair) (170)
+    "gymleco-171",
+    // Bauchbank Plus (171)
+    "gymleco-174",
+    // Brutalbank (174)
+    "gymleco-9008"
+    // Bauchmaschine (9008)
+  ],
+  dip: [
+    "panatta-1hp540",
+    // Dips Press Dual System (1HP540)
+    "legendfitness-3146",
+    // Double Dip Stand (3146)
+    "atlantis-p245",
+    // Dip Bars (P245)
+    "atlantis-pw163",
+    // Triceps Pushdown (PW163)
+    "hoist-rs-1101",
+    // Seated Dip (RS-1101)
+    "hoist-kl-2101",
+    // Seated Dip (KL-2101)
+    "gymleco-155"
+    // Dipständer (155)
+  ],
+  fly: [
+    "panatta-1fe035b",
+    // Pectoral Machine Base (1FE035B)
+    "panatta-1sc035a",
+    // Pectoral Machine Plus (1SC035A)
+    "panatta-1xpl040",
+    // Inclined Flight Machine (1XPL040)
+    "panatta-1hp538",
+    // Inclined Flight Machine (1HP538)
+    "atlantis-pw156",
+    // Flat Pec Fly (PW156)
+    "hoist-rs-1302",
+    // Pec Fly (RS-1302)
+    "gymleco-9002"
+    // Butterfly (9002)
+  ],
+  glute_kick: [
+    "panatta-1fe094",
+    // Master Gluteus (1FE094)
+    "hoist-rs-1412",
+    // Glute Master (RS-1412)
+    "hoist-cl-2412"
+    // Glute Master (CL-2412)
+  ],
+  hack_squat: [
+    "panatta-1hp584",
+    // Power Squat (1HP584)
+    "panatta-1hp587",
+    // Hack Squat (1HP587)
+    "panatta-1hp591",
+    // Squat Machine (1HP591)
+    "atlantis-c111",
+    // Power Squat (C111)
+    "atlantis-c212",
+    // Pendulum Squat (C212)
+    "atlantis-c423",
+    // Bent-Over Hack Squat (C423)
+    "gymleco-9007"
+    // Hackenschmidt (9007)
+  ],
+  hip_flexion: [
+    "legendfitness-3178",
+    // Gravity Crunch (3178)
+    "atlantis-a168",
+    // Adjustable Leg Raise (A168)
+    "atlantis-a169",
+    // Standing Leg Raise (A169)
+    "atlantis-a569",
+    // Standing Leg Raise (with Bosu) (A569)
+    "gymleco-172"
+    // Beinhebegerät (172)
+  ],
+  hip_thrust: [
+    "panatta-1sc297",
+    // Hip Thrust Bench (1SC297)
+    "atlantis-pw602"
+    // Hip Thruster (PW602)
+  ],
+  lateral_raise: [
+    "hoist-hs-1525"
+    // Lateral Raise (HS-1525)
+  ],
+  leg_curl_lying: [
+    "panatta-1xpl082",
+    // Leg Curling (1XPL082)
+    "panatta-1hp582",
+    // Leg Curling (1HP582)
+    "legendfitness-7003",
+    // Varsity Glute/Ham Developer (7003)
+    "atlantis-c322",
+    // Poor Man's Glute and Ham Developer (C322)
+    "atlantis-d227",
+    // Glute and Ham Developer (D227)
+    "atlantis-c606",
+    // Unilateral Lying Leg Curl (C606)
+    "atlantis-pw218",
+    // Kneeling Leg Curl (PW218)
+    "hoist-rs-1408",
+    // Prone Leg Curl (RS-1408)
+    "hoist-cl-2408",
+    // Prone Leg Curl (CL-2408)
+    "gymleco-141"
+    // Glute Ham Raise (141)
+  ],
+  leg_curl_seated: [
+    "panatta-1xpl083",
+    // Seated Leg Curling (1XPL083)
+    "hoist-rs-1402",
+    // Leg Curl (RS-1402)
+    "hoist-cl-2402"
+    // Seated Leg Curl (CL-2402)
+  ],
+  leg_extension: [
+    "panatta-1hp581",
+    // Leg Extension (1HP581)
+    "legendfitness-911",
+    // Leg Extension (911)
+    "atlantis-c605",
+    // Unilateral Leg Extension (C605)
+    "hoist-rs-1401",
+    // Leg Extension (RS-1401)
+    "gymleco-9004"
+    // Beinstrecker (9004)
+  ],
+  leg_press: [
+    "panatta-1hp583",
+    // Leg Press Bridge (1HP583)
+    "panatta-1hp586",
+    // Leg Press 45° (1HP586)
+    "legendfitness-914",
+    // Leg Press (914)
+    "legendfitness-3218",
+    // Plyo Swing (3218)
+    "atlantis-pw104",
+    // Vertical Leg Press (PW104)
+    "atlantis-pw219",
+    // Unilateral Leg Press (PW219)
+    "atlantis-pe225",
+    // Seated Leg Press (PE225)
+    "hoist-rs-1403",
+    // Leg Press (RS-1403)
+    "hoist-cl-2403",
+    // Leg Press (CL-2403)
+    "hoist-kl-2403",
+    // Squat Press (KL-2403)
+    "hoist-kl-2410",
+    // Seated Leg Press (KL-2410)
+    "hoist-cf-2355",
+    // Composite Motion Leg Press (CF-2355)
+    "gymleco-9006"
+    // Beinpresse (9006)
+  ],
+  neck: [
+    "hoist-hd-2500"
+    // 4-Way Neck (HD-2500)
+  ],
+  press_decline: [
+    "panatta-1fe206",
+    // Olympic Decline Bench (1FE206)
+    "panatta-1hp541",
+    // Declined Chest Press (1HP541)
+    "panatta-1hp541b",
+    // Declined Chest Press Base (1HP541B)
+    "legendfitness-3157",
+    // Olympic Decline Bench with Plate Storage (3157)
+    "atlantis-p539",
+    // Decline Dumbbell Bench with Pivots (P539)
+    "atlantis-pw439"
+    // Decline Chest Press (PW439)
+  ],
+  press_flat: [
+    "panatta-1fe036b",
+    // Vertical Chest Press Base (1FE036B)
+    "panatta-1fe203",
+    // Olympic Flat Bench (1FE203)
+    "panatta-1sc036",
+    // Vertical Chest Press (1SC036)
+    "panatta-1sc203",
+    // Olympic Flat Bench (1SC203)
+    "panatta-1xpl036",
+    // Vertical Chest Press (1XPL036)
+    "panatta-1hp536",
+    // Vertical Chest Press (1HP536)
+    "panatta-1hp536b",
+    // Vertical Chest Press Base (1HP536B)
+    "panatta-1hp537",
+    // Super Horizontal Bench Press (1HP537)
+    "panatta-1hp203",
+    // Olympic Flat Bench (1HP203)
+    "panatta-1hp203b",
+    // Olympic Flat Bench Base (1HP203B)
+    "panatta-1pwl103",
+    // Powerlifting Bench (1PWL103)
+    "legendfitness-3150",
+    // Olympic Flat Bench with Plate Storage (3150)
+    "atlantis-p237",
+    // Olympic Flat Bench Press (P237)
+    "atlantis-p239",
+    // Olympic Flat/Decline Bench Press (P239)
+    "atlantis-p337",
+    // Olympic Flat Bench Press (with Pivot) (P337)
+    "atlantis-p339",
+    // Olympic Flat/Decline Bench Press (with Pivot) (P339)
+    "atlantis-p537",
+    // Flat Dumbbell Bench with Pivots (P537)
+    "atlantis-pw340",
+    // Vertical Chest Press (PW340)
+    "atlantis-p141",
+    // Lying Converging Chest Press (P141)
+    "atlantis-nm300",
+    // Natural Motion Chest Press (NM300)
+    "hoist-rs-1301",
+    // Chest Press (RS-1301)
+    "hoist-kl-2301",
+    // Bench Press (KL-2301)
+    "hoist-cf-2170",
+    // Olympic Flat Bench (CF-2170)
+    "gymleco-122f",
+    // Flachbank mit fester Ablage (122F)
+    "gymleco-122r",
+    // Flachbank mit verstellbarer Ablage (122R)
+    "gymleco-9000"
+    // Brustpresse (9000)
+  ],
+  press_incline: [
+    "panatta-1fe037b",
+    // Inclined Chest Press Base (1FE037B)
+    "panatta-1fe205",
+    // Olympic Inclined Bench (1FE205)
+    "panatta-1sc037a",
+    // Inclined Chest Press Convergent Plus (1SC037A)
+    "panatta-1sc205",
+    // Olympic Inclined Bench (1SC205)
+    "panatta-1xpl037",
+    // Inclined Chest Press (1XPL037)
+    "panatta-1hp533",
+    // Super Inclined Bench Press (1HP533)
+    "panatta-1hp533b",
+    // Inclined Bench Press (1HP533B)
+    "panatta-1hp535",
+    // Inclined Chest Press (1HP535)
+    "panatta-1hp535b",
+    // Inclined Chest Press Base (1HP535B)
+    "panatta-1hp205",
+    // Olympic Inclined Bench (1HP205)
+    "panatta-1hp205b",
+    // Olympic Inclined Bench Base (1HP205B)
+    "legendfitness-3154",
+    // Olympic Incline Bench with Plate Storage (3154)
+    "atlantis-p238",
+    // Olympic Incline Bench Press (P238)
+    "atlantis-p338",
+    // Olympic Incline Bench Press (with Pivot) (P338)
+    "atlantis-p538",
+    // Incline Dumbbell Bench with Pivots (P538)
+    "atlantis-pw443",
+    // Incline Chest Press (PW443)
+    "gymleco-120"
+    // Schrägbank mit Ablage (120)
+  ],
+  pulldown: [
+    "panatta-1xpl002",
+    // Lat Pulldown Convergent (1XPL002)
+    "panatta-1hp501",
+    // Lat Machine Convergent (1HP501)
+    "panatta-1hp503",
+    // High Row (1HP503)
+    "panatta-1fw001",
+    // Super Lat Machine Convergent (1FW001)
+    "atlantis-nm500",
+    // Unilateral Lat Pulldown (NM500)
+    "atlantis-pe123",
+    // Lat Pulldown (PE123)
+    "atlantis-rd123",
+    // Lat Pulldown (Anbau am Rack) (RD123)
+    "hoist-rs-1201",
+    // Lat Pulldown (RS-1201)
+    "hoist-hd-1700",
+    // Lat Pulldown / High Row (HD-1700)
+    "hoist-kl-2201",
+    // Chin-Up (KL-2201)
+    "gymleco-111",
+    // Klimmzugständer, frei stehend (111)
+    "gymleco-110v"
+    // Klimmzugstange für die Wand (110V)
+  ],
+  pullover: [
+    "panatta-1fe039b",
+    // Pullover Machine Base (1FE039B)
+    "panatta-1xpl039"
+    // Pullover Machine (1XPL039)
+  ],
+  reverse_fly: [
+    "panatta-1hp526"
+    // Back Deltoids (1HP526)
+  ],
+  reverse_hyper: [
+    "legendfitness-3212",
+    // Reverse Hyperextension Pro (3212)
+    "legendfitness-3213",
+    // Reverse Hyperextension Ultra (3213)
+    "legendfitness-3234"
+    // Adjustable Tilt Reverse Hyperextension (3234)
+  ],
+  rotation: [
+    "panatta-1fe213",
+    // Torsion Bench (1FE213)
+    "panatta-1fe216",
+    // Standing and Seated Double Twister (1FE216)
+    "atlantis-a274",
+    // Abdominal Rotation (A274)
+    "hoist-rs-1602",
+    // Rotary Torso (RS-1602)
+    "hoist-hs-1350"
+    // Rotary Torso (HS-1350)
+  ],
+  row: [
+    "panatta-1xpl003",
+    // Pulley Row (1XPL003)
+    "panatta-1hp502",
+    // Low Row (1HP502)
+    "panatta-1hp502a",
+    // Super Low Row (1HP502A)
+    "panatta-1hp502b",
+    // Low Row Base (1HP502B)
+    "panatta-1hp502pr",
+    // Power Row (1HP502PR)
+    "panatta-1hp502pra",
+    // Super Power Row (1HP502PRA)
+    "panatta-1hp502prb",
+    // Power Row Base (1HP502PRB)
+    "panatta-1hp504a",
+    // Super Rowing (1HP504A)
+    "panatta-1hp505",
+    // Dorsy Bar (1HP505)
+    "panatta-1hp508",
+    // Rowing Machine (1HP508)
+    "panatta-1fw518",
+    // Seal Row Bench (1FW518)
+    "atlantis-d125",
+    // Incline T-Bar Row (D125)
+    "atlantis-d126",
+    // T-Bar Row with Handles (D126)
+    "atlantis-d437",
+    // Diverging Row (D437)
+    "atlantis-d533",
+    // Seal Row (D533)
+    "atlantis-nm510",
+    // Unilateral Low Row (NM510)
+    "atlantis-nm537",
+    // Diverging Row and Rear Delt (NM537)
+    "atlantis-v537",
+    // Diverging Row and Rear Delt (V537)
+    "atlantis-pe137",
+    // Seated Row (PE137)
+    "atlantis-rd124",
+    // Low Row (Anbau am Rack) (RD124)
+    "hoist-rs-1203",
+    // Seated Mid Row (RS-1203)
+    "hoist-hs-1725",
+    // Mid Row (HS-1725)
+    "hoist-kl-2203"
+    // Mid Row (KL-2203)
+  ],
+  shoulder_press: [
+    "panatta-1fe025b",
+    // Deltoid Press Base (1FE025B)
+    "panatta-1fe207",
+    // Olympic Shoulder Bench (1FE207)
+    "panatta-1fe233",
+    // Military Bench (1FE233)
+    "panatta-1sc024a",
+    // Deltoid Press Convergent Plus (1SC024A)
+    "panatta-1sc025",
+    // Deltoid Press (1SC025)
+    "panatta-1sc207",
+    // Olympic Shoulder Bench (1SC207)
+    "panatta-1xpl025",
+    // Deltoid Press (1XPL025)
+    "panatta-1hp525",
+    // Deltoid Press (1HP525)
+    "panatta-1hp525b",
+    // Deltoid Press Base (1HP525B)
+    "panatta-1hp207",
+    // Olympic Shoulder Bench (1HP207)
+    "panatta-1hp207b",
+    // Olympic Shoulder Bench Base (1HP207B)
+    "panatta-1fw533",
+    // Military Bench (1FW533)
+    "legendfitness-3242",
+    // Pro Series Olympic Shoulder Bench (3242)
+    "legendfitness-3156",
+    // Olympic Shoulder Bench with Plate Storage (3156)
+    "atlantis-e348",
+    // Shoulder Press (with Pivot) (E348)
+    "atlantis-e548",
+    // Straight Dumbbell Bench with Pivots (E548)
+    "atlantis-pw449",
+    // Shoulder Press (PW449)
+    "atlantis-nm400",
+    // Natural Motion Shoulder Press (NM400)
+    "hoist-rs-1501",
+    // Shoulder Press (RS-1501)
+    "hoist-cl-2501",
+    // Shoulder Press (CL-2501)
+    "hoist-kl-2501",
+    // Shoulder Press (KL-2501)
+    "gymleco-9001"
+    // Schulterpresse (9001)
+  ],
+  shrug: [
+    "atlantis-d335"
+    // Shrug & Deadlift Machine (D335)
+  ],
+  sissy_squat: [
+    "atlantis-c117",
+    // Sissy Squat (C117)
+    "gymleco-144"
+    // Sissy Squat (144)
+  ],
+  step_up: [
+    "legendfitness-7050",
+    // Super Stride (7050)
+    "legendfitness-7051",
+    // A Train (7051)
+    "legendfitness-7052"
+    // Ground & Pound (7052)
+  ],
+  triceps: [
+    "panatta-1xpl053",
+    // Triceps Machine (1XPL053)
+    "panatta-1hp552",
+    // Triceps Machine (1HP552)
+    "panatta-1hp214",
+    // Triceps Bench (1HP214)
+    "atlantis-t375",
+    // Triceps Bench (T375)
+    "gymleco-252"
+    // Triceps Pushdown mit Rückenlehne (252)
+  ]
+};
+var FUENF_COMBOS = {
+  "Klimmzug / Dips": [
+    ["panatta-1fe211", "Chin and Dip (1FE211)"],
+    ["panatta-1sc211", "Chin and Dip (1SC211)"],
+    ["legendfitness-3128", "Dip/Chin/Push-Up Station (3128)"],
+    ["legendfitness-3153", "Dip/Chin/Ab/Push-Up (3153)"],
+    ["hoist-rs-1700", "Chin/Dip Assist (RS-1700)"],
+    ["hoist-hd-2100", "Chin / Dip Assist (HD-2100)"],
+    ["hoist-cf-2962", "Fitness Tree (CF-2962)"],
+    ["hoist-cf-3952", "Turm f\xFCr Klimmzug, Dips und Beinheben (CF-3952)"],
+    ["gymleco-179", "Beinhebeger\xE4t mit Dips und Klimmzug (179)"]
+  ],
+  "Multi-Hip": [
+    ["panatta-1sc090", "Multi Hip (1SC090)"],
+    ["panatta-1xpl090", "Multi Hip (1XPL090)"],
+    ["atlantis-c113", "Total Hip (C113)"],
+    ["hoist-hd-2000", "Multi-Hip (HD-2000)"]
+  ],
+  "Adduktion / Abduktion": [
+    ["panatta-1sc093", "Adductor/Abductor Machine (1SC093)"],
+    ["hoist-hd-1800", "Inner / Outer Thigh (HD-1800)"],
+    ["gymleco-9005", "Adduktion / Abduktion (9005)"]
+  ],
+  "Butterfly / Reverse Butterfly": [
+    ["panatta-1sc117", "Peck Back (1SC117)"],
+    ["panatta-1xpl117", "Peck Back (1XPL117)"],
+    ["atlantis-pe156", "Pec / Rear Delt Fly (PE156)"],
+    ["hoist-hd-2200", "Pec Fly / Rear Delt (HD-2200)"]
+  ],
+  "Brustpresse / Schulterpresse": [
+    ["panatta-1scd030", "Multi Press (1SCD030)"],
+    ["panatta-1xpl118", "Multipurpose Chest Press (1XPL118)"],
+    ["atlantis-p250", "Multi-Press (P250)"],
+    ["hoist-hd-1500", "Multi-Press (HD-1500)"]
+  ],
+  "Bauch / R\xFCckenstrecker": [
+    ["panatta-1scd060", "Dual Abdominal / Lower Back (1SCD060)"],
+    ["legendfitness-957", "Seated Low Back/Abdominal Combo (957)"],
+    ["gymleco-365", "R\xFCckenstrecker / Bauch kombiniert (365)"]
+  ],
+  "Beinstrecker / Beinbeuger sitzend": [
+    ["panatta-1scd080", "Dual Leg Extension / Seated Leg Curling (1SCD080)"],
+    ["hoist-hd-2400", "Seated Leg Extension / Curl (HD-2400)"]
+  ],
+  "Latzug / Rudern": [
+    ["legendfitness-945", "Seated Lat/Low Row Combo (945)"],
+    ["legendfitness-971", "Pro Series Lat/Low Row Combo (971)"],
+    ["legendfitness-3228", "Pro Series Seated Lat/Floor Row (3228)"],
+    ["atlantis-d138", "Lat Pulldown/Low Row Combo (D138)"],
+    ["atlantis-rd438", "Lat Pulldown/Low Row Combo (Anbau am Rack) (RD438)"],
+    ["hoist-hd-2300", "Mid Row / Lat Pull (HD-2300)"]
+  ],
+  "Bizeps / Trizeps": [
+    ["legendfitness-946", "Standing Bicep/Tricep Combo (946)"],
+    ["hoist-hd-1100", "Standing Bi-Tri (HD-1100)"]
+  ],
+  "Beinstrecker / Beinbeuger liegend": [["hoist-hd-1400", "Leg Extension / Leg Curl (HD-1400)"]],
+  "Squat / Wade": [["hoist-hd-1610", "Leg Press / Calf Raise (HD-1610)"]],
+  "H\xFCftbeugen / Dips": [["gymleco-173", "Beinhebeger\xE4t mit Dips (173)"]]
+};
+var FUENF_NO_PATTERN = [
+  "panatta-1fe115-1fe116",
+  // Jungle Machine + Cable Station (1FE115-1FE116)
+  "panatta-1fe201",
+  // Fully Adjustable Bench (1FE201)
+  "panatta-1fe202",
+  // Flat Bench (1FE202)
+  "panatta-1fe204",
+  // Multipurpose Seated Bench (1FE204)
+  "panatta-1fe230",
+  // Squat Rack (1FE230)
+  "panatta-1sc115hlp",
+  // Jungle Machine HLP (1SC115HLP)
+  "panatta-1sc201",
+  // Fully Adjustable Bench (1SC201)
+  "panatta-1scd020",
+  // Dual Chest Press / Rowing Machine Convergent (1SCD020)
+  "panatta-1xpl115",
+  // Jungle Machine (1XPL115)
+  "panatta-1xpl115-1xpl116",
+  // Jungle Machine + Cable Station with Bar (1XPL115-1XPL116)
+  "panatta-1hp120",
+  // Smith Machine Linear Bearings Base (1HP120)
+  "panatta-1hp120f",
+  // Smith Machine Linear Bearings Full (1HP120F)
+  "panatta-1hp201",
+  // Fully Adjustable Bench (1HP201)
+  "panatta-1hp206",
+  // Olympic Multi Bench (1HP206)
+  "panatta-1hp217",
+  // Multimotion Bench (1HP217)
+  "panatta-1hp232",
+  // Power Platform (1HP232)
+  "panatta-1hp233",
+  // Power Tower (1HP233)
+  "panatta-1hp234",
+  // Half Rack Full (1HP234)
+  "panatta-1hp234a",
+  // Half Rack Base (1HP234A)
+  "panatta-1mth127",
+  // 2-Station Multi Gym (1MTH127)
+  "panatta-1pwl102",
+  // Powerlifting Combo Rack / Squat-Bench (1PWL102)
+  "panatta-1h92",
+  // High Low Pulley (1H92)
+  "panatta-1fe260",
+  // Stretching Extensor Bench (1FE260)
+  "panatta-1fe261",
+  // Stretching Flexor Bench (1FE261)
+  "panatta-1dfc003",
+  // DFC 184 Rig (1DFC003)
+  "panatta-1dfc004",
+  // DFC Wall Mounted (1DFC004)
+  "legendfitness-951",
+  // Single Hi/Low Pulley (951)
+  "legendfitness-954",
+  // Cable Crossover, verstellbare Rollen (954)
+  "legendfitness-959",
+  // Eight Stack Jungle (959)
+  "legendfitness-965",
+  // Six Stack Jungle (965)
+  "legendfitness-1138",
+  // SelectEDGE Eight Stack (1138)
+  "legendfitness-3222",
+  // Pro Series Self-Adjusting Three-Way Bench (3222)
+  "legendfitness-3226",
+  // Pro Series Half Cage (3226)
+  "legendfitness-3227",
+  // Pro Series Double-Sided Half Cage (3227)
+  "legendfitness-3263",
+  // Pro Series Modular Power Cage (3263)
+  "legendfitness-3264",
+  // Pro Series Modular Half Cage (3264)
+  "legendfitness-3321",
+  // Pro Series Triple Power Cage (3321)
+  "legendfitness-3100",
+  // Utility Flat Bench (3100)
+  "legendfitness-3101",
+  // Incline Utility Bench (3101)
+  "legendfitness-3104",
+  // Multi-Purpose Bench (3104)
+  "legendfitness-3164",
+  // Four-Way Utility Bench (3164)
+  "legendfitness-3216",
+  // Three-Way Utility Bench with Spotter Platform (3216)
+  "legendfitness-3121",
+  // Power Rack (3121)
+  "legendfitness-3138",
+  // Peg Squat Rack (3138)
+  "legendfitness-3141",
+  // Power Station (3141)
+  "legendfitness-3155",
+  // Double-Sided Half Cage (3155)
+  "legendfitness-3201",
+  // Power Station with Insert Platform (3201)
+  "legendfitness-3204",
+  // Double-Sided Half Cage with Insert Platforms (3204)
+  "legendfitness-3230",
+  // Combo Cage (3230)
+  "atlantis-b100",
+  // Utility Bench (B100)
+  "atlantis-b176",
+  // Long Incline Bench (B176)
+  "atlantis-b177",
+  // Adjustable Bench (B177)
+  "atlantis-b178",
+  // Straight Bench (B178)
+  "atlantis-b179",
+  // Adjustable Decline Bench (B179)
+  "atlantis-b275",
+  // Flat Bench (B275)
+  "atlantis-c120",
+  // Single Leg Squat Stand (Fixed) (C120)
+  "atlantis-c220",
+  // Adjustable Single Leg Squat Stand (C220)
+  "atlantis-c206",
+  // Leg Platform (C206)
+  "atlantis-c706",
+  // Adjustable Leg Platform with Slide Adjustment (C706)
+  "atlantis-p246",
+  // Adjustable Crossover (2 Stacks) (P246)
+  "atlantis-p247",
+  // Adjustable Crossover (4 Stacks) (P247)
+  "atlantis-nm210",
+  // Adjustable Pulley Station (NM210)
+  "atlantis-ms319",
+  // Standard 8 Stack Multistation (MS319)
+  "atlantis-c511",
+  // Half Rack (C511)
+  "atlantis-c513",
+  // Power Rack (C513)
+  "atlantis-rs61111",
+  // Half Combo (RS61111)
+  "atlantis-rs61311",
+  // Power / Half Combo (RS61311)
+  "atlantis-rs61313",
+  // Power Combo (RS61313)
+  "atlantis-rs10",
+  // Rig System RS10 (RS10)
+  "atlantis-rs14m",
+  // Rig System RS14M (RS14M)
+  "atlantis-rs14p",
+  // Rig System RS14P (RS14P)
+  "atlantis-rs14s",
+  // Rig System RS14S (RS14S)
+  "hoist-hd-1180",
+  // Cable Crossover (HD-1180)
+  "hoist-hd-1190",
+  // Cable Crossover (HD-1190)
+  "hoist-hd-1200",
+  // Chest Press / Mid Row (HD-1200)
+  "hoist-hd-1900",
+  // Dual Pulley System (HD-1900)
+  "hoist-hd-1910",
+  // Personal Pulley System (HD-1910)
+  "hoist-hd-500",
+  // Wall Mount Multi-Purpose Gym (HD-500)
+  "hoist-hs-1175",
+  // Adjustable Hi-Lo Pulley (HS-1175)
+  "hoist-cl-2061",
+  // Hi-Lo Pulley (CL-2061)
+  "hoist-cf-2160",
+  // Super Flat / Incline Bench (CF-2160)
+  "hoist-cf-2161",
+  // Adjustable Flat Bench (CF-2161)
+  "hoist-cf-2162",
+  // Super Adjustable Decline Bench (CF-2162)
+  "hoist-cf-2752",
+  // Smith Machine (CF-2752)
+  "hoist-cf-3168",
+  // Adjustable Incline Bench (CF-3168)
+  "hoist-cf-3360",
+  // Dead Lift Platform (CF-3360)
+  "hoist-cf-3753",
+  // 7 Degree Smith (CF-3753)
+  "hoist-h-2200",
+  // 2 Stack Multi-Gym (H-2200)
+  "hoist-h-4400",
+  // 4 Stack Multi-Gym (H-4400)
+  "hoist-cmj-6500",
+  // Multi Jungle 6 Station Single Pod (CMJ-6500)
+  "hoist-cmj-6600",
+  // Multi Jungle 6 Station Single Pod (CMJ-6600)
+  "gymleco-153",
+  // Feste Bank 70° (Schulterdrücken) (153)
+  "gymleco-190",
+  // Verstellbare Bank (190)
+  "gymleco-191",
+  // Flachbank (191)
+  "gymleco-192",
+  // Flachbank, höhenverstellbar (192)
+  "gymleco-193",
+  // Negativbank, verstellbar (193)
+  "gymleco-194",
+  // Negativbank, fest (194)
+  "gymleco-590",
+  // Stretchmodul (590)
+  "gymleco-142",
+  // Bankdrück- und Kniebeugenständer, verstellbar (142)
+  "gymleco-148",
+  // Kniebeugenständer (148)
+  "gymleco-149",
+  // Power Rack (149)
+  "gymleco-154"
+  // Ablage für die Negativbank 194 (154)
+];
+
 // src/domain/machinePatternsSechs.ts
 var SECHS_PATTERNS = {
   abduction: [
@@ -19543,6 +20395,7 @@ function withConfirmed(listed) {
       ...TEUWSEN_GALAXY_PATTERNS[p2] ?? [],
       ...SCHNELL_ALT_PATTERNS[p2] ?? [],
       ...SECHS_PATTERNS[p2] ?? [],
+      ...FUENF_PATTERNS[p2] ?? [],
       ...NITRO_PATTERNS[p2] ?? [],
       ...FLAME_PATTERNS[p2] ?? [],
       ...PRUEFUNG_PATTERNS[p2] ?? [],
@@ -19568,6 +20421,7 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...TEUWSEN_GALAXY_NO_PATTERN,
   ...SCHNELL_ALT_NO_PATTERN,
   ...SECHS_NO_PATTERN,
+  ...FUENF_NO_PATTERN,
   ...NITRO_NO_PATTERN,
   ...FLAME_NO_PATTERN,
   ...PRUEFUNG_NO_PATTERN
@@ -19951,6 +20805,7 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...TEUWSEN_GALAXY_COMBOS[c.label] ?? [],
     ...SCHNELL_ALT_COMBOS[c.label] ?? [],
     ...SECHS_COMBOS[c.label] ?? [],
+    ...FUENF_COMBOS[c.label] ?? [],
     ...NITRO_COMBOS[c.label] ?? [],
     ...FLAME_COMBOS[c.label] ?? [],
     ...PRUEFUNG_COMBOS[c.label] ?? [],

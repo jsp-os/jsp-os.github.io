@@ -4991,3 +4991,8 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 ## 1.400.0 (31.12.2026, PC 1.0.505): Übung wischen
 
 - Im Training: Übung nach rechts wischen = Maschine bearbeiten, nach links = entfernen mit Rückfrage (`machinequick.js`). Tippen auf das Bild an der Übung zeigt es groß.
+
+## 1.400.1 (31.12.2026, PC 1.0.506): Panatta, Legend, Atlantis, Hoist, Gymleco
+
+- 423 Geräte mit Muskelfokus, Startpaket mit 7.217 Maschinen; die Bilder kommen als Nachtrag.
+- Eat and Drink Expansion Pack mit prepmymeal (87 Gerichte); prepmymeal-Einträge fehlen dafür in der Open-Food-Facts-Liste.

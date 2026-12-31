@@ -5,7 +5,7 @@
   "name": "dasGym Wien",
   "address": "Handelskai 340 1020 Wien Österreich",
   "website": "https://www.dasgym.com/",
-  "created": "2026-12-28",
+  "created": "2026-12-31",
   "machines": [
     {
       "machine": "eigen-mw54m4na-m97lg",
@@ -918,6 +918,11 @@
       "name": "55 Grad Rudermaschine"
     },
     {
+      "machine": "glutebuilder-selectorized-kneeling-glute-isolator",
+      "number": "969",
+      "name": "Selectorized Kneeling Glute Isolator"
+    },
+    {
       "machine": "five-five-pro-glut",
       "number": "970",
       "name": "Five Pro | Glut"
@@ -993,11 +998,6 @@
       "name": "Next Gen | Torso Arm Pull Down"
     },
     {
-      "machine": "glutebuilder-dual-45-hip-extension",
-      "number": "990",
-      "name": "Dual 45 Hip Extension"
-    },
-    {
       "machine": "gym80-4170",
       "number": "991",
       "name": "4170 8-STATIONENTURM"
@@ -1028,9 +1028,9 @@
       "name": "Lat Pull Down Low Row Foot Plate Included"
     },
     {
-      "machine": "glutebuilder-pendulum-kick-back",
+      "machine": "glutebuilder-selectorized-pendulum-kick-back",
       "number": "997",
-      "name": "Pendulum Kick Back"
+      "name": "Selectorized Pendulum Kick Back"
     },
     {
       "machine": "eigen-mwj5ipb5-2lus9",
