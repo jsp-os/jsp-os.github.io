@@ -4975,3 +4975,7 @@ Zusatz zum Wasser: „Blaubeere Kokos“ und andere Sirupe mit Kokos im Namen er
 - 98 Geräte von Teuwsen (vor allem Ellipse-Line) und 44 von Galaxy Sport mit Muskelfokus, Startpaket mit 6.208 Maschinen; die Bilder kommen als Nachtrag.
 - Neue Bauart „Zubehör“ in der Geräteauswahl (`gymMachinePick.ts`), erster Eintrag: Kurzhantelsatz.
 - Laborbefund (PDF): fT3, fT4, LH, FSH, HbA1c in mmol/mol und LDL („Low Density Lipoprotein“) werden gelesen; Zeilen mit unbekannter Einheit stehen unter „Nicht zugeordnet“.
+
+## 1.399.3 (31.12.2026, PC 1.0.502): Ältere Geräte von Schnell
+
+- 157 ältere Geräte und Zubehörteile von Schnell (Target Line bis 2020, Compact-Line, Euro-Line, Scheibengeräte, Junior-Line, Therapie, Bänke) mit Muskelfokus, Startpaket mit 6.365 Maschinen; die Bilder kommen als Nachtrag.

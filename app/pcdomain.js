@@ -12626,6 +12626,365 @@ var SPORTSART_NO_PATTERN = [
   // A992 Flat Bench
 ];
 
+// src/domain/machinePatternsSchnellAlt.ts
+var SCHNELL_ALT_PATTERNS = {
+  abduction: [
+    "schnell-target-line-83200",
+    // Abduktionsmaschine (83200)
+    "schnell-compact-line-68700"
+    // Abduktionsmaschine (68700)
+  ],
+  adduction: [
+    "schnell-target-line-83100",
+    // Adduktionsmaschine (83100)
+    "schnell-compact-line-68600"
+    // Adduktionsmaschine (68600)
+  ],
+  back_extension: [
+    "schnell-target-line-87200",
+    // 4back Rückenmaschine (87200)
+    "schnell-euro-line-91600",
+    // Rückenmaschine (91600)
+    "schnell-junior-line-j6280",
+    // Rückenstation 45° Junior (J6280)
+    "schnell-62400",
+    // Rückenstabilisator (62400)
+    "schnell-62800",
+    // Rückenstation 45° (62800)
+    "schnell-62700",
+    // Rückenstation horizontal (62700)
+    "schnell-r8720",
+    // Hintere Rumpfhebemaschine (R8720)
+    "schnell-r6240",
+    // Hintere Rumpfhebebank (R6240)
+    "schnell-d4e1f"
+    // 4back professional Rumpf-Extension (D4E1F)
+  ],
+  biceps_curl: [
+    "schnell-serie-8-85100",
+    // Bicepsmaschine (85100)
+    "schnell-euro-line-90100",
+    // Bicepsmaschine (90100)
+    "schnell-60800"
+    // Curlbank mit Sitz (60800)
+  ],
+  calf_seated: [
+    "schnell-target-line-84100",
+    // Wadenmaschine (84100)
+    "schnell-euro-line-65800",
+    // Wadenmaschine (sitzend und stehend) (65800)
+    "schnell-scheiben-65500"
+    // Wadenmaschine sitzend (Scheiben) (65500)
+  ],
+  crunch: [
+    "schnell-target-line-87100",
+    // 4back Bauchmaschine (87100)
+    "schnell-serie-8-86100",
+    // 4back Bauchmaschine (86100)
+    "schnell-euro-line-91100",
+    // Bauchmaschine (91100)
+    "schnell-junior-line-j6290",
+    // Bauchbank Junior (J6290)
+    "schnell-62950",
+    // Bank für den unteren Bauch (62950)
+    "schnell-r8710",
+    // Vordere Rumpfhebemaschine (R8710)
+    "schnell-r6290",
+    // Vordere Rumpfhebebank (R6290)
+    "schnell-d4f1f"
+    // 4back professional Rumpf-Flexion (D4F1F)
+  ],
+  dip: [
+    "schnell-target-line-81100",
+    // Dipsmaschine (81100)
+    "schnell-compact-line-68400",
+    // Tricepsdrückmaschine (Dips) (68400)
+    "schnell-r8110"
+    // Stützstemme (R8110)
+  ],
+  fly: [
+    "schnell-target-line-82100",
+    // Pectoralismaschine (Butterfly) (82100)
+    "schnell-compact-line-67900"
+    // Pectoralismaschine (Butterfly) (67900)
+  ],
+  glute_kick: [
+    "schnell-target-line-83300",
+    // Glutaeusmaschine (83300)
+    "schnell-62500"
+    // Glutaeusbank (62500)
+  ],
+  hip_thrust: [
+    "schnell-euro-line-92500",
+    // Glutaeusmaschine (liegend) (92500)
+    "schnell-scheiben-72100",
+    // Glutaeus- und Rückenmaschine (liegend) (72100)
+    "schnell-junior-line-j7210"
+    // Glutaeus- und Rückenmaschine Junior (J7210)
+  ],
+  lateral_raise: [
+    "schnell-target-line-82300"
+    // Schulterabduktionsmaschine (Seitheben) (82300)
+  ],
+  leg_curl_lying: [
+    "schnell-target-line-89400",
+    // Beinbeugemaschine liegend (89400)
+    "schnell-serie-8-88500",
+    // Beinbeugemaschine liegend (88500)
+    "schnell-euro-line-93300"
+    // Beinbeugemaschine liegend (93300)
+  ],
+  leg_curl_seated: [
+    "schnell-target-line-89300",
+    // Beinbeugemaschine sitzend (89300)
+    "schnell-serie-8-88300",
+    // Beinbeugemaschine sitzend (88300)
+    "schnell-euro-line-93500"
+    // Beinbeugemaschine sitzend (93500)
+  ],
+  leg_extension: [
+    "schnell-target-line-89100",
+    // Beinstreckmaschine (89100)
+    "schnell-serie-8-88100",
+    // Beinstreckmaschine (88100)
+    "schnell-euro-line-93100"
+    // Beinstreckmaschine (93100)
+  ],
+  leg_press: [
+    "schnell-target-line-83400",
+    // Beinpressmaschine 45° (83400)
+    "schnell-target-line-83600",
+    // Beinpresse V2 (Funktionsstemme V2) (83600)
+    "schnell-target-line-83700",
+    // Beinpresse V3 (Funktionsstemme V3) (83700)
+    "schnell-compact-line-68800",
+    // Beinpressmaschine 35–55° (68800)
+    "schnell-compact-line-67301",
+    // Beinpressmaschine horizontal (67301)
+    "schnell-scheiben-67200",
+    // Beinpresse senkrecht (67200)
+    "schnell-junior-line-j6710",
+    // Beinpresse Junior (J6710)
+    "schnell-r8365",
+    // Funktionsstemme V2 „Reha“ (R8365)
+    "schnell-r8375",
+    // Funktionsstemme V3 „Reha“ (R8375)
+    "schnell-r6775",
+    // Funktionsstemme (R6775)
+    "schnell-md673"
+    // Desmotronic (elektronische Beinpresse) (MD673)
+  ],
+  neck: [
+    "schnell-diahe",
+    // HWS-Kombimaschine (DIAHE)
+    "schnell-d00hr"
+    // HWS-Rotation (D00HR)
+  ],
+  press_flat: [
+    "schnell-target-line-80300",
+    // 3D Brustdrückmaschine (80300)
+    "schnell-compact-line-68100",
+    // Brustdrückmaschine (68100)
+    "schnell-scheiben-65300",
+    // Brustdrückgerät (65300)
+    "schnell-scheiben-70600",
+    // Brustmaschine (Scheiben, Arme einzeln) (70600)
+    "schnell-junior-line-j6530",
+    // Brustdrückgerät Junior (J6530)
+    "schnell-60000",
+    // Kraftdreikampfbank (60000)
+    "schnell-60100"
+    // Kraftdreikampfbank schmal (60100)
+  ],
+  pulldown: [
+    "schnell-target-line-80200",
+    // 3D Latzugmaschine (80200)
+    "schnell-compact-line-68000",
+    // Latissimus-Zugmaschine (68000)
+    "schnell-6960m",
+    // Vertikal-Zugapparat (6960M)
+    "schnell-r8020"
+    // Schulterblattfixator (R8020)
+  ],
+  pullover: [
+    "schnell-serie-8-85600",
+    // Pullovermaschine (85600)
+    "schnell-euro-line-90600"
+    // Pullovermaschine (90600)
+  ],
+  reverse_fly: [
+    "schnell-target-line-82200",
+    // Rhomboideusmaschine (Butterfly Reverse) (82200)
+    "schnell-compact-line-68900",
+    // Rhomboideusmaschine (Butterfly Reverse) (68900)
+    "schnell-r8220"
+    // Haltungsstabilisator (R8220)
+  ],
+  rotation: [
+    "schnell-target-line-87300",
+    // 4back Seitneigemaschine (87300)
+    "schnell-target-line-87400",
+    // 4back Rumpfdrehmaschine (87400)
+    "schnell-compact-line-71700",
+    // Rumpfdrehmaschine (71700)
+    "schnell-euro-line-91450",
+    // Seitneigemaschine (91450)
+    "schnell-62300",
+    // Lateralstation (62300)
+    "schnell-d4l1f",
+    // 4back professional Rumpf-Lateralflexion (D4L1F)
+    "schnell-d4r1f"
+    // 4back professional Rumpf-Rotation (D4R1F)
+  ],
+  row: [
+    "schnell-target-line-80100",
+    // 3D Rudermaschine (80100)
+    "schnell-compact-line-68200",
+    // Rudermaschine (68200)
+    "schnell-scheiben-65450",
+    // Rudergerät (65450)
+    "schnell-junior-line-j6545"
+    // Rudergerät Junior (J6545)
+  ],
+  shoulder_press: [
+    "schnell-target-line-80400",
+    // 3D Schulterdrückmaschine (80400)
+    "schnell-compact-line-68300",
+    // Schulterdrückmaschine (68300)
+    "schnell-60200"
+    // Schulterdrückbank (60200)
+  ],
+  triceps: [
+    "schnell-euro-line-90300"
+    // Tricepsmaschine (90300)
+  ]
+};
+var SCHNELL_ALT_COMBOS = {
+  "Klimmzug / Dips": [
+    ["schnell-target-line-81200", "Klimmzug- und Dipsmaschine (81200)"],
+    ["schnell-compact-line-67800", "Klimmzug- und Dipsmaschine \u201ESpacelifter\u201C (67800)"]
+  ],
+  "Bizeps / Trizeps": [
+    ["schnell-target-line-87700", "Biceps-/Tricepsmaschine (87700)"],
+    ["schnell-scheiben-70100", "Bizeps- und Trizepsmaschine (70100)"]
+  ],
+  "Beinstrecker / Beinbeuger sitzend": [
+    ["schnell-target-line-89200", "Beinbeuge-/Beinstreckmaschine (89200)"],
+    ["schnell-junior-line-j7300", "Beinbeuge- und Beinstreckmaschine Junior (J7300)"],
+    ["schnell-r8920", "Kniestrecker-/Kniebeuger-Kombiger\xE4t (R8920)"]
+  ],
+  "Beinstrecker / Beinbeuger liegend": [
+    ["schnell-scheiben-73000", "Beinbeuge- und Beinstreckmaschine (73000)"]
+  ],
+  "Adduktion / Abduktion": [
+    ["schnell-target-line-83000", "Abduktions-/Adduktionsmaschine (83000)"]
+  ],
+  "Multi-Hip": [
+    ["schnell-target-line-89700", "H\xFCftmaschine (89700)"],
+    ["schnell-euro-line-92700", "H\xFCftmaschine (92700)"],
+    ["schnell-scheiben-72000", "H\xFCftmaschine (72000)"],
+    ["schnell-r8970", "H\xFCftstrecker (R8970)"]
+  ],
+  "Bauch / R\xFCckenstrecker": [
+    ["schnell-scheiben-71200", "Bauch- und R\xFCckenmaschine (sitzend) (71200)"],
+    ["schnell-junior-line-j7110", "Bauch- und R\xFCckenmaschine Junior (J7110)"]
+  ]
+};
+var SCHNELL_ALT_NO_PATTERN = [
+  "schnell-target-line-87800",
+  // Pullover-/Armhebemaschine (87800)
+  "schnell-scheiben-70300",
+  // Pullover- und Schultermaschine (liegend) (70300)
+  "schnell-scheiben-70200",
+  // Latissimus- und Schultermaschine (70200)
+  "schnell-scheiben-70001",
+  // m3-Basic (Multifunktionsgerät) (70001)
+  "schnell-junior-line-j7050",
+  // Pullover- und Schultermaschine Junior (J7050)
+  "schnell-junior-line-j6900",
+  // Zugapparat Junior (J6900)
+  "schnell-69003",
+  // 3-Stationen-Zugturm (69003)
+  "schnell-multifunktions-zugturm",
+  // Multifunktions-Zugturm
+  "schnell-89540",
+  // 4-Stationen-Seilzugsystem (89540)
+  "schnell-89550",
+  // 5-Stationen-Turm (89550)
+  "schnell-89580",
+  // 8-Stationen-Seilzugsystem (89580)
+  "schnell-89520",
+  // Cable Cross (89520)
+  "schnell-89552",
+  // Seilzugmaschine (89552)
+  "schnell-60450",
+  // Schrägbank (60450)
+  "schnell-60500",
+  // Schrägbank (60500)
+  "schnell-60750",
+  // Multi-Trainingsbank (60750)
+  "schnell-35000",
+  // Sicherheits-Kniebeugengestell (35000)
+  "schnell-34000",
+  // Kniebeugengestell (34000)
+  "schnell-33000",
+  // Hydraulische Kniebeugenständer (33000)
+  "schnell-31000",
+  // Kniebeugenständer (31000)
+  "schnell-63500",
+  // Klimmzugbügel (Wandmontage) (63500)
+  "schnell-dsmax",
+  // spineMAXX (Teststation) (DSMAX)
+  "schnell-d7011",
+  // m3 Diagnos+ (D7011)
+  "schnell-zubehoer-fausthanteln",
+  // Fausthanteln
+  "schnell-zubehoer-kompakthanteln-3-31-kg",
+  // Kompakthanteln 3–31 kg
+  "schnell-zubehoer-kurzhantelstange-verstellbar",
+  // Kurzhantelstange verstellbar
+  "schnell-zubehoer-uebungshantelstangen-165-220-cm",
+  // Übungshantelstangen 165–220 cm
+  "schnell-zubehoer-wettkampfhantelstangen",
+  // Wettkampfhantelstangen
+  "schnell-zubehoer-jugendstange",
+  // Jugendstange
+  "schnell-zubehoer-curlstange-sz-28-und-50-mm",
+  // Curlstange (SZ), 28 und 50 mm
+  "schnell-zubehoer-kniebeugenstange-mit-nackenpolster",
+  // Kniebeugenstange mit Nackenpolster
+  "schnell-zubehoer-uebungshantelscheiben-1-25-20-kg",
+  // Übungshantelscheiben 1,25–20 kg
+  "schnell-zubehoer-wettkampfhantelscheiben-1-10-kg",
+  // Wettkampfhantelscheiben 1–10 kg
+  "schnell-zubehoer-wettkampfscheiben-kraftdreikampf",
+  // Wettkampfscheiben Kraftdreikampf
+  "schnell-zubehoer-wettkampfscheiben-gewichtheben",
+  // Wettkampfscheiben Gewichtheben
+  "schnell-zubehoer-vollgummischeiben-10-25-kg",
+  // Vollgummischeiben 10–25 kg
+  "schnell-zubehoer-hantelverschluesse-1-25-und-2-5-kg",
+  // Hantelverschlüsse 1,25 und 2,5 kg
+  "schnell-zubehoer-faust-und-kompakthantelstaender",
+  // Faust- und Kompakthantelständer
+  "schnell-zubehoer-kurzhantelstaender-chromhanteln",
+  // Kurzhantelständer (Chromhanteln)
+  "schnell-zubehoer-langhantelstaender",
+  // Langhantelständer
+  "schnell-zubehoer-scheibenstaender-28-mm",
+  // Scheibenständer 28 mm
+  "schnell-zubehoer-scheibenstaender-50-mm",
+  // Scheibenständer 50 mm
+  "schnell-zubehoer-scheibenstaender-auch-fahrbar",
+  // Scheibenständer, auch fahrbar
+  "schnell-zubehoer-zusatzbank-kurz",
+  // Zusatzbank kurz
+  "schnell-zubehoer-zusatzbank-lang-rudern",
+  // Zusatzbank lang (Rudern)
+  "schnell-zubehoer-zusatzbank-kombiniert-modul-vertikal-zug"
+  // Zusatzbank kombiniert / Modul Vertikal-Zug
+];
+
 // src/domain/machinePatternsTeuwsenGalaxy.ts
 var TEUWSEN_GALAXY_PATTERNS = {
   abduction: [
@@ -18288,6 +18647,7 @@ function withConfirmed(listed) {
       ...TECA_PATTERNS[p2] ?? [],
       ...SPORTSART_PATTERNS[p2] ?? [],
       ...TEUWSEN_GALAXY_PATTERNS[p2] ?? [],
+      ...SCHNELL_ALT_PATTERNS[p2] ?? [],
       ...NITRO_PATTERNS[p2] ?? [],
       ...FLAME_PATTERNS[p2] ?? [],
       ...PRUEFUNG_PATTERNS[p2] ?? [],
@@ -18311,6 +18671,7 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...TORQUE_NO_PATTERN,
   ...SPORTSART_NO_PATTERN,
   ...TEUWSEN_GALAXY_NO_PATTERN,
+  ...SCHNELL_ALT_NO_PATTERN,
   ...NITRO_NO_PATTERN,
   ...FLAME_NO_PATTERN,
   ...PRUEFUNG_NO_PATTERN
@@ -18692,6 +19053,7 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...TECA_COMBOS[c.label] ?? [],
     ...SPORTSART_COMBOS[c.label] ?? [],
     ...TEUWSEN_GALAXY_COMBOS[c.label] ?? [],
+    ...SCHNELL_ALT_COMBOS[c.label] ?? [],
     ...NITRO_COMBOS[c.label] ?? [],
     ...FLAME_COMBOS[c.label] ?? [],
     ...PRUEFUNG_COMBOS[c.label] ?? [],
