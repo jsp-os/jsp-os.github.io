@@ -15,7 +15,7 @@ const UNDO_KEY = (accountId) => `undo-restore:${accountId || "main"}`;
 
 const TAG = "__lifespan";
 
-async function encode(v) {
+export async function encode(v) {
   if (v === null || typeof v !== "object") return v;
   if (v instanceof Date) return { [TAG]: "date", v: v.toISOString() };
   if (v instanceof Map) return { [TAG]: "map", v: await Promise.all([...v.entries()].map(async ([k, x]) => [await encode(k), await encode(x)])) };
@@ -29,7 +29,7 @@ async function encode(v) {
   return out;
 }
 
-function decode(v) {
+export function decode(v) {
   if (v === null || typeof v !== "object") return v;
   if (Array.isArray(v)) return v.map(decode);
   switch (v[TAG]) {

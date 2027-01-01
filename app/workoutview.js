@@ -446,10 +446,10 @@ export function exerciseCard(we, i, exs, machines, numbers = new Map()) {
     ${cardio || mobility ? "" : videoLineHtml(we, name)}
     ${cardio || mobility ? "" : sensorWaitHtml(we)}
     <div class="set-head${cardio ? " cardio" : ""}${weighted ? " kg" : ""}"><span>#</span>${cardio ? `<span>Minuten</span><span>km</span>${weighted ? "<span>kg</span>" : ""}` : mobility ? "<span>Halten</span><span>Wdh.</span><span>Dehnung</span>" : "<span>kg</span><span>Wdh.</span><span>RPE</span>"}<span>✓</span></div>
-    ${cardio ? rpeInfoHtml() : ""}
     <div class="sets">
       ${we.sets.map((s, si) => setRow(we, s, si, cardio, cardio || mobility ? [] : C.visibleProfiles(we, ex), weighted, cardio ? cardioKindOf(ex) : null, mobility)).join("")}
     </div>
+    ${cardio ? rpeInfoHtml() : ""}
     <div class="ex-foot">
       <button class="btn sm" data-act="add-set" data-we="${we.id}">+ Satz</button>
       <button class="btn sm ghost" data-act="move-up" data-we="${we.id}" ${i === 0 ? "disabled" : ""}>↑</button>

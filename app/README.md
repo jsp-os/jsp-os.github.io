@@ -5055,3 +5055,20 @@ nur, wenn nichts eingetragen ist.
 
 - Health → Blutabnahmen: unter den Werten „Umstände der Abnahme“ (`circumstancesHtml` in `health.js`, Rechnung `domain/labCircumstances.ts`) aus den vorhandenen Einträgen.
 - Body → Longevity, Gesamtbild: hs-CRP wird erst ab zwei verwertbaren Messungen eingeordnet, dann mit deren Mittel.
+
+## 1.409.0 (01.01.2027): Auffangnetz gegen Datenverlust und stumme Fehler
+
+- `store.js`: Das iPhone kann die Verbindung zum Gerätespeicher im Hintergrund schließen (WebKit 197050, 273827). Die App verbindet sich jetzt neu und wiederholt den Vorgang; ein älteres Schreiben überschreibt nie ein neueres. Voller Speicher (`onabort`) wird gemeldet statt ewig zu warten.
+- `safeguard.js` (neu): rote Leiste „Noch nicht gespeichert“ mit Wiederholung alle 5 s und Knopf, Notkopie in `localStorage` (`jsp-notkopie`, ohne Katalog), die der nächste Start zurückholt; Seite mit Ausweg, wenn eine Ansicht nicht gezeichnet werden kann; Fehlerprotokoll unter Settings → Weiteres (höchstens 20, nur auf dem Gerät).
+- Drei feste Abläufe in `scripts/tools/funktion/ablaeufe.mjs`; `FUNKTION_MOBILE=<Ordner>` prüft einen anderen App-Ordner.
+- Tempo und Wege (Meldungen 01.01.2027): neue Seiten werden einmal statt zweimal gezeichnet (`settlePlace`), Insights berechnet nur Karten des gewählten Bereichs, „Datenqualität · Details“ springt zur Karte, Energieverbrauch führt zur Tagessumme. Die Tagesaussage nennt „Gebremst durch“ nur, was keine rote Ampelzeile zeigt. Drei weitere feste Abläufe.
+
+## 1.410.0 (01.01.2027, PC 1.0.518): Karten über Blöcke hinweg, Muskelkater am Körper, Gerät oder Übung
+
+- Bereiche anordnen: jede Karte lässt sich an jede Stelle der Seite ziehen, auch aus einem anderen Block (`startArranger`, `domain/cardLayout.ts`); ein gestrichelter Rahmen zeigt das Ziel.
+- Muskelkater je Region: Muskel am Körper antippen (`sorenessmap.js`).
+- Datenbank → eigene Maschinen: „Gerät oder Übung?“ (`ownexercises.js`, `releaseMachines` in `trainingdata.js`).
+- Mikrobiom: Kacheln „So holst du mehr Punkte“, Ballaststoffe des Tages mit Link; Nap-Link → Erfassen · Sleep.
+- 36 ältere Technogym-Geräte, Startpaket mit 7.223 Maschinen; die Bilder kommen als Nachtrag.
+- NEAT: Training und Nickerchen gehen von der Zeit zum Verteilen ab (`awakeBarHtml`), Nickerchen als Zeile bei den Tätigkeiten; RPE-Grafik unter den Sätzen.
+- Trainingskalender: geplante Termine am Griff auf einen anderen Tag ziehen (`plancalendar.js` `moveEntry`).

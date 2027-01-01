@@ -168,12 +168,21 @@ function stepsCardHtml(week) {
   return `<section class="card gut-steps"><h3>So holst du mehr Punkte</h3>
     ${
       steps.length
-        ? `<ul class="gut-steps__list">${steps
-            .map(
-              (s, i) => `<li><details${i < 3 ? " open" : ""}><summary class="gut-steps__head"><span class="gut-steps__label">${esc(s.label)}</span>${s.gain ? `<span class="gut-steps__gain">+${num(s.gain)}</span>` : ""}</summary>
-              <p class="muted small gut-steps__status">${esc(s.status)}</p>
-              ${s.steps.length ? `<ul class="gut-steps__todo">${s.steps.map((t) => `<li>${esc(t)}${t === D.microbiomeSteps.TRIGGERS_STEP ? ` <button class="linkbtn gut-steps__go" data-act="gut-triggers">Zur Karte →</button>` : ""}</li>`).join("")}</ul>` : ""}</details></li>`,
-            )
+        ? `<ul class="gut-tiles">${steps
+            .map((s) => {
+              const tile = D.microbiomeSteps.stepTile(s);
+              const go = (attrs, text) => `<button class="linkbtn gut-steps__go" ${attrs}>${text}</button>`;
+              return `<li class="gut-tile"><div class="gut-tile__head"><strong>${esc(s.label)}</strong>${tile.tips.length ? `<button type="button" class="gut-tile__info" data-act="gut-tip" data-arg="${esc(s.key)}" aria-expanded="${X.S.gutTip === s.key}" aria-label="Tipps: ${esc(s.label)}">ⓘ</button>` : ""}${s.gain ? `<span class="gut-steps__gain">+${num(s.gain)}</span>` : ""}</div>
+              <p class="muted small">${esc(s.status)}</p>
+              ${tile.lead ? `<p class="small">${esc(tile.lead)}</p>` : ""}
+              ${
+                s.eaten
+                  ? `<p class="small">${s.eaten.date === today() ? "Heute schon" : esc(D.formatDate(s.eaten.date))} <strong>${num(Math.round(s.eaten.fiberG))} g</strong></p>${go(`data-act="menu-go" data-arg="nutrition" data-tab="fiber" data-page="analysis" data-diary-date="${esc(s.eaten.date)}"`, "Zu den Ballaststoffen →")}`
+                  : ""
+              }
+              ${tile.triggers ? go('data-act="gut-triggers"', "Auslöser prüfen →") : ""}
+              ${X.S.gutTip === s.key && tile.tips.length ? `<p class="small gut-tile__tip">${esc(tile.tips.join(" "))}</p>` : ""}</li>`;
+            })
             .join("")}</ul>`
         : `<p class="muted">Alle Bausteine sind voll – halte die Woche so.</p>`
     }
@@ -466,6 +475,11 @@ export function microbiomeChange(el) {
 }
 
 export const microbiomeActions = {
+  // ⓘ an einer Kachel „So holst du mehr Punkte“ (1.410.0)
+  "gut-tip": (el) => {
+    X.S.gutTip = X.S.gutTip === el.dataset.arg ? null : el.dataset.arg;
+    X.rerender();
+  },
   // „Zur Karte →“ in „So holst du mehr Punkte“ (1.344.0, wie PC 1.0.406): Auswerten, Karte zeigen
   "gut-triggers": () => {
     X.S.healthTab = "microbiome";

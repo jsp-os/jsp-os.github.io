@@ -44,7 +44,7 @@ const notice = () => {
 };
 const PROFILE_KEYS = D.resistance.PROFILE_KEYS;
 
-function usageByExercise() {
+export function usageByExercise() {
   const db = buildDb();
   const m = new Map();
   for (const list of db.wexByWorkout.values()) {
@@ -381,7 +381,7 @@ function machinesCard() {
 
 function machineCountHtml(shown, total) {
   const f = X.S.trainMachineFilter ?? {};
-  const filtered = f.query || f.manufacturer || f.category || f.muscle || f.kind || X.S.trainMachineUsed;
+  const filtered = f.query || f.own || f.manufacturer || f.category || f.muscle || f.kind || X.S.trainMachineUsed;
   return `${shown.toLocaleString("de-DE")} von ${total.toLocaleString("de-DE")}${filtered ? ` · <button class="linkbtn" data-act="train-machine-reset">Filter zurücksetzen</button>` : ""}`;
 }
 

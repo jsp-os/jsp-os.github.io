@@ -104,7 +104,7 @@ const mb = (bytes) => `${(bytes / 1024 / 1024).toLocaleString("de-DE", { maximum
 
 function open() {
   if (!dbPromise) {
-    dbPromise = new Promise((resolve, reject) => {
+    const p = new Promise((resolve, reject) => {
       // Version 2 (1.68.0): ein Gesamtpaket mit mehreren Bildern je Maschine – frühere Herstellerpakete werden verworfen
       const req = indexedDB.open(DB_NAME, 2);
       req.onupgradeneeded = () => {
@@ -114,9 +114,18 @@ function open() {
         os.createIndex("pkg", "pkg");
         db.createObjectStore(PACKAGES, { keyPath: "key" });
       };
-      req.onsuccess = () => resolve(req.result);
+      req.onsuccess = () => {
+        // tote Verbindung vergessen (1.409.0, wie store.js)
+        req.result.onclose = forget;
+        resolve(req.result);
+      };
       req.onerror = () => reject(req.error);
     });
+    const forget = () => {
+      if (dbPromise === p) dbPromise = null;
+    };
+    dbPromise = p;
+    p.catch(forget);
   }
   return dbPromise;
 }

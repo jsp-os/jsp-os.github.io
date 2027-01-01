@@ -22,11 +22,12 @@ import { measuredSleepHtml, wearableOf } from "./heart.js";
 import { sleepVizCards } from "./sleepviz.js";
 import { caffeineIntakesOn, caffeineSettings, sleepCaffeineHtml } from "./icoach.js";
 import { sleepAlcoholHtml } from "./alcoholview.js";
-import { autoAttrs, autoSaveHtml } from "./autosave.js";
+import { autoAttrs, autoSaveHtml, autosaveNow } from "./autosave.js";
 import { initChestStrap, strapActions, strapPanelHtml } from "./cheststrap.js";
 import { heartProfile } from "./heartfields.js";
 import { ROW_ICONS } from "./rowicons.js";
 import { initRecSessions, recSessionActions, recSessionInput, recSessionCards } from "./recsessview.js";
+import { sorenessPickerHtml } from "./sorenessmap.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
 
@@ -600,33 +601,18 @@ const draftSoreness = (d) => (String(d.soreness ?? "").trim() === "" ? null : Nu
 
 /**
  * Muskelkater je Region (1.197.0, wie PC 1.0.264 SorenessRegions.tsx): offen ab Muskelkater 1 oder
- * bei Begriffen wie „Muskelkater“/„soreness“ in den Notizen. Je Region Wert 1–10, Art und optional
- * „nur eine Seite“ mit links/rechts.
+ * bei Begriffen wie „Muskelkater“/„soreness“ in den Notizen. Seit 1.410.0 Körper antippen (`sorenessmap.js`).
  */
 function sorenessHtml(d, e) {
   const SR = D.soreness;
   const regions = d.regions ?? [];
   if (!SR.sorenessFieldOpen(draftSoreness(d), d.notes, regions)) return "";
-  const byId = new Map(regions.map((r) => [r.region, r]));
-  const opt = (v, l, cur) => `<option value="${esc(v)}" ${String(v) === String(cur) ? "selected" : ""}>${esc(l)}</option>`;
   const R = SR.SORENESS_RULES;
-  const rows = SR.SORENESS_REGIONS.map((reg) => {
-    const cur = byId.get(reg.id);
-    const id = `sore-${reg.id}`;
-    const more = cur
-      ? `<div class="soreness__more">
-          <select aria-label="Art bei ${esc(reg.label)}" data-sore="${reg.id}" data-sore-k="kind">${Object.entries(SR.SORENESS_KIND_LABELS).map(([k, l]) => opt(k, l, cur.kind)).join("")}</select>
-          <label class="soreness__side"><input type="checkbox" data-sore="${reg.id}" data-sore-k="one" ${cur.side ? "checked" : ""}> nur eine Seite</label>
-          ${cur.side ? `<select aria-label="Seite bei ${esc(reg.label)}" data-sore="${reg.id}" data-sore-k="side">${Object.entries(SR.SORENESS_SIDE_LABELS).map(([k, l]) => opt(k, l, cur.side)).join("")}</select>` : ""}
-        </div>`
-      : "";
-    return `<div class="soreness__row${cur ? " is-set" : ""}"><label for="${id}" class="soreness__name">${esc(reg.label)}</label>
-      <select id="${id}" data-sore="${reg.id}" data-sore-k="value">${opt("", "–", cur ? cur.value : "")}${Array.from({ length: 10 }, (_, i) => opt(i + 1, String(i + 1), cur ? cur.value : "")).join("")}</select>${more}</div>`;
-  }).join("");
+  const sex = buildDb().profile?.sex === "female" ? "female" : "male";
   return `<fieldset class="soreness"><legend class="soreness__legend">Muskelkater je Region</legend>
-    <details class="ov-more"><summary>ⓘ Erklärung</summary><p class="muted small">Wähle nur die Regionen, die du spürst (1 = kaum, 10 = sehr stark). „Art“ trennt Muskelkater von Schmerz: Schmerz (Gelenk, stechend, Zerrung) zählt nicht als Trainingsreiz, sondern als Warnhinweis. Für die nächste Einheit gilt: Muskelkater ab ${R.avoid} → Region nicht direkt belasten, ab ${R.reduce} → weniger Volumen. Sind mehrere große Regionen ab ${R.avoid} und deine Erholung höchstens ${R.lowReadiness}, schlägt die App einen Restday vor.</p></details>
+    <details class="ov-more"><summary>ⓘ Erklärung</summary><p class="muted small">Tippe auf die Muskeln, die du spürst, und wähle die Stärke (1 = kaum, 10 = sehr stark). „Art“ trennt Muskelkater von Schmerz: Schmerz (Gelenk, stechend, Zerrung) zählt nicht als Trainingsreiz, sondern als Warnhinweis. Für die nächste Einheit gilt: Muskelkater ab ${R.avoid} → Region nicht direkt belasten, ab ${R.reduce} → weniger Volumen. Sind mehrere große Regionen ab ${R.avoid} und deine Erholung höchstens ${R.lowReadiness}, schlägt die App einen Restday vor.</p></details>
     ${e.sorenessRegions ? `<p class="field-error" role="alert">${esc(e.sorenessRegions)}</p>` : ""}
-    <div class="soreness__grid">${rows}</div></fieldset>`;
+    ${sorenessPickerHtml({ regions, open: X.S.soreOpen ?? null, sex })}</fieldset>`;
 }
 
 /**
@@ -664,20 +650,12 @@ function sorenessAdviceCard(db, t) {
     </section>`;
 }
 
-/** Änderung einer Region im Formular „Tag einschätzen“ übernehmen */
-function sorenessChange(f, el) {
+/** Region im Formular „Tag einschätzen“ setzen, ändern oder entfernen (`patch` = null) */
+function patchSoreness(region, patch) {
   const SR = D.soreness;
-  const region = el.dataset.sore;
-  const k = el.dataset.soreK;
-  const list = f.draft.regions ?? [];
-  const rest = list.filter((r) => r.region !== region);
-  const old = list.find((r) => r.region === region) ?? { region, value: 1, kind: "doms", side: null };
-  let next;
-  if (k === "value") next = el.value === "" ? null : { ...old, value: Number(el.value) };
-  else if (k === "kind") next = { ...old, kind: el.value };
-  else if (k === "one") next = { ...old, side: el.checked ? "left" : null };
-  else next = { ...old, side: el.value };
-  f.draft.regions = SR.sortRegions(next ? [...rest, next] : rest);
+  const f = X.S.logEdit;
+  if (f?.kind !== "recovery") return;
+  f.draft.regions = SR.patchRegion(f.draft.regions ?? [], region, patch);
   // Gesamtwert vorschlagen, solange er leer ist (wie am PC)
   if (draftSoreness(f.draft) === null) {
     const t = SR.suggestedTotal(f.draft.regions);
@@ -686,6 +664,8 @@ function sorenessChange(f, el) {
   delete f.errors.sorenessRegions;
   delete f.errors.soreness;
   X.rerender();
+  // Knöpfe lösen anders als Felder kein Sofort-Speichern aus
+  autosaveNow("log");
 }
 
 function ansBar(value, previous) {
@@ -937,6 +917,28 @@ function vitalsDraft(date) {
 }
 
 export const logsActions = {
+  // Muskelkater je Region (1.410.0): Muskel antippen klappt die Region auf; gespeichert wird sie erst mit Stärke
+  "sore-pick": (el) => {
+    const S = X.S;
+    S.soreOpen = S.soreOpen === el.dataset.arg && el.classList.contains("sore-row__toggle") ? null : el.dataset.arg;
+    X.rerender();
+  },
+  "sore-value": (el) => {
+    const [region, v] = el.dataset.arg.split("|");
+    patchSoreness(region, { value: Number(v) });
+  },
+  "sore-kind": (el) => {
+    const [region, kind] = el.dataset.arg.split("|");
+    patchSoreness(region, { kind });
+  },
+  "sore-side": (el) => {
+    const [region, side] = el.dataset.arg.split("|");
+    patchSoreness(region, { side: side || null });
+  },
+  "sore-remove": (el) => {
+    X.S.soreOpen = null;
+    patchSoreness(el.dataset.arg, null);
+  },
   ...recSessionActions,
   ...strapActions,
   "night-caffeine": () => {
@@ -1168,8 +1170,9 @@ export function logsChange(el) {
     return true;
   }
   const f = S.logEdit;
-  if (f && f.kind === "recovery" && el.dataset?.sore) {
-    sorenessChange(f, el);
+  if (f && f.kind === "recovery" && el.dataset?.sorePick !== undefined) {
+    S.soreOpen = el.value || null;
+    X.rerender();
     return true;
   }
   if (f && el.dataset?.lf === "date" && f.kind === "vitals") {

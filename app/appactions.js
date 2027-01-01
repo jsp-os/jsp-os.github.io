@@ -61,6 +61,7 @@ import * as HX from "./hyrox.js";
 import * as GY from "./gymsui.js";
 import { machineQuickActions } from "./machinequick.js";
 import { newMachineActions } from "./newmachine.js";
+import { ownExerciseActions } from "./ownexercises.js";
 import { extrasActions } from "./extras.js";
 import { exById, go, refreshCatalog, render, S, sameWorkoutAs, saveNow, saveSoon, toast } from "./appbase.js";
 import { foldTabs, jumpTargets } from "./sheets.js";
@@ -74,6 +75,9 @@ import { analysisActions, setAnalysisRerender } from "./videoanalysis.js";
 import { accountName, createAccount, switchAccount } from "./accounts.js";
 import { addExercise, applyDivisionWeights, exComplete, findSet, findWe, focusExId, isOpen, pcWorkout, planDayMatchOf, removedExercisesOf, setFocus, startWorkout } from "./workoutview.js";
 import { backupActions, exportAccount, markSent, sendFile, transferRowActions } from "./transferview.js";
+
+/** Reiter der Auswertung von Nutrition (Kennung wie am PC) → Ansicht am Handy */
+const NUTRITION_REVIEWS = { totals: "food-totals", fiber: "food-fiber", micros: "food-micros", water: "water-review", history: "food-history" };
 
 export const actions = {
   // Nutrition mit Speichern-Knopf (1.368.0)
@@ -117,6 +121,7 @@ export const actions = {
   ...MI.machineImageActions,
   ...machineQuickActions,
   ...newMachineActions,
+  ...ownExerciseActions,
   ...catalogActions,
   ...goalActions,
   ...settingsActions,
@@ -895,6 +900,8 @@ export const actions = {
     S.menuOpen = false;
     // Erfassen, außer ein Verweis zeigt auf einen Reiter der Auswertung (1.323.0)
     S.pageView = el.dataset.tab && D.pageView.viewOfTab(el.dataset.arg, el.dataset.tab) === "analysis" ? "analysis" : "entry";
+    // Ziel in der Auswertung ohne eigenen Reiter, z. B. Overview „Schlafrhythmus“ → Sleep · Auswerten (1.409.0)
+    if (el.dataset.page === "analysis") S.pageView = "analysis";
     // Links auf einen Reiter (wie #/training?tab=neat am PC). Aus dem Menü und der unteren Leiste führt
     // „Training“ seit 1.185.0 immer zu den Einheiten (Trainingsstart) – auch mit orangem Punkt für
     // fehlende Schritte; der Punkt bleibt und zeigt im Untermenü auf NEAT.
@@ -930,6 +937,8 @@ export const actions = {
     if (el.dataset.arg === "superhuman" && el.dataset.tab) S.superTab = el.dataset.tab;
     // Health-Reiter aus der Overview, z. B. Mikrobiom (1.277.0)
     if (el.dataset.arg === "health" && el.dataset.tab) S.healthTab = el.dataset.tab;
+    // Nutrition · Auswerten (1.409.0): eigene Ansichten je Reiter, z. B. Energieverbrauch → Tagessumme
+    if (el.dataset.arg === "nutrition" && NUTRITION_REVIEWS[el.dataset.tab]) return go(NUTRITION_REVIEWS[el.dataset.tab]);
     const sec = SECTIONS.find((x) => x.id === el.dataset.arg);
     return sec?.view ? go(sec.view) : go("pc-only", el.dataset.arg);
   },

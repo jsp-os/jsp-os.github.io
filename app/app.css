@@ -3152,6 +3152,16 @@ html[data-arranging] [data-arrange-unit][data-arrange-drag] { position: relative
   [data-arrange-grid] > [data-arrange-span="3"] { grid-column: span 3; }
   [data-arrange-grid] > [data-arrange-span="4"] { grid-column: span 4; }
 }
+/* 1.410.0: ganze Seite ein Bereich (ui/cardArrangeEngine.ts) – Reihenfolge auch über Blöcke hinweg */
+[data-arrange-free="column"] { display: flex !important; flex-direction: column; align-items: stretch; }
+[data-arrange-free="column"] [data-arrange-item] { width: auto; max-width: none; margin-block: 0 12px !important; }
+[data-arrange-free="grid"] { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; grid-auto-rows: 4px !important; gap: 0 !important; align-items: start; }
+[data-arrange-free="grid"] [data-arrange-item], [data-arrange-free="grid"] [data-arrange-aside-row] { grid-column: var(--arrange-col, 1 / -1) !important; grid-row: var(--arrange-row, auto) !important; align-self: start; width: auto; min-width: 0; max-width: none; margin: 0 6px !important; }
+[data-arrange-free="grid"] [data-arrange-item]:not(.card) { padding-block: 0 !important; }
+[data-arrange-free="grid"] [data-arrange-item] > .card { margin-block: 0 !important; }
+[data-arrange-free="grid"] [data-arrange-tight] { overflow-x: auto; }
+[data-arrange-wrap] { display: contents !important; }
+.arrange-ghost { position: fixed; top: 0; left: 0; z-index: 8; border: 2px dashed var(--orange); border-radius: 16px; background: color-mix(in srgb, var(--orange) 12%, transparent); pointer-events: none; }
 .arrange-eye svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Passender BLS-Eintrag im Lebensmittel-Formular (1.170.0) */
@@ -3624,14 +3634,38 @@ html { hyphenate-limit-chars: 6 2 2; }
 /* Muskelkater je Region (1.197.0, wie PC 1.0.264): Name links, Wert in fester Spalte, Art/Seite darunter */
 .soreness { margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
 .soreness__legend { padding: 0 4px; font-weight: 600; }
-.soreness__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 4px 16px; }
-.soreness__row { display: grid; grid-template-columns: minmax(0, 1fr) 76px; align-items: center; gap: 4px 8px; min-width: 0; padding: 4px 0; border-bottom: 1px solid var(--line); }
-.soreness__row.is-set .soreness__name { font-weight: 600; }
-.soreness__name { min-width: 0; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
-.soreness__row select { min-height: 40px; min-width: 0; }
-.soreness__more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
-.soreness__more > select { flex: 1 1 190px; min-width: 0; }
-.soreness__side { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+/* Muskelkater je Region: Körper antippen (1.410.0, wie PC 1.0.518) */
+.sore { display: grid; gap: 10px; min-width: 0; }
+.sore-map { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.sore-map figure { margin: 0; text-align: center; }
+.sore-map svg { display: block; width: 100%; height: auto; }
+.sore-map__area { fill: transparent; stroke: transparent; stroke-width: 16; pointer-events: all; }
+.sore-map__area.is-l1 { fill: rgba(251,180,106,.8); }
+.sore-map__area.is-l2 { fill: rgba(245,124,31,.8); }
+.sore-map__area.is-l3 { fill: color-mix(in srgb, var(--danger) 80%, transparent); }
+.sore-map__area.is-pain { stroke: var(--danger); stroke-width: 6; stroke-dasharray: 12 8; }
+.sore-map__area.is-open { stroke: var(--fg); stroke-width: 6; stroke-dasharray: none; }
+.sore__hint { margin: 0 0 6px; }
+.sore__list { display: grid; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+.sore-row { min-width: 0; padding: 0 10px; border: 1px solid var(--line); border-radius: 12px; }
+.sore-row.is-open { padding-bottom: 10px; background: var(--surface-2); }
+.sore-row__head { display: flex; align-items: center; gap: 6px; }
+.sore-row__toggle, .sore-row__remove { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; }
+.sore-row__toggle { flex: 1; flex-wrap: wrap; min-width: 0; }
+.sore-row__more { margin-left: auto; font-size: 1.3rem; color: var(--muted); }
+.sore-row__remove { justify-content: center; min-width: 44px; font-size: 1.5rem; }
+.sore-badge { min-width: 30px; padding: 1px 8px; border-radius: 999px; font-weight: 700; text-align: center; }
+.sore-scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; margin-bottom: 10px; }
+.sore-scale__step { min-width: 0; min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; }
+.sore-scale__step.is-current { outline: 2px solid var(--fg); outline-offset: 1px; font-weight: 800; }
+.sore-badge.is-l1, .sore-dot.is-l1, .sore-scale__step.is-l1 { background: #fbb46a; color: #1d0f00; }
+.sore-badge.is-l2, .sore-dot.is-l2, .sore-scale__step.is-l2 { background: #f57c1f; color: #1d0f00; }
+.sore-badge.is-l3, .sore-dot.is-l3, .sore-scale__step.is-l3 { background: var(--danger); color: #fff; }
+.sore-row__options { display: grid; gap: 8px; }
+.sore-row__options .segmented { display: flex; }
+.sore-row__options .segmented button { flex: 1 1 auto; padding-inline: 4px; font-size: .84rem; }
+.sore__legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 0; padding: 0; list-style: none; }
+.sore-dot { display: inline-block; width: 12px; height: 12px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; }
 .rc-sore { display: grid; gap: 4px; }
 .rc-sore__head, .rc-sore__rest, .rc-sore__label { margin: 0; }
 .rc-sore__label { margin-top: 4px; font-size: .9em; font-weight: 600; }
@@ -4654,6 +4688,9 @@ details.day-status:not([open]) > summary { margin-bottom: 0; }
 .pcal-sheet .pcal-form input, .pcal-sheet .pcal-form select { width: 100%; min-width: 0; min-height: 46px; }
 .pcal-sheet__date { margin: 0; font-size: 1.05rem; }
 .pcal-sheet__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tcal__entry { flex-wrap: nowrap; }
+.pcal-grip { flex: none; align-self: stretch; display: grid; place-items: center; width: 36px; margin: -6px -6px -6px -4px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; color: var(--muted); font-size: 1.15rem; line-height: 1; }
+.pcal-grip::before { content: "⠿"; }
 .pcal-ghost { position: fixed; z-index: 80; pointer-events: none; opacity: .9; box-shadow: var(--shadow); }
 .tcal__day.is-drop-target { box-shadow: inset 0 0 0 2px var(--blue); background: var(--surface-2); }
 .tcal__day.is-rest-planned { border-style: dashed; border-color: var(--kind-rest); color: var(--kind-rest); }
@@ -5666,7 +5703,8 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 .scale-story { margin: 10px 0; padding: 12px; border-radius: 10px; background: var(--line); }
 .scale-story h4 { margin: 0 0 6px; }
 .scale-story__verdict { font-weight: 600; margin: 4px 0 8px; }
-.scale-story li { padding: 4px 0; }
+.scale-story__list { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; margin: 0; padding: 0; list-style: none; }
+.scale-story__list li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; column-gap: 12px; padding: 4px 0; }
 /* 1.314.0 (wie PC 1.0.376, Entwurf A): Gruppenüberschriften im Menü */
 
 /* Mobilisations-Bibliothek und Technik der Grundübungen (1.328.0, wie PC 1.0.390) */
@@ -5909,14 +5947,14 @@ html[data-theme="dark"] .start-card .start-card__backfill { background: #02a5dd;
 @media (max-width: 480px) { .btm-tile__label { display: none; } }
 
 /* Mikrobiom: So holst du mehr Punkte (1.342.0, wie PC 1.0.404) */
-.gut-steps__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.gut-steps__list > li { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.gut-steps__list > li:last-child { border-bottom: 0; }
-.gut-steps__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; cursor: pointer; }
-.gut-steps__label { font-weight: 600; overflow-wrap: anywhere; }
+.gut-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gut-tile { display: grid; align-content: start; justify-items: start; gap: 2px; min-width: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; }
+.gut-tile p { margin: 0; }
+.gut-tile__head { display: flex; align-items: center; gap: 4px; width: 100%; }
+.gut-tile__head .gut-steps__gain { margin-left: auto; }
+.gut-tile__info { min-width: 40px; min-height: 40px; margin: -9px 0; padding: 0; border: 0; background: none; color: var(--muted); font-size: 1.05rem; }
+.gut-tile__tip { margin-top: 4px; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); }
 .gut-steps__gain { flex: none; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--ok) 16%, var(--surface)); color: var(--ok); font-size: 13px; font-variant-numeric: tabular-nums; }
-.gut-steps__status { margin: 4px 0 0; }
-.gut-steps__todo { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
 
 /* Sensor-Diagnose (1.343.0) */
 .snk-diag-list { display: grid; gap: 6px; margin: 6px 0; padding: 0; list-style: none; }
@@ -6805,6 +6843,11 @@ html:not([data-arranging]) .magazine > .magazine__body > .card-collapse { top: 1
 .nm-own { display: grid; gap: 8px; margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
 .nm-own p { margin: 0; overflow-wrap: anywhere; }
 .nm-own .btn { justify-self: start; }
+.nm-own__count { font-weight: 700; }
+.own-ex { display: grid; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.own-ex h4 { margin: 0; }
+.own-ex__item { display: grid; gap: 8px; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.own-ex__kinds { display: flex; flex-wrap: wrap; gap: 6px; }
 .nm-own__match { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 
 /* 1.400.0: Übung im Training wischen (machinequick.js) – rechts Maschine bearbeiten, links entfernen */
@@ -6839,3 +6882,11 @@ html:not([data-arranging]) .magazine > .magazine__body > .card-collapse { top: 1
 .lab-circ__list dd .small { display: block; }
 .lab-circ__hint { margin: 10px 0 0; padding: 8px 10px; border-left: 3px solid var(--line); background: var(--surface-2); }
 .lab-circ__more { margin: 10px 0; }
+
+/* Auffangnetz (1.409.0, safeguard.js): Leiste „Noch nicht gespeichert“ über der Reiterleiste */
+.unsaved-bar { position: fixed; left: 8px; right: 8px; z-index: 60; bottom: calc(80px + env(safe-area-inset-bottom)); max-width: 624px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--danger); color: #fff; box-shadow: 0 10px 30px rgba(15,27,45,.25); }
+.unsaved-bar[hidden] { display: none; }
+.unsaved-bar .btn { background: #fff; color: var(--danger); border-color: #fff; }
+.unsaved-bar strong, .unsaved-bar span { display: block; }
+.unsaved-bar span { font-size: .85rem; }
+.broken-view .btn { margin-top: 10px; }

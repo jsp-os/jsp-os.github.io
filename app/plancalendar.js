@@ -324,11 +324,42 @@ export function moveChange(el) {
   return true;
 }
 
+/**
+ * Termin am Griff auf einen anderen Tag gezogen (1.410.0, wie PC 1.0.518): sofort verschoben, Uhrzeit und Dauer
+ * bleiben; bei einem Wochentermin nur dieser eine Termin.
+ */
+async function moveEntry(key, date) {
+  const S = X.S;
+  const r = entryOf(key);
+  if (!r || date === r.date) return;
+  if (date < today()) {
+    X.toast("Trainings lassen sich nur auf heute oder einen späteren Tag ziehen.", true);
+    return;
+  }
+  const { skips, durations } = settingsOf(buildDb());
+  const keepFrom = isoMinus(today(), 30);
+  try {
+    const next = WT().rescheduledSlots(r.day.slots, r.slotIndex, date, r.slot.time, "day");
+    TR.savePlan(S.catalogRaw, S.train, planInput(r.plan, r.day.id, next.slots), { uuid: X.uuid, now: new Date(), exercises: allExercises() });
+    await persistTrain();
+    if (next.skip) await putSetting(WT().TRAINING_SKIPS_SETTING, JSON.stringify(WT().addSkip(skips, WT().skipKey(r.day.id, r.slot, r.date), keepFrom)));
+    const dur = WT().plannedDuration(durations, r.day.id, r.date);
+    if (dur !== WT().plannedDuration(durations, r.day.id, date)) await putSetting(WT().TRAINING_DURATIONS_SETTING, JSON.stringify(WT().setDuration(durations, r.day.id, dur, date, keepFrom)));
+    S.planCalEdit = null;
+    S.planCalDay = date;
+    X.toast(`„${r.day.name}“ auf ${fmtDate(date)} verschoben${r.slot.time ? `, ${r.slot.time} Uhr` : ""}.`);
+  } catch (e) {
+    X.toast(e.message, true);
+  }
+  X.rerender();
+}
+
 /** Kachel auf einem Tag abgelegt (Antippen oder Ziehen) */
 async function drop(key, date) {
   const S = X.S;
   S.pcalPick = null;
   const db = buildDb();
+  if (key.startsWith("entry:")) return moveEntry(key.slice(6), date);
   // 1.358.0 (wie PC 1.0.421): „Verschieben“ öffnet den Dialog für den Tag
   if (key === "move") {
     S.planCalDay = date;
@@ -387,7 +418,7 @@ function ensureDrag() {
   if (dragReady || typeof document === "undefined") return;
   dragReady = true;
   document.addEventListener("pointerdown", (ev) => {
-    const tileEl = ev.target instanceof Element ? ev.target.closest(".pcal-tile[data-tile]") : null;
+    const tileEl = ev.target instanceof Element ? ev.target.closest(".pcal-tile[data-tile], .pcal-grip[data-tile]") : null;
     if (!tileEl || ev.button > 0) return;
     const key = tileEl.dataset.tile;
     const sx = ev.clientX;
@@ -401,7 +432,11 @@ function ensureDrag() {
     const move = (e) => {
       if (!ghost && Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return;
       if (!ghost) {
-        ghost = tileEl.cloneNode(true);
+        if (key.startsWith("entry:")) {
+          ghost = document.createElement("div");
+          ghost.className = "pcal-tile";
+          ghost.textContent = tileEl.parentElement?.querySelector("strong")?.textContent ?? "";
+        } else ghost = tileEl.cloneNode(true);
         ghost.classList.add("pcal-ghost");
         ghost.removeAttribute("data-act");
         document.body.appendChild(ghost);
@@ -612,7 +647,7 @@ export function planCalendarHtml() {
     detail = `<div class="tcal__detail"><b>${fmtDate(sel)}</b>${o ? `<div class="pcal-rest-planned"><span class="pcal-off pcal--${o}">${o === "rest" ? "Restday" : "Krankheit"}</span><button class="btn sm ghost" data-act="pcal-rest-del" data-arg="${sel}">Entfernen</button></div>` : ""}${rp ? `<div class="pcal-rest-planned"><span class="pcal-off pcal--rest is-planned">Restday (geplant)</span><button class="btn sm ghost" data-act="pcal-rest-del" data-arg="${sel}">Entfernen</button></div>` : ""}${(o || rp) && p.length && shiftState(sel).open > 0 ? `<button class="btn sm block pcal-rest-shift" data-act="pcal-rest-shift" data-arg="${sel}">Geplante Einheiten einen Tag verschieben</button>` : ""}${p
       .map((e) => {
         const open = edit && edit.kind === "edit" && edit.key === e.key;
-        return `<button class="train-row tcal__entry pcal--${entryKind(db, list, e)} ${open ? "is-open" : ""}" data-act="pcal-open" data-arg="${esc(e.key)}" data-swipe-edit="pcal-swipe-edit|${esc(e.key)}" data-swipe-del="pcal-swipe-del|${esc(e.key)}" title="Antippen oder nach rechts wischen: bearbeiten · nach links: löschen"><span class="train-row__main"><strong>${esc(e.dayName)}</strong><span class="muted small">${esc(e.planName)} · ${e.time ? `${esc(e.time)} Uhr · ` : ""}${e.durationMin} min${e.slot.weekday !== null ? ` · jeden ${WEEKDAYS[e.slot.weekday]}` : ""}</span></span></button>${open ? editForm(edit, e, t) : ""}`;
+        return `<button class="train-row tcal__entry pcal--${entryKind(db, list, e)} ${open ? "is-open" : ""}" data-act="pcal-open" data-arg="${esc(e.key)}" data-swipe-edit="pcal-swipe-edit|${esc(e.key)}" data-swipe-del="pcal-swipe-del|${esc(e.key)}" title="Antippen oder nach rechts wischen: bearbeiten · nach links: löschen · am Griff auf einen Tag ziehen"><span class="pcal-grip" data-tile="entry:${esc(e.key)}" aria-hidden="true"></span><span class="train-row__main"><strong>${esc(e.dayName)}</strong><span class="muted small">${esc(e.planName)} · ${e.time ? `${esc(e.time)} Uhr · ` : ""}${e.durationMin} min${e.slot.weekday !== null ? ` · jeden ${WEEKDAYS[e.slot.weekday]}` : ""}</span></span></button>${open ? editForm(edit, e, t) : ""}`;
       })
       .join("")}${w.map((x) => `<button type="button" class="pcal-done pcal--${workoutKind(db, x)}" data-go="detail" data-arg="${esc(x.id)}">✓ ${esc(x.title)}${x.start_time ? ` · ${esc(x.start_time)} Uhr` : ""}<span aria-hidden="true">›</span></button>`).join("")}${
       !p.length && !w.length ? `<span class="muted small">Kein Termin an diesem Tag.</span>` : ""
@@ -896,6 +931,7 @@ export const planCalActions = {
     X.rerender();
   },
   "pcal-open": (el) => {
+    if (el.querySelector(".pcal-grip[data-dragged]")) return;
     const S = X.S;
     const key = el.dataset.arg;
     if (S.planCalEdit?.key === key) {

@@ -95,6 +95,7 @@ import { app, esc, go, header, refreshCatalog, render, restEl, S, saveNow, saveS
 import { foldTabs, sheetRoot } from "./sheets.js";
 import { initAutosave } from "./autosave.js";
 import * as ND from "./nutridraft.js";
+import { brokenViewHtml, initSafeguard, logError, restoreRescue, safeguardActions } from "./safeguard.js";
 import { initPainPrompt } from "./painprompt.js";
 import { measureHead, renderNav, rerenderKeepScroll } from "./navshell.js";
 import { stopSensor } from "./repsensor.js";
@@ -220,15 +221,26 @@ function magazineSpot() {
 }
 
 let heute = null;
+/** Offener Ort vor dem letzten Klick (`notePlace`), gilt höchstens 300 ms */
+let settlePlace = null;
 
 function renderApp() {
+  settlePlace?.();
   const neu = todayIso();
   rollDay(S, heute, neu);
   heute = neu;
   if (!S.catalog && S.view !== "help" && S.view !== "account-new") S.view = "setup";
   syncSections();
   syncPageView();
-  let html = (VIEWS[S.view] || viewHome)();
+  let html;
+  try {
+    html = (VIEWS[S.view] || viewHome)();
+  } catch (e) {
+    // Auffangnetz (1.409.0): Seite mit Ausweg statt einer leeren oder alten Ansicht
+    console.error(e);
+    logError(e, "Anzeige");
+    html = brokenViewHtml(header);
+  }
   if (SPLIT_VIEWS.has(S.view) && S.catalog) html = html.replace("</header>", `</header><div class="wrap page-view-bar">${viewSwitchHtml()}</div>`);
   // Magazine des Reiters unten (1.339.0, wie PC 1.0.401)
   const mag = magazineSpot();
@@ -275,6 +287,8 @@ function renderApp() {
   stopRecordingIfLeft(S.active);
 }
 setRender(renderApp);
+Object.assign(actions, safeguardActions(() => render()));
+initSafeguard({ toast, view: () => [S.view, S.trainTab, S.healthTab, S.bodyTab, S.superTab].filter(Boolean).join("/"), version: C.MOBILE_VERSION });
 startOpenJump();
 setBackupRerender(() => rerenderKeepScroll());
 
@@ -294,15 +308,25 @@ function notePlace(el) {
   if (el.dataset.act === "nav-back") return;
   const before = NB.snapshot(S);
   let done = false;
-  const check = () => {
-    if (done || NB.snapshot(S).key === before.key) return;
+  const settle = () => {
+    if (done || NB.snapshot(S).key === before.key) return false;
     done = true;
     NB.pushPlace(before);
+    return true;
+  };
+  // Zeichnet der Klick die neue Seite, kommt der Ort davor schon dabei auf den Stapel (1.409.0) –
+  // vorher wurde jede neue Seite zweimal berechnet, nur um den Zurück-Knopf zu zeigen
+  settlePlace = settle;
+  const check = () => {
+    if (!settle()) return;
     // Zurück-Knopf zeigen, ohne eine Eingabe zu stören
     if (!document.activeElement?.matches?.("input, textarea, select")) rerenderKeepScroll();
   };
   queueMicrotask(check);
-  setTimeout(check, 300);
+  setTimeout(() => {
+    check();
+    if (settlePlace === settle) settlePlace = null;
+  }, 300);
 }
 
 app.addEventListener("click", (ev) => {
@@ -1068,7 +1092,10 @@ async function boot() {
   fixSafeTop();
   // Zahl und Einheit nie getrennt umbrechen (1.187.0, wie PC 1.0.256) – gilt für jede Ansicht und jedes Blatt
   D.watchUnitSpaces(document.body);
+  let rescued = 0;
   try {
+    // zuletzt nicht gespeicherte Werte zuerst zurückholen (1.409.0)
+    rescued = await restoreRescue();
     // Konten (1.25.0): aktives Konto wählt den Speicherbereich
     S.accounts = (await store.getGlobal("accounts")) || [];
     S.mainAccountName = (await store.getGlobal("mainName")) || null;
@@ -1111,7 +1138,12 @@ async function boot() {
     // Polar-Vermittler (1.355.0): Zustand laden, laufende Kopplung abschließen
     await polarRelayBoot(store);
   } catch (e) {
-    app.innerHTML = `<p class="boot">Der Gerätespeicher ist nicht verfügbar (${esc(e.message)}). Im privaten Modus funktioniert Jumyō Stark Prinzip Mobil nicht.</p>`;
+    console.error(e);
+    logError(e, "Start");
+    app.innerHTML = `<div class="boot"><p>Der Gerätespeicher antwortet gerade nicht. Deine gespeicherten Daten sind davon nicht betroffen.</p>
+      <button class="btn primary block" id="boot-again">Noch einmal versuchen</button>
+      <p class="muted small">Hilft das nicht: App ganz schließen und neu öffnen. Im privaten Modus des Browsers funktioniert sie nicht. (${esc(e.message)})</p></div>`;
+    document.getElementById("boot-again").addEventListener("click", () => location.reload());
     return;
   }
   store.persist().then(async () => {
@@ -1141,6 +1173,7 @@ async function boot() {
     }
     void scrollToPlace(back);
   } else render();
+  if (rescued) toast("Zuletzt nicht gespeicherte Eingaben sind wieder da.");
   // Trainings der Uhr, die schon in einer Einheit stecken, dieser zuordnen (1.389.0)
   if (S.catalog)
     setTimeout(async () => {

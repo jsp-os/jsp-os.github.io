@@ -1142,6 +1142,48 @@ export function mergeMachineInto(raw, local, exercises, ownId, targetId, { now =
 }
 
 /**
+ * Eigene Maschinen auflösen, die in Wahrheit Übungen sind (1.410.0, wie `machine_create::release` am PC). `items`:
+ * `{machineId, target}` mit `free`, `discard` oder der ID einer Maschine. Übungen, Verlauf, Muskelgruppe und
+ * Muskelfokus bleiben, die Scheinmaschine wird archiviert. Rückgabe: neue Liste der am Handy angelegten Übungen,
+ * Zahl der Übungen.
+ */
+export function releaseMachines(raw, local, exercises, items, { uuid, now = new Date() }) {
+  const ts = iso(now);
+  const byId = new Map(rowsOf(raw, local, "machine").map((m) => [m.id, m]));
+  for (const { machineId, target } of items) {
+    const own = byId.get(machineId);
+    if (!own || own.origin !== "app") throw new Error("Nur eigene Maschinen lassen sich auflösen.");
+    const t = byId.get(target);
+    if (target !== "free" && target !== "discard" && (!t || t.archived || target === machineId)) throw new Error(`Bitte für „${own.display_name}“ eine andere Maschine wählen.`);
+  }
+  let list = exercises;
+  let count = 0;
+  for (const { machineId, target } of items) {
+    const own = byId.get(machineId);
+    const muscle = [...jsonList(own.muscle_groups).join(", ")].slice(0, 60).join("") || null;
+    const mine = Object.values(local.rows.machine_muscle_focus ?? {}).filter((e) => e.row.machine_id === machineId).map((e) => [e.row.muscle, e.row.percent]);
+    const focus = mine.length ? mine : (raw?.focus?.machines?.[machineId] ?? []);
+    const to = target === "free" ? null : target;
+    const rows = rowsOf(raw, local, "exercise");
+    const names = new Set([...rows, ...list].filter((e) => (e.machine_id ?? null) === to && e.machine_id !== machineId).map((e) => String(e.name).toLowerCase()));
+    const move = (e) => {
+      if (target === "discard") return { ...e, archived: 1, updated_at: ts };
+      count += 1;
+      let name = e.name;
+      for (let n = 2; names.has(String(name).toLowerCase()); n++) name = `${[...e.name].slice(0, 80 - ` (${n})`.length).join("").trimEnd()} (${n})`;
+      names.add(String(name).toLowerCase());
+      const has = Object.values(local.rows.exercise_muscle_focus ?? {}).some((x) => x.row.exercise_id === e.id) || (raw?.focus?.exercises?.[e.id] ?? []).length;
+      if (!has) for (const [m, percent] of focus) put(local, "exercise_muscle_focus", { id: uuid(), exercise_id: e.id, muscle: m, percent, created_at: ts, updated_at: ts });
+      return { ...e, name, machine_id: to, muscle_group: e.muscle_group || muscle, updated_at: ts };
+    };
+    for (const e of rows) if (e.machine_id === machineId) put(local, "exercise", move(e));
+    list = list.map((e) => (e.machine_id === machineId ? move(e) : e));
+    put(local, "machine", { ...own, archived: 1, updated_at: ts });
+  }
+  return { exercises: list, count };
+}
+
+/**
  * Doppelte Maschinen (1.402.0, wie `machine_merge::merge_machines` am PC): Übungen samt Verlauf und Gym-Einträge gehen
  * von der früheren zur bleibenden Maschine. `merged`: frühere ID → bleibende ID; `entries`: Gym-Einträge am Handy
  * (`S.gyms.entries`, werden angepasst). Rückgabe: neue Liste der am Handy angelegten Übungen.

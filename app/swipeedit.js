@@ -31,7 +31,7 @@ export function initSwipeEdit(run) {
   document.addEventListener("pointerdown", (ev) => {
     w = null;
     const row = ev.target.closest?.(SEL);
-    if (!row || ev.target.closest("input, textarea, select, label") || (ev.pointerType === "mouse" && ev.button !== 0)) return;
+    if (!row || ev.target.closest("input, textarea, select, label, .pcal-grip") || (ev.pointerType === "mouse" && ev.button !== 0)) return;
     if (ev.clientX < EDGE || ev.clientX > window.innerWidth - EDGE) return;
     w = { row, x: ev.clientX, y: ev.clientY, dx: 0, active: false, id: ev.pointerId };
   });

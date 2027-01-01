@@ -104,7 +104,7 @@ export function scaleStoryHtml(day = today()) {
   if (!s.changes.length) return "";
   const F = (v) => D.formatNumber(v, 1);
   return `<section class="scale-story"><h4>Was sagt deine Waage?</h4>${s.verdict ? `<p class="scale-story__verdict">${esc(s.verdict)}</p>` : ""}
-    <ul class="plain-list">${s.changes
+    <ul class="scale-story__list">${s.changes
       .map((c) => `<li><span>${esc(c.label)}</span> <strong class="tnum">${esc(D.formatSigned(c.diff, 1))} ${c.unit === "%" ? "Prozentpunkte" : esc(c.unit)}</strong> <span class="muted small">${F(c.before)} → ${F(c.now)} ${esc(c.unit)}</span></li>`)
       .join("")}</ul><p class="card__note">${esc(s.basis)}</p></section>`;
 }

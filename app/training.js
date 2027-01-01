@@ -829,6 +829,29 @@ function sittingMinFor(date) {
   return sit.ok && sit.value !== null ? Math.round(sit.value * 60) : 0;
 }
 
+/** Nickerchen des Tages in der Form des PCs */
+const napsOn = (db, date) => (db.naps ?? []).filter((n) => n.date === date).map((n) => ({ startTime: n.start_time ?? "", endTime: n.end_time ?? "", durationMin: Number(n.duration_min) || 0, planned: Boolean(n.planned_min) }));
+
+function trainingMinOn(db, date) {
+  try {
+    return D.neatTime.trainingMinutes(P.energyFor(db, date).trainings).minutes;
+  } catch {
+    return 0;
+  }
+}
+
+/** Nickerchen als Zeilen „aus Sleep“ unter den Tätigkeiten (1.410.0) */
+function napRowsHtml(db, date) {
+  const list = napsOn(db, date);
+  if (!list.length) return "";
+  return `<ul class="neat-acts neat-acts--recovery" aria-label="Nickerchen aus Sleep">${list
+    .map((n) => {
+      const min = (D.neatTime.clockMinutes(n.endTime) - D.neatTime.clockMinutes(n.startTime) + 1440) % 1440;
+      return `<li class="neat-act neat-act--row neat-act--recovery"><div class="neat-act__head"><button type="button" class="neat-act__toggle" data-act="menu-go" data-arg="sleep"><span class="neat-act__text"><b>${n.planned ? "Powernap" : "Nickerchen"}</b><span class="muted small">${esc(n.startTime)}–${esc(n.endTime)} Uhr · ${min} min · von der Zeit abgezogen · aus Sleep</span></span></button></div></li>`;
+    })
+    .join("")}</ul>`;
+}
+
 function awakeBarHtml(db, date, entered) {
   const T = D.neatTime;
   const own = (db.sleep ?? []).map((n) => ({ date: n.date, bedTime: n.bed_time ?? n.bedTime ?? "", wakeTime: n.wake_time ?? n.wakeTime ?? "" }));
@@ -838,15 +861,18 @@ function awakeBarHtml(db, date, entered) {
   if (!w) return `<p class="muted small">Zeit zum Verteilen: Für diesen Tag ist kein Schlafende bekannt – <button class="linkbtn small" data-act="menu-go" data-arg="sleep">Nacht unter Sleep erfassen</button> oder Uhrdaten vom PC übernehmen.</p>`;
   // 1.359.6 (wie PC 1.0.430): Sitzen außerhalb der Arbeit ist ein eigener Teil der verteilten Zeit
   const sit = sittingMinFor(date);
-  const sh = T.awakeShare(entered + sit, w.availableMin);
+  // 1.410.0 (wie PC 1.0.307 und 1.0.518): Training und Nickerchen gehen von der Zeit ab
+  const nap = T.napsInWindow(napsOn(db, date), w).reduce((a, n) => a + n.minutes, 0);
+  const sp = T.awakeSplit(entered + sit, w.availableMin, trainingMinOn(db, date), nap);
+  const sh = T.awakeShare(entered + sit, sp.available);
   const move = Math.min(Math.max(0, Math.round(entered)), sh.available);
   const sitShown = Math.min(sh.entered, sh.available) - move;
   const pct = (m) => (sh.available > 0 ? Math.min(100, (m / sh.available) * 100) : sh.entered > 0 ? 100 : 0);
   const dur = (m) => esc(D.formatDuration(m));
-  const status = sh.over > 0 ? `<span class="macro-goal__status is-over">${dur(sh.over)} mehr als Zeit seit dem Aufwachen</span>` : `<span class="macro-goal__status">noch ${dur(sh.free)} zu verteilen</span>`;
+  const status = sh.over > 0 ? `<span class="macro-goal__status is-over">${dur(sh.over)} mehr als die freie Zeit</span>` : `<span class="macro-goal__status">noch ${dur(sh.free)} zu verteilen</span>`;
   return `<div class="neat-steps neat-awake"><div class="macro-goal__head"><span class="macro-goal__label">${dur(sh.entered)} eingetragen</span><span class="muted">von ${dur(sh.available)}</span>${status}</div>
     <div class="goal-bar" role="img" aria-label="${dur(sh.entered)} von ${dur(sh.available)} eingetragen, davon ${dur(sit)} Sitzen"><span class="goal-bar__fill ${sh.over > 0 ? "is-over" : "is-awake"}" style="width:${pct(move).toFixed(1)}%"></span>${sitShown > 0 ? `<span class="goal-bar__fill is-sitting" style="width:${pct(sitShown).toFixed(1)}%"></span>` : ""}</div>
-    <p class="muted small">Zeit zum Verteilen ${esc(T.awakeWindowText(w))}.</p>${sit > 0 ? `<p class="muted small neat-split-legend"><span class="dot is-awake" aria-hidden="true"></span>Alltagsbewegung ${dur(Math.max(0, sh.entered - sit))} <span class="dot is-sitting" aria-hidden="true"></span>Sitzen (ohne Arbeit) ${dur(sit)}</p>` : ""}</div>`;
+    <p class="muted small">${dur(sp.awake)}${nap > 0 ? "" : " wach"} ${esc(T.awakeWindowText(w))}. ${esc(T.deductedText(sp.training, sp.nap, D.formatDuration))}</p>${sit > 0 ? `<p class="muted small neat-split-legend"><span class="dot is-awake" aria-hidden="true"></span>Alltagsbewegung ${dur(Math.max(0, sh.entered - sit))} <span class="dot is-sitting" aria-hidden="true"></span>Sitzen (ohne Arbeit) ${dur(sit)}</p>` : ""}</div>`;
 }
 
 export function neatTab() {
@@ -917,6 +943,7 @@ export function neatTab() {
         <p class="muted small card__note">Alles, was oben nicht vorkommt – so viele Einträge am Tag wie nötig. Aus der Liste wählen oder frei eintippen; JSP OS sucht den MET-Wert dazu. ${TR.neatPeriodKnown(X.S.catalogRaw) ? PERIOD_HINT : TR.NEAT_PERIOD_STALE}</p>
         ${neatActsHtml(acts, errors, neatActListed(date))}
         ${sessionRowsHtml(date)}
+        ${napRowsHtml(db, date)}
       </fieldset>
       <div class="field"><label for="neat-notes">Notizen (optional)</label><textarea id="neat-notes" rows="2" maxlength="1000" data-neat="notes">${esc(val("notes", "notes"))}</textarea>${fieldError(errors, "notes")}</div>
       ${autoSaveHtml("train-neat-save")}

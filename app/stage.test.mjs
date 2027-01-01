@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as D from "./pcdomain.js";
 
-const read = (f) => readFileSync(new URL(f, import.meta.url), "utf8");
+const read = (f) => readFileSync(new URL(f, import.meta.url), "utf8").replaceAll("\r\n", "\n");
 
 test("Training hat die Gruppe Stage mit Check-Ins, Posing und Peak Week", () => {
   const t = read("training.js");

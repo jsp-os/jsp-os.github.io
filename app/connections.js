@@ -361,24 +361,26 @@ export function verdictData(db = buildDb(), date = today()) {
 const BAND_CLASS = { high: "verdict--high", normal: "verdict--normal", low: "verdict--low" };
 
 /** Stufe, Empfehlung, Bremsen und Dauerthemen (derselbe Block auf allen Seiten). */
-export function verdictBlockHtml({ verdict: v, consent }) {
+export function verdictBlockHtml({ verdict: v, consent }, { lights = false } = {}) {
   const ok = consent !== null;
+  // Stehen die Ampelzeilen darunter, nur nennen, was sie nicht schon zeigen (1.409.0)
+  const brakes = lights ? v.hiddenBrakes : v.brakes;
   return `<div class="verdict ${v.band ? BAND_CLASS[v.band] : ""}"><div class="verdict__head">
       <span class="verdict__score" role="img" aria-label="${v.score !== null ? `Erholungswert ${v.score} von 100` : "Kein Erholungswert"}">${v.score ?? "–"}</span>
       <div class="verdict__text"><p class="verdict__label">${esc(v.band ? v.label : "Noch keine Tagesaussage")}</p>
         ${v.band && ok && v.action ? `<p class="verdict__action">${esc(v.action)}</p>` : ""}
         ${v.band ? "" : `<p class="muted small">${esc(v.headline)}</p>`}</div></div>
     ${v.morning !== null ? `<p class="muted small"><strong>Mit Nap gerechnet:</strong> am Morgen ${v.morning}, jetzt ${v.score} von 100.</p>` : ""}
-    ${v.brakes.length ? `<p class="muted small"><strong>Gebremst durch:</strong> ${esc(v.brakes.join("; "))}.</p>` : ""}
+    ${brakes.length ? `<p class="muted small"><strong>Gebremst durch:</strong> ${esc(brakes.join("; "))}.</p>` : ""}
     ${ok && v.ongoing.length ? `<p class="muted small"><strong>Dauerthemen (14 Tage):</strong> ${esc(v.ongoing.map((o) => `${o.title} – ${o.basis}`).join("; "))}.</p>` : ""}
-    ${v.nap ? `<p class="verdict__nap small"><strong>Powernap:</strong> ${esc(v.nap.text)} Anlass: ${esc(v.nap.reasons.join("; "))}. <button type="button" class="linkbtn small" data-act="menu-go" data-arg="recovery">Zum Nap-Wecker</button></p>` : ""}</div>`;
+    ${v.nap ? `<p class="verdict__nap small"><strong>Powernap:</strong> ${esc(v.nap.text)} Anlass: ${esc(v.nap.reasons.join("; "))}. <button type="button" class="linkbtn small" data-act="menu-go" data-arg="sleep">Nap starten oder eintragen</button></p>` : ""}</div>`;
 }
 
 /** Inhalt der Karte „Tagesaussage“ (Overview und Recovery). */
 export function verdictCardBody(data) {
   const { verdict: v, consent } = data;
   const DV = D.dayVerdict;
-  return `${verdictBlockHtml(data)}
+  return `${verdictBlockHtml(data, { lights: true })}
     ${
       v.factors.length
         ? `<ul class="readiness__factors">${v.factors.map((f) => `<li><span class="readiness__dot readiness__dot--${f.level}" aria-hidden="true"></span><strong>${esc(f.label)}:</strong> ${esc(f.text)}</li>`).join("")}</ul>`

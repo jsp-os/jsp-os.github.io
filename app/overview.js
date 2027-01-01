@@ -124,6 +124,7 @@ export function cardGoAttrs(id, date) {
   if (!t) return null;
   let attrs = `data-act="menu-go" data-arg="${esc(t.section)}"`;
   if (t.tab) attrs += ` data-tab="${esc(t.tab)}"`;
+  if (t.view === "analysis") attrs += ` data-page="analysis"`;
   if (t.withDate && date) {
     if (t.section === "nutrition") attrs += ` data-diary-date="${esc(date)}"`;
     if (t.section === "training" && t.tab === "neat") attrs += ` data-neat-date="${esc(date)}"`;
@@ -214,7 +215,7 @@ function todayBlockHtml(data, widgets, isToday) {
 
 // Datenqualität sichtbar (1.120.0, wie PC 1.0.196): Kurzfassung „Auswertung verbessern“ aus Insights
 function qualityHtml(q) {
-  return `<p class="ov-quality ov-card--wide"><span class="ov-quality__label">Datenqualität</span> <span>${esc(q.text)}</span> <button class="linkbtn" data-go="insights">Details</button></p>`;
+  return `<p class="ov-quality ov-card--wide"><span class="ov-quality__label">Datenqualität</span> <span>${esc(q.text)}</span> <button class="linkbtn" data-act="ins-coverage">Details</button></p>`;
 }
 
 /**

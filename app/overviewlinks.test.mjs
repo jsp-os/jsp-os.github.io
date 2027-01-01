@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as D from "./pcdomain.js";
 
-const src = readFileSync(new URL("overview.js", import.meta.url), "utf8");
+const src = readFileSync(new URL("overview.js", import.meta.url), "utf8").replaceAll("\r\n", "\n");
 
 /** `cardGoAttrs` aus overview.js ohne die übrigen Abhängigkeiten der Datei laden. */
 function loadGoAttrs() {
@@ -23,6 +23,8 @@ test("Ziele kommen aus pcdomain.js (gleich wie am PC)", () => {
 test("Ernährung → Tagebuch des Tages, NEAT → Training · NEAT des Tages, Mikrobiom → Health", () => {
   const go = loadGoAttrs();
   assert.equal(go("nutrition", "2026-12-07"), 'data-act="menu-go" data-arg="nutrition" data-tab="diary" data-diary-date="2026-12-07"');
+  // Energieverbrauch (1.409.0, Wunsch 01.01.2027): Auswerten · Tagessumme des Tages
+  assert.equal(go("energy", "2026-12-07"), 'data-act="menu-go" data-arg="nutrition" data-tab="totals" data-page="analysis" data-diary-date="2026-12-07"');
   assert.equal(go("neat", "2026-12-21"), 'data-act="menu-go" data-arg="training" data-tab="neat" data-neat-date="2026-12-21"');
   assert.equal(go("microbiome-status", "2026-12-21"), 'data-act="menu-go" data-arg="health" data-tab="microbiome"');
   assert.equal(go("gibt-es-nicht", "2026-12-21"), null);

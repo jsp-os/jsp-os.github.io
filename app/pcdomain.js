@@ -3267,20 +3267,21 @@ function personalRecords(log, category) {
   let bestSet = null;
   for (const s of log) {
     if (s.isWarmup) continue;
-    if (s.weightKg !== null && s.weightKg > 0 && s.reps !== null && s.reps > 0) {
-      const improves = heaviest === null || s.weightKg > heaviest.value || s.weightKg === heaviest.value && s.reps > heaviestReps;
+    const kg5 = s.weightKg;
+    if (kg5 !== null && kg5 > 0 && s.reps !== null && s.reps > 0) {
+      const improves = heaviest === null || kg5 > heaviest.value || kg5 === heaviest.value && s.reps > heaviestReps;
       if (improves) {
         heaviestReps = s.reps;
         heaviest = {
-          value: s.weightKg,
-          display: `${formatKg(s.weightKg)} \xD7 ${s.reps}`,
+          value: kg5,
+          display: () => `${formatKg(kg5)} \xD7 ${s.reps}`,
           date: s.date,
           workoutId: s.workoutId
         };
       }
       bestSet = better(bestSet, {
         value: setVolumeKg(s),
-        display: `${formatVolume(setVolumeKg(s))} (${formatKg(s.weightKg)} \xD7 ${s.reps}${s.isFailure === true ? ", Fail" : ""})`,
+        display: () => `${formatVolume(setVolumeKg(s))} (${formatKg(kg5)} \xD7 ${s.reps}${s.isFailure === true ? ", Fail" : ""})`,
         date: s.date,
         workoutId: s.workoutId
       });
@@ -3288,7 +3289,7 @@ function personalRecords(log, category) {
     if (s.reps !== null && s.reps > 0) {
       mostReps = better(mostReps, {
         value: s.reps,
-        display: s.weightKg !== null && s.weightKg > 0 ? `${s.reps} Wdh. mit ${formatKg(s.weightKg)}` : `${s.reps} Wdh.`,
+        display: () => kg5 !== null && kg5 > 0 ? `${s.reps} Wdh. mit ${formatKg(kg5)}` : `${s.reps} Wdh.`,
         date: s.date,
         workoutId: s.workoutId
       });
@@ -3301,7 +3302,7 @@ function personalRecords(log, category) {
     if (row2.volumeKg > 0) {
       bestSession = better(bestSession, {
         value: row2.volumeKg,
-        display: formatVolume(row2.volumeKg),
+        display: () => formatVolume(row2.volumeKg),
         date: row2.date,
         workoutId: row2.workoutId
       });
@@ -3309,7 +3310,7 @@ function personalRecords(log, category) {
     if (row2.totalDistanceM > 0) {
       longestDistance = better(longestDistance, {
         value: row2.totalDistanceM,
-        display: `${formatNumber(row2.totalDistanceM / 1e3, 2)} km`,
+        display: () => `${formatNumber(row2.totalDistanceM / 1e3, 2)} km`,
         date: row2.date,
         workoutId: row2.workoutId
       });
@@ -3318,7 +3319,7 @@ function personalRecords(log, category) {
       const min2 = row2.totalDurationSeconds / 60;
       longestDuration = better(longestDuration, {
         value: row2.totalDurationSeconds,
-        display: `${formatNumber(min2, Number.isInteger(min2) ? 0 : 1)} min`,
+        display: () => `${formatNumber(min2, Number.isInteger(min2) ? 0 : 1)} min`,
         date: row2.date,
         workoutId: row2.workoutId
       });
@@ -3341,7 +3342,7 @@ function personalRecords(log, category) {
     ["longestDistance", longestDistance],
     ["longestDuration", longestDuration]
   ];
-  const base = order.filter((entry3) => entry3[1] !== null).map(([kind, c]) => ({ id: kind, kind, label: LABELS2[kind], ...c }));
+  const base = order.filter((entry3) => entry3[1] !== null).map(([kind, c]) => ({ id: kind, kind, label: LABELS2[kind], ...c, display: c.display() }));
   return category === "cardio" || category === "mobility" ? base : [...base, ...profileRecords(log)];
 }
 function profileRecords(log) {
@@ -3355,7 +3356,7 @@ function profileRecords(log) {
         best = {
           value: kg5,
           reps: s.reps,
-          display: `${formatKg(kg5)} \xD7 ${s.reps}`,
+          display: () => `${formatKg(kg5)} \xD7 ${s.reps}`,
           date: s.date,
           workoutId: s.workoutId
         };
@@ -3368,7 +3369,7 @@ function profileRecords(log) {
         profile: key,
         label: `H\xF6chstes Gewicht \u2013 ${PROFILE_LABELS[key]}`,
         value: best.value,
-        display: best.display,
+        display: best.display(),
         date: best.date,
         workoutId: best.workoutId
       });
@@ -15093,6 +15094,57 @@ var TEUWSEN_GALAXY_NO_PATTERN = [
   // Kurzhantelsatz Chrom (Studiohanteln)
 ];
 
+// src/domain/machinePatternsTechnogym.ts
+var TECHNOGYM_PATTERNS = {
+  crunch: [
+    "technogym-selection-crunch-bench"
+    // Crunch bench
+  ],
+  hack_squat: [
+    "technogym-easy-line-squat"
+    // Squat
+  ],
+  leg_press: [
+    "technogym-easy-line-leg-press"
+    // Leg Press
+  ],
+  press_flat: [
+    "technogym-element-horizontal-bench"
+    // Horizontal bench
+  ],
+  press_incline: [
+    "technogym-selection-incline-bench-press"
+    // Incline bench press
+  ],
+  shoulder_press: [
+    "technogym-selection-vertical-bench",
+    // Vertical bench
+    "technogym-element-vertical-bench"
+    // Vertical bench
+  ]
+};
+var TECHNOGYM_COMBOS = {
+  "Adduktion / Abduktion": [["technogym-easy-line-hip-adductor-abductor", "Hip Adductor/Abductor"]],
+  "Beinstrecker / Beinbeuger sitzend": [
+    ["technogym-easy-line-leg-extension-leg-curl", "Leg Extension/Leg Curl"]
+  ],
+  "Bauch / R\xFCckenstrecker": [["technogym-easy-line-abdominal-back", "Abdominal/Back"]],
+  "Bizeps / Trizeps": [["technogym-easy-line-biceps-triceps", "Biceps/Triceps"]],
+  "Butterfly / Reverse Butterfly": [["technogym-easy-line-pec-dec", "Pec Dec"]]
+};
+var TECHNOGYM_NO_PATTERN = [
+  "technogym-easy-line-chest-press-row",
+  // Chest Press/Row
+  "technogym-easy-line-shoulder-press-lat-pull",
+  // Shoulder Press/Lat Pull
+  "technogym-radiant",
+  // Radiant
+  "technogym-vario-pulley",
+  // Vario Pulley
+  "technogym-kinesis-class"
+  // Kinesis Class
+];
+
 // src/domain/machinePatternsTeca.ts
 var TECA_PATTERNS = {
   abduction: [
@@ -20337,6 +20389,7 @@ function withConfirmed(listed) {
       ...TEUWSEN_GALAXY_PATTERNS[p2] ?? [],
       ...SCHNELL_ALT_PATTERNS[p2] ?? [],
       ...SECHS_PATTERNS[p2] ?? [],
+      ...TECHNOGYM_PATTERNS[p2] ?? [],
       ...FUENF_PATTERNS[p2] ?? [],
       ...NITRO_PATTERNS[p2] ?? [],
       ...FLAME_PATTERNS[p2] ?? [],
@@ -20363,6 +20416,7 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...TEUWSEN_GALAXY_NO_PATTERN,
   ...SCHNELL_ALT_NO_PATTERN,
   ...SECHS_NO_PATTERN,
+  ...TECHNOGYM_NO_PATTERN,
   ...FUENF_NO_PATTERN,
   ...NITRO_NO_PATTERN,
   ...FLAME_NO_PATTERN,
@@ -20747,6 +20801,7 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...TEUWSEN_GALAXY_COMBOS[c.label] ?? [],
     ...SCHNELL_ALT_COMBOS[c.label] ?? [],
     ...SECHS_COMBOS[c.label] ?? [],
+    ...TECHNOGYM_COMBOS[c.label] ?? [],
     ...FUENF_COMBOS[c.label] ?? [],
     ...NITRO_COMBOS[c.label] ?? [],
     ...FLAME_COMBOS[c.label] ?? [],
@@ -21346,16 +21401,21 @@ function buildFocusIndex(rows3) {
   return { machines, exercises };
 }
 function muscleMapData(log, exercises, machines, include, focus = NO_FOCUS, category = "strength") {
-  const machineGroups = new Map(machines.map((m2) => [m2.id, m2.muscleGroups]));
-  const machineNames = new Map(machines.map((m2) => [m2.id, machineNamesOf(m2)]));
-  const exerciseById = new Map(exercises.map((e) => [e.id, e]));
+  const counted = log.filter((s) => !s.isWarmup && s.exerciseCategory === category && include(s));
+  const usedIds = new Set(counted.map((s) => s.exerciseId));
+  const used = exercises.filter((e) => usedIds.has(e.id));
+  const machineIds = new Set(used.flatMap((e) => e.machineId ? [e.machineId] : []));
+  const usedMachines = machineIds.size ? machines.filter((m2) => machineIds.has(m2.id)) : [];
+  const machineGroups = new Map(usedMachines.map((m2) => [m2.id, m2.muscleGroups]));
+  const machineNames = new Map(usedMachines.map((m2) => [m2.id, machineNamesOf(m2)]));
+  const exerciseById = new Map(used.map((e) => [e.id, e]));
   const ownFocus = new Set(
-    exercises.filter(
+    used.filter(
       (e) => focusFactors(focus.exercises.get(e.id)) !== null || e.machineId !== null && focusFactors(focus.machines.get(e.machineId)) !== null
     ).map((e) => e.id)
   );
   const byExercise2 = new Map(
-    exercises.map((e) => [
+    used.map((e) => [
       e.id,
       exerciseMuscles(
         e.muscleGroup,
@@ -21370,8 +21430,7 @@ function muscleMapData(log, exercises, machines, include, focus = NO_FOCUS, cate
   const unmapped = /* @__PURE__ */ new Map();
   let totalSets = 0;
   let setsWithoutMuscle = 0;
-  for (const s of log) {
-    if (s.isWarmup || s.exerciseCategory !== category || !include(s)) continue;
+  for (const s of counted) {
     totalSets += 1;
     const ex = exerciseById.get(s.exerciseId);
     const grip = gripFocusFor(
@@ -30282,7 +30341,8 @@ var OVERVIEW_TARGETS = {
   // Tag im Überblick: Tagesverlauf im Ernährungstagebuch des Tages
   timeline: DIARY,
   nutrition: DIARY,
-  energy: DIARY,
+  // Energieverbrauch: Auswerten · Tagessumme des Tages statt Eintragen (1.0.517, Wunsch 01.01.2027)
+  energy: { section: "nutrition", tab: "totals", view: "analysis", withDate: true },
   "caffeine-status": DIARY,
   extras: { section: "nutrition", tab: "fiber", view: "analysis" },
   "alcohol-status": { section: "icoach", tab: "widgets" },
@@ -31661,6 +31721,8 @@ __export(neatTime_exports, {
   awakeWindow: () => awakeWindow,
   awakeWindowText: () => awakeWindowText,
   clockMinutes: () => clockMinutes2,
+  deductedText: () => deductedText,
+  napsInWindow: () => napsInWindow,
   sittingAwakeText: () => sittingAwakeText,
   sittingOverAwake: () => sittingOverAwake,
   trainingMinutes: () => trainingMinutes
@@ -31738,14 +31800,16 @@ function trainingMinutes(trainings) {
   }
   return { minutes: Math.round(minutes6), withoutDuration };
 }
-function awakeSplit(entered, availableMin, trainingMin = 0) {
+function awakeSplit(entered, availableMin, trainingMin = 0, napMin = 0) {
   const awake = Math.max(0, Math.round(availableMin));
   const training2 = Math.min(awake, Math.max(0, Math.round(trainingMin)));
-  const available = Math.max(0, awake - training2);
+  const nap = Math.min(awake - training2, Math.max(0, Math.round(napMin)));
+  const available = awake - training2 - nap;
   const e = Math.max(0, Math.round(entered));
   return {
     awake,
     training: training2,
+    nap,
     available,
     entered: e,
     free: Math.max(0, available - e),
@@ -31753,6 +31817,24 @@ function awakeSplit(entered, availableMin, trainingMin = 0) {
     trainingPercent: awake > 0 ? training2 / awake * 100 : 0,
     enteredPercent: awake > 0 ? Math.min(e, available) / awake * 100 : 0
   };
+}
+function napsInWindow(naps, w) {
+  return naps.flatMap((nap) => {
+    const s = clockMinutes2(nap.startTime);
+    const e = clockMinutes2(nap.endTime);
+    if (s === null || e === null) return [];
+    const start = s < w.startMin && s + DAY2 < w.endMin ? s + DAY2 : s;
+    const end = start + (e - s + DAY2) % DAY2;
+    const minutes6 = Math.min(end, w.endMin) - Math.max(start, w.startMin);
+    return minutes6 > 0 ? [{ nap, minutes: Math.round(minutes6) }] : [];
+  });
+}
+function deductedText(trainingMin, napMin, format) {
+  const parts2 = [
+    trainingMin > 0 ? `${format(trainingMin)} Training` : null,
+    napMin > 0 ? `${format(napMin)} Nickerchen` : null
+  ].filter(Boolean);
+  return parts2.length ? `Davon ${parts2.join(" und ")} \u2013 schon abgezogen.` : "";
 }
 function awakeWindowText(w) {
   const src3 = w.source === "own" ? "Schlafprotokoll" : "Uhr";
@@ -32529,6 +32611,8 @@ function formatScale(key, value3) {
 var soreness_exports = {};
 __export(soreness_exports, {
   SORENESS_KIND_LABELS: () => SORENESS_KIND_LABELS,
+  SORENESS_KIND_SHORT: () => SORENESS_KIND_SHORT,
+  SORENESS_LEVEL_LABELS: () => SORENESS_LEVEL_LABELS,
   SORENESS_REGIONS: () => SORENESS_REGIONS,
   SORENESS_RULES: () => SORENESS_RULES,
   SORENESS_SIDE_LABELS: () => SORENESS_SIDE_LABELS,
@@ -32538,6 +32622,7 @@ __export(soreness_exports, {
   loadedRegions: () => loadedRegions,
   mentionsSoreness: () => mentionsSoreness,
   parseRegions: () => parseRegions,
+  patchRegion: () => patchRegion,
   plannedRegions: () => plannedRegions,
   regionLabel: () => regionLabel,
   regionOfPart: () => regionOfPart,
@@ -32550,8 +32635,10 @@ __export(soreness_exports, {
   sorePartText: () => sorePartText,
   soreStroke: () => soreStroke,
   sorenessAdvice: () => sorenessAdvice,
+  sorenessArea: () => sorenessArea,
   sorenessByPart: () => sorenessByPart,
   sorenessFieldOpen: () => sorenessFieldOpen,
+  sorenessLevel: () => sorenessLevel,
   sorenessStartText: () => sorenessStartText,
   sortRegions: () => sortRegions,
   suggestedTotal: () => suggestedTotal
@@ -32641,6 +32728,40 @@ var SORENESS_RULES = {
   /** Gesamtwert Muskelkater, ab dem sich das Feld öffnet */
   openAt: 1
 };
+var SORENESS_KIND_SHORT = {
+  doms: "Muskelkater",
+  joint: "Gelenk",
+  sharp: "Stechend",
+  strain: "Zerrung"
+};
+var sorenessLevel = (value3) => value3 >= SORENESS_RULES.avoid ? 3 : value3 >= SORENESS_RULES.reduce ? 2 : 1;
+var SORENESS_LEVEL_LABELS = {
+  1: `1\u2013${SORENESS_RULES.reduce - 1} leicht`,
+  2: `${SORENESS_RULES.reduce}\u2013${SORENESS_RULES.avoid - 1} weniger Volumen`,
+  3: `ab ${SORENESS_RULES.avoid} nicht direkt belasten`
+};
+function sorenessArea(regions, muscle, side) {
+  const reg = SORENESS_REGIONS.find((r2) => r2.parts.includes(muscle));
+  if (!reg) return null;
+  const cur = regions.find((r2) => r2.region === reg.id);
+  const here = cur && (cur.side === null || (cur.side === "left" ? "L" : "R") === side);
+  return {
+    region: reg.id,
+    level: here ? sorenessLevel(cur.value) : null,
+    pain: Boolean(here && cur.kind !== "doms")
+  };
+}
+function patchRegion(regions, region, patch) {
+  const rest = regions.filter((r2) => r2.region !== region);
+  const old = regions.find((r2) => r2.region === region);
+  if (patch === null) return rest;
+  const value3 = patch.value ?? old?.value;
+  if (value3 === void 0) return [...regions];
+  return sortRegions([
+    ...rest,
+    { region, kind: old?.kind ?? "doms", side: old?.side ?? null, ...patch, value: value3 }
+  ]);
+}
 var REGION_BY_ID = new Map(SORENESS_REGIONS.map((r2) => [r2.id, r2]));
 var regionLabel = (id7) => REGION_BY_ID.get(id7)?.label ?? id7;
 function regionOfPart(part) {
@@ -43138,7 +43259,11 @@ function describeEdit(r2) {
 function describeMerge(r2) {
   if (r2.items.length === 0) return "Alle Kraft\xFCbungen geh\xF6ren bereits zu einer Maschine.";
   const n3 = (a2) => r2.items.filter((i) => i.action === a2).length;
-  const sessions2 = r2.items.reduce((s, i) => s + i.sessions, 0);
+  const bound = r2.items.filter((i) => i.action !== "free");
+  const free = n3("free");
+  const freeText = free ? ` ${free} ${free === 1 ? "bleibt eine freie \xDCbung" : "bleiben freie \xDCbungen"}.` : "";
+  if (!bound.length) return `Keine Kraft\xFCbung braucht eine Maschine.${freeText}`;
+  const sessions2 = bound.reduce((s, i) => s + i.sessions, 0);
   const will = (k) => r2.applied ? "" : k === 1 ? "wird " : "werden ";
   const parts2 = [
     `${n3("link")} ${will(n3("link"))}mit einer vorhandenen Maschine verbunden`,
@@ -43147,7 +43272,7 @@ function describeMerge(r2) {
   if (n3("join"))
     parts2.push(`${n3("join")} ${will(n3("join"))}an eine neue Maschine mit derselben Nummer geh\xE4ngt`);
   const head3 = r2.applied ? "Zusammengef\xFChrt" : "Vorschau";
-  return `${head3}: ${r2.items.length} Kraft\xFCbungen \u2013 ${parts2.join(", ")}. Der Trainingsverlauf aus ${sessions2} Einheiten ${r2.applied ? "geh\xF6rt jetzt" : "geh\xF6rt danach"} zur jeweiligen Maschine.`;
+  return `${head3}: ${bound.length} ${bound.length === 1 ? "Kraft\xFCbung" : "Kraft\xFCbungen"} \u2013 ${parts2.join(", ")}. Der Trainingsverlauf aus ${sessions2} Einheiten ${r2.applied ? "geh\xF6rt jetzt" : "geh\xF6rt danach"} zur jeweiligen Maschine.${freeText}`;
 }
 function machinePickerOptions(machines, exercises, gym) {
   const byMachine = /* @__PURE__ */ new Map();
@@ -43260,6 +43385,7 @@ function isNameHit(m2, query) {
 }
 function matchMachines(list4, f2, words4, synonyms, fixed2) {
   return list4.filter((m2) => {
+    if (f2.own && m2.origin !== "app") return false;
     if (f2.manufacturer && m2.manufacturer !== f2.manufacturer) return false;
     if (f2.category && m2.category !== f2.category) return false;
     if (f2.kind && machineKindOf(m2) !== f2.kind) return false;
@@ -43619,6 +43745,81 @@ function ownMachinesFile(machines, extra) {
   );
 }
 var ownMachinesFileName = (date) => `JSP OS Eigene Maschinen ${date}.json`;
+
+// src/domain/ownExercises.ts
+var ownExercises_exports = {};
+__export(ownExercises_exports, {
+  OWN_KIND_LABELS: () => OWN_KIND_LABELS,
+  REAL_DEVICES_SETTING: () => REAL_DEVICES_SETTING,
+  describeRelease: () => describeRelease,
+  deviceOptions: () => deviceOptions,
+  isFromExercise: () => isFromExercise,
+  ownQuestions: () => ownQuestions,
+  releasePlan: () => releasePlan,
+  sessionsText: () => sessionsText
+});
+var REAL_DEVICES_SETTING = "ui.machine_real_devices";
+var OWN_KIND_LABELS = {
+  at: "\xDCbung an einer Maschine",
+  free: "Freie \xDCbung",
+  device: "Echtes Ger\xE4t",
+  discard: "Nicht gebraucht"
+};
+var CABLE = /kabel|cable|seilzug|pulley|crossover/i;
+var FREE = /klimmzug|pull-?ups?|chin-?ups?|\bdips?\b|liegest[üu]tz|push-?ups?|plank|stange|hantel|dumbbell|barbell|kettlebell|ringe|matte|k[öo]rpergewicht|bodyweight/i;
+var FROM_EXERCISE = /^Aus der Übung „/;
+var isFromExercise = (m2) => FROM_EXERCISE.test(m2.notes ?? "");
+var gearOf = (m2) => isFromExercise(m2) ? / Gerät: ([^\n]+?)\.(?:\n|$)/.exec(m2.notes ?? "")?.[1] ?? null : null;
+function ownQuestions(machines, sessions2, real = [], all = false) {
+  const done = new Set(real);
+  return machines.filter((m2) => m2.origin === "app" && !m2.archived).filter((m2) => {
+    if (all) return true;
+    if (done.has(m2.id) || m2.gymNumber) return false;
+    return isFromExercise(m2) || /\bcable\b/i.test(m2.name);
+  }).map((m2) => {
+    const gear = gearOf(m2);
+    const text4 = `${m2.name} ${gear ?? ""}`;
+    const count2 = sessions2(m2.id);
+    const suggestion2 = done.has(m2.id) ? "device" : CABLE.test(text4) ? "at" : FREE.test(text4) ? "free" : null;
+    const kinds = ["at", "free", "device"];
+    if (count2 === 0) kinds.push("discard");
+    return { machine: m2, sessions: count2, gear, suggestion: suggestion2, kinds };
+  }).sort((a2, b) => a2.machine.displayName.localeCompare(b.machine.displayName, "de"));
+}
+function deviceOptions(machines, query, used, exclude = [], limit = 40) {
+  const no = new Set(exclude);
+  const list4 = machines.filter((m2) => !m2.archived && !no.has(m2.id));
+  const q = query.trim();
+  const hits = q ? searchMachines(list4, { ...EMPTY_FILTER, query: q }).hits : list4.filter((m2) => CABLE.test(`${m2.displayName} ${m2.category} ${m2.machineType}`));
+  const sorted = sortMachines(hits, "manufacturer", "asc", /* @__PURE__ */ new Map());
+  const first = sorted.filter((m2) => used(m2.id) > 0).sort((a2, b) => used(b.id) - used(a2.id));
+  return [...first, ...sorted.filter((m2) => used(m2.id) === 0)].slice(0, limit);
+}
+function releasePlan(questions, answers) {
+  const items = [];
+  const real = [];
+  let open = 0;
+  for (const q of questions) {
+    const id7 = q.machine.id;
+    const a2 = answers[id7];
+    const kind = a2?.kind && q.kinds.includes(a2.kind) ? a2.kind : null;
+    if (kind === "device") real.push(id7);
+    else if (kind === "free" || kind === "discard") items.push({ machineId: id7, target: kind });
+    else if (kind === "at" && a2?.target) items.push({ machineId: id7, target: a2.target });
+    else open += 1;
+  }
+  return { items, real, open };
+}
+var sessionsText = (n3) => n3 === 0 ? "nie trainiert" : n3 === 1 ? "1 Einheit" : `${n3} Einheiten`;
+function describeRelease(moved, real) {
+  const parts2 = [];
+  if (moved)
+    parts2.push(
+      `${moved} ${moved === 1 ? "\xDCbung" : "\xDCbungen"} zugeordnet, Verlauf und Bestwerte sind erhalten`
+    );
+  if (real) parts2.push(`${real} ${real === 1 ? "bleibt ein Ger\xE4t" : "bleiben Ger\xE4te"}`);
+  return parts2.length ? `${parts2.join("; ")}.` : "Erledigt.";
+}
 
 // src/domain/evolve.ts
 var evolve_exports = {};
@@ -57439,7 +57640,7 @@ var TERMS3 = [
   /\binjur\w*/i,
   /\bstrained\b|\bsprain\w*/i
 ];
-var FREE = /schmerzfrei\w*|schmerzlos\w*|beschwerdefrei\w*|pain[- ]?free|painless|unverletzt/i;
+var FREE2 = /schmerzfrei\w*|schmerzlos\w*|beschwerdefrei\w*|pain[- ]?free|painless|unverletzt/i;
 var NEG_BEFORE = /(?:^|[\s,(])(?:kein|keine|keinen|keinem|keiner|keinerlei|ohne|nicht|nie|niemals|no|not|without|never|kaum)$|n't$/i;
 var GONE_AFTER = /^(?:\S+\s+){0,2}(?:weg|vorbei|abgeklungen|verschwunden|gone)\b/i;
 var STRONG = /\b(?:stark\w*|massiv\w*|hart\w*|intensiv\w*|strong\w*|severe\w*|massive\w*|hard|intense\w*)\b/i;
@@ -57498,7 +57699,7 @@ function findPain(text4) {
   for (const raw of text4.split(/[.;!?\n]+|\s[–—-]\s|\baber\b|\bbut\b/i)) {
     const clause = raw.trim();
     if (!clause) continue;
-    if (FREE.test(clause)) continue;
+    if (FREE2.test(clause)) continue;
     let found = null;
     for (const term of TERMS3) {
       const m2 = term.exec(clause);
@@ -69691,7 +69892,7 @@ var nameOf2 = (m2) => low(m2.name?.trim() || m2.displayName);
 function machineKind(m2) {
   return low(m2.category) === "cardio" || low(m2.machineType) === "cardio" ? "cardio" : "strength";
 }
-var CABLE = [
+var CABLE2 = [
   "kabel",
   "cable",
   "crossover",
@@ -69736,7 +69937,7 @@ function machineBuild(m2) {
   const type = low(m2.machineType);
   if (cat === "zubeh\xF6r" || type === "zubeh\xF6r") return "Zubeh\xF6r";
   const name = nameOf2(m2);
-  if (hasAny2(name, CABLE)) return "Kabelzug";
+  if (hasAny2(name, CABLE2)) return "Kabelzug";
   if (cat === "weight stack" || type === "selektorisiert") return "Steckgewicht";
   if (cat === "plate loaded" || type === "scheibengeladen") return "Scheibengewicht";
   if (cat === "elektronisch" || type.startsWith("elektronisch")) return "Elektronischer Widerstand";
@@ -79689,7 +79890,7 @@ var APP_FAQ = [
     area: "Training",
     device: "beide",
     question: "Wie werte ich Schritte und Alltagsbewegung (NEAT) aus?",
-    answer: "Unter Training \u2192 Cardio & NEAT \u2192 NEAT: oben die Kachel \u201EHeute\u201C (Schritte, Zielbalken, \xD8 7 Tage, Cardio diese Woche), daneben die Erfassung mit Schritten (\u201EVon der Uhr \xFCbernehmen\u201C), Minuten f\xFCr Stehen, Haushalt, Garten, Arbeit und beliebig vielen T\xE4tigkeiten mit MET-Wert. Trainingsminuten stehen in einem gesperrten Feld und z\xE4hlen nicht als Alltagsbewegung. Darunter die Schritte als S\xE4ulen mit \xD8- und Ziellinie und das Wochentagsmuster, Zeitraum 7 Tage bis 1 Jahr. Der Kalorienverbrauch daraus geht in deinen Tagesbedarf ein.",
+    answer: "Unter Training \u2192 Cardio & NEAT \u2192 NEAT: oben die Kachel \u201EHeute\u201C (Schritte, Zielbalken, \xD8 7 Tage, Cardio diese Woche), daneben die Erfassung mit Schritten (\u201EVon der Uhr \xFCbernehmen\u201C), Minuten f\xFCr Stehen, Haushalt, Garten, Arbeit und beliebig vielen T\xE4tigkeiten mit MET-Wert. Trainingsminuten stehen in einem gesperrten Feld und z\xE4hlen nicht als Alltagsbewegung; sie und ein Nickerchen aus Sleep gehen von der Zeit zum Verteilen ab. Darunter die Schritte als S\xE4ulen mit \xD8- und Ziellinie und das Wochentagsmuster, Zeitraum 7 Tage bis 1 Jahr. Der Kalorienverbrauch daraus geht in deinen Tagesbedarf ein.",
     keywords: ["schritte", "neat", "alltagsbewegung", "gehen", "schrittz\xE4hler"]
   },
   {
@@ -79889,7 +80090,7 @@ var APP_FAQ = [
     area: "Training",
     device: "beide",
     question: "Wie sehe und verschiebe ich geplante Trainings im Kalender?",
-    answer: "Unter Training \u2192 Pl\xE4ne oben auf \u201EKalender\u201C umschalten: Alle Termine deiner Pl\xE4ne stehen im Monat, erfasste Einheiten mit H\xE4kchen. \xDCber dem Kalender stehen deine Trainingstage und \u201ERestday\u201C als Kacheln: eine Kachel auf einen Tag ziehen oder antippen und dann den Tag w\xE4hlen. Bei einem Trainingstag \xF6ffnet sich sofort das Fenster f\xFCr die Uhrzeit (Enter oder \u201ESpeichern\u201C); mehrere Einheiten an einem Tag sind m\xF6glich, ein geplanter Restday steht gestrichelt und l\xE4sst sich per Klick entfernen. Einen Termin anklicken und Tag, Uhrzeit oder Dauer \xE4ndern, l\xF6schen oder heute starten \u2013 bei Wochenterminen nur diesen Termin oder jede Woche. \u201ESchema \xFCbernehmen\u201C plant die n\xE4chsten 30 Tage nach deinem Rhythmus der letzten acht Wochen (erst Vorschau, dann \u201E\u2026 Tage einplanen\u201C). Jede Rubrik hat ihre Farbe (Krafttraining blau, Cardio orange, Sportart t\xFCrkis, Mobilit\xE4t violett).",
+    answer: "Unter Training \u2192 Pl\xE4ne oben auf \u201EKalender\u201C umschalten: Alle Termine deiner Pl\xE4ne stehen im Monat, erfasste Einheiten mit H\xE4kchen. \xDCber dem Kalender stehen deine Trainingstage und \u201ERestday\u201C als Kacheln: eine Kachel auf einen Tag ziehen oder antippen und dann den Tag w\xE4hlen. Bei einem Trainingstag \xF6ffnet sich sofort das Fenster f\xFCr die Uhrzeit (Enter oder \u201ESpeichern\u201C); mehrere Einheiten an einem Tag sind m\xF6glich, ein geplanter Restday steht gestrichelt und l\xE4sst sich per Klick entfernen. Einen Termin auf einen anderen Tag ziehen verschiebt ihn sofort (am Handy am Griff links in der Liste des Tages), \u201ER\xFCckg\xE4ngig\u201C steht am PC in der Meldung. Einen Termin anklicken und Tag, Uhrzeit oder Dauer \xE4ndern, l\xF6schen oder heute starten \u2013 bei Wochenterminen nur diesen Termin oder jede Woche. \u201ESchema \xFCbernehmen\u201C plant die n\xE4chsten 30 Tage nach deinem Rhythmus der letzten acht Wochen (erst Vorschau, dann \u201E\u2026 Tage einplanen\u201C). Jede Rubrik hat ihre Farbe (Krafttraining blau, Cardio orange, Sportart t\xFCrkis, Mobilit\xE4t violett).",
     keywords: [
       "kalender",
       "plan",
@@ -81884,27 +82085,27 @@ __export(cardArrange_exports, {
   arrangeSettingKey: () => arrangeSettingKey,
   arrangedIds: () => arrangedIds,
   cardKey: () => cardKey,
-  moveCard: () => moveCard,
   nextSpan: () => nextSpan,
   pageKey: () => pageKey,
   parseArrange: () => parseArrange,
   parsePageArrange: () => parsePageArrange,
-  placeBeside: () => placeBeside,
   setCardSpan: () => setCardSpan,
   spanFromRatio: () => spanFromRatio,
   toggleCardHidden: () => toggleCardHidden,
   uniqueKeys: () => uniqueKeys,
   withPage: () => withPage
 });
-var ARRANGE_SPANS = [2, 3, 4, 6];
+var ARRANGE_SPANS = [1.5, 2, 3, 4, 4.5, 6];
 var ARRANGE_COLUMNS = 6;
 var SPAN_LABELS = {
+  1.5: "\xBC",
   2: "\u2153",
   3: "\xBD",
   4: "\u2154",
+  4.5: "\xBE",
   6: "ganz"
 };
-var isSpan = (v) => v === 2 || v === 3 || v === 4 || v === 6;
+var isSpan = (v) => ARRANGE_SPANS.includes(v);
 function nextSpan(span3) {
   const i = ARRANGE_SPANS.findIndex((x) => x >= span3);
   if (i < 0 || ARRANGE_SPANS[i] !== span3) return ARRANGE_SPANS[Math.max(0, i)] ?? 6;
@@ -81924,7 +82125,24 @@ var spanMap = (v) => {
     if (k.length > 0 && k.length <= 80 && isSpan(x)) out[k] = x;
   return Object.keys(out).length ? out : void 0;
 };
-var withWidths = (e, widths) => widths && Object.keys(widths).length ? { ...e, widths } : e;
+var colMap = (v) => {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return void 0;
+  const out = {};
+  for (const [k, x] of Object.entries(v).slice(0, MAX_IDS))
+    if (k.length > 0 && k.length <= 80 && Number.isInteger(x) && Number(x) >= 0 && Number(x) < 12)
+      out[k] = Number(x);
+  return Object.keys(out).length ? out : void 0;
+};
+var withExtras = (e, x) => {
+  const widths = spanMap(x.widths);
+  const cols = colMap(x.cols);
+  return {
+    ...e,
+    ...widths ? { widths } : {},
+    ...cols ? { cols } : {},
+    ...x.free === true ? { free: true } : {}
+  };
+};
 var ARRANGE_HOLD_MS = 3e3;
 var ARRANGE_MOVE_TOLERANCE = 10;
 var MAX_PAGES = 200;
@@ -81956,10 +82174,7 @@ function parseArrange(json2) {
     for (const [page, v] of Object.entries(raw).slice(0, MAX_PAGES)) {
       if (!v || typeof v !== "object") continue;
       const e = v;
-      const entry3 = withWidths(
-        { order: strList2(e.order), hidden: strList2(e.hidden) },
-        spanMap(e.widths)
-      );
+      const entry3 = withExtras({ order: strList2(e.order), hidden: strList2(e.hidden) }, e);
       if (entry3.order.length || entry3.hidden.length || entry3.widths) out[page] = entry3;
     }
     return out;
@@ -81977,45 +82192,21 @@ function arrangedIds(natural, entry3) {
   });
   return result;
 }
-function moveCard(entry3, natural, id7, target, after) {
-  const base = entry3 ?? { order: [], hidden: [] };
-  if (id7 === target) return base;
-  const list4 = arrangedIds(natural, base).filter((x) => x !== id7);
-  const at2 = list4.indexOf(target);
-  if (at2 < 0) return base;
-  list4.splice(after ? at2 + 1 : at2, 0, id7);
-  const others = base.order.filter((x) => !natural.includes(x));
-  return withWidths({ order: [...others, ...list4], hidden: base.hidden }, base.widths);
-}
 function setCardSpan(entry3, id7, span3) {
   const base = entry3 ?? { order: [], hidden: [] };
   const widths = { ...base.widths ?? {} };
   if (span3) widths[id7] = span3;
   else delete widths[id7];
-  return withWidths({ order: base.order, hidden: base.hidden }, widths);
-}
-function placeBeside(entry3, natural, id7, target, after, spanOf) {
-  let next = moveCard(entry3, natural, id7, target, after);
-  if (id7 === target) return next;
-  let t = spanOf(target);
-  let own = spanOf(id7);
-  if (t + own > ARRANGE_COLUMNS) {
-    if (t === 6) t = 3;
-    const rest = ARRANGE_COLUMNS - t;
-    own = ARRANGE_SPANS.filter((s) => s <= rest).pop() ?? 2;
-    if (t + own > ARRANGE_COLUMNS) t = ARRANGE_COLUMNS - own;
-    next = setCardSpan(setCardSpan(next, target, t), id7, own);
-  }
-  return next;
+  return withExtras({ order: base.order, hidden: base.hidden }, { ...base, widths });
 }
 function toggleCardHidden(entry3, id7) {
   const base = entry3 ?? { order: [], hidden: [] };
-  return withWidths(
+  return withExtras(
     {
       order: base.order,
       hidden: base.hidden.includes(id7) ? base.hidden.filter((x) => x !== id7) : [...base.hidden, id7]
     },
-    base.widths
+    base
   );
 }
 function withPage(state, page, entry3) {
@@ -82023,9 +82214,9 @@ function withPage(state, page, entry3) {
   if (!entry3 || entry3.order.length === 0 && entry3.hidden.length === 0 && !spanMap(entry3.widths))
     delete next[page];
   else
-    next[page] = withWidths(
+    next[page] = withExtras(
       { order: entry3.order.slice(0, MAX_IDS), hidden: entry3.hidden.slice(0, MAX_IDS) },
-      spanMap(entry3.widths)
+      entry3
     );
   return next;
 }
@@ -82046,18 +82237,142 @@ function parsePageArrange(json2) {
   return parseArrange(json2 ? `{"p":${json2}}` : null).p;
 }
 
+// src/domain/cardLayout.ts
+var LAYOUT_COLUMNS = 12;
+var columnsOf = (span3) => span3 * 2;
+var clampCol = (col4, span3) => Math.max(0, Math.min(LAYOUT_COLUMNS - span3, Math.round(col4)));
+function packCards(items) {
+  const sky = new Array(LAYOUT_COLUMNS).fill(0);
+  const topAt = (col4, span3) => Math.max(...sky.slice(col4, col4 + span3));
+  return items.map((it) => {
+    const span3 = Math.max(1, Math.min(LAYOUT_COLUMNS, it.span));
+    let col4 = it.col === null ? 0 : clampCol(it.col, span3);
+    if (it.col === null) {
+      for (let c = 1; c + span3 <= LAYOUT_COLUMNS; c++)
+        if (topAt(c, span3) < topAt(col4, span3)) col4 = c;
+    }
+    const top = topAt(col4, span3);
+    sky.fill(top + it.height, col4, col4 + span3);
+    return { ...it, span: span3, col: col4, top };
+  });
+}
+function fittingSpan(columns) {
+  return [...ARRANGE_SPANS].reverse().find((s) => columnsOf(s) <= columns) ?? null;
+}
+var overlaps = (a2, aw, b, bw) => a2 < b + bw && b < a2 + aw;
+function dropCard(state, placed, id7, from, x, y, wide2) {
+  const order = state.order.filter((k) => k !== id7);
+  const cards = placed.filter((p2) => order.includes(p2.id));
+  const own = state.widths[id7] ?? 6;
+  const put = (at2, col5, span4, more = {}) => {
+    const next = [...order];
+    next.splice(at2, 0, id7);
+    return {
+      order: next,
+      widths: { ...state.widths, ...more.widths, [id7]: span4 },
+      cols: { ...state.cols, ...more.cols, [id7]: clampCol(col5, columnsOf(span4)) }
+    };
+  };
+  const hit2 = cards.find(
+    (p2) => y >= p2.top && y < p2.top + p2.height && (!wide2 || x >= p2.col && x < p2.col + p2.span)
+  );
+  if (!wide2) {
+    const keep = { ...state, widths: { ...state.widths }, cols: { ...state.cols } };
+    const at2 = hit2 ? order.indexOf(hit2.id) + (y > hit2.top + hit2.height / 2 ? 1 : 0) : y < 0 ? 0 : order.length;
+    keep.order = [...order];
+    keep.order.splice(at2, 0, id7);
+    return keep;
+  }
+  const before = (col5, span4, below) => {
+    const i = order.findIndex((k) => {
+      const p2 = cards.find((c) => c.id === k);
+      return !!p2 && overlaps(p2.col, p2.span, col5, span4) && p2.top + p2.height / 2 > below;
+    });
+    return i < 0 ? order.length : i;
+  };
+  if (hit2) {
+    const at2 = order.indexOf(hit2.id);
+    const rx = (x - hit2.col) / hit2.span;
+    const half = fittingSpan(hit2.span / 2);
+    if (hit2.span >= 8 && half && (rx < 0.22 || rx > 0.78)) {
+      const right2 = rx > 0.78;
+      const mine = fittingSpan(Math.min(columnsOf(own), hit2.span / 2)) ?? half;
+      const w3 = columnsOf(mine);
+      const rest = fittingSpan(hit2.span - w3) ?? half;
+      return put(at2 + (right2 ? 1 : 0), right2 ? hit2.col + columnsOf(rest) : hit2.col, mine, {
+        widths: { [hit2.id]: rest },
+        cols: { [hit2.id]: right2 ? hit2.col : hit2.col + w3 }
+      });
+    }
+    const ry = (y - hit2.top) / hit2.height;
+    if (columnsOf(own) === hit2.span && from.col !== hit2.col && ry > 0.3 && ry < 0.7) {
+      const list4 = [...state.order];
+      const a2 = list4.indexOf(id7);
+      const b = list4.indexOf(hit2.id);
+      [list4[a2], list4[b]] = [hit2.id, id7];
+      return {
+        order: list4,
+        widths: { ...state.widths },
+        cols: { ...state.cols, [id7]: hit2.col, [hit2.id]: from.col }
+      };
+    }
+    const w2 = columnsOf(own);
+    return put(at2 + (ry > 0.5 ? 1 : 0), w2 >= LAYOUT_COLUMNS ? 0 : clampCol(hit2.col, w2), own);
+  }
+  const px = Math.max(0, Math.min(LAYOUT_COLUMNS - 0.01, x));
+  let left = 0;
+  let right = LAYOUT_COLUMNS;
+  for (const p2 of placed) {
+    if (y < p2.top || y >= p2.top + p2.height) continue;
+    if (p2.col + p2.span <= px) left = Math.max(left, p2.col + p2.span);
+    else if (p2.col > px) right = Math.min(right, p2.col);
+  }
+  const span3 = columnsOf(own) <= right - left ? own : fittingSpan(right - left);
+  if (!span3) return { ...state };
+  const w = columnsOf(span3);
+  const steps = Math.floor((right - left - w) / w);
+  const step2 = Math.max(0, Math.min(steps, Math.floor((px - left) / w)));
+  const col4 = px >= right - w / 2 ? right - w : left + step2 * w;
+  return put(before(col4, w, y), col4, span3);
+}
+function layoutItems(natural, entry3) {
+  const byId = new Map(natural.map((n3) => [n3.id, n3]));
+  return arrangedIds(
+    natural.map((n3) => n3.id),
+    entry3
+  ).map((id7) => {
+    const n3 = byId.get(id7);
+    return {
+      id: id7,
+      height: n3.height,
+      span: columnsOf(entry3?.widths?.[id7] ?? n3.span),
+      col: entry3?.cols?.[id7] ?? null
+    };
+  });
+}
+function withAsides(items, asides) {
+  const out = [];
+  const full2 = (a2) => ({
+    id: a2.id,
+    height: a2.height,
+    span: LAYOUT_COLUMNS,
+    col: 0
+  });
+  items.forEach((it, i) => {
+    for (const a2 of asides) if (a2.slot === i) out.push(full2(a2));
+    out.push(it);
+  });
+  for (const a2 of asides) if (a2.slot >= items.length) out.push(full2(a2));
+  return out;
+}
+
 // src/ui/cardArrangeEngine.ts
 var INTERACTIVE = "input, textarea, select, button, a, label, [contenteditable], [role='slider'], [role='button'], [role='tab'], [data-no-arrange]";
 var SKIP = "dialog, [role='dialog'], .sheet, .modal, [data-arrange-skip]";
 var EDGE = 70;
 var WIDE_MIN = 900;
-var SIDE_ZONE = 0.22;
-function dropZone(r2, x, y, wide2) {
-  if (wide2 && x < r2.left + r2.width * SIDE_ZONE) return { beside: true, after: false };
-  if (wide2 && x > r2.left + r2.width * (1 - SIDE_ZONE)) return { beside: true, after: true };
-  const sameRow = Math.abs(y - (r2.top + r2.height / 2)) < r2.height / 4;
-  return { beside: false, after: sameRow ? x > r2.left + r2.width / 2 : y > r2.top + r2.height / 2 };
-}
+var GAP = 16;
+var ROW2 = 4;
 function onScrollbar(target, x, y) {
   let el = target instanceof Element ? target : null;
   while (el && el !== document.documentElement) {
@@ -82083,7 +82398,7 @@ function ownChildren(el) {
   for (const c of Array.from(el.children)) if (!c.dataset.arrangeAside) n3++;
   return n3;
 }
-function collectGroups(root) {
+function collectUnits(root) {
   const cards = Array.from(root.querySelectorAll(".card")).filter(
     (c) => !c.parentElement?.closest(".card") && !c.closest(SKIP)
   );
@@ -82097,16 +82412,38 @@ function collectGroups(root) {
   }
   const fixed2 = raw.map((r2) => r2.card.dataset.arrangeId ?? r2.card.dataset.card ?? null);
   const keys = uniqueKeys(raw.map((r2, i) => fixed2[i] ? `id ${fixed2[i]}` : r2.title));
+  return raw.flatMap((r2, i) => keys[i] ? [{ el: r2.el, card: r2.card, id: keys[i] }] : []);
+}
+function groupsOf(units) {
   const byContainer = /* @__PURE__ */ new Map();
-  raw.forEach((r2, i) => {
-    const id7 = keys[i];
-    if (!id7) return;
-    const c = r2.el.parentElement;
-    const list4 = byContainer.get(c) ?? [];
-    list4.push({ el: r2.el, card: r2.card, id: id7 });
-    byContainer.set(c, list4);
-  });
-  return [...byContainer.entries()].filter(([, units]) => units.length >= 2).map(([container, units]) => ({ container, units }));
+  for (const u of units) {
+    const c = u.el.parentElement;
+    byContainer.set(c, [...byContainer.get(c) ?? [], u]);
+  }
+  return [...byContainer.entries()].filter(([, list4]) => list4.length >= 2).map(([container, list4]) => ({ container, units: list4 }));
+}
+function collectPage(root) {
+  const units = collectUnits(root);
+  if (units.length < 2) return null;
+  let container = units[0].el.parentElement;
+  while (!units.every((u) => container.contains(u.el) && container !== u.el))
+    container = container.parentElement;
+  const own = new Map(units.map((u) => [u.el, u]));
+  const wrappers = [];
+  const asides = [];
+  const ordered2 = [];
+  const walk = (el) => {
+    for (const c of Array.from(el.children)) {
+      const u = own.get(c);
+      if (u) ordered2.push(u);
+      else if (units.some((x) => c.contains(x.el))) {
+        wrappers.push(c);
+        walk(c);
+      } else asides.push({ el: c, slot: ordered2.length });
+    }
+  };
+  walk(container);
+  return { container, units: ordered2, wrappers, asides };
 }
 function startArranger(o) {
   const holdMs = o.holdMs ?? ARRANGE_HOLD_MS;
@@ -82120,9 +82457,15 @@ function startArranger(o) {
   let scrollFrame = 0;
   let bar = null;
   let layer = null;
+  let ghost = null;
+  let draft = null;
+  let placed = [];
+  let marked = /* @__PURE__ */ new Set();
   const autoSpan = /* @__PURE__ */ new Map();
   const wide2 = () => window.innerWidth >= WIDE_MIN;
-  const spanOf = (id7) => entry3()?.widths?.[id7] ?? autoSpan.get(`${page()}|${id7}`) ?? 6;
+  const naturalSpan = (id7) => autoSpan.get(`${page()}|${id7}`) ?? 6;
+  const current2 = () => arranging && draft ? draft : entry3();
+  const spanOf = (id7) => current2()?.widths?.[id7] ?? naturalSpan(id7);
   const page = () => pageKey(o.route(), o.tabs());
   const entry3 = () => cache.get(page());
   const setEntry = (e, store) => {
@@ -82140,8 +82483,191 @@ function startArranger(o) {
         schedule();
       }).catch(() => cache.set(p2, void 0));
     }
+    const e = current2();
+    const units = collectUnits(o.root);
+    if (arranging || e?.free) {
+      clearGrouped(units);
+      applyFree(e);
+    } else {
+      clearFree();
+      applyGrouped(units, e);
+    }
+    watch(units);
+    for (const el of known) {
+      if (units.some((u) => u.el === el)) continue;
+      delete el.dataset.arrangeUnit;
+      delete el.dataset.arrangeHidden;
+    }
+    known = units.map((u) => u.el);
+    units.forEach((u, i) => {
+      u.el.dataset.arrangeUnit = u.id;
+      if (!u.el.style.getPropertyValue("--arrange-delay"))
+        u.el.style.setProperty("--arrange-delay", `${-(i * 97 % 280)}ms`);
+      if (e?.hidden.includes(u.id)) u.el.dataset.arrangeHidden = "1";
+      else delete u.el.dataset.arrangeHidden;
+    });
+    if (arranging) placeEyes();
+  }
+  const sizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => freeOn() && schedule());
+  const freeOn = () => arranging || Boolean(entry3()?.free);
+  let watched2 = [];
+  let known = [];
+  function watch(units) {
+    if (!sizes) return;
+    const next = freeOn() ? units.map((u) => u.el) : [];
+    if (next.length === watched2.length && next.every((el, i) => el === watched2[i])) return;
+    sizes.disconnect();
+    watched2 = next;
+    for (const el of next) sizes.observe(el);
+  }
+  const setVar = (el, key, value3) => {
+    if (el.style.getPropertyValue(key) !== value3) el.style.setProperty(key, value3);
+  };
+  function unmark(el) {
+    for (const k of [
+      "arrangeFree",
+      "arrangeWrap",
+      "arrangeItem",
+      "arrangeAsideRow",
+      "arrangeTight"
+    ])
+      delete el.dataset[k];
+    el.style.removeProperty("--arrange-col");
+    el.style.removeProperty("--arrange-row");
+    if (el.style.order) el.style.order = "";
+  }
+  function clearFree() {
+    for (const el of marked) unmark(el);
+    marked = /* @__PURE__ */ new Set();
+    placed = [];
+  }
+  const rowHeight = (el) => el.offsetHeight > 0 ? Math.ceil((el.offsetHeight + GAP) / ROW2) * ROW2 : 0;
+  function applyFree(e) {
+    const pg = collectPage(o.root);
+    if (!pg) return clearFree();
+    const now = /* @__PURE__ */ new Set([pg.container, ...pg.wrappers]);
+    const isWide = wide2();
+    for (const el of pg.wrappers) el.dataset.arrangeWrap = "1";
+    pg.container.dataset.arrangeFree = isWide ? "grid" : "column";
+    const asides = pg.asides.filter(({ el }) => {
+      const pos = getComputedStyle(el).position;
+      return pos !== "absolute" && pos !== "fixed";
+    });
+    for (const u of pg.units) u.el.dataset.arrangeItem = "1";
+    for (const a2 of asides) a2.el.dataset.arrangeAsideRow = "1";
+    for (const x of [...pg.units, ...asides]) now.add(x.el);
+    for (const el of marked) if (!now.has(el)) unmark(el);
+    marked = now;
+    const byId = /* @__PURE__ */ new Map();
+    for (const u of pg.units) byId.set(u.id, u.el);
+    asides.forEach((a2, i) => byId.set(`#${i}`, a2.el));
+    const pack = () => {
+      const shown = pg.units.filter((u) => u.el.offsetHeight > 0);
+      const list4 = layoutItems(
+        shown.map((u) => ({ id: u.id, height: rowHeight(u.el), span: naturalSpan(u.id) })),
+        e
+      );
+      const before = (slot) => pg.units.slice(0, slot).filter((u) => u.el.offsetHeight > 0).length;
+      const rows3 = asides.map((a2, i) => ({ id: `#${i}`, height: rowHeight(a2.el), slot: before(a2.slot) })).filter((a2) => a2.height > 0);
+      return packCards(withAsides(list4, rows3));
+    };
+    if (!isWide) {
+      const cards = arrangedIds(
+        pg.units.map((u) => u.id),
+        e
+      );
+      const seq = [];
+      cards.forEach((id7, i) => {
+        for (const a2 of asides) if (a2.slot === i) seq.push(a2.el);
+        seq.push(byId.get(id7));
+      });
+      for (const a2 of asides) if (a2.slot >= cards.length) seq.push(a2.el);
+      seq.forEach((el, i) => {
+        if (el.style.order !== String(i + 1)) el.style.order = String(i + 1);
+      });
+      const top = contentBox(pg.container).top;
+      placed = pg.units.flatMap((u) => {
+        const r2 = u.el.getBoundingClientRect();
+        return r2.height > 0 ? [{ id: u.id, span: LAYOUT_COLUMNS, col: 0, top: r2.top - top, height: r2.height + GAP }] : [];
+      });
+      return;
+    }
+    const columns = (list4) => {
+      for (const p2 of list4)
+        setVar(byId.get(p2.id), "--arrange-col", `${p2.col + 1} / span ${p2.span}`);
+    };
+    columns(pack());
+    placed = pack();
+    columns(placed);
+    const end = Math.max(0, ...placed.map((p2) => p2.top + p2.height)) / ROW2;
+    for (const p2 of placed) {
+      const el = byId.get(p2.id);
+      if (el.style.order) el.style.order = "";
+      const start = p2.top / ROW2 + 1;
+      const sticky = p2.id.startsWith("#") && getComputedStyle(el).position === "sticky";
+      const rows3 = sticky ? end - p2.top / ROW2 : (p2.height - GAP) / ROW2;
+      const unit = pg.units.find((u) => u.id === p2.id);
+      if (unit && p2.span < LAYOUT_COLUMNS && unit.card.scrollWidth - unit.card.clientWidth > 2)
+        unit.card.dataset.arrangeTight = "1";
+      else if (unit?.card.dataset.arrangeTight) delete unit.card.dataset.arrangeTight;
+      if (unit && unit.card !== el) marked.add(unit.card);
+      setVar(el, "--arrange-row", `${start} / span ${Math.max(1, Math.round(rows3))}`);
+    }
+  }
+  function contentBox(el) {
+    const r2 = el.getBoundingClientRect();
+    const c = getComputedStyle(el);
+    const left = r2.left + el.clientLeft + (parseFloat(c.paddingLeft) || 0);
+    const right = r2.right - el.clientLeft - (parseFloat(c.paddingRight) || 0);
+    return {
+      left,
+      top: r2.top + el.clientTop + (parseFloat(c.paddingTop) || 0),
+      width: right - left
+    };
+  }
+  function seed2() {
+    const pg = collectPage(o.root);
+    if (!pg) return null;
     const e = entry3();
-    for (const g2 of collectGroups(o.root)) {
+    const base = { order: e?.order ?? [], hidden: e?.hidden ?? [], free: true };
+    const isWide = wide2();
+    if (e?.free && !isWide) return e;
+    const box2 = contentBox(pg.container);
+    const seen = pg.units.flatMap((u) => {
+      const r2 = u.el.getBoundingClientRect();
+      if (r2.height <= 0 || box2.width <= 0) return [];
+      const span3 = e?.widths?.[u.id] ?? spanFromRatio(r2.width / box2.width);
+      const col4 = Math.round((r2.left - box2.left) / box2.width * LAYOUT_COLUMNS);
+      return [{ id: u.id, top: r2.top, left: r2.left, span: span3, col: col4 }];
+    });
+    for (const u of seen) if (isWide) autoSpan.set(`${page()}|${u.id}`, u.span);
+    if (e?.free)
+      return {
+        ...e,
+        cols: { ...Object.fromEntries(seen.map((u) => [u.id, u.col])), ...e.cols }
+      };
+    const order = [...seen].sort((a2, b) => Math.abs(a2.top - b.top) > 8 ? a2.top - b.top : a2.left - b.left).map((u) => u.id);
+    if (!isWide) return { ...base, order, ...e?.widths ? { widths: e.widths } : {} };
+    return {
+      ...base,
+      order,
+      widths: Object.fromEntries(seen.map((u) => [u.id, u.span])),
+      cols: Object.fromEntries(
+        seen.map((u) => [u.id, Math.max(0, Math.min(LAYOUT_COLUMNS - columnsOf(u.span), u.col))])
+      )
+    };
+  }
+  function clearGrouped(units) {
+    for (const g2 of groupsOf(units)) {
+      if (g2.container.dataset.arrangeGrid || g2.container.dataset.arrangeFlow)
+        for (const c of Array.from(g2.container.children)) c.style.order = "";
+      delete g2.container.dataset.arrangeGrid;
+      delete g2.container.dataset.arrangeFlow;
+      for (const u of g2.units) delete u.el.dataset.arrangeSpan;
+    }
+  }
+  function applyGrouped(units, e) {
+    for (const g2 of groupsOf(units)) {
       const natural = g2.units.map((u) => u.id);
       const ordered2 = e && e.order.length ? arrangedIds(natural, e) : natural;
       const changed = ordered2.some((id7, i) => id7 !== natural[i]);
@@ -82153,7 +82679,7 @@ function startArranger(o) {
         if (u) orderOf.set(u.el, slots[k] ?? k);
       });
       children.forEach((child, i) => {
-        if (changed || arranging) child.style.order = String(orderOf.get(child) ?? i);
+        if (changed) child.style.order = String(orderOf.get(child) ?? i);
         else if (child.style.order) child.style.order = "";
       });
       const sized = g2.units.some((u) => e?.widths?.[u.id]);
@@ -82171,21 +82697,13 @@ function startArranger(o) {
         if (sized) u.el.dataset.arrangeSpan = String(spanOf(u.id));
         else delete u.el.dataset.arrangeSpan;
       }
-      if (changed || arranging) {
+      if (changed) {
         if (!g2.container.dataset.arrangeFlow) {
           const d = getComputedStyle(g2.container).display;
           g2.container.dataset.arrangeFlow = d.includes("grid") || d.includes("flex") ? "own" : "column";
         }
       } else delete g2.container.dataset.arrangeFlow;
-      g2.units.forEach((u, i) => {
-        u.el.dataset.arrangeUnit = u.id;
-        if (!u.el.style.getPropertyValue("--arrange-delay"))
-          u.el.style.setProperty("--arrange-delay", `${-(i * 97 % 280)}ms`);
-        if (e?.hidden.includes(u.id)) u.el.dataset.arrangeHidden = "1";
-        else delete u.el.dataset.arrangeHidden;
-      });
     }
-    if (arranging) placeEyes();
   }
   const schedule = () => {
     if (frame) return;
@@ -82196,12 +82714,14 @@ function startArranger(o) {
   };
   function enter() {
     if (arranging) return;
+    draft = seed2();
+    if (!draft) return;
     arranging = true;
     html.dataset.arranging = "1";
     bar = document.createElement("div");
     bar.className = "arrange-bar";
     bar.setAttribute("role", "toolbar");
-    bar.innerHTML = `<span class="arrange-bar__text"><strong>Bereiche anordnen</strong> Ziehen zum Verschieben \xB7 an den Rand einer Karte = daneben \xB7 \xBD = Breite \xB7 Auge = ein-/ausblenden</span>
+    bar.innerHTML = `<span class="arrange-bar__text"><strong>Bereiche anordnen</strong> ${wide2() ? "Ziehen zum Verschieben \xB7 auch nebeneinander und in freie Stellen \xB7 \xBD = Breite \xB7 Auge = ein-/ausblenden" : "Ziehen = verschieben \xB7 Auge = ausblenden"}</span>
       <button type="button" class="arrange-bar__btn" data-arrange-reset>Standard</button>
       <button type="button" class="arrange-bar__btn arrange-bar__btn--primary" data-arrange-done>Fertig</button>`;
     bar.addEventListener("click", (ev) => {
@@ -82209,26 +82729,36 @@ function startArranger(o) {
       if (t.closest("[data-arrange-done]")) leave();
       else if (t.closest("[data-arrange-reset]")) {
         setEntry(null, true);
+        arranging = false;
+        draft = null;
+        delete html.dataset.arranging;
+        apply();
+        draft = seed2();
+        arranging = true;
+        html.dataset.arranging = "1";
         apply();
       }
     });
+    ghost = document.createElement("div");
+    ghost.className = "arrange-ghost";
+    ghost.hidden = true;
     layer = document.createElement("div");
     layer.className = "arrange-layer";
     layer.addEventListener("click", (ev) => {
       const w = ev.target.closest("[data-arrange-width]");
       if (w) {
         const wid = w.dataset.arrangeWidth ?? "";
-        setEntry(setCardSpan(entry3(), wid, nextSpan(spanOf(wid))), true);
-        apply();
+        resize(wid, nextSpan(spanOf(wid)));
         return;
       }
       const b = ev.target.closest("[data-arrange-eye]");
       if (!b) return;
       const id7 = b.dataset.arrangeEye ?? "";
       setEntry(toggleCardHidden(entry3(), id7), true);
+      if (draft) draft = { ...draft, hidden: entry3()?.hidden ?? [] };
       apply();
     });
-    document.body.append(bar, layer);
+    document.body.append(bar, ghost, layer);
     apply();
     tick();
     try {
@@ -82236,20 +82766,30 @@ function startArranger(o) {
     } catch {
     }
   }
+  function resize(id7, span3) {
+    const e = setCardSpan(current2(), id7, span3);
+    const col4 = Math.min(e.cols?.[id7] ?? 0, LAYOUT_COLUMNS - columnsOf(span3));
+    const next = e.cols ? { ...e, cols: { ...e.cols, [id7]: col4 } } : e;
+    if (arranging) draft = next;
+    setEntry(next, true);
+    apply();
+  }
   function leave() {
     if (!arranging) return;
-    arranging = false;
     endDrag(false);
+    arranging = false;
+    draft = null;
     delete html.dataset.arranging;
     bar?.remove();
     layer?.remove();
-    bar = layer = null;
+    ghost?.remove();
+    bar = layer = ghost = null;
     apply();
   }
   function placeEyes() {
     if (!layer) return;
-    const e = entry3();
-    const units = collectGroups(o.root).flatMap((g2) => g2.units);
+    const e = current2();
+    const units = collectPage(o.root)?.units ?? [];
     const have = new Map(
       Array.from(layer.children).map((b) => [
         b.dataset.arrangeEye ?? "",
@@ -82309,15 +82849,30 @@ function startArranger(o) {
   function unitAt(target) {
     const el = target instanceof Element ? target : null;
     if (!el || !o.root.contains(el)) return null;
-    for (const g2 of collectGroups(o.root))
-      for (const u of g2.units) if (u.el.contains(el)) return { unit: u, group: g2 };
-    return null;
+    return collectPage(o.root)?.units.find((u) => u.el.contains(el)) ?? null;
   }
-  function beginDrag(unit, group, pointerId, x, y) {
+  function beginDrag(unit, pointerId, x, y) {
+    var _a, _b;
+    const from = placed.find((p2) => p2.id === unit.id);
+    if (!from || !draft) return;
     const r2 = unit.el.getBoundingClientRect();
+    const cards = placed.filter((p2) => !p2.id.startsWith("#"));
+    const shown = cards.map((p2) => p2.id);
+    const all = [...shown, ...draft.order.filter((id7) => !shown.includes(id7))];
+    const base = {
+      order: arrangedIds(all, { order: draft.order.length ? draft.order : shown, hidden: [] }),
+      widths: { ...draft.widths },
+      cols: { ...draft.cols }
+    };
+    if (wide2())
+      for (const p2 of cards) {
+        (_a = base.widths)[_b = p2.id] ?? (_a[_b] = naturalSpan(p2.id));
+        base.cols[p2.id] = p2.col;
+      }
+    const rest = placed.filter((p2) => p2 !== from);
+    const others = wide2() ? packCards(rest) : rest.map((p2) => p2.top > from.top ? { ...p2, top: p2.top - from.height } : p2);
     drag = {
       unit,
-      group,
       pointerId,
       grabX: x - r2.left,
       grabY: y - r2.top,
@@ -82326,7 +82881,9 @@ function startArranger(o) {
       startY: y,
       scrolls: false,
       last: "",
-      base: entry3()
+      base,
+      others,
+      from
     };
     unit.el.dataset.arrangeDrag = "1";
     try {
@@ -82342,6 +82899,12 @@ function startArranger(o) {
     el.style.translate = "";
     const slot = el.getBoundingClientRect();
     el.style.translate = prev;
+    if (ghost) {
+      ghost.hidden = false;
+      ghost.style.transform = `translate(${Math.round(slot.left)}px, ${Math.round(slot.top)}px)`;
+      ghost.style.width = `${Math.round(slot.width)}px`;
+      ghost.style.height = `${Math.round(slot.height)}px`;
+    }
     el.style.translate = `${Math.round(drag.x - drag.grabX - slot.left)}px ${Math.round(drag.y - drag.grabY - slot.top)}px`;
   }
   function moveTo(x, y) {
@@ -82350,32 +82913,28 @@ function startArranger(o) {
     drag.y = y;
     if (Math.abs(y - drag.startY) > 24) drag.scrolls = true;
     follow();
-    const group = collectGroups(o.root).find((g2) => g2.container === drag?.group.container);
-    if (!group) return;
-    drag.group = group;
-    let target = null;
-    let after = false;
-    let beside = false;
-    for (const u of group.units) {
-      if (u.id === drag.unit.id) continue;
-      const r2 = u.el.getBoundingClientRect();
-      if (x >= r2.left && x <= r2.right && y >= r2.top && y <= r2.bottom) {
-        target = u;
-        ({ beside, after } = dropZone(r2, x, y, wide2()));
-        break;
-      }
-    }
-    if (!target) return;
-    const key = `${target.id}|${after}|${beside}`;
+    const container = collectPage(o.root)?.container;
+    if (!container || !draft) return;
+    const box2 = contentBox(container);
+    const next = dropCard(
+      drag.base,
+      drag.others,
+      drag.unit.id,
+      drag.from,
+      (x - box2.left) / box2.width * LAYOUT_COLUMNS,
+      y - box2.top,
+      wide2()
+    );
+    const key = JSON.stringify(next);
     if (key === drag.last) return;
     drag.last = key;
-    const natural = group.units.map((u) => u.id);
-    const base = drag.base;
-    const baseSpan = (id7) => base?.widths?.[id7] ?? autoSpan.get(`${page()}|${id7}`) ?? 6;
-    const next = beside ? placeBeside(base, natural, drag.unit.id, target.id, after, baseSpan) : moveCard(base, natural, drag.unit.id, target.id, after);
-    const before = arrangedIds(natural, entry3()).join(",") + JSON.stringify(entry3()?.widths ?? {});
-    if (arrangedIds(natural, next).join(",") + JSON.stringify(next.widths ?? {}) === before) return;
-    setEntry(next, false);
+    draft = {
+      order: next.order,
+      hidden: draft.hidden,
+      ...Object.keys(next.widths).length ? { widths: next.widths } : {},
+      ...Object.keys(next.cols).length ? { cols: next.cols } : {},
+      free: true
+    };
     apply();
     follow();
   }
@@ -82405,6 +82964,8 @@ function startArranger(o) {
     cancelAnimationFrame(scrollFrame);
     if (!drag) return;
     const el = drag.unit.el;
+    const moved = drag.last !== "" && drag.last !== JSON.stringify(drag.base);
+    if (ghost) ghost.hidden = true;
     delete el.dataset.arrangeDrag;
     el.style.translate = "";
     try {
@@ -82412,10 +82973,7 @@ function startArranger(o) {
     } catch {
     }
     drag = null;
-    if (saveNow) {
-      const e = entry3();
-      o.save(page(), e ?? null);
-    }
+    if (saveNow && moved && draft) setEntry(draft, true);
     apply();
   }
   function cancelPending() {
@@ -82430,14 +82988,14 @@ function startArranger(o) {
     if (arranging) {
       if (!hit2) return;
       ev.preventDefault();
-      beginDrag(hit2.unit, hit2.group, ev.pointerId, ev.clientX, ev.clientY);
+      beginDrag(hit2, ev.pointerId, ev.clientX, ev.clientY);
       return;
     }
     if (!hit2 || ev.target.closest(INTERACTIVE)) return;
     if (onScrollbar(ev.target, ev.clientX, ev.clientY)) return;
     cancelPending();
     html.dataset.arrangePending = "1";
-    const p2 = { unit: hit2.unit, x: ev.clientX, y: ev.clientY, id: ev.pointerId, timer: 0 };
+    const p2 = { unit: hit2, x: ev.clientX, y: ev.clientY, id: ev.pointerId, timer: 0 };
     p2.timer = window.setTimeout(() => {
       if (pending !== p2) return;
       pending = null;
@@ -82445,7 +83003,7 @@ function startArranger(o) {
       window.getSelection?.()?.removeAllRanges();
       enter();
       const now = unitAt(p2.unit.el);
-      if (now) beginDrag(now.unit, now.group, p2.id, p2.x, p2.y);
+      if (now) beginDrag(now, p2.id, p2.x, p2.y);
     }, holdMs);
     pending = p2;
   };
@@ -82471,7 +83029,14 @@ function startArranger(o) {
     if (arranging && unitAt(ev.target)) {
       ev.preventDefault();
       ev.stopPropagation();
+      return;
     }
+    const size = ev.target.closest?.("[data-card-size]");
+    const unit = size && wide2() && entry3()?.free ? unitAt(size) : null;
+    if (!unit) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    resize(unit.id, nextSpan(spanOf(unit.id)));
   };
   const onMenu = (ev) => {
     if (pending || drag || arranging && unitAt(ev.target)) ev.preventDefault();
@@ -82507,11 +83072,14 @@ function startArranger(o) {
   window.addEventListener("touchcancel", onTouchEnd, true);
   window.addEventListener("keydown", onKey);
   window.addEventListener("hashchange", onRoute);
+  window.addEventListener("resize", schedule);
   schedule();
   return () => {
     leave();
     cancelPending();
     observer.disconnect();
+    sizes?.disconnect();
+    window.removeEventListener("resize", schedule);
     cancelAnimationFrame(frame);
     o.root.removeEventListener("pointerdown", onDown);
     window.removeEventListener("scroll", onScroll, true);
@@ -89199,12 +89767,12 @@ __export(scaleStory_exports, {
 var MUSCLE_METRIC_ID = "00000000-0000-7000-8000-000000000003";
 var WATER_PCT_METRIC_ID = "00000000-0000-7000-8000-000000000032";
 var WINDOW = 14;
-var GAP = 28;
+var GAP2 = 28;
 var MIN = 2;
 var mean14 = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
 function scaleStory(measurements, today) {
   const nowFrom = shiftDays(today, -(WINDOW - 1));
-  const beforeTo = shiftDays(today, -GAP);
+  const beforeTo = shiftDays(today, -GAP2);
   const beforeFrom = shiftDays(beforeTo, -(WINDOW - 1));
   const change2 = (key, id7, label, unit) => {
     const of = (a2, b2) => measurements.filter((m2) => m2.metricId === id7 && m2.date >= a2 && m2.date <= b2).map((m2) => m2.value);
@@ -89229,11 +89797,14 @@ function scaleStory(measurements, today) {
     const fatKg = (w.now * f2.now - w.before * f2.before) / 100;
     const leanKg = w.diff - fatKg;
     const kg5 = (v) => `${formatNumber(Math.abs(v), 1)} kg`;
-    const dir = (v, up, down) => v > 0 ? up : down;
+    const flat = (v) => Math.abs(v) < 0.05;
+    const dir = (v) => v > 0 ? "zugelegt" : "verloren";
+    const lean = "fettfreie Masse (Muskeln, Wasser, Glykogen)";
+    const sentence = flat(fatKg) ? `Rechnerisch ist deine Fettmasse unver\xE4ndert${flat(leanKg) ? `, ebenso die ${lean}` : `, du hast ${kg5(leanKg)} ${lean} ${dir(leanKg)}`}.` : `Rechnerisch hast du ${kg5(fatKg)} Fett ${dir(fatKg)}${flat(leanKg) ? `, die ${lean} ist unver\xE4ndert` : ` und ${kg5(leanKg)} ${lean} ${dir(leanKg)}`}.`;
     if (Math.abs(w.diff) < 0.3 && Math.abs(fatKg) < 0.3)
       verdict = "Dein K\xF6rper ist in den letzten Wochen stabil \u2013 Gewicht und Fettmasse haben sich kaum ver\xE4ndert.";
     else
-      verdict = `Rechnerisch hast du ${kg5(fatKg)} Fett ${dir(fatKg, "zugelegt", "verloren")} und ${kg5(leanKg)} fettfreie Masse (Muskeln, Wasser, Glykogen) ${dir(leanKg, "zugelegt", "verloren")}.${w.diff < 0 && leanKg < 0 && Math.abs(leanKg) > Math.abs(fatKg) ? " Mehr als die H\xE4lfte der Abnahme ist fettfrei \u2013 oft Wasser, aber achte auf Eiwei\xDF und Krafttraining." : w.diff > 0 && fatKg > leanKg ? " Die Zunahme ist \xFCberwiegend Fett." : ""}`;
+      verdict = `${sentence}${w.diff < 0 && leanKg < 0 && Math.abs(leanKg) > Math.abs(fatKg) ? " Mehr als die H\xE4lfte der Abnahme ist fettfrei \u2013 oft Wasser, aber achte auf Eiwei\xDF und Krafttraining." : w.diff > 0 && fatKg > leanKg ? " Die Zunahme ist \xFCberwiegend Fett." : ""}`;
   }
   return {
     changes,
@@ -89281,6 +89852,7 @@ function dayVerdict(inp) {
   const morning = inp.napNow && inp.napNow.now !== inp.napNow.morning ? inp.napNow.morning : null;
   const score2 = inp.napNow?.now ?? inp.day?.score ?? null;
   const brakes = [];
+  const hiddenBrakes = [];
   let band2 = score2 !== null ? scoreBand(score2) : r2.level ? FROM_LEVEL[r2.level] : null;
   if (band2 !== null) {
     for (const f2 of r2.factors) {
@@ -89291,9 +89863,9 @@ function dayVerdict(inp) {
     }
     if (inp.hrvRule) {
       band2 = "low";
-      brakes.push(
-        `HRV ${formatNumber(inp.hrvRule.value, 0)} ms \u2013 ${formatNumber(Math.abs(inp.hrvRule.change) * 100, 0)} % unter dem Mittel der 7 Vortage (${formatNumber(inp.hrvRule.baseline, 0)} ms)`
-      );
+      const text4 = `HRV ${formatNumber(inp.hrvRule.value, 0)} ms \u2013 ${formatNumber(Math.abs(inp.hrvRule.change) * 100, 0)} % unter dem Mittel der 7 Vortage (${formatNumber(inp.hrvRule.baseline, 0)} ms)`;
+      brakes.push(text4);
+      if (!r2.factors.some((f2) => f2.key === "hrv" && f2.level === "low")) hiddenBrakes.push(text4);
     }
   }
   const ongoing = (inp.advice ?? []).filter((a2) => a2.status === "act" && VERDICT_ONGOING_IDS.includes(a2.id)).map((a2) => ({ id: a2.id, title: a2.title, basis: a2.basis }));
@@ -89310,6 +89882,7 @@ function dayVerdict(inp) {
     action: band2 ? VERDICT_ACTIONS[band2] : null,
     factors: r2.factors,
     brakes,
+    hiddenBrakes,
     missing: r2.missing,
     ongoing,
     nap: inp.nap && inp.nap.belowTarget && inp.nap.reasons.length > 0 && inp.nap.doneMin < 20 ? { text: inp.nap.text, reasons: inp.nap.reasons.map((r4) => r4.text) } : null,
@@ -98007,7 +98580,8 @@ var microbiomeSteps_exports = {};
 __export(microbiomeSteps_exports, {
   TRIGGERS_ANCHOR: () => TRIGGERS_ANCHOR,
   TRIGGERS_STEP: () => TRIGGERS_STEP,
-  gutNextSteps: () => gutNextSteps
+  gutNextSteps: () => gutNextSteps,
+  stepTile: () => stepTile
 });
 var TRIGGERS_STEP = "Ausl\xF6ser pr\xFCfen: Die Karte \u201EM\xF6gliche Ausl\xF6ser\u201C zeigt, was vor schlechten Tagen gegessen wurde.";
 var TRIGGERS_ANCHOR = "gut-triggers";
@@ -98096,7 +98670,8 @@ function gutNextSteps(w) {
           steps: [
             "Beispiele: 40 g Haferflocken \u2248 4 g, 150 g gekochte Linsen \u2248 12 g, 1 EL Leinsamen \u2248 3 g, 1 Apfel \u2248 4 g.",
             "Langsam steigern und mehr trinken."
-          ]
+          ],
+          eaten: { date: w.today.date, fiberG: w.today.fiberG }
         });
         break;
       }
@@ -98149,13 +98724,25 @@ function gutNextSteps(w) {
       key: "penalty",
       label: "Abzug",
       gain: w.penalty,
-      status: `\u2212${w.penalty}: Alkohol an ${tage(w.alcoholDays)}, Hochverarbeitetes an ${tage(w.upfDays)}.`,
+      status: `${[
+        ...w.alcoholDays > 0 ? [`Alkohol an ${tage(w.alcoholDays)}`] : [],
+        ...w.upfDays > 0 ? [`Hochverarbeitetes an ${tage(w.upfDays)}`] : []
+      ].join(", ")}.`,
       steps: [
         "Jeder Tag ohne Alkohol bzw. ohne Hochverarbeitetes bringt einen Punkt zur\xFCck (je h\xF6chstens 5)."
       ]
     });
   const rank = (s) => s.key === "diary" ? 1e3 : s.gain ?? -1;
   return out.sort((a2, b) => rank(b) - rank(a2));
+}
+var LEAD_MAX = 80;
+function stepTile(s) {
+  const triggers = s.steps.includes(TRIGGERS_STEP);
+  const steps = s.steps.filter((t) => t !== TRIGGERS_STEP);
+  if (s.key === "penalty") return { lead: "Jeder Tag ohne = 1 Punkt", tips: steps, triggers };
+  const first = steps[0];
+  const lead = !s.eaten && !triggers && first && first.length <= LEAD_MAX ? first : null;
+  return { lead, tips: lead ? steps.slice(1) : steps, triggers };
 }
 
 // src/domain/restShift.ts
@@ -104712,7 +105299,7 @@ var NAVY7 = hex("#16233F");
 var INK7 = hex("#1B2540");
 var MUTED7 = hex("#6B7488");
 var LINE8 = hex("#D5DAE3");
-var ROW2 = hex("#E6E9EF");
+var ROW3 = hex("#E6E9EF");
 var ORANGE4 = hex("#E39B3B");
 var SOLL = hex("#B4691C");
 var HEAD_SUB = hex("#C9D2E6");
@@ -104844,7 +105431,7 @@ function cardsLayout(c, days3) {
           y += CLH2;
         }
         y += 3;
-        page.line(x, y, x + colW, y, ROW2);
+        page.line(x, y, x + colW, y, ROW3);
       }
     };
     const frame = () => page.rect(x, start, colW, y - start, { stroke: LINE8, width: 0.6 });
@@ -104868,7 +105455,7 @@ function cardsLayout(c, days3) {
         head3(true);
       }
       const rx = x;
-      if (i > 0) page.line(rx, y, rx + colW, y, ROW2);
+      if (i > 0) page.line(rx, y, rx + colW, y, ROW3);
       let tx = rx + CPAD;
       if (r2.img) {
         page.image(r2.img, tx, y + CPAD - 1, THUMB, THUMB);
@@ -104918,8 +105505,8 @@ function protocolLayout(c, days3) {
   };
   const colX = (i) => M9 + nameW + sollW + i * weekW;
   const vlines = (top, h) => {
-    if (sollW) page.line(M9 + nameW, top, M9 + nameW, top + h, ROW2);
-    for (let i = 0; i < weeks; i++) page.line(colX(i), top, colX(i), top + h, ROW2);
+    if (sollW) page.line(M9 + nameW, top, M9 + nameW, top + h, ROW3);
+    for (let i = 0; i < weeks; i++) page.line(colX(i), top, colX(i), top + h, ROW3);
   };
   const tableHead = (day2, cont) => {
     page.rect(M9, y, inner, 18, { fill: NAVY7 });
@@ -105010,7 +105597,7 @@ function protocolLayout(c, days3) {
         })
       );
       vlines(y, r2.h);
-      page.line(M9, y + r2.h, M9 + inner, y + r2.h, ROW2);
+      page.line(M9, y + r2.h, M9 + inner, y + r2.h, ROW3);
       y += r2.h;
     }
     const dh = 18;
@@ -106221,6 +106808,7 @@ export {
   optionalOf,
   overviewLinks_exports as overviewLinks,
   overviewToday_exports as overviewToday,
+  ownExercises_exports as ownExercises,
   pageView_exports as pageView,
   painNotes_exports as painNotes,
   parseBarcodeInput,

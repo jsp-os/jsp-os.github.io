@@ -17,11 +17,13 @@ import { cropPhoto, MACHINE_PHOTO_FRAMES, wholePhoto } from "./photocrop.js";
 import { sheetRoot } from "./sheets.js";
 import { today } from "./diary.js";
 import { machineModels } from "./trainingdb.js";
+import { initOwnExercises, ownExercisesHtml } from "./ownexercises.js";
 
 // Von app.js gesetzt (kein Import: navshell.js und workoutview.js hängen selbst an den Aktionen)
 let X = { rerender: () => {}, addExercise: () => {} };
 export function initNewMachine(ctx) {
   X = ctx;
+  initOwnExercises(ctx);
 }
 const rerenderKeepScroll = () => X.rerender();
 
@@ -269,7 +271,7 @@ export function ownMachinesHtml() {
   const own = all.filter((m) => m.origin === "app" && !m.archived);
   if (!own.length) return "";
   const missing = own.filter((m) => N().missingFields(m).length).length;
-  return `<div class="nm-own"><p><b>${own.length} eigene ${own.length === 1 ? "Maschine" : "Maschinen"}</b>${missing ? ` <span class="muted">· ${missing} unvollständig</span>` : ""}</p>
+  return `<div class="nm-own"><p><button type="button" class="linkbtn nm-own__count" data-act="ow-show">${own.length} eigene ${own.length === 1 ? "Maschine" : "Maschinen"}</button>${missing ? ` <span class="muted">· ${missing} unvollständig</span>` : ""}</p>
     <button class="btn sm" data-act="nm-export">Eigene Maschinen exportieren</button><div id="nm-export-result"></div>
     ${N()
       .officialMatches(all, dismissed())
@@ -277,7 +279,7 @@ export function ownMachinesHtml() {
         ({ own: m, official }) => `<div class="nm-own__match"><p>Deine Maschine <b>${esc(m.displayName)}</b> gibt es jetzt in der Datenbank: <b>${esc(official.manufacturer)} · ${esc(official.displayName)}</b></p>
       <div class="row-actions"><button class="btn sm primary" data-act="nm-merge" data-arg="${esc(N().mergeKey(m.id, official.id))}">Zusammenführen</button><button class="btn sm" data-act="nm-merge-no" data-arg="${esc(N().mergeKey(m.id, official.id))}">Nicht dieselbe</button></div></div>`,
       )
-      .join("")}</div>`;
+      .join("")}${ownExercisesHtml(all)}</div>`;
 }
 
 /** „Es fehlt noch: …“ bei einer unvollständigen eigenen Maschine */

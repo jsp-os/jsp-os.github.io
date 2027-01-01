@@ -399,21 +399,26 @@ export function viewInsights() {
   const hasAny = weekData.sleep.length + weekData.recovery.length + weekData.workouts.length + weekData.nutrition.length + weekData.measurements.length + weekData.lifestyle.length > 0;
   const kw = D.trends.isoWeek(week).week;
 
+  // Bereiche (wie PC 1.0.373): Auswahl statt einer sehr langen Seite. Karten anderer Bereiche werden gar
+  // nicht erst berechnet (1.409.0)
+  const PV = D.primeView;
+  const group = PV.parseInsightsGroup(S.insightsGroup);
+  const wanted = (id) => group === "all" || PV.insightsGroupOf(id) === group;
   const cards = [];
   // Weekly Reports (1.49.0): standardmäßig ganz oben, wie am PC
-  cards.push({ id: "weekly-reports", node: weeklyReportsCard(card) });
+  if (wanted("weekly-reports")) cards.push({ id: "weekly-reports", node: weeklyReportsCard(card) });
   // 1.54.0 wie am PC: Ziele, Empfehlungen zu den Hauptzielen, Datenqualität
-  cards.push({ id: "goals", node: targetGoalsCard(db, card, t) });
-  cards.push({ id: "period-review", node: periodReviewCard(db, card, t) });
-  cards.push({ id: "goal-advice", node: goalAdviceCard(db, card, t) });
-  cards.push({ id: "normal-range", node: normalRangeCard(db, t) });
-  cards.push({ id: "training-insights", node: trainingInsightsCard(db, t) });
+  if (wanted("goals")) cards.push({ id: "goals", node: targetGoalsCard(db, card, t) });
+  if (wanted("period-review")) cards.push({ id: "period-review", node: periodReviewCard(db, card, t) });
+  if (wanted("goal-advice")) cards.push({ id: "goal-advice", node: goalAdviceCard(db, card, t) });
+  if (wanted("normal-range")) cards.push({ id: "normal-range", node: normalRangeCard(db, t) });
+  if (wanted("training-insights")) cards.push({ id: "training-insights", node: trainingInsightsCard(db, t) });
   // Verbindungen (1.185.0, wie PC 1.0.254): Diät und Körper, Training, Schlaf, Gesundheit
   const conn = connData(db, t);
-  for (const area of D.connections.CONN_AREAS) cards.push({ id: `connections-${area}`, node: connectionsCard(card, area, conn, t) });
+  for (const area of D.connections.CONN_AREAS) if (wanted(`connections-${area}`)) cards.push({ id: `connections-${area}`, node: connectionsCard(card, area, conn, t) });
   // Einflüsse auf Schlaf und Erholung (1.203.0, wie PC 1.0.269)
-  cards.push({ id: "influence-matrix", node: influenceCard(card, conn, t) });
-  cards.push({ id: "data-quality", node: dataQualityCard(db, card, t) });
+  if (wanted("influence-matrix")) cards.push({ id: "influence-matrix", node: influenceCard(card, conn, t) });
+  if (wanted("data-quality")) cards.push({ id: "data-quality", node: dataQualityCard(db, card, t) });
   if (hasAny) {
     cards.push({
       id: "observations",
@@ -432,7 +437,7 @@ export function viewInsights() {
         { wide: true },
       ),
     });
-    cards.push({ id: "weekly-analysis", node: weeklyAnalysisCards(db, week, weekEnd, weekData) });
+    if (wanted("weekly-analysis")) cards.push({ id: "weekly-analysis", node: weeklyAnalysisCards(db, week, weekEnd, weekData) });
     for (const sec of s.sections) {
       cards.push({
         id: D.insights.weekSectionCardId(sec),
@@ -455,18 +460,18 @@ export function viewInsights() {
     });
   }
   const longData = O.insightsFor(db, D.trends.shiftDays(currentWeek, -7 * (ASSOCIATION_WEEKS - 1)), t);
-  cards.push({ id: "associations", node: associationsCard(longData, t) });
-  cards.push({ id: "coverage", node: coverageCard(longData, t) });
+  if (wanted("associations")) cards.push({ id: "associations", node: associationsCard(longData, t) });
+  if (wanted("coverage")) cards.push({ id: "coverage", node: coverageCard(longData, t) });
   // 1.89.0 wie am PC: weitere Auswertungen (parity.js)
-  cards.push({ id: "training-nutrition", node: PA.trainingNutritionCard(card, db, week, weekData.workouts) });
-  cards.push({ id: "supplement-sleep", node: PA.supplementSleepCard(card, db, O.insightsFor(db, D.trends.shiftDays(t, -84), t)) });
+  if (wanted("training-nutrition")) cards.push({ id: "training-nutrition", node: PA.trainingNutritionCard(card, db, week, weekData.workouts) });
+  if (wanted("supplement-sleep")) cards.push({ id: "supplement-sleep", node: PA.supplementSleepCard(card, db, O.insightsFor(db, D.trends.shiftDays(t, -84), t)) });
   const caffeineNode = PA.caffeineSleepCard(card, longData, (d) => CF.intakesOn(S.catalog, S.caffeine, d));
   if (caffeineNode) cards.push({ id: "caffeine", node: caffeineNode });
   // Spätes Training und Schlaf (1.119.0, wie PC 1.0.195)
-  cards.push({ id: "late-training", node: lateTrainingCard(longData) });
+  if (wanted("late-training")) cards.push({ id: "late-training", node: lateTrainingCard(longData) });
   // Echter Verbrauch aus dem Gewichtsverlauf (1.119.0, wie PC 1.0.195) – nur mit Einstellung am PC
   const tdeeMode = D.adaptiveTdee.parseTdeeMode(db.settings.get(D.adaptiveTdee.TDEE_MODE_KEY) ?? null);
-  if (tdeeMode !== "calculated") cards.push({ id: "adaptive-tdee", node: adaptiveTdeeCard(longData, t) });
+  if (tdeeMode !== "calculated") if (wanted("adaptive-tdee")) cards.push({ id: "adaptive-tdee", node: adaptiveTdeeCard(longData, t) });
   if (db.settings.get("secret_protocols") === "1") {
     const hrtNode = PA.hrtRecoveryCard(card, longData, SD.hrtEntriesOf(S.catalog, S.super));
     if (hrtNode) cards.push({ id: "hrt", node: hrtNode });
@@ -477,11 +482,8 @@ export function viewInsights() {
   const glucoseNode = readings.length ? glucoseContextHtml(S.catalog, readings) : "";
   if (glucoseNode) cards.push({ id: "glucose", node: glucoseNode });
   // Datenauszug mit PDF (1.93.0, wie ReportCard.tsx am PC)
-  cards.push({ id: "report", node: reportCard(db, card) });
+  if (wanted("report")) cards.push({ id: "report", node: reportCard(db, card) });
 
-  // Bereiche (wie PC 1.0.373): Auswahl statt einer sehr langen Seite
-  const PV = D.primeView;
-  const group = PV.parseInsightsGroup(S.insightsGroup);
   const arranged = arrangeCards(db, D.INSIGHTS_LAYOUT_KEY, cards).filter((c) => group === "all" || PV.insightsGroupOf(c.id) === group);
   const layout = D.parseLayout(db.settings.get(D.INSIGHTS_LAYOUT_KEY) ?? null);
   const groupBar = `<div class="seg-grid ins-groups" role="group" aria-label="Bereich der Auswertungen">${PV.INSIGHTS_GROUPS.map((g) => `<button class="btn sm${g.id === group ? " primary" : ""}" data-act="ins-group" data-arg="${g.id}" aria-pressed="${g.id === group}">${esc(g.label)}</button>`).join("")}</div>`;
@@ -516,6 +518,13 @@ export const insightsActions = {
     }
     X.toast(`Ab heute gilt ${D.formatNumber(Number(el.dataset.arg), 0)} kcal als Kalorienziel (Settings → Tagesziele).`);
     X.rerender();
+  },
+  // Overview „Datenqualität · Details“ (1.409.0, wie am PC): direkt zur Karte statt an den Anfang der langen Seite
+  "ins-coverage": () => {
+    const S = X.S;
+    if (!["all", "week"].includes(D.primeView.parseInsightsGroup(S.insightsGroup))) S.insightsGroup = "week";
+    X.go("insights");
+    document.querySelector('.ov-card[data-card="coverage"]')?.scrollIntoView({ block: "start" });
   },
   "ins-group": (el) => {
     X.S.insightsGroup = el.dataset.arg;

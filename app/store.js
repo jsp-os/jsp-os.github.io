@@ -13,16 +13,70 @@ export function useAccount(id) {
 }
 export const accountPrefix = () => ns;
 
+/**
+ * Verbindung zum Gerätespeicher. Das iPhone schließt sie manchmal, während die App im Hintergrund liegt
+ * (WebKit-Fehler 197050, 273827). Bis 1.408.0 blieb die tote Verbindung gemerkt: Alles danach Eingetragene stand
+ * nur auf dem Bildschirm. Seit 1.409.0 wird sie vergessen und neu geöffnet, sobald sie schließt oder scheitert.
+ */
 function open() {
   if (!dbPromise) {
-    dbPromise = new Promise((resolve, reject) => {
+    const p = new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, 1);
       req.onupgradeneeded = () => req.result.createObjectStore(STORE);
-      req.onsuccess = () => resolve(req.result);
+      req.onsuccess = () => {
+        const db = req.result;
+        db.onclose = () => forget(p);
+        db.onversionchange = () => {
+          db.close();
+          forget(p);
+        };
+        resolve(db);
+      };
       req.onerror = () => reject(req.error);
     });
+    dbPromise = p;
+    p.catch(() => forget(p));
   }
   return dbPromise;
+}
+
+function forget(p) {
+  if (dbPromise === p) dbPromise = null;
+}
+
+/** Fehler, bei denen ein neuer Versuch hilft: Verbindung weg, nicht „Speicher voll“ oder falsche Daten. */
+export function isConnectionError(e) {
+  if (!e) return true; // Abbruch ohne Grund: Die Verbindung wurde mitten im Vorgang geschlossen
+  if (["QuotaExceededError", "DataCloneError", "DataError"].includes(e.name)) return false;
+  return ["InvalidStateError", "UnknownError", "AbortError", "TransactionInactiveError"].includes(e.name) || /connection|closing|closed|lost/i.test(e.message ?? "");
+}
+
+const RETRY_MS = [0, 120, 600];
+
+/** Ein Vorgang; `work(os)` stellt die Anfragen und gibt eine Funktion zurück, die das Ergebnis liest. */
+async function run(mode, work, skip = null) {
+  let error = null;
+  for (const ms of RETRY_MS) {
+    if (ms) await new Promise((r) => setTimeout(r, ms));
+    if (skip?.()) return undefined;
+    const p = open();
+    try {
+      const db = await p;
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE, mode);
+        const read = work(tx.objectStore(STORE));
+        tx.oncomplete = () => resolve(read?.());
+        tx.onerror = () => reject(tx.error);
+        // ohne onabort wartete das Speichern bei vollem Speicher für immer, ohne Meldung
+        tx.onabort = () => reject(tx.error);
+      });
+    } catch (e) {
+      error = e;
+      if (!isConnectionError(e)) break;
+      forget(p);
+    }
+  }
+  throw error ?? new Error("Verbindung zum Gerätespeicher verloren");
 }
 
 export async function get(key) {
@@ -61,18 +115,15 @@ export const setGlobal = (key, value) => setRaw(GLOBAL + key, value);
 /** Alle Daten eines Kontos löschen (nur Konten am Handy, nie das Hauptkonto). */
 export async function clearAccount(id) {
   if (!id) throw new Error("Das Hauptkonto wird nicht gelöscht.");
-  const db = await open();
   const prefix = `${id}:`;
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, "readwrite");
-    const os = tx.objectStore(STORE);
+  await run("readwrite", (os) => {
     const req = os.getAllKeys();
     req.onsuccess = () => {
       for (const k of req.result) if (typeof k === "string" && k.startsWith(prefix)) os.delete(k);
     };
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
   });
+  for (const k of [...failed.keys()]) if (k.startsWith(prefix)) failed.delete(k);
+  tell();
 }
 
 /** Gehört der Schlüssel zum aktuellen Konto? Hauptkonto: Schlüssel ohne Konto-Vorsatz. */
@@ -84,30 +135,26 @@ function ownKey(k) {
 
 /** Alle Werte des aktuellen Kontos (Datensicherung, 1.99.0): { Schlüssel ohne Vorsatz: Wert }. */
 export async function exportAccount() {
-  const db = await open();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE);
-    const os = tx.objectStore(STORE);
+  return run("readonly", (os) => {
     const keysReq = os.getAllKeys();
     const valsReq = os.getAll();
-    tx.oncomplete = () => {
+    return () => {
       const out = {};
-      keysReq.result.forEach((k, i) => {
-        // aufgehobene PC-Dateien (1.395.0) gehören nicht in die Sicherung, die Daten stehen im Katalog
-        if (ownKey(k) && k !== `${ns}pcbase`) out[ns ? k.slice(ns.length) : k] = valsReq.result[i];
-      });
-      resolve(out);
+      // aufgehobene PC-Dateien (1.395.0) gehören nicht in die Sicherung, die Daten stehen im Katalog
+      const take = (k, v) => {
+        if (ownKey(k) && k !== `${ns}pcbase`) out[ns ? k.slice(ns.length) : k] = v;
+      };
+      keysReq.result.forEach((k, i) => take(k, valsReq.result[i]));
+      // noch nicht gespeicherte Werte gehören in die Sicherung
+      for (const [k, v] of failed) take(k, v);
+      return out;
     };
-    tx.onerror = () => reject(tx.error);
   });
 }
 
 /** Alle Werte des aktuellen Kontos durch `values` ersetzen (Wiederherstellung, in einem Schritt). */
 export async function replaceAccount(values) {
-  const db = await open();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, "readwrite");
-    const os = tx.objectStore(STORE);
+  await run("readwrite", (os) => {
     const req = os.getAllKeys();
     req.onsuccess = () => {
       for (const k of req.result) if (ownKey(k)) os.delete(k);
@@ -116,9 +163,9 @@ export async function replaceAccount(values) {
         os.put(k === "catalog" && v?.fileId ? { ...v, fileId: null } : v, ns + k);
       }
     };
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
   });
+  for (const k of [...failed.keys()]) if (ownKey(k)) failed.delete(k);
+  tell();
 }
 
 /**
@@ -126,42 +173,63 @@ export async function replaceAccount(values) {
  * `keys` ohne Konto-Vorsatz; Schlüssel mit „global:“ werden unverändert gelesen.
  */
 export async function getMany(keys) {
-  const db = await open();
   const full = keys.map((k) => (k.startsWith(GLOBAL) ? k : ns + k));
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE);
-    const os = tx.objectStore(STORE);
-    const out = {};
-    full.forEach((fk, i) => {
-      const req = os.get(fk);
-      req.onsuccess = () => {
-        out[keys[i]] = req.result ?? null;
-      };
-    });
-    tx.oncomplete = () => resolve(out);
-    tx.onerror = () => reject(tx.error);
-    tx.onabort = () => reject(tx.error);
+  return run("readonly", (os) => {
+    const reqs = full.map((fk) => os.get(fk));
+    return () => Object.fromEntries(keys.map((k, i) => [k, reqs[i].result ?? null]));
   });
 }
 
 async function getRaw(key) {
-  const db = await open();
-  return new Promise((resolve, reject) => {
-    const req = db.transaction(STORE).objectStore(STORE).get(key);
-    req.onsuccess = () => resolve(req.result ?? null);
-    req.onerror = () => reject(req.error);
+  return run("readonly", (os) => {
+    const req = os.get(key);
+    return () => req.result ?? null;
   });
 }
 
-async function setRaw(key, value) {
-  const db = await open();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, "readwrite");
-    tx.objectStore(STORE).put(value, key);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
+// ------------------------------------------------------------------ Nicht gespeicherte Werte (1.409.0)
+
+/** Schlüssel → letzter Wert, der sich nicht speichern ließ */
+const failed = new Map();
+/** Schlüssel → Nummer des jüngsten Schreibens: Ein Wiederholen darf nie einen neueren Wert überschreiben */
+const latest = new Map();
+let seq = 0;
+let lastError = null;
+let listener = null;
+
+/** `fn({ count, full })` bei jeder Änderung: Zahl der nicht gespeicherten Bereiche, `full` = Speicher voll. */
+export function onUnsaved(fn) {
+  listener = fn;
 }
+export const unsavedState = () => ({ count: failed.size, full: lastError?.name === "QuotaExceededError" });
+/** Nicht gespeicherte Werte mit vollem Schlüssel (für die Notkopie) */
+export const unsavedEntries = () => [...failed];
+const tell = () => listener?.(unsavedState());
+
+async function setRaw(key, value) {
+  const nr = ++seq;
+  latest.set(key, nr);
+  try {
+    await run("readwrite", (os) => void os.put(value, key), () => latest.get(key) !== nr);
+  } catch (e) {
+    // ein neueres Schreiben desselben Bereichs trägt den Wert schon mit
+    if (latest.get(key) !== nr) return;
+    lastError = e;
+    failed.set(key, value);
+    tell();
+    throw e;
+  }
+  if (latest.get(key) === nr && failed.delete(key)) tell();
+}
+
+/** Alles noch einmal speichern; true, wenn nichts mehr offen ist. */
+export async function retryUnsaved() {
+  for (const [k, v] of [...failed]) await setRaw(k, v).catch(() => {});
+  return failed.size === 0;
+}
+
+/** Wert mit vollem Schlüssel schreiben (Notkopie beim Start zurückholen). */
+export const setFull = (key, value) => setRaw(key, value);
 
 /** Bittet den Browser, die Daten nicht automatisch zu löschen. */
 export async function persist() {

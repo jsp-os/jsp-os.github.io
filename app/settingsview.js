@@ -22,6 +22,7 @@ import { cropPhoto } from "./photocrop.js";
 import { QUICK } from "./nav.js";
 import { LAYOUT_PAGES, setLayoutEditing } from "./layoutedit.js";
 import { faqCardHtml } from "./searchview.js";
+import { errorLogCard } from "./safeguard.js";
 import { modeSwitchHtml } from "./primemode.js";
 import { sensorikSettingsCard } from "./sensorik.js";
 
@@ -775,7 +776,7 @@ export function viewSettings() {
     ziele: [goalsCard, db ? weekGoalsCard(db) : "", db ? mainGoalsCard(db) : ""],
     erfassen: [db ? methodsCard(db) : "", db ? mealsCard(db) : "", quickCard(), db ? quickFillCard(db) : "", db ? remindersCard(db) : ""],
     app: [appearanceCard(), db ? dayStartCard(db) : "", sensorikSettingsCard(), restSignalCard(), db ? cardioSettingsCard(db) : "", db ? heartDisciplineCard(db) : "", db ? transferCard(db) : "", db ? layoutsCard(db) : ""],
-    weiteres: [db ? secretCard(db) : "", visionSettingsCard(), faqCardHtml(), helpCard],
+    weiteres: [db ? secretCard(db) : "", visionSettingsCard(), faqCardHtml(), helpCard, errorLogCard(esc)],
   };
   // Suche bleibt nach dem Neuzeichnen aktiv
   if (String(S.setQuery ?? "").trim()) queueMicrotask(applySettingsSearch);
