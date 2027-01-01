@@ -6829,3 +6829,13 @@ html:not([data-arranging]) .magazine > .magazine__body > .card-collapse { top: 1
 .mq-remove__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .gym-pick__leave { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 0 6px; }
 .gym-pick__leave p { flex: 1 1 100%; margin: 0; overflow-wrap: anywhere; }
+
+/* Umstände der Blutabnahme (1.408.0) */
+.lab-circ { margin-top: 14px; }
+.lab-circ__list { margin: 0; }
+.lab-circ__list > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.lab-circ__list dt { color: var(--muted); font-size: .88rem; flex: 0 1 45%; }
+.lab-circ__list dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.lab-circ__list dd .small { display: block; }
+.lab-circ__hint { margin: 10px 0 0; padding: 8px 10px; border-left: 3px solid var(--line); background: var(--surface-2); }
+.lab-circ__more { margin: 10px 0; }

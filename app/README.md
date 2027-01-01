@@ -5050,3 +5050,8 @@ nur, wenn nichts eingetragen ist.
 ## 1.407.0 (01.01.2027, PC 1.0.515): Magazin „Leverage – Die Kraft des Hebels“
 
 - iCoach.Me → Magazin, Training, 10 Seiten. Titelbild `icoach/magazin/leverage-kraft-des-hebels.jpg`, PDF unter `media/icoach/magazin/`.
+
+## 1.408.0 (01.01.2027, PC 1.0.516): Umstände der Blutabnahme, hs-CRP aus zwei Messungen
+
+- Health → Blutabnahmen: unter den Werten „Umstände der Abnahme“ (`circumstancesHtml` in `health.js`, Rechnung `domain/labCircumstances.ts`) aus den vorhandenen Einträgen.
+- Body → Longevity, Gesamtbild: hs-CRP wird erst ab zwei verwertbaren Messungen eingeordnet, dann mit deren Mittel.

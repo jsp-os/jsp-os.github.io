@@ -20,6 +20,8 @@ import { glucoseTabHtml } from "./glucose.js";
 import { appointmentsHtml } from "./extras.js";
 import * as W from "./wearabledata.js";
 import * as GLD from "./glucosedata.js";
+import * as CD from "./checklistdata.js";
+import { bookSourceLink } from "./icoach.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
 import { allergiesTabHtml, allergyActions, allergyInput, initAllergies } from "./allergyview.js";
 import { allergyState } from "./allergydata.js";
@@ -413,6 +415,18 @@ export function viewLabReport() {
   </main>`;
 }
 
+/** Umstände der Abnahme (1.408.0, wie PC 1.0.516): Training, Krankheit, Gewicht, Bilanz und Schlaf davor aus den vorhandenen Einträgen. */
+function circumstancesHtml(draw) {
+  const C = D.labCircumstances;
+  const { from, to } = C.circumstancesRange(draw.date);
+  const c = C.labCircumstances(draw, { ...O.insightsFor(buildDb(), from, to), dayStatus: CD.dayStatusOf(X.S.catalog, X.S.checklists ?? CD.emptyChecklistLocal(), from, to) });
+  return `<div class="lab-circ"><h4 class="lab-group__title">Umstände der Abnahme</h4>
+    <dl class="lab-circ__list">${c.rows.map((r) => `<div><dt>${esc(r.label)}</dt><dd><strong>${esc(r.value)}</strong>${r.note ? `<span class="muted small">${esc(r.note)}</span>` : ""}</dd></div>`).join("")}</dl>
+    ${c.hints.map((h) => `<p class="lab-circ__hint small"><strong>${esc(h.analytes.join(", "))}:</strong> ${esc(h.text)}</p>`).join("")}
+    <details class="lab-circ__more"><summary>Rechenweg und Fundstelle</summary><p class="muted small">${esc(C.LAB_CIRC_METHOD)}</p>
+      ${C.LAB_CIRC_SOURCES.map((s) => bookSourceLink(s, `${esc(D.connections.CONN_BOOK_LABELS[s.book])}: „${esc(s.title)}“`)).join("")}</details></div>`;
+}
+
 function drawDetails(draw, byId) {
   const groups = L()
     .LAB_CATEGORIES.map((c) => ({ c, results: draw.results.filter((r) => r.category === c) }))
@@ -446,6 +460,7 @@ function drawDetails(draw, byId) {
       const open = (draw.expected ?? []).filter((id) => !draw.results.some((r) => r.analyteId === id)).map((id) => byId.get(id)?.name).filter(Boolean);
       return draw.results.length && open.length ? `<p class="muted small">Noch ohne Wert: ${esc(open.join(", "))}</p>` : "";
     })()}
+    ${circumstancesHtml(draw)}
     <div class="row-actions lab-draw__actions">
       <button class="btn" data-act="lab-edit" data-arg="${esc(draw.id)}">Bearbeiten</button>
       ${reportPick("Befund (PDF)", draw.id)}
