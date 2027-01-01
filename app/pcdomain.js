@@ -41486,12 +41486,33 @@ var COACH_MODULES = [
     description: "Was Muskeln wachsen l\xE4sst \u2013 Reiz, Erholung und Fortschritt.",
     ask: ul("ultima2", "Muskelaufbau")
   },
+  {
+    id: "ausdauer",
+    title: "Ausdauer & Alltag",
+    description: "Grundlagenausdauer, Alltagsbewegung und Beweglichkeit.",
+    ask: ul("ultima2", "Ausdauer, Alltag, Beweglichkeit"),
+    videos: false
+  },
+  {
+    id: "planung",
+    title: "Planung & B\xFChne",
+    description: "Trainingsjahr planen, Zielgruppen und Wettkampf.",
+    ask: ul("ultima2", "Planung, Zielgruppen, B\xFChne"),
+    videos: false
+  },
   // Nutrition
   {
     id: "ernaehrung",
     title: "Ern\xE4hrung",
     description: "Kalorien, Makros, Mikron\xE4hrstoffe und Essensgestaltung.",
     ask: ul("ultima3", "Grundlagen der Ern\xE4hrung")
+  },
+  {
+    id: "stoffwechsel",
+    title: "Stoffwechsel",
+    description: "Verbrauch, Aufbau, Di\xE4t und Blutwerte \u2013 was den Stoffwechsel wirklich bewegt.",
+    ask: { kind: "book", book: "ultima9", thema: null },
+    videos: false
   },
   {
     id: "fettverbrennung",
@@ -41537,6 +41558,27 @@ var COACH_MODULES = [
     title: "Longevity",
     description: "Altern verstehen und bremsen \u2013 Kennzeichen, Vorsorge, Pl\xE4ne und Fallbeispiele.",
     ask: { kind: "book", book: "ultima1", thema: null },
+    videos: false
+  },
+  {
+    id: "zellalterung",
+    title: "Zellalterung",
+    description: "Was in der Zelle altert \u2013 und welche Hebel greifen.",
+    ask: ul("ultima1", "Wie wir altern"),
+    videos: false
+  },
+  {
+    id: "lebensphasen",
+    title: "Frau, Mann, Alter",
+    description: "Dieselben Regeln, andere Gewichtung \u2013 Training und Ern\xE4hrung je Lebensphase.",
+    ask: null,
+    videos: false
+  },
+  {
+    id: "hautundhaare",
+    title: "Haut & Haare",
+    description: "Hautalterung, Sonnenschutz und Haarausfall im Faktencheck.",
+    ask: ul("ultima6", "Organe"),
     videos: false
   },
   // Health
@@ -41585,6 +41627,20 @@ var COACH_MODULES = [
     ask: null
   },
   {
+    id: "psyche",
+    title: "Psyche & Kognition",
+    description: "Was den Kopf tr\xE4gt \u2013 Stimmung, Konzentration und Ged\xE4chtnis.",
+    ask: ul("ultima5", "Psyche und Kognition"),
+    videos: false
+  },
+  {
+    id: "praxis",
+    title: "Praxis & Mythen",
+    description: "Vom Wissen zur Entscheidung \u2013 Alltag, Beispiele und Mythen.",
+    ask: ul("ultima7", "Alltag und Beispiele"),
+    videos: false
+  },
+  {
     id: "querverbindungen",
     title: "Querverbindungen",
     description: "Wie Schlaf, Hormone, Ern\xE4hrung und Training zusammenh\xE4ngen.",
@@ -41594,7 +41650,7 @@ var COACH_MODULES = [
   {
     id: "quiz",
     title: "Quiz",
-    description: "Fragen aus allen sieben B\xE4nden \u2013 erst \xFCberlegen, dann aufl\xF6sen.",
+    description: "Fragen aus acht B\xE4nden \u2013 erst \xFCberlegen, dann aufl\xF6sen.",
     ask: null,
     videos: false
   }
@@ -41783,6 +41839,17 @@ var BOOKS = {
     edition: "Ultima-Edition, Stand Dezember 2026",
     collection: "Ultima Edition \xB7 Band 8 Mobility und Bewegung im Alltag",
     noPdf: true
+  },
+  ultima9: {
+    id: "ultima9",
+    title: "Ultima Edition \xB7 Band 9",
+    brand: "iCoach.Me",
+    subtitle: "Stoffwechsel im Bodybuilding: Energie, Aufbauphase, Di\xE4tphase",
+    description: "5 Teile mit 30 Kapiteln: Energieverbrauch, Energiesysteme und Hormone aus Sicht des Kraftsports, die Aufbauphase mit \xDCberschuss und 16-Wochen-Fahrplan, die Di\xE4tphase mit Muskelschutz, metabolischer Anpassung, Refeeds und Wettkampfdi\xE4t, Unterschiede, Substanzen, Messen und Jahresplan sowie Stoffwechselgesundheit mit stiller Entz\xFCndung und Blutwerten in Aufbau und Di\xE4t.",
+    pages: 95,
+    parts: 5,
+    edition: "Ultima-Edition, Stand Januar 2027",
+    collection: "Ultima Edition \xB7 Band 9 Stoffwechsel im Bodybuilding"
   }
 };
 var BOOK_ORDER = [
@@ -41793,7 +41860,8 @@ var BOOK_ORDER = [
   "ultima5",
   "ultima6",
   "ultima7",
-  "ultima8"
+  "ultima8",
+  "ultima9"
 ];
 var DOWNLOAD_BOOKS = BOOK_ORDER.filter((b) => !BOOKS[b].noPdf);
 var BOOK = BOOKS.ultima1;
@@ -80271,7 +80339,7 @@ var APP_FAQ = [
     area: "iCoach.me",
     device: "beide",
     question: "Wo finde ich die Ultima Edition und die Lerngrafiken?",
-    answer: "Unter iCoach.me: Downloads enth\xE4lt die sieben B\xE4nde der Ultima Edition (lesen, \xF6ffnen, speichern), Ask iCoach.me 4.128 Fragen und Antworten mit Band und Seite, Evolve 28 Module mit Lerngrafiken und das Quiz mit 992 Fragen. Die Lerngrafiken l\xE4dst du einmal mit \u201EEvolve-Pakete laden\u201C (am Handy \u201EAlle Module laden\u201C, am besten im WLAN).",
+    answer: "Unter iCoach.me: Downloads enth\xE4lt acht B\xE4nde der Ultima Edition (lesen, \xF6ffnen, speichern), Ask iCoach.me 4.362 Fragen und Antworten mit Band und Seite, Evolve 29 Module mit Lerngrafiken und das Quiz mit 1.149 Fragen. Die Lerngrafiken l\xE4dst du einmal mit \u201EEvolve-Pakete laden\u201C (am Handy \u201EAlle Module laden\u201C, am besten im WLAN).",
     keywords: ["masterclass", "ultima", "buch", "evolve", "quiz", "ask icoach", "lerngrafiken"]
   },
   {

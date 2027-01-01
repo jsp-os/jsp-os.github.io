@@ -1,9 +1,9 @@
 {
  "format": "lifespan-os-evolve-pakete",
  "version": 2,
- "created": "2026-12-05",
- "files": 2385,
- "bytes": 226803911,
+ "created": "2027-01-01",
+ "files": 2446,
+ "bytes": 232974143,
  "parts": [
   {
    "file": "Evolve-training-1.json",
@@ -706,6 +706,24 @@
    "parts": 2,
    "count": 3,
    "bytes": 326435
+  },
+  {
+   "file": "Evolve-stoffwechsel-1.json",
+   "module": "stoffwechsel",
+   "title": "Stoffwechsel",
+   "part": 1,
+   "parts": 2,
+   "count": 36,
+   "bytes": 3605379
+  },
+  {
+   "file": "Evolve-stoffwechsel-2.json",
+   "module": "stoffwechsel",
+   "title": "Stoffwechsel",
+   "part": 2,
+   "parts": 2,
+   "count": 25,
+   "bytes": 2564853
   }
  ]
 }

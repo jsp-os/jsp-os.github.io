@@ -35,7 +35,7 @@ const TABS = [
  * wenn man das Passwort eines Buchs nicht eingibt (1.16.1).
  */
 const MEDIA = "../media/icoach/";
-/** PDF-Dateien der sieben Bände der Ultima-Edition (mit Passwort verschlüsselt, seit 1.0.304). */
+/** PDF-Dateien der Bände 1–7 und 9 der Ultima-Edition (mit Passwort verschlüsselt, seit 1.0.304). */
 const BOOK_FILES = {
   ultima1: `${MEDIA}books/iCoachMe_Die_Masterclass_Ultima_Band1_Fundament.pdf`,
   ultima2: `${MEDIA}books/iCoachMe_Die_Masterclass_Ultima_Band2_Bewegung_und_Koerper.pdf`,
@@ -44,6 +44,7 @@ const BOOK_FILES = {
   ultima5: `${MEDIA}books/iCoachMe_Die_Masterclass_Ultima_Band5_Schlaf_Nervensystem_und_Geist.pdf`,
   ultima6: `${MEDIA}books/iCoachMe_Die_Masterclass_Ultima_Band6_Organe_Abwehr_und_Substanzen.pdf`,
   ultima7: `${MEDIA}books/iCoachMe_Die_Masterclass_Ultima_Band7_Praxis_und_Nachschlagen.pdf`,
+  ultima9: `${MEDIA}books/iCoachMe_Die_Masterclass_Ultima_Band9_Stoffwechsel_im_Bodybuilding.pdf`,
 };
 const magazinePdf = (id) => `${MEDIA}magazin/${encodeURIComponent(id)}.pdf`;
 
@@ -72,6 +73,7 @@ const FAQ_FILES = [
   ["ultima7", "icoach/icoachme-faq-ultima7.json"],
   // Band 8 (1.339.0, wie PC 1.0.401): nur Fragen & Antworten, kein PDF
   ["ultima8", "icoach/icoachme-faq-ultima8.json"],
+  ["ultima9", "icoach/icoachme-faq-ultima9.json"],
 ];
 const PAGE = 40;
 

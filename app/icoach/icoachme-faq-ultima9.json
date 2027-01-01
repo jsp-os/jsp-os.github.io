@@ -1,0 +1,3609 @@
+{
+ "meta": {
+  "titel": "iCoach.Me – Ultima Edition, Band 9: Stoffwechsel im Bodybuilding – Fragen & Antworten",
+  "quelle": "iCoach.Me – Ultima Edition, Band 9: Stoffwechsel im Bodybuilding, Stand Januar 2027",
+  "version": "1.2",
+  "erstellt": "2027-01-01",
+  "sprache": "de",
+  "anzahl_fragen": 157,
+  "anzahl_themen": 5,
+  "hinweistext_sicherheit": "Diese Information ersetzt keine ärztliche Diagnose, Therapie oder individuelle Beratung. Sprich bei Beschwerden, auffälligen Werten, Medikamenten oder vor größeren Änderungen mit deiner Ärztin oder deinem Arzt.",
+  "felder": {
+   "id": "Stabile ID (U<Band><Teil>-<Nr>)",
+   "kapitel": "Kapitelüberschrift im Buch",
+   "seiten": "Fundstelle im Buch (PDF-Seite)",
+   "stichworte": "Suchbegriffe für die App-Suche"
+  }
+ },
+ "themen": [
+  {
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "anzahl_fragen": 32,
+   "kapitel": [
+    "232. Stoffwechsel: Begriff und Grundprinzip",
+    "233. Die vier Bausteine des Energieverbrauchs",
+    "234. Energie im Satz: die drei Energiesysteme",
+    "235. Wohin die Nährstoffe gehen: Eiweiß, Kohlenhydrate, Fett",
+    "236. Die Hormone hinter Aufbau und Abbau",
+    "237. „Stoffwechsel anregen“: Mythen und echte Hebel"
+   ]
+  },
+  {
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "anzahl_fragen": 26,
+   "kapitel": [
+    "238. Der Körper im Überschuss",
+    "239. Die Größe des Überschusses",
+    "240. Makronährstoffe und Mahlzeiten im Aufbau",
+    "241. Lean Bulk, Dirty Bulk, Maingaining und Rekomposition",
+    "242. Der Aufbau in der Praxis: ein 16-Wochen-Fahrplan"
+   ]
+  },
+  {
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "anzahl_fragen": 50,
+   "kapitel": [
+    "243. Der Körper im Defizit",
+    "244. Tempo, Defizit und Dauer",
+    "245. Muskelschutz: Eiweiß, Training, Schlaf",
+    "246. Kohlenhydrate, Fett und Diätformen in der Diät",
+    "247. Metabolische Anpassung in der Diät",
+    "248. Hormone und niedrige Energieverfügbarkeit",
+    "249. Refeeds, Diätpausen und Reverse Diet",
+    "250. Wettkampfdiät, Peak Week und die Zeit danach",
+    "251. Die Diät in der Praxis: Fahrplan und Plateau-Protokoll"
+   ]
+  },
+  {
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "anzahl_fragen": 24,
+   "kapitel": [
+    "252. Frauen, Männer, Ältere: Unterschiede im Stoffwechsel",
+    "253. Supplemente, „Fatburner“ und Substanzen aus Stoffwechselsicht",
+    "254. Messen und steuern",
+    "255. Das Jahr planen: Aufbau, Diät und Erhalt im Wechsel",
+    "256. Mythen-Check und Glossar"
+   ]
+  },
+  {
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "anzahl_fragen": 25,
+   "kapitel": [
+    "257. Fettgewebe als Organ: Speicher, Botenstoffe, persönliche Grenze",
+    "258. Stille Entzündung: Ursache oder Folge?",
+    "259. „Entzündungshemmend leben“ im Faktencheck",
+    "260. Stoffwechselwerte in Aufbau und Diät richtig lesen",
+    "261. Dranbleiben: Gewohnheiten und Kontrolle nach Monaten"
+   ]
+  }
+ ],
+ "fragen": [
+  {
+   "id": "U9A-001",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "232. Stoffwechsel: Begriff und Grundprinzip",
+   "frage": "Was bedeutet „Stoffwechsel“ eigentlich?",
+   "antwort": "Die Summe aller Auf-, Ab- und Umbauvorgänge im Körper. Es ist kein einzelner Regler. Für deine Figur zählen zwei Dinge: die Energiebilanz, die über das Gewicht entscheidet, und die Verteilung, die entscheidet, ob Muskel oder Fett auf- oder abgebaut wird.",
+   "seiten": [
+    7
+   ],
+   "stichworte": [
+    "Stoffwechsel",
+    "Metabolismus",
+    "anabol",
+    "katabol",
+    "Energiebilanz",
+    "ATP"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-002",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "232. Stoffwechsel: Begriff und Grundprinzip",
+   "frage": "Habe ich einen langsamen Stoffwechsel?",
+   "antwort": "Sehr wahrscheinlich nicht. Der Ruheumsatz hängt vor allem an der fettfreien Masse; die großen Unterschiede zwischen Menschen entstehen durch Körpergröße, Muskelmasse und Alltagsbewegung. Wer weniger verbraucht als erwartet, bewegt sich meist weniger oder ist kleiner und leichter.",
+   "seiten": [
+    7
+   ],
+   "stichworte": [
+    "Stoffwechsel",
+    "Metabolismus",
+    "anabol",
+    "katabol",
+    "Energiebilanz",
+    "ATP"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-003",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "232. Stoffwechsel: Begriff und Grundprinzip",
+   "frage": "Was heißt anabol und katabol?",
+   "antwort": "Anabol heißt aufbauend, katabol abbauend. Beides läuft in jeder Zelle gleichzeitig. Entscheidend ist die Bilanz über Tage und Wochen, nicht der Zustand nach einer einzelnen Mahlzeit oder einer Trainingseinheit.",
+   "seiten": [
+    8
+   ],
+   "stichworte": [
+    "Stoffwechsel",
+    "Metabolismus",
+    "anabol",
+    "katabol",
+    "Energiebilanz",
+    "ATP"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-004",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "232. Stoffwechsel: Begriff und Grundprinzip",
+   "frage": "Kann ich gleichzeitig Fett verlieren und Muskeln aufbauen?",
+   "antwort": "Ja, weil Fettgewebe und Muskulatur eigene Bilanzen haben. Am besten gelingt das Anfängern, Wiedereinsteigern und Menschen mit mehr Körperfett. Je trainierter und schlanker du bist, desto kleiner wird der Spielraum. Mehr dazu in Kapitel 241.",
+   "seiten": [
+    8
+   ],
+   "stichworte": [
+    "Stoffwechsel",
+    "Metabolismus",
+    "anabol",
+    "katabol",
+    "Energiebilanz",
+    "ATP",
+    "Fett",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-005",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "232. Stoffwechsel: Begriff und Grundprinzip",
+   "frage": "Ist Eiweiß ein Energiespeicher wie Fett?",
+   "antwort": "Nein. Es gibt kein Eiweißdepot für schlechte Zeiten. Jedes Gramm Eiweiß im Körper hat eine Funktion. Wenn der Körper Eiweiß als Brennstoff nutzt, baut er funktionierendes Gewebe ab – deshalb ist Muskelschutz in der Diät so wichtig.",
+   "seiten": [
+    8
+   ],
+   "stichworte": [
+    "Stoffwechsel",
+    "Metabolismus",
+    "anabol",
+    "katabol",
+    "Energiebilanz",
+    "ATP",
+    "Eiweiß",
+    "Energiespeicher",
+    "Fett"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-006",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "233. Die vier Bausteine des Energieverbrauchs",
+   "frage": "Wie viele Kalorien verbrennt ein Kilogramm Muskel zusätzlich?",
+   "antwort": "In Ruhe etwa 13 kcal am Tag. Zehn Kilogramm mehr Muskulatur ergeben rund 130 kcal. Der Nutzen von Muskulatur für den Stoffwechsel liegt vor allem darin, dass sie Kohlenhydrate speichert, Bewegung teurer macht und die Verteilung eines Überschusses verbessert.",
+   "seiten": [
+    11
+   ],
+   "stichworte": [
+    "Energieverbrauch",
+    "Grundumsatz",
+    "NEAT",
+    "Ruheumsatz",
+    "Thermogenese",
+    "Kalorienverbrauch",
+    "Kalorien",
+    "Kilogramm",
+    "Muskel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-007",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "233. Die vier Bausteine des Energieverbrauchs",
+   "frage": "Wie viel verbrauche ich bei einer Krafteinheit?",
+   "antwort": "Weniger, als Uhren anzeigen. Ein kurzes Programm mit acht Übungen und zwei Sätzen kostet netto etwa 70 bis 145 kcal. Lange Einheiten mit viel Volumen liegen höher, ersetzen aber kein Defizit über die Ernährung.",
+   "seiten": [
+    11
+   ],
+   "stichworte": [
+    "Energieverbrauch",
+    "Grundumsatz",
+    "NEAT",
+    "Ruheumsatz",
+    "Thermogenese",
+    "Kalorienverbrauch",
+    "Krafteinheit"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-008",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "233. Die vier Bausteine des Energieverbrauchs",
+   "frage": "Wird mein Stoffwechsel ab 30 langsamer?",
+   "antwort": "Bezogen auf die fettfreie Masse nicht. In der größten Messreihe blieb der Verbrauch von 20 bis 60 Jahren stabil und sank erst danach um etwa 0,7 % pro Jahr. Was vorher sinkt, sind Muskelmasse und Bewegung – und beides kannst du halten.",
+   "seiten": [
+    11
+   ],
+   "stichworte": [
+    "Energieverbrauch",
+    "Grundumsatz",
+    "NEAT",
+    "Ruheumsatz",
+    "Thermogenese",
+    "Kalorienverbrauch",
+    "Stoffwechsel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-009",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "233. Die vier Bausteine des Energieverbrauchs",
+   "frage": "Was ist NEAT?",
+   "antwort": "Die Energie aller Bewegungen, die kein Sport sind: Gehen, Stehen, Treppen, Hausarbeit, Gestikulieren. NEAT ist der Posten, der sich zwischen Menschen am stärksten unterscheidet, und er sinkt in einer Diät oft unbemerkt.",
+   "seiten": [
+    11
+   ],
+   "stichworte": [
+    "Energieverbrauch",
+    "Grundumsatz",
+    "NEAT",
+    "Ruheumsatz",
+    "Thermogenese",
+    "Kalorienverbrauch"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-010",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "233. Die vier Bausteine des Energieverbrauchs",
+   "frage": "Warum nehmen manche trotz viel Essen kaum zu?",
+   "antwort": "Bei ihnen steigt im Überschuss die Alltagsbewegung unwillkürlich stark an. In einem Überfütterungsversuch erklärte dieser Anstieg eine zehnfach unterschiedliche Fettzunahme. Solche „Hardgainer“ brauchen schlicht einen größeren gemessenen Überschuss.",
+   "seiten": [
+    11
+   ],
+   "stichworte": [
+    "Energieverbrauch",
+    "Grundumsatz",
+    "NEAT",
+    "Ruheumsatz",
+    "Thermogenese",
+    "Kalorienverbrauch",
+    "Essen"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-011",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "233. Die vier Bausteine des Energieverbrauchs",
+   "frage": "Verbrennt Eiweiß wirklich Kalorien bei der Verdauung?",
+   "antwort": "Ja. Etwa 20 bis 30 % der Energie aus Eiweiß gehen für Verdauung und Verarbeitung verloren, bei Kohlenhydraten 5 bis 10 %, bei Fett 0 bis 3 %. Das ist ein echter, aber kleiner Vorteil eiweißreicher Kost.",
+   "seiten": [
+    11
+   ],
+   "stichworte": [
+    "Energieverbrauch",
+    "Grundumsatz",
+    "NEAT",
+    "Ruheumsatz",
+    "Thermogenese",
+    "Kalorienverbrauch",
+    "Eiweiß",
+    "Kalorien",
+    "Verdauung"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-012",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "234. Energie im Satz: die drei Energiesysteme",
+   "frage": "Welches Energiesystem nutzt mein Körper beim Krafttraining?",
+   "antwort": "In den ersten Sekunden eines Satzes Kreatinphosphat, bei längeren Sätzen zunehmend die Glykolyse aus Glykogen. Die Erholung in der Satzpause läuft mit Sauerstoff. Die Systeme überlappen sich, sie schalten nicht hart um.",
+   "seiten": [
+    13
+   ],
+   "stichworte": [
+    "Energiesysteme",
+    "Kreatinphosphat",
+    "Glykolyse",
+    "Laktat",
+    "Glykogen",
+    "Mitochondrien",
+    "Energiesystem",
+    "Körper",
+    "Krafttraining"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-013",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "234. Energie im Satz: die drei Energiesysteme",
+   "frage": "Macht Laktat Muskelkater?",
+   "antwort": "Nein. Laktat wird binnen einer Stunde wieder verstoffwechselt und dient anderen Geweben als Brennstoff. Muskelkater entsteht durch kleinste Schäden in der Muskelfaser und die folgende Entzündungsreaktion.",
+   "seiten": [
+    13
+   ],
+   "stichworte": [
+    "Energiesysteme",
+    "Kreatinphosphat",
+    "Glykolyse",
+    "Laktat",
+    "Glykogen",
+    "Mitochondrien",
+    "Muskelkater"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-014",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "234. Energie im Satz: die drei Energiesysteme",
+   "frage": "Sind meine Glykogenspeicher nach dem Training leer?",
+   "antwort": "Nein. Eine typische Krafteinheit verbraucht etwa ein Viertel bis zwei Fünftel des Glykogens in den trainierten Muskeln. Mit 3 bis 5 g Kohlenhydraten je Kilogramm Körpergewicht am Tag füllst du das problemlos auf.",
+   "seiten": [
+    14
+   ],
+   "stichworte": [
+    "Energiesysteme",
+    "Kreatinphosphat",
+    "Glykolyse",
+    "Laktat",
+    "Glykogen",
+    "Mitochondrien",
+    "Glykogenspeicher",
+    "Training"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-015",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "234. Energie im Satz: die drei Energiesysteme",
+   "frage": "Brauche ich viele Kohlenhydrate für gutes Krafttraining?",
+   "antwort": "Für Einheiten mit bis zu zehn Sätzen je Muskelgruppe zeigen die Studien keinen Leistungsvorteil durch mehr Kohlenhydrate. Bei sehr hohem Volumen können sie helfen. Im Aufbau erleichtern sie außerdem das Erreichen des Überschusses.",
+   "seiten": [
+    14
+   ],
+   "stichworte": [
+    "Energiesysteme",
+    "Kreatinphosphat",
+    "Glykolyse",
+    "Laktat",
+    "Glykogen",
+    "Mitochondrien",
+    "Kohlenhydrate",
+    "Krafttraining"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-016",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "234. Energie im Satz: die drei Energiesysteme",
+   "frage": "Zerstört Cardio meine Muskeln?",
+   "antwort": "Nein. In einer Meta-Analyse über 43 Studien bremste Ausdauertraining weder Muskelwachstum noch Maximalkraft. Nur die Schnellkraft kann leiden, wenn Kraft und Ausdauer in derselben Einheit liegen.",
+   "seiten": [
+    14
+   ],
+   "stichworte": [
+    "Energiesysteme",
+    "Kreatinphosphat",
+    "Glykolyse",
+    "Laktat",
+    "Glykogen",
+    "Mitochondrien",
+    "Cardio",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-017",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "235. Wohin die Nährstoffe gehen: Eiweiß, Kohlenhydrate, Fett",
+   "frage": "Wie viel Eiweiß kann der Körper pro Mahlzeit verwerten?",
+   "antwort": "Eine feste Obergrenze gibt es nicht. In einer Studie von 2023 lösten 100 g Eiweiß nach dem Training eine stärkere und über zwölf Stunden anhaltende aufbauende Antwort aus als 25 g. Entscheidend ist die Tagesmenge; drei bis fünf Mahlzeiten mit je 0,4 bis 0,55 g je Kilogramm sind ein guter Rahmen.",
+   "seiten": [
+    16
+   ],
+   "stichworte": [
+    "Eiweiß",
+    "Protein",
+    "Kohlenhydrate",
+    "Fett",
+    "Muskelproteinsynthese",
+    "Nährstoffe",
+    "Körper",
+    "Mahlzeit"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-018",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "235. Wohin die Nährstoffe gehen: Eiweiß, Kohlenhydrate, Fett",
+   "frage": "Schadet viel Eiweiß den Nieren?",
+   "antwort": "Bei gesunden Nieren nicht: Eine Meta-Analyse von 2018 fand keinen Unterschied in der Nierenfunktion zwischen eiweißreicher und normaler Kost. Bei bestehender Nierenerkrankung gehört die Eiweißmenge in ärztliche Hand.",
+   "seiten": [
+    16
+   ],
+   "stichworte": [
+    "Eiweiß",
+    "Protein",
+    "Kohlenhydrate",
+    "Fett",
+    "Muskelproteinsynthese",
+    "Nährstoffe",
+    "Nieren"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-019",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "235. Wohin die Nährstoffe gehen: Eiweiß, Kohlenhydrate, Fett",
+   "frage": "Warum baue ich in der Diät schlechter Muskeln auf?",
+   "antwort": "Weil bei Energiemangel die Neubildung von Muskeleiweiß sinkt – in einem Versuch nach fünf Tagen um 27 %. Der Abbau steigt dabei kaum. Krafttraining und Eiweiß heben die Neubildung wieder an.",
+   "seiten": [
+    16
+   ],
+   "stichworte": [
+    "Eiweiß",
+    "Protein",
+    "Kohlenhydrate",
+    "Fett",
+    "Muskelproteinsynthese",
+    "Nährstoffe",
+    "Diät",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-020",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "235. Wohin die Nährstoffe gehen: Eiweiß, Kohlenhydrate, Fett",
+   "frage": "Werden Kohlenhydrate im Körper zu Fett?",
+   "antwort": "Nur in geringem Maß. Bei Überschuss verbrennt der Körper mehr Kohlenhydrate und dafür weniger Fett; das mitgegessene Fett wird gespeichert. Von überschüssigen Kohlenhydraten werden 75 bis 85 % gespeichert, von überschüssigem Fett 90 bis 95 %.",
+   "seiten": [
+    17
+   ],
+   "stichworte": [
+    "Eiweiß",
+    "Protein",
+    "Kohlenhydrate",
+    "Fett",
+    "Muskelproteinsynthese",
+    "Nährstoffe",
+    "Körper"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-021",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "235. Wohin die Nährstoffe gehen: Eiweiß, Kohlenhydrate, Fett",
+   "frage": "Verschwinden Fettzellen beim Abnehmen?",
+   "antwort": "Nein. Ihre Zahl bleibt im Erwachsenenalter weitgehend gleich; etwa 10 % werden pro Jahr erneuert. Beim Abnehmen werden die Zellen kleiner, nicht weniger.",
+   "seiten": [
+    17
+   ],
+   "stichworte": [
+    "Eiweiß",
+    "Protein",
+    "Kohlenhydrate",
+    "Fett",
+    "Muskelproteinsynthese",
+    "Nährstoffe",
+    "Verschwinden",
+    "Fettzellen",
+    "Abnehmen"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-022",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "236. Die Hormone hinter Aufbau und Abbau",
+   "frage": "Welche Hormone sinken in einer Diät?",
+   "antwort": "Leptin, das aktive Schilddrüsenhormon T3, IGF-1, Insulin und bei Männern Testosteron. Cortisol und das Hungerhormon Ghrelin steigen. In Studien an Wettkampfathleten haben sich diese Werte nach der Erholungsphase wieder normalisiert.",
+   "seiten": [
+    19
+   ],
+   "stichworte": [
+    "Hormone",
+    "Testosteron",
+    "Insulin",
+    "Cortisol",
+    "Schilddrüse",
+    "Leptin",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-023",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "236. Die Hormone hinter Aufbau und Abbau",
+   "frage": "Schadet eine Diät dauerhaft der Schilddrüse?",
+   "antwort": "In den vorliegenden Studien nicht. Das aktive Hormon T3 fällt als Sparmaßnahme und steigt mit mehr Energie wieder an; bei Natural-Athleten lag es zwölf Wochen nach dem Wettkampf wieder im Normalbereich. Es kann aber einige Monate dauern. Bleiben die Werte auffällig, gehört das zur Ärztin oder zum Arzt.",
+   "seiten": [
+    19
+   ],
+   "stichworte": [
+    "Hormone",
+    "Testosteron",
+    "Insulin",
+    "Cortisol",
+    "Schilddrüse",
+    "Leptin",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-024",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "236. Die Hormone hinter Aufbau und Abbau",
+   "frage": "Muss ich zwischen den Mahlzeiten lange Pausen lassen, damit Fett verbrannt wird?",
+   "antwort": "Nein. Nach dem Essen wird kurzzeitig weniger Fett verbrannt, aber für die Fettbilanz zählt die Summe über den ganzen Tag. Die Mahlzeitenzahl ist für Gewicht und Körperfett nicht entscheidend.",
+   "seiten": [
+    19
+   ],
+   "stichworte": [
+    "Hormone",
+    "Testosteron",
+    "Insulin",
+    "Cortisol",
+    "Schilddrüse",
+    "Leptin",
+    "Mahlzeiten",
+    "Pausen",
+    "Fett"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-025",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "236. Die Hormone hinter Aufbau und Abbau",
+   "frage": "Kann ich mein Testosteron über die Ernährung steigern?",
+   "antwort": "Du kannst vor allem vermeiden, dass es fällt: durch genug Energie, nicht zu wenig Fett, ausreichend Schlaf und einen nicht zu niedrigen Körperfettanteil. Einzelne Lebensmittel heben den Wert eines Gesunden nicht in einem Maß, das am Muskel ankommt.",
+   "seiten": [
+    19
+   ],
+   "stichworte": [
+    "Hormone",
+    "Testosteron",
+    "Insulin",
+    "Cortisol",
+    "Schilddrüse",
+    "Leptin",
+    "Ernährung"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-026",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "236. Die Hormone hinter Aufbau und Abbau",
+   "frage": "Warum habe ich in der Diät so viel Hunger?",
+   "antwort": "Weil Leptin fällt und Ghrelin steigt. Der Körper meldet damit schrumpfende Speicher. Der Hunger ist ein Zeichen, dass die Diät wirkt – und ein Grund, sie zeitlich zu begrenzen.",
+   "seiten": [
+    19
+   ],
+   "stichworte": [
+    "Hormone",
+    "Testosteron",
+    "Insulin",
+    "Cortisol",
+    "Schilddrüse",
+    "Leptin",
+    "Diät",
+    "Hunger"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-027",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "237. „Stoffwechsel anregen“: Mythen und echte Hebel",
+   "frage": "Wie kann ich meinen Stoffwechsel anregen?",
+   "antwort": "Mit den unspektakulären Dingen: mehr Alltagsbewegung, Krafttraining, eiweißreiche Kost und genug Schlaf. Sie vergrößern den Verbrauch um Hunderte Kilokalorien oder verbessern die Verteilung. Gewürze, Tee und kaltes Wasser bringen allenfalls Dutzende.",
+   "seiten": [
+    22
+   ],
+   "stichworte": [
+    "Stoffwechsel anregen",
+    "ankurbeln",
+    "Stoffwechselkur",
+    "Fatburner",
+    "Thermogenese",
+    "Mythen",
+    "Stoffwechsel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-028",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "237. „Stoffwechsel anregen“: Mythen und echte Hebel",
+   "frage": "Bringt grüner Tee etwas für den Stoffwechsel?",
+   "antwort": "Ein wenig. In kurzen Laborversuchen stieg der Verbrauch mit Tee-Catechinen und Koffein um knapp 5 %, rund 100 kcal am Tag – etwa so viel wie mit Koffein allein. Bei täglichem Gebrauch gewöhnt sich der Körper.",
+   "seiten": [
+    22
+   ],
+   "stichworte": [
+    "Stoffwechsel anregen",
+    "ankurbeln",
+    "Stoffwechselkur",
+    "Fatburner",
+    "Thermogenese",
+    "Mythen",
+    "Tee",
+    "Stoffwechsel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-029",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "237. „Stoffwechsel anregen“: Mythen und echte Hebel",
+   "frage": "Kurbeln viele kleine Mahlzeiten den Stoffwechsel an?",
+   "antwort": "Nein. Die Verdauungsarbeit hängt an der Gesamtmenge, nicht an der Zahl der Mahlzeiten. Ein scheinbarer Vorteil in einer Meta-Analyse verschwand, als man eine einzelne Studie herausnahm.",
+   "seiten": [
+    22
+   ],
+   "stichworte": [
+    "Stoffwechsel anregen",
+    "ankurbeln",
+    "Stoffwechselkur",
+    "Fatburner",
+    "Thermogenese",
+    "Mythen",
+    "Mahlzeiten",
+    "Stoffwechsel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-030",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "237. „Stoffwechsel anregen“: Mythen und echte Hebel",
+   "frage": "Ist eine Stoffwechselkur mit 500 Kalorien sinnvoll?",
+   "antwort": "Nein. Sie ist eine Crash-Diät. Solche Diäten haben langfristig keinen Vorteil und kosten mehr Muskulatur. Für die Zugabe eines Hormons fand eine Meta-Analyse keinen Wirksamkeitsbeleg. Für Kraftsportler ist die Kur ungeeignet.",
+   "seiten": [
+    22
+   ],
+   "stichworte": [
+    "Stoffwechsel anregen",
+    "ankurbeln",
+    "Stoffwechselkur",
+    "Fatburner",
+    "Thermogenese",
+    "Mythen",
+    "Kalorien"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-031",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "237. „Stoffwechsel anregen“: Mythen und echte Hebel",
+   "frage": "Gibt es den Hungerstoffwechsel?",
+   "antwort": "Es gibt eine Sparanpassung, aber keinen Schalter. Der Körper verbraucht in der Diät etwas weniger als erwartet, fließend und abhängig von Größe und Dauer des Defizits. Den Fettabbau stellt er nicht ein.",
+   "seiten": [
+    22
+   ],
+   "stichworte": [
+    "Stoffwechsel anregen",
+    "ankurbeln",
+    "Stoffwechselkur",
+    "Fatburner",
+    "Thermogenese",
+    "Mythen",
+    "Hungerstoffwechsel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9A-032",
+   "teil": 1,
+   "thema": "Der Stoffwechsel des Kraftsportlers",
+   "kapitel": "237. „Stoffwechsel anregen“: Mythen und echte Hebel",
+   "frage": "Wie wichtig ist Schlaf für den Stoffwechsel?",
+   "antwort": "Sehr. In einem Diätversuch verloren Menschen mit 5,5 statt 8,5 Stunden Schlaf 55 % weniger Fett und dafür mehr fettfreie Masse. Kein Supplement hat einen vergleichbaren Effekt.",
+   "seiten": [
+    22
+   ],
+   "stichworte": [
+    "Stoffwechsel anregen",
+    "ankurbeln",
+    "Stoffwechselkur",
+    "Fatburner",
+    "Thermogenese",
+    "Mythen",
+    "Schlaf",
+    "Stoffwechsel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-001",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "238. Der Körper im Überschuss",
+   "frage": "Was passiert mit überschüssigen Kalorien?",
+   "antwort": "Ein Teil wird zusätzlich verbrannt, der Rest gespeichert – als Fett und als fettfreie Masse. Ohne Training landen etwa zwei Drittel im Fett. Mit Krafttraining und genug Eiweiß verschiebt sich die Verteilung zum Muskel.",
+   "seiten": [
+    25
+   ],
+   "stichworte": [
+    "Überschuss",
+    "Bulking",
+    "Aufbauphase",
+    "Überfütterung",
+    "Masseaufbau",
+    "Kalorienüberschuss",
+    "Kalorien"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-002",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "238. Der Körper im Überschuss",
+   "frage": "Baue ich durch mehr Essen automatisch Muskeln auf?",
+   "antwort": "Nein. Ohne Trainingsreiz wird aus einem Überschuss vor allem Fett. In einem Stationsversuch entschied allein der Eiweißanteil, ob Magermasse dazukam; die Fettzunahme hing nur an den Kalorien.",
+   "seiten": [
+    25
+   ],
+   "stichworte": [
+    "Überschuss",
+    "Bulking",
+    "Aufbauphase",
+    "Überfütterung",
+    "Masseaufbau",
+    "Kalorienüberschuss",
+    "Essen",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-003",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "238. Der Körper im Überschuss",
+   "frage": "Warum nehmen zwei Menschen bei gleichem Überschuss verschieden zu?",
+   "antwort": "Wegen der Veranlagung und der Alltagsbewegung. In einem Zwillingsversuch reichte die Zunahme bei identischem Überschuss von 4,3 bis 13,3 kg; Zwillinge reagierten ähnlich. Manche Menschen verbrennen einen Überschuss durch unwillkürlich mehr Bewegung.",
+   "seiten": [
+    25
+   ],
+   "stichworte": [
+    "Überschuss",
+    "Bulking",
+    "Aufbauphase",
+    "Überfütterung",
+    "Masseaufbau",
+    "Kalorienüberschuss",
+    "Menschen"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-004",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "238. Der Körper im Überschuss",
+   "frage": "Macht viel Eiweiß im Überschuss dick?",
+   "antwort": "In zwei Versuchen mit Krafttrainierten nicht: Bei 3,4 bis 4,4 g je Kilogramm stieg das Körperfett nicht, obwohl die Kalorien rechnerisch über dem Bedarf lagen. Vermutlich sättigt so viel Eiweiß so stark, dass der wirkliche Überschuss klein bleibt.",
+   "seiten": [
+    25
+   ],
+   "stichworte": [
+    "Überschuss",
+    "Bulking",
+    "Aufbauphase",
+    "Überfütterung",
+    "Masseaufbau",
+    "Kalorienüberschuss",
+    "Eiweiß"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-005",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "238. Der Körper im Überschuss",
+   "frage": "Sollte der Überschuss aus Kohlenhydraten oder aus Fett kommen?",
+   "antwort": "Überwiegend aus Kohlenhydraten. Sie werden etwas weniger effizient gespeichert als Fett, füllen das Glykogen und tragen das Trainingsvolumen. Der Unterschied ist aber klein; die Gesamtmenge zählt mehr.",
+   "seiten": [
+    25
+   ],
+   "stichworte": [
+    "Überschuss",
+    "Bulking",
+    "Aufbauphase",
+    "Überfütterung",
+    "Masseaufbau",
+    "Kalorienüberschuss",
+    "Kohlenhydraten",
+    "Fett"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-006",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "239. Die Größe des Überschusses",
+   "frage": "Wie viele Kalorien Überschuss brauche ich für den Muskelaufbau?",
+   "antwort": "Als Fortgeschrittener etwa 5 bis 10 % über Bedarf, als Anfänger 10 bis 20 % – oder als Startwert 360 bis 480 kcal am Tag. Entscheidend ist die Zunahme: 0,25 bis 0,5 % des Körpergewichts pro Woche.",
+   "seiten": [
+    28
+   ],
+   "stichworte": [
+    "Überschuss",
+    "Kalorienüberschuss",
+    "Lean Bulk",
+    "Gewichtszunahme",
+    "Masseaufbau",
+    "Aufbauphase",
+    "Kalorien",
+    "Muskelaufbau"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-007",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "239. Die Größe des Überschusses",
+   "frage": "Bringt ein größerer Überschuss mehr Muskeln?",
+   "antwort": "In den Vergleichsstudien kaum. Mehr Kalorien brachten durchweg deutlich mehr Fett; beim Muskel war der Unterschied klein oder fehlte. Sicher bewiesen ist die Obergrenze aber nicht, weil die Studien klein und kurz sind.",
+   "seiten": [
+    28
+   ],
+   "stichworte": [
+    "Überschuss",
+    "Kalorienüberschuss",
+    "Lean Bulk",
+    "Gewichtszunahme",
+    "Masseaufbau",
+    "Aufbauphase",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-008",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "239. Die Größe des Überschusses",
+   "frage": "Wie schnell sollte ich im Aufbau zunehmen?",
+   "antwort": "Anfänger 0,25 bis 0,5 % des Körpergewichts pro Woche, Fortgeschrittene etwa 0,25 %. Bei 80 kg sind das 0,8 bis 1,6 kg beziehungsweise etwa 0,8 kg im Monat.",
+   "seiten": [
+    28
+   ],
+   "stichworte": [
+    "Überschuss",
+    "Kalorienüberschuss",
+    "Lean Bulk",
+    "Gewichtszunahme",
+    "Masseaufbau",
+    "Aufbauphase",
+    "Aufbau"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-009",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "239. Die Größe des Überschusses",
+   "frage": "Ist ein Überschuss von 200 Kalorien genug?",
+   "antwort": "Möglicherweise. Genau dieser Bereich ist bisher in keiner Studie gemessen worden. Weil mehr Überschuss sicher mehr Fett bringt, ist ein kleiner Überschuss mit Nachsteuern über die Waage die vernünftige Wahl.",
+   "seiten": [
+    28
+   ],
+   "stichworte": [
+    "Überschuss",
+    "Kalorienüberschuss",
+    "Lean Bulk",
+    "Gewichtszunahme",
+    "Masseaufbau",
+    "Aufbauphase",
+    "Kalorien"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-010",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "239. Die Größe des Überschusses",
+   "frage": "Woran merke ich, dass mein Überschuss zu groß ist?",
+   "antwort": "Das Wochenmittel steigt schneller als 0,5 % pro Woche, und der Bauchumfang wächst schneller als die Kraft. Dann nimmst du 100 bis 150 kcal zurück.",
+   "seiten": [
+    28
+   ],
+   "stichworte": [
+    "Überschuss",
+    "Kalorienüberschuss",
+    "Lean Bulk",
+    "Gewichtszunahme",
+    "Masseaufbau",
+    "Aufbauphase"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-011",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "239. Die Größe des Überschusses",
+   "frage": "Warum verbesserte sich in einer Studie nur das Bankdrücken mit mehr Kalorien?",
+   "antwort": "Das ist nicht geklärt. Mehr Körpermasse kann bei dieser Übung den Hebel verbessern, ohne dass mehr Muskel da ist. Die Muskeldicke unterschied sich zwischen den Gruppen jedenfalls nicht.",
+   "seiten": [
+    29
+   ],
+   "stichworte": [
+    "Überschuss",
+    "Kalorienüberschuss",
+    "Lean Bulk",
+    "Gewichtszunahme",
+    "Masseaufbau",
+    "Aufbauphase",
+    "Studie",
+    "Bankdrücken",
+    "Kalorien"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-012",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "240. Makronährstoffe und Mahlzeiten im Aufbau",
+   "frage": "Wie viel Eiweiß brauche ich in der Aufbauphase?",
+   "antwort": "1,6 bis 2,2 g je Kilogramm Körpergewicht am Tag. Mehr schadet Gesunden nicht, bringt im Überschuss aber keinen zusätzlichen Muskel. In der Diät liegt der Bedarf höher.",
+   "seiten": [
+    31
+   ],
+   "stichworte": [
+    "Makronährstoffe",
+    "Eiweiß",
+    "Kohlenhydrate",
+    "Fett",
+    "Mahlzeiten",
+    "Aufbauphase"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-013",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "240. Makronährstoffe und Mahlzeiten im Aufbau",
+   "frage": "Wie viele Kohlenhydrate sollte ich im Aufbau essen?",
+   "antwort": "Den Rest der Kalorien nach Eiweiß und Fett, mindestens 3 bis 5 g je Kilogramm. Bei 80 kg und 3.000 kcal sind das rund 410 g.",
+   "seiten": [
+    31
+   ],
+   "stichworte": [
+    "Makronährstoffe",
+    "Eiweiß",
+    "Kohlenhydrate",
+    "Fett",
+    "Mahlzeiten",
+    "Aufbauphase",
+    "Aufbau"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-014",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "240. Makronährstoffe und Mahlzeiten im Aufbau",
+   "frage": "Kann ich mit Intervallfasten Muskeln aufbauen?",
+   "antwort": "Ja. In zwei Studien wuchs die fettfreie Masse mit einem Acht-Stunden-Fenster genauso. Das Fenster bremst aber den Überschuss und in einer Studie auch das Trainingsvolumen. Für Menschen, die schwer zunehmen, ist es unpraktisch.",
+   "seiten": [
+    31
+   ],
+   "stichworte": [
+    "Makronährstoffe",
+    "Eiweiß",
+    "Kohlenhydrate",
+    "Fett",
+    "Mahlzeiten",
+    "Aufbauphase",
+    "Intervallfasten",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-015",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "240. Makronährstoffe und Mahlzeiten im Aufbau",
+   "frage": "Ist eine ketogene Ernährung für den Muskelaufbau geeignet?",
+   "antwort": "Sie ist möglich, aber nicht ideal. Muskelaufbau gelingt nur, wenn ein Überschuss erreicht wird, und das fällt wegen der starken Sättigung schwer. Kohlenhydratreichere Kost erhält die fettfreie Masse tendenziell besser.",
+   "seiten": [
+    31
+   ],
+   "stichworte": [
+    "Makronährstoffe",
+    "Eiweiß",
+    "Kohlenhydrate",
+    "Fett",
+    "Mahlzeiten",
+    "Aufbauphase",
+    "Ernährung",
+    "Muskelaufbau"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-016",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "240. Makronährstoffe und Mahlzeiten im Aufbau",
+   "frage": "Wie oft sollte ich im Aufbau essen?",
+   "antwort": "So oft, wie du deinen Überschuss bequem erreichst. Drei bis fünf Mahlzeiten mit je 0,4 bis 0,55 g Eiweiß je Kilogramm sind ein guter Rahmen; zwingend ist das nicht.",
+   "seiten": [
+    31
+   ],
+   "stichworte": [
+    "Makronährstoffe",
+    "Eiweiß",
+    "Kohlenhydrate",
+    "Fett",
+    "Mahlzeiten",
+    "Aufbauphase",
+    "Aufbau"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-017",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "241. Lean Bulk, Dirty Bulk, Maingaining und Rekomposition",
+   "frage": "Was ist der Unterschied zwischen Lean Bulk und Dirty Bulk?",
+   "antwort": "Die Größe des Überschusses. Beim Lean Bulk isst du 5 bis 20 % über Bedarf und steuerst über die Waage. Beim Dirty Bulk isst du, was geht. Der Muskelzuwachs ist ähnlich, die Fettzunahme beim Dirty Bulk ein Mehrfaches.",
+   "seiten": [
+    33
+   ],
+   "stichworte": [
+    "Lean Bulk",
+    "Dirty Bulk",
+    "Maingaining",
+    "Rekomposition",
+    "Recomp",
+    "Aufbaustrategie",
+    "Unterschied",
+    "Lean",
+    "Bulk",
+    "Dirty"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-018",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "241. Lean Bulk, Dirty Bulk, Maingaining und Rekomposition",
+   "frage": "Was ist Maingaining?",
+   "antwort": "Training auf Erhaltungskalorien in der Hoffnung, langsam Muskeln aufzubauen, ohne Fett anzusetzen. Das funktioniert bei Anfängern und bei höherem Körperfett gut, bei schlanken Fortgeschrittenen nur sehr langsam.",
+   "seiten": [
+    33
+   ],
+   "stichworte": [
+    "Lean Bulk",
+    "Dirty Bulk",
+    "Maingaining",
+    "Rekomposition",
+    "Recomp",
+    "Aufbaustrategie"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-019",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "241. Lean Bulk, Dirty Bulk, Maingaining und Rekomposition",
+   "frage": "Kann ich als Fortgeschrittener eine Rekomposition schaffen?",
+   "antwort": "In kleinem Umfang vielleicht, aber kaum messbar. In Studien mit fast nur untrainierten Menschen blieb der Zuwachs an Magermasse ab rund 500 kcal Defizit im Mittel aus; für Fortgeschrittene gibt es kaum eigene Daten. Getrennte Phasen sind für sie der verlässlichere Weg.",
+   "seiten": [
+    33
+   ],
+   "stichworte": [
+    "Lean Bulk",
+    "Dirty Bulk",
+    "Maingaining",
+    "Rekomposition",
+    "Recomp",
+    "Aufbaustrategie",
+    "Fortgeschrittener"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-020",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "241. Lean Bulk, Dirty Bulk, Maingaining und Rekomposition",
+   "frage": "Bis zu welchem Körperfettanteil sollte ich aufbauen?",
+   "antwort": "Als Erfahrungswert bis etwa 15 bis 18 % bei Männern und 25 bis 28 % bei Frauen. Darüber wird die folgende Diät lang und die Fortschrittsmessung ungenau. Eine Studie, die diese Grenzen festlegt, gibt es nicht.",
+   "seiten": [
+    33
+   ],
+   "stichworte": [
+    "Lean Bulk",
+    "Dirty Bulk",
+    "Maingaining",
+    "Rekomposition",
+    "Recomp",
+    "Aufbaustrategie",
+    "Körperfettanteil"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-021",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "241. Lean Bulk, Dirty Bulk, Maingaining und Rekomposition",
+   "frage": "Sollte ich als Anfänger mit viel Körperfett bulken?",
+   "antwort": "Nein. Trainiere auf Erhaltung oder in einem leichten Defizit mit viel Eiweiß. Anfänger bauen dabei Muskeln auf und verlieren gleichzeitig Fett.",
+   "seiten": [
+    33
+   ],
+   "stichworte": [
+    "Lean Bulk",
+    "Dirty Bulk",
+    "Maingaining",
+    "Rekomposition",
+    "Recomp",
+    "Aufbaustrategie",
+    "Anfänger",
+    "Körperfett"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-022",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "242. Der Aufbau in der Praxis: ein 16-Wochen-Fahrplan",
+   "frage": "Wie lange sollte eine Aufbauphase dauern?",
+   "antwort": "Mindestens 16 Wochen, besser sechs Monate oder länger. Muskelaufbau ist langsam; kurze Phasen mit ständigem Wechsel bringen wenig. Je kleiner der Überschuss, desto länger kannst du aufbauen.",
+   "seiten": [
+    35
+   ],
+   "stichworte": [
+    "Aufbauplan",
+    "Bulking-Plan",
+    "Fahrplan",
+    "Gewichtszunahme",
+    "Hardgainer",
+    "Aufbauphase"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-023",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "242. Der Aufbau in der Praxis: ein 16-Wochen-Fahrplan",
+   "frage": "Wie erkenne ich, ob ich Muskeln oder Fett zunehme?",
+   "antwort": "Am Zusammenspiel: Das Gewicht steigt im Zielkorridor, die Kraft in den Grundübungen steigt, und der Bauchumfang steigt langsamer als beide. Körperanalysewaagen helfen wenig, weil sie Wasser und Glykogen mitzählen.",
+   "seiten": [
+    35
+   ],
+   "stichworte": [
+    "Aufbauplan",
+    "Bulking-Plan",
+    "Fahrplan",
+    "Gewichtszunahme",
+    "Hardgainer",
+    "Aufbauphase",
+    "Muskeln",
+    "Fett"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-024",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "242. Der Aufbau in der Praxis: ein 16-Wochen-Fahrplan",
+   "frage": "Was mache ich, wenn ich trotz Überschuss nicht zunehme?",
+   "antwort": "Dann ist der Überschuss zu klein, oft weil die Alltagsbewegung unbemerkt gestiegen ist. Lege 100 bis 150 kcal nach, nutze flüssige Kalorien und energiedichte Lebensmittel und prüfe nach zwei Wochen erneut.",
+   "seiten": [
+    35
+   ],
+   "stichworte": [
+    "Aufbauplan",
+    "Bulking-Plan",
+    "Fahrplan",
+    "Gewichtszunahme",
+    "Hardgainer",
+    "Aufbauphase",
+    "Überschuss"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-025",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "242. Der Aufbau in der Praxis: ein 16-Wochen-Fahrplan",
+   "frage": "Soll ich nach dem Aufbau direkt in die Diät gehen?",
+   "antwort": "Besser nicht. Zwei bis vier Wochen auf Erhaltung festigen das Gewicht und liefern einen sauberen Ausgangswert für die Diät.",
+   "seiten": [
+    35
+   ],
+   "stichworte": [
+    "Aufbauplan",
+    "Bulking-Plan",
+    "Fahrplan",
+    "Gewichtszunahme",
+    "Hardgainer",
+    "Aufbauphase",
+    "Aufbau",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9B-026",
+   "teil": 2,
+   "thema": "Die Aufbauphase",
+   "kapitel": "242. Der Aufbau in der Praxis: ein 16-Wochen-Fahrplan",
+   "frage": "Muss ich im Aufbau Cardio machen?",
+   "antwort": "Es schadet dem Muskelwachstum nicht und hält Herz, Kreislauf und Appetit in Schuss. Zwei bis drei lockere Einheiten oder ein festes Schrittziel genügen.",
+   "seiten": [
+    35
+   ],
+   "stichworte": [
+    "Aufbauplan",
+    "Bulking-Plan",
+    "Fahrplan",
+    "Gewichtszunahme",
+    "Hardgainer",
+    "Aufbauphase",
+    "Aufbau",
+    "Cardio"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-001",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "243. Der Körper im Defizit",
+   "frage": "Warum verliere ich in der ersten Diätwoche so viel Gewicht?",
+   "antwort": "Vor allem wegen Glykogen und dem daran gebundenen Wasser, dazu weniger Darminhalt. Das sind ein bis zwei Kilogramm ohne Bedeutung für die Figur. Der Fettverlust läuft langsamer und gleichmäßiger dahinter her.",
+   "seiten": [
+    38
+   ],
+   "stichworte": [
+    "Defizit",
+    "Kaloriendefizit",
+    "Diät",
+    "Cutting",
+    "Fettabbau",
+    "Muskelabbau",
+    "Diätwoche",
+    "Gewicht"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-002",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "243. Der Körper im Defizit",
+   "frage": "Verliere ich in jeder Diät Muskeln?",
+   "antwort": "Nicht zwangsläufig. Ohne Training und mit wenig Eiweiß verliert ein schlanker Mensch viel fettfreie Masse. Mit schwerem Krafttraining, genug Eiweiß und mäßigem Tempo lässt sich der Verlust bei Trainierten nahe null halten.",
+   "seiten": [
+    38
+   ],
+   "stichworte": [
+    "Defizit",
+    "Kaloriendefizit",
+    "Diät",
+    "Cutting",
+    "Fettabbau",
+    "Muskelabbau",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-003",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "243. Der Körper im Defizit",
+   "frage": "Kann ich in der Diät Muskeln aufbauen?",
+   "antwort": "Als Anfänger oder mit viel Körperfett ja, am ehesten mit kleinem Defizit, viel Eiweiß und hartem Training. Als schlanker Fortgeschrittener kaum. In Studien mit überwiegend untrainierten Menschen blieb der Zuwachs an Magermasse ab rund 500 kcal Defizit im Mittel aus. Die Kraft kann trotzdem steigen.",
+   "seiten": [
+    38
+   ],
+   "stichworte": [
+    "Defizit",
+    "Kaloriendefizit",
+    "Diät",
+    "Cutting",
+    "Fettabbau",
+    "Muskelabbau",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-004",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "243. Der Körper im Defizit",
+   "frage": "Stimmt es, dass ein Viertel des Gewichtsverlusts Muskel ist?",
+   "antwort": "Das ist eine grobe Vereinfachung. Der Anteil hängt von Defizit, Eiweiß, Training und Ausgangskörperfett ab, und fettfreie Masse umfasst auch Wasser und Glykogen. Bei Trainierten mit guter Diätführung ist der Muskelverlust viel kleiner.",
+   "seiten": [
+    38
+   ],
+   "stichworte": [
+    "Defizit",
+    "Kaloriendefizit",
+    "Diät",
+    "Cutting",
+    "Fettabbau",
+    "Muskelabbau",
+    "Viertel",
+    "Gewichtsverlusts",
+    "Muskel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-005",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "243. Der Körper im Defizit",
+   "frage": "Woran merke ich, dass ich Muskeln verliere?",
+   "antwort": "Am deutlichsten an einem anhaltenden Kraftverlust in den mittleren Wiederholungsbereichen. Schwankungen einzelner Tage zählen nicht; ein Rückgang über zwei bis drei Wochen in mehreren Übungen schon.",
+   "seiten": [
+    39
+   ],
+   "stichworte": [
+    "Defizit",
+    "Kaloriendefizit",
+    "Diät",
+    "Cutting",
+    "Fettabbau",
+    "Muskelabbau",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-006",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "244. Tempo, Defizit und Dauer",
+   "frage": "Wie schnell sollte ich in der Diät abnehmen?",
+   "antwort": "0,5 bis 1 % deines Körpergewichts pro Woche. Bei 80 kg sind das 400 bis 800 g. Je schlanker du bist, desto näher an 0,5 %.",
+   "seiten": [
+    42
+   ],
+   "stichworte": [
+    "Diättempo",
+    "Defizit",
+    "Gewichtsverlust",
+    "Abnehmtempo",
+    "Diätdauer",
+    "Cutting",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-007",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "244. Tempo, Defizit und Dauer",
+   "frage": "Ist langsames Abnehmen besser für die Muskeln?",
+   "antwort": "Nach der besten vorliegenden Studie ja. Spitzenathleten, die 0,7 % pro Woche verloren, gewannen bei gleichem Gewichtsverlust 2,1 % Magermasse hinzu und verloren 31 % ihrer Fettmasse; die schnellere Gruppe mit 1,0 % gewann nichts und verlor 21 %. Die Athleten waren allerdings nicht wettkampfschlank, und regelmäßiges Krafttraining war für viele neu.",
+   "seiten": [
+    42
+   ],
+   "stichworte": [
+    "Diättempo",
+    "Defizit",
+    "Gewichtsverlust",
+    "Abnehmtempo",
+    "Diätdauer",
+    "Cutting",
+    "Abnehmen",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-008",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "244. Tempo, Defizit und Dauer",
+   "frage": "Wie groß sollte mein Kaloriendefizit sein?",
+   "antwort": "So groß, dass du 0,5 bis 1 % pro Woche verlierst. Bei 80 kg sind das rechnerisch etwa 450 bis 900 kcal am Tag. Am unteren Ende schützt du die Muskulatur am besten. Ab rund 500 kcal blieb in Studien mit überwiegend untrainierten Menschen der Zuwachs an Magermasse im Mittel aus.",
+   "seiten": [
+    42
+   ],
+   "stichworte": [
+    "Diättempo",
+    "Defizit",
+    "Gewichtsverlust",
+    "Abnehmtempo",
+    "Diätdauer",
+    "Cutting",
+    "Kaloriendefizit"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-009",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "244. Tempo, Defizit und Dauer",
+   "frage": "Wie lange sollte eine Diät dauern?",
+   "antwort": "So lange, wie das Ziel bei mäßigem Tempo braucht, plus ein Viertel Reserve. Wettkampfvorbereitungen dauern im Mittel rund fünf Monate. Kurze, harte Diäten kosten mehr Muskulatur.",
+   "seiten": [
+    42
+   ],
+   "stichworte": [
+    "Diättempo",
+    "Defizit",
+    "Gewichtsverlust",
+    "Abnehmtempo",
+    "Diätdauer",
+    "Cutting",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-010",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "244. Tempo, Defizit und Dauer",
+   "frage": "Sind Crash-Diäten für Kraftsportler geeignet?",
+   "antwort": "Nein. Sehr energiearme Diäten haben langfristig keinen Vorteil und können den Verlust an Magermasse vergrößern. Sie sind für Menschen mit starkem Übergewicht unter ärztlicher Begleitung gedacht, nicht für schlanke Trainierende.",
+   "seiten": [
+    42
+   ],
+   "stichworte": [
+    "Diättempo",
+    "Defizit",
+    "Gewichtsverlust",
+    "Abnehmtempo",
+    "Diätdauer",
+    "Cutting",
+    "Crash-Diäten",
+    "Kraftsportler"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-011",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "245. Muskelschutz: Eiweiß, Training, Schlaf",
+   "frage": "Wie viel Eiweiß brauche ich in der Diät?",
+   "antwort": "Als schlanker Krafttrainierter 1,9 bis 3,2 g je Kilogramm Körpergewicht; für die meisten sind 2,0 bis 2,5 g ein guter Mittelweg. In einer Auswertung von 29 Studien lag der Nullpunkt für den Verlust an fettfreier Masse bei etwa 1,9 g.",
+   "seiten": [
+    44
+   ],
+   "stichworte": [
+    "Muskelschutz",
+    "Muskelerhalt",
+    "Eiweiß",
+    "Protein",
+    "Diät",
+    "Krafttraining"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-012",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "245. Muskelschutz: Eiweiß, Training, Schlaf",
+   "frage": "Gibt es beim Eiweiß in der Diät eine Obergrenze des Nutzens?",
+   "antwort": "Im untersuchten Bereich bis 3,2 g je Kilogramm war keine Sättigung erkennbar; der Zusammenhang war linear, aber klein. Sehr viel Eiweiß verdrängt allerdings Kohlenhydrate, die das Training tragen.",
+   "seiten": [
+    44
+   ],
+   "stichworte": [
+    "Muskelschutz",
+    "Muskelerhalt",
+    "Eiweiß",
+    "Protein",
+    "Diät",
+    "Krafttraining",
+    "Obergrenze",
+    "Nutzens"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-013",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "245. Muskelschutz: Eiweiß, Training, Schlaf",
+   "frage": "Soll ich in der Diät mit leichteren Gewichten und mehr Wiederholungen trainieren?",
+   "antwort": "Nein. Die Last ist das Signal zum Muskelerhalt. Halte die Gewichte und kürze bei Bedarf die Zahl der Sätze. Mehr Volumen schützte in zwei Studien nicht besser als weniger.",
+   "seiten": [
+    45
+   ],
+   "stichworte": [
+    "Muskelschutz",
+    "Muskelerhalt",
+    "Eiweiß",
+    "Protein",
+    "Diät",
+    "Krafttraining",
+    "Gewichten",
+    "Wiederholungen"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-014",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "245. Muskelschutz: Eiweiß, Training, Schlaf",
+   "frage": "Verbrennt Cardio auf nüchternen Magen mehr Fett?",
+   "antwort": "Für die Körperzusammensetzung nicht. In einem Versuch über vier Wochen verloren beide Gruppen gleich viel Fett, ob sie nüchtern oder nach dem Essen trainierten. Entscheidend ist die Bilanz über den Tag.",
+   "seiten": [
+    45
+   ],
+   "stichworte": [
+    "Muskelschutz",
+    "Muskelerhalt",
+    "Eiweiß",
+    "Protein",
+    "Diät",
+    "Krafttraining",
+    "Cardio",
+    "Magen",
+    "Fett"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-015",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "245. Muskelschutz: Eiweiß, Training, Schlaf",
+   "frage": "Wie wichtig ist Schlaf für den Muskelerhalt?",
+   "antwort": "Sehr wichtig. Mit 5,5 statt 8,5 Stunden ging in einem Diätversuch 55 % weniger Fett und entsprechend mehr fettfreie Masse verloren.",
+   "seiten": [
+    45
+   ],
+   "stichworte": [
+    "Muskelschutz",
+    "Muskelerhalt",
+    "Eiweiß",
+    "Protein",
+    "Diät",
+    "Krafttraining",
+    "Schlaf"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-016",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "245. Muskelschutz: Eiweiß, Training, Schlaf",
+   "frage": "Brauche ich in der Diät mehr Trainingsvolumen, um die Muskeln zu halten?",
+   "antwort": "Nein. Fünf Sätze schützten nicht besser als drei, 30 Wochensätze nicht besser als 12. Entscheidend sind Last und Anstrengung.",
+   "seiten": [
+    45
+   ],
+   "stichworte": [
+    "Muskelschutz",
+    "Muskelerhalt",
+    "Eiweiß",
+    "Protein",
+    "Diät",
+    "Krafttraining",
+    "Trainingsvolumen",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-017",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "246. Kohlenhydrate, Fett und Diätformen in der Diät",
+   "frage": "Ist Low Carb in der Diät besser als Low Fat?",
+   "antwort": "Für den Fettverlust nicht. In 32 kontrollierten Studien betrug der Unterschied 16 g Fett am Tag zugunsten der fettärmeren Kost – praktisch nichts. Wähle, womit du das Defizit am besten durchhältst.",
+   "seiten": [
+    47
+   ],
+   "stichworte": [
+    "Kohlenhydrate",
+    "Fett",
+    "Low Carb",
+    "Keto",
+    "Diätform",
+    "Testosteron",
+    "Low",
+    "Carb",
+    "Diät",
+    "Fat"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-018",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "246. Kohlenhydrate, Fett und Diätformen in der Diät",
+   "frage": "Verliere ich mit einer ketogenen Diät mehr Muskeln?",
+   "antwort": "Tendenziell ja: Ketogene Diäten senken die fettfreie Masse stärker als kohlenhydratreichere Kost, zum Teil wegen Glykogen und Wasser. Für Kraftsportler in der Diät sind Kohlenhydrate deshalb meist die bessere Wahl.",
+   "seiten": [
+    47
+   ],
+   "stichworte": [
+    "Kohlenhydrate",
+    "Fett",
+    "Low Carb",
+    "Keto",
+    "Diätform",
+    "Testosteron",
+    "Diät",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-019",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "246. Kohlenhydrate, Fett und Diätformen in der Diät",
+   "frage": "Wie viel Fett brauche ich mindestens in der Diät?",
+   "antwort": "Etwa 0,5 bis 1,0 g je Kilogramm oder 15 bis 30 % der Energie. Darunter sollte die Zufuhr nur kurz fallen, etwa in den letzten Wochen einer Wettkampfvorbereitung.",
+   "seiten": [
+    47
+   ],
+   "stichworte": [
+    "Kohlenhydrate",
+    "Fett",
+    "Low Carb",
+    "Keto",
+    "Diätform",
+    "Testosteron",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-020",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "246. Kohlenhydrate, Fett und Diätformen in der Diät",
+   "frage": "Senkt wenig Fett das Testosteron?",
+   "antwort": "Fettarme Diäten senkten das Testosteron in Interventionsstudien mäßig. In einer Wettkampfdiät ist aber der Energiemangel der Hauptgrund für den Abfall; mehr Fett allein behebt ihn nicht.",
+   "seiten": [
+    47
+   ],
+   "stichworte": [
+    "Kohlenhydrate",
+    "Fett",
+    "Low Carb",
+    "Keto",
+    "Diätform",
+    "Testosteron"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-021",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "246. Kohlenhydrate, Fett und Diätformen in der Diät",
+   "frage": "Wie verteile ich die Kohlenhydrate in der Diät?",
+   "antwort": "Nach Eiweiß und Fett bleibt der Rest für Kohlenhydrate. Bündle sie um das Training, besonders bei Einheiten mit viel Volumen. Die Tagesmenge zählt mehr als der Zeitpunkt.",
+   "seiten": [
+    47
+   ],
+   "stichworte": [
+    "Kohlenhydrate",
+    "Fett",
+    "Low Carb",
+    "Keto",
+    "Diätform",
+    "Testosteron",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-022",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "247. Metabolische Anpassung in der Diät",
+   "frage": "Was ist metabolische Anpassung?",
+   "antwort": "Der Teil des Verbrauchsrückgangs, den das geringere Körpergewicht nicht erklärt. Der Ruheumsatz liegt dann etwas niedriger, als die neue Körperzusammensetzung erwarten ließe – im Mittel um rund 90 kcal am Ende einer gewöhnlichen Diät, bei Wettkampfathleten kurz vor dem Wettkampf um etwa 200 bis 250 kcal.",
+   "seiten": [
+    50
+   ],
+   "stichworte": [
+    "metabolische Anpassung",
+    "adaptive Thermogenese",
+    "Stoffwechselschaden",
+    "Grundumsatz",
+    "Plateau",
+    "Hungerstoffwechsel",
+    "Anpassung"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-023",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "247. Metabolische Anpassung in der Diät",
+   "frage": "Wie lange hält die metabolische Anpassung an?",
+   "antwort": "Sie ist im Defizit am größten. Nach vier Wochen auf Erhaltung war sie in einer Studie halbiert, nach einem Jahr nicht mehr messbar. Bei Wettkampfathleten erholten sich Ruheumsatz und Hormone nach der Saison.",
+   "seiten": [
+    50
+   ],
+   "stichworte": [
+    "metabolische Anpassung",
+    "adaptive Thermogenese",
+    "Stoffwechselschaden",
+    "Grundumsatz",
+    "Plateau",
+    "Hungerstoffwechsel",
+    "Anpassung"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-024",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "247. Metabolische Anpassung in der Diät",
+   "frage": "Kann eine Diät meinen Stoffwechsel dauerhaft schädigen?",
+   "antwort": "Dafür gibt es bei Sportlern keinen Beleg. „Stoffwechselschaden“ ist kein medizinischer Begriff. Was viele so nennen, ist die Kombination aus weniger Körpermasse, weniger Bewegung und mehr Hunger nach einer Diät.",
+   "seiten": [
+    50
+   ],
+   "stichworte": [
+    "metabolische Anpassung",
+    "adaptive Thermogenese",
+    "Stoffwechselschaden",
+    "Grundumsatz",
+    "Plateau",
+    "Hungerstoffwechsel",
+    "Diät",
+    "Stoffwechsel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-025",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "247. Metabolische Anpassung in der Diät",
+   "frage": "Warum nehme ich trotz niedriger Kalorien nicht mehr ab?",
+   "antwort": "Meist aus vier Gründen zusammen: Du wiegst weniger, bewegst dich unbemerkt weniger, jede Bewegung kostet weniger, und der Ruheumsatz spart etwas ein. Prüfe zuerst Schritte und Protokoll, bevor du weiter kürzt.",
+   "seiten": [
+    50
+   ],
+   "stichworte": [
+    "metabolische Anpassung",
+    "adaptive Thermogenese",
+    "Stoffwechselschaden",
+    "Grundumsatz",
+    "Plateau",
+    "Hungerstoffwechsel",
+    "Kalorien"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-026",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "247. Metabolische Anpassung in der Diät",
+   "frage": "Ist die Anpassung bei Bodybuildern stärker als bei anderen?",
+   "antwort": "Sie kann es sein, weil die Diäten länger dauern und zu sehr niedrigem Körperfett führen. Die Studien zeigen eine große Spannweite – von keiner messbaren Veränderung bis zu etwa einem Fünftel weniger Ruheumsatz im Einzelfall.",
+   "seiten": [
+    50
+   ],
+   "stichworte": [
+    "metabolische Anpassung",
+    "adaptive Thermogenese",
+    "Stoffwechselschaden",
+    "Grundumsatz",
+    "Plateau",
+    "Hungerstoffwechsel",
+    "Anpassung",
+    "Bodybuildern"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-027",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "247. Metabolische Anpassung in der Diät",
+   "frage": "Was kann ich gegen die Anpassung tun?",
+   "antwort": "Mäßiges Tempo wählen, die Diät zeitlich begrenzen, Eiweiß und Trainingslasten hoch halten, Schritte halten und gut schlafen. Am wirksamsten ist es, die Diät zu beenden, wenn das Ziel erreicht ist.",
+   "seiten": [
+    50
+   ],
+   "stichworte": [
+    "metabolische Anpassung",
+    "adaptive Thermogenese",
+    "Stoffwechselschaden",
+    "Grundumsatz",
+    "Plateau",
+    "Hungerstoffwechsel",
+    "Anpassung"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-028",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "248. Hormone und niedrige Energieverfügbarkeit",
+   "frage": "Was ist Energieverfügbarkeit?",
+   "antwort": "Die Energiezufuhr minus der im Training verbrauchten Energie, geteilt durch die fettfreie Masse. Etwa 45 kcal je Kilogramm fettfreier Masse gelten als ausgeglichen, unter 30 kcal als niedrig.",
+   "seiten": [
+    53
+   ],
+   "stichworte": [
+    "Energieverfügbarkeit",
+    "REDs",
+    "Testosteron",
+    "Zyklus",
+    "Hormone",
+    "Wettkampfdiät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-029",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "248. Hormone und niedrige Energieverfügbarkeit",
+   "frage": "Wie berechne ich meine Energieverfügbarkeit?",
+   "antwort": "Ziehe von den gegessenen Kalorien die im Training verbrauchten ab und teile durch deine fettfreie Masse in Kilogramm. Beispiel: 2.400 kcal minus 400 kcal Training, geteilt durch 70,4 kg fettfreie Masse, ergibt 28 kcal je Kilogramm.",
+   "seiten": [
+    53
+   ],
+   "stichworte": [
+    "Energieverfügbarkeit",
+    "REDs",
+    "Testosteron",
+    "Zyklus",
+    "Hormone",
+    "Wettkampfdiät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-030",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "248. Hormone und niedrige Energieverfügbarkeit",
+   "frage": "Wie stark fällt das Testosteron in einer Wettkampfdiät?",
+   "antwort": "Deutlich. In Fallstudien an Natural-Bodybuildern fiel es auf etwa ein Viertel des Ausgangswerts, in einer Gruppe von neun Athleten auf gut 60 %. Nach der Diät erholte es sich wieder. Der Grund ist der Energiemangel; zugeführte Hormone sind keine Lösung.",
+   "seiten": [
+    53
+   ],
+   "stichworte": [
+    "Energieverfügbarkeit",
+    "REDs",
+    "Testosteron",
+    "Zyklus",
+    "Hormone",
+    "Wettkampfdiät"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-031",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "248. Hormone und niedrige Energieverfügbarkeit",
+   "frage": "Ist es normal, dass in der Diät die Regel ausbleibt?",
+   "antwort": "Es ist häufig, aber nicht harmlos. Das Ausbleiben zeigt, dass der Körper an der Fortpflanzung spart, oft zugleich am Knochen. Bleibt die Regel drei Monate oder länger aus, gehört das ärztlich abgeklärt und die Energiezufuhr erhöht.",
+   "seiten": [
+    53
+   ],
+   "stichworte": [
+    "Energieverfügbarkeit",
+    "REDs",
+    "Testosteron",
+    "Zyklus",
+    "Hormone",
+    "Wettkampfdiät",
+    "Diät",
+    "Regel"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-032",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "248. Hormone und niedrige Energieverfügbarkeit",
+   "frage": "Was ist REDs?",
+   "antwort": "Der relative Energiemangel im Sport: die Folgen anhaltend niedriger Energieverfügbarkeit für Hormone, Knochen, Immunsystem, Verdauung, Herz-Kreislauf-System, Psyche und Leistung. Eine Wettkampfvorbereitung führt planmäßig in diesen Zustand und muss deshalb zeitlich begrenzt sein.",
+   "seiten": [
+    53
+   ],
+   "stichworte": [
+    "Energieverfügbarkeit",
+    "REDs",
+    "Testosteron",
+    "Zyklus",
+    "Hormone",
+    "Wettkampfdiät"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-033",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "248. Hormone und niedrige Energieverfügbarkeit",
+   "frage": "Wie lange dauert es, bis sich die Hormone nach einer Diät erholen?",
+   "antwort": "Meist einige Monate. In einer Verlaufsstudie waren alle Werte 23 Wochen nach dem Wettkampf zurück; ein Expertenkonsens rechnet mit ein bis sechs Monaten. Voraussetzung ist, dass wirklich wieder mehr gegessen wird.",
+   "seiten": [
+    53
+   ],
+   "stichworte": [
+    "Energieverfügbarkeit",
+    "REDs",
+    "Testosteron",
+    "Zyklus",
+    "Hormone",
+    "Wettkampfdiät",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-034",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "248. Hormone und niedrige Energieverfügbarkeit",
+   "frage": "Welche Warnzeichen sollte ich in einer harten Diät ernst nehmen?",
+   "antwort": "Ausbleibende Regel, nachlassende Libido, sehr niedriger Ruhepuls, Schwindel, ständiges Frieren, Schlafstörungen, anhaltender Kraftverlust, häufige Infekte und ein Denken, das nur noch um Essen kreist. Bei Ohnmacht, Herzstolpern oder Brustschmerzen sofort zum Arzt.",
+   "seiten": [
+    54
+   ],
+   "stichworte": [
+    "Energieverfügbarkeit",
+    "REDs",
+    "Testosteron",
+    "Zyklus",
+    "Hormone",
+    "Wettkampfdiät",
+    "Warnzeichen",
+    "Diät"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-035",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "249. Refeeds, Diätpausen und Reverse Diet",
+   "frage": "Was bringt ein Refeed?",
+   "antwort": "Volle Glykogenspeicher, bessere Trainingsleistung und eine Pause vom Hunger. Am Fettverlust und am Ruheumsatz ändert er bei Trainierten nichts Messbares. In einer Studie blieb nach Nachprüfung nur ein Unterschied in der trockenen fettfreien Masse.",
+   "seiten": [
+    56
+   ],
+   "stichworte": [
+    "Refeed",
+    "Diätpause",
+    "Diet Break",
+    "Reverse Diet",
+    "Ladetag",
+    "intermittierende Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-036",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "249. Refeeds, Diätpausen und Reverse Diet",
+   "frage": "Bringen Diätpausen mehr Fettverlust?",
+   "antwort": "Bei Kraftsportlern nicht. In einer Studie mit 61 Trainierten waren Fett, fettfreie Masse, Ruheumsatz und Hormone mit und ohne Pausenwochen gleich. Die Gruppe mit Pausen hatte aber weniger Hunger.",
+   "seiten": [
+    56
+   ],
+   "stichworte": [
+    "Refeed",
+    "Diätpause",
+    "Diet Break",
+    "Reverse Diet",
+    "Ladetag",
+    "intermittierende Diät",
+    "Diätpausen",
+    "Fettverlust"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-037",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "249. Refeeds, Diätpausen und Reverse Diet",
+   "frage": "Wie oft sollte ich eine Diätpause einlegen?",
+   "antwort": "Als Erfahrungswert alle vier bis acht Diätwochen für ein bis zwei Wochen, oder wenn Hunger, Schlaf und Stimmung kippen. Jede Pausenwoche verlängert die Diät um eine Woche – plane das ein.",
+   "seiten": [
+    56
+   ],
+   "stichworte": [
+    "Refeed",
+    "Diätpause",
+    "Diet Break",
+    "Reverse Diet",
+    "Ladetag",
+    "intermittierende Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-038",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "249. Refeeds, Diätpausen und Reverse Diet",
+   "frage": "Was ist der Unterschied zwischen Refeed und Cheat Day?",
+   "antwort": "Beim Refeed isst du gezielt bis zum Erhaltungsniveau, vor allem mehr Kohlenhydrate. Beim Cheat Day gibt es keine Grenze. Ein ungebremster Tag kann das Defizit einer ganzen Woche aufheben.",
+   "seiten": [
+    56
+   ],
+   "stichworte": [
+    "Refeed",
+    "Diätpause",
+    "Diet Break",
+    "Reverse Diet",
+    "Ladetag",
+    "intermittierende Diät",
+    "Unterschied",
+    "Cheat",
+    "Day"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-039",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "249. Refeeds, Diätpausen und Reverse Diet",
+   "frage": "Ist eine Reverse Diet sinnvoll?",
+   "antwort": "Nach heutigem Stand nicht. In der ersten kontrollierten Studie brachte sie keinen Vorteil, und ein Expertenkonsens lehnt sie mehrheitlich ab. Besser ist es, nach der Diät zügig auf das Erhaltungsniveau zu gehen und dann langsam weiter zu steigern.",
+   "seiten": [
+    56
+   ],
+   "stichworte": [
+    "Refeed",
+    "Diätpause",
+    "Diet Break",
+    "Reverse Diet",
+    "Ladetag",
+    "intermittierende Diät",
+    "Reverse",
+    "Diet"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-040",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "250. Wettkampfdiät, Peak Week und die Zeit danach",
+   "frage": "Wie lange dauert eine Wettkampfvorbereitung?",
+   "antwort": "Im Mittel rund fünf Monate; in einer Befragung von Natural-Wettkämpfern waren es 22 Wochen. Die Dauer hängt vom Ausgangskörperfett ab. Eine längere Vorbereitung mit kleinerem Defizit erhält mehr Muskulatur.",
+   "seiten": [
+    59
+   ],
+   "stichworte": [
+    "Wettkampfdiät",
+    "Peak Week",
+    "Wettkampfvorbereitung",
+    "Carb Loading",
+    "Erholung",
+    "Post-Contest"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-041",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "250. Wettkampfdiät, Peak Week und die Zeit danach",
+   "frage": "Was bringt Carb Loading in der Peak Week?",
+   "antwort": "Vollere Muskeln. Glykogen bindet Wasser im Muskel; in einer Studie nahmen mit Kohlenhydrat-Laden Muskeldicke und Silhouetten-Bewertung zu. Es kann aber Magen-Darm-Beschwerden machen und sollte vorher geprobt werden.",
+   "seiten": [
+    59
+   ],
+   "stichworte": [
+    "Wettkampfdiät",
+    "Peak Week",
+    "Wettkampfvorbereitung",
+    "Carb Loading",
+    "Erholung",
+    "Post-Contest",
+    "Carb",
+    "Loading",
+    "Peak",
+    "Week"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-042",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "250. Wettkampfdiät, Peak Week und die Zeit danach",
+   "frage": "Soll ich vor dem Wettkampf Wasser und Salz weglassen?",
+   "antwort": "Nein. Diese Praktiken sind weder als wirksam noch als sicher belegt. Der Körper regelt binnen Stunden gegen, und entzogenes Wasser fehlt auch im Muskel. Entwässerungsmittel haben zu schweren Zwischenfällen geführt.",
+   "seiten": [
+    59
+   ],
+   "stichworte": [
+    "Wettkampfdiät",
+    "Peak Week",
+    "Wettkampfvorbereitung",
+    "Carb Loading",
+    "Erholung",
+    "Post-Contest",
+    "Wettkampf",
+    "Wasser",
+    "Salz"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-043",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "250. Wettkampfdiät, Peak Week und die Zeit danach",
+   "frage": "Wie viel nehme ich nach dem Wettkampf wieder zu?",
+   "antwort": "Fachleute rechnen mit 10 bis 15 % des Bühnengewichts. In einer Studie kamen in den ersten sechs Wochen 3,4 kg Fett und 2,7 kg fettfreie Masse zurück. Das ist für die Erholung nötig.",
+   "seiten": [
+    59
+   ],
+   "stichworte": [
+    "Wettkampfdiät",
+    "Peak Week",
+    "Wettkampfvorbereitung",
+    "Carb Loading",
+    "Erholung",
+    "Post-Contest",
+    "Wettkampf"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-044",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "250. Wettkampfdiät, Peak Week und die Zeit danach",
+   "frage": "Warum nehme ich nach der Diät zuerst Fett zu?",
+   "antwort": "Weil der Körper zuerst den Speicher füllt, dessen Leere er am stärksten gemeldet hat. Ruheumsatz und Hormone erholen sich parallel. Wer ungebremst isst, kann über den Ausgangswert hinausschießen.",
+   "seiten": [
+    59
+   ],
+   "stichworte": [
+    "Wettkampfdiät",
+    "Peak Week",
+    "Wettkampfvorbereitung",
+    "Carb Loading",
+    "Erholung",
+    "Post-Contest",
+    "Diät",
+    "Fett"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-045",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "250. Wettkampfdiät, Peak Week und die Zeit danach",
+   "frage": "Wie lange dauert die Erholung nach einem Wettkampf?",
+   "antwort": "Ein bis sechs Monate. So lange brauchen Hormone, Ruheumsatz, Schlaf und Stimmung. Die nächste Diät sollte erst beginnen, wenn alle Werte zurück sind.",
+   "seiten": [
+    59
+   ],
+   "stichworte": [
+    "Wettkampfdiät",
+    "Peak Week",
+    "Wettkampfvorbereitung",
+    "Carb Loading",
+    "Erholung",
+    "Post-Contest",
+    "Wettkampf"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-046",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "251. Die Diät in der Praxis: Fahrplan und Plateau-Protokoll",
+   "frage": "Was mache ich, wenn das Gewicht in der Diät stehen bleibt?",
+   "antwort": "Erst prüfen, ob es wirklich ein Stillstand ist: zwei bis drei Wochen ohne Abnahme im Wochenmittel. Dann in fester Reihenfolge: Protokoll prüfen, Schritte zurückbringen, eine Woche warten, erst danach 100 bis 200 kcal kürzen oder 2.000 Schritte mehr gehen.",
+   "seiten": [
+    61
+   ],
+   "stichworte": [
+    "Diätplan",
+    "Plateau",
+    "Stillstand",
+    "Fahrplan",
+    "Cutting-Plan",
+    "Diätphase",
+    "Gewicht",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-047",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "251. Die Diät in der Praxis: Fahrplan und Plateau-Protokoll",
+   "frage": "Soll ich bei einem Plateau sofort weniger essen?",
+   "antwort": "Nein. Die häufigsten Ursachen sind ungenaues Protokoll, gefallene Alltagsbewegung und Wassereinlagerung. Weniger zu essen ist der vierte Schritt, nicht der erste.",
+   "seiten": [
+    61
+   ],
+   "stichworte": [
+    "Diätplan",
+    "Plateau",
+    "Stillstand",
+    "Fahrplan",
+    "Cutting-Plan",
+    "Diätphase"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-048",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "251. Die Diät in der Praxis: Fahrplan und Plateau-Protokoll",
+   "frage": "Wann sollte ich eine Diät abbrechen?",
+   "antwort": "Bei anhaltendem Kraftverlust in mehreren Übungen, ausbleibender Regel, Schwindel, Herzstolpern, Ohnmacht oder gestörtem Essverhalten. Auch wenn die Energieverfügbarkeit seit Wochen unter 25 kcal je Kilogramm fettfreier Masse liegt und kein Wettkampf ansteht.",
+   "seiten": [
+    61
+   ],
+   "stichworte": [
+    "Diätplan",
+    "Plateau",
+    "Stillstand",
+    "Fahrplan",
+    "Cutting-Plan",
+    "Diätphase",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-049",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "251. Die Diät in der Praxis: Fahrplan und Plateau-Protokoll",
+   "frage": "Wie beende ich eine Diät richtig?",
+   "antwort": "Geh auf das neue Erhaltungsniveau und bleib dort, bis Hunger und Schlaf sich normalisiert haben. Erst danach beginnt die nächste Phase. Ein direkter Sprung in einen großen Überschuss bringt vor allem Fett zurück.",
+   "seiten": [
+    61
+   ],
+   "stichworte": [
+    "Diätplan",
+    "Plateau",
+    "Stillstand",
+    "Fahrplan",
+    "Cutting-Plan",
+    "Diätphase",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9C-050",
+   "teil": 3,
+   "thema": "Die Diätphase",
+   "kapitel": "251. Die Diät in der Praxis: Fahrplan und Plateau-Protokoll",
+   "frage": "Wie viel Cardio brauche ich in der Diät?",
+   "antwort": "So wenig wie möglich und so viel wie nötig. Beginne mit einem festen Schrittziel und setze zusätzliches Cardio erst ein, wenn das Defizit über das Essen allein zu Lasten von Eiweiß oder Trainingsleistung ginge.",
+   "seiten": [
+    61
+   ],
+   "stichworte": [
+    "Diätplan",
+    "Plateau",
+    "Stillstand",
+    "Fahrplan",
+    "Cutting-Plan",
+    "Diätphase",
+    "Cardio",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-001",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "252. Frauen, Männer, Ältere: Unterschiede im Stoffwechsel",
+   "frage": "Haben Frauen einen langsameren Stoffwechsel als Männer?",
+   "antwort": "Nein. Bezogen auf die fettfreie Masse verbrauchen beide gleich viel. Frauen haben im Mittel weniger fettfreie Masse und deshalb einen niedrigeren absoluten Verbrauch.",
+   "seiten": [
+    64
+   ],
+   "stichworte": [
+    "Frauen",
+    "Männer",
+    "Alter",
+    "Geschlecht",
+    "Ältere",
+    "Unterschiede",
+    "Stoffwechsel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-002",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "252. Frauen, Männer, Ältere: Unterschiede im Stoffwechsel",
+   "frage": "Verlieren Frauen in der Diät weniger Muskeln als Männer?",
+   "antwort": "In den vorliegenden Studien zur Wettkampfvorbereitung ja: Frauen hielten ihre Magermasse oft, Männer verloren mehr. Dafür reagiert bei Frauen der Zyklus früh auf Energiemangel.",
+   "seiten": [
+    64
+   ],
+   "stichworte": [
+    "Frauen",
+    "Männer",
+    "Alter",
+    "Geschlecht",
+    "Ältere",
+    "Unterschiede",
+    "Verlieren",
+    "Diät",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-003",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "252. Frauen, Männer, Ältere: Unterschiede im Stoffwechsel",
+   "frage": "Brauchen Frauen weniger Eiweiß in der Diät?",
+   "antwort": "Dafür gibt es keinen verlässlichen Beleg. In einer Auswertung war der Zusammenhang zwischen Eiweiß und fettfreier Masse bei Frauen schwächer, der Befund ist aber vorläufig. Die Empfehlungen gelten für beide Geschlechter.",
+   "seiten": [
+    64
+   ],
+   "stichworte": [
+    "Frauen",
+    "Männer",
+    "Alter",
+    "Geschlecht",
+    "Ältere",
+    "Unterschiede",
+    "Brauchen",
+    "Eiweiß",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-004",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "252. Frauen, Männer, Ältere: Unterschiede im Stoffwechsel",
+   "frage": "Kann ich mit über 50 noch Muskeln aufbauen und Fett abbauen?",
+   "antwort": "Ja. Der Verbrauch je Kilogramm fettfreier Masse bleibt bis 60 stabil. Nötig sind etwas mehr Eiweiß je Mahlzeit, ein kleinerer Überschuss, langsamere Diäten und mehr Erholung.",
+   "seiten": [
+    64
+   ],
+   "stichworte": [
+    "Frauen",
+    "Männer",
+    "Alter",
+    "Geschlecht",
+    "Ältere",
+    "Unterschiede",
+    "Muskeln",
+    "Fett"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-005",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "252. Frauen, Männer, Ältere: Unterschiede im Stoffwechsel",
+   "frage": "Dürfen Jugendliche bulken und cutten?",
+   "antwort": "Nein. Diäten zur Figurformung und forcierte Überschüsse gehören nicht ins Wachstumsalter. Jugendliche sollten ausreichend essen, vielseitig trainieren und Technik lernen.",
+   "seiten": [
+    64
+   ],
+   "stichworte": [
+    "Frauen",
+    "Männer",
+    "Alter",
+    "Geschlecht",
+    "Ältere",
+    "Unterschiede",
+    "Jugendliche"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-006",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "253. Supplemente, „Fatburner“ und Substanzen aus Stoffwechselsicht",
+   "frage": "Welche Supplemente lohnen sich für Aufbau und Diät?",
+   "antwort": "Kreatin und Koffein. Kreatin bringt zusätzlich zum Training im Mittel gut 1 kg mehr Magermasse; üblich sind 3 bis 5 g am Tag. Koffein steigert die Leistung. Eiweißpulver hilft nur, die Tagesmenge zu erreichen.",
+   "seiten": [
+    66
+   ],
+   "stichworte": [
+    "Supplemente",
+    "Fatburner",
+    "Kreatin",
+    "Koffein",
+    "Steroide",
+    "Doping",
+    "Aufbau",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-007",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "253. Supplemente, „Fatburner“ und Substanzen aus Stoffwechselsicht",
+   "frage": "Soll ich Kreatin in der Diät weiternehmen?",
+   "antwort": "Ja. Es stützt die Trainingsleistung und damit den Muskelerhalt. Das Wasser, das es bindet, sitzt im Muskel und ist erwünscht.",
+   "seiten": [
+    66
+   ],
+   "stichworte": [
+    "Supplemente",
+    "Fatburner",
+    "Kreatin",
+    "Koffein",
+    "Steroide",
+    "Doping",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-008",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "253. Supplemente, „Fatburner“ und Substanzen aus Stoffwechselsicht",
+   "frage": "Wirken Fatburner?",
+   "antwort": "Kaum. Ihre Wirkung entspricht der ihrer Bestandteile: rund 100 kcal am Tag für Koffein in kurzen Versuchen, etwa 35 kcal für Scharfstoffe. Mischungen unbekannter Herkunft können zudem Schilddrüsenhormone enthalten.",
+   "seiten": [
+    67
+   ],
+   "stichworte": [
+    "Supplemente",
+    "Fatburner",
+    "Kreatin",
+    "Koffein",
+    "Steroide",
+    "Doping"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-009",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "253. Supplemente, „Fatburner“ und Substanzen aus Stoffwechselsicht",
+   "frage": "Wie gefährlich ist DNP?",
+   "antwort": "Lebensgefährlich. Es macht die Energiegewinnung undicht, die Energie wird zu Wärme, und gegen die Überhitzung gibt es kein Gegenmittel. Bis 2011 waren 62 Todesfälle veröffentlicht. Eine sichere Menge gibt es nicht.",
+   "seiten": [
+    67
+   ],
+   "stichworte": [
+    "Supplemente",
+    "Fatburner",
+    "Kreatin",
+    "Koffein",
+    "Steroide",
+    "Doping",
+    "DNP"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-010",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "253. Supplemente, „Fatburner“ und Substanzen aus Stoffwechselsicht",
+   "frage": "Warum gelten die Pläne von Steroid-Anwendern nicht für mich?",
+   "antwort": "Weil anabole Steroide die Verteilung verschieben: Ein Überschuss wird stärker zu Muskel, und im Defizit bleibt mehr Muskulatur erhalten. Ohne diese Hilfe führen große Überschüsse zu Fett und harte Diäten zu Muskelverlust.",
+   "seiten": [
+    67
+   ],
+   "stichworte": [
+    "Supplemente",
+    "Fatburner",
+    "Kreatin",
+    "Koffein",
+    "Steroide",
+    "Doping",
+    "Pläne",
+    "Steroid-Anwendern"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-011",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "253. Supplemente, „Fatburner“ und Substanzen aus Stoffwechselsicht",
+   "frage": "Verliere ich mit Abnehmspritzen Muskeln?",
+   "antwort": "Ein Teil des Gewichtsverlusts ist Magermasse, wie bei jeder Gewichtsabnahme. Krafttraining und genug Eiweiß schützen die Muskulatur. Die Behandlung gehört in ärztliche Hand.",
+   "seiten": [
+    67
+   ],
+   "stichworte": [
+    "Supplemente",
+    "Fatburner",
+    "Kreatin",
+    "Koffein",
+    "Steroide",
+    "Doping",
+    "Abnehmspritzen",
+    "Muskeln"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-012",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "254. Messen und steuern",
+   "frage": "Wie messe ich meinen Fortschritt am besten?",
+   "antwort": "Mit dem Wochenmittel des Gewichts, dem Bauchumfang, den Kraftwerten in Grundübungen und Fotos bei gleichem Licht. Diese vier Größen zusammen zeigen verlässlich, ob Muskel oder Fett dazukommt oder geht.",
+   "seiten": [
+    69
+   ],
+   "stichworte": [
+    "Messen",
+    "Waage",
+    "Körperfett",
+    "Blutwerte",
+    "Kraftwerte",
+    "Fortschritt"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-013",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "254. Messen und steuern",
+   "frage": "Wie genau sind Körperanalysewaagen?",
+   "antwort": "Für kurze Zeiträume ungenau. Sie zählen Wasser und Glykogen zur Magermasse; eine Woche mit mehr Kohlenhydraten hob die fettfreie Masse in einer Studie um 0,7 kg. Nutze sie nur in großen Abständen und immer unter gleichen Bedingungen.",
+   "seiten": [
+    69
+   ],
+   "stichworte": [
+    "Messen",
+    "Waage",
+    "Körperfett",
+    "Blutwerte",
+    "Kraftwerte",
+    "Fortschritt",
+    "Körperanalysewaagen"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-014",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "254. Messen und steuern",
+   "frage": "Was ist der FFMI und wie berechne ich ihn?",
+   "antwort": "Der fettfreie-Masse-Index: fettfreie Masse in Kilogramm geteilt durch die Körpergröße in Metern zum Quadrat, plus 6,3 mal (1,80 minus Körpergröße). Werte bis etwa 25 wurden bei Athleten ohne anabole Steroide gefunden.",
+   "seiten": [
+    69
+   ],
+   "stichworte": [
+    "Messen",
+    "Waage",
+    "Körperfett",
+    "Blutwerte",
+    "Kraftwerte",
+    "Fortschritt",
+    "FFMI"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-015",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "254. Messen und steuern",
+   "frage": "Welche Blutwerte sollte ich in einer langen Diät prüfen lassen?",
+   "antwort": "Das besprichst du mit deiner Ärztin oder deinem Arzt. Üblich sind Blutbild, Eisenspeicher, Schilddrüsenwerte, Sexualhormone, Blutfette, Leber- und Nierenwerte und Elektrolyte – vor der Diät, in der Mitte und acht bis zwölf Wochen danach.",
+   "seiten": [
+    69
+   ],
+   "stichworte": [
+    "Messen",
+    "Waage",
+    "Körperfett",
+    "Blutwerte",
+    "Kraftwerte",
+    "Fortschritt",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-016",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "254. Messen und steuern",
+   "frage": "Muss ich meinen Grundumsatz messen lassen?",
+   "antwort": "Nein. Zwei Wochen genaues Protokoll mit täglichem Wiegen zeigen deinen tatsächlichen Bedarf genauer als eine Formel und praktischer als eine Messung.",
+   "seiten": [
+    69
+   ],
+   "stichworte": [
+    "Messen",
+    "Waage",
+    "Körperfett",
+    "Blutwerte",
+    "Kraftwerte",
+    "Fortschritt",
+    "Grundumsatz"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-017",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "255. Das Jahr planen: Aufbau, Diät und Erhalt im Wechsel",
+   "frage": "Wie lange sollte ich aufbauen, bevor ich diäte?",
+   "antwort": "Mindestens vier bis sechs Monate, gern länger. Mit kleinem Überschuss setzt du so wenig Fett an, dass eine kurze Diät genügt. Häufiges Wechseln kostet Fortschritt.",
+   "seiten": [
+    71
+   ],
+   "stichworte": [
+    "Jahresplanung",
+    "Periodisierung",
+    "Aufbauphase",
+    "Diätphase",
+    "Erhaltung",
+    "Planung"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-018",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "255. Das Jahr planen: Aufbau, Diät und Erhalt im Wechsel",
+   "frage": "Wie oft im Jahr sollte ich eine Diät machen?",
+   "antwort": "Für die meisten genügt eine Diät von acht bis zwölf Wochen im Jahr. Mehr ist nur nötig, wenn im Aufbau zu viel Fett dazugekommen ist – dann ist der Überschuss das Problem.",
+   "seiten": [
+    71
+   ],
+   "stichworte": [
+    "Jahresplanung",
+    "Periodisierung",
+    "Aufbauphase",
+    "Diätphase",
+    "Erhaltung",
+    "Planung",
+    "Jahr",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-019",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "255. Das Jahr planen: Aufbau, Diät und Erhalt im Wechsel",
+   "frage": "Brauche ich eine Erhaltungsphase zwischen Aufbau und Diät?",
+   "antwort": "Sie ist sehr sinnvoll. Zwei bis sechs Wochen auf Erhaltung festigen das Gewicht, liefern den Ausgangswert für die nächste Phase und entlasten den Kopf.",
+   "seiten": [
+    71
+   ],
+   "stichworte": [
+    "Jahresplanung",
+    "Periodisierung",
+    "Aufbauphase",
+    "Diätphase",
+    "Erhaltung",
+    "Planung",
+    "Erhaltungsphase",
+    "Aufbau",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-020",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "255. Das Jahr planen: Aufbau, Diät und Erhalt im Wechsel",
+   "frage": "Schaden wiederholte Diäten dem Stoffwechsel?",
+   "antwort": "Für Sportler ist das nicht geklärt. Bei normalgewichtigen Menschen gehen wiederholte Diäten mit späterer Gewichtszunahme einher. Die vorsichtige Regel: selten, mäßig und mit vollständiger Erholung danach.",
+   "seiten": [
+    71
+   ],
+   "stichworte": [
+    "Jahresplanung",
+    "Periodisierung",
+    "Aufbauphase",
+    "Diätphase",
+    "Erhaltung",
+    "Planung",
+    "Diäten",
+    "Stoffwechsel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-021",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "256. Mythen-Check und Glossar",
+   "frage": "Was ist der wichtigste Grundsatz für Aufbau und Diät?",
+   "antwort": "Die Energiebilanz bestimmt, ob sich dein Gewicht ändert, und die Verteilung bestimmt, was sich ändert. Krafttraining, Eiweiß, Schlaf und ein mäßiges Tempo lenken einen Überschuss zum Muskel und ein Defizit zum Fett.",
+   "seiten": [
+    73
+   ],
+   "stichworte": [
+    "Mythen",
+    "Glossar",
+    "Begriffe",
+    "Irrtümer",
+    "Stoffwechsel",
+    "Nachschlagen",
+    "Grundsatz",
+    "Aufbau",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-022",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "256. Mythen-Check und Glossar",
+   "frage": "Welche Stoffwechsel-Mythen halten sich am hartnäckigsten?",
+   "antwort": "Dass Muskeln in Ruhe viele Kalorien verbrennen, dass der Stoffwechsel ab 30 sinkt, dass viele kleine Mahlzeiten ihn ankurbeln und dass eine Diät ihn dauerhaft zerstört. Keine dieser Behauptungen hält den Messdaten stand.",
+   "seiten": [
+    73
+   ],
+   "stichworte": [
+    "Mythen",
+    "Glossar",
+    "Begriffe",
+    "Irrtümer",
+    "Stoffwechsel",
+    "Nachschlagen",
+    "Stoffwechsel-Mythen"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-023",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "256. Mythen-Check und Glossar",
+   "frage": "Was ist der Unterschied zwischen fettfreier Masse und Muskelmasse?",
+   "antwort": "Fettfreie Masse ist alles außer Fett: Muskeln, Organe, Knochen, Wasser und Glykogen. Muskelmasse ist nur ein Teil davon. Deshalb kann die fettfreie Masse binnen Tagen um ein Kilogramm schwanken, ohne dass sich am Muskel etwas geändert hat.",
+   "seiten": [
+    73
+   ],
+   "stichworte": [
+    "Mythen",
+    "Glossar",
+    "Begriffe",
+    "Irrtümer",
+    "Stoffwechsel",
+    "Nachschlagen",
+    "Unterschied",
+    "Masse",
+    "Muskelmasse"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9D-024",
+   "teil": 4,
+   "thema": "Besondere Fragen und Nachschlagen",
+   "kapitel": "256. Mythen-Check und Glossar",
+   "frage": "Was bedeutet Partitionierung?",
+   "antwort": "Die Verteilung: in welches Gewebe ein Kalorienüberschuss geht und aus welchem Gewebe ein Defizit gedeckt wird. Training, Eiweiß, Hormone, Schlaf und das Ausgangskörperfett bestimmen sie.",
+   "seiten": [
+    73
+   ],
+   "stichworte": [
+    "Mythen",
+    "Glossar",
+    "Begriffe",
+    "Irrtümer",
+    "Stoffwechsel",
+    "Nachschlagen",
+    "Partitionierung"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-001",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "257. Fettgewebe als Organ: Speicher, Botenstoffe, persönliche Grenze",
+   "frage": "Können im Aufbau neue Fettzellen entstehen?",
+   "antwort": "Ja, bei deutlichem Überschuss. In einer Studie mit acht Wochen Überfütterung kamen an Hüfte und Beinen neue Fettzellen hinzu, am Bauch wurden die vorhandenen größer. Ein kleiner Überschuss ist deshalb auch aus diesem Grund die bessere Wahl.",
+   "seiten": [
+    76
+   ],
+   "stichworte": [
+    "Fettgewebe",
+    "Fettzellen",
+    "Bauchfett",
+    "Leberfett",
+    "Adipokine",
+    "Fettgrenze",
+    "Können",
+    "Aufbau"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-002",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "257. Fettgewebe als Organ: Speicher, Botenstoffe, persönliche Grenze",
+   "frage": "Was ist die persönliche Fettgrenze?",
+   "antwort": "Der Punkt, ab dem das Unterhautfett keine Energie mehr gut aufnehmen kann und sich Fett in Leber und Bauchraum ablagert. Er liegt bei jedem Menschen anders, bei manchen schon bei normalem BMI.",
+   "seiten": [
+    76
+   ],
+   "stichworte": [
+    "Fettgewebe",
+    "Fettzellen",
+    "Bauchfett",
+    "Leberfett",
+    "Adipokine",
+    "Fettgrenze"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-003",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "257. Fettgewebe als Organ: Speicher, Botenstoffe, persönliche Grenze",
+   "frage": "Was ist das Athleten-Paradox?",
+   "antwort": "Trainierte Ausdauersportler haben mehr Fett im Muskel als schlanke Untrainierte und sprechen trotzdem sehr gut auf Insulin an. Ihr Muskel verbraucht und erneuert dieses Fett ständig, statt es liegen zu lassen.",
+   "seiten": [
+    76
+   ],
+   "stichworte": [
+    "Fettgewebe",
+    "Fettzellen",
+    "Bauchfett",
+    "Leberfett",
+    "Adipokine",
+    "Fettgrenze",
+    "Athleten-Paradox"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-004",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "257. Fettgewebe als Organ: Speicher, Botenstoffe, persönliche Grenze",
+   "frage": "Ist Interleukin-6 gut oder schlecht?",
+   "antwort": "Beides, je nach Lage. Dauerhaft leicht erhöht gilt es als Entzündungszeichen. Beim Training kurz ausgeschüttet, trägt es dazu bei, dass Bauchfett abgebaut wird.",
+   "seiten": [
+    76
+   ],
+   "stichworte": [
+    "Fettgewebe",
+    "Fettzellen",
+    "Bauchfett",
+    "Leberfett",
+    "Adipokine",
+    "Fettgrenze",
+    "Interleukin-"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-005",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "257. Fettgewebe als Organ: Speicher, Botenstoffe, persönliche Grenze",
+   "frage": "Kann ich mit normalem BMI zu viel Bauch- oder Leberfett haben?",
+   "antwort": "Ja. In einer Studie mit Typ-2-Diabetes und einem BMI unter 27 besserten sich Leberfett und Blutzucker, als die Teilnehmenden im Median 6,5 % abnahmen. Bauchumfang und Blutwerte sagen mehr als der BMI.",
+   "seiten": [
+    76
+   ],
+   "stichworte": [
+    "Fettgewebe",
+    "Fettzellen",
+    "Bauchfett",
+    "Leberfett",
+    "Adipokine",
+    "Fettgrenze",
+    "BMI",
+    "Bauch-"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-006",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "258. Stille Entzündung: Ursache oder Folge?",
+   "frage": "Blockieren stille Entzündungen das Abnehmen?",
+   "antwort": "Dafür gibt es keinen überzeugenden Beleg. Studien mit Erbanlagen zeigen, dass mehr Körperfett den Entzündungswert erhöht, nicht umgekehrt. Steht dein Gewicht still, prüfe zuerst Protokoll und Schritte.",
+   "seiten": [
+    78
+   ],
+   "stichworte": [
+    "stille Entzündung",
+    "CRP",
+    "hs-CRP",
+    "Entzündungswerte",
+    "Abnehmen",
+    "Übergewicht",
+    "Blockieren",
+    "Entzündungen"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-007",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "258. Stille Entzündung: Ursache oder Folge?",
+   "frage": "Was kommt zuerst, das Übergewicht oder die Entzündung?",
+   "antwort": "Nach den vorliegenden Studien das Übergewicht. Wer eine Veranlagung zu hohem Gewicht hat, hat im Mittel ein höheres CRP. Wer eine Veranlagung zu hohem CRP hat, wiegt nicht mehr.",
+   "seiten": [
+    78
+   ],
+   "stichworte": [
+    "stille Entzündung",
+    "CRP",
+    "hs-CRP",
+    "Entzündungswerte",
+    "Abnehmen",
+    "Übergewicht",
+    "Entzündung"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-008",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "258. Stille Entzündung: Ursache oder Folge?",
+   "frage": "Ab wann verbessert Abnehmen den Stoffwechsel?",
+   "antwort": "Früh. In einem Versuch mit stark übergewichtigen Menschen genügten 5 % Gewichtsverlust: Das Leberfett fiel um 40 %, die Insulinwirkung wurde besser. Der Entzündungswert sank erst nach 16 %.",
+   "seiten": [
+    78
+   ],
+   "stichworte": [
+    "stille Entzündung",
+    "CRP",
+    "hs-CRP",
+    "Entzündungswerte",
+    "Abnehmen",
+    "Übergewicht",
+    "Stoffwechsel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-009",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "258. Stille Entzündung: Ursache oder Folge?",
+   "frage": "Wie stark sinkt das CRP beim Abnehmen?",
+   "antwort": "Im Mittel um 0,06 bis 0,13 mg/l je Kilogramm. Bei wenigen Kilogramm geht das in der normalen Schwankung des Werts unter. Ein unverändertes CRP heißt also nicht, dass die Diät nichts bringt.",
+   "seiten": [
+    78
+   ],
+   "stichworte": [
+    "stille Entzündung",
+    "CRP",
+    "hs-CRP",
+    "Entzündungswerte",
+    "Abnehmen",
+    "Übergewicht"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-010",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "258. Stille Entzündung: Ursache oder Folge?",
+   "frage": "Mein CRP ist dauerhaft erhöht. Liegt das am Bauchfett?",
+   "antwort": "Möglich, aber nicht die einzige Erklärung. Infekte, Zahnfleischentzündung, Rauchen und entzündliche Erkrankungen heben den Wert ebenfalls. Ein wiederholt erhöhter Wert gehört ärztlich abgeklärt.",
+   "seiten": [
+    78
+   ],
+   "stichworte": [
+    "stille Entzündung",
+    "CRP",
+    "hs-CRP",
+    "Entzündungswerte",
+    "Abnehmen",
+    "Übergewicht",
+    "Liegt",
+    "Bauchfett"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-011",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "259. „Entzündungshemmend leben“ im Faktencheck",
+   "frage": "Welche Lebensmittel wirken entzündungshemmend?",
+   "antwort": "Kein einzelnes verlässlich. Belegt ist das Muster der Mittelmeerkost mit viel Gemüse, Hülsenfrüchten, Vollkorn, Nüssen, Olivenöl und Fisch: In 33 Studien waren hs-CRP und Interleukin-6 damit niedriger.",
+   "seiten": [
+    80
+   ],
+   "stichworte": [
+    "entzündungshemmend",
+    "Mittelmeerkost",
+    "Omega-6",
+    "Kurkuma",
+    "Frühstück",
+    "Ernährung",
+    "Lebensmittel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-012",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "259. „Entzündungshemmend leben“ im Faktencheck",
+   "frage": "Fördern Sonnenblumenöl und andere Omega-6-Öle Entzündungen?",
+   "antwort": "In 30 kontrollierten Studien nicht. Mehr Linolsäure veränderte CRP und Interleukin-6 nicht. Im Überschuss lagerten Menschen mit Sonnenblumenöl sogar weniger Leberfett ein als mit Palmöl.",
+   "seiten": [
+    80
+   ],
+   "stichworte": [
+    "entzündungshemmend",
+    "Mittelmeerkost",
+    "Omega-6",
+    "Kurkuma",
+    "Frühstück",
+    "Ernährung",
+    "Fördern",
+    "Sonnenblumenöl",
+    "Omega-",
+    "Entzündungen"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-013",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "259. „Entzündungshemmend leben“ im Faktencheck",
+   "frage": "Welches Fett ist in der Aufbauphase am besten?",
+   "antwort": "Überwiegend ungesättigtes: Nüsse, Samen, Fisch, Oliven- und andere Pflanzenöle. In zwei Versuchen mit Überfütterung stieg das Leberfett mit gesättigtem Fett deutlich, mit mehrfach ungesättigtem kaum.",
+   "seiten": [
+    80
+   ],
+   "stichworte": [
+    "entzündungshemmend",
+    "Mittelmeerkost",
+    "Omega-6",
+    "Kurkuma",
+    "Frühstück",
+    "Ernährung",
+    "Fett",
+    "Aufbauphase"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-014",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "259. „Entzündungshemmend leben“ im Faktencheck",
+   "frage": "Muss ich frühstücken, um abzunehmen?",
+   "antwort": "Nein. In 13 Vergleichsstudien nahmen Menschen mit Frühstück nicht besser ab. Iss morgens, wenn du Hunger hast oder früh trainierst.",
+   "seiten": [
+    80
+   ],
+   "stichworte": [
+    "entzündungshemmend",
+    "Mittelmeerkost",
+    "Omega-6",
+    "Kurkuma",
+    "Frühstück",
+    "Ernährung"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-015",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "259. „Entzündungshemmend leben“ im Faktencheck",
+   "frage": "Hilft Kurkuma gegen stille Entzündungen?",
+   "antwort": "Präparate senkten das CRP in Studien im Mittel um 0,58 mg/l, bei uneinheitlicher Qualität. Training, weniger Bauchfett und Mittelmeerkost sind die besser begründeten Hebel. Präparate können die Leber belasten.",
+   "seiten": [
+    80
+   ],
+   "stichworte": [
+    "entzündungshemmend",
+    "Mittelmeerkost",
+    "Omega-6",
+    "Kurkuma",
+    "Frühstück",
+    "Ernährung",
+    "Hilft",
+    "Entzündungen"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-016",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "260. Stoffwechselwerte in Aufbau und Diät richtig lesen",
+   "frage": "Wie lange vor einer Blutabnahme sollte ich nicht trainieren?",
+   "antwort": "Ungewohntes oder sehr hartes Training kann AST, ALT und CK mindestens sieben Tage erhöhen. Plane in der Woche davor nichts Ungewohntes und bleibe die letzten zwei bis drei Tage locker. Sag in der Praxis, was du trainiert hast.",
+   "seiten": [
+    83
+   ],
+   "stichworte": [
+    "Blutwerte",
+    "Blutabnahme",
+    "CRP",
+    "Leberwerte",
+    "Bauchumfang",
+    "metabolisches Syndrom"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-017",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "260. Stoffwechselwerte in Aufbau und Diät richtig lesen",
+   "frage": "Warum sind meine Leberwerte nach dem Training erhöht?",
+   "antwort": "AST und ALT stecken auch im Muskel und treten nach harter Belastung ins Blut über. Bleibt die Gamma-GT normal und ist die CK erhöht, spricht das für den Muskel. Lass die Werte nach einer lockeren Woche ärztlich wiederholen.",
+   "seiten": [
+    83
+   ],
+   "stichworte": [
+    "Blutwerte",
+    "Blutabnahme",
+    "CRP",
+    "Leberwerte",
+    "Bauchumfang",
+    "metabolisches Syndrom",
+    "Training"
+   ],
+   "sicherheitshinweis": true,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-018",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "260. Stoffwechselwerte in Aufbau und Diät richtig lesen",
+   "frage": "Wie oft muss ich das CRP messen, damit es etwas aussagt?",
+   "antwort": "Mindestens zweimal im Abstand von etwa zwei Wochen, ohne Infekt und ohne hartes Training davor. In einer Studie lagen 69 % der Menschen mit einem Wert über 3 mg/l bei der nächsten Messung niedriger.",
+   "seiten": [
+    83
+   ],
+   "stichworte": [
+    "Blutwerte",
+    "Blutabnahme",
+    "CRP",
+    "Leberwerte",
+    "Bauchumfang",
+    "metabolisches Syndrom"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-019",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "260. Stoffwechselwerte in Aufbau und Diät richtig lesen",
+   "frage": "Verschlechtert die Aufbauphase meine Blutwerte?",
+   "antwort": "Ein deutlicher Überschuss verringert die Insulinwirkung schon nach wenigen Tagen, Training gleicht einen Teil davon aus. Mit kleinem Überschuss und regelmäßigem Training bleibt der Effekt begrenzt.",
+   "seiten": [
+    83
+   ],
+   "stichworte": [
+    "Blutwerte",
+    "Blutabnahme",
+    "CRP",
+    "Leberwerte",
+    "Bauchumfang",
+    "metabolisches Syndrom",
+    "Verschlechtert",
+    "Aufbauphase"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-020",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "260. Stoffwechselwerte in Aufbau und Diät richtig lesen",
+   "frage": "Wann messe ich am besten vor und nach einer Diät?",
+   "antwort": "Vorher in der Erhaltung, nachher zwei bis vier Wochen nach dem Ende, wieder auf Erhaltung. Mitten im Defizit sind Hormone und Blutwerte verschoben und beschreiben nicht deinen Normalzustand.",
+   "seiten": [
+    83
+   ],
+   "stichworte": [
+    "Blutwerte",
+    "Blutabnahme",
+    "CRP",
+    "Leberwerte",
+    "Bauchumfang",
+    "metabolisches Syndrom",
+    "Diät"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-021",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "260. Stoffwechselwerte in Aufbau und Diät richtig lesen",
+   "frage": "Welche Werte zeigen, ob mein Stoffwechsel gesund ist?",
+   "antwort": "Fünf einfache: Bauchumfang, Triglyzeride, HDL-Cholesterin, Blutdruck und Nüchternblutzucker. Ab drei auffälligen sprechen Fachgesellschaften von einem metabolischen Syndrom. Das gehört dann ärztlich besprochen.",
+   "seiten": [
+    83
+   ],
+   "stichworte": [
+    "Blutwerte",
+    "Blutabnahme",
+    "CRP",
+    "Leberwerte",
+    "Bauchumfang",
+    "metabolisches Syndrom",
+    "Werte",
+    "Stoffwechsel"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-022",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "261. Dranbleiben: Gewohnheiten und Kontrolle nach Monaten",
+   "frage": "Wie lange dauert es, bis eine Gewohnheit sitzt?",
+   "antwort": "Im Mittel etwa zwei bis fünf Monate, mit großer Spanne von 4 bis 335 Tagen. Morgendliche und selbst gewählte Gewohnheiten festigen sich leichter. Die oft genannten 21 Tage sind meist zu kurz.",
+   "seiten": [
+    85
+   ],
+   "stichworte": [
+    "Gewohnheit",
+    "Dranbleiben",
+    "Motivation",
+    "Wiegen",
+    "Selbstbeobachtung",
+    "Nachkontrolle"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-023",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "261. Dranbleiben: Gewohnheiten und Kontrolle nach Monaten",
+   "frage": "Soll ich mich täglich oder wöchentlich wiegen?",
+   "antwort": "Für das Abnehmen machte das in Studien keinen Unterschied. Täglich wiegen und das Wochenmittel vergleichen glättet Schwankungen. Wenn dich die Zahl belastet, lass es weg und nutze das Maßband.",
+   "seiten": [
+    85
+   ],
+   "stichworte": [
+    "Gewohnheit",
+    "Dranbleiben",
+    "Motivation",
+    "Wiegen",
+    "Selbstbeobachtung",
+    "Nachkontrolle"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-024",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "261. Dranbleiben: Gewohnheiten und Kontrolle nach Monaten",
+   "frage": "Reicht es, sich an vier Tagen der Woche an den Plan zu halten?",
+   "antwort": "Für gesunde Gewohnheiten ist das ein guter Einstieg. Beim Abnehmen zählt die Wochenbilanz: Drei sehr freie Tage können vier strenge aufheben.",
+   "seiten": [
+    85
+   ],
+   "stichworte": [
+    "Gewohnheit",
+    "Dranbleiben",
+    "Motivation",
+    "Wiegen",
+    "Selbstbeobachtung",
+    "Nachkontrolle",
+    "Reicht",
+    "Tagen",
+    "Woche",
+    "Plan"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  },
+  {
+   "id": "U9E-025",
+   "teil": 5,
+   "thema": "Stoffwechselgesundheit",
+   "kapitel": "261. Dranbleiben: Gewohnheiten und Kontrolle nach Monaten",
+   "frage": "Was mache ich nach einem Acht-Wochen-Programm?",
+   "antwort": "Auf Erhaltung gehen, die zwei wichtigsten Gewohnheiten behalten und nach drei sowie nach sechs bis zwölf Monaten mit denselben Größen nachmessen. So siehst du, was wirklich geblieben ist.",
+   "seiten": [
+    85
+   ],
+   "stichworte": [
+    "Gewohnheit",
+    "Dranbleiben",
+    "Motivation",
+    "Wiegen",
+    "Selbstbeobachtung",
+    "Nachkontrolle",
+    "Acht-Wochen-Programm"
+   ],
+   "sicherheitshinweis": false,
+   "auch_relevant_fuer": []
+  }
+ ]
+}

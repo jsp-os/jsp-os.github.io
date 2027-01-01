@@ -36,7 +36,7 @@ export const PAGE_INTROS = {
   Health: "Laborwerte mit Referenzbereichen, Verläufe mit Normbereich und markierten Ausreißern, Termine, dazu unter „Heart“ die Herzdaten deiner Uhr und unter „Blutzucker“ die Werte deines Sensors – alles lokal auf diesem Gerät.",
   Superhuman: "PEDs (Performance Enhancing Drugs), Medikamente und Peptide erfassen, protokollieren und auswerten; Hormongaben (HRT) mit Charge, Injektionsort und Präparat dokumentieren. Hier stehen deine Einträge und Rechnungen daraus; Bewertungen und Dosierungsempfehlungen gibt es in diesem Bereich noch nicht.",
   Insights: "Wochenrückblick und vorsichtige Beobachtungen – ausschließlich aus deinen tatsächlich erfassten Daten. Die Auswertungen ersetzen keine ärztliche Beratung. Empfehlungen und Bewertungen gibt es nur in „Empfehlungen zu deinen Hauptzielen“ – mit deiner Einwilligung (Settings → Hauptziele), aus festen Regeln mit Fundstelle in der Ultima Edition.",
-  "iCoach.me": "Wissen für Training, Ernährung und Gesundheit: Module, Antworten auf deine Fragen, die sieben Bände der Ultima Edition und Magazine zum Lesen.",
+  "iCoach.me": "Wissen für Training, Ernährung und Gesundheit: Module, Antworten auf deine Fragen, die Bände der Ultima Edition und Magazine zum Lesen.",
   "Import/Export": "Alle Daten bleiben auf diesem Gerät. Dateien verlassen es nur, wenn du sie selbst weitergibst (z. B. über Google Drive an den PC).",
   Settings: "Profil, Tagesziele, Darstellung, Erinnerungen und weitere Einstellungen dieses Geräts.",
 };

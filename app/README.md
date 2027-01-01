@@ -5038,3 +5038,11 @@ nur, wenn nichts eingetragen ist.
 ## 1.404.0 (01.01.2027, PC 1.0.512): Magazin „Stoffwechsel – kleine Hebel“
 
 - iCoach.Me → Magazin, Gesundheit & Werte, 17 Seiten. Titelbild `icoach/magazin/stoffwechsel-kleine-hebel.jpg`, PDF unter `media/icoach/magazin/`.
+
+## 1.405.0 (01.01.2027, PC 1.0.513): Ultima Edition Band 9
+
+- Ask iCoach.me lädt `icoach/icoachme-faq-ultima9.json` (157 Fragen), Downloads zeigt Band 9 (PDF unter `media/icoach/books/`). Beides legt Skript 65 beim Hochladen ab.
+
+## 1.406.0 (01.01.2027, PC 1.0.514): Evolve-Modul „Stoffwechsel“
+
+- Evolve: Modul „Stoffwechsel“ und Kacheln für sieben Module, die bisher nur über die Suche erreichbar waren (`COACH_MODULES`).

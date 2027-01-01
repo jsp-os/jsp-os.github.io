@@ -18833,7 +18833,7 @@
     {
      "nr": "PRA-006",
      "file": "praxis/PRA-006.webp",
-     "title": "Die Ultima in Jumyō Stark Prinzip",
+     "title": "Die Ultima in LIFESPAN OS",
      "type": "App",
      "level": 1,
      "evidence": "gut belegt"
@@ -19104,6 +19104,501 @@
     }
    ],
    "count": 39
+  },
+  {
+   "id": "stoffwechsel",
+   "title": "Stoffwechsel",
+   "units": [
+    {
+     "nr": "STO-001",
+     "file": "stoffwechsel/STO-001.webp",
+     "title": "Stoffwechsel ist kein Regler",
+     "type": "Modul-Landkarte",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-002",
+     "file": "stoffwechsel/STO-002.webp",
+     "title": "Aufbau und Abbau laufen gleichzeitig",
+     "type": "Kernaussage",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-003",
+     "file": "stoffwechsel/STO-003.webp",
+     "title": "Die drei Speicher",
+     "type": "Tabelle",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-004",
+     "file": "stoffwechsel/STO-004.webp",
+     "title": "Vier Bausteine des Verbrauchs",
+     "type": "Übersicht",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-005",
+     "file": "stoffwechsel/STO-005.webp",
+     "title": "Was Muskeln in Ruhe verbrennen",
+     "type": "Zahlen",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-006",
+     "file": "stoffwechsel/STO-006.webp",
+     "title": "Was die Verdauung kostet",
+     "type": "Vergleich",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-007",
+     "file": "stoffwechsel/STO-007.webp",
+     "title": "Ab 30 wird er langsamer?",
+     "type": "Faktencheck",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-008",
+     "file": "stoffwechsel/STO-008.webp",
+     "title": "Energie im Satz",
+     "type": "Übersicht",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-009",
+     "file": "stoffwechsel/STO-009.webp",
+     "title": "Laktat, Glykogen, Cardio",
+     "type": "Mythos-Check",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-010",
+     "file": "stoffwechsel/STO-010.webp",
+     "title": "Was mit dem Zuviel geschieht",
+     "type": "Übersicht",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-011",
+     "file": "stoffwechsel/STO-011.webp",
+     "title": "Die 30-Gramm-Grenze",
+     "type": "Faktencheck",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-012",
+     "file": "stoffwechsel/STO-012.webp",
+     "title": "Die Hormone hinter Plus und Minus",
+     "type": "Tabelle",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-013",
+     "file": "stoffwechsel/STO-013.webp",
+     "title": "Was den Stoffwechsel wirklich anregt",
+     "type": "Rangfolge",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-014",
+     "file": "stoffwechsel/STO-014.webp",
+     "title": "Schlaf entscheidet, was du verlierst",
+     "type": "Zahlen",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-015",
+     "file": "stoffwechsel/STO-015.webp",
+     "title": "Kur, Hungerstoffwechsel, Mini-Mahlzeiten",
+     "type": "Mythos-Check",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-016",
+     "file": "stoffwechsel/STO-016.webp",
+     "title": "Überschuss ohne Training",
+     "type": "Studienlage",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-017",
+     "file": "stoffwechsel/STO-017.webp",
+     "title": "Warum manche kaum zunehmen",
+     "type": "Studienlage",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-018",
+     "file": "stoffwechsel/STO-018.webp",
+     "title": "Wie groß der Überschuss sein soll",
+     "type": "Tabelle",
+     "level": 1,
+     "evidence": "plausibel"
+    },
+    {
+     "nr": "STO-019",
+     "file": "stoffwechsel/STO-019.webp",
+     "title": "Makros im Aufbau",
+     "type": "Tabelle",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-020",
+     "file": "stoffwechsel/STO-020.webp",
+     "title": "Die erste Diätwoche täuscht",
+     "type": "Kernaussage",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-021",
+     "file": "stoffwechsel/STO-021.webp",
+     "title": "Langsam gegen schnell",
+     "type": "Studienlage",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-022",
+     "file": "stoffwechsel/STO-022.webp",
+     "title": "Das richtige Tempo",
+     "type": "Tabelle",
+     "level": 1,
+     "evidence": "plausibel"
+    },
+    {
+     "nr": "STO-023",
+     "file": "stoffwechsel/STO-023.webp",
+     "title": "Muskelschutz in vier Punkten",
+     "type": "Praxis",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-024",
+     "file": "stoffwechsel/STO-024.webp",
+     "title": "Low Carb oder Low Fat?",
+     "type": "Faktencheck",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-025",
+     "file": "stoffwechsel/STO-025.webp",
+     "title": "Was Energieverfügbarkeit bedeutet",
+     "type": "Kernaussage",
+     "level": 1,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-026",
+     "file": "stoffwechsel/STO-026a-Frage.webp",
+     "title": "Coach-Check: Was sagst du?",
+     "type": "Coach-Check",
+     "level": 1,
+     "part": "Frage"
+    },
+    {
+     "nr": "STO-026",
+     "file": "stoffwechsel/STO-026b-Auflösung.webp",
+     "title": "Auflösung: Der Bauch wächst schneller als die Kraft",
+     "type": "Coach-Check",
+     "level": 1,
+     "part": "Auflösung"
+    },
+    {
+     "nr": "STO-027",
+     "file": "stoffwechsel/STO-027.webp",
+     "title": "Vier Aufbaustrategien",
+     "type": "Vergleich",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-028",
+     "file": "stoffwechsel/STO-028.webp",
+     "title": "Warum die Diät langsamer wird",
+     "type": "Mechanismus",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-029",
+     "file": "stoffwechsel/STO-029.webp",
+     "title": "Gibt es einen Stoffwechselschaden?",
+     "type": "Faktencheck",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-030",
+     "file": "stoffwechsel/STO-030.webp",
+     "title": "Energiemangel trifft den ganzen Körper",
+     "type": "Querverbindung",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-031",
+     "file": "stoffwechsel/STO-031.webp",
+     "title": "Refeed und Diätpause",
+     "type": "Studienlage",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-032",
+     "file": "stoffwechsel/STO-032.webp",
+     "title": "Nach der Diät: Reverse Diet?",
+     "type": "Faktencheck",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-033",
+     "file": "stoffwechsel/STO-033.webp",
+     "title": "Fettgewebe ist ein Organ",
+     "type": "Kernaussage",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-034",
+     "file": "stoffwechsel/STO-034.webp",
+     "title": "Das Athleten-Paradox",
+     "type": "Mechanismus",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-035",
+     "file": "stoffwechsel/STO-035.webp",
+     "title": "Was kommt zuerst?",
+     "type": "Faktencheck",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-036",
+     "file": "stoffwechsel/STO-036.webp",
+     "title": "Was schon fünf Prozent bewirken",
+     "type": "Zahlen",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-037",
+     "file": "stoffwechsel/STO-037.webp",
+     "title": "„Entzündungshemmend“ im Faktencheck",
+     "type": "Übersicht",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-038",
+     "file": "stoffwechsel/STO-038.webp",
+     "title": "Training verfälscht Blutwerte",
+     "type": "Querverbindung",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-039",
+     "file": "stoffwechsel/STO-039.webp",
+     "title": "Drei Tage zu viel",
+     "type": "Studienlage",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-040",
+     "file": "stoffwechsel/STO-040.webp",
+     "title": "Frauen, Männer, Ältere",
+     "type": "Querverbindung",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-041",
+     "file": "stoffwechsel/STO-041.webp",
+     "title": "Warum die Waage Muskeln erfindet",
+     "type": "Querverbindung",
+     "level": 2,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-042",
+     "file": "stoffwechsel/STO-042a-Frage.webp",
+     "title": "Coach-Check: Was sagst du?",
+     "type": "Coach-Check",
+     "level": 2,
+     "part": "Frage"
+    },
+    {
+     "nr": "STO-042",
+     "file": "stoffwechsel/STO-042b-Auflösung.webp",
+     "title": "Auflösung: Kürzen ist Schritt vier",
+     "type": "Coach-Check",
+     "level": 2,
+     "part": "Auflösung"
+    },
+    {
+     "nr": "STO-043",
+     "file": "stoffwechsel/STO-043.webp",
+     "title": "Das Plateau in fünf Schritten",
+     "type": "Protokoll",
+     "level": 3,
+     "evidence": "plausibel"
+    },
+    {
+     "nr": "STO-044",
+     "file": "stoffwechsel/STO-044.webp",
+     "title": "Den Aufbau nachsteuern",
+     "type": "Praxis",
+     "level": 3,
+     "evidence": "plausibel"
+    },
+    {
+     "nr": "STO-045",
+     "file": "stoffwechsel/STO-045.webp",
+     "title": "Aufbau, Erhalt oder Diät?",
+     "type": "Entscheidung",
+     "level": 3,
+     "evidence": "offen"
+    },
+    {
+     "nr": "STO-046",
+     "file": "stoffwechsel/STO-046.webp",
+     "title": "Das Jahr planen",
+     "type": "Praxis",
+     "level": 3,
+     "evidence": "plausibel"
+    },
+    {
+     "nr": "STO-047",
+     "file": "stoffwechsel/STO-047.webp",
+     "title": "Wann die Diät endet",
+     "type": "Bewertung",
+     "level": 3,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-048",
+     "file": "stoffwechsel/STO-048.webp",
+     "title": "Peak Week nüchtern betrachtet",
+     "type": "Faktencheck",
+     "level": 3,
+     "evidence": "nicht empfohlen"
+    },
+    {
+     "nr": "STO-049",
+     "file": "stoffwechsel/STO-049.webp",
+     "title": "Substanzen, die den Stoffwechsel verschieben",
+     "type": "Warnung",
+     "level": 3,
+     "evidence": "nicht empfohlen"
+    },
+    {
+     "nr": "STO-050",
+     "file": "stoffwechsel/STO-050.webp",
+     "title": "Welche Supplemente sich lohnen",
+     "type": "Faktencheck",
+     "level": 3,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-051",
+     "file": "stoffwechsel/STO-051.webp",
+     "title": "Die Blutabnahme vorbereiten",
+     "type": "Checkliste",
+     "level": 3,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-052",
+     "file": "stoffwechsel/STO-052.webp",
+     "title": "Ein CRP-Wert ist kein CRP-Wert",
+     "type": "Bewertung",
+     "level": 3,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-053",
+     "file": "stoffwechsel/STO-053.webp",
+     "title": "Fünf Werte, ein Gesamtbild",
+     "type": "Tabelle",
+     "level": 3,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-054",
+     "file": "stoffwechsel/STO-054.webp",
+     "title": "Vorher, nachher, später",
+     "type": "Praxis",
+     "level": 3,
+     "evidence": "plausibel"
+    },
+    {
+     "nr": "STO-055",
+     "file": "stoffwechsel/STO-055.webp",
+     "title": "Wie lange eine Gewohnheit braucht",
+     "type": "Studienlage",
+     "level": 3,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-056",
+     "file": "stoffwechsel/STO-056.webp",
+     "title": "Wiegen und Protokollieren",
+     "type": "Bewertung",
+     "level": 3,
+     "evidence": "gut belegt"
+    },
+    {
+     "nr": "STO-057",
+     "file": "stoffwechsel/STO-057a-Frage.webp",
+     "title": "Coach-Check: Was sagst du?",
+     "type": "Coach-Check",
+     "level": 3,
+     "part": "Frage"
+    },
+    {
+     "nr": "STO-057",
+     "file": "stoffwechsel/STO-057b-Auflösung.webp",
+     "title": "Auflösung: Erst die Umstände klären",
+     "type": "Coach-Check",
+     "level": 3,
+     "part": "Auflösung"
+    },
+    {
+     "nr": "STO-058",
+     "file": "stoffwechsel/STO-058.webp",
+     "title": "Stoffwechsel in acht Sätzen",
+     "type": "Zusammenfassung",
+     "level": 3,
+     "evidence": "gut belegt"
+    }
+   ],
+   "count": 61
   }
  ]
 }
