@@ -5034,3 +5034,7 @@ einer Maschine ist es seit 1.217.0 umgekehrt (nach links = nächste).
 
 Nutrition → Tagesverlauf und Herzfrequenz der Einheit nehmen Beginn und Dauer aus Training; die Stoppuhr (Start bis Abschluss) zählt
 nur, wenn nichts eingetragen ist.
+
+## 1.404.0 (01.01.2027, PC 1.0.512): Magazin „Stoffwechsel – kleine Hebel“
+
+- iCoach.Me → Magazin, Gesundheit & Werte, 17 Seiten. Titelbild `icoach/magazin/stoffwechsel-kleine-hebel.jpg`, PDF unter `media/icoach/magazin/`.

@@ -43966,6 +43966,23 @@ var MAGAZINE_CATEGORY_ORDER = [
   "mind"
 ];
 var MAGAZINES = [
+  // Stoffwechsel – kleine Hebel (1.0.512): heller Stil, Ich-Perspektive des Herausgebers, 10 Quellen
+  {
+    id: "stoffwechsel-kleine-hebel",
+    title: "Stoffwechsel \u2013 kleine Hebel",
+    series: "iCoach.Me Magazin \xB7 Gesundheit",
+    category: "gesundheit",
+    pages: 17,
+    issued: "Januar 2027",
+    summary: "\xDCber 60 kleine Hebel f\xFCr Ern\xE4hrung, Bewegung, Schlaf, Entspannung und Regeneration. Die meisten dauern keine zehn Minuten, und alle sind nach Studienlage eingeordnet, inklusive einer Ampel f\xFCr beliebte Detox- und Wohlf\xFChl-Tipps.",
+    learn: [
+      "Ern\xE4hrungs-Check, Eiwei\xDFbedarf, Fette, Ballaststoffe und schnelle Rezepte",
+      "Bewegung im Alltag, Nachwalk, 10-Minuten-Kraftroutine und Kraft-Module",
+      "Schlaf, Stress und Pausen, Sauna und K\xE4lte mit Sicherheitshinweisen",
+      "Was wirklich wirkt: die Ampel f\xFCr beliebte Tipps, dazu ein Plan f\xFCr die erste Woche"
+    ],
+    bytes: 463983
+  },
   // Muskeln – Motor des Lebens (1.0.507): heller Stil, Ich-Perspektive des Herausgebers, 4 Studien
   {
     id: "muskeln-motor-des-lebens",
