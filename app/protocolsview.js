@@ -87,7 +87,7 @@ function habitsFor(db, start, dates) {
       const f = db.foods?.get(id);
       return f ? { name: f.name, brand: f.brand ?? null, category: f.category ?? null, notes: f.notes ?? null } : null;
     };
-    const vegByDate = new Map(dates.map((iso) => [iso, D.veg800.veg800Day(PDB.mealDay(db, iso).meals.flatMap((m) => m.items), foodOf).grams]));
+    const vegByDate = new Map(dates.map((iso) => [iso, D.veg800.veg800Day(D.veg800.vegItems(PDB.mealDay(db, iso).meals), foodOf).grams]));
     const weight = PDB.latestMeasurement(db, PDB.WEIGHT_METRIC_ID, t);
     return D.btmChallengeHabits.habitDays({ insights: O.insightsFor(db, start, t), vegByDate, weightKg: weight?.value ?? null, today: t }, dates);
   } catch {

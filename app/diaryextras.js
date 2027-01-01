@@ -133,7 +133,7 @@ export function veg800CardHtml(db, date) {
     const f = db.foods?.get(id);
     return f ? { name: f.name, brand: f.brand ?? null, category: f.category ?? null, notes: f.notes ?? null } : null;
   };
-  const dayOf = (iso) => V.veg800Day(P.mealDay(db, iso).meals.flatMap((m) => m.items), foodOf);
+  const dayOf = (iso) => V.veg800Day(V.vegItems(P.mealDay(db, iso).meals), foodOf);
   const today = dayOf(date);
   const hist = Array.from({ length: 14 }, (_, i) => D.trends.shiftDays(date, i - 13)).map((iso) => ({ iso, grams: dayOf(iso).grams }));
   const max = Math.max(V.VEG800_TARGET_G * 1.2, ...hist.map((h) => h.grams));

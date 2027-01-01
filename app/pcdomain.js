@@ -52713,7 +52713,8 @@ __export(veg800_exports, {
   VEG800_TARGET_G: () => VEG800_TARGET_G,
   VEG800_WHO_G: () => VEG800_WHO_G,
   veg800Day: () => veg800Day,
-  vegGramsOf: () => vegGramsOf
+  vegGramsOf: () => vegGramsOf,
+  vegItems: () => vegItems
 });
 
 // src/domain/microbiome.ts
@@ -52754,6 +52755,7 @@ __export(microbiome_exports, {
   ingredientsOf: () => ingredientsOf,
   isBloatingOnly: () => isBloatingOnly,
   isComplaint: () => isComplaint,
+  isTeaFood: () => isTeaFood,
   matchPlants: () => matchPlants,
   parseSpicePoint: () => parseSpicePoint,
   pointsText: () => pointsText,
@@ -54834,6 +54836,7 @@ function listEnd(text4) {
 }
 var hasAny = (text4, words4) => words4.some((w) => text4.includes(w));
 var TEA = new RegExp(`tee(?![${L}])|(^|[^${L}])(teas?|infusion|aufguss)(?![${L}])`);
+var isTeaFood = (food) => TEA.test(food.name.toLocaleLowerCase("de-DE")) || /teebeutel/i.test(food.name) || /tee$|tees$|^tee\b/i.test((food.category ?? "").trim()) || /zubereitete[rns]? tee|rubrik [^.›]{0,30}tee\b/i.test(food.notes ?? "");
 var SUPPLEMENT = new RegExp(
   `whey|casein|kasein|isolat|(^|[^${L}])(eaa|bcaa)(?![${L}])|creatin|kreatin|gainer|booster|pre[- ]?workout|kollagen|collagen|eiwei\xDFpulver|proteinpulver|protein powder|eiwei\xDFshake|proteinshake|protein shake|mahlzeitenersatz|meal replacement|elektrolyt|electrolyte|isoton|flavou?r ?drops|geschmackspulver|aromapulver|flavou?r powder|zerup|protein ?\\d\\d|100 ?% [${L} ]{0,20}protein`
 );
@@ -54865,7 +54868,7 @@ function analyzeFood(food, spicePoint = DEFAULT_SPICE_POINT) {
   const nameUpf = !SPICE_CATEGORIES.has(category) && (hasAny(main, UPF_WORDS) || UPF_EXACT.test(main) || UPF_SAUSAGE_COLA.test(main));
   const upf = UPF_CATEGORIES.has(category) || nameUpf || brands.some((b) => CANDY_BRANDS.has(b));
   const noPlants = NO_PLANT_CATEGORIES.has(category) || alcohol || upf;
-  const spiceFood = SPICE_CATEGORIES.has(category) || TEA.test(name);
+  const spiceFood = SPICE_CATEGORIES.has(category) || TEA.test(name) || isTeaFood(food);
   const named = plantName(food);
   const supplement = SUPPLEMENT.test(lower(food.name));
   const chocolate = brands.some((b) => CHOCOLATE_BRANDS.has(b));
@@ -55352,12 +55355,15 @@ var GUT_MAGAZINE_ID = "darm-mikrobiom";
 // src/domain/veg800.ts
 var VEG800_TARGET_G = 800;
 var VEG800_WHO_G = 400;
-var VEG800_NOTE = "Das Buch \u201EBuilt to Move\u201C z\xE4hlt 800 g Obst und Gem\xFCse am Tag. Die WHO empfiehlt mindestens 400 g; eine gro\xDFe Auswertung fand das geringste Krankheits- und Sterblichkeitsrisiko bei etwa 800 g (Aune 2017). Es z\xE4hlen frisches, gegartes, tiefgek\xFChltes und eingemachtes Obst und Gem\xFCse, H\xFClsenfr\xFCchte, Tofu und Kartoffeln \u2013 nicht Getrocknetes, S\xE4fte, Pflanzendrinks, Marmelade, Frittiertes, Mehl, Nudeln, N\xFCsse und Popcorn.";
+var VEG800_NOTE = "Das Buch \u201EBuilt to Move\u201C z\xE4hlt 800 g Obst und Gem\xFCse am Tag. Die WHO empfiehlt mindestens 400 g; eine gro\xDFe Auswertung fand das geringste Krankheits- und Sterblichkeitsrisiko bei etwa 800 g (Aune 2017). Es z\xE4hlen frisches, gegartes, tiefgek\xFChltes und eingemachtes Obst und Gem\xFCse, H\xFClsenfr\xFCchte, Tofu und Kartoffeln \u2013 nicht Getrocknetes, S\xE4fte, Tee und andere Getr\xE4nke, Sirup, Pflanzendrinks, Marmelade, Frittiertes, Mehl, Nudeln, N\xFCsse und Popcorn.";
 var COUNTS = /* @__PURE__ */ new Set(["veg", "fruit", "legume"]);
-var EXCLUDE = /getrocknet|trocken|dörr|rosine|dattel|saft|juice|nektar|drink|milch|marmelade|konfitüre|gelee|frittiert|pommes|chips|tempura|mehl|nudel|pasta|spaghetti|popcorn|sirup/i;
+var EXCLUDE = /getrocknet|trocken|dörr|rosine|dattel|saft|juice|nektar|drink|milch|marmelade|konfitüre|gelee|frittiert|pommes|chips|tempura|mehl|nudel|pasta|spaghetti|popcorn|sirup|syrup|zerup|konzentrat|brause|elektrolyt|limonade|limo\b|schorle|cola|tonic|kombucha|(mineral|heil|tafel|vitamin|aroma)wasser/i;
+var ML_FOOD = /suppe|soup|eintopf|gazpacho|passata|passiert|püree|mus\b|sauce|soße|smoothie|curry|gulasch/i;
 function vegGramsOf(item2, food) {
   if (!(item2.amount > 0)) return 0;
   const name = food?.name ?? item2.foodName;
+  if (item2.basisUnit === "ml" && !ML_FOOD.test(name)) return 0;
+  if (isTeaFood({ ...food ?? {}, name })) return 0;
   if (EXCLUDE.test(name) || EXCLUDE.test(food?.category ?? "")) return 0;
   const plants = analyzeFood({ ...food ?? {}, name }).plants.filter(
     (p2) => p2.plant.group !== "herb"
@@ -55366,6 +55372,7 @@ function vegGramsOf(item2, food) {
   const counted = plants.filter((p2) => COUNTS.has(p2.plant.group)).length;
   return item2.amount * counted / plants.length;
 }
+var vegItems = (meals) => meals.filter((m2) => !m2.waterAddons).flatMap((m2) => [...m2.items]);
 function veg800Day(items, foodOf = () => null) {
   const byName3 = /* @__PURE__ */ new Map();
   for (const it of items) {

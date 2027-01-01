@@ -5072,3 +5072,7 @@ nur, wenn nichts eingetragen ist.
 - 36 ältere Technogym-Geräte, Startpaket mit 7.223 Maschinen; die Bilder kommen als Nachtrag.
 - NEAT: Training und Nickerchen gehen von der Zeit zum Verteilen ab (`awakeBarHtml`), Nickerchen als Zeile bei den Tätigkeiten; RPE-Grafik unter den Sätzen.
 - Trainingskalender: geplante Termine am Griff auf einen anderen Tag ziehen (`plancalendar.js` `moveEntry`).
+
+## 1.410.1 (01.01.2027, PC 1.0.519): Tee zählt nicht als Obst und Gemüse
+
+- Gemeinsame Regel `D.veg800.vegItems` und `isTeaFood` (pcdomain); Ablauf „Obst & Gemüse: Tee zählt nicht“.
