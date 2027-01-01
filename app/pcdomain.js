@@ -44034,6 +44034,23 @@ var MAGAZINE_CATEGORY_ORDER = [
   "mind"
 ];
 var MAGAZINES = [
+  // Leverage – Die Kraft des Hebels (1.0.515): dunkler Stil, „Jumyō erklärt“, 4 Quellen
+  {
+    id: "leverage-kraft-des-hebels",
+    title: "Leverage \u2013 Die Kraft des Hebels",
+    series: "iCoach.Me Magazin \xB7 Training",
+    category: "training",
+    pages: 10,
+    issued: "Januar 2027",
+    summary: "Leverage Squat, Leverage Row, Leverage Press: Was steckt hinter dem Wort auf so vielen Scheibenmaschinen? Das Heft erkl\xE4rt an Ger\xE4ten aus der Maschinendatenbank, wie Achse, Kraftarm und Lastarm zusammenspielen und warum 40 kg am Hebel nicht 40 kg sind.",
+    learn: [
+      "Das Hebelgesetz und warum Gewichte zwischen Maschinen nicht vergleichbar sind",
+      "Kreisbogen statt Schiene",
+      "Warum der Widerstand mit dem Hebelwinkel wandert",
+      "Leverage, Cam, Kabel, Smith, Schlitten und Langhantel im Vergleich"
+    ],
+    bytes: 1792346
+  },
   // Stoffwechsel – kleine Hebel (1.0.512): heller Stil, Ich-Perspektive des Herausgebers, 10 Quellen
   {
     id: "stoffwechsel-kleine-hebel",

@@ -5046,3 +5046,7 @@ nur, wenn nichts eingetragen ist.
 ## 1.406.0 (01.01.2027, PC 1.0.514): Evolve-Modul „Stoffwechsel“
 
 - Evolve: Modul „Stoffwechsel“ und Kacheln für sieben Module, die bisher nur über die Suche erreichbar waren (`COACH_MODULES`).
+
+## 1.407.0 (01.01.2027, PC 1.0.515): Magazin „Leverage – Die Kraft des Hebels“
+
+- iCoach.Me → Magazin, Training, 10 Seiten. Titelbild `icoach/magazin/leverage-kraft-des-hebels.jpg`, PDF unter `media/icoach/magazin/`.
