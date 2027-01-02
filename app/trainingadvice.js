@@ -132,6 +132,8 @@ export function trainingAdviceData(db, t) {
     // Stufe 2: Schlaf, Schritte, Gewicht, Pulszonen und Schmerz-Angaben aus den Notizen
     sleep: D.trainingAdvisorMore.nightMinutes(input.sleep),
     steps: input.neat.flatMap((n) => (n.steps ? [{ date: n.date, steps: n.steps }] : [])),
+    stepGoal: D.stepsGoal.stepGoalOf(input.goal),
+    cardioSteps: input.cardioSteps,
     weights: input.measurements
       .filter((m) => m.metricId === WEIGHT)
       .map((m) => ({ date: m.date, value: m.value })),

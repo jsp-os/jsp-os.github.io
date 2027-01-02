@@ -2,6 +2,7 @@
 // Montag (Tabelle `weekly_report` der Exportdatei); hier werden sie gelesen und als PDF
 // ausgegeben – mit denselben Bausteinen wie am PC (pcdomain.js = src/domain).
 
+import { openBoardCard } from "./boardstate.js";
 import * as D from "./pcdomain.js";
 import * as PS from "./pcsettings.js";
 import { diaryDays, nowLabel, personOf } from "./pdfparity.js";
@@ -235,7 +236,9 @@ export const weeklyReportsActions = {
     const st = state();
     st.open = el.dataset.arg;
     markSeen(el.dataset.arg);
+    openBoardCard("insights", "weekly-reports");
     X.go("insights");
+    requestAnimationFrame(() => document.querySelector(".wb-open")?.scrollIntoView({ block: "start" }));
   },
   "wr-seen": (el) => {
     markSeen(el.dataset.arg);

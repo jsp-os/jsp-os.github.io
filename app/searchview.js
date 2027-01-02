@@ -7,6 +7,7 @@
 
 import { newGutDraft } from "./microbiome.js";
 import { newAllergy } from "./allergyview.js";
+import { openBoardCard } from "./boardstate.js";
 import * as D from "./pcdomain.js";
 import * as N from "./nutrition.js";
 import * as SP from "./supplements.js";
@@ -574,8 +575,9 @@ export function goTarget(target) {
     return X.go("body");
   }
   if (kind === "goal") {
+    openBoardCard("insights", "goals");
     X.go("insights");
-    requestAnimationFrame(() => document.querySelector('[data-card="goals"]')?.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => document.querySelector(".wb-open")?.scrollIntoView({ block: "start" }));
     return;
   }
   if (kind === "appt") {

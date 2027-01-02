@@ -16,6 +16,7 @@ import { buildDb, connMicro, today } from "./diary.js";
 import { cycleDaysOf, hrtEntriesOf } from "./superdata.js";
 import * as PS from "./pcsettings.js";
 import { sectionHidden } from "./nav.js";
+import { cardioStepsOf } from "./cardiosteps.js";
 
 /** Heute geplante Einheiten (für die Powernap-Empfehlung); app.js trägt `shiftState` ein (kein Import: Zyklus) */
 let unitsOn = () => [];
@@ -68,6 +69,8 @@ export function connInput(db, t) {
     neat: long.neat ?? [],
     energy: (long.energy ?? []).filter((e) => e.date >= intakeFrom),
     goal: long.goal,
+    // Cardio zählt laut Settings für das Schrittziel mit (1.417.0, wie PC 1.0.526)
+    cardioSteps: cardioStepsOf(db, intakeFrom),
     setLog: O.setLog(db),
     exercises: O.exercisesOf(db),
     // Sätze je Muskelgruppe wie in der Körperkarte (Maschinen, Muskelfokus)
@@ -201,13 +204,19 @@ function actionHtml(f) {
     <details class="act-card__why"><summary>Warum? Werte und Fundstellen</summary><p>${esc(f.summary)}</p>${f.advice ? `<p>${esc(f.advice)}</p>` : ""}${detailsHtml(f)}</details></div>`;
 }
 
+/** Hinweis ohne Handlungsbedarf (1.417.0, wie PC 1.0.526), z. B. weniger Schritte, aber über dem Ziel */
+const hintHtml = (f) => `<div class="act-hint"><span class="act-card__topic">${esc(f.title)} · kein Handlungsbedarf</span><p>${esc(f.plain.headline)}</p>
+    ${f.plain.range ? bandHtml(f.plain.range) : ""}
+    <details class="act-card__why"><summary>Werte und Fundstellen</summary><p>${esc(f.summary)}</p>${detailsHtml(f)}</details></div>`;
+
 /** Handlungsbedarf oben in Insights (wie PC 1.0.373): bis zu drei Aussagen, nur mit Einwilligung. */
 export function actionInsightsCard(card, data) {
   if (data.consent === null) return "";
-  const { top, total } = D.primeView.actFindings(C().allFindings(data.input));
-  const body = top.length
+  const { top, total, hints } = D.primeView.actFindings(C().allFindings(data.input));
+  const main = top.length
     ? `<div class="act-cards">${top.map(actionHtml).join("")}</div>${total > top.length ? `<p class="card__note">${total - top.length} weitere unter Ernährung, Training, Schlaf und Gesundheit.</p>` : ""}`
     : `<p class="muted">Keine Aussage mit Handlungsbedarf – alle Verbindungen liegen im Rahmen oder es fehlen noch Werte.</p>`;
+  const body = main + hints.map(hintHtml).join("");
   return card("act-findings", "Handlungsbedarf", total > top.length ? `${top.length} wichtigste von ${total}` : top.length ? `${total} ${total === 1 ? "Aussage" : "Aussagen"}` : "nichts offen", body, { wide: true });
 }
 

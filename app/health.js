@@ -25,6 +25,7 @@ import { bookSourceLink } from "./icoach.js";
 import { autoAttrs, autoSaveHtml } from "./autosave.js";
 import { allergiesTabHtml, allergyActions, allergyInput, initAllergies } from "./allergyview.js";
 import { allergyState } from "./allergydata.js";
+import { labBoardHtml } from "./weekboard.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go, confirmTwice }
 
@@ -520,7 +521,16 @@ function labChart(points, range, label) {
   </svg>`;
 }
 
+/** Auswerten → Verlauf im Wochenblick-Aufbau (1.417.0, wie `LabBoard.tsx` am PC 1.0.526) */
 function trendTab({ analytes, draws }) {
+  return (
+    labBoardHtml({ analytes, draws }, { open: X.S.healthTrend || null, trendHtml: () => trendCard({ analytes, draws }), intakeHtml: () => labIntakeHtml(draws) }) ||
+    trendCard({ analytes, draws })
+  );
+}
+
+/** Verlauf eines Parameters */
+function trendCard({ analytes, draws }) {
   const S = X.S;
   const used = new Set(draws.flatMap((d) => d.results.map((r) => r.analyteId)));
   const withValues = analytes.filter((a) => used.has(a.id));
@@ -546,8 +556,7 @@ function trendTab({ analytes, draws }) {
     </tbody></table></div>
     ${otherUnits ? `<p class="muted small">${otherUnits} ${otherUnits === 1 ? "Wert hat" : "Werte haben"} eine andere Einheit und ${otherUnits === 1 ? "steht" : "stehen"} nur in der Tabelle – die App rechnet Einheiten nicht um.</p>` : ""}
     <p class="muted small card__note">Grünes Band = Referenzbereich, rote Punkte = Werte außerhalb. Beobachtung ohne Bewertung.</p>
-  </section>
-  ${labIntakeHtml(draws)}`;
+  </section>`;
 }
 
 /** Blutwerte und Zufuhr (1.175.0, wie LabIntakeCard am PC 1.0.240): erst auf Knopfdruck berechnet.

@@ -11,7 +11,7 @@ import { buildDb, today } from "./diary.js";
 import { barTrendSvg, COLOR, esc, trendSvg } from "./pcview.js";
 import { focusIndex, heatmapHtml, machinesOf } from "./overview.js";
 import * as CD from "./checklistdata.js";
-import { arrangeCards, setLayoutEditing } from "./layoutedit.js";
+import { trainingBoardHtml } from "./weekboard.js";
 import * as MI from "./machineimages.js";
 import * as CM from "./cardiomap.js";
 import { createCoach, lastWorkoutHtml } from "./lastworkout.js";
@@ -23,9 +23,6 @@ export function lastWorkoutCoach(workoutId) {
   createCoach(S, db, O.setLog(db), exerciseModels(db, S.catalog), machinesOf(S.catalog), focusIndex(S.catalog), workoutId);
   X.rerender();
 }
-
-/** Anordnung der Auswertung wie am PC (`ui.training_review_layout`, 1.65.0) */
-export const REVIEW_LAYOUT_KEY = "ui.training_review_layout";
 
 let X = null;
 
@@ -211,10 +208,10 @@ export function viewReviewTab() {
   ];
   // „Was wirkt bei dir“ (1.331.0, wie PC 1.0.393)
   const addWhatWorks = (log) => common.push({ id: "mobility", node: whatWorksHtml(log) });
+  // Wochenblick (1.417.0, wie PC 1.0.526): jede Karte öffnet sich über ihre Zeile
   const shell = (cards) => {
-    const arranged = arrangeCards(db, REVIEW_LAYOUT_KEY, cards.filter((c) => c.node), { emptyLast: false });
-    // „Auswertung anpassen“ steht seit 1.74.0 in der Zeile des Umschalters (training.js)
-    return arranged.map((c) => c.node).join("");
+    const targets = D.parseMuscleMapSettings(db.settings.get(D.MUSCLE_MAP_SETTINGS_KEY) ?? null).targets;
+    return trainingBoardHtml(today(), cards, { workouts: summaries, log, exercises, machines, targets, focus });
   };
   const log = O.setLog(db);
   addWhatWorks(log);
@@ -885,12 +882,6 @@ export const statsActions = {
     const img = sel ? exerciseImage(db, sel) : null;
     if (img?.src) MI.openLightbox(img.src, img.caption);
     else if (img?.mimg) MI.showMachine(img.mimg, img.caption);
-  },
-  /** Auswertung anpassen (1.65.0): Karten umsortieren und ausblenden wie am PC */
-  "train-review-layout": () => {
-    setLayoutEditing(REVIEW_LAYOUT_KEY);
-    X.rerender();
-    window.scrollTo(0, 0);
   },
   "train-review-cardio": (el) => {
     CM.setCardioShow(el.dataset.arg === "1");

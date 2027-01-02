@@ -23,6 +23,7 @@ import * as SD from "./superdata.js";
 import * as CD from "./checklistdata.js";
 import * as PS from "./pcsettings.js";
 import { workoutsBetween } from "./pcdb.js";
+import { cardioStepsOf } from "./cardiosteps.js";
 
 let X = null; // { S, esc, header, toast, store, uuid, rerender, go }
 
@@ -808,6 +809,8 @@ export function goalAdviceCard(db, card, t = today()) {
     sleep: data.sleep,
     measurements: data.measurements,
     neat: data.neat ?? [],
+    stepGoal: D.stepsGoal.stepGoalOf(data.goal),
+    cardioSteps: cardioStepsOf(db, D.trends.shiftDays(t, -(G.ADVICE_LOAD_DAYS - 1))),
     setLog: O.setLog(db),
   });
   const LABEL = { act: "Handlungsbedarf", info: "Hinweis", ok: "im Rahmen", nodata: "zu wenige Werte" };

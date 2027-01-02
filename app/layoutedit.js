@@ -10,9 +10,7 @@ export const LAYOUT_PAGES = [
   ["ui.diary_layout", "diary", "Nutrition → Tagebuch"],
   ["ui.sleep_layout", "sleep", "Sleep"],
   ["ui.recovery_layout", "recovery", "Recovery"],
-  ["ui.insights_layout", "insights", "Insights"],
   ["ui.transfer_layout", "transfer", "Import/Export"],
-  ["ui.training_review_layout", "training", "Training → Auswertung"],
   ["ui.training_db_layout", "training", "Training → Datenbank"],
 ];
 

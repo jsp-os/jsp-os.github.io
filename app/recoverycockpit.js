@@ -115,6 +115,17 @@ function ringSvg(score, label = "Erholung") {
     </svg><div class="rc-ring__label"><strong>${score}</strong><span>${label} · von 100</span></div></div>`;
 }
 
+/** Muskelerholung zu einem Zeitpunkt (Wochenblick, 1.417.0); Muskelkater über 6 gilt nur für heute. */
+export function musclesAtFor(db, today) {
+  const log = O.setLog(db);
+  const exercises = O.exercisesOf(db);
+  const machines = machinesOf(X.S.catalog);
+  const focus = focusIndex(X.S.catalog);
+  const workouts = O.insightsFor(db, D.trends.shiftDays(today, -89), today).workouts;
+  const opts = muscleRecoveryOptions(db, today);
+  return (at, current) => RC().muscleRecovery(log, exercises, machines, workouts, at, focus, current ? opts : { ...opts, soreParts: undefined });
+}
+
 /** Eingaben wie `loadCockpit` am PC: 90 Tage Tagebuch, Uhr-Daten, Sätze, Übungen, Maschinen, Griffkraft, Labor. */
 export function cockpitData(db, today) {
   const S = X.S;

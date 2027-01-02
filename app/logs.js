@@ -6,7 +6,8 @@
 // Änderungen gehen mit „Körperwerte senden“ an den PC.
 
 import { connData, connectionsCard, influenceCard, loadRecoveryCard } from "./connections.js";
-import { cockpitCards } from "./recoverycockpit.js";
+import { cockpitCards, musclesAtFor } from "./recoverycockpit.js";
+import { recoveryBoardHtml, sleepBoardHtml } from "./weekboard.js";
 import { focusIndex, machinesOf } from "./overview.js";
 import { arrangeCards } from "./layoutedit.js";
 import { isPrime, pageView, primeCardList, viewCardList } from "./primemode.js";
@@ -222,6 +223,7 @@ export function viewSleep() {
   const open = L.unsentLogs(S.logs);
 
   const entry = pageView() === "entry";
+  const board = !entry && !isPrime();
   let out = `${X.header("Sleep")}<main class="wrap">
     <section class="card logs-toolbar">
       ${entry ? "" : select("sleep-days", days, [
@@ -229,7 +231,7 @@ export function viewSleep() {
         [30, "30 Nächte"],
         [90, "90 Nächte"],
         [365, "1 Jahr"],
-      ], "Zeitraum")}
+      ], board ? "Zeitraum der Einzelkarten" : "Zeitraum")}
       ${entry ? `<div class="logs-actions">
         <button class="btn primary" data-act="sleep-new">${ROW_ICONS.moon} Nacht erfassen</button>
         <button class="btn" data-act="nap-new">${ROW_ICONS.bed} Nap erfassen</button>
@@ -274,7 +276,8 @@ export function viewSleep() {
   // Verbindungen: Schlaf-Hebel am Vorabend und Alkohol (1.185.0, wie PC 1.0.254; auch in Insights)
   if (logs.length) cards.push({ id: "connections-sleep", node: connectionsCard((id, title, meta, body, o = {}) => card(title, meta, body, o.area ?? ""), "sleep", connData(db, t), t) });
   if (logs.length) cards.push({ id: "influence-matrix", node: influenceCard((id, title, meta, body, o = {}) => card(title, meta, body, o.area ?? ""), connData(db, t), t) });
-  out += arranged(db, "ui.sleep_layout", cards, "sleep");
+  // Auswerten im Wochenblick (1.417.0, wie PC 1.0.526); in Prime bleibt die kurze Kartenliste
+  out += board ? sleepBoardHtml(db, t, viewCardList("sleep", cards)) : arranged(db, "ui.sleep_layout", cards, "sleep");
   return `${out}</main>`;
 }
 
@@ -749,6 +752,7 @@ export function viewRecovery() {
   const open = L.unsentLogs(S.logs) + BD.unsentBody(S.body.local);
 
   const entry = pageView() === "entry";
+  const board = !entry && !isPrime();
   let out = `${X.header("Recovery")}<main class="wrap">
     <section class="card logs-toolbar">
       ${entry ? "" : select("recovery-days", days, [
@@ -756,7 +760,7 @@ export function viewRecovery() {
         [30, "30 Tage"],
         [90, "90 Tage"],
         [365, "1 Jahr"],
-      ], "Zeitraum")}
+      ], board ? "Zeitraum der Einzelkarten" : "Zeitraum")}
       ${entry ? `<div class="logs-actions">
         <button class="btn primary" data-act="rec-today">${ROW_ICONS.battery} ${todayLog ? "Heute bearbeiten" : "Heute einschätzen"}</button>
         <button class="btn" data-act="rs-goto">${ROW_ICONS.flame} Anwendung erfassen</button>
@@ -789,7 +793,8 @@ export function viewRecovery() {
   // Anwendungen (Sauna, Kälte …) seit 1.323.0 als Karten im selben Raster (vorher eigener Block, über
   // dessen Grenze sich keine Karte verschieben ließ; wie PC 1.0.385)
   cards.push(...recSessionCards());
-  out += arranged(db, "ui.recovery_layout", cards, "recovery");
+  // Auswerten im Wochenblick (1.417.0, wie PC 1.0.526)
+  out += board ? recoveryBoardHtml(db, t, viewCardList("recovery", cards), musclesAtFor(db, t)) : arranged(db, "ui.recovery_layout", cards, "recovery");
   return `${out}</main>`;
 }
 

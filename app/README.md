@@ -1121,7 +1121,7 @@ Erinnerungen, Schnellerfassung, Seiten anpassen, Secret Protocols und Import/Exp
   (Regeln `src/domain/workoutList.ts` über pcdomain.js), die neuesten 20 sichtbar, der Rest im Rollbereich
   (`data-limit-rows`).
 - Training → Auswertung: Jahresübersicht oben (wie am PC, `src/domain/yearReview.ts`), „Trainingsvolumen je Woche“
-  von den Einheiten hierher verschoben, Karten über „Auswertung anpassen“ anordnen (`ui.training_review_layout`).
+  von den Einheiten hierher verschoben, seit 1.417.0 im Wochenblick.
 - Training → Verlauf: Bild der Übung (eigenes Maschinenfoto bzw. eigenes Sportbild), Antippen = Großansicht.
 - Fehler behoben: Abhaken des letzten Satzes einer Übung rief das seit 1.40.0 entfernte `resetZoom()` auf
   (Fehlermeldung im Hintergrund, Anzeige war trotzdem richtig).
@@ -5109,3 +5109,8 @@ nur, wenn nichts eingetragen ist.
 - Insights → Handlungsbedarf als Karten mit Satz, Hauptzahl, Messband und Schritten; Werte und Fundstellen zugeklappt unter „Warum?“ (wie am PC).
 - Krafterhalt in der Diät nennt Fett, Magermasse und Wasser laut Waage; knapp über 1 % und überwiegend Wasser ist nur ein Hinweis.
 - Muskelerholung: Angabe in einer Zeile, Balken darunter.
+
+## 1.417.0 (02.01.2027, PC 1.0.526): Auswertungen im Wochenblick, Schrittziel als Referenz
+
+- Insights, Sleep, Recovery, Training → Auswertung und Health → Blutwerte im Wochenblick (`weekboard.js`, Regeln `domain/weekBoard.ts`, `weekBoards.ts`, `labBoard.ts`): sechs Kacheln, Verlauf über acht Wochen, Zeilen und Knöpfe öffnen die bisherigen Karten. Karten werden erst beim Öffnen berechnet (Funktion statt HTML).
+- Schritte werden am Tagesschrittziel gemessen (`domain/stepsGoal.ts`, `cardiosteps.js`): weniger als vorher, aber über dem Ziel ist ein Hinweis unter „Handlungsbedarf“.

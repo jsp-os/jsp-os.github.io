@@ -19,7 +19,7 @@ import { buildDb, today } from "./diary.js";
 import { hasWearable, wearableOf, workoutHeartHtml, workoutHeartOf } from "./heart.js";
 import { energyHtml, focusIndex, machinesOf, stepGoalBar } from "./overview.js";
 import * as SQ from "./stepequiv.js";
-import { REVIEW_LAYOUT_KEY, cardioSessionsFull, viewCardioTab, viewProgressTab, viewReviewTab } from "./trainingstats.js";
+import { cardioSessionsFull, viewCardioTab, viewProgressTab, viewReviewTab } from "./trainingstats.js";
 import { DB_LAYOUT_KEY, viewCheckinsTab, viewDatabaseTab } from "./trainingdb.js";
 import { posingTabHtml } from "./posing.js";
 import { peakWeekTabHtml, posingGuideHtml } from "./stage.js";

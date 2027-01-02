@@ -40,6 +40,7 @@ import { stopwatchActions } from "./stopwatch.js";
 import { parityActions } from "./parity.js";
 import { logsActions } from "./logs.js";
 import { insightsActions } from "./insightsview.js";
+import { weekBoardActions } from "./weekboard.js";
 import { oneInputActions } from "./oneinput.js";
 import { weeklyReportsActions } from "./weeklyreports.js";
 import { todoActions } from "./todos.js";
@@ -156,6 +157,7 @@ export const actions = {
   ...setupActions,
   ...logsActions,
   ...insightsActions,
+  ...weekBoardActions,
   ...oneInputActions,
   ...weeklyReportsActions,
   ...todoActions,
