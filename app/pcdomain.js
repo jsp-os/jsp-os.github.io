@@ -15145,6 +15145,303 @@ var TECHNOGYM_NO_PATTERN = [
   // Kinesis Class
 ];
 
+// src/domain/machinePatternsVier.ts
+var VIER_PATTERNS = {
+  back_extension: [
+    "startrac-instinct-45-degree-back-extension-bench",
+    // Star Trac – Instinct | 45° Back Extension Bench
+    "freemotion-epic-selectorized-back-extension-es815",
+    // Freemotion – EPIC Selectorized | Back Extension
+    "freemotion-epic-free-weights-45-degree-back-extension-ef206"
+    // Freemotion – EPIC Free Weights | 45° Back Extension
+  ],
+  biceps_curl: [
+    "startrac-instinct-biceps-curl",
+    // Star Trac – Instinct | Biceps Curl
+    "freemotion-genesis-biceps-g602",
+    // Freemotion – Genesis | Biceps
+    "freemotion-epic-selectorized-biceps-curl-es810",
+    // Freemotion – EPIC Selectorized | Biceps Curl
+    "freemotion-epic-free-weights-preacher-curl-ef205",
+    // Freemotion – EPIC Free Weights | Preacher Curl
+    "freemotion-epic-2013-biceps-curl-f810",
+    // Freemotion – EPIC (2013) | Biceps Curl
+    "strive-plate-loaded-arm-curl-p-101"
+    // Strive Fitness – Plate Loaded | Arm Curl
+  ],
+  calf_seated: [
+    "freemotion-genesis-multi-plane-calf-g607",
+    // Freemotion – Genesis | Multi-Plane Calf
+    "freemotion-epic-selectorized-calf-extension-es813"
+    // Freemotion – EPIC Selectorized | Calf Extension
+  ],
+  crunch: [
+    "startrac-instinct-ab-bench",
+    // Star Trac – Instinct | Ab Bench
+    "startrac-instinct-adjustable-ab-decline-bench",
+    // Star Trac – Instinct | Adjustable Ab Decline Bench
+    "startrac-platinum-p-660-abdominal-machine",
+    // Star Trac – Platinum | P-660 Abdominal Machine
+    "freemotion-genesis-abdominal-g611",
+    // Freemotion – Genesis | Abdominal
+    "freemotion-epic-selectorized-abdominal-crunch-es819",
+    // Freemotion – EPIC Selectorized | Abdominal Crunch
+    "freemotion-epic-free-weights-abdominal-bench-ef213",
+    // Freemotion – EPIC Free Weights | Abdominal Bench
+    "freemotion-epic-2013-abdominal-bench-gzfw2131"
+    // Freemotion – EPIC (2013) | Abdominal Bench
+  ],
+  deadlift: [
+    "freemotion-genesis-multi-plane-lift-g612"
+    // Freemotion – Genesis | Multi-Plane Lift
+  ],
+  dip: [
+    "startrac-instinct-triceps-press"
+    // Star Trac – Instinct | Triceps Press
+  ],
+  fly: [
+    "startrac-impact-pec-fly",
+    // Star Trac – Impact | Pec Fly
+    "strive-selectorized-pectoral-fly-s-118"
+    // Strive Fitness – Selectorized | Pectoral Fly
+  ],
+  glute_kick: [
+    "startrac-impact-glute-machine",
+    // Star Trac – Impact | Glute Machine
+    "freemotion-epic-selectorized-glute-es820"
+    // Freemotion – EPIC Selectorized | Glute
+  ],
+  hack_squat: [
+    "freemotion-genesis-squat-g610",
+    // Freemotion – Genesis | Squat
+    "freemotion-epic-free-weights-plate-loaded-squat-ef217",
+    // Freemotion – EPIC Free Weights | Plate Loaded Squat
+    "freemotion-genesis-2013-squat-f610"
+    // Freemotion – Genesis (2013) | Squat
+  ],
+  lateral_raise: [
+    "flexfitness-deltoid-fly-fs-401",
+    // Flex Fitness – Deltoid Fly (FS-401)
+    "freemotion-epic-selectorized-lateral-raise-es816",
+    // Freemotion – EPIC Selectorized | Lateral Raise
+    "freemotion-epic-2013-lateral-raise-f816"
+    // Freemotion – EPIC (2013) | Lateral Raise
+  ],
+  leg_curl_lying: [
+    "freemotion-epic-selectorized-prone-leg-curl-es814",
+    // Freemotion – EPIC Selectorized | Prone Leg Curl
+    "freemotion-benches-and-racks-glute-ham-developer-fmdy709072"
+    // Freemotion – Benches and Racks | Glute-Ham Developer
+  ],
+  leg_curl_seated: [
+    "freemotion-epic-selectorized-leg-curl-es803",
+    // Freemotion – EPIC Selectorized | Leg Curl
+    "freemotion-epic-2013-leg-curl-f803"
+    // Freemotion – EPIC (2013) | Leg Curl
+  ],
+  leg_extension: [
+    "freemotion-epic-selectorized-leg-extension-es801",
+    // Freemotion – EPIC Selectorized | Leg Extension
+    "freemotion-epic-2013-leg-extension-f801",
+    // Freemotion – EPIC (2013) | Leg Extension
+    "strive-plate-loaded-leg-extension-p-105",
+    // Strive Fitness – Plate Loaded | Leg Extension
+    "strive-selectorized-leg-extension-s-105"
+    // Strive Fitness – Selectorized | Leg Extension
+  ],
+  leg_press: [
+    "freemotion-epic-selectorized-leg-press-es804",
+    // Freemotion – EPIC Selectorized | Leg Press
+    "freemotion-epic-free-weights-plate-loaded-leg-press-ef218",
+    // Freemotion – EPIC Free Weights | Plate Loaded Leg Press
+    "freemotion-epic-2013-leg-press-f804",
+    // Freemotion – EPIC (2013) | Leg Press
+    "strive-plate-loaded-leg-press-p-108"
+    // Strive Fitness – Plate Loaded | Leg Press
+  ],
+  press_decline: [
+    "freemotion-epic-free-weights-olympic-decline-bench-ef215"
+    // Freemotion – EPIC Free Weights | Olympic Decline Bench
+  ],
+  press_flat: [
+    "startrac-instinct-olympic-flat-bench",
+    // Star Trac – Instinct | Olympic Flat Bench
+    "freemotion-genesis-multi-plane-chest-g600",
+    // Freemotion – Genesis | Multi-Plane Chest
+    "freemotion-epic-selectorized-chest-press-es800",
+    // Freemotion – EPIC Selectorized | Chest Press
+    "freemotion-epic-free-weights-flat-bench-ef201",
+    // Freemotion – EPIC Free Weights | Flat Bench
+    "freemotion-epic-free-weights-olympic-flat-bench-ef202",
+    // Freemotion – EPIC Free Weights | Olympic Flat Bench
+    "strive-selectorized-chest-press-s-102"
+    // Strive Fitness – Selectorized | Chest Press
+  ],
+  press_incline: [
+    "startrac-instinct-incline-press",
+    // Star Trac – Instinct | Incline Press
+    "startrac-instinct-olympic-incline-bench",
+    // Star Trac – Instinct | Olympic Incline Bench
+    "freemotion-epic-free-weights-olympic-incline-bench-ef214",
+    // Freemotion – EPIC Free Weights | Olympic Incline Bench
+    "strive-plate-loaded-incline-press-p-120"
+    // Strive Fitness – Plate Loaded | Incline Press
+  ],
+  pulldown: [
+    "freemotion-genesis-lat-g620",
+    // Freemotion – Genesis | Lat
+    "freemotion-epic-selectorized-lat-pulldown-high-row-es802",
+    // Freemotion – EPIC Selectorized | Lat Pulldown/High Row
+    "strive-plate-loaded-pulldown-p-104",
+    // Strive Fitness – Plate Loaded | Pulldown
+    "strive-selectorized-diverging-lat-pulldown-s-127"
+    // Strive Fitness – Selectorized | Diverging Lat Pulldown
+  ],
+  rotation: [
+    "freemotion-epic-selectorized-torso-rotation-es818"
+    // Freemotion – EPIC Selectorized | Torso Rotation
+  ],
+  row: [
+    "freemotion-genesis-row-g604",
+    // Freemotion – Genesis | Row
+    "freemotion-epic-selectorized-seated-row-es817",
+    // Freemotion – EPIC Selectorized | Seated Row
+    "strive-plate-loaded-seated-row-p-121",
+    // Strive Fitness – Plate Loaded | Seated Row
+    "strive-plate-loaded-extreme-row-p-122",
+    // Strive Fitness – Plate Loaded | Extreme Row
+    "strive-selectorized-diverging-seated-row-s-128"
+    // Strive Fitness – Selectorized | Diverging Seated Row
+  ],
+  shoulder_press: [
+    "freemotion-genesis-multi-plane-shoulder-g601",
+    // Freemotion – Genesis | Multi-Plane Shoulder
+    "freemotion-epic-selectorized-shoulder-press-es807",
+    // Freemotion – EPIC Selectorized | Shoulder Press
+    "freemotion-epic-free-weights-utility-bench-ef204",
+    // Freemotion – EPIC Free Weights | Utility Bench
+    "freemotion-epic-free-weights-military-press-ef216",
+    // Freemotion – EPIC Free Weights | Military Press
+    "strive-plate-loaded-shoulder-press-p-103",
+    // Strive Fitness – Plate Loaded | Shoulder Press
+    "strive-selectorized-shoulder-press-s-103"
+    // Strive Fitness – Selectorized | Shoulder Press
+  ],
+  step_up: [
+    "freemotion-genesis-step-g614"
+    // Freemotion – Genesis | Step
+  ],
+  triceps: [
+    "startrac-instinct-triceps-extension",
+    // Star Trac – Instinct | Triceps Extension
+    "freemotion-genesis-triceps-g603",
+    // Freemotion – Genesis | Triceps
+    "freemotion-epic-selectorized-triceps-extension-es811"
+    // Freemotion – EPIC Selectorized | Triceps Extension
+  ],
+  triceps_overhead: [
+    "startrac-impact-overhead-triceps"
+    // Star Trac – Impact | Overhead Triceps
+  ]
+};
+var VIER_COMBOS = {
+  "Klimmzug / Dips": [
+    ["flexfitness-chin-dip-assist-f-622", "Chin/Dip Assist (F-622)"],
+    ["freemotion-epic-selectorized-dip-chin-assist-es812", "Dip-Chin Assist"],
+    ["freemotion-epic-free-weights-dip-chin-ab-ef207", "Dip/Chin/Ab"]
+  ],
+  "Brustpresse / Schulterpresse": [
+    ["freemotion-genesis-ds-chest-shoulder-gd500", "Chest/Shoulder"]
+  ],
+  "Latzug / Rudern": [
+    ["freemotion-genesis-ds-lat-pulldown-high-row-gd502", "Lat Pulldown/High Row"]
+  ],
+  "Butterfly / Reverse Butterfly": [
+    ["freemotion-epic-selectorized-pec-fly-rear-delt-es806", "Pec Fly/Rear Delt"]
+  ],
+  "Adduktion / Abduktion": [
+    ["freemotion-epic-selectorized-hip-adduction-abduction-es809", "Hip Adduction/Abduction"]
+  ]
+};
+var VIER_NO_PATTERN = [
+  "startrac-instinct-multi-adjustable-bench",
+  // Star Trac – Instinct | Multi Adjustable Bench
+  "startrac-max-rack",
+  // Star Trac – Max Rack
+  "flexfitness-cross-over-cables-fc-201",
+  // Flex Fitness – Cross-Over Cables (FC-201)
+  "freemotion-genesis-dual-cable-cross-g624",
+  // Freemotion – Genesis | Dual Cable Cross
+  "freemotion-genesis-total-quad-hip-g628",
+  // Freemotion – Genesis | Total Quad/Hip
+  "freemotion-genesis-total-glute-hamstring-g629",
+  // Freemotion – Genesis | Total Glute/Hamstring
+  "freemotion-genesis-multi-pull-rotation-low-g626",
+  // Freemotion – Genesis | Multi-Pull/Rotation Low
+  "freemotion-genesis-multi-pull-rotation-high-g627",
+  // Freemotion – Genesis | Multi-Pull/Rotation High
+  "freemotion-genesis-cable-column-g625",
+  // Freemotion – Genesis | Cable Column
+  "freemotion-genesis-ds-abdominal-biceps-gd501",
+  // Freemotion – Genesis DS | Abdominal/Biceps
+  "freemotion-genesis-ds-quad-hamstring-gd503",
+  // Freemotion – Genesis DS | Quad/Hamstring
+  "freemotion-genesis-ds-lift-step-gd504",
+  // Freemotion – Genesis DS | Lift/Step
+  "freemotion-genesis-ds-multi-pull-press-gd505",
+  // Freemotion – Genesis DS | Multi-Pull Press
+  "freemotion-epic-free-weights-adjustable-bench-ef203",
+  // Freemotion – EPIC Free Weights | Adjustable Bench
+  "freemotion-epic-free-weights-smith-machine-ef211",
+  // Freemotion – EPIC Free Weights | Smith Machine
+  "freemotion-epic-free-weights-olympic-squat-rack-ef212",
+  // Freemotion – EPIC Free Weights | Olympic Squat Rack
+  "freemotion-benches-and-racks-half-rack-fmdy500012h",
+  // Freemotion – Benches and Racks | Half Rack
+  "freemotion-benches-and-racks-annexed-half-rack-system-fmdy500016",
+  // Freemotion – Benches and Racks | Annexed Half Rack System
+  "freemotion-benches-and-racks-double-half-rack-fmdy500052",
+  // Freemotion – Benches and Racks | Double Half Rack
+  "freemotion-benches-and-racks-pro-half-rack-fmdy704003",
+  // Freemotion – Benches and Racks | Pro Half Rack
+  "freemotion-benches-and-racks-pro-power-rack-fmdy704004",
+  // Freemotion – Benches and Racks | Pro Power Rack
+  "freemotion-benches-and-racks-pro-functional-half-rack-fmdy704007",
+  // Freemotion – Benches and Racks | Pro Functional Half Rack
+  "freemotion-benches-and-racks-fid-bench-fmdy509063",
+  // Freemotion – Benches and Racks | FID Bench
+  "freemotion-benches-and-racks-power-sled-fmdy109990",
+  // Freemotion – Benches and Racks | Power Sled
+  "freemotion-fitrig-corner-training-unit-fmdycrn",
+  // Freemotion – FitRig | Corner Training Unit
+  "freemotion-fitrig-4ft-monkey-bar-rig-fmdy4mbr",
+  // Freemotion – FitRig | 4' Monkey Bar Rig
+  "freemotion-fitrig-6ft-monkey-bar-rig-fmdy6mbr",
+  // Freemotion – FitRig | 6' Monkey Bar Rig
+  "freemotion-fitrig-14ft-monkey-bar-rig-fmdy14mbr",
+  // Freemotion – FitRig | 14' Monkey Bar Rig
+  "freemotion-fitrig-20ft-monkey-bar-rig-fmdy20imbr",
+  // Freemotion – FitRig | 20' Monkey Bar Rig
+  "freemotion-fitrig-10ft-standard-rig-fmdy10w6d",
+  // Freemotion – FitRig | 10' Standard Rig
+  "freemotion-fitrig-14ft-standard-rig-fmdy14w6d",
+  // Freemotion – FitRig | 14' Standard Rig
+  "freemotion-fitrig-24ft-standard-rig-fmdy24w6d",
+  // Freemotion – FitRig | 24' Standard Rig
+  "freemotion-fitrig-6ft-premium-2-0-rig-fmdym3z3",
+  // Freemotion – FitRig | 6' Premium 2.0 Rig
+  "freemotion-fitrig-12ft-premium-3-0-rig-fmdymrz4",
+  // Freemotion – FitRig | 12' Premium 3.0 Rig
+  "freemotion-fitrig-14ft-premium-4-0-rig-fmdy14r2e",
+  // Freemotion – FitRig | 14' Premium 4.0 Rig
+  "freemotion-fitrig-14ft-premium-4-5-rig-fmdy14xrg",
+  // Freemotion – FitRig | 14' Premium 4.5 Rig
+  "freemotion-genesis-2013-hamstring-f608",
+  // Freemotion – Genesis (2013) | Hamstring
+  "freemotion-ext-dual-cable-cross-vfmcs4007"
+  // Freemotion – EXT | Dual Cable Cross
+];
+
 // src/domain/machinePatternsTeca.ts
 var TECA_PATTERNS = {
   abduction: [
@@ -20390,6 +20687,7 @@ function withConfirmed(listed) {
       ...SCHNELL_ALT_PATTERNS[p2] ?? [],
       ...SECHS_PATTERNS[p2] ?? [],
       ...TECHNOGYM_PATTERNS[p2] ?? [],
+      ...VIER_PATTERNS[p2] ?? [],
       ...FUENF_PATTERNS[p2] ?? [],
       ...NITRO_PATTERNS[p2] ?? [],
       ...FLAME_PATTERNS[p2] ?? [],
@@ -20417,6 +20715,7 @@ var NO_PATTERN_MACHINE_IDS = /* @__PURE__ */ new Set([
   ...SCHNELL_ALT_NO_PATTERN,
   ...SECHS_NO_PATTERN,
   ...TECHNOGYM_NO_PATTERN,
+  ...VIER_NO_PATTERN,
   ...FUENF_NO_PATTERN,
   ...NITRO_NO_PATTERN,
   ...FLAME_NO_PATTERN,
@@ -20802,6 +21101,7 @@ var COMBO_MACHINES = LISTED_COMBOS.map((c) => ({
     ...SCHNELL_ALT_COMBOS[c.label] ?? [],
     ...SECHS_COMBOS[c.label] ?? [],
     ...TECHNOGYM_COMBOS[c.label] ?? [],
+    ...VIER_COMBOS[c.label] ?? [],
     ...FUENF_COMBOS[c.label] ?? [],
     ...NITRO_COMBOS[c.label] ?? [],
     ...FLAME_COMBOS[c.label] ?? [],
@@ -96645,9 +96945,12 @@ __export(trainingScheme_exports, {
   HISTORY_DAYS: () => HISTORY_DAYS,
   KEEP_PAST_DAYS: () => KEEP_PAST_DAYS,
   PLANNED_REST_SETTING: () => PLANNED_REST_SETTING,
+  SCHEME_BLOCK_DAYS: () => SCHEME_BLOCK_DAYS,
   SCHEME_DAYS: () => SCHEME_DAYS,
+  SCHEME_FROM_DAYS: () => SCHEME_FROM_DAYS,
   addDays: () => addDays7,
   addPlannedRest: () => addPlannedRest,
+  defaultSchemeTo: () => defaultSchemeTo,
   describeEntry: () => describeEntry,
   describeRhythm: () => describeRhythm,
   detectScheme: () => detectScheme,
@@ -96655,6 +96958,8 @@ __export(trainingScheme_exports, {
   planWithAddedSlots: () => planWithAddedSlots,
   promotePlannedRest: () => promotePlannedRest,
   removePlannedRest: () => removePlannedRest,
+  schemeFromRange: () => schemeFromRange,
+  schemeStart: () => schemeStart,
   typicalTimes: () => typicalTimes
 });
 var PLANNED_REST_SETTING = "ui.training_planned_rest";
@@ -96667,6 +96972,11 @@ function addDays7(iso6, n3) {
   const t = new Date(Date.UTC(y ?? 1970, (m2 ?? 1) - 1, (d ?? 1) + n3));
   return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
 }
+var utc = (iso6) => {
+  const [y, m2, d] = iso6.split("-").map(Number);
+  return Date.UTC(y ?? 1970, (m2 ?? 1) - 1, d ?? 1);
+};
+var dayDiff4 = (a2, b) => Math.round((utc(b) - utc(a2)) / 864e5);
 function parsePlannedRest(json2) {
   if (!json2) return [];
   try {
@@ -96871,6 +97181,54 @@ function detectScheme(history, planDays, start, {
   return {
     kind: "rotation",
     summary: `Reihenfolge ${names.join(" \u2192 ")}${perDay > 1 ? ` (${perDay} Trainingstage je Tag)` : ""}, weiter mit \u201E${names[next] ?? names[0]}\u201C; Rhythmus: ${describeRhythm(pattern)}.`,
+    entries
+  };
+}
+var SCHEME_BLOCK_DAYS = 14;
+var SCHEME_FROM_DAYS = 120;
+function defaultSchemeTo(from, busy) {
+  return busy.reduce((a2, d) => d > a2 ? d : a2, from);
+}
+var schemeStart = (to, first) => addDays7(to, 1) > first ? addDays7(to, 1) : first;
+function schemeFromRange(base, planDays, start, {
+  days: days3 = SCHEME_DAYS,
+  occupied = /* @__PURE__ */ new Map()
+} = {}) {
+  const label = new Map(planDays.map((d) => [d.key, d.label]));
+  const hist = base.map((d) => ({ ...d, keys: d.keys.filter((k) => label.has(k)) }));
+  const from = hist[0]?.date;
+  const to = hist[hist.length - 1]?.date;
+  if (!from || !to || !hist.some((d) => d.keys.length > 0)) return null;
+  const seq = hist.map(tokenOf);
+  const free = Array.from({ length: days3 }, (_, i) => addDays7(start, i)).filter(
+    (d) => !occupied.has(d)
+  );
+  const found = bestPeriod(seq, same2, (a2) => a2.t === "unknown", 28, 0.8);
+  const range = `${fmtShort(from)} bis ${fmtShort(to)}`;
+  if (found === null && seq.length > SCHEME_BLOCK_DAYS) {
+    const next = addDays7(to, 1);
+    const gap = dayDiff4(next, start);
+    const s = detectScheme(hist, planDays, next, { days: gap + days3 });
+    const open = new Set(free);
+    return s && { ...s, entries: s.entries.filter((e) => open.has(e.date)) };
+  }
+  const p2 = found ?? seq.length;
+  const cycle = seq.slice(seq.length - p2);
+  const shift7 = seq.length - p2;
+  const entries = [];
+  for (const date of free) {
+    const tok = cycle[(dayDiff4(from, date) - shift7) % p2];
+    if (!tok || tok.t === "unknown") continue;
+    entries.push(
+      tok.t === "train" ? { date, keys: [...tok.keys], rest: false } : { date, keys: [], rest: true }
+    );
+  }
+  const text4 = cycle.map(
+    (x) => x.t === "train" ? x.keys.map((k) => label.get(k) ?? k).join(" + ") : x.t === "rest" ? "Restday" : "frei"
+  );
+  return {
+    kind: "period",
+    summary: `Folge aus ${range}, ${p2} ${p2 === 1 ? "Tag" : "Tage"}: ${text4.join(" \u2192 ")}.`,
     entries
   };
 }

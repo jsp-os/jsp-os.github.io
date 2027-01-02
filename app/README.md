@@ -5076,3 +5076,11 @@ nur, wenn nichts eingetragen ist.
 ## 1.410.1 (01.01.2027, PC 1.0.519): Tee zählt nicht als Obst und Gemüse
 
 - Gemeinsame Regel `D.veg800.vegItems` und `isTeaFood` (pcdomain); Ablauf „Obst & Gemüse: Tee zählt nicht“.
+
+## 1.411.0 (01.01.2027, PC 1.0.520): Schema ab einem gewählten Tag
+
+- Kalender der Pläne → Schema übernehmen: „Erkennen ab … bis“ (`schemeRangeHtml`, Regel `schemeFromRange`).
+
+## 1.412.0 (02.01.2027, PC 1.0.521): Star Trac, Flex Fitness, Freemotion, Strive
+
+- 119 neue Kraftgeräte, Startpaket mit 7.342 Maschinen; 15 vorhandene Geräte mit Nummer und Herstellerangaben. Die Bilder kommen als Nachtrag.

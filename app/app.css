@@ -4699,6 +4699,8 @@ details.day-status:not([open]) > summary { margin-bottom: 0; }
 .pcal-off.is-planned { border: 1px dashed var(--kind-rest); }
 .pcal-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pcal-scheme { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.pcal-scheme__range { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; }
+.pcal-scheme__range label { display: grid; gap: 4px; font-size: .86rem; }
 .pcal-scheme__list { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 4px 10px; max-height: 50vh; margin: 0; padding: 0; overflow-y: auto; list-style: none; font-size: .86rem; }
 .pcal-scheme__list li { display: contents; }
 .pcal-scheme__list li.is-rest span:nth-child(2) { color: var(--kind-rest); }

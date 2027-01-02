@@ -469,6 +469,13 @@ function ensureDrag() {
     window.addEventListener("pointercancel", cancel);
   });
   // Enter in der Uhrzeit bzw. Dauer speichert den Termin
+  document.addEventListener("change", (ev) => {
+    const k = ev.target?.dataset?.pcalScheme;
+    if (!k) return;
+    const r = X.S.planScheme?.range ?? null;
+    if (k === "from") openScheme(ev.target.value ? { from: ev.target.value, to: null } : null);
+    else if (r) openScheme({ from: r.from, to: ev.target.value || null });
+  });
   document.addEventListener("keydown", (ev) => {
     if (ev.key !== "Enter") return;
     const el = ev.target instanceof Element ? ev.target.closest(".pcal-form input") : null;
@@ -487,7 +494,8 @@ function schemeDaysOf(list) {
   );
 }
 
-function buildScheme() {
+/** `range` = selbst gewählter Zeitraum (1.411.0, wie PC 1.0.520); ohne = die letzten acht Wochen */
+function buildScheme(range = null) {
   const S = X.S;
   const db = buildDb();
   const list = plans();
@@ -495,9 +503,13 @@ function buildScheme() {
   if (!days.length) return { kind: "none" };
   const t = today();
   const doneToday = P.workoutsBetween(db, t, t).length > 0;
-  const start = doneToday ? isoPlus(t, 1) : t;
-  const from = isoMinus(start, TS().HISTORY_DAYS);
-  const until = isoMinus(start, 1);
+  const first = doneToday ? isoPlus(t, 1) : t;
+  const ahead = range ? WT().plannedEntries(list, t, isoPlus(t, TS().SCHEME_FROM_DAYS), settingsOf(db)) : [];
+  const from = range ? range.from : isoMinus(first, TS().HISTORY_DAYS);
+  const limit = isoPlus(from, TS().HISTORY_DAYS);
+  const until = range ? range.to || TS().defaultSchemeTo(from, [...ahead.filter((e) => e.slot.date !== null).map((e) => e.date), ...plannedRestOf(db), ...P.workoutsBetween(db, from, t).map((w) => w.date)].filter((d) => d <= limit)) : isoMinus(first, 1);
+  const start = range ? TS().schemeStart(until, first) : first;
+  const chosen = range ? { from, to: until } : null;
   const end = isoPlus(start, TS().SCHEME_DAYS - 1);
   const candidates = list
     .filter((p) => !p.archived)
@@ -513,7 +525,9 @@ function buildScheme() {
   const history = [];
   for (let d = from; d <= until; d = isoPlus(d, 1)) {
     const own = matched.filter((m) => m.date === d).sort((a, b) => String(a.time ?? "").localeCompare(String(b.time ?? "")));
-    history.push({ date: d, keys: own.flatMap((m) => (m.key ? [m.key] : [])), other: own.filter((m) => !m.key).length, rest: rest.has(d) });
+    // gewählter Zeitraum: ab heute zählen auch geplante Termine
+    const keys = own.length ? own.flatMap((m) => (m.key ? [m.key] : [])) : [...new Set(ahead.filter((e) => e.date === d).map((e) => `${e.planId}:${e.dayId}`))];
+    history.push({ date: d, keys, other: own.filter((m) => !m.key).length, rest: rest.has(d) });
   }
   const occupied = new Map();
   for (const e of WT().plannedEntries(list, start, end, settingsOf(db))) {
@@ -522,11 +536,32 @@ function buildScheme() {
     occupied.set(e.date, o);
   }
   for (const d of [...plannedRestOf(db), ...CD.dayStatusOf(S.catalog, S.checklists, start, end).map((x) => x.date)]) if (d >= start && d <= end) occupied.set(d, { keys: [], rest: true });
-  const scheme = TS().detectScheme(history, days, start, { occupied });
-  if (!scheme) return { kind: "none" };
+  const scheme = (range ? TS().schemeFromRange : TS().detectScheme)(history, days, start, { occupied });
+  if (!scheme) return { kind: "none", range: chosen };
   const labels = new Map(days.map((d) => [d.key, d.label]));
-  const times = TS().typicalTimes(matched.flatMap((m) => (m.key ? [{ key: m.key, time: m.time }] : [])));
-  return { kind: "ok", scheme, times: Object.fromEntries(times), labels: Object.fromEntries(labels) };
+  const times = TS().typicalTimes([
+    ...matched.flatMap((m) => (m.key ? [{ key: m.key, time: m.time }] : [])),
+    ...ahead.filter((e) => e.date >= from && e.date <= until).map((e) => ({ key: `${e.planId}:${e.dayId}`, time: e.time })),
+  ]);
+  return { kind: "ok", range: chosen, scheme, times: Object.fromEntries(times), labels: Object.fromEntries(labels) };
+}
+
+/** „Erkennen ab … bis“ (1.411.0) */
+function schemeRangeHtml(r) {
+  const t = today();
+  const max = isoPlus(t, TS().SCHEME_FROM_DAYS);
+  return `<div class="pcal-scheme__range"><label>Erkennen ab<input type="date" data-pcal-scheme="from" value="${esc(r?.from ?? "")}" min="${isoMinus(t, TS().SCHEME_FROM_DAYS)}" max="${max}"></label>${
+    r ? `<label>bis<input type="date" data-pcal-scheme="to" value="${esc(r.to)}" min="${esc(r.from)}" max="${isoPlus(r.from, TS().HISTORY_DAYS)}"></label><button class="linkbtn small" data-act="pcal-scheme">Letzte 8 Wochen</button>` : ""
+  }</div><p class="muted small">${r ? "Zählt trainierte und schon geplante Tage in diesem Zeitraum. Ein Restday am Ende gehört dazu, wenn du „bis“ auf ihn stellst." : "Ohne Datum gelten die letzten 8 Wochen. Wähle einen Tag, wenn dein Schema erst ab dort gilt."}</p>`;
+}
+
+function openScheme(range = null) {
+  try {
+    X.S.planScheme = buildScheme(range);
+  } catch (e) {
+    X.S.planScheme = { kind: "error", text: e.message, range };
+  }
+  X.rerender();
 }
 
 function schemeHtml() {
@@ -534,11 +569,12 @@ function schemeHtml() {
   if (!v) return "";
   const W = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
   if (v.kind !== "ok") {
-    return `<section class="pcal-scheme"><h4 class="logs-sub">Schema übernehmen</h4><p class="muted small">${v.kind === "error" ? esc(v.text) : "Kein Schema gefunden – lege zuerst einen Plan mit Trainingstagen und Übungen an."}</p><div class="row-actions"><button class="btn sm ghost" data-act="pcal-scheme-close">Schließen</button></div></section>`;
+    return `<section class="pcal-scheme"><h4 class="logs-sub">Schema übernehmen</h4>${schemeRangeHtml(v.range)}<p class="muted small">${v.kind === "error" ? esc(v.text) : v.range ? "In diesem Zeitraum liegt kein Training aus deinen Plänen." : "Kein Schema gefunden – lege zuerst einen Plan mit Trainingstagen und Übungen an."}</p><div class="row-actions"><button class="btn sm ghost" data-act="pcal-scheme-close">Schließen</button></div></section>`;
   }
   const labelOf = (k) => v.labels[k] ?? k;
   const list = v.scheme.entries;
   return `<section class="pcal-scheme"><h4 class="logs-sub">Schema übernehmen</h4>
+    ${schemeRangeHtml(v.range)}
     <p class="small">${esc(v.scheme.summary)}</p>
     ${
       list.length
@@ -656,7 +692,7 @@ export function planCalendarHtml() {
   return `${moveDialogHtml()}<div class="tcal pcal">${tilesHtml(db, list)}<div class="pcal-month" data-day-swipe="pcal"><div class="tcal__head"><button class="btn sm ghost" data-act="pcal-month" data-arg="-1" aria-label="Vorheriger Monat">‹</button><b>${MONTHS[ym.month - 1]} ${ym.year}</b><button class="btn sm ghost" data-act="pcal-month" data-arg="1" aria-label="Nächster Monat">›</button><span class="muted small">${count} ${count === 1 ? "Termin" : "Termine"}</span></div>
     <div class="tcal__grid">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((d) => `<span class="tcal__wd">${d}</span>`).join("")}${cells}</div>
     <p class="muted small pcal-legend"><span><i class="pcal-dot"></i> geplant</span><span><i class="pcal-dot is-done"></i> erfasst</span>${["strength", "cardio", "sport", "mobility"].map((k) => `<span><i class="pcal-dot is-done pcal--${k}"></i> ${esc(KIND().TRAINING_KIND_LABELS[k])}</span>`).join("")}<span><i class="pcal-rest"></i> Restday</span></p></div>${detail}
-    ${schemeDaysOf(list).length ? `<div class="pcal-foot"><button class="btn sm" data-act="pcal-scheme">✨ Schema übernehmen</button><span class="muted small">Erkennt dein Trainingsschema der letzten Wochen und plant die nächsten ${TS().SCHEME_DAYS} Tage – mit Vorschau, bevor etwas gespeichert wird.</span></div>` : ""}${schemeHtml()}</div>${edit?.kind === "new" ? newForm(edit, list) : ""}`;
+    ${schemeDaysOf(list).length ? `<div class="pcal-foot"><button class="btn sm" data-act="pcal-scheme">✨ Schema übernehmen</button><span class="muted small">Erkennt dein Trainingsschema – aus den letzten Wochen oder ab einem Tag deiner Wahl – und plant die nächsten ${TS().SCHEME_DAYS} Tage – mit Vorschau, bevor etwas gespeichert wird.</span></div>` : ""}${schemeHtml()}</div>${edit?.kind === "new" ? newForm(edit, list) : ""}`;
 }
 
 function editForm(edit, e, t) {
@@ -911,14 +947,7 @@ export const planCalActions = {
     X.toast(`${off?.kind === "sick" ? "Krankheit" : off ? "Restday" : "Geplanter Restday"} am ${fmtDate(date)} entfernt.`);
     X.rerender();
   },
-  "pcal-scheme": () => {
-    try {
-      X.S.planScheme = buildScheme();
-    } catch (e) {
-      X.S.planScheme = { kind: "error", text: e.message };
-    }
-    X.rerender();
-  },
+  "pcal-scheme": () => openScheme(),
   "pcal-scheme-apply": () => applyScheme(),
   "pcal-scheme-close": () => {
     X.S.planScheme = null;
