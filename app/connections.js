@@ -125,6 +125,17 @@ const link = (s) => {
   return bookSourceLink(s, `${esc(K.CONN_BOOK_LABELS[s.book])}: „${esc(s.title)}“`);
 };
 
+/** Werte, Fundstellen und Quelle einer Aussage */
+const detailsHtml = (f) => `${
+      f.rows.length
+        ? `<table class="data-table insights-table conn-item__rows"><tbody>${f.rows
+            .map((r) => `<tr><td>${esc(r.label)}</td><td class="tnum"><strong>${esc(r.value)}</strong>${r.note ? `<span class="sub">${esc(r.note)}</span>` : ""}</td></tr>`)
+            .join("")}</tbody></table>`
+        : ""
+    }
+    ${f.sources.map(link).join("")}
+    ${f.literature ? `<p class="muted small">Quelle: ${esc(f.literature)}</p>` : ""}`;
+
 function findingHtml(f, consent) {
   const K = C();
   const status = consent ? f.status : f.status === "nodata" ? "nodata" : "info";
@@ -134,15 +145,7 @@ function findingHtml(f, consent) {
     ${
       f.rows.length || f.sources.length
         ? `<details class="ov-more conn-item__more"${consent && f.status === "act" ? " open" : ""}><summary>Werte und Fundstellen</summary>
-    ${
-      f.rows.length
-        ? `<table class="data-table insights-table conn-item__rows"><tbody>${f.rows
-            .map((r) => `<tr><td>${esc(r.label)}</td><td class="tnum"><strong>${esc(r.value)}</strong>${r.note ? `<span class="sub">${esc(r.note)}</span>` : ""}</td></tr>`)
-            .join("")}</tbody></table>`
-        : ""
-    }
-    ${f.sources.map(link).join("")}
-    ${f.literature ? `<p class="muted small">Quelle: ${esc(f.literature)}</p>` : ""}</details>`
+    ${detailsHtml(f)}</details>`
         : ""
     }</div>`;
 }
@@ -175,14 +178,37 @@ export function primeInsightsCard(card, data, t = today()) {
   return card("prime-findings", "Die wichtigsten Aussagen", `bis ${D.formatDate(t)}`, body, { wide: true });
 }
 
+/** Messband: eigener Wert gegen den Zielbereich der Regel (wie PC `ActionItem.tsx`) */
+function bandHtml(r) {
+  const v = C().rangeView(r);
+  const edge = (p) => (p < 15 ? "start" : p > 85 ? "end" : "mid");
+  const middle = v.left + v.width / 2;
+  return `<div class="act-band" role="img" aria-label="${esc(`Dein Wert ${r.atLabel}, Zielbereich ${r.targetLabel}`)}">
+    <span class="act-band__you is-${edge(v.at)}" style="left:${v.at}%">du: ${esc(r.atLabel)}</span>
+    <div class="act-band__track"><span class="act-band__target" style="left:${v.left}%;width:${Math.max(v.width, 1)}%"></span><span class="act-band__mark" style="left:${v.at}%"></span></div>
+    <div class="act-band__labels">${v.left > 25 ? `<span>${esc(r.minLabel)}</span>` : ""}<span class="act-band__goal is-${edge(middle)}" style="left:${middle}%">${esc(r.targetLabel)}</span></div></div>`;
+}
+
+/** Aussage in „Handlungsbedarf“ (1.416.0, wie PC 1.0.525): Satz, Zahl, Messband, Schritte; Rest zugeklappt */
+function actionHtml(f) {
+  const p = f.plain;
+  if (!p) return "";
+  return `<div class="act-card"><span class="act-card__topic">${esc(f.title)}</span><h4>${esc(p.headline)}</h4>
+    <p class="act-card__value"><strong>${esc(p.value)}</strong> <span>${esc(p.unit)}</span></p>
+    ${p.range ? bandHtml(p.range) : ""}
+    ${p.context ? `<p class="act-card__context">${esc(p.context)}</p>` : ""}
+    <div class="act-card__todo"><p>Das kannst du tun</p><ul>${p.steps.map((s) => `<li><span aria-hidden="true">→</span><span>${esc(s)}</span></li>`).join("")}</ul></div>
+    <details class="act-card__why"><summary>Warum? Werte und Fundstellen</summary><p>${esc(f.summary)}</p>${f.advice ? `<p>${esc(f.advice)}</p>` : ""}${detailsHtml(f)}</details></div>`;
+}
+
 /** Handlungsbedarf oben in Insights (wie PC 1.0.373): bis zu drei Aussagen, nur mit Einwilligung. */
 export function actionInsightsCard(card, data) {
   if (data.consent === null) return "";
   const { top, total } = D.primeView.actFindings(C().allFindings(data.input));
   const body = top.length
-    ? `<div class="advice-list">${top.map((f) => findingHtml(f, true)).join("")}</div>${total > top.length ? `<p class="card__note">${total - top.length} weitere unter Ernährung, Training, Schlaf und Gesundheit.</p>` : ""}`
+    ? `<div class="act-cards">${top.map(actionHtml).join("")}</div>${total > top.length ? `<p class="card__note">${total - top.length} weitere unter Ernährung, Training, Schlaf und Gesundheit.</p>` : ""}`
     : `<p class="muted">Keine Aussage mit Handlungsbedarf – alle Verbindungen liegen im Rahmen oder es fehlen noch Werte.</p>`;
-  return card("act-findings", "Handlungsbedarf", top.length ? `${total} ${total === 1 ? "Aussage" : "Aussagen"}` : "nichts offen", body, { wide: true });
+  return card("act-findings", "Handlungsbedarf", total > top.length ? `${top.length} wichtigste von ${total}` : top.length ? `${total} ${total === 1 ? "Aussage" : "Aussagen"}` : "nichts offen", body, { wide: true });
 }
 
 // ------------------------------------------------------------------ Einflussmatrix (1.203.0)

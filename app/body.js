@@ -104,7 +104,7 @@ const esc = (v) => X.esc(v);
 const pad = (n) => String(n).padStart(2, "0");
 const today = () => appDay();
 const fmtNum = (v, d = 1) =>
-  v === null || v === undefined ? "–" : (Math.round(v * 10 ** d) / 10 ** d).toLocaleString("de-DE", { maximumFractionDigits: d });
+  v === null || v === undefined ? "–" : (Math.round(v * 10 ** d) / 10 ** d).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
 const fmtDate = (iso) => {
   const [y, m, d] = String(iso).split("-");
   return `${d}.${m}.${y}`;
@@ -113,6 +113,8 @@ const fmtShort = (iso) => {
   const [, m, d] = String(iso).split("-");
   return `${d}.${m}.`;
 };
+/** Feste Nachkommastellen („95,0“), damit alle Werte untereinander gleich aussehen (1.414.0) */
+const fmtFix = (v, d = 1) => D.formatNumber(Number(v), d ?? 1);
 const metrics = () => X.S.catalog?.body?.metrics ?? [];
 const metricById = (id) => metrics().find((m) => m.id === id);
 
@@ -257,7 +259,7 @@ export function viewBody() {
     let body;
     try {
       body = {
-        history: () => BP.historyTab() + (isPrime() ? "" : BP.compareTab()),
+        history: () => latestCardsHtml() + BP.historyTab() + (isPrime() ? "" : BP.compareTab()),
         lifestyle: BP.lifestyleTab,
         metrics: BP.metricsTab,
       }[tab]();
@@ -270,9 +272,6 @@ export function viewBody() {
   if (!X.S.catalog?.body) {
     return `${head}<main class="wrap">${nav}<section class="card"><p class="small">Für die Körperwerte bitte einmal eine neue Exportdatei vom PC laden (am PC Import/Export → „Für die Handy-App exportieren“, dann hier unter Import/Export „Neue Exportdatei laden“).</p></section></main>`;
   }
-  const all = B.allValues(X.S.catalog, st.local);
-  const withData = metrics().filter((m) => all.get(m.id)?.length);
-  const sections = B.metricSections(withData, { categories: B.SUMMARY_CATEGORIES });
   const open = B.unsentBody(st.local);
   return `${head}<main class="wrap">${nav}
     ${
@@ -283,23 +282,28 @@ export function viewBody() {
     }
     <button class="btn primary block big-entry" data-act="body-day-open">Werte erfassen<small>Alle Messgrößen eines Tages auf einen Blick</small></button>
     ${gripCardHtml()}
-    ${
-      sections.length
-        ? sections
-            .map(
-              (sec) => `<section class="card"><h3>${esc(sec.label)} – letzte Werte</h3>
-            ${sec.groups
-              .map(
-                (g) => `${g.label ? `<p class="body-sub">${esc(g.label)}</p>` : ""}<div class="latest">
-                ${g.metrics.map((m) => latestRow(m, all.get(m.id))).join("")}</div>`,
-              )
-              .join("")}
-          </section>`,
-            )
-            .join("")
-        : `<section class="card"><p class="empty">Noch keine Werte. Tippe auf „Werte erfassen“.</p></section>`
-    }
   </main>`;
+}
+
+/**
+ * „… – letzte Werte“ je Bereich: seit 1.414.0 im Verlauf statt beim Erfassen (wie am PC) – vor der
+ * Messung sollen die alten Werte nicht zu sehen sein (Wunsch des Nutzers 02.01.2027).
+ */
+function latestCardsHtml() {
+  const all = B.allValues(X.S.catalog, S().local);
+  const withData = metrics().filter((m) => all.get(m.id)?.length);
+  return B.metricSections(withData, { categories: B.SUMMARY_CATEGORIES })
+    .map(
+      (sec) => `<section class="card"><h3>${esc(sec.label)} – letzte Werte</h3>
+      ${sec.groups
+        .map(
+          (g) => `${g.label ? `<p class="body-sub">${esc(g.label)}</p>` : ""}<div class="latest">
+          ${g.metrics.map((m) => latestRow(m, all.get(m.id))).join("")}</div>`,
+        )
+        .join("")}
+    </section>`,
+    )
+    .join("");
 }
 
 function latestRow(m, values) {
@@ -651,9 +655,13 @@ function humeMethod(category) {
 function gripCardHtml() {
   const last = gripLatestText();
   return `<section class="card body-grip"><div class="wo-head"><h3 data-open="grip">Griffkraft</h3></div>
-    <p class="muted small">${esc(last ?? "Noch keine Messung – beide Hände, jeweils der beste Versuch.")}</p>
+    <p class="muted small">${last ? "Beide Hände, jeweils der beste Versuch." : "Noch keine Messung – beide Hände, jeweils der beste Versuch."}</p>
     <button class="btn block" data-act="body-grip-open">Griffkraft eintragen</button></section>`;
 }
+
+/** Link am Ende jedes Bereichs: Auswertung genau dieses Bereichs (wie PC 1.0.523) */
+const areaLinkHtml = (category, label) =>
+  `<button type="button" class="linkbtn entry-eval" data-act="body-eval" data-arg="${esc(category)}">${esc(label)} auswerten →</button>`;
 
 export function viewBodyEntry() {
   const st = S();
@@ -664,6 +672,7 @@ export function viewBodyEntry() {
   const sections = B.metricSections(metrics());
   const derived = derivedFor(d);
   const fatHint = fatHintFor(d);
+  const weightOpen = D.entrySheet.entryNumber(String(d.values[B.WEIGHT_METRIC_ID] ?? "")) === null;
   // Richtwerte der Altersgruppe unter VO2max und den Funktionstests (wie PC 1.0.351)
   const profile = X.S.catalog?.pc?.profile?.[0] ?? null;
   const normAge = ageOn(profile, d.date);
@@ -692,6 +701,7 @@ export function viewBodyEntry() {
         const secOpen = [...ids, ...(sec.category === "fitness" ? ["grip"] : [])].join(" ");
         return `<section class="card" id="be-${sec.category}"><h3${isToday ? ` data-open="${esc(secOpen)}"` : ""}>${esc(sec.label)}</h3>
         ${entryMetaHtml(d, sec.category, sec.category)}
+        <div class="entry-row entry-row--sheet entry-row--head" aria-hidden="true"><span>Messwert</span><span class="entry-row__last">Zuletzt</span><span class="entry-row__new">Neu</span><span class="entry-row__change">Änderung</span></div>
         ${sec.groups
           .map(
             (g) => `${g.label ? `<p class="body-sub${g.metrics.some((m) => B.sectionKeyOf(m) === "bp") ? " body-sub--bp" : ""}">${esc(g.label)}</p>` : ""}${g.metrics.some((m) => B.sectionKeyOf(m) === "bp") ? entryMetaHtml(d, "bp", sec.category) : ""}${g.metrics
@@ -699,12 +709,20 @@ export function viewBodyEntry() {
                 const last = (all.get(m.id) ?? []).find((v) => v.row.date < d.date);
                 const hint = B.metricHint(m);
                 const calc = derived[m.id];
-                return `<label class="entry-row" ${hint ? `title="${esc(hint)}"` : ""}>
-                  <span class="entry-row__name"${d.date === today() ? ` data-open="metric:${esc(m.id)}"` : ""}>${esc(m.name)}${hint ? ` <span class="info" aria-hidden="true">ⓘ</span>` : ""}
-                    ${last ? `<span class="muted small">zuletzt ${fmtNum(last.row.value, m.decimals)} (${fmtShort(last.row.date)})</span>` : ""}</span>
+                const dec = m.decimals ?? 1;
+                // Ohne Gewicht an diesem Tag rechnet die App mit dem letzten – das darf sie nicht verraten
+                const hidden = calc && m.id === D.BMI_METRIC_ID && weightOpen;
+                const text = hidden ? "" : calc ? fmtFix(calc.value, dec) : D.entrySheet.padDecimals(String(d.values[m.id] ?? ""), dec);
+                const note = calc && weightOpen && calc.note.includes("zuletzt erfasst") ? "Wird mit deinem letzten Körpergewicht berechnet." : calc?.note;
+                // „Zuletzt“ und Änderung erst, wenn der neue Wert eingetragen ist (wie PC 1.0.523)
+                const change = d.errors[m.id] ? null : D.entrySheet.entryChange(text, last ? { value: Number(last.row.value), date: last.row.date } : null, dec);
+                return `<label class="entry-row entry-row--sheet" ${hint ? `title="${esc(hint)}"` : ""}>
+                  <span class="entry-row__name"${d.date === today() ? ` data-open="metric:${esc(m.id)}"` : ""}>${esc(m.name)}${hint ? ` <span class="info" aria-hidden="true">ⓘ</span>` : ""} <span class="muted small entry-row__unit">${esc(m.unit)}</span></span>
+                  <span class="entry-row__last muted">${change ? fmtFix(last.row.value, dec) : ""}</span>
                   <span class="entry-row__input sw-box"><input type="text" inputmode="decimal" enterkeyhint="next" data-bd="value" data-id="${esc(m.id)}"
-                    value="${esc(calc ? fmtNum(calc.value, m.decimals ?? 1) : (d.values[m.id] ?? ""))}" ${calc ? "disabled" : ""} ${d.errors[m.id] ? 'aria-invalid="true"' : ""} aria-label="${esc(m.name)}">${calc ? "" : stopwatchHtml(m.unit, `bd-${m.id}`, m.name)}<span class="unit">${esc(m.unit)}</span></span>
-                  ${calc ? `<span class="muted small entry-row__err">${esc(calc.note)}</span>` : ""}
+                    value="${esc(text)}" ${calc ? "disabled" : ""} ${d.errors[m.id] ? 'aria-invalid="true"' : ""} aria-label="${esc(m.name)}">${calc ? "" : stopwatchHtml(m.unit, `bd-${m.id}`, m.name)}</span>
+                  <span class="entry-row__change${change?.delta === 0 ? " is-same" : ""}">${change ? esc(D.entrySheet.changeText(change, (v) => fmtFix(v, dec))) : ""}</span>
+                  ${calc ? `<span class="muted small entry-row__err">${esc(note)}</span>` : ""}
                   ${m.id === BODY_FAT_ID && fatHint ? `<span class="muted small entry-row__err">${esc(fatHint)}</span>` : ""}
                   ${normOf(m.id) ? `<span class="muted small entry-row__err entry-row__norm" title="${esc(`${normOf(m.id).note} Quelle: ${normOf(m.id).source}.`)}">${esc(normOf(m.id).text)}</span>` : ""}
                   ${d.errors[m.id] ? `<span class="err small entry-row__err">${esc(d.errors[m.id])}</span>` : ""}
@@ -713,13 +731,14 @@ export function viewBodyEntry() {
               .join("")}`,
           )
           .join("")}
-        ${sec.category === "weight" && isToday ? weightJumpNoteHtml(weightStamp()) : ""}
+        ${sec.category === "weight" && isToday && !weightOpen ? weightJumpNoteHtml(weightStamp()) : ""}
         ${sec.category === "fitness" ? gripPanelHtml(d.date) : ""}
         ${sec.category === "vital" ? heartFieldsHtml(d.date) : ""}
+        ${areaLinkHtml(sec.category, sec.label)}
       </section>`;
       })
       .join("")}
-    ${sections.some((sec) => sec.category === "fitness") ? "" : `<section class="card" id="be-fitness"><h3${d.date === today() ? ' data-open="grip"' : ""}>Fitness &amp; Longevity</h3>${gripPanelHtml(d.date)}</section>`}
+    ${sections.some((sec) => sec.category === "fitness") ? "" : `<section class="card" id="be-fitness"><h3${d.date === today() ? ' data-open="grip"' : ""}>Fitness &amp; Longevity</h3>${gripPanelHtml(d.date)}${areaLinkHtml("fitness", "Fitness & Longevity")}</section>`}
     <div class="entry-save">${autoSaveHtml("body-day-save", { note: "Jeder Wert wird beim Verlassen des Feldes automatisch gespeichert." })}</div>
     <p class="muted small card__note">Messmethode und Uhrzeit gelten für alle Werte ihres Bereichs. Ein geleertes Feld entfernt den Wert dieses Tages (auch einen vom PC – er wird dort beim nächsten Abgleich gelöscht).</p>
   </main>`;
@@ -733,6 +752,7 @@ export const bodyActions = {
   ...dashActions,
   "body-tab": (el) => {
     X.S.bodyTab = el.dataset.arg;
+    X.S.bodyDashArea = null;
     X.S.trainNotice = null;
     X.S.trainErrors = {};
     X.rerender();
@@ -763,6 +783,25 @@ export const bodyActions = {
     const ok = !Object.keys(S().day.errors).length;
     const n = `${picked.length} ${picked.length === 1 ? "Wert" : "Werte"} übernommen`;
     st.scale = { busy: false, status: ok ? `${n} und gespeichert.` : `${n}, aber noch nicht gespeichert – bitte die markierten Felder prüfen.`, rows: null };
+    X.rerender();
+  },
+  "body-eval": (el) => {
+    autoSave();
+    if (Object.keys(S().day?.errors ?? {}).length) return X.rerender();
+    X.S.bodyDashArea = el.dataset.arg;
+    X.S.bodyTab = "dashboard";
+    X.S.pageView = "analysis";
+    X.go("body");
+    window.scrollTo(0, 0);
+  },
+  "body-eval-back": (el) => {
+    X.S.pageView = "entry";
+    X.S.bodyTab = "entry";
+    X.S.bodyDashArea = null;
+    bodyOpenEntry(el.dataset.arg);
+  },
+  "body-eval-all": () => {
+    X.S.bodyDashArea = null;
     X.rerender();
   },
   "body-jump": (el) => document.getElementById(el.dataset.arg)?.scrollIntoView({ block: "start", behavior: "smooth" }),

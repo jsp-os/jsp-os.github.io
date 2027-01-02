@@ -10,7 +10,7 @@ import { gripMeasurements, gripProfile } from "./gripview.js";
 
 const esc = (v) => X.esc(v);
 const fmtNum = (v, d = 1) =>
-  v === null || v === undefined ? "–" : (Math.round(v * 10 ** d) / 10 ** d).toLocaleString("de-DE", { maximumFractionDigits: d });
+  v === null || v === undefined ? "–" : (Math.round(v * 10 ** d) / 10 ** d).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
 const fmtDay = (iso) => {
   const [y, m, d] = String(iso).split("-");
   return `${d}.${m}.${y}`;
@@ -152,7 +152,10 @@ export function markersCardHtml() {
  */
 export function dashboardTabHtml({ only = null, title = "Dashboard" } = {}) {
   const range = D.parseDashRange(X.S.bodyDashRange);
-  const sections = dashSections(X.S.catalog, X.S.body?.local ?? B.emptyBodyLocal(), range, today(), only);
+  // „Umfänge auswerten“ aus dem Erfassen (1.414.0): nur dieser Bereich
+  const area = only ? null : (X.S.bodyDashArea ?? null);
+  const sections = dashSections(X.S.catalog, X.S.body?.local ?? B.emptyBodyLocal(), range, today(), only).filter((s) => !area || s.category === area);
+  const areaLabel = area ? (B.metricSections(X.S.catalog?.body?.metrics ?? []).find((s) => s.category === area)?.label ?? "") : "";
   const seg = D.DASHBOARD_RANGES.map(
     (r) => `<button class="${r.value === range ? "is-active" : ""}" data-act="body-dash-range" data-arg="${r.value}" aria-pressed="${r.value === range}">${esc(r.label)}</button>`,
   ).join("");
@@ -161,6 +164,12 @@ export function dashboardTabHtml({ only = null, title = "Dashboard" } = {}) {
     // Prime: eine durchgehende Fläche, der Bereich steht klein in der Kachel
     const tiles = sections.flatMap((sec) => sec.groups.flatMap((g) => g.metrics).map((m) => tileHtml(m, sec.label)));
     body = tiles.length ? `<div class="dash-grid">${tiles.join("")}</div>` : "";
+  } else if (area) {
+    const groups = sections
+      .flatMap((s) => s.groups)
+      .map((g) => `<section class="dash-group">${g.label ? `<h4>${esc(g.label)}</h4>` : ""}<div class="dash-grid">${g.metrics.map((m) => tileHtml(m, null)).join("")}</div></section>`)
+      .join("");
+    body = `${area === "weight" || area === "composition" ? scaleStoryHtml() : ""}${area === "fitness" ? markersCardHtml() : ""}${groups}`;
   } else {
     // 1.292.0 (wie PC 1.0.351): vier Kernwerte oben, darunter Sachgruppen zum Aufklappen
     const metrics = X.S.catalog?.body?.metrics ?? [];
@@ -179,9 +188,10 @@ export function dashboardTabHtml({ only = null, title = "Dashboard" } = {}) {
       .join("");
     body = `${scaleStoryHtml()}${markersCardHtml()}${core || groups ? `${core}${groups}` : ""}`;
   }
-  return `<section class="card card--body"><div class="card__head"><h3>${esc(title)}</h3></div>
+  return `<section class="card card--body"><div class="card__head"><h3>${esc(area ? `${areaLabel} – Auswertung` : title)}</h3></div>
+    ${area ? `<p class="row-actions"><button type="button" class="btn sm" data-act="body-eval-back" data-arg="${esc(area)}">← Zurück zum Erfassen</button><button type="button" class="btn sm ghost" data-act="body-eval-all">Alle Bereiche zeigen</button></p>` : ""}
     <p class="card__note">Veränderung, Min/Max und Verlauf beziehen sich auf den gewählten Zeitraum. Gibt es darin keinen
-      Wert, zeigt die Kachel grau den letzten bekannten. Tippen öffnet den Verlauf mit allen Werten${only ? "" : "; dort lässt sich ein Wert oben als Kernwert zeigen"}.</p>
+      Wert, zeigt die Kachel grau den letzten bekannten. Tippen öffnet den Verlauf mit allen Werten${only || area ? "" : "; dort lässt sich ein Wert oben als Kernwert zeigen"}.</p>
     <span class="segmented dash-range" role="group" aria-label="Zeitraum">${seg}</span>
     ${body || `<p class="empty">Noch keine Werte. Unter „Erfassen“ trägst du sie ein.</p>`}
   </section>`;

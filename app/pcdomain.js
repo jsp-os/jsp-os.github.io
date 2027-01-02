@@ -36464,9 +36464,9 @@ function scaleValues(readings, metrics) {
     let v = imageValue * (field2.factor ?? 1);
     let note = null;
     if (!inRange3(v, metric)) {
-      const fixed2 = [10, 100].map((d) => v / d).find((x) => inRange3(x, metric));
-      if (fixed2 !== void 0 && Number.isInteger(imageValue)) {
-        v = fixed2;
+      const fixed3 = [10, 100].map((d) => v / d).find((x) => inRange3(x, metric));
+      if (fixed3 !== void 0 && Number.isInteger(imageValue)) {
+        v = fixed3;
         note = "Komma erg\xE4nzt \u2013 bitte pr\xFCfen";
       }
     }
@@ -36504,7 +36504,8 @@ function scaleValues(readings, metrics) {
         metric,
         value: v,
         note: "Komma nicht erkannt \u2013 bitte pr\xFCfen",
-        ok: false
+        ok: false,
+        decimalOnly: inRange3(v, metric)
       };
     }
     if (!inRange3(v, metric)) {
@@ -36699,6 +36700,14 @@ function visibleValues(values) {
   return values.filter((v) => !HIDDEN_FIELDS.has(v.field.key));
 }
 
+// src/domain/scaleFill.ts
+var scaleFill_exports = {};
+__export(scaleFill_exports, {
+  isSavable: () => isSavable,
+  planScaleFill: () => planScaleFill,
+  rederive: () => rederive
+});
+
 // src/domain/bodyComposition.ts
 var builtin = (n3) => `00000000-0000-7000-8000-${String(n3).padStart(12, "0")}`;
 var SKELETAL_MUSCLE_MASS_METRIC_ID = builtin(3);
@@ -36773,6 +36782,144 @@ function bodyFatMassHint(values, weightFallbackKg) {
   const fat2 = round3(weight * pct3 / 100, 1);
   const lean = round3(weight - fat2, 1);
   return `\u2248 ${de3(fat2, 1)} kg Fettmasse \xB7 ${de3(lean, 1)} kg fettfreie Masse (bei ${de3(weight, 1)} kg${sameDay === null ? ", zuletzt erfasst" : ""})`;
+}
+
+// src/domain/entrySheet.ts
+var entrySheet_exports = {};
+__export(entrySheet_exports, {
+  FULL_BAR_SHARE: () => FULL_BAR_SHARE,
+  changeText: () => changeText,
+  entryChange: () => entryChange,
+  entryNumber: () => entryNumber,
+  padDecimals: () => padDecimals,
+  previousValues: () => previousValues,
+  sheetColumns: () => sheetColumns
+});
+var FULL_BAR_SHARE = 0.04;
+function previousValues(values, date) {
+  const out = /* @__PURE__ */ new Map();
+  for (const v of values) {
+    if (v.date >= date) continue;
+    const old = out.get(v.metricId);
+    if (!old || v.date > old.date) out.set(v.metricId, { value: v.value, date: v.date });
+  }
+  return out;
+}
+function entryNumber(text4) {
+  const t = text4.trim().replace(/\s/g, "").replace("\u2212", "-").replace(",", ".");
+  if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)) return null;
+  const n3 = Number(t);
+  return Number.isFinite(n3) ? n3 : null;
+}
+function padDecimals(text4, decimals) {
+  if (decimals <= 0 || entryNumber(text4) === null) return text4;
+  const [whole = "", fraction = ""] = text4.trim().replace(".", ",").split(",");
+  if (fraction.length >= decimals) return text4;
+  return `${whole === "" ? "0" : whole},${fraction.padEnd(decimals, "0")}`;
+}
+function entryChange(text4, previous, decimals) {
+  const n3 = entryNumber(text4);
+  if (n3 === null || !previous) return null;
+  const f2 = 10 ** decimals;
+  const delta = Math.round((n3 - previous.value) * f2) / f2;
+  if (delta === 0) return { delta: 0, bar: 0 };
+  const share2 = Math.abs(delta) / Math.max(Math.abs(previous.value), 1);
+  return { delta, bar: Math.round(Math.min(1, share2 / FULL_BAR_SHARE) * 500) / 10 };
+}
+function changeText(change2, format) {
+  if (change2.delta === 0) return "= gleich";
+  return change2.delta > 0 ? `\u25B2 +${format(change2.delta)}` : `\u25BC \u2212${format(-change2.delta)}`;
+}
+function sheetColumns(groups) {
+  const only = groups.length === 1 ? groups[0] : void 0;
+  if (only) {
+    const half = Math.ceil(only.metrics.length / 2);
+    const left = { label: only.label, metrics: only.metrics.slice(0, half) };
+    const right = { label: null, metrics: only.metrics.slice(half) };
+    return right.metrics.length > 0 ? [[left], [right]] : [[left]];
+  }
+  const size = groups.map((g2) => g2.metrics.length + 1);
+  const total = size.reduce((a2, b) => a2 + b, 0);
+  let cut = 1;
+  let best = Infinity;
+  let sum = 0;
+  for (let i = 0; i < groups.length - 1; i++) {
+    sum += size[i] ?? 0;
+    const longer = Math.max(sum, total - sum);
+    if (longer < best) {
+      best = longer;
+      cut = i + 1;
+    }
+  }
+  const copy = groups.map((g2) => ({ label: g2.label, metrics: [...g2.metrics] }));
+  return [copy.slice(0, cut), copy.slice(cut)].filter((c) => c.length > 0);
+}
+
+// src/domain/scaleFill.ts
+var fixed = (value3, decimals) => padDecimals(numberToInput(value3, decimals), decimals);
+var isSavable = (v) => v.metric !== null && v.value !== null && (v.ok || v.decimalOnly === true);
+function planScaleFill(values, due, heightCm) {
+  const fields = {};
+  const notes = {};
+  const extra = [];
+  const texts2 = {};
+  const check = [];
+  const held = [];
+  const missing = values.filter((v) => !v.metric && v.note?.startsWith("gelesen")).map((v) => v.field.label);
+  for (const v of values) {
+    if (!v.metric || v.value === null || texts2[v.metric.id] !== void 0) continue;
+    const m2 = v.metric;
+    if (extra.some((x) => x.metricId === m2.id)) continue;
+    const savable = isSavable(v);
+    const field2 = due.find((x) => x.metricId === m2.id);
+    const text4 = fixed(v.value, (field2 ?? m2).decimals);
+    if (savable) {
+      texts2[m2.id] = text4;
+      if (!v.ok) check.push(m2.name);
+    } else held.push(m2.name);
+    if (savable && field2) {
+      fields[m2.id] = text4;
+      if (v.note) notes[m2.id] = v.note;
+      continue;
+    }
+    extra.push({
+      metricId: m2.id,
+      name: m2.name,
+      unit: m2.unit,
+      decimals: m2.decimals,
+      minValue: m2.minValue,
+      maxValue: m2.maxValue,
+      text: text4,
+      use: savable,
+      note: v.note
+    });
+  }
+  for (const [id7, d] of Object.entries(derivedComposition(texts2, null, heightCm))) {
+    const field2 = due.find((x) => x.metricId === id7);
+    if (!d || !field2 || texts2[id7] !== void 0) continue;
+    fields[id7] = fixed(d.value, field2.decimals);
+    notes[id7] = d.note;
+  }
+  const hint = (check.length ? ` Bitte pr\xFCfen: ${check.join(", ")} (Komma nicht erkannt).` : "") + (held.length ? ` Nicht gespeichert, weil unsicher gelesen: ${held.join(", ")} \u2013 unter \u201EWeitere Werte aus der Datei\u201C pr\xFCfen und anhaken.` : "") + (missing.length ? ` Ohne passende Messgr\xF6\xDFe (fehlt oder ist ausgeblendet): ${missing.join(", ")}.` : "");
+  return {
+    fields,
+    notes,
+    extra,
+    hint,
+    count: Object.keys(fields).length + extra.filter((x) => x.use).length
+  };
+}
+function rederive(texts2, notes, due, heightCm) {
+  const out = { fields: {}, notes: {} };
+  for (const [id7, d] of Object.entries(derivedComposition(texts2, null, heightCm))) {
+    const field2 = due.find((x) => x.metricId === id7);
+    if (!d || !field2 || !notes[id7]?.startsWith("Berechnet:")) continue;
+    const text4 = fixed(d.value, field2.decimals);
+    if (text4 === texts2[id7]) continue;
+    out.fields[id7] = text4;
+    out.notes[id7] = d.note;
+  }
+  return out;
 }
 
 // src/domain/doctorReport.ts
@@ -43233,8 +43380,8 @@ function smartFilter(options, query, limit = 8) {
     synonyms = terms2(groups);
     const related2 = terms2(relatedGroups(groups));
     const has3 = (p2, t) => t.length >= 4 ? p2.compact.includes(t) : p2.words.includes(t);
-    const fixed2 = fixedWords(parts2);
-    const candidates = fixed2.length === 0 ? prepared : prepared.filter((p2) => fixed2.every((w) => p2.words.some((x) => x.includes(w))));
+    const fixed3 = fixedWords(parts2);
+    const candidates = fixed3.length === 0 ? prepared : prepared.filter((p2) => fixed3.every((w) => p2.words.some((x) => x.includes(w))));
     for (const p2 of candidates) {
       if (kinds.has(p2)) continue;
       if (synonyms.some((t) => has3(p2, t))) kinds.set(p2, "synonym");
@@ -43683,7 +43830,7 @@ function isNameHit(m2, query) {
   const text4 = norm4(nameText2(m2));
   return norm4(query).split(/\s+/).every((w) => text4.includes(w));
 }
-function matchMachines(list4, f2, words4, synonyms, fixed2) {
+function matchMachines(list4, f2, words4, synonyms, fixed3) {
   return list4.filter((m2) => {
     if (f2.own && m2.origin !== "app") return false;
     if (f2.manufacturer && m2.manufacturer !== f2.manufacturer) return false;
@@ -43694,7 +43841,7 @@ function matchMachines(list4, f2, words4, synonyms, fixed2) {
     if (words4.length === 0) return true;
     const text4 = haystack(m2);
     if (words4.every((w) => text4.includes(w))) return true;
-    if (!fixed2.every((w) => text4.includes(w))) return false;
+    if (!fixed3.every((w) => text4.includes(w))) return false;
     const compact = compactSearch(text4);
     return synonyms.some(
       (t) => t.length >= 4 ? compact.includes(t) : text4.split(/[^a-z0-9]+/).includes(t)
@@ -60712,6 +60859,62 @@ __export(goalAdvice_exports, {
   serializeMainGoals: () => serializeMainGoals
 });
 
+// src/domain/scaleStory.ts
+var scaleStory_exports = {};
+__export(scaleStory_exports, {
+  MUSCLE_METRIC_ID: () => MUSCLE_METRIC_ID,
+  WATER_PCT_METRIC_ID: () => WATER_PCT_METRIC_ID,
+  scaleStory: () => scaleStory
+});
+var MUSCLE_METRIC_ID = "00000000-0000-7000-8000-000000000003";
+var WATER_PCT_METRIC_ID = "00000000-0000-7000-8000-000000000032";
+var WINDOW = 14;
+var GAP = 28;
+var MIN = 2;
+var mean7 = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
+function scaleStory(measurements, today) {
+  const nowFrom = shiftDays(today, -(WINDOW - 1));
+  const beforeTo = shiftDays(today, -GAP);
+  const beforeFrom = shiftDays(beforeTo, -(WINDOW - 1));
+  const change2 = (key, id7, label, unit) => {
+    const of = (a2, b2) => measurements.filter((m2) => m2.metricId === id7 && m2.date >= a2 && m2.date <= b2).map((m2) => m2.value);
+    const n3 = of(nowFrom, today);
+    const b = of(beforeFrom, beforeTo);
+    if (n3.length < MIN || b.length < MIN) return null;
+    const now = mean7(n3);
+    const before = mean7(b);
+    return { key, label, now, before, diff: now - before, unit };
+  };
+  const changes = [
+    change2("weight", WEIGHT_METRIC_ID, "Gewicht", "kg"),
+    change2("fat", BODY_FAT_METRIC_ID, "K\xF6rperfett", "%"),
+    change2("muscle", MUSCLE_METRIC_ID, "Skelettmuskelmasse", "kg"),
+    change2("water", WATER_PCT_METRIC_ID, "K\xF6rperwasser", "%")
+  ].filter((c) => c !== null);
+  const get2 = (k) => changes.find((c) => c.key === k) ?? null;
+  const w = get2("weight");
+  const f2 = get2("fat");
+  let verdict = null;
+  if (w && f2) {
+    const fatKg = (w.now * f2.now - w.before * f2.before) / 100;
+    const leanKg = w.diff - fatKg;
+    const kg5 = (v) => `${formatNumber(Math.abs(v), 1)} kg`;
+    const flat = (v) => Math.abs(v) < 0.05;
+    const dir = (v) => v > 0 ? "zugelegt" : "verloren";
+    const lean = "fettfreie Masse (Muskeln, Wasser, Glykogen)";
+    const sentence = flat(fatKg) ? `Rechnerisch ist deine Fettmasse unver\xE4ndert${flat(leanKg) ? `, ebenso die ${lean}` : `, du hast ${kg5(leanKg)} ${lean} ${dir(leanKg)}`}.` : `Rechnerisch hast du ${kg5(fatKg)} Fett ${dir(fatKg)}${flat(leanKg) ? `, die ${lean} ist unver\xE4ndert` : ` und ${kg5(leanKg)} ${lean} ${dir(leanKg)}`}.`;
+    if (Math.abs(w.diff) < 0.3 && Math.abs(fatKg) < 0.3)
+      verdict = "Dein K\xF6rper ist in den letzten Wochen stabil \u2013 Gewicht und Fettmasse haben sich kaum ver\xE4ndert.";
+    else
+      verdict = `${sentence}${w.diff < 0 && leanKg < 0 && Math.abs(leanKg) > Math.abs(fatKg) ? " Mehr als die H\xE4lfte der Abnahme ist fettfrei \u2013 oft Wasser, aber achte auf Eiwei\xDF und Krafttraining." : w.diff > 0 && fatKg > leanKg ? " Die Zunahme ist \xFCberwiegend Fett." : ""}`;
+  }
+  return {
+    changes,
+    verdict,
+    basis: "Mittel der letzten 14 Tage gegen die 14 Tage vier Wochen davor, je Wert mindestens 2 Messungen. Bioimpedanz-Waagen schwanken mit Wasserhaushalt und Tageszeit \u2013 miss m\xF6glichst zur gleichen Zeit."
+  };
+}
+
 // src/domain/weightRate.ts
 var WEIGHT_RATE = {
   nowDays: 7,
@@ -60720,9 +60923,9 @@ var WEIGHT_RATE = {
   beforeTo: 14,
   minWeighIns: 3
 };
-function byDay(measurements) {
+function byDay(measurements, metricId = WEIGHT_METRIC_ID) {
   const map2 = /* @__PURE__ */ new Map();
-  for (const m2 of [...measurements].filter((x) => x.metricId === WEIGHT_METRIC_ID).sort((a2, b) => a2.date.localeCompare(b.date) || (a2.time ?? "").localeCompare(b.time ?? "")))
+  for (const m2 of [...measurements].filter((x) => x.metricId === metricId).sort((a2, b) => a2.date.localeCompare(b.date) || (a2.time ?? "").localeCompare(b.time ?? "")))
     map2.set(m2.date, m2.value);
   return map2;
 }
@@ -60745,6 +60948,25 @@ function weightRate(measurements, today) {
     nBefore: before.length,
     lossPctWeek: (b - a2) / b * 100 / 2
   };
+}
+var PARTS_MIN = 2;
+function weightParts(measurements, today) {
+  const rate = weightRate(measurements, today);
+  if (!rate) return null;
+  const change2 = (metricId) => {
+    const days3 = [...byDay(measurements, metricId)];
+    const mean18 = (fromDay2, toDay2) => {
+      const [from, to] = [shiftDays(today, -fromDay2), shiftDays(today, -toDay2)];
+      const xs = days3.filter(([d]) => d >= from && d <= to).map(([, v]) => v);
+      return xs.length < PARTS_MIN ? null : xs.reduce((a2, b) => a2 + b, 0) / xs.length;
+    };
+    const now = mean18(WEIGHT_RATE.nowDays - 1, 0);
+    const before = mean18(WEIGHT_RATE.beforeFrom, WEIGHT_RATE.beforeTo);
+    return now === null || before === null ? null : (rate.now * now - rate.before * before) / 100;
+  };
+  const fat2 = change2(BODY_FAT_METRIC_ID);
+  if (fat2 === null) return null;
+  return { fat: fat2, lean: rate.now - rate.before - fat2, water: change2(WATER_PCT_METRIC_ID) };
 }
 
 // src/domain/goalAdvice.ts
@@ -60885,7 +61107,7 @@ var LIMITS2 = {
   /** Regel der App (wie Insights → Wochenanalyse): HRV mehr als 20 % unter dem Mittel der 7 Vortage */
   hrvDrop: 0.2
 };
-var mean7 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+var mean8 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
 var kcal2 = (v) => `${formatNumber(v, 0)} kcal`;
 var hm2 = (min2) => `${Math.floor(min2 / 60)}:${String(Math.round(min2 % 60)).padStart(2, "0")} h`;
 var days2 = (n3) => n3 === 1 ? "1 Tag" : `${n3} Tagen`;
@@ -60923,7 +61145,7 @@ function proteinAdvice(input, inside) {
       basis: `${daysWith.length} von ${ADVICE_DAYS} Tagen Ern\xE4hrung erfasst (mind. ${MIN_DAYS})${weight ? "" : ", kein Gewicht erfasst"}`
     };
   }
-  const perKg = (mean7(daysWith.map((d) => d.proteinG)) ?? 0) / weight.value;
+  const perKg = (mean8(daysWith.map((d) => d.proteinG)) ?? 0) / weight.value;
   const basis = `\xD8 ${formatNumber(perKg, 1)} g/kg an ${days2(daysWith.length)} (Gewicht ${formatNumber(weight.value, 1)} kg)`;
   if (perKg < LIMITS2.proteinMinGPerKg) {
     const target = Math.round(LIMITS2.proteinMinGPerKg * weight.value);
@@ -60951,8 +61173,8 @@ function balance(input, inside) {
   });
   return {
     n: pairs.length,
-    diff: mean7(pairs.map((p2) => p2.intake - p2.total)),
-    total: mean7(pairs.map((p2) => p2.total))
+    diff: mean8(pairs.map((p2) => p2.intake - p2.total)),
+    total: mean8(pairs.map((p2) => p2.total))
   };
 }
 function energyAdvice(input, inside) {
@@ -61137,7 +61359,7 @@ function sleepAdvice(input, inside) {
       basis: `${nights.length} von ${ADVICE_DAYS} N\xE4chten erfasst (mind. ${MIN_DAYS})`
     };
   }
-  const m2 = mean7(nights.map((s) => s.sleepMin)) ?? 0;
+  const m2 = mean8(nights.map((s) => s.sleepMin)) ?? 0;
   const short3 = nights.filter((s) => s.sleepMin < LIMITS2.sleepMinMin).length;
   const basis = `\xD8 ${hm2(m2)} in ${nights.length} N\xE4chten, ${short3} davon unter 7 h`;
   if (m2 < LIMITS2.sleepMinMin) {
@@ -61204,7 +61426,7 @@ function sleepQualityAdvice(input, inside, field2) {
       basis: `${values.length} von ${ADVICE_DAYS} N\xE4chten mit Angabe (mind. ${MIN_DAYS})`
     };
   }
-  const m2 = mean7(values) ?? 0;
+  const m2 = mean8(values) ?? 0;
   const basis = `\xD8 ${formatNumber(m2, 0)} Min. in ${values.length} N\xE4chten`;
   const limit = latency ? LIMITS2.latencyMaxMin : LIMITS2.awakeMaxMin;
   if (m2 > limit) {
@@ -61235,7 +61457,7 @@ function stepsAdvice(input, inside) {
       basis: `${values.length} von ${ADVICE_DAYS} Tagen erfasst (mind. ${MIN_DAYS})`
     };
   }
-  const m2 = mean7(values) ?? 0;
+  const m2 = mean8(values) ?? 0;
   const basis = `\xD8 ${formatNumber(m2, 0)} Schritte an ${days2(values.length)}`;
   if (m2 < LIMITS2.stepsMin) {
     return {
@@ -61283,7 +61505,7 @@ function hrvAdvice(input) {
   for (const m2 of hrv2.filter((x) => x.date >= from)) {
     const start = shiftDays(m2.date, -7);
     const baseVals = hrv2.filter((x) => x.date >= start && x.date < m2.date).map((x) => x.value);
-    const b = mean7(baseVals);
+    const b = mean8(baseVals);
     if (baseVals.length < 3 || b === null) continue;
     checked += 1;
     if (m2.value < b * (1 - LIMITS2.hrvDrop)) below.push(m2.date);
@@ -61492,7 +61714,7 @@ function nutritionIssues(days3, from, to, gapTo = to) {
         ref: ref2,
         text: `${formatDate(d.date)}: ${kcal3} kcal \u2013 Menge in Gramm statt Portionen eingetragen?`
       });
-    } else if (d.mealCount > 0 && d.energyKcal < RULES.energyMinKcal) {
+    } else if (d.date <= gapTo && d.mealCount > 0 && d.energyKcal < RULES.energyMinKcal) {
       out.push({
         key: `food.low.${d.date}`,
         date: d.date,
@@ -75592,7 +75814,7 @@ __export(supplementSleep_exports, {
   supplementSleep: () => supplementSleep
 });
 var MIN_NIGHTS = 5;
-var mean8 = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
+var mean9 = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
 var hm3 = (min2) => `${Math.floor(min2 / 60)}:${String(Math.round(min2 % 60)).padStart(2, "0")} h`;
 function supplementSleep(supplements, sleep2, measurements) {
   const nightOf2 = new Map(sleep2.map((s) => [s.date, s.sleepMin]));
@@ -75610,12 +75832,12 @@ function supplementSleep(supplements, sleep2, measurements) {
       const v = hrvOf2.get(shiftDays(d.date, 1));
       return v === void 0 ? [] : [v];
     });
-    const sleepWith = mean8(sleepOf(withDays));
-    const sleepWithout = mean8(sleepOf(withoutDays));
+    const sleepWith = mean9(sleepOf(withDays));
+    const sleepWithout = mean9(sleepOf(withoutDays));
     const hw = hrvList(withDays);
     const hwo = hrvList(withoutDays);
-    const hrvWith = hw.length >= MIN_NIGHTS ? mean8(hw) : null;
-    const hrvWithout = hwo.length >= MIN_NIGHTS ? mean8(hwo) : null;
+    const hrvWith = hw.length >= MIN_NIGHTS ? mean9(hw) : null;
+    const hrvWithout = hwo.length >= MIN_NIGHTS ? mean9(hwo) : null;
     const hrvText = hrvWith !== null && hrvWithout !== null ? ` HRV am Morgen danach \xD8 ${formatNumber(hrvWith, 0)} ms gegen\xFCber ${formatNumber(hrvWithout, 0)} ms (${formatSigned(hrvWith - hrvWithout, 0)} ms).` : "";
     rows3.push({
       name,
@@ -75861,12 +76083,12 @@ function axisClock(value3) {
   const pad15 = (n3) => String(n3).padStart(2, "0");
   return `${pad15(Math.floor(total / 60))}:${pad15(total % 60)}`;
 }
-function mean9(values) {
+function mean10(values) {
   return values.reduce((s, v) => s + v, 0) / values.length;
 }
 function sampleSd(values) {
   if (values.length < 2) return 0;
-  const m2 = mean9(values);
+  const m2 = mean10(values);
   return Math.sqrt(values.reduce((s, v) => s + (v - m2) ** 2, 0) / (values.length - 1));
 }
 function points(nights) {
@@ -75901,14 +76123,14 @@ function regularity(nights) {
   const workdays = pts.filter((p2) => weekday(p2.date) < 5).map((p2) => p2.mid);
   return {
     nights: pts.length,
-    meanBed: axisClock(mean9(pts.map((p2) => p2.bed))),
-    meanWake: axisClock(mean9(pts.map((p2) => p2.wake))),
-    meanMid: axisClock(mean9(pts.map((p2) => p2.mid))),
+    meanBed: axisClock(mean10(pts.map((p2) => p2.bed))),
+    meanWake: axisClock(mean10(pts.map((p2) => p2.wake))),
+    meanMid: axisClock(mean10(pts.map((p2) => p2.mid))),
     sdBedMin: round17(sampleSd(pts.map((p2) => p2.bed))),
     sdWakeMin: round17(sampleSd(pts.map((p2) => p2.wake))),
     sdMidMin: round17(sampleSd(pts.map((p2) => p2.mid))),
-    meanShiftMin: shifts.length ? round17(mean9(shifts)) : null,
-    socialJetlagMin: weekend.length && workdays.length ? round17(mean9(weekend) - mean9(workdays)) : null
+    meanShiftMin: shifts.length ? round17(mean10(shifts)) : null,
+    socialJetlagMin: weekend.length && workdays.length ? round17(mean10(weekend) - mean10(workdays)) : null
   };
 }
 
@@ -75944,7 +76166,7 @@ function reviewRange(kind, key) {
   };
 }
 var inRange7 = (d, from, to) => d >= from && d <= to;
-var mean10 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+var mean11 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
 function dayCount(from, to) {
   const t = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
   return Math.round((t(to) - t(from)) / 864e5) + 1;
@@ -75960,12 +76182,12 @@ function totals3(i, from, to) {
     trainings: done.length,
     trainingMin: done.reduce((s, w) => s + (w.durationMin ?? 0), 0),
     volumeKg: done.reduce((s, w) => s + w.volumeKg, 0),
-    kcal: mean10(food.map((d) => d.energyKcal)),
+    kcal: mean11(food.map((d) => d.energyKcal)),
     kcalDays: food.length,
-    protein: mean10(food.map((d) => d.proteinG)),
-    sleepMin: mean10(nights.map((s) => s.sleepMin)),
+    protein: mean11(food.map((d) => d.proteinG)),
+    sleepMin: mean11(nights.map((s) => s.sleepMin)),
     sleepNights: nights.length,
-    steps: mean10(steps.map((n3) => n3.steps ?? 0)),
+    steps: mean11(steps.map((n3) => n3.steps ?? 0)),
     stepDays: steps.length
   };
 }
@@ -82058,7 +82280,7 @@ function median4(values) {
   const mid = Math.floor(s.length / 2);
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
 }
-var mean11 = (v) => v.length ? v.reduce((a2, b) => a2 + b, 0) / v.length : null;
+var mean12 = (v) => v.length ? v.reduce((a2, b) => a2 + b, 0) / v.length : null;
 var clock6 = (min2) => {
   const m2 = (Math.round(min2) % 1440 + 1440) % 1440;
   return `${String(Math.floor(m2 / 60)).padStart(2, "0")}:${String(m2 % 60).padStart(2, "0")}`;
@@ -82080,8 +82302,8 @@ function lateTraining(workouts, sleep2) {
   if (usualBed === null || late.length < LATE_MIN_DAYS || early.length < LATE_MIN_DAYS) {
     return { kind: "insufficient", late: late.length, early: early.length, usualBed };
   }
-  const sleepDiff = (mean11(late.map((n3) => n3.sleepMin)) ?? 0) - (mean11(early.map((n3) => n3.sleepMin)) ?? 0);
-  const lat = (l) => mean11(l.map((n3) => n3.sleepLatencyMin).filter((v) => v !== null));
+  const sleepDiff = (mean12(late.map((n3) => n3.sleepMin)) ?? 0) - (mean12(early.map((n3) => n3.sleepMin)) ?? 0);
+  const lat = (l) => mean12(l.map((n3) => n3.sleepLatencyMin).filter((v) => v !== null));
   const la = lat(late);
   const ea = lat(early);
   const latencyDiff = la !== null && ea !== null ? la - ea : null;
@@ -82678,7 +82900,7 @@ var INTERACTIVE = "input, textarea, select, button, a, label, [contenteditable],
 var SKIP = "dialog, [role='dialog'], .sheet, .modal, [data-arrange-skip]";
 var EDGE = 70;
 var WIDE_MIN = 900;
-var GAP = 16;
+var GAP2 = 16;
 var ROW2 = 4;
 function onScrollbar(target, x, y) {
   let el = target instanceof Element ? target : null;
@@ -82717,8 +82939,8 @@ function collectUnits(root) {
     if (!el.parentElement || raw.some((r2) => r2.el === el)) continue;
     raw.push({ el, card: card2, title: titleOf(card2) });
   }
-  const fixed2 = raw.map((r2) => r2.card.dataset.arrangeId ?? r2.card.dataset.card ?? null);
-  const keys = uniqueKeys(raw.map((r2, i) => fixed2[i] ? `id ${fixed2[i]}` : r2.title));
+  const fixed3 = raw.map((r2) => r2.card.dataset.arrangeId ?? r2.card.dataset.card ?? null);
+  const keys = uniqueKeys(raw.map((r2, i) => fixed3[i] ? `id ${fixed3[i]}` : r2.title));
   return raw.flatMap((r2, i) => keys[i] ? [{ el: r2.el, card: r2.card, id: keys[i] }] : []);
 }
 function groupsOf(units) {
@@ -82848,7 +83070,7 @@ function startArranger(o) {
     marked = /* @__PURE__ */ new Set();
     placed = [];
   }
-  const rowHeight = (el) => el.offsetHeight > 0 ? Math.ceil((el.offsetHeight + GAP) / ROW2) * ROW2 : 0;
+  const rowHeight = (el) => el.offsetHeight > 0 ? Math.ceil((el.offsetHeight + GAP2) / ROW2) * ROW2 : 0;
   function applyFree(e) {
     const pg = collectPage(o.root);
     if (!pg) return clearFree();
@@ -82895,7 +83117,7 @@ function startArranger(o) {
       const top = contentBox(pg.container).top;
       placed = pg.units.flatMap((u) => {
         const r2 = u.el.getBoundingClientRect();
-        return r2.height > 0 ? [{ id: u.id, span: LAYOUT_COLUMNS, col: 0, top: r2.top - top, height: r2.height + GAP }] : [];
+        return r2.height > 0 ? [{ id: u.id, span: LAYOUT_COLUMNS, col: 0, top: r2.top - top, height: r2.height + GAP2 }] : [];
       });
       return;
     }
@@ -82912,7 +83134,7 @@ function startArranger(o) {
       if (el.style.order) el.style.order = "";
       const start = p2.top / ROW2 + 1;
       const sticky = p2.id.startsWith("#") && getComputedStyle(el).position === "sticky";
-      const rows3 = sticky ? end - p2.top / ROW2 : (p2.height - GAP) / ROW2;
+      const rows3 = sticky ? end - p2.top / ROW2 : (p2.height - GAP2) / ROW2;
       const unit = pg.units.find((u) => u.id === p2.id);
       if (unit && p2.span < LAYOUT_COLUMNS && unit.card.scrollWidth - unit.card.clientWidth > 2)
         unit.card.dataset.arrangeTight = "1";
@@ -83473,8 +83695,8 @@ function collectCollapsible(root) {
     if (!head3 || !title) continue;
     raw.push({ card: card2, head: head3, title });
   }
-  const fixed2 = raw.map((r2) => r2.card.dataset.arrangeId ?? r2.card.dataset.card ?? null);
-  const keys = uniqueKeys(raw.map((r2, i) => fixed2[i] ? `id ${fixed2[i]}` : r2.title));
+  const fixed3 = raw.map((r2) => r2.card.dataset.arrangeId ?? r2.card.dataset.card ?? null);
+  const keys = uniqueKeys(raw.map((r2, i) => fixed3[i] ? `id ${fixed3[i]}` : r2.title));
   const out = [];
   raw.forEach((r2, i) => {
     const id7 = keys[i];
@@ -84479,11 +84701,11 @@ var BASELINE_DAYS2 = 28;
 var BASELINE_MIN = 5;
 var DEFAULT_SLEEP_TARGET = 480;
 var clamp = (v, lo = 0, hi = 100) => Math.min(hi, Math.max(lo, v));
-var mean12 = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
+var mean13 = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
 function baselineOf(values) {
   if (values.length < BASELINE_MIN) return null;
-  const m2 = mean12(values);
-  const sd3 = Math.sqrt(mean12(values.map((v) => (v - m2) ** 2)));
+  const m2 = mean13(values);
+  const sd3 = Math.sqrt(mean13(values.map((v) => (v - m2) ** 2)));
   return { mean: m2, sd: Math.max(sd3, Math.abs(m2) * 0.05, 0.1), count: values.length };
 }
 function byDate(rows3) {
@@ -84517,7 +84739,7 @@ function selfPart(r2) {
   if (r2.fatigue !== null) xs.push((10 - r2.fatigue) * 10);
   if (r2.soreness !== null) xs.push((10 - r2.soreness) * 10);
   if (r2.stress !== null) xs.push((10 - r2.stress) * 10);
-  return xs.length ? clamp(mean12(xs)) : null;
+  return xs.length ? clamp(mean13(xs)) : null;
 }
 function scoreOf(parts2) {
   let sum = 0;
@@ -84636,7 +84858,7 @@ var BAND_LABELS = {
 function scoreAverageBefore(days3, date) {
   const from = addDaysIso(date, -BASELINE_DAYS2);
   const xs = days3.filter((d) => d.date >= from && d.date < date && d.score !== null).map((d) => d.score);
-  return xs.length >= BASELINE_MIN ? Math.round(mean12(xs)) : null;
+  return xs.length >= BASELINE_MIN ? Math.round(mean13(xs)) : null;
 }
 function pctFromBase(value3, base) {
   if (value3 === null || !base || base.mean === 0) return null;
@@ -84761,7 +84983,7 @@ function gripMarker(grip, today) {
   if (!last) return null;
   const from = addDaysIso(last.date, -BASELINE_DAYS2);
   const before = list4.filter((g2) => g2.date >= from && g2.date < last.date).map((g2) => g2.value);
-  const base = before.length >= 2 ? mean12(before) : null;
+  const base = before.length >= 2 ? mean13(before) : null;
   return {
     date: last.date,
     value: last.value,
@@ -84825,11 +85047,11 @@ function factorEffects(inp, from, to) {
     const s = logs.get(prev)?.stress ?? null;
     add("stress", s !== null ? s >= 6 : null);
   }
-  const overall = all.length ? mean12(all) : null;
+  const overall = all.length ? mean13(all) : null;
   return Object.keys(groups).map((key) => {
     const g2 = groups[key];
-    const mw = g2.with.length ? mean12(g2.with) : null;
-    const mo = g2.without.length ? mean12(g2.without) : null;
+    const mw = g2.with.length ? mean13(g2.with) : null;
+    const mo = g2.without.length ? mean13(g2.without) : null;
     const enough = g2.with.length >= FACTOR_MIN_NIGHTS && g2.without.length >= FACTOR_MIN_NIGHTS && overall;
     return {
       key,
@@ -85020,7 +85242,7 @@ var median5 = (xs) => {
   const m2 = Math.floor(s.length / 2);
   return s.length % 2 === 1 ? s[m2] : (s[m2 - 1] + s[m2]) / 2;
 };
-var mean13 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
+var mean14 = (xs) => xs.length ? xs.reduce((a2, b) => a2 + b, 0) / xs.length : null;
 var time = (s) => {
   const t = s.doneAt ? Date.parse(s.doneAt) : Number.NaN;
   return Number.isFinite(t) ? t : null;
@@ -85066,7 +85288,7 @@ function sleepMean(m2, days3, minNights) {
   const nights = (m2.c.inp.sleep ?? []).filter(
     (s) => s.date >= from && s.date <= m2.today && s.minutes > 0
   );
-  const avg8 = mean13(nights.map((s) => s.minutes));
+  const avg8 = mean14(nights.map((s) => s.minutes));
   return avg8 === null || nights.length < minNights ? null : { hours: avg8 / 60, n: nights.length };
 }
 var inDietOrFatLoss = (c) => c.inDiet || hasGoal(c, "fat_loss");
@@ -85463,7 +85685,7 @@ function cardioHits(m2, blocks) {
     const days3 = (c.inp.steps ?? []).filter(
       (s) => s.date >= from && s.date <= m2.today && s.steps > 0
     );
-    const avg8 = mean13(days3.map((s) => s.steps));
+    const avg8 = mean14(days3.map((s) => s.steps));
     if (avg8 !== null && days3.length >= A.stepsMinDays && avg8 < A.stepsMin)
       m2.out.push(
         hit(
@@ -85483,7 +85705,7 @@ function loadHits(m2, stalled, returning) {
     const items = [];
     for (const g2 of MUSCLE_GROUPS) {
       if (returning.has(g2.id)) continue;
-      const base = mean13(weeks.slice(1).map((w) => w.sets[g2.id] ?? 0)) ?? 0;
+      const base = mean14(weeks.slice(1).map((w) => w.sets[g2.id] ?? 0)) ?? 0;
       const now = last.sets[g2.id] ?? 0;
       if (base >= A.jumpMinBase && now - base >= A.jumpMinSets && now > base * (1 + A.jumpShare))
         items.push(
@@ -85635,8 +85857,8 @@ function fatLossHits(m2, stalled, blocks) {
     const stepsIn = (from, to) => (c.inp.steps ?? []).filter((s) => s.date >= from && s.date <= to && s.steps > 0);
     const before = stepsIn(shiftDays(since, -14), shiftDays(since, -1));
     const now = stepsIn(lastWeek.start, lastWeek.end);
-    const a2 = mean13(before.map((s) => s.steps));
-    const b = mean13(now.map((s) => s.steps));
+    const a2 = mean14(before.map((s) => s.steps));
+    const b = mean14(now.map((s) => s.steps));
     if (a2 !== null && b !== null && before.length >= A.stepsCompareMinDays && now.length >= A.stepsCompareMinDays && b <= a2 * (1 - A.stepsDropShare))
       m2.out.push(
         hit(
@@ -85652,8 +85874,8 @@ function fatLossHits(m2, stalled, blocks) {
   const r32 = approvedRule("TR-FA-003");
   if (r32 && stalled.length >= A.deloadExercises) {
     const weeks = cardioMinutesByWeek(m2, blocks, 4);
-    const recent = mean13(weeks.slice(0, 2).map((w) => w.total)) ?? 0;
-    const before = mean13(weeks.slice(2).map((w) => w.total)) ?? 0;
+    const recent = mean14(weeks.slice(0, 2).map((w) => w.total)) ?? 0;
+    const before = mean14(weeks.slice(2).map((w) => w.total)) ?? 0;
     if (recent - before >= A.cardioUpMinutes)
       m2.out.push(
         hit(
@@ -85676,7 +85898,7 @@ function fatLossHits(m2, stalled, blocks) {
     const list4 = (c.inp.weights ?? []).filter((x) => x.date >= w.start && x.date <= w.end);
     return {
       ...w,
-      kg: list4.length >= A.weighInsPerWeek ? mean13(list4.map((x) => x.value)) : null
+      kg: list4.length >= A.weighInsPerWeek ? mean14(list4.map((x) => x.value)) : null
     };
   });
   const change2 = (i) => {
@@ -87253,8 +87475,10 @@ __export(connections_exports, {
   CONN_SOURCES: () => CONN_SOURCES,
   FINDING_STATUS_LABELS: () => FINDING_STATUS_LABELS,
   MICRO_MIN_COVERAGE: () => MICRO_MIN_COVERAGE,
+  actFinding: () => actFinding,
   allFindings: () => allFindings,
   avg: () => avg6,
+  capitalize: () => capitalize,
   clockOf: () => clockOf,
   daysOf: () => daysOf,
   findingsFor: () => findingsFor,
@@ -87262,6 +87486,7 @@ __export(connections_exports, {
   metricByDay: () => metricByDay,
   minutesOf: () => minutesOf7,
   noData: () => noData,
+  rangeView: () => rangeView,
   sortFindings: () => sortFindings,
   valuesIn: () => valuesIn
 });
@@ -87453,6 +87678,18 @@ function daysOf(from, to) {
   for (let d = from; d <= to; d = shiftDays(d, 1)) out.push(d);
   return out;
 }
+function actFinding(base, rest) {
+  return { ...base, status: "act", ...rest };
+}
+function rangeView(r2) {
+  const pct3 = (v) => {
+    const share2 = r2.max > r2.min ? (v - r2.min) / (r2.max - r2.min) : 0;
+    return Math.round(Math.min(1, Math.max(0, share2)) * 1e3) / 10;
+  };
+  const left = pct3(r2.from);
+  return { left, width: Math.round((pct3(r2.to) - left) * 10) / 10, at: pct3(r2.at) };
+}
+var capitalize = (text4) => text4.charAt(0).toUpperCase() + text4.slice(1);
 function noData(base, summary) {
   return { ...base, status: "nodata", summary, advice: null, rows: [] };
 }
@@ -87845,6 +88082,12 @@ var DIET_LIMITS = {
   /** Empfohlene Abnahme für Trainierte (T02-137) */
   lossMinPctWeek: 0.5,
   lossMaxPctWeek: 1,
+  /**
+   * Nur knapp über der Obergrenze: Besteht die Abnahme bis hierher laut Waage mindestens zur Hälfte aus
+   * Wasser, ist sie ein Hinweis statt Handlungsbedarf (Regel der App, Freigabe des Nutzers 02.01.2027)
+   */
+  lossNearMaxPctWeek: 1.25,
+  waterShareMin: 0.5,
   /** Ab dieser Abnahme bzw. diesem Defizit gilt eine Diät als erkennbar (Regel der App) */
   dietLossPctWeek: 0.25,
   dietBalanceKcal: -150,
@@ -87933,7 +88176,7 @@ function strengthRetention(inp) {
     id: "V1",
     area: "diet",
     title: "Krafterhalt in der Di\xE4t",
-    method: "Gewicht: Mittel der letzten 7 Tage gegen das Mittel der Tage 14\u201320 davor (je mind. 3 Wiegungen). Kraft: bester gesch\xE4tzter 1RM (Epley, 1\u201312 Wiederholungen) der letzten 14 Tage gegen den der Tage 15\u201335 davor, f\xFCr die bis zu 6 \xDCbungen mit den meisten Einheiten; ab \xB12,5 % gilt die Kraft als gestiegen bzw. gefallen. Bilanz und Eiwei\xDF: Mittel der letzten 14 Tage aus vollst\xE4ndig erfassten Tagen (ab 1.000 kcal, mind. 5 Tage). Regel: F\xE4llt die Kraft in mindestens zwei Haupt\xFCbungen und liegt die Abnahme \xFCber 1 % je Woche, ist das Defizit zu gro\xDF.",
+    method: "Gewicht: Mittel der letzten 7 Tage gegen das Mittel der Tage 14\u201320 davor (je mind. 3 Wiegungen). Kraft: bester gesch\xE4tzter 1RM (Epley, 1\u201312 Wiederholungen) der letzten 14 Tage gegen den der Tage 15\u201335 davor, f\xFCr die bis zu 6 \xDCbungen mit den meisten Einheiten; ab \xB12,5 % gilt die Kraft als gestiegen bzw. gefallen. Bilanz und Eiwei\xDF: Mittel der letzten 14 Tage aus vollst\xE4ndig erfassten Tagen (ab 1.000 kcal, mind. 5 Tage). Regel: F\xE4llt die Kraft in mindestens zwei Haupt\xFCbungen und liegt die Abnahme \xFCber 1 % je Woche, ist das Defizit zu gro\xDF. Ausnahme: Bei h\xF6chstens 1,25 % je Woche, von denen laut Waage mindestens die H\xE4lfte Wasser ist, bleibt es ein Hinweis (K\xF6rperfett und K\xF6rperwasser in denselben Zeitr\xE4umen, je mind. 2 Werte).",
     sources: [CONN_SOURCES.strengthInDiet, CONN_SOURCES.lossRate, CONN_SOURCES.proteinDiet]
   };
   const s = dietState(inp);
@@ -87951,8 +88194,17 @@ function strengthRetention(inp) {
   const lim = DIET_LIMITS;
   const down = lifts.filter((l) => l.changePct <= -lim.strengthChangePct);
   const up = lifts.filter((l) => l.changePct >= lim.strengthChangePct);
+  const parts2 = s.lossPctWeek > 0 ? weightParts(inp.measurements, inp.today) : null;
+  const kgText = (v) => `${formatSigned(v, 1)} kg`;
   const rows3 = [
     ...dietRows(s),
+    ...parts2 ? [
+      {
+        label: "Abnahme laut Waage",
+        value: `Fett ${kgText(parts2.fat)}`,
+        note: `Magermasse ${kgText(parts2.lean)}${parts2.water === null ? "" : `, darin Wasser ${kgText(parts2.water)}`} \xB7 Sch\xE4tzung der Waage, Muskeln und Wasser sind nicht sicher zu trennen`
+      }
+    ] : [],
     ...lifts.map((l) => ({
       label: l.name,
       value: `${formatSigned(l.changePct, 1)} %`,
@@ -87971,29 +88223,81 @@ function strengthRetention(inp) {
     };
   const summary = `${loss}. ${strength}.`;
   if (down.length >= 2) {
-    if (s.lossPctWeek > lim.lossMaxPctWeek)
+    const lost = (s.weightBefore ?? 0) - (s.weightNow ?? 0);
+    const mostlyWater = parts2 !== null && parts2.water !== null && lost > 0 && -parts2.water / lost >= lim.waterShareMin;
+    if (s.lossPctWeek > lim.lossMaxPctWeek && s.lossPctWeek <= lim.lossNearMaxPctWeek && mostlyWater)
       return {
         ...base,
-        status: "act",
+        status: "info",
+        summary,
+        advice: `Du liegst nur knapp \xFCber ${F5(lim.lossMaxPctWeek, 0)} % je Woche, und laut Waage ist mindestens die H\xE4lfte der Abnahme Wasser. Beobachte noch eine Woche: Bleibt die Abnahme dar\xFCber oder f\xE4llt die Kraft weiter, das Defizit um 150\u2013300 kcal verkleinern. Die Waage sch\xE4tzt Wasser nur und kann es nicht sicher von Muskelmasse trennen.`,
+        rows: rows3
+      };
+    if (s.lossPctWeek > lim.lossMaxPctWeek)
+      return actFinding(base, {
         summary,
         advice: `Die Kraft f\xE4llt und du nimmst schneller ab als ${F5(lim.lossMaxPctWeek, 0)} % je Woche \u2013 das Defizit ist zu gro\xDF. Iss 150\u2013300 kcal mehr, bis du bei ${F5(lim.lossMinPctWeek, 1)}\u2013${F5(lim.lossMaxPctWeek, 0)} % je Woche liegst; Eiwei\xDF hoch halten und weiter schwer trainieren.`,
-        rows: rows3
-      };
+        rows: rows3,
+        plain: {
+          headline: "Du nimmst zu schnell ab und verlierst dabei Kraft",
+          value: `${formatSigned(-s.lossPctWeek, 2)} %`,
+          unit: "Gewicht je Woche",
+          range: {
+            min: 0,
+            max: Math.max(1.5, s.lossPctWeek * 1.2),
+            from: lim.lossMinPctWeek,
+            to: lim.lossMaxPctWeek,
+            at: s.lossPctWeek,
+            minLabel: "0 %",
+            targetLabel: `${F5(lim.lossMinPctWeek, 1)}\u2013${F5(lim.lossMaxPctWeek, 0)} %`,
+            atLabel: `${F5(s.lossPctWeek, 2)} %`
+          },
+          ...parts2 ? {
+            context: `Laut Waage: Fett ${kgText(parts2.fat)}, Magermasse ${kgText(parts2.lean)}${parts2.water === null ? "" : ` (darin Wasser ${kgText(parts2.water)})`} in zwei Wochen. Das ist eine Sch\xE4tzung.`
+          } : {},
+          steps: ["150\u2013300 kcal mehr essen", "Eiwei\xDF hoch halten", "Weiter schwer trainieren"]
+        }
+      });
     if (s.proteinPerKg !== null && s.proteinPerKg < lim.proteinMinPerKg)
-      return {
-        ...base,
-        status: "act",
+      return actFinding(base, {
         summary,
         advice: `Die Kraft f\xE4llt bei ${F5(s.proteinPerKg, 1)} g Eiwei\xDF je kg. Erh\xF6he auf mindestens ${F5(lim.proteinMinPerKg, 1)} g/kg \u2013 in der Di\xE4t eher ${F5(lim.proteinDietPerKg, 0)} g/kg und mehr.`,
-        rows: rows3
-      };
-    return {
-      ...base,
-      status: "act",
+        rows: rows3,
+        plain: {
+          headline: "Du verlierst Kraft und isst daf\xFCr zu wenig Eiwei\xDF",
+          value: F5(s.proteinPerKg, 1),
+          unit: "g Eiwei\xDF je kg und Tag",
+          range: {
+            min: 0,
+            max: 3,
+            from: lim.proteinMinPerKg,
+            to: 3,
+            at: s.proteinPerKg,
+            minLabel: "0 g",
+            targetLabel: `ab ${F5(lim.proteinMinPerKg, 1)} g`,
+            atLabel: `${F5(s.proteinPerKg, 1)} g`
+          },
+          steps: [
+            `Mindestens ${F5(lim.proteinMinPerKg, 1)} g Eiwei\xDF je kg essen`,
+            `In der Di\xE4t eher ${F5(lim.proteinDietPerKg, 0)} g je kg und mehr`
+          ]
+        }
+      });
+    return actFinding(base, {
       summary,
       advice: "Die Kraft f\xE4llt, obwohl Abnahme und Eiwei\xDF im Rahmen sind. Pr\xFCfe Schlaf und Trainingsvolumen: Zum Erhalt reichen 10\u201312 harte S\xE4tze je Muskel und Woche \u2013 entscheidend ist, weiter schwer und nah am Versagen zu trainieren.",
-      rows: rows3
-    };
+      rows: rows3,
+      plain: {
+        headline: "Du verlierst Kraft, obwohl Abnahme und Eiwei\xDF passen",
+        value: `${down.length} von ${lifts.length}`,
+        unit: "Haupt\xFCbungen gefallen",
+        steps: [
+          "Schlaf pr\xFCfen",
+          "Zum Erhalt reichen 10\u201312 harte S\xE4tze je Muskel und Woche",
+          "Weiter schwer und nah am Versagen trainieren"
+        ]
+      }
+    });
   }
   if (s.lossPctWeek > lim.lossMaxPctWeek)
     return {
@@ -88090,13 +88394,31 @@ function weekPattern(inp) {
     const s = dietState(inp);
     const perWeek = diff * 2;
     const eats2 = s.balanceKcal !== null && s.balanceKcal < 0 ? ` Bei einer mittleren Bilanz von ${formatSigned(s.balanceKcal, 0)} kcal sind das rund ${F5(perWeek / -s.balanceKcal, 1)} Tage Defizit.` : "";
-    return {
-      ...base,
-      status: "act",
+    return actFinding(base, {
       summary,
       advice: `Die zwei Wochenendtage bringen zusammen rund ${F5(perWeek)} kcal mehr als zwei Wochentage.${eats2} Plane das Wochenende wie einen Wochentag ein (feste Mahlzeiten, Getr\xE4nke und Snacks mitz\xE4hlen) oder gleiche es an den Wochentagen bewusst aus.`,
-      rows: rows3
-    };
+      rows: rows3,
+      plain: {
+        headline: "Am Wochenende isst du deutlich mehr als unter der Woche",
+        value: `${formatSigned(diff, 0)} kcal`,
+        unit: "je Wochenendtag",
+        range: {
+          min: 0,
+          max: Math.max(2 * WEEK_PATTERN.diffKcal, diff * 1.2),
+          from: 0,
+          to: WEEK_PATTERN.diffKcal,
+          at: diff,
+          minLabel: "",
+          targetLabel: `unter ${F5(WEEK_PATTERN.diffKcal)}`,
+          atLabel: F5(diff)
+        },
+        steps: [
+          "Das Wochenende wie einen Wochentag planen: feste Mahlzeiten",
+          "Getr\xE4nke und Snacks mitz\xE4hlen",
+          "Oder an den Wochentagen bewusst ausgleichen"
+        ]
+      }
+    });
   }
   if (gap)
     return {
@@ -88147,13 +88469,30 @@ function stepsInDiet(inp) {
   const summary = `Schritte ${formatSigned(diff, 0)} je Tag gegen\xFCber den 14 Tagen davor (${F5(mBefore)} \u2192 ${F5(mNow)})${kcal3 !== null ? `, das sind ${formatSigned(kcal3, 0)} kcal je Tag` : ""}.`;
   const dropped = -diff >= STEP_LIMITS.dropSteps && -diff >= mBefore * STEP_LIMITS.dropShare;
   if (dropped && s.inDiet)
-    return {
-      ...base,
-      status: "act",
+    return actFinding(base, {
       summary,
       advice: "In der Di\xE4t sinkt die Alltagsbewegung oft unbemerkt \u2013 und mit ihr der Verbrauch. Bevor du weniger isst: Schritte wieder auf das fr\xFChere Niveau bringen oder etwa 2.000 Schritte je Tag mehr gehen.",
-      rows: rows3
-    };
+      rows: rows3,
+      plain: {
+        headline: "Du gehst im Alltag deutlich weniger als vorher",
+        value: formatSigned(diff, 0),
+        unit: "Schritte je Tag",
+        range: {
+          min: 0,
+          max: mBefore * 1.15,
+          from: mBefore,
+          to: mBefore * 1.15,
+          at: mNow,
+          minLabel: "0",
+          targetLabel: `davor ${F5(mBefore)}`,
+          atLabel: F5(mNow)
+        },
+        steps: [
+          "Wieder auf das fr\xFChere Niveau kommen oder etwa 2.000 Schritte je Tag mehr gehen",
+          "Erst danach weniger essen"
+        ]
+      }
+    });
   if (dropped)
     return {
       ...base,
@@ -88228,13 +88567,30 @@ function energyAvailability(inp) {
   ];
   const summary = `Energieverf\xFCgbarkeit ${F5(ea)} kcal je kg fettfreier Masse und Tag (Mittel aus ${days3.length} Tagen).`;
   if (ea < EA_LIMITS.low)
-    return {
-      ...base,
-      status: "act",
+    return actFinding(base, {
       summary,
       advice: `Unter ${EA_LIMITS.low} kcal/kg gilt die Energieverf\xFCgbarkeit als niedrig. Halte so ein Defizit nicht \xFCber Wochen: bei sinkender Leistung, schlechterem Schlaf, fallender HRV oder Libido das Defizit verkleinern oder eine Di\xE4tpause einlegen. Der Wert ist eine Sch\xE4tzung, kein Diagnosewert.`,
-      rows: rows3
-    };
+      rows: rows3,
+      plain: {
+        headline: "Nach dem Training bleibt deinem K\xF6rper wenig Energie \xFCbrig",
+        value: F5(ea),
+        unit: "kcal je kg fettfreier Masse",
+        range: {
+          min: 0,
+          max: 50,
+          from: EA_LIMITS.low,
+          to: 50,
+          at: ea,
+          minLabel: "0",
+          targetLabel: `ab ${EA_LIMITS.low}`,
+          atLabel: F5(ea)
+        },
+        steps: [
+          "So ein Defizit nicht \xFCber Wochen halten",
+          "Bei sinkender Leistung, schlechterem Schlaf, fallender HRV oder Libido: Defizit verkleinern oder Di\xE4tpause"
+        ]
+      }
+    });
   if (ea < EA_LIMITS.balanced)
     return {
       ...base,
@@ -88372,13 +88728,41 @@ function bloodPressure(inp) {
   const elevated = mSys >= BP.homeSys || mDia !== null && mDia >= BP.homeDia;
   const lowK = potassium !== null && potassium < BP.potassiumMg * 0.7;
   if (elevated)
-    return {
-      ...base,
-      status: "act",
+    return actFinding(base, {
       summary,
       advice: `Dein Mittel liegt bei oder \xFCber ${BP.homeSys}/${BP.homeDia} mmHg (Heimmessung). Lass das \xE4rztlich einordnen. Selbst wirksam: weniger Salz${lowK ? ", mehr Kalium \xFCber Gem\xFCse, Obst, Kartoffeln und H\xFClsenfr\xFCchte" : " und reichlich Kalium aus Lebensmitteln"}, Gewicht und Alkohol im Blick.`,
-      rows: rows3
-    };
+      rows: rows3,
+      plain: {
+        headline: "Dein Blutdruck ist zu Hause im Mittel erh\xF6ht",
+        value: `${F6(mSys)}${mDia !== null ? `/${F6(mDia)}` : ""}`,
+        unit: "mmHg im Mittel",
+        range: mSys >= BP.homeSys || mDia === null ? {
+          min: 90,
+          max: 180,
+          from: 90,
+          to: BP.homeSys,
+          at: mSys,
+          minLabel: "",
+          targetLabel: `oberer Wert unter ${BP.homeSys}`,
+          atLabel: F6(mSys)
+        } : {
+          min: 50,
+          max: 110,
+          from: 50,
+          to: BP.homeDia,
+          at: mDia,
+          minLabel: "",
+          targetLabel: `unterer Wert unter ${BP.homeDia}`,
+          atLabel: F6(mDia)
+        },
+        steps: [
+          "\xC4rztlich einordnen lassen",
+          "Weniger Salz",
+          "Kalium aus Gem\xFCse, Obst, Kartoffeln und H\xFClsenfr\xFCchten",
+          "Gewicht und Alkohol im Blick behalten"
+        ]
+      }
+    });
   if (saltDiff !== null && saltDiff >= BP.diffMmHg || lowK)
     return {
       ...base,
@@ -88607,13 +88991,33 @@ function sleepLevers(inp) {
       advice: "Trinken, Essenszeit und Trainingsende am Abend machen bei dir bisher keinen deutlichen Unterschied.",
       rows: rows3
     };
-  return {
-    ...base,
-    status: awake14 !== null && awake14 > SLEEP_LEVERS.awakeMaxMin ? "act" : "info",
-    summary,
-    advice: `Probiere es zwei Wochen lang: ${levers.join("; ")}. Danach zeigt der Vergleich, ob es bei dir wirkt.`,
-    rows: rows3
-  };
+  const advice = `Probiere es zwei Wochen lang: ${levers.join("; ")}. Danach zeigt der Vergleich, ob es bei dir wirkt.`;
+  if (awake14 !== null && awake14 > SLEEP_LEVERS.awakeMaxMin)
+    return actFinding(base, {
+      summary,
+      advice,
+      rows: rows3,
+      plain: {
+        headline: "Du liegst nachts lange wach, an bestimmten Abenden mehr",
+        value: formatDuration(Math.round(awake14)),
+        unit: "Wachzeit je Nacht",
+        range: {
+          min: 0,
+          max: Math.max(2 * SLEEP_LEVERS.awakeMaxMin, awake14 * 1.2),
+          from: 0,
+          to: SLEEP_LEVERS.awakeMaxMin,
+          at: awake14,
+          minLabel: "",
+          targetLabel: `bis ${SLEEP_LEVERS.awakeMaxMin} min`,
+          atLabel: formatDuration(Math.round(awake14))
+        },
+        steps: [
+          ...levers.map(capitalize),
+          "Zwei Wochen ausprobieren \u2013 danach zeigt der Vergleich, ob es wirkt"
+        ]
+      }
+    });
+  return { ...base, status: "info", summary, advice, rows: rows3 };
 }
 var ALCOHOL = { days: 56, minNights: 3, gramsMin: 10 };
 function alcoholNights(inp) {
@@ -88949,11 +89353,24 @@ function plateau(inp) {
   const order = ["volume-low", "volume-high", "rest", "rpe", "kcal", "protein", "sleep"];
   const todo = order.filter((k) => levers.has(k)).map((k) => LEVER_TEXT[k] ?? k);
   const names = list4.map((p2) => p2.name).join(", ");
+  const summary = `Seit \xFCber 3 Wochen ohne neuen Bestwert: ${names}.`;
+  if (todo.length)
+    return actFinding(base, {
+      summary,
+      advice: `Hebel in dieser Reihenfolge: ${todo.join("; ")}.`,
+      rows: rows3,
+      plain: {
+        headline: list4.length === 1 ? `${names}: seit \xFCber 3 Wochen kein Fortschritt` : "Einige \xDCbungen kommen seit \xFCber 3 Wochen nicht voran",
+        value: String(list4.length),
+        unit: list4.length === 1 ? "\xDCbung ohne neuen Bestwert" : "\xDCbungen ohne neuen Bestwert",
+        steps: todo.slice(0, 3).map(capitalize)
+      }
+    });
   return {
     ...base,
-    status: todo.length ? "act" : "info",
-    summary: `Seit \xFCber 3 Wochen ohne neuen Bestwert: ${names}.`,
-    advice: todo.length ? `Hebel in dieser Reihenfolge: ${todo.join("; ")}.` : "In Volumen, Pausen, Kalorien, Eiwei\xDF und Schlaf ist nichts Erfasstes auff\xE4llig. Pr\xFCfe Technik und \xDCbungsauswahl; h\xE4lt der Stillstand an, ist ein Gesundheitscheck der n\xE4chste Schritt.",
+    status: "info",
+    summary,
+    advice: "In Volumen, Pausen, Kalorien, Eiwei\xDF und Schlaf ist nichts Erfasstes auff\xE4llig. Pr\xFCfe Technik und \xDCbungsauswahl; h\xE4lt der Stillstand an, ist ein Gesundheitscheck der n\xE4chste Schritt.",
     rows: rows3
   };
 }
@@ -89013,13 +89430,30 @@ function restEffect(inp) {
   const all = avg6(pairs.map((p2) => p2.reps - p2.nextReps)) ?? 0;
   const summary = `Im Mittel ${formatSigned(-all, 1)} Wiederholungen von Satz zu Satz bei gleichem Gewicht (${pairs.length} Satzpaare, Pause im Median ${clock8(med(pairs.map((p2) => p2.restSeconds)) ?? 0)}).`;
   if (most && (most.drop ?? 0) > REST_EFFECT.highDrop)
-    return {
-      ...base,
-      status: "act",
+    return actFinding(base, {
       summary,
       advice: `Bei deiner h\xE4ufigsten Pause (${most.label}) verlierst du im Mittel ${F8(most.drop ?? 0, 1)} Wiederholungen \u2013 das kostet Volumen. ${enough && enough.from > most.from ? `Ab ${enough.label} sind es nur noch ${F8(enough.drop ?? 0, 1)}: Stelle den Pausentimer dorthin.` : "Verl\xE4ngere die Pause, bis der n\xE4chste Satz h\xF6chstens 1\u20132 Wiederholungen weniger schafft (schwere Grund\xFCbungen 2\u20134 Minuten)."}`,
-      rows: rows3
-    };
+      rows: rows3,
+      plain: {
+        headline: "Deine Satzpausen sind zu kurz",
+        value: `\u2212${F8(most.drop ?? 0, 1)}`,
+        unit: "Wiederholungen im n\xE4chsten Satz",
+        range: {
+          min: 0,
+          max: Math.max(5, (most.drop ?? 0) * 1.2),
+          from: 0,
+          to: REST_EFFECT.highDrop,
+          at: most.drop ?? 0,
+          minLabel: "",
+          targetLabel: `h\xF6chstens ${REST_EFFECT.highDrop}`,
+          atLabel: F8(most.drop ?? 0, 1)
+        },
+        steps: enough && enough.from > most.from ? [`Pausentimer auf ${enough.label} stellen`] : [
+          "Pause verl\xE4ngern, bis h\xF6chstens 1\u20132 Wiederholungen fehlen",
+          "Schwere Grund\xFCbungen: 2\u20134 Minuten"
+        ]
+      }
+    });
   return {
     ...base,
     status: rated.length ? "ok" : "nodata",
@@ -89141,13 +89575,21 @@ function fatigueMarkers(inp) {
     );
   const summary = `${hits.length} von ${evaluated} Markern auff\xE4llig${hits.length ? `: ${hits.join(", ")}` : ""}.`;
   if (hits.length >= FATIGUE.markers)
-    return {
-      ...base,
-      status: "act",
+    return actFinding(base, {
       summary,
       advice: "Mehrere Marker zeigen in dieselbe Richtung. Plane eine Entlastungswoche: 5\u20137 Tage mit halbiertem Volumen und 2\u20133 Wiederholungen mehr Reserve je Satz, gleiche \xDCbungen und H\xE4ufigkeit. Danach normal weiter.",
-      rows: rows3
-    };
+      rows: rows3,
+      plain: {
+        headline: "Dein K\xF6rper zeigt mehrere Zeichen von Erm\xFCdung",
+        value: `${hits.length} von ${evaluated}`,
+        unit: `Zeichen auff\xE4llig: ${hits.join(", ")}`,
+        steps: [
+          "Entlastungswoche planen: 5\u20137 Tage, gleiche \xDCbungen und H\xE4ufigkeit",
+          "Nur halb so viel Volumen",
+          "2\u20133 Wiederholungen mehr Reserve je Satz"
+        ]
+      }
+    });
   if (hits.length === 1)
     return {
       ...base,
@@ -89395,16 +89837,23 @@ function doseResponse(inp) {
     );
   const summary = `Wochens\xE4tze und Kraftentwicklung der letzten ${counted} Wochen f\xFCr ${rows3.length} Muskelgruppen.`;
   if (raise.length || lower4.length)
-    return {
-      ...base,
-      status: "act",
+    return actFinding(base, {
       summary,
       advice: [
         raise.length ? `Ohne Fortschritt bei weniger als ${DOSE.minimum} Wochens\xE4tzen: ${raise.join(", ")} \u2013 erh\xF6he auf 6\u201310 harte S\xE4tze je Woche.` : "",
         lower4.length ? `Ohne Fortschritt bei \xFCber ${DOSE.high} Wochens\xE4tzen: ${lower4.join(", ")} \u2013 weniger S\xE4tze, daf\xFCr n\xE4her am Versagen.` : ""
       ].filter(Boolean).join(" "),
-      rows: rows3
-    };
+      rows: rows3,
+      plain: {
+        headline: "Bei einigen Muskeln passt die Satzzahl nicht: kein Fortschritt",
+        value: String(raise.length + lower4.length),
+        unit: raise.length + lower4.length === 1 ? "Muskelgruppe" : "Muskelgruppen",
+        steps: [
+          ...raise.length ? [`${raise.join(", ")}: auf 6\u201310 harte S\xE4tze je Woche erh\xF6hen`] : [],
+          ...lower4.length ? [`${lower4.join(", ")}: weniger S\xE4tze, daf\xFCr n\xE4her am Versagen`] : []
+        ]
+      }
+    });
   return {
     ...base,
     status: "ok",
@@ -90063,62 +90512,6 @@ function allergyCardToPdf(input) {
   return doc.toBytes("Allergie-Notfallkarte");
 }
 var ALLERGY_CARD_FILE = "Allergie-Notfallkarte";
-
-// src/domain/scaleStory.ts
-var scaleStory_exports = {};
-__export(scaleStory_exports, {
-  MUSCLE_METRIC_ID: () => MUSCLE_METRIC_ID,
-  WATER_PCT_METRIC_ID: () => WATER_PCT_METRIC_ID,
-  scaleStory: () => scaleStory
-});
-var MUSCLE_METRIC_ID = "00000000-0000-7000-8000-000000000003";
-var WATER_PCT_METRIC_ID = "00000000-0000-7000-8000-000000000032";
-var WINDOW = 14;
-var GAP2 = 28;
-var MIN = 2;
-var mean14 = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
-function scaleStory(measurements, today) {
-  const nowFrom = shiftDays(today, -(WINDOW - 1));
-  const beforeTo = shiftDays(today, -GAP2);
-  const beforeFrom = shiftDays(beforeTo, -(WINDOW - 1));
-  const change2 = (key, id7, label, unit) => {
-    const of = (a2, b2) => measurements.filter((m2) => m2.metricId === id7 && m2.date >= a2 && m2.date <= b2).map((m2) => m2.value);
-    const n3 = of(nowFrom, today);
-    const b = of(beforeFrom, beforeTo);
-    if (n3.length < MIN || b.length < MIN) return null;
-    const now = mean14(n3);
-    const before = mean14(b);
-    return { key, label, now, before, diff: now - before, unit };
-  };
-  const changes = [
-    change2("weight", WEIGHT_METRIC_ID, "Gewicht", "kg"),
-    change2("fat", BODY_FAT_METRIC_ID, "K\xF6rperfett", "%"),
-    change2("muscle", MUSCLE_METRIC_ID, "Skelettmuskelmasse", "kg"),
-    change2("water", WATER_PCT_METRIC_ID, "K\xF6rperwasser", "%")
-  ].filter((c) => c !== null);
-  const get2 = (k) => changes.find((c) => c.key === k) ?? null;
-  const w = get2("weight");
-  const f2 = get2("fat");
-  let verdict = null;
-  if (w && f2) {
-    const fatKg = (w.now * f2.now - w.before * f2.before) / 100;
-    const leanKg = w.diff - fatKg;
-    const kg5 = (v) => `${formatNumber(Math.abs(v), 1)} kg`;
-    const flat = (v) => Math.abs(v) < 0.05;
-    const dir = (v) => v > 0 ? "zugelegt" : "verloren";
-    const lean = "fettfreie Masse (Muskeln, Wasser, Glykogen)";
-    const sentence = flat(fatKg) ? `Rechnerisch ist deine Fettmasse unver\xE4ndert${flat(leanKg) ? `, ebenso die ${lean}` : `, du hast ${kg5(leanKg)} ${lean} ${dir(leanKg)}`}.` : `Rechnerisch hast du ${kg5(fatKg)} Fett ${dir(fatKg)}${flat(leanKg) ? `, die ${lean} ist unver\xE4ndert` : ` und ${kg5(leanKg)} ${lean} ${dir(leanKg)}`}.`;
-    if (Math.abs(w.diff) < 0.3 && Math.abs(fatKg) < 0.3)
-      verdict = "Dein K\xF6rper ist in den letzten Wochen stabil \u2013 Gewicht und Fettmasse haben sich kaum ver\xE4ndert.";
-    else
-      verdict = `${sentence}${w.diff < 0 && leanKg < 0 && Math.abs(leanKg) > Math.abs(fatKg) ? " Mehr als die H\xE4lfte der Abnahme ist fettfrei \u2013 oft Wasser, aber achte auf Eiwei\xDF und Krafttraining." : w.diff > 0 && fatKg > leanKg ? " Die Zunahme ist \xFCberwiegend Fett." : ""}`;
-  }
-  return {
-    changes,
-    verdict,
-    basis: "Mittel der letzten 14 Tage gegen die 14 Tage vier Wochen davor, je Wert mindestens 2 Messungen. Bioimpedanz-Waagen schwanken mit Wasserhaushalt und Tageszeit \u2013 miss m\xF6glichst zur gleichen Zeit."
-  };
-}
 
 // src/domain/dayVerdict.ts
 var dayVerdict_exports = {};
@@ -93222,36 +93615,36 @@ function repentanceDay(year) {
   const back = (nov23.getUTCDay() - 3 + 7) % 7 || 7;
   return shift5(iso5(year, 11, 23), -back);
 }
-var fixed = (m2, d) => (y) => iso5(y, m2, d);
+var fixed2 = (m2, d) => (y) => iso5(y, m2, d);
 var fromEaster = (days3) => (_y, e) => shift5(e, days3);
 var RULES5 = [
   // Österreich (bundesweit)
-  { country: "AT", name: "Neujahr", date: fixed(1, 1) },
-  { country: "AT", name: "Heilige Drei K\xF6nige", date: fixed(1, 6) },
+  { country: "AT", name: "Neujahr", date: fixed2(1, 1) },
+  { country: "AT", name: "Heilige Drei K\xF6nige", date: fixed2(1, 6) },
   { country: "AT", name: "Ostermontag", date: fromEaster(1) },
-  { country: "AT", name: "Staatsfeiertag", date: fixed(5, 1) },
+  { country: "AT", name: "Staatsfeiertag", date: fixed2(5, 1) },
   { country: "AT", name: "Christi Himmelfahrt", date: fromEaster(39) },
   { country: "AT", name: "Pfingstmontag", date: fromEaster(50) },
   { country: "AT", name: "Fronleichnam", date: fromEaster(60) },
-  { country: "AT", name: "Mari\xE4 Himmelfahrt", date: fixed(8, 15) },
-  { country: "AT", name: "Nationalfeiertag", date: fixed(10, 26) },
-  { country: "AT", name: "Allerheiligen", date: fixed(11, 1) },
-  { country: "AT", name: "Mari\xE4 Empf\xE4ngnis", date: fixed(12, 8) },
-  { country: "AT", name: "Christtag", date: fixed(12, 25) },
-  { country: "AT", name: "Stefanitag", date: fixed(12, 26) },
+  { country: "AT", name: "Mari\xE4 Himmelfahrt", date: fixed2(8, 15) },
+  { country: "AT", name: "Nationalfeiertag", date: fixed2(10, 26) },
+  { country: "AT", name: "Allerheiligen", date: fixed2(11, 1) },
+  { country: "AT", name: "Mari\xE4 Empf\xE4ngnis", date: fixed2(12, 8) },
+  { country: "AT", name: "Christtag", date: fixed2(12, 25) },
+  { country: "AT", name: "Stefanitag", date: fixed2(12, 26) },
   // Deutschland (bundesweit)
-  { country: "DE", name: "Neujahr", date: fixed(1, 1) },
+  { country: "DE", name: "Neujahr", date: fixed2(1, 1) },
   { country: "DE", name: "Karfreitag", date: fromEaster(-2) },
   { country: "DE", name: "Ostermontag", date: fromEaster(1) },
-  { country: "DE", name: "Tag der Arbeit", date: fixed(5, 1) },
+  { country: "DE", name: "Tag der Arbeit", date: fixed2(5, 1) },
   { country: "DE", name: "Christi Himmelfahrt", date: fromEaster(39) },
   { country: "DE", name: "Pfingstmontag", date: fromEaster(50) },
-  { country: "DE", name: "Tag der Deutschen Einheit", date: fixed(10, 3) },
-  { country: "DE", name: "1. Weihnachtstag", date: fixed(12, 25) },
-  { country: "DE", name: "2. Weihnachtstag", date: fixed(12, 26) },
+  { country: "DE", name: "Tag der Deutschen Einheit", date: fixed2(10, 3) },
+  { country: "DE", name: "1. Weihnachtstag", date: fixed2(12, 25) },
+  { country: "DE", name: "2. Weihnachtstag", date: fixed2(12, 26) },
   // Deutschland (Bundesländer)
-  { country: "DE", name: "Heilige Drei K\xF6nige", date: fixed(1, 6), states: ["BW", "BY", "ST"] },
-  { country: "DE", name: "Internationaler Frauentag", date: fixed(3, 8), states: ["BE", "MV"] },
+  { country: "DE", name: "Heilige Drei K\xF6nige", date: fixed2(1, 6), states: ["BW", "BY", "ST"] },
+  { country: "DE", name: "Internationaler Frauentag", date: fixed2(3, 8), states: ["BE", "MV"] },
   { country: "DE", name: "Ostersonntag", date: fromEaster(0), states: ["BB"] },
   { country: "DE", name: "Pfingstsonntag", date: fromEaster(49), states: ["BB"] },
   {
@@ -93263,21 +93656,21 @@ var RULES5 = [
   {
     country: "DE",
     name: "Mari\xE4 Himmelfahrt",
-    date: fixed(8, 15),
+    date: fixed2(8, 15),
     states: ["SL", "BY"],
     notes: { BY: "in Gemeinden mit \xFCberwiegend katholischer Bev\xF6lkerung" }
   },
-  { country: "DE", name: "Weltkindertag", date: fixed(9, 20), states: ["TH"] },
+  { country: "DE", name: "Weltkindertag", date: fixed2(9, 20), states: ["TH"] },
   {
     country: "DE",
     name: "Reformationstag",
-    date: fixed(10, 31),
+    date: fixed2(10, 31),
     states: ["BB", "HB", "HH", "MV", "NI", "SN", "ST", "SH", "TH"]
   },
   {
     country: "DE",
     name: "Allerheiligen",
-    date: fixed(11, 1),
+    date: fixed2(11, 1),
     states: ["BW", "BY", "NW", "RP", "SL"]
   },
   { country: "DE", name: "Bu\xDF- und Bettag", date: (y) => repentanceDay(y), states: ["SN"] }
@@ -106834,6 +107227,7 @@ export {
   ANS_MIN,
   ANS_TITLE,
   AUTO_ICON,
+  BMI_METRIC_ID,
   BOOKS,
   BOOK_ORDER,
   COACH_MODULES,
@@ -107006,6 +107400,7 @@ export {
   energyGoalView,
   enhanceScan,
   entryFields_exports as entryFields,
+  entrySheet_exports as entrySheet,
   evaluateGrip,
   everyDay_exports as everyDay,
   evolve_exports as evolve,
@@ -107253,6 +107648,7 @@ export {
   roundKcal,
   rowsToChecklist,
   sameNameHints,
+  scaleFill_exports as scaleFill,
   scaleNutrients,
   scaleRecipeItems,
   scaleScan_exports as scaleScan,

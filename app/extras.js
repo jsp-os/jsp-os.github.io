@@ -231,7 +231,8 @@ const gutStateOf = (f) => `${f.inputs["day|gut"] ?? ""}|${f.inputs["day|bloating
 const valueStateOf = (f, key) => `${Q().parseFillInput(f.inputs[key] ?? "")}|${f.strapKeys?.includes(key) ? "gurt" : ""}`;
 const nightStateOf = (f, k) => `${Q().parseClock(f.inputs[`${k}|bed`] ?? "")}|${Q().parseClock(f.inputs[`${k}|wake`] ?? "")}`;
 /** „✓ gespeichert“, solange der gespeicherte Wert im Feld steht */
-const keptMark = (key, state) => (sameKept(key, state) ? `<span class="autosave-note autosave-note--ok small">✓ gespeichert</span>` : "");
+const SAVED_MARK = `<span class="autosave-note autosave-note--ok small">✓ gespeichert</span>`;
+const keptMark = (key, state) => (sameKept(key, state) ? SAVED_MARK : "");
 
 /** Mit dem Brustgurt messbar (1.361.0, wie PC 1.0.435): Ruhepuls und HRV – „Messung mit Brustgurt“ statt Upload. */
 const STRAP_METRICS = new Set([O.RESTING_HR_METRIC_ID, O.HRV_METRIC_ID]);
@@ -288,7 +289,7 @@ export function viewQuickFill() {
     ? `<section class="card"><div class="wo-head"><h3>Griffkraft · ${esc(Q().RHYTHM_LABELS[grip.rhythm])}</h3>${isKept("grip") ? keptMark("grip", gripStateOf(f, grip)) : `<button class="linkbtn" data-act="qf-skip-grip">überspringen</button>`}</div>
       <div class="qf-grip">
         <p class="qf-grip__last muted small">${
-          grip.lastDate ? `Zuletzt: links ${esc(F(grip.lastLeftKg ?? 0, 1))} kg, rechts ${esc(F(grip.lastRightKg ?? 0, 1))} kg am ${esc(D.formatDate(grip.lastDate))}` : "Noch keine Messung"
+          grip.lastDate ? !isKept("grip") ? `Zuletzt am ${esc(D.formatDate(grip.lastDate))}` : `Zuletzt: links ${esc(F(grip.lastLeftKg ?? 0, 1))} kg, rechts ${esc(F(grip.lastRightKg ?? 0, 1))} kg am ${esc(D.formatDate(grip.lastDate))}` : "Noch keine Messung"
         }</p>
         <div class="qf-grip__fields">
           <div class="field"><label for="qf-grip-left">Links <span class="muted">(kg)</span></label>${input("grip|left", 'inputmode="decimal" aria-label="Griffkraft links in kg"')}</div>
@@ -326,8 +327,8 @@ export function viewQuickFill() {
             (m.reason === "due" ? `<span class="qf-rhythm muted small">${esc(Q().RHYTHM_LABELS[m.rhythm])}</span>` : "")
           }</div>
           <div class="qf-info muted small">${
-            m.lastDate ? `<span>zuletzt ${esc(F(m.lastValue ?? 0, m.decimals))} ${esc(m.unit)}</span><span>am ${esc(D.formatDate(m.lastDate))}</span>` : "<span>noch kein Wert</span>"
-          }</div>
+            m.lastDate ? !isKept(valueKey(m)) ? `<span>zuletzt am ${esc(D.formatDate(m.lastDate))}</span>` : `<span>zuletzt ${esc(F(m.lastValue ?? 0, m.decimals))} ${esc(m.unit)}</span><span>am ${esc(D.formatDate(m.lastDate))}</span>` : "<span>noch kein Wert</span>"
+          }${f.notes?.[valueKey(m)] ? `<span>${esc(f.notes[valueKey(m)])}</span>` : ""}</div>
           <div class="qf-value sw-box">${input(valueKey(m), 'inputmode="decimal"')}${stopwatchHtml(m.unit, `qf-${valueKey(m)}`, m.name)}<span class="qf-unit muted small">${esc(m.unit)}</span></div>${err(valueKey(m))}</div>`,
         )
         .join("")}</div>`,
@@ -336,11 +337,11 @@ export function viewQuickFill() {
     )
     .join("");
   const extraHtml = f.extra?.length
-    ? `<section class="card"><div class="wo-head"><h3>Weitere Werte aus der Datei · ${esc(D.formatDate(today()))}</h3><button class="linkbtn" data-act="qf-extra-drop">verwerfen</button></div>
+    ? `<section class="card"><div class="wo-head"><h3>Weitere Werte aus der Datei · ${esc(D.formatDate(today()))}</h3>${f.extra.some((x) => x.saved !== undefined) ? "" : `<button class="linkbtn" data-act="qf-extra-drop">verwerfen</button>`}</div>
       ${f.extra
         .map(
           (x, i) => `<div class="qf-row"><div class="qf-head"><strong class="qf-name">${esc(x.name)}</strong>
-          <label class="qf-use"><input type="checkbox" data-qf-extra-use="${i}" ${x.use ? "checked" : ""}> speichern</label></div>
+          ${x.use && x.saved === x.text ? SAVED_MARK : `<label class="qf-use"><input type="checkbox" data-qf-extra-use="${i}" ${x.use ? "checked" : ""}> speichern</label>`}</div>
           <div class="qf-info muted small">${x.note ? `<span>${esc(x.note)}</span>` : ""}</div>
           <div class="qf-value"><input class="qf-input" data-qf-extra="${i}" value="${esc(x.text)}" inputmode="decimal" autocomplete="off" ${x.use ? "" : "disabled"}><span class="qf-unit muted small">${esc(x.unit)}</span></div>${err(`extra|${x.metricId}`)}</div>`,
         )
@@ -374,8 +375,8 @@ export function viewQuickFill() {
 
 /**
  * Upload (1.94.0, wie am PC): Foto oder PDF der Waagen-Auswertung lesen (wie „Aus Waagen-App übernehmen“)
- * und die erkannten Werte in die Felder der heute fälligen Messgrößen eintragen. Gespeichert wird
- * erst mit „Speichern“, nach Prüfung.
+ * und die erkannten Werte sofort speichern (1.413.0, vorher blieben sie ungespeichert in den Feldern stehen):
+ * fällige in ihren Feldern, alle weiteren darunter.
  */
 export async function quickFillUpload(el) {
   if (el.dataset?.qfUpload === undefined || el.type !== "file") return false;
@@ -388,6 +389,7 @@ export async function quickFillUpload(el) {
   f.readStatus = "Datei wird gelesen …";
   f.upload = null;
   X.rerender();
+  let save = false;
   try {
     const { readScaleFile } = await import("./body.js");
     // Seit 1.106.0 gegen alle Messgrößen lesen (wie Body → „Bild oder PDF wählen“): fällige Werte in ihre
@@ -398,35 +400,52 @@ export async function quickFillUpload(el) {
       const s = document.getElementById("qf-upload-status");
       if (s) s.textContent = text;
     });
-    let n = 0;
-    const check = [];
-    const more = [];
-    for (const v of vals) {
-      if (!v.metric || v.value === null) continue;
-      const m = list.find((x) => x.metricId === v.metric.id);
-      if (!m) {
-        if (!more.some((x) => x.metricId === v.metric.id))
-          more.push({ metricId: v.metric.id, name: v.metric.name, unit: v.metric.unit, decimals: v.metric.decimals, minValue: v.metric.minValue, maxValue: v.metric.maxValue, text: String(Math.round(v.value * 10 ** v.metric.decimals) / 10 ** v.metric.decimals).replace(".", ","), use: !!v.ok, note: v.note ?? null });
-        continue;
-      }
-      f.inputs[valueKey(m)] = String(Math.round(v.value * 10 ** m.decimals) / 10 ** m.decimals).replace(".", ",");
-      n++;
-      if (!v.ok) check.push(v.note ? `${m.name} (${v.note})` : m.name);
+    // Gemeinsame Regel mit dem PC (1.413.0): plausible Werte sofort speichern, unsicher Gelesenes abgewählt zeigen
+    const height = X.S.catalog?.pc?.profile?.[0]?.height_cm ?? null;
+    const fill = D.scaleFill.planScaleFill(vals, list, height ? Number(height) : null);
+    f.notes = {};
+    for (const m of list) {
+      if (fill.fields[m.metricId] === undefined) continue;
+      f.inputs[valueKey(m)] = fill.fields[m.metricId];
+      if (fill.notes[m.metricId]) f.notes[valueKey(m)] = fill.notes[m.metricId];
     }
-    f.extra = more;
-    const parts = [];
-    if (n) parts.push(`${n} ${n === 1 ? "Wert" : "Werte"} in die Felder eingetragen`);
-    if (more.length) parts.push(`${more.length} ${more.length === 1 ? "weiterer Wert" : "weitere Werte"} unten`);
-    f.upload = parts.length
-      ? { tone: "ok", text: `${parts.join(", ")} – bitte prüfen und speichern.${check.length ? ` Besonders prüfen: ${check.join(", ")}.` : ""}` }
-      : { tone: "error", text: "In der Datei wurden keine Werte erkannt." };
+    f.extra = fill.extra;
+    f.scanHint = fill.count ? fill.hint : undefined;
+    f.upload =
+      fill.count
+        ? { tone: "ok", text: `${fill.count} Werte erkannt, werden gespeichert …${fill.hint}` }
+        : { tone: "error", text: fill.extra.length ? `Noch nichts gespeichert.${fill.hint}` : `In der Datei wurden keine Werte erkannt.${fill.hint}` };
+    save = fill.count > 0;
   } catch (e) {
     f.upload = { tone: "error", text: e?.message || "Die Datei lässt sich nicht lesen." };
   } finally {
     f.reading = false;
     X.rerender();
+    // Eingelesenes löst keine Eingabe aus – das Speichern selbst anstoßen
+    if (save) autosaveNow("qf");
   }
   return true;
+}
+
+/** Eingelesener Wert von Hand geändert: BMI, Unterhautfettanteil usw. mitrechnen (1.413.0, wie PC) */
+function followScan(f, metricId, text) {
+  if (!f.notes) return;
+  const due = missingAll().values.filter((m) => m.date === today());
+  const shown = [...due, ...(f.kept?.shown?.values ?? []).filter((m) => m.date === today() && !due.some((x) => x.metricId === m.metricId))];
+  const texts = {};
+  const hints = {};
+  for (const x of f.extra ?? []) if (x.use) texts[x.metricId] = x.text;
+  for (const m of shown) {
+    if (f.inputs[valueKey(m)]) texts[m.metricId] = f.inputs[valueKey(m)];
+    hints[m.metricId] = f.notes[valueKey(m)] ?? "";
+  }
+  const height = X.S.catalog?.pc?.profile?.[0]?.height_cm ?? null;
+  const r = D.scaleFill.rederive({ ...texts, [metricId]: text }, { ...hints, [metricId]: "" }, shown, height ? Number(height) : null);
+  for (const m of shown) {
+    if (r.fields[m.metricId] === undefined) continue;
+    f.inputs[valueKey(m)] = r.fields[m.metricId];
+    f.notes[valueKey(m)] = r.notes[m.metricId];
+  }
 }
 
 /** Eingabe im Quick-Fill-Formular (ohne neu zu zeichnen). */
@@ -434,7 +453,10 @@ export function quickFillInput(el) {
   const f0 = (X.S.qf ??= { inputs: {}, errors: {} });
   if (el.dataset.qfExtra !== undefined) {
     const x = f0.extra?.[Number(el.dataset.qfExtra)];
-    if (x) x.text = el.value;
+    if (x) {
+      x.text = el.value;
+      followScan(f0, x.metricId, x.text);
+    }
     return true;
   }
   if (el.dataset.qfExtraUse !== undefined) {
@@ -450,6 +472,8 @@ export function quickFillInput(el) {
   if (!el.dataset.qf) return false;
   const f = f0;
   f.inputs[el.dataset.qf] = el.value;
+  if (f.notes?.[el.dataset.qf]) delete f.notes[el.dataset.qf];
+  if (f.notes && el.dataset.qf.endsWith(`|${today()}`)) followScan(f, el.dataset.qf.split("|")[0], el.value);
   // von Hand geändert: kein Gurt-Wert mehr (Methode leer)
   if (f.strapKeys?.includes(el.dataset.qf)) f.strapKeys = f.strapKeys.filter((k) => k !== el.dataset.qf);
   return true;
@@ -616,7 +640,7 @@ export const extrasActions = {
         errors[`extra|${x.metricId}`] = x.minValue !== null && x.maxValue !== null ? `Erlaubt: ${F(x.minValue, x.decimals)}–${F(x.maxValue, x.decimals)} ${x.unit}` : "Bitte eine Zahl eingeben.";
         continue;
       }
-      if (bodyItems.some((b) => b.m.metricId === x.metricId)) continue;
+      if (x.saved === x.text || bodyItems.some((b) => b.m.metricId === x.metricId)) continue;
       bodyItems.push({ m: { metricId: x.metricId, date: today() }, v });
     }
     const nights = [];
@@ -718,7 +742,7 @@ export const extrasActions = {
       X.rerender();
       return X.toast(e.message, true);
     }
-    // Gespeichertes bleibt mit seinem Stand stehen (1.396.0); Werte aus der Datei verlassen die Liste wie bisher
+    // Gespeichertes bleibt mit seinem Stand stehen (1.396.0)
     for (const { m } of bodyItems) if (m.name) map[valueKey(m)] = { state: valueStateOf(f, valueKey(m)) };
     for (const m of sleep) {
       const v = m.kind === "night" ? null : Q().parseFillInput(f.inputs[sleepKey(m)] ?? "");
@@ -732,7 +756,10 @@ export const extrasActions = {
     S.qf = {
       ...f,
       errors: {},
-      extra: (f.extra ?? []).filter((x) => !(x.use && done.has(`extra|${x.metricId}`))),
+      // Meldung des Uploads erst nach dem Speichern auf „gespeichert“
+      ...(f.scanHint !== undefined ? { upload: { tone: "ok", text: `${total === 1 ? "1 Wert" : `${total} Werte`} gespeichert.${f.scanHint}` }, scanHint: undefined } : {}),
+      // bleiben wie am PC stehen und lassen sich berichtigen (1.413.0)
+      extra: (f.extra ?? []).map((x) => (x.use && done.has(`extra|${x.metricId}`) ? { ...x, saved: x.text } : x)),
       kept: { map: { ...f.kept?.map, ...map }, shown: { values, sleep, grip, day } },
     };
     X.toast(total === 1 ? "1 Wert gespeichert – mit „An den PC senden“ übertragen." : `${total} Werte gespeichert – mit „An den PC senden“ übertragen.`);

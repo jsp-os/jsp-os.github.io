@@ -5084,3 +5084,28 @@ nur, wenn nichts eingetragen ist.
 ## 1.412.0 (02.01.2027, PC 1.0.521): Star Trac, Flex Fitness, Freemotion, Strive
 
 - 119 neue Kraftgeräte, Startpaket mit 7.342 Maschinen; 15 vorhandene Geräte mit Nummer und Herstellerangaben. Die Bilder kommen als Nachtrag.
+
+## 1.412.1 (02.01.2027): Herstellerbilder zuerst
+
+- 15 zusammengeführte Maschinen zeigen das Herstellerbild als Hauptbild (Nachtrag zum Bilderpaket); zwei Flex-Geräte im Startpaket berichtigt.
+
+## 1.413.0 (02.01.2027, PC 1.0.522): Eingelesene Waagenwerte werden gespeichert
+
+- Werte nachtragen → Upload speichert sofort (`quickFillUpload`, Regel `D.scaleFill.planScaleFill`); vorher blieben die Werte ungespeichert in den Feldern.
+
+## 1.414.0 (02.01.2027, PC 1.0.523): Messblatt in „Werte erfassen“
+
+- Zeilen „Messwert | Zuletzt | Neu | Änderung“; letzter Wert und Änderung erst nach der Eingabe, auch bei Griffkraft und „Werte nachtragen“.
+- „… auswerten →“ am Ende jedes Bereichs öffnet das Dashboard nur mit diesem Bereich; „Zurück zum Erfassen“ führt wieder hin.
+- „… – letzte Werte“ steht jetzt unter Auswerten → Verlauf (wie am PC). Werte immer mit allen Nachkommastellen.
+- Abläufe „Werte erfassen …“ und „Ausrichtung …“ in `scripts/tools/funktion/ablaeufe.mjs`.
+
+## 1.415.0 (02.01.2027, PC 1.0.524): Datenqualität ohne den laufenden Tag
+
+- „Tag unvollständig erfasst?“ erst ab dem Folgetag (`domain/dataQuality.ts`, wie am PC).
+
+## 1.416.0 (02.01.2027, PC 1.0.525): Handlungsbedarf verständlicher
+
+- Insights → Handlungsbedarf als Karten mit Satz, Hauptzahl, Messband und Schritten; Werte und Fundstellen zugeklappt unter „Warum?“ (wie am PC).
+- Krafterhalt in der Diät nennt Fett, Magermasse und Wasser laut Waage; knapp über 1 % und überwiegend Wasser ist nur ein Hinweis.
+- Muskelerholung: Angabe in einer Zeile, Balken darunter.

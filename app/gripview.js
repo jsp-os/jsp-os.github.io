@@ -262,14 +262,14 @@ export function gripPanelHtml(date) {
         ${askSex ? `${select("grip-sex", "sex", f.sex, [{ value: "", label: "Bitte wählen" }, { value: "female", label: "weiblich" }, { value: "male", label: "männlich" }], "Geschlecht (für die Normwerte)")}${err("date")}` : ""}
       </div>
       <label class="field"><span>Notiz zur Messung (optional)</span><textarea id="grip-notes" rows="2" data-grip="notes">${esc(f.notes)}</textarea>${err("notes")}</label>
-      ${latestOther && !existing ? `<p class="muted small">Zuletzt: links ${kg(latestOther.leftKg)}, rechts ${kg(latestOther.rightKg)} am ${fmtDate(latestOther.date)}</p>` : ""}
+      ${latestOther && !existing && l !== null && r !== null ? `<p class="muted small">Zuletzt: links ${kg(latestOther.leftKg)}, rechts ${kg(latestOther.rightKg)} am ${fmtDate(latestOther.date)}</p>` : ""}
       ${autoSaveHtml("grip-save", { note: `Gespeichert wird, sobald beide Hände und die Uhrzeit eingetragen sind. Werte von 1 bis ${G().GRIP_MAX_KG} kg, höchstens eine Messung je Tag.` })}
       ${existing ? `<div class="row-actions"><button class="btn sm danger" data-act="grip-delete">Messung löschen</button></div>` : ""}
     </div>
     ${evaluationHtml(live, existing ? G().changeToPrevious(list, date) : null, existing !== null && !f.dirty)}
     <details class="grip__protocol"><summary>So misst du richtig</summary><ul>${G().GRIP_PROTOCOL.map((x) => `<li class="small">${esc(x)}</li>`).join("")}</ul>
       <p class="muted small card-info">Normwerte: ${esc(G().GRIP_SOURCE)} – ${esc(G().GRIP_DATASET)}. Die Stufen 10 % und 90 % stammen aus der Studie, 25 % und 75 % sind eine Feinabstufung (berechnet aus Mittelwert und Standardabweichung). Die Einordnung ist ein Orientierungswert, keine Diagnose.</p></details>
-    ${historyHtml(list, profile, date)}
+    ${existing ? historyHtml(list, profile, date) : `<details class="grip__protocol"><summary>Bisherige Messungen zeigen</summary>${historyHtml(list, profile, date)}</details>`}
   </div>`;
 }
 
